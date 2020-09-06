@@ -543,7 +543,7 @@
     <string name="upload_license_image">Upload you License Image</string>
     <string name="confirm_client_message">Before departure, ask the customer to confirm receipt of the request through the phone application until the order is completed</string>
     <string name="location_determined_later">Location will be determined later by the user, after you accept the order, via a call or sending the location</string>
-    <string name="ask_user_for_location">Contact the customer to locate the order delivery location.</string>
+    <string name="location_determined_later_merchant">The customer data and the delivery price will be updated upon arrival at the store</string>
     <string name="client_pay_online">The customer paid for our electronics</string>
     <string name="pay_online_message">The full amount of the order will be added to your wallet after confirmation of receipt</string>
     <string name="client_pay_online_with_wallet">The customer paid via wallet </string>
@@ -572,7 +572,7 @@
     <string name="poorConnectionPleaseTryAgain">Poor connection, Do you want resend?</string>
     <string name="cant_cancel_order">Can\'t cancel order</string>
     <string name="no_phone_number">No phone number found</string>
-    <string name="withdraw_from">Withdraw from</string>
+    <string name="withdraw_from">You can withdraw via</string>
     <string name="confirm_phone_number">Confirm Phone Number</string>
     <string name="withdrawal_amount">Withdrawal Amount</string>
     <string name="please_enter_valid_phone_number">Please Enter Valid Phone Number</string>
@@ -585,6 +585,9 @@
     <string name="you_cannot_receice_order_now">You are not allowed to receive order now.</string>
     <string name="you_have_excede_limit_fess">You have exceeded the limit of fees.</string>
     <string name="go_to_wallet">Go to wallet</string>
+    <string name="charge">Charge</string>
+    <string name="courierSchemaCallback" translatable="false">couriershgardicheckout</string>
+    <string name="invoice_available_after_adding_location">Invoice will be available after the user adds his location</string>
     <string name="has_aproblem">Has a problem</string>
     <string name="make_complain">Make complain</string>
     <string name="order_on_way">Extra Order</string>
@@ -613,6 +616,7 @@
     <string name="no_notes">No Notes</string>
     <string name="delivery_fee_discount">Delivery Fee Discount</string>
     <string name="to_be_determined">To be determined</string>
+    <string name="ask_user_for_location">Communicate with the user to determine his location</string>
 
 
 </resources>

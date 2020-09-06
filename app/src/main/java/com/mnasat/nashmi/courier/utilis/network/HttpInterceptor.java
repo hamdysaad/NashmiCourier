@@ -6,6 +6,8 @@ import android.text.TextUtils;
 
 import com.appizona.yehiahd.fastsave.FastSave;
 
+import org.koin.core.KoinComponent;
+
 import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -56,7 +58,7 @@ public class HttpInterceptor implements Interceptor {
                      *  it looks like our token isn't valid anymore.
                      *  REFRESH the actual token here
                      */
-                    refreshToken();
+//                    refreshToken();
                     LOCK.open();
                     mIsRefreshing.set(false);
                 } else {

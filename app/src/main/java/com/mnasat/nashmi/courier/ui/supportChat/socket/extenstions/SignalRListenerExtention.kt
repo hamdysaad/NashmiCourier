@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.ui.supportChat.socket.extenstions
 
 import android.util.Log
+import base.shgardi.basestructure.App_base.auth.Auth
 import com.google.gson.JsonObject
 import com.microsoft.signalr.Action1
 import com.mnasat.nashmi.courier.service.refreshAccessToken
@@ -13,9 +14,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 
-fun SupportChatSocketService.initialListener() {
+fun SupportChatSocketService.initialListener(auth: Auth) {
     subscribeConnectionInfo()
-    subscribeSocketError()
+    subscribeSocketError(auth)
     supportReceiveMessage()
     closedMessage()
 
@@ -48,12 +49,12 @@ private fun SupportChatSocketService.closedMessage() {
 
 }
 
-private fun SupportChatSocketService.subscribeSocketError() {
+private fun SupportChatSocketService.subscribeSocketError(auth : Auth) {
     subscribe(ChatSocketMethodListener.SOCKET_ERROR.method, Action1 { infoObject: JsonObject ->
         val errorType = infoObject.get("errorType").asInt
         if (errorType == INVALID_TOKEN) {
             GlobalScope.launch(Dispatchers.Main) {
-                refreshAccessToken()
+                refreshAccessToken(auth)
                 restartService()
             }
         }

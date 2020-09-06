@@ -10,16 +10,21 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.lifecycle.Observer
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
+import com.google.android.gms.maps.model.LatLng
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.newRunningOrders.Response
 import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
+import com.mnasat.nashmi.courier.revamp.order.OrderType
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.NotificationType
+import com.mnasat.nashmi.courier.utilis.doToast
+import com.mnasat.nashmi.courier.utilis.isLatLngEmptyOrNull
+import com.mnasat.nashmi.courier.utilis.makeCall
 import com.mnasat.nashmi.courier.utilis.goToWhatsappIfNotInContacts
 import com.mnasat.nashmi.courier.utilis.makeCall
 import io.sentry.core.Sentry
@@ -183,6 +188,12 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     }
 
     override fun onClickBill(pos: Int) {
+        if (orders.get(pos).orderType == OrderType.MERCHANT.type &&
+                isLatLngEmptyOrNull(LatLng(orders.get(pos).dropOffLocation?.latitude
+                        ?: 0.0, orders.get(pos).dropOffLocation?.longitude ?: 0.0))) {
+            doToast(requireContext(), getString(R.string.invoice_available_after_adding_location))
+            return
+        }
         (activity as MainActivity).navigateToOrderDetailsActivity(orders.get(pos).id ?: "", true)
 
     }
@@ -199,11 +210,11 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     }
 
 
-    val messageRecieveBroadcast = object : BroadcastReceiver() {
+    val messageRecieveBroadcast = object  : BroadcastReceiver(){
         override fun onReceive(context: Context?, intent: Intent?) {
             Timber.e("${intent?.getStringExtra("argChatMessage")}")
             intent?.getStringExtra("argChatMessage")?.let {
-                runningOrderVM.onRecieveMessage(Gson().fromJson(it, JsonObject::class.java))
+                runningOrderVM.onRecieveMessage(Gson().fromJson(it , JsonObject::class.java))
             }
         }
     }

@@ -16,13 +16,13 @@ import com.mnasat.nashmi.courier.R
  */
 
 
-class LocationDeterminedLaterDialog(var context: Context, var text: String) {
+class LocationDeterminedLaterDialog(var context: Context) {
     var dialog: Dialog? = null
 
     var btnConfirm: Button? = null
     var tvDesc: TextView? = null
 
-    fun showDialog() {
+    fun showDialog(text: String) {
         dialog = Dialog(context)
         dialog?.window?.setGravity(Gravity.CENTER)
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
@@ -32,6 +32,7 @@ class LocationDeterminedLaterDialog(var context: Context, var text: String) {
         tvDesc = dialog?.findViewById(R.id.tvDesc)
 
         tvDesc?.text = text
+
 
         btnConfirm?.setOnClickListener {
             dialog?.dismiss()

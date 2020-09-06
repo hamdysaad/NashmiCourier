@@ -25,6 +25,12 @@ allprojects {
     repositories {
         google()
         jcenter()
+        mavenCentral()
+
+        flatDir {
+            dirs 'libs'
+//            dirs project(':mylibrary').file('libs')
+        }
 
         maven {
             url 'https://www.jitpack.io'

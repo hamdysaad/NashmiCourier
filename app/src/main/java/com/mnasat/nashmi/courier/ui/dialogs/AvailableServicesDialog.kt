@@ -17,7 +17,7 @@ import com.mnasat.nashmi.courier.model.availableClaimResponse.ClaimResponse
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.doToast
 
-class AvailableServicesDialog {
+class AvailableServicesDialog(val activity: Activity,val  ncb: ClaimResponse?,val stc: ClaimResponse?) {
 
     var dialog: Dialog? = null
 
@@ -28,7 +28,11 @@ class AvailableServicesDialog {
     private var radioButtonStc: RadioButton? = null
     var context: Context? = null
 
-    fun showDialog(activity: Activity, ncb: ClaimResponse?, stc: ClaimResponse?) {
+    init {
+        init()
+    }
+
+    fun init() {
         dialog = BottomSheetDialog(activity)
         context = activity
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
@@ -87,8 +91,15 @@ class AvailableServicesDialog {
         }
 
         dialog?.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+
+    }
+
+    fun showDialog() {
+
+        if(dialog?.isShowing == true) return
+
         if (!activity.isFinishing)
             if(!dialog?.isShowing!!)
-            dialog?.show()
+                dialog?.show()
     }
 }

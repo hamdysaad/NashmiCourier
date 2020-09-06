@@ -2,11 +2,11 @@ package com.mnasat.nashmi.courier.revamp.home.order_panel
 
 import android.content.Context
 import android.location.Location
-import android.util.Log
 import android.view.View
 import androidx.core.content.ContextCompat
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
+
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.databinding.ItemQueueOrderBinding
@@ -33,12 +33,19 @@ class OrderPanelAdapterV1(
     override fun bindDataViewHolder(binding: ItemQueueOrderBinding?, item: OrderModel?, position: Int) {
         binding?.root?.apply {
 
+            // todo use for merchant order
             //update UI
+            if (item?.orderType == OrderType.MERCHANT) {
+                if (item?.deliveryFee == 0.0 && item?.distance == 0.0) {
+                    ll_dropoff_distance.visibility = View.GONE
+                    ll_integration_determined_later.visibility = View.VISIBLE
+                }
+            }
             if (item?.orderType == OrderType.INTEGRATION) {
                 ivStore.setImageResource(R.drawable.bask)
                 ll_dropoff_distance.visibility = View.GONE
                 ll_integration_determined_later.visibility = View.VISIBLE
-            }else{
+            } else {
                 ivStore.setImageResource(R.drawable.ic_store_location)
                 ll_dropoff_distance.visibility = View.VISIBLE
                 ll_integration_determined_later.visibility = View.GONE
@@ -51,7 +58,7 @@ class OrderPanelAdapterV1(
             tvDistanceFromStoreToClient.text = item?.getFromStoreToClientDistanceFormat()
 
             ll_integration_determined_later.setOnClickListener {
-                LocationDeterminedLaterDialog(context, context.getString(R.string.location_determined_later)).showDialog()
+                LocationDeterminedLaterDialog(context).showDialog(context.getString(R.string.location_determined_later_merchant))
             }
 
             //distance from courier to store
@@ -61,7 +68,6 @@ class OrderPanelAdapterV1(
                     item?.pickupLocation?.latitude,
                     item?.pickupLocation?.longitude
             )
-            Log.d("TestingDistance ", distanceToPickup.toString())
 
             tvDistanceFromCourierToStore.text = item?.let {
                 it.distanceToPickup = distanceToPickup
@@ -105,10 +111,14 @@ class OrderPanelAdapterV1(
                     tvOrderNearest.setTextColor(ContextCompat.getColor(context, R.color.dark_slate_blue))
                     ivOrderSeparator.setImageResource(R.drawable.ic_garcey_item)
                 }
-
                 OrderType.INTEGRATION, OrderType.NORMAL -> {
                     tvNameQueueItem.setBackgroundResource(R.drawable.top_yellow_cornered_bg)
                     tvOrderNearest.setTextColor(ContextCompat.getColor(context, R.color.black))
+                }
+
+                else -> {
+                    tvNameQueueItem.setBackgroundResource(R.drawable.top_yellow_cornered_bg)
+                    tvOrderNearest.setTextColor(ContextCompat.getColor(context, R.color.white))
                 }
 
             }

@@ -306,6 +306,11 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             //Set change btn text
             setButtonAndContainerSteps((order?.orderStatus
                     ?: OrderStateEnum.DriverAssigned.status) - 3)
+            if (orderProcessViewModel.orderModel?.deliveryFee == 0.0 &&
+                    orderProcessViewModel.orderModel?.distance == 0.0) {
+                hideClientMapIcon()
+            } else
+                showClientMapIcon()
         }
 
     }
@@ -379,6 +384,10 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     private fun hideClientMapIcon() {
         linearClientGoogleMap?.visibility = View.GONE
+    }
+
+    private fun showClientMapIcon() {
+        linearClientGoogleMap?.visibility = View.VISIBLE
     }
 
 
@@ -649,7 +658,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             activity?.onBackPressed()
         }
         if(it.orderModel?.orderType == OrderType.INTEGRATION.type && it.orderModel?.orderStatus == OrderStateEnum.DELIVERING.status)
-            LocationDeterminedLaterDialog(requireContext(), requireContext().getString(R.string.ask_user_for_location)).showDialog()
+            LocationDeterminedLaterDialog(requireContext()).showDialog(requireContext().getString(R.string.ask_user_for_location))
 
 
 
@@ -1029,6 +1038,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                     val order = orderProcessViewModel.orderModel
                     cancelOrder(order)
                 } else {
+
                     if (needInvoice())
                         navigatToPutPriceFragment(orderProcessViewModel.orderModel ?: return)
                     else
@@ -1158,6 +1168,12 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
     private fun navigateToOrderDetailsActivity(id: String?) {
+        if (orderProcessViewModel.orderModel?.orderType == OrderType.MERCHANT.type &&
+                orderProcessViewModel.orderModel?.deliveryFee == 0.0 &&
+                orderProcessViewModel.orderModel?.distance == 0.0) {
+            doToast(requireContext(), getString(R.string.invoice_available_after_adding_location))
+            return
+        }
         val activity = activity
         if (activity is MainActivity)
             id?.let { activity.navigateToOrderDetailsActivity(it, true) }

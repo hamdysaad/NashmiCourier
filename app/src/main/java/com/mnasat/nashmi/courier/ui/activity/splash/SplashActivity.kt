@@ -10,6 +10,7 @@ import androidx.activity.viewModels
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
+import base.shgardi.basestructure.App_base.auth.Auth
 import com.appizona.yehiahd.fastsave.FastSave
 import com.crashlytics.android.Crashlytics
 import com.google.firebase.analytics.FirebaseAnalytics
@@ -36,6 +37,7 @@ import kotlinx.android.synthetic.main.force_update_view.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import org.koin.android.ext.android.inject
 import retrofit2.Response
 import java.net.ConnectException
 import java.net.UnknownHostException
@@ -45,6 +47,8 @@ import javax.net.ssl.SSLHandshakeException
 class SplashActivity : BaseActivity(), View.OnClickListener {
     companion object {
     }
+
+    val auth by inject<Auth>()
 
     private var mainIntent: Intent? = null
     private var SPLASH_DISPLAY_LENGTH = 1100
@@ -98,7 +102,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
 
 
     private suspend fun isSessionValidate(): Boolean {
-        if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isEmpty())
+        if (auth.getAccessToken().isNullOrEmpty())
             return true
 
         try {
@@ -222,7 +226,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
 
     private fun finalCheck() {
         val user = PrefsUtils.getUserInfo(this@SplashActivity)
-        if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isEmpty()) {
+        if (auth.getAccessToken().isNullOrEmpty()) {
             if (FastSave.getInstance().getString(TUTORIAL_STATE, "").isEmpty()) {
                 startActivity(Intent(this, TutorialActivity::class.java))
                 finish()

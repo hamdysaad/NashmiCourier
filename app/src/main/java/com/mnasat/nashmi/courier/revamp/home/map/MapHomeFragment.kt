@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.revamp.home.map
 
 import android.annotation.SuppressLint
-import android.content.Context
 import android.graphics.Color
 import android.graphics.PorterDuff
 import android.location.Location
@@ -58,7 +57,6 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
     private var mOverlay: TileOverlay? = null
     private var map: GoogleMap? = null
     private var currentLatLng: LatLng? = null
-    val sharedViewModel by viewModel<SharedViewModel>()
 
     val model by viewModel<MapOrderDetailsViewModel>()
 
@@ -126,6 +124,14 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
         if (orderModel.buyerInfo != null) {
             tvUserName.text = orderModel.buyerInfo?.fullName
             clientProfilePic = identityURL + orderModel.buyerInfo?.profilePictureUrl
+        }
+
+        // todo handle for order merchant
+        if (orderModel.orderType == OrderType.MERCHANT) {
+            if (orderModel.deliveryFee == 0.0 && orderModel.distance == 0.0) {
+                ll_pickup_distance.visibility = View.GONE
+                ll_integration_determined_later.visibility = View.VISIBLE
+            }
         }
 
         if (orderModel.orderType == OrderType.INTEGRATION) {
@@ -266,9 +272,9 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
                 btnAccept.background = ContextCompat.getDrawable(requireActivity(), R.drawable.accept_button_merchangt_bg)
 //                StoreInfo.visibility = View.VISIBLE
 
-                val storeProfilePic = identityURL + orderModel.store?.profilePictureUrl
-                setImage(storeProfilePic, civStoreImage as ImageView, requireContext())
-                tvStoreName.text = orderModel.store?.fullName
+//                val storeProfilePic = identityURL + orderModel.store?.profilePictureUrl
+//                setImage(storeProfilePic, civStoreImage as ImageView, requireContext())
+//                tvStoreName.text = orderModel.store?.fullName
 //                tvLocationName.text = orderModel.store?.fullName
 
                 customizeStuffColors(R.color.merchantColor)
@@ -364,7 +370,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
     private fun addListeners() {
 
         ll_integration_determined_later.setOnClickListener {
-            LocationDeterminedLaterDialog(requireContext(), getString(R.string.location_determined_later)).showDialog()
+            LocationDeterminedLaterDialog(requireContext()).showDialog(getString(R.string.location_determined_later_merchant))
         }
         btn_detect_location.setOnClickListener { detectCurrentLocation() }
 
@@ -462,11 +468,6 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
             if (orderModel.id == null) {
                 showOrderNotFoundError()
-                return@checkInternetConnection
-            }
-
-            if (walletValueLiveData.value ?: 0.0 <= -100.0) {
-                DisallowedToAcceptOrderDialog().showDialog(requireActivity())
                 return@checkInternetConnection
             }
 
@@ -621,7 +622,6 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
                         dismissOrderView()
                         return@Observer
                     }
-
 
                     model.getOrderDetails(model.orderModel?.id!!)
                 }
@@ -779,13 +779,17 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
             return
     }
 
-    override fun onAttach(context: Context) {
-        super.onAttach(context)
+//    override fun onAttach(context: Context) {
+//        super.onAttach(context)
+//
+//        if (context is MainActivity)
+//            context.mapHomeFragment = this
+//    }
 
-        if (context is MainActivity)
-            context.mapHomeFragment = this
-    }
-
+//    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+//        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+//        fusedLocationModel?.onRequestPermissionsResult(requestCode, permissions, grantResults)
+//    }
 
 
 

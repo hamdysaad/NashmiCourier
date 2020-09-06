@@ -145,6 +145,7 @@
     <color name="color_top_up">#303030</color>
     <color name="davy_gray2">#5e5e5e</color>
     <color name="mid_jungle_green">#5e5e5e</color>
+    <color name="inactive_gray">#DAD8D8</color>
 
 
 </resources>

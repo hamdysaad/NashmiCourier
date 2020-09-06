@@ -18,6 +18,7 @@ import com.mnasat.nashmi.courier.ui.dialogs.ClaimResponseDialog
 import com.mnasat.nashmi.courier.ui.fragment.wallet.confirmTransaction.ClaimType
 import com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.WalletViewModel
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
+import com.mnasat.nashmi.courier.utilis.PrefsUtils
 import com.mnasat.nashmi.courier.utilis.doToast
 import com.mnasat.nashmi.courier.utilis.updateWalletValue
 import kotlinx.android.synthetic.main.fragment_stc_transfer.*
@@ -50,6 +51,7 @@ class StcFragment : BaseFragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        initView()
         getWalletValue()
         observeClaimResponse()
 //        rootview.etPhoneNumberStc.setText(PrefsUtils.getUserInfo(requireContext()).phoneNumber)
@@ -77,6 +79,10 @@ class StcFragment : BaseFragment() {
                 }
             }
         }
+    }
+
+    private fun initView() {
+        etPhoneNumberStc?.setText(PrefsUtils.getUserInfo(requireContext()).phoneNumber)
     }
 
     private fun getWalletValue() {

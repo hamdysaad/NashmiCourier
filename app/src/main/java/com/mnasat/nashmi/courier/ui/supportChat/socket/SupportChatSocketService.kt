@@ -6,6 +6,7 @@ import android.os.IBinder
 import android.util.Log
 import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.MutableLiveData
+import base.shgardi.basestructure.App_base.auth.Auth
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
 import com.microsoft.signalr.Action1
@@ -21,9 +22,13 @@ import com.mnasat.nashmi.courier.utilis.SoundUtils
 import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
+import org.koin.core.KoinComponent
+import org.koin.core.inject
 
 @SuppressLint("Registered")
-class SupportChatSocketService : LifecycleService() {
+class SupportChatSocketService : LifecycleService() , KoinComponent {
+
+    val auth by inject<Auth>()
 
 
     private lateinit var connection: com.microsoft.signalr.HubConnection
@@ -91,7 +96,7 @@ class SupportChatSocketService : LifecycleService() {
     @Synchronized
     private fun openSocket() {
         connection = HubConnectionBuilder.create(ApiUrls.SUPPORT_SOCKET_URL)
-                .withAccessTokenProvider(Single.just(FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")))
+                .withAccessTokenProvider(Single.just(auth.getAccessToken()))
                 .build()
 
 
@@ -110,7 +115,7 @@ class SupportChatSocketService : LifecycleService() {
             connected.postValue(false)
         }
         connected.postValue(true)
-        initialListener()
+        initialListener(auth)
         Log.e(SOCKET_TAG, "socket connected")
 
     }

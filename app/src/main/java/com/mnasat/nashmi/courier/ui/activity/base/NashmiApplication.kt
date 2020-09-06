@@ -12,11 +12,16 @@ import android.content.ComponentName
 import android.content.Context
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import androidx.annotation.RequiresApi
+import base.shgardi.basestructure.App_base.auth.Auth
+import base.shgardi.basestructure.App_base.data.ApiConstants
+import base.shgardi.basestructure.base.FlavorType
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.MapsInitializer
 import com.instabug.library.Instabug
 import com.instabug.library.invocation.InstabugInvocationEvent
+import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.MultipleOrderPrefs
 import com.mnasat.nashmi.courier.di.network.DaggerNetworkComponent
@@ -31,6 +36,8 @@ import com.mnasat.nashmi.courier.service.signalr.connectivity.NetworkSchedulerSe
 import com.mnasat.nashmi.courier.utilis.CHANNEL_ID
 import com.mnasat.nashmi.courier.utilis.INSTABUG_ID
 import io.reactivex.plugins.RxJavaPlugins
+import org.koin.android.ext.android.inject
+import timber.log.Timber
 
 
 class NashmiApplication : AppBase(), Application.ActivityLifecycleCallbacks {
@@ -78,6 +85,9 @@ class NashmiApplication : AppBase(), Application.ActivityLifecycleCallbacks {
 
     override fun onCreate() {
         super.onCreate()
+
+        Timber.e( ApiConstants.getBaseUrl())
+
         registerActivityLifecycleCallbacks(this)
         FastSave.init(applicationContext)
         NotificationPrefs.init(applicationContext)

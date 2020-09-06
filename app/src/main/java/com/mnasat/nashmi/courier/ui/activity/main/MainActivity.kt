@@ -14,6 +14,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.provider.Settings
 import android.util.Log
+import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.widget.Button
@@ -31,6 +32,7 @@ import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import androidx.navigation.ui.NavigationUI
+import base.shgardi.basestructure.App_base.auth.Auth
 import base.shgardi.basestructure.base.FusedLocation
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng
@@ -51,12 +53,19 @@ import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
+import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
+import com.mnasat.nashmi.courier.revamp.home.map.MapHomeFragment
+import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderPanelFragment
 import com.mnasat.nashmi.courier.revamp.order.OrderContants
+import com.mnasat.nashmi.courier.revamp.order.OrderModel
+import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessFragment
+import com.mnasat.nashmi.courier.revamp.order.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
+import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.isAppInForeground
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
@@ -81,12 +90,6 @@ import com.mnasat.nashmi.courier.ui.fragment.personalprofile.PersonalProfileFrag
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
-import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
-import com.mnasat.nashmi.courier.revamp.home.map.MapHomeFragment
-import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderPanelFragment
-import com.mnasat.nashmi.courier.revamp.order.OrderModel
-import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessFragment
-import com.mnasat.nashmi.courier.revamp.order.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.ui.supportChat.model.FloatingButtonObserver
 import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
@@ -98,6 +101,7 @@ import kotlinx.android.synthetic.main.custom_toolbar.*
 import kotlinx.android.synthetic.main.layout_floating_support_button.*
 import kotlinx.coroutines.*
 import org.json.JSONObject
+import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 import kotlin.coroutines.CoroutineContext
@@ -139,7 +143,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         ComplainRunningOrder.OnComplainRunningOrderInteractionListener,
         PersonalProfileFragment.OnPersonalProfileInteractionListener,
         CoroutineScope, View.OnClickListener, NavigationView.OnNavigationItemSelectedListener {
-
     private var fusedLocation: FusedLocation? = null
     var mapHomeFragment: MapHomeFragment? = null
     var orderPanelFragment: OrderPanelFragment? = null
@@ -161,7 +164,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override val coroutineContext: CoroutineContext
         get() = Dispatchers.Main + job!!
 
-
     override fun onMyOrdersFragmentInteraction(type: String, orderId: String) {
         when (type) {
             DRIVER_HAS_ORDER_ASSIGNED ->
@@ -175,7 +177,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     private fun checkNotification() {
 
-        Timber.e("checkNotification ${intent?.getStringExtra(ORDER_ID)}" )
+        Timber.e("checkNotification ${intent?.getStringExtra(ORDER_ID)}")
 
         if (FastSave.getInstance().getString(NOTIFICATION_TYPE, "") == "")
             return
@@ -202,10 +204,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
                         val orderId = intent?.getStringExtra(ORDER_ID)
 
-                        if(!orderId.isNullOrEmpty()){
+                        if (!orderId.isNullOrEmpty()) {
                             isNotificationChat = true
                             val args = Bundle().apply {
-                                putString(ORDER_ID , orderId)
+                                putString(ORDER_ID, orderId)
                             }
                             args.putSerializable(NOTIFICATION_TYPE, FastSave.getInstance().getString(NOTIFICATION_TYPE, ""))
                             Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.chatFragment, args, null)
@@ -312,12 +314,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     }
 
-    override fun onChatPinIconClick(orderId: String?, type: Int){
+    override fun onChatPinIconClick(orderId: String?, type: Int) {
 
         when (type) {
             BACK -> {
                 popUpFragment()
-               navigateToOrderProcessFragment(orderId)
+                navigateToOrderProcessFragment(orderId)
             }
 
             CANCEL_ORDER -> {
@@ -325,7 +327,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             }
 
             PUSH_NOTIFICATION_BACK -> {
-
                 navigateToOrderProcessFragment(orderId)
             }
 
@@ -413,6 +414,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+
         detectCurrentLocation()
 
         setContentView(R.layout.activity_main)
@@ -465,7 +467,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     private fun detectCurrentLocation() {
         fusedLocation = FusedLocation(this)
-        fusedLocation?.getLocation {  }
+        fusedLocation?.getLocation { }
     }
 
     private fun addObserve() {
@@ -495,6 +497,20 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         model.getGeneralConfiguration()
         model.getGeneralConfigLiveData.observe(this, Observer {
             GeneralConfig.instance = it.response!!
+
+            Log.e(TAG, "loadInitialAPI: ${it.response.compensationFeature}")
+
+            //For testing if it true
+//            it.response.compensationFeature = true
+
+
+            //Getting the main nav header menu
+            val mainNavMenu: Menu = nav_view.menu
+            //Getting the compensationFeature menu item
+            val compensationFeatureMenuItem: MenuItem = mainNavMenu.findItem(R.id.nav_compensation)
+            //Setting the visibility of the menu item
+            compensationFeatureMenuItem.isVisible = it.response.compensationFeature
+
 
         })
 
@@ -528,7 +544,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         }
     }
 
-
     private fun observeSupportNotifications() {
         if (SupportChatPrefs.getFloatingButtonCounter() > 0) {
             include_floating_support.visibility = View.VISIBLE
@@ -542,7 +557,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         FloatingButtonObserver.notificationCount.observe(this, Observer { counter ->
             tv_counter_support_floating.text = counter.toString()
             SupportChatPrefs.setFloatingButtonCounter(counter)
-
         })
 
         ib_floating_support.setOnClickListener {
@@ -563,7 +577,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             mainActivityViewModel.getBalance()
             mainActivityViewModel.balanceResponseLiveData.observe(this@MainActivity, Observer {
                 updateWalletValue(it.response.balance)
-                Log.d("TestingWalletValue ", "Main "+it.response.balance.toString())
+                Log.d("TestingWalletValue ", "Main " + it.response.balance.toString())
                 walletValue = it.response.balance
                 navigationView.menu.findItem(R.id.nav_wallet).title = getString(R.string.wallet)
                         .plus("  ")
@@ -939,9 +953,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 if (!NetworkingUtils.isNetworkConnected) {
                     return
                 }
-
                 startActivity(Intent(this, CompensationActivity::class.java))
-
             }
 
             SHGRADI_SERVICE -> {
@@ -990,7 +1002,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
     private fun startSupportTelegram() {
-
         try {
             val telegramIntent = Intent(Intent.ACTION_VIEW)
             telegramIntent.data = Uri.parse("http://telegram.me/shgardibot")
@@ -1234,7 +1245,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         user.profilePictureUrl = it.profilePictureUrl
         user.nationalId = it.nationalId
         PrefsUtils.setUserInfo(user, this!!)
-
     }
 
     fun navigateToOrderProcessFragment(orderId: String?) {
@@ -1252,7 +1262,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             putBoolean(ORDER_IS_FROM_QUEUE, true)
         })
     }
-
 
     fun showDialogRating(order: OrderModel?) {
         checkInternetConnection {
@@ -1272,6 +1281,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                     })
                 }
             }
+
         }
     }
 

@@ -1,30 +1,28 @@
 package com.mnasat.nashmi.courier.revamp.base_integration.data
 
+import base.shgardi.basestructure.App_base.auth.Auth
+import base.shgardi.basestructure.App_base.data.LogoutCallback
+import base.shgardi.basestructure.App_base.data.UnAuthorizeIntercepter
 import base.shgardi.basestructure.data_layer.APIConfig
 import base.shgardi.basestructure.interfaces.NetworkErrorHandler
-import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.gson.Gson
 import com.jakewharton.retrofit2.adapter.kotlin.coroutines.CoroutineCallAdapterFactory
 import com.jakewharton.retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
-import com.mnasat.nashmi.courier.revamp.base_integration.auth.Auth
-import com.mnasat.nashmi.courier.utilis.*
 import okhttp3.Dispatcher
-import okhttp3.Response
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.converter.gson.GsonConverterFactory
 import java.util.HashMap
 import java.util.concurrent.TimeUnit
 
-class AppAPIConfig(
-        val auth: Auth,
+open class AppAPIConfig(
         val dispatcher: Dispatcher,
-        val loggingInterceptor: HttpLoggingInterceptor,
         val gson: Gson,
         val remoteConfig: FirebaseRemoteConfig,
-        val cacheExpiration: Long) : APIConfig() {
+        val cacheExpiration: Long,
+        val unAuthorizeIntercepter : UnAuthorizeIntercepter) : APIConfig() {
 
 
     companion object {
@@ -38,7 +36,7 @@ class AppAPIConfig(
                 .readTimeout(100, TimeUnit.SECONDS)
                 .cache(null)
                 .retryOnConnectionFailure(true)
-                .addInterceptor(UnAuthorizeIntercepter())
+                .addInterceptor(unAuthorizeIntercepter)
                 .dispatcher(dispatcher)
     }
 

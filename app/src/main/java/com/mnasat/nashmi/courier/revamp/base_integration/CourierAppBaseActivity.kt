@@ -5,11 +5,8 @@ import base.shgardi.basestructure.App_base.AppBaseActivity
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.utilis.checkInternet
 import com.mnasat.nashmi.courier.utilis.doToast
-import com.mnasat.nashmi.courier.utilis.showErrorToast
 
 abstract class CourierAppBaseActivity<T : ViewDataBinding> : AppBaseActivity<T>() {
-
-    override fun initTheme() {}
 
 
     fun checkInternetConnection(action: (() -> Unit)?) {
@@ -21,7 +18,7 @@ abstract class CourierAppBaseActivity<T : ViewDataBinding> : AppBaseActivity<T>(
         action?.invoke()
     }
 
-    fun checkInternetConnection(action: (() -> Unit)? , onDisconnected : (() -> Unit)? ) {
+    fun checkInternetConnection(action: (() -> Unit)?, onDisconnected: (() -> Unit)?) {
         if (!checkInternet(this)) {
             doToast(this, getString(R.string.no_internet_connection))
             onDisconnected?.invoke()

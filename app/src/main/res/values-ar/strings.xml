@@ -9,6 +9,7 @@
     <string name="action_settings">Settings</string>
     <string name="location_determined_later">سوف يتم تحديد الموقع مع العميل بعد قبولك للطلب من خلال الاتصال او ارسال الموقع</string>
     <string name="ask_user_for_location">تواصل مع العميل لتحديد موقع تسليم الطلب</string>
+    <string name="location_determined_later_merchant">سوف يتم تحديث بيانات العميل وسعر التوصيل عند الوصول الي المتجر</string>
 
     <string name="done">تم</string>
     <string name="you_have_running_order">لا يمكن اتمام العملية لان لديك طلب حالي</string>
@@ -620,7 +621,7 @@
     <string name="service_type">نوع الخدمة</string>
     <string name="cash_to_store">النقدية المسلمة للمتجر</string>
     <string name="no_notes">لا يوجد</string>
-    <string name="withdraw_from">سحب من خلال</string>
+    <string name="withdraw_from">يمكنك السحب من خلال</string>
     <string name="confirm_phone_number">اعادة ادخال رقم الهاتف</string>
     <string name="withdrawal_amount">مبلغ السحب</string>
     <string name="please_enter_valid_phone_number">برجاء ادخال رقم هاتف صحيح</string>
@@ -635,6 +636,8 @@
     <string name="go_to_wallet">الذهاب الي المحفظه</string>
     <string name="delivery_fee_discount">خصم قيمة التوصيل</string>
     <string name="to_be_determined">سيتم التحديد لاحقا</string>
+    <string name="charge">شحن</string>
+    <string name="invoice_available_after_adding_location">الفاتورة ستصبح متاحة بعد قيام العميل باضافة موقعه</string>
 
 
 </resources>
