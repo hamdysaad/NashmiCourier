@@ -11,7 +11,6 @@ import android.widget.TextView
 import androidx.annotation.ColorRes
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
-import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Observer
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
@@ -42,7 +41,6 @@ import com.mnasat.nashmi.courier.ui.dialogs.ClientWalletInfoDialog
 import com.mnasat.nashmi.courier.ui.dialogs.InfoDialog
 import com.mnasat.nashmi.courier.ui.dialogs.OrderAlertConfirmOrderDialog
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
-import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.PermissionsUtils.hasLocationPermissions
 import io.sentry.core.Sentry
@@ -52,7 +50,6 @@ import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.*
 import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.view.*
 import kotlinx.android.synthetic.main.layout_recycler_order_details.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
-import pl.aprilapps.easyphotopicker.EasyImage
 import timber.log.Timber
 
 const val NO_EXTRA_PRODUCT_ON_ROAD = "0.0"
@@ -985,7 +982,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             tvLocationName, btnOrderDetails -> handleVisibilityRelatedToSlider()
             ivFloatingButton -> {
                 handleSlider()
-                if(isExpanded)
+                if (isExpanded)
                     handleVisibilityRelatedToSlider()
             }
             tvCancelOrder -> {

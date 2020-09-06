@@ -35,11 +35,12 @@ class OrderPanelAdapterV1(
 
             // todo use for merchant order
             //update UI
-//            if (item?.orderType == OrderType.INTEGRATION) {
-//                ivStore.setImageResource(R.drawable.bask)
-//                ll_dropoff_distance.visibility = View.GONE
-//                ll_integration_determined_later.visibility = View.VISIBLE
-//            }
+            if (item?.orderType == OrderType.MERCHANT) {
+                if (item?.deliveryFee == 0.0 && item?.distance == 0.0) {
+                    ll_dropoff_distance.visibility = View.GONE
+                    ll_integration_determined_later.visibility = View.VISIBLE
+                }
+            }
             tvNameQueueItem.text = item?.pickupLocationDetails
             tvUserName.text = mContext.getString(R.string.client)
 //            tvDeliveryFee.text = (item?.deliveryFee + item?.extraFee).toString()
