@@ -433,7 +433,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         if(model.orderStatus ?: 0 >= OrderStateEnum.PICKUP.status){
             hideCancelOrder()
-            if(needInvoice()) showIssueInvoice()
+//            if(needInvoice()) showIssueInvoice()
         }
     }
 
