@@ -49,7 +49,7 @@ class ForceUpdateActivity : BaseActivity() {
         }
 
         btn_skip_update.setOnClickListener {
-            if (auth.getAccessToken() == "" /*&& NashmiPrefs.getTutorialState() != "displayed"*/) {
+            if (auth.getAccessToken().isNullOrEmpty() || !auth.isLoggedIn()) {
                 startActivity(Intent(this, LoginActivity::class.java))
                 finish()
                 return@setOnClickListener

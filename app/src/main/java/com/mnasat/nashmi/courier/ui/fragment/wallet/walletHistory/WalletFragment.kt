@@ -2,7 +2,10 @@ package com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory
 
 import android.annotation.SuppressLint
 import android.app.Dialog
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
@@ -14,10 +17,13 @@ import android.widget.Button
 import androidx.activity.addCallback
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.App_base.auth.Auth
 import base.shgardi.basestructure.App_base.auth.AuthPreference
+import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.wallet.WalletVM
 import base.shgardi.basestructure.wallet.charge_wallet.ChargeWalletActivity
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.mlsdev.animatedrv.AnimatedRecyclerView
@@ -39,6 +45,7 @@ import com.sothree.slidinguppanel.SlidingUpPanelLayout
 import kotlinx.android.synthetic.main.fragment_wallet.*
 import kotlinx.android.synthetic.main.layout_wallet_main_content.*
 import kotlinx.android.synthetic.main.layout_wallet_transaction_history.*
+import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 import java.net.UnknownHostException
@@ -60,7 +67,8 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
     private lateinit var accountsView: View
 
     val mainActivityViewModel by viewModel<MainActivityViewModel>()
-    val sharedViewModel by viewModel<SharedViewModel>()
+
+    val walletVM by sharedViewModel<WalletVM>()
 
     var ncb: ClaimResponse? = null
     var stc: ClaimResponse? = null
@@ -73,18 +81,8 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
 
         initBottomDialogWithdraw()
 
+        observeWalletValueUpdate()
 
-        mainActivityViewModel.balanceResponseLiveData.observe(viewLifecycleOwner, Observer {
-
-            hideDialogLoading()
-
-            updateWalletValue(it.response.balance)
-
-            walletValue = it.response.balance
-
-            binding.balanceValue =  walletValue
-
-        })
         observeBanksResponse()
 
         btnWithdraw.setOnClickListener {
@@ -116,9 +114,9 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
             displayAllTransactionHistory()
         })
 
-        ib_back_header_wallet_main.setOnClickListener {
-            activity?.onBackPressed()
-        }
+//        ib_back_header_wallet_main.setOnClickListener {
+//            activity?.onBackPressed()
+//        }
 
 
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
@@ -226,12 +224,24 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
     }
 
     private fun observeWalletValueUpdate() {
-        sharedViewModel.walletValueLiveData.observe(requireActivity(), Observer {
-            if (isAdded && it != null) {
-                tv_wallet_value_wallet_main.text = it.toString()
-                //if (NetworkingUtils.isNetworkConnected)
-                //model.getTransactionHistory()
+
+        walletVM.onWalletValueRes.observe(requireActivity(), Observer {
+
+            hideDialogLoading()
+
+            when(it.status ){
+
+                Status.LOADING -> showDialogLoading()
+
+                Status.SUCCESS -> {
+                    walletValue = it.data?.response?.balance?.toDouble() ?: 0.0
+                    binding.balanceValue =  walletValue
+                }
+
+                else -> showErrorMsgDialog(it.message ?: context?.getString(R.string.anErrorOccured))
+
             }
+
         })
     }
 
@@ -279,11 +289,23 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
     override fun onResume() {
         super.onResume()
 
-        showDialogLoading()
-        mainActivityViewModel.getBalance()
-        (activity as MainActivity).setToolbarTitle(getString(R.string.wallet))
-        (activity as MainActivity).setMarginBetweenToolbarAndFrag()
+        try {
+            registerBroadcastUpdateWallet()
 
+            showDialogLoading()
+            updateWallet()
+            (activity as MainActivity).setToolbarTitle(getString(R.string.wallet))
+            (activity as MainActivity).setMarginBetweenToolbarAndFrag()
+        }catch (ex : java.lang.Exception){
+            ex.printStackTrace()
+        }
+
+    }
+
+    override fun onPause() {
+        super.onPause()
+
+        registerBroadcastUpdateWallet(true)
     }
 
     override fun onStop() {
@@ -358,5 +380,32 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
         get() = R.layout.fragment_wallet
 
     override fun initUI(savedInstanceState: Bundle?) {}
+
+    private fun registerBroadcastUpdateWallet(b: Boolean = true) {
+
+        if (!b) {
+            context?.let { LocalBroadcastManager.getInstance(it).unregisterReceiver(mFCMWalletUpdated) }
+            return
+        }
+
+        context?.let {
+            LocalBroadcastManager.getInstance(it)
+                .registerReceiver(
+                        mFCMWalletUpdated, IntentFilter(NotificationType.PAYMENT))
+        }
+
+    }
+
+    private val mFCMWalletUpdated = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            updateWallet()
+        }
+    }
+
+    private fun updateWallet() {
+        walletVM.updateWalletValue()
+    }
+
+
 
 }

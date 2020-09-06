@@ -15,25 +15,35 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/transparent"
-
         android:gravity="bottom"
         sothree:umanoPanelHeight="@dimen/wallet_transcation_history_panel_height"
         sothree:umanoShadowHeight="0dp">
 
 
-        <include
-            android:id="@+id/layoutWalletMain"
-            layout="@layout/layout_wallet_main_content"
+        <FrameLayout
             android:layout_width="match_parent"
-            sothree:balanceValue="@{balanceValue}"
-            android:layout_height="match_parent" />
+            android:layout_height="match_parent">
+            <include
+                android:id="@+id/layoutWalletMain"
+                layout="@layout/layout_wallet_main_content"
+                android:layout_width="match_parent"
+                sothree:balanceValue="@{balanceValue}"
+                android:layout_height="match_parent" />
+        </FrameLayout>
 
 
-        <include
-            android:id="@+id/layoutWalletTransaction"
-            layout="@layout/layout_wallet_transaction_history"
+
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent" />
+            android:layout_height="match_parent">
+            <include
+                android:id="@+id/layoutWalletTransaction"
+                layout="@layout/layout_wallet_transaction_history"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+        </FrameLayout>
+
 
 
     </com.sothree.slidinguppanel.SlidingUpPanelLayout>

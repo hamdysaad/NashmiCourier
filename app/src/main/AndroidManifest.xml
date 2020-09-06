@@ -89,6 +89,8 @@
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
             android:resource="@mipmap/ic_launcher" />
+
+
         <!--
  Set color used with incoming notification messages. This is used when no color is set for the incoming
              notification message. See README(https://goo.gl/6BKBk7) for more.
@@ -208,6 +210,7 @@
                 <action android:name="android.intent.action.BATTERY_LOW"></action>
             </intent-filter>
         </receiver>
+
 
 
         <!-- Define your service -->

@@ -6,21 +6,20 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.lifecycle.Observer
+import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.wallet.WalletVM
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item
 import com.mnasat.nashmi.courier.model.userClaimRequest.UserClaimRequest
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
-import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.CLAIM_FAILED
 import com.mnasat.nashmi.courier.ui.dialogs.CLAIM_SUCCESS
 import com.mnasat.nashmi.courier.ui.dialogs.ClaimResponseDialog
 import com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.WalletViewModel
-import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import com.mnasat.nashmi.courier.utilis.doToast
 import com.mnasat.nashmi.courier.utilis.hideBankAccountNumber
-import com.mnasat.nashmi.courier.utilis.updateWalletValue
 import kotlinx.android.synthetic.main.fragment_confirm_transaction.*
 import kotlinx.android.synthetic.main.fragment_confirm_transaction.view.*
 import kotlinx.android.synthetic.main.item_bank_accounts.view.tvAccountNumber
@@ -28,6 +27,7 @@ import kotlinx.android.synthetic.main.item_bank_accounts.view.tvBankName
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 
@@ -43,12 +43,11 @@ class ConfirmTransactionFragment : BaseFragment() {
     var showDialog = false
     lateinit var rootview: View
 
-    val sharedViewModel by viewModel<SharedViewModel>()
+    val walletVM by sharedViewModel<WalletVM>()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         getPassedArgs()
-        getDriverBalance()
         observeClaimResponse()
         rootview = inflater.inflate(R.layout.fragment_confirm_transaction, container, false)
         return rootview
@@ -61,7 +60,18 @@ class ConfirmTransactionFragment : BaseFragment() {
             btnTransfer.isEnabled = true
 
             showDialog = true
-            getDriverBalance()
+
+            observeWalletValueUpdate()
+
+            try {
+                if (showDialog) {
+                    activity?.let { it1 -> ClaimResponseDialog().showDialog(activity = it1, amount = amount, remaining = walletValue.toString(), type = CLAIM_SUCCESS, errorString = null) }
+                    showDialog = false
+                }
+            } catch (e: Exception) {
+
+            }
+
             navigateToWallet()
         })
         walletViewModel.claimError.observe(viewLifecycleOwner, Observer {
@@ -103,7 +113,33 @@ class ConfirmTransactionFragment : BaseFragment() {
                 tvAccountNumber.text = chosenBank?.number.toString()
             }
         }
+
+        observeWalletValueUpdate()
     }
+
+    private fun observeWalletValueUpdate() {
+
+        walletVM.onWalletValueRes.observe(requireActivity(), Observer {
+
+            hideDialogLoading()
+
+            when(it.status ){
+
+                Status.LOADING -> showDialogLoading()
+
+                Status.SUCCESS -> {
+                    walletValue = it.data?.response?.balance?.toDouble() ?: 0.0
+
+                    rootview.tv_wallet_value_wallet_main.text = walletValue.toString()
+                }
+
+                else -> showErrorMsgDialog(it.message ?: context?.getString(R.string.anErrorOccured))
+
+            }
+
+        })
+    }
+
 
     private fun validate(): Boolean {
         if (walletValue <= 0.0) {
@@ -148,28 +184,4 @@ class ConfirmTransactionFragment : BaseFragment() {
         }
     }
 
-    @SuppressLint("NewApi")
-    fun getDriverBalance() {
-        if (NetworkingUtils.isNetworkConnected) {
-            mainActivityViewModel.getBalance()
-            mainActivityViewModel.balanceResponseLiveData.observe(viewLifecycleOwner, Observer {
-                if (it.response != null) {
-                    updateWalletValue(it.response.balance)
-
-                    rootview.tv_wallet_value_wallet_main.text = it.response.balance.toString()
-                    walletValue = it.response.balance
-                }
-
-                try {
-                    if (showDialog) {
-                        activity?.let { it1 -> ClaimResponseDialog().showDialog(activity = it1, amount = amount, remaining = walletValue.toString(), type = CLAIM_SUCCESS, errorString = null) }
-                        showDialog = false
-                    }
-                } catch (e: Exception) {
-
-                }
-
-            })
-        }
-    }
 }

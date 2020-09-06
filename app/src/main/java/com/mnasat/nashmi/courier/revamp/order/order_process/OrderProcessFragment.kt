@@ -1243,16 +1243,23 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
     private fun showDialogCall(user: BuyerInfoModel?) {
-        val callDialog = InfoDialog(this)
-        callDialog.user = user
-        callDialog.showDialog(requireContext(), object : InfoDialog.UserDialogListener {
-            override fun onDialogDismissed() {
-            }
 
-            override fun onDialogConfirmed(phoneNumber: String) {
-                makeCallInFragment(requireActivity(), phoneNumber, this@OrderProcessFragment)
-            }
-        })
+        try {
+            val callDialog = InfoDialog(this)
+            callDialog.user = user
+            callDialog.showDialog(requireContext(), object : InfoDialog.UserDialogListener {
+                override fun onDialogDismissed() {
+                }
+
+                override fun onDialogConfirmed(phoneNumber: String) {
+                    makeCallInFragment(requireActivity(), phoneNumber, this@OrderProcessFragment)
+                }
+            })
+        }catch (ex : Exception){
+         ex.printStackTrace()
+        }
+
+
     }
 
     private fun setOrderDetailsVisibility(isVisible: Boolean) {

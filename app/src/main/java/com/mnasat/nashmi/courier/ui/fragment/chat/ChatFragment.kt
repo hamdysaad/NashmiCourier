@@ -289,23 +289,24 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
 
                 Status.SUCCESS -> { OrderCanceled() }
 
-                else -> showConfirmMessagDialog(it.message
-                        ?: getString(R.string.poorConnectionPleaseTryAgain)) {
-                    orderProcessViewModel.resubmitCancelOrder()
-                }
+                else -> showErrorMsgDialog(it.message ?: getString(R.string.poorConnectionPleaseTryAgain))
             }
         })
 
 
         model.sendChatMessageSocketResult.observe(viewLifecycleOwner , Observer {
 
+            hideDialogLoading()
+
             when(it.status ){
 
                 Status.LOADING -> showDialogLoading()
 
-                Status.ERROR -> showConfirmMessagDialog(getString(R.string.poorConnectionPleaseTryAgain)){
+                Status.ERROR ->{
 
-                    model.resendMessage()
+                    checkInternetConnection{
+                        showErrorMsgDialog(it.message ?: getString(R.string.anErrorOccured))
+                    }
                 }
 
                 else -> hideDialogLoading()

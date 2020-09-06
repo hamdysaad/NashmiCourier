@@ -8,12 +8,13 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.widget.ImageView
+import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.data_layer.Status
-import com.google.android.gms.location.FusedLocationProviderClient
+import base.shgardi.basestructure.wallet.WalletVM
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.OnMapReadyCallback
@@ -26,22 +27,18 @@ import com.mnasat.nashmi.courier.data.GeneralConfig
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.databinding.FragmentHomeBinding
 import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
-import com.mnasat.nashmi.courier.revamp.home.main.MainFragment
-import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
-import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderPanelViewModel
+import com.mnasat.nashmi.courier.revamp.charge_wallet.CourierChargeWalletActivity
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.OrderStateEnum
 import com.mnasat.nashmi.courier.revamp.order.order_details.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.dialogs.LocationDeterminedLaterDialog
-import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.DisallowedToAcceptOrderDialog
+import com.mnasat.nashmi.courier.ui.dialogs.LocationDeterminedLaterDialog
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import kotlinx.android.synthetic.main.fragment_home.*
-import kotlinx.android.synthetic.main.fragment_home.rvExtraStoreItems
-import kotlinx.android.synthetic.main.fragment_home.tvProductsDummy
+import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 import java.util.*
@@ -59,6 +56,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
     private var currentLatLng: LatLng? = null
 
     val model by viewModel<MapOrderDetailsViewModel>()
+    val walletVM by sharedViewModel<WalletVM>()
 
     override val layoutRes: Int
         get() = R.layout.fragment_home
@@ -114,7 +112,6 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
     @SuppressLint("SetTextI18n")
     private fun setOrderInfo(orderModel: OrderModel?) {
-
 
 
         orderModel ?: return
@@ -471,7 +468,18 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
                 return@checkInternetConnection
             }
 
-            model.onAcceptOrder(orderModel, isFromQueue)
+
+            walletVM.onWalletValueRes.observe(viewLifecycleOwner, Observer {
+                val walletValue = it.data?.response?.balance?.toDouble() ?: 0.0
+
+                if (walletValue <= -100.0) {
+                    DisallowedToAcceptOrderDialog().showDialog(requireActivity()) {
+                        CourierChargeWalletActivity.startChargeWallet(context)
+                    }
+                    return@Observer
+                }
+                model.onAcceptOrder(orderModel, isFromQueue)
+            })
         }
 
 
@@ -619,6 +627,12 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
                     if (model.orderModel?.id.isNullOrEmpty()) {
                         showOrderNotFoundError()
+                        dismissOrderView()
+                        return@Observer
+                    }
+
+                    it.message?.let {
+                        activity?.let { it1 -> doToast(it1, it, Toast.LENGTH_LONG) }
                         dismissOrderView()
                         return@Observer
                     }
@@ -790,7 +804,6 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 //        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
 //        fusedLocationModel?.onRequestPermissionsResult(requestCode, permissions, grantResults)
 //    }
-
 
 
 }
