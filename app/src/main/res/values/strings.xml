@@ -589,6 +589,7 @@
     <string name="go_to_wallet">Go to wallet</string>
     <string name="charge">Charge</string>
     <string name="courierSchemaCallback" translatable="false">couriershgardicheckout</string>
+    <string name="invoice_available_after_adding_location">Invoice will be available after the user adds his location</string>
 
 
 </resources>

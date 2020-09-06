@@ -68,7 +68,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
         addListeners()
 
 
-//        moveViewDownVertically(orderItemsContainer, resources.displayMetrics.density)
+//       moveViewDownVertically(orderItemsContainer, resources.displayMetrics.density)
 
         addObservers()
     }
@@ -109,6 +109,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
     @SuppressLint("SetTextI18n")
     private fun setOrderInfo(orderModel: OrderModel?) {
+
 
 
         orderModel ?: return

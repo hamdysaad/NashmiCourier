@@ -610,6 +610,7 @@
     <string name="you_have_excede_limit_fess">تم تعدي الحد المسموح للعموله</string>
     <string name="go_to_wallet">الذهاب الي المحفظه</string>
     <string name="charge">شحن</string>
+    <string name="invoice_available_after_adding_location">الفاتورة ستصبح متاحة بعد قيام العميل باضافة موقعه</string>
 
 
 </resources>
