@@ -8,6 +8,7 @@
     <string name="nav_header_desc">Navigation header</string>
     <string name="action_settings">Settings</string>
     <string name="location_determined_later">سوف يتم تحديد الموقع مع العميل بعد قبولك للطلب من خلال الاتصال او ارسال الموقع</string>
+    <string name="location_determined_later_merchant">سوف يتم تحديث بيانات العميل وسعر التوصيل عند الوصول الي المتجر</string>
 
     <string name="done">تم</string>
     <string name="you_have_running_order">لا يمكن اتمام العملية لان لديك طلب حالي</string>
