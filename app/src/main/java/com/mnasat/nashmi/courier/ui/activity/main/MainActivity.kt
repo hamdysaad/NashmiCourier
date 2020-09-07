@@ -311,6 +311,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         }
     }
 
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        Timber.e("onNewIntent")
+    }
+
 
     override fun onComplainRunningOrderInteraction() {
 

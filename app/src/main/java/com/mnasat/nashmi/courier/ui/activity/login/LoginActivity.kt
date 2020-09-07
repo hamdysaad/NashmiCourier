@@ -58,7 +58,7 @@ class LoginActivity : BaseActivity() {
             changeLanguage()
         }
 
-        model!!.isFCMTokenSent.observe(this, Observer<Boolean> {
+        model.isFCMTokenSent.observe(this, Observer<Boolean> {
             isFCMTokenSent = it
         })
 
@@ -113,10 +113,10 @@ class LoginActivity : BaseActivity() {
             dialog?.dismiss()
 
             if (it?.response == null) return@Observer
-            user.hasPassword = it.response?.hasPassword!!
+            user.hasPassword = it.response?.hasPassword ?: false
             PrefsUtils.setUserInfo(user, this)
 
-            if (!it.response!!.exists!!) {
+            if (it.response?.exists == false) {
                 // todo navigate to verification activity and add observeLoginRespoonse in onCreate
                 val intent = Intent(this@LoginActivity, VerificationActivity::class.java)
                 intent.putExtra("ActivityName", LoginActivity::class.java.name.toString())
@@ -124,14 +124,14 @@ class LoginActivity : BaseActivity() {
                 return@Observer
             }
 
-            if (!it.response!!.hasPassword!!) {
+            if (it.response?.hasPassword == false) {
                 val intent = Intent(this@LoginActivity, VerificationActivity::class.java)
                 intent.putExtra("ActivityName", LoginActivity::class.java.name.toString())
                 startActivity(intent)
                 return@Observer
             }
 
-            if (it.response!!.hasPassword!!) {
+            if (it.response?.hasPassword == true) {
                 login()
                 startActivity(Intent(this@LoginActivity, SetPasswordActivity::class.java))
             }
@@ -163,10 +163,10 @@ class LoginActivity : BaseActivity() {
     private fun login() {
         val user = User()
         user.phoneNumber = "+$countryCode$phoneNumber"
-        model!!.addUser(user)
+        model.addUser(user)
         btnNext.isEnabled = false
         FastSave.getInstance().saveString(IS_MOBILE_VERIFIED, "true")
-        model!!.observableLoginResponse.observe(this, androidx.lifecycle.Observer {
+        model.observableLoginResponse.observe(this, androidx.lifecycle.Observer {
             user.accessToken = it!!.response.access_token
             user.refreshToken = it.response.refreshToken
             user.isComplete = it.response.isComplete

@@ -155,7 +155,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             try {
                 val intent = Intent(NashmiApplication.instance, PendingActivity::class.java)
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                NashmiApplication.instance!!.startActivity(intent)
+                NashmiApplication.instance?.startActivity(intent)
             } catch (e: Exception) {
                 e.printStackTrace()
             }
@@ -284,9 +284,11 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
     @SuppressLint("WrongConstant")
     private fun sendNotification(remoteMessage: RemoteMessage) {
+
         val intent = Intent(this, MainActivity::class.java)
 
         intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+        intent.putExtra(ORDER_ID, remoteMessage.data["orderId"])
         intent.putExtra("notificationType", remoteMessage.data["notificationType"])
         if (remoteMessage.data["notificationType"] == NotificationType.CHAT_MESSAGE) {
             FastSave.getInstance().saveString(NOTIFICATION_TYPE, remoteMessage.data["notificationType"])
