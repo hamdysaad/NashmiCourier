@@ -28,7 +28,6 @@ import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActi
 import com.mnasat.nashmi.courier.ui.activity.forceUpdate.ForceUpdateActivity
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.activity.tutorial.TutorialActivity
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionResponse
 import io.fabric.sdk.android.Fabric
@@ -228,11 +227,11 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
     private fun finalCheck() {
         val user = PrefsUtils.getUserInfo(this@SplashActivity)
         if (auth.getAccessToken().isNullOrEmpty() || !auth.isLoggedIn()) {
-            if (FastSave.getInstance().getString(TUTORIAL_STATE, "").isEmpty()) {
-                startActivity(Intent(this, TutorialActivity::class.java))
-                finish()
-                return
-            }
+//            if (FastSave.getInstance().getString(TUTORIAL_STATE, "").isEmpty()) {
+//                startActivity(Intent(this, TutorialActivity::class.java))
+//                finish()
+//                return
+//            }
             startActivity(Intent(this, LoginActivity::class.java))
             finish()
             return
