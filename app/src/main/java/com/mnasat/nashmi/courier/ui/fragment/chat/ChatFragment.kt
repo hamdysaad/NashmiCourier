@@ -368,7 +368,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
             if (!checkInternet(requireContext()))
                 return@setOnClickListener
 
-            showOrHideCancelOrder(orderDetails?.orderStatus ?: return@setOnClickListener)
+            showOrHideCancelOrder(orderDetails ?: return@setOnClickListener)
 
             if (include_order_chat_actions.visibility == View.VISIBLE)
                 include_order_chat_actions.visibility = View.GONE
@@ -461,9 +461,18 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
 
     }
 
-    private fun showOrHideCancelOrder(orderStatus: Int?) {
-        view__cancel_order_chat.visibility = if (orderStatus ?: 0 > OrderStateEnum.PICKUP.status) View.GONE else View.VISIBLE
+    private fun showOrHideCancelOrder(order: OrderModel) {
+        view__cancel_order_chat.visibility = if(shouldHideCancel(order)) View.GONE else View.VISIBLE
 
+    }
+    private fun shouldHideCancel(order:OrderModel): Boolean{
+        if(order.orderStatus ?: 0 > OrderStateEnum.PICKUP.status)
+            return true
+
+        if(order.price != -1.0)
+            return true
+
+        return false
     }
 
     @SuppressLint("SetTextI18n")

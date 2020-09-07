@@ -1,24 +1,22 @@
 package com.mnasat.nashmi.courier.revamp.home.main
 
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.lifecycle.Observer
 import androidx.viewpager.widget.ViewPager
 import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessViewModel
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
 import com.mnasat.nashmi.courier.ui.multiple.other.MainViewPagerAdapter
-import com.mnasat.nashmi.courier.ui.multiple.runningOrders.RunningOrderVM
-import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.utilis.ARG_SPECIFIC_MAIN_TAB
+import com.mnasat.nashmi.courier.utilis.FusedLocationUtils
+import com.mnasat.nashmi.courier.utilis.getAppLanguage
 import kotlinx.android.synthetic.main.fragment_main.*
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -114,13 +112,15 @@ class MainFragment : BaseFragment() {
     private fun initViewPager() {
 
         model.selectedTab.observe(viewLifecycleOwner, Observer {
-            segmented_control.setSelectedSegment(it)
+            Log.d("TestingPutPrice ", "selectedTab observe")
+
+            segmented_control.setSelectedSegment(it.tab)
         })
 
         viewPagerMain.offscreenPageLimit = 3
 
         if (getAppLanguage() == "en-US") {
-           model.setSelectedTab(0)
+            model.setSelectedTab(0)
         } else {
             model.setSelectedTab(2)
         }

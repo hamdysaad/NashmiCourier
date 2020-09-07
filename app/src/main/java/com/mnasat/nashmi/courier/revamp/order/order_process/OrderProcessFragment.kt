@@ -472,7 +472,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         hideIssueInvoice()
         showCancelOrder()
 
-        if(model.orderStatus ?: 0 >= OrderStateEnum.PICKUP.status){
+        if(model.orderStatus ?: 0 >= OrderStateEnum.PICKUP.status || model.price != -1.0){
             hideCancelOrder()
 //            if(needInvoice()) showIssueInvoice()
         }

@@ -93,6 +93,7 @@ import com.mnasat.nashmi.courier.ui.fragment.personalprofile.PersonalProfileFrag
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
+import com.mnasat.nashmi.courier.ui.multiple.runningOrders.RunningOrdersFragment
 import com.mnasat.nashmi.courier.ui.supportChat.model.FloatingButtonObserver
 import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
@@ -149,6 +150,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         CoroutineScope, View.OnClickListener, NavigationView.OnNavigationItemSelectedListener {
 
 
+    var runningOrderFragment: RunningOrdersFragment? = null
     private var fusedLocation: FusedLocation? = null
     var mapHomeFragment: MapHomeFragment? = null
     var orderPanelFragment: OrderPanelFragment? = null
@@ -849,12 +851,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                 .build()
     }
 
-    private fun navigateToHome() {
+    public fun navigateToHome() {
         navController?.popBackStack()
         navController?.navigate(R.id.mainFragment, Bundle().apply {
             putInt(ARG_SPECIFIC_MAIN_TAB, HomeTabs.RUNNING_ORDER)
         })
     }
+
 
     private fun popUpFragment() {
         navController?.popBackStack()
@@ -1461,6 +1464,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         orderPanelFragment?.onRequestPermissionsResult(requestCode, permissions, grantResults)
         mapHomeFragment?.onRequestPermissionsResult(requestCode, permissions, grantResults)
 
+    }
+
+    fun refreshRunningOrder() {
+        runningOrderFragment?.refresh()
     }
 }
 

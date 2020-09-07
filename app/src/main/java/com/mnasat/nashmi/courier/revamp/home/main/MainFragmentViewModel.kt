@@ -25,6 +25,7 @@ import com.mnasat.nashmi.courier.service.signalr.SignalRService
 
 
 import com.mnasat.nashmi.courier.socket.*
+import com.mnasat.nashmi.courier.ui.activity.main.SelectedTabModel
 import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter
 import com.mnasat.nashmi.courier.utilis.Parser
 import com.mnasat.nashmi.courier.utilis.SOCKET_ERROR
@@ -36,14 +37,11 @@ import kotlinx.coroutines.launch
 
 class MainFragmentViewModel(val signalRService: SignalRService , val repo : MainFragmentRepo , val orderProcess: OrderProcess) : ViewModel() {
 
-    val selectedTab = MutableLiveData<Int>()
+    val selectedTab = MutableLiveData<SelectedTabModel>()
 
     fun setSelectedTab(pos : Int){
-        selectedTab.value = pos
+        selectedTab.value = SelectedTabModel(pos)
     }
-
-
-
     val isDriverActiveLiveData = MutableLiveData<IsActiveResponse>()
     val isDriveActiveError = MutableLiveData<Int>()
     val orderQueueLiveData = MutableLiveData<List<QueueItem>>()
@@ -109,6 +107,7 @@ class MainFragmentViewModel(val signalRService: SignalRService , val repo : Main
 
 
     fun refresh() {
-        selectedTab.value = selectedTab.value
+        selectedTab.value = SelectedTabModel( selectedTab.value?.tab ?: 0)
+
     }
 }

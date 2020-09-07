@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.revamp.order.put_price
 
 import android.app.Activity
-import androidx.lifecycle.ViewModelProviders
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -9,46 +8,41 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Bundle
 import android.util.Log
-import androidx.core.content.ContextCompat
+import android.view.KeyEvent
+import android.view.KeyEvent.KEYCODE_BACK
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import com.jakewharton.rxbinding.widget.RxTextView
-import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.model.issue_invoice.IssueInvoiceModel
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.utilis.*
-import kotlinx.android.synthetic.main.layout_put_price.*
-import rx.android.schedulers.AndroidSchedulers
-import android.view.KeyEvent.KEYCODE_BACK
-import android.view.KeyEvent
 import android.widget.Toast
+import androidx.core.content.ContextCompat
 import androidx.core.text.isDigitsOnly
-import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
-
 import androidx.lifecycle.Observer
 import base.shgardi.basestructure.data_layer.Status
 import com.esafirm.imagepicker.features.ImagePicker
 import com.esafirm.imagepicker.features.ReturnMode
+import com.jakewharton.rxbinding.widget.RxTextView
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.model.issue_invoice.IssueInvoiceModel
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
-import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
+import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
+import com.mnasat.nashmi.courier.utilis.*
 import io.sentry.core.Sentry
-import org.koin.androidx.viewmodel.ext.android.sharedViewModel
+import kotlinx.android.synthetic.main.layout_put_price.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import pl.aprilapps.easyphotopicker.EasyImage
 import pl.tajchert.nammu.Nammu
+import rx.android.schedulers.AndroidSchedulers
 import java.io.File
-import java.lang.NumberFormatException
 
 
 class PutPriceFragment : BaseFragment(), View.OnClickListener {
 
 
-
     internal var context: Context? = null
-    private  val model: IssueInvoiceViewModel by viewModel()
+    private val model: IssueInvoiceViewModel by viewModel()
     var issueInvoiceModel = IssueInvoiceModel()
     var base64Image: String = ""
     val mainActivityViewModel: MainActivityViewModel by viewModel()
@@ -66,7 +60,7 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
 
             arguments?.getString(ORDER_ID).let {
 
-                if(it.isNullOrEmpty()){
+                if (it.isNullOrEmpty()) {
                     showOrderNotFoundError()
                     goBack()
                     return@let
@@ -120,22 +114,33 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
             }
         })
 
-        model.sendIssueInvoiceConfirm.observe(viewLifecycleOwner , Observer {
+        model.sendIssueInvoiceConfirm.observe(viewLifecycleOwner, Observer {
 
             hideDialogLoading()
 
-            when(it.status){
+            when (it.status) {
 
                 Status.LOADING -> showDialogLoading()
 
-                Status.SUCCESS -> {goBack()}
+                Status.SUCCESS -> {
+                    refreshRunningOrders()
 
-                Status.ERROR -> showConfirmMessagDialog(getString(R.string.poorConnectionPleaseTryAgain)){
+                    goBack()
+                }
+
+                Status.ERROR -> showConfirmMessagDialog(it.message ?:  getString(R.string.poorConnectionPleaseTryAgain)) {
                     model.resendIssueInvoice()
                 }
             }
 
         })
+    }
+
+    private fun refreshRunningOrders() {
+        Log.d("TestingGoBack" , "triggered ")
+
+        if(activity is MainActivity)
+            (activity as MainActivity).refreshRunningOrder()
     }
 
 
@@ -166,11 +171,15 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
     private fun goBack() {
         when (activity) {
 
-            is MainActivity -> (activity as MainActivity).removeFragment(this)
-            else ->{
 
-                val activity  = activity
-                if(activity is OrderDetailsActivity){
+            is MainActivity -> {
+                (activity as MainActivity).removeFragment(this)
+                refreshRunningOrders()
+            }
+            else -> {
+
+                val activity = activity
+                if (activity is OrderDetailsActivity) {
                     activity.refreshOrder()
                     activity.removeFragment(this)
                 }
@@ -180,23 +189,25 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
 
     private fun sendIssueInvoice() {
         try {
-            if(!etPrice.text.toString().isDigitsOnly()){
-                doToast(requireContext(),getString(R.string.wrong_invoice_value))
+            if (!etPrice.text.toString().isDigitsOnly()) {
+                doToast(requireContext(), getString(R.string.wrong_invoice_value))
                 return
             }
-            if(etPrice.text.toString().toFloat() < 0.0){
-                doToast(requireContext(),getString(R.string.wrong_invoice_value))
+            if (etPrice.text.toString().toFloat() < 0.0) {
+                doToast(requireContext(), getString(R.string.wrong_invoice_value))
                 return
             }
-            issueInvoiceModel.invoicePrice = if(etPrice.text.isNotEmpty()) etPrice.text.toString().toFloat() else 0.0f
+            issueInvoiceModel.invoicePrice = if (etPrice.text.isNotEmpty()) etPrice.text.toString().toFloat() else 0.0f
             issueInvoiceModel.invoicePicture = base64Image
-            issueInvoiceModel.orderId =  model.orderModelResponse?.order?.id
+            issueInvoiceModel.orderId = model.orderModelResponse?.order?.id
             model.sendIssueInvoice(issueInvoiceModel)
 
         } catch (ex: NumberFormatException) {
             Sentry.captureException(ex)
         }
     }
+
+
 
     override fun onStop() {
         super.onStop()
@@ -234,7 +245,7 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
             REQUEST_CAMERA_PERMISSION -> {
                 if (grantResults.isNotEmpty()
                         && grantResults[0] == PackageManager.PERMISSION_GRANTED)
-                EasyImage.openCameraForImage(this@PutPriceFragment, 0)
+                    EasyImage.openCameraForImage(this@PutPriceFragment, 0)
             }
         }
     }
@@ -305,10 +316,10 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
 
     companion object {
         @JvmStatic
-        fun newInstance(orderId : String) =
+        fun newInstance(orderId: String) =
                 PutPriceFragment().apply {
                     arguments = Bundle().apply {
-                        putString(ORDER_ID , orderId)
+                        putString(ORDER_ID, orderId)
                     }
                 }
     }
