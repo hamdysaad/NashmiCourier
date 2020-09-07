@@ -10,20 +10,16 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.lifecycle.Observer
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
-import com.google.android.gms.maps.model.LatLng
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.newRunningOrders.Response
 import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
-import com.mnasat.nashmi.courier.revamp.order.OrderModel
-import com.mnasat.nashmi.courier.revamp.order.OrderType
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.*
-import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.fragment_running_orders.*
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -162,7 +158,7 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
                 navigateToOrderProcess(orders.get(pos).id ?: "")
             }
         } catch (ex: IndexOutOfBoundsException) {
-            Sentry.captureException(ex)
+            ex.printStackTrace()
         }
     }
 

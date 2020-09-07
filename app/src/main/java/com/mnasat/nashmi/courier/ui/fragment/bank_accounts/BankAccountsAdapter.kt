@@ -15,7 +15,6 @@ import atownsend.swipeopenhelper.SwipeOpenViewHolder
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item
 import com.mnasat.nashmi.courier.utilis.hideBankAccountNumber
-import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.item_bank_accounts.view.*
 import timber.log.Timber
 import java.util.*
@@ -107,7 +106,7 @@ class BankAccountsAdapter(var showDelete: Boolean, var bankAccountsList: ArrayLi
             try {
                 mListener.onClick(position)
             } catch (e: Exception) {
-                Sentry.captureException(e)
+                e.printStackTrace()
             }
         }
 

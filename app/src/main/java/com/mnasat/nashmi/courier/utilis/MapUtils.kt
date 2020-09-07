@@ -23,9 +23,7 @@ import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.model.*
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.revamp.order.order_process.CURRENT_LOCATION_MARKER
-import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessFragment
 import com.mnasat.nashmi.courier.socket.MessageResponse
-import io.sentry.core.Sentry
 import java.io.IOException
 import java.util.*
 
@@ -49,7 +47,7 @@ object MapUtils {
         } catch (e: java.lang.Exception) {
             e.printStackTrace()
             Log.e(TAG, "Exception: " + e.message)
-            Sentry.captureException(e)
+            e.printStackTrace()
         }
     }
 

@@ -61,14 +61,13 @@
                             android:layout_height="wrap_content"
                             android:background="@drawable/top_corner_gray"
                             android:paddingTop="@dimen/_7sdp"
-
+                            tools:visibility="visible"
                             android:paddingEnd="@dimen/_10sdp"
                             android:paddingBottom="@dimen/_7sdp">
 
                             <TextView
                                 android:id="@+id/tv_set_order_price"
                                 android:layout_width="wrap_content"
-
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="15dp"
                                 android:text="@string/order_price"

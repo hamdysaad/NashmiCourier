@@ -99,10 +99,7 @@ class OrderDetailsActivity :
 
     private fun checkOrderPriceState() {
         when {
-            (!viewModel.isInvoiseIssued())
-
-                    && ((orderStatus?.minus(2)) == 2 || (orderStatus?.minus(2)) == 3)
-            -> {
+            (!viewModel.isInvoiseIssued()) && ((orderStatus?.minus(2)) == 2 || (orderStatus?.minus(2)) == 3) -> {
                 fragmentContainer.visibility = View.VISIBLE
                 scrollView.visibility = View.GONE
                 supportFragmentManager.beginTransaction().add(R.id.fragmentContainer, PutPriceFragment.newInstance(orderId)).addToBackStack("").commit()
@@ -831,6 +828,12 @@ class OrderDetailsActivity :
     @SuppressLint("SetTextI18n")
     private fun checkIfPriceEqualsMinus(price: Double?) {
         //Setting the price 0.00 if it equals -1
+
+        if(orderType == OrderType.SERVE || orderType == OrderType.PACKAGE){
+            layout_order_price?.visibility = View.GONE
+            return
+        }
+
         if (orderType == OrderType.INTEGRATION) {
             tv_order_price.text = finalTotal.toString()
             return

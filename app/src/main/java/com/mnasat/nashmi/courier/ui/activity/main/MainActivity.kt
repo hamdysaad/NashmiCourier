@@ -99,7 +99,6 @@ import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT
-import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.custom_toolbar.*
 import kotlinx.android.synthetic.main.layout_floating_support_button.*
@@ -625,7 +624,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                             mSocketLocationUpdated, IntentFilter(UPDATE_LOCATION))
 
         } catch (ex: Exception) {
-            Sentry.captureException(ex)
+           ex.printStackTrace()
         }
 
         if (isOrderFinished) {

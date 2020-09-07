@@ -40,7 +40,6 @@ import com.mnasat.nashmi.courier.ui.dialogs.*
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.PermissionsUtils.hasLocationPermissions
-import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.fragment_order_process.*
 import kotlinx.android.synthetic.main.layout_order_is_ready.*
 import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.*
@@ -1118,7 +1117,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                     val order = orderProcessViewModel.orderModel
                     mainActivity?.navigateToComplainCurrentOrder(order?.orderNumber, order?.id, order?.orderType)
                 } catch (ex: KotlinNullPointerException) {
-                    Sentry.captureException(ex)
+                   ex.printStackTrace()
                 }
             }
 
@@ -1323,7 +1322,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                         "" + dropOffLng
                         , requireActivity())
             } catch (e: Exception) {
-                Sentry.captureException(e)
+                e.printStackTrace()
             }
         }
     }

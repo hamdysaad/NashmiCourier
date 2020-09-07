@@ -20,12 +20,9 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.MyOrdersRecyclerAdapter
 import com.mnasat.nashmi.courier.data.Order
 import com.mnasat.nashmi.courier.model.my_orders.Item
-import com.mnasat.nashmi.courier.model.my_orders.Response
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.*
-import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.fragment_my_orders.*
-import kotlinx.android.synthetic.main.fragment_my_wallet.*
 
 
 class MyOrdersFragment : androidx.fragment.app.Fragment(), MyOrdersRecyclerAdapter.OnItemClickListener, View.OnClickListener {
@@ -128,7 +125,7 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), MyOrdersRecyclerAdapt
 
     private fun initOrdersList() {
         layoutManager = LinearLayoutManager(activity)
-        myOrdersAdapter = MyOrdersRecyclerAdapter(myOrdersList, activity!!, this)
+        myOrdersAdapter = activity?.let { MyOrdersRecyclerAdapter(myOrdersList, it, this) }
         rvMyOrders.layoutManager = layoutManager
         rvMyOrders.setHasFixedSize(true)
         rvMyOrders.adapter = myOrdersAdapter
@@ -142,7 +139,7 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), MyOrdersRecyclerAdapt
                         viewModel.getMyOrders(pageIndex, pageSize)
                     }
                 } catch (exc: IllegalStateException) {
-                    Sentry.captureException(exc)
+                    exc.printStackTrace()
                 }
             }
         }
@@ -156,10 +153,10 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), MyOrdersRecyclerAdapt
     }
 
     private fun activeAndDimmedBackground(activeView: TextView, dimmedView: TextView) {
-        activeView.background = ContextCompat.getDrawable(activity!!, R.drawable.curved_yellow_bg)
-        activeView.setTextColor(ContextCompat.getColor(activity!!, R.color.white))
-        dimmedView.background = ContextCompat.getDrawable(activity!!, R.drawable.curved_white_bg)
-        dimmedView.setTextColor(ContextCompat.getColor(activity!!, R.color.outer_space))
+        activeView.background = activity?.let { ContextCompat.getDrawable(it, R.drawable.curved_yellow_bg) }
+        activity?.let { ContextCompat.getColor(it, R.color.white) }?.let { activeView.setTextColor(it) }
+        dimmedView.background = activity?.let { ContextCompat.getDrawable(it, R.drawable.curved_white_bg) }
+        activity?.let { ContextCompat.getColor(it, R.color.outer_space) }?.let { dimmedView.setTextColor(it) }
     }
 
 

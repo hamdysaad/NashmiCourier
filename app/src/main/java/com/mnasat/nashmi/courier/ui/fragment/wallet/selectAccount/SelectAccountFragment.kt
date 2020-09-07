@@ -21,7 +21,6 @@ import com.mnasat.nashmi.courier.ui.fragment.bank_accounts.BankAccountsAdapter
 import com.mnasat.nashmi.courier.utilis.BANK_ALAHLI_ID
 import com.mnasat.nashmi.courier.utilis.STATUS_SUCCESS
 import com.mnasat.nashmi.courier.utilis.doToast
-import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.fragment_bank_accounts.*
 
 
@@ -122,9 +121,9 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
                 (activity as MainActivity).navController!!.navigate(R.id.confirmTransactionFragment, bundle)
             }
         } catch (e: Exception) {
-            Sentry.captureException(e)
+            e.printStackTrace()
         }catch (e: IndexOutOfBoundsException){
-            Sentry.captureException(e)
+            e.printStackTrace()
         }
 
     }

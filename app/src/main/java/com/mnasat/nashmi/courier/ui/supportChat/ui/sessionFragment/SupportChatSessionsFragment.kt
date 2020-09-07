@@ -24,7 +24,6 @@ import com.mnasat.nashmi.model.chat_support.chat_sessions.ChatSessionsResponse
 import com.mnasat.nashmi.model.chat_support.chat_sessions.Response
 import com.xwray.groupie.GroupAdapter
 import com.xwray.groupie.ViewHolder
-import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.fragment_support_chat_sessions.*
 import java.util.*
 import kotlin.collections.ArrayList
@@ -57,14 +56,14 @@ class SupportChatSessionsFragment : BaseFragment(), ChatSessionsAdapter.OnChatSe
         tvCreateNewChat.setOnClickListener(this)
 
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
-            activity!!.finish()
+            activity?.finish()
         })
 
     }
 
 
     private fun listenReceivedMessage() {
-        socketViewModel.receivedMessage.observe(this, androidx.lifecycle.Observer { responseObject ->
+        socketViewModel.receivedMessage.observe(viewLifecycleOwner, androidx.lifecycle.Observer { responseObject ->
             val msgResponse = Parser.getSupportChatMessageFromJson(responseObject!!)
             for (i in 0 until chatSessionList.size) {
                 if (chatSessionList[i].id == msgResponse.chatSessionId) {
@@ -83,7 +82,7 @@ class SupportChatSessionsFragment : BaseFragment(), ChatSessionsAdapter.OnChatSe
     }
 
     private fun listenCloseSession() {
-        socketViewModel.closedSession.observe(this, androidx.lifecycle.Observer { sessionId ->
+        socketViewModel.closedSession.observe(viewLifecycleOwner, androidx.lifecycle.Observer { sessionId ->
             for (i in 0 until chatSessionList.size) {
                 if (chatSessionList[i].id == sessionId) {
                     chatSessionList[i].status = SessionStatus.CLOSED
@@ -154,7 +153,7 @@ class SupportChatSessionsFragment : BaseFragment(), ChatSessionsAdapter.OnChatSe
         try {
             Navigation.findNavController(rootView).navigate(R.id.action_supportChatSessionsFragment_to_supportChatFragment)
         } catch (ex: IllegalStateException) {
-            Sentry.captureException(ex)
+            ex.printStackTrace()
         }
     }
 

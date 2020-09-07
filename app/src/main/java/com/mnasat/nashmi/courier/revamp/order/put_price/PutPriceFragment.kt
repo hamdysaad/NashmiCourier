@@ -28,7 +28,6 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import com.mnasat.nashmi.courier.utilis.*
-import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.layout_put_price.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import pl.aprilapps.easyphotopicker.DefaultCallback
@@ -200,7 +199,7 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
             model.sendIssueInvoice(issueInvoiceModel)
 
         } catch (ex: NumberFormatException) {
-            Sentry.captureException(ex)
+            ex.printStackTrace()
         }
     }
 

@@ -145,11 +145,13 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
     }
 
     private fun shouldHideInvoice(item: Response?): Boolean {
-        when (item?.orderType) {
-            OrderType.INTEGRATION, OrderType.MERCHANT -> return true
+        when {
+            item?.orderType == OrderType.INTEGRATION ||
+                    item?.orderType == OrderType.MERCHANT ||
+                    item?.orderType == OrderType.PACKAGE ||
+                    item?.orderType == OrderType.SERVE ||
+                    item?.isInvoiceIssued == true -> return true
         }
-        if (item?.isInvoiceIssued == true)
-            return true
 
         return false
     }
