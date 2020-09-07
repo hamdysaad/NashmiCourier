@@ -143,9 +143,7 @@ class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService)
         Timber.e("sendIssueInvoice getOrder()?.id ${issueInvoiceModel?.orderId}")
 
         //Socket invoke method
-        val orderStatusUpdated =  orderRepo.invokeSendIssueInvoice(issueInvoiceModel.apply {
-            if(issueInvoiceModel.orderId == null) orderId = orderModel?.id
-        })
+        val orderStatusUpdated =  orderRepo.invokeSendIssueInvoice(issueInvoiceModel)
 
         liveData.addSource(orderStatusUpdated){
 

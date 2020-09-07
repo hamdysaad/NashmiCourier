@@ -41,6 +41,7 @@ import java.io.File
 class PutPriceFragment : BaseFragment(), View.OnClickListener {
 
 
+    private var orderId: String? = null
     internal var context: Context? = null
     private val model: IssueInvoiceViewModel by viewModel()
     var issueInvoiceModel = IssueInvoiceModel()
@@ -58,17 +59,13 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
 
         checkInternetConnection {
 
-            arguments?.getString(ORDER_ID).let {
+            orderId =  arguments?.getString(ORDER_ID)
 
-                if (it.isNullOrEmpty()) {
-                    showOrderNotFoundError()
-                    goBack()
-                    return@let
-                }
-
-                mainActivityViewModel.getDriverStates(it)
-
-            }
+            if (orderId.isNullOrEmpty()) {
+                showOrderNotFoundError()
+                goBack()
+            }else
+                mainActivityViewModel.getDriverStates(orderId!!)
 
         }
 
@@ -199,7 +196,7 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
             }
             issueInvoiceModel.invoicePrice = if (etPrice.text.isNotEmpty()) etPrice.text.toString().toFloat() else 0.0f
             issueInvoiceModel.invoicePicture = base64Image
-            issueInvoiceModel.orderId = model.orderModelResponse?.order?.id
+            issueInvoiceModel.orderId = orderId
             model.sendIssueInvoice(issueInvoiceModel)
 
         } catch (ex: NumberFormatException) {

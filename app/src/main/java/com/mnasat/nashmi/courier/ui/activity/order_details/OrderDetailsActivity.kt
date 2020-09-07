@@ -204,14 +204,12 @@ class OrderDetailsActivity :
 
 
         viewModel = ViewModelProviders.of(this).get(OrderDetailsViewModel::class.java)
+
         lastLocationLiveData.observe(this, Observer {
             detectLocation(false)
         })
+
         observeSettings()
-
-
-
-
 
         mainActivityViewModel.mLDDriverStateResponse.observe(this@OrderDetailsActivity, Observer {
 
