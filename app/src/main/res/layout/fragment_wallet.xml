@@ -17,7 +17,8 @@
         android:background="@color/transparent"
         android:gravity="bottom"
         sothree:umanoPanelHeight="@dimen/wallet_transcation_history_panel_height"
-        sothree:umanoShadowHeight="0dp">
+        sothree:umanoShadowHeight="0dp"
+        android:paddingTop="56dp">
 
 
         <FrameLayout

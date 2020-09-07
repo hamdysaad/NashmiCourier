@@ -295,7 +295,7 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
             showDialogLoading()
             updateWallet()
             (activity as MainActivity).setToolbarTitle(getString(R.string.wallet))
-            (activity as MainActivity).setMarginBetweenToolbarAndFrag()
+//            (activity as MainActivity).setMarginBetweenToolbarAndFrag()
         }catch (ex : java.lang.Exception){
             ex.printStackTrace()
         }
@@ -310,7 +310,7 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
 
     override fun onStop() {
         super.onStop()
-        (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
+//        (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
     }
 
     @SuppressLint("WrongConstant")

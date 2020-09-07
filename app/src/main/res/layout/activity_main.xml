@@ -29,6 +29,7 @@
                 android:id="@+id/emptyView"
                 android:layout_width="match_parent"
                 android:visibility="gone"
+                tools:visibility="gone"
                 android:layout_height="56dp" />
 
             <FrameLayout
