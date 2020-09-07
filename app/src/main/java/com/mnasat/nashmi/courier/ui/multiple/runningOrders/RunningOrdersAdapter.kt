@@ -46,7 +46,7 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
                     .plus(mContext.getString(R.string.sar))
 
 
-                holder.itemView.ibBillRunningOrder.visibility =  if(orders?.get(position)?.isInvoiceIssued == true) View.GONE else View.VISIBLE
+            holder.itemView.ibBillRunningOrder.visibility = if (shouldHideInvoice(orders?.get(position))) View.GONE else View.VISIBLE
 
             val statusIndex = orders?.get(position)?.orderStatus!! - 2
             stepView.go(statusIndex, true)
@@ -107,10 +107,10 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
 
             }
             ibChatRunningOrder.setOnClickListener {
-                if(orders?.get(position)?.orderType == OrderType.INTEGRATION)
-                mListener.onClickWhatsApp(position)
+                if (orders?.get(position)?.orderType == OrderType.INTEGRATION)
+                    mListener.onClickWhatsApp(position)
                 else
-                mListener.onClickChat(position)
+                    mListener.onClickChat(position)
 
             }
             ivClientImageRunningOrder.setOnClickListener {
@@ -142,6 +142,16 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
                 }
             }
 
+    }
+
+    private fun shouldHideInvoice(item: Response?): Boolean {
+        when (item?.orderType) {
+            OrderType.INTEGRATION, OrderType.MERCHANT -> return true
+        }
+        if (item?.isInvoiceIssued == true)
+            return true
+
+        return false
     }
 
 
@@ -185,7 +195,7 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
         fun onClickCall(pos: Int)
         fun onClickBill(pos: Int)
         fun onClickChat(pos: Int)
-        fun onClickWhatsApp(pos:Int)
+        fun onClickWhatsApp(pos: Int)
     }
 
 }
