@@ -422,27 +422,28 @@
                     app:layout_constraintTop_toBottomOf="@+id/tv_driver_name_process_order"
                     tools:text="@string/_23_sar" />
 
-                <ImageButton
+                <ImageView
                     android:id="@+id/ib_call_driver_order_process"
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
+                    android:layout_width="35dp"
+                    android:layout_height="35dp"
                     android:layout_marginTop="15dp"
+                    android:layout_marginEnd="5dp"
                     android:layout_marginBottom="15dp"
                     android:background="@android:color/transparent"
-                    android:paddingBottom="7dp"
-                    android:src="@drawable/ic_phone_call"
+                    android:paddingBottom="5dp"
+                    android:src="@drawable/new_iv_call"
                     app:layout_constraintBottom_toTopOf="@+id/btnChangeStatus"
                     app:layout_constraintEnd_toStartOf="@+id/ib_chat_driver_order_process"
                     app:layout_constraintTop_toBottomOf="@+id/constraintLayout10" />
 
-                <ImageButton
+                <ImageView
                     android:id="@+id/ib_chat_driver_order_process"
-                    android:layout_width="45dp"
-                    android:layout_height="45dp"
+                    android:layout_width="35dp"
+                    android:layout_height="35dp"
+                    android:layout_marginEnd="5dp"
                     android:background="@android:color/transparent"
                     android:paddingBottom="5dp"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/ic_chat_msg"
+                    android:src="@drawable/new_iv_chat"
                     app:layout_constraintBottom_toBottomOf="@+id/ib_call_driver_order_process"
                     app:layout_constraintEnd_toStartOf="@id/ibIssueInvoice"
                     app:layout_constraintTop_toTopOf="@+id/ib_call_driver_order_process" />
@@ -466,15 +467,15 @@
                     app:layout_constraintTop_toBottomOf="@+id/ib_chat_driver_order_process"
                     app:layout_constraintVertical_bias="0.71000004" />
 
-                <ImageButton
+                <ImageView
                     android:id="@+id/ibIssueInvoice"
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
+                    android:layout_width="35dp"
+                    android:layout_height="35dp"
                     android:layout_marginTop="15dp"
                     android:layout_marginBottom="15dp"
                     android:background="@android:color/transparent"
                     android:paddingBottom="5dp"
-                    android:src="@drawable/issue_invoice_icon"
+                    android:src="@drawable/new_iv_issue_invoice"
                     app:layout_constraintBottom_toTopOf="@+id/btnOrderDetails"
                     app:layout_constraintEnd_toEndOf="@+id/btnOrderDetails"
                     app:layout_constraintTop_toBottomOf="@+id/constraintLayout10" />

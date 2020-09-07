@@ -363,7 +363,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         override fun update(order: OrderModel?) {
             Timber.e("ordersType ${order?.orderType}")
             cv_info_process_order.visibility = View.GONE
-            ib_chat_driver_order_process.setImageResource(R.drawable.iv_whatsapp)
+            ib_chat_driver_order_process.setImageResource(R.drawable.new_iv_whatsapp)
             tv_info_process_order.text = getString(R.string.order_from_nearest_pharmacy)
 
             selectColorsBasedOnOrderType(R.drawable.order_process_selective_yellow_header, R.drawable.cornered_yellow_bg)

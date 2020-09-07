@@ -62,9 +62,9 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
                     .into(tvClientImage)
 
             if (orders?.get(position)?.orderType == OrderType.INTEGRATION)
-                ibChatRunningOrder.setImageResource(R.drawable.iv_whatsapp)
+                ibChatRunningOrder.setImageResource(R.drawable.new_iv_whatsapp)
             else
-                ibChatRunningOrder.setImageResource(R.drawable.ic_chat_msg)
+                ibChatRunningOrder.setImageResource(R.drawable.new_iv_chat)
 
             //customize color
             when (orders?.get(position)?.orderType) {
@@ -170,7 +170,7 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
         internal var tvStoreName: TextView = itemView.findViewById(R.id.tvStoreNameRunningOrder)
         internal var tvOrderState: TextView = itemView.findViewById(R.id.tvOrderStateRunningOrder)
         internal var tvClientNAme: TextView = itemView.findViewById(R.id.tvClientNameRunningOrder)
-        internal var ibChatRunningOrder: ImageButton = itemView.findViewById(R.id.ibChatRunningOrder)
+        internal var ibChatRunningOrder: ImageView = itemView.findViewById(R.id.ibChatRunningOrder)
         internal var tvClientImage: ImageView = itemView.findViewById(R.id.ivClientImageRunningOrder)
         internal var tvDeliveryFee: TextView = itemView.findViewById(R.id.tvDeliveryFeeRunningItem)
         internal var stepView: StepView = itemView.findViewById(R.id.stepViewRunningOrder)
