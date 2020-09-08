@@ -35,6 +35,7 @@ import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.old_order_details.OldOrderDetails
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
+import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessViewModel
 import com.mnasat.nashmi.courier.revamp.order.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
@@ -155,6 +156,7 @@ class OrderDetailsActivity :
     var storeReceivables: Double? = 0.0
     var notes: String? = ""
     var finalTotal: Double? = 0.0
+    val orderProcessViewModel by viewModel<OrderProcessViewModel>()
 
     private var issueInvoiceImage = ""
 
@@ -207,6 +209,8 @@ class OrderDetailsActivity :
         })
 
         observeSettings()
+
+        observeDropOffUpdated()
 
         mainActivityViewModel.mLDDriverStateResponse.observe(this@OrderDetailsActivity, Observer {
 
@@ -312,6 +316,13 @@ class OrderDetailsActivity :
 
     }
 
+    private fun observeDropOffUpdated() {
+        orderProcessViewModel.orderDropOffUpdated.observe(this@OrderDetailsActivity, Observer {
+            if (it == orderId)
+                refreshOrder()
+        })
+    }
+
 
     private fun observeSettings() {
 
@@ -332,7 +343,7 @@ class OrderDetailsActivity :
                     val totalAfterDiscount = if (orderType == OrderType.INTEGRATION)
                         (finalTotal ?: 0.0) + (settings?.value?.toDouble() ?: 0.0)
                     else
-                        (price ?: 0.0) + (extraStoreFee ?: 0.0) +  (extraFee ?: 0.0)
+                        (price ?: 0.0) + (extraStoreFee ?: 0.0) + (extraFee ?: 0.0)
 
 //                        orderResponse!!.order.femaleFee +
 
@@ -602,7 +613,7 @@ class OrderDetailsActivity :
 
 //                    layout_fees_container_merchant.visibility = View.VISIBLE
 
-           if(storeDiscount?: 0.0 != 0.0) layout_store_discount.visibility = View.VISIBLE
+            if (storeDiscount ?: 0.0 != 0.0) layout_store_discount.visibility = View.VISIBLE
             layout_total_after_discount.visibility = View.VISIBLE
             tv_store_discount.text = "- " + storeDiscount.toString()
 
@@ -829,7 +840,7 @@ class OrderDetailsActivity :
     private fun checkIfPriceEqualsMinus(price: Double?) {
         //Setting the price 0.00 if it equals -1
 
-        if(orderType == OrderType.SERVE || orderType == OrderType.PACKAGE){
+        if (orderType == OrderType.SERVE || orderType == OrderType.PACKAGE) {
             layout_order_price?.visibility = View.GONE
             return
         }

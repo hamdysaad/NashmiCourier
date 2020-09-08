@@ -80,6 +80,10 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
             getRunningOrders()
         })
 
+        runningOrderVM.dropOffUpdated.observe(viewLifecycleOwner, Observer {
+            getRunningOrders()
+        })
+
         runningOrderVM.orderCanceled.observe(viewLifecycleOwner, Observer {
             getRunningOrders()
         })
