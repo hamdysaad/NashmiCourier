@@ -471,14 +471,23 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         hideIssueInvoice()
         showCancelOrder()
 
-        if(model.orderStatus ?: 0 >= OrderStateEnum.PICKUP.status || model.price != -1.0){
+        if (model.orderStatus ?: 0 >= OrderStateEnum.PICKUP.status || hideCancelBasedOnOrderType(model)) {
             hideCancelOrder()
 //            if(needInvoice()) showIssueInvoice()
         }
     }
 
+    private fun hideCancelBasedOnOrderType(order: OrderModel): Boolean {
+        return when (order.orderType) {
+            OrderType.NORMAL.type, OrderType.GROCERY.type, OrderType.PHARMACY.type -> {
+                order.price != -1.0
+            }
+            else -> false
+        }
+    }
+
     private fun showIssueInvoice() {
-       CLIssueIncoice.visibility = View.VISIBLE
+        CLIssueIncoice.visibility = View.VISIBLE
     }
 
     private fun hideCancelOrder() {
@@ -984,16 +993,16 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
 
-   /* private fun showIssueInvoiceBtn(orderModel: OrderModel?) {
+    /* private fun showIssueInvoiceBtn(orderModel: OrderModel?) {
 
-        when (orderModel?.orderType) {
-            OrderType.NORMAL.type, OrderType.GROCERY.type, OrderType.PHARMACY.type -> {
-                ivIssueInvoice.visibility = View.VISIBLE
-                binding.btnCancelOrderOrderProcess.setOnClickListener(null)
-                binding.tvCancelOrder.text = getString(R.string.issuing_an_invoice)
-            }
-        }
-    }*/
+         when (orderModel?.orderType) {
+             OrderType.NORMAL.type, OrderType.GROCERY.type, OrderType.PHARMACY.type -> {
+                 ivIssueInvoice.visibility = View.VISIBLE
+                 binding.btnCancelOrderOrderProcess.setOnClickListener(null)
+                 binding.tvCancelOrder.text = getString(R.string.issuing_an_invoice)
+             }
+         }
+     }*/
 
     interface OnOrderProcessFragmentInteract {
         fun onOrderProcessFragmentInteract()
@@ -1068,8 +1077,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
             CLIssueIncoice -> {
 
-                    if (!needInvoice())
-                        navigateToOrderDetailsActivity(orderProcessViewModel.orderModel?.id)
+                if (!needInvoice())
+                    navigateToOrderDetailsActivity(orderProcessViewModel.orderModel?.id)
 
 
             }
@@ -1117,7 +1126,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                     val order = orderProcessViewModel.orderModel
                     mainActivity?.navigateToComplainCurrentOrder(order?.orderNumber, order?.id, order?.orderType)
                 } catch (ex: KotlinNullPointerException) {
-                   ex.printStackTrace()
+                    ex.printStackTrace()
                 }
             }
 
