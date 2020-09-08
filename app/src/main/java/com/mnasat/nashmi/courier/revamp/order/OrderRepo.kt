@@ -48,7 +48,7 @@ class OrderRepo(
     }
 
 
-    fun getOrderQueue(request: OrderQueueRequest): LiveData<Resource<List<OrderModel?>?>> {
+    fun getOrderQueue(request: OrderQueueRequest): LiveData<Resource<MutableList<OrderModel?>?>> {
 
 
         val map = LinkedHashMap<String, Any>()
@@ -57,7 +57,7 @@ class OrderRepo(
         map["Location.Longitude"] = request.latLng.longitude
         map["HighestPrice"] = (request.filter == OrdersFilter.HIGHEST_PRICE)
 
-        return object : NetworkBoundResource<List<OrderModel?>?, OrderQueueResponse?>(contextProviders) {
+        return object : NetworkBoundResource<MutableList<OrderModel?>?, OrderQueueResponse?>(contextProviders) {
             override fun createCall(): LiveData<ApiResponse<OrderQueueResponse?>> {
                 return MediatorLiveData<ApiResponse<OrderQueueResponse?>>().apply {
 
@@ -74,7 +74,7 @@ class OrderRepo(
                 }
             }
 
-            override fun getResult(): List<OrderModel?>? = itemsData
+            override fun getResult(): MutableList<OrderModel?>? = itemsData
 
             override fun saveCallResult(item: OrderQueueResponse?) {
                 itemsData = item?.response

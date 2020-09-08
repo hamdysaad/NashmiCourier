@@ -56,21 +56,6 @@
             </intent-filter>
         </activity>
 
-<!--        <activity-->
-<!--            android:name="com.oppwa.mobile.connect.checkout.dialog.CheckoutActivity"-->
-<!--            android:exported="false"-->
-<!--            android:launchMode="singleTop"-->
-<!--            android:theme="@style/Theme.Checkout.Light"-->
-<!--            tools:replace="android:theme">-->
-<!--            <intent-filter>-->
-<!--                <action android:name="checkout_activity_continue" />-->
-
-<!--                <category android:name="android.intent.category.DEFAULT" />-->
-<!--            </intent-filter>-->
-<!--        </activity>-->
-
-
-
         <activity android:name=".ui.compensation.activity.CompensationActivity" />
 
         <meta-data

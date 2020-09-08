@@ -24,6 +24,7 @@ import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import com.google.gson.Gson
+import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
@@ -271,10 +272,9 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
     }
 
     private fun NewOrder(remoteMessage: RemoteMessage) {
-        Timber.e("NewOrder $remoteMessage")
-
+        Timber.e("NewOrder ${remoteMessage.data}")
         try {
-            signalRService.addToOrderQueue.postValue(OrderModel(id = remoteMessage.data["orderId"]))
+            signalRService.addToOrderQueue.postValue(Gson().fromJson(remoteMessage.data["order"] , OrderModel::class.java))
         }catch (ex : java.lang.Exception){}
 
 

@@ -8,7 +8,10 @@ import java.io.Serializable
 
 
 @Parcelize
-class PickupLocation (
-    var latitude: Double? = null,
-    var longitude: Double? = null
+class PickupLocation(
+        @SerializedName(alternate = arrayOf("Latitude"), value = "latitude")
+        var latitude: Double? = null,
+
+        @SerializedName(alternate = arrayOf("Longitude"), value = "longitude")
+        var longitude: Double? = null
 ) : Parcelable
