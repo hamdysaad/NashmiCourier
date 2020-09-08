@@ -41,6 +41,7 @@ fun SignalRService.initialListener() {
     userOrderPaidConfirmation()
     OrderRequested()
     BroadcastDriverLocationMobile()
+    orderDropOffUpdated()
 }
 
 private fun SignalRService.BroadcastDriverLocationMobile() {
@@ -163,6 +164,24 @@ private fun SignalRService.storeOrderCanceled() {
 
     })
 }
+private fun SignalRService.orderDropOffUpdated() {
+    subscribe<Any>(SocketMethodListener.ORDER_DROP_OFF_UPDATED.method, Action1 {
+
+        Timber.e("$SOCKET_TAG ${SocketMethodListener.ORDER_DROP_OFF_UPDATED.method} listener=$it")
+
+        try {
+
+            if(it is JsonObject?){
+                orderDropOffUpdated.postValue(it)
+            }
+
+        }catch (ex: Exception){
+            ex.printStackTrace()
+        }
+
+    })
+}
+
 
 private fun SignalRService.invoiceIssued() {
     subscribe<JsonObject>(SocketMethodListener.INVOICE_ISSUED.method, Action1 {

@@ -766,6 +766,13 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         })
 
+        orderProcessViewModel.orderDropOffUpdated.observe(viewLifecycleOwner, Observer {
+            //todo handle order dropOff updated
+            Timber.e("orderDropOffUpdated ${it.toString()}")
+
+
+        })
+
         orderProcessViewModel.userOrderPaidConfirmation.observe(viewLifecycleOwner, Observer {
             try {
 

@@ -50,6 +50,7 @@ class SignalRService : KoinComponent {
     val orderDismissed by lazy { MutableLiveData<String?>() }
     val orderedCanceled by lazy { MutableLiveData<String?>() }
     val storeOrderCanceled by lazy { MutableLiveData<String?>() }
+    val orderDropOffUpdated by lazy { MutableLiveData<JsonObject?>() }
     val invoiceIssued by lazy { MutableLiveData<Resource<JsonObject?>>() }
     val invoiceIssuedUpdated by lazy { PublishSubject.create<JsonObject?>() }
     val closeOrderBySystem by lazy { MutableLiveData<String?>() }

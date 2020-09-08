@@ -39,6 +39,7 @@ class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderPro
     var orderModel: OrderModel? = null
 
     val invoiceIssued = signalRService.invoiceIssued
+    val orderDropOffUpdated = signalRService.orderDropOffUpdated
 
 
     val orderRefreshLivedata = orderProcess.orderRefreshLivedata
