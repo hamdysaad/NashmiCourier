@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.TextView
 import androidx.annotation.ColorRes
@@ -25,6 +26,7 @@ import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.*
+import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.PaymentType
 import com.mnasat.nashmi.courier.databinding.FragmentOrderProcessBinding
@@ -752,6 +754,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
                 Status.SUCCESS -> updateOrderStateView(it.data)
 
+                Status.ERROR -> showErrorMsgDialog(it.message)
+
                 else -> orderProcessViewModel.refreshOrder()
             }
         })
@@ -767,10 +771,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         })
 
         orderProcessViewModel.orderDropOffUpdated.observe(viewLifecycleOwner, Observer {
-            //todo handle order dropOff updated
-            Timber.e("orderDropOffUpdated ${it.toString()}")
-
-
+            if(it == orderProcessViewModel.orderModel?.id)
+            orderProcessViewModel.refreshOrder()
         })
 
         orderProcessViewModel.userOrderPaidConfirmation.observe(viewLifecycleOwner, Observer {

@@ -5,7 +5,6 @@ import base.shgardi.basestructure.data_layer.Resource
 import com.google.android.gms.maps.model.LatLng
 import com.google.gson.Gson
 import com.google.gson.JsonObject
-import com.google.gson.internal.LinkedHashTreeMap
 import com.google.gson.internal.LinkedTreeMap
 import com.microsoft.signalr.Action1
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
@@ -13,7 +12,6 @@ import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.service.signalr.enums.SocketMethodListener
 import com.mnasat.nashmi.courier.socket.SOCKET_TAG
 import timber.log.Timber
-import java.lang.Exception
 
 fun SignalRService.initialListener() {
     subscribeConnectionInfo()
@@ -170,10 +168,8 @@ private fun SignalRService.orderDropOffUpdated() {
         Timber.e("$SOCKET_TAG ${SocketMethodListener.ORDER_DROP_OFF_UPDATED.method} listener=$it")
 
         try {
-
-            if(it is JsonObject?){
-                orderDropOffUpdated.postValue(it)
-            }
+            if(it is LinkedTreeMap<* , *>)
+                orderDropOffUpdated.postValue(it["orderId"]?.toString())
 
         }catch (ex: Exception){
             ex.printStackTrace()
