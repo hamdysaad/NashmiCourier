@@ -764,7 +764,7 @@ class OrderDetailsActivity :
 
     private fun setDiscountText() {
         if (deliveryFeeAfterDiscount != deliveryFee
-                && orderType != OrderType.MERCHANT) {
+                && (orderType != OrderType.MERCHANT || orderType != OrderType.INTEGRATION)) {
 //                    tvCashRequirment.visibility = View.VISIBLE
             layout_promo_container.visibility = View.VISIBLE
             layout_total_after_discount.visibility = View.VISIBLE
