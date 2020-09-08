@@ -679,11 +679,11 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         val orderItems: ArrayList<OrderItemModel> = ArrayList()
         val extraStoresItems: ArrayList<OrderItemModel> = ArrayList()
 
-        for (i in 0 until (orderModel.items.size ?: 0)) {
-            if (orderModel.items[i].isExtra == true)
-                extraStoresItems.add(orderModel.items.get(i))
+        for (i in 0 until (orderModel.items?.size ?: 0)) {
+            if (orderModel.items?.get(i)?.isExtra == true)
+                orderModel.items?.get(i)?.let { extraStoresItems.add(it) }
             else
-                orderItems.add(orderModel.items[i])
+                orderModel.items?.get(i)?.let { orderItems.add(it) }
         }
         initOrderDetailsList(orderItems, orderModel.orderType ?: OrderType.NORMAL.type)
         initExtraStoreOrderDetailsList(extraStoresItems)

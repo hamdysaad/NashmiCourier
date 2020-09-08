@@ -36,13 +36,25 @@ class OrderPanelViewModel(val orderRepo: OrderRepo, val repo : MainFragmentRepo,
 
     var currentLocaton: Location? = null
 
-    val addOderToQueue = signalRService.addToOrderQueue
-
-    val removeOrderFromListQueueSocket = signalRService.removeOrderFromListQueue
-
     val orderedCanceledSocket = signalRService.orderedCanceled
 
-    val addOrderToQueueFromSocket = Transformations.map(addOderToQueue) {
+    val removeOrderFromListQueueSocket = Transformations.map(signalRService.removeOrderFromListQueue){orderId ->
+
+        Timber.e("removeOrderFromListQueueSocket ${orderId}")
+        orderId ?: return@map  null
+
+        orderQueueRes.value?.data?.forEach{
+            if(it?.id == orderId)  {
+                orderQueueRes.value?.data?.remove(it)
+                return@map  orderQueueRes.value?.data
+            }
+        }
+
+       null
+    }
+
+
+    val addOrderToQueueFromSocket = Transformations.map(signalRService.addToOrderQueue) {
 
         try {
 
@@ -51,7 +63,8 @@ class OrderPanelViewModel(val orderRepo: OrderRepo, val repo : MainFragmentRepo,
             it?.let { orderModel ->
 
                 if (!isOrderExist(orderModel)) {
-                    return@map orderModel
+                    orderQueueRes.value?.data?.add(orderModel)
+                    return@map orderQueueRes.value?.data
                 }
             }
         } catch (ex: Exception) {

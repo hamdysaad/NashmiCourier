@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.revamp.order
 
 import android.os.Parcelable
+import com.google.gson.annotations.SerializedName
 import com.mnasat.nashmi.courier.utilis.round
 import kotlinx.android.parcel.Parcelize
 import java.io.Serializable
@@ -9,70 +10,103 @@ import java.io.Serializable
 @Parcelize
 open class OrderModel(
 
+        @SerializedName(alternate = arrayOf("DistanceToPickup"), value = "distanceToPickup")
         var distanceToPickup: Float = 0f,
 
+        @SerializedName(alternate = arrayOf("BuyerInfo"), value = "buyerInfo")
         var buyerInfo : BuyerInfoModel ?= null,
 
+        @SerializedName(alternate = arrayOf("PickupLocation"), value = "pickupLocation")
         var pickupLocation : PickupLocation ?= null,
 
+        @SerializedName(alternate = arrayOf("PickupLocationDetails"), value = "pickupLocationDetails")
         var pickupLocationDetails : String ? = null,
 
+        @SerializedName(alternate = arrayOf("PickupGeoLocation"), value = "pickupGeoLocation")
         var pickupGeoLocation : String ? = null,
 
-        val id: String? = null,
+        @SerializedName(alternate = arrayOf("OrderId" , "Id"), value = "id")
+        var id: String? = null,
 
-        val details: String? = null,
+        @SerializedName(alternate = arrayOf("Details"), value = "details")
+        var details: String? = null,
 
-        val orderNumber: String? = null,
+        @SerializedName(alternate = arrayOf("OrderNumber"), value = "orderNumber")
+        var orderNumber: String? = null,
 
-        val dropOffLocation: DropOffLocation? = null,
+        @SerializedName(alternate = arrayOf("DropOffLocation"), value = "dropOffLocation")
+        var dropOffLocation: DropOffLocation? = null,
 
-        val dropOffLocationDetails: String? = null,
+        @SerializedName(alternate = arrayOf("DropOffLocationDetails"), value = "dropOffLocationDetails")
+        var dropOffLocationDetails: String? = null,
 
-        val dropOffGeoLocation: String? = null,
+        @SerializedName(alternate = arrayOf("DropOffGeoLocation"), value = "dropOffGeoLocation")
+        var dropOffGeoLocation: String? = null,
 
-        val imageBase64String: String? = null,
+        @SerializedName(alternate = arrayOf("ImageBase64String"), value = "imageBase64String")
+        var imageBase64String: String? = null,
 
-        val imageUrl: String? = null,
+        @SerializedName(alternate = arrayOf("ImageUrl"), value = "imageUrl")
+        var imageUrl: String? = null,
 
-        val buyerId: String? = null,
+        @SerializedName(alternate = arrayOf("BuyerId"), value = "buyerId")
+        var buyerId: String? = null,
 
-        val invoiceImageUrl: String? = null,
+        @SerializedName(alternate = arrayOf("InvoiceImageUrl"), value = "invoiceImageUrl")
+        var invoiceImageUrl: String? = null,
 
-        val promoCode: String? = null,
+        @SerializedName(alternate = arrayOf("PromoCode"), value = "promoCode")
+        var promoCode: String? = null,
 
+        @SerializedName(alternate = arrayOf("OrderStatus"), value = "orderStatus")
         var orderStatus: Int? = null,
 
-        val distance: Double? = null,
+        @SerializedName(alternate = arrayOf("Distance"), value = "distance")
+        var distance: Double? = null,
 
+        @SerializedName(alternate = arrayOf("Price"), value = "price")
         var price: Double? = null,
 
+        @SerializedName(alternate = arrayOf("DeliveryFee"), value = "deliveryFee")
         var deliveryFee: Double? = null,
 
-        val store: StoreModel? = null,
+        @SerializedName(alternate = arrayOf("Store"), value = "store")
+        var store: StoreModel? = null,
 
+        @SerializedName(alternate = arrayOf("DeliveryFeeAfterDiscount"), value = "deliveryFeeAfterDiscount")
         var deliveryFeeAfterDiscount: Double? = null,
 
-        val notes: String? = null,
+        @SerializedName(alternate = arrayOf("Notes"), value = "notes")
+        var notes: String? = null,
 
-        val orderType: Int? = null,
+        @SerializedName(alternate = arrayOf("OrderType"), value = "orderType")
+        var orderType: Int? = null,
 
-        val extraFee : Double = 0.0,
+        @SerializedName(alternate = arrayOf("ExtraFee"), value = "extraFee")
+        var extraFee : Double = 0.0,
 
+        @SerializedName(alternate = arrayOf("StoreDiscount"), value = "storeDiscount")
         var storeDiscount: Double? = null,
 
+        @SerializedName(alternate = arrayOf("FinalTotal"), value = "finalTotal")
         var finalTotal: Double? = null,
 
+        @SerializedName(alternate = arrayOf("StoreReceivables"), value = "storeReceivables")
         var storeReceivables : Double = 0.0,
 
-        val extraStoreFee : Double? = 0.0,
+        @SerializedName(alternate = arrayOf("ExtraStoreFee"), value = "extraStoreFee")
+        var extraStoreFee : Double? = 0.0,
 
-        val items: List<OrderItemModel>? = null,
+        @SerializedName(alternate = arrayOf("Items"), value = "items")
+        var items: List<OrderItemModel>? = null,
 
+        @SerializedName(alternate = arrayOf("IsDelivered"), value = "isDelivered")
         var isDelivered  : Boolean = false,
 
+        @SerializedName(alternate = arrayOf("IsPaid"), value = "isPaid")
         var isPaid  : Boolean = false,
 
+        @SerializedName(alternate = arrayOf("PaymentType"), value = "paymentType")
         var paymentType : Int = 0
 
 ) : Serializable, Parcelable {

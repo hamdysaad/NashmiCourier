@@ -221,8 +221,10 @@ private fun SignalRService.removeOrderFromListQueue() {
 
         try {
             Timber.e("$SOCKET_TAG ${SocketMethodListener.REMOVE_ORDER_FROM_LIST_QUEUE.method} listener = ${Gson().toJson(it)}")
-            if(it is LinkedTreeMap<* , *>)
+            if(it is LinkedTreeMap<* , *>) {
                 removeOrderFromListQueue.postValue(it["orderId"]?.toString())
+                return@Action1
+            }
         }catch (ex : Exception){
             ex.printStackTrace()
         }
@@ -243,13 +245,15 @@ private fun SignalRService.itemAddedToListQueue() {
 }
 
 private fun SignalRService.addToOrderQueue() {
-    subscribe<JsonObject>(SocketMethodListener.ADD_TO_ORDER_QUEUE.method, Action1 {
+    subscribe<OrderModel>(SocketMethodListener.ADD_TO_ORDER_QUEUE.method, Action1 {
 
-        Timber.e("$SOCKET_TAG ADD_TO_ORDER_QUEUE listener=$it")
+        Timber.e(" ${SocketMethodListener.ADD_TO_ORDER_QUEUE.method} listener=$it")
         try {
-            Gson().fromJson<OrderModel>(it, OrderModel::class.java)?.let { orderModel ->
-                addToOrderQueue.postValue(orderModel)
-            }
+
+            addToOrderQueue.postValue(it)
+//            Gson().fromJson<OrderModel>(Gson().toJson(it?.toString()), OrderModel::class.java)?.let { orderModel ->
+//                addToOrderQueue.postValue(orderModel)
+//            }
         } catch (ex: Exception) {
             ex.printStackTrace()
         }

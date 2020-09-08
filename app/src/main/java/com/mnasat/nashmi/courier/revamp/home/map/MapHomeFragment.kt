@@ -145,7 +145,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
         tvTotalCost.text = if (orderModel.orderType == OrderType.INTEGRATION) orderModel.deliveryFee.toString() else orderModel.finalTotal?.toString()
 
         if (orderModel.distance != null) {
-            val calculatedPlaceDistance = round(orderModel.distance.toFloat(), 1)
+            val calculatedPlaceDistance = round(orderModel.distance?.toFloat() ?: 0f, 1)
             tvAddressDistance?.text = calculatedPlaceDistance.toString()
         }
 
@@ -184,8 +184,8 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
         orderModel.items ?: return
 
-        val orderItems = orderModel.items.filterNot { it.isExtra ?: false } as? ArrayList
-        val extraOrderItems = orderModel.items.filter { it.isExtra ?: false } as? ArrayList
+        val orderItems = orderModel.items?.filterNot { it.isExtra ?: false } as? ArrayList
+        val extraOrderItems = orderModel.items?.filter { it.isExtra ?: false } as? ArrayList
 
         if (!orderItems.isNullOrEmpty()) {
             rvOrderItems?.layoutManager = LinearLayoutManager(context)

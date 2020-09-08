@@ -10,6 +10,7 @@ import androidx.activity.addCallback
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
+import base.shgardi.basestructure.data_layer.Resource
 import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentOrderPanelBinding
@@ -233,11 +234,15 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
         })
 
         orderPanelVM.addOrderToQueueFromSocket.observe(viewLifecycleOwner, Observer {
-            orderPanelVM.refresh()
+            Timber.e("$it")
+            it ?: return@Observer
+            orderQueuelistItemsUtils?.updateData(Resource.success(it))
         })
 
         orderPanelVM.removeOrderFromListQueueSocket.observe(viewLifecycleOwner, Observer {
-            orderPanelVM.refresh()
+            Timber.e("$it")
+            it ?: return@Observer
+            orderQueuelistItemsUtils?.updateData(Resource.success(it))
         })
 
         orderPanelVM.orderedCanceledSocket.observe(viewLifecycleOwner, Observer {
