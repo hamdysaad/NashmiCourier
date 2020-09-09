@@ -61,7 +61,7 @@ class OrderPanelAdapterV1(
                 OrderType.MERCHANT -> {
                     if (item.deliveryFee == 0.0 && item.distance == 0.0) {
                         tvDeliveryFee.text = mContext.getString(R.string.to_be_determined)
-                        tvDeliveryFee.textSize = 14f
+                        tvDeliveryFee.textSize = 16f
                         tvSar.visibility = View.GONE
                     }else
                         tvDeliveryFee.text = item?.finalTotal?.toString()
