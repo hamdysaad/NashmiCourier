@@ -6,7 +6,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import android.widget.TextView
 import androidx.annotation.ColorRes
@@ -26,7 +25,6 @@ import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.*
-import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.PaymentType
 import com.mnasat.nashmi.courier.databinding.FragmentOrderProcessBinding
@@ -308,11 +306,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             //Set change btn text
             setButtonAndContainerSteps((order?.orderStatus
                     ?: OrderStateEnum.DriverAssigned.status) - 3)
-            if (orderProcessViewModel.orderModel?.deliveryFee == 0.0 &&
-                    orderProcessViewModel.orderModel?.distance == 0.0) {
-                hideClientMapIcon()
-            } else
-                showClientMapIcon()
+
         }
 
     }
@@ -374,7 +368,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             setButtonAndContainerSteps((order?.orderStatus
                     ?: OrderStateEnum.DriverAssigned.status) - 3)
 
-            hideClientMapIcon()
 
         }
 
@@ -470,8 +463,15 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     private fun initFloatingLayout(model: OrderModel) {
 
+
         hideIssueInvoice()
         showCancelOrder()
+
+        if (isLatLngEmptyOrNull(LatLng(model?.dropOffLocation?.latitude
+                        ?: 0.0, model?.dropOffLocation?.longitude ?: 0.0)))
+            hideClientMapIcon()
+        else
+            showClientMapIcon()
 
         if (model.orderStatus ?: 0 >= OrderStateEnum.PICKUP.status || hideCancelBasedOnOrderType(model)) {
             hideCancelOrder()
@@ -516,7 +516,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             addStoreMarker(orderModel, R.drawable.bask)
         else
             addStoreMarker(orderModel, R.drawable.bitmap_store_new)
+
         addUserMarker(orderModel)
+
         animateToAvailableMarkers(orderModel)
 
     }
@@ -544,6 +546,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     private fun addUserMarker(order: OrderModel?) {
 
+
         userMarker?.remove()
 
         order ?: return
@@ -560,7 +563,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
             )
     }
-
 
     private fun animateToAvailableMarkers(order: OrderModel?) {
 
@@ -701,7 +703,11 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             showOrderNotFoundError()
             activity?.onBackPressed()
         }
-        if (it.orderModel?.orderType == OrderType.INTEGRATION.type && it.orderModel?.orderStatus == OrderStateEnum.DELIVERING.status)
+        if (it.orderModel?.orderType == OrderType.INTEGRATION.type && it.orderModel?.orderStatus == OrderStateEnum.DELIVERING.status
+                && isLatLngEmptyOrNull(LatLng(it.orderModel?.dropOffLocation?.latitude
+                        ?: 0.0, it.orderModel?.dropOffLocation?.longitude
+                        ?: 0.0))
+        )
             LocationDeterminedLaterDialog(requireContext()).showDialog(requireContext().getString(R.string.ask_user_for_location))
 
 
@@ -779,8 +785,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         })
 
         orderProcessViewModel.orderDropOffUpdated.observe(viewLifecycleOwner, Observer {
-            if(it == orderProcessViewModel.orderModel?.id)
-            orderProcessViewModel.refreshOrder()
+            if (it == orderProcessViewModel.orderModel?.id) {
+                orderProcessViewModel.refreshOrder()
+            }
         })
 
         orderProcessViewModel.userOrderPaidConfirmation.observe(viewLifecycleOwner, Observer {
