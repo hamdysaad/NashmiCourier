@@ -737,12 +737,11 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                         return@Observer
                     }
 
-                    if ((it.data?.orderModel?.orderStatus
-                                    ?: OrderStateEnum.ASSIGNING_DRIVER.status) < OrderStateEnum.DriverAssigned.status) {
-                        doToast(requireContext(), getString(R.string.order_assigned_to_another_driver))
-                        activity?.onBackPressed()
-                        return@Observer
-                    }
+//                    if ((it.data?.orderModel?.orderStatus ?: OrderStateEnum.ASSIGNING_DRIVER.status) < OrderStateEnum.DriverAssigned.status) {
+//                        doToast(requireContext(), getString(R.string.order_assigned_to_another_driver))
+//                        activity?.onBackPressed()
+//                        return@Observer
+//                    }
 
                     updateOrderStateView(it.data)
                 }
