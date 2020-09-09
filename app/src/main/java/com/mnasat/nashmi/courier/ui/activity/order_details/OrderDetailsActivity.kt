@@ -588,23 +588,46 @@ class OrderDetailsActivity :
         tvPickUp.text = pickupGeoLocation
     }
 
+    @Suppress("IMPLICIT_CAST_TO_ANY")
     private fun setSubTotalText() {
         var orderPrice = price
         if (orderPrice == -1.0) {
             orderPrice = 0.0
         }
-        val totalAfterDiscount =
-                (orderPrice ?: 0.0) +
+        var totalAfterDiscount = ""
+        when (orderType) {
+            OrderType.INTEGRATION -> totalAfterDiscount = ((finalTotal
+                    ?: 0.0) + (settings?.value?.toDouble() ?: 0.0)).toString()
+            OrderType.MERCHANT -> {
+                if (isLatLngEmptyOrNull(LatLng(dropoffLat ?: 0.0, dropoffLng ?: 0.0))) {
+                    totalAfterDiscount = getString(R.string.to_be_determined)
+                    fees_currency7.visibility = View.GONE
+                } else totalAfterDiscount = ((orderPrice ?: 0.0) +
                         (extraStoreFee ?: 0.0) +
                         (deliveryFee ?: 0.0) +
-                        (extraFee ?: 0.0)
+                        (extraFee ?: 0.0)).toString()
+
+            }
+            else -> totalAfterDiscount = ((orderPrice ?: 0.0) +
+                    (extraStoreFee ?: 0.0) +
+                    (deliveryFee ?: 0.0) +
+                    (extraFee ?: 0.0)).toString()
+        }
+
+
 //                        orderResponse!!.order.femaleFee
 
-        text_view_sub_total.text = totalAfterDiscount.toString()
+        text_view_sub_total.text = totalAfterDiscount
     }
 
     private fun setTotalAfterDiscount() {
-        text_view_total_after_discount.text = finalTotal.toString()
+        if (isLatLngEmptyOrNull(LatLng(dropoffLat ?: 0.0, dropoffLng
+                        ?: 0.0)) && orderType == OrderType.MERCHANT) {
+            text_view_total_after_discount.text = getString(R.string.to_be_determined)
+            text_view_total_after_discount.textSize = 16f
+            fees_currency9.visibility = View.GONE
+        } else
+            text_view_total_after_discount.text = finalTotal.toString()
     }
 
     private fun handleOrderMerchant() {
@@ -619,7 +642,12 @@ class OrderDetailsActivity :
 
 
             layout_cash_to_store.visibility = View.VISIBLE
-            tv_cash_to_store.text = storeReceivables.toString()
+            if (isLatLngEmptyOrNull(LatLng(dropoffLat ?: 0.0, dropoffLng
+                            ?: 0.0)) && orderType == OrderType.MERCHANT) {
+                tv_cash_to_store.text = getString(R.string.to_be_determined)
+                fees_currency15.visibility = View.GONE
+            } else
+                tv_cash_to_store.text = storeReceivables.toString()
 
 
 //                    if (orderResponse?.order != null) {
@@ -634,7 +662,10 @@ class OrderDetailsActivity :
     }
 
     private fun setTvDeliveryFee() {
-        tv_deliveryFees.text = deliveryFee.toString()
+        if (deliveryFee == 0.0) {
+            tv_deliveryFees.text = getString(R.string.to_be_determined)
+            fees_currency4.visibility = View.GONE
+        } else tv_deliveryFees.text = deliveryFee.toString()
     }
 
     private fun setTvOrderNumber() {
@@ -707,7 +738,8 @@ class OrderDetailsActivity :
     }
 
     private fun setTvDistenation() {
-        tvDestination.text = dropOffGeoLocation
+        tvDestination.text = if (isLatLngEmptyOrNull(LatLng(dropoffLat ?: 0.0, dropoffLng
+                        ?: 0.0))) getString(R.string.to_be_determined) else dropOffGeoLocation
 
     }
 
@@ -908,7 +940,10 @@ class OrderDetailsActivity :
         layout_order_price.isEnabled = false
         tv_set_order_price.setTextColor(ContextCompat.getColor(this, R.color.outerspace))
 //        tv_order_price.text = number?.toString()
-        tv_order_price.text = if (number == 0.0) getString(R.string.to_be_determined) else price.toString()
+        if (number == 0.0) {
+            tv_order_price.text = getString(R.string.to_be_determined)
+            fees_currency.visibility = View.GONE
+        } else tv_order_price.text = price.toString()
 
 
     }
