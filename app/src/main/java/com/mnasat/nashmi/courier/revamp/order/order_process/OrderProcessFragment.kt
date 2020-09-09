@@ -703,7 +703,11 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             showOrderNotFoundError()
             activity?.onBackPressed()
         }
-        if (it.orderModel?.orderType == OrderType.INTEGRATION.type && it.orderModel?.orderStatus == OrderStateEnum.DELIVERING.status)
+        if (it.orderModel?.orderType == OrderType.INTEGRATION.type && it.orderModel?.orderStatus == OrderStateEnum.DELIVERING.status
+                && isLatLngEmptyOrNull(LatLng(it.orderModel?.dropOffLocation?.latitude
+                        ?: 0.0, it.orderModel?.dropOffLocation?.longitude
+                        ?: 0.0))
+        )
             LocationDeterminedLaterDialog(requireContext()).showDialog(requireContext().getString(R.string.ask_user_for_location))
 
 
