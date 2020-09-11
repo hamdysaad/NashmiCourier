@@ -13,14 +13,14 @@ import com.microsoft.signalr.HubConnectionBuilder
 import com.microsoft.signalr.HubConnectionState
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.SOCKET_URL
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
-import com.mnasat.nashmi.courier.service.FailedMessage
 import com.mnasat.nashmi.courier.service.signalr.extenstions.initialListener
-import com.mnasat.nashmi.courier.service.signalr.extenstions.subscribeConnectionInfo
-import com.mnasat.nashmi.courier.service.signalr.extenstions.subscribeSocketError
 import com.mnasat.nashmi.courier.socket.SOCKET_TAG
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
-import kotlinx.coroutines.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import org.koin.core.KoinComponent
 import org.koin.core.inject
 import timber.log.Timber
@@ -73,23 +73,19 @@ class SignalRService : KoinComponent {
         //start service from any activity
         @Synchronized
         fun getInstance(): SignalRService? {
-
             if (instance == null) {
                 Timber.e("getInstance")
                 instance = SignalRService()
                 instance?.reconnect()
             }
-
             return instance
         }
 
     }
 
     internal inline fun <reified T> subscribe(event: String, callback: Action1<T>) {
-
         hubConnection?.on(event, callback, T::class.java)
         Timber.e("subscribe=$event")
-
     }
 
 
@@ -146,7 +142,8 @@ class SignalRService : KoinComponent {
                 Timber.e("connected")
                 connected.postValue(true)
 
-            } else if(count < 20 )openSocket(count + 1)
+            } else if (count < 20)
+                openSocket(count + 1)
 
         } catch (e: Exception) {
             e.printStackTrace()
