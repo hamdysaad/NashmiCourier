@@ -374,7 +374,9 @@
                             android:paddingTop="@dimen/_7sdp"
                             android:paddingEnd="@dimen/_10sdp"
                             android:paddingBottom="@dimen/_7sdp"
-                            android:visibility="gone">
+                            android:visibility="gone"
+                            tools:visibility="visible"
+                            >
 
                             <TextView
                                 android:id="@+id/textView70"

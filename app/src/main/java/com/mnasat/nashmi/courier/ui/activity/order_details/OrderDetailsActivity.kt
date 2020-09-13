@@ -214,6 +214,8 @@ class OrderDetailsActivity :
 
         mainActivityViewModel.mLDDriverStateResponse.observe(this@OrderDetailsActivity, Observer {
 
+            hideDialogLoading()
+
             if (it?.response == null)
                 return@Observer
             isRunning = true
@@ -240,6 +242,7 @@ class OrderDetailsActivity :
         })
 
         viewModel.oldOrderDetailsLiveData.observe(this, Observer {
+            hideDialogLoading()
             if (it != null) {
                 isRunning = false
                 assignVarsOld(it)
@@ -265,6 +268,7 @@ class OrderDetailsActivity :
             }
         })
         viewModel.oldOrderDetailsError.observe(this, Observer {
+            hideDialogLoading()
             doToast(this@OrderDetailsActivity, it)
         })
 
@@ -285,10 +289,14 @@ class OrderDetailsActivity :
             if (userDataIntent.getSerializableExtra(ARG_COURIER) != null) {
 
                 if (NetworkingUtils.isNetworkConnected) {
-                    if (userDataIntent.getBooleanExtra(IS_RUNNING, false))
+                    if (userDataIntent.getBooleanExtra(IS_RUNNING, false)) {
+                        showDialogLoading()
                         mainActivityViewModel.getDriverStates((userDataIntent.getSerializableExtra(ARG_COURIER) as Response).order.id)
-                    else
+                    }
+                    else {
+                        showDialogLoading()
                         viewModel.getOldOrdersDetails((userDataIntent.getSerializableExtra(ARG_COURIER) as Response).order.id)
+                    }
 
 //                        setUserData()
                     // todo call new order details
@@ -303,10 +311,14 @@ class OrderDetailsActivity :
 
                 val orderId = userDataIntent.getStringExtra(ORDER_ID)
                 if (NetworkingUtils.isNetworkConnected)
-                    if (userDataIntent.getBooleanExtra(IS_RUNNING, false))
+                    if (userDataIntent.getBooleanExtra(IS_RUNNING, false)) {
+                        showDialogLoading()
                         mainActivityViewModel.getDriverStates(orderId!!)
-                    else
+                    }
+                    else {
+                        showDialogLoading()
                         viewModel.getOldOrdersDetails(orderId!!)
+                    }
                 else {
                     Toast.makeText(this, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }
@@ -327,6 +339,9 @@ class OrderDetailsActivity :
     private fun observeSettings() {
 
         viewModel.settingsLiveData.observe(this@OrderDetailsActivity, Observer {
+
+            hideDialogLoading()
+
             if (it?.response == null) return@Observer
 
             CoroutineScope(Dispatchers.Main).launch {
@@ -358,6 +373,7 @@ class OrderDetailsActivity :
 
         })
         viewModel.settingsError.observe(this@OrderDetailsActivity, Observer {
+            hideDialogLoading()
             doToast(this@OrderDetailsActivity, getString(it))
         })
     }
@@ -568,6 +584,7 @@ class OrderDetailsActivity :
 
     private fun getSettingsIfOrderIntegration() {
         if (orderType == OrderType.INTEGRATION) {
+            showDialogLoading()
             viewModel.getSettings(storeId
                     ?: "", IntegrationSettings.CourierFixedDeliveryFees)
 
@@ -805,8 +822,7 @@ class OrderDetailsActivity :
     }
 
     private fun setDiscountText() {
-        if (deliveryFeeAfterDiscount != deliveryFee
-                && (orderType != OrderType.MERCHANT || orderType != OrderType.INTEGRATION)) {
+        if (deliveryFeeAfterDiscount != deliveryFee && (orderType != OrderType.MERCHANT && orderType != OrderType.INTEGRATION)) {
 //                    tvCashRequirment.visibility = View.VISIBLE
             layout_promo_container.visibility = View.VISIBLE
             layout_total_after_discount.visibility = View.VISIBLE
