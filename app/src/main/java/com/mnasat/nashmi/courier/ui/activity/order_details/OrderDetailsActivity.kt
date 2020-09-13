@@ -336,7 +336,7 @@ class OrderDetailsActivity :
                     }
                 }.await()
                 async {
-                    tv_deliveryFees.text = settings?.value
+                    tv_deliveryFees.text = settings?.value?.toString()
                     layout_delivery_fees_discount.visibility = View.VISIBLE
                     tv_delivery_fee_discount.text = "- " + settings?.value
                     layout_total_after_discount.visibility = View.VISIBLE
@@ -349,7 +349,7 @@ class OrderDetailsActivity :
 
                     text_view_sub_total.text = totalAfterDiscount.toString()
 
-                    showAmountWillBeAdded(settings?.value)
+                    showAmountWillBeAdded(settings?.value?.toString())
 
 
                 }.await()
@@ -596,8 +596,7 @@ class OrderDetailsActivity :
         }
         var totalAfterDiscount = ""
         when (orderType) {
-            OrderType.INTEGRATION -> totalAfterDiscount = ((finalTotal
-                    ?: 0.0) + (settings?.value?.toDouble() ?: 0.0)).toString()
+            OrderType.INTEGRATION -> totalAfterDiscount = ((finalTotal ?: 0.0) + (settings?.value ?: 0.0)).toString()
             OrderType.MERCHANT -> {
                 if (isLatLngEmptyOrNull(LatLng(dropoffLat ?: 0.0, dropoffLng ?: 0.0))) {
                     totalAfterDiscount = getString(R.string.to_be_determined)

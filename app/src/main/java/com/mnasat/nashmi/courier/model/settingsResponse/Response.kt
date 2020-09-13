@@ -4,5 +4,5 @@ class Response(
     var id: String? = "",
     var storeId: String? = "",
     var type: Int? = 0,
-    var value: String? = ""
+     var value: Double? = 0.0
 )
