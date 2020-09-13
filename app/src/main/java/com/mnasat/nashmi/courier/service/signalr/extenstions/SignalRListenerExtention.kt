@@ -264,11 +264,7 @@ private fun SignalRService.addToOrderQueue() {
 
         Timber.e(" ${SocketMethodListener.ADD_TO_ORDER_QUEUE.method} listener=$it")
         try {
-
             addToOrderQueue.postValue(it)
-//            Gson().fromJson<OrderModel>(Gson().toJson(it?.toString()), OrderModel::class.java)?.let { orderModel ->
-//                addToOrderQueue.postValue(orderModel)
-//            }
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
