@@ -6,6 +6,7 @@ import android.view.View
 import androidx.core.content.ContextCompat
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
+import com.google.android.gms.maps.model.LatLng
 
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderType
@@ -19,7 +20,7 @@ import kotlinx.android.synthetic.main.item_queue_order.view.*
 
 class OrderPanelAdapterV1(
         val mContext: Context,
-        val currentLatLng: Location?,
+        var currentLatLng: Location?,
         val refresh: () -> Unit,
         val onItemClick: ((OrderModel?) -> Unit)? = null) : AppBaseRVAdapter<OrderModel?, ItemQueueOrderBinding>(mContext) {
 
@@ -36,7 +37,7 @@ class OrderPanelAdapterV1(
             // todo use for merchant order
             //update UI
             if (item?.orderType == OrderType.MERCHANT) {
-                if (item?.deliveryFee == 0.0 && item?.distance == 0.0) {
+                if (item.deliveryFee == 0.0 && item.distance == 0.0) {
                     ll_dropoff_distance.visibility = View.GONE
                     ll_integration_determined_later.visibility = View.VISIBLE
                 }
@@ -68,26 +69,16 @@ class OrderPanelAdapterV1(
                 }
                 else -> tvDeliveryFee.text = item?.finalTotal?.toString()
             }
+
             tvDistanceFromStoreToClient.text = item?.getFromStoreToClientDistanceFormat()
 
             ll_integration_determined_later.setOnClickListener {
                 LocationDeterminedLaterDialog(context).showDialog(context.getString(R.string.location_determined_later_merchant))
             }
 
-            //distance from courier to store
-            val distanceToPickup = calcDistanceBetweenTwoLocations(
-                    currentLatLng?.latitude,
-                    currentLatLng?.longitude,
-                    item?.pickupLocation?.latitude,
-                    item?.pickupLocation?.longitude
-            )
+            tvDistanceFromCourierToStore.text =  item?.getFromCourierToStoreDistanceFormat(currentLatLng?.let { LatLng(it.latitude, it.longitude) })
 
-            tvDistanceFromCourierToStore.text = item?.let {
-                it.distanceToPickup = distanceToPickup
-                item.getFromCourierToStoreDistanceFormat()
-            }
-
-            tvDistanceFromCourierToClient.text = item?.getFromCourierToClientDistanceFormat()
+            tvDistanceFromCourierToClient.text = item?.getFromCourierToClientDistanceFormat(currentLatLng?.let { LatLng(it.latitude, it.longitude) })
 
             if (item?.orderType == OrderType.GROCERY ||
                     item?.orderType == OrderType.PHARMACY) {

@@ -230,6 +230,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
     private fun addObservers() {
 
         orderPanelVM.orderQueueRes.observe(viewLifecycleOwner, Observer {
+            mAdapter.currentLatLng = orderPanelVM.currentLocaton
             orderQueuelistItemsUtils?.updateData(it)
         })
 

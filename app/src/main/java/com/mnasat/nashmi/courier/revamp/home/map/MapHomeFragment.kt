@@ -163,10 +163,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
 //        tvTotalCost.text = if (orderModel.orderType == OrderType.INTEGRATION) orderModel.deliveryFee.toString() else orderModel.finalTotal?.toString()
 
-        if (orderModel.distance != null) {
-            val calculatedPlaceDistance = round(orderModel.distance?.toFloat() ?: 0f, 1)
-            tvAddressDistance?.text = calculatedPlaceDistance.toString()
-        }
+        tvAddressDistance?.text = orderModel?.getFromCourierToStoreDistanceFormat(currentLatLng)
 
         //user info
         setImage(clientProfilePic, iv_user as ImageView, requireContext())
@@ -180,15 +177,9 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
         currentLatLng ?: return
 
-        val distanceToPickup = calcDistanceBetweenTwoLocations(
-                currentLatLng?.latitude,
-                currentLatLng?.longitude,
-                orderModel?.pickupLocation?.latitude,
-                orderModel?.pickupLocation?.longitude
-        )
         try {
-            tvPlaceDistance.text = round(distanceToPickup, 1).toString()
-            tvDistanceFromCourierToClient.text = round(distanceToPickup, 1).toString()
+            tvPlaceDistance.text = orderModel?.getFromStoreToClientDistanceFormat()//round(distanceToPickup, 1).toString()
+            tvDistanceFromCourierToClient.text = orderModel?.getFromCourierToClientDistanceFormat(currentLatLng)//round(distanceToPickup, 1).toString()
         } catch (e: Exception) {
 
         }

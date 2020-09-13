@@ -1,7 +1,9 @@
 package com.mnasat.nashmi.courier.revamp.order
 
 import android.os.Parcelable
+import com.google.android.gms.maps.model.LatLng
 import com.google.gson.annotations.SerializedName
+import com.mnasat.nashmi.courier.utilis.calcDistanceBetweenTwoLocations
 import com.mnasat.nashmi.courier.utilis.round
 import kotlinx.android.parcel.Parcelize
 import java.io.Serializable
@@ -117,15 +119,36 @@ open class OrderModel(
     }
 
     fun getFromStoreToClientDistanceFormat(): CharSequence? {
-        return  round(distance?.toFloat() ?: 0f, 1).toString()
+        return  String.format("%.1f" , distance)
     }
 
-    fun getFromCourierToStoreDistanceFormat(): CharSequence? {
-        return round(distanceToPickup, 1).toString()
+    fun getFromCourierToStoreDistanceFormat(currentLocaion : LatLng? ): CharSequence? {
+
+        currentLocaion ?: return "0.0"
+
+        val distance = calcDistanceBetweenTwoLocations(
+                pickupLocation?.latitude,
+                pickupLocation?.longitude,
+                currentLocaion.latitude,
+                currentLocaion.longitude
+        )
+
+
+        return  String.format("%.1f" , distance)
     }
 
-    fun getFromCourierToClientDistanceFormat(): CharSequence? {
-        return round(distanceToPickup, 1).toString()
+    fun getFromCourierToClientDistanceFormat(currentLocaion : LatLng?): CharSequence? {
+        currentLocaion ?: return "0.0"
+
+        val distance = calcDistanceBetweenTwoLocations(
+                dropOffLocation?.latitude,
+                dropOffLocation?.longitude,
+                currentLocaion.latitude,
+                currentLocaion.longitude
+        )
+
+
+        return  String.format("%.1f" , distance)
     }
 
     fun getOrderTypeEnum(): OrderType = when(orderType){

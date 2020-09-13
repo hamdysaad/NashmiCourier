@@ -140,6 +140,10 @@ class OrderPanelViewModel(val orderRepo: OrderRepo, val repo : MainFragmentRepo,
 
 
     fun getOrderQueue(latLng: LatLng, filter: Int = OrdersFilter.NEARBY) {
+        currentLocaton = Location("").apply {
+            latitude = latLng.latitude
+            longitude = latLng.longitude
+        }
         orderQueueReqLD.value = OrderQueueRequest(latLng, filter)
     }
 

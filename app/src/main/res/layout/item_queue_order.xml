@@ -167,7 +167,7 @@
 
                 </LinearLayout>
 
-                <!--distance courier to store-->
+                <!--distance from store to client-->
                 <LinearLayout
                     android:id="@+id/ll_dropoff_distance"
                     android:layout_width="0dp"
@@ -278,8 +278,8 @@
             <!--all distance to goarcy or pharmacy -->
 
             <LinearLayout
-
                 android:visibility="gone"
+                tools:visibility="gone"
                 android:id="@+id/llDistanceTo"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
