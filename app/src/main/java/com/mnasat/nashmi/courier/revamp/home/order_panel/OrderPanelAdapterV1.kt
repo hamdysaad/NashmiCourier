@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.revamp.home.order_panel
 
 import android.content.Context
 import android.location.Location
+import android.util.Log
 import android.view.View
 import androidx.core.content.ContextCompat
 import base.shgardi.basestructure.data_layer.Resource
@@ -38,17 +39,15 @@ class OrderPanelAdapterV1(
                 if (item.deliveryFee == 0.0 && item.distance == 0.0) {
                     ll_dropoff_distance.visibility = View.GONE
                     ll_integration_determined_later.visibility = View.VISIBLE
+                }else{
+                    ll_dropoff_distance.visibility = View.VISIBLE
+                    ll_integration_determined_later.visibility = View.GONE
                 }
             }
             if (item?.orderType == OrderType.INTEGRATION) {
                 ivStore.setImageResource(R.drawable.bask)
                 ll_dropoff_distance.visibility = View.GONE
                 ll_integration_determined_later.visibility = View.VISIBLE
-            } else {
-                ivStore.setImageResource(R.drawable.ic_store_location)
-                ll_dropoff_distance.visibility = View.VISIBLE
-                ll_integration_determined_later.visibility = View.GONE
-
             }
             tvNameQueueItem.text = item?.pickupLocationDetails
             tvUserName.text = mContext.getString(R.string.client)
@@ -56,6 +55,8 @@ class OrderPanelAdapterV1(
             when (item?.orderType) {
                 OrderType.INTEGRATION -> {
                     tvDeliveryFee.text = item.deliveryFee?.toString()
+                    tvDeliveryFee.textSize = 26f
+                    tvSar.visibility = View.VISIBLE
                 }
                 OrderType.MERCHANT -> {
                     if (item.deliveryFee == 0.0 && item.distance == 0.0) {
