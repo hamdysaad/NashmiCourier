@@ -465,11 +465,11 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
             return
         }
 
-        if (!inAcceptDistance()) {
-            doToast(requireContext(), getString(R.string.this_order_farther_than) +
-                    "${GeneralConfig.instance.maxAcceptDistance}".plus(" ").plus(getString(R.string.km)))
-            return
-        }
+//        if (!inAcceptDistance()) {
+//            doToast(requireContext(), getString(R.string.this_order_farther_than) +
+//                    "${GeneralConfig.instance.maxAcceptDistance}".plus(" ").plus(getString(R.string.km)))
+//            return
+//        }
 
         checkInternetConnection {
 
