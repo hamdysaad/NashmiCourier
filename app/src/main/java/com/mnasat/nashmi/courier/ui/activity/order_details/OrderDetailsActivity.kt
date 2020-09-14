@@ -219,7 +219,6 @@ class OrderDetailsActivity :
 
             if (it?.response == null)
                 return@Observer
-            isRunning = true
 
             getDriveOrderState = it
             if (it.response?.order != null && it.response?.order?.invoiceImageUrl != null && it.response.order.invoiceImageUrl.isNotEmpty()) {
@@ -245,7 +244,7 @@ class OrderDetailsActivity :
         viewModel.oldOrderDetailsLiveData.observe(this, Observer {
             hideDialogLoading()
             if (it != null) {
-                isRunning = false
+
                 assignVarsOld(it)
                 orderResponse = it.response
                 if (it?.response?.order != null && it?.response?.order?.invoiceImageUrl != null && it.response.order.invoiceImageUrl.isNotEmpty()) {
@@ -287,14 +286,16 @@ class OrderDetailsActivity :
 
         val userDataIntent = intent
         if (userDataIntent != null) {
-            if (userDataIntent.getSerializableExtra(ARG_COURIER) != null) {
+          /*  if (userDataIntent.getSerializableExtra(ARG_COURIER) != null) {
 
                 if (NetworkingUtils.isNetworkConnected) {
                     if (userDataIntent.getBooleanExtra(IS_RUNNING, false)) {
+                        Log.d("TestingIsRunning", "arg courier true " + userDataIntent.getBooleanExtra(IS_RUNNING, false).toString())
                         showDialogLoading()
                         mainActivityViewModel.getDriverStates((userDataIntent.getSerializableExtra(ARG_COURIER) as Response).order.id)
-                    }
-                    else {
+                    } else {
+                        Log.d("TestingIsRunning", "arg courier false " + userDataIntent.getBooleanExtra(IS_RUNNING, false).toString())
+
                         showDialogLoading()
                         viewModel.getOldOrdersDetails((userDataIntent.getSerializableExtra(ARG_COURIER) as Response).order.id)
                     }
@@ -308,15 +309,19 @@ class OrderDetailsActivity :
                 }
 
 
-            } else if (userDataIntent.getStringExtra(ORDER_ID) != null) {
+            } else */ if (userDataIntent.getStringExtra(ORDER_ID) != null) {
 
                 val orderId = userDataIntent.getStringExtra(ORDER_ID)
+                isRunning = userDataIntent.getBooleanExtra(IS_RUNNING, false)
                 if (NetworkingUtils.isNetworkConnected)
-                    if (userDataIntent.getBooleanExtra(IS_RUNNING, false)) {
+                    if (isRunning) {
+                        Log.d("TestingIsRunning", "order id true " + userDataIntent.getBooleanExtra(IS_RUNNING, false).toString())
+
                         showDialogLoading()
                         mainActivityViewModel.getDriverStates(orderId!!)
-                    }
-                    else {
+                    } else {
+                        Log.d("TestingIsRunning", "order id false " + userDataIntent.getBooleanExtra(IS_RUNNING, false).toString())
+
                         showDialogLoading()
                         viewModel.getOldOrdersDetails(orderId!!)
                     }
@@ -615,7 +620,8 @@ class OrderDetailsActivity :
         }
         var totalAfterDiscount = ""
         when (orderType) {
-            OrderType.INTEGRATION -> totalAfterDiscount = ((finalTotal ?: 0.0) + (settings?.value ?: 0.0)).toString()
+            OrderType.INTEGRATION -> totalAfterDiscount = ((finalTotal ?: 0.0) + (settings?.value
+                    ?: 0.0)).toString()
             OrderType.MERCHANT -> {
                 if (isLatLngEmptyOrNull(LatLng(dropoffLat ?: 0.0, dropoffLng ?: 0.0))) {
                     totalAfterDiscount = getString(R.string.to_be_determined)
@@ -1040,6 +1046,9 @@ class OrderDetailsActivity :
     }
 
     fun refreshOrder() {
-        viewModel.getOldOrdersDetails(orderId)
+        if (isRunning)
+            mainActivityViewModel.getDriverStates(orderId)
+        else
+            viewModel.getOldOrdersDetails(orderId)
     }
 }
