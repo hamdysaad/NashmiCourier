@@ -346,7 +346,7 @@ class OrderDetailsActivity :
 
             CoroutineScope(Dispatchers.Main).launch {
                 async {
-                    settings = it.response?.first {
+                    settings = it.response?.firstOrNull() {
                         it.type == IntegrationSettings.CourierFixedDeliveryFees
                     }
                 }.await()
