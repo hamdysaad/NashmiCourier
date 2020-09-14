@@ -33,7 +33,6 @@ import com.mnasat.nashmi.courier.data.PaymentType
 import com.mnasat.nashmi.courier.model.IntegrationSettings
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.old_order_details.OldOrderDetails
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
 import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessViewModel
@@ -286,30 +285,30 @@ class OrderDetailsActivity :
 
         val userDataIntent = intent
         if (userDataIntent != null) {
-          /*  if (userDataIntent.getSerializableExtra(ARG_COURIER) != null) {
+            /*  if (userDataIntent.getSerializableExtra(ARG_COURIER) != null) {
 
-                if (NetworkingUtils.isNetworkConnected) {
-                    if (userDataIntent.getBooleanExtra(IS_RUNNING, false)) {
-                        Log.d("TestingIsRunning", "arg courier true " + userDataIntent.getBooleanExtra(IS_RUNNING, false).toString())
-                        showDialogLoading()
-                        mainActivityViewModel.getDriverStates((userDataIntent.getSerializableExtra(ARG_COURIER) as Response).order.id)
-                    } else {
-                        Log.d("TestingIsRunning", "arg courier false " + userDataIntent.getBooleanExtra(IS_RUNNING, false).toString())
+                  if (NetworkingUtils.isNetworkConnected) {
+                      if (userDataIntent.getBooleanExtra(IS_RUNNING, false)) {
+                          Log.d("TestingIsRunning", "arg courier true " + userDataIntent.getBooleanExtra(IS_RUNNING, false).toString())
+                          showDialogLoading()
+                          mainActivityViewModel.getDriverStates((userDataIntent.getSerializableExtra(ARG_COURIER) as Response).order.id)
+                      } else {
+                          Log.d("TestingIsRunning", "arg courier false " + userDataIntent.getBooleanExtra(IS_RUNNING, false).toString())
 
-                        showDialogLoading()
-                        viewModel.getOldOrdersDetails((userDataIntent.getSerializableExtra(ARG_COURIER) as Response).order.id)
-                    }
+                          showDialogLoading()
+                          viewModel.getOldOrdersDetails((userDataIntent.getSerializableExtra(ARG_COURIER) as Response).order.id)
+                      }
 
-//                        setUserData()
-                    // todo call new order details
-
-
-                } else {
-                    Toast.makeText(this, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-                }
+  //                        setUserData()
+                      // todo call new order details
 
 
-            } else */ if (userDataIntent.getStringExtra(ORDER_ID) != null) {
+                  } else {
+                      Toast.makeText(this, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+                  }
+
+
+              } else */ if (userDataIntent.getStringExtra(ORDER_ID) != null) {
 
                 val orderId = userDataIntent.getStringExtra(ORDER_ID)
                 isRunning = userDataIntent.getBooleanExtra(IS_RUNNING, false)
@@ -626,22 +625,33 @@ class OrderDetailsActivity :
                 if (isLatLngEmptyOrNull(LatLng(dropoffLat ?: 0.0, dropoffLng ?: 0.0))) {
                     totalAfterDiscount = getString(R.string.to_be_determined)
                     fees_currency7.visibility = View.GONE
-                } else totalAfterDiscount = ((orderPrice ?: 0.0) +
+                    text_view_sub_total.text = totalAfterDiscount
+
+                } else {
+                    totalAfterDiscount = ((orderPrice ?: 0.0) +
+                            (extraStoreFee ?: 0.0) +
+                            (deliveryFee ?: 0.0) +
+                            (extraFee ?: 0.0)).toString()
+                    fees_currency7.visibility = View.VISIBLE
+
+                    text_view_sub_total.text = totalAfterDiscount
+
+                }
+
+            }
+            else -> {
+                totalAfterDiscount = ((orderPrice ?: 0.0) +
                         (extraStoreFee ?: 0.0) +
                         (deliveryFee ?: 0.0) +
                         (extraFee ?: 0.0)).toString()
-
+                fees_currency7.visibility = View.VISIBLE
+                text_view_sub_total.text = totalAfterDiscount
             }
-            else -> totalAfterDiscount = ((orderPrice ?: 0.0) +
-                    (extraStoreFee ?: 0.0) +
-                    (deliveryFee ?: 0.0) +
-                    (extraFee ?: 0.0)).toString()
         }
 
 
 //                        orderResponse!!.order.femaleFee
 
-        text_view_sub_total.text = totalAfterDiscount
     }
 
     private fun setTotalAfterDiscount() {
@@ -650,8 +660,11 @@ class OrderDetailsActivity :
             text_view_total_after_discount.text = getString(R.string.to_be_determined)
             text_view_total_after_discount.textSize = 16f
             fees_currency9.visibility = View.GONE
-        } else
+        } else {
             text_view_total_after_discount.text = finalTotal.toString()
+            text_view_total_after_discount.textSize = 14f
+            fees_currency9.visibility = View.VISIBLE
+        }
     }
 
     private fun handleOrderMerchant() {
@@ -670,8 +683,10 @@ class OrderDetailsActivity :
                             ?: 0.0)) && orderType == OrderType.MERCHANT) {
                 tv_cash_to_store.text = getString(R.string.to_be_determined)
                 fees_currency15.visibility = View.GONE
-            } else
+            } else {
                 tv_cash_to_store.text = storeReceivables.toString()
+                fees_currency15.visibility = View.VISIBLE
+            }
 
 
 //                    if (orderResponse?.order != null) {
@@ -689,7 +704,10 @@ class OrderDetailsActivity :
         if (deliveryFee == 0.0) {
             tv_deliveryFees.text = getString(R.string.to_be_determined)
             fees_currency4.visibility = View.GONE
-        } else tv_deliveryFees.text = deliveryFee.toString()
+        } else {
+            tv_deliveryFees.text = deliveryFee.toString()
+            fees_currency4.visibility = View.VISIBLE
+        }
     }
 
     private fun setTvOrderNumber() {
@@ -908,10 +926,13 @@ class OrderDetailsActivity :
         if (price ?: 0.0 <= -1.0) {
             tv_order_price.text = getString(R.string.to_be_determined)
             fees_currency.visibility = View.GONE
-            return
+
+        } else {
+            tv_order_price.text = price.toString()
+            fees_currency.visibility = View.VISIBLE
+
         }
 
-        tv_order_price.text = price.toString()
 
     }
 
@@ -966,7 +987,10 @@ class OrderDetailsActivity :
         if (number == 0.0) {
             tv_order_price.text = getString(R.string.to_be_determined)
             fees_currency.visibility = View.GONE
-        } else tv_order_price.text = price.toString()
+        } else {
+            tv_order_price.text = price.toString()
+            fees_currency.visibility = View.VISIBLE
+        }
 
 
     }
