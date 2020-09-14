@@ -7,7 +7,6 @@ import androidx.core.content.ContextCompat
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import com.google.android.gms.maps.model.LatLng
-
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.databinding.ItemQueueOrderBinding
@@ -15,7 +14,6 @@ import com.mnasat.nashmi.courier.revamp.base_integration.AppBaseRVAdapter
 import com.mnasat.nashmi.courier.revamp.base_integration.BaseRVAdapter
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.ui.dialogs.LocationDeterminedLaterDialog
-import com.mnasat.nashmi.courier.utilis.calcDistanceBetweenTwoLocations
 import kotlinx.android.synthetic.main.item_queue_order.view.*
 
 class OrderPanelAdapterV1(
@@ -64,10 +62,17 @@ class OrderPanelAdapterV1(
                         tvDeliveryFee.text = mContext.getString(R.string.to_be_determined)
                         tvDeliveryFee.textSize = 16f
                         tvSar.visibility = View.GONE
-                    }else
+                    } else {
                         tvDeliveryFee.text = item?.finalTotal?.toString()
+                        tvDeliveryFee.textSize = 26f
+                        tvSar.visibility = View.VISIBLE
+                    }
                 }
-                else -> tvDeliveryFee.text = item?.finalTotal?.toString()
+                else -> {
+                    tvDeliveryFee.text = item?.finalTotal?.toString()
+                    tvDeliveryFee.textSize = 26f
+                    tvSar.visibility = View.VISIBLE
+                }
             }
 
             tvDistanceFromStoreToClient.text = item?.getFromStoreToClientDistanceFormat()
@@ -76,7 +81,7 @@ class OrderPanelAdapterV1(
                 LocationDeterminedLaterDialog(context).showDialog(context.getString(R.string.location_determined_later_merchant))
             }
 
-            tvDistanceFromCourierToStore.text =  item?.getFromCourierToStoreDistanceFormat(currentLatLng?.let { LatLng(it.latitude, it.longitude) })
+            tvDistanceFromCourierToStore.text = item?.getFromCourierToStoreDistanceFormat(currentLatLng?.let { LatLng(it.latitude, it.longitude) })
 
             tvDistanceFromCourierToClient.text = item?.getFromCourierToClientDistanceFormat(currentLatLng?.let { LatLng(it.latitude, it.longitude) })
 
