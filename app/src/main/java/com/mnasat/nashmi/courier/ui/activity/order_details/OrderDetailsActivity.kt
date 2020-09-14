@@ -9,6 +9,7 @@ import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.core.content.ContextCompat
@@ -415,7 +416,7 @@ class OrderDetailsActivity :
             orderType = response?.response?.order?.orderType?.toInt()
             pickupGeoLocation = response?.response?.order?.pickupGeoLocation
             dropOffGeoLocation = response?.response?.order?.dropOffGeoLocation
-            storeId = response?.response?.store?.id
+            storeId = response?.response?.order?.store?.id
             deliveryFee = response?.response?.order?.deliveryFee
 
             profilePictureUrl = response?.response?.order?.buyerInfo?.profilePictureUrl
@@ -451,6 +452,7 @@ class OrderDetailsActivity :
             pickupGeoLocation = response?.response?.order?.pickupGeoLocation
             dropOffGeoLocation = response?.response?.order?.dropOffGeoLocation
             storeId = response?.response?.order?.storeId
+
             deliveryFee = response?.response?.order?.deliveryFee
             profilePictureUrl = response?.response?.user?.profilePictureUrl
             orderStatus = response?.response?.order?.orderStatus
