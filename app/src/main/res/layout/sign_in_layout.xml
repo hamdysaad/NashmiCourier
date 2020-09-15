@@ -75,7 +75,6 @@
                 android:layoutDirection="ltr"
                 app:ccp_showNameCode="false"
                 app:ccp_textSize="12.42sp"
-                app:ccp_customMasterCountries="SA,EG"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintLeft_toLeftOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />

@@ -23,6 +23,11 @@ val BANK_ALAHLI_ID = when (com.mnasat.nashmi.courier.BuildConfig.QA) {
     else ->  BANK_ALAHLI_ALPHA // live
 }
 
+val customCountryCodes = when (com.mnasat.nashmi.courier.BuildConfig.QA) {
+    0, 1 -> "SA,EG" // dev && stage
+    else -> "SA" // live
+}
+
 
 //const val BANK_ALAHLI_ID = "047a9707-8bd5-40ad-be8d-0ca5263609d1" // live
 //const val BANK_ALAHLI_ID = "00612720-ca7f-4f25-974e-c4e86a27de95" // dev && stage

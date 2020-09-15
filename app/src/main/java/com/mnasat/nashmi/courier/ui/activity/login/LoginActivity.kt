@@ -21,7 +21,9 @@ import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActi
 import com.mnasat.nashmi.courier.ui.activity.verification.VerificationActivity
 import com.mnasat.nashmi.courier.utilis.*
 import dmax.dialog.SpotsDialog
+import kotlinx.android.synthetic.main.activity_change_phone_number.*
 import kotlinx.android.synthetic.main.sign_in_layout.*
+import kotlinx.android.synthetic.main.sign_in_layout.btnNext
 import org.json.JSONObject
 import org.koin.android.ext.android.inject
 import java.util.*
@@ -53,6 +55,8 @@ class LoginActivity : BaseActivity() {
         setContentView(R.layout.sign_in_layout)
         remoteConfig = initFireBaseRemoteConfig()
         dialog = SpotsDialog.Builder().setCancelable(false).setTheme(R.style.CustomSpotDialog).setContext(this).build()
+
+        tvCountryCode.setCustomMasterCountries(customCountryCodes)
 
         btn_langauge.setOnClickListener {
             changeLanguage()
