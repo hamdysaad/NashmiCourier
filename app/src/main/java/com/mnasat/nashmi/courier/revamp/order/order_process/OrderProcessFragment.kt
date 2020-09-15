@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.TextView
 import androidx.annotation.ColorRes
@@ -88,6 +89,18 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
             changeStatusBtnBahavoir = defaultChangeStatusBtnBahavoir
 
+        }
+    }
+
+    private fun checkIfInvoiceIssuedUpdateToPickUp(order: OrderModel?) {
+        when (order?.orderType) {
+            OrderType.NORMAL.type, OrderType.GROCERY.type, OrderType.PHARMACY.type -> {
+                if (order.price != -1.0) {
+                    if (order.orderStatus ?: 0 < OrderStateEnum.PICKUP.status) {
+                        orderProcessViewModel.changeState()
+                    }
+                }
+            }
         }
     }
 
@@ -195,7 +208,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 //                                        if (!isDriverInRange(it.latitude, it.longitude, order?.dropOffLocation?.latitude, order?.dropOffLocation?.longitude)) {
 //                                            doToast(requireActivity(), getString(R.string.change_status_customer))
 //                                        } else
-                                            defaultChangeStatusBtnBahavoir?.onClick()
+                                        defaultChangeStatusBtnBahavoir?.onClick()
                                     }
                                 }
                             }
@@ -736,6 +749,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                         activity?.onBackPressed()
                         return@Observer
                     }
+
+                    checkIfInvoiceIssuedUpdateToPickUp(it?.data?.orderModel)
+
 
 //                    if ((it.data?.orderModel?.orderStatus ?: OrderStateEnum.ASSIGNING_DRIVER.status) < OrderStateEnum.DriverAssigned.status) {
 //                        doToast(requireContext(), getString(R.string.order_assigned_to_another_driver))
