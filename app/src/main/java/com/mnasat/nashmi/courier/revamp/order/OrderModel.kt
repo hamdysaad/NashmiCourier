@@ -4,7 +4,6 @@ import android.os.Parcelable
 import com.google.android.gms.maps.model.LatLng
 import com.google.gson.annotations.SerializedName
 import com.mnasat.nashmi.courier.utilis.calcDistanceBetweenTwoLocations
-import com.mnasat.nashmi.courier.utilis.round
 import kotlinx.android.parcel.Parcelize
 import java.io.Serializable
 
@@ -16,18 +15,18 @@ open class OrderModel(
         var distanceToPickup: Float = 0f,
 
         @SerializedName(alternate = arrayOf("BuyerInfo"), value = "buyerInfo")
-        var buyerInfo : BuyerInfoModel ?= null,
+        var buyerInfo: BuyerInfoModel? = null,
 
         @SerializedName(alternate = arrayOf("PickupLocation"), value = "pickupLocation")
-        var pickupLocation : PickupLocation ?= null,
+        var pickupLocation: PickupLocation? = null,
 
         @SerializedName(alternate = arrayOf("PickupLocationDetails"), value = "pickupLocationDetails")
-        var pickupLocationDetails : String ? = null,
+        var pickupLocationDetails: String? = null,
 
         @SerializedName(alternate = arrayOf("PickupGeoLocation"), value = "pickupGeoLocation")
-        var pickupGeoLocation : String ? = null,
+        var pickupGeoLocation: String? = null,
 
-        @SerializedName(alternate = arrayOf("OrderId" , "Id"), value = "id")
+        @SerializedName(alternate = arrayOf("OrderId", "Id"), value = "id")
         var id: String? = null,
 
         @SerializedName(alternate = arrayOf("Details"), value = "details")
@@ -85,7 +84,7 @@ open class OrderModel(
         var orderType: Int? = null,
 
         @SerializedName(alternate = arrayOf("ExtraFee"), value = "extraFee")
-        var extraFee : Double = 0.0,
+        var extraFee: Double = 0.0,
 
         @SerializedName(alternate = arrayOf("StoreDiscount"), value = "storeDiscount")
         var storeDiscount: Double? = null,
@@ -94,22 +93,22 @@ open class OrderModel(
         var finalTotal: Double? = null,
 
         @SerializedName(alternate = arrayOf("StoreReceivables"), value = "storeReceivables")
-        var storeReceivables : Double = 0.0,
+        var storeReceivables: Double = 0.0,
 
         @SerializedName(alternate = arrayOf("ExtraStoreFee"), value = "extraStoreFee")
-        var extraStoreFee : Double? = 0.0,
+        var extraStoreFee: Double? = 0.0,
 
         @SerializedName(alternate = arrayOf("Items"), value = "items")
         var items: List<OrderItemModel>? = null,
 
         @SerializedName(alternate = arrayOf("IsDelivered"), value = "isDelivered")
-        var isDelivered  : Boolean = false,
+        var isDelivered: Boolean = false,
 
         @SerializedName(alternate = arrayOf("IsPaid"), value = "isPaid")
-        var isPaid  : Boolean = false,
+        var isPaid: Boolean = false,
 
         @SerializedName(alternate = arrayOf("PaymentType"), value = "paymentType")
-        var paymentType : Int = 0
+        var paymentType: Int = 0
 
 ) : Serializable, Parcelable {
 
@@ -119,10 +118,10 @@ open class OrderModel(
     }
 
     fun getFromStoreToClientDistanceFormat(): CharSequence? {
-        return  String.format("%.1f" , distance)
+        return String.format("%.1f", distance)
     }
 
-    fun getFromCourierToStoreDistanceFormat(currentLocaion : LatLng? ): CharSequence? {
+    fun getFromCourierToStoreDistanceFormat(currentLocaion: LatLng?): CharSequence? {
 
         currentLocaion ?: return "0.0"
 
@@ -134,10 +133,10 @@ open class OrderModel(
         )
 
 
-        return  String.format("%.1f" , distance)
+        return String.format("%.1f", distance)
     }
 
-    fun getFromCourierToClientDistanceFormat(currentLocaion : LatLng?): CharSequence? {
+    fun getFromCourierToClientDistanceFormat(currentLocaion: LatLng?): CharSequence? {
         currentLocaion ?: return "0.0"
 
         val distance = calcDistanceBetweenTwoLocations(
@@ -148,10 +147,10 @@ open class OrderModel(
         )
 
 
-        return  String.format("%.1f" , distance)
+        return String.format("%.1f", distance)
     }
 
-    fun getOrderTypeEnum(): OrderType = when(orderType){
+    fun getOrderTypeEnum(): OrderType = when (orderType) {
 
         OrderType.NORMAL.type -> OrderType.NORMAL
         OrderType.GROCERY.type -> OrderType.GROCERY
@@ -167,7 +166,17 @@ open class OrderModel(
 
     fun isOrderCompleted(): Boolean = orderStatus == OrderStateEnum.DELIVERED.status
 
-
+    fun shouldUpdateOrderToPickingUp(): Boolean {
+        when (orderType) {
+            OrderType.NORMAL.type, OrderType.GROCERY.type, OrderType.PHARMACY.type -> {
+                if (price != -1.0 && orderStatus ?: 0 < OrderStateEnum.PICKUP.status) {
+                    return true
+                }
+                return false
+            }
+            else -> return false
+        }
+    }
 
 }
 

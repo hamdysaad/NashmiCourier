@@ -21,7 +21,7 @@ class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService)
 
     val orderRefreshLivedata = MutableLiveData<AbstractOrderStep?>()
 
-    private var currentStep : AbstractOrderStep? = null
+    private var currentStep: AbstractOrderStep? = null
 
     //r E/testSocket: USER_ORDER__PAID_CONFIRMATION listener={"orderId":"cd862bda-ff76-445e-9570-f8d73e965ee6","isPaid":null}
 
@@ -32,11 +32,11 @@ class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService)
 
         val isPaidConfirmation = signalRService.userOrderPaidConfirmation
 
-        orderPaidConfirmation.addSource(isPaidConfirmation){
+        orderPaidConfirmation.addSource(isPaidConfirmation) {
 
             val isPaid = it?.getAsJsonPrimitive("orderId")?.asString?.toString().equals(currentStep?.orderModel?.id)
 
-            if(isPaid){
+            if (isPaid) {
                 currentStep?.orderModel?.isPaid = true
             }
 
@@ -44,7 +44,7 @@ class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService)
 
         }
 
-        orderPaidConfirmation.addSource(signalRService.userOrderPaymentTypeUpdated){
+        orderPaidConfirmation.addSource(signalRService.userOrderPaymentTypeUpdated) {
 
             val isPaid = it?.getAsJsonPrimitive("orderId")?.asString?.toString().equals(currentStep?.orderModel?.id)
 
@@ -54,11 +54,11 @@ class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService)
 
         val isUserOrderRecieveConfirmation = signalRService.userOrderDeliveredConfirmation
 
-        orderDeliveredConfirmation.addSource(isUserOrderRecieveConfirmation){
+        orderDeliveredConfirmation.addSource(isUserOrderRecieveConfirmation) {
 
             val isDelivered = it?.get("orderId")?.asString?.toString().equals(currentStep?.orderModel?.id)
 
-            if(isDelivered){
+            if (isDelivered) {
                 currentStep?.orderModel?.isDelivered = true
             }
 
@@ -67,32 +67,32 @@ class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService)
     }
 
     fun getCurrenctStep(): AbstractOrderStep? {
-       return currentStep
+        return currentStep
     }
 
-    fun changeOrderState(orderModel: OrderModel?) : MediatorLiveData<Resource<AbstractOrderStep?>> {
+    fun changeOrderState(orderModel: OrderModel?): MediatorLiveData<Resource<AbstractOrderStep?>> {
 
         val liveData = MediatorLiveData<Resource<AbstractOrderStep?>>()
 
         val nextStep = getCurrenctStep()?.getNextStep(orderModel)
 
 
-        if(nextStep == null){
-            liveData.value = Resource.error<AbstractOrderStep>("Order Finished" , null)
+        if (nextStep == null) {
+            liveData.value = Resource.error<AbstractOrderStep>("Order Finished", null)
             return liveData
         }
 
         val orderStatusUpdated = nextStep.updateState()
 
-        liveData.addSource(orderStatusUpdated){
+        liveData.addSource(orderStatusUpdated) {
 
-            if(it.status == Status.SUCCESS){
+            if (it.status == Status.SUCCESS) {
                 currentStep = nextStep
                 orderModel?.orderStatus = currentStep?.getOrderStateEnum()?.status
                 currentStep?.orderType = orderModel?.getOrderTypeEnum() ?: OrderType.NORMAL
                 liveData.value = Resource.success(currentStep)
-            }else{
-                liveData.value = Resource(it.status , null , it.message)
+            } else {
+                liveData.value = Resource(it.status, null, it.message)
             }
         }
 
@@ -104,38 +104,38 @@ class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService)
 
         Timber.e("it.status ${it.status}")
 
-        if(it.status != Status.SUCCESS){
-            return Resource(it.status , null , it.message)
+        if (it.status != Status.SUCCESS) {
+            return Resource(it.status, null, it.message)
         }
 
 
         val orderModel = it.data
 
-        currentStep = when(orderModel?.orderStatus){
+        currentStep = when (orderModel?.orderStatus) {
 
-            OrderStateEnum.DriverAssigned.status -> OrderAcceptanceStep(orderModel , orderRepo)
-            OrderStateEnum.PICKUP.status -> OrderPickupStep(orderModel , orderRepo)
-            OrderStateEnum.DELIVERING.status -> OrderDeliveringStep(orderModel , orderRepo)
-            OrderStateEnum.DELIVERED.status -> OrderDeliveredStep(orderModel , orderRepo)
+            OrderStateEnum.DriverAssigned.status -> OrderAcceptanceStep(orderModel, orderRepo)
+            OrderStateEnum.PICKUP.status -> OrderPickupStep(orderModel, orderRepo)
+            OrderStateEnum.DELIVERING.status -> OrderDeliveringStep(orderModel, orderRepo)
+            OrderStateEnum.DELIVERED.status -> OrderDeliveredStep(orderModel, orderRepo)
 
-            else -> OrderDeliveredStep(orderModel , orderRepo)
+            else -> OrderDeliveredStep(orderModel, orderRepo)
 
         }
 
-        currentStep?.orderType =  orderModel?.getOrderTypeEnum() ?: OrderType.NORMAL
+        currentStep?.orderType = orderModel?.getOrderTypeEnum() ?: OrderType.NORMAL
 
-        return Resource(it.status , currentStep , it.message)
+        return Resource(it.status, currentStep, it.message)
 
     }
 
 
-    fun sendIssueInvoice(issueInvoiceModel : IssueInvoiceModel):  MediatorLiveData<Resource<AbstractOrderStep?>> {
+    fun sendIssueInvoice(issueInvoiceModel: IssueInvoiceModel): MediatorLiveData<Resource<AbstractOrderStep?>> {
         val liveData = MediatorLiveData<Resource<AbstractOrderStep?>>()
 
         val orderModel = currentStep?.orderModel
 
-        if(issueInvoiceModel.orderId == null){
-            liveData.value = Resource.error<AbstractOrderStep>("Order Finished" , null)
+        if (issueInvoiceModel.orderId == null) {
+            liveData.value = Resource.error<AbstractOrderStep>("Order Finished", null)
             return liveData
         }
 
@@ -143,17 +143,30 @@ class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService)
         Timber.e("sendIssueInvoice getOrder()?.id ${issueInvoiceModel?.orderId}")
 
         //Socket invoke method
-        val orderStatusUpdated =  orderRepo.invokeSendIssueInvoice(issueInvoiceModel)
+        val orderStatusUpdated = orderRepo.invokeSendIssueInvoice(issueInvoiceModel)
 
-        liveData.addSource(orderStatusUpdated){
+        liveData.addSource(orderStatusUpdated) {
 
-            if(it.status == Status.SUCCESS){
+            if (it.status == Status.SUCCESS) {
                 orderModel?.orderStatus = currentStep?.getOrderStateEnum()?.status
                 orderModel?.price = issueInvoiceModel.invoicePrice?.toDouble()
-                liveData.value = Resource.success(currentStep)
-                orderRefreshLivedata.value = currentStep
-            }else{
-                liveData.value = Resource(it.status , null , it.message)
+
+                if (orderModel?.shouldUpdateOrderToPickingUp() == true)
+                    liveData.addSource(changeOrderState(orderModel)) {
+                        if (it.status == Status.SUCCESS) {
+                            liveData.value = Resource.success(currentStep)
+                            orderRefreshLivedata.value = currentStep
+                        } else
+                            liveData.value = Resource(it.status, null, it.message)
+                    }
+                else {
+                    liveData.value = Resource.success(currentStep)
+                    orderRefreshLivedata.value = currentStep
+                }
+
+
+            } else {
+                liveData.value = Resource(it.status, null, it.message)
             }
         }
 
@@ -165,11 +178,11 @@ class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService)
     }
 
     fun sendUpdateLocation(request: SendDriverLocationModel) {
-        signalRService.invokeMethod(UPDATE_DRIVER_LOCATION, request.apply { orderId = currentStep?.orderModel?.id } , {} , {})
+        signalRService.invokeMethod(UPDATE_DRIVER_LOCATION, request.apply { orderId = currentStep?.orderModel?.id }, {}, {})
     }
 
     fun cancelOrderBySocket(it: CancelOrderModel): LiveData<Resource<Boolean?>> {
-        return orderRepo.cancelOrderBySocket(it ){
+        return orderRepo.cancelOrderBySocket(it) {
             finishOrder()
         }
 

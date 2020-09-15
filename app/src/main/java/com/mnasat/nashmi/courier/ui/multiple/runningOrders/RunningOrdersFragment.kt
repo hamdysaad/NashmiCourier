@@ -16,10 +16,13 @@ import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.newRunningOrders.Response
 import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
+import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessViewModel
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
-import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.utilis.NotificationType
+import com.mnasat.nashmi.courier.utilis.goToWhatsappIfNotInContacts
+import com.mnasat.nashmi.courier.utilis.makeCall
 import kotlinx.android.synthetic.main.fragment_running_orders.*
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -28,6 +31,7 @@ import timber.log.Timber
 
 class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAdapter.OnOrderClickListener {
 
+    val orderProcessViewModel by viewModel<OrderProcessViewModel>()
 
     private var orders = mutableListOf<Response>()
 
@@ -60,7 +64,7 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
         swipeRefreshLayout.setOnRefreshListener { refresh() }
     }
 
-     fun refresh() {
+    fun refresh() {
         getRunningOrders()
     }
 
@@ -238,7 +242,8 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     override fun onAttach(context: Context) {
         super.onAttach(context)
 
-        if(context is MainActivity)
+        if (context is MainActivity)
             context.runningOrderFragment = this
     }
+
 }
