@@ -763,6 +763,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
         getCurrentLocation { location ->
             location?.let {
                 currentLatLng = LatLng(it.latitude, it.longitude)
+                updateMap()
                 getHeatMapAPI(location)
             }
         }
