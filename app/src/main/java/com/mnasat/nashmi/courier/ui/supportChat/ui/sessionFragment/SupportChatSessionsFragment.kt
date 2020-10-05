@@ -16,7 +16,6 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.ChatMessageType
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.supportChat.model.SessionStatus
-import com.mnasat.nashmi.courier.ui.supportChat.socket.SupportChatSocketService
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.SupportSocketViewModel
 import com.mnasat.nashmi.courier.utilis.CHAT_SESSION_DATA
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils

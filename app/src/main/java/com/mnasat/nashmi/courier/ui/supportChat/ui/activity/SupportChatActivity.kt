@@ -16,8 +16,6 @@ import com.mnasat.nashmi.courier.service.GeneralConnectivityReceiver
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.supportChat.model.FloatingButtonObserver
 import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
-import com.mnasat.nashmi.courier.ui.supportChat.socket.SupportChatSocketService
-import com.mnasat.nashmi.courier.ui.supportChat.socket.startSupportChatSocketService
 import com.mnasat.nashmi.courier.utilis.ARG_LAUNCH_SUPPORT
 import com.mnasat.nashmi.courier.utilis.CHAT_SESSION_DATA
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils

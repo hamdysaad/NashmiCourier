@@ -4,11 +4,11 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
-import com.microsoft.signalr.Action1
 import com.mnasat.nashmi.courier.finalSupportSocket.SupportSignalRService
-import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.ui.supportChat.model.SendMessageRequest
-import com.mnasat.nashmi.courier.ui.supportChat.socket.SupportChatSocketService
+import com.mnasat.nashmi.courier.utilis.ORDER_ID
+import com.mnasat.nashmi.courier.utilis.ORDER_NUMBER
+import com.mnasat.nashmi.courier.utilis.SUPPORT_SEND_MESSAGE
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
 
