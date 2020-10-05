@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.ui.supportChat.ui.sessionFragment
 
 import android.os.Bundle
 import android.os.Handler
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -64,6 +65,7 @@ class SupportChatSessionsFragment : BaseFragment(), ChatSessionsAdapter.OnChatSe
 
     private fun listenReceivedMessage() {
         socketViewModel.receivedMessage.observe(viewLifecycleOwner, androidx.lifecycle.Observer { responseObject ->
+            Log.d("TestingSupport ", "json "+responseObject.toString())
             val msgResponse = Parser.getSupportChatMessageFromJson(responseObject!!)
             for (i in 0 until chatSessionList.size) {
                 if (chatSessionList[i].id == msgResponse.chatSessionId) {

@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
 import com.microsoft.signalr.Action1
+import com.mnasat.nashmi.courier.finalSupportSocket.SupportSignalRService
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.ui.supportChat.model.SendMessageRequest
 import com.mnasat.nashmi.courier.ui.supportChat.socket.SupportChatSocketService
@@ -17,9 +18,10 @@ class SupportSocketViewModel : ViewModel() {
     val receivedMessage = MutableLiveData<JsonObject>()
     val closedSession = MutableLiveData<String>()
 
+    var supportSocketInstance = SupportSignalRService.getInstance()
 
     fun listenReceiveMessage() {
-        SupportChatSocketService.instance?.supportReceiveMessage!!.subscribeOn(Schedulers.io())
+        supportSocketInstance?.supportReceiveMessage!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
                     receivedMessage.postValue(it)
@@ -29,17 +31,17 @@ class SupportSocketViewModel : ViewModel() {
     }
 
     fun sendMessage(request: SendMessageRequest) {
-        request.connectionId = SupportChatSocketService.connectionId
+        request.connectionId = supportSocketInstance?.getConnId()
 //        if (OrderStatePrefs.hasOrder()) {
         request.orderId = FastSave.getInstance().getString(ORDER_ID, "")
         request.orderNumber = FastSave.getInstance().getString(ORDER_NUMBER, "")
 //        }
-        SupportChatSocketService.instance?.sendMessage(SUPPORT_SEND_MESSAGE, request)
+        supportSocketInstance?.invokeMethod(SUPPORT_SEND_MESSAGE, request, {}, {})
     }
 
 
     fun listenCloseSession() {
-        SupportChatSocketService.instance?.closedMessage!!.subscribeOn(Schedulers.io())
+        supportSocketInstance?.closedMessage!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
                     val sessionId = it!!.get("id").asString

@@ -298,6 +298,8 @@ fun SignalRService.subscribeConnectionInfo() {
 
         try {
             SignalRService.connectionId = infoObject?.get("connectionId")!!.asString
+            Log.d("TestingConnectionId ", "signal r listeners id = "+ SignalRService.connectionId)
+
         }catch (ex : Exception){
             ex.printStackTrace()
 //            openSocket()

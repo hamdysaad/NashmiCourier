@@ -150,12 +150,12 @@ object Parser {
 
     fun getSupportChatMessageFromJson(jsonObject: JsonObject): ReceiveMessageResponse {
         val messageResponse = ReceiveMessageResponse()
-        messageResponse.chatSessionId = jsonObject.get("chatSessionId").asString
-        messageResponse.chatSessionNumber = jsonObject.get("chatSessionNumber").asString
-        messageResponse.id = jsonObject.get("id").asString
-        messageResponse.meesageType = jsonObject.get("meesageType").asInt
-        messageResponse.senderType = jsonObject.get("senderType").asInt
-        messageResponse.messageDate = jsonObject.get("messageDate").asString
+        messageResponse.chatSessionId =  jsonObject.get("chatSessionId")?.asString ?: ""
+        messageResponse.chatSessionNumber = jsonObject.get("chatSessionNumber")?.asString ?: ""
+        messageResponse.id = jsonObject.get("id")?.asString ?: ""
+        messageResponse.meesageType = jsonObject.get("meesageType")?.asInt ?: 0
+        messageResponse.senderType = jsonObject.get("senderType")?.asInt ?: 0
+        messageResponse.messageDate = jsonObject.get("messageDate")?.asString ?: ""
 
         when (messageResponse.meesageType) {
             MessageResponse.TEXT -> {

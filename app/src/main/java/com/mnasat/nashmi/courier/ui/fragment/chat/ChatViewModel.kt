@@ -67,7 +67,7 @@ class ChatViewModel(val repo :  ChatFragmentRepo) : ViewModel() {
 
     fun sendMessage(request: MessageRequest) {
 
-        request.connectionId = SignalRService.connectionId
+        request.connectionId = SignalRService().getConnId()
         request.isDriver = true
 
         sendChatMessageReq.value = request

@@ -17,8 +17,8 @@ import kotlinx.coroutines.launch
 fun SupportChatSocketService.initialListener(auth: Auth) {
     subscribeConnectionInfo()
     subscribeSocketError(auth)
-    supportReceiveMessage()
-    closedMessage()
+//    supportReceiveMessage()
+//    closedMessage()
 
 }
 

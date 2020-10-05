@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.service.signalr
 
+import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.App_base.auth.Auth
 import base.shgardi.basestructure.App_base.auth.AuthData
@@ -25,7 +26,7 @@ import org.koin.core.KoinComponent
 import org.koin.core.inject
 import timber.log.Timber
 
-class SignalRService : KoinComponent {
+open class SignalRService : KoinComponent {
 
 
     var onSocketErrorHandler: ((JsonObject) -> Unit)? = null
@@ -71,6 +72,8 @@ class SignalRService : KoinComponent {
         private var instance: SignalRService? = null
         var connectionId: String = ""
 
+
+
         //start service from any activity
         @Synchronized
         fun getInstance(): SignalRService? {
@@ -82,6 +85,10 @@ class SignalRService : KoinComponent {
             return instance
         }
 
+    }
+
+    open fun getConnId(): String?{
+        return connectionId
     }
 
     internal inline fun <reified T> subscribe(event: String, callback: Action1<T>) {
@@ -114,13 +121,13 @@ class SignalRService : KoinComponent {
         Timber.e("openSocket")
 
         try {
-            hubConnection = HubConnectionBuilder.create(SOCKET_URL)
+            hubConnection = HubConnectionBuilder.create(getSocketUrl())
                     .withAccessTokenProvider(Single.just(auth.getAccessToken()))
                     .shouldSkipNegotiate(true)
                     .build()
 
 
-            initialListener()
+            listenMethods()
 
             Timber.e("connecting...")
             hubConnection?.start()?.blockingAwait()
@@ -153,6 +160,14 @@ class SignalRService : KoinComponent {
 
             if(count < 20 ) onExceptionConnection(e , count + 1)
         }
+    }
+
+    open fun getSocketUrl(): String? {
+        return SOCKET_URL
+    }
+
+    open fun listenMethods() {
+        initialListener()
     }
 
     @Synchronized
@@ -233,6 +248,7 @@ class SignalRService : KoinComponent {
 
                 } catch (e: Exception) {
                     e.printStackTrace()
+                    Timber.e("$SOCKET_TAG  ${e.localizedMessage}")
                     Timber.e("$SOCKET_TAG socket not connected : $event")
 
                     if (count > 10) {
