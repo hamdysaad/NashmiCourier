@@ -524,7 +524,7 @@
     <string name="license_photo">صورة الرخصة </string>
     <string name="upload_license_image">ارفع صورة الرخصة</string>
     <string name="confirm_client_message">قبل المغادرة اطلب من العميل تاكيد استلام الطلب من خلال تطبيق هاتفة حتي يتم انهاء الطلب</string>
-    <string name="client_pay_online">قام العميل بالدفع اليكترونينا</string>
+    <string name="client_pay_online">قام العميل بالدفع الكترونيا</string>
     <string name="pay_online_message">سيتم اضافة كامل مبلغ الطلب  الى المحفظة عندك بعد تاكيد الاستلام</string>
     <string name="client_pay_online_with_wallet">دفع العميل من خلال المحفظة الالكترونية</string>
     <string name="client_pay_online_with_bank">دفع العميل من خلال البنك</string>
