@@ -150,6 +150,7 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
                     item?.orderType == OrderType.MERCHANT ||
                     item?.orderType == OrderType.PACKAGE ||
                     item?.orderType == OrderType.SERVE ||
+                    item?.orderType == OrderType.FOOD ||
                     item?.isInvoiceIssued == true -> return true
         }
 
