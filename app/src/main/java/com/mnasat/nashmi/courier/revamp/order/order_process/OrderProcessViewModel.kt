@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.revamp.order.order_process
 
+import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Transformations
 import androidx.lifecycle.ViewModel
@@ -77,15 +78,10 @@ class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderPro
     val initializeOrderRes = Transformations.map(orderDetailsRes) {
         Timber.e("status ${it.status}")
         orderModel = it.data
-
-        //todo parse item orderDetail
-
-//        if (orderModel?.items?.isNotEmpty() == true)
-//            orderModel?.items?.forEach {
-//                if (it.itemDetail?.isNotEmpty() == true)
-//                    Parser.parseItemDetails(it.itemDetail!!)
-//            }
-
+        it.data?.items?.forEach {
+        Log.d("TestingDetails", "orderDetail response ${it.itemDetail}")
+            Parser.parseItemDetails(it.itemDetail ?: "")
+        }
 
         clearMessageChat()
         orderProcess.initializeOrderProcess(it)

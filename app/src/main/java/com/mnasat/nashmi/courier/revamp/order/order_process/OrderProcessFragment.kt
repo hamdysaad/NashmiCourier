@@ -761,6 +761,11 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                         activity?.onBackPressed()
                         return@Observer
                     }
+                    it?.data?.orderModel?.items?.forEach {
+                        Log.d("TestingDetails", "quantity ${it.itemDetailsModel?.quantity}")
+                        Log.d("TestingDetails", "details ${it.itemDetailsModel?.itemDetails}")
+                    }
+
 
                     checkIfInvoiceIssuedUpdateToPickUp(it?.data?.orderModel)
 

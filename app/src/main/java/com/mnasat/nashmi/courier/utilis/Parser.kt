@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.utilis
 
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng
+import com.google.gson.Gson
 import com.google.gson.JsonNull
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.data.Courier
@@ -427,11 +428,6 @@ object Parser {
     }
 
     fun parseItemDetails(itemDetail: String): OrderItemDetailsModel? {
-        val jsonObject: JSONObject? = JSONObject(itemDetail)
-        val orderItemDetailsModel : OrderItemDetailsModel = OrderItemDetailsModel()
-
-        return orderItemDetailsModel
+        return Gson().fromJson(itemDetail, OrderItemDetailsModel::class.java)
     }
-
-
 }

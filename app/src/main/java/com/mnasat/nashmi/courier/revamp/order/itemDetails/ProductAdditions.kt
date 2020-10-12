@@ -1,7 +1,10 @@
 package com.mnasat.nashmi.courier.revamp.order.itemDetails
 
+import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
+import kotlinx.android.parcel.Parcelize
 
+@Parcelize
 data class ProductAdditions(
 
 
@@ -21,4 +24,4 @@ data class ProductAdditions(
         var isSelected: Boolean? = false
 
 
-)
+): Parcelable
