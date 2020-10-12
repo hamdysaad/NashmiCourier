@@ -386,6 +386,16 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     }
 
+
+    val orderFoodViewHolder = object : IOrderTypeView {
+        override fun update(order: OrderModel?) {
+            Timber.e("ordersType ${order?.orderType}")
+        }
+
+    }
+
+
+
     private fun hideStoreMapIcon() {
         linearStoreGoogleMap?.visibility = View.GONE
     }
@@ -415,6 +425,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         put(OrderType.GROCERY, orderGroceryViewHandler)
         put(OrderType.PHARMACY, orderPharamacyViewHandler)
         put(OrderType.INTEGRATION, orderIntegrationViewHandler)
+        put(OrderType.FOOD, orderFoodViewHolder)
     }
 
     private fun finishOrder(order: OrderModel?) {
