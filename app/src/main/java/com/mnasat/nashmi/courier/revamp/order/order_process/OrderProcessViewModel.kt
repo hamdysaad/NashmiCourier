@@ -12,6 +12,7 @@ import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.model.rate.RateUserResponse
 import com.mnasat.nashmi.courier.model.send_driver_location.Location
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
+import com.mnasat.nashmi.courier.revamp.order.OrderItemModel
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.OrderProcess
 import com.mnasat.nashmi.courier.revamp.order.OrderRepo
@@ -78,9 +79,8 @@ class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderPro
     val initializeOrderRes = Transformations.map(orderDetailsRes) {
         Timber.e("status ${it.status}")
         orderModel = it.data
-        it.data?.items?.forEach {
-        Log.d("TestingDetails", "orderDetail response ${it.itemDetail}")
-            Parser.parseItemDetails(it.itemDetail ?: "")
+        it.data?.items?.forEach { orderItemModel: OrderItemModel ->
+           orderItemModel.itemDetailsModel =  Parser.parseItemDetails(orderItemModel.itemDetail ?: "")
         }
 
         clearMessageChat()

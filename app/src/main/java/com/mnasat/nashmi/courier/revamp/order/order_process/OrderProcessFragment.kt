@@ -396,7 +396,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
 
-
     private fun hideStoreMapIcon() {
         linearStoreGoogleMap?.visibility = View.GONE
     }
@@ -761,10 +760,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                         activity?.onBackPressed()
                         return@Observer
                     }
-                    it?.data?.orderModel?.items?.forEach {
-                        Log.d("TestingDetails", "quantity ${it.itemDetailsModel?.quantity}")
-                        Log.d("TestingDetails", "details ${it.itemDetailsModel?.itemDetails}")
-                    }
+
 
 
                     checkIfInvoiceIssuedUpdateToPickUp(it?.data?.orderModel)
