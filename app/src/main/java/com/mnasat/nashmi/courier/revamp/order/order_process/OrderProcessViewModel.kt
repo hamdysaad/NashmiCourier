@@ -77,6 +77,16 @@ class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderPro
     val initializeOrderRes = Transformations.map(orderDetailsRes) {
         Timber.e("status ${it.status}")
         orderModel = it.data
+
+        //todo parse item orderDetail
+
+//        if (orderModel?.items?.isNotEmpty() == true)
+//            orderModel?.items?.forEach {
+//                if (it.itemDetail?.isNotEmpty() == true)
+//                    Parser.parseItemDetails(it.itemDetail!!)
+//            }
+
+
         clearMessageChat()
         orderProcess.initializeOrderProcess(it)
     }

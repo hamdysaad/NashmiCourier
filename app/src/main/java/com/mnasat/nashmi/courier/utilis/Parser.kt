@@ -15,6 +15,7 @@ import com.mnasat.nashmi.courier.model.compensation.questions.GetCompensationQue
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.*
 import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
 import com.mnasat.nashmi.courier.model.queue.QueueItem
+import com.mnasat.nashmi.courier.revamp.order.itemDetails.OrderItemDetailsModel
 import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.compensation.bean.*
 import com.mnasat.nashmi.courier.ui.supportChat.model.ReceiveMessageResponse
@@ -423,6 +424,13 @@ object Parser {
 
         return request
 
+    }
+
+    fun parseItemDetails(itemDetail: String): OrderItemDetailsModel? {
+        val jsonObject: JSONObject? = JSONObject(itemDetail)
+        val orderItemDetailsModel : OrderItemDetailsModel = OrderItemDetailsModel()
+
+        return orderItemDetailsModel
     }
 
 

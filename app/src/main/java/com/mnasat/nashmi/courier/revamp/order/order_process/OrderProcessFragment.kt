@@ -390,6 +390,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     val orderFoodViewHolder = object : IOrderTypeView {
         override fun update(order: OrderModel?) {
             Timber.e("ordersType ${order?.orderType}")
+
         }
 
     }

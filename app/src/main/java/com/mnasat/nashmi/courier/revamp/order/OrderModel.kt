@@ -109,7 +109,6 @@ open class OrderModel(
 
         @SerializedName(alternate = arrayOf("PaymentType"), value = "paymentType")
         var paymentType: Int = 0
-
 ) : Serializable, Parcelable {
 
 
