@@ -638,6 +638,8 @@
     <string name="to_be_determined">سيتم التحديد لاحقا</string>
     <string name="charge">شحن</string>
     <string name="invoice_available_after_adding_location">الفاتورة ستصبح متاحة بعد قيام العميل باضافة موقعه</string>
+    <string name="without">بدون</string>
+    <string name="add">اضافة</string>
 
 
 </resources>

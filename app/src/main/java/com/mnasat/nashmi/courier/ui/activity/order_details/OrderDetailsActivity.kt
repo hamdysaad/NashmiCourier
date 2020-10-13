@@ -219,6 +219,7 @@ class OrderDetailsActivity :
             if (it?.response == null)
                 return@Observer
 
+
             getDriveOrderState = it
             if (it.response?.order != null && it.response?.order?.invoiceImageUrl != null && it.response.order.invoiceImageUrl.isNotEmpty()) {
                 issueInvoiceImage = it.response.order.invoiceImageUrl
@@ -900,6 +901,9 @@ class OrderDetailsActivity :
                 if (getDriveOrderState?.response?.order?.items?.get(i)?.isExtra == true) {
                     extraStoresItemsNew.add(getDriveOrderState?.response?.order?.items?.get(i)!!)
                 } else {
+                    getDriveOrderState?.response?.order?.items?.get(i)?.itemDetailsModel =
+                            Parser.parseItemDetails(getDriveOrderState?.response?.order?.items?.get(i)?.itemDetail
+                            ?: "")
                     orderItemsNew.add(getDriveOrderState?.response?.order?.items?.get(i)!!)
                 }
             }

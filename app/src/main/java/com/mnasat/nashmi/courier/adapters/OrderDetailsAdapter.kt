@@ -43,6 +43,32 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+
+        if (!items[position].itemDetail.isNullOrEmpty()) {
+            if (!items[position].itemDetailsModel?.productRemoves.isNullOrEmpty()) {
+                holder.tvOptions.visibility = View.VISIBLE
+                items[position].itemDetailsModel?.productRemoves?.forEach {
+
+                    holder.tvOptions.text = "${if (holder.tvOptions.text.toString().isNullOrEmpty()) "" else "\n"} ${mContext.getString(R.string.without)} ${it.name}"
+                }
+
+            }
+            if (!items[position].itemDetailsModel?.productAdditions.isNullOrEmpty()) {
+                items[position].itemDetailsModel?.productAdditions?.forEach {
+                    holder.tvOptions.text = "${if (holder.tvOptions.text.toString().isNullOrEmpty()) "" else "\n"} ${mContext.getString(R.string.add)} ${it.name}"
+                }
+
+            }
+
+            if (!items[position].itemDetailsModel?.itemDetails.isNullOrEmpty()) {
+                holder.separator.visibility = View.VISIBLE
+                holder.tvExtraDetails.visibility = View.VISIBLE
+                holder.tvExtraDetails.text = items[position].itemDetailsModel?.itemDetails
+
+            }
+
+        }
+
         holder.tvQuantity.text = items[position].quantity.toString()
 
         holder.tvDetails.text = items[position].name
@@ -106,6 +132,9 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
 
     inner class ViewHolder(itemView: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView) {
         val tvQuantity: TextView = itemView.tv_quantity
+        val tvOptions: TextView = itemView.tvOptions
+        val tvExtraDetails: TextView = itemView.tvExtraDetails
+        val separator: View = itemView.view7
         val tvDetails: TextView = itemView.txtOrderName
         val ivOrderImage: ImageView = itemView.iv_order_image
         val view_bottom_separator: View = itemView.view_bottom_separator

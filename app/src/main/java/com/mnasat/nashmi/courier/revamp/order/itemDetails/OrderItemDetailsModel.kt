@@ -7,13 +7,13 @@ import java.io.Serializable
 
 @Parcelize
 data class OrderItemDetailsModel(
-        @SerializedName("listSkus")
+        @SerializedName("productSkus")
         var productSkus: List<ProductSkusItem>? = null,
 
-        @SerializedName("listAdditions")
+        @SerializedName("productAddtions")
         var productAdditions: List<ProductAdditions>? = null,
 
-        @SerializedName("listCanBeRemoved")
+        @SerializedName("productRemoves")
         var productRemoves: List<CanBeRemovedItem>? = null,
 
         @SerializedName("productOptions")
