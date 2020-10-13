@@ -617,6 +617,8 @@
     <string name="delivery_fee_discount">Delivery Fee Discount</string>
     <string name="to_be_determined">To be determined</string>
     <string name="ask_user_for_location">Communicate with the user to determine his location</string>
+    <string name="delivery">Delivery</string>
+    <string name="value">Value</string>
 
 
 </resources>
