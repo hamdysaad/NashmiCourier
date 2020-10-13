@@ -45,20 +45,34 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
 
         if (!items[position].itemDetail.isNullOrEmpty()) {
+            var textOptions = ""
+
+            if (!items[position].itemDetailsModel?.productAdditions.isNullOrEmpty()) {
+                holder.tvOptions.visibility = View.VISIBLE
+                for (i in items[position].itemDetailsModel?.productAdditions?.indices!!) {
+                    if (i == 0) {
+                        textOptions = "${mContext.getString(R.string.add)} "
+                    }
+                    textOptions += "${items[position].itemDetailsModel?.productAdditions?.get(i)?.name}${if (i != (items[position].itemDetailsModel?.productAdditions?.size ?: 1) - 1) ", " else ""}"
+
+                }
+            }
+
             if (!items[position].itemDetailsModel?.productRemoves.isNullOrEmpty()) {
                 holder.tvOptions.visibility = View.VISIBLE
-                items[position].itemDetailsModel?.productRemoves?.forEach {
+                if (textOptions.isNotEmpty())
+                    textOptions += " \n"
+                for (i in items[position].itemDetailsModel?.productRemoves?.indices!!) {
+                    if (i == 0) {
+                        textOptions += "${mContext.getString(R.string.without)} "
+                    }
+                    textOptions += "${items[position].itemDetailsModel?.productRemoves?.get(i)?.name}${if (i != (items[position].itemDetailsModel?.productRemoves?.size ?: 1) - 1) ", " else ""}"
 
-                    holder.tvOptions.text = "${if (holder.tvOptions.text.toString().isNullOrEmpty()) "" else "\n"} ${mContext.getString(R.string.without)} ${it.name}"
                 }
 
             }
-            if (!items[position].itemDetailsModel?.productAdditions.isNullOrEmpty()) {
-                items[position].itemDetailsModel?.productAdditions?.forEach {
-                    holder.tvOptions.text = "${if (holder.tvOptions.text.toString().isNullOrEmpty()) "" else "\n"} ${mContext.getString(R.string.add)} ${it.name}"
-                }
 
-            }
+            holder.tvOptions.text = textOptions
 
             if (!items[position].itemDetailsModel?.itemDetails.isNullOrEmpty()) {
                 holder.separator.visibility = View.VISIBLE
@@ -66,12 +80,15 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
                 holder.tvExtraDetails.text = items[position].itemDetailsModel?.itemDetails
 
             }
+            // todo add size
+            holder.tvDetails.text = items[position].name
 
+        } else {
+            holder.tvDetails.text = items[position].name
         }
 
         holder.tvQuantity.text = items[position].quantity.toString()
 
-        holder.tvDetails.text = items[position].name
 
         if (items[position].imageUrl != null && items[position].imageUrl.isNotEmpty()) {
             Picasso.get().load(orderItemsImageBaseUrl + items[position].imageUrl).into(holder.ivOrderImage)
