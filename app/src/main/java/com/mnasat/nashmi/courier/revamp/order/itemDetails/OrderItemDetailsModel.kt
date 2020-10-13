@@ -8,7 +8,7 @@ import java.io.Serializable
 @Parcelize
 data class OrderItemDetailsModel(
         @SerializedName("productSkus")
-        var productSkus: ProductSkusItem? = null,
+        var productSkus: List<ProductSkusItem>? = null,
 
         @SerializedName("productAddtions")
         var productAdditions: List<ProductAdditions>? = null,
