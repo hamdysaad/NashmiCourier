@@ -503,7 +503,6 @@
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/cl_payment"
-                android:visibility="gone"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 app:layout_constraintBottom_toBottomOf="parent"
@@ -512,7 +511,7 @@
                 app:layout_constraintTop_toTopOf="parent">
 
                 <ImageView
-                    android:id="@+id/imageView30"
+                    android:id="@+id/ivPaymentMethod"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="2dp"
@@ -533,7 +532,7 @@
                     android:textSize="14sp"
                     app:layout_constraintBottom_toTopOf="@+id/tvPaymentType"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toEndOf="@+id/imageView30"
+                    app:layout_constraintStart_toEndOf="@+id/ivPaymentMethod"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView

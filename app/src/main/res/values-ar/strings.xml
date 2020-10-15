@@ -297,7 +297,7 @@
     <string name="recent_transaction">احدث المعاملات</string>
     <string name="transaction_history">سجل المعاملات</string>
     <string name="currency_unit">ريال</string>
-    <string name="wallet">المحفظة</string>
+    <string name="wallet">المحفظة الالكترونية</string>
     <string name="tutorial">استخدام التطبيق</string>
     <string name="menu_tutorial">طريقة استخدام التطبيق</string>
     <string name="no_account_found">لم يتم العثور على حساب</string>
@@ -640,6 +640,7 @@
     <string name="invoice_available_after_adding_location">الفاتورة ستصبح متاحة بعد قيام العميل باضافة موقعه</string>
     <string name="delivery">التوصيل</string>
     <string name="value">قيمة</string>
+
 
 
 </resources>
