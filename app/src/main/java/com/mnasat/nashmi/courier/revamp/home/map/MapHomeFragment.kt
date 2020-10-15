@@ -40,7 +40,6 @@ import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import kotlinx.android.synthetic.main.fragment_home.*
-import kotlinx.android.synthetic.main.item_queue_order.view.*
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
@@ -125,16 +124,21 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
             tvUserName.text = orderModel.buyerInfo?.fullName
             clientProfilePic = identityURL + orderModel.buyerInfo?.profilePictureUrl
         }
-        tvPaymentType.text = getPaymentTypeText(orderModel.paymentType)
-        ivPaymentMethod.setImageDrawable(setPaymentImage(orderModel?.paymentType ?: PaymentType.Cash))
+
+        if (GeneralConfig.instance.showPaymentType) {
+            tvPaymentType.text = getPaymentTypeText(orderModel.paymentType)
+            ivPaymentMethod.setImageDrawable(setPaymentImage(orderModel?.paymentType
+                    ?: PaymentType.Cash))
+        }
+        cl_payment.visibility = if (GeneralConfig.instance.showPaymentType) View.VISIBLE else View.GONE
 
         // todo handle for order merchant
-                if (orderModel.orderType == OrderType.MERCHANT) {
-                    if (orderModel.deliveryFee == 0.0 && orderModel.distance == 0.0) {
-                        ll_pickup_distance.visibility = View.GONE
-                        ll_integration_determined_later.visibility = View.VISIBLE
-                    }
-                }
+        if (orderModel.orderType == OrderType.MERCHANT) {
+            if (orderModel.deliveryFee == 0.0 && orderModel.distance == 0.0) {
+                ll_pickup_distance.visibility = View.GONE
+                ll_integration_determined_later.visibility = View.VISIBLE
+            }
+        }
 
         if (orderModel.orderType == OrderType.INTEGRATION) {
             ll_pickup_distance.visibility = View.GONE
@@ -822,14 +826,15 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
         return when (paymentType) {
             PaymentType.Cash -> context?.getString(R.string.paid_with_cash2)
             PaymentType.NWallet -> context?.getString(R.string.paid_with_wallet2)
-            PaymentType.Bank -> context?.getString(R.string.paid_with_bank2)
+            PaymentType.Online -> context?.getString(R.string.paid_with_bank2)
             else -> context?.getString(R.string.paid_with_cash2)
         }
     }
+
     private fun setPaymentImage(paymentType: Int): Drawable? {
         return when (paymentType) {
             PaymentType.Cash -> context?.getDrawable(R.drawable.ic_cash_queue)
-            PaymentType.NWallet, PaymentType.Bank -> context?.getDrawable(R.drawable.ic_electronic_queue)
+            PaymentType.NWallet, PaymentType.Online -> context?.getDrawable(R.drawable.ic_electronic_queue)
             else -> context?.getDrawable(R.drawable.ic_cash_queue)
         }
     }

@@ -32,6 +32,9 @@ class GeneralConfig {
     @SerializedName("compensationFeature")
     var compensationFeature: Boolean = false
 
+    @SerializedName("showQuquePaymentMethod")
+    var showPaymentType: Boolean = false
+
     @SerializedName("squareSecrets")
     var squareSecrets: List<SquareSecret> = mutableListOf()
 

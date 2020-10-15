@@ -9,6 +9,7 @@ import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.data.GeneralConfig
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.data.PaymentType
 import com.mnasat.nashmi.courier.databinding.ItemQueueOrderBinding
@@ -16,6 +17,8 @@ import com.mnasat.nashmi.courier.revamp.base_integration.AppBaseRVAdapter
 import com.mnasat.nashmi.courier.revamp.base_integration.BaseRVAdapter
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.ui.dialogs.LocationDeterminedLaterDialog
+import com.mnasat.nashmi.courier.utilis.getAppLanguage
+import kotlinx.android.synthetic.main.fragment_main.*
 import kotlinx.android.synthetic.main.item_queue_order.view.*
 
 class OrderPanelAdapterV1(
@@ -34,12 +37,25 @@ class OrderPanelAdapterV1(
     override fun bindDataViewHolder(binding: ItemQueueOrderBinding?, item: OrderModel?, position: Int) {
         binding?.root?.apply {
 
+
+
+            if (getAppLanguage() == "ar-SA") {
+                tvDelivery.text =context.getString(R.string.value)
+                tvValue.text =context.getString(R.string.delivery)
+            } else {
+                tvDelivery.text =context.getString(R.string.delivery)
+                tvValue.text =context.getString(R.string.value)
+
+            }
+
+
             // todo use for merchant order
             //update UI
 
             tvPaymentType.text = getPaymentTypeText(item?.paymentType ?: PaymentType.Cash)
             ivPaymentMethod.setImageDrawable(setPaymentImage(item?.paymentType ?: PaymentType.Cash))
 
+            cl_payment.visibility = if (GeneralConfig.instance.showPaymentType) View.VISIBLE else View.GONE
 
             if (item?.orderType == OrderType.MERCHANT) {
                 if (item.deliveryFee == 0.0 && item.distance == 0.0) {
@@ -149,7 +165,7 @@ class OrderPanelAdapterV1(
     private fun setPaymentImage(paymentType: Int): Drawable? {
         return when (paymentType) {
             PaymentType.Cash -> context?.getDrawable(R.drawable.ic_cash_queue)
-            PaymentType.NWallet, PaymentType.Bank -> context?.getDrawable(R.drawable.ic_electronic_queue)
+            PaymentType.NWallet, PaymentType.Online -> context?.getDrawable(R.drawable.ic_electronic_queue)
             else -> context?.getDrawable(R.drawable.ic_cash_queue)
         }
     }
@@ -158,7 +174,7 @@ class OrderPanelAdapterV1(
         return when (paymentType) {
             PaymentType.Cash -> context?.getString(R.string.paid_with_cash2)
             PaymentType.NWallet -> context?.getString(R.string.paid_with_wallet2)
-            PaymentType.Bank -> context?.getString(R.string.paid_with_bank2)
+            PaymentType.Online -> context?.getString(R.string.paid_with_bank2)
             else -> context?.getString(R.string.paid_with_cash2)
         }
     }
