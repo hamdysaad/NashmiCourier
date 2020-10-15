@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.revamp.home.map
 import android.annotation.SuppressLint
 import android.graphics.Color
 import android.graphics.PorterDuff
+import android.graphics.drawable.Drawable
 import android.location.Location
 import android.os.Bundle
 import android.util.Log
@@ -25,6 +26,7 @@ import com.google.maps.android.heatmaps.HeatmapTileProvider
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.GeneralConfig
 import com.mnasat.nashmi.courier.data.OrderType
+import com.mnasat.nashmi.courier.data.PaymentType
 import com.mnasat.nashmi.courier.databinding.FragmentHomeBinding
 import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.revamp.charge_wallet.CourierChargeWalletActivity
@@ -123,14 +125,16 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
             tvUserName.text = orderModel.buyerInfo?.fullName
             clientProfilePic = identityURL + orderModel.buyerInfo?.profilePictureUrl
         }
+        tvPaymentType.text = getPaymentTypeText(orderModel.paymentType)
+        ivPaymentMethod.setImageDrawable(setPaymentImage(orderModel?.paymentType ?: PaymentType.Cash))
 
         // todo handle for order merchant
-        if (orderModel.orderType == OrderType.MERCHANT) {
-            if (orderModel.deliveryFee == 0.0 && orderModel.distance == 0.0) {
-                ll_pickup_distance.visibility = View.GONE
-                ll_integration_determined_later.visibility = View.VISIBLE
-            }
-        }
+                if (orderModel.orderType == OrderType.MERCHANT) {
+                    if (orderModel.deliveryFee == 0.0 && orderModel.distance == 0.0) {
+                        ll_pickup_distance.visibility = View.GONE
+                        ll_integration_determined_later.visibility = View.VISIBLE
+                    }
+                }
 
         if (orderModel.orderType == OrderType.INTEGRATION) {
             ll_pickup_distance.visibility = View.GONE
@@ -153,12 +157,11 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
                     tvTotalCost.text = requireContext().getString(R.string.to_be_determined)
                     tvTotalCost.textSize = 16f
                     tvSarMapHome.visibility = View.GONE
-                }else
+                } else
                     tvTotalCost.text = orderModel?.finalTotal?.toString()
             }
             else -> tvTotalCost.text = orderModel?.finalTotal?.toString()
         }
-
 
 
 //        tvTotalCost.text = if (orderModel.orderType == OrderType.INTEGRATION) orderModel.deliveryFee.toString() else orderModel.finalTotal?.toString()
@@ -811,10 +814,24 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 //            context.mapHomeFragment = this
 //    }
 
-//    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+    //    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
 //        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
 //        fusedLocationModel?.onRequestPermissionsResult(requestCode, permissions, grantResults)
 //    }
-
+    private fun getPaymentTypeText(paymentType: Int): CharSequence? {
+        return when (paymentType) {
+            PaymentType.Cash -> context?.getString(R.string.paid_with_cash2)
+            PaymentType.NWallet -> context?.getString(R.string.paid_with_wallet2)
+            PaymentType.Bank -> context?.getString(R.string.paid_with_bank2)
+            else -> context?.getString(R.string.paid_with_cash2)
+        }
+    }
+    private fun setPaymentImage(paymentType: Int): Drawable? {
+        return when (paymentType) {
+            PaymentType.Cash -> context?.getDrawable(R.drawable.ic_cash_queue)
+            PaymentType.NWallet, PaymentType.Bank -> context?.getDrawable(R.drawable.ic_electronic_queue)
+            else -> context?.getDrawable(R.drawable.ic_cash_queue)
+        }
+    }
 
 }
