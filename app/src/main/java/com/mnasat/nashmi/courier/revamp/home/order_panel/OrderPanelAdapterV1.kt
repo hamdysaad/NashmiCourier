@@ -75,8 +75,8 @@ class OrderPanelAdapterV1(
             tvUserName.text = mContext.getString(R.string.client)
 //            tvDeliveryFee.text = (item?.deliveryFee + item?.extraFee).toString()
             when (item?.orderType) {
-                OrderType.INTEGRATION -> {
-                    tvDeliveryFee.text = item.deliveryFee?.toString()
+                OrderType.INTEGRATION , OrderType.FOOD -> {
+                    tvDeliveryFee.text = item.deliveryFee?.plus(item.extraFee ).toString()
                     tvDeliveryFee.textSize = 26f
                     tvSar.visibility = View.VISIBLE
                 }
@@ -86,7 +86,7 @@ class OrderPanelAdapterV1(
                         tvDeliveryFee.textSize = 16f
                         tvSar.visibility = View.GONE
                     } else {
-                        tvDeliveryFee.text = item?.finalTotal?.toString()
+                        tvDeliveryFee.text = item.deliveryFee?.toString()
                         tvDeliveryFee.textSize = 26f
                         tvSar.visibility = View.VISIBLE
                     }
