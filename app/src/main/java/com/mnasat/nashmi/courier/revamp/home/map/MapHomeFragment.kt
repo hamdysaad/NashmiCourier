@@ -162,9 +162,9 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
                     tvTotalCost.textSize = 16f
                     tvSarMapHome.visibility = View.GONE
                 } else
-                    tvTotalCost.text = orderModel?.finalTotal?.toString()
+                    tvTotalCost.text = orderModel?.deliveryFee?.toString()
             }
-            else -> tvTotalCost.text = orderModel?.finalTotal?.toString()
+            else -> tvTotalCost.text = orderModel?.deliveryFee?.toString()
         }
 
 
