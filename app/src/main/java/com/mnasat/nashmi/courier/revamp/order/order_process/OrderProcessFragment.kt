@@ -205,7 +205,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                                             return@getCurrentLocation
 
 
-                                        if (!isDriverInRange(it.latitude, it.longitude, order?.dropOffLocation?.latitude, order?.dropOffLocation?.longitude)
+                                        if (isDriverInRange(it.latitude, it.longitude, order?.dropOffLocation?.latitude, order?.dropOffLocation?.longitude)
                                                 && order?.orderType == OrderType.SYSTEM_INTEGRATION.type
                                                 && order?.paymentType != PaymentType.Cash) {
                                             doToast(requireActivity(), getString(R.string.change_status_customer))
