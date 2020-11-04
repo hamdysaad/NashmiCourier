@@ -432,7 +432,6 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layoutDirection="locale"
-                        android:padding="@dimen/_8sdp"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
 
@@ -444,6 +443,8 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toStartOf="@+id/linearLayout5"
+                            app:layout_constraintHorizontal_bias="0.02"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent">
 
@@ -465,7 +466,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/delivery_value"
                                 android:textColor="@color/black"
-                                android:textSize="15sp"
+                                android:textSize="12sp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintStart_toEndOf="@+id/imageView18"
@@ -476,13 +477,13 @@
                             android:id="@+id/linearLayout5"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_marginStart="5dp"
                             android:layout_marginTop="5dp"
                             android:layout_marginBottom="5dp"
                             android:gravity="end"
                             android:orientation="horizontal"
                             app:layout_constraintBottom_toBottomOf="parent"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintHorizontal_bias="0.69"
+                            app:layout_constraintEnd_toStartOf="@+id/cl_payment"
                             app:layout_constraintStart_toEndOf="@+id/constraintLayout19"
                             app:layout_constraintTop_toTopOf="parent">
 
@@ -490,14 +491,12 @@
                                 android:id="@+id/tvTotalCost"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginStart="10dp"
-                                android:layout_marginTop="-4dp"
                                 android:layout_marginEnd="5dp"
                                 android:gravity="center"
                                 android:paddingBottom="0dp"
                                 android:text="35.0"
                                 android:textColor="@color/davy_gray"
-                                android:textSize="26sp"
+                                android:textSize="20sp"
                                 tools:ignore="HardcodedText" />
 
                             <View
@@ -513,13 +512,61 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="5dp"
-                                android:layout_marginEnd="5dp"
                                 android:text="@string/sar"
                                 android:textColor="@color/manatee"
-                                android:textSize="13sp" />
+                                android:textSize="12sp" />
 
                         </LinearLayout>
 
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/cl_payment"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintHorizontal_bias="0.22"
+                            app:layout_constraintStart_toEndOf="@+id/linearLayout5"
+                            app:layout_constraintTop_toTopOf="parent">
+
+                            <ImageView
+                                android:id="@+id/ivPaymentMethod"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:src="@drawable/ic_cash_queue"
+                                app:layout_constraintBottom_toBottomOf="@+id/tvPaymentType"
+                                app:layout_constraintEnd_toStartOf="@+id/textView71"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="@+id/textView71"
+                                tools:ignore="ContentDescription" />
+
+                            <TextView
+                                android:id="@+id/textView71"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="3dp"
+                                android:text="@string/payment_type"
+                                android:textColor="@color/trolley_grey"
+                                android:textSize="12sp"
+                                app:layout_constraintBottom_toTopOf="@+id/tvPaymentType"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toEndOf="@+id/ivPaymentMethod"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <TextView
+                                android:id="@+id/tvPaymentType"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/paid_with_cash2"
+                                android:textColor="@color/dark_jungle_green"
+                                android:textSize="12sp"
+                                android:textStyle="bold"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="@+id/textView71"
+                                app:layout_constraintStart_toStartOf="@+id/textView71"
+                                app:layout_constraintTop_toBottomOf="@+id/textView71" />
+
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
 
                         <View
                             android:id="@+id/view11"

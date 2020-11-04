@@ -601,6 +601,7 @@
     <string name="paid_with_cash2">Cash</string>
     <string name="paid_with_wallet2">Wallet</string>
     <string name="paid_with_bank2">Online Payment</string>
+    <string name="paid_with_bank3">Online</string>
     <string name="nearest_pharmacy">Nearest pharmacy</string>
     <string name="nearest_grocery">Nearest grocery</string>
     <string name="delivery_place">Delivery place</string>
@@ -617,6 +618,8 @@
     <string name="delivery_fee_discount">Delivery Fee Discount</string>
     <string name="to_be_determined">To be determined</string>
     <string name="ask_user_for_location">Communicate with the user to determine his location</string>
+    <string name="delivery">Delivery</string>
+    <string name="value">Value</string>
     <string name="without">Without</string>
     <string name="add">Add</string>
 

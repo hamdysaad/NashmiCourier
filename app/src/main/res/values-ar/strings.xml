@@ -297,7 +297,7 @@
     <string name="recent_transaction">احدث المعاملات</string>
     <string name="transaction_history">سجل المعاملات</string>
     <string name="currency_unit">ريال</string>
-    <string name="wallet">المحفظة</string>
+    <string name="wallet">المحفظة الالكترونية</string>
     <string name="tutorial">استخدام التطبيق</string>
     <string name="menu_tutorial">طريقة استخدام التطبيق</string>
     <string name="no_account_found">لم يتم العثور على حساب</string>
@@ -608,6 +608,7 @@
     <string name="paid_with_cash2">نقدا</string>
     <string name="paid_with_wallet2">محفظه</string>
     <string name="paid_with_bank2">حساب بنكي</string>
+    <string name="paid_with_bank3">حساب بنكي</string>
     <string name="nearest_pharmacy">اقرب صيدليه</string>
     <string name="nearest_grocery">اقرب سوبر ماركت</string>
     <string name="delivery_place">مكان التوصيل</string>
@@ -638,6 +639,9 @@
     <string name="to_be_determined">سيتم التحديد لاحقا</string>
     <string name="charge">شحن</string>
     <string name="invoice_available_after_adding_location">الفاتورة ستصبح متاحة بعد قيام العميل باضافة موقعه</string>
+    <string name="delivery">التوصيل</string>
+    <string name="value">قيمة</string>
+
     <string name="without">بدون</string>
     <string name="add">اضافة</string>
 

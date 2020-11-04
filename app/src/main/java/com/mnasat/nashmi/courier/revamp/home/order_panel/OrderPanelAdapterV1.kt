@@ -1,20 +1,24 @@
 package com.mnasat.nashmi.courier.revamp.home.order_panel
 
 import android.content.Context
+import android.graphics.drawable.Drawable
 import android.location.Location
-import android.util.Log
 import android.view.View
 import androidx.core.content.ContextCompat
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.data.GeneralConfig
 import com.mnasat.nashmi.courier.data.OrderType
+import com.mnasat.nashmi.courier.data.PaymentType
 import com.mnasat.nashmi.courier.databinding.ItemQueueOrderBinding
 import com.mnasat.nashmi.courier.revamp.base_integration.AppBaseRVAdapter
 import com.mnasat.nashmi.courier.revamp.base_integration.BaseRVAdapter
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.ui.dialogs.LocationDeterminedLaterDialog
+import com.mnasat.nashmi.courier.utilis.getAppLanguage
+import kotlinx.android.synthetic.main.fragment_main.*
 import kotlinx.android.synthetic.main.item_queue_order.view.*
 
 class OrderPanelAdapterV1(
@@ -33,13 +37,31 @@ class OrderPanelAdapterV1(
     override fun bindDataViewHolder(binding: ItemQueueOrderBinding?, item: OrderModel?, position: Int) {
         binding?.root?.apply {
 
+
+
+            if (getAppLanguage() == "ar-SA") {
+                tvDelivery.text =context.getString(R.string.value)
+                tvValue.text =context.getString(R.string.delivery)
+            } else {
+                tvDelivery.text =context.getString(R.string.delivery)
+                tvValue.text =context.getString(R.string.value)
+
+            }
+
+
             // todo use for merchant order
             //update UI
+
+            tvPaymentType.text = getPaymentTypeText(item?.paymentType ?: PaymentType.Cash)
+            ivPaymentMethod.setImageDrawable(setPaymentImage(item?.paymentType ?: PaymentType.Cash))
+
+            cl_payment.visibility = if (GeneralConfig.instance.showPaymentType) View.VISIBLE else View.GONE
+
             if (item?.orderType == OrderType.MERCHANT) {
                 if (item.deliveryFee == 0.0 && item.distance == 0.0) {
                     ll_dropoff_distance.visibility = View.GONE
                     ll_integration_determined_later.visibility = View.VISIBLE
-                }else{
+                } else {
                     ll_dropoff_distance.visibility = View.VISIBLE
                     ll_integration_determined_later.visibility = View.GONE
                 }
@@ -53,8 +75,8 @@ class OrderPanelAdapterV1(
             tvUserName.text = mContext.getString(R.string.client)
 //            tvDeliveryFee.text = (item?.deliveryFee + item?.extraFee).toString()
             when (item?.orderType) {
-                OrderType.INTEGRATION -> {
-                    tvDeliveryFee.text = item.deliveryFee?.toString()
+                OrderType.INTEGRATION , OrderType.FOOD -> {
+                    tvDeliveryFee.text = item.deliveryFee?.plus(item.extraFee ).toString()
                     tvDeliveryFee.textSize = 26f
                     tvSar.visibility = View.VISIBLE
                 }
@@ -64,7 +86,7 @@ class OrderPanelAdapterV1(
                         tvDeliveryFee.textSize = 16f
                         tvSar.visibility = View.GONE
                     } else {
-                        tvDeliveryFee.text = item?.finalTotal?.toString()
+                        tvDeliveryFee.text = item.deliveryFee?.toString()
                         tvDeliveryFee.textSize = 26f
                         tvSar.visibility = View.VISIBLE
                     }
@@ -137,6 +159,23 @@ class OrderPanelAdapterV1(
                 onItemClick?.invoke(item)
             }
 
+        }
+    }
+
+    private fun setPaymentImage(paymentType: Int): Drawable? {
+        return when (paymentType) {
+            PaymentType.Cash -> context?.getDrawable(R.drawable.ic_cash_queue)
+            PaymentType.NWallet, PaymentType.Online -> context?.getDrawable(R.drawable.ic_electronic_queue)
+            else -> context?.getDrawable(R.drawable.ic_cash_queue)
+        }
+    }
+
+    private fun getPaymentTypeText(paymentType: Int): CharSequence? {
+        return when (paymentType) {
+            PaymentType.Cash -> context?.getString(R.string.paid_with_cash2)
+            PaymentType.NWallet -> context?.getString(R.string.paid_with_wallet2)
+            PaymentType.Online -> context?.getString(R.string.paid_with_bank2)
+            else -> context?.getString(R.string.paid_with_cash2)
         }
     }
 

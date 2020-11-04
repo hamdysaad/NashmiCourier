@@ -9,6 +9,7 @@ import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.model.queue.QueueItem
 import com.mnasat.nashmi.courier.revamp.home.main.MainFragment
 import com.mnasat.nashmi.courier.utilis.calcDistanceBetweenTwoLocations
+import com.mnasat.nashmi.courier.utilis.getAppLanguage
 import com.mnasat.nashmi.courier.utilis.round
 import com.xwray.groupie.Item
 import com.xwray.groupie.ViewHolder
@@ -28,6 +29,15 @@ class ListQueueAdapter(private val listQueueOrders: ArrayList<QueueItem>,
 
         viewHolder.itemView.apply {
             //update UI
+
+            if (getAppLanguage() == "ar-SA") {
+                tvDelivery.text = context.getString(R.string.value)
+                tvValue.text = context.getString(R.string.delivery)
+            }else{
+                tvDelivery.text = context.getString(R.string.delivery)
+                tvValue.text = context.getString(R.string.value)
+            }
+
 
             tvNameQueueItem.text = item.pickupLocationDetails
             tvUserName.text = mContext.getString(R.string.client)
@@ -68,13 +78,16 @@ class ListQueueAdapter(private val listQueueOrders: ArrayList<QueueItem>,
                 }
                 OrderType.PHARMACY -> {
                     tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_pharmacy_view)
-                    tvOrderNearest.text=context.getString(R.string.order_from_nearest_pharmacy)
+                    tvOrderNearest.text = context.getString(R.string.order_from_nearest_pharmacy)
                     tvOrderNearest.setTextColor(context.resources.getColor(R.color.mountain_meadow))
                 }
                 OrderType.GROCERY -> {
                     tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_grocery_view)
-                    tvOrderNearest.text=context.getString(R.string.order_from_nearest_gorcery)
+                    tvOrderNearest.text = context.getString(R.string.order_from_nearest_gorcery)
                     tvOrderNearest.setTextColor(context.resources.getColor(R.color.dark_slate_blue))
+                }
+                else -> {
+                    tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_selective_yellow_view)
                 }
             }
 
