@@ -264,6 +264,15 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     }
 
+    /*SYSTEM INTEGRATION*/
+    val orderSystemIntegrationViewHandler = object : IOrderTypeView {
+        override fun update(order: OrderModel?) {
+            Timber.e("ordersType ${order?.orderType}")
+
+        }
+
+    }
+
     /*SERVE*/
     val orderServeViewHandler = object : IOrderTypeView {
         override fun update(order: OrderModel?) {
@@ -420,6 +429,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         put(OrderType.NORMAL, orderNormalViewHandler)
         put(OrderType.PACKAGE, orderPackageViewHandler)
         put(OrderType.SERVE, orderServeViewHandler)
+        put(OrderType.SYSTEM_INTEGRATION, orderSystemIntegrationViewHandler)
         put(OrderType.SEARCH, orderSearchiewHandler)
         put(OrderType.MERCHANT, orderMerchantViewHandler)
         put(OrderType.GROCERY, orderGroceryViewHandler)
