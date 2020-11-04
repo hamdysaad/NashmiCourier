@@ -9,5 +9,6 @@ enum class OrderType(val type : Int) {
       GROCERY ( 6),
       PHARMACY ( 7),
       INTEGRATION(8),
+      SYSTEM_INTEGRATION(9),
       FOOD(10)
 }
