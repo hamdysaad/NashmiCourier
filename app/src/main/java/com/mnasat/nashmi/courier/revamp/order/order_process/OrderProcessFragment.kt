@@ -205,9 +205,10 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                                             return@getCurrentLocation
 
 
-//                                        if (!isDriverInRange(it.latitude, it.longitude, order?.dropOffLocation?.latitude, order?.dropOffLocation?.longitude)) {
-//                                            doToast(requireActivity(), getString(R.string.change_status_customer))
-//                                        } else
+                                        if (!isDriverInRange(it.latitude, it.longitude, order?.dropOffLocation?.latitude, order?.dropOffLocation?.longitude)
+                                                && order?.orderType == OrderType.SYSTEM_INTEGRATION.type ) {
+                                            doToast(requireActivity(), getString(R.string.change_status_customer))
+                                        } else
                                         defaultChangeStatusBtnBahavoir?.onClick()
                                     }
                                 }

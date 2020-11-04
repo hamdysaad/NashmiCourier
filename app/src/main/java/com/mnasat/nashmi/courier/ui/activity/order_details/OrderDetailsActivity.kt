@@ -854,8 +854,12 @@ class OrderDetailsActivity :
             layout_promo_container.visibility = View.VISIBLE
             layout_total_after_discount.visibility = View.VISIBLE
 //                    tvSubtotal.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
+
+
             val discount = round(deliveryFee?.minus(deliveryFeeAfterDiscount ?: 0.0)?.toFloat()
                     ?: 0.0f, 2)
+
+            if(orderType != OrderType.SYSTEM_INTEGRATION)
             text_view_promo_code.text = "- ${(discount).toString()}"
 
             showAmountWillBeAdded(discount.toString())
