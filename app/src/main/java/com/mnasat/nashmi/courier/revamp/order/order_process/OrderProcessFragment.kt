@@ -206,7 +206,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
 
                                         if (!isDriverInRange(it.latitude, it.longitude, order?.dropOffLocation?.latitude, order?.dropOffLocation?.longitude)
-                                                && order?.orderType == OrderType.SYSTEM_INTEGRATION.type ) {
+                                                && order?.orderType == OrderType.SYSTEM_INTEGRATION.type
+                                                && order?.paymentType != PaymentType.Cash) {
                                             doToast(requireActivity(), getString(R.string.change_status_customer))
                                         } else
                                         defaultChangeStatusBtnBahavoir?.onClick()
