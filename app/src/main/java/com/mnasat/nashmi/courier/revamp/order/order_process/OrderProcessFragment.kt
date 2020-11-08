@@ -206,7 +206,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                                         if (!isDriverInRange(it.latitude, it.longitude, order?.dropOffLocation?.latitude,
                                                         order?.dropOffLocation?.longitude)
                                                 && order?.orderType == OrderType.SYSTEM_INTEGRATION.type) {
-                                            // todo notify user not in range
+                                            doToast(requireActivity(), getString(R.string.change_status_customer))
                                             return@getCurrentLocation
                                         }
 
@@ -215,7 +215,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                                                 && order?.orderType == OrderType.SYSTEM_INTEGRATION.type) {
                                             if (order.paymentType != PaymentType.Cash) {
                                                 // todo call api
-                                                doToast(requireActivity(), getString(R.string.change_status_customer))
                                             } else
                                                 defaultChangeStatusBtnBahavoir?.onClick()
 
@@ -281,7 +280,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     val orderSystemIntegrationViewHandler = object : IOrderTypeView {
         override fun update(order: OrderModel?) {
             Timber.e("ordersType ${order?.orderType}")
-
+            setButtonAndContainerSteps((order?.orderStatus
+                    ?: OrderStateEnum.DriverAssigned.status) - 3)
         }
 
     }
