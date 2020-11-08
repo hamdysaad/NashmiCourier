@@ -161,22 +161,29 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
                     tvTotalCost.text = requireContext().getString(R.string.to_be_determined)
                     tvTotalCost.textSize = 16f
                     tvSarMapHome.visibility = View.GONE
-                } else
-                    tvTotalCost.text = orderModel?.deliveryFee?.toString()
+                } else tvTotalCost.text = orderModel.checkDeliveryFee()
+
             }
-            else -> tvTotalCost.text = orderModel?.deliveryFee?.toString()
+            else -> tvTotalCost.text = orderModel.checkDeliveryFee()
         }
 
 
 //        tvTotalCost.text = if (orderModel.orderType == OrderType.INTEGRATION) orderModel.deliveryFee.toString() else orderModel.finalTotal?.toString()
 
-        tvAddressDistance?.text = orderModel?.getFromCourierToStoreDistanceFormat(currentLatLng)
+        tvAddressDistance?.text = orderModel.getFromCourierToStoreDistanceFormat(currentLatLng)
 
         //user info
         setImage(clientProfilePic, iv_user as ImageView, requireContext())
         val pickupGeoLocation = orderModel.pickupLocationDetails
         tvLocationName.text = pickupGeoLocation
 
+    }
+
+    private fun OrderModel.checkDeliveryFee(): String? {
+        return if (deliveryFeeAfterDiscount != deliveryFee)
+            deliveryFeeAfterDiscount?.toString()
+        else
+            deliveryFee.toString()
     }
 
     @SuppressLint("SetTextI18n")
