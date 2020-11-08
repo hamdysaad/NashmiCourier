@@ -6,7 +6,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import android.widget.TextView
 import androidx.annotation.ColorRes
@@ -204,12 +203,24 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                                                 || isLatLngEmptyOrNull(LatLng(it.latitude, it.longitude)))
                                             return@getCurrentLocation
 
+                                        if (!isDriverInRange(it.latitude, it.longitude, order?.dropOffLocation?.latitude,
+                                                        order?.dropOffLocation?.longitude)
+                                                && order?.orderType == OrderType.SYSTEM_INTEGRATION.type) {
+                                            // todo notify user not in range
+                                            return@getCurrentLocation
+                                        }
 
-                                        if (isDriverInRange(it.latitude, it.longitude, order?.dropOffLocation?.latitude, order?.dropOffLocation?.longitude)
-                                                && order?.orderType == OrderType.SYSTEM_INTEGRATION.type
-                                                && order?.paymentType != PaymentType.Cash) {
-                                            doToast(requireActivity(), getString(R.string.change_status_customer))
-                                        } else
+                                        if (isDriverInRange(it.latitude, it.longitude, order?.dropOffLocation?.latitude,
+                                                        order?.dropOffLocation?.longitude)
+                                                && order?.orderType == OrderType.SYSTEM_INTEGRATION.type) {
+                                            if (order.paymentType != PaymentType.Cash) {
+                                                // todo call api
+                                                doToast(requireActivity(), getString(R.string.change_status_customer))
+                                            } else
+                                                defaultChangeStatusBtnBahavoir?.onClick()
+
+                                            return@getCurrentLocation
+                                        }
                                         defaultChangeStatusBtnBahavoir?.onClick()
                                     }
                                 }
