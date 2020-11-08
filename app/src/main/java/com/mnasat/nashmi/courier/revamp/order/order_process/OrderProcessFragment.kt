@@ -688,7 +688,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         if (!order.buyerInfo?.profilePictureUrl.isNullOrEmpty())
             Glide.with(requireContext()).load(identityURL.plus(order?.buyerInfo?.profilePictureUrl)).into(binding.ivSearchDriverLoading)
 
-        if (order.isDelivered)
+
+        if (order.isDelivered && order.orderType != OrderType.SYSTEM_INTEGRATION.type)
             showClientConfirmed()
         else if (order.isPaid && order.paymentType != PaymentType.Cash)
             showClientPaid(order)
