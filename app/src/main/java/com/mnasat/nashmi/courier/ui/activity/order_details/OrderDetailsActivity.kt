@@ -132,7 +132,7 @@ class OrderDetailsActivity :
 
     //    var invoiceImageUrl: String? = ""
     var orderType: Int? = 0
-    var storeId: String? = ""
+    private var storeId: String? = ""
     var deliveryFee: Double? = 0.0
     var dropOffGeoLocation: String? = ""
     var pickupGeoLocation: String? = ""
@@ -859,8 +859,8 @@ class OrderDetailsActivity :
             val discount = round(deliveryFee?.minus(deliveryFeeAfterDiscount ?: 0.0)?.toFloat()
                     ?: 0.0f, 2)
 
-            if(orderType != OrderType.SYSTEM_INTEGRATION)
-            text_view_promo_code.text = "- ${(discount).toString()}"
+            if (orderType != OrderType.SYSTEM_INTEGRATION)
+                text_view_promo_code.text = "- ${(discount).toString()}"
 
             showAmountWillBeAdded(discount.toString())
 
@@ -907,7 +907,7 @@ class OrderDetailsActivity :
                 } else {
                     getDriveOrderState?.response?.order?.items?.get(i)?.itemDetailsModel =
                             Parser.parseItemDetails(getDriveOrderState?.response?.order?.items?.get(i)?.itemDetail
-                            ?: "")
+                                    ?: "")
                     orderItemsNew.add(getDriveOrderState?.response?.order?.items?.get(i)!!)
                 }
             }
