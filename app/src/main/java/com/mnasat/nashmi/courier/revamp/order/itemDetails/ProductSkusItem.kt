@@ -5,7 +5,7 @@ import kotlinx.android.parcel.Parcelize
 @Parcelize
 data class ProductSkusItem(
         var calories: Float? = 0.0f,
-        var price: Int? = 0,
+        var price: Double? = 0.0,
         var size: String? = "",
         var skuId: String? = "",
         //For setting the priority level for which?!

@@ -12,7 +12,7 @@ data class ProductAdditions(
         var name: String? = "",
 
         @SerializedName("price")
-        var price: Int? = 0,
+        var price: Double? = 0.0,
 
         @SerializedName("maxCount")
         var maxCount: Int? = 0,
