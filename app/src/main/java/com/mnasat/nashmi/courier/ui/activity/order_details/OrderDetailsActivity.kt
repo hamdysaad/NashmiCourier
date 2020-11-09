@@ -867,6 +867,11 @@ class OrderDetailsActivity :
 
 //                    text_view_promo_code.text = (discount).toString()
         }
+
+        if(orderType == OrderType.FOOD) {
+            layout_promo_container.visibility = View.GONE
+            layout_sub_total.visibility = View.GONE
+        }
     }
 
     private fun showAmountWillBeAdded(value: String?) {
