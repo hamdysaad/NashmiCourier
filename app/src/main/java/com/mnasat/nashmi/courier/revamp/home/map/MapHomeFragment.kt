@@ -161,10 +161,12 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
                     tvTotalCost.text = requireContext().getString(R.string.to_be_determined)
                     tvTotalCost.textSize = 16f
                     tvSarMapHome.visibility = View.GONE
-                } else tvTotalCost.text = orderModel.checkDeliveryFee()
+                } else tvTotalCost.text =  orderModel.deliveryFee?.toString()
+
+                        /*orderModel.checkDeliveryFee()*/
 
             }
-            else -> tvTotalCost.text = orderModel.checkDeliveryFee()
+            else -> tvTotalCost.text = orderModel.deliveryFee?.toString()
         }
 
 
@@ -179,12 +181,12 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
     }
 
-    private fun OrderModel.checkDeliveryFee(): String? {
+   /* private fun OrderModel.checkDeliveryFee(): String? {
         return if (deliveryFeeAfterDiscount != deliveryFee)
             deliveryFeeAfterDiscount?.toString()
         else
             deliveryFee.toString()
-    }
+    }*/
 
     @SuppressLint("SetTextI18n")
     private fun updateDistances(orderModel: OrderModel?) {

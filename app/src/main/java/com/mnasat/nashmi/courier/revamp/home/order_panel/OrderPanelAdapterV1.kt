@@ -83,7 +83,7 @@ class OrderPanelAdapterV1(
                         tvDeliveryFee.textSize = 16f
                         tvSar.visibility = View.GONE
                     } else {
-                        tvDeliveryFee.text = if (item.deliveryFeeAfterDiscount == null) (0.0).toString() else item.deliveryFeeAfterDiscount?.toString()
+                        tvDeliveryFee.text = item.deliveryFee?.toString()/* if (item.deliveryFeeAfterDiscount == null) (0.0).toString() else item.deliveryFeeAfterDiscount?.toString()*/
                         tvDeliveryFee.textSize = 26f
                         tvSar.visibility = View.VISIBLE
                     }
