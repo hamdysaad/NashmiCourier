@@ -119,6 +119,20 @@ public class Order implements Serializable {
     @Nullable
     private String orderType;
 
+    @SerializedName("promoCodeId")
+    @Expose
+    @Nullable
+    private String promoCodeId;
+
+    @Nullable
+    public String getPromoCodeId() {
+        return promoCodeId;
+    }
+
+    public void setPromoCodeId(@Nullable String promoCodeId) {
+        this.promoCodeId = promoCodeId;
+    }
+
     @SerializedName("extraFee")
     @Expose
     @Nullable
@@ -359,7 +373,7 @@ public class Order implements Serializable {
         this.imageUrl = imageUrl;
     }
 
-    public Object getPromoCode() {
+    public String getPromoCode() {
         return promoCode;
     }
 

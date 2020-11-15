@@ -47,18 +47,19 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
         if (!items[position].itemDetail.isNullOrEmpty()) {
             var textOptions = ""
 
-            if (!items[position].itemDetailsModel?.productAdditions.isNullOrEmpty()) {
+            if (!items[position].itemDetailsModel?.itemDetails.isNullOrEmpty()) {
                 holder.tvOptions.visibility = View.VISIBLE
-                for (i in items[position].itemDetailsModel?.productAdditions?.indices!!) {
+                holder.tvOptions.text = items[position].itemDetailsModel?.itemDetails
+              /*  for (i in items[position].itemDetailsModel?.productAdditions?.indices!!) {
                     if (i == 0) {
                         textOptions = "${mContext.getString(R.string.add)} "
                     }
                     textOptions += "${items[position].itemDetailsModel?.productAdditions?.get(i)?.name}${if (i != (items[position].itemDetailsModel?.productAdditions?.size ?: 1) - 1) ", " else ""}"
 
-                }
+                }*/
             }
 
-            if (!items[position].itemDetailsModel?.productRemoves.isNullOrEmpty()) {
+         /*   if (!items[position].itemDetailsModel?.productRemoves.isNullOrEmpty()) {
                 holder.tvOptions.visibility = View.VISIBLE
                 if (textOptions.isNotEmpty())
                     textOptions += " \n"
@@ -79,7 +80,7 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
                 holder.tvExtraDetails.visibility = View.VISIBLE
                 holder.tvExtraDetails.text = items[position].itemDetailsModel?.itemDetails
 
-            }
+            }*/
             // todo add size
             holder.tvDetails.text = items[position].name
 

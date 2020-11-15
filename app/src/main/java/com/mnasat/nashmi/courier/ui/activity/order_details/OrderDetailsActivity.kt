@@ -152,6 +152,8 @@ class OrderDetailsActivity :
     var dropoffLng: Double? = 0.0
     var paymentType: Int? = 0
     var deliveryFeeAfterDiscount: Double? = 0.0
+    var promoCode: String? = ""
+    var promoCodeId: String? = ""
     var storeDiscount: Double? = 0.0
     var storeReceivables: Double? = 0.0
     var notes: String? = ""
@@ -441,6 +443,8 @@ class OrderDetailsActivity :
             dropoffLng = response?.response?.order?.dropOffLocation?.longitude
             paymentType = response?.response?.order?.paymentType
             deliveryFeeAfterDiscount = response?.response?.order?.deliveryFeeAfterDiscount
+            promoCode = response?.response?.order?.promoCode
+            promoCodeId = response?.response?.order?.promoCodeId
             storeDiscount = response?.response?.order?.storeDiscount
             storeReceivables = response?.response?.order?.storeReceivables
             notes = response?.response?.order?.notes
@@ -631,7 +635,7 @@ class OrderDetailsActivity :
                 } else {
                     totalAfterDiscount = ((orderPrice ?: 0.0) +
                             (extraStoreFee ?: 0.0) +
-                            (deliveryFee ?: 0.0) +
+                            (deliveryFeeAfterDiscount ?: 0.0) +
                             (extraFee ?: 0.0)).toString()
                     fees_currency7.visibility = View.VISIBLE
 
@@ -643,7 +647,7 @@ class OrderDetailsActivity :
             else -> {
                 totalAfterDiscount = ((orderPrice ?: 0.0) +
                         (extraStoreFee ?: 0.0) +
-                        (deliveryFee ?: 0.0) +
+                        (deliveryFeeAfterDiscount ?: 0.0) +
                         (extraFee ?: 0.0)).toString()
                 fees_currency7.visibility = View.VISIBLE
                 text_view_sub_total.text = totalAfterDiscount
@@ -849,7 +853,9 @@ class OrderDetailsActivity :
     }
 
     private fun setDiscountText() {
-        if (deliveryFeeAfterDiscount != deliveryFee && (orderType != OrderType.MERCHANT && orderType != OrderType.INTEGRATION)) {
+        if (((promoCode != null && promoCodeId != null)
+                || deliveryFeeAfterDiscount != deliveryFee )
+                && (orderType !in listOf(OrderType.MERCHANT, OrderType.INTEGRATION))) {
 //                    tvCashRequirment.visibility = View.VISIBLE
             layout_promo_container.visibility = View.VISIBLE
             layout_total_after_discount.visibility = View.VISIBLE
@@ -868,10 +874,10 @@ class OrderDetailsActivity :
 //                    text_view_promo_code.text = (discount).toString()
         }
 
-        if(orderType == OrderType.FOOD) {
+        /*if(orderType == OrderType.FOOD) {
             layout_promo_container.visibility = View.GONE
             layout_sub_total.visibility = View.GONE
-        }
+        }*/
     }
 
     private fun showAmountWillBeAdded(value: String?) {
