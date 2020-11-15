@@ -52,7 +52,6 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.math.BigDecimal
-import kotlin.math.abs
 
 const val USER_CURRENT_LOCATION_TYPE = 1
 const val INVOICE_NOT_ISSUED = "-1.0"
@@ -566,7 +565,8 @@ class OrderDetailsActivity :
             val discount = getDeliveryFeeDiff().toString()
             tvShgardiDebt.text = discount.toString()
 
-            layout_shgardi_debt.visibility = View.VISIBLE
+            if ((promoCode == null && promoCodeId == null))
+                layout_shgardi_debt.visibility = View.VISIBLE
             showAmountWillBeAdded(discount.toString())
 
         }
@@ -659,8 +659,10 @@ class OrderDetailsActivity :
                     totalAfterDiscount = ((orderPrice ?: 0.0) +
                             (extraStoreFee ?: 0.0) +
                             (deliveryFee ?: 0.0) +
-                            (-(getDeliveryFeeDiff() ?: 0.0)) +
-                            (extraFee ?: 0.0)).toString()
+                            (if (promoCodeId != null || promoCode != null) 0.0
+                            else
+                                (-(getDeliveryFeeDiff() ?: 0.0))) +
+                                        (extraFee ?: 0.0)).toString()
                     fees_currency7.visibility = View.VISIBLE
 
                     text_view_sub_total.text = totalAfterDiscount
@@ -672,7 +674,9 @@ class OrderDetailsActivity :
                 totalAfterDiscount = ((orderPrice ?: 0.0) +
                         (extraStoreFee ?: 0.0) +
                         (deliveryFee ?: 0.0) +
-                        (-(getDeliveryFeeDiff() ?: 0.0)) +
+                        (if (promoCodeId != null || promoCode != null) 0.0
+                        else
+                            (-(getDeliveryFeeDiff() ?: 0.0))) +
                         (extraFee ?: 0.0)).toString()
                 fees_currency7.visibility = View.VISIBLE
                 text_view_sub_total.text = totalAfterDiscount
