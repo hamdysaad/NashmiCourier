@@ -210,16 +210,16 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                                             return@getCurrentLocation
                                         }
 
-                                        if (isDriverInRange(it.latitude, it.longitude, order?.dropOffLocation?.latitude,
+                                    /*    if (isDriverInRange(it.latitude, it.longitude, order?.dropOffLocation?.latitude,
                                                         order?.dropOffLocation?.longitude)
                                                 && order?.orderType == OrderType.SYSTEM_INTEGRATION.type) {
-                                            if (order.paymentType != PaymentType.Cash) {
+                                          /*  if (order.paymentType != PaymentType.Cash) {
                                                 // todo call api
-                                            } else
+                                            } else*/
                                                 defaultChangeStatusBtnBahavoir?.onClick()
 
                                             return@getCurrentLocation
-                                        }
+                                        }*/
                                         defaultChangeStatusBtnBahavoir?.onClick()
                                     }
                                 }

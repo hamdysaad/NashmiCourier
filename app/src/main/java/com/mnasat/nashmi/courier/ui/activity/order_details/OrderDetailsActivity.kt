@@ -52,6 +52,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.math.BigDecimal
+import kotlin.math.abs
 
 const val USER_CURRENT_LOCATION_TYPE = 1
 const val INVOICE_NOT_ISSUED = "-1.0"
@@ -561,18 +562,22 @@ class OrderDetailsActivity :
     }
 
     private fun setShgardiDebt() {
-        if(deliveryFee != deliveryFeeAfterDiscount){
-            val discount = try{
-                round(deliveryFee?.minus(deliveryFeeAfterDiscount ?: 0.0)?.toFloat()
-                        ?: 0.0f, 2)
-            }catch (e : Exception){
-                0.0
-            }
+        if (deliveryFee != deliveryFeeAfterDiscount) {
+            val discount = getDeliveryFeeDiff().toString()
             tvShgardiDebt.text = discount.toString()
 
             layout_shgardi_debt.visibility = View.VISIBLE
             showAmountWillBeAdded(discount.toString())
 
+        }
+    }
+
+    private fun getDeliveryFeeDiff(): Double? {
+        return try {
+            round(deliveryFee?.minus(deliveryFeeAfterDiscount ?: 0.0)?.toFloat()
+                    ?: 0.0f, 2).toDouble()
+        } catch (e: Exception) {
+            0.0
         }
     }
 
@@ -654,6 +659,7 @@ class OrderDetailsActivity :
                     totalAfterDiscount = ((orderPrice ?: 0.0) +
                             (extraStoreFee ?: 0.0) +
                             (deliveryFee ?: 0.0) +
+                            (-(getDeliveryFeeDiff() ?: 0.0)) +
                             (extraFee ?: 0.0)).toString()
                     fees_currency7.visibility = View.VISIBLE
 
@@ -666,6 +672,7 @@ class OrderDetailsActivity :
                 totalAfterDiscount = ((orderPrice ?: 0.0) +
                         (extraStoreFee ?: 0.0) +
                         (deliveryFee ?: 0.0) +
+                        (-(getDeliveryFeeDiff() ?: 0.0)) +
                         (extraFee ?: 0.0)).toString()
                 fees_currency7.visibility = View.VISIBLE
                 text_view_sub_total.text = totalAfterDiscount
@@ -883,7 +890,7 @@ class OrderDetailsActivity :
                     ?: 0.0f, 2)
 
             if (orderType != OrderType.SYSTEM_INTEGRATION)
-                text_view_promo_code.text = "- ${(discount).toString()}"
+                text_view_promo_code.text = discount.toString()
 
             showAmountWillBeAdded(discount.toString())
 
@@ -899,13 +906,13 @@ class OrderDetailsActivity :
 
     private fun showAmountWillBeAdded(value: String?) {
 
-        try{
+        try {
 
-        }catch (e: Exception){
+        } catch (e: Exception) {
 
         }
 
-        will_be_added_to_wallet.text = if(value?.toDoubleOrNull() ?: 0.0 > 0.0)
+        will_be_added_to_wallet.text = if (value?.toDoubleOrNull() ?: 0.0 > 0.0)
             "${getString(R.string.fee_will_added_to_wallet_part1)} ${value} ${getString(R.string.sar)} ${getString(R.string.fee_will_added_to_wallet_part2)}"
         else
             "${getString(R.string.fee_will_removed_from_wallet_part1)} ${value} ${getString(R.string.sar)} ${getString(R.string.fee_will_removed_from_wallet_part2)}"
