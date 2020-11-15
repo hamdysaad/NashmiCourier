@@ -607,8 +607,12 @@
     <string name="delivery_place">Delivery place</string>
     <string name="quantitiy">Qty.</string>
     <string name="category">Item</string>
+
+    <string name="fee_will_removed_from_wallet_part1">The amount</string>
+    <string name="fee_will_removed_from_wallet_part2">will be deducted from your wallet after delivering the order</string>
+
     <string name="fee_will_added_to_wallet_part1">The amount</string>
-    <string name="fee_will_added_to_wallet_part2">will be added to the wallet after the delivery is completed</string>
+    <string name="fee_will_added_to_wallet_part2">will be added to the wallet after delivering the order</string>
     <string name="billing_image">Invoice Image</string>
     <string name="driver_not_found">Driver Not Found</string>
     <string name="order_assigned_to_another_driver2" >Courier Assigned</string>
@@ -622,6 +626,7 @@
     <string name="value">Value</string>
     <string name="without">Without</string>
     <string name="add">Add</string>
+    <string name="shgardi_debt">Shgardi Debt</string>
 
 
 </resources>

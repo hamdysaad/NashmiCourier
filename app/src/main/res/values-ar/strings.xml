@@ -616,6 +616,9 @@
     <string name="category">الصنف</string>
     <string name="fee_will_added_to_wallet_part1">سيتم إضافة المبلغ</string>
     <string name="fee_will_added_to_wallet_part2">إلى المحفظة بعد اكتمال التسليم</string>
+
+    <string name="fee_will_removed_from_wallet_part1">سيتم خصم المبلغ</string>
+    <string name="fee_will_removed_from_wallet_part2">من محفظتك بعد تسليم الطلب</string>
     <string name="billing_image">صورة الفاتورة</string>
     <string name="driver_not_found">لايوجد شقرديه</string>
     <string name="order_assigned_to_another_driver2" >تم اسناد الطلب</string>
@@ -644,6 +647,7 @@
 
     <string name="without">بدون</string>
     <string name="add">اضافة</string>
+    <string name="shgardi_debt">مديونية شقردي</string>
 
 
 </resources>

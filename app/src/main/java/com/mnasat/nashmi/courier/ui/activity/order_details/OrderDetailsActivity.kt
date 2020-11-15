@@ -539,6 +539,8 @@ class OrderDetailsActivity :
         //there is a discount - new
         setDiscountText()
 
+        setShgardiDebt()
+
         //Handling notes view for all types - old and new
         setNotesText()
 
@@ -556,6 +558,22 @@ class OrderDetailsActivity :
         handleOrderMerchant()
 
 
+    }
+
+    private fun setShgardiDebt() {
+        if(deliveryFee != deliveryFeeAfterDiscount){
+            val discount = try{
+                round(deliveryFee?.minus(deliveryFeeAfterDiscount ?: 0.0)?.toFloat()
+                        ?: 0.0f, 2)
+            }catch (e : Exception){
+                0.0
+            }
+            tvShgardiDebt.text = discount.toString()
+
+            layout_shgardi_debt.visibility = View.VISIBLE
+            showAmountWillBeAdded(discount.toString())
+
+        }
     }
 
 
@@ -635,7 +653,7 @@ class OrderDetailsActivity :
                 } else {
                     totalAfterDiscount = ((orderPrice ?: 0.0) +
                             (extraStoreFee ?: 0.0) +
-                            (deliveryFeeAfterDiscount ?: 0.0) +
+                            (deliveryFee ?: 0.0) +
                             (extraFee ?: 0.0)).toString()
                     fees_currency7.visibility = View.VISIBLE
 
@@ -647,7 +665,7 @@ class OrderDetailsActivity :
             else -> {
                 totalAfterDiscount = ((orderPrice ?: 0.0) +
                         (extraStoreFee ?: 0.0) +
-                        (deliveryFeeAfterDiscount ?: 0.0) +
+                        (deliveryFee ?: 0.0) +
                         (extraFee ?: 0.0)).toString()
                 fees_currency7.visibility = View.VISIBLE
                 text_view_sub_total.text = totalAfterDiscount
@@ -853,8 +871,7 @@ class OrderDetailsActivity :
     }
 
     private fun setDiscountText() {
-        if (((promoCode != null && promoCodeId != null)
-                || deliveryFeeAfterDiscount != deliveryFee )
+        if ((promoCode != null && promoCodeId != null)
                 && (orderType !in listOf(OrderType.MERCHANT, OrderType.INTEGRATION))) {
 //                    tvCashRequirment.visibility = View.VISIBLE
             layout_promo_container.visibility = View.VISIBLE
@@ -881,7 +898,18 @@ class OrderDetailsActivity :
     }
 
     private fun showAmountWillBeAdded(value: String?) {
-        will_be_added_to_wallet.text = "${getString(R.string.fee_will_added_to_wallet_part1)} ${value} ${getString(R.string.sar)} ${getString(R.string.fee_will_added_to_wallet_part2)}"
+
+        try{
+
+        }catch (e: Exception){
+
+        }
+
+        will_be_added_to_wallet.text = if(value?.toDoubleOrNull() ?: 0.0 > 0.0)
+            "${getString(R.string.fee_will_added_to_wallet_part1)} ${value} ${getString(R.string.sar)} ${getString(R.string.fee_will_added_to_wallet_part2)}"
+        else
+            "${getString(R.string.fee_will_removed_from_wallet_part1)} ${value} ${getString(R.string.sar)} ${getString(R.string.fee_will_removed_from_wallet_part2)}"
+
         cl_amount_added.visibility = View.VISIBLE
     }
 

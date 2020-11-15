@@ -157,6 +157,61 @@
 
                         </androidx.constraintlayout.widget.ConstraintLayout>
 
+
+                        <!-- Shgardi Debt-->
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/layout_shgardi_debt"
+                            android:visibility="gone"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_10sdp"
+                            android:paddingEnd="@dimen/_10sdp"
+
+                            >
+
+                            <TextView
+                                android:id="@+id/tvTitleShgardiDebt"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="20dp"
+                                android:text="@string/shgardi_debt"
+                                android:textColor="@color/dim_gray"
+                                android:textSize="17sp"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+
+                            <TextView
+                                android:id="@+id/fees_debt"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:paddingStart="@dimen/_15sdp"
+                                android:textColor="@color/dim_gray"
+                                android:textSize="@dimen/_13ssp"
+                                app:layout_constraintBottom_toBottomOf="@+id/tvShgardiDebt"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="@+id/tvShgardiDebt"
+                                android:text="@string/SAR" />
+
+                            <TextView
+                                android:id="@+id/tvShgardiDebt"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp"
+                                android:layout_marginBottom="5dp"
+                                android:textColor="@color/dim_gray"
+                                android:textSize="@dimen/_14ssp"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toStartOf="@id/fees_debt"
+                                app:layout_constraintHorizontal_bias="1.0"
+                                app:layout_constraintStart_toEndOf="@+id/tvTitleShgardiDebt"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
                         <!--Extra order fees / extra store fees-->
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/layout_extra_order_fees_container"
