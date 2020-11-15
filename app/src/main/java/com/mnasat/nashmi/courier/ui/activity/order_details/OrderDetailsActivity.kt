@@ -871,7 +871,7 @@ class OrderDetailsActivity :
     }
 
     private fun setDiscountText() {
-        if ((promoCode != null && promoCodeId != null)
+        if ((promoCode != null || promoCodeId != null)
                 && (orderType !in listOf(OrderType.MERCHANT, OrderType.INTEGRATION))) {
 //                    tvCashRequirment.visibility = View.VISIBLE
             layout_promo_container.visibility = View.VISIBLE
