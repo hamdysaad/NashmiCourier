@@ -303,6 +303,8 @@ dependencies {
 
     //multidex
     implementation 'androidx.multidex:multidex:2.0.1'
+
+    implementation 'com.readystatesoftware.chuck:library:1.1.0'
 }
 
 

@@ -24,6 +24,7 @@ val appModule: Module = module {
 
     single { ApiServiceFactory.getService<ApiService>(
             AppAPIConfig(
+                    get(),
                     get () ,
                     get() ,
                     get() ,
@@ -34,6 +35,7 @@ val appModule: Module = module {
 
      single { ApiServiceFactory.getService<ApiEndpointInterface>(
              EndPointApiConfig(
+                     get(),
                     get () ,
                     get() ,
                     get() ,

@@ -211,6 +211,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                                         defaultChangeStatusBtnBahavoir?.onClick()
                                     }
                                 }
+                                else -> context?.let { it1 -> doToast(it1, it.message ?: getString(R.string.anErrorOccured)) }
                             }
 
                         })
