@@ -71,6 +71,21 @@ public class Order implements Serializable {
     @Expose
     @Nullable
     private String promoCode;
+
+    @Expose
+    @Nullable
+    private Float promoDiscount;
+
+    @Expose
+    @Nullable
+    private Float shgardiDebt;
+
+
+    @Expose
+    @Nullable
+    private Float storeDiscount;
+
+
     @SerializedName("orderStatus")
     @Expose
     @Nullable
@@ -138,10 +153,6 @@ public class Order implements Serializable {
     @Nullable
     private Double extraFee = 0d;
 
-    @SerializedName("storeDiscount")
-    @Expose
-    @Nullable
-    public Double storeDiscount;
 
     @SerializedName("finalTotal")
     @Expose
@@ -406,5 +417,32 @@ public class Order implements Serializable {
 
     public void setStore(Store store) {
         this.store = store;
+    }
+
+    @Nullable
+    public Float getPromoDiscount() {
+        return promoDiscount;
+    }
+
+    public void setPromoDiscount(@Nullable Float promoDiscount) {
+        this.promoDiscount = promoDiscount;
+    }
+
+    @Nullable
+    public Float getStoreDiscount() {
+        return storeDiscount;
+    }
+
+    public void setStoreDiscount(@Nullable Float storeDiscount) {
+        this.storeDiscount = storeDiscount;
+    }
+
+    @Nullable
+    public Float getShgardiDebt() {
+        return shgardiDebt;
+    }
+
+    public void setShgardiDebt(@Nullable Float shgardiDebt) {
+        this.shgardiDebt = shgardiDebt;
     }
 }

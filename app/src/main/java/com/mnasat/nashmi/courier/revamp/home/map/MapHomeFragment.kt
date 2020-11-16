@@ -152,6 +152,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
         }
 
 
+
         when (orderModel?.orderType) {
             OrderType.INTEGRATION -> {
                 tvTotalCost.text = orderModel.deliveryFee?.toString()
@@ -166,7 +167,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
                         /*orderModel.checkDeliveryFee()*/
 
             }
-            else -> tvTotalCost.text = orderModel.deliveryFee?.toString()
+            else -> tvTotalCost.text = (orderModel.deliveryFee?.plus(orderModel.extraFee) ?: 0f).toString()
         }
 
 

@@ -162,6 +162,7 @@
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/layout_shgardi_debt"
                             android:visibility="gone"
+                            tools:visibility="visible"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/_10sdp"
@@ -373,6 +374,8 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/_10sdp"
+                            android:visibility="gone"
+                            tools:visibility="visible"
                             android:background="@color/grey_200"
                             android:paddingTop="@dimen/_7sdp"
                             android:paddingEnd="@dimen/_10sdp"
@@ -535,6 +538,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:visibility="gone"
+                            tools:visibility="visible"
                             android:layout_marginTop="@dimen/_10sdp"
                             android:paddingEnd="@dimen/_10sdp">
 
@@ -642,14 +646,16 @@
                             android:paddingTop="@dimen/_10sdp"
                             android:paddingEnd="@dimen/_10sdp"
                             android:paddingBottom="@dimen/_10sdp"
-                            android:visibility="gone">
+                            android:visibility="visible"
+                            tools:visibility="visible"
+                            >
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:paddingStart="@dimen/_5sdp"
                                 android:paddingBottom="@dimen/_5sdp"
-                                android:text="@string/total_after_discount"
+                                android:text="@string/sum"
                                 android:textColor="@color/mid_jungle_green"
                                 android:textSize="17sp"
                                 android:textStyle="bold"
@@ -699,6 +705,7 @@
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/cl_amount_added"
                             android:visibility="gone"
+                            tools:visibility="visible"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="horizontal">
