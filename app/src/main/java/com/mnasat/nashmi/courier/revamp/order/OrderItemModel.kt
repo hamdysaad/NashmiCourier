@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.revamp.order
 
 import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
+import com.mnasat.nashmi.courier.revamp.order.itemDetails.OrderItemDetailsModel
 import kotlinx.android.parcel.Parcelize
 
 @Parcelize
@@ -21,5 +22,7 @@ class OrderItemModel(
         @SerializedName(alternate = arrayOf("Note"), value = "note")
         var note: String? = null,
         @SerializedName(alternate = arrayOf("ItemDetail"), value = "itemDetail")
-        var itemDetail: String? = null
+        var itemDetail: String? = null,
+        var itemDetailsModel: OrderItemDetailsModel? = null
+
 ) : Parcelable

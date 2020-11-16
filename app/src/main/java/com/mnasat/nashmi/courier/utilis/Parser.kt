@@ -2,8 +2,10 @@ package com.mnasat.nashmi.courier.utilis
 
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng
+import com.google.gson.Gson
 import com.google.gson.JsonNull
 import com.google.gson.JsonObject
+import com.google.gson.reflect.TypeToken
 import com.mnasat.nashmi.courier.data.Courier
 import com.mnasat.nashmi.courier.model.compensation.create.request.CompensationAttachment
 import com.mnasat.nashmi.courier.model.compensation.create.request.CreateCompensationRequest
@@ -22,6 +24,7 @@ import com.mnasat.nashmi.courier.ui.supportChat.model.ReceiveMessageResponse
 import com.mnasat.nashmi.courier.utilis.DateUtils.toTimeDate
 import org.json.JSONArray
 import org.json.JSONObject
+import java.lang.reflect.Type
 
 
 object Parser {
@@ -427,11 +430,7 @@ object Parser {
     }
 
     fun parseItemDetails(itemDetail: String): OrderItemDetailsModel? {
-        val jsonObject: JSONObject? = JSONObject(itemDetail)
-        val orderItemDetailsModel : OrderItemDetailsModel = OrderItemDetailsModel()
-
-        return orderItemDetailsModel
+        val type: Type = object : TypeToken<OrderItemDetailsModel>() {}.type
+        return Gson().fromJson(itemDetail, type)
     }
-
-
 }

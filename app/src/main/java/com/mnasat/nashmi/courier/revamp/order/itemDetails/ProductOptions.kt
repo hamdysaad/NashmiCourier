@@ -9,7 +9,7 @@ import java.util.*
 data class ProductOptions(
 
         @SerializedName("price")
-        var price: Int? = Random().nextInt(100),
+        var price: Double? = Random().nextDouble(),
 
         @SerializedName("calorie")
         var calories: Float? = Random().nextFloat(),

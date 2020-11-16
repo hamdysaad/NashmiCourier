@@ -18,7 +18,6 @@ import com.mnasat.nashmi.courier.revamp.base_integration.BaseRVAdapter
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.ui.dialogs.LocationDeterminedLaterDialog
 import com.mnasat.nashmi.courier.utilis.getAppLanguage
-import kotlinx.android.synthetic.main.fragment_main.*
 import kotlinx.android.synthetic.main.item_queue_order.view.*
 
 class OrderPanelAdapterV1(
@@ -37,14 +36,12 @@ class OrderPanelAdapterV1(
     override fun bindDataViewHolder(binding: ItemQueueOrderBinding?, item: OrderModel?, position: Int) {
         binding?.root?.apply {
 
-
-
             if (getAppLanguage() == "ar-SA") {
-                tvDelivery.text =context.getString(R.string.value)
-                tvValue.text =context.getString(R.string.delivery)
+                tvDelivery.text = context.getString(R.string.value)
+                tvValue.text = context.getString(R.string.delivery)
             } else {
-                tvDelivery.text =context.getString(R.string.delivery)
-                tvValue.text =context.getString(R.string.value)
+                tvDelivery.text = context.getString(R.string.delivery)
+                tvValue.text = context.getString(R.string.value)
 
             }
 
@@ -75,8 +72,8 @@ class OrderPanelAdapterV1(
             tvUserName.text = mContext.getString(R.string.client)
 //            tvDeliveryFee.text = (item?.deliveryFee + item?.extraFee).toString()
             when (item?.orderType) {
-                OrderType.INTEGRATION , OrderType.FOOD -> {
-                    tvDeliveryFee.text = item.deliveryFee?.plus(item.extraFee ).toString()
+                OrderType.INTEGRATION, OrderType.FOOD -> {
+                    tvDeliveryFee.text = item.deliveryFee?.plus(item.extraFee).toString()
                     tvDeliveryFee.textSize = 26f
                     tvSar.visibility = View.VISIBLE
                 }
@@ -86,13 +83,13 @@ class OrderPanelAdapterV1(
                         tvDeliveryFee.textSize = 16f
                         tvSar.visibility = View.GONE
                     } else {
-                        tvDeliveryFee.text = item.deliveryFee?.toString()
+                        tvDeliveryFee.text = item.deliveryFee?.toString()/* if (item.deliveryFeeAfterDiscount == null) (0.0).toString() else item.deliveryFeeAfterDiscount?.toString()*/
                         tvDeliveryFee.textSize = 26f
                         tvSar.visibility = View.VISIBLE
                     }
                 }
                 else -> {
-                    tvDeliveryFee.text = item?.finalTotal?.toString()
+                    tvDeliveryFee.text = item?.deliveryFee?.toString()
                     tvDeliveryFee.textSize = 26f
                     tvSar.visibility = View.VISIBLE
                 }

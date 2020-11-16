@@ -236,7 +236,7 @@ fun isDriverInRange(pickupLocationLat: Double?, pickupLocationLng: Double?,
     Location.distanceBetween(pickupLocationLat ?: 0.0, pickupLocationLng?: 0.0,
             dropoffLocationLat?: 0.0, dropoffLocationLng?: 0.0, distance)
 
-    return distance[0] <= 1000 * 100
+    return distance[0] <= 500 * 100
 }
 
 

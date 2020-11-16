@@ -132,7 +132,7 @@ class OrderDetailsActivity :
 
     //    var invoiceImageUrl: String? = ""
     var orderType: Int? = 0
-    var storeId: String? = ""
+    private var storeId: String? = ""
     var deliveryFee: Double? = 0.0
     var dropOffGeoLocation: String? = ""
     var pickupGeoLocation: String? = ""
@@ -152,6 +152,8 @@ class OrderDetailsActivity :
     var dropoffLng: Double? = 0.0
     var paymentType: Int? = 0
     var deliveryFeeAfterDiscount: Double? = 0.0
+    var promoCode: String? = ""
+    var promoCodeId: String? = ""
     var storeDiscount: Double? = 0.0
     var storeReceivables: Double? = 0.0
     var notes: String? = ""
@@ -218,6 +220,7 @@ class OrderDetailsActivity :
 
             if (it?.response == null)
                 return@Observer
+
 
             getDriveOrderState = it
             if (it.response?.order != null && it.response?.order?.invoiceImageUrl != null && it.response.order.invoiceImageUrl.isNotEmpty()) {
@@ -440,6 +443,8 @@ class OrderDetailsActivity :
             dropoffLng = response?.response?.order?.dropOffLocation?.longitude
             paymentType = response?.response?.order?.paymentType
             deliveryFeeAfterDiscount = response?.response?.order?.deliveryFeeAfterDiscount
+            promoCode = response?.response?.order?.promoCode
+            promoCodeId = response?.response?.order?.promoCodeId
             storeDiscount = response?.response?.order?.storeDiscount
             storeReceivables = response?.response?.order?.storeReceivables
             notes = response?.response?.order?.notes
@@ -534,6 +539,8 @@ class OrderDetailsActivity :
         //there is a discount - new
         setDiscountText()
 
+        setShgardiDebt()
+
         //Handling notes view for all types - old and new
         setNotesText()
 
@@ -551,6 +558,27 @@ class OrderDetailsActivity :
         handleOrderMerchant()
 
 
+    }
+
+    private fun setShgardiDebt() {
+        if (deliveryFee != deliveryFeeAfterDiscount) {
+            val discount = getDeliveryFeeDiff().toString()
+            tvShgardiDebt.text = discount.toString()
+
+            if ((promoCode == null && promoCodeId == null))
+                layout_shgardi_debt.visibility = View.VISIBLE
+            showAmountWillBeAdded(discount.toString())
+
+        }
+    }
+
+    private fun getDeliveryFeeDiff(): Double? {
+        return try {
+            round(deliveryFee?.minus(deliveryFeeAfterDiscount ?: 0.0)?.toFloat()
+                    ?: 0.0f, 2).toDouble()
+        } catch (e: Exception) {
+            0.0
+        }
     }
 
 
@@ -631,7 +659,10 @@ class OrderDetailsActivity :
                     totalAfterDiscount = ((orderPrice ?: 0.0) +
                             (extraStoreFee ?: 0.0) +
                             (deliveryFee ?: 0.0) +
-                            (extraFee ?: 0.0)).toString()
+                            (if (promoCodeId != null || promoCode != null) 0.0
+                            else
+                                (-(getDeliveryFeeDiff() ?: 0.0))) +
+                                        (extraFee ?: 0.0)).toString()
                     fees_currency7.visibility = View.VISIBLE
 
                     text_view_sub_total.text = totalAfterDiscount
@@ -643,6 +674,9 @@ class OrderDetailsActivity :
                 totalAfterDiscount = ((orderPrice ?: 0.0) +
                         (extraStoreFee ?: 0.0) +
                         (deliveryFee ?: 0.0) +
+                        (if (promoCodeId != null || promoCode != null) 0.0
+                        else
+                            (-(getDeliveryFeeDiff() ?: 0.0))) +
                         (extraFee ?: 0.0)).toString()
                 fees_currency7.visibility = View.VISIBLE
                 text_view_sub_total.text = totalAfterDiscount
@@ -848,24 +882,45 @@ class OrderDetailsActivity :
     }
 
     private fun setDiscountText() {
-        if (deliveryFeeAfterDiscount != deliveryFee && (orderType != OrderType.MERCHANT && orderType != OrderType.INTEGRATION)) {
+        if ((promoCode != null || promoCodeId != null)
+                && (orderType !in listOf(OrderType.MERCHANT, OrderType.INTEGRATION))) {
 //                    tvCashRequirment.visibility = View.VISIBLE
             layout_promo_container.visibility = View.VISIBLE
             layout_total_after_discount.visibility = View.VISIBLE
 //                    tvSubtotal.text = totalPrice.toString().plus(" ").plus(getString(R.string.sar))
+
+
             val discount = round(deliveryFee?.minus(deliveryFeeAfterDiscount ?: 0.0)?.toFloat()
                     ?: 0.0f, 2)
-            text_view_promo_code.text = "- ${(discount).toString()}"
+
+            if (orderType != OrderType.SYSTEM_INTEGRATION)
+                text_view_promo_code.text = discount.toString()
 
             showAmountWillBeAdded(discount.toString())
 
 
 //                    text_view_promo_code.text = (discount).toString()
         }
+
+        /*if(orderType == OrderType.FOOD) {
+            layout_promo_container.visibility = View.GONE
+            layout_sub_total.visibility = View.GONE
+        }*/
     }
 
     private fun showAmountWillBeAdded(value: String?) {
-        will_be_added_to_wallet.text = "${getString(R.string.fee_will_added_to_wallet_part1)} ${value} ${getString(R.string.sar)} ${getString(R.string.fee_will_added_to_wallet_part2)}"
+
+        try {
+
+        } catch (e: Exception) {
+
+        }
+
+        will_be_added_to_wallet.text = if (value?.toDoubleOrNull() ?: 0.0 > 0.0)
+            "${getString(R.string.fee_will_added_to_wallet_part1)} ${value} ${getString(R.string.sar)} ${getString(R.string.fee_will_added_to_wallet_part2)}"
+        else
+            "${getString(R.string.fee_will_removed_from_wallet_part1)} ${value} ${getString(R.string.sar)} ${getString(R.string.fee_will_removed_from_wallet_part2)}"
+
         cl_amount_added.visibility = View.VISIBLE
     }
 
@@ -900,6 +955,9 @@ class OrderDetailsActivity :
                 if (getDriveOrderState?.response?.order?.items?.get(i)?.isExtra == true) {
                     extraStoresItemsNew.add(getDriveOrderState?.response?.order?.items?.get(i)!!)
                 } else {
+                    getDriveOrderState?.response?.order?.items?.get(i)?.itemDetailsModel =
+                            Parser.parseItemDetails(getDriveOrderState?.response?.order?.items?.get(i)?.itemDetail
+                                    ?: "")
                     orderItemsNew.add(getDriveOrderState?.response?.order?.items?.get(i)!!)
                 }
             }

@@ -1,13 +1,14 @@
 package com.mnasat.nashmi.courier.model.driver_has_order_or_not_response;
+
 import androidx.annotation.Nullable;
 
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
+import com.mnasat.nashmi.courier.revamp.order.itemDetails.OrderItemDetailsModel;
 
 import java.io.Serializable;
 
-public class Item implements Serializable
-{
+public class Item implements Serializable {
 
     @SerializedName("orderId")
     @Expose
@@ -17,6 +18,21 @@ public class Item implements Serializable
     @Expose
     @Nullable
     private String name;
+
+    @SerializedName("itemDetail")
+    @Expose
+    @Nullable
+    private String itemDetail;
+
+    @Nullable
+    public String getItemDetail() {
+        return itemDetail;
+    }
+
+    public void setItemDetail(@Nullable String itemDetail) {
+        this.itemDetail = itemDetail;
+    }
+
     @SerializedName("quantity")
     @Expose
     @Nullable
@@ -26,10 +42,23 @@ public class Item implements Serializable
     @Nullable
     private String imageUrl;
 
+    @Nullable
+    public OrderItemDetailsModel getItemDetailsModel() {
+        return itemDetailsModel;
+    }
+
+    public void setItemDetailsModel(@Nullable OrderItemDetailsModel itemDetailsModel) {
+        this.itemDetailsModel = itemDetailsModel;
+    }
+
+    @Expose
+    @Nullable
+    private OrderItemDetailsModel itemDetailsModel = null;
+
     @SerializedName("isExtra")
     @Expose
     @Nullable
-     public Boolean isExtra;
+    public Boolean isExtra;
 
     public Boolean getFromCatalog() {
         return isFromCatalog;

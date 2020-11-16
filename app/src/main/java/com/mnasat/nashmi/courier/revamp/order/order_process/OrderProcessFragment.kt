@@ -6,7 +6,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import android.widget.TextView
 import androidx.annotation.ColorRes
@@ -204,10 +203,23 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                                                 || isLatLngEmptyOrNull(LatLng(it.latitude, it.longitude)))
                                             return@getCurrentLocation
 
+                                        if (!isDriverInRange(it.latitude, it.longitude, order?.dropOffLocation?.latitude,
+                                                        order?.dropOffLocation?.longitude)
+                                                && order?.orderType == OrderType.SYSTEM_INTEGRATION.type) {
+                                            doToast(requireActivity(), getString(R.string.change_status_customer))
+                                            return@getCurrentLocation
+                                        }
 
-//                                        if (!isDriverInRange(it.latitude, it.longitude, order?.dropOffLocation?.latitude, order?.dropOffLocation?.longitude)) {
-//                                            doToast(requireActivity(), getString(R.string.change_status_customer))
-//                                        } else
+                                    /*    if (isDriverInRange(it.latitude, it.longitude, order?.dropOffLocation?.latitude,
+                                                        order?.dropOffLocation?.longitude)
+                                                && order?.orderType == OrderType.SYSTEM_INTEGRATION.type) {
+                                          /*  if (order.paymentType != PaymentType.Cash) {
+                                                // todo call api
+                                            } else*/
+                                                defaultChangeStatusBtnBahavoir?.onClick()
+
+                                            return@getCurrentLocation
+                                        }*/
                                         defaultChangeStatusBtnBahavoir?.onClick()
                                     }
                                 }
@@ -261,6 +273,16 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             selectColorsBasedOnOrderType(R.drawable.order_process_international_orange_header, R.drawable.cornered__international_yellow)
             setStepsColors(R.color.international_orange)
 
+        }
+
+    }
+
+    /*SYSTEM INTEGRATION*/
+    val orderSystemIntegrationViewHandler = object : IOrderTypeView {
+        override fun update(order: OrderModel?) {
+            Timber.e("ordersType ${order?.orderType}")
+            setButtonAndContainerSteps((order?.orderStatus
+                    ?: OrderStateEnum.DriverAssigned.status) - 3)
         }
 
     }
@@ -397,7 +419,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
 
-
     private fun hideStoreMapIcon() {
         linearStoreGoogleMap?.visibility = View.GONE
     }
@@ -422,6 +443,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         put(OrderType.NORMAL, orderNormalViewHandler)
         put(OrderType.PACKAGE, orderPackageViewHandler)
         put(OrderType.SERVE, orderServeViewHandler)
+        put(OrderType.SYSTEM_INTEGRATION, orderSystemIntegrationViewHandler)
         put(OrderType.SEARCH, orderSearchiewHandler)
         put(OrderType.MERCHANT, orderMerchantViewHandler)
         put(OrderType.GROCERY, orderGroceryViewHandler)
@@ -667,7 +689,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         if (!order.buyerInfo?.profilePictureUrl.isNullOrEmpty())
             Glide.with(requireContext()).load(identityURL.plus(order?.buyerInfo?.profilePictureUrl)).into(binding.ivSearchDriverLoading)
 
-        if (order.isDelivered)
+
+        if (order.isDelivered && order.orderType != OrderType.SYSTEM_INTEGRATION.type)
             showClientConfirmed()
         else if (order.isPaid && order.paymentType != PaymentType.Cash)
             showClientPaid(order)
@@ -762,6 +785,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                         activity?.onBackPressed()
                         return@Observer
                     }
+
+
 
                     checkIfInvoiceIssuedUpdateToPickUp(it?.data?.orderModel)
 

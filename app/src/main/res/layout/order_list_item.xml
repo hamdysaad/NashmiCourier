@@ -37,28 +37,69 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_10sdp"
-            android:padding="5dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            android:maxLines="3"
             android:ellipsize="end"
+            android:maxLines="3"
+            android:padding="5dp"
             android:textColor="@color/outer_space"
-            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/iv_order_image"
             app:layout_constraintTop_toTopOf="parent"
             tools:text="Order name fsdfsh sfsfsf sfsf sfsf sfsf  sdsdsd sdsd sds sfsf sf  sd s" />
+
+        <TextView
+            android:id="@+id/tvOptions"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="5dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginEnd="5dp"
+            android:textColor="@color/davy_grey"
+            android:textSize="11sp"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/txtOrderName"
+            app:layout_constraintTop_toBottomOf="@+id/txtOrderName" />
+
+        <View
+            android:id="@+id/view7"
+            android:layout_width="0dp"
+            android:layout_height="0.5dp"
+            android:layout_margin="5dp"
+            android:layout_marginEnd="15dp"
+            android:visibility="gone"
+            android:layout_weight="0.05"
+            android:background="@color/black_2"
+            app:layout_constraintBottom_toTopOf="@+id/tvExtraDetails"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/txtOrderName"
+            app:layout_constraintTop_toBottomOf="@+id/tvOptions" />
+
+        <TextView
+            android:id="@+id/tvExtraDetails"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="5dp"
+            android:layout_marginEnd="5dp"
+            android:layout_marginBottom="5dp"
+            android:visibility="gone"
+            android:textColor="@color/davy_grey"
+            android:textSize="11sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/tvOptions"
+            app:layout_constraintTop_toBottomOf="@+id/view7" />
 
         <de.hdodenhof.circleimageview.CircleImageView
             android:id="@+id/iv_order_image"
             android:layout_width="@dimen/_40sdp"
             android:layout_height="@dimen/_40sdp"
-            android:layout_marginStart="@dimen/_50sdp"
-            android:scaleType="centerCrop"
+            android:layout_marginStart="25dp"
             android:padding="@dimen/_5sdp"
+            android:scaleType="centerCrop"
             android:src="@drawable/placeholder_order_image"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toEndOf="@id/tv_quantity"
-            app:layout_constraintTop_toTopOf="parent"
-            />
+            app:layout_constraintTop_toTopOf="parent" />
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>
