@@ -496,7 +496,7 @@ class OrderDetailsActivity :
     @SuppressLint("SetTextI18n")
     private fun setUserData() {
 
-        getSettingsIfOrderIntegration()
+//        getSettingsIfOrderIntegration()
 
         //Setting the pickup location initially
         setPickupText()
@@ -565,7 +565,11 @@ class OrderDetailsActivity :
     private fun setDiscounts() {
 
 //        val discount = getDeliveryFeeDiff()
-        val discount = shgardiDebt ?: round( getDeliveryFeeDiff().minus(round( promoDiscount?:0f , 2) .toFloat()) , 2).toFloat()
+        val discount = shgardiDebt ?: round(
+
+                (deliveryFee?.toFloat() ?: 0f) -  ((promoDiscount ?: 0f).plus(deliveryFeeAfterDiscount?.toFloat() ?: 0f)),
+                2
+        ).toFloat()
 
         setPromoDiscount()
 
@@ -573,13 +577,26 @@ class OrderDetailsActivity :
 
         showAmountWillBeAdded((promoDiscount ?: 0f).plus(discount) )
 
+        if(orderType == OrderType.INTEGRATION){
+
+            layout_order_price?.visibility = View.GONE
+            layout_shgardi_debt?.visibility = View.GONE
+            layout_delivery_fees_container?.visibility = View.GONE
+        }
+
+        /*if(orderType == OrderType.SYSTEM_INTEGRATION){
+            layout_shgardi_debt?.visibility = View.GONE
+            layout_promo_container?.visibility = View.GONE
+
+        }*/
+
     }
 
     private fun setShgardiDebt(discount : Float) {
 
-        if (discount > 0f) {
+        if (discount != 0f) {
 
-            tvShgardiDebt.text = discount.toString()
+            tvShgardiDebt.text = (-discount).toString()
 
             layout_shgardi_debt.visibility = View.VISIBLE
 
