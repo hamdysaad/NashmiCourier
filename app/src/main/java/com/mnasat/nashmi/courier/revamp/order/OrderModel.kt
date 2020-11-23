@@ -185,7 +185,7 @@ open class OrderModel(
 
     fun setupDeliveryFee(context: Context? ,tvDeliveryFee: TextView?, tvSar: TextView?) {
         when (orderType) {
-            com.mnasat.nashmi.courier.data.OrderType.INTEGRATION , com.mnasat.nashmi.courier.data.OrderType.SYSTEM_INTEGRATION -> {
+            com.mnasat.nashmi.courier.data.OrderType.FOOD , com.mnasat.nashmi.courier.data.OrderType.INTEGRATION , com.mnasat.nashmi.courier.data.OrderType.SYSTEM_INTEGRATION -> {
                 tvDeliveryFee?.text = (deliveryFee ?: 0f).toString()
                 tvDeliveryFee?.textSize = 26f
                 tvSar?.visibility = View.VISIBLE
@@ -207,6 +207,20 @@ open class OrderModel(
                 tvSar?.visibility = View.VISIBLE
             }
         }
+    }
+
+    fun getFinalTotal(mContext: Context?): String? {
+       return if (orderType == com.mnasat.nashmi.courier.data.OrderType.SYSTEM_INTEGRATION && ( finalTotal == null || finalTotal == 0.0) ){
+
+//           if(finalTotal == 0.0){
+               mContext?.getString(R.string.paid)
+//           }else
+//               finalTotal?.toString()
+       }
+        else
+            finalTotal.toString()
+                    .plus(" ")
+                    .plus(mContext?.getString(R.string.sar))
     }
 
 }

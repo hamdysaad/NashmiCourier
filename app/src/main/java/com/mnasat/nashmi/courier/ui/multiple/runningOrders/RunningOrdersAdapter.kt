@@ -5,7 +5,6 @@ import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.content.ContextCompat
@@ -14,6 +13,7 @@ import com.bumptech.glide.request.RequestOptions
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.model.newRunningOrders.Response
+import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.utilis.PHOTO_URL
@@ -41,13 +41,11 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
         holder.apply {
             tvStoreName.text = orders?.get(position)?.pickup_Details
             tvClientNAme.text = orders?.get(position)?.name
-            tvDeliveryFee.text =
-                    if (orders?.get(position)?.orderType == OrderType.SYSTEM_INTEGRATION)
-                        mContext.getString(R.string.paid)
-                    else
-                        orders?.get(position)?.finalTotal.toString()
-                                .plus(" ")
-                                .plus(mContext.getString(R.string.sar))
+            tvDeliveryFee.text = OrderModel().let {
+                it.orderType = orders?.get(position)?.orderType
+                it.finalTotal = orders?.get(position)?.finalTotal
+                it.getFinalTotal(mContext)
+            }
 
 
             holder.itemView.ibBillRunningOrder.visibility = if (shouldHideInvoice(orders?.get(position))) View.GONE else View.VISIBLE

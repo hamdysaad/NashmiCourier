@@ -584,6 +584,9 @@ class OrderDetailsActivity :
             layout_delivery_fees_container?.visibility = View.GONE
         }
 
+        if(orderType == OrderType.SYSTEM_INTEGRATION &&  (price ?: 0.0) < 0.0)
+            showAmountWillBeAdded(deliveryFee?.toFloat() ?: 0f)
+
         /*if(orderType == OrderType.SYSTEM_INTEGRATION){
             layout_shgardi_debt?.visibility = View.GONE
             layout_promo_container?.visibility = View.GONE
@@ -593,6 +596,11 @@ class OrderDetailsActivity :
     }
 
     private fun setShgardiDebt(discount : Float) {
+
+        if( orderType == OrderType.SYSTEM_INTEGRATION &&  (price ?: 0.0) < 0.0){
+            layout_shgardi_debt.visibility = View.GONE
+            return
+        }
 
         if (discount != 0f) {
 
@@ -1101,9 +1109,10 @@ class OrderDetailsActivity :
         }
 
 
-        if(orderType == OrderType.SYSTEM_INTEGRATION && price == 0.0) {
+        if(orderType == OrderType.SYSTEM_INTEGRATION && (price ?: 0.0) <= 0.0) {
             tv_order_price.text = getString(R.string.paid)
             fees_currency.visibility = View.GONE
+            if(finalTotal == 0.0) layout_total_after_discount.visibility = View.GONE
             return
         }
 

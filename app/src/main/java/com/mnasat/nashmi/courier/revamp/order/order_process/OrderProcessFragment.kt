@@ -672,7 +672,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         (activity as MainActivity).setFloatingButtonVisibility(false)
         (activity as MainActivity).showOrHideNotificationButton(true)
         (activity as MainActivity).setToolbarTitle(getString(R.string.app_name) + "#" + order?.orderNumber)
-        binding.tvOrderCostDriverProcess.text = order?.finalTotal.toString().plus(" ").plus(getString(R.string.sar))
+        binding.tvOrderCostDriverProcess.text = order.getFinalTotal(context)
 
         (order.price
                 ?: 0.0) + (order.deliveryFee ?: 0.0) + (order?.extraFee
