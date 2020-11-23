@@ -41,9 +41,13 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
         holder.apply {
             tvStoreName.text = orders?.get(position)?.pickup_Details
             tvClientNAme.text = orders?.get(position)?.name
-            tvDeliveryFee.text = orders?.get(position)?.finalTotal.toString()
-                    .plus(" ")
-                    .plus(mContext.getString(R.string.sar))
+            tvDeliveryFee.text =
+                    if (orders?.get(position)?.orderType == OrderType.SYSTEM_INTEGRATION)
+                        mContext.getString(R.string.paid)
+                    else
+                        orders?.get(position)?.finalTotal.toString()
+                                .plus(" ")
+                                .plus(mContext.getString(R.string.sar))
 
 
             holder.itemView.ibBillRunningOrder.visibility = if (shouldHideInvoice(orders?.get(position))) View.GONE else View.VISIBLE
@@ -145,9 +149,9 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
     }
 
     private fun shouldHideInvoice(item: Response?): Boolean {
-       if( item?.orderType in listOf(OrderType.MERCHANT, OrderType.PACKAGE, OrderType.SERVE, OrderType.FOOD, OrderType.INTEGRATION,OrderType.SYSTEM_INTEGRATION)
-               ||  item?.isInvoiceIssued == true)
-           return true
+        if (item?.orderType in listOf(OrderType.MERCHANT, OrderType.PACKAGE, OrderType.SERVE, OrderType.FOOD, OrderType.INTEGRATION, OrderType.SYSTEM_INTEGRATION)
+                || item?.isInvoiceIssued == true)
+            return true
 
 
         return false

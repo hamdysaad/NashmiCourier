@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.revamp.base_integration.data
 
 import android.content.Context
-import base.shgardi.basestructure.App_base.data.UnAuthorizeIntercepter
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.gson.Gson
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiEndpointInterface

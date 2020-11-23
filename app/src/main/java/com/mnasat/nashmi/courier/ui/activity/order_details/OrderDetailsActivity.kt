@@ -650,15 +650,6 @@ class OrderDetailsActivity :
         }
     }
 
-    private fun getSettingsIfOrderIntegration() {
-        if (orderType == OrderType.INTEGRATION) {
-            showDialogLoading()
-            viewModel.getSettings(storeId
-                    ?: "", IntegrationSettings.CourierFixedDeliveryFees)
-
-        }
-    }
-
     private fun setPickupText() {
         if (orderType == OrderType.GROCERY) {
             tvPickUp.text = getString(R.string.nearest_grocery)
@@ -1022,7 +1013,7 @@ class OrderDetailsActivity :
     private fun checkIfPriceEqualsMinus(price: Double?) {
         //Setting the price 0.00 if it equals -1
 
-        if (orderType == OrderType.SERVE || orderType == OrderType.PACKAGE) {
+       /* if (orderType == OrderType.SERVE || orderType == OrderType.PACKAGE) {
             layout_order_price?.visibility = View.GONE
             return
         }
@@ -1040,7 +1031,7 @@ class OrderDetailsActivity :
             tv_order_price.text = price.toString()
             fees_currency.visibility = View.VISIBLE
 
-        }
+        }*/
 
 
     }
@@ -1088,6 +1079,34 @@ class OrderDetailsActivity :
     }
 
     private fun showPrice(number: Double?) {
+
+        if (orderType == OrderType.SERVE || orderType == OrderType.PACKAGE) {
+            layout_order_price?.visibility = View.GONE
+            return
+        }
+
+        if (orderType == OrderType.INTEGRATION) {
+            tv_order_price.text = finalTotal.toString()
+            return
+        }
+
+        if (price ?: 0.0 <= -1.0) {
+            tv_order_price.text = getString(R.string.to_be_determined)
+            fees_currency.visibility = View.GONE
+
+        } else {
+            tv_order_price.text = price.toString()
+            fees_currency.visibility = View.VISIBLE
+
+        }
+
+
+        if(orderType == OrderType.SYSTEM_INTEGRATION && price == 0.0) {
+            tv_order_price.text = getString(R.string.paid)
+            fees_currency.visibility = View.GONE
+            return
+        }
+
 
         //new
         layout_order_price.isEnabled = false

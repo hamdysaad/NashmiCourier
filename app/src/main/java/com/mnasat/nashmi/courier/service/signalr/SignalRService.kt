@@ -1,10 +1,8 @@
 package com.mnasat.nashmi.courier.service.signalr
 
-import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.App_base.auth.Auth
 import base.shgardi.basestructure.App_base.auth.AuthData
-import base.shgardi.basestructure.App_base.data.UnAuthorizeIntercepter
 import base.shgardi.basestructure.data_layer.Resource
 import com.google.android.gms.maps.model.LatLng
 import com.google.gson.Gson
@@ -13,6 +11,7 @@ import com.microsoft.signalr.Action1
 import com.microsoft.signalr.HubConnectionBuilder
 import com.microsoft.signalr.HubConnectionState
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.SOCKET_URL
+import com.mnasat.nashmi.courier.revamp.base_integration.data.UnAuthorizeIntercepter
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.service.signalr.extenstions.initialListener
 import com.mnasat.nashmi.courier.socket.SOCKET_TAG

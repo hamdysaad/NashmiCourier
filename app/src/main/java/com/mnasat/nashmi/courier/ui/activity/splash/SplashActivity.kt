@@ -196,6 +196,9 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
     private suspend fun isLatestVersion() {
         try {
             val response = viewModel.getVersion()
+
+            response ?: return
+
             val currentVersion = applicationContext.getVersionName()
             val storeVersion = response.lastVersion
             val minimumVersion = response.minimumSupportVersion

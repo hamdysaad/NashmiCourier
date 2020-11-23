@@ -38,6 +38,7 @@ open class AppBase : App() {
     override fun getLogoutCallback(): LogoutCallback {
        return object : LogoutCallback{
            override fun onLogout() {
+               Timber.e("getLogoutCallback")
                logoutUtils.logOut()
            }
 
