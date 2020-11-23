@@ -421,7 +421,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
             return false
         }
         if (!this.isPhotoLicenseSelected) {
-            YoYo.with(Techniques.Shake).duration(500).playOn(ivIdPhoto)
+            YoYo.with(Techniques.Shake).duration(500).playOn(ivLicencePhoto)
             Toast.makeText(this, getString(R.string.please_select_image), Toast.LENGTH_SHORT).show()
             return false
         }
