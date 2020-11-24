@@ -71,29 +71,11 @@ class OrderPanelAdapterV1(
             tvNameQueueItem.text = item?.pickupLocationDetails
             tvUserName.text = mContext.getString(R.string.client)
 //            tvDeliveryFee.text = (item?.deliveryFee + item?.extraFee).toString()
-            when (item?.orderType) {
-                OrderType.INTEGRATION, OrderType.FOOD -> {
-                    tvDeliveryFee.text = item.deliveryFee?.plus(item.extraFee).toString()
-                    tvDeliveryFee.textSize = 26f
-                    tvSar.visibility = View.VISIBLE
-                }
-                OrderType.MERCHANT -> {
-                    if (item.deliveryFee == 0.0 && item.distance == 0.0) {
-                        tvDeliveryFee.text = mContext.getString(R.string.to_be_determined)
-                        tvDeliveryFee.textSize = 16f
-                        tvSar.visibility = View.GONE
-                    } else {
-                        tvDeliveryFee.text = item.deliveryFee?.toString()/* if (item.deliveryFeeAfterDiscount == null) (0.0).toString() else item.deliveryFeeAfterDiscount?.toString()*/
-                        tvDeliveryFee.textSize = 26f
-                        tvSar.visibility = View.VISIBLE
-                    }
-                }
-                else -> {
-                    tvDeliveryFee.text = item?.deliveryFee?.plus(item.extraFee).toString()
-                    tvDeliveryFee.textSize = 26f
-                    tvSar.visibility = View.VISIBLE
-                }
-            }
+
+
+
+            item?.setupDeliveryFee(mContext , tvDeliveryFee , tvSar)
+
 
             tvDistanceFromStoreToClient.text = item?.getFromStoreToClientDistanceFormat()
 
@@ -149,7 +131,6 @@ class OrderPanelAdapterV1(
                     tvNameQueueItem.setBackgroundResource(R.drawable.top_yellow_cornered_bg)
                     tvOrderNearest.setTextColor(ContextCompat.getColor(context, R.color.white))
                 }
-
             }
 
             setOnClickListener {

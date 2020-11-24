@@ -152,26 +152,8 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
         }
 
 
+        orderModel.setupDeliveryFee(context , tvTotalCost , tvSarMapHome )
 
-        when (orderModel?.orderType) {
-            OrderType.INTEGRATION -> {
-                tvTotalCost.text = orderModel.deliveryFee?.toString()
-            }
-            OrderType.MERCHANT -> {
-                if (orderModel.deliveryFee == 0.0 && orderModel.distance == 0.0) {
-                    tvTotalCost.text = requireContext().getString(R.string.to_be_determined)
-                    tvTotalCost.textSize = 16f
-                    tvSarMapHome.visibility = View.GONE
-                } else tvTotalCost.text =  orderModel.deliveryFee?.toString()
-
-                        /*orderModel.checkDeliveryFee()*/
-
-            }
-            else -> tvTotalCost.text = (orderModel.deliveryFee?.plus(orderModel.extraFee) ?: 0f).toString()
-        }
-
-
-//        tvTotalCost.text = if (orderModel.orderType == OrderType.INTEGRATION) orderModel.deliveryFee.toString() else orderModel.finalTotal?.toString()
 
         tvAddressDistance?.text = orderModel.getFromCourierToStoreDistanceFormat(currentLatLng)
 

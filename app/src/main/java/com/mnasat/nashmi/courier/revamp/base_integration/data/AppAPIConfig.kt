@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.revamp.base_integration.data
 
 import android.content.Context
-import base.shgardi.basestructure.App_base.data.UnAuthorizeIntercepter
 import base.shgardi.basestructure.base.FlavorType
 import base.shgardi.basestructure.data_layer.APIConfig
 import base.shgardi.basestructure.interfaces.NetworkErrorHandler

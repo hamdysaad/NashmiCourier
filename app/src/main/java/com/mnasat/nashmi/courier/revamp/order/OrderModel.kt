@@ -1,10 +1,15 @@
 package com.mnasat.nashmi.courier.revamp.order
 
+import android.content.Context
 import android.os.Parcelable
+import android.view.View
+import android.widget.TextView
 import com.google.android.gms.maps.model.LatLng
 import com.google.gson.annotations.SerializedName
+import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.utilis.calcDistanceBetweenTwoLocations
 import kotlinx.android.parcel.Parcelize
+import kotlinx.android.synthetic.main.item_queue_order.view.*
 import java.io.Serializable
 
 
@@ -176,6 +181,46 @@ open class OrderModel(
             }
             else -> return false
         }
+    }
+
+    fun setupDeliveryFee(context: Context? ,tvDeliveryFee: TextView?, tvSar: TextView?) {
+        when (orderType) {
+            com.mnasat.nashmi.courier.data.OrderType.FOOD , com.mnasat.nashmi.courier.data.OrderType.INTEGRATION , com.mnasat.nashmi.courier.data.OrderType.SYSTEM_INTEGRATION -> {
+                tvDeliveryFee?.text = (deliveryFee ?: 0f).toString()
+                tvDeliveryFee?.textSize = 26f
+                tvSar?.visibility = View.VISIBLE
+            }
+            com.mnasat.nashmi.courier.data.OrderType.MERCHANT -> {
+                if (deliveryFee == 0.0 && distance == 0.0) {
+                    tvDeliveryFee?.text = context?.getString(R.string.to_be_determined)
+                    tvDeliveryFee?.textSize = 16f
+                    tvSar?.visibility = View.GONE
+                } else {
+                    tvDeliveryFee?.text = (deliveryFee ?: 0f).toString()/* if (item.deliveryFeeAfterDiscount == null) (0.0).toString() else item.deliveryFeeAfterDiscount?.toString()*/
+                    tvDeliveryFee?.textSize = 26f
+                    tvSar?.visibility = View.VISIBLE
+                }
+            }
+            else -> {
+                tvDeliveryFee?.text = (finalTotal ?: 0f).toString()
+                tvDeliveryFee?.textSize = 26f
+                tvSar?.visibility = View.VISIBLE
+            }
+        }
+    }
+
+    fun getFinalTotal(mContext: Context?): String? {
+       return if (orderType == com.mnasat.nashmi.courier.data.OrderType.SYSTEM_INTEGRATION && ( finalTotal == null || finalTotal == 0.0) ){
+
+//           if(finalTotal == 0.0){
+               mContext?.getString(R.string.paid)
+//           }else
+//               finalTotal?.toString()
+       }
+        else
+            finalTotal.toString()
+                    .plus(" ")
+                    .plus(mContext?.getString(R.string.sar))
     }
 
 }

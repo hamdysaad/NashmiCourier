@@ -15,6 +15,7 @@ import kotlinx.coroutines.withTimeout
 import org.koin.core.KoinComponent
 import org.koin.core.inject
 import retrofit2.Response
+import java.lang.Exception
 
 
 class SplashActivityViewModel : ViewModel(), ResponseListener , KoinComponent {
@@ -72,9 +73,14 @@ class SplashActivityViewModel : ViewModel(), ResponseListener , KoinComponent {
 
 
 
-    suspend fun getVersion(): com.mnasat.nashmi.courier.model.appVersion.Response {
+    suspend fun getVersion(): com.mnasat.nashmi.courier.model.appVersion.Response? {
         return withTimeout(TIMEOUT) {
-            ApiManager().networkInterface.getAppVersion().await().body()!!.response
+
+            try {
+                ApiManager().networkInterface.getAppVersion().await().body()!!.response
+            }catch (ex : Exception){
+                null
+            }
         }
 
     }

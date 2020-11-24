@@ -1,13 +1,8 @@
 package com.mnasat.nashmi.courier.revamp.base_integration.coin
 
-import base.shgardi.basestructure.App
-import base.shgardi.basestructure.App_base.data.UnAuthorizeIntercepter
 import base.shgardi.basestructure.data_layer.ApiServiceFactory
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiEndpointInterface
-import com.mnasat.nashmi.courier.revamp.base_integration.data.ApiService
-import com.mnasat.nashmi.courier.revamp.base_integration.data.AppAPIConfig
-import com.mnasat.nashmi.courier.revamp.base_integration.data.EndPointApiConfig
-import com.mnasat.nashmi.courier.revamp.base_integration.data.NetworkModule
+import com.mnasat.nashmi.courier.revamp.base_integration.data.*
 import com.mnasat.nashmi.courier.revamp.order.OrderProcess
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.utilis.LogoutUtils
@@ -21,6 +16,8 @@ val appModule: Module = module {
 
     //OrderProcess
     single { OrderProcess(get() , get())}
+
+    single { UnAuthorizeIntercepter.getInstance(get() , get())}
 
     single { ApiServiceFactory.getService<ApiService>(
             AppAPIConfig(
