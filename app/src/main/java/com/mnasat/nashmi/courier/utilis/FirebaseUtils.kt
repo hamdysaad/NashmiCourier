@@ -17,6 +17,15 @@ fun getUserPhoneNumber(): String {
     return FirebaseAuth.getInstance().currentUser!!.getPhoneNumber()!!
 }
 
+fun getFirebaseToken(callback: (String?) -> Unit) {
+    FirebaseAuth.getInstance().currentUser?.getIdToken(true)?.addOnCompleteListener { task ->
+
+        if (task.isSuccessful)
+            callback.invoke(task.result.token)
+        else
+            callback.invoke(null)
+    }
+}
 
 var cacheExpiration: Long? =null
 fun initFireBaseRemoteConfig() : FirebaseRemoteConfig {

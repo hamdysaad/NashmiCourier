@@ -383,29 +383,7 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
             }
             login()
 
-            if (userDetails.isForgetPassword) {
-                startActivity(Intent(this, CreatePasswordActivity::class.java))
-                finish()
-                return@addOnCompleteListener
-            }
 
-            if (!userDetails.isComplete) {
-                startActivity(Intent(this, CompleteProfileActivity::class.java))
-                finish()
-                return@addOnCompleteListener
-            }
-
-            if (!PrefsUtils.getUserInfo(this).hasPassword || PrefsUtils.getUserInfo(this).isForgetPassword) {
-                startActivity(Intent(this, CreatePasswordActivity::class.java))
-                finish()
-                return@addOnCompleteListener
-            }
-
-
-            if (PrefsUtils.getUserInfo(this).hasPassword && !PrefsUtils.getUserInfo(this).isForgetPassword) {
-                startActivity(Intent(this, SetPasswordActivity::class.java))
-                finish()
-            }
 
         }
 
@@ -415,28 +393,55 @@ class VerificationActivity : BaseActivity(), View.OnClickListener {
     private fun login() {
         val user = User()
         user.phoneNumber = "+$countryCode$phoneNumber"
-        model.addUser(user)
-        model.observableLoginResponse.observe(this, androidx.lifecycle.Observer {
-            userDetails.accessToken = it!!.response.access_token
-            userDetails.refreshToken = it.response.refreshToken
-            userDetails.isComplete = it.response.isComplete
-            userDetails.isActivated = it.response.isActivated
-            userDetails.isSuspended = it.response.isSuspended
-            userDetails.hasPassword = it.response.hasPassword
+        getFirebaseToken { token ->
+            showDialogLoading()
+            model.addUser(user, token)
+            model.observableLoginResponse.observe(this, androidx.lifecycle.Observer {
+                hideDialogLoading()
+                userDetails.accessToken = it!!.response.access_token
+                userDetails.refreshToken = it.response.refreshToken
+                userDetails.isComplete = it.response.isComplete
+                userDetails.isActivated = it.response.isActivated
+                userDetails.isSuspended = it.response.isSuspended
+                userDetails.hasPassword = it.response.hasPassword
 
-            PrefsUtils.setUserInfo(userDetails, this)
+                PrefsUtils.setUserInfo(userDetails, this)
 
-            NashmiApplication.accessToken = it.response.access_token
-            NashmiApplication.refreshToken = it.response.refreshToken
-            FastSave.getInstance().saveString(USER_ACCESS_TOKEN, it.response.access_token)
-            FastSave.getInstance().saveString(REFRESH_TOKEN, it.response.refreshToken)
-            //Save Access token
-            baseAuth.saveAuthData(baseAuth.getAuthData()?.also {auth ->
-                auth.accessToken  = it.response.access_token
-                auth.refreshToken  = it.response.refreshToken
+                NashmiApplication.accessToken = it.response.access_token
+                NashmiApplication.refreshToken = it.response.refreshToken
+                FastSave.getInstance().saveString(USER_ACCESS_TOKEN, it.response.access_token)
+                FastSave.getInstance().saveString(REFRESH_TOKEN, it.response.refreshToken)
+                //Save Access token
+                baseAuth.saveAuthData(baseAuth.getAuthData()?.also { auth ->
+                    auth.accessToken = it.response.access_token
+                    auth.refreshToken = it.response.refreshToken
+                })
+                if (userDetails.isForgetPassword) {
+                    startActivity(Intent(this, CreatePasswordActivity::class.java))
+                    finish()
+                    return@Observer
+                }
+
+                if (!userDetails.isComplete) {
+                    startActivity(Intent(this, CompleteProfileActivity::class.java))
+                    finish()
+                    return@Observer
+                }
+
+                if (!PrefsUtils.getUserInfo(this).hasPassword || PrefsUtils.getUserInfo(this).isForgetPassword) {
+                    startActivity(Intent(this, CreatePasswordActivity::class.java))
+                    finish()
+                    return@Observer
+                }
+
+
+                if (PrefsUtils.getUserInfo(this).hasPassword && !PrefsUtils.getUserInfo(this).isForgetPassword) {
+                    startActivity(Intent(this, SetPasswordActivity::class.java))
+                    finish()
+                }
             })
 
-        })
+        }
     }
 
 

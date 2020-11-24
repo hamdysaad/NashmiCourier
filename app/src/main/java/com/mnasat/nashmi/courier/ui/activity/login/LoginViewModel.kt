@@ -41,12 +41,14 @@ class LoginViewModel(application: Application) : AndroidViewModel(application) ,
     private var myJob: Job? = null
 
 
-    fun addUser(user: User) {
+    fun addUser(user: User, verificationId: String? = null) {
 
         val loginRequest = LoginRequest()
         loginRequest.phoneNumber = user.phoneNumber
         loginRequest.userType = USER_TYPE
         loginRequest.deviceType = DEVICE_TYPE
+        if(verificationId?.isNotEmpty() == true)
+        loginRequest.userVerificationId = verificationId
 
         myJob = CoroutineScope(Dispatchers.Main).launch {
             //call retrofit

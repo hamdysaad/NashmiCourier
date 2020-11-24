@@ -5,11 +5,14 @@ class LoginRequest() {
     var userType: String
     var deviceType: String
     var fcmToken: String
+    var userVerificationId: String = ""
+
 
     init {
         userType = "Driver"
         deviceType = "Android"
         fcmToken = ""
+        userVerificationId = ""
     }
 
 }
