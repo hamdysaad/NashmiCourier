@@ -418,6 +418,15 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     }
 
+    val orderSysIntegCash = object : IOrderTypeView {
+        override fun update(order: OrderModel?) {
+            Timber.e("ordersType ${order?.orderType}")
+
+        }
+
+    }
+
+
 
     private fun hideStoreMapIcon() {
         linearStoreGoogleMap?.visibility = View.GONE
@@ -450,6 +459,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         put(OrderType.PHARMACY, orderPharamacyViewHandler)
         put(OrderType.INTEGRATION, orderIntegrationViewHandler)
         put(OrderType.FOOD, orderFoodViewHolder)
+        put(OrderType.SYSTEM_INTEGRATION_CASH, orderSysIntegCash)
     }
 
     private fun finishOrder(order: OrderModel?) {

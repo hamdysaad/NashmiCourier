@@ -11,4 +11,5 @@ object OrderType {
     const val INTEGRATION = 8
     const val SYSTEM_INTEGRATION = 9
     const val FOOD = 10
+    const val SYSTEM_INTEGRATION_CASH = 11
 }
