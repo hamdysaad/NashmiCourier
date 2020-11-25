@@ -38,7 +38,7 @@ class MapOrderDetailsViewModel(
     val isStoreCanceled = signalRService.storeOrderCanceled
 
     //itemAddedToListQueue
-    val orderDeclinedLiveData = signalRService.itemAddedToListQueue
+   // val orderDeclinedLiveData = signalRService.itemAddedToListQueue
 
     //removeOrderFromListQueue
     val removedFromQueueLiveData = signalRService.removeOrderFromListQueue
@@ -78,7 +78,7 @@ class MapOrderDetailsViewModel(
     fun reset() {
         orderDismissedSocket.value = null
         isStoreCanceled.value = null
-        orderDeclinedLiveData.value = null
+        //orderDeclinedLiveData.value = null
         removedFromQueueLiveData.value = null
         addedToHeatMapLiveData.value = null
         receivedOrderSocket.value = null
@@ -92,7 +92,7 @@ class MapOrderDetailsViewModel(
 
         orderDismissedSocket.value = null
         isStoreCanceled.value = null
-        orderDeclinedLiveData.value = null
+        //orderDeclinedLiveData.value = null
         removedFromQueueLiveData.value = null
         addedToHeatMapLiveData.value = null
         receivedOrderSocket.value = null

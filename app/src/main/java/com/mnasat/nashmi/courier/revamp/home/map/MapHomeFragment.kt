@@ -559,10 +559,10 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 //            updateHeatMap()
         })
 
-        model.orderDeclinedLiveData.observe(viewLifecycleOwner, Observer {
+       /* model.orderDeclinedLiveData.observe(viewLifecycleOwner, Observer {
             it ?: return@Observer
             dismissOrderView()
-        })
+        })*/
 
 
         model.isStoreCanceled.observe(viewLifecycleOwner, Observer {

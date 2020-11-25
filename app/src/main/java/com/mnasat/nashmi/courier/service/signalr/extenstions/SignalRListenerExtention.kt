@@ -31,7 +31,7 @@ fun SignalRService.initialListener() {
     orderReassignedBySupport()
     receiveListQueue()
     removeOrderFromListQueue()
-    itemAddedToListQueue()
+   // itemAddedToListQueue()
     addToOrderQueue()
     addToHitMap()
     userOrderDeliveredConfirmation()
@@ -248,7 +248,7 @@ private fun SignalRService.removeOrderFromListQueue() {
     })
 }
 
-private fun SignalRService.itemAddedToListQueue() {
+/*private fun SignalRService.itemAddedToListQueue() {
     subscribe<JsonObject>(SocketMethodListener.ITEM_ADDED_TO_LIST_QUEUE.method, Action1 {
         try {
             Timber.e("$SOCKET_TAG ${SocketMethodListener.ITEM_ADDED_TO_LIST_QUEUE.method} listener = $it")
@@ -257,15 +257,19 @@ private fun SignalRService.itemAddedToListQueue() {
             ex.printStackTrace()
         }
     })
-}
+}*/
 
 private fun SignalRService.addToOrderQueue() {
-    subscribe<OrderModel>(SocketMethodListener.ADD_TO_ORDER_QUEUE.method, Action1 {
+    subscribe<JsonObject>(SocketMethodListener.ADD_TO_ORDER_QUEUE.method, Action1 {
 
-        Timber.e(" ${SocketMethodListener.ADD_TO_ORDER_QUEUE.method} listener=$it")
+        Timber.e("$SOCKET_TAG ${SocketMethodListener.ADD_TO_ORDER_QUEUE.method} listener=$it")
         try {
-            addToOrderQueue.postValue(it)
+            Gson().fromJson<OrderModel>(it, OrderModel::class.java)?.let { orderModel ->
+                addToOrderQueue.postValue(orderModel)
+            }
+
         } catch (ex: Exception) {
+            Timber.e("$SOCKET_TAG ${SocketMethodListener.ADD_TO_ORDER_QUEUE.method} exception listener = ${ex.localizedMessage}")
             ex.printStackTrace()
         }
     })
@@ -369,7 +373,7 @@ fun SignalRService.subscribeSocketError() {
      remove(SocketMethodListener.ORDER_REASSIGNED_BY_SUPPORT.method)
      remove(SocketMethodListener.RECEIVE_LIST_QUEUE.method)
      remove(SocketMethodListener.REMOVE_ORDER_FROM_LIST_QUEUE.method)
-     remove(SocketMethodListener.ITEM_ADDED_TO_LIST_QUEUE.method)
+     //remove(SocketMethodListener.ITEM_ADDED_TO_LIST_QUEUE.method)
      remove(SocketMethodListener.ADD_TO_ORDER_QUEUE.method)
      remove(SocketMethodListener.ADD_TO_HIT_MAP.method)
      remove(SocketMethodListener.SOCKET_ERROR.method)
