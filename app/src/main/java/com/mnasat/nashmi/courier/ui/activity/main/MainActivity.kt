@@ -1309,15 +1309,15 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
             val userProfileImage = order?.buyerInfo?.profilePictureUrl
 
-            username?.let {
-                userProfileImage?.let { it1 ->
-                    rateDialog.showDialog(this, it, it1, object : RateDialog.RateDialogListener {
+           /* username?.let {
+                userProfileImage?.let { it1 ->*/
+                    rateDialog.showDialog(this, username ?: "",userProfileImage ?: "", object : RateDialog.RateDialogListener {
                         override fun onSendRate(rateInfo: RateInfo) {
                             callRateUser(rateInfo)
                         }
                     })
-                }
-            }
+              /*  }
+            }*/
 
         }
     }
