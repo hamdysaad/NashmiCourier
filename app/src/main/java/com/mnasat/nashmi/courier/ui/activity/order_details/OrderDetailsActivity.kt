@@ -599,8 +599,8 @@ class OrderDetailsActivity :
 
     private fun setShgardiDebt(discount: Float) {
 
-        if ((orderType in listOf(OrderType.SYSTEM_INTEGRATION, OrderType.SYSTEM_INTEGRATION_CASH)) && (price
-                        ?: 0.0) < 0.0) {
+        if (((orderType in listOf(OrderType.SYSTEM_INTEGRATION, OrderType.SYSTEM_INTEGRATION_CASH)) && (price
+                        ?: 0.0) < 0.0) || (orderType == OrderType.MERCHANT && storeDiscount ?: 0f > 0f)) {
             layout_shgardi_debt.visibility = View.GONE
             return
         }
@@ -742,7 +742,10 @@ class OrderDetailsActivity :
 
 //                    layout_fees_container_merchant.visibility = View.VISIBLE
 
-            if (storeDiscount ?: 0f > 0f) layout_store_discount.visibility = View.VISIBLE
+            if (storeDiscount ?: 0f > 0f) {
+                layout_store_discount.visibility = View.VISIBLE
+                layout_shgardi_debt.visibility = View.GONE
+            }
             layout_total_after_discount.visibility = View.VISIBLE
             tv_store_discount.text = "- " + storeDiscount?.toString()
 
