@@ -183,8 +183,23 @@ open class OrderModel(
     }
 
     fun setupDeliveryFee(context: Context?, tvDeliveryFee: TextView?, tvSar: TextView?) {
-        when (orderType) {
-            com.mnasat.nashmi.courier.data.OrderType.FOOD, com.mnasat.nashmi.courier.data.OrderType.INTEGRATION, com.mnasat.nashmi.courier.data.OrderType.SYSTEM_INTEGRATION, com.mnasat.nashmi.courier.data.OrderType.SYSTEM_INTEGRATION_CASH -> {
+
+        if (orderType ==  com.mnasat.nashmi.courier.data.OrderType.MERCHANT &&  deliveryFee == 0.0 && distance == 0.0) {
+            tvDeliveryFee?.text = context?.getString(R.string.to_be_determined)
+            tvDeliveryFee?.textSize = 16f
+            tvSar?.visibility = View.GONE
+        } else {
+            tvDeliveryFee?.text =( (deliveryFee?.toFloat() ?: 0f) + (extraFee.toFloat()) + (extraStoreFee?.toFloat() ?: 0f) ).toString()
+            tvDeliveryFee?.textSize = 26f
+            tvSar?.visibility = View.VISIBLE
+        }
+
+
+        /*when (orderType) {
+            com.mnasat.nashmi.courier.data.OrderType.FOOD,
+            com.mnasat.nashmi.courier.data.OrderType.INTEGRATION,
+            com.mnasat.nashmi.courier.data.OrderType.SYSTEM_INTEGRATION,
+            com.mnasat.nashmi.courier.data.OrderType.SYSTEM_INTEGRATION_CASH -> {
                 tvDeliveryFee?.text = (deliveryFee ?: 0f).toString()
                 tvDeliveryFee?.textSize = 26f
                 tvSar?.visibility = View.VISIBLE
@@ -196,7 +211,7 @@ open class OrderModel(
                     tvSar?.visibility = View.GONE
                 } else {
                     tvDeliveryFee?.text = (deliveryFee
-                            ?: 0f).toString()/* if (item.deliveryFeeAfterDiscount == null) (0.0).toString() else item.deliveryFeeAfterDiscount?.toString()*/
+                            ?: 0f).toString()*//* if (item.deliveryFeeAfterDiscount == null) (0.0).toString() else item.deliveryFeeAfterDiscount?.toString()*//*
                     tvDeliveryFee?.textSize = 26f
                     tvSar?.visibility = View.VISIBLE
                 }
@@ -206,7 +221,7 @@ open class OrderModel(
                 tvDeliveryFee?.textSize = 26f
                 tvSar?.visibility = View.VISIBLE
             }
-        }
+        }*/
     }
 
     fun getFinalTotal(mContext: Context?): String? {
