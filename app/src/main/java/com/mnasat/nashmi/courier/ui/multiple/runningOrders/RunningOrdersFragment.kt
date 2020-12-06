@@ -95,7 +95,6 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
 
         runningOrderVM.errorMessage.observe(viewLifecycleOwner, Observer {
             swipeRefreshLayout.isRefreshing = false
-
         })
 
 

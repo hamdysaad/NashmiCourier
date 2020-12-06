@@ -9,36 +9,29 @@ import android.content.IntentFilter
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.Window
 import android.widget.Button
 import androidx.activity.addCallback
-import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import base.shgardi.basestructure.App_base.auth.Auth
-import base.shgardi.basestructure.App_base.auth.AuthPreference
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.wallet.WalletVM
-import base.shgardi.basestructure.wallet.charge_wallet.ChargeWalletActivity
 import com.google.android.material.bottomsheet.BottomSheetDialog
-import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentWalletBinding
 import com.mnasat.nashmi.courier.model.availableClaimResponse.ClaimResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.transaction.TransactionHistoryResponse
 import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.revamp.charge_wallet.CourierChargeWalletActivity
-import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
-import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.AvailableServicesDialog
 import com.mnasat.nashmi.courier.ui.fragment.wallet.transaction.TransactionDetailsActivity
+import com.mnasat.nashmi.courier.ui.multiple.runningOrders.RunningOrderVM
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.DateUtils.getMonthName
 import com.sothree.slidinguppanel.SlidingUpPanelLayout
@@ -67,12 +60,12 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
     private lateinit var accountsView: View
 
     val mainActivityViewModel by viewModel<MainActivityViewModel>()
+    val runningOrderVM: RunningOrderVM by viewModel()
 
     val walletVM by sharedViewModel<WalletVM>()
 
     var ncb: ClaimResponse? = null
     var stc: ClaimResponse? = null
-
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -85,12 +78,18 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
 
         observeBanksResponse()
 
+        observeRunningOrders()
+
+
         btnWithdraw.setOnClickListener {
-            showBottomDialogWithdraw()
+            checkInternetConnection {
+                showDialogLoading()
+                runningOrderVM.getNewRunningOrders()
+            }
         }
 
         btnTopupWallet?.setOnClickListener {
-            startActivity(Intent(context , CourierChargeWalletActivity::class.java))
+            startActivity(Intent(context, CourierChargeWalletActivity::class.java))
         }
 
 
@@ -161,12 +160,30 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
         })
     }
 
+    private fun observeRunningOrders() {
+        runningOrderVM.newRunningOrdersLiveData.observe(viewLifecycleOwner, androidx.lifecycle.Observer {
+
+            hideDialogLoading()
+
+            if (it?.response?.isEmpty() == true) {
+                showBottomDialogWithdraw()
+                return@Observer
+            }
+            doToast(requireContext(), getString(R.string.finish_orders_then_withdraw))
+        })
+
+        runningOrderVM.errorMessage.observe(viewLifecycleOwner, Observer {
+            hideDialogLoading()
+            doToast(requireContext(), it)
+        })
+    }
+
     private fun initBottomDialogWithdraw() {
         availableServicesDialog = AvailableServicesDialog(requireActivity(), ncb, stc)
     }
 
     private fun showBottomDialogWithdraw() {
-        if(availableServicesDialog?.dialog?.isShowing == true) return
+        if (availableServicesDialog?.dialog?.isShowing == true) return
 
 
         doRequest()
@@ -229,16 +246,17 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
 
             hideDialogLoading()
 
-            when(it.status ){
+            when (it.status) {
 
                 Status.LOADING -> showDialogLoading()
 
                 Status.SUCCESS -> {
                     walletValue = it.data?.response?.balance?.toDouble() ?: 0.0
-                    binding.balanceValue =  walletValue
+                    binding.balanceValue = walletValue
                 }
 
-                else -> showErrorMsgDialog(it.message ?: context?.getString(R.string.anErrorOccured))
+                else -> showErrorMsgDialog(it.message
+                        ?: context?.getString(R.string.anErrorOccured))
 
             }
 
@@ -296,7 +314,7 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
             updateWallet()
             (activity as MainActivity).setToolbarTitle(getString(R.string.wallet))
 //            (activity as MainActivity).setMarginBetweenToolbarAndFrag()
-        }catch (ex : java.lang.Exception){
+        } catch (ex: java.lang.Exception) {
             ex.printStackTrace()
         }
 
@@ -390,8 +408,8 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
 
         context?.let {
             LocalBroadcastManager.getInstance(it)
-                .registerReceiver(
-                        mFCMWalletUpdated, IntentFilter(NotificationType.PAYMENT))
+                    .registerReceiver(
+                            mFCMWalletUpdated, IntentFilter(NotificationType.PAYMENT))
         }
 
     }
@@ -405,7 +423,6 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
     private fun updateWallet() {
         walletVM.updateWalletValue()
     }
-
 
 
 }
