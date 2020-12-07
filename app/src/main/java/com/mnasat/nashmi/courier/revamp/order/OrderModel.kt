@@ -7,6 +7,7 @@ import android.widget.TextView
 import com.google.android.gms.maps.model.LatLng
 import com.google.gson.annotations.SerializedName
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.data.PaymentType
 import com.mnasat.nashmi.courier.utilis.calcDistanceBetweenTwoLocations
 import kotlinx.android.parcel.Parcelize
 import java.io.Serializable
@@ -184,12 +185,13 @@ open class OrderModel(
 
     fun setupDeliveryFee(context: Context?, tvDeliveryFee: TextView?, tvSar: TextView?) {
 
-        if (orderType ==  com.mnasat.nashmi.courier.data.OrderType.MERCHANT &&  deliveryFee == 0.0 && distance == 0.0) {
+        if (orderType == com.mnasat.nashmi.courier.data.OrderType.MERCHANT && deliveryFee == 0.0 && distance == 0.0) {
             tvDeliveryFee?.text = context?.getString(R.string.to_be_determined)
             tvDeliveryFee?.textSize = 16f
             tvSar?.visibility = View.GONE
         } else {
-            tvDeliveryFee?.text =( (deliveryFee?.toFloat() ?: 0f) + (extraFee.toFloat()) + (extraStoreFee?.toFloat() ?: 0f) ).toString()
+            tvDeliveryFee?.text = ((deliveryFee?.toFloat()
+                    ?: 0f) + (extraFee.toFloat()) + (extraStoreFee?.toFloat() ?: 0f)).toString()
             tvDeliveryFee?.textSize = 26f
             tvSar?.visibility = View.VISIBLE
         }
@@ -225,19 +227,20 @@ open class OrderModel(
     }
 
     fun getFinalTotal(mContext: Context?): String? {
-        return if (orderType == com.mnasat.nashmi.courier.data.OrderType.SYSTEM_INTEGRATION && (finalTotal == null || finalTotal == 0.0)) {
+        return if (orderType == com.mnasat.nashmi.courier.data.OrderType.SYSTEM_INTEGRATION && (finalTotal == null || finalTotal == 0.0)
+                || (orderType == OrderType.FOOD.type) && (paymentType in listOf(PaymentType.NWallet, PaymentType.Online))) {
 
 //           if(finalTotal == 0.0){
             mContext?.getString(R.string.paid)
 //           }else
 //               finalTotal?.toString()
-        } else
+        }else
             finalTotal.toString()
                     .plus(" ")
                     .plus(mContext?.getString(R.string.sar))
-    }
+        }
 
-}
+    }
 
 
 /*"order": {

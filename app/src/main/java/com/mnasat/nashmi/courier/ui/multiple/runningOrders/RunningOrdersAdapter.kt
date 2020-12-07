@@ -44,6 +44,7 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
             tvDeliveryFee.text = OrderModel().let {
                 it.orderType = orders?.get(position)?.orderType
                 it.finalTotal = orders?.get(position)?.finalTotal
+                it.paymentType = orders?.get(position)?.paymentType ?: 0
                 it.getFinalTotal(mContext)
             }
 
