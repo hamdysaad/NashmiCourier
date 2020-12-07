@@ -226,6 +226,15 @@ open class OrderModel(
         }*/
     }
 
+    fun getOrderFoodFees(): String? {
+
+        return if ((orderType == OrderType.FOOD.type) && (paymentType in listOf(PaymentType.NWallet, PaymentType.Online)))
+            ((deliveryFee?.toFloat()
+                    ?: 0f) + (extraFee.toFloat()) + (extraStoreFee?.toFloat() ?: 0f)).toString()
+        else finalTotal.toString()
+
+    }
+
     fun getFinalTotal(mContext: Context?): String? {
         return if (orderType == com.mnasat.nashmi.courier.data.OrderType.SYSTEM_INTEGRATION && (finalTotal == null || finalTotal == 0.0)
                 || (orderType == OrderType.FOOD.type) && (paymentType in listOf(PaymentType.NWallet, PaymentType.Online))) {
@@ -234,13 +243,13 @@ open class OrderModel(
             mContext?.getString(R.string.paid)
 //           }else
 //               finalTotal?.toString()
-        }else
+        } else
             finalTotal.toString()
                     .plus(" ")
                     .plus(mContext?.getString(R.string.sar))
-        }
-
     }
+
+}
 
 
 /*"order": {

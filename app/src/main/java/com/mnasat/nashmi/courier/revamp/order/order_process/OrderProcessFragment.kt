@@ -210,20 +210,22 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                                             return@getCurrentLocation
                                         }
 
-                                    /*    if (isDriverInRange(it.latitude, it.longitude, order?.dropOffLocation?.latitude,
-                                                        order?.dropOffLocation?.longitude)
-                                                && order?.orderType == OrderType.SYSTEM_INTEGRATION.type) {
-                                          /*  if (order.paymentType != PaymentType.Cash) {
-                                                // todo call api
-                                            } else*/
-                                                defaultChangeStatusBtnBahavoir?.onClick()
+                                        /*    if (isDriverInRange(it.latitude, it.longitude, order?.dropOffLocation?.latitude,
+                                                            order?.dropOffLocation?.longitude)
+                                                    && order?.orderType == OrderType.SYSTEM_INTEGRATION.type) {
+                                              /*  if (order.paymentType != PaymentType.Cash) {
+                                                    // todo call api
+                                                } else*/
+                                                    defaultChangeStatusBtnBahavoir?.onClick()
 
-                                            return@getCurrentLocation
-                                        }*/
+                                                return@getCurrentLocation
+                                            }*/
                                         defaultChangeStatusBtnBahavoir?.onClick()
                                     }
                                 }
-                                else -> context?.let { it1 -> doToast(it1, it.message ?: getString(R.string.anErrorOccured)) }
+                                else -> context?.let { it1 ->
+                                    doToast(it1, it.message ?: getString(R.string.anErrorOccured))
+                                }
                             }
 
                         })
@@ -425,7 +427,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         }
 
     }
-
 
 
     private fun hideStoreMapIcon() {
@@ -682,7 +683,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         (activity as MainActivity).setFloatingButtonVisibility(false)
         (activity as MainActivity).showOrHideNotificationButton(true)
         (activity as MainActivity).setToolbarTitle(getString(R.string.app_name) + "#" + order?.orderNumber)
-        binding.tvOrderCostDriverProcess.text = order.getFinalTotal(context)
+        binding.tvOrderCostDriverProcess.text = if (order.orderType == OrderType.FOOD.type) order.getOrderFoodFees()
+        else order.getFinalTotal(context)
 
         (order.price
                 ?: 0.0) + (order.deliveryFee ?: 0.0) + (order?.extraFee
