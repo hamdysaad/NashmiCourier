@@ -589,6 +589,9 @@ class OrderDetailsActivity :
                         ?: 0.0) < 0.0)
             showAmountWillBeAdded(deliveryFee?.toFloat() ?: 0f)
 
+        if ((orderType == OrderType.FOOD && (paymentType in listOf(PaymentType.NWallet, PaymentType.Bank))))
+            showAmountWillBeAdded(((deliveryFee ?: 0.0) + (extraFee ?: 0.0)).toFloat())
+
         /*if(orderType == OrderType.SYSTEM_INTEGRATION){
             layout_shgardi_debt?.visibility = View.GONE
             layout_promo_container?.visibility = View.GONE
@@ -600,7 +603,8 @@ class OrderDetailsActivity :
     private fun setShgardiDebt(discount: Float) {
 
         if (((orderType in listOf(OrderType.SYSTEM_INTEGRATION, OrderType.SYSTEM_INTEGRATION_CASH)) && (price
-                        ?: 0.0) < 0.0) || (orderType == OrderType.MERCHANT && storeDiscount ?: 0f > 0f)) {
+                        ?: 0.0) < 0.0) || (orderType == OrderType.MERCHANT && storeDiscount ?: 0f > 0f)
+                || (orderType == OrderType.FOOD && (paymentType in listOf(PaymentType.NWallet, PaymentType.Bank)))) {
             layout_shgardi_debt.visibility = View.GONE
             return
         }
@@ -1102,6 +1106,7 @@ class OrderDetailsActivity :
             return
         }
 
+
         if (price ?: 0.0 <= -1.0) {
             tv_order_price.text = getString(R.string.to_be_determined)
             fees_currency.visibility = View.GONE
@@ -1133,7 +1138,12 @@ class OrderDetailsActivity :
             fees_currency.visibility = View.VISIBLE
         }
 
+        if (orderType == OrderType.FOOD && (paymentType in listOf(PaymentType.NWallet, PaymentType.Bank))) {
+            tv_order_price.text = getString(R.string.order_paid_accept_it)
+            fees_currency.visibility = View.GONE
 
+
+        }
     }
 
     private fun showAddInvoice() {

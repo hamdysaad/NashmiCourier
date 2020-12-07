@@ -629,6 +629,7 @@
     <string name="shgardi_debt">Shgardi Debt</string>
     <string name="paid">Paid</string>
     <string name="finish_orders_then_withdraw">Please finish your orders then you can withdraw</string>
+    <string name="order_paid_accept_it">Paid Receive it For Free</string>
 
 
 </resources>

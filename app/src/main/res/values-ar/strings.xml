@@ -650,6 +650,7 @@
     <string name="shgardi_debt">مديونية شقردي</string>
     <string name="paid">مدفوع</string>
     <string name="finish_orders_then_withdraw">برجاء انهاء الطلبات الحالية اولا</string>
+    <string name="order_paid_accept_it">مدفوع استلمه ببلاش</string>
 
 
 </resources>
