@@ -4,6 +4,9 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
+        <variable
+            name="walletFragment"
+            type="com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.WalletFragment" />
 
         <variable
             name="balanceValue"
@@ -286,7 +289,7 @@
                     android:id="@+id/btnWithdraw"
                     android:layout_width="wrap_content"
                     android:layout_height="40dp"
-                    android:background="@{balanceValue > 0.0 ? @drawable/bg_rounded_green : @drawable/inactive_bg_gray}"
+                    android:background="@{walletFragment.enableWithdraw()  ? @drawable/bg_rounded_green : @drawable/inactive_bg_gray}"
                     android:paddingStart="20dp"
                     android:paddingEnd="20dp"
                     android:paddingTop="0dp"
@@ -295,11 +298,11 @@
                     android:textAllCaps="false"
                     android:textAlignment="center"
                     android:paddingBottom="0dp"
-                    android:enabled="@{balanceValue > 0.0}"
+                    android:enabled="@{walletFragment.enableWithdraw()}"
                     tools:background="@drawable/inactive_bg_gray"
                     tools:textColor="@color/dim_gray"
-                    android:alpha="@{balanceValue > 0.0 ? 1f : 0.5f}"
-                    android:textColor="@{balanceValue > 0.0 ? @color/black : @color/dim_gray }"
+                    android:alpha="@{walletFragment.enableWithdraw()  ? 1f : 0.5f}"
+                    android:textColor="@{walletFragment.enableWithdraw()  ? @color/black : @color/dim_gray }"
                     android:textSize="15sp"
                     android:textStyle="bold" />
             </LinearLayout>

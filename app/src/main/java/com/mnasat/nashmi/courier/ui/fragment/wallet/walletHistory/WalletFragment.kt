@@ -67,6 +67,8 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
     var ncb: ClaimResponse? = null
     var stc: ClaimResponse? = null
 
+    var numberOfOrders = 0
+
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -80,12 +82,13 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
 
         observeRunningOrders()
 
+        getRunningOrders()
 
         btnWithdraw.setOnClickListener {
-            checkInternetConnection {
-                showDialogLoading()
-                runningOrderVM.getNewRunningOrders()
-            }
+            if (enableWithdraw() == true)
+                showBottomDialogWithdraw()
+            else
+                doToast(requireContext(), getString(R.string.finish_orders_then_withdraw))
         }
 
         btnTopupWallet?.setOnClickListener {
@@ -160,16 +163,25 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
         })
     }
 
+    private fun getRunningOrders() {
+        checkInternetConnection {
+            showDialogLoading()
+            runningOrderVM.getNewRunningOrders()
+        }
+    }
+
     private fun observeRunningOrders() {
         runningOrderVM.newRunningOrdersLiveData.observe(viewLifecycleOwner, androidx.lifecycle.Observer {
 
             hideDialogLoading()
+            numberOfOrders = it?.response?.size ?: 0
 
-            if (it?.response?.isEmpty() == true) {
-                showBottomDialogWithdraw()
-                return@Observer
-            }
-            doToast(requireContext(), getString(R.string.finish_orders_then_withdraw))
+            binding.walletFragment = this@WalletFragment
+            /* if (it?.response?.isEmpty() == true) {
+
+                 return@Observer
+             }*/
+
         })
 
         runningOrderVM.errorMessage.observe(viewLifecycleOwner, Observer {
@@ -424,5 +436,8 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
         walletVM.updateWalletValue()
     }
 
+    fun enableWithdraw(): Boolean? {
+        return walletValue > 0 && numberOfOrders == 0
+    }
 
 }
