@@ -9,7 +9,7 @@ class NewInvoiceViewModel(val invoiceRepo: NewInvoiceRepo) : ViewModel() {
     val getOrderDetails = MutableLiveData<Pair<String, Boolean>>()
 
     val orderDetails = Transformations.switchMap(getOrderDetails) {
-        invoiceRepo.getOrderDetails(it.first, it.second)
+        invoiceRepo.getDetails(it.first, it.second)
     }
 
 }

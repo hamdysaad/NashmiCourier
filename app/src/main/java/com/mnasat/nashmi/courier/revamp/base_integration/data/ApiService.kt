@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.revamp.base_integration.data
 
 import androidx.lifecycle.LiveData
 import base.shgardi.basestructure.data_layer.ApiResponse
+import com.mnasat.nashmi.courier.model.old_order_details.OldOrderDetails
 import com.mnasat.nashmi.courier.newInvoice.model.FinalOrderDet
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderQueueResponse
@@ -22,7 +23,7 @@ interface ApiService {
     fun getOrderQueueAsync(@QueryMap map: HashMap<String, Any>): LiveData<ApiResponse<OrderQueueResponse?>>
 
     @GET(ApiUrls.OLD_ORDER_DETAILS)
-    fun getOldOrdersDetails(@Query(ApiUrls.ORDER_ID) orderId: String): LiveData<ApiResponse<FinalOrderDet?>>
+    fun getOldOrdersDetails(@Query(ApiUrls.ORDER_ID) orderId: String): LiveData<ApiResponse<OldOrderDetails?>>
 
     @GET(ApiUrls.DRIVER_STATE)
     fun getDriverStateAsync(@Query(ApiUrls.ORDER_ID) orderId: String): LiveData<ApiResponse<FinalOrderDet?>>
