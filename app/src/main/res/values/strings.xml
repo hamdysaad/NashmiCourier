@@ -615,7 +615,7 @@
     <string name="fee_will_added_to_wallet_part2">will be added to the wallet after delivering the order</string>
     <string name="billing_image">Invoice Image</string>
     <string name="driver_not_found">Driver Not Found</string>
-    <string name="order_assigned_to_another_driver2" >Courier Assigned</string>
+    <string name="order_assigned_to_another_driver2">Courier Assigned</string>
     <string name="service_type">Service type</string>
     <string name="cash_to_store">Cash to Store</string>
     <string name="no_notes">No Notes</string>

@@ -50,6 +50,7 @@ import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
 import com.mnasat.nashmi.courier.model.rate.RateInfo
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
+import com.mnasat.nashmi.courier.newInvoice.NewInvoiceActivity
 import com.mnasat.nashmi.courier.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
@@ -1447,7 +1448,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
     fun navigateToOrderDetailsActivity(id: String, isRunning: Boolean) {
-        startActivity(Intent(this, OrderDetailsActivity::class.java).putExtra(ORDER_ID, id).putExtra(IS_RUNNING, isRunning))
+        startActivity(Intent(this, NewInvoiceActivity::class.java).putExtra(ORDER_ID, id).putExtra(IS_RUNNING, isRunning))
     }
 
     fun navigateToPutPriceFragment(id: String?) {
