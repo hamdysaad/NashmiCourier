@@ -289,6 +289,33 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     }
 
+    /* SYSTEM INTEGRATION SILENT*/
+    val orderSystemIntegrationSilent = object : IOrderTypeView {
+        override fun update(order: OrderModel?) {
+            Timber.e("ordersType ${order?.orderType}")
+            setButtonAndContainerSteps((order?.orderStatus
+                    ?: OrderStateEnum.DriverAssigned.status) - 3)
+
+            ib_chat_driver_order_process.visibility = View.GONE
+
+        }
+
+    }
+    /* SYSTEM INTEGRATION CASH SILENT*/
+
+    val orderSystemIntegrationCashSilent = object : IOrderTypeView {
+        override fun update(order: OrderModel?) {
+            Timber.e("ordersType ${order?.orderType}")
+            setButtonAndContainerSteps((order?.orderStatus
+                    ?: OrderStateEnum.DriverAssigned.status) - 3)
+
+            ib_chat_driver_order_process.visibility = View.GONE
+
+
+        }
+
+    }
+
     /*SERVE*/
     val orderServeViewHandler = object : IOrderTypeView {
         override fun update(order: OrderModel?) {
@@ -461,6 +488,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         put(OrderType.INTEGRATION, orderIntegrationViewHandler)
         put(OrderType.FOOD, orderFoodViewHolder)
         put(OrderType.SYSTEM_INTEGRATION_CASH, orderSysIntegCash)
+        put(OrderType.SYSTEM_INTEGRATION_SILENT, orderSystemIntegrationSilent)
+        put(OrderType.SYSTEM_INTEGRATION_CASH_SILENT, orderSystemIntegrationCashSilent)
     }
 
     private fun finishOrder(order: OrderModel?) {

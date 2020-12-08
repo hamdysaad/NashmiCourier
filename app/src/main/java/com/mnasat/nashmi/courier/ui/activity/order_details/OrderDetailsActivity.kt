@@ -547,7 +547,11 @@ class OrderDetailsActivity :
         setNotesText()
 
         //recyclers old and new
+        if (orderType in listOf(OrderType.SYSTEM_INTEGRATION_CASH_SILENT, OrderType.SYSTEM_INTEGRATION_SILENT))
+            layout_products.visibility = View.GONE
+
         inflateOrderItemsFinal()
+
 
         //the total after discount - final total
         setTotalAfterDiscount()
