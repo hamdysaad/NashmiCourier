@@ -14,8 +14,9 @@ class CaseScenarioHandler(var listOfCases: ArrayList<Case> = arrayListOf()) {
 
     fun getValue(): Any? {
         if (listOfCases.isNullOrEmpty())
-            return false
+            return null
 
+        if(shouldShow())
         listOfCases.forEach {
             if (it.condition)
                 return it.value

@@ -65,10 +65,7 @@ class NewInvoiceActivity : AppCompatActivity() {
 
         val caseHandler = CaseScenarioHandler(listOfCases)
 
-        if (caseHandler.shouldShow())
-            return caseHandler.getValue() as Double?
-
-        return null
+        return caseHandler.getValue() as? Double?
     }
 
     fun showPromoDiscount(): Double? {
@@ -79,10 +76,7 @@ class NewInvoiceActivity : AppCompatActivity() {
 
         val caseHandler = CaseScenarioHandler(listOfCases)
 
-        if (caseHandler.shouldShow())
-            return caseHandler.getValue() as Double?
-
-        return null
+        return caseHandler.getValue() as? Double?
     }
 
     fun showPrice(): String? {
@@ -100,10 +94,7 @@ class NewInvoiceActivity : AppCompatActivity() {
 
         val caseHandler = CaseScenarioHandler(listOfCases)
 
-        if (caseHandler.shouldShow())
-            return caseHandler.getValue() as String?
-
-        return null
+        return caseHandler.getValue() as? String?
     }
 
     fun setPickupText(): String? {
@@ -111,14 +102,14 @@ class NewInvoiceActivity : AppCompatActivity() {
 
         listOfCases.add(Case(condition = order.orderType == OrderType.GROCERY.type, value = getString(R.string.nearest_grocery)))
         listOfCases.add(Case(condition = order.orderType == OrderType.PHARMACY.type, value = getString(R.string.nearest_pharmacy)))
+
+        // handle generic cases
         listOfCases.add(Case(condition = true, value = order.pickupGeoLocation))
 
         val caseHandler = CaseScenarioHandler(listOfCases)
 
-        if (caseHandler.shouldShow())
-            return caseHandler.getValue() as String?
+        return caseHandler.getValue() as? String?
 
-        return null
     }
 
 
