@@ -620,14 +620,14 @@ class OrderDetailsActivity :
     }
 
 
-    private fun getDeliveryFeeDiff(): Float {
+   /* private fun getDeliveryFeeDiff(): Float {
         return try {
             round(deliveryFee?.minus(deliveryFeeAfterDiscount ?: 0.0)?.toFloat()
                     ?: 0.0f, 2).toFloat()
         } catch (e: Exception) {
             0f
         }
-    }
+    }*/
 
 
     private fun inflateOrderItemsFinal() {
@@ -665,7 +665,7 @@ class OrderDetailsActivity :
     }
 
     private fun setPickupText() {
-        if (orderType == OrderType.GROCERY) {
+      /*  if (orderType == OrderType.GROCERY) {
             tvPickUp.text = getString(R.string.nearest_grocery)
             return
         }
@@ -675,7 +675,7 @@ class OrderDetailsActivity :
             return
         }
 
-        tvPickUp.text = pickupGeoLocation
+        tvPickUp.text = pickupGeoLocation*/
     }
 
     @Suppress("IMPLICIT_CAST_TO_ANY")
@@ -1096,10 +1096,10 @@ class OrderDetailsActivity :
 
     private fun showPrice(number: Double?) {
 
-        if (orderType == OrderType.SERVE || orderType == OrderType.PACKAGE) {
+       /* if (orderType == OrderType.SERVE || orderType == OrderType.PACKAGE) {
             layout_order_price?.visibility = View.GONE
             return
-        }
+        }*/
 
        /* if (orderType == OrderType.INTEGRATION) {
             tv_order_price.text = finalTotal.toString()
@@ -1130,20 +1130,18 @@ class OrderDetailsActivity :
         layout_order_price.isEnabled = false
         tv_set_order_price.setTextColor(ContextCompat.getColor(this, R.color.outerspace))
 //        tv_order_price.text = number?.toString()
-        if (number == 0.0) {
+       /* if (number == 0.0) {
             tv_order_price.text = getString(R.string.to_be_determined)
             fees_currency.visibility = View.GONE
         } else {
             tv_order_price.text = price.toString()
             fees_currency.visibility = View.VISIBLE
-        }
+        }*/
 
-        if (orderType == OrderType.FOOD && (paymentType in listOf(PaymentType.NWallet, PaymentType.Bank))) {
+      /*  if () {
             tv_order_price.text = getString(R.string.order_paid_accept_it)
             fees_currency.visibility = View.GONE
-
-
-        }
+        }*/
     }
 
     private fun showAddInvoice() {

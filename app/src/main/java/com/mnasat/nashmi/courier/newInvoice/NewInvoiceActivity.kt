@@ -91,7 +91,27 @@ class NewInvoiceActivity : AppCompatActivity() {
         listOfCases.add(Case(condition = order.orderType == OrderType.INTEGRATION.type, value = order.finalTotal.toString()))
         listOfCases.add(Case(condition = order.orderType == OrderType.INTEGRATION.type
                 , value = if (order.price <= -1) getString(R.string.to_be_determined) else order.price))
-        listOfCases.add(Case(condition = order.orderType == OrderType.SYSTEM_INTEGRATION.type && order.price <= 0.0, value =getString(R.string.paid)))
+        listOfCases.add(Case(condition = order.orderType == OrderType.SYSTEM_INTEGRATION.type && order.price <= 0.0, value = getString(R.string.paid)))
+        listOfCases.add(Case(condition = order.orderType == OrderType.FOOD.type && (order.paymentType in listOf(PaymentType.NWallet, PaymentType.Bank)), value = getString(R.string.order_paid_accept_it)))
+
+        // set it to false
+        listOfCases.add(Case(condition = order.orderType in listOf(OrderType.SERVE.type, OrderType.PACKAGE.type), value = null))
+
+
+        val caseHandler = CaseScenarioHandler(listOfCases)
+
+        if (caseHandler.shouldShow())
+            return caseHandler.getValue() as String?
+
+        return null
+    }
+
+    fun setPickupText(): String? {
+        val listOfCases = arrayListOf<Case>()
+
+        listOfCases.add(Case(condition = order.orderType == OrderType.GROCERY.type, value = getString(R.string.nearest_grocery)))
+        listOfCases.add(Case(condition = order.orderType == OrderType.PHARMACY.type, value = getString(R.string.nearest_pharmacy)))
+        listOfCases.add(Case(condition = true, value = order.pickupGeoLocation))
 
         val caseHandler = CaseScenarioHandler(listOfCases)
 
