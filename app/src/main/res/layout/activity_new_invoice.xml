@@ -4,6 +4,9 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
+        <variable
+            name="activity"
+            type="com.mnasat.nashmi.courier.newInvoice.NewInvoiceActivity" />
 
     </data>
 

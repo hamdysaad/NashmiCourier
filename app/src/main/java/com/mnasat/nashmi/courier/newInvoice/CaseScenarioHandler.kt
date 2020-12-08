@@ -1,0 +1,25 @@
+package com.mnasat.nashmi.courier.newInvoice
+
+class CaseScenarioHandler(var listOfCases: ArrayList<Case> = arrayListOf()) {
+    fun shouldShow(): Boolean {
+        if (listOfCases.isNullOrEmpty())
+            return false
+
+        listOfCases.forEach {
+            if (it.condition)
+                return true
+        }
+        return false
+    }
+
+    fun getValue(): Any? {
+        if (listOfCases.isNullOrEmpty())
+            return false
+
+        listOfCases.forEach {
+            if (it.condition)
+                return it.value
+        }
+        return null
+    }
+}

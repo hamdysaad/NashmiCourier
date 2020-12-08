@@ -990,7 +990,7 @@ class OrderDetailsActivity :
     }
 
     private fun inflateOrderItems() {
-        extraStoresItems.clear()
+       /* extraStoresItems.clear()
         orderItems.clear()
         if (orderResponse?.order?.items != null) {
             for (i in orderResponse?.order?.items?.indices!!) {
@@ -1002,7 +1002,7 @@ class OrderDetailsActivity :
             }
             initListItems(mapOldItems(orderItems) as ArrayList<Item>)
             initExtraStoreOrderDetailsList(mapOldItems(extraStoresItems) as ArrayList<Item>)
-        }
+        }*/
     }
 
     private fun inflateOrderItemsNew() {
@@ -1101,13 +1101,13 @@ class OrderDetailsActivity :
             return
         }
 
-        if (orderType == OrderType.INTEGRATION) {
+       /* if (orderType == OrderType.INTEGRATION) {
             tv_order_price.text = finalTotal.toString()
             return
-        }
+        }*/
 
 
-        if (price ?: 0.0 <= -1.0) {
+     /*   if (price ?: 0.0 <= -1.0) {
             tv_order_price.text = getString(R.string.to_be_determined)
             fees_currency.visibility = View.GONE
 
@@ -1115,15 +1115,15 @@ class OrderDetailsActivity :
             tv_order_price.text = price.toString()
             fees_currency.visibility = View.VISIBLE
 
-        }
+        }*/
 
 
-        if (orderType == OrderType.SYSTEM_INTEGRATION && (price ?: 0.0) <= 0.0) {
+     /*   if (orderType == OrderType.SYSTEM_INTEGRATION && (price ?: 0.0) <= 0.0) {
             tv_order_price.text = getString(R.string.paid)
             fees_currency.visibility = View.GONE
             if (finalTotal == 0.0) layout_total_after_discount.visibility = View.GONE
             return
-        }
+        }*/
 
 
         //new
