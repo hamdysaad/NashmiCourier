@@ -708,6 +708,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         ibIssueInvoice.visibility = if (needInvoice()) View.VISIBLE else View.GONE
 
 
+        ib_chat_driver_order_process.visibility = if (order.orderType in listOf(OrderType.SYSTEM_INTEGRATION_CASH_SILENT.type, OrderType.SYSTEM_INTEGRATION_SILENT.type)) View.GONE else View.VISIBLE
 
         (activity as MainActivity).setFloatingButtonVisibility(false)
         (activity as MainActivity).showOrHideNotificationButton(true)
