@@ -4,15 +4,21 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Observer
 import base.shgardi.basestructure.data_layer.Status
+import com.google.android.gms.maps.GoogleMap
+import com.google.android.gms.maps.OnMapReadyCallback
+import com.google.android.gms.maps.SupportMapFragment
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.data.PaymentType
+import com.mnasat.nashmi.courier.data.OrderStatus
 import com.mnasat.nashmi.courier.databinding.ActivityNewInvoiceBinding
 import com.mnasat.nashmi.courier.newInvoice.model.CustomDetails
 import com.mnasat.nashmi.courier.newInvoice.model.Order
+import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
 import com.mnasat.nashmi.courier.revamp.order.OrderType
 import com.mnasat.nashmi.courier.utilis.IS_RUNNING
 import com.mnasat.nashmi.courier.utilis.ORDER_ID
 import com.mnasat.nashmi.courier.utilis.round
+import com.squareup.picasso.Picasso
+import kotlinx.android.synthetic.main.activity_order_details.*
 import kotlinx.android.synthetic.main.new_invoice_details_card.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
@@ -33,6 +39,10 @@ class NewInvoiceActivity : AppCompatActivity() {
         binding = ActivityNewInvoiceBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        val mapFragment = this.supportFragmentManager
+                .findFragmentById(R.id.fragment_map_pickup_location) as SupportMapFragment
+        mapFragment.getMapAsync { }
+
         val orderId = intent?.getStringExtra(ORDER_ID)
         val isRunning = intent?.getBooleanExtra(IS_RUNNING, false)
 
@@ -48,6 +58,8 @@ class NewInvoiceActivity : AppCompatActivity() {
                     val result = handleDifferentScenarios()
                     Timber.e("customDetails is deliveryFee ${result?.deliveryFee} to ${result?.toStore} from ${result?.formCustomer} debt ${result?.shgardiDebt}")
                     binding.customDetails = result
+                    binding.activity = this@NewInvoiceActivity
+                    setUi()
 
                 }
                 else -> {
@@ -57,6 +69,11 @@ class NewInvoiceActivity : AppCompatActivity() {
         })
 
 
+    }
+
+    private fun setUi() {
+        setPP()
+        order.setStatusIcon()
     }
 
 
@@ -115,33 +132,21 @@ class NewInvoiceActivity : AppCompatActivity() {
     }
 
 
-//
-//    fun setPickupText(): String? {
-//        val listOfCases = arrayListOf<Case>()
-//
-//        listOfCases.add(Case(condition = order.orderType == OrderType.GROCERY.type, value = getString(R.string.nearest_grocery)))
-//        listOfCases.add(Case(condition = order.orderType == OrderType.PHARMACY.type, value = getString(R.string.nearest_pharmacy)))
-//
-//        // handle generic cases
-//        listOfCases.add(Case(condition = true, value = order.pickupGeoLocation))
-//
-//        val caseHandler = CaseScenarioHandler(listOfCases)
-//
-//        return caseHandler.getValue() as? String?
-//
-//    }
+    fun pickUpText(): String? {
+        val listOfCases = arrayListOf<Case>()
 
+        listOfCases.add(Case(condition = order.orderType == OrderType.GROCERY.type, value = getString(R.string.nearest_grocery)))
+        listOfCases.add(Case(condition = order.orderType == OrderType.PHARMACY.type, value = getString(R.string.nearest_pharmacy)))
 
-    fun Order.payment(): String? {
-        return when (this.paymentType) {
-            PaymentType.Cash -> getString(R.string.paid_with_cash2)
-            PaymentType.NWallet -> getString(R.string.paid_with_wallet2)
-            PaymentType.Online -> getString(R.string.paid_with_bank2)
-            else -> getString(R.string.paid_with_cash2)
-        }
+        // handle generic cases
+        listOfCases.add(Case(condition = true, value = order.pickupGeoLocation))
 
+        val caseHandler = CaseScenarioHandler(listOfCases)
+
+        return caseHandler.getValue() as? String?
 
     }
+
 
     fun calculateShgardiDebt(value: Double? = null): String? {
 
@@ -164,12 +169,22 @@ class NewInvoiceActivity : AppCompatActivity() {
         return "$this ${getString(R.string.sar)}"
     }
 
-    fun Order.isOnline(): Boolean {
-        return this.paymentType in listOf(PaymentType.NWallet, PaymentType.Bank)
+
+    fun setPP() {
+        if (!order.buyerInfo.profilePictureUrl.isNullOrEmpty())
+            Picasso.get().load(NetworkConstants.getBaseUrl() + "identity/" + order.buyerInfo.profilePictureUrl).into(ivUserPhoto)
     }
 
-    fun Order.isCash(): Boolean {
-        return this.paymentType == PaymentType.Cash
+    fun setDropOff(): String? {
+        return if (order.dropOffGeoLocation.isNullOrEmpty()) getString(R.string.to_be_determined) else order.dropOffGeoLocation
+    }
+
+    fun setNotes(): String? {
+        return if (order.notes.isNullOrBlank()) getString(R.string.no_notes) else order.notes
+    }
+
+    fun Order.setStatusIcon() {
+        image_order_status.setImageDrawable(if (this.orderStatus in (OrderStatus.ASSIGNING_DRIVER..OrderStatus.DELIVERED)) getDrawable(R.drawable.vector_delivered) else getDrawable(R.drawable.ic_error_red))
     }
 
 
