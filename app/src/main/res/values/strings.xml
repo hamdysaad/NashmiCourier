@@ -271,7 +271,7 @@
     <string name="subtotal">Subtotal</string>
     <string name="will_be_add_to_wallet">Will be Added to wallet</string>
     <string name="the_amount_will_be_added_to_the_wallet_after_delivery_complete">The amount will be added to the wallet after delivery complete</string>
-    <string name="cash_requirements">Cash from client</string>
+    <string name="cash_requirements">Cash received from the customer</string>
     <string name="the_customer_have_promo_code">The customer have promo code</string>
     <string name="will_be_added_through_the_wallet_and_deducted_from_the_cash">will be added through the wallet and deducted from the cash</string>
     <string name="details">Transactions details</string>
@@ -608,6 +608,9 @@
     <string name="quantitiy">Qty.</string>
     <string name="category">Item</string>
 
+    <string name="fee_added_to_wallet">The amount %s SAR will be deducted from your wallet after delivering the order</string>
+    <string name="fee_removed_from_wallet">The amount %s SAR will be added to the wallet after delivering the order</string>
+
     <string name="fee_will_removed_from_wallet_part1">The amount</string>
     <string name="fee_will_removed_from_wallet_part2">will be deducted from your wallet after delivering the order</string>
 
@@ -631,6 +634,7 @@
     <string name="finish_orders_then_withdraw">Please finish your orders then you can withdraw</string>
     <string name="order_paid_accept_it">Paid Receive it For Free</string>
 
+    <string name="total_delivery_fee">Total Delivery Fee %s</string>
 
 </resources>
 

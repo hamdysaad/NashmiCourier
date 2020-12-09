@@ -287,7 +287,7 @@
     <string name="subtotal">المجموع</string>
     <string name="will_be_add_to_wallet">سيتم إضافتها إلى المحفظة</string>
     <string name="the_amount_will_be_added_to_the_wallet_after_delivery_complete">سيتم إضافة المبلغ إلى المحفظة بعد اكتمال التسليم</string>
-    <string name="cash_requirements">النقدية المطلوبة من العميل</string>
+    <string name="cash_requirements">النقدية المستلمة من العميل</string>
     <string name="the_customer_have_promo_code">العميل حصل علي خصم من رمز ترويجي</string>
     <string name="will_be_added_through_the_wallet_and_deducted_from_the_cash">will be added through the wallet and deducted from the cash</string>
 
@@ -617,11 +617,14 @@
     <string name="fee_will_added_to_wallet_part1">سيتم إضافة المبلغ</string>
     <string name="fee_will_added_to_wallet_part2">إلى المحفظة بعد اكتمال التسليم</string>
 
+    <string name="fee_added_to_wallet">سيتم إضافة المبلغ %s ريال إلى المحفظة بعد اكتمال التسليم</string>
+    <string name="fee_removed_from_wallet">سيتم خصم المبلغ %s ريال من محفظتك بعد تسليم الطلب</string>
+
     <string name="fee_will_removed_from_wallet_part1">سيتم خصم المبلغ</string>
     <string name="fee_will_removed_from_wallet_part2">من محفظتك بعد تسليم الطلب</string>
     <string name="billing_image">صورة الفاتورة</string>
     <string name="driver_not_found">لايوجد شقرديه</string>
-    <string name="order_assigned_to_another_driver2" >تم اسناد الطلب</string>
+    <string name="order_assigned_to_another_driver2">تم اسناد الطلب</string>
     <string name="service_type">نوع الخدمة</string>
     <string name="cash_to_store">النقدية المسلمة للمتجر</string>
     <string name="no_notes">لا يوجد</string>
@@ -652,5 +655,5 @@
     <string name="finish_orders_then_withdraw">برجاء انهاء الطلبات الحالية اولا</string>
     <string name="order_paid_accept_it">مدفوع استلمه ببلاش</string>
 
-
+    <string name="total_delivery_fee">اجمالي سعر التوصيل %s</string>
 </resources>

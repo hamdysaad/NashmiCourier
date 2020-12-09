@@ -7,12 +7,14 @@ import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.PaymentType
 import com.mnasat.nashmi.courier.databinding.ActivityNewInvoiceBinding
+import com.mnasat.nashmi.courier.newInvoice.model.CustomDetails
 import com.mnasat.nashmi.courier.newInvoice.model.Order
 import com.mnasat.nashmi.courier.revamp.order.OrderType
 import com.mnasat.nashmi.courier.utilis.IS_RUNNING
 import com.mnasat.nashmi.courier.utilis.ORDER_ID
 import com.mnasat.nashmi.courier.utilis.round
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import kotlin.math.abs
 
 class NewInvoiceActivity : AppCompatActivity() {
 
@@ -54,63 +56,68 @@ class NewInvoiceActivity : AppCompatActivity() {
     }
 
 
-    fun showShgardiDebt(): Double? {
-
+    fun handleDifferentScenarios(): CustomDetails? {
         val listOfCases = arrayListOf<Case>()
 
-        val shgardiDebt = round((order.deliveryFee - (order.promoDiscount + order.deliveryFeeAfterDiscount)).toFloat(), 2).toFloat()
+        // case normal cash
+        listOfCases.add(Case(condition = order.orderType in listOf(OrderType.NORMAL.type, OrderType.PACKAGE.type, OrderType.GROCERY.type
+                , OrderType.PHARMACY.type, OrderType.MERCHANT.type) && order.paymentType == PaymentType.Cash,
+                value = CustomDetails(shgardiDebt = calculateShgardiDebt(),
+                        deliveryFee = getDeliveryFee(order.deliveryFee)?.addSar(),
+                        toStore = order.price.toString().addSar(),
+                        formCustomer = order.finalTotal.toString().addSar())))
 
-        listOfCases.add(Case(condition = ((order.orderType in listOf(OrderType.SYSTEM_INTEGRATION.type, OrderType.SYSTEM_INTEGRATION_CASH.type))
-                && order.price < 0.0), value = shgardiDebt))
+        //case normal online
+        listOfCases.add(Case(condition = (order.orderType in listOf(OrderType.NORMAL.type, OrderType.PACKAGE.type, OrderType.GROCERY.type
+                , OrderType.PHARMACY.type, OrderType.MERCHANT.type)) && order.paymentType in listOf(PaymentType.NWallet, PaymentType.Bank),
+                value = CustomDetails(toStore = order.price.toString().addSar(),
+                        formCustomer = "0".addSar(),
+                        deliveryFee = getDeliveryFee(order.deliveryFee + order.extraFee + order.extraStoreFee),
+                        shgardiDebt = calculateShgardiDebt(order.deliveryFee + order.price))))
+
+
+        // case system integration cash
+        listOfCases.add(Case(condition = order.orderType == OrderType.SYSTEM_INTEGRATION.type && order.paymentType == PaymentType.Cash,
+                value = CustomDetails(
+                        toStore = order.price.toString().addSar(),
+                        formCustomer = order.finalTotal.toString().addSar(),
+                        deliveryFee = getDeliveryFee(order.deliveryFee)?.addSar(),
+                        shgardiDebt = calculateShgardiDebt()
+                )))
+
+        // case system integration online
+        
+
+        // else
+        listOfCases.add(Case(condition = true,
+                value = CustomDetails(
+                        toStore = order.price.toString().addSar(),
+                        formCustomer = order.finalTotal.toString().addSar(),
+                        deliveryFee = getDeliveryFee(order.deliveryFee)?.addSar(),
+                        shgardiDebt = calculateShgardiDebt()
+                )))
 
         val caseHandler = CaseScenarioHandler(listOfCases)
 
-        return caseHandler.getValue() as? Double?
+        return caseHandler.getValue() as? CustomDetails?
     }
 
-    fun showPromoDiscount(): Double? {
 
-        val listOfCases = arrayListOf<Case>()
-
-        listOfCases.add(Case(condition = order.orderType != OrderType.SYSTEM_INTEGRATION.type && order.promoDiscount != 0.0, value = order.promoDiscount))
-
-        val caseHandler = CaseScenarioHandler(listOfCases)
-
-        return caseHandler.getValue() as? Double?
-    }
-
-    fun showPrice(): String? {
-        val listOfCases = arrayListOf<Case>()
-
-        listOfCases.add(Case(condition = order.orderType == OrderType.INTEGRATION.type, value = order.finalTotal.toString()))
-        listOfCases.add(Case(condition = order.orderType == OrderType.INTEGRATION.type
-                , value = if (order.price <= -1) getString(R.string.to_be_determined) else order.price))
-        listOfCases.add(Case(condition = order.orderType == OrderType.SYSTEM_INTEGRATION.type && order.price <= 0.0, value = getString(R.string.paid)))
-        listOfCases.add(Case(condition = order.orderType == OrderType.FOOD.type && (order.paymentType in listOf(PaymentType.NWallet, PaymentType.Bank)), value = getString(R.string.order_paid_accept_it)))
-
-        // set it to false
-        listOfCases.add(Case(condition = order.orderType in listOf(OrderType.SERVE.type, OrderType.PACKAGE.type), value = null))
-
-
-        val caseHandler = CaseScenarioHandler(listOfCases)
-
-        return caseHandler.getValue() as? String?
-    }
-
-    fun setPickupText(): String? {
-        val listOfCases = arrayListOf<Case>()
-
-        listOfCases.add(Case(condition = order.orderType == OrderType.GROCERY.type, value = getString(R.string.nearest_grocery)))
-        listOfCases.add(Case(condition = order.orderType == OrderType.PHARMACY.type, value = getString(R.string.nearest_pharmacy)))
-
-        // handle generic cases
-        listOfCases.add(Case(condition = true, value = order.pickupGeoLocation))
-
-        val caseHandler = CaseScenarioHandler(listOfCases)
-
-        return caseHandler.getValue() as? String?
-
-    }
+//
+//    fun setPickupText(): String? {
+//        val listOfCases = arrayListOf<Case>()
+//
+//        listOfCases.add(Case(condition = order.orderType == OrderType.GROCERY.type, value = getString(R.string.nearest_grocery)))
+//        listOfCases.add(Case(condition = order.orderType == OrderType.PHARMACY.type, value = getString(R.string.nearest_pharmacy)))
+//
+//        // handle generic cases
+//        listOfCases.add(Case(condition = true, value = order.pickupGeoLocation))
+//
+//        val caseHandler = CaseScenarioHandler(listOfCases)
+//
+//        return caseHandler.getValue() as? String?
+//
+//    }
 
 
     fun setPaymentText(paymentType: Int?): String? {
@@ -120,6 +127,29 @@ class NewInvoiceActivity : AppCompatActivity() {
             PaymentType.Online -> getString(R.string.paid_with_bank2)
             else -> getString(R.string.paid_with_cash2)
         }
+
+
+    }
+
+    fun calculateShgardiDebt(value: Double? = null): String? {
+
+        val shgardiDebt = value?.toFloat()
+                ?: round((order.deliveryFee - (order.promoDiscount + order.deliveryFeeAfterDiscount)).toFloat(), 2).toFloat()
+        if (shgardiDebt.compareTo(0f) == 0) return null
+
+        val debt = abs(shgardiDebt ?: 0f)
+
+        return if (debt ?: 0f > 0f)
+            String.format(getString(R.string.fee_added_to_wallet), debt) else String.format(getString(R.string.fee_removed_from_wallet), debt)
+
+    }
+
+    fun getDeliveryFee(value: Double? = order.deliveryFee): String? {
+        return String.format(getString(R.string.total_delivery_fee), value.toString())
+    }
+
+    fun String.addSar(): String? {
+        return "$this ${getString(R.string.sar)}"
     }
 
 
