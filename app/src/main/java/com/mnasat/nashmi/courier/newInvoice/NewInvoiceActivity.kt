@@ -51,6 +51,7 @@ class NewInvoiceActivity : AppCompatActivity() {
         viewModel.orderDetails.observe(this@NewInvoiceActivity, Observer {
             when (it.status) {
                 Status.LOADING -> {
+
                 }
                 Status.SUCCESS -> {
                     if (it.data?.response != null)
@@ -59,6 +60,7 @@ class NewInvoiceActivity : AppCompatActivity() {
                     Timber.e("customDetails is deliveryFee ${result?.deliveryFee} to ${result?.toStore} from ${result?.formCustomer} debt ${result?.shgardiDebt}")
                     binding.customDetails = result
                     binding.activity = this@NewInvoiceActivity
+                    binding.order = order
                     setUi()
 
                 }
@@ -85,13 +87,14 @@ class NewInvoiceActivity : AppCompatActivity() {
                 , OrderType.PHARMACY.type, OrderType.MERCHANT.type) && order.isCash(),
                 value = CustomDetails(shgardiDebt = calculateShgardiDebt(),
                         deliveryFee = getDeliveryFee(order.deliveryFee)?.sar(),
-                        toStore = order.price.toString().sar(),
+                        toStore = order.handlePrice(this),
                         formCustomer = order.finalTotal.toString().sar())))
 
         //case normal online
         listOfCases.add(Case(condition = (order.orderType in listOf(OrderType.NORMAL.type, OrderType.PACKAGE.type, OrderType.GROCERY.type
                 , OrderType.PHARMACY.type, OrderType.MERCHANT.type)) && order.isOnline(),
-                value = CustomDetails(toStore = order.price.toString().sar(),
+                value = CustomDetails(
+                        toStore = order.handlePrice(this),
                         formCustomer = "0".sar(),
                         deliveryFee = getDeliveryFee(order.deliveryFee + order.extraFee + order.extraStoreFee)?.sar(),
                         shgardiDebt = calculateShgardiDebt(order.deliveryFee + order.price))))
@@ -100,7 +103,7 @@ class NewInvoiceActivity : AppCompatActivity() {
         // case system integration cash
         listOfCases.add(Case(condition = order.orderType == OrderType.SYSTEM_INTEGRATION.type && order.isCash(),
                 value = CustomDetails(
-                        toStore = order.price.toString().sar(),
+                        toStore = order.handlePrice(this),
                         formCustomer = order.finalTotal.toString().sar(),
                         deliveryFee = getDeliveryFee(order.deliveryFee)?.sar(),
                         shgardiDebt = calculateShgardiDebt()
@@ -120,7 +123,7 @@ class NewInvoiceActivity : AppCompatActivity() {
         // else
         listOfCases.add(Case(condition = true,
                 value = CustomDetails(
-                        toStore = order.price.toString().sar(),
+                        toStore = order.handlePrice(this),
                         formCustomer = order.finalTotal.toString().sar(),
                         deliveryFee = getDeliveryFee(order.deliveryFee)?.sar(),
                         shgardiDebt = calculateShgardiDebt()
@@ -152,7 +155,9 @@ class NewInvoiceActivity : AppCompatActivity() {
 
         val shgardiDebt = value?.toFloat()
                 ?: round((order.deliveryFee - (order.promoDiscount + order.deliveryFeeAfterDiscount)).toFloat(), 2).toFloat()
-        if (shgardiDebt.compareTo(0f) == 0) return null
+        if (shgardiDebt.compareTo(0f) == 0) {
+            return null
+        }
 
         val debt = abs(shgardiDebt ?: 0f)
 

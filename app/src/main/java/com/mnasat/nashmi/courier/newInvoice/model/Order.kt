@@ -76,4 +76,8 @@ class Order(
             else -> context.getString(R.string.paid_with_cash2)
         }
     }
+
+    fun handlePrice(context: Context): String? {
+        return if (price <= -1) context.getString(R.string.to_be_determined) else "$price ${context.getString(R.string.sar)}"
+    }
 }
