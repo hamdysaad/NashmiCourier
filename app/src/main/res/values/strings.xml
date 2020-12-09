@@ -635,6 +635,7 @@
     <string name="order_paid_accept_it">Paid Receive it For Free</string>
 
     <string name="total_delivery_fee">Total Delivery Fee %s</string>
+    <string name="paid_through_wallet_to_store">Paid through wallet to Store</string>
 
 </resources>
 

@@ -656,4 +656,5 @@
     <string name="order_paid_accept_it">مدفوع استلمه ببلاش</string>
 
     <string name="total_delivery_fee">اجمالي سعر التوصيل %s</string>
+    <string name="paid_through_wallet_to_store">المدفوع من خلال المحفظة للمتجر</string>
 </resources>

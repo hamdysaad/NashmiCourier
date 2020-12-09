@@ -13,6 +13,7 @@ import com.mnasat.nashmi.courier.revamp.order.OrderType
 import com.mnasat.nashmi.courier.utilis.IS_RUNNING
 import com.mnasat.nashmi.courier.utilis.ORDER_ID
 import com.mnasat.nashmi.courier.utilis.round
+import kotlinx.android.synthetic.main.new_invoice_details_card.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 import kotlin.math.abs
@@ -64,7 +65,7 @@ class NewInvoiceActivity : AppCompatActivity() {
 
         // case normal cash
         listOfCases.add(Case(condition = order.orderType in listOf(OrderType.NORMAL.type, OrderType.PACKAGE.type, OrderType.GROCERY.type
-                , OrderType.PHARMACY.type, OrderType.MERCHANT.type) && order.paymentType == PaymentType.Cash,
+                , OrderType.PHARMACY.type, OrderType.MERCHANT.type) && order.isCash(),
                 value = CustomDetails(shgardiDebt = calculateShgardiDebt(),
                         deliveryFee = getDeliveryFee(order.deliveryFee)?.sar(),
                         toStore = order.price.toString().sar(),
@@ -72,7 +73,7 @@ class NewInvoiceActivity : AppCompatActivity() {
 
         //case normal online
         listOfCases.add(Case(condition = (order.orderType in listOf(OrderType.NORMAL.type, OrderType.PACKAGE.type, OrderType.GROCERY.type
-                , OrderType.PHARMACY.type, OrderType.MERCHANT.type)) && order.paymentType in listOf(PaymentType.NWallet, PaymentType.Bank),
+                , OrderType.PHARMACY.type, OrderType.MERCHANT.type)) && order.isOnline(),
                 value = CustomDetails(toStore = order.price.toString().sar(),
                         formCustomer = "0".sar(),
                         deliveryFee = getDeliveryFee(order.deliveryFee + order.extraFee + order.extraStoreFee)?.sar(),
@@ -80,7 +81,7 @@ class NewInvoiceActivity : AppCompatActivity() {
 
 
         // case system integration cash
-        listOfCases.add(Case(condition = order.orderType == OrderType.SYSTEM_INTEGRATION.type && order.paymentType == PaymentType.Cash,
+        listOfCases.add(Case(condition = order.orderType == OrderType.SYSTEM_INTEGRATION.type && order.isCash(),
                 value = CustomDetails(
                         toStore = order.price.toString().sar(),
                         formCustomer = order.finalTotal.toString().sar(),
@@ -90,7 +91,15 @@ class NewInvoiceActivity : AppCompatActivity() {
 
         // case system integration online
 
-
+        listOfCases.add(Case(condition = order.orderType == OrderType.SYSTEM_INTEGRATION.type && order.isOnline(),
+                value = CustomDetails(
+                        toStore = if (order.price <= 0.0) getString(R.string.paid) else order.price.toString().sar(),
+                        formCustomer = if (order.finalTotal <= 0.0) getString(R.string.paid) else order.finalTotal.toString().sar(),
+                        deliveryFee = getDeliveryFee(order.deliveryFee + order.extraFee + order.extraStoreFee)?.sar(),
+                        shgardiDebt = calculateShgardiDebt()
+                )) {
+            tvFromCustomerStatic.text = getString(R.string.paid_through_wallet_to_store)
+        })
         // else
         listOfCases.add(Case(condition = true,
                 value = CustomDetails(
@@ -123,8 +132,8 @@ class NewInvoiceActivity : AppCompatActivity() {
 //    }
 
 
-    fun setPaymentText(): String? {
-        return when (order.paymentType) {
+    fun Order.payment(): String? {
+        return when (this.paymentType) {
             PaymentType.Cash -> getString(R.string.paid_with_cash2)
             PaymentType.NWallet -> getString(R.string.paid_with_wallet2)
             PaymentType.Online -> getString(R.string.paid_with_bank2)
@@ -153,6 +162,14 @@ class NewInvoiceActivity : AppCompatActivity() {
 
     fun String.sar(): String? {
         return "$this ${getString(R.string.sar)}"
+    }
+
+    fun Order.isOnline(): Boolean {
+        return this.paymentType in listOf(PaymentType.NWallet, PaymentType.Bank)
+    }
+
+    fun Order.isCash(): Boolean {
+        return this.paymentType == PaymentType.Cash
     }
 
 

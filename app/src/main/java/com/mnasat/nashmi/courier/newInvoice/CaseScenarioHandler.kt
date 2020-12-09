@@ -18,8 +18,10 @@ class CaseScenarioHandler(var listOfCases: ArrayList<Case> = arrayListOf()) {
 
         if(shouldShow())
         listOfCases.forEach {
-            if (it.condition)
+            if (it.condition) {
+                it.callback?.invoke()
                 return it.value
+            }
         }
         return null
     }
