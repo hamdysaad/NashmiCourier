@@ -14,6 +14,7 @@ import com.mnasat.nashmi.courier.utilis.IS_RUNNING
 import com.mnasat.nashmi.courier.utilis.ORDER_ID
 import com.mnasat.nashmi.courier.utilis.round
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import timber.log.Timber
 import kotlin.math.abs
 
 class NewInvoiceActivity : AppCompatActivity() {
@@ -31,8 +32,6 @@ class NewInvoiceActivity : AppCompatActivity() {
         binding = ActivityNewInvoiceBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        binding.activity = this@NewInvoiceActivity
-
         val orderId = intent?.getStringExtra(ORDER_ID)
         val isRunning = intent?.getBooleanExtra(IS_RUNNING, false)
 
@@ -45,6 +44,10 @@ class NewInvoiceActivity : AppCompatActivity() {
                 Status.SUCCESS -> {
                     if (it.data?.response != null)
                         order = it.data?.response?.order ?: Order()
+                    val result = handleDifferentScenarios()
+                    Timber.e("customDetails is deliveryFee ${result?.deliveryFee} to ${result?.toStore} from ${result?.formCustomer} debt ${result?.shgardiDebt}")
+                    binding.customDetails = result
+
                 }
                 else -> {
 
@@ -63,37 +66,37 @@ class NewInvoiceActivity : AppCompatActivity() {
         listOfCases.add(Case(condition = order.orderType in listOf(OrderType.NORMAL.type, OrderType.PACKAGE.type, OrderType.GROCERY.type
                 , OrderType.PHARMACY.type, OrderType.MERCHANT.type) && order.paymentType == PaymentType.Cash,
                 value = CustomDetails(shgardiDebt = calculateShgardiDebt(),
-                        deliveryFee = getDeliveryFee(order.deliveryFee)?.addSar(),
-                        toStore = order.price.toString().addSar(),
-                        formCustomer = order.finalTotal.toString().addSar())))
+                        deliveryFee = getDeliveryFee(order.deliveryFee)?.sar(),
+                        toStore = order.price.toString().sar(),
+                        formCustomer = order.finalTotal.toString().sar())))
 
         //case normal online
         listOfCases.add(Case(condition = (order.orderType in listOf(OrderType.NORMAL.type, OrderType.PACKAGE.type, OrderType.GROCERY.type
                 , OrderType.PHARMACY.type, OrderType.MERCHANT.type)) && order.paymentType in listOf(PaymentType.NWallet, PaymentType.Bank),
-                value = CustomDetails(toStore = order.price.toString().addSar(),
-                        formCustomer = "0".addSar(),
-                        deliveryFee = getDeliveryFee(order.deliveryFee + order.extraFee + order.extraStoreFee),
+                value = CustomDetails(toStore = order.price.toString().sar(),
+                        formCustomer = "0".sar(),
+                        deliveryFee = getDeliveryFee(order.deliveryFee + order.extraFee + order.extraStoreFee)?.sar(),
                         shgardiDebt = calculateShgardiDebt(order.deliveryFee + order.price))))
 
 
         // case system integration cash
         listOfCases.add(Case(condition = order.orderType == OrderType.SYSTEM_INTEGRATION.type && order.paymentType == PaymentType.Cash,
                 value = CustomDetails(
-                        toStore = order.price.toString().addSar(),
-                        formCustomer = order.finalTotal.toString().addSar(),
-                        deliveryFee = getDeliveryFee(order.deliveryFee)?.addSar(),
+                        toStore = order.price.toString().sar(),
+                        formCustomer = order.finalTotal.toString().sar(),
+                        deliveryFee = getDeliveryFee(order.deliveryFee)?.sar(),
                         shgardiDebt = calculateShgardiDebt()
                 )))
 
         // case system integration online
-        
+
 
         // else
         listOfCases.add(Case(condition = true,
                 value = CustomDetails(
-                        toStore = order.price.toString().addSar(),
-                        formCustomer = order.finalTotal.toString().addSar(),
-                        deliveryFee = getDeliveryFee(order.deliveryFee)?.addSar(),
+                        toStore = order.price.toString().sar(),
+                        formCustomer = order.finalTotal.toString().sar(),
+                        deliveryFee = getDeliveryFee(order.deliveryFee)?.sar(),
                         shgardiDebt = calculateShgardiDebt()
                 )))
 
@@ -120,8 +123,8 @@ class NewInvoiceActivity : AppCompatActivity() {
 //    }
 
 
-    fun setPaymentText(paymentType: Int?): String? {
-        return when (paymentType) {
+    fun setPaymentText(): String? {
+        return when (order.paymentType) {
             PaymentType.Cash -> getString(R.string.paid_with_cash2)
             PaymentType.NWallet -> getString(R.string.paid_with_wallet2)
             PaymentType.Online -> getString(R.string.paid_with_bank2)
@@ -148,7 +151,7 @@ class NewInvoiceActivity : AppCompatActivity() {
         return String.format(getString(R.string.total_delivery_fee), value.toString())
     }
 
-    fun String.addSar(): String? {
+    fun String.sar(): String? {
         return "$this ${getString(R.string.sar)}"
     }
 

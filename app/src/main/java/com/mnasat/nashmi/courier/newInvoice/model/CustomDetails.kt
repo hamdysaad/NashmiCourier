@@ -1,5 +1,5 @@
 package com.mnasat.nashmi.courier.newInvoice.model
 
-data class CustomDetails(private val shgardiDebt: String? = "",
-                         private val formCustomer: String? = "",
-                         private val toStore: String? = "", private val deliveryFee: String? = "")
+data class CustomDetails( val shgardiDebt: String? = "",
+                          val formCustomer: String? = "",
+                          val toStore: String? = "",  val deliveryFee: String? = "")

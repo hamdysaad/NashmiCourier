@@ -4,9 +4,10 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
+
         <variable
-            name="activity"
-            type="com.mnasat.nashmi.courier.newInvoice.NewInvoiceActivity" />
+            name="customDetails"
+            type="com.mnasat.nashmi.courier.newInvoice.model.CustomDetails" />
 
     </data>
 
@@ -1057,10 +1058,11 @@
 
                         <include
                             android:id="@+id/layout_fees_new"
-                            layout="@layout/total_details_card"
+                            layout="@layout/new_invoice_details_card"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:visibility="visible"
+                            app:customDetails="@{customDetails}"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toBottomOf="@id/layout_billing_top_view" />
