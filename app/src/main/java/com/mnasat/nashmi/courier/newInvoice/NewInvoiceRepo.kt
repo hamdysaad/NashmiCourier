@@ -57,7 +57,7 @@ class NewInvoiceRepo(
         val oldUser = old?.user
         val oldStore = old?.store
 
-        new.response.order = Order(orderType = oldOrder?.orderType
+        new.response?.order = Order(orderType = oldOrder?.orderType
                 ?: 0, orderStatus = oldOrder?.orderStatus ?: 0, id = oldOrder?.id
                 ?: "", deliveryFee = oldOrder?.deliveryFee
                 ?: 0.0, deliveryFeeAfterDiscount = oldOrder?.deliveryFeeAfterDiscount ?: 0.0,
@@ -82,7 +82,7 @@ class NewInvoiceRepo(
                 ?: 0.0, oldOrder?.dropOffLocation?.longitude
                 ?: 0.0), buyerInfo = BuyerInfo(oldUser?.fullName ?: "", oldUser?.id
                 ?: "", oldUser?.phoneNumber ?: "", oldUser?.profilePictureUrl ?: "", oldUser?.rate
-                ?: 0.0), storeId = old?.store?.id ?: "", storeInfo = StoreInfo(oldStore?.fullName
+                ?: 0.0), storeId = old?.store?.id ?: "", storeInfo = BuyerInfo(oldStore?.fullName
                 ?: "", oldStore?.id
                 ?: "", oldStore?.phoneNumber ?: "", oldStore?.profilePictureUrl
                 ?: "", oldStore?.rate

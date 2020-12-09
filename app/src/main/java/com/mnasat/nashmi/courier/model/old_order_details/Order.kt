@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.model.old_order_details
 import com.mnasat.nashmi.courier.newInvoice.model.Item
-
 class Order(
     var buyerId: String = "",
     var date: String = "",

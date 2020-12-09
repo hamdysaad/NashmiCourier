@@ -34,7 +34,7 @@ class NewInvoiceActivity : AppCompatActivity() {
 
     lateinit var binding: ActivityNewInvoiceBinding
 
-    var order = Order()
+    var order: Order? = Order()
 
     private var orderDetailsAdapter: OrderDetailsAdapter? = null
     private var extraStoreOrderDetailsAdapter: OrderDetailsAdapter? = null
@@ -56,12 +56,10 @@ class NewInvoiceActivity : AppCompatActivity() {
 
         viewModel.orderDetails.observe(this@NewInvoiceActivity, Observer {
             when (it.status) {
-                Status.LOADING -> {
-
-                }
+                Status.LOADING -> {}
                 Status.SUCCESS -> {
                     if (it.data?.response != null)
-                        order = it.data?.response?.order ?: Order()
+                        order = it?.data?.response?.order ?: Order()
                     val result = handleDifferentScenarios()
                     Timber.e("customDetails is deliveryFee ${result?.deliveryFee} to ${result?.toStore} from ${result?.formCustomer} debt ${result?.shgardiDebt}")
                     binding.customDetails = result
@@ -70,9 +68,7 @@ class NewInvoiceActivity : AppCompatActivity() {
                     setUi()
 
                 }
-                else -> {
-
-                }
+                else -> {}
             }
         })
 
@@ -81,16 +77,16 @@ class NewInvoiceActivity : AppCompatActivity() {
 
     private fun setUi() {
         setPP()
-        order.setStatusIcon()
-       inflateOrderItems()
+        order?.setStatusIcon()
+        inflateOrderItems()
     }
 
     private fun inflateOrderItems() {
         val items = arrayListOf<Item>()
         val extraItems = arrayListOf<Item>()
 
-        if (!order.items.isNullOrEmpty())
-            order.items.forEach {
+        if (!order?.items.isNullOrEmpty())
+            order?.items?.forEach {
                 it.itemDetailsModel = Parser.parseItemDetails(it.itemDetail ?: "")
 
                 if (it.isExtra == true)
@@ -105,39 +101,44 @@ class NewInvoiceActivity : AppCompatActivity() {
         val listOfCases = arrayListOf<Case>()
 
         // case normal cash
-        listOfCases.add(Case(condition = order.orderType in listOf(OrderType.NORMAL.type, OrderType.PACKAGE.type, OrderType.GROCERY.type
-                , OrderType.PHARMACY.type, OrderType.MERCHANT.type) && order.isCash(),
+        listOfCases.add(Case(condition = order?.orderType in listOf(OrderType.NORMAL.type, OrderType.PACKAGE.type, OrderType.GROCERY.type
+                , OrderType.PHARMACY.type, OrderType.MERCHANT.type) && order?.isCash() == true,
                 value = CustomDetails(shgardiDebt = calculateShgardiDebt(),
-                        deliveryFee = getDeliveryFee(order.deliveryFee)?.sar(),
-                        toStore = order.handlePrice(this),
-                        formCustomer = order.finalTotal.toString().sar())))
+                        deliveryFee = getDeliveryFee(order?.deliveryFee)?.sar(),
+                        toStore = order?.handlePrice(this),
+                        formCustomer = order?.finalTotal?.toString()?.sar())))
 
         //case normal online
-        listOfCases.add(Case(condition = (order.orderType in listOf(OrderType.NORMAL.type, OrderType.PACKAGE.type, OrderType.GROCERY.type
-                , OrderType.PHARMACY.type, OrderType.MERCHANT.type)) && order.isOnline(),
+        listOfCases.add(Case(condition = (order?.orderType in listOf(OrderType.NORMAL.type, OrderType.PACKAGE.type, OrderType.GROCERY.type
+                , OrderType.PHARMACY.type, OrderType.MERCHANT.type)) && order?.isOnline() == true,
                 value = CustomDetails(
-                        toStore = order.handlePrice(this),
+                        toStore = order?.handlePrice(this),
                         formCustomer = "0".sar(),
-                        deliveryFee = getDeliveryFee(order.deliveryFee + order.extraFee + order.extraStoreFee)?.sar(),
-                        shgardiDebt = calculateShgardiDebt(order.deliveryFee + order.price))))
+                        deliveryFee = getDeliveryFee((order?.deliveryFee ?: 0.0) + (order?.extraFee
+                                ?: 0.0) + (order?.extraStoreFee ?: 0.0))?.sar(),
+                        shgardiDebt = calculateShgardiDebt((order?.deliveryFee
+                                ?: 0.0) + (order?.price ?: 0.0)))))
 
 
         // case system integration cash
-        listOfCases.add(Case(condition = order.orderType == OrderType.SYSTEM_INTEGRATION.type && order.isCash(),
+        listOfCases.add(Case(condition = order?.orderType == OrderType.SYSTEM_INTEGRATION.type && order?.isCash() == true,
                 value = CustomDetails(
-                        toStore = order.handlePrice(this),
-                        formCustomer = order.finalTotal.toString().sar(),
-                        deliveryFee = getDeliveryFee(order.deliveryFee)?.sar(),
+                        toStore = order?.handlePrice(this),
+                        formCustomer = order?.finalTotal?.toString()?.sar(),
+                        deliveryFee = getDeliveryFee(order?.deliveryFee)?.sar(),
                         shgardiDebt = calculateShgardiDebt()
                 )))
 
         // case system integration online
 
-        listOfCases.add(Case(condition = order.orderType == OrderType.SYSTEM_INTEGRATION.type && order.isOnline(),
+        listOfCases.add(Case(condition = order?.orderType == OrderType.SYSTEM_INTEGRATION.type && order?.isOnline() == true,
                 value = CustomDetails(
-                        toStore = if (order.price <= 0.0) getString(R.string.paid) else order.price.toString().sar(),
-                        formCustomer = if (order.finalTotal <= 0.0) getString(R.string.paid) else order.finalTotal.toString().sar(),
-                        deliveryFee = getDeliveryFee(order.deliveryFee + order.extraFee + order.extraStoreFee)?.sar(),
+                        toStore = if ((order?.price
+                                        ?: 0.0) <= 0.0) getString(R.string.paid) else order?.price?.toString()?.sar(),
+                        formCustomer = if ((order?.finalTotal
+                                        ?: 0.0) <= 0.0) getString(R.string.paid) else order?.finalTotal?.toString()?.sar(),
+                        deliveryFee = getDeliveryFee((order?.deliveryFee ?: 0.0) + (order?.extraFee
+                                ?: 0.0) + (order?.extraStoreFee ?: 0.0))?.sar(),
                         shgardiDebt = calculateShgardiDebt()
                 )) {
             tvFromCustomerStatic.text = getString(R.string.paid_through_wallet_to_store)
@@ -145,9 +146,9 @@ class NewInvoiceActivity : AppCompatActivity() {
         // else
         listOfCases.add(Case(condition = true,
                 value = CustomDetails(
-                        toStore = order.handlePrice(this),
-                        formCustomer = order.finalTotal.toString().sar(),
-                        deliveryFee = getDeliveryFee(order.deliveryFee)?.sar(),
+                        toStore = order?.handlePrice(this),
+                        formCustomer = order?.finalTotal?.toString()?.sar(),
+                        deliveryFee = getDeliveryFee(order?.deliveryFee)?.sar(),
                         shgardiDebt = calculateShgardiDebt()
                 )))
 
@@ -160,11 +161,11 @@ class NewInvoiceActivity : AppCompatActivity() {
     fun pickUpText(): String? {
         val listOfCases = arrayListOf<Case>()
 
-        listOfCases.add(Case(condition = order.orderType == OrderType.GROCERY.type, value = getString(R.string.nearest_grocery)))
-        listOfCases.add(Case(condition = order.orderType == OrderType.PHARMACY.type, value = getString(R.string.nearest_pharmacy)))
+        listOfCases.add(Case(condition = order?.orderType == OrderType.GROCERY.type, value = getString(R.string.nearest_grocery)))
+        listOfCases.add(Case(condition = order?.orderType == OrderType.PHARMACY.type, value = getString(R.string.nearest_pharmacy)))
 
         // handle generic cases
-        listOfCases.add(Case(condition = true, value = order.pickupGeoLocation))
+        listOfCases.add(Case(condition = true, value = order?.pickupGeoLocation))
 
         val caseHandler = CaseScenarioHandler(listOfCases)
 
@@ -176,7 +177,8 @@ class NewInvoiceActivity : AppCompatActivity() {
     fun calculateShgardiDebt(value: Double? = null): String? {
 
         val shgardiDebt = value?.toFloat()
-                ?: round((order.deliveryFee - (order.promoDiscount + order.deliveryFeeAfterDiscount)).toFloat(), 2).toFloat()
+                ?: round(((order?.deliveryFee ?: 0.0) - ((order?.promoDiscount
+                        ?: 0.0) + (order?.deliveryFeeAfterDiscount ?: 0.0))).toFloat(), 2).toFloat()
         if (shgardiDebt.compareTo(0f) == 0) {
             return null
         }
@@ -188,7 +190,7 @@ class NewInvoiceActivity : AppCompatActivity() {
 
     }
 
-    fun getDeliveryFee(value: Double? = order.deliveryFee): String? {
+    fun getDeliveryFee(value: Double? = order?.deliveryFee): String? {
         return String.format(getString(R.string.total_delivery_fee), value.toString())
     }
 
@@ -198,16 +200,16 @@ class NewInvoiceActivity : AppCompatActivity() {
 
 
     fun setPP() {
-        if (!order.buyerInfo.profilePictureUrl.isNullOrEmpty())
-            Picasso.get().load(NetworkConstants.getBaseUrl() + "identity/" + order.buyerInfo.profilePictureUrl).into(ivUserPhoto)
+        if (!order?.buyerInfo?.profilePictureUrl.isNullOrEmpty())
+            Picasso.get().load(NetworkConstants.getBaseUrl() + "identity/" + order?.buyerInfo?.profilePictureUrl).into(ivUserPhoto)
     }
 
     fun setDropOff(): String? {
-        return if (order.dropOffGeoLocation.isNullOrEmpty()) getString(R.string.to_be_determined) else order.dropOffGeoLocation
+        return if (order?.dropOffGeoLocation.isNullOrEmpty()) getString(R.string.to_be_determined) else order?.dropOffGeoLocation
     }
 
     fun setNotes(): String? {
-        return if (order.notes.isNullOrBlank()) getString(R.string.no_notes) else order.notes
+        return if (order?.notes.isNullOrBlank()) getString(R.string.no_notes) else order?.notes
     }
 
     fun Order.setStatusIcon() {
@@ -217,14 +219,15 @@ class NewInvoiceActivity : AppCompatActivity() {
     fun initListItems(items: ArrayList<Item>, extraItems: ArrayList<Item>) {
         if (!items.isNullOrEmpty()) {
             rvMainItems?.layoutManager = LinearLayoutManager(this, RecyclerView.VERTICAL, false)
-            orderDetailsAdapter = OrderDetailsAdapter(items, this, order.orderType)
+            orderDetailsAdapter = OrderDetailsAdapter(items, this, order?.orderType ?: 0)
             rvMainItems?.adapter = orderDetailsAdapter
         }
 
         if (!extraItems.isNullOrEmpty()) {
             rvExtraStoreItems.visibility = View.VISIBLE
             rvExtraStoreItems?.layoutManager = LinearLayoutManager(this)
-            extraStoreOrderDetailsAdapter = OrderDetailsAdapter(extraItems, this, order.orderType)
+            extraStoreOrderDetailsAdapter = OrderDetailsAdapter(extraItems, this, order?.orderType
+                    ?: 0)
             rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter
         }
     }
