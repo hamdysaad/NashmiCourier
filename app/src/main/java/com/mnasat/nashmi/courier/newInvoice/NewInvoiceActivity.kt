@@ -7,7 +7,11 @@ import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.data_layer.Status
+import com.google.android.gms.maps.CameraUpdateFactory
+import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.SupportMapFragment
+import com.google.android.gms.maps.model.LatLng
+import com.google.android.gms.maps.model.MarkerOptions
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.data.OrderStatus
@@ -17,10 +21,10 @@ import com.mnasat.nashmi.courier.newInvoice.model.Item
 import com.mnasat.nashmi.courier.newInvoice.model.Order
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
 import com.mnasat.nashmi.courier.revamp.order.OrderType
-import com.mnasat.nashmi.courier.utilis.IS_RUNNING
-import com.mnasat.nashmi.courier.utilis.ORDER_ID
-import com.mnasat.nashmi.courier.utilis.Parser
-import com.mnasat.nashmi.courier.utilis.round
+import com.mnasat.nashmi.courier.ui.activity.order_details.DROP_OFF_LOCATION_MARKER
+import com.mnasat.nashmi.courier.ui.activity.order_details.PICKUP_LOCATION_MARKER
+import com.mnasat.nashmi.courier.ui.activity.order_details.USER_CURRENT_LOCATION_TYPE
+import com.mnasat.nashmi.courier.utilis.*
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.activity_order_details.*
 import kotlinx.android.synthetic.main.new_invoice_details_card.*
@@ -33,6 +37,7 @@ class NewInvoiceActivity : AppCompatActivity() {
     val viewModel: NewInvoiceViewModel by viewModel()
 
     lateinit var binding: ActivityNewInvoiceBinding
+    lateinit var map: GoogleMap
 
     var order: Order? = Order()
 
@@ -47,7 +52,12 @@ class NewInvoiceActivity : AppCompatActivity() {
 
         val mapFragment = this.supportFragmentManager
                 .findFragmentById(R.id.fragment_map_pickup_location) as SupportMapFragment
-        mapFragment.getMapAsync { }
+        mapFragment.getMapAsync {
+            map = it
+            initMap()
+            setMarkers()
+
+        }
 
         val orderId = intent?.getStringExtra(ORDER_ID)
         val isRunning = intent?.getBooleanExtra(IS_RUNNING, false)
@@ -56,7 +66,8 @@ class NewInvoiceActivity : AppCompatActivity() {
 
         viewModel.orderDetails.observe(this@NewInvoiceActivity, Observer {
             when (it.status) {
-                Status.LOADING -> {}
+                Status.LOADING -> {
+                }
                 Status.SUCCESS -> {
                     if (it.data?.response != null)
                         order = it?.data?.response?.order ?: Order()
@@ -68,14 +79,54 @@ class NewInvoiceActivity : AppCompatActivity() {
                     setUi()
 
                 }
-                else -> {}
+                else -> {
+                }
             }
         })
 
 
     }
 
+    private fun initMap() {
+        map.uiSettings?.isCompassEnabled = false
+        map.uiSettings?.isZoomControlsEnabled = false
+        map.uiSettings?.isScrollGesturesEnabled = false
+        map.uiSettings?.setAllGesturesEnabled(false)
+        setMapStyle(map, this, TAG)
+    }
+
+    private fun setMarkers() {
+
+        if (!::map.isInitialized)
+            return
+
+        if (!isLatLngEmptyOrNull(LatLng(order?.pickupLocation?.latitude
+                        ?: 0.0, order?.pickupLocation?.longitude ?: 0.0))) {
+            placeCustomMarkerOnMap(LatLng(order?.pickupLocation?.latitude
+                    ?: 0.0, order?.pickupLocation?.longitude
+                    ?: 0.0), USER_CURRENT_LOCATION_TYPE, map, this, R.drawable.ic_store, PICKUP_LOCATION_MARKER)
+            map.animateCamera(CameraUpdateFactory.newLatLngZoom(LatLng(order?.pickupLocation?.latitude
+                    ?: 0.0, order?.pickupLocation?.longitude ?: 0.0), 15f))
+        }
+
+        if (!isLatLngEmptyOrNull(LatLng(order?.dropOffLocation?.latitude
+                        ?: 0.0, order?.dropOffLocation?.longitude ?: 0.0))) {
+            placeCustomMarkerOnMap(LatLng(order?.dropOffLocation?.latitude
+                    ?: 0.0, order?.dropOffLocation?.longitude
+                    ?: 0.0), USER_CURRENT_LOCATION_TYPE, map, this, R.drawable.ic_client, DROP_OFF_LOCATION_MARKER)
+            map.animateCamera(CameraUpdateFactory.newLatLngZoom(LatLng(order?.dropOffLocation?.latitude
+                    ?: 0.0, order?.dropOffLocation?.longitude ?: 0.0), 15f))
+        }
+
+    }
+
+    private fun GoogleMap.addMarkerOnMap(latLng: LatLng) {
+        this.addMarker(MarkerOptions().position(latLng))
+        this.animateCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
+    }
+
     private fun setUi() {
+        setMarkers()
         setPP()
         order?.setStatusIcon()
         inflateOrderItems()
@@ -199,7 +250,7 @@ class NewInvoiceActivity : AppCompatActivity() {
     }
 
 
-    fun setPP() {
+    private fun setPP() {
         if (!order?.buyerInfo?.profilePictureUrl.isNullOrEmpty())
             Picasso.get().load(NetworkConstants.getBaseUrl() + "identity/" + order?.buyerInfo?.profilePictureUrl).into(ivUserPhoto)
     }
@@ -212,11 +263,11 @@ class NewInvoiceActivity : AppCompatActivity() {
         return if (order?.notes.isNullOrBlank()) getString(R.string.no_notes) else order?.notes
     }
 
-    fun Order.setStatusIcon() {
+    private fun Order.setStatusIcon() {
         image_order_status.setImageDrawable(if (this.orderStatus in (OrderStatus.ASSIGNING_DRIVER..OrderStatus.DELIVERED)) getDrawable(R.drawable.vector_delivered) else getDrawable(R.drawable.ic_error_red))
     }
 
-    fun initListItems(items: ArrayList<Item>, extraItems: ArrayList<Item>) {
+    private fun initListItems(items: ArrayList<Item>, extraItems: ArrayList<Item>) {
         if (!items.isNullOrEmpty()) {
             rvMainItems?.layoutManager = LinearLayoutManager(this, RecyclerView.VERTICAL, false)
             orderDetailsAdapter = OrderDetailsAdapter(items, this, order?.orderType ?: 0)
