@@ -51,7 +51,7 @@ class OrderDetailsDialog : View.OnClickListener, OrderDetailsAdapter.OnItemClick
         ivClose = dialog?.findViewById(R.id.ivClose)
 
         rvDetails?.layoutManager = LinearLayoutManager(context)
-        orderDetailsAdapter = OrderDetailsAdapter(items, context!!, this)
+       // orderDetailsAdapter = OrderDetailsAdapter(items, context!!, this)
         rvDetails?.adapter = orderDetailsAdapter
 
 

@@ -11,7 +11,7 @@ import android.widget.TextView
 import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderType
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
+import com.mnasat.nashmi.courier.newInvoice.model.Item
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.utilis.PHOTO_URL
@@ -29,7 +29,7 @@ val orderItemsImageBaseUrl = NetworkConstants.getBaseUrl() + "ordering/"
 
 class OrderDetailsAdapter(var items: ArrayList<Item>,
                           var mContext: Context,
-                          internal var mListener: OnItemClickListener? = null,
+                        /*  internal var mListener: OnItemClickListener? = null,*/
                           val orderType: Int = OrderType.NORMAL) : androidx.recyclerview.widget.RecyclerView.Adapter<OrderDetailsAdapter.ViewHolder>() {
 
     companion object {
@@ -50,37 +50,37 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
             if (!items[position].itemDetailsModel?.itemDetails.isNullOrEmpty()) {
                 holder.tvOptions.visibility = View.VISIBLE
                 holder.tvOptions.text = items[position].itemDetailsModel?.itemDetails
-              /*  for (i in items[position].itemDetailsModel?.productAdditions?.indices!!) {
-                    if (i == 0) {
-                        textOptions = "${mContext.getString(R.string.add)} "
-                    }
-                    textOptions += "${items[position].itemDetailsModel?.productAdditions?.get(i)?.name}${if (i != (items[position].itemDetailsModel?.productAdditions?.size ?: 1) - 1) ", " else ""}"
+                /*  for (i in items[position].itemDetailsModel?.productAdditions?.indices!!) {
+                      if (i == 0) {
+                          textOptions = "${mContext.getString(R.string.add)} "
+                      }
+                      textOptions += "${items[position].itemDetailsModel?.productAdditions?.get(i)?.name}${if (i != (items[position].itemDetailsModel?.productAdditions?.size ?: 1) - 1) ", " else ""}"
 
-                }*/
+                  }*/
             }
 
-         /*   if (!items[position].itemDetailsModel?.productRemoves.isNullOrEmpty()) {
-                holder.tvOptions.visibility = View.VISIBLE
-                if (textOptions.isNotEmpty())
-                    textOptions += " \n"
-                for (i in items[position].itemDetailsModel?.productRemoves?.indices!!) {
-                    if (i == 0) {
-                        textOptions += "${mContext.getString(R.string.without)} "
-                    }
-                    textOptions += "${items[position].itemDetailsModel?.productRemoves?.get(i)?.name}${if (i != (items[position].itemDetailsModel?.productRemoves?.size ?: 1) - 1) ", " else ""}"
+            /*   if (!items[position].itemDetailsModel?.productRemoves.isNullOrEmpty()) {
+                   holder.tvOptions.visibility = View.VISIBLE
+                   if (textOptions.isNotEmpty())
+                       textOptions += " \n"
+                   for (i in items[position].itemDetailsModel?.productRemoves?.indices!!) {
+                       if (i == 0) {
+                           textOptions += "${mContext.getString(R.string.without)} "
+                       }
+                       textOptions += "${items[position].itemDetailsModel?.productRemoves?.get(i)?.name}${if (i != (items[position].itemDetailsModel?.productRemoves?.size ?: 1) - 1) ", " else ""}"
 
-                }
+                   }
 
-            }
+               }
 
-            holder.tvOptions.text = textOptions
+               holder.tvOptions.text = textOptions
 
-            if (!items[position].itemDetailsModel?.itemDetails.isNullOrEmpty()) {
-                holder.separator.visibility = View.VISIBLE
-                holder.tvExtraDetails.visibility = View.VISIBLE
-                holder.tvExtraDetails.text = items[position].itemDetailsModel?.itemDetails
+               if (!items[position].itemDetailsModel?.itemDetails.isNullOrEmpty()) {
+                   holder.separator.visibility = View.VISIBLE
+                   holder.tvExtraDetails.visibility = View.VISIBLE
+                   holder.tvExtraDetails.text = items[position].itemDetailsModel?.itemDetails
 
-            }*/
+               }*/
             // todo add size
             holder.tvDetails.text = items[position].name
 
@@ -91,7 +91,7 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
         holder.tvQuantity.text = items[position].quantity.toString()
 
 
-        if (items[position].imageUrl != null && items[position].imageUrl.isNotEmpty()) {
+        if (items[position].imageUrl != null && items[position].imageUrl?.isNotEmpty() == true) {
             Picasso.get().load(orderItemsImageBaseUrl + items[position].imageUrl).into(holder.ivOrderImage)
         }
 
@@ -101,8 +101,8 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
                 identityURL
             }
             (orderType in OrderType.GROCERY..OrderType.PHARMACY
-                    && items[position].fromCatalog != null &&
-                    items[position].fromCatalog) -> {
+                    && items[position].isFromCatalog != null &&
+                    items[position].isFromCatalog == true) -> {
                 catalogURL
             }
             else -> orderingURL
@@ -131,9 +131,9 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
         }
 
         holder.itemView.setOnClickListener {
-            if (mListener == null)
+          /*  if (mListener == null)
                 return@setOnClickListener
-            mListener!!.onOrderDetailsItemClick(position)
+            mListener!!.onOrderDetailsItemClick(position)*/
         }
 
         //checking if the pos == the last recyclerView item

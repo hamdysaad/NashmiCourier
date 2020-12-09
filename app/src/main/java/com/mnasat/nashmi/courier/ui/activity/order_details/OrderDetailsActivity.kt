@@ -406,17 +406,17 @@ class OrderDetailsActivity :
 
 
     private fun initListItems(items: ArrayList<Item>) {
-        rvMainItems?.layoutManager = LinearLayoutManager(this, RecyclerView.VERTICAL, false)
+       /* rvMainItems?.layoutManager = LinearLayoutManager(this, RecyclerView.VERTICAL, false)
         orderDetailsAdapter = OrderDetailsAdapter(items, this, this,
                 orderType!!)
-        rvMainItems?.adapter = orderDetailsAdapter
+        rvMainItems?.adapter = orderDetailsAdapter*/
     }
 
 
     private fun initExtraStoreOrderDetailsList(extraStoresItems: ArrayList<Item>) {
-        rvExtraStoreItems?.layoutManager = LinearLayoutManager(this)
+        /*rvExtraStoreItems?.layoutManager = LinearLayoutManager(this)
         extraStoreOrderDetailsAdapter = OrderDetailsAdapter(extraStoresItems, this, this)
-        rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter
+        rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter*/
     }
 
 

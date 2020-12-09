@@ -1,21 +1,25 @@
 package com.mnasat.nashmi.courier.newInvoice
 
 import android.os.Bundle
+import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Observer
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.data_layer.Status
-import com.google.android.gms.maps.GoogleMap
-import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.data.OrderStatus
 import com.mnasat.nashmi.courier.databinding.ActivityNewInvoiceBinding
 import com.mnasat.nashmi.courier.newInvoice.model.CustomDetails
+import com.mnasat.nashmi.courier.newInvoice.model.Item
 import com.mnasat.nashmi.courier.newInvoice.model.Order
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
 import com.mnasat.nashmi.courier.revamp.order.OrderType
 import com.mnasat.nashmi.courier.utilis.IS_RUNNING
 import com.mnasat.nashmi.courier.utilis.ORDER_ID
+import com.mnasat.nashmi.courier.utilis.Parser
 import com.mnasat.nashmi.courier.utilis.round
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.activity_order_details.*
@@ -32,6 +36,8 @@ class NewInvoiceActivity : AppCompatActivity() {
 
     var order = Order()
 
+    private var orderDetailsAdapter: OrderDetailsAdapter? = null
+    private var extraStoreOrderDetailsAdapter: OrderDetailsAdapter? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -76,6 +82,22 @@ class NewInvoiceActivity : AppCompatActivity() {
     private fun setUi() {
         setPP()
         order.setStatusIcon()
+       inflateOrderItems()
+    }
+
+    private fun inflateOrderItems() {
+        val items = arrayListOf<Item>()
+        val extraItems = arrayListOf<Item>()
+
+        if (!order.items.isNullOrEmpty())
+            order.items.forEach {
+                it.itemDetailsModel = Parser.parseItemDetails(it.itemDetail ?: "")
+
+                if (it.isExtra == true)
+                    extraItems.add(it) else items.add(it)
+            }
+
+        initListItems(items, extraItems)
     }
 
 
@@ -192,5 +214,19 @@ class NewInvoiceActivity : AppCompatActivity() {
         image_order_status.setImageDrawable(if (this.orderStatus in (OrderStatus.ASSIGNING_DRIVER..OrderStatus.DELIVERED)) getDrawable(R.drawable.vector_delivered) else getDrawable(R.drawable.ic_error_red))
     }
 
+    fun initListItems(items: ArrayList<Item>, extraItems: ArrayList<Item>) {
+        if (!items.isNullOrEmpty()) {
+            rvMainItems?.layoutManager = LinearLayoutManager(this, RecyclerView.VERTICAL, false)
+            orderDetailsAdapter = OrderDetailsAdapter(items, this, order.orderType)
+            rvMainItems?.adapter = orderDetailsAdapter
+        }
+
+        if (!extraItems.isNullOrEmpty()) {
+            rvExtraStoreItems.visibility = View.VISIBLE
+            rvExtraStoreItems?.layoutManager = LinearLayoutManager(this)
+            extraStoreOrderDetailsAdapter = OrderDetailsAdapter(extraItems, this, order.orderType)
+            rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter
+        }
+    }
 
 }
