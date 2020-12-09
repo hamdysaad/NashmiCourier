@@ -11,7 +11,6 @@ import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.LatLng
-import com.google.android.gms.maps.model.MarkerOptions
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.data.OrderStatus
@@ -120,11 +119,6 @@ class NewInvoiceActivity : AppCompatActivity() {
 
     }
 
-    private fun GoogleMap.addMarkerOnMap(latLng: LatLng) {
-        this.addMarker(MarkerOptions().position(latLng))
-        this.animateCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
-    }
-
     private fun setUi() {
         setMarkers()
         setPP()
@@ -148,7 +142,7 @@ class NewInvoiceActivity : AppCompatActivity() {
     }
 
 
-    fun handleDifferentScenarios(): CustomDetails? {
+    private fun handleDifferentScenarios(): CustomDetails? {
         val listOfCases = arrayListOf<Case>()
 
         // case normal cash
