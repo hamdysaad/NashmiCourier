@@ -20,13 +20,13 @@
 
         <LinearLayout
             android:layout_width="0dp"
-            android:orientation="vertical"
             android:layout_height="wrap_content"
             android:layout_marginStart="15dp"
             android:layout_marginTop="15dp"
             android:layout_marginEnd="15dp"
             android:layout_marginBottom="15dp"
             android:background="@drawable/white_border_bg"
+            android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -38,9 +38,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
+                android:paddingEnd="@dimen/_10sdp"
+                android:layout_marginBottom="5dp"
                 app:layout_constraintBottom_toTopOf="@+id/layout_shgardi_debt"
                 app:layout_constraintEnd_toEndOf="parent"
-                android:layout_marginBottom="5dp"
                 app:layout_constraintHorizontal_bias="0.0"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
@@ -75,13 +76,15 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <view
+            <View
                 android:id="@+id/view_separator"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
                 android:layout_marginStart="15dp"
                 android:layout_marginEnd="15dp"
-                android:layout_width="match_parent"
-                android:layout_height="0.5dp"
+                android:background="@color/grey_200"
                 app:layout_constraintBottom_toTopOf="@+id/layout_shgardi_debt" />
+
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/layout_shgardi_debt"
                 android:layout_width="match_parent"
@@ -115,7 +118,7 @@
                     android:layout_marginTop="5dp"
                     android:layout_marginBottom="5dp"
                     android:text="@{customDetails.formCustomer}"
-                    android:textColor="@color/dim_gray"
+                    android:textColor="@color/black"
                     android:textSize="@dimen/_14ssp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
