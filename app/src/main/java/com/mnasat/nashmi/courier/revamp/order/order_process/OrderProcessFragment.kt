@@ -1337,6 +1337,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         val order = orderProcessViewModel.orderModel
 
         order ?: return
+        
+        if (order.orderType in listOf(OrderType.SYSTEM_INTEGRATION_SILENT.type, OrderType.SYSTEM_INTEGRATION_CASH_SILENT.type))
+            return
 
         if (isExpanded) {
             include2.visibility = View.GONE
