@@ -197,7 +197,7 @@ class NewInvoiceActivity : AppCompatActivity() {
                         shgardiDebt = calculateShgardiDebt()
                 )))
 
-        val caseHandler = CaseScenarioHandler(listOfCases)
+        val caseHandler = ScenarioHandler(listOfCases)
 
         return caseHandler.getValue() as? CustomDetails?
     }
@@ -212,7 +212,7 @@ class NewInvoiceActivity : AppCompatActivity() {
         // handle generic cases
         listOfCases.add(Case(condition = true, value = order?.pickupGeoLocation))
 
-        val caseHandler = CaseScenarioHandler(listOfCases)
+        val caseHandler = ScenarioHandler(listOfCases)
 
         return caseHandler.getValue() as? String?
 

@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.newInvoice
 
-class CaseScenarioHandler(var listOfCases: ArrayList<Case> = arrayListOf()) {
+class ScenarioHandler(var listOfCases: ArrayList<Case> = arrayListOf()) {
     fun shouldShow(): Boolean {
         if (listOfCases.isNullOrEmpty())
             return false
