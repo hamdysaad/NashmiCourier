@@ -61,7 +61,7 @@ class Order(
     }
 
     fun isOnline(): Boolean {
-        return paymentType in listOf(PaymentType.NWallet, PaymentType.Bank)
+        return paymentType in listOf(PaymentType.NWallet, PaymentType.Online)
     }
 
     fun isCash(): Boolean {
