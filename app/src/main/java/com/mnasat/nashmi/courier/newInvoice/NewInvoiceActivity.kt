@@ -149,7 +149,8 @@ class NewInvoiceActivity : AppCompatActivity() {
         listOfCases.add(Case(condition = order?.orderType in listOf(OrderType.NORMAL.type, OrderType.PACKAGE.type, OrderType.GROCERY.type
                 , OrderType.PHARMACY.type, OrderType.MERCHANT.type) && order?.isCash() == true,
                 value = CustomDetails(shgardiDebt = calculateShgardiDebt(),
-                        deliveryFee = getDeliveryFee(order?.deliveryFee)?.sar(),
+                        deliveryFee = getDeliveryFee((order?.deliveryFee ?: 0.0) + (order?.extraFee
+                        ?: 0.0) + (order?.extraStoreFee ?: 0.0))?.sar(),
                         toStore = order?.handlePrice(this),
                         formCustomer = order?.finalTotal?.toString()?.sar())))
 
@@ -170,7 +171,8 @@ class NewInvoiceActivity : AppCompatActivity() {
                 value = CustomDetails(
                         toStore = order?.handlePrice(this),
                         formCustomer = order?.finalTotal?.toString()?.sar(),
-                        deliveryFee = getDeliveryFee(order?.deliveryFee)?.sar(),
+                        deliveryFee = getDeliveryFee((order?.deliveryFee ?: 0.0) + (order?.extraFee
+                                ?: 0.0) + (order?.extraStoreFee ?: 0.0))?.sar(),
                         shgardiDebt = calculateShgardiDebt()
                 )))
 
@@ -222,8 +224,8 @@ class NewInvoiceActivity : AppCompatActivity() {
     fun calculateShgardiDebt(value: Double? = null): String? {
 
         val shgardiDebt = value?.toFloat()
-                ?: round(((order?.deliveryFee ?: 0.0) - ((order?.promoDiscount
-                        ?: 0.0) + (order?.deliveryFeeAfterDiscount ?: 0.0))).toFloat(), 2).toFloat()
+                ?: round(((order?.deliveryFee ?: 0.0) - (/*(order?.promoDiscount
+                        ?: 0.0) +*/ (order?.deliveryFeeAfterDiscount ?: 0.0))).toFloat(), 2).toFloat()
         if (shgardiDebt.compareTo(0f) == 0) {
             return null
         }
