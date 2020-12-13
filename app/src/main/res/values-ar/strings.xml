@@ -103,7 +103,7 @@
     <string name="id_number_is_required">رقم البطاقة مطلوب</string>
     <string name="connected">متصل الان</string>
     <string name="not_connected">غير متصل</string>
-    <string name="km">كم</string>
+<!--    <string name="km">Km</string>-->
 
     <string name="menu_personal_profile">الملف الشخصي</string>
     <string name="menu_my_orders">طلباتي</string>

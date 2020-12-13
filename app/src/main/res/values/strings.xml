@@ -138,7 +138,7 @@
     <string name="azez_mohamed">Azez Mohamed</string>
     <string name="_4_9">4.9</string>
     <string name="done">Done</string>
-    <string name="km">Km</string>
+    <string name="km" translatable="false">Km</string>
     <string name="on_way_to_client">On way to client</string>
     <string name="aziz_mohamed">Aziz Mohamed</string>
     <string name="_23_sar">23 SAR</string>

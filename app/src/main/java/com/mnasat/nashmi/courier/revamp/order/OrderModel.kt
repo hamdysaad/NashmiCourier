@@ -11,6 +11,7 @@ import com.mnasat.nashmi.courier.data.PaymentType
 import com.mnasat.nashmi.courier.utilis.calcDistanceBetweenTwoLocations
 import kotlinx.android.parcel.Parcelize
 import java.io.Serializable
+import java.util.*
 
 
 @Parcelize
@@ -122,7 +123,7 @@ open class OrderModel(
     }
 
     fun getFromStoreToClientDistanceFormat(): CharSequence? {
-        return String.format("%.1f", distance)
+        return String.format(Locale.ENGLISH,"%.1f", distance)
     }
 
     fun getFromCourierToStoreDistanceFormat(currentLocaion: LatLng?): CharSequence? {
@@ -137,7 +138,7 @@ open class OrderModel(
         )
 
 
-        return String.format("%.1f", distance)
+        return String.format(Locale.ENGLISH,"%.1f", distance)
     }
 
     fun getFromCourierToClientDistanceFormat(currentLocaion: LatLng?): CharSequence? {
@@ -151,7 +152,7 @@ open class OrderModel(
         )
 
 
-        return String.format("%.1f", distance)
+        return String.format(Locale.ENGLISH,"%.1f", distance)
     }
 
     fun getOrderTypeEnum(): OrderType = when (orderType) {

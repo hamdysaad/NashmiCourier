@@ -80,7 +80,7 @@ class OrderPanelAdapterV1(
             tvDistanceFromStoreToClient.text = item?.getFromStoreToClientDistanceFormat()
 
             ll_integration_determined_later.setOnClickListener {
-                LocationDeterminedLaterDialog(context).showDialog(context.getString(R.string.location_determined_later_merchant))
+                LocationDeterminedLaterDialog(mContext).showDialog(mContext.getString(R.string.location_determined_later_merchant))
             }
 
             tvDistanceFromCourierToStore.text = item?.getFromCourierToStoreDistanceFormat(currentLatLng?.let { LatLng(it.latitude, it.longitude) })
@@ -112,24 +112,24 @@ class OrderPanelAdapterV1(
                 }
                 OrderType.PHARMACY -> {
                     tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_pharmacy_view)
-                    tvOrderNearest.text = context.getString(R.string.order_from_nearest_pharmacy)
-                    tvOrderNearest.setTextColor(ContextCompat.getColor(context, R.color.mountain_meadow))
+                    tvOrderNearest.text = mContext.getString(R.string.order_from_nearest_pharmacy)
+                    tvOrderNearest.setTextColor(ContextCompat.getColor(mContext, R.color.mountain_meadow))
                     ivOrderSeparator.setImageResource(R.drawable.ic_pharmacy_item)
                 }
                 OrderType.GROCERY -> {
                     tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_grocery_view)
-                    tvOrderNearest.text = context.getString(R.string.order_from_nearest_gorcery)
-                    tvOrderNearest.setTextColor(ContextCompat.getColor(context, R.color.dark_slate_blue))
+                    tvOrderNearest.text = mContext.getString(R.string.order_from_nearest_gorcery)
+                    tvOrderNearest.setTextColor(ContextCompat.getColor(mContext, R.color.dark_slate_blue))
                     ivOrderSeparator.setImageResource(R.drawable.ic_garcey_item)
                 }
                 OrderType.INTEGRATION, OrderType.NORMAL -> {
                     tvNameQueueItem.setBackgroundResource(R.drawable.top_yellow_cornered_bg)
-                    tvOrderNearest.setTextColor(ContextCompat.getColor(context, R.color.black))
+                    tvOrderNearest.setTextColor(ContextCompat.getColor(mContext, R.color.black))
                 }
 
                 else -> {
                     tvNameQueueItem.setBackgroundResource(R.drawable.top_yellow_cornered_bg)
-                    tvOrderNearest.setTextColor(ContextCompat.getColor(context, R.color.white))
+                    tvOrderNearest.setTextColor(ContextCompat.getColor(mContext, R.color.white))
                 }
             }
 
@@ -142,17 +142,17 @@ class OrderPanelAdapterV1(
 
     private fun setPaymentImage(paymentType: Int): Drawable? {
         return when (paymentType) {
-            PaymentType.Cash -> context?.getDrawable(R.drawable.ic_cash_queue)
-            PaymentType.NWallet, PaymentType.Online -> context?.getDrawable(R.drawable.ic_electronic_queue)
-            else -> context?.getDrawable(R.drawable.ic_cash_queue)
+            PaymentType.Cash -> mContext?.getDrawable(R.drawable.ic_cash_queue)
+            PaymentType.NWallet, PaymentType.Online -> mContext?.getDrawable(R.drawable.ic_electronic_queue)
+            else -> mContext?.getDrawable(R.drawable.ic_cash_queue)
         }
     }
 
     private fun getPaymentTypeText(paymentType: Int): CharSequence? {
         return when (paymentType) {
-            PaymentType.Cash -> context?.getString(R.string.paid_with_cash2)
-            PaymentType.NWallet -> context?.getString(R.string.paid_with_wallet2)
-            PaymentType.Online -> context?.getString(R.string.paid_with_bank2)
+            PaymentType.Cash -> mContext?.getString(R.string.paid_with_cash2)
+            PaymentType.NWallet -> mContext?.getString(R.string.paid_with_wallet2)
+            PaymentType.Online -> mContext?.getString(R.string.paid_with_bank2)
             else -> context?.getString(R.string.paid_with_cash2)
         }
     }
