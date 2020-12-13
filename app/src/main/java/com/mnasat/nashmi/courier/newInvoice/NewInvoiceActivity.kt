@@ -6,6 +6,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import base.shgardi.basestructure.base.BaseActivity
 import base.shgardi.basestructure.data_layer.Status
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
@@ -31,11 +32,10 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 import kotlin.math.abs
 
-class NewInvoiceActivity : AppCompatActivity() {
+class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
 
     val viewModel: NewInvoiceViewModel by viewModel()
 
-    lateinit var binding: ActivityNewInvoiceBinding
     lateinit var map: GoogleMap
 
     var order: Order? = Order()
@@ -43,48 +43,7 @@ class NewInvoiceActivity : AppCompatActivity() {
     private var orderDetailsAdapter: OrderDetailsAdapter? = null
     private var extraStoreOrderDetailsAdapter: OrderDetailsAdapter? = null
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
 
-        binding = ActivityNewInvoiceBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-
-        val mapFragment = this.supportFragmentManager
-                .findFragmentById(R.id.fragment_map_pickup_location) as SupportMapFragment
-        mapFragment.getMapAsync {
-            map = it
-            initMap()
-            setMarkers()
-
-        }
-
-        val orderId = intent?.getStringExtra(ORDER_ID)
-        val isRunning = intent?.getBooleanExtra(IS_RUNNING, false)
-
-        viewModel.getOrderDetails.value = Pair(orderId ?: "", isRunning ?: false)
-
-        viewModel.orderDetails.observe(this@NewInvoiceActivity, Observer {
-            when (it.status) {
-                Status.LOADING -> {
-                }
-                Status.SUCCESS -> {
-                    if (it.data?.response != null)
-                        order = it?.data?.response?.order ?: Order()
-                    val result = handleDifferentScenarios()
-                    Timber.e("customDetails is deliveryFee ${result?.deliveryFee} to ${result?.toStore} from ${result?.formCustomer} debt ${result?.shgardiDebt}")
-                    binding.customDetails = result
-                    binding.activity = this@NewInvoiceActivity
-                    binding.order = order
-                    setUi()
-
-                }
-                else -> {
-                }
-            }
-        })
-
-
-    }
 
     private fun initMap() {
         map.uiSettings?.isCompassEnabled = false
@@ -277,6 +236,49 @@ class NewInvoiceActivity : AppCompatActivity() {
                     ?: 0)
             rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter
         }
+    }
+
+    override val layoutRes: Int
+        get() = R.layout.activity_new_invoice
+
+    override fun initUI(savedInstanceState: Bundle?) {
+
+
+
+        val mapFragment = this.supportFragmentManager
+                .findFragmentById(R.id.fragment_map_pickup_location) as SupportMapFragment
+        mapFragment.getMapAsync {
+            map = it
+            initMap()
+            setMarkers()
+
+        }
+
+        val orderId = intent?.getStringExtra(ORDER_ID)
+        val isRunning = intent?.getBooleanExtra(IS_RUNNING, false)
+
+        viewModel.getOrderDetails.value = Pair(orderId ?: "", isRunning ?: false)
+
+        viewModel.orderDetails.observe(this@NewInvoiceActivity, Observer {
+            when (it.status) {
+                Status.LOADING -> {
+                }
+                Status.SUCCESS -> {
+                    if (it.data?.response != null)
+                        order = it?.data?.response?.order ?: Order()
+                    val result = handleDifferentScenarios()
+                    Timber.e("customDetails is deliveryFee ${result?.deliveryFee} to ${result?.toStore} from ${result?.formCustomer} debt ${result?.shgardiDebt}")
+                    binding?.customDetails = result
+                    binding?.activity = this@NewInvoiceActivity
+                    binding?.order = order
+                    setUi()
+
+                }
+                else -> {
+                }
+            }
+        })
+
     }
 
 }
