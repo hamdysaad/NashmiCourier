@@ -81,4 +81,8 @@ class Order(
         return if (price ?: 0.0 <= -1.0) context.getString(R.string.to_be_determined) else "$price ${context.getString(R.string.sar)}"
     }
 
+    fun priceValue(): Double? {
+        return if (price ?: 0.0 <= 0) 0.0 else price
+    }
+
 }

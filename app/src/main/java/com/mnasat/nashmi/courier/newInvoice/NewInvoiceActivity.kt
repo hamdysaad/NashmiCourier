@@ -30,6 +30,8 @@ import kotlinx.android.synthetic.main.activity_order_details.*
 import kotlinx.android.synthetic.main.new_invoice_details_card.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
+import java.util.*
+import kotlin.collections.ArrayList
 import kotlin.math.abs
 
 class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
@@ -43,6 +45,48 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
     private var orderDetailsAdapter: OrderDetailsAdapter? = null
     private var extraStoreOrderDetailsAdapter: OrderDetailsAdapter? = null
 
+    override val layoutRes: Int
+        get() = R.layout.activity_new_invoice
+
+    override fun initUI(savedInstanceState: Bundle?) {
+
+
+
+        val mapFragment = this.supportFragmentManager
+                .findFragmentById(R.id.fragment_map_pickup_location) as SupportMapFragment
+        mapFragment.getMapAsync {
+            map = it
+            initMap()
+            setMarkers()
+
+        }
+
+        val orderId = intent?.getStringExtra(ORDER_ID)
+        val isRunning = intent?.getBooleanExtra(IS_RUNNING, false)
+
+        viewModel.getOrderDetails.value = Pair(orderId ?: "", isRunning ?: false)
+
+        viewModel.orderDetails.observe(this@NewInvoiceActivity, Observer {
+            when (it.status) {
+                Status.LOADING -> {
+                }
+                Status.SUCCESS -> {
+                    if (it.data?.response != null)
+                        order = it?.data?.response?.order ?: Order()
+                    val result = handleDifferentScenarios()
+                    Timber.e("customDetails is deliveryFee ${result?.deliveryFee} to ${result?.toStore} from ${result?.formCustomer} debt ${result?.shgardiDebt}")
+                    binding?.customDetails = result
+                    binding?.activity = this@NewInvoiceActivity
+                    binding?.order = order
+                    setUi()
+
+                }
+                else -> {
+                }
+            }
+        })
+
+    }
 
 
     private fun initMap() {
@@ -122,7 +166,7 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                         deliveryFee = getDeliveryFee((order?.deliveryFee ?: 0.0) + (order?.extraFee
                                 ?: 0.0) + (order?.extraStoreFee ?: 0.0))?.sar(),
                         shgardiDebt = calculateShgardiDebt((order?.deliveryFee
-                                ?: 0.0) + (order?.price ?: 0.0)))))
+                                ?: 0.0) + (order?.priceValue() ?: 0.0)))))
 
 
         // case system integration cash
@@ -139,8 +183,8 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
 
         listOfCases.add(Case(condition = order?.orderType == OrderType.SYSTEM_INTEGRATION.type && order?.isOnline() == true,
                 value = CustomDetails(
-                        toStore = if ((order?.price
-                                        ?: 0.0) <= 0.0) getString(R.string.paid) else order?.price?.toString()?.sar(),
+                        toStore = if ((order?.priceValue()
+                                        ?: 0.0) <= 0.0) getString(R.string.paid) else order?.priceValue()?.toString()?.sar(),
                         formCustomer = if ((order?.finalTotal
                                         ?: 0.0) <= 0.0) getString(R.string.paid) else order?.finalTotal?.toString()?.sar(),
                         deliveryFee = getDeliveryFee((order?.deliveryFee ?: 0.0) + (order?.extraFee
@@ -191,13 +235,13 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
 
         val debt = abs(shgardiDebt ?: 0f)
 
-        return if (debt ?: 0f > 0f)
-            String.format(getString(R.string.fee_added_to_wallet), debt) else String.format(getString(R.string.fee_removed_from_wallet), debt)
+        return if (debt ?: 0f < 0f)
+            String.format(Locale.ENGLISH,getString(R.string.fee_added_to_wallet), debt) else String.format(Locale.ENGLISH,getString(R.string.fee_removed_from_wallet), debt)
 
     }
 
     fun getDeliveryFee(value: Double? = order?.deliveryFee): String? {
-        return String.format(getString(R.string.total_delivery_fee), value.toString())
+        return String.format(Locale.ENGLISH,getString(R.string.total_delivery_fee), value.toString())
     }
 
     fun String.sar(): String? {
@@ -238,47 +282,5 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
         }
     }
 
-    override val layoutRes: Int
-        get() = R.layout.activity_new_invoice
-
-    override fun initUI(savedInstanceState: Bundle?) {
-
-
-
-        val mapFragment = this.supportFragmentManager
-                .findFragmentById(R.id.fragment_map_pickup_location) as SupportMapFragment
-        mapFragment.getMapAsync {
-            map = it
-            initMap()
-            setMarkers()
-
-        }
-
-        val orderId = intent?.getStringExtra(ORDER_ID)
-        val isRunning = intent?.getBooleanExtra(IS_RUNNING, false)
-
-        viewModel.getOrderDetails.value = Pair(orderId ?: "", isRunning ?: false)
-
-        viewModel.orderDetails.observe(this@NewInvoiceActivity, Observer {
-            when (it.status) {
-                Status.LOADING -> {
-                }
-                Status.SUCCESS -> {
-                    if (it.data?.response != null)
-                        order = it?.data?.response?.order ?: Order()
-                    val result = handleDifferentScenarios()
-                    Timber.e("customDetails is deliveryFee ${result?.deliveryFee} to ${result?.toStore} from ${result?.formCustomer} debt ${result?.shgardiDebt}")
-                    binding?.customDetails = result
-                    binding?.activity = this@NewInvoiceActivity
-                    binding?.order = order
-                    setUi()
-
-                }
-                else -> {
-                }
-            }
-        })
-
-    }
 
 }
