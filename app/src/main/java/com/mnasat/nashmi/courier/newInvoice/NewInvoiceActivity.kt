@@ -2,12 +2,12 @@ package com.mnasat.nashmi.courier.newInvoice
 
 import android.os.Bundle
 import android.view.View
-import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.base.BaseActivity
 import base.shgardi.basestructure.data_layer.Status
+import com.bumptech.glide.Glide
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.SupportMapFragment
@@ -19,19 +19,16 @@ import com.mnasat.nashmi.courier.databinding.ActivityNewInvoiceBinding
 import com.mnasat.nashmi.courier.newInvoice.model.CustomDetails
 import com.mnasat.nashmi.courier.newInvoice.model.Item
 import com.mnasat.nashmi.courier.newInvoice.model.Order
-import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
 import com.mnasat.nashmi.courier.revamp.order.OrderType
 import com.mnasat.nashmi.courier.ui.activity.order_details.DROP_OFF_LOCATION_MARKER
 import com.mnasat.nashmi.courier.ui.activity.order_details.PICKUP_LOCATION_MARKER
 import com.mnasat.nashmi.courier.ui.activity.order_details.USER_CURRENT_LOCATION_TYPE
 import com.mnasat.nashmi.courier.utilis.*
-import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.activity_order_details.*
 import kotlinx.android.synthetic.main.new_invoice_details_card.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 import java.util.*
-import kotlin.collections.ArrayList
 import kotlin.math.abs
 
 class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
@@ -49,7 +46,6 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
         get() = R.layout.activity_new_invoice
 
     override fun initUI(savedInstanceState: Bundle?) {
-
 
 
         val mapFragment = this.supportFragmentManager
@@ -125,6 +121,7 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
     private fun setUi() {
         setMarkers()
         setPP()
+        setInvoice()
         order?.setStatusIcon()
         inflateOrderItems()
     }
@@ -153,7 +150,7 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                 , OrderType.PHARMACY.type, OrderType.MERCHANT.type) && order?.isCash() == true,
                 value = CustomDetails(shgardiDebt = calculateShgardiDebt(),
                         deliveryFee = getDeliveryFee((order?.deliveryFee ?: 0.0) + (order?.extraFee
-                        ?: 0.0) + (order?.extraStoreFee ?: 0.0))?.sar(),
+                                ?: 0.0) + (order?.extraStoreFee ?: 0.0))?.sar(),
                         toStore = order?.handlePrice(this),
                         formCustomer = order?.finalTotal?.toString()?.sar())))
 
@@ -228,7 +225,8 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
 
         val shgardiDebt = value?.toFloat()
                 ?: round(((order?.deliveryFee ?: 0.0) - (/*(order?.promoDiscount
-                        ?: 0.0) +*/ (order?.deliveryFeeAfterDiscount ?: 0.0))).toFloat(), 2).toFloat()
+                        ?: 0.0) +*/ (order?.deliveryFeeAfterDiscount
+                        ?: 0.0))).toFloat(), 2).toFloat()
         if (shgardiDebt.compareTo(0f) == 0) {
             return null
         }
@@ -236,12 +234,12 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
         val debt = abs(shgardiDebt ?: 0f)
 
         return if (debt ?: 0f < 0f)
-            String.format(Locale.ENGLISH,getString(R.string.fee_added_to_wallet), debt) else String.format(Locale.ENGLISH,getString(R.string.fee_removed_from_wallet), debt)
+            String.format(Locale.ENGLISH, getString(R.string.fee_added_to_wallet), debt) else String.format(Locale.ENGLISH, getString(R.string.fee_removed_from_wallet), debt)
 
     }
 
     fun getDeliveryFee(value: Double? = order?.deliveryFee): String? {
-        return String.format(Locale.ENGLISH,getString(R.string.total_delivery_fee), value.toString())
+        return String.format(Locale.ENGLISH, getString(R.string.total_delivery_fee), value.toString())
     }
 
     fun String.sar(): String? {
@@ -251,7 +249,14 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
 
     private fun setPP() {
         if (!order?.buyerInfo?.profilePictureUrl.isNullOrEmpty())
-            Picasso.get().load(NetworkConstants.getBaseUrl() + "identity/" + order?.buyerInfo?.profilePictureUrl).into(ivUserPhoto)
+            Glide.with(this@NewInvoiceActivity).load(identityURL.plus(order?.buyerInfo?.profilePictureUrl)).into(ivUserPhoto)
+    }
+
+    private fun setInvoice() {
+        if (!order?.invoiceImageUrl.isNullOrEmpty()) {
+            layout_invoice_image_container.visibility = View.VISIBLE
+            Glide.with(this@NewInvoiceActivity).load(orderingURL.plus(order?.invoiceImageUrl)).into(image_view_billing)
+        }
     }
 
     fun setDropOff(): String? {
