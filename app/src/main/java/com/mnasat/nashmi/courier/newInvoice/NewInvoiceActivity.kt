@@ -238,9 +238,8 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
 
         val debt = abs(shgardiDebt ?: 0f)
 
-        return if (debt ?: 0f < 0f)
+        return if (shgardiDebt ?: 0f > 0f)
             String.format(Locale.ENGLISH, getString(R.string.fee_added_to_wallet), debt) else String.format(Locale.ENGLISH, getString(R.string.fee_removed_from_wallet), debt)
-
     }
 
     fun getDeliveryFee(value: Double? = (order?.deliveryFee ?: 0.0) + (order?.extraFee

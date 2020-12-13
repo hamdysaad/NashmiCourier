@@ -608,8 +608,8 @@
     <string name="quantitiy">Qty.</string>
     <string name="category">Item</string>
 
-    <string name="fee_added_to_wallet">The amount %s SAR will be deducted from your wallet after delivering the order</string>
-    <string name="fee_removed_from_wallet">The amount %s SAR will be added to the wallet after delivering the order</string>
+    <string name="fee_removed_from_wallet">The amount %s SAR will be deducted from your wallet after delivering the order</string>
+    <string name="fee_added_to_wallet">The amount %s SAR will be added to the wallet after delivering the order</string>
 
     <string name="fee_will_removed_from_wallet_part1">The amount</string>
     <string name="fee_will_removed_from_wallet_part2">will be deducted from your wallet after delivering the order</string>
