@@ -161,6 +161,16 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                         deliveryFee = getDeliveryFee()?.sar(),
                         shgardiDebt = calculateShgardiDebt())))
 
+        //case system integration online
+        listOfCases.add(Case(condition = (order?.orderType == OrderType.SYSTEM_INTEGRATION.type) && order?.isOnline() == true,
+                value = CustomDetails(
+                        toStore = getString(R.string.paid),
+                        formCustomer = if (order?.finalTotal ?: 0.0 <= 0.0) getString(R.string.paid) else order?.finalTotal?.toString()?.sar(),
+                        deliveryFee = getDeliveryFee()?.sar(),
+                        shgardiDebt = calculateShgardiDebt(if (order?.finalTotal ?: 0.0 <= 0.0) order?.deliveryFee
+                        else ((order?.deliveryFee ?: 0.0 )- (order?.finalTotal ?: 0.0))))))
+
+
         //case normal online
         listOfCases.add(Case(condition = (order?.orderType in listOf(OrderType.NORMAL.type, OrderType.PACKAGE.type, OrderType.GROCERY.type
                 , OrderType.PHARMACY.type, OrderType.MERCHANT.type)) && order?.isOnline() == true,
