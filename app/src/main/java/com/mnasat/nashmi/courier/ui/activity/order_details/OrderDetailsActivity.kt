@@ -1144,6 +1144,7 @@ class OrderDetailsActivity :
 
         if (orderType == OrderType.FOOD && (paymentType in listOf(PaymentType.NWallet, PaymentType.Bank))) {
             tv_order_price.text = getString(R.string.order_paid_accept_it)
+            layout_total_after_discount.visibility = View.GONE
             fees_currency.visibility = View.GONE
 
 
