@@ -1138,9 +1138,10 @@ class OrderDetailsActivity :
             tv_order_price.text = getString(R.string.to_be_determined)
             fees_currency.visibility = View.GONE
         } else {*/
-            tv_order_price.text = price.toString()
-            fees_currency.visibility = View.VISIBLE
-     //   }
+        tv_order_price.text = if ((price
+                        ?: 0.0) < 0.0) getString(R.string.paid) else price.toString()
+        fees_currency.visibility = View.VISIBLE
+        //   }
 
         if (orderType == OrderType.FOOD && (paymentType in listOf(PaymentType.NWallet, PaymentType.Bank))) {
             tv_order_price.text = getString(R.string.order_paid_accept_it)
