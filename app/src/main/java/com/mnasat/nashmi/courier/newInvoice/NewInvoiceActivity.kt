@@ -147,11 +147,35 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
 
         // case normal cash
         listOfCases.add(Case(condition = order?.orderType in listOf(OrderType.NORMAL.type, OrderType.PACKAGE.type, OrderType.GROCERY.type
-                , OrderType.PHARMACY.type, OrderType.MERCHANT.type) && order?.isCash() == true,
+                , OrderType.PHARMACY.type) && order?.isCash() == true,
                 value = CustomDetails(shgardiDebt = calculateShgardiDebt(),
                         deliveryFee = getDeliveryFee()?.sar(),
                         toStore = order?.handlePrice(this),
                         formCustomer = order?.finalTotal?.toString()?.sar())))
+
+        // case merchant cash -> delivery payment 1
+        listOfCases.add(Case(condition = order?.orderType == OrderType.MERCHANT.type && order?.deliveryPaymentType == DeliveryPaymentType.FEES_ON_CUSTOMER /*&& order?.isCash() == true*/,
+                value = CustomDetails(shgardiDebt = calculateShgardiDebt(),
+                        deliveryFee = getDeliveryFee()?.sar(),
+                        toStore = order?.handlePrice(this),
+                        formCustomer = ((order?.priceValue() ?: 0.0) + (order?.deliveryFee
+                                ?: 0.0)).toString().sar())))
+
+        // case merchant cash -> delivery payment 2
+        listOfCases.add(Case(condition = order?.orderType == OrderType.MERCHANT.type && order?.deliveryPaymentType == DeliveryPaymentType.FEES_ON_STORE /*&& order?.isCash() == true*/,
+                value = CustomDetails(shgardiDebt = calculateShgardiDebt(),
+                        deliveryFee = getDeliveryFee()?.sar(),
+                        toStore = ((order?.priceValue() ?: 0.0) - (order?.deliveryFee
+                                ?: 0.0)).toString().sar(),
+                        formCustomer = (order?.priceValue() ?: 0.0).toString().sar())))
+
+        // case merchant cash -> delivery payment 3, 4
+        listOfCases.add(Case(condition = order?.orderType == OrderType.MERCHANT.type && order?.deliveryPaymentType in listOf(DeliveryPaymentType.STORE_PAYS_AMOUNT, DeliveryPaymentType.STORE_PAYS_IN_EXCESS_OF) /*&& order?.isCash() == true*/,
+                value = CustomDetails(shgardiDebt = calculateShgardiDebt(),
+                        deliveryFee = getDeliveryFee()?.sar(),
+                        toStore = ((order?.priceValue() ?: 0.0) - (order?.storeDiscount
+                                ?: 0.0)).toString().sar(),
+                        formCustomer = ((order?.priceValue() ?: 0.0) + (order?.deliveryFee ?: 0.0)).toString().sar())))
 
         //case food online
         listOfCases.add(Case(condition = (order?.orderType == OrderType.FOOD.type) && order?.isOnline() == true,
@@ -168,7 +192,7 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                         formCustomer = if (order?.finalTotal ?: 0.0 <= 0.0) getString(R.string.paid) else order?.finalTotal?.toString()?.sar(),
                         deliveryFee = getDeliveryFee()?.sar(),
                         shgardiDebt = calculateShgardiDebt(if (order?.finalTotal ?: 0.0 <= 0.0) order?.deliveryFee
-                        else ((order?.deliveryFee ?: 0.0 )- (order?.finalTotal ?: 0.0))))))
+                        else ((order?.deliveryFee ?: 0.0) - (order?.finalTotal ?: 0.0))))))
 
 
         //case normal online
