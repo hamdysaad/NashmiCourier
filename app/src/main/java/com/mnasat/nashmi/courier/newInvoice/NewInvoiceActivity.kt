@@ -159,8 +159,7 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                         toStore = getString(R.string.paid),
                         formCustomer = getString(R.string.paid),
                         deliveryFee = getDeliveryFee()?.sar(),
-                        shgardiDebt = calculateShgardiDebt((order?.deliveryFee
-                                ?: 0.0)))))
+                        shgardiDebt = calculateShgardiDebt())))
 
         //case normal online
         listOfCases.add(Case(condition = (order?.orderType in listOf(OrderType.NORMAL.type, OrderType.PACKAGE.type, OrderType.GROCERY.type
