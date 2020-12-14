@@ -1134,13 +1134,13 @@ class OrderDetailsActivity :
         layout_order_price.isEnabled = false
         tv_set_order_price.setTextColor(ContextCompat.getColor(this, R.color.outerspace))
 //        tv_order_price.text = number?.toString()
-        if (number == 0.0) {
+        /*if (number == 0.0) {
             tv_order_price.text = getString(R.string.to_be_determined)
             fees_currency.visibility = View.GONE
-        } else {
+        } else {*/
             tv_order_price.text = price.toString()
             fees_currency.visibility = View.VISIBLE
-        }
+     //   }
 
         if (orderType == OrderType.FOOD && (paymentType in listOf(PaymentType.NWallet, PaymentType.Bank))) {
             tv_order_price.text = getString(R.string.order_paid_accept_it)
