@@ -236,7 +236,11 @@ open class OrderModel(
     }
 
     fun getFinalTotal(mContext: Context?): String? {
-        return if (orderType == com.mnasat.nashmi.courier.data.OrderType.SYSTEM_INTEGRATION && (finalTotal == null || finalTotal == 0.0)
+        return if (orderType in listOf(com.mnasat.nashmi.courier.data.OrderType.SYSTEM_INTEGRATION,
+                        com.mnasat.nashmi.courier.data.OrderType.SYSTEM_INTEGRATION_CASH,
+                        com.mnasat.nashmi.courier.data.OrderType.SYSTEM_INTEGRATION_SILENT,
+                        com.mnasat.nashmi.courier.data.OrderType.SYSTEM_INTEGRATION_CASH_SILENT)
+                && (finalTotal == null || finalTotal == 0.0)
                 || (orderType == OrderType.FOOD.type) && (paymentType in listOf(PaymentType.NWallet, PaymentType.Online))) {
 
 //           if(finalTotal == 0.0){
@@ -247,6 +251,13 @@ open class OrderModel(
             finalTotal.toString()
                     .plus(" ")
                     .plus(mContext?.getString(R.string.sar))
+    }
+
+    fun shouldShowPaid(): Boolean {
+        return (orderType in listOf(OrderType.SYSTEM_INTEGRATION.type, OrderType.SYSTEM_INTEGRATION_CASH.type,
+                OrderType.SYSTEM_INTEGRATION_CASH_SILENT.type, OrderType.SYSTEM_INTEGRATION_SILENT.type))
+                && (((price
+                ?: 0.0) <= 0.0) || paymentType in listOf(PaymentType.NWallet, PaymentType.Online))
     }
 
 }

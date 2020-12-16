@@ -35,6 +35,7 @@ import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDrive
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.old_order_details.OldOrderDetails
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
+import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessViewModel
 import com.mnasat.nashmi.courier.revamp.order.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
@@ -576,6 +577,7 @@ class OrderDetailsActivity :
                 2
         ).toFloat()
 
+
         setPromoDiscount()
 
         setShgardiDebt(discount)
@@ -589,9 +591,10 @@ class OrderDetailsActivity :
             layout_delivery_fees_container?.visibility = View.GONE
         }
 
-        if (orderType in listOf(OrderType.SYSTEM_INTEGRATION, OrderType.SYSTEM_INTEGRATION_CASH) && (price
-                        ?: 0.0) < 0.0)
-            showAmountWillBeAdded(deliveryFee?.toFloat() ?: 0f)
+        if (orderType == OrderType.SYSTEM_INTEGRATION && (price
+                        ?: 0.0) > 0.0 && paymentType == PaymentType.Cash)
+            showAmountWillBeAdded((finalTotal?.toFloat() ?: 0f).minus(deliveryFee?.toFloat() ?: 0f))
+
 
         if ((orderType == OrderType.FOOD && (paymentType in listOf(PaymentType.NWallet, PaymentType.Bank))))
             showAmountWillBeAdded(((deliveryFee ?: 0.0) + (extraFee ?: 0.0)).toFloat())
@@ -621,6 +624,11 @@ class OrderDetailsActivity :
 
         } else
             layout_shgardi_debt.visibility = View.GONE
+
+        if (orderType == OrderType.SYSTEM_INTEGRATION && (price
+                        ?: 0.0) > 0.0 && paymentType == PaymentType.Cash)
+            layout_shgardi_debt.visibility = View.GONE
+
     }
 
 
@@ -977,13 +985,20 @@ class OrderDetailsActivity :
         if (value?.compareTo(0f) == 0) return
 
         val valueText = abs(value ?: 0f)
+        cl_amount_added.visibility = View.VISIBLE
+
+
+        if (orderType == OrderType.SYSTEM_INTEGRATION && (price
+                        ?: 0.0) > 0.0 && paymentType == PaymentType.Cash) {
+            will_be_added_to_wallet.text = "${getString(R.string.fee_will_removed_from_wallet_part1)} $valueText ${getString(R.string.sar)} ${getString(R.string.fee_will_removed_from_wallet_part2)}"
+            return
+        }
 
         will_be_added_to_wallet.text = if (value ?: 0f > 0f)
             "${getString(R.string.fee_will_added_to_wallet_part1)} $valueText ${getString(R.string.sar)} ${getString(R.string.fee_will_added_to_wallet_part2)}"
         else
             "${getString(R.string.fee_will_removed_from_wallet_part1)} $valueText ${getString(R.string.sar)} ${getString(R.string.fee_will_removed_from_wallet_part2)}"
 
-        cl_amount_added.visibility = View.VISIBLE
     }
 
     private fun setNotesText() {
@@ -1122,7 +1137,8 @@ class OrderDetailsActivity :
         }
 
 
-        if (orderType == OrderType.SYSTEM_INTEGRATION && (price ?: 0.0) <= 0.0) {
+        if (OrderModel(paymentType = paymentType
+                        ?: PaymentType.Cash, orderType = orderType, price = price).shouldShowPaid()) {
             tv_order_price.text = getString(R.string.paid)
             fees_currency.visibility = View.GONE
             if (finalTotal == 0.0) layout_total_after_discount.visibility = View.GONE
