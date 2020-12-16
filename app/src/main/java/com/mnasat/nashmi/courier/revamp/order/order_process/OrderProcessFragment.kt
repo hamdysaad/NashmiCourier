@@ -45,6 +45,8 @@ import kotlinx.android.synthetic.main.layout_order_is_ready.*
 import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.*
 import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.view.*
 import kotlinx.android.synthetic.main.layout_recycler_order_details.*
+import kotlinx.android.synthetic.main.normal_order_proccess_layout.*
+import kotlinx.android.synthetic.main.system_integration_order_proccess_layout.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 
@@ -707,13 +709,21 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         ibIssueInvoice.visibility = if (needInvoice()) View.VISIBLE else View.GONE
 
+        if (order.orderType in listOf(OrderType.SYSTEM_INTEGRATION.type
+                        , OrderType.SYSTEM_INTEGRATION_CASH_SILENT.type
+                        , OrderType.SYSTEM_INTEGRATION_CASH.type
+                        , OrderType.SYSTEM_INTEGRATION_SILENT.type)) {
+            include_normal.visibility = View.GONE
+            include_system.visibility = View.VISIBLE
+            setIntegrationDetails(order)
+        }
 
         ib_chat_driver_order_process.visibility = if (order.orderType in listOf(OrderType.SYSTEM_INTEGRATION_CASH_SILENT.type, OrderType.SYSTEM_INTEGRATION_SILENT.type)) View.GONE else View.VISIBLE
 
         (activity as MainActivity).setFloatingButtonVisibility(false)
         (activity as MainActivity).showOrHideNotificationButton(true)
         (activity as MainActivity).setToolbarTitle(getString(R.string.app_name) + "#" + order?.orderNumber)
-        binding.tvOrderCostDriverProcess.text = if (order.orderType == OrderType.FOOD.type) order.getOrderFoodFees()
+        binding.includeNormal.tvOrderCostDriverProcess.text = if (order.orderType == OrderType.FOOD.type) order.getOrderFoodFees()
         else order.getFinalTotal(context)
 
         (order.price
@@ -726,16 +736,41 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             else -> order.pickupLocationDetails
         }
         binding.tvOrderNumberOrderProcess.text = "${getString(R.string.order_number)} ${order?.orderNumber}"
-        binding.tvDriverNameProcessOrder.text = order.buyerInfo?.fullName
+        binding.includeNormal.tvDriverNameProcessOrder.text = order.buyerInfo?.fullName
 
         if (!order.buyerInfo?.profilePictureUrl.isNullOrEmpty())
-            Glide.with(requireContext()).load(identityURL.plus(order?.buyerInfo?.profilePictureUrl)).into(binding.ivSearchDriverLoading)
+            Glide.with(requireContext()).load(identityURL.plus(order?.buyerInfo?.profilePictureUrl)).into(binding.includeNormal.ivSearchDriverLoading)
 
 
         if (order.isDelivered && order.orderType != OrderType.SYSTEM_INTEGRATION.type)
             showClientConfirmed()
         else if (order.isPaid && order.paymentType != PaymentType.Cash)
             showClientPaid(order)
+    }
+
+    private fun setIntegrationDetails(order: OrderModel?) {
+
+        btnChangeStatus.background = resources.getDrawable(R.drawable.process_order_bg_btn_orange)
+        
+        if (order?.orderType in listOf(OrderType.SYSTEM_INTEGRATION_SILENT.type, OrderType.SYSTEM_INTEGRATION_CASH_SILENT.type))
+            ivChatUser.visibility = View.GONE
+        // user image
+        if (!order?.buyerInfo?.profilePictureUrl.isNullOrEmpty())
+            Glide.with(requireContext()).load(identityURL.plus(order?.buyerInfo?.profilePictureUrl)).into(binding.includeSystem.ivUserPhotoProcess)
+
+
+        // store name
+        if (!order?.store?.fullName.isNullOrEmpty())
+            tvStoreNameProcess.text = order?.store?.fullName
+
+        // user name
+        if (!order?.buyerInfo?.fullName.isNullOrEmpty())
+            tvUserNameProcess.text = order?.buyerInfo?.fullName
+
+        // store image
+        if (!order?.store?.profilePictureUrl.isNullOrEmpty())
+            Glide.with(requireContext()).load(identityURL.plus(order?.store?.profilePictureUrl)).into(binding.includeSystem.ivStorePhotoProcess)
+
     }
 
     private fun showClientConfirmed() {
@@ -1100,6 +1135,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         CLComplain.setOnClickListener(this)
         btn_complain.setOnClickListener(this)
         ivInfo.setOnClickListener(this)
+        ivChatUser.setOnClickListener(this)
+        ivCallUser.setOnClickListener(this)
+        ivCallStore.setOnClickListener(this)
 
     }
 
@@ -1195,7 +1233,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             }
 
             CLcancelOrder -> {
-
                 val order = orderProcessViewModel.orderModel
                 cancelOrder(order)
             }
@@ -1241,15 +1278,23 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 }
             }
 
-            iv_search_driver_loading -> {
+            iv_search_driver_loading, ivCallUser -> {
                 val order = orderProcessViewModel.orderModel
 
                 if (order?.buyerInfo != null)
-                    showDialogCall(order?.buyerInfo)
+                    showDialogCall(order.buyerInfo)
 
             }
 
-            ib_chat_driver_order_process -> navigateToEitherWhatsappOrChat()
+            ivCallStore -> {
+                val order = orderProcessViewModel.orderModel
+
+                if (order?.store != null)
+                    makeCallInFragment(requireActivity(), order.store?.phoneNumber
+                            ?: "", this@OrderProcessFragment)
+            }
+
+            ib_chat_driver_order_process, ivChatUser -> navigateToEitherWhatsappOrChat()
 
             ib_call_driver_order_process -> {
 
