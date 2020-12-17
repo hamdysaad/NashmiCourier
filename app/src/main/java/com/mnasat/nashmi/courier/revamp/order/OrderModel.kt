@@ -76,7 +76,7 @@ open class OrderModel(
         @SerializedName(alternate = arrayOf("DeliveryFee"), value = "deliveryFee")
         var deliveryFee: Double? = null,
 
-        @SerializedName(alternate = arrayOf("Store"), value = "store")
+        @SerializedName(alternate = arrayOf("StoreInfo"), value = "storeInfo")
         var store: StoreModel? = null,
 
         @SerializedName(alternate = arrayOf("DeliveryFeeAfterDiscount"), value = "deliveryFeeAfterDiscount")
