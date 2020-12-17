@@ -631,6 +631,8 @@
     <string name="finish_orders_then_withdraw">Please finish your orders then you can withdraw</string>
     <string name="order_paid_accept_it">Paid Receive it For Free</string>
     <string name="user">User</string>
+    <string name="store_name">Store Name</string>
+    <string name="user_name_">User Name</string>
 
 
 </resources>

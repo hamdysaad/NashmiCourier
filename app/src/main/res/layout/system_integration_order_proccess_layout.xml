@@ -17,9 +17,9 @@
             android:id="@+id/clUserOrderDetails"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="25dp"
+            android:layout_marginStart="30dp"
             android:layout_marginTop="15dp"
-            android:layout_marginEnd="25dp"
+            android:layout_marginEnd="30dp"
             android:background="@drawable/rounded_bg_white_smoke"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -35,7 +35,7 @@
                 android:layout_marginBottom="5dp"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:text="Store Name"
+                android:text="@string/store_name"
                 android:textAlignment="viewStart"
                 android:textColor="@color/taupe"
                 android:textSize="15sp"
@@ -73,15 +73,18 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <de.hdodenhof.circleimageview.CircleImageView
+            <ImageView
                 android:id="@+id/ivCallStore"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="10dp"
+                android:elevation="5dp"
+                android:scaleType="center"
                 android:src="@drawable/ic_call_green"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+                app:layout_constraintTop_toTopOf="parent"
+                tools:ignore="ContentDescription" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -89,9 +92,9 @@
             android:id="@+id/constraintLayout33"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="25dp"
+            android:layout_marginStart="30dp"
             android:layout_marginTop="10dp"
-            android:layout_marginEnd="25dp"
+            android:layout_marginEnd="30dp"
             android:layout_marginBottom="10dp"
             android:background="@drawable/rounded_bg_white_smoke"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -106,10 +109,10 @@
                 android:layout_marginStart="5dp"
                 android:layout_marginTop="5dp"
                 android:layout_marginEnd="5dp"
-                android:text="User Name"
                 android:layout_marginBottom="3dp"
                 android:ellipsize="end"
                 android:maxLines="1"
+                android:text="@string/user_name_"
                 android:textAlignment="viewStart"
                 android:textColor="@color/taupe"
                 android:textSize="15sp"
@@ -147,24 +150,30 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <de.hdodenhof.circleimageview.CircleImageView
+            <ImageView
                 android:id="@+id/ivCallUser"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="10dp"
+                android:elevation="5dp"
+                android:scaleType="center"
                 android:src="@drawable/ic_call_green"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+                app:layout_constraintTop_toTopOf="parent"
+                tools:ignore="ContentDescription" />
 
             <ImageView
                 android:id="@+id/ivChatUser"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:elevation="5dp"
+                android:scaleType="center"
                 android:src="@drawable/ic_chat_logo"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@+id/ivCallUser"
-                app:layout_constraintTop_toTopOf="parent" />
+                app:layout_constraintTop_toTopOf="parent"
+                tools:ignore="ContentDescription" />
 
 
         </androidx.constraintlayout.widget.ConstraintLayout>

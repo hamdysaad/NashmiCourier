@@ -750,8 +750,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     private fun setIntegrationDetails(order: OrderModel?) {
 
-        btnChangeStatus.background = resources.getDrawable(R.drawable.process_order_bg_btn_orange)
-        
+        binding.btnChangeStatus.background = ContextCompat.getDrawable(requireContext(), R.drawable.process_order_bg_btn_orange)
+
         if (order?.orderType in listOf(OrderType.SYSTEM_INTEGRATION_SILENT.type, OrderType.SYSTEM_INTEGRATION_CASH_SILENT.type))
             ivChatUser.visibility = View.GONE
         // user image
@@ -761,11 +761,11 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         // store name
         if (!order?.store?.fullName.isNullOrEmpty())
-            tvStoreNameProcess.text = order?.store?.fullName
+            binding.includeSystem.tvStoreNameProcess.text = order?.store?.fullName
 
         // user name
         if (!order?.buyerInfo?.fullName.isNullOrEmpty())
-            tvUserNameProcess.text = order?.buyerInfo?.fullName
+            binding.includeSystem.tvUserNameProcess.text = order?.buyerInfo?.fullName
 
         // store image
         if (!order?.store?.profilePictureUrl.isNullOrEmpty())

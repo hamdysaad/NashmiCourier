@@ -20,7 +20,8 @@
                 android:id="@+id/fragment_map_order_process"
                 android:name="com.google.android.gms.maps.SupportMapFragment"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent" />
+                android:layout_height="match_parent"
+                tools:ignore="FragmentTagUsage" />
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/tv_order_number_order_process"
@@ -365,7 +366,8 @@
                 android:layout_marginTop="66dp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:srcCompat="@drawable/ic_cancel_complain" />
+                app:srcCompat="@drawable/ic_cancel_complain"
+                tools:ignore="ContentDescription" />
 
 
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -417,7 +419,8 @@
                     app:layout_constraintBottom_toBottomOf="@+id/btnChangeStatus"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintHorizontal_weight="1"
-                    app:layout_constraintTop_toTopOf="@+id/btnChangeStatus" />
+                    app:layout_constraintTop_toTopOf="@+id/btnChangeStatus"
+                    tools:ignore="ContentDescription" />
 
                 <Button
                     android:id="@+id/btnChangeStatus"
@@ -521,7 +524,7 @@
                                 android:layout_marginStart="30dp"
                                 android:layout_marginTop="5dp"
                                 android:layout_marginEnd="30dp"
-                                android:layout_marginBottom="5dp"
+                                android:layout_marginBottom="10dp"
                                 android:layoutDirection="locale"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toEndOf="parent"
