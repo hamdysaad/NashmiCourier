@@ -570,12 +570,20 @@ class OrderDetailsActivity :
     private fun setDiscounts() {
 
 //        val discount = getDeliveryFeeDiff()
-        val discount = shgardiDebt ?: round(
+        var discount = shgardiDebt ?: round(
 
                 (deliveryFee?.toFloat() ?: 0f) - ((promoDiscount
                         ?: 0f).plus(deliveryFeeAfterDiscount?.toFloat() ?: 0f)),
                 2
         ).toFloat()
+
+        try {
+            if (orderType in listOf(OrderType.SYSTEM_INTEGRATION, OrderType.SYSTEM_INTEGRATION_SILENT))
+                discount = round((deliveryFee?.toFloat() ?: 0f) - (finalTotal?.toFloat()
+                        ?: 0f), 2).toFloat()
+        } catch (e: Exception) {
+
+        }
 
 
         setPromoDiscount()
@@ -625,8 +633,10 @@ class OrderDetailsActivity :
         } else
             layout_shgardi_debt.visibility = View.GONE
 
-        if (orderType == OrderType.SYSTEM_INTEGRATION && (price
-                        ?: 0.0) > 0.0 && paymentType == PaymentType.Cash)
+        if (orderType in listOf(OrderType.SYSTEM_INTEGRATION,
+                        OrderType.SYSTEM_INTEGRATION_CASH,
+                        OrderType.SYSTEM_INTEGRATION_CASH_SILENT)
+                && (price ?: 0.0) > 0.0)
             layout_shgardi_debt.visibility = View.GONE
 
     }
