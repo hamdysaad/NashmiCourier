@@ -207,7 +207,10 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
                                         if (!isDriverInRange(it.latitude, it.longitude, order?.dropOffLocation?.latitude,
                                                         order?.dropOffLocation?.longitude)
-                                                && order?.orderType in listOf(OrderType.SYSTEM_INTEGRATION.type, OrderType.SYSTEM_INTEGRATION_CASH.type, OrderType.SYSTEM_INTEGRATION_CASH_SILENT.type, OrderType.SYSTEM_INTEGRATION_SILENT.type)) {
+                                                && order?.orderType in listOf(OrderType.SYSTEM_INTEGRATION.type,
+                                                        OrderType.SYSTEM_INTEGRATION_CASH.type,
+                                                        OrderType.SYSTEM_INTEGRATION_CASH_SILENT.type,
+                                                        OrderType.SYSTEM_INTEGRATION_SILENT.type)) {
                                             doToast(requireActivity(), getString(R.string.change_status_customer))
                                             return@getCurrentLocation
                                         }
@@ -742,9 +745,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             Glide.with(requireContext()).load(identityURL.plus(order?.buyerInfo?.profilePictureUrl)).into(binding.includeNormal.ivSearchDriverLoading)
 
 
-        if (order.isDelivered && order.orderType != OrderType.SYSTEM_INTEGRATION.type)
+        if (order.isDelivered && !order.isOrderSysInteg())
             showClientConfirmed()
-        else if (order.isPaid && order.paymentType != PaymentType.Cash)
+        else if (order.isPaid && order.paymentType != PaymentType.Cash && !order.isOrderSysInteg())
             showClientPaid(order)
     }
 

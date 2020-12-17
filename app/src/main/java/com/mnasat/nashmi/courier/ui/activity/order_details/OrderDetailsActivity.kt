@@ -577,13 +577,13 @@ class OrderDetailsActivity :
                 2
         ).toFloat()
 
-        try {
+        /*try {
             if (orderType in listOf(OrderType.SYSTEM_INTEGRATION, OrderType.SYSTEM_INTEGRATION_SILENT))
                 discount = round((deliveryFee?.toFloat() ?: 0f) - (finalTotal?.toFloat()
                         ?: 0f), 2).toFloat()
         } catch (e: Exception) {
 
-        }
+        }*/
 
 
         setPromoDiscount()
@@ -592,16 +592,25 @@ class OrderDetailsActivity :
 
         showAmountWillBeAdded((promoDiscount ?: 0f).plus(discount))
 
-        if (orderType in listOf(OrderType.INTEGRATION, OrderType.SYSTEM_INTEGRATION_CASH)) {
+        if (orderType in listOf(OrderType.INTEGRATION,
+                        OrderType.SYSTEM_INTEGRATION_CASH_SILENT)) {
 
             layout_order_price?.visibility = View.GONE
             layout_shgardi_debt?.visibility = View.GONE
             layout_delivery_fees_container?.visibility = View.GONE
         }
 
-        if (orderType == OrderType.SYSTEM_INTEGRATION && (price
-                        ?: 0.0) > 0.0 && paymentType == PaymentType.Cash)
-            showAmountWillBeAdded((finalTotal?.toFloat() ?: 0f).minus(deliveryFee?.toFloat() ?: 0f))
+        if (orderType in listOf(OrderType.SYSTEM_INTEGRATION, OrderType.SYSTEM_INTEGRATION_SILENT) && (price
+                        ?: 0.0) > 0.0 && paymentType == PaymentType.Cash) {
+           // layout_delivery_fees_container?.visibility = View.GONE
+            showAmountWillBeAdded((deliveryFee?.toFloat() ?: 0f).minus(finalTotal?.toFloat() ?: 0f))
+        }
+        /*if (orderType in listOf(OrderType.SYSTEM_INTEGRATION, OrderType.SYSTEM_INTEGRATION_SILENT) && finalTotal == 0.0) {
+           // layout_delivery_fees_container?.visibility = View.GONE
+            layout_order_price?.visibility = View.GONE
+
+        }*/
+
 
 
         if ((orderType == OrderType.FOOD && (paymentType in listOf(PaymentType.NWallet, PaymentType.Bank))))
@@ -635,10 +644,12 @@ class OrderDetailsActivity :
 
         if (orderType in listOf(OrderType.SYSTEM_INTEGRATION,
                         OrderType.SYSTEM_INTEGRATION_CASH,
-                        OrderType.SYSTEM_INTEGRATION_CASH_SILENT)
-                && (price ?: 0.0) > 0.0)
-            layout_shgardi_debt.visibility = View.GONE
+                        OrderType.SYSTEM_INTEGRATION_SILENT,
+                        OrderType.SYSTEM_INTEGRATION_CASH_SILENT))
+            if (paymentType in listOf(PaymentType.NWallet, PaymentType.Online))
+                layout_total_after_discount.visibility = View.GONE
 
+        layout_shgardi_debt.visibility = View.GONE
     }
 
 
@@ -998,11 +1009,11 @@ class OrderDetailsActivity :
         cl_amount_added.visibility = View.VISIBLE
 
 
-        if (orderType == OrderType.SYSTEM_INTEGRATION && (price
-                        ?: 0.0) > 0.0 && paymentType == PaymentType.Cash) {
-            will_be_added_to_wallet.text = "${getString(R.string.fee_will_removed_from_wallet_part1)} $valueText ${getString(R.string.sar)} ${getString(R.string.fee_will_removed_from_wallet_part2)}"
-            return
-        }
+        /*  if (orderType in listOf(OrderType.SYSTEM_INTEGRATION, OrderType.SYSTEM_INTEGRATION_SILENT) && (price
+                          ?: 0.0) > 0.0 && paymentType == PaymentType.Cash) {
+              will_be_added_to_wallet.text = "${getString(R.string.fee_will_removed_from_wallet_part1)} $valueText ${getString(R.string.sar)} ${getString(R.string.fee_will_removed_from_wallet_part2)}"
+              return
+          }*/
 
         will_be_added_to_wallet.text = if (value ?: 0f > 0f)
             "${getString(R.string.fee_will_added_to_wallet_part1)} $valueText ${getString(R.string.sar)} ${getString(R.string.fee_will_added_to_wallet_part2)}"
@@ -1151,7 +1162,7 @@ class OrderDetailsActivity :
                         ?: PaymentType.Cash, orderType = orderType, price = price).shouldShowPaid()) {
             tv_order_price.text = getString(R.string.paid)
             fees_currency.visibility = View.GONE
-            if (finalTotal == 0.0) layout_total_after_discount.visibility = View.GONE
+            //if (finalTotal == 0.0) layout_total_after_discount.visibility = View.GONE
             return
         }
 

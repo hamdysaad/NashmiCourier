@@ -260,6 +260,11 @@ open class OrderModel(
                 ?: 0.0) <= 0.0) || paymentType in listOf(PaymentType.NWallet, PaymentType.Online))
     }
 
+    fun isOrderSysInteg(): Boolean{
+        return orderType in listOf(OrderType.SYSTEM_INTEGRATION.type, OrderType.SYSTEM_INTEGRATION_CASH.type,
+                OrderType.SYSTEM_INTEGRATION_CASH_SILENT.type, OrderType.SYSTEM_INTEGRATION_SILENT.type)
+    }
+
 }
 
 
