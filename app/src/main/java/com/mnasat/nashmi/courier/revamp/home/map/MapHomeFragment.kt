@@ -110,7 +110,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
         customizeColors(orderModel)
 
-        if (orderModel?.orderType in listOf(OrderType.SYSTEM_INTEGRATION_CASH_SILENT, OrderType.SYSTEM_INTEGRATION_SILENT))
+//        if (orderModel?.orderType in listOf(OrderType.SYSTEM_INTEGRATION_CASH_SILENT, OrderType.SYSTEM_INTEGRATION_SILENT))
             nested_scroll_view.visibility = View.GONE
 
     }
@@ -124,7 +124,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
         var clientProfilePic: String = ""
         if (orderModel.buyerInfo != null) {
-            if (orderModel.orderType !in listOf(OrderType.SYSTEM_INTEGRATION_CASH_SILENT, OrderType.SYSTEM_INTEGRATION_SILENT)) {
+            if (orderModel.orderType !in listOf(OrderType.SYSTEM_INTEGRATION , OrderType.SYSTEM_INTEGRATION_CASH , OrderType.SYSTEM_INTEGRATION_CASH_SILENT, OrderType.SYSTEM_INTEGRATION_SILENT)) {
                 tvUserName.text = orderModel.buyerInfo?.fullName
                 clientProfilePic = identityURL + orderModel.buyerInfo?.profilePictureUrl
             }
@@ -149,15 +149,6 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
             ll_pickup_distance.visibility = View.GONE
             ll_integration_determined_later.visibility = View.VISIBLE
         }
-        if (orderModel.orderType !in listOf(OrderType.SYSTEM_INTEGRATION_CASH_SILENT, OrderType.SYSTEM_INTEGRATION_SILENT)) {
-            tvUserName.text = orderModel.buyerInfo?.fullName
-            clientProfilePic = identityURL + orderModel.buyerInfo?.profilePictureUrl
-        }
-
-        /* orderModel.buyerInfo?.let { user ->
-             tvUserName.text = user.fullName
-             clientProfilePic = identityURL + user.profilePictureUrl
-         }*/
 
 
         orderModel.setupDeliveryFee(context, tvTotalCost, tvSarMapHome)
@@ -397,8 +388,6 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
         }
 
         orderItemsContainer.setOnTouchListener { v, event ->
-            if (model.orderModel?.orderType in listOf(OrderType.SYSTEM_INTEGRATION_CASH_SILENT, OrderType.SYSTEM_INTEGRATION_SILENT))
-                return@setOnTouchListener false
             toggleItemsSlider()
             return@setOnTouchListener false
         }

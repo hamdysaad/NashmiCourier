@@ -716,6 +716,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                         , OrderType.SYSTEM_INTEGRATION_CASH_SILENT.type
                         , OrderType.SYSTEM_INTEGRATION_CASH.type
                         , OrderType.SYSTEM_INTEGRATION_SILENT.type)) {
+
             include_normal.visibility = View.GONE
             include_system.visibility = View.VISIBLE
             setIntegrationDetails(order)
@@ -1386,8 +1387,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         order ?: return
 
-        if (order.orderType in listOf(OrderType.SYSTEM_INTEGRATION_SILENT.type, OrderType.SYSTEM_INTEGRATION_CASH_SILENT.type))
-            return
+//        if (order.orderType in listOf(OrderType.SYSTEM_INTEGRATION_SILENT.type, OrderType.SYSTEM_INTEGRATION_CASH_SILENT.type))
+//            return
 
         if (isExpanded) {
             include2.visibility = View.GONE

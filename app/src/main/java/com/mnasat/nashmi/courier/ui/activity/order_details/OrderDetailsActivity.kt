@@ -537,8 +537,7 @@ class OrderDetailsActivity :
 
         showAmountWillBeAdded((promoDiscount ?: 0f).plus(discount))
 
-        if (orderType in listOf(OrderType.INTEGRATION,
-                        OrderType.SYSTEM_INTEGRATION_CASH_SILENT)) {
+        if (orderType in listOf(OrderType.INTEGRATION, OrderType.SYSTEM_INTEGRATION_CASH_SILENT , OrderType.SYSTEM_INTEGRATION_CASH)) {
 
             layout_order_price?.visibility = View.GONE
             layout_shgardi_debt?.visibility = View.GONE
@@ -1134,8 +1133,7 @@ class OrderDetailsActivity :
                         OrderType.SYSTEM_INTEGRATION_CASH,
                         OrderType.SYSTEM_INTEGRATION_SILENT,
                         OrderType.SYSTEM_INTEGRATION_CASH_SILENT)
-                && (paymentType in listOf(PaymentType.NWallet, PaymentType.Online)
-                        && finalTotal ?: 0.0 <= 0.0))
+                && (paymentType in listOf(PaymentType.NWallet, PaymentType.Online) && finalTotal ?: 0.0 <= 0.0))
 
             layout_total_after_discount.visibility = View.GONE
     }
