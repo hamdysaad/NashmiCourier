@@ -219,6 +219,7 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
                     request.type = MessageResponse.VOICE
                     val bytes = File(RecordHelper.fileName).readBytes()
                     request.voiceNoteBase64 = Base64.encodeToString(bytes, Base64.DEFAULT)
+                    showDialogLoading()
                     socketViewModel.sendMessage(request)
 
                 }
@@ -277,6 +278,7 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
             request.chatSessionId = sessionInfo.id
             request.type = MessageResponse.TEXT
             request.message = rootView.et_write_message_support_chat_screen.text.toString().trim()
+            showDialogLoading()
             socketViewModel.sendMessage(request)
             rootView.et_write_message_support_chat_screen.setText("")
 
@@ -284,7 +286,7 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
 
 
 
-        model.getAllMessages.observe(this, androidx.lifecycle.Observer { messages ->
+        model.getAllMessages.observe(viewLifecycleOwner, androidx.lifecycle.Observer { messages ->
             for (message in messages!!) {
                 mMessages.add(message)
                 mAdapter!!.notifyItemInserted(mMessages.size - 1)
@@ -295,14 +297,14 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
             if (sessionInfo.id.isNotEmpty())
                 model.markAsRead(sessionInfo.id)
         })
-        model.markAsRead.observe(this, androidx.lifecycle.Observer { messages ->
+        model.markAsRead.observe(viewLifecycleOwner, androidx.lifecycle.Observer { messages ->
 
         })
 
 
 
 
-        model.errorMessage.observe(this, androidx.lifecycle.Observer {
+        model.errorMessage.observe(viewLifecycleOwner, androidx.lifecycle.Observer {
             doToast(requireContext(), it!!)
         })
 
@@ -318,7 +320,7 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
 
     override fun onRequestPermissionsResult(
             requestCode: Int,
-            permissions: Array<String>,
+            permissions: Array<out String>,
             grantResults: IntArray
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
@@ -379,6 +381,7 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
                 request.type = MessageResponse.LOCATION
                 request.location!!.latitude = lastLat
                 request.location!!.longitude = lastLng
+                showDialogLoading()
                 socketViewModel.sendMessage(request)
             } catch (e: NumberFormatException) {
 
@@ -389,7 +392,8 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
 
 
     private fun listenReceiveMessage() {
-        socketViewModel.receivedMessage.observe(this, androidx.lifecycle.Observer { responseObject ->
+        socketViewModel.receivedMessage.observe(viewLifecycleOwner, androidx.lifecycle.Observer { responseObject ->
+            hideDialogLoading()
             val msgResponse = Parser.getSupportChatMessageFromJson(responseObject!!)
 
             if (sessionInfo.id.isEmpty()) {
@@ -427,7 +431,7 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
     }
 
     private fun listenCloseSession() {
-        socketViewModel.closedSession.observe(this, androidx.lifecycle.Observer { sessionId ->
+        socketViewModel.closedSession.observe(viewLifecycleOwner, androidx.lifecycle.Observer { sessionId ->
             if (sessionId == sessionInfo.id) {
                 doToast(requireContext(), "session closed")
                 closeSession()
@@ -490,6 +494,7 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
                 req.chatSessionId = sessionInfo.id
                 req.imageBase64 = encodeBitmapToBase64(bitmap)!!
                 req.type = MessageResponse.IMAGE
+                showDialogLoading()
                 socketViewModel.sendMessage(req)
 
 
@@ -507,6 +512,7 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
                     req.chatSessionId = sessionInfo.id
                     req.imageBase64 = base64Image!!
                     req.type = MessageResponse.IMAGE
+                    showDialogLoading()
                     socketViewModel.sendMessage(req)
                 }
             })

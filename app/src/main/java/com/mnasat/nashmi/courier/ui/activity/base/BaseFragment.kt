@@ -1,19 +1,26 @@
 package com.mnasat.nashmi.courier.ui.activity.base
 
 import android.os.Bundle
+import androidx.databinding.ViewDataBinding
+import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.utilis.CrashlyticsUtils
 
 
-open class BaseFragment : androidx.fragment.app.Fragment() {
+open class BaseFragment : CourierAppBaseAFragment<ViewDataBinding>() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         CrashlyticsUtils.setCurrentFragmentKey(this::class.java.simpleName)
     }
 
-    open fun onBackPressed(): Boolean {
+    override fun onBackPressed(): Boolean {
         return false
     }
+
+    override val layoutRes: Int
+        get() = 0
+
+    override fun initUI(savedInstanceState: Bundle?) {}
 
 
 }

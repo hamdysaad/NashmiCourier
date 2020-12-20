@@ -13,10 +13,10 @@ android {
     compileSdkVersion 29
     defaultConfig {
         applicationId "com.mnasat.nashmi.courier"
-        minSdkVersion 22
+        minSdkVersion 21
         targetSdkVersion 29
-        versionCode 72
-        versionName "3.28"
+        versionCode 87
+        versionName "3.51"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -37,7 +37,6 @@ android {
         }
     }
 
-
     lintOptions {
         abortOnError false
     }
@@ -48,6 +47,7 @@ android {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
+
     kotlinOptions {
         jvmTarget = "1.8"
     }
@@ -63,8 +63,9 @@ android {
         QA = 0
         buildConfigField "int", "QA", "" + QA
     }
+
     productFlavors {
-        developing {
+        dev {
             dimension "developer"
             QA = 0
             buildConfigField "int", "QA", "" + QA
@@ -74,7 +75,7 @@ android {
             QA = 1
             buildConfigField "int", "QA", "" + QA
         }
-        production {
+        prod {
             dimension "developer"
             QA = 2
             buildConfigField "int", 'QA', "" + QA
@@ -82,7 +83,10 @@ android {
 
     }
 
-
+    buildFeatures{
+        dataBinding = true
+        viewBinding = true
+    }
 }
 
 dependencies {
@@ -128,7 +132,6 @@ dependencies {
     implementation 'com.google.maps.android:android-maps-utils:0.5'
 
     //Google directions
-
     implementation 'com.google.maps:google-maps-services:0.13.0'
 
 
@@ -210,13 +213,6 @@ dependencies {
     /*//fresh chat
     implementation 'com.github.freshdesk:freshchat-android:1.5.3'*/
 
-    //dagger
-    implementation 'com.google.dagger:dagger-android:2.27'
-    implementation 'com.google.dagger:dagger-android-support:2.27'
-    // if you use the support libraries
-    kapt 'com.google.dagger:dagger-android-processor:2.27'
-    kapt 'com.google.dagger:dagger-compiler:2.27'
-
     //google directions library
     implementation 'com.akexorcist:googledirectionlibrary:1.1.1'
 
@@ -290,17 +286,28 @@ dependencies {
     implementation 'com.intuit.ssp:ssp-android:1.0.6'
     implementation 'com.intuit.sdp:sdp-android:1.0.6'
 
-
-
-    implementation 'com.intuit.sdp:sdp-android:1.0.6'
     implementation 'com.github.devsideal:VectorChildFinder:1.0.0'
 
 
-    // https://github.com/getsentry/sentry-android/releases
-//    implementation "io.sentry:sentry-android:2.1.6"
+    //Koin
+    def koin_version = "2.0.1"
+    implementation "org.koin:koin-android:$koin_version"
+    implementation "org.koin:koin-androidx-viewmodel:$koin_version"
 
+    //timber
+    implementation 'com.jakewharton.timber:timber:4.7.1'
 
+    //base
+    def coreModule = "com.github.Shgardi:ShgardiBase:v1.7.1"
+    implementation "$coreModule"
+
+    //multidex
+    implementation 'androidx.multidex:multidex:2.0.1'
+
+    implementation 'com.readystatesoftware.chuck:library:1.1.0'
 }
+
+
 repositories {
     mavenCentral()
 }

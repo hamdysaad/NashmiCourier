@@ -19,18 +19,22 @@ import com.jakewharton.rxbinding.view.RxView
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.fcm.FCMManager
-import com.mnasat.nashmi.courier.service.signalr.SignalRService
+import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.tutorial.TutorialActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeLanguageDialog
 import com.mnasat.nashmi.courier.ui.dialogs.LogoutDialog
+import com.mnasat.nashmi.courier.ui.multiple.runningOrders.RunningOrderVM
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_settings.*
 import org.json.JSONObject
+import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.util.*
 
 
-class SettingsFragment : androidx.fragment.app.Fragment() {
+class SettingsFragment : BaseFragment() {
+
+    val runningOrderVM : RunningOrderVM by viewModel()
 
     interface OnSettingsFragmentInteract {
         fun onSettingsFragmentInteract(type: String)
@@ -75,7 +79,7 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
             (activity as MainActivity).navController!!.navigate(R.id.mainFragment)
         })
 
-        tv_version_no_setting.text = context!!.getVersionName()
+        tv_version_no_setting.text = requireContext().getVersionName()
 
 
         RxView.clicks(legalContainer).subscribe {
@@ -87,7 +91,7 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
 
         RxView.clicks(tutorialContainer).subscribe {
             if (isAdded) {
-                activity!!.startActivity(Intent(activity!!, TutorialActivity::class.java)
+                requireActivity().startActivity(Intent(requireActivity(), TutorialActivity::class.java)
                         .putExtra(TUTORIALS_BUNDLE, ARG_SETTING_TUTORIAL))
 
             }
@@ -116,20 +120,20 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
         }
 
         RxView.clicks(aboutUsContainer).subscribe {
-            openWebViewActivity(driverAbout!!, activity!!.getString(R.string.about_us), activity!!)
+            openWebViewActivity(driverAbout!!, getString(R.string.about_us), requireActivity())
             remoteConfig.fetch(cacheExpiration!!)
             remoteConfig.activateFetched()
         }
 
         RxView.clicks(notificationSoundContainer).subscribe {
-            NotificationUtils.openSetting(activity!!)
+            NotificationUtils.openSetting(requireActivity())
         }
 
         RxView.clicks(appLangContainer).subscribe {
             if (activity != null) {
                 if (NetworkingUtils.isNetworkConnected) {
                     val changeLanguageDialog = ChangeLanguageDialog()
-                    changeLanguageDialog.showDialog(activity!!, this)
+                    changeLanguageDialog.showDialog(requireActivity(), this)
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
                 }
@@ -137,35 +141,42 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
         }
 
         RxView.clicks(shqardyServiceContainer).subscribe {
-            askForSystemOverlayPermission(activity!!)
+            askForSystemOverlayPermission(requireActivity())
         }
 
         RxView.clicks(logoutContainer).subscribe {
-            if (!NetworkingUtils.isNetworkConnected) {
-                Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
-                return@subscribe
-            }
-
-            if (MainActivity.instance?.runningOrders != 0) {
-                Toast.makeText(activity, getString(R.string.you_must_complete_order), Toast.LENGTH_SHORT).show()
-                return@subscribe
-            }
-
-            val logoutDialog = LogoutDialog()
-            logoutDialog.showDialog(activity!!, object : LogoutDialog.LogoutDialogListener {
-                override fun onLogout() {
-                    model.logout()
-                }
-            })
-
+            onLogoutClick()
         }
 
 
-        model.isLoggedOut.observe(this, androidx.lifecycle.Observer
-        { isLoggedOut ->
+
+        runningOrderVM.newRunningOrdersLiveData.observe(viewLifecycleOwner , androidx.lifecycle.Observer {
+
+            hideDialogLoading()
+
+            if(it?.response?.isEmpty() == true){
+                val logoutDialog = LogoutDialog()
+                logoutDialog.showDialog(requireActivity(), object : LogoutDialog.LogoutDialogListener {
+                    override fun onLogout() {
+                        model.logout()
+                    }
+                })
+            }else
+                Toast.makeText(activity, getString(R.string.you_must_complete_order), Toast.LENGTH_SHORT).show()
+        })
+
+        model.isLoggedOut.observe(viewLifecycleOwner, androidx.lifecycle.Observer { isLoggedOut ->
             doLogout(isLoggedOut!!)
         })
 
+    }
+
+    private fun onLogoutClick() {
+
+        checkInternetConnection{
+            showDialogLoading()
+            runningOrderVM.getNewRunningOrders()
+        }
     }
 
     private fun goToMarket() {
@@ -206,7 +217,7 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
         try {
             mListener = activity as OnSettingsFragmentInteract?
         } catch (e: ClassCastException) {
-            throw ClassCastException(activity!!.toString() + " must implement OnHeadlineSelectedListener")
+            throw ClassCastException(requireActivity().toString() + " must implement OnHeadlineSelectedListener")
         }
     }
 
@@ -219,10 +230,9 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
             FCMManager.deleteFCMToken()
             FastSave.getInstance().clearSession()
             FirebaseAuth.getInstance().signOut()
-            SignalRService.instance?.closeSocket()
             FastSave.getInstance().saveString(IS_FIRST_LOGIN, FALSE)
 
-            restartToActivity(context!!)
+            restartToActivity(requireContext())
 
 //            val restartApp = Intent(activity, LoginActivity::class.java)
 //            restartApp.flags = Intent.FLAG_ACTIVITY_NEW_TASK
@@ -233,7 +243,7 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
 
 
         } else {
-            doToast(context!!, getString(R.string.failed_to_logout))
+            doToast(requireContext(), getString(R.string.failed_to_logout))
         }
     }
 
@@ -255,7 +265,7 @@ class SettingsFragment : androidx.fragment.app.Fragment() {
     override fun onActivityResult(requestCode: Int, resultCode: Int, intent: Intent?) {
         super.onActivityResult(requestCode, resultCode, intent)
         if (requestCode == DRAW_OVER_OTHER_APP_PERMISSION) {
-            restartApplication(activity!!)
+            restartApplication(requireActivity())
         }
         if (resultCode == Activity.RESULT_OK) {
 

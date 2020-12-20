@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.ui.fragment.settings
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import base.shgardi.basestructure.App_base.auth.Auth
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
@@ -12,9 +13,14 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.observers.DisposableSingleObserver
 import io.reactivex.schedulers.Schedulers
+import org.koin.android.ext.android.inject
+import org.koin.core.KoinComponent
+import org.koin.core.inject
 import retrofit2.Response
 
-class SettingViewModel : ViewModel() {
+class SettingViewModel : ViewModel() ,KoinComponent {
+
+    val auth by inject<Auth>()
 
     val isLoggedOut = MutableLiveData<Boolean>()
     var changeLanguageStatus = MutableLiveData<String>()
@@ -57,6 +63,13 @@ class SettingViewModel : ViewModel() {
                             changeLanguageStatus.postValue(loginResponse.status)
                             FastSave.getInstance().saveString(USER_ACCESS_TOKEN, loginResponse.response.access_token)
                             FastSave.getInstance().saveString(REFRESH_TOKEN, loginResponse.response.refreshToken)
+                            //Save Access token
+                            auth.saveAuthData(auth.getAuthData()?.also {
+                                it.accessToken  = loginResponse.response.access_token
+                                it.refreshToken  = loginResponse.response.refreshToken
+                            })
+
+
                         } else {
                             changeLanguageStatus.postValue(loginResponse.status)
                         }

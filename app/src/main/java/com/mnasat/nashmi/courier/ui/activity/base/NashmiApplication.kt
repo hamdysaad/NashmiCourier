@@ -1,8 +1,6 @@
 package com.mnasat.nashmi.courier.ui.activity.base
 
-//import io.intercom.android.sdk.Intercom
-/*import cafe.adriel.androidaudioconverter.AndroidAudioConverter
-import cafe.adriel.androidaudioconverter.callback.ILoadCallback*/
+
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.Application
@@ -15,24 +13,26 @@ import android.content.Context
 import android.os.Build
 import android.os.Bundle
 import androidx.annotation.RequiresApi
+import base.shgardi.basestructure.App_base.data.ApiConstants
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.MapsInitializer
 import com.instabug.library.Instabug
 import com.instabug.library.invocation.InstabugInvocationEvent
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.di.network.DaggerNetworkComponent
-import com.mnasat.nashmi.courier.di.network.NetworkComponent
+import com.mnasat.nashmi.courier.data.MultipleOrderPrefs
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.fcm.FCMManager.subscribeMainTopic
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
+import com.mnasat.nashmi.courier.revamp.base_integration.AppBase
 import com.mnasat.nashmi.courier.service.signalr.connectivity.NetworkSchedulerService
 import com.mnasat.nashmi.courier.utilis.CHANNEL_ID
 import com.mnasat.nashmi.courier.utilis.INSTABUG_ID
 import io.reactivex.plugins.RxJavaPlugins
+import timber.log.Timber
 
 
-class NashmiApplication : Application(), Application.ActivityLifecycleCallbacks {
+class NashmiApplication : AppBase(), Application.ActivityLifecycleCallbacks {
 
     override fun onActivityPaused(activity: Activity?) {
 
@@ -59,8 +59,6 @@ class NashmiApplication : Application(), Application.ActivityLifecycleCallbacks 
     }
 
     companion object {
-        lateinit var networkComponent: NetworkComponent
-
         var instance: NashmiApplication? = null
         var isAppInForeground = true
 
@@ -69,14 +67,19 @@ class NashmiApplication : Application(), Application.ActivityLifecycleCallbacks 
 
         @SuppressLint("StaticFieldLeak")
         lateinit var context: Context
+
     }
 
     override fun onCreate() {
         super.onCreate()
+
+        Timber.e( ApiConstants.getBaseUrl())
+
         registerActivityLifecycleCallbacks(this)
         FastSave.init(applicationContext)
         NotificationPrefs.init(applicationContext)
         SupportChatPrefs.init(applicationContext)
+        MultipleOrderPrefs.init(applicationContext)
         instance = this
         context = applicationContext
 //        Intercom.initialize(this, "android_sdk-8fcf45fb92073d0a54f28892ec2899b43fa94360", "t7nc7v52")
@@ -87,31 +90,8 @@ class NashmiApplication : Application(), Application.ActivityLifecycleCallbacks 
         scheduleNetworkAlarmJob()
         addGeneralizedRxErrorHandler()
         initInstaBug()
-//        initAudioConverter()
-
-        networkComponent = DaggerNetworkComponent.builder().build()
-
-        /**
-         * Manual Initialization of the Sentry Android SDK
-         * @Context - Instance of the Android Context
-         * @Options - Call back function that you need to provide to be able to modify the options.
-         * The call back function is provided with the options loaded from the manifest.
-         */
-//        SentryAndroid.init(this) { options: SentryAndroidOptions ->
-//            // Add a callback that will be used before the event is sent to Sentry.
-//            // With this callback, you can modify the event or, when returning null, also discard the event.
-//            options.beforeSend = BeforeSendCallback { event: SentryEvent, hint: Any? ->
-//                if (SentryLevel.DEBUG == event.level)
-//                    return@BeforeSendCallback null
-//                else
-//                    return@BeforeSendCallback event
-//            }
-//        }
-
 
     }
-
-
 
     private fun addGeneralizedRxErrorHandler() {
         RxJavaPlugins.setErrorHandler {
@@ -124,7 +104,6 @@ class NashmiApplication : Application(), Application.ActivityLifecycleCallbacks 
                         InstabugInvocationEvent.SHAKE)
                 .build()
     }
-
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private fun scheduleNetworkAlarmJob() {
         val myJob = JobInfo.Builder(0, ComponentName(this, NetworkSchedulerService::class.java))

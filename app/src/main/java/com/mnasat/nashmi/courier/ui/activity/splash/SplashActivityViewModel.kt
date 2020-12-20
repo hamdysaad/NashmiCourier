@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.ui.activity.splash
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import base.shgardi.basestructure.App_base.auth.Auth
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
@@ -11,10 +12,15 @@ import com.mnasat.nashmi.courier.utilis.TIMEOUT
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionRequest
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionResponse
 import kotlinx.coroutines.withTimeout
+import org.koin.core.KoinComponent
+import org.koin.core.inject
 import retrofit2.Response
+import java.lang.Exception
 
 
-class SplashActivityViewModel : ViewModel(), ResponseListener {
+class SplashActivityViewModel : ViewModel(), ResponseListener , KoinComponent {
+
+    val auth by inject<Auth>()
 
     var repository: SplashScreenRepository? = null
     private var driverActivateResponse = MutableLiveData<LoginResponse>()
@@ -59,7 +65,7 @@ class SplashActivityViewModel : ViewModel(), ResponseListener {
 
     suspend fun checkSession(): Response<CheckSessionResponse> {
         val request = CheckSessionRequest()
-        request.refreshToken = FastSave.getInstance().getString(REFRESH_TOKEN, "")
+        request.refreshToken = auth.getRefreshToken() ?: ""
         return withTimeout(TIMEOUT) {
             ApiManager().networkInterface.checkSession(request).await()
         }
@@ -67,9 +73,14 @@ class SplashActivityViewModel : ViewModel(), ResponseListener {
 
 
 
-    suspend fun getVersion(): com.mnasat.nashmi.courier.model.appVersion.Response {
+    suspend fun getVersion(): com.mnasat.nashmi.courier.model.appVersion.Response? {
         return withTimeout(TIMEOUT) {
-            ApiManager().networkInterface.getAppVersion().await().body()!!.response
+
+            try {
+                ApiManager().networkInterface.getAppVersion().await().body()!!.response
+            }catch (ex : Exception){
+                null
+            }
         }
 
     }

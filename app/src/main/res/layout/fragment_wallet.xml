@@ -1,25 +1,56 @@
-<com.sothree.slidinguppanel.SlidingUpPanelLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:sothree="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/sliding_layout"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/transparent"
+    xmlns:app="http://schemas.android.com/tools">
 
-    android:gravity="bottom"
-    sothree:umanoPanelHeight="@dimen/wallet_transcation_history_panel_height"
-    sothree:umanoShadowHeight="0dp">
+    <data>
 
+        <variable
+            name="walletFragment"
+            type="com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.WalletFragment" />
 
-    <include
-        layout="@layout/layout_wallet_main_content"
+        <variable
+            name="balanceValue"
+            type="Double" />
+
+    </data>
+
+    <com.sothree.slidinguppanel.SlidingUpPanelLayout
+        android:id="@+id/sliding_layout"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="match_parent"
+        android:background="@color/transparent"
+        android:gravity="bottom"
+        android:paddingTop="56dp"
+        sothree:umanoPanelHeight="@dimen/wallet_transcation_history_panel_height"
+        sothree:umanoShadowHeight="0dp">
 
 
-    <include
-        layout="@layout/layout_wallet_transaction_history"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <include
+                android:id="@+id/layoutWalletMain"
+                layout="@layout/layout_wallet_main_content"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:walletFragment="@{walletFragment}"
+                sothree:balanceValue="@{balanceValue}" />
+        </FrameLayout>
 
 
-</com.sothree.slidinguppanel.SlidingUpPanelLayout>
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <include
+                android:id="@+id/layoutWalletTransaction"
+                layout="@layout/layout_wallet_transaction_history"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+        </FrameLayout>
+
+
+    </com.sothree.slidinguppanel.SlidingUpPanelLayout>
+</layout>

@@ -1,113 +1,132 @@
 package com.mnasat.nashmi.courier.ui.multiple.runningOrders
 
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.fragment.app.activityViewModels
-import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
-import com.appizona.yehiahd.fastsave.FastSave
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
+import com.google.gson.Gson
+import com.google.gson.JsonObject
 import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.model.runningOrders.Response
-import com.mnasat.nashmi.courier.ui.SocketViewModel
+import com.mnasat.nashmi.courier.model.newRunningOrders.Response
+import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
+import com.mnasat.nashmi.courier.revamp.order.OrderType
+import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessViewModel
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
-import com.mnasat.nashmi.courier.ui.multiple.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
-import com.mnasat.nashmi.courier.utilis.ARG_COURIER
-import com.mnasat.nashmi.courier.utilis.ORDER_ID
-//import io.sentry.core.Sentry
+import com.mnasat.nashmi.courier.utilis.NotificationType
+import com.mnasat.nashmi.courier.utilis.goToWhatsappIfNotInContacts
+import com.mnasat.nashmi.courier.utilis.makeCall
 import kotlinx.android.synthetic.main.fragment_running_orders.*
+import org.koin.androidx.viewmodel.ext.android.sharedViewModel
+import org.koin.androidx.viewmodel.ext.android.viewModel
+import timber.log.Timber
 
 
 class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAdapter.OnOrderClickListener {
+
+    val orderProcessViewModel by viewModel<OrderProcessViewModel>()
+
     private var orders = mutableListOf<Response>()
-    private val mainFragmentModel by viewModels<MainFragmentViewModel>()
-    private val socketViewModel by activityViewModels<SocketViewModel>()
+
+    private val mainFragmentModel by sharedViewModel<MainFragmentViewModel>()
+    private val runningOrderVM by viewModel<RunningOrderVM>()
+
     private lateinit var adapter: RunningOrdersAdapter
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
+
         return inflater.inflate(R.layout.fragment_running_orders, container, false)
     }
+
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
         initAdapter()
 
-        listenSocketMethods()
-
         addObservers()
 
         initSwipeToRefresh()
 
+        getRunningOrders()
+
     }
 
     private fun initSwipeToRefresh() {
-        swipeRefreshLayout.setOnRefreshListener {
-
-            refresh()
-
-        }
+        swipeRefreshLayout.setOnRefreshListener { refresh() }
     }
 
-    private fun refresh() {
+    fun refresh() {
         getRunningOrders()
     }
 
     private fun addObservers() {
 
-        socketViewModel.orderStatusResponse.observe(viewLifecycleOwner, Observer {
-            getRunningOrders()
-        })
 
-        socketViewModel.isOrderCanceled.observe(viewLifecycleOwner, Observer {
-            getRunningOrders()
-        })
+//        runningOrderVM.receiveMessage.observe(viewLifecycleOwner, Observer {
+////            runningOrderVM.onRecieveMessage(it)
+//        })
 
-        socketViewModel.closeOrderBySystemResponse.observe(viewLifecycleOwner, Observer {
-            getRunningOrders()
+        runningOrderVM.messageBadgesCount.observe(viewLifecycleOwner, Observer {
+            adapter.addChatMessageBadges(it)
         })
 
 
-        mainFragmentModel.runningOrdersLiveData.observe(viewLifecycleOwner, Observer {
+        runningOrderVM.closeOrderBySystemResponse.observe(viewLifecycleOwner, Observer {
+            getRunningOrders()
+        })
+
+        runningOrderVM.dropOffUpdated.observe(viewLifecycleOwner, Observer {
+            getRunningOrders()
+        })
+
+        runningOrderVM.orderCanceled.observe(viewLifecycleOwner, Observer {
+            getRunningOrders()
+        })
+
+        runningOrderVM.errorMessage.observe(viewLifecycleOwner, Observer {
+            swipeRefreshLayout.isRefreshing = false
+        })
+
+
+        runningOrderVM.newRunningOrdersLiveData.observe(viewLifecycleOwner, Observer {
+
+            it ?: return@Observer
+
             orders.clear()
 
             swipeRefreshLayout.isRefreshing = false
 
-            if (it.response.isEmpty()) {
+            if (it.response?.isEmpty() == true) {
                 displayNoRunningOrders()
-                MainActivity.instance?.runningOrders = 0
                 return@Observer
             }
 
-            MainActivity.instance?.runningOrders = it.response.size
-
             layoutNoRunningOrders.visibility = View.GONE
             rvRunningOrders.visibility = View.VISIBLE
-            orders.addAll(it.response.toMutableList())
+            orders.addAll(it.response?.toMutableList()!!)
             adapter.notifyDataSetChanged()
         })
 
     }
 
-    private fun listenSocketMethods() {
-        socketViewModel.listenSocketMethods()
-    }
-
     private fun getRunningOrders() {
-        mainFragmentModel.getRunningOrders()
+//        swipeRefreshLayout.isRefreshing = true
+        runningOrderVM.getNewRunningOrders()
     }
 
     private fun displayNoRunningOrders() {
         layoutNoRunningOrders.visibility = View.VISIBLE
         rvRunningOrders.visibility = View.GONE
-        FastSave.getInstance().saveString(ORDER_ID, "")
     }
 
     private fun initAdapter() {
@@ -128,66 +147,101 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     override fun onResumeFragment() {
         if (!isAdded)
             return
-
-
     }
 
     override fun onResume() {
         super.onResume()
-        getRunningOrders()
+        registerMessageBroadcastReceiver(true)
     }
 
-    override fun onDestroyView() {
-        super.onDestroyView()
-        try {
-            removeObservers()
-        } catch (e: Exception) {
-
-        }
+    override fun onPause() {
+        super.onPause()
+        registerMessageBroadcastReceiver(false)
     }
 
     override fun onClick(pos: Int) {
         try {
             if (orders.isNotEmpty()) {
-                FastSave.getInstance().saveString(ORDER_ID, orders[pos].id)
-                (activity as MainActivity).navController!!.popBackStack()
-                (activity as MainActivity).navController!!.navigate(R.id.orderDetails, Bundle().apply {
-                    putString(ORDER_ID, orders[pos].id)
-                })
+                runningOrderVM.clearMessageChat()
+                navigateToOrderProcess(orders.get(pos).id ?: "")
             }
         } catch (ex: IndexOutOfBoundsException) {
-//            Sentry.captureException(ex)
+            ex.printStackTrace()
+        }
+    }
+
+    private fun navigateToOrderProcess(id: String) {
+        val activity = activity
+
+        if (activity is MainActivity) {
+            activity.navigateToOrderProcessFragment(id)
         }
     }
 
     override fun onClickCall(pos: Int) {
-//        val phone = orders[pos].user?.phoneNumber
-//
-//        if (phone.isNullOrEmpty())
-//            return
-//
-//        makeCall(activity!!, phone)
+        val phone = orders.get(pos).phoneNumber
+
+        if (phone.isNullOrEmpty())
+            return
+
+        makeCall(requireActivity(), phone)
     }
 
     override fun onClickBill(pos: Int) {
-        FastSave.getInstance().saveString(ORDER_ID, orders[pos].id)
-        startActivity(Intent(activity, OrderDetailsActivity::class.java)
-                .putExtra(ORDER_ID, orders[pos].id))
+        if (orders[pos].orderType == OrderType.FOOD.type){
+            (activity as MainActivity).navigateToOrderDetailsActivity(orders[pos].id ?: "", true)
+            return
+        }
+
+        navigateToPutPriceFragment(orders.get(pos).id ?: "")
 
     }
 
     override fun onClickChat(pos: Int) {
-        FastSave.getInstance().saveString(ORDER_ID, orders[pos].id)
-        (activity as MainActivity).navController!!.popBackStack()
-        (activity as MainActivity).navController!!.navigate(R.id.chatFragment, Bundle().apply {
-            putSerializable(ARG_COURIER, orders[pos])
-        })
+        (activity as MainActivity).navigateToChat(orders.get(pos).id ?: "")
     }
 
-    private fun removeObservers() {
+    override fun onClickWhatsApp(pos: Int) {
 
-        socketViewModel.orderStatusResponse.removeObservers(viewLifecycleOwner)
-        socketViewModel.isOrderCanceled.removeObservers(viewLifecycleOwner)
-        socketViewModel.closeOrderBySystemResponse.removeObservers(viewLifecycleOwner)
+        goToWhatsappIfNotInContacts(requireContext(), orders.get(pos).phoneNumber)
+
     }
+
+
+    val messageRecieveBroadcast = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            Timber.e("${intent?.getStringExtra("argChatMessage")}")
+            intent?.getStringExtra("argChatMessage")?.let {
+                runningOrderVM.onRecieveMessage(Gson().fromJson(it, JsonObject::class.java))
+            }
+        }
+    }
+
+    private fun registerMessageBroadcastReceiver(b: Boolean = true) {
+
+        if (!b) {
+            LocalBroadcastManager.getInstance(requireContext()).unregisterReceiver(messageRecieveBroadcast)
+            return
+        }
+
+
+        LocalBroadcastManager.getInstance(requireContext()).registerReceiver(messageRecieveBroadcast, IntentFilter(NotificationType.CHAT_MESSAGE))
+
+
+    }
+
+    private fun navigateToPutPriceFragment(id: String) {
+
+        val activity = activity
+        if (activity is MainActivity)
+            activity.navigateToPutPriceFragment(id)
+    }
+
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+
+        if (context is MainActivity)
+            context.runningOrderFragment = this
+    }
+
 }

@@ -15,8 +15,8 @@ import atownsend.swipeopenhelper.SwipeOpenViewHolder
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item
 import com.mnasat.nashmi.courier.utilis.hideBankAccountNumber
-//import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.item_bank_accounts.view.*
+import timber.log.Timber
 import java.util.*
 
 class BankAccountsAdapter(var showDelete: Boolean, var bankAccountsList: ArrayList<Item>, var mContext: Context, var mListener: OnBankAccountAdapterListener) : RecyclerView.Adapter<BankAccountsAdapter.ViewHolder>() {
@@ -38,8 +38,11 @@ class BankAccountsAdapter(var showDelete: Boolean, var bankAccountsList: ArrayLi
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        holder.tvBankName.text = bankAccountsList[position].bankName
-        holder.tvAccountNumber.text = hideBankAccountNumber(bankAccountsList[position].number!!)
+
+        val model = bankAccountsList[position]
+
+        holder.tvBankName.text = model.bankName
+        holder.tvAccountNumber.text = model.number?.let { hideBankAccountNumber(it) }
         var isClicked = false
 
         if (showDelete) {
@@ -51,7 +54,7 @@ class BankAccountsAdapter(var showDelete: Boolean, var bankAccountsList: ArrayLi
             holder.ivDelete.visibility = View.GONE
             holder.ivPrimary.visibility = View.VISIBLE
             holder.tvDeleteBank.visibility = View.GONE
-            if (bankAccountsList[position].isPrimary!!) {
+            if (model.isPrimary!!) {
                 primaryAccountPosition = position
                 holder.ivPrimary.setImageResource(R.drawable.ic_primary_active)
             } else {
@@ -62,7 +65,7 @@ class BankAccountsAdapter(var showDelete: Boolean, var bankAccountsList: ArrayLi
 
         holder.deleteButton.setOnClickListener {
             try {
-                mListener.onItemRemoved(position, bankAccountsList[position].id!!, bankAccountsList[position].isPrimary)
+                mListener.onItemRemoved(position , model.id , model.isPrimary)
                 notifyDataSetChanged()
             } catch (e: IndexOutOfBoundsException) {
                 e.printStackTrace()
@@ -75,11 +78,11 @@ class BankAccountsAdapter(var showDelete: Boolean, var bankAccountsList: ArrayLi
                 mListener.onItemRemoved(newPosition, bankAccountsList[newPosition].id, bankAccountsList[newPosition].isPrimary)
                 notifyItemRemoved(newPosition)
                 notifyDataSetChanged()
-                Log.d("TestingDelete ", "Delete complete " + newPosition.toString())
+                Timber.d( "Delete complete %s", newPosition.toString())
 
 
             } catch (e: IndexOutOfBoundsException) {
-                Log.d("TestingDelete ", "Delete catch " + newPosition.toString())
+                Timber.d( "Delete catch %s", newPosition.toString())
 
                 e.printStackTrace()
             }
@@ -91,10 +94,10 @@ class BankAccountsAdapter(var showDelete: Boolean, var bankAccountsList: ArrayLi
             try {
                 mListener.onSetPrimary(newPosition, primaryAccountPosition, bankAccountsList[newPosition].id!!)
                 notifyDataSetChanged()
-                Log.d("TestingDelete ", "primary success " + newPosition.toString())
+                Timber.d( "primary success %s", newPosition.toString())
 
             } catch (e: Exception) {
-                Log.d("TestingDelete ", "primary catch " + newPosition.toString())
+               e.printStackTrace()
 
             }
         }
@@ -103,19 +106,23 @@ class BankAccountsAdapter(var showDelete: Boolean, var bankAccountsList: ArrayLi
             try {
                 mListener.onClick(position)
             } catch (e: Exception) {
-//                Sentry.captureException(e)
+                e.printStackTrace()
             }
         }
 
         holder.ivShowBank.setOnClickListener {
-            if (isClicked) {
-                isClicked = false
-                holder.ivShowBank.setImageResource(R.drawable.ic_password_visible)
-                holder.tvAccountNumber.text = hideBankAccountNumber(bankAccountsList[position].number!!)
-            } else {
-                isClicked = true
-                holder.ivShowBank.setImageResource(R.drawable.ic_password_invisible)
-                holder.tvAccountNumber.text = bankAccountsList[position].number
+            try {
+                if (isClicked) {
+                    isClicked = false
+                    holder.ivShowBank.setImageResource(R.drawable.ic_password_visible)
+                    holder.tvAccountNumber.text = hideBankAccountNumber(model.number!!)
+                } else {
+                    isClicked = true
+                    holder.ivShowBank.setImageResource(R.drawable.ic_password_invisible)
+                    holder.tvAccountNumber.text =model.number
+                }
+            }catch (e : Exception ) {
+                e.printStackTrace()
             }
         }
     }

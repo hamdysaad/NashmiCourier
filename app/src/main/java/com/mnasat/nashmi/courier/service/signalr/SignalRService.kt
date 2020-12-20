@@ -1,171 +1,291 @@
 package com.mnasat.nashmi.courier.service.signalr
 
-import android.util.Log
 import androidx.lifecycle.MutableLiveData
-import com.appizona.yehiahd.fastsave.FastSave
+import base.shgardi.basestructure.App_base.auth.Auth
+import base.shgardi.basestructure.App_base.auth.AuthData
+import base.shgardi.basestructure.data_layer.Resource
+import com.google.android.gms.maps.model.LatLng
+import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.microsoft.signalr.Action1
 import com.microsoft.signalr.HubConnectionBuilder
 import com.microsoft.signalr.HubConnectionState
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.SOCKET_URL
-import com.mnasat.nashmi.courier.service.FailedMessage
+import com.mnasat.nashmi.courier.revamp.base_integration.data.UnAuthorizeIntercepter
+import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.service.signalr.extenstions.initialListener
 import com.mnasat.nashmi.courier.socket.SOCKET_TAG
-import com.mnasat.nashmi.courier.utilis.ISSUE_INVOICE
-import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
-import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import org.koin.core.KoinComponent
+import org.koin.core.inject
+import timber.log.Timber
+
+open class SignalRService : KoinComponent {
 
 
-class SignalRService {
+    var onSocketErrorHandler: ((JsonObject) -> Unit)? = null
 
-    private var mListener: SocketInterface? = null
+    val auth by inject<Auth>()
 
-    private lateinit var hubConnection: com.microsoft.signalr.HubConnection
+    val unAuthorizeIntercepter by inject<UnAuthorizeIntercepter>()
 
-    val receivedOrder by lazy { PublishSubject.create<JsonObject>() }
-    val receiveMessage by lazy { PublishSubject.create<JsonObject>() }
-    val socketError by lazy { PublishSubject.create<JsonObject>() }
-    val orderStatusUpdated by lazy { PublishSubject.create<JsonObject>() }
-    val orderHitMap by lazy { PublishSubject.create<JsonObject>() }
-    val orderDecline by lazy { PublishSubject.create<JsonObject>() }
-    val orderDismissed by lazy { PublishSubject.create<String>() }
-    val orderedCanceled by lazy { PublishSubject.create<Any>() }
-    val storeOrderCanceled by lazy { PublishSubject.create<JsonObject>() }
-    val invoiceIssued by lazy { PublishSubject.create<JsonObject>() }
-    val invoiceIssuedUpdated by lazy { PublishSubject.create<JsonObject>() }
-    val closeOrderBySystem by lazy { PublishSubject.create<JsonObject>() }
-    val orderReassignedBySupport by lazy { PublishSubject.create<JsonObject>() }
-    val receiveListQueue by lazy { PublishSubject.create<JsonObject>() }
-    val removeOrderFromListQueue by lazy { PublishSubject.create<JsonObject>() }
-    val itemAddedToListQueue by lazy { PublishSubject.create<JsonObject>() }
-    val addToOrderQueue by lazy { PublishSubject.create<JsonObject>() }
-    val addToHitMap by lazy { PublishSubject.create<JsonObject>() }
-    val driverAcceptedOrder by lazy { PublishSubject.create<Boolean>() }
-    val userOrderDeliveredConfirmation by lazy { PublishSubject.create<JsonObject>() }
-    val userOrderPaymentTypeUpdated by lazy { PublishSubject.create<JsonObject>() }
-    val userOrderPaidConfirmation by lazy { PublishSubject.create<JsonObject>() }
+
+    var isSoketError: Boolean = false
+
+
+    var soketError: JsonObject? = null
+
+    private var hubConnection: com.microsoft.signalr.HubConnection? = null
+
+    val receivedOrder by lazy { MutableLiveData<OrderModel?>() }
+    val receiveMessage by lazy { MutableLiveData<JsonObject?>() }
+    val orderStatusUpdated by lazy { MutableLiveData<Resource<OrderModel?>>() }
+    val orderHitMap by lazy { PublishSubject.create<JsonObject?>() }
+    val orderDecline by lazy { PublishSubject.create<JsonObject?>() }
+    val orderDismissed by lazy { MutableLiveData<String?>() }
+    val orderedCanceled by lazy { MutableLiveData<String?>() }
+    val storeOrderCanceled by lazy { MutableLiveData<String?>() }
+    val orderDropOffUpdated by lazy { MutableLiveData<String?>() }
+    val invoiceIssued by lazy { MutableLiveData<Resource<JsonObject?>>() }
+    val invoiceIssuedUpdated by lazy { PublishSubject.create<JsonObject?>() }
+    val closeOrderBySystem by lazy { MutableLiveData<String?>() }
+    val orderReassignedBySupport by lazy { PublishSubject.create<JsonObject?>() }
+    val receiveListQueue by lazy { PublishSubject.create<JsonObject?>() }
+    val removeOrderFromListQueue by lazy { MutableLiveData<String?>() }
+    val itemAddedToListQueue by lazy { MutableLiveData<JsonObject?>() }
+    val addToOrderQueue by lazy { MutableLiveData<OrderModel?>() }
+    val addToHitMap by lazy { MutableLiveData<MutableMap<String, LatLng>?>() }
+    val driverAcceptedOrder by lazy { MutableLiveData<Resource<Boolean?>>() }
+    val userOrderDeliveredConfirmation by lazy { MutableLiveData<JsonObject?>() }
+    val userOrderPaymentTypeUpdated by lazy { MutableLiveData<JsonObject?>() }
+    val userOrderPaidConfirmation by lazy { MutableLiveData<JsonObject?>() }
 
 
     companion object {
         val connected = MutableLiveData<Boolean>()
-        var instance: SignalRService? = null
+        private var instance: SignalRService? = null
         var connectionId: String = ""
+
+
 
         //start service from any activity
         @Synchronized
-        fun createInstance() {
+        fun getInstance(): SignalRService? {
             if (instance == null) {
+                Timber.e("getInstance")
                 instance = SignalRService()
-                instance?.openSocket()
+                instance?.reconnect()
             }
+            return instance
         }
 
-
     }
 
-    fun setListener(listener: SocketInterface) {
-        mListener = listener
+    open fun getConnId(): String?{
+        return connectionId
     }
-
-
-    fun sendMessage(event: String, parameters: Any) {
-
-        FailedMessage.event = event
-        FailedMessage.parameters = parameters
-
-        try {
-            if (hubConnection.connectionState == HubConnectionState.CONNECTED) {
-                hubConnection.invoke(event, parameters)
-                Log.e(SOCKET_TAG, "invoke Successfully : $event")
-                if (mListener != null && event == ISSUE_INVOICE)
-                    mListener?.onSocketInvokeSuccess()
-            } else {
-                if (mListener != null)
-                    mListener?.onSocketInvokeFailed()
-                openSocket()
-            }
-        } catch (e: RuntimeException) {
-            onInvokeError(e)
-        }
-    }
-
-    private fun onInvokeError(e: RuntimeException) {
-        if (mListener != null)
-            mListener?.onSocketInvokeFailed()
-        e.printStackTrace()
-        Log.e(SOCKET_TAG, "invoke failed")
-        openSocket()
-    }
-
-
-    private fun sendFailedMessageIfFound() {
-        if (FailedMessage.event.isEmpty()) {
-            return
-        }
-
-        if (hubConnection.connectionState == HubConnectionState.CONNECTED)
-            hubConnection.invoke(FailedMessage.event, FailedMessage.parameters)
-        FailedMessage.clear()
-    }
-
 
     internal inline fun <reified T> subscribe(event: String, callback: Action1<T>) {
+        hubConnection?.on(event, callback, T::class.java)
+        Timber.e("subscribe=$event")
+    }
 
-        hubConnection.on(event, callback, T::class.java)
-        Log.e(SOCKET_TAG, "subscribe=$event")
+
+    fun remove(event: String) {
+        Timber.e("remove method  $event")
+        hubConnection?.remove(event)
 
     }
 
 
-    internal fun subscribeAction1Object(event: String, callback: Action1<Object>) {
-        hubConnection.on(event, callback, Object::class.java)
-        Log.e(SOCKET_TAG, "subscribe=$event")
+    internal fun subscribeAction1Object(event: String, callback: Action1<Any>) {
+        hubConnection?.on(event, callback, Any::class.java)
+        Timber.e("subscribe=$event")
     }
-
 
     @Synchronized
-    fun openSocket() {
-        if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "") == "") return
+    suspend fun openSocket(count: Int = 0) {
 
-        hubConnection = HubConnectionBuilder.create(SOCKET_URL)
-                .withAccessTokenProvider(Single.just(FastSave.getInstance().getString(USER_ACCESS_TOKEN, "")))
-                .shouldSkipNegotiate(true)
-                .build()
+        if(count > 20 ) return
 
+        if (auth.getAccessToken().isNullOrEmpty()) return
 
-//        hubConnection.keepAliveInterval = 500 // 1000 seconds
-//        hubConnection.serverTimeout = 10000000      // 1000 seconds
+        if(isConnected()) return
+
+        Timber.e("openSocket")
 
         try {
-            hubConnection.start().retry(100).delay(5000, TimeUnit.MILLISECONDS).blockingAwait()
+            hubConnection = HubConnectionBuilder.create(getSocketUrl())
+                    .withAccessTokenProvider(Single.just(auth.getAccessToken()))
+                    .shouldSkipNegotiate(true)
+                    .build()
+
+
+            listenMethods()
+
+            Timber.e("connecting...")
+            hubConnection?.start()?.blockingAwait()
+
+            if (isConnected()) {
+
+                /*ON CONNECTION CLOSED*/
+                hubConnection?.onClosed {
+
+                    Timber.e("connection closed")
+                    it?.printStackTrace()
+                    Timber.e("Exception message  ${it?.message}")
+                    Timber.e("Exception ${Gson().toJson(it)}")
+
+                    connected.postValue(false)
+
+                    onExceptionConnection(it)
+                }
+
+                Timber.e("connected")
+                connected.postValue(true)
+
+            } else if (count < 20)
+                openSocket(count + 1)
+
         } catch (e: Exception) {
             e.printStackTrace()
-        }
+            Timber.e("Exception message  ${e.message}")
+            Timber.e("Exception ${Gson().toJson(e)}")
 
-        hubConnection.onClosed {
-            Log.e(SOCKET_TAG, "connection closed")
-//            openSocket()
-            connected.postValue(false)
+            if(count < 20 ) onExceptionConnection(e , count + 1)
         }
-        connected.postValue(true)
+    }
+
+    open fun getSocketUrl(): String? {
+        return SOCKET_URL
+    }
+
+    open fun listenMethods() {
         initialListener()
-
     }
 
-    fun closeSocket() {
+    @Synchronized
+    fun onExceptionConnection(it: java.lang.Exception? , count: Int = 0) {
+        Timber.e("onExceptionConnection")
+        Timber.e("onExceptionConnection ${soketError.toString()}")
         try {
-            if (hubConnection.connectionState == HubConnectionState.CONNECTED)
-                hubConnection.stop()
-        } catch (e: Exception) {
+            if (it?.message?.contains("401 Unauthorized") == true /*|| it?.message?.contains("transport") == true*/) {
+                Timber.e("401")
+                refreshToken(
+                        onSuccess = {
+                            GlobalScope.launch(Dispatchers.IO) {  openSocket(count) }
+                        })
 
+            } else  GlobalScope.launch(Dispatchers.IO) {  openSocket(count) }
+        } catch (ex: java.lang.Exception) {
+            ex.printStackTrace()
         }
     }
 
-    interface SocketInterface {
-        fun onSocketInvokeSuccess()
-        fun onSocketInvokeFailed()
+    private fun refreshToken(onSuccess: (AuthData?) -> Unit, onFailed: (() -> Unit)? = null) {
+        unAuthorizeIntercepter.callRefreshAuthData(onSuccess, onFailed)
+    }
+
+
+    private fun isConnected(): Boolean {
+        return hubConnection?.connectionState == HubConnectionState.CONNECTED
+    }
+
+    @Synchronized
+    fun invokeMethod(event: String, parameters: Any, onSuccess: () -> Unit, onError: (String?) -> Unit, count: Int = 0) {
+
+        Timber.e("invokeing... Method $event parameter : ${Gson().toJson(parameters)}")
+
+        isSoketError = false
+        soketError = null
+
+
+        runBlocking(Dispatchers.IO) {
+
+            GlobalScope.launch(Dispatchers.IO) {
+
+                try {
+
+                    onSocketErrorHandler = {
+
+                    }
+
+                    hubConnection?.invoke(event, parameters)?.blockingAwait()
+
+                    if (!isInvokeError()) {
+                        Timber.e("$SOCKET_TAG invoke Successfully : $event parameter : ${Gson().toJson(parameters)}")
+                        onSuccess.invoke()
+                        return@launch
+                    } else {
+
+                        if (!isConnected() || isUnauthorized(soketError)) {
+                            refreshToken(
+                                    onSuccess = {
+                                        GlobalScope.launch(Dispatchers.IO) {  openSocket() }
+                                        invokeMethod(event, parameters, onSuccess, onError, count + 1)
+                                    },
+                                    onFailed = {
+                                        onError.invoke(Gson().fromJson(soketError, SocketErrorHandler::class.java)?.message)
+                                    }
+                            )
+                            return@launch
+                        }
+
+                        if (count > 10) {
+                            onError.invoke(Gson().fromJson(soketError, SocketErrorHandler::class.java)?.message)
+                            return@launch
+                        }
+
+                        openSocket()
+                        invokeMethod(event, parameters, onSuccess, onError, count + 1)
+                    }
+
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                    Timber.e("$SOCKET_TAG  ${e.localizedMessage}")
+                    Timber.e("$SOCKET_TAG socket not connected : $event")
+
+                    if (count > 10) {
+                        onError.invoke(null)
+                        return@launch
+                    }
+
+                    openSocket()
+                    invokeMethod(event, parameters, onSuccess, onError, count + 1)
+                }
+
+            }
+        }
+
+    }
+
+    private fun isUnauthorized(soketError: JsonObject?): Boolean {
+        try {
+            return Gson().fromJson(soketError, SocketErrorHandler::class.java)?.type == 0
+        } catch (ex: java.lang.Exception) {
+            ex.printStackTrace()
+        }
+
+        return false
+    }
+
+    private fun isInvokeError(): Boolean {
+        return isSoketError
+    }
+
+    fun reconnect() {
+        GlobalScope.launch(Dispatchers.IO) {
+            instance?.openSocket()
+        }
+    }
+
+    fun stopSocket() {
+        hubConnection?.stop()
     }
 
 }

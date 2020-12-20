@@ -7,6 +7,7 @@
     android:layout_height="wrap_content"
     android:background="@drawable/my_orders_cell_yellow_bg"
     android:layout_marginStart="16dp"
+    android:layoutDirection="locale"
     android:layout_marginTop="1dp"
     android:layout_marginEnd="16dp"
     android:layout_marginBottom="10dp">

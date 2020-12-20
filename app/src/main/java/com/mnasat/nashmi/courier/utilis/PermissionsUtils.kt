@@ -4,12 +4,10 @@ import android.Manifest
 import android.app.Activity
 import android.content.Context
 import android.content.pm.PackageManager
-import android.os.Build
 import android.util.Log
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
-//import io.sentry.core.Sentry
 import java.lang.Exception
 
 object PermissionsUtils {
@@ -29,22 +27,6 @@ object PermissionsUtils {
 
             return
         }
-    }
-
-    fun checkAccessNotificationPolicy(activity: Activity): Boolean{
-        if ( ActivityCompat.checkSelfPermission(activity,
-                        Manifest.permission.ACCESS_NOTIFICATION_POLICY)
-                != PackageManager.PERMISSION_GRANTED) {
-            Log.d("TestingAccessNotification ", "false")
-
-            ActivityCompat.requestPermissions(activity,
-                    arrayOf(Manifest.permission.ACCESS_NOTIFICATION_POLICY),
-                    ACCESS_NOTIFICATIONS_POLICY)
-            return false
-        }
-        Log.d("TestingAccessNotification ", "true")
-
-        return true
     }
 
     fun hasCallPermission(activity: Activity): Boolean {
@@ -122,7 +104,7 @@ object PermissionsUtils {
                 )
                 return false
             } catch (ex: Exception) {
-//                Sentry.captureException(ex)
+                ex.printStackTrace()
             }
         }
         return true

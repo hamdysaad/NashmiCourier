@@ -90,7 +90,10 @@ class LocationUtils {
     }
 
 
+}
 
+fun isLatLngEmptyOrNull(latLng: LatLng?): Boolean {
+    return latLng == null || latLng.latitude == 0.0 || latLng.longitude == 0.0
 }
 
 

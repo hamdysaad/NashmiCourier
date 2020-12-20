@@ -25,10 +25,8 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.dialogs.DeleteBankAccountDialog
 import com.mnasat.nashmi.courier.utilis.*
 import dmax.dialog.SpotsDialog
-//import io.sentry.core.Sentry
-import kotlinx.android.synthetic.main.activity_create_bank_account.*
 import kotlinx.android.synthetic.main.fragment_bank_accounts.*
-import kotlinx.android.synthetic.main.fragment_help.*
+import timber.log.Timber
 
 
 const val CREATE_BANK_ACCOUNT_REQUEST_CODE = 1
@@ -46,17 +44,19 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
     @SuppressLint("NewApi")
     override fun onItemRemoved(position: Int, bankId: String?, isPrimary: Boolean?) {
         if (isPrimary!!) {
-            doToast(context!!, getString(R.string.cannot_delete_primary_account))
+            context?.let { doToast(it, getString(R.string.cannot_delete_primary_account)) }
             return
         }
 
-        DeleteBankAccountDialog().showDialog(activity!!, object : DeleteBankAccountDialog.DeleteBankAccountDialogListener {
+        activity?.let {
+            DeleteBankAccountDialog().showDialog(it, object : DeleteBankAccountDialog.DeleteBankAccountDialogListener {
             override fun onDialogConfirmed() {
                 dialog?.show()
                 deletedBankItemPosition = position
                 model.deleteBankAccount(bankId!!)
             }
         })
+        }
 
     }
 
@@ -84,7 +84,7 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
         super.onViewCreated(view, savedInstanceState)
         dialog = SpotsDialog.Builder().setCancelable(false).setTheme(R.style.CustomSpotDialog).setContext(activity).build()
 
-        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
+        activity?.onBackPressedDispatcher?.addCallback(this, onBackPressed = {
             (activity as MainActivity).navController!!.popBackStack()
             (activity as MainActivity).navController!!.navigate(R.id.mainFragment)
         })
@@ -152,7 +152,7 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
                         bankAccountsAdapter!!.notifyItemRemoved(deletedBankItemPosition)
                     }
                 } catch (e: IndexOutOfBoundsException) {
-//                    Sentry.captureException(e)
+                    e.printStackTrace()
                 }
 
             }
@@ -162,8 +162,7 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
 
     private fun initBankAccountList() {
         layoutManager = LinearLayoutManager(activity)
-        bankAccountsAdapter = BankAccountsAdapter(true,
-                bankAccountsList, activity!!, this)
+        bankAccountsAdapter = activity?.let { BankAccountsAdapter(true, bankAccountsList, it, this) }
         rvBankAccounts.layoutManager = layoutManager
         rvBankAccounts.setHasFixedSize(true)
         rvBankAccounts.adapter = bankAccountsAdapter
@@ -171,16 +170,16 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
 
     private fun observeGetBankAccountsLiveData() {
         model.getBankAccountsLiveData.observe(viewLifecycleOwner, Observer {
-            Log.d("TestingBank ", "observe")
+            Timber.d( "observe")
             if(it == null) return@Observer
             if(it.response == null) return@Observer
                 if (it.response.items.isEmpty()) {
                     emptyViewContainer.visibility = View.VISIBLE
                     rvBankAccounts.visibility = View.GONE
-                    Log.d("TestingBank ", "items empty ")
+                    Timber.d( "items empty ")
 
                 } else {
-                    Log.d("TestingBank ", "items not empty ")
+                    Timber.d( "items not empty ")
                     bankAccountsList.clear()
                     bankAccountsList.addAll(it.response.items)
                     bankAccountsAdapter?.notifyDataSetChanged()
@@ -193,8 +192,8 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == CREATE_BANK_ACCOUNT_REQUEST_CODE) {
             try {
-                Log.d("TestingBank ", "onResult")
-                Log.d(TAG, "OnActivityResult")
+                Timber.d( "onResult")
+                Timber.d( "OnActivityResult")
                 if (NetworkingUtils.isNetworkConnected) {
                     model.getBankAccounts()
                 }
@@ -205,9 +204,9 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
         }
     }
 
+
     override fun onResume() {
         super.onResume()
-        (activity as MainActivity).setMarginBetweenToolbarAndFrag()
         (activity as MainActivity).setToolbarTitle(getString(R.string.bank_account))
         (activity as MainActivity).setNotificationIcon(R.drawable.ic_add_bank_account)
         MainActivity.isBankAccountFragment = true
@@ -218,7 +217,7 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
 
     override fun onStop() {
         super.onStop()
-        (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
+//        (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
         (activity as MainActivity).setNotificationIcon(R.drawable.ic_nav_bell)
 
         MainActivity.isBankAccountFragment = false
@@ -227,16 +226,25 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
+
+//        if(context is MainActivity){
+//            context.setMarginBetweenToolbarAndFrag()
+//        }
+
         if (context is OnBankAccountsFragmentInteractionListener) {
             listener = context
         } else {
-            throw RuntimeException(context.toString() + " must implement OnFragmentInteractionListener")
+            throw RuntimeException("$context must implement OnFragmentInteractionListener")
         }
     }
 
     override fun onDetach() {
         super.onDetach()
         listener = null
+//
+//        val activity = activity
+//        if(activity is MainActivity)
+//            activity.removeMarginBetweenToolbarAndFrag()
     }
 
 

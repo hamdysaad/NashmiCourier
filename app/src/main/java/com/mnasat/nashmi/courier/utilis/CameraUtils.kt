@@ -46,7 +46,7 @@ fun openGalleryFromFragment(activity: Activity) {
     startActivityForResult(activity, Intent.createChooser(intent, "Select Picture"), RC_OPEN_GALLERY, null)
 }
 
-fun openGallery(fragment: androidx.fragment.app.Fragment) {
+fun openGallery(fragment: Fragment) {
     val intent = Intent()
     intent.type = "image/*"
     intent.action = Intent.ACTION_GET_CONTENT
@@ -80,7 +80,7 @@ fun openPickupImageDialog(activity: Activity) {
 }
 
 
-fun openPickupImageDialog(fragment: androidx.fragment.app.Fragment, activity: Activity) {
+fun openPickupImageDialog(fragment: Fragment, activity: Activity) {
     //create BottomSheetDialog
     val view = fragment.layoutInflater.inflate(R.layout.bottom_sheet_pick_photo, null)
     val dialog = BottomSheetDialog(activity)
@@ -107,7 +107,7 @@ fun openPickupImageDialog(fragment: androidx.fragment.app.Fragment, activity: Ac
     dialog.show()
 }
 
-fun finalOpenPickupImageDialog(fragment: androidx.fragment.app.Fragment, activity: Activity) {
+fun finalOpenPickupImageDialog(fragment: Fragment, activity: Activity) {
     //create BottomSheetDialog
     val view = fragment.layoutInflater.inflate(R.layout.bottom_sheet_pick_photo, null)
     val dialog = BottomSheetDialog(activity)
@@ -164,11 +164,11 @@ fun openEasyCamera(activity: Activity) {
     }
 }
 
-fun openEasyCamera(fragment: androidx.fragment.app.Fragment, context: Context) {
+fun openEasyCamera(fragment: Fragment, context: Context) {
     EasyImage.openCameraForImage(fragment, 0)
 }
 
-fun openEasyCamera(fragment: androidx.fragment.app.Fragment, activity: Activity) {
+fun openEasyCamera(fragment: Fragment, activity: Activity) {
     val permissionCheck = ContextCompat.checkSelfPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE)
     if (permissionCheck == PackageManager.PERMISSION_GRANTED) {
         askForCameraPermission(activity,fragment)
@@ -218,7 +218,7 @@ fun askForCameraPermissionInFragment(activity: Activity, fragment: Fragment) {
         EasyImage.openCameraForImage(fragment, 0)
 
 }
-fun finalOpenEasyCamera(fragment: androidx.fragment.app.Fragment, activity: Activity) {
+fun finalOpenEasyCamera(fragment: Fragment, activity: Activity) {
     if(askForStoragePermissionInFragment(activity, fragment))
         askForCameraPermissionInFragment(activity, fragment)
 }
@@ -239,7 +239,7 @@ fun askForCameraPermission(activity: Activity) {
     }
 }
 
-fun askForCameraPermission(activity: Activity,fragment: androidx.fragment.app.Fragment) {
+fun askForCameraPermission(activity: Activity,fragment: Fragment) {
     val cameraPermissionCheck = ContextCompat.checkSelfPermission(activity, Manifest.permission.CAMERA)
     if (cameraPermissionCheck == PackageManager.PERMISSION_GRANTED) {
         EasyImage.openCameraForImage(fragment, 0)

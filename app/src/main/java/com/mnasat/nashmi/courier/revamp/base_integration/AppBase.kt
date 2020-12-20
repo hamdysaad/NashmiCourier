@@ -1,0 +1,60 @@
+package com.mnasat.nashmi.courier.revamp.base_integration
+
+import android.content.Context
+import base.shgardi.basestructure.App
+import base.shgardi.basestructure.App_base.data.ApiConstants
+import base.shgardi.basestructure.App_base.data.LogoutCallback
+import base.shgardi.basestructure.base.FlavorType
+import com.mnasat.nashmi.courier.BuildConfig
+import org.koin.core.module.Module
+
+import com.mnasat.nashmi.courier.revamp.base_integration.coin.appModule
+import com.mnasat.nashmi.courier.revamp.base_integration.coin.repoModule
+import com.mnasat.nashmi.courier.revamp.base_integration.coin.viewModelModule
+import com.mnasat.nashmi.courier.utilis.LogoutUtils
+import org.koin.android.ext.android.inject
+
+
+import timber.log.Timber
+
+
+open class AppBase : App() {
+
+    private val logoutUtils by inject<LogoutUtils>()
+
+    override fun onCreate() {
+        super.onCreate()
+
+        Timber.e( ApiConstants.getBaseUrl())
+
+        if (BuildConfig.DEBUG) {
+            Timber.plant(Timber.DebugTree())
+        }
+    }
+
+    override fun getAndroidContext(): Context = applicationContext
+
+
+    override fun getLogoutCallback(): LogoutCallback {
+       return object : LogoutCallback{
+           override fun onLogout() {
+               Timber.e("getLogoutCallback")
+               logoutUtils.logOut()
+           }
+
+       }
+    }
+
+    override fun getBuildType(): FlavorType = when( BuildConfig.QA){
+        FlavorType.DEV.value -> FlavorType.DEV
+        FlavorType.STAGING.value -> FlavorType.STAGING
+        else-> FlavorType.PROD
+
+    }
+
+
+    override fun getModulesList(): List<Module> {
+        return listOf(appModule , viewModelModule , repoModule)
+    }
+
+}

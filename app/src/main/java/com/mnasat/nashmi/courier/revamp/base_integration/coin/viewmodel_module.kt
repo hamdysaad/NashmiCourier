@@ -1,0 +1,37 @@
+package com.mnasat.nashmi.courier.revamp.base_integration.coin
+
+
+import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
+import com.mnasat.nashmi.courier.revamp.home.map.MapOrderDetailsViewModel
+import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderPanelViewModel
+import com.mnasat.nashmi.courier.revamp.order.order_details.OrderDetailsViewModel
+import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessViewModel
+import com.mnasat.nashmi.courier.revamp.order.put_price.IssueInvoiceViewModel
+import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
+import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
+import com.mnasat.nashmi.courier.ui.fragment.chat.ChatViewModel
+import com.mnasat.nashmi.courier.ui.fragment.home.HomeViewModel
+import com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.WalletViewModel
+import com.mnasat.nashmi.courier.ui.multiple.runningOrders.RunningOrderVM
+import org.koin.androidx.viewmodel.dsl.viewModel
+import org.koin.dsl.module
+
+
+val viewModelModule = module {
+
+    viewModel { WalletViewModel() }
+    viewModel { RunningOrderVM(get() , get()) }
+    viewModel { ChatViewModel(get()) }
+    viewModel { com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel() }
+    viewModel { AuthViewModel() }
+    viewModel { SharedViewModel(get()) }
+    viewModel { IssueInvoiceViewModel(get()) }
+    viewModel { OrderPanelViewModel(get() , get() , get()) }
+    viewModel { MainFragmentViewModel(get() , get() , get()) }
+    viewModel { MainActivityViewModel(get()) }
+    viewModel { OrderDetailsViewModel(get()) }
+    viewModel { HomeViewModel() }
+    viewModel { MapOrderDetailsViewModel(get(), get() , get() , get()) }
+    viewModel { OrderProcessViewModel(get() , get()) }
+}

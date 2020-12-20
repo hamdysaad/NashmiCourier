@@ -153,7 +153,7 @@
                     android:textColor="@color/outer_space"
                     android:textDirection="ltr"
                     android:textSize="13sp"
-                    app:layout_constraintEnd_toStartOf="@id/ibChatRunningOrder"
+                    app:layout_constraintEnd_toStartOf="@+id/ibCallRunningOrder"
                     app:layout_constraintHorizontal_bias="0.0"
                     app:layout_constraintStart_toEndOf="@id/cardViewClientImageRunningOrder"
                     app:layout_constraintTop_toTopOf="@id/cardViewClientImageRunningOrder" />
@@ -169,45 +169,40 @@
                     app:layout_constraintStart_toEndOf="@+id/cardViewClientImageRunningOrder"
                     app:layout_constraintTop_toBottomOf="@+id/tvClientNameRunningOrder" />
 
-                <ImageButton
+                <ImageView
                     android:id="@+id/ibChatRunningOrder"
-                    android:layout_width="45dp"
-                    android:layout_height="45dp"
-                    android:background="@drawable/black_oval"
+                    android:layout_width="35dp"
+                    android:layout_height="35dp"
+                    android:layout_marginEnd="5dp"
                     android:contentDescription="@null"
                     android:paddingBottom="5dp"
-                    android:elevation="3dp"
+                    android:src="@drawable/new_iv_chat"
                     app:layout_constraintBottom_toBottomOf="@id/cardViewClientImageRunningOrder"
-                    app:layout_constraintEnd_toStartOf="@id/ibCallRunningOrder"
-                    app:layout_constraintTop_toTopOf="@id/cardViewClientImageRunningOrder"
-                    app:srcCompat="@drawable/ic_chat" />
+                    app:layout_constraintEnd_toStartOf="@+id/ibBillRunningOrder"
+                    app:layout_constraintTop_toTopOf="@id/cardViewClientImageRunningOrder" />
 
-                <ImageButton
-                    android:visibility="gone"
+                <ImageView
                     android:id="@+id/ibCallRunningOrder"
-                    android:layout_width="45dp"
-                    android:layout_height="45dp"
-                    android:background="@drawable/phone_oval"
-                    android:contentDescription="@null"
-                    android:paddingBottom="7dp"
-                    android:elevation="3dp"
-                    app:layout_constraintBottom_toBottomOf="@id/cardViewClientImageRunningOrder"
-                    app:layout_constraintEnd_toStartOf="@id/ibBillRunningOrder"
-                    app:layout_constraintTop_toTopOf="@id/cardViewClientImageRunningOrder"
-                    app:srcCompat="@drawable/ic_phone" />
-
-                <ImageButton
-                    android:id="@+id/ibBillRunningOrder"
-                    android:layout_width="45dp"
-                    android:layout_height="45dp"
-                    android:background="@drawable/chat_oval"
+                    android:layout_width="35dp"
+                    android:layout_height="35dp"
+                    android:layout_marginEnd="5dp"
                     android:contentDescription="@null"
                     android:paddingBottom="5dp"
-                    android:elevation="3dp"
+                    android:src="@drawable/new_iv_call"
+                    app:layout_constraintBottom_toBottomOf="@id/cardViewClientImageRunningOrder"
+                    app:layout_constraintEnd_toStartOf="@+id/ibChatRunningOrder"
+                    app:layout_constraintTop_toTopOf="@id/cardViewClientImageRunningOrder" />
+
+                <ImageView
+                    android:id="@+id/ibBillRunningOrder"
+                    android:layout_width="35dp"
+                    android:layout_height="35dp"
+                    android:contentDescription="@null"
+                    android:paddingBottom="5dp"
+                    android:src="@drawable/new_iv_issue_invoice"
                     app:layout_constraintBottom_toBottomOf="@id/cardViewClientImageRunningOrder"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="@id/cardViewClientImageRunningOrder"
-                    app:srcCompat="@drawable/ic_bill_order_process" />
+                    app:layout_constraintTop_toTopOf="@id/cardViewClientImageRunningOrder" />
 
                 <TextView
                     android:id="@+id/tv_number_of_messages_chat_order_process"
@@ -221,7 +216,8 @@
                     android:textSize="10sp"
                     android:textStyle="bold"
                     android:visibility="gone"
-                    app:layout_constraintEnd_toEndOf="parent"
+                    tools:visibility="visible"
+                    app:layout_constraintEnd_toEndOf="@+id/ibChatRunningOrder"
                     app:layout_constraintTop_toTopOf="parent"
                     tools:ignore="HardcodedText,SmallSp" />
             </androidx.constraintlayout.widget.ConstraintLayout>

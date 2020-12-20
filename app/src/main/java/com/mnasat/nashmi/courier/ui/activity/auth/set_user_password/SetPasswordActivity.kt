@@ -10,6 +10,7 @@ import android.widget.EditText
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.lifecycle.Observer
+import base.shgardi.basestructure.App_base.auth.Auth
 import com.appizona.yehiahd.fastsave.FastSave
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
@@ -29,12 +30,13 @@ import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.ui.dialogs.AuthCustomDialog
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_set_password.*
+import org.koin.android.ext.android.inject
 import rx.android.schedulers.AndroidSchedulers
 import java.util.concurrent.TimeUnit
 
 class SetPasswordActivity : BaseActivity(), View.OnClickListener {
 
-
+    val auth by inject<Auth>()
     private var isClicked = false
     private val viewModel by viewModels<AuthViewModel>()
 
@@ -164,6 +166,15 @@ class SetPasswordActivity : BaseActivity(), View.OnClickListener {
             // todo remove fast save
             FastSave.getInstance().saveString(USER_ACCESS_TOKEN, userAccessToken)
             FastSave.getInstance().saveString(REFRESH_TOKEN, refreshToken)
+
+            //Save Access token
+            auth.saveAuthData(auth.getAuthData()?.also {
+                it.accessToken  = userAccessToken
+                it.refreshToken  =  refreshToken
+            })
+
+
+
 
             if (userAccessToken!!.isNotEmpty()) {
                 AuthCustomDialog().showDialog(this, LOG_IN)

@@ -22,9 +22,8 @@ import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.model.*
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.revamp.order.order_process.CURRENT_LOCATION_MARKER
 import com.mnasat.nashmi.courier.socket.MessageResponse
-import com.mnasat.nashmi.courier.ui.fragment.orderDetailsFragment.CURRENT_LOCATION_MARKER
-//import io.sentry.core.Sentry
 import java.io.IOException
 import java.util.*
 
@@ -48,7 +47,7 @@ object MapUtils {
         } catch (e: java.lang.Exception) {
             e.printStackTrace()
             Log.e(TAG, "Exception: " + e.message)
-//            Sentry.captureException(e)
+            e.printStackTrace()
         }
     }
 
@@ -62,18 +61,18 @@ fun openGoogleMap(context: Context, latitude: Double, longitude: Double) {
 }
 
 
-fun setMapStyle(googleMap: GoogleMap, activity: Activity, TAG: String = "") {
-    googleMap.uiSettings?.isCompassEnabled = false
-    googleMap.isTrafficEnabled = false
-    googleMap.isIndoorEnabled = false
-    googleMap.isBuildingsEnabled = false
+fun setMapStyle(googleMap: GoogleMap?, activity: Activity, TAG: String = "") {
+    googleMap?.uiSettings?.isCompassEnabled = false
+    googleMap?.isTrafficEnabled = false
+    googleMap?.isIndoorEnabled = false
+    googleMap?.isBuildingsEnabled = false
 
     try {
         // Customise the styling of the base map using a JSON object defined
         // in a raw resource file.
-        val success = googleMap.setMapStyle(
+        val success = googleMap?.setMapStyle(
                 MapStyleOptions.loadRawResourceStyle(activity, R.raw.mapstyle))
-        if (!success) {
+        if (success == false) {
             Log.e(TAG, "Style parsing failed.")
         }
     } catch (e: Resources.NotFoundException) {
@@ -237,14 +236,17 @@ fun isDriverInRange(pickupLocationLat: Double?, pickupLocationLng: Double?,
     Location.distanceBetween(pickupLocationLat ?: 0.0, pickupLocationLng?: 0.0,
             dropoffLocationLat?: 0.0, dropoffLocationLng?: 0.0, distance)
 
-    return distance[0] <= 1000 * 100
+    return distance[0] <= 500 //* 100
 }
 
 
-fun loadNavigationView(sourceLat: String, sourceLng: String, destinationLat: String, destinationLng: String, activity: Activity) {
+fun loadNavigationView(sourceLat: String?, sourceLng: String?, destinationLat: String, destinationLng: String, activity: Activity) {
     try {
 
-        val uri = """http://maps.google.com/maps?saddr=$sourceLat,$sourceLng&daddr=$destinationLat,$destinationLng"""
+        val sourseAddress =  if(sourceLat.isNullOrBlank() || sourceLng.isNullOrBlank()) "" else "saddr=$sourceLat,$sourceLng&"
+        val distinationAddtess = "daddr=$destinationLat,$destinationLng"
+
+        val uri = """http://maps.google.com/maps?${sourseAddress+distinationAddtess}"""
         //  val uri = """http://maps.google.com/maps?daddr=$destinationLat,$destinationLng"""
         val mapIntent = Intent(Intent.ACTION_VIEW, Uri.parse(uri))
         mapIntent.setPackage("com.google.android.apps.maps")
@@ -256,8 +258,6 @@ fun loadNavigationView(sourceLat: String, sourceLng: String, destinationLat: Str
     }
 
 }
-
-
 
 /* @SuppressLint("LogNotTimber")
      fun getGoogleDirections(pickupLocation: LatLng, dropOffLocation: LatLng) {

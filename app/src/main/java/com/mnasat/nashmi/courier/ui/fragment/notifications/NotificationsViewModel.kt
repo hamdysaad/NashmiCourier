@@ -11,6 +11,7 @@ import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
 import com.mnasat.nashmi.courier.utilis.groupNotificationsByDate
 import com.mnasat.nashmi.repo.remote.retrofit.dto.Notifications.NotificationsResponse
 import kotlinx.coroutines.launch
+import timber.log.Timber
 
 class NotificationsViewModel : ViewModel() {
 
@@ -27,13 +28,13 @@ class NotificationsViewModel : ViewModel() {
 
 
     fun getNotifications(pageIndex: Int = page, pageSize: Int = size) {
-        Log.d("TestingNotify ", "getNotifications viewModel triggered")
+        Timber.d( "getNotifications viewModel triggered")
 
         page = pageIndex
         viewModelScope.launch {
             when (val response = repo.getNotifications(pageIndex, pageSize)) {
                 is APICallResult.Success<*> -> {
-                    Log.d("TestingNotify ", "response success")
+                    Timber.d( "response success")
                     isRequesting.postValue(false)
                     extractedItems.postValue(
                             groupNotificationsByDate(
@@ -46,7 +47,7 @@ class NotificationsViewModel : ViewModel() {
                 }
 
                 is APICallResult.Error<*> -> {
-                    Log.d("TestingNotify ", "response error")
+                    Timber.d( "response error")
 
                     isRequesting.postValue(false)
                     errorSingleLiveEvent.postValue(response.toErrorMessage())

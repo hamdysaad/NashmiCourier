@@ -2,9 +2,9 @@ package com.mnasat.nashmi.courier.ui.fragment.chat
 
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.Transformations
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.data.ChatTypes
 import com.mnasat.nashmi.courier.data.ShgardiUserType
@@ -23,39 +23,82 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import timber.log.Timber
 
 private var myJob: Job? = null
 
-class ChatViewModel : ViewModel() {
-    private var repo = ChatFragmentRepo()
-    val messageResponse = MutableLiveData<JsonObject>()
-    val receivedMessage = MutableLiveData<Message>()
+class ChatViewModel(val repo :  ChatFragmentRepo) : ViewModel() {
+
+
+    val messagesResList = ArrayList<MessageResponse>()
+
+
+    val receivedMessage = Transformations.switchMap(repo.signalRService.receiveMessage){
+
+
+        it ?: return@switchMap  MutableLiveData<Message>(null)
+
+        Timber.e("receiveMessage ${it}")
+
+        val msgResponse = Parser.getChatMessageFromJson(it)
+
+        if (orderId == msgResponse?.orderId) {
+            SoundUtils.playSendChatMessageSound()
+            handleReceivedMessage(msgResponse)
+        }else
+            MutableLiveData<Message>(null)
+    }
+//    val receivedMessage = MutableLiveData<Message>()
     val getAllMesseges = MutableLiveData<MutableList<Message>>()
     val getChatErrorMessage = MutableLiveData<String>()
-    private var orderId: String = ""
+    var orderId: String = ""
+
+
+    val sendChatMessageReq = MutableLiveData<MessageRequest>()
+
+    val sendChatMessageSocketResult = Transformations.switchMap(sendChatMessageReq){
+        repo.sendChatMessageBySocket(it)
+    }
+
+
+    init {
+        clearReceiveMessage()
+    }
 
     fun sendMessage(request: MessageRequest) {
-        request.connectionId = SignalRService.connectionId
+
+        request.connectionId = SignalRService().getConnId()
         request.isDriver = true
-        SoundUtils.playSendChatMessageSound()
-        SignalRService.instance!!.sendMessage(SEND_MESSAGE_GROUP, request)
+
+        sendChatMessageReq.value = request
+
+
+//        SoundUtils.playSendChatMessageSound()
+//        SignalRService.getInstance()!!.sendMessage(SEND_MESSAGE_GROUP, request)
     }
 
     fun listenReceiveMessage() {
-        SignalRService.instance?.receiveMessage!!.subscribeOn(Schedulers.io())
+       /* SignalRService.getInstance()?.receiveMessage!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
+
+                    Timber.e("receiveMessage ${it}")
                     val msgResponse = Parser.getChatMessageFromJson(it)
                     if (orderId == msgResponse.orderId) {
                         handleReceivedMessage(msgResponse)
                         messageResponse.postValue(it)
                     }
-                })
+                })*/
 
     }
 
     private fun handleGetAllMessages(data: GetChatResponse) {
         val messageItems = data.response
+
+        messagesResList.let {
+            it.clear()
+            it.addAll(messageItems)
+        }
         val messages = mutableListOf<Message>()
         for (item in messageItems) {
             try {
@@ -85,6 +128,7 @@ class ChatViewModel : ViewModel() {
                         .senderType(item.senderType!!)
                         .senderName(item.senderName!!)
                         .senderImage(item.senderImageUrl).build()
+
                 messages.add(message)
             } catch (e: Exception) {
             }
@@ -94,8 +138,10 @@ class ChatViewModel : ViewModel() {
     }
 
 
-    fun getChat() {
-        orderId = FastSave.getInstance().getString(ORDER_ID, "")
+    fun getChat(orderId : String?) {
+
+        orderId ?: return
+
         viewModelScope.launch {
             when (val response = repo.getChat(orderId)) {
                 is APICallResult.Success<*> -> {
@@ -111,9 +157,18 @@ class ChatViewModel : ViewModel() {
     }
 
 
-    private fun handleReceivedMessage(msgResponse: MessageResponse) {
+    private fun handleReceivedMessage(msgResponse: MessageResponse): MutableLiveData<Message> {
+
+        val receivedMessage = MutableLiveData<Message>()
+
+        if(isMessageExist(msgResponse)) return receivedMessage
+
+        messagesResList.add(msgResponse)
+
+
         if (msgResponse.message == "")
-            return
+            return receivedMessage
+
 
         when (msgResponse.type) {
             MessageResponse.TEXT -> {
@@ -168,17 +223,35 @@ class ChatViewModel : ViewModel() {
 
         }
 
+        return receivedMessage
 
     }
 
+    private fun isMessageExist(msgResponse: MessageResponse): Boolean {
 
-    fun sendCancelReason(request: CancelOrderModel) {
-        SignalRService.instance!!.sendMessage(DRIVER_CANCEL_ORDER, request)
+        messagesResList.forEach {
+            if(it.messageDate == msgResponse.messageDate) return true
+        }
+
+        return false
     }
+
+
 
 
     override fun onCleared() {
         super.onCleared()
         myJob?.cancel()
     }
+
+    fun resendMessage() {
+        sendChatMessageReq.value?.let {
+            sendChatMessageReq.value = it
+        }
+    }
+
+    fun clearReceiveMessage() {
+        repo.signalRService.receiveMessage.value = null
+    }
+
 }

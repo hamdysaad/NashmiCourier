@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.ui.supportChat.ui.sessionFragment
 
 import android.os.Bundle
 import android.os.Handler
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -15,7 +16,6 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.ChatMessageType
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.supportChat.model.SessionStatus
-import com.mnasat.nashmi.courier.ui.supportChat.socket.SupportChatSocketService
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.SupportSocketViewModel
 import com.mnasat.nashmi.courier.utilis.CHAT_SESSION_DATA
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
@@ -24,7 +24,6 @@ import com.mnasat.nashmi.model.chat_support.chat_sessions.ChatSessionsResponse
 import com.mnasat.nashmi.model.chat_support.chat_sessions.Response
 import com.xwray.groupie.GroupAdapter
 import com.xwray.groupie.ViewHolder
-//import io.sentry.core.Sentry
 import kotlinx.android.synthetic.main.fragment_support_chat_sessions.*
 import java.util.*
 import kotlin.collections.ArrayList
@@ -57,14 +56,15 @@ class SupportChatSessionsFragment : BaseFragment(), ChatSessionsAdapter.OnChatSe
         tvCreateNewChat.setOnClickListener(this)
 
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
-            activity!!.finish()
+            activity?.finish()
         })
 
     }
 
 
     private fun listenReceivedMessage() {
-        socketViewModel.receivedMessage.observe(this, androidx.lifecycle.Observer { responseObject ->
+        socketViewModel.receivedMessage.observe(viewLifecycleOwner, androidx.lifecycle.Observer { responseObject ->
+            Log.d("TestingSupport ", "json "+responseObject.toString())
             val msgResponse = Parser.getSupportChatMessageFromJson(responseObject!!)
             for (i in 0 until chatSessionList.size) {
                 if (chatSessionList[i].id == msgResponse.chatSessionId) {
@@ -83,7 +83,7 @@ class SupportChatSessionsFragment : BaseFragment(), ChatSessionsAdapter.OnChatSe
     }
 
     private fun listenCloseSession() {
-        socketViewModel.closedSession.observe(this, androidx.lifecycle.Observer { sessionId ->
+        socketViewModel.closedSession.observe(viewLifecycleOwner, androidx.lifecycle.Observer { sessionId ->
             for (i in 0 until chatSessionList.size) {
                 if (chatSessionList[i].id == sessionId) {
                     chatSessionList[i].status = SessionStatus.CLOSED
@@ -154,7 +154,7 @@ class SupportChatSessionsFragment : BaseFragment(), ChatSessionsAdapter.OnChatSe
         try {
             Navigation.findNavController(rootView).navigate(R.id.action_supportChatSessionsFragment_to_supportChatFragment)
         } catch (ex: IllegalStateException) {
-//            Sentry.captureException(ex)
+            ex.printStackTrace()
         }
     }
 

@@ -33,7 +33,7 @@ class CancelOrderDialog : CancellationReasonAdapter.OrderCancelReasonClickListen
     private lateinit var selectedReason: OrderCancelReason
 
 
-    fun showDialog(context: Context, listener: ConfirmOrderCanclationListener?, orderType: Int?, orderStatus: Int?) {
+    fun showDialog(context: Context, listener: ConfirmOrderCanclationListener?, orderType: Int, orderStatus: Int?) {
 
         if (!checkInternet(context))
             return

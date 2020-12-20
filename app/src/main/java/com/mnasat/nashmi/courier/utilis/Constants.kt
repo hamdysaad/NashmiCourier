@@ -22,6 +22,11 @@ val BANK_ALAHLI_ID = when (com.mnasat.nashmi.courier.BuildConfig.QA) {
     else ->  BANK_ALAHLI_ALPHA // live
 }
 
+val customCountryCodes = when (com.mnasat.nashmi.courier.BuildConfig.QA) {
+    0, 1 -> "SA,EG" // dev && stage
+    else -> "SA" // live
+}
+
 
 //const val BANK_ALAHLI_ID = "047a9707-8bd5-40ad-be8d-0ca5263609d1" // live
 //const val BANK_ALAHLI_ID = "00612720-ca7f-4f25-974e-c4e86a27de95" // dev && stage
@@ -136,6 +141,7 @@ var APP_LANGUAGE: String = "app_lang"
 var IS_FCM_TOKEN_SENT: String = "is_fcm_token_sent"
 var IS_SUSPENDED: String = "is_suspended"
 var ORDER_ID: String = "order_id"
+var IS_RUNNING: String = "is_running"
 var ORDER_TYPE: String = "order_type"
 var DELIVERY_FEE: String = "delivery_fee"
 var INTERCOM_ORDER_ID: String = "OrderId"
@@ -152,6 +158,8 @@ var HTTP_400: String = "HTTP 400 Unauthorized"
 var ARG_COURIER: String = "arg_courier"
 var ORDER_FROM_LIST_QUEUE: String = "order_from_list_queue"
 var ORDER_ID_LIST_QUEUE: String = "order_id_list_queue"
+var DELIVERY_FEE_ORDER_INTEGRATION: String = "delivery_fee_integration"
+var ORDER_IS_FROM_QUEUE: String = "ORDER_IS_FROM_QUEUE"
 var IS_FIRST_LOGIN: String = "is_first_login"
 const val FROM_COMPLETE_PROFILE: String = "from_complete_profile"
 const val TRUE: Int = 10289
@@ -204,7 +212,5 @@ const val FROM_CHANGE_PHONE_NUMBER = "from_change_phone_number"
 const val FROM_MAIN_ACTIVITY = "from_main_activity"
 const val ARG_SPECIFIC_MAIN_TAB = "argMainTabs"
 
-const val REQUEST_CODE_LOCATION_PERMISSON = 1001
-const val NO_EXTRA_PRODUCT_ON_ROAD = "0.0"
 
 

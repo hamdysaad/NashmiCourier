@@ -18,13 +18,19 @@ import android.net.Uri
 import android.os.Build
 import android.util.Log
 import androidx.core.app.NotificationCompat
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavDeepLinkBuilder
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
+import com.google.gson.Gson
+import com.google.gson.JsonElement
+import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
+import com.mnasat.nashmi.courier.revamp.order.OrderModel
+import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
@@ -33,9 +39,13 @@ import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.NotificationType.CHAT_SUPPORT_MESSAGE
 import com.mnasat.nashmi.courier.utilis.NotificationType.NEW_ORDER
 import com.mnasat.nashmi.courier.utilis.NotificationType.ORDER_CANCELED_BY_SYSTEM
+import com.mnasat.nashmi.courier.utilis.NotificationType.ORDER_PAYMENT_METHOD
 import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT
+import com.mnasat.nashmi.courier.utilis.NotificationType.USER_ORDER_DELIVERED_CONFIRMATION
+import com.mnasat.nashmi.courier.utilis.NotificationType.USER_ORDER__PAID_CONFIRMATION
+import org.koin.android.ext.android.inject
+import timber.log.Timber
 
-//import io.intercom.android.sdk.push.IntercomPushClient
 
 
 class MyFirebaseMessagingService : FirebaseMessagingService() {
@@ -45,9 +55,15 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
     var notificationBuilder: NotificationCompat.Builder? = null
     private val TAG = "FCM Service"
 
+
+
+    val signalRService : SignalRService by inject()
+
+    val logoutUtils by inject<LogoutUtils>()
+
     override fun onNewToken(s: String) {
         super.onNewToken(s)
-        Log.e("NEW_TOKEN", s)
+        Timber.e("NEW_TOKEN $s")
     }
 
 
@@ -59,53 +75,164 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
               return
           }*/
 
-        when (remoteMessage.data[FCM_NOTIFICATION_TYPE]) {
+        Timber.e("onMessageReceived ${remoteMessage.data}")
 
-            NotificationType.COMPENSATION_REQUEST -> {
-                typeCompensationRequest(remoteMessage = remoteMessage)
+        if (remoteMessage.data["notificationType"] == NotificationType.COMPENSATION_REQUEST) {
+            val compensationId = remoteMessage.data[NOTIFICATION_COMPENSATION_ID_KEY]
+            NotificationPrefs.setNotificationType(NotificationType.COMPENSATION_REQUEST)
+            NotificationPrefs.setParameter(NOTIFICATION_COMPENSATION_ID, compensationId)
+            sendNotification(remoteMessage)
+            return
+        }
+
+
+        if (remoteMessage.data["notificationType"] == NotificationType.CHAT_MESSAGE) {
+            try {
+
+                val messageJson = createChatMessageJson(remoteMessage.data["message"])
+
+                SoundUtils.playReceiveChatMessageSound()
+                SignalRService.getInstance()?.receiveMessage?.postValue(messageJson)
+
+                sendNotification(remoteMessage)
+
+                //Send Message broadcast
+                LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(Intent(NotificationType.CHAT_MESSAGE).apply {
+                    putExtra("argChatMessage" , messageJson?.toString())
+                })
+
+
+            } catch (e: Exception) {
+                e.printStackTrace()
             }
 
-            NotificationType.CHAT_MESSAGE -> {
-                typeChatMessage()
-            }
+            return
+        }
 
-            CHAT_SUPPORT_MESSAGE -> {
-                typeChatSupportMessage(remoteMessage = remoteMessage)
-            }
-
-            ORDER_CANCELED_BY_SYSTEM -> {
-                typeOrderCancelledBySystem()
-            }
-
-            NEW_ORDER -> {
-                typeNewOrder(remoteMessage = remoteMessage)
-            }
-
-            NotificationType.USER_SUSPENDED -> {
-                typeUserSuspend()
-            }
-
-            NotificationType.USER_ACTIVATED -> {
-                typeUserActivated()
-            }
-
-            PAYMENT -> {
-                typePayment(remoteMessage = remoteMessage)
-            }
-
+        //chat support
+        if (remoteMessage!!.data[FCM_NOTIFICATION_TYPE] == CHAT_SUPPORT_MESSAGE) {
+            SupportChatPrefs.setSessionId(remoteMessage.data["chatSessionId"]!!)
+            SoundUtils.playReceiveSupportMessageSound()
+            FloatingButtonObserver.isVisible.postValue(true)
+            FloatingButtonObserver.notificationCount.postValue(++FloatingButtonObserver.count)
+            sendNotification(remoteMessage)
+            return
         }
 
         //silent notification
         if (remoteMessage.data["Action"] == "logout") {
             doHandlerToast(this, this.getString(R.string.signed_in_from_another_device))
-            logOut()
+            logoutUtils.logOut()
             return
         }
 
-        if (remoteMessage!!.data.isNotEmpty()) {
+        //order canceled by system
+        if (remoteMessage.data["notificationType"] == ORDER_CANCELED_BY_SYSTEM) {
+            try {
+                doHandlerToast(this, this.getString(R.string.order_canceled_by_support))
+                orderCancelledBySystem(remoteMessage)
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+
+            return
+        }
+
+
+        //NEW ORDER
+        if (remoteMessage.data["notificationType"] == NEW_ORDER) {
+            try {
+
+                NewOrder(remoteMessage)
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+
+            return
+        }
+
+        //ORDER SUSPENDED
+        if (remoteMessage.data["notificationType"] == NotificationType.USER_SUSPENDED) {
+            try {
+                val intent = Intent(NashmiApplication.instance, PendingActivity::class.java)
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                NashmiApplication.instance?.startActivity(intent)
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+
+            return
+        }
+
+
+        //USER ACTIVATED
+        if (remoteMessage.data["notificationType"] == NotificationType.USER_ACTIVATED) {
+            try {
+                val intent = Intent(NashmiApplication.instance, MainActivity::class.java)
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                NashmiApplication.instance!!.startActivity(intent)
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+
+            return
+        }
+
+
+        //PAYMENT
+        if (remoteMessage.data["notificationType"] == PAYMENT) {
+            try {
+                onWalletUpdated()
+                sendNotification(remoteMessage)
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+            return
+        }
+
+        /*Order recieve Confirmed  D/FCM Service: Message data : {orderId=cd862bda-ff76-445e-9570-f8d73e965ee6, notificationType=18} */
+        if (remoteMessage.data["notificationType"] == USER_ORDER_DELIVERED_CONFIRMATION) {
+            try {
+
+                onUserOrderRecieveConfirmation(remoteMessage.data["orderId"])
+
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+            return
+        }
+
+
+        /*USER_ORDER__PAID_CONFIRMATION*/
+        if (remoteMessage.data["notificationType"] == USER_ORDER__PAID_CONFIRMATION) {
+            try {
+                onUserOrderPaid(remoteMessage.data["orderId"])
+                sendNotification(remoteMessage)
+
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+            return
+        }
+
+        /*USER ORDER PAID METHOS */
+        if (remoteMessage.data["notificationType"] == ORDER_PAYMENT_METHOD) {
+            try {
+                onUserOrderPaid(remoteMessage.data["orderId"])
+                sendNotification(remoteMessage)
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+            return
+        }
+
+
+
+        if (remoteMessage?.data.isNotEmpty()) {
             Log.d(TAG, "Message data : " + remoteMessage.data)
             sendNotification(remoteMessage)
         }
+
 
         if (remoteMessage.notification != null) {
             Log.d(TAG, "Message body : " + remoteMessage.notification!!.body)
@@ -115,106 +242,56 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
     }
 
-    private fun typePayment(remoteMessage: RemoteMessage) {
-        try {
-            onWalletUpdated()
-            sendNotification(remoteMessage)
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-        return
+    private fun onUserOrderRecieveConfirmation(orderId: String?) {
+//        val intent = Intent(USER_ORDER_DELIVERED_CONFIRMATION)
+        SignalRService.getInstance()?.userOrderDeliveredConfirmation?.postValue(JsonObject().apply { addProperty("orderId" , orderId) })
+//        intent.putExtra(OrderContants.EXTRA_ORDER_ID , orderId)
+//        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(intent)
     }
 
-    private fun typeUserActivated() {
-        try {
-            val intent = Intent(NashmiApplication.instance, MainActivity::class.java)
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            NashmiApplication.instance!!.startActivity(intent)
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-
-        return
-    }
-
-    private fun typeUserSuspend() {
-        try {
-            val intent = Intent(NashmiApplication.instance, PendingActivity::class.java)
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            NashmiApplication.instance!!.startActivity(intent)
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-
-        return
-    }
-
-    private fun typeNewOrder(remoteMessage: RemoteMessage) {
-        try {
-            NewOrder(remoteMessage)
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-    }
-
-    private fun typeOrderCancelledBySystem() {
-        try {
-            doHandlerToast(this, this.getString(R.string.order_canceled_by_support))
-            orderCancelledBySystem()
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-    }
-
-    private fun typeChatSupportMessage(remoteMessage: RemoteMessage) {
-        SupportChatPrefs.setSessionId(remoteMessage.data["chatSessionId"]!!)
-        SoundUtils.playReceiveSupportMessageSound()
-        FloatingButtonObserver.isVisible.postValue(true)
-        FloatingButtonObserver.notificationCount.postValue(++FloatingButtonObserver.count)
-    }
-
-    private fun typeChatMessage() {
-        try {
-            SoundUtils.playReceiveChatMessageSound()
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-
-    }
-
-    private fun typeCompensationRequest(remoteMessage: RemoteMessage) {
-        val compensationId = remoteMessage.data[NOTIFICATION_COMPENSATION_ID_KEY]
-        NotificationPrefs.setNotificationType(NotificationType.COMPENSATION_REQUEST)
-        NotificationPrefs.setParameter(NOTIFICATION_COMPENSATION_ID, compensationId)
-        sendNotification(remoteMessage)
-
+    private fun onUserOrderPaid(orderId: String?) {
+//        val intent = Intent(USER_ORDER__PAID_CONFIRMATION)
+        SignalRService.getInstance()?.userOrderPaidConfirmation?.postValue(JsonObject().apply { addProperty("orderId" , orderId) })
+//        intent.putExtra(OrderContants.EXTRA_ORDER_ID , orderId)
+//        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(intent)
     }
 
 
     private fun onWalletUpdated() {
         val mainActivityIntent = Intent(PAYMENT)
-        androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
+        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
     }
 
-    private fun orderCancelledBySystem() {
-        val mainActivityIntent = Intent(ORDER_CANCELED_BY_SYSTEM)
-        androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
+    private fun orderCancelledBySystem(remoteMessage: RemoteMessage) {
+        Timber.e("orderCancelledBySystem $remoteMessage")
+
+        signalRService.orderedCanceled.postValue(remoteMessage.data["orderId"])
+
+//        val mainActivityIntent = Intent(ORDER_CANCELED_BY_SYSTEM).putExtra("fcmOrderId", remoteMessage.data["orderId"])
+//        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
     }
 
     private fun NewOrder(remoteMessage: RemoteMessage) {
-        val mainActivityIntent = Intent(NEW_ORDER).putExtra("fcmOrderId", remoteMessage.data["orderId"])
-        androidx.localbroadcastmanager.content.LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
+        Timber.e("NewOrder ${remoteMessage.data}")
+        try {
+            signalRService.addToOrderQueue.postValue(Gson().fromJson(remoteMessage.data["order"] , OrderModel::class.java))
+        }catch (ex : java.lang.Exception){}
+
+
+//        val mainActivityIntent = Intent(NEW_ORDER).putExtra("fcmOrderId", remoteMessage.data["orderId"])
+//        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
     }
 
     @SuppressLint("WrongConstant")
     private fun sendNotification(remoteMessage: RemoteMessage) {
+
         val intent = Intent(this, MainActivity::class.java)
 
         intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+        intent.putExtra(ORDER_ID, remoteMessage.data["orderId"])
         intent.putExtra("notificationType", remoteMessage.data["notificationType"])
         if (remoteMessage.data["notificationType"] == NotificationType.CHAT_MESSAGE) {
             FastSave.getInstance().saveString(NOTIFICATION_TYPE, remoteMessage.data["notificationType"])
-            FastSave.getInstance().saveString(ORDER_ID, remoteMessage.data["orderId"])
         }
 
 
@@ -231,44 +308,39 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
         if (remoteMessage.data["notificationType"] != NEW_ORDER) {
 
-//            withSound = true
-//            notificationSound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
-//            try {
-//                setNotificationBuilder(withSound, remoteMessage, pendingIntent)
-//            } catch (e: KotlinNullPointerException) {
-//                e.printStackTrace()
-//            }
-
-            withSound = false
+            withSound = true
+            notificationSound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
             try {
-                val notificationSound = Uri.parse(SoundUtils.uriString + R.raw.ring_tone_new_order)
-                val ringTone = RingtoneManager.getRingtone(NashmiApplication.instance, notificationSound)
                 setNotificationBuilder(withSound, remoteMessage, pendingIntent)
-                ringTone.play()
             } catch (e: KotlinNullPointerException) {
                 e.printStackTrace()
             }
 
-
         } else if (remoteMessage.data["notificationType"] != PAYMENT) {
             withSound = false
+
             try {
                 val notificationSound = Uri.parse(SoundUtils.uriString + R.raw.send_chat_message)
                 val ringTone = RingtoneManager.getRingtone(NashmiApplication.instance, notificationSound)
 
                 setNotificationBuilder(withSound, remoteMessage, pendingIntent)
                 ringTone.play()
-            } catch (e: KotlinNullPointerException) {
-                e.printStackTrace()
-            }
-        } else {
-            withSound = false
-            try {
-                setNotificationBuilder(withSound, remoteMessage, pendingIntent)
+
+                onWalletUpdated()
+
             } catch (e: KotlinNullPointerException) {
                 e.printStackTrace()
             }
 
+        } else {
+            withSound = false
+
+            try {
+                setNotificationBuilder(withSound, remoteMessage, pendingIntent)
+
+            } catch (e: KotlinNullPointerException) {
+                e.printStackTrace()
+            }
         }
 
         val ringTone = RingtoneManager.getRingtone(this, notificationSound)
@@ -291,9 +363,8 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                 notificationChannel.setSound(notificationSound, attributes)
                 notificationChannel.lockscreenVisibility = Notification.VISIBILITY_PUBLIC
                 notificationChannel.vibrationPattern = longArrayOf(100, 200, 300, 400, 500, 400, 300, 200, 400)
-                assert(notificationManager != null)
-                notificationBuilder!!.setChannelId(NOTIFICATION_CHANNEL_ID)
-                notificationBuilder!!.build().flags = NotificationCompat.PRIORITY_HIGH
+                notificationBuilder?.setChannelId(NOTIFICATION_CHANNEL_ID)
+                notificationBuilder?.build()?.flags = NotificationCompat.PRIORITY_HIGH
                 notificationManager.createNotificationChannel(notificationChannel)
 
             }
@@ -310,20 +381,16 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
     private fun setNotificationBuilder(withSound: Boolean, remoteMessage: RemoteMessage, pendingIntent: PendingIntent) {
         if (withSound) {
             notificationBuilder = NotificationCompat.Builder(this, CHANNEL_ID2)
+                    .setLargeIcon(BitmapFactory.decodeResource(resources, R.mipmap.ic_launcher))
                     .setSmallIcon(R.drawable.ic_notification)
-                    .setLargeIcon(BitmapFactory.decodeResource(this.resources,
-                            R.mipmap.ic_launcher))
-                    .setContentTitle(remoteMessage.notification!!.title)
-                    .setContentText(remoteMessage.notification!!.body)
+                    .setContentTitle(remoteMessage.notification?.title)
+                    .setContentText(remoteMessage.notification?.body)
                     .setAutoCancel(true)
                     .setOngoing(false)
                     .setLights(Color.RED, 1000, 1000)
                     .setDefaults(DEFAULT_SOUND and DEFAULT_VIBRATE and Notification.DEFAULT_LIGHTS)
                     .setVibrate(longArrayOf(1000, 1000, 1000, 1000, 1000))
-
-                    //this addition
                     .setSound(notificationSound)
-
                     .setContentIntent(pendingIntent)
                     .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                     .setPriority(NotificationCompat.PRIORITY_MAX)
@@ -331,11 +398,10 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
 
         } else {
             notificationBuilder = NotificationCompat.Builder(this, CHANNEL_ID2)
+                    .setLargeIcon(BitmapFactory.decodeResource(this.resources, R.mipmap.ic_launcher))
                     .setSmallIcon(R.drawable.ic_notification)
-                    .setLargeIcon(BitmapFactory.decodeResource(this.resources,
-                            R.mipmap.ic_launcher))
-                    .setContentTitle(remoteMessage.notification!!.title)
-                    .setContentText(remoteMessage.notification!!.body)
+                    .setContentTitle(remoteMessage.notification?.title)
+                    .setContentText(remoteMessage.notification?.body)
                     .setAutoCancel(true)
                     .setOngoing(false)
                     .setLights(Color.RED, 1000, 1000)
@@ -347,7 +413,60 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
                     .setStyle(androidx.media.app.NotificationCompat.MediaStyle())
 
         }
+    }
 
+
+    fun createChatMessageJson(dataString: String?): JsonObject? {
+
+        /*
+        * {
+          "zza": {
+            "mMap": {
+              "google.delivered_priority": "normal",
+              "google.sent_time": 1595718510949,
+              "google.ttl": 180,
+              "google.original_priority": "normal",
+              "gcm.notification.e": "1",
+              "orderId": "5d39d320-d95e-4fc8-9cc9-8db6399a2c5e",
+              "gcm.notification.sound": "default",
+              "gcm.notification.title": "رسالة جديدة! (2007260036ZIRK)",
+              "from": "136138935454",
+              "gcm.notification.sound2": "client_courier_chat",
+              "google.message_id": "0:1595718510953750%47b3465e47b3465e",
+              "gcm.notification.body": "Hamza : dgbkbf",
+              "message": "{\"MessageDate\":\"2020-07-25T23:08:30.8602695Z\",\"Message\":\"dgbkbf\",\"SenderName\":\"Hamza\",\"SenderType\":1,\"ImageUrl\":\"\",\"OrderId\":\"5d39d320-d95e-4fc8-9cc9-8db6399a2c5e\",\"SenderId\":\"8691a521-9102-4ced-b1f9-28150a8d3f0f\",\"ImageBase64\":\"\",\"VoiceNoteBase64\":\"\",\"IsDriver\":true,\"ConnectionId\":\"R0fxDXggwuu3-PcqN4FE_Q\",\"Type\":1,\"SenderImageUrl\":\"UsersProfileImages\\/5506c860-32ad-4f11-982c-512d9269e244.jpg\",\"Location\":{\"Latitude\":0.0,\"Longitude\":0.0},\"ReceiverIds\":[\"8691a521-9102-4ced-b1f9-28150a8d3f0f\",\"bc84081d-e9fa-471f-8bb9-a89a2db91dec\",\"00000000-0000-0000-0000-000000000000\"]}",
+              "google.c.a.e": "1",
+              "google.c.sender.id": "136138935454",
+              "notificationType": "0",
+              "collapse_key": "com.mnasat.nashmi.courier"
+            }
+          }
+}
+        * */
+
+        val data = Gson().fromJson(dataString  , JsonObject::class.java)
+
+        val jsonObject = JsonObject()
+
+        jsonObject.addProperty("orderId" , data["OrderId"].asString )
+        jsonObject.addProperty("connectionId" , data["ConnectionId"]?.asString )
+        jsonObject.addProperty("type" , data["Type"]?.asString )
+        jsonObject.addProperty("isDriver" , data["IsDriver"]?.asString )
+        jsonObject.addProperty("messageDate" , data["MessageDate"]?.asString )
+        jsonObject.addProperty("senderName" , data["SenderName"]?.asString )
+        jsonObject.addProperty("senderType" , data["SenderType"]?.asString )
+        jsonObject.addProperty("senderImageUrl" , data["SenderImageUrl"]?.asString )
+        jsonObject.addProperty("message" , data["Message"]?.asString )
+        jsonObject.addProperty("imageUrl" , data["ImageUrl"]?.asString )
+        jsonObject.addProperty("voiceNoteUrl" , data["VoiceNoteUrl"]?.asString )
+        jsonObject.add("location" , JsonObject().apply {
+
+            addProperty("latitude" , data["Latitude"]?.asString)
+            addProperty("longitude" , data["Longitude"]?.asString)
+        } )
+
+
+        return jsonObject
     }
 
 

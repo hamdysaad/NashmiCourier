@@ -1,0 +1,100 @@
+package com.mnasat.nashmi.courier.revamp.home.order_details
+
+import android.os.Bundle
+import android.view.View
+import androidx.lifecycle.Observer
+import base.shgardi.basestructure.data_layer.Status
+import com.google.android.gms.maps.OnMapReadyCallback
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.revamp.order.order_details.OrderDetailsViewModel
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.revamp.home.map.MapHomeFragment
+import com.mnasat.nashmi.courier.revamp.order.OrderType
+import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
+import com.mnasat.nashmi.courier.utilis.*
+import org.koin.androidx.viewmodel.ext.android.viewModel
+
+class MapOrderDetailsFragment : MapHomeFragment(), OnMapReadyCallback, FragmentLifecycle {
+
+    var deliveryFeeFromOrderQueue: Double? = null
+    val orderDetailsViewModel : OrderDetailsViewModel by viewModel()
+
+    override val layoutRes: Int
+        get() = R.layout.fragment_home
+
+    override fun initUI(savedInstanceState: Bundle?) {
+        super.initUI(savedInstanceState)
+        addObservers()
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        checkOrderFromQueue()
+    }
+
+    private fun checkOrderFromQueue() {
+
+        val orderId = arguments?.getString(ORDER_ID_LIST_QUEUE)
+         deliveryFeeFromOrderQueue = arguments?.getDouble(DELIVERY_FEE_ORDER_INTEGRATION)
+        isFromQueue = arguments?.getBoolean(ORDER_IS_FROM_QUEUE) ?: false
+
+
+
+        if (orderId == null) {
+            showOrderNotFoundError()
+            return
+        }
+
+        orderDetailsViewModel.fetchOrder(orderId)
+
+    }
+
+     fun addObservers() {
+
+        orderDetailsViewModel.orderDetailsRes.observe(viewLifecycleOwner, Observer {
+
+            it ?: return@Observer
+
+            hideDialogLoading()
+
+            when(it.status ){
+
+                Status.LOADING -> {showDialogLoading()}
+
+                Status.SUCCESS -> {
+                    model.orderModel = it.data
+                    if(it.data?.orderType == OrderType.INTEGRATION.type){
+                        model.orderModel?.deliveryFee = deliveryFeeFromOrderQueue
+                        it.data?.deliveryFee = deliveryFeeFromOrderQueue
+                    }
+//                    showSuccessMsgDialog("success")
+                    addOrderDetailsPandelView(it.data)
+                }
+
+                else -> {showErrorMsgDialog(it.message)}
+            }
+        })
+    }
+
+    override fun observeOrderReceive() {}
+
+    override fun navigateToOrderProcess(orderId: String?) {
+        val activity = activity
+        if (activity is MainActivity) {
+            activity.navController?.popBackStack()
+            activity.navigateToOrderProcessFragment(orderId)
+        }
+    }
+
+    override fun navigateToOrderPanel() {
+
+        super.navigateToOrderPanel()
+
+        val activity = activity
+        if (activity is MainActivity) {
+            activity.onBackPressed()
+        }
+
+    }
+
+}

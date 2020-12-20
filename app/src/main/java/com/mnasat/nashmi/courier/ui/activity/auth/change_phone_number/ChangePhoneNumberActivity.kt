@@ -40,6 +40,7 @@ class ChangePhoneNumberActivity : BaseActivity(), View.OnClickListener {
         setContentView(R.layout.activity_change_phone_number)
 
         user = PrefsUtils.getUserInfo(this)
+        tvNewCountryCode.setCustomMasterCountries(customCountryCodes)
 
         viewModel = ViewModelProviders.of(this).get(AuthViewModel::class.java)
         dialog = SpotsDialog

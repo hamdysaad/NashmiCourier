@@ -7,14 +7,19 @@
     <color name="black">#000000</color>
     <color name="transparent_black_header">#E6000000</color>
     <color name="trolleygrey">#7f7f7f</color>
+    <color name="junglegreen">#303030</color>
     <color name="paynegrey">#535d7e</color>
     <color name="liver">#4a4a4a</color>
     <color name="taupegray">#8e8e8e</color>
     <color name="platinum">#e1e1e1</color>
     <color name="outer_space">#4a4a4a</color>
+    <color name="davy_grey">#5c5c5c</color>
     <color name="gainsboro">#dadaed</color>
+    <color name="gold_new">#d99204</color>
     <color name="darkgray">#a2a6b3</color>
+    <color name="jungle_green">#303030</color>
     <color name="mango_tango">#fe772f</color>
+    <color name="silver_2">#bebebe</color>
     <color name="slategray">#757d98</color>
     <color name="manatee">#9b9b9b</color>
     <color name="outerspace">#4d4d4d</color>
@@ -24,6 +29,8 @@
     <color name="gainsboro_1">#dcdcdc</color>
     <color name="platinum_1">#e6e6e6</color>
     <color name="silver">#b9b9b9</color>
+    <color name="trolley_grey">#7e7e7e</color>
+    <color name="dark_jungle_green">#1a1a1a</color>
     <color name="oxford_blue">#142c48</color>
     <color name="silver_1">#FFBFBFBF</color>
     <color name="unitednationsblue">#5282f0</color>
@@ -33,6 +40,7 @@
     <color name="bronze">#d78b27</color>
     <color name="dimgray">#666666</color>
     <color name="taupe">#333333</color>
+    <color name="taupe_2">#3c3c3c</color>
     <color name="dimgray_1">#656565</color>
     <color name="munsell">#f0f0f0</color>
     <color name="dimgray_2">#686868</color>
@@ -136,6 +144,11 @@
     <color name="red_new_dimmed">#ADD90000</color>
     <color name="orange_dimmed">#A3FBB200</color>
     <color name="uclagold">#ffb300</color>
+    <color name="dim_gray">#6E6E6E</color>
+    <color name="color_top_up">#303030</color>
+    <color name="davy_gray2">#5e5e5e</color>
+    <color name="mid_jungle_green">#5e5e5e</color>
+    <color name="inactive_gray">#DAD8D8</color>
 
 
 </resources>

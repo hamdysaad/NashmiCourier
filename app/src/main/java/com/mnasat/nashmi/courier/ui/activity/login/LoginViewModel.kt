@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.MutableLiveData
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
+import base.shgardi.basestructure.App_base.auth.Auth
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.fcm.FCMManager
@@ -15,12 +16,16 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import org.koin.core.KoinComponent
+import org.koin.core.inject
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 
 
-class LoginViewModel(application: Application) : AndroidViewModel(application) {
+class LoginViewModel(application: Application) : AndroidViewModel(application) , KoinComponent{
+
+    val auth : Auth by inject()
 
     var tokenMutableLiveData = MutableLiveData<String>().default("")
     var refreshTokenMutableLiveData = MutableLiveData<String>().default("")
@@ -36,12 +41,14 @@ class LoginViewModel(application: Application) : AndroidViewModel(application) {
     private var myJob: Job? = null
 
 
-    fun addUser(user: User) {
+    fun addUser(user: User, verificationId: String? = null) {
 
         val loginRequest = LoginRequest()
         loginRequest.phoneNumber = user.phoneNumber
         loginRequest.userType = USER_TYPE
         loginRequest.deviceType = DEVICE_TYPE
+        if(verificationId?.isNotEmpty() == true)
+        loginRequest.userVerificationId = verificationId
 
         myJob = CoroutineScope(Dispatchers.Main).launch {
             //call retrofit
@@ -78,6 +85,15 @@ class LoginViewModel(application: Application) : AndroidViewModel(application) {
                         refreshTokenMutableLiveData.value = loginResponse.response.refreshToken
                         FastSave.getInstance().saveString(REFRESH_TOKEN,loginResponse.response.refreshToken)
                         Log.d("LoginViewModel", "refresh token: " + loginResponse.response.refreshToken)
+
+
+                        //Save Access token
+                        auth.saveAuthData(auth.getAuthData()?.also {
+                            it.accessToken  = loginResponse.response.access_token
+                            it.refreshToken  = loginResponse.response.refreshToken
+                        })
+
+
 
                         isLogin.value = loginResponse.message
                         observableLoginResponse.value = loginResponse

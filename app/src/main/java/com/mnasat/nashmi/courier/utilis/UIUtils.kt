@@ -1,12 +1,12 @@
 package com.mnasat.nashmi.courier.utilis
 
+import android.Manifest
 import android.app.Activity
-import android.app.AlertDialog
 import android.app.Application
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
-import android.media.AudioManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -27,6 +27,7 @@ import android.widget.RadioButton
 import android.widget.TextView
 import android.widget.Toast
 import androidx.annotation.ColorRes
+import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProviders
@@ -64,6 +65,37 @@ fun enableFullScreen(activity: androidx.fragment.app.FragmentActivity?) {
 
 }
 
+fun goToWhatsapp(context: Context, number: String, text: String) {
+    try {
+        val uri = Uri.parse("smsto:$number")
+        val i = Intent(Intent.ACTION_SENDTO, uri)
+        i.putExtra("sms_body", text)
+        i.setPackage("com.whatsapp")
+        context.startActivity(i)
+    } catch (e: Exception) {
+        doToast(context, "Whatsapp not installed")
+    }
+
+}
+
+fun goToWhatsappIfNotInContacts(context: Context, phoneNumber: String?) {
+        val url = "https://api.whatsapp.com/send?phone=$phoneNumber"
+        val i = Intent(Intent.ACTION_VIEW)
+        i.data = Uri.parse(url)
+        context.startActivity(i)
+//    try {
+//        val i = Intent(Intent.ACTION_SEND)
+//        i.setType("text/plain")
+//        i.putExtra(Intent.EXTRA_TEXT, text)
+//        i.putExtra("jid", number + "@s.whatsapp.net")
+//        i.setPackage("com.whatsapp")
+//        context.startActivity(i)
+//
+//    } catch (e: Exception) {
+//        doToast(context, "Whatsapp not installed")
+//    }
+}
+
 
 fun restartToActivity(context: Context) {
 //    val mStartActivity = Intent(context, LoginActivity::class.java)
@@ -74,7 +106,7 @@ fun restartToActivity(context: Context) {
 //    exitProcess(0)
 
     val intent = Intent(context, LoginActivity::class.java)
-    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
     context?.startActivity(intent)
 }
 
@@ -86,63 +118,6 @@ fun disableFullScreen(activity: androidx.fragment.app.FragmentActivity?) {
     activity.window!!.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_VISIBLE or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
 
 
-}
-
-fun openAccessNotification(activity: Activity) {
-    // Initialize a new instance of
-    val builder = AlertDialog.Builder(activity)
-
-    // Set the alert dialog title
-    builder.setTitle(activity.getString(R.string.app_name))
-
-    // Display a message on alert dialog
-    builder.setMessage(activity.getString(R.string.access_do_not_disturb))
-
-    // Set a positive button and its click listener on alert dialog
-    builder.setPositiveButton(activity.getString(R.string.confirm)) { dialog, which ->
-        NotificationUtils.openNotificationsSettings(activity)
-    }
-
-
-    // Display a neutral button on alert dialog
-    builder.setNeutralButton(activity.getString(R.string.cancel)) { dialog, _ ->
-        dialog.dismiss()
-    }
-
-    // Finally, make the alert dialog using builder
-    val dialog: AlertDialog = builder.create()
-
-    // Display the alert dialog on app interface
-    dialog.show()
-}
-
-fun disableDoNotDisturbMode(activity: Activity) {
-    // Initialize a new instance of
-    val builder = AlertDialog.Builder(activity)
-
-    // Set the alert dialog title
-    builder.setTitle(activity.getString(R.string.app_name))
-
-    // Display a message on alert dialog
-    builder.setMessage(activity.getString(R.string.disable_do_not_disturb))
-
-    // Set a positive button and its click listener on alert dialog
-    builder.setPositiveButton(activity.getString(R.string.confirm)) { dialog, which ->
-        val am: AudioManager = activity.getSystemService(Context.AUDIO_SERVICE) as AudioManager
-        am.ringerMode = AudioManager.RINGER_MODE_NORMAL
-    }
-
-
-    // Display a neutral button on alert dialog
-    builder.setNeutralButton(activity.getString(R.string.cancel)) { dialog, _ ->
-        dialog.dismiss()
-    }
-
-    // Finally, make the alert dialog using builder
-    val dialog: AlertDialog = builder.create()
-
-    // Display the alert dialog on app interface
-    dialog.show()
 }
 
 
@@ -357,8 +332,8 @@ fun hideKeyboardFromActivity(activity: Activity) {
     activity.window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN)
 }
 
-fun doToast(context: Context, message: String) {
-    Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+fun doToast(context: Context, message: String , duration : Int = Toast.LENGTH_SHORT) {
+    Toast.makeText(context, message, duration).show()
 }
 
 
@@ -393,26 +368,34 @@ fun restartApp(activity: Application) {
 }
 
 
-fun makeCall(activity: Activity, phoneNumber: String?) {
+fun makeCall(activity: Activity, phoneNumber: String) {
 
     if (hasCallPermission(activity)) {
-        val intent = Intent(Intent.ACTION_CALL)
-        intent.data = Uri.parse("tel:$phoneNumber")
-        activity.startActivity(intent)
+        call(activity, phoneNumber)
     } else {
         return
     }
 }
 
-fun makeCallInFragment(activity: Activity, phoneNumber: String?, fragment: Fragment) {
+fun makeCallInFragment(activity: Activity, phoneNumber: String, fragment: Fragment) {
 
     if (checkCallPermissionInFragment(activity, fragment)) {
-        val intent = Intent(Intent.ACTION_CALL)
-        intent.data = Uri.parse("tel:$phoneNumber")
-        activity.startActivity(intent)
+        call(activity, phoneNumber)
     } else {
         return
     }
+}
+
+fun call(activity: Activity, phoneNumber: String) {
+
+    val intent = Intent(Intent.ACTION_CALL)
+    intent.data = Uri.parse("tel:$phoneNumber")
+
+    if (ActivityCompat.checkSelfPermission(activity, Manifest.permission.CALL_PHONE) != PackageManager.PERMISSION_GRANTED) {
+        return
+    }
+    activity.startActivity(intent)
+
 }
 
 fun setAppViewDirection(): Int {

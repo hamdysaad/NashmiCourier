@@ -95,7 +95,7 @@ object PolygonUtils {
         return allLatLngs
     }
 
-    fun drawPolygonsGeometryMap(map: GoogleMap, geometries: List<Geometries>): MutableMap<String, List<LatLng>> {
+    fun drawPolygonsGeometryMap(map: GoogleMap?, geometries: List<Geometries>): MutableMap<String, List<LatLng>> {
         val areas = mutableMapOf<String, List<LatLng>>()
 
         geometries.forEachIndexed { index, geometrie ->
@@ -109,7 +109,7 @@ object PolygonUtils {
             }
 
             try {
-                map.addPolyline(PolylineOptions()
+                map?.addPolyline(PolylineOptions()
                         .addAll(area)
                         .width(4f)
                         .color(ContextCompat.getColor(NashmiApplication.instance!!.applicationContext, R.color.yellow_orange)))

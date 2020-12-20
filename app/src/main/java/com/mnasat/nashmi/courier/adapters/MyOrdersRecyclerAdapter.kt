@@ -51,14 +51,19 @@ class MyOrdersRecyclerAdapter(var myOrderList: ArrayList<Item>, var mContext: Co
         when (myOrderList[position].orderType) {
             ORDER_PACKAGE -> setRootAndDateBackground(holder,R.drawable.my_orders_cell_international_yellow_bg,R.drawable.date_rounded_orange_corners)
             EXTRA_FEES -> setRootAndDateBackground(holder,R.drawable.my_orders_cell_darkpink_bg,R.drawable.date_rounded_darkpink_corners)
-            OrderType.MERCHANT -> setRootAndDateBackground(holder,R.drawable.my_orders_cell_pharmacy_bg,R.drawable.date_rounded_merchant_corners)
-            OrderType.PHARMACY -> setRootAndDateBackground(holder,R.drawable.my_orders_cell_merchant_bg,R.drawable.date_rounded_merchant_corners)
+            OrderType.MERCHANT -> setRootAndDateBackground(holder,R.drawable.my_orders_cell_merchant_bg,R.drawable.date_rounded_merchant_corners)
+            OrderType.PHARMACY -> setRootAndDateBackground(holder,R.drawable.my_orders_cell_pharmacy_bg,R.drawable.date_rounded_pharmacy_corners)
+            OrderType.GROCERY -> setRootAndDateBackground(holder,R.drawable.my_orders_cell_grocery_bg,R.drawable.date_rounded_grocery_corners)
             else -> setRootAndDateBackground(holder,R.drawable.my_orders_cell_yellow_bg,R.drawable.date_rounded_corners)
         }
 
         holder.tvName.text = myOrderList[position].orderNumber
         holder.tvPrice.text = myOrderList[position].finalTotal.toString().plus(" ").plus(mContext.getString(R.string.sar))
-        holder.tvPickUp.text = myOrderList[position].pickupDetails
+        holder.tvPickUp.text = when(myOrderList[position].orderType){
+            OrderType.PHARMACY -> mContext.getString(R.string.nearest_pharmacy)
+            OrderType.GROCERY -> mContext.getString(R.string.nearest_pharmacy)
+            else -> myOrderList[position].pickupDetails
+        }
         holder.tvDistination.text = myOrderList[position].dropOffDetails
         holder.tvRecived.text = setOrderStatusText(myOrderList[position].orderStatus.toString(), mContext)
 

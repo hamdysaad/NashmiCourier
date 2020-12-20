@@ -1,16 +1,16 @@
 package com.mnasat.nashmi.courier.ui.fragment.complain_current_order
 
 import android.content.Context
+import android.content.pm.PackageManager
 import android.os.Bundle
+import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.core.content.ContextCompat
-import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
-import com.appizona.yehiahd.fastsave.FastSave
 import com.jakewharton.rxbinding.widget.RxTextView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.ComplainReasonsAdapter
@@ -19,11 +19,14 @@ import com.mnasat.nashmi.courier.model.complain_reasons.Response
 import com.mnasat.nashmi.courier.model.complains.ComplainsModel
 import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.ComplainCustomDialog
-import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
 import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
+import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper
 import kotlinx.android.synthetic.main.layout_complain_order.*
+import pl.aprilapps.easyphotopicker.EasyImage
 import rx.android.schedulers.AndroidSchedulers
+import java.lang.Exception
 import java.util.concurrent.TimeUnit
 
 class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, View.OnClickListener {
@@ -41,7 +44,7 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
             }
 
             ibCall -> {
-                makeCall(requireActivity(), supportCallNumber)
+                supportCallNumber?.let { activity?.let { it1 -> makeCallInFragment(it1, it, this) } }
             }
 
             ibChat -> {
@@ -70,16 +73,16 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
     }
 
     private var mListener: OnComplainRunningOrderInteractionListener? = null
-    private var orderNumber: String? = ""
-    private var orderId: String? = ""
-    private var complainReasonId: String? = ""
-    private var supportCallNumber: String? = ""
-    private var orderType = 0
+    private var orderNumber  : String ? = null
+    private var orderId  : String ? = null
+    private var complainReasonId : String ? = null
+    private var supportCallNumber : String ? = null
+    private var orderType : Int ? = null
     private lateinit var viewModel: SuggestAndComplainViewModel
     private var modelRequest: ComplainsModel? = null
     private var complainReasonsAdapter: ComplainReasonsAdapter? = null
     private var reasonsList: ArrayList<Response> = ArrayList()
-    private var complainTitle: String? = ""
+    private var complainTitle = ""
     private var isValidDescription = false
     private var isValidReason = false
 
@@ -90,10 +93,11 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
 
         viewModel = ViewModelProviders.of(this).get(SuggestAndComplainViewModel::class.java)
 
-        orderNumber = requireArguments().getString(ORDER_NUMBER)!!
-        orderId = requireArguments().getString(ORDER_ID) ?: FastSave.getInstance().getString(ORDER_ID, "")
-        orderType = requireArguments().getInt(ORDER_TYPE)
-        supportCallNumber = requireArguments().getString(PHONE_NUMBER)!!
+        orderNumber = arguments?.getString(ORDER_NUMBER)
+        orderId = arguments?.getString(ORDER_ID)
+        orderType = arguments?.getInt(ORDER_TYPE)
+        supportCallNumber = arguments?.getString(PHONE_NUMBER)
+
 
         return rootView
     }
@@ -111,7 +115,7 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
         if (NetworkingUtils.isNetworkConnected) {
-            viewModel.getComplainReasonsList(orderType)
+            orderType?.let { viewModel.getComplainReasonsList(it) }
         }
 
         observeComplainReasons()
@@ -147,14 +151,14 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
             if (it == null) return@Observer
 
             val complainDialog = ComplainCustomDialog()
-            complainDialog.showComplainDialog(orderNumber, requireActivity())
+            orderNumber?.let { it1 -> complainDialog.showComplainDialog(it1, requireActivity()) }
         })
     }
 
 
     private fun initComplainReasonsList() {
         rvComplainReasons?.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(context)
-        complainReasonsAdapter = ComplainReasonsAdapter(requireActivity(), reasonsList, this)
+        complainReasonsAdapter = activity?.let { ComplainReasonsAdapter(it, reasonsList, this) }
         rvComplainReasons?.adapter = complainReasonsAdapter
     }
 
@@ -172,10 +176,9 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
         super.onAttach(context)
         if (context is OnComplainRunningOrderInteractionListener) {
             mListener = context
+        } else {
+            throw RuntimeException(context.toString() + " must implement OnFragmentInteractionListener")
         }
-//        else {
-//            throw RuntimeException(context.toString() + " must implement OnFragmentInteractionListener")
-//        }
     }
 
     override fun onDetach() {
@@ -186,6 +189,17 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
 
     interface OnComplainRunningOrderInteractionListener {
         fun onComplainRunningOrderInteraction()
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+
+        when (requestCode) {
+            REQUEST_CALL_PERMISSIONS -> {
+                orderId?.let { call(requireActivity(), it) }
+            }
+        }
+
     }
 
 }

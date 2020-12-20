@@ -1,6 +1,8 @@
 package com.mnasat.nashmi.courier.service.signalr.enums
 
 enum class SocketMethodListener(var method: String) {
+    BroadcastDriverLocationMobile("BroadcastDriverLocationMobile"),
+    OrderRequested("OrderRequested"),
     RECEIVED_ORDER("RecievedOrder"),
     RECEIVE_MESSAGE("ReceiveMessage"),
     DRIVER_ACCEPTED_ORDER("DriverAcceptedOrder"),
@@ -23,5 +25,6 @@ enum class SocketMethodListener(var method: String) {
     SOCKET_ERROR("SocketError"),
     USER_ORDER_DELIVERED_CONFIRMATION("UserOrderDeliveredConfirmation"),
     USER_ORDER_PAYMENT_TYPE_UPDATED("UserOrderPaymentTypeUpdated"),
-    USER_ORDER__PAID_CONFIRMATION("UserOrderPaidConfirmation")
+    USER_ORDER__PAID_CONFIRMATION("UserOrderPaidConfirmation"),
+    ORDER_DROP_OFF_UPDATED("OrderUpdated")
 }

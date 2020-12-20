@@ -1,0 +1,1695 @@
+<?xml version="1.0" encoding="utf-8"?><!--<layout-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layoutDirection="locale"
+    android:orientation="vertical"
+    android:textDirection="locale"
+    tools:context=".ui.activity.order_details.OrderDetailsActivity">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                tools:context=".CloseOrderActivity">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/constraintLayout3"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginBottom="25dp"
+                    android:background="@drawable/close_order_bg"
+                    android:elevation="10dp"
+                    android:paddingBottom="30dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="1.0">
+
+                    <include
+                        android:id="@+id/include_view_tool_bar"
+                        layout="@layout/close_order_toolbar"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/headerContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_80sdp"
+                        android:background="@drawable/curved_bottom_background"
+                        android:elevation="5dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/include_view_tool_bar">
+
+                        <ImageButton
+                            android:id="@+id/ibCall"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:layout_marginTop="7dp"
+                            android:layout_marginEnd="27dp"
+                            android:background="@drawable/phone_oval"
+                            android:paddingBottom="7dp"
+                            android:src="@drawable/ic_phone"
+                            android:visibility="gone"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <LinearLayout
+                            android:id="@+id/linearLayout5"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/_10sdp"
+                            android:layout_marginEnd="10dp"
+                            android:orientation="vertical"
+                            app:layout_constraintBottom_toBottomOf="@+id/ivUserPhoto"
+                            app:layout_constraintEnd_toStartOf="@+id/constraintLayout17"
+                            app:layout_constraintStart_toEndOf="@+id/ivUserPhoto"
+                            app:layout_constraintTop_toTopOf="@+id/ivUserPhoto">
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/tvName"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="5dp"
+                                tools:text="Hamdy Saad "
+                                android:textColor="@color/paynegrey"
+                                android:textSize="@dimen/_13ssp"
+                                android:textStyle="bold"
+                                app:layout_constraintBottom_toBottomOf="@+id/ivUserPhoto"
+                                app:layout_constraintStart_toEndOf="@+id/ivUserPhoto"
+                                app:layout_constraintTop_toTopOf="@+id/ivUserPhoto"
+
+                                />
+
+                            <RatingBar
+                                android:id="@+id/rateBar_rate"
+                                style="@style/Widget.AppCompat.RatingBar.Small"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:visibility="visible"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@id/tv_evalute_nashmi_rate" />
+
+                        </LinearLayout>
+
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:id="@+id/imageView11"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:src="@drawable/star"
+                            android:visibility="gone"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintHorizontal_bias="0.5"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/tvRating"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="2dp"
+                            android:visibility="gone"
+                            app:layout_constraintBottom_toBottomOf="@+id/imageView11"
+                            app:layout_constraintStart_toEndOf="@+id/imageView11"
+                            app:layout_constraintTop_toTopOf="@+id/imageView11"
+                            tools:text="4.9" />
+
+                        <de.hdodenhof.circleimageview.CircleImageView
+                            android:id="@+id/ivUserPhoto"
+                            android:layout_width="@dimen/_50sdp"
+                            android:layout_height="@dimen/_50sdp"
+                            android:layout_marginStart="@dimen/_15sdp"
+                            android:src="@drawable/profile_default_image"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/constraintLayout17"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:visibility="visible"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="parent">
+
+                            <View
+                                android:id="@+id/view_separator"
+                                android:layout_width="@dimen/_1sdp"
+                                android:layout_height="match_parent"
+                                android:layout_marginStart="10dp"
+                                android:layout_marginEnd="10dp"
+                                android:background="@color/grey_200"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toStartOf="@+id/image_order_status"
+
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <androidx.appcompat.widget.AppCompatImageView
+                                android:id="@+id/image_order_status"
+                                android:layout_width="@dimen/_20sdp"
+                                android:layout_height="@dimen/_20sdp"
+                                android:layout_marginStart="0dp"
+                                android:layout_marginEnd="0dp"
+                                android:padding="@dimen/_3sdp"
+                                android:scaleType="centerCrop"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toStartOf="@+id/tv_order_status"
+                                app:layout_constraintStart_toStartOf="@id/view_separator"
+
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:srcCompat="@drawable/vector_delivered" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/tv_order_status"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="0dp"
+                                android:maxLines="2"
+                                android:paddingStart="5dp"
+                                android:paddingEnd="5dp"
+                                android:text="@string/order_assigned_to_another_driver2"
+                                android:textSize="@dimen/_12ssp"
+                                android:textStyle="bold"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toEndOf="@id/image_order_status"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/mapContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="130dp"
+                        android:layout_gravity="center_horizontal|center_vertical"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginTop="26dp"
+                        android:layout_marginEnd="16dp"
+                        android:padding="1dp"
+                        app:cardCornerRadius="15dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/headerContainer">
+
+
+                        <fragment
+                            android:id="@+id/fragment_map_pickup_location"
+                            android:name="com.google.android.gms.maps.SupportMapFragment"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent" />
+
+                    </androidx.cardview.widget.CardView>
+
+                    <LinearLayout
+                        android:id="@+id/linearLayout"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="27dp"
+                        android:orientation="vertical"
+                        android:paddingStart="@dimen/_5sdp"
+                        android:paddingEnd="@dimen/_6sdp"
+                        app:layout_constraintEnd_toEndOf="@+id/mapContainer"
+                        app:layout_constraintStart_toStartOf="@+id/mapContainer"
+                        app:layout_constraintTop_toBottomOf="@+id/mapContainer">
+
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/layout_cash_method"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:visibility="visible"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+
+                            >
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_15sdp"
+                                android:text="@string/payment_type"
+                                android:textColor="@color/outer_space"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toEndOf="@id/image_cash_method"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <androidx.appcompat.widget.AppCompatImageView
+                                android:id="@+id/image_cash_method"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/_5sdp"
+                                android:scaleType="centerCrop"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:srcCompat="@drawable/cash_method"
+
+
+                                />
+
+                            <View
+                                android:id="@+id/view5"
+                                android:layout_width="match_parent"
+                                android:layout_height="@dimen/_1sdp"
+                                android:layout_marginTop="@dimen/_5sdp"
+                                android:layout_marginEnd="@dimen/_15sdp"
+                                android:background="@color/grey_200"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+
+
+                                app:layout_constraintTop_toBottomOf="@id/image_cash_method" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/text_view_payment_method"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:layout_marginEnd="15dp"
+                                android:layout_marginBottom="10dp"
+                                android:text="@string/paid_with_cash2"
+                                android:textColor="@color/black"
+                                android:textSize="@dimen/_11ssp"
+                                app:layout_constraintBottom_toTopOf="@+id/view5"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_13sdp">
+
+                            <androidx.constraintlayout.widget.ConstraintLayout
+                                android:id="@+id/layout_destination"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+
+                                >
+
+                                <androidx.appcompat.widget.AppCompatTextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="@dimen/_15sdp"
+                                    android:text="@string/delivery_place"
+                                    android:textColor="@color/outer_space"
+                                    android:textSize="16sp"
+                                    android:textStyle="bold"
+                                    app:layout_constraintBottom_toBottomOf="parent"
+                                    app:layout_constraintStart_toEndOf="@id/image_current_location"
+                                    app:layout_constraintTop_toTopOf="parent" />
+
+                                <androidx.appcompat.widget.AppCompatImageView
+                                    android:id="@+id/image_current_location"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_5sdp"
+                                    android:scaleType="centerCrop"
+                                    app:layout_constraintBottom_toBottomOf="parent"
+                                    app:layout_constraintStart_toStartOf="parent"
+                                    app:layout_constraintTop_toTopOf="parent"
+                                    app:srcCompat="@drawable/icon_vector_current_location"
+
+
+                                    />
+
+
+                            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <androidx.constraintlayout.widget.ConstraintLayout
+                                android:id="@+id/layout_from_container"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/_5sdp"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal"
+                                    app:layout_constraintEnd_toEndOf="parent"
+                                    app:layout_constraintStart_toStartOf="parent"
+                                    app:layout_constraintTop_toTopOf="parent">
+
+                                    <androidx.constraintlayout.widget.ConstraintLayout
+                                        android:id="@+id/layout_from"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="@dimen/_15sdp"
+                                        app:layout_constraintEnd_toEndOf="parent"
+                                        app:layout_constraintStart_toStartOf="parent"
+                                        app:layout_constraintTop_toBottomOf="@id/layout_destination">
+
+                                        <androidx.constraintlayout.widget.ConstraintLayout
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            app:layout_constraintBottom_toBottomOf="parent"
+                                            app:layout_constraintStart_toStartOf="parent"
+                                            app:layout_constraintTop_toTopOf="parent">
+
+                                            <androidx.appcompat.widget.AppCompatImageView
+                                                android:id="@+id/image_from"
+                                                android:layout_width="@dimen/_10sdp"
+                                                android:layout_height="@dimen/_10sdp"
+                                                android:layout_marginTop="@dimen/_9sdp"
+                                                app:layout_constraintBottom_toBottomOf="parent"
+                                                app:layout_constraintStart_toStartOf="parent"
+                                                app:layout_constraintTop_toTopOf="parent"
+                                                app:srcCompat="@drawable/oval"
+
+                                                />
+
+                                            <androidx.appcompat.widget.AppCompatTextView
+                                                android:id="@+id/text_view_from"
+                                                android:layout_width="@dimen/_40sdp"
+                                                android:layout_height="wrap_content"
+                                                android:layout_marginStart="@dimen/_5sdp"
+                                                android:text="@string/from"
+                                                android:textColor="@color/davy_gray2"
+                                                android:textSize="@dimen/_12ssp"
+                                                android:textStyle="bold"
+                                                app:layout_constraintBottom_toBottomOf="parent"
+                                                app:layout_constraintStart_toEndOf="@id/image_from"
+                                                app:layout_constraintTop_toTopOf="parent" />
+
+                                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                                    <androidx.constraintlayout.widget.ConstraintLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="@dimen/_5sdp"
+                                        android:layout_marginTop="@dimen/_10sdp"
+                                        android:background="@drawable/snow_border_bg"
+                                        android:padding="@dimen/_10sdp"
+                                        app:layout_constraintBottom_toBottomOf="parent"
+                                        app:layout_constraintEnd_toEndOf="parent"
+                                        app:layout_constraintStart_toEndOf="@id/layout_from">
+
+                                        <androidx.appcompat.widget.AppCompatTextView
+                                            android:id="@+id/tvPickUp"
+                                            android:layout_width="0dp"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginStart="10dp"
+                                            android:layout_marginEnd="@dimen/_10sdp"
+                                            android:ellipsize="end"
+                                            android:maxLines="3"
+                                            android:textColor="@color/outerspace"
+                                            android:textStyle="bold"
+                                            app:layout_constraintBottom_toBottomOf="parent"
+                                            app:layout_constraintEnd_toStartOf="@id/tv_distance_from"
+                                            app:layout_constraintStart_toStartOf="parent"
+                                            app:layout_constraintTop_toTopOf="parent"
+
+                                            />
+
+                                        <androidx.appcompat.widget.AppCompatTextView
+                                            android:id="@+id/tv_distance_from"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_gravity="end"
+                                            android:layout_marginEnd="@dimen/_1sdp"
+                                            android:text="505km"
+                                            android:visibility="gone"
+                                            android:textColor="@color/silver"
+                                            android:textDirection="locale"
+                                            android:textStyle="bold"
+                                            app:layout_constraintBottom_toBottomOf="parent"
+                                            app:layout_constraintEnd_toEndOf="parent"
+                                            app:layout_constraintStart_toEndOf="@+id/tvPickUp"
+                                            app:layout_constraintTop_toTopOf="parent" />
+
+                                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                                </LinearLayout>
+
+
+                            </androidx.constraintlayout.widget.ConstraintLayout>
+
+                            <View
+                                android:id="@+id/separator_three_lines"
+                                android:layout_width="@dimen/_3sdp"
+                                android:layout_height="@dimen/_70sdp"
+                                android:layout_marginStart="@dimen/_3sdp"
+                                android:layout_marginTop="-57dp"
+                                android:layout_marginBottom="-25dp"
+                                android:background="@drawable/dash_line_from_to"
+                                app:layout_constraintBottom_toTopOf="@id/layout_to_container"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@id/layout_from_container" />
+
+                            <View
+                                android:id="@+id/separator_two_lines"
+                                android:layout_width="@dimen/_3sdp"
+                                android:layout_height="@dimen/_70sdp"
+                                android:layout_marginStart="@dimen/_3sdp"
+                                android:layout_marginTop="-48dp"
+                                android:layout_marginBottom="-25dp"
+                                android:background="@drawable/dash_line_from_to"
+                                android:visibility="gone"
+                                app:layout_constraintBottom_toTopOf="@id/layout_to_container"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@id/layout_from_container" />
+
+                            <View
+                                android:id="@+id/separator_one_line"
+                                android:layout_width="@dimen/_3sdp"
+                                android:layout_height="@dimen/_50sdp"
+                                android:layout_marginStart="@dimen/_3sdp"
+                                android:layout_marginTop="-25dp"
+                                android:layout_marginBottom="-25dp"
+                                android:background="@drawable/dash_line_from_to"
+                                android:visibility="visible"
+                                app:layout_constraintBottom_toTopOf="@id/layout_to_container"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@id/layout_from_container" />
+
+
+                            <LinearLayout
+                                android:id="@+id/layout_to_container"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent">
+
+                                <androidx.constraintlayout.widget.ConstraintLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:paddingTop="10dp">
+
+                                    <androidx.appcompat.widget.AppCompatImageView
+                                        android:id="@+id/image_to"
+                                        android:layout_width="@dimen/_10sdp"
+                                        android:layout_height="@dimen/_10sdp"
+                                        android:layout_marginTop="@dimen/_9sdp"
+                                        app:layout_constraintBottom_toBottomOf="parent"
+                                        app:layout_constraintStart_toStartOf="parent"
+                                        app:layout_constraintTop_toTopOf="parent"
+                                        app:srcCompat="@drawable/oval_dark" />
+
+                                    <androidx.appcompat.widget.AppCompatTextView
+                                        android:id="@+id/text_view_to"
+                                        android:layout_width="@dimen/_40sdp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="@dimen/_5sdp"
+                                        android:text="@string/to"
+                                        android:textColor="@color/davy_gray2"
+                                        android:textSize="@dimen/_12ssp"
+                                        android:textStyle="bold"
+                                        app:layout_constraintBottom_toBottomOf="parent"
+                                        app:layout_constraintStart_toEndOf="@id/image_to"
+                                        app:layout_constraintTop_toTopOf="parent" />
+
+
+                                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                                <androidx.constraintlayout.widget.ConstraintLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="@dimen/_5sdp"
+                                    android:background="@drawable/snow_border_bg"
+                                    android:padding="@dimen/_10sdp"
+                                    app:layout_constraintBottom_toBottomOf="parent"
+                                    app:layout_constraintEnd_toEndOf="parent"
+                                    app:layout_constraintStart_toEndOf="@id/text_view_to"
+                                    app:layout_constraintTop_toTopOf="parent">
+
+                                    <androidx.appcompat.widget.AppCompatTextView
+                                        android:id="@+id/tvDestination"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="10dp"
+                                        android:layout_marginEnd="@dimen/_10sdp"
+                                        android:ellipsize="end"
+                                        android:maxLines="3"
+                                        android:textColor="@color/outerspace"
+                                        android:textStyle="bold"
+                                        app:layout_constraintBottom_toBottomOf="parent"
+                                        app:layout_constraintEnd_toStartOf="@id/tv_distance_to"
+                                        app:layout_constraintStart_toStartOf="parent"
+                                        app:layout_constraintTop_toTopOf="parent" />
+
+                                    <androidx.appcompat.widget.AppCompatTextView
+                                        android:id="@+id/tv_distance_to"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_gravity="end"
+                                        android:layout_marginEnd="@dimen/_1sdp"
+                                        android:text="303Km"
+                                        android:visibility="gone"
+                                        android:textColor="@color/silver"
+                                        android:textDirection="locale"
+                                        android:textStyle="bold"
+                                        app:layout_constraintBottom_toBottomOf="parent"
+                                        app:layout_constraintEnd_toEndOf="parent"
+                                        app:layout_constraintStart_toEndOf="@id/tvDestination"
+                                        app:layout_constraintTop_toTopOf="parent"
+
+                                        />
+
+                                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+
+                    </LinearLayout>
+
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvDistinationDistance"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:visibility="gone"
+                        app:layout_constraintBottom_toBottomOf="@+id/imageView6"
+                        app:layout_constraintEnd_toStartOf="@+id/imageView6"
+                        app:layout_constraintTop_toTopOf="@+id/imageView6"
+                        tools:text="2.5Km" />
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/imageView6"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:visibility="gone"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:srcCompat="@drawable/location_yellow" />
+
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/layout_notes"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/linearLayout">
+
+                        <View
+                            android:id="@+id/view_top_color"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/_10sdp"
+                            android:background="@color/white_smoke"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+
+                            />
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:id="@+id/image_notes"
+                            android:layout_width="@dimen/_20sdp"
+                            android:layout_height="@dimen/_20sdp"
+                            android:layout_marginStart="@dimen/_20sdp"
+                            android:layout_marginTop="@dimen/_11sdp"
+                            android:scaleType="centerCrop"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/view_top_color"
+                            app:srcCompat="@drawable/icon_vector_notes" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/text_notes_title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/_10sdp"
+                            android:layout_marginTop="@dimen/_8sdp"
+                            android:text="@string/notes"
+                            android:textColor="@color/outer_space"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            app:layout_constraintStart_toEndOf="@id/image_notes"
+                            app:layout_constraintTop_toBottomOf="@id/view_top_color" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/text_view_notes"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/_40sdp"
+                            android:layout_marginTop="@dimen/_15sdp"
+                            android:layout_marginEnd="@dimen/_30sdp"
+                            android:background="@drawable/snow_border_bg"
+                            android:gravity="center"
+                            android:padding="@dimen/_5sdp"
+                            android:textColor="@color/outerspace"
+                            android:textSize="@dimen/_13ssp"
+                            android:textStyle="normal"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/text_notes_title"
+
+                            />
+
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <LinearLayout
+                        android:id="@+id/itemsContainer"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="15dp"
+                        android:orientation="vertical"
+                        android:visibility="gone"
+                        app:layout_constraintEnd_toEndOf="@+id/linearLayout"
+                        app:layout_constraintStart_toStartOf="@+id/linearLayout"
+                        app:layout_constraintTop_toBottomOf="@+id/linearLayout">
+
+                        <TextView
+                            android:id="@+id/tvNotesDummy"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:text="@string/notes"
+                            android:textColor="@color/yellow_orange"
+                            android:textSize="15sp"
+                            android:visibility="gone" />
+
+                        <TextView
+                            android:id="@+id/tvNotes"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_marginEnd="16dp"
+                            android:padding="5dp"
+                            android:textColor="@color/outer_space"
+                            android:visibility="gone"
+                            tools:text="1 sea food without food, 1 orange juice without orange so we need to eat" />
+
+                        <TextView
+                            android:id="@+id/tvProductsDummy"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center_horizontal"
+                            android:layout_marginTop="20dp"
+                            android:text="@string/products"
+                            android:textColor="@color/yellow_orange"
+                            android:textSize="15sp" />
+
+                        <!--                        <androidx.recyclerview.widget.RecyclerView-->
+                        <!--                            android:id="@+id/rvMainItemsms"-->
+                        <!--                            android:layout_width="match_parent"-->
+                        <!--                            android:layout_height="wrap_content"-->
+                        <!--                            android:layout_marginStart="22dp"-->
+                        <!--                            android:layout_marginTop="5dp"-->
+                        <!--                            android:layout_marginEnd="22dp"-->
+                        <!--                            android:visibility="visible"-->
+                        <!--                            tools:itemCount="2"-->
+                        <!--                            tools:listitem="@layout/order_list_item">-->
+
+                        <!--                        </androidx.recyclerview.widget.RecyclerView>-->
+
+
+                        <TextView
+                            android:id="@+id/tvExtraStoresDummy"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center_horizontal"
+                            android:layout_marginTop="20dp"
+                            android:text="@string/extra_store"
+                            android:textColor="@color/yellow_orange"
+                            android:textSize="15sp"
+                            android:visibility="gone" />
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="22dp"
+                            android:layout_marginTop="5dp"
+                            android:layout_marginEnd="22dp"
+                            android:visibility="gone"
+                            tools:listitem="@layout/order_list_item">
+
+                        </androidx.recyclerview.widget.RecyclerView>
+
+                    </LinearLayout>
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/layout_products"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_12sdp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/layout_notes"
+
+                        >
+
+                        <View
+                            android:id="@+id/view_top_color_products"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/_10sdp"
+                            android:background="@color/white_smoke"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+
+                            />
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/layout_header_products"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/_20sdp"
+                            android:layout_marginTop="@dimen/_20sdp"
+                            android:orientation="horizontal"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/view_top_color_products"
+                            app:layout_constraintTop_toTopOf="parent"
+
+                            >
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/text_view_products"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_8sdp"
+                                android:text="@string/products"
+                                android:textColor="@color/outer_space"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toEndOf="@id/image_products"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <androidx.appcompat.widget.AppCompatImageView
+                                android:id="@+id/image_products"
+                                android:layout_width="@dimen/_20sdp"
+                                android:layout_height="@dimen/_20sdp"
+                                android:scaleType="centerCrop"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:srcCompat="@drawable/ic_icon_awesome_shopping_cart"
+
+                                />
+
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/_20sdp"
+                            android:layout_marginTop="@dimen/_10sdp"
+                            android:layout_marginEnd="@dimen/_20sdp"
+                            android:background="@drawable/gray_border_bg"
+                            android:paddingBottom="@dimen/_5sdp"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/layout_header_products">
+
+                            <androidx.constraintlayout.widget.ConstraintLayout
+                                android:id="@+id/layout_products_header_view"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/top_corner_gray"
+                                android:paddingStart="@dimen/_15sdp"
+                                android:paddingTop="@dimen/_5sdp"
+                                android:paddingBottom="@dimen/_10sdp"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+
+                                >
+
+                                <androidx.appcompat.widget.AppCompatTextView
+                                    android:id="@+id/text_number"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/quantitiy"
+                                    android:textColor="@color/black"
+                                    android:textSize="@dimen/_13ssp"
+                                    android:textStyle="bold"
+                                    app:layout_constraintBottom_toBottomOf="parent"
+                                    app:layout_constraintStart_toStartOf="parent"
+                                    app:layout_constraintTop_toTopOf="parent"
+
+                                    />
+
+                                <androidx.appcompat.widget.AppCompatTextView
+                                    android:id="@+id/text_category"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="@dimen/_60sdp"
+                                    android:text="@string/category"
+                                    android:textColor="@color/black"
+                                    android:textSize="@dimen/_13ssp"
+                                    android:textStyle="bold"
+                                    app:layout_constraintBottom_toBottomOf="parent"
+                                    app:layout_constraintStart_toEndOf="@id/text_number"
+                                    app:layout_constraintTop_toTopOf="parent" />
+
+
+                            </androidx.constraintlayout.widget.ConstraintLayout>
+
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@+id/rvMainItems"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:visibility="visible"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@id/layout_products_header_view"
+                                tools:itemCount="4"
+                                tools:listitem="@layout/order_list_item" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/text_view_extra_items"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/sharper_border_view_on_way"
+                                android:paddingStart="@dimen/_85sdp"
+                                android:paddingTop="@dimen/_8sdp"
+                                android:paddingBottom="@dimen/_8sdp"
+                                android:text="@string/order_on_way"
+                                android:textColor="@color/outerspace"
+                                android:textSize="@dimen/_13ssp"
+                                android:textStyle="bold"
+                                android:visibility="gone"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@id/rvMainItems"
+
+                                />
+
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@+id/rvExtraStoreItems"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:visibility="gone"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@id/text_view_extra_items"
+                                tools:itemCount="5"
+                                tools:listitem="@layout/order_list_item"
+
+                                />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <TextView
+                        android:id="@+id/tvBill"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="15dp"
+                        android:text="@string/bill"
+                        android:textColor="@color/yellow_orange"
+                        android:textSize="15sp"
+                        android:visibility="gone"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_bias="0.5"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/layout_products" />
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/layout_billing_top_view"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/layout_products">
+
+
+                        <View
+                            android:id="@+id/view_top_color_billing"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/_10sdp"
+                            android:background="@color/white_smoke"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+
+                            />
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:id="@+id/image_billing"
+                            android:layout_width="@dimen/_20sdp"
+                            android:layout_height="@dimen/_20sdp"
+                            android:layout_marginStart="@dimen/_20sdp"
+                            android:layout_marginTop="@dimen/_11sdp"
+                            android:scaleType="centerCrop"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/view_top_color_billing"
+                            app:srcCompat="@drawable/ic_icon_awesome_file_invoice_dollar" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/text_view_billing"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/_10sdp"
+                            android:layout_marginTop="@dimen/_8sdp"
+                            android:text="@string/bill"
+                            android:textColor="@color/outer_space"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            app:layout_constraintStart_toEndOf="@id/image_billing"
+                            app:layout_constraintTop_toBottomOf="@id/view_top_color_billing" />
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/layout_invoice_image_container"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/_20sdp"
+                            android:layout_marginTop="@dimen/_10sdp"
+                            android:layout_marginEnd="@dimen/_20sdp"
+                            android:background="@drawable/gray_border_bg"
+                            android:padding="@dimen/_10sdp"
+                            android:visibility="gone"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/text_view_billing">
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/text_view_billing_pic"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_10sdp"
+                                android:layout_marginTop="@dimen/_8sdp"
+                                android:text="@string/billing_image"
+                                android:textColor="@color/black"
+                                android:textSize="@dimen/_15ssp"
+                                android:textStyle="normal"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+
+                                />
+
+
+                            <com.makeramen.roundedimageview.RoundedImageView xmlns:app="http://schemas.android.com/apk/res-auto"
+                                android:id="@+id/image_view_billing"
+                                android:layout_width="@dimen/_150sdp"
+                                android:layout_height="@dimen/_90sdp"
+                                android:padding="@dimen/_10sdp"
+                                android:src="@drawable/invoice_placeholder_image"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:riv_border_color="#333333"
+                                app:riv_border_width="0dip"
+                                app:riv_corner_radius="@dimen/_10sdp"
+                                app:riv_mutate_background="true"
+                                app:riv_oval="false"
+
+                                />
+
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <include
+                        android:id="@+id/layout_fees_new"
+                        layout="@layout/total_details_card"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:visibility="visible"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/layout_billing_top_view" />
+
+                    <!--                    <LinearLayout-->
+                    <!--                        android:id="@+id/layout_fees_container_merchant"-->
+                    <!--                        android:layout_width="0dp"-->
+                    <!--                        android:layout_height="wrap_content"-->
+                    <!--                        android:layout_marginStart="@dimen/_15sdp"-->
+                    <!--                        android:layout_marginEnd="@dimen/_15sdp"-->
+                    <!--                        android:orientation="vertical"-->
+                    <!--                        app:layout_constraintEnd_toEndOf="@+id/layout_fees_new"-->
+                    <!--                        app:layout_constraintStart_toStartOf="@+id/layout_fees_new"-->
+                    <!--                        app:layout_constraintTop_toBottomOf="@+id/layout_fees_new"-->
+
+                    <!--                        >-->
+
+                    <!--                        &lt;!&ndash; order price&ndash;&gt;-->
+                    <!--                        <androidx.constraintlayout.widget.ConstraintLayout-->
+                    <!--                            android:id="@+id/orderFeeContainer"-->
+                    <!--                            android:layout_width="match_parent"-->
+                    <!--                            android:layout_height="wrap_content"-->
+                    <!--                            android:layout_marginTop="10dp"-->
+                    <!--                            android:background="@drawable/bill_bg"-->
+                    <!--                            android:paddingTop="10dp"-->
+                    <!--                            android:paddingBottom="10dp"-->
+                    <!--                            android:visibility="visible">-->
+
+
+                    <!--                            <ImageView-->
+                    <!--                                android:id="@+id/ivOrderPrice"-->
+                    <!--                                android:layout_width="wrap_content"-->
+                    <!--                                android:layout_height="wrap_content"-->
+                    <!--                                android:layout_marginStart="15dp"-->
+                    <!--                                android:src="@drawable/ic_order_price_dimmed"-->
+                    <!--                                app:layout_constraintBottom_toBottomOf="parent"-->
+                    <!--                                app:layout_constraintStart_toStartOf="parent"-->
+                    <!--                                app:layout_constraintTop_toTopOf="parent" />-->
+
+                    <!--                            <TextView-->
+                    <!--                                android:id="@+id/Fee"-->
+                    <!--                                android:layout_width="wrap_content"-->
+                    <!--                                android:layout_height="wrap_content"-->
+                    <!--                                android:layout_marginStart="10dp"-->
+                    <!--                                android:layout_marginBottom="5dp"-->
+                    <!--                                android:text="@string/order_price"-->
+                    <!--                                android:textColor="@color/cool_gray"-->
+                    <!--                                android:textSize="16sp"-->
+                    <!--                                app:layout_constraintBottom_toBottomOf="parent"-->
+                    <!--                                app:layout_constraintStart_toEndOf="@+id/ivOrderPrice"-->
+                    <!--                                app:layout_constraintTop_toTopOf="parent" />-->
+
+                    <!--                            <View-->
+                    <!--                                android:id="@+id/view5"-->
+                    <!--                                android:layout_width="0dp"-->
+                    <!--                                android:layout_height="1dp"-->
+                    <!--                                android:layout_marginTop="3dp"-->
+                    <!--                                android:background="@color/yellow_orange"-->
+                    <!--                                app:layout_constraintEnd_toEndOf="@+id/Fee"-->
+                    <!--                                app:layout_constraintStart_toStartOf="@+id/Fee"-->
+                    <!--                                app:layout_constraintTop_toBottomOf="@+id/Fee" />-->
+
+                    <!--                            <TextView-->
+                    <!--                                android:id="@+id/tvOrderPrice"-->
+                    <!--                                android:layout_width="wrap_content"-->
+                    <!--                                android:layout_height="wrap_content"-->
+                    <!--                                android:layout_marginEnd="18dp"-->
+                    <!--                                android:paddingStart="10dp"-->
+                    <!--                                android:paddingTop="10dp"-->
+                    <!--                                android:paddingBottom="10dp"-->
+                    <!--                                android:textColor="@color/dimgray"-->
+                    <!--                                android:textSize="16sp"-->
+                    <!--                                app:layout_constraintBottom_toBottomOf="parent"-->
+                    <!--                                app:layout_constraintEnd_toEndOf="parent"-->
+                    <!--                                app:layout_constraintTop_toTopOf="parent"-->
+                    <!--                                tools:text="10 SAR" />-->
+                    <!--                        </androidx.constraintlayout.widget.ConstraintLayout>-->
+
+                    <!--                        &lt;!&ndash; delivery fee&ndash;&gt;-->
+                    <!--                        <androidx.constraintlayout.widget.ConstraintLayout-->
+                    <!--                            android:id="@+id/delviryFeesContainer"-->
+                    <!--                            android:layout_width="match_parent"-->
+                    <!--                            android:layout_height="wrap_content"-->
+                    <!--                            android:layout_marginTop="10dp"-->
+                    <!--                            android:background="@drawable/bill_bg"-->
+                    <!--                            android:paddingTop="10dp"-->
+                    <!--                            android:paddingBottom="10dp"-->
+                    <!--                            android:visibility="visible">-->
+
+
+                    <!--                            <ImageView-->
+                    <!--                                android:id="@+id/imageView17"-->
+                    <!--                                android:layout_width="wrap_content"-->
+                    <!--                                android:layout_height="wrap_content"-->
+                    <!--                                android:layout_marginStart="15dp"-->
+                    <!--                                android:elevation="1dp"-->
+                    <!--                                android:padding="10dp"-->
+                    <!--                                android:src="@drawable/ic_delivery_fee_bill"-->
+                    <!--                                app:layout_constraintBottom_toBottomOf="parent"-->
+                    <!--                                app:layout_constraintStart_toStartOf="parent"-->
+                    <!--                                app:layout_constraintTop_toTopOf="parent"-->
+                    <!--                                tools:ignore="ContentDescription" />-->
+
+                    <!--                            <TextView-->
+                    <!--                                android:id="@+id/tvFee"-->
+                    <!--                                android:layout_width="wrap_content"-->
+                    <!--                                android:layout_height="wrap_content"-->
+                    <!--                                android:layout_marginStart="10dp"-->
+                    <!--                                android:layout_marginBottom="5dp"-->
+                    <!--                                android:text="@string/delivery_fee"-->
+                    <!--                                android:textColor="@color/cool_gray"-->
+                    <!--                                android:textSize="16sp"-->
+                    <!--                                app:layout_constraintBottom_toBottomOf="@+id/imageView17"-->
+                    <!--                                app:layout_constraintStart_toEndOf="@+id/imageView17"-->
+                    <!--                                app:layout_constraintTop_toTopOf="@+id/imageView17" />-->
+
+                    <!--                            <TextView-->
+                    <!--                                android:id="@+id/tvDeliveryFees"-->
+                    <!--                                android:layout_width="wrap_content"-->
+                    <!--                                android:layout_height="wrap_content"-->
+                    <!--                                android:layout_marginEnd="18dp"-->
+                    <!--                                android:textColor="@color/dimgray"-->
+                    <!--                                android:textSize="16sp"-->
+                    <!--                                app:layout_constraintBottom_toBottomOf="parent"-->
+                    <!--                                app:layout_constraintEnd_toEndOf="parent"-->
+                    <!--                                app:layout_constraintTop_toTopOf="parent"-->
+                    <!--                                tools:text="10 SAR" />-->
+                    <!--                        </androidx.constraintlayout.widget.ConstraintLayout>-->
+
+                    <!--                        &lt;!&ndash; extra store fee&ndash;&gt;-->
+                    <!--                        <androidx.constraintlayout.widget.ConstraintLayout-->
+                    <!--                            android:id="@+id/extraStoresContainer"-->
+                    <!--                            android:layout_width="match_parent"-->
+                    <!--                            android:layout_height="wrap_content"-->
+                    <!--                            android:layout_marginTop="10dp"-->
+                    <!--                            android:background="@drawable/bill_bg"-->
+                    <!--                            android:paddingTop="10dp"-->
+                    <!--                            android:paddingBottom="10dp"-->
+                    <!--                            android:visibility="visible">-->
+
+
+                    <!--                            <ImageView-->
+                    <!--                                android:id="@+id/ivExtraStore"-->
+                    <!--                                android:layout_width="wrap_content"-->
+                    <!--                                android:layout_height="wrap_content"-->
+                    <!--                                android:layout_marginStart="15dp"-->
+                    <!--                                android:src="@drawable/ic_extra_store_fees_active_1240"-->
+                    <!--                                app:layout_constraintBottom_toBottomOf="parent"-->
+                    <!--                                app:layout_constraintStart_toStartOf="parent"-->
+                    <!--                                app:layout_constraintTop_toTopOf="parent" />-->
+
+                    <!--                            <TextView-->
+                    <!--                                android:id="@+id/tvExtraStoreFeesDummy"-->
+                    <!--                                android:layout_width="wrap_content"-->
+                    <!--                                android:layout_height="wrap_content"-->
+                    <!--                                android:layout_marginStart="10dp"-->
+                    <!--                                android:layout_marginBottom="5dp"-->
+                    <!--                                android:text="@string/extra_store_fees"-->
+                    <!--                                android:textColor="@color/cool_gray"-->
+                    <!--                                android:textSize="16sp"-->
+                    <!--                                app:layout_constraintBottom_toBottomOf="parent"-->
+                    <!--                                app:layout_constraintStart_toEndOf="@+id/ivExtraStore"-->
+                    <!--                                app:layout_constraintTop_toTopOf="parent" />-->
+
+                    <!--                            <View-->
+                    <!--                                android:id="@+id/view14"-->
+                    <!--                                android:layout_width="0dp"-->
+                    <!--                                android:layout_height="1dp"-->
+                    <!--                                android:layout_marginTop="3dp"-->
+                    <!--                                android:background="@color/yellow_orange"-->
+                    <!--                                android:visibility="gone"-->
+                    <!--                                app:layout_constraintEnd_toEndOf="@+id/tvExtraStoreFeesDummy"-->
+                    <!--                                app:layout_constraintStart_toStartOf="@+id/tvExtraStoreFeesDummy"-->
+                    <!--                                app:layout_constraintTop_toBottomOf="@+id/tvExtraStoreFeesDummy" />-->
+
+                    <!--                            <TextView-->
+                    <!--                                android:id="@+id/tvExtraStoreFees"-->
+                    <!--                                android:layout_width="wrap_content"-->
+                    <!--                                android:layout_height="wrap_content"-->
+                    <!--                                android:layout_marginEnd="18dp"-->
+                    <!--                                android:paddingStart="10dp"-->
+                    <!--                                android:paddingTop="10dp"-->
+                    <!--                                android:paddingBottom="10dp"-->
+                    <!--                                android:textColor="@color/dimgray"-->
+                    <!--                                android:textSize="16sp"-->
+                    <!--                                app:layout_constraintBottom_toBottomOf="parent"-->
+                    <!--                                app:layout_constraintEnd_toEndOf="parent"-->
+                    <!--                                app:layout_constraintTop_toTopOf="parent"-->
+                    <!--                                tools:text="10 SAR" />-->
+                    <!--                        </androidx.constraintlayout.widget.ConstraintLayout>-->
+
+                    <!--                        &lt;!&ndash; extra fee&ndash;&gt;-->
+                    <!--                        <androidx.constraintlayout.widget.ConstraintLayout-->
+                    <!--                            android:id="@+id/extraFeesContainer"-->
+                    <!--                            android:layout_width="match_parent"-->
+                    <!--                            android:layout_height="wrap_content"-->
+                    <!--                            android:layout_marginTop="10dp"-->
+                    <!--                            android:background="@drawable/bill_bg"-->
+                    <!--                            android:paddingTop="10dp"-->
+                    <!--                            android:paddingBottom="10dp"-->
+                    <!--                            android:visibility="gone"-->
+
+                    <!--                            >-->
+
+                    <!--                            <ImageView-->
+                    <!--                                android:id="@+id/ivExtraFees"-->
+                    <!--                                android:layout_width="wrap_content"-->
+                    <!--                                android:layout_height="wrap_content"-->
+                    <!--                                android:layout_marginStart="15dp"-->
+                    <!--                                android:src="@drawable/ic_extra_fees"-->
+                    <!--                                app:layout_constraintBottom_toBottomOf="parent"-->
+                    <!--                                app:layout_constraintStart_toStartOf="parent"-->
+                    <!--                                app:layout_constraintTop_toTopOf="parent" />-->
+
+                    <!--                            <TextView-->
+                    <!--                                android:id="@+id/extra"-->
+                    <!--                                android:layout_width="wrap_content"-->
+                    <!--                                android:layout_height="wrap_content"-->
+                    <!--                                android:layout_marginStart="10dp"-->
+                    <!--                                android:layout_marginBottom="5dp"-->
+                    <!--                                android:text="@string/extra_fees"-->
+                    <!--                                android:textColor="@color/cool_gray"-->
+                    <!--                                android:textSize="16sp"-->
+                    <!--                                app:layout_constraintBottom_toBottomOf="parent"-->
+                    <!--                                app:layout_constraintStart_toEndOf="@+id/ivExtraFees"-->
+                    <!--                                app:layout_constraintTop_toTopOf="parent" />-->
+
+                    <!--                            <View-->
+                    <!--                                android:id="@+id/view13"-->
+                    <!--                                android:layout_width="0dp"-->
+                    <!--                                android:layout_height="1dp"-->
+                    <!--                                android:layout_marginTop="3dp"-->
+                    <!--                                android:background="@color/yellow_orange"-->
+                    <!--                                android:visibility="gone"-->
+                    <!--                                app:layout_constraintEnd_toEndOf="@+id/extra"-->
+                    <!--                                app:layout_constraintStart_toStartOf="@+id/extra"-->
+                    <!--                                app:layout_constraintTop_toBottomOf="@+id/extra" />-->
+
+                    <!--                            <TextView-->
+                    <!--                                android:id="@+id/tvExtraFees"-->
+                    <!--                                android:layout_width="wrap_content"-->
+                    <!--                                android:layout_height="wrap_content"-->
+                    <!--                                android:layout_marginEnd="18dp"-->
+                    <!--                                android:paddingStart="10dp"-->
+                    <!--                                android:paddingTop="10dp"-->
+                    <!--                                android:paddingBottom="10dp"-->
+                    <!--                                android:textColor="@color/dimgray"-->
+                    <!--                                android:textSize="16sp"-->
+                    <!--                                app:layout_constraintBottom_toBottomOf="parent"-->
+                    <!--                                app:layout_constraintEnd_toEndOf="parent"-->
+                    <!--                                app:layout_constraintTop_toTopOf="parent"-->
+                    <!--                                tools:text="10 SAR" />-->
+                    <!--                        </androidx.constraintlayout.widget.ConstraintLayout>-->
+
+                    <!--                        &lt;!&ndash; female fee&ndash;&gt;-->
+                    <!--                        <androidx.constraintlayout.widget.ConstraintLayout-->
+                    <!--                            android:id="@+id/femaleFeeView"-->
+                    <!--                            android:layout_width="match_parent"-->
+                    <!--                            android:layout_height="wrap_content"-->
+                    <!--                            android:layout_marginTop="10dp"-->
+                    <!--                            android:background="@drawable/bill_bg"-->
+                    <!--                            android:paddingTop="10dp"-->
+                    <!--                            android:paddingBottom="10dp"-->
+                    <!--                            android:visibility="gone">-->
+
+                    <!--                            <ImageView-->
+                    <!--                                android:id="@+id/ivFemaleFee"-->
+                    <!--                                android:layout_width="wrap_content"-->
+                    <!--                                android:layout_height="wrap_content"-->
+                    <!--                                android:layout_marginStart="15dp"-->
+                    <!--                                android:src="@drawable/ic_female"-->
+                    <!--                                app:layout_constraintBottom_toBottomOf="parent"-->
+                    <!--                                app:layout_constraintStart_toStartOf="parent"-->
+                    <!--                                app:layout_constraintTop_toTopOf="parent" />-->
+
+                    <!--                            <TextView-->
+                    <!--                                android:id="@+id/femaleExtra"-->
+                    <!--                                android:layout_width="wrap_content"-->
+                    <!--                                android:layout_height="wrap_content"-->
+                    <!--                                android:layout_marginStart="10dp"-->
+                    <!--                                android:layout_marginBottom="5dp"-->
+                    <!--                                android:text="@string/female_fee"-->
+                    <!--                                android:textColor="@color/cool_gray"-->
+                    <!--                                android:textSize="16sp"-->
+                    <!--                                app:layout_constraintBottom_toBottomOf="parent"-->
+                    <!--                                app:layout_constraintStart_toEndOf="@+id/ivFemaleFee"-->
+                    <!--                                app:layout_constraintTop_toTopOf="parent" />-->
+
+                    <!--                            <View-->
+                    <!--                                android:id="@+id/view133"-->
+                    <!--                                android:layout_width="0dp"-->
+                    <!--                                android:layout_height="1dp"-->
+                    <!--                                android:layout_marginTop="3dp"-->
+                    <!--                                android:background="@color/yellow_orange"-->
+                    <!--                                android:visibility="gone"-->
+                    <!--                                app:layout_constraintEnd_toEndOf="@+id/femaleExtra"-->
+                    <!--                                app:layout_constraintStart_toStartOf="@+id/femaleExtra"-->
+                    <!--                                app:layout_constraintTop_toBottomOf="@+id/femaleExtra" />-->
+
+                    <!--                            <TextView-->
+                    <!--                                android:id="@+id/tvFemaleExtraFee"-->
+                    <!--                                android:layout_width="wrap_content"-->
+                    <!--                                android:layout_height="wrap_content"-->
+                    <!--                                android:layout_marginEnd="18dp"-->
+                    <!--                                android:paddingStart="10dp"-->
+                    <!--                                android:paddingTop="10dp"-->
+                    <!--                                android:paddingBottom="10dp"-->
+                    <!--                                android:textColor="@color/dimgray"-->
+                    <!--                                android:textSize="16sp"-->
+                    <!--                                app:layout_constraintBottom_toBottomOf="parent"-->
+                    <!--                                app:layout_constraintEnd_toEndOf="parent"-->
+                    <!--                                app:layout_constraintTop_toTopOf="parent"-->
+                    <!--                                tools:text="10 SAR" />-->
+                    <!--                        </androidx.constraintlayout.widget.ConstraintLayout>-->
+
+                    <!--                        &lt;!&ndash; subtotal&ndash;&gt;-->
+                    <!--                        <androidx.constraintlayout.widget.ConstraintLayout-->
+                    <!--                            android:id="@+id/subTotalContainer"-->
+                    <!--                            android:layout_width="match_parent"-->
+                    <!--                            android:layout_height="wrap_content"-->
+                    <!--                            android:layout_marginTop="10dp"-->
+                    <!--                            android:background="@drawable/close_order_sum_bg"-->
+                    <!--                            android:paddingTop="15dp"-->
+                    <!--                            android:paddingBottom="15dp"-->
+                    <!--                            android:visibility="visible">-->
+
+
+                    <!--                            <TextView-->
+                    <!--                                android:id="@+id/tvDummySubtotal"-->
+                    <!--                                android:layout_width="wrap_content"-->
+                    <!--                                android:layout_height="wrap_content"-->
+                    <!--                                android:layout_marginStart="21dp"-->
+                    <!--                                android:text="@string/subtotal"-->
+                    <!--                                android:textColor="@color/white"-->
+                    <!--                                android:textSize="17sp"-->
+                    <!--                                app:layout_constraintBottom_toBottomOf="parent"-->
+                    <!--                                app:layout_constraintStart_toStartOf="parent"-->
+                    <!--                                app:layout_constraintTop_toTopOf="parent" />-->
+
+                    <!--                            <TextView-->
+                    <!--                                android:id="@+id/tvSubtotal"-->
+                    <!--                                android:layout_width="wrap_content"-->
+                    <!--                                android:layout_height="wrap_content"-->
+                    <!--                                android:layout_marginEnd="18dp"-->
+                    <!--                                android:text="@string/_0_sar"-->
+                    <!--                                android:textColor="@color/white"-->
+                    <!--                                android:textSize="18sp"-->
+                    <!--                                android:textStyle="bold"-->
+                    <!--                                app:layout_constraintBottom_toBottomOf="parent"-->
+                    <!--                                app:layout_constraintEnd_toEndOf="parent"-->
+                    <!--                                app:layout_constraintTop_toTopOf="parent" />-->
+                    <!--                        </androidx.constraintlayout.widget.ConstraintLayout>-->
+
+                    <!--                        &lt;!&ndash;store discount&ndash;&gt;-->
+                    <!--                        <androidx.constraintlayout.widget.ConstraintLayout-->
+                    <!--                            android:id="@+id/storeDiscountContainer"-->
+                    <!--                            android:layout_width="match_parent"-->
+                    <!--                            android:layout_height="wrap_content"-->
+                    <!--                            android:layout_marginTop="10dp"-->
+                    <!--                            android:background="@drawable/bill_bg"-->
+                    <!--                            android:paddingTop="10dp"-->
+                    <!--                            android:paddingBottom="10dp"-->
+                    <!--                            android:visibility="visible">-->
+
+
+                    <!--                            <ImageView-->
+                    <!--                                android:id="@+id/ivStoreDiscount"-->
+                    <!--                                android:layout_width="wrap_content"-->
+                    <!--                                android:layout_height="wrap_content"-->
+                    <!--                                android:layout_marginStart="15dp"-->
+                    <!--                                android:src="@drawable/ic_extra_fees"-->
+                    <!--                                app:layout_constraintBottom_toBottomOf="parent"-->
+                    <!--                                app:layout_constraintStart_toStartOf="parent"-->
+                    <!--                                app:layout_constraintTop_toTopOf="parent"-->
+                    <!--                                tools:ignore="ContentDescription" />-->
+
+                    <!--                            <TextView-->
+                    <!--                                android:id="@+id/tvStoreDicountLabel"-->
+                    <!--                                android:layout_width="wrap_content"-->
+                    <!--                                android:layout_height="wrap_content"-->
+                    <!--                                android:layout_marginStart="10dp"-->
+                    <!--                                android:layout_marginBottom="5dp"-->
+                    <!--                                android:text="@string/store_discount"-->
+                    <!--                                android:textColor="@color/cool_gray"-->
+                    <!--                                android:textSize="16sp"-->
+                    <!--                                app:layout_constraintBottom_toBottomOf="parent"-->
+                    <!--                                app:layout_constraintStart_toEndOf="@+id/ivStoreDiscount"-->
+                    <!--                                app:layout_constraintTop_toTopOf="parent" />-->
+
+                    <!--                            <View-->
+                    <!--                                android:id="@+id/viewStoreDiscount"-->
+                    <!--                                android:layout_width="0dp"-->
+                    <!--                                android:layout_height="1dp"-->
+                    <!--                                android:layout_marginTop="3dp"-->
+                    <!--                                android:background="@color/yellow_orange"-->
+                    <!--                                android:visibility="gone"-->
+                    <!--                                app:layout_constraintEnd_toEndOf="@+id/tvStoreDicountLabel"-->
+                    <!--                                app:layout_constraintStart_toStartOf="@+id/tvStoreDicountLabel"-->
+                    <!--                                app:layout_constraintTop_toBottomOf="@+id/tvStoreDicountLabel" />-->
+
+                    <!--                            <TextView-->
+                    <!--                                android:id="@+id/tvStoreDiscountValue"-->
+                    <!--                                android:layout_width="wrap_content"-->
+                    <!--                                android:layout_height="wrap_content"-->
+                    <!--                                android:layout_marginEnd="18dp"-->
+                    <!--                                android:paddingStart="10dp"-->
+                    <!--                                android:paddingTop="10dp"-->
+                    <!--                                android:paddingBottom="10dp"-->
+                    <!--                                android:textColor="@color/dimgray"-->
+                    <!--                                android:textSize="16sp"-->
+                    <!--                                app:layout_constraintBottom_toBottomOf="parent"-->
+                    <!--                                app:layout_constraintEnd_toEndOf="parent"-->
+                    <!--                                app:layout_constraintTop_toTopOf="parent"-->
+                    <!--                                tools:text="10 SAR" />-->
+                    <!--                        </androidx.constraintlayout.widget.ConstraintLayout>-->
+
+                    <!--                        &lt;!&ndash; store receivable&ndash;&gt;-->
+                    <!--                        <androidx.constraintlayout.widget.ConstraintLayout-->
+                    <!--                            android:id="@+id/storeReceivablesContainer"-->
+                    <!--                            android:layout_width="match_parent"-->
+                    <!--                            android:layout_height="wrap_content"-->
+                    <!--                            android:layout_marginTop="10dp"-->
+                    <!--                            android:background="@drawable/bill_bg"-->
+                    <!--                            android:paddingTop="10dp"-->
+                    <!--                            android:paddingBottom="10dp"-->
+                    <!--                            android:visibility="gone">-->
+
+                    <!--                            <ImageView-->
+                    <!--                                android:id="@+id/ivStoreReceivables"-->
+                    <!--                                android:layout_width="wrap_content"-->
+                    <!--                                android:layout_height="wrap_content"-->
+                    <!--                                android:layout_marginStart="15dp"-->
+                    <!--                                android:src="@drawable/ic_store_receivable"-->
+                    <!--                                app:layout_constraintBottom_toBottomOf="parent"-->
+                    <!--                                app:layout_constraintStart_toStartOf="parent"-->
+                    <!--                                app:layout_constraintTop_toTopOf="parent"-->
+                    <!--                                tools:ignore="ContentDescription" />-->
+
+                    <!--                            <TextView-->
+                    <!--                                android:id="@+id/tvStoreReceivablesLabel"-->
+                    <!--                                android:layout_width="wrap_content"-->
+                    <!--                                android:layout_height="wrap_content"-->
+                    <!--                                android:layout_marginStart="10dp"-->
+                    <!--                                android:layout_marginBottom="5dp"-->
+                    <!--                                android:text="@string/store_receivables"-->
+                    <!--                                android:textColor="@color/cool_gray"-->
+                    <!--                                android:textSize="16sp"-->
+                    <!--                                app:layout_constraintBottom_toBottomOf="parent"-->
+                    <!--                                app:layout_constraintStart_toEndOf="@+id/ivStoreReceivables"-->
+                    <!--                                app:layout_constraintTop_toTopOf="parent" />-->
+
+                    <!--                            <View-->
+                    <!--                                android:id="@+id/viewStoreReceivables"-->
+                    <!--                                android:layout_width="0dp"-->
+                    <!--                                android:layout_height="1dp"-->
+                    <!--                                android:layout_marginTop="3dp"-->
+                    <!--                                android:background="@color/yellow_orange"-->
+                    <!--                                android:visibility="gone"-->
+                    <!--                                app:layout_constraintEnd_toEndOf="@+id/tvStoreReceivablesLabel"-->
+                    <!--                                app:layout_constraintStart_toStartOf="@+id/tvStoreReceivablesLabel"-->
+                    <!--                                app:layout_constraintTop_toBottomOf="@+id/tvStoreReceivablesLabel" />-->
+
+                    <!--                            <TextView-->
+                    <!--                                android:id="@+id/tvStoreReceivablesValue"-->
+                    <!--                                android:layout_width="wrap_content"-->
+                    <!--                                android:layout_height="wrap_content"-->
+                    <!--                                android:layout_marginEnd="18dp"-->
+                    <!--                                android:paddingStart="10dp"-->
+                    <!--                                android:paddingTop="10dp"-->
+                    <!--                                android:paddingBottom="10dp"-->
+                    <!--                                android:textColor="@color/dimgray"-->
+                    <!--                                android:textSize="16sp"-->
+                    <!--                                app:layout_constraintBottom_toBottomOf="parent"-->
+                    <!--                                app:layout_constraintEnd_toEndOf="parent"-->
+                    <!--                                app:layout_constraintTop_toTopOf="parent"-->
+                    <!--                                tools:text="10 SAR" />-->
+                    <!--                        </androidx.constraintlayout.widget.ConstraintLayout>-->
+
+                    <!--                        &lt;!&ndash; final total&ndash;&gt;-->
+                    <!--                        <androidx.constraintlayout.widget.ConstraintLayout-->
+                    <!--                            android:id="@+id/totalContainer"-->
+                    <!--                            android:layout_width="match_parent"-->
+                    <!--                            android:layout_height="wrap_content"-->
+                    <!--                            android:layout_marginTop="10dp"-->
+                    <!--                            android:background="@drawable/close_order_sum_bg"-->
+                    <!--                            android:paddingTop="15dp"-->
+                    <!--                            android:paddingBottom="15dp"-->
+                    <!--                            android:visibility="visible">-->
+
+                    <!--                            <TextView-->
+                    <!--                                android:id="@+id/tvSum"-->
+                    <!--                                android:layout_width="wrap_content"-->
+                    <!--                                android:layout_height="wrap_content"-->
+                    <!--                                android:layout_marginStart="21dp"-->
+                    <!--                                android:text="@string/sum"-->
+                    <!--                                android:textColor="@color/white"-->
+                    <!--                                android:textSize="17sp"-->
+                    <!--                                android:textStyle="bold"-->
+                    <!--                                android:visibility="gone"-->
+                    <!--                                app:layout_constraintBottom_toBottomOf="parent"-->
+                    <!--                                app:layout_constraintStart_toStartOf="parent"-->
+                    <!--                                app:layout_constraintTop_toTopOf="parent" />-->
+
+                    <!--                            <TextView-->
+                    <!--                                android:id="@+id/tvOrderSum"-->
+                    <!--                                android:layout_width="wrap_content"-->
+                    <!--                                android:layout_height="wrap_content"-->
+                    <!--                                android:layout_marginEnd="18dp"-->
+                    <!--                                android:textColor="@color/white"-->
+                    <!--                                android:textSize="18sp"-->
+                    <!--                                android:textStyle="bold"-->
+                    <!--                                app:layout_constraintBottom_toBottomOf="parent"-->
+                    <!--                                app:layout_constraintEnd_toEndOf="parent"-->
+                    <!--                                app:layout_constraintTop_toTopOf="parent"-->
+                    <!--                                tools:text="10 SAR" />-->
+
+                    <!--                            <TextView-->
+                    <!--                                android:id="@+id/tvCashRequirment"-->
+                    <!--                                android:layout_width="wrap_content"-->
+                    <!--                                android:layout_height="wrap_content"-->
+                    <!--                                android:layout_marginStart="10dp"-->
+                    <!--                                android:text="@string/cash_requirements"-->
+                    <!--                                android:textColor="@color/white"-->
+                    <!--                                android:textSize="18sp"-->
+                    <!--                                android:visibility="visible"-->
+                    <!--                                app:layout_constraintBottom_toBottomOf="@+id/tvSum"-->
+                    <!--                                app:layout_constraintStart_toEndOf="@+id/tvSum"-->
+                    <!--                                app:layout_constraintTop_toTopOf="@+id/tvSum" />-->
+                    <!--                        </androidx.constraintlayout.widget.ConstraintLayout>-->
+
+                    <!--                        &lt;!&ndash; added to wallet&ndash;&gt;-->
+                    <!--                        <androidx.constraintlayout.widget.ConstraintLayout-->
+                    <!--                            android:id="@+id/dummyPromoCost"-->
+                    <!--                            android:layout_width="match_parent"-->
+                    <!--                            android:layout_height="wrap_content"-->
+                    <!--                            android:layout_marginTop="10dp"-->
+                    <!--                            android:background="@drawable/bill_bg"-->
+                    <!--                            android:paddingTop="10dp"-->
+                    <!--                            android:paddingBottom="10dp"-->
+                    <!--                            android:visibility="gone">-->
+
+
+                    <!--                            <ImageView-->
+                    <!--                                android:id="@+id/ivPromoCode"-->
+                    <!--                                android:layout_width="wrap_content"-->
+                    <!--                                android:layout_height="wrap_content"-->
+                    <!--                                android:layout_marginStart="15dp"-->
+                    <!--                                android:src="@drawable/ic_promo_code"-->
+                    <!--                                app:layout_constraintBottom_toBottomOf="parent"-->
+                    <!--                                app:layout_constraintStart_toStartOf="parent"-->
+                    <!--                                app:layout_constraintTop_toTopOf="parent" />-->
+
+                    <!--                            <TextView-->
+                    <!--                                android:id="@+id/tvPromoCostDummy"-->
+                    <!--                                android:layout_width="wrap_content"-->
+                    <!--                                android:layout_height="wrap_content"-->
+                    <!--                                android:layout_marginStart="10dp"-->
+                    <!--                                android:layout_marginBottom="5dp"-->
+                    <!--                                android:text="@string/will_be_add_to_wallet"-->
+                    <!--                                android:textColor="@color/yellow_orange"-->
+                    <!--                                app:layout_constraintBottom_toBottomOf="parent"-->
+                    <!--                                app:layout_constraintStart_toEndOf="@+id/ivPromoCode"-->
+                    <!--                                app:layout_constraintTop_toTopOf="parent" />-->
+
+
+                    <!--                            <TextView-->
+                    <!--                                android:id="@+id/tvPromoCost"-->
+                    <!--                                android:layout_width="wrap_content"-->
+                    <!--                                android:layout_height="wrap_content"-->
+                    <!--                                android:layout_marginEnd="18dp"-->
+                    <!--                                android:paddingStart="10dp"-->
+                    <!--                                android:paddingTop="10dp"-->
+                    <!--                                android:paddingBottom="10dp"-->
+                    <!--                                android:text="@string/_0_sar"-->
+                    <!--                                android:textColor="@color/dimgray"-->
+                    <!--                                android:textSize="16sp"-->
+                    <!--                                app:layout_constraintBottom_toBottomOf="parent"-->
+                    <!--                                app:layout_constraintEnd_toEndOf="parent"-->
+                    <!--                                app:layout_constraintTop_toTopOf="parent" />-->
+                    <!--                        </androidx.constraintlayout.widget.ConstraintLayout>-->
+
+                    <!--                        <TextView-->
+                    <!--                            android:id="@+id/textView9"-->
+                    <!--                            android:layout_width="wrap_content"-->
+                    <!--                            android:layout_height="wrap_content"-->
+                    <!--                            android:layout_marginStart="5dp"-->
+                    <!--                            android:layout_marginTop="5dp"-->
+                    <!--                            android:layout_marginEnd="5dp"-->
+                    <!--                            android:text="@string/the_amount_will_be_added_to_the_wallet_after_delivery_complete"-->
+                    <!--                            android:textColor="@color/cool_gray"-->
+                    <!--                            android:textSize="10sp"-->
+                    <!--                            android:visibility="gone" />-->
+                    <!--                    </LinearLayout>-->
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnCloseOrder"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginBottom="20dp"
+                android:background="@drawable/unactive_button"
+                android:text="@string/close_order"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:visibility="gone"
+
+                />
+
+        </LinearLayout>
+
+
+    </androidx.core.widget.NestedScrollView>
+
+    <FrameLayout
+        android:id="@+id/fragmentContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/transparent_black_"
+        android:visibility="gone">
+
+    </FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

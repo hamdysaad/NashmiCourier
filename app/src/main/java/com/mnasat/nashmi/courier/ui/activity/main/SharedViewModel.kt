@@ -10,14 +10,19 @@ import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.utilis.Parser
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
+import org.koin.core.KoinComponent
+import org.koin.core.inject
+import timber.log.Timber
 
 
-class SharedViewModel : ViewModel() {
+class SharedViewModel(val signalRService: SignalRService) : ViewModel() , KoinComponent{
+
+
     val TAG = SharedViewModel::class.java.simpleName
     val issueInvoicePriceLiveData = MutableLiveData<String>()
     val walletValueLiveData = MutableLiveData<Double>()
     val receiveMessageResponse = MutableLiveData<Boolean>()
-    val mSocketService = SignalRService.instance
+//    val mSocketService = signalRService
     val updatedLocationLiveData = MutableLiveData<Location>()
     val orderCancelledBySystemLiveData = MutableLiveData<Boolean>()
     val fcmNewOrder = MutableLiveData<String>()
@@ -28,8 +33,6 @@ class SharedViewModel : ViewModel() {
     }
 
     fun locationUpdated(locationLat: String,locationLng: String){
-        Log.d("TEstingUpdateLocation ", "location updated in viewModel")
-
         val driverUpdatedLocation = Location("")
         driverUpdatedLocation.latitude = locationLat.toDouble()
         driverUpdatedLocation.longitude = locationLng.toDouble()
@@ -59,12 +62,12 @@ class SharedViewModel : ViewModel() {
 
     fun listenReceiveMessage() {
 
-        SignalRService.instance?.receiveMessage!!.
+    /*    signalRService.receiveMessage!!.
         subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
             receiveMessageResponse.postValue(true)
-                })
+                })*/
 
     }
 

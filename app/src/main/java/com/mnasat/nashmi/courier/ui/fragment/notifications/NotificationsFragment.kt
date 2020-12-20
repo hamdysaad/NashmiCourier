@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.ui.fragment.notifications
 
+import android.content.Context
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -21,12 +22,14 @@ import kotlinx.android.synthetic.main.fragment_notifications.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import timber.log.Timber
 
 
 class NotificationsFragment : BaseFragment(),
         NotificationItemAdapter.NotificationsItemClickListener {
 
 
+    private var mainActivity: MainActivity? = null
     private lateinit var rootView: View
     private lateinit var mAdapterNotification: NotificationGroupAdapter
     val model by viewModels<NotificationsViewModel>()
@@ -46,28 +49,33 @@ class NotificationsFragment : BaseFragment(),
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        showDialogLoading()
 
         initRecyclerView()
-
 
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
             if (MainActivity.instance!!.navController != null)
                 MainActivity.instance!!.navController?.popBackStack()
         })
+
+
         GlobalScope.launch(Dispatchers.Main) {
-            if (!isInternetConnected(requireContext())) {
-                include_no_notifications_fragment.visibility = View.GONE
-                rv_notifications_fragments.visibility = View.GONE
-                include_no_internet_notifications_fragment.visibility = View.VISIBLE
-                return@launch
-            }
 
+            checkInternetConnection(
+                    action = {
 
-            model.extractedItems.postValue(mutableMapOf())
-            Log.d("TestingNotify ", "getNotifications")
+                        model.extractedItems.postValue(mutableMapOf())
+                        Timber.d("getNotifications")
+                        model.isRequesting.value = true
+                        showDialogLoading()
+                        model.getNotifications()
 
-            model.isRequesting.value = true
-            model.getNotifications()
+                    },
+                    onDisconnected = {
+                        include_no_internet_notifications_fragment.visibility = View.GONE
+                        rv_notifications_fragments.visibility = View.GONE
+                        include_no_internet_notifications_fragment.visibility = View.VISIBLE
+                    })
         }
 
         if (view != null) {
@@ -77,15 +85,18 @@ class NotificationsFragment : BaseFragment(),
         }
 
         model.extractedItems.observe(viewLifecycleOwner, Observer {
+
+            hideDialogLoading()
+
             if (it.isEmpty()) {
-                include_no_notifications_fragment.visibility = View.VISIBLE
+                include_no_internet_notifications_fragment.visibility = View.VISIBLE
                 rv_notifications_fragments.visibility = View.GONE
                 include_no_internet_notifications_fragment.visibility = View.GONE
                 return@Observer
             }
-            Log.d("TestingNotifi ", "size " + it.size)
+            Timber.d( "size %s", it.size)
             mAdapterNotification.setNotifications(it)
-            include_no_notifications_fragment.visibility = View.GONE
+            include_no_internet_notifications_fragment.visibility = View.GONE
             rv_notifications_fragments.visibility = View.VISIBLE
 
             include_no_internet_notifications_fragment.visibility = View.GONE
@@ -100,30 +111,49 @@ class NotificationsFragment : BaseFragment(),
 
     private fun initRecyclerView() {
 
-        rv_notifications_fragments.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(activity)
-        rv_notifications_fragments?.setHasFixedSize(true)
-        rv_notifications_fragments?.addOnScrollListener(object :
-                RecyclerView.OnScrollListener() {
-            override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
-                if (!rv_notifications_fragments!!.canScrollVertically(1)) {
-                    if (!hasNextPage)
-                        return
-                    if (!model.isRequesting.value!!) {
-                        model.isRequesting.value = true
-                        model.findNextNotifications()
+        try {
+            rv_notifications_fragments.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(activity)
+            rv_notifications_fragments?.setHasFixedSize(true)
+            rv_notifications_fragments?.addOnScrollListener(object :
+                    RecyclerView.OnScrollListener() {
+                override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
+                    if (rv_notifications_fragments?.canScrollVertically(1) == false) {
+                        if (!hasNextPage)
+                            return
+                        if (!model.isRequesting.value!!) {
+                            model.isRequesting.value = true
+                            model.findNextNotifications()
+                        }
                     }
-
-
                 }
-            }
+            })
+            mAdapterNotification =
+                    NotificationGroupAdapter(
+                            this,
+                            requireContext()
+                    )
+            rv_notifications_fragments.adapter = mAdapterNotification
+        }catch (ex : Exception) {
+            ex.printStackTrace()
+            context?.let { doToast(it, getString(R.string.anErrorOccured)) }
+            activity?.onBackPressed()
 
-        })
-        mAdapterNotification =
-                NotificationGroupAdapter(
-                        this,
-                        requireContext()
-                )
-        rv_notifications_fragments.adapter = mAdapterNotification
+        }
+    }
+
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+
+        if(context is MainActivity) {
+            mainActivity = context
+            mainActivity?.hideNotificationIcon()
+        }
+    }
+
+    override fun onDetach() {
+        super.onDetach()
+
+        mainActivity?.showNotificationIcon()
     }
 
     override fun onNotificationsItemItemClick(position: Int, notifications: NotificationsItem) {
