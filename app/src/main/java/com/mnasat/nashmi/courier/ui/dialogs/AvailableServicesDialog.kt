@@ -1,0 +1,105 @@
+package com.mnasat.nashmi.courier.ui.dialogs
+
+import android.app.Activity
+import android.app.Dialog
+import android.content.Context
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
+import android.util.Log
+import android.view.View
+import android.view.Window
+import android.widget.Button
+import android.widget.RadioButton
+import androidx.constraintlayout.widget.ConstraintLayout
+import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.model.availableClaimResponse.ClaimResponse
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.utilis.doToast
+
+class AvailableServicesDialog(val activity: Activity,val  ncb: ClaimResponse?,val stc: ClaimResponse?) {
+
+    var dialog: Dialog? = null
+
+    private var cl_ncb: ConstraintLayout? = null
+    private var cl_stc: ConstraintLayout? = null
+    private var btnConfirm: Button? = null
+    private var radioButtonNcb: RadioButton? = null
+    private var radioButtonStc: RadioButton? = null
+    var context: Context? = null
+
+    init {
+        init()
+    }
+
+    fun init() {
+        dialog = BottomSheetDialog(activity)
+        context = activity
+        dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog?.setContentView(R.layout.layout_accounts)
+        dialog?.setCancelable(true)
+
+
+        cl_ncb = dialog?.findViewById(R.id.cl_ncb)
+        cl_stc = dialog?.findViewById(R.id.cl_stc)
+        btnConfirm = dialog?.findViewById(R.id.btnConfirmService)
+        radioButtonNcb = dialog?.findViewById(R.id.radioButtonNcb)
+        radioButtonStc = dialog?.findViewById(R.id.radioButtonStc)
+
+        if (ncb?.isAvailable == false)
+            cl_ncb?.visibility = View.GONE
+        if (stc?.isAvailable == false)
+            cl_stc?.visibility = View.GONE
+
+
+        radioButtonNcb?.setOnClickListener {
+            cl_ncb?.performClick()
+        }
+
+        radioButtonStc?.setOnClickListener {
+            cl_stc?.performClick()
+        }
+
+        cl_ncb?.setOnClickListener {
+            radioButtonNcb?.isChecked = true
+            radioButtonStc?.isChecked = false
+        }
+
+
+        cl_stc?.setOnClickListener {
+            radioButtonStc?.isChecked = true
+            radioButtonNcb?.isChecked = false
+
+        }
+
+        btnConfirm?.setOnClickListener {
+            Log.d("TestingRadio ", "stc "+radioButtonStc?.isChecked.toString())
+            Log.d("TestingRadio ", "ncb "+radioButtonNcb?.isChecked.toString())
+            if (!radioButtonNcb?.isChecked!! && !radioButtonStc?.isChecked!!) {
+                doToast(activity, activity.getString(R.string.select_service))
+                return@setOnClickListener
+            }
+
+            if(radioButtonNcb?.isChecked!!)
+                (activity as MainActivity).navController!!.navigate(R.id.accountDetailsFragment)
+
+            if(radioButtonStc?.isChecked!!)
+                (activity as MainActivity).navController?.navigate(R.id.stcFragment)
+
+            dialog?.dismiss()
+
+        }
+
+        dialog?.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+
+    }
+
+    fun showDialog() {
+
+        if(dialog?.isShowing == true) return
+
+        if (!activity.isFinishing)
+            if(!dialog?.isShowing!!)
+                dialog?.show()
+    }
+}

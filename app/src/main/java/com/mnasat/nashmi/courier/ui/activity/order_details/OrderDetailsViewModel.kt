@@ -3,9 +3,12 @@ package com.mnasat.nashmi.courier.ui.activity.order_details
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.mnasat.nashmi.courier.model.IntegrationSettings
 import com.mnasat.nashmi.courier.model.order_details.OrderDetailsResponse
+import com.mnasat.nashmi.courier.model.settingsResponse.SettingsResponse
 import com.mnasat.nashmi.courier.repo.repo.APICallResult
 import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
+import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessRepo
 import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -16,13 +19,28 @@ import retrofit2.Response
 class OrderDetailsViewModel : ViewModel() {
     private var myJob: Job? = null
     private var orderDetailsRepo = OrderDetailsRepo().instance
+    var orderProcessRepo = OrderProcessRepo()
     var suggestStatusCode = MutableLiveData<Int>()
     var orderDetailsResponse: OrderDetailsResponse? = null
     var observedOrderDetailsResponse = MutableLiveData<OrderDetailsResponse>()
     var oldOrderDetailsLiveData = MutableLiveData<com.mnasat.nashmi.courier.model.old_order_details.OldOrderDetails>()
     var oldOrderDetailsError = MutableLiveData<String>()
     var observeResponseMessage = MutableLiveData<String>()
+    val settingsLiveData = MutableLiveData<SettingsResponse>()
+    val settingsError = MutableLiveData<Int>()
 
+    fun getSettings(storeId: String, integrationType: Int = IntegrationSettings.CourierFixedDeliveryFees) {
+        viewModelScope.launch {
+            when (val response = orderProcessRepo.getSettings(storeId, integrationType)) {
+                is APICallResult.Success<*> ->
+                    settingsLiveData.postValue(response.data as SettingsResponse)
+
+                is APICallResult.Error<*> ->
+                    settingsError.postValue(response.toErrorMessage())
+            }
+
+        }
+    }
 
     fun getOldOrdersDetails(orderId: String) {
 
@@ -38,25 +56,6 @@ class OrderDetailsViewModel : ViewModel() {
             }
         }
     }
-
-//    fun getOldOrdersDetails(orderId: String) {
-//        myJob = CoroutineScope(Dispatchers.IO).launch {
-//            orderDetailsRepo?.getOldOrdersDetails(orderId, object : ResponseListener {
-//                override fun onSuccess(response: Response<*>) {
-//                }
-//
-//                override fun onFailure(response: Response<*>) {
-//                    suggestStatusCode.postValue(response.code())
-//                    oldOrderDetailsError.postValue((response.body() as OrderDetailsResponse)!!.message)
-//
-//                }
-//
-//                override fun onFailure() {
-//                    suggestStatusCode.postValue(500)
-//                }
-//            })
-//        }
-//    }
 
 
     fun getOrdersDetails(orderId: String) {
@@ -86,8 +85,12 @@ class OrderDetailsViewModel : ViewModel() {
     }
 
 
+
     override fun onCleared() {
         super.onCleared()
         myJob?.cancel()
     }
+
+    fun isInvoiseIssued(): Boolean  = orderDetailsResponse?.response?.order?.price  ?: 0.0 > 0
+
 }

@@ -126,7 +126,7 @@
     <string name="accept">Accept</string>
     <string name="reject">Reject</string>
     <string name="from">From</string>
-    <string name="to">to</string>
+    <string name="to">To</string>
     <string name="profit">Today\'s profit</string>
     <string name="requests">Requests</string>
     <string name="my_wallet">My Wallet</string>
@@ -445,7 +445,7 @@
     <string name="running_order">Running Order</string>
     <string name="there_are_no_running_orders_now">There are no running orders now</string>
     <string name="go_to_order_panel">Go to the order panel, accept orders and start delivery</string>
-    <string name="all_delivery_values_is_yours">All delivery value is yours</string>
+    <string name="all_delivery_values_is_yours">Delivery value is yours</string>
     <string name="please_complete_your_profile">Please complete your profile</string>
     <string name="please_create_a_password">Please create password</string>
     <string name="you_can_retry_after">You can retry after</string>
@@ -542,6 +542,8 @@
     <string name="license_photo">License Image</string>
     <string name="upload_license_image">Upload you License Image</string>
     <string name="confirm_client_message">Before departure, ask the customer to confirm receipt of the request through the phone application until the order is completed</string>
+    <string name="location_determined_later">Location will be determined later by the user, after you accept the order, via a call or sending the location</string>
+    <string name="location_determined_later_merchant">The customer data and the delivery price will be updated upon arrival at the store</string>
     <string name="client_pay_online">The customer paid for our electronics</string>
     <string name="pay_online_message">The full amount of the order will be added to your wallet after confirmation of receipt</string>
     <string name="client_pay_online_with_wallet">The customer paid via wallet </string>
@@ -557,6 +559,7 @@
     <string name="telegramSupport">Telegram Support</string>
     <string name="cantOpenTelegram">Can\'t open Telegram</string>
     <string name="NCB">NCB</string>
+    <string name="STC">STC</string>
     <string name="pick_up">Pickup Location</string>
     <string name="drop_off">DropOff Location</string>
     <string name="female_fee">Female Courier Extra Fee</string>
@@ -565,6 +568,71 @@
     <string name="paid_with_cash">"The Order would be paid in Cash "</string>
     <string name="paid_with_wallet">The Order Payment has been taken place through Wallet Transfer</string>
     <string name="paid_with_bank">"The Order Payment has been taken place though Online Bank Transaction "</string>
+    <string name="anErrorOccured">An error occurred</string>
+    <string name="poorConnectionPleaseTryAgain">Poor connection, Do you want resend?</string>
+    <string name="cant_cancel_order">Can\'t cancel order</string>
+    <string name="no_phone_number">No phone number found</string>
+    <string name="withdraw_from">You can withdraw via</string>
+    <string name="confirm_phone_number">Confirm Phone Number</string>
+    <string name="withdrawal_amount">Withdrawal Amount</string>
+    <string name="please_enter_valid_phone_number">Please Enter Valid Phone Number</string>
+    <string name="withdrawal_through">Withdrawal through</string>
+    <string name="select_service">Please select one of the available Services</string>
+    <string name="you_have_no_mobile">You have no phone</string>
+    <string name="phone_number_not_match">Phone number  not match</string>
+    <string name="withdraw_confirmation_title">Withdraw Confirmation</string>
+    <string name="withdraw_confirmation_desc">The amount of %s from your wallet will be transferred to your STC pay account at %s</string>
+    <string name="you_cannot_receice_order_now">You are not allowed to receive order now.</string>
+    <string name="you_have_excede_limit_fess">You have exceeded the limit of fees.</string>
+    <string name="go_to_wallet">Go to wallet</string>
+    <string name="charge">Charge</string>
+    <string name="courierSchemaCallback" translatable="false">couriershgardicheckout</string>
+    <string name="invoice_available_after_adding_location">Invoice will be available after the user adds his location</string>
+    <string name="has_aproblem">Has a problem</string>
+    <string name="make_complain">Make complain</string>
+    <string name="order_on_way">Extra Order</string>
+    <string name="total_order_price">Total Price</string>
+    <string name="delivery_fees_amount">سعر التوصيل</string>
+    <string name="female_shgardi">Female Courier Fee</string>
+    <string name="tips_for_shgardi">Shgardi Tip</string>
+    <string name="total_after_discount">Total After Discount</string>
+    <string name="promo_code_discount">Promo code Discount</string>
+    <string name="delivery_price">Delivery Fee</string>
+    <string name="paid_with_cash2">Cash</string>
+    <string name="paid_with_wallet2">Wallet</string>
+    <string name="paid_with_bank2">Online Payment</string>
+    <string name="paid_with_bank3">Online</string>
+    <string name="nearest_pharmacy">Nearest pharmacy</string>
+    <string name="nearest_grocery">Nearest grocery</string>
+    <string name="delivery_place">Delivery place</string>
+    <string name="quantitiy">Qty.</string>
+    <string name="category">Item</string>
+
+    <string name="fee_will_removed_from_wallet_part1">The amount</string>
+    <string name="fee_will_removed_from_wallet_part2">will be deducted from your wallet after delivering the order</string>
+
+    <string name="fee_will_added_to_wallet_part1">The amount</string>
+    <string name="fee_will_added_to_wallet_part2">will be added to the wallet after delivering the order</string>
+    <string name="billing_image">Invoice Image</string>
+    <string name="driver_not_found">Driver Not Found</string>
+    <string name="order_assigned_to_another_driver2" >Courier Assigned</string>
+    <string name="service_type">Service type</string>
+    <string name="cash_to_store">Cash to Store</string>
+    <string name="no_notes">No Notes</string>
+    <string name="delivery_fee_discount">Delivery Fee Discount</string>
+    <string name="to_be_determined">To be determined</string>
+    <string name="ask_user_for_location">Communicate with the user to determine his location</string>
+    <string name="delivery">Delivery</string>
+    <string name="value">Value</string>
+    <string name="without">Without</string>
+    <string name="add">Add</string>
+    <string name="shgardi_debt">Shgardi Debt</string>
+    <string name="paid">Paid</string>
+    <string name="finish_orders_then_withdraw">Please finish your orders then you can withdraw</string>
+    <string name="order_paid_accept_it">Paid Receive it For Free</string>
+    <string name="user">User</string>
+    <string name="store_name">Store Name</string>
+    <string name="user_name_">User Name</string>
 
 
 </resources>

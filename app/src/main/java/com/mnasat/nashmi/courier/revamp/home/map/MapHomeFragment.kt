@@ -1,0 +1,833 @@
+package com.mnasat.nashmi.courier.revamp.home.map
+
+import android.annotation.SuppressLint
+import android.graphics.Color
+import android.graphics.PorterDuff
+import android.graphics.drawable.Drawable
+import android.location.Location
+import android.os.Bundle
+import android.util.Log
+import android.view.View
+import android.widget.ImageView
+import android.widget.Toast
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.Observer
+import androidx.recyclerview.widget.LinearLayoutManager
+import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.wallet.WalletVM
+import com.google.android.gms.maps.CameraUpdateFactory
+import com.google.android.gms.maps.GoogleMap
+import com.google.android.gms.maps.OnMapReadyCallback
+import com.google.android.gms.maps.SupportMapFragment
+import com.google.android.gms.maps.model.*
+import com.google.maps.android.heatmaps.Gradient
+import com.google.maps.android.heatmaps.HeatmapTileProvider
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.data.GeneralConfig
+import com.mnasat.nashmi.courier.data.OrderType
+import com.mnasat.nashmi.courier.data.PaymentType
+import com.mnasat.nashmi.courier.databinding.FragmentHomeBinding
+import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
+import com.mnasat.nashmi.courier.revamp.charge_wallet.CourierChargeWalletActivity
+import com.mnasat.nashmi.courier.revamp.order.OrderModel
+import com.mnasat.nashmi.courier.revamp.order.OrderStateEnum
+import com.mnasat.nashmi.courier.revamp.order.order_details.OrderDetailsAdapter
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.dialogs.DisallowedToAcceptOrderDialog
+import com.mnasat.nashmi.courier.ui.dialogs.LocationDeterminedLaterDialog
+import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
+import com.mnasat.nashmi.courier.utilis.*
+import kotlinx.android.synthetic.main.driver_new_order_cell.*
+import kotlinx.android.synthetic.main.fragment_home.*
+import org.koin.androidx.viewmodel.ext.android.sharedViewModel
+import org.koin.androidx.viewmodel.ext.android.viewModel
+import timber.log.Timber
+import java.util.*
+
+
+open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnMapReadyCallback, FragmentLifecycle {
+
+
+    protected var isFromQueue = true
+
+    private var ordersPoints = mutableMapOf<String, LatLng>()
+    private lateinit var mProvider: HeatmapTileProvider
+    private var mOverlay: TileOverlay? = null
+    private var map: GoogleMap? = null
+    private var currentLatLng: LatLng? = null
+
+    val model by viewModel<MapOrderDetailsViewModel>()
+    val walletVM by sharedViewModel<WalletVM>()
+
+    override val layoutRes: Int
+        get() = R.layout.fragment_home
+
+    override fun initUI(savedInstanceState: Bundle?) {}
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        initMap()
+
+        addListeners()
+
+
+//       moveViewDownVertically(orderItemsContainer, resources.displayMetrics.density)
+
+        addObservers()
+    }
+
+
+    protected fun addOrderDetailsPandelView(it: OrderModel?) {
+        if (it == null) {
+            showOrderNotFoundError()
+            return
+        }
+        displayReceivedOrder(it)
+        addMarkers(it)
+    }
+
+    private fun displayReceivedOrder(orderModel: OrderModel?) {
+        nested_scroll_view.visibility = View.VISIBLE
+        tvProductsDummy.visibility = View.VISIBLE
+        showViewWithSlideUp(driver_new_order_footer)
+        orderItemsContainer.visibility = View.VISIBLE
+        showViewWithSlideUp(orderItemsContainer)
+        btn_detect_location?.visibility = View.GONE
+
+        setUIData(orderModel)
+    }
+
+
+    private fun setUIData(orderModel: OrderModel?) {
+
+        setOrderItemsAdapters(orderModel)
+
+        setOrderInfo(orderModel)
+
+        updateDistances(orderModel)
+
+        customizeColors(orderModel)
+
+//        if (orderModel?.orderType in listOf(OrderType.SYSTEM_INTEGRATION_CASH_SILENT, OrderType.SYSTEM_INTEGRATION_SILENT))
+            nested_scroll_view.visibility = View.GONE
+
+    }
+
+    @SuppressLint("SetTextI18n")
+    private fun setOrderInfo(orderModel: OrderModel?) {
+
+
+        orderModel ?: return
+
+
+        var clientProfilePic: String = ""
+        if (orderModel.buyerInfo != null) {
+            if (orderModel.orderType !in listOf(OrderType.SYSTEM_INTEGRATION , OrderType.SYSTEM_INTEGRATION_CASH , OrderType.SYSTEM_INTEGRATION_CASH_SILENT, OrderType.SYSTEM_INTEGRATION_SILENT)) {
+                tvUserName.text = orderModel.buyerInfo?.fullName
+                clientProfilePic = identityURL + orderModel.buyerInfo?.profilePictureUrl
+            }
+        }
+
+        if (GeneralConfig.instance.showPaymentType) {
+            tvPaymentType.text = getPaymentTypeText(orderModel.paymentType)
+            ivPaymentMethod.setImageDrawable(setPaymentImage(orderModel?.paymentType
+                    ?: PaymentType.Cash))
+        }
+        cl_payment.visibility = if (GeneralConfig.instance.showPaymentType) View.VISIBLE else View.GONE
+
+        // todo handle for order merchant
+        if (orderModel.orderType == OrderType.MERCHANT) {
+            if (orderModel.deliveryFee == 0.0 && orderModel.distance == 0.0) {
+                ll_pickup_distance.visibility = View.GONE
+                ll_integration_determined_later.visibility = View.VISIBLE
+            }
+        }
+
+        if (orderModel.orderType == OrderType.INTEGRATION) {
+            ll_pickup_distance.visibility = View.GONE
+            ll_integration_determined_later.visibility = View.VISIBLE
+        }
+
+
+        orderModel.setupDeliveryFee(context, tvTotalCost, tvSarMapHome)
+
+
+        tvAddressDistance?.text = orderModel.getFromCourierToStoreDistanceFormat(currentLatLng)
+
+        //user info
+        setImage(clientProfilePic, iv_user as ImageView, requireContext())
+        val pickupGeoLocation = orderModel.pickupLocationDetails
+        tvLocationName.text = pickupGeoLocation
+
+    }
+
+    /* private fun OrderModel.checkDeliveryFee(): String? {
+         return if (deliveryFeeAfterDiscount != deliveryFee)
+             deliveryFeeAfterDiscount?.toString()
+         else
+             deliveryFee.toString()
+     }*/
+
+    @SuppressLint("SetTextI18n")
+    private fun updateDistances(orderModel: OrderModel?) {
+
+        currentLatLng ?: return
+
+        try {
+            tvPlaceDistance.text = orderModel?.getFromStoreToClientDistanceFormat()//round(distanceToPickup, 1).toString()
+            tvDistanceFromCourierToClient.text = orderModel?.getFromCourierToClientDistanceFormat(currentLatLng)//round(distanceToPickup, 1).toString()
+        } catch (e: Exception) {
+
+        }
+
+
+    }
+
+    private fun setOrderItemsAdapters(orderModel: OrderModel?) {
+
+        orderModel ?: return
+
+
+        orderModel.items ?: return
+
+        val orderItems = orderModel.items?.filterNot { it.isExtra ?: false } as? ArrayList
+        val extraOrderItems = orderModel.items?.filter { it.isExtra ?: false } as? ArrayList
+
+        if (!orderItems.isNullOrEmpty()) {
+            rvOrderItems?.layoutManager = LinearLayoutManager(context)
+
+            val orderDetailsAdapter = OrderDetailsAdapter(orderItems, requireContext(), orderType = orderModel.orderType?.toInt()
+                    ?: OrderType.NORMAL)
+
+            rvOrderItems?.adapter = orderDetailsAdapter
+            rvOrderItems?.visibility = View.VISIBLE
+        }
+
+        if (!extraOrderItems.isNullOrEmpty()) {
+            rvExtraStoreItems?.layoutManager = LinearLayoutManager(context)
+            val extraStoreOrderDetailsAdapter = OrderDetailsAdapter(extraOrderItems, requireContext(),
+                    orderType = orderModel.orderType?.toInt() ?: OrderType.NORMAL)
+            rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter
+            rvExtraStoreItems?.visibility = View.VISIBLE
+            extraStoreContainerHome.visibility = View.VISIBLE
+        }
+
+
+    }
+
+    private fun customizeColors(orderModel: OrderModel?) {
+        when (orderModel?.orderType?.toInt()) {
+            OrderType.NORMAL -> {
+                orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_orange_header)
+                tvLocationName.background = ContextCompat.getDrawable(requireActivity(), R.drawable.top_cornered_yellow_view)
+
+
+                customizeStuffColors(R.color.yellow_orange)
+
+            }
+
+            OrderType.PACKAGE -> {
+                orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_international_orange_header)
+                tvLocationName.background = ContextCompat.getDrawable(requireActivity(), R.drawable.top_cornered_orange_view)
+
+
+                customizeStuffColors(R.color.international_orange)
+
+
+            }
+
+            OrderType.SERVE -> {
+                orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_dark_pink_header)
+                tvLocationName.background = ContextCompat.getDrawable(requireActivity(), R.drawable.top_cornered_dark_pink_view)
+
+
+                customizeStuffColors(R.color.dark_pink)
+
+            }
+
+            OrderType.INTEGRATION -> {
+                orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_orange_header)
+                tvLocationName.background = ContextCompat.getDrawable(requireActivity(), R.drawable.top_cornered_yellow_view)
+
+
+                customizeStuffColors(R.color.yellow_orange)
+
+                civStoreImage.setImageResource(R.drawable.bask)
+
+
+            }
+
+
+            OrderType.SEARCH -> {
+                orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_orange_header)
+                tvLocationName.background = ContextCompat.getDrawable(requireActivity(), R.drawable.top_cornered_yellow_view)
+//                if (extraFeesContainer != null) {
+//                    extraFeesContainer.visibility = View.GONE
+//                }
+
+                customizeStuffColors(R.color.yellow_orange)
+
+            }
+
+            OrderType.MERCHANT -> {
+                orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_merchant_header)
+                tvLocationName.background = ContextCompat.getDrawable(requireActivity(), R.drawable.top_cornered_merchant_view)
+                btnAccept.background = ContextCompat.getDrawable(requireActivity(), R.drawable.accept_button_merchangt_bg)
+//                StoreInfo.visibility = View.VISIBLE
+
+//                val storeProfilePic = identityURL + orderModel.store?.profilePictureUrl
+//                setImage(storeProfilePic, civStoreImage as ImageView, requireContext())
+//                tvStoreName.text = orderModel.store?.fullName
+//                tvLocationName.text = orderModel.store?.fullName
+
+                customizeStuffColors(R.color.merchantColor)
+
+
+            }
+
+            OrderType.GROCERY -> {
+
+                Log.e("GROCERY", " GROCERY GROCERYGROCERY")
+                orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_grocery_header)
+                tvLocationName.background = ContextCompat.getDrawable(requireActivity(), R.drawable.top_cornered_grocery_view)
+                //here will hiding
+
+
+                llDistanceFromTo.visibility = View.GONE
+                llDistanceTo.visibility = View.VISIBLE
+
+
+                customizeStuffColors(R.color.dark_slate_blue)
+
+
+            }
+
+
+            OrderType.PHARMACY -> {
+                orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_pharmacy_header)
+                tvLocationName.background = ContextCompat.getDrawable(requireActivity(), R.drawable.top_cornered_pharmacy_view)
+                //here will hiding
+
+                llDistanceFromTo.visibility = View.GONE
+                llDistanceTo.visibility = View.VISIBLE
+
+
+
+                customizeStuffColors(R.color.mountain_meadow)
+
+            }
+        }
+
+    }
+
+    private fun customizeStuffColors(color: Int) {
+
+        tvOrderNearest.setTextColor(ContextCompat.getColor(requireActivity(),
+                color))
+
+        ivOrderSeparator.setColorFilter(ContextCompat.getColor(requireActivity(),
+                color), PorterDuff.Mode.SRC_IN)
+    }
+
+    private fun initMap() {
+        val mapFragment = childFragmentManager.findFragmentById(R.id.fragmentMapHomeFragment) as? SupportMapFragment
+        mapFragment?.getMapAsync(this)
+    }
+
+    private fun drawHeatMap() {
+        if (ordersPoints.isEmpty())
+            return
+
+        val redHeat: IntArray = intArrayOf(Color.rgb(255, 0, 0))
+        val startPoints: FloatArray = floatArrayOf(1f)
+        val gradientGreen = Gradient(redHeat, startPoints)
+
+
+        mProvider = HeatmapTileProvider.Builder()
+                .data(ordersPoints.values)
+                .radius(50)
+                .gradient(gradientGreen)
+                .build()
+
+        try {
+
+            mOverlay = map?.addTileOverlay(TileOverlayOptions().tileProvider(mProvider))
+
+        } catch (e: Exception) {
+
+        }
+
+    }
+
+    /* private fun updateHeatMap() {
+         if (!::mProvider.isInitialized)
+             return
+
+         map?.clear()
+         addMarkers(model.orderModel)
+         drawHeatMap()
+     }*/
+
+
+    @SuppressLint("ClickableViewAccessibility")
+    private fun addListeners() {
+
+        ll_integration_determined_later.setOnClickListener {
+            LocationDeterminedLaterDialog(requireContext()).showDialog(getString(R.string.location_determined_later_merchant))
+        }
+        btn_detect_location.setOnClickListener { detectCurrentLocation() }
+
+        btnAccept.setOnClickListener {
+            acceptOrder()
+        }
+
+        btnReject.setOnClickListener {
+            rejectOrder()
+        }
+
+        orderItemsContainer.setOnTouchListener { v, event ->
+            toggleItemsSlider()
+            return@setOnTouchListener false
+        }
+    }
+
+    private fun toggleItemsSlider() {
+
+        val orderModel = model.orderModel
+
+        orderModel ?: return
+
+        if (tvProductsDummy.visibility == View.VISIBLE) {
+
+//            moveViewDownVertically(orderItemsContainer, resources.displayMetrics.density)
+            nested_scroll_view.visibility = View.GONE
+            rvOrderItems.visibility = View.GONE
+            tvProductsDummy.visibility = View.GONE
+            extraStoreContainerHome.visibility = View.GONE
+            rvExtraStoreItems.visibility = View.GONE
+        } else {
+//            moveViewUpVertically(orderItemsContainer)
+            nested_scroll_view.visibility = View.VISIBLE
+            rvOrderItems.visibility = View.VISIBLE
+
+            tvProductsDummy?.visibility = View.VISIBLE
+
+            if ((orderModel.extraStoreFee?.compareTo(0.0) ?: 0) > 0) {
+                extraStoreContainerHome.visibility = View.VISIBLE
+                rvExtraStoreItems.visibility = View.VISIBLE
+            }
+        }
+
+
+    }
+
+    private fun rejectOrder() {
+        dismissOrderView()
+    }
+
+    open fun navigateToOrderPanel() {
+
+        val activity = activity
+
+        if (activity is MainActivity) {
+            activity.mainFragmentModel.refresh()
+            activity.mainFragmentModel.setSelectedTab(0)
+        }
+    }
+
+    private fun dismissOrderView() {
+        try {
+            model.orderModel ?: return
+            model.onDismissOrder()
+            btn_detect_location?.visibility = View.VISIBLE
+            hideViewWithSlideDown(driver_new_order_footer)
+            hideViewWithSlideDown(orderItemsContainer)
+            detectCurrentLocation()
+            navigateToOrderPanel()
+        } catch (ex: Exception) {
+            ex.printStackTrace()
+            navigateToOrderPanel()
+        }
+    }
+
+    private fun acceptOrder() {
+
+
+        val orderModel = model.orderModel
+
+
+        if (orderModel == null) {
+            showOrderNotFoundError()
+            return
+        }
+
+//        if (!inAcceptDistance()) {
+//            doToast(requireContext(), getString(R.string.this_order_farther_than) +
+//                    "${GeneralConfig.instance.maxAcceptDistance}".plus(" ").plus(getString(R.string.km)))
+//            return
+//        }
+
+        checkInternetConnection {
+
+            if (orderModel.id == null) {
+                showOrderNotFoundError()
+                return@checkInternetConnection
+            }
+
+
+            walletVM.onWalletValueRes.observe(viewLifecycleOwner, Observer {
+                val walletValue = it.data?.response?.balance?.toDouble() ?: 0.0
+
+                if (walletValue <= -100.0) {
+                    DisallowedToAcceptOrderDialog().showDialog(requireActivity()) {
+                        CourierChargeWalletActivity.startChargeWallet(context)
+                    }
+                    return@Observer
+                }
+                model.onAcceptOrder(orderModel, isFromQueue)
+            })
+        }
+
+
+    }
+
+
+    private fun inAcceptDistance(): Boolean {
+
+
+        val orderModel = model.orderModel
+
+        orderModel ?: return false
+
+
+        currentLatLng ?: return false
+
+        if (GeneralConfig.instance.maxAcceptDistance == 0)
+            return false
+
+
+        val distanceToPickup = calcDistanceBetweenTwoLocations(
+                currentLatLng?.latitude,
+                currentLatLng?.longitude,
+                orderModel.pickupLocation?.latitude,
+                orderModel.pickupLocation?.longitude
+        )
+
+        Timber.e(distanceToPickup.toString())
+
+        return distanceToPickup <= GeneralConfig.instance.maxAcceptDistance.toFloat()
+
+    }
+
+    private fun addObservers() {
+
+
+        getDriverStatusLiveData()?.observe(viewLifecycleOwner, Observer {
+            it ?: return@Observer
+            checkOnlineStatus(it)
+        })
+
+
+        model.getHeatMapLiveData.observe(viewLifecycleOwner, Observer { nearstHeatPoints ->
+
+            ordersPoints = nearstHeatPoints
+
+//            drawHeatMap()
+//            updateHeatMap()
+
+            updateMap()
+        })
+
+        model.addedToHeatMapLiveData.observe(viewLifecycleOwner, Observer { newHeatPoint ->
+
+//            newHeatPoint ?: return@Observer
+//
+//            ordersPoints.putAll(newHeatPoint)
+            detectCurrentLocation()
+
+        })
+
+
+        model.removedFromQueueLiveData.observe(viewLifecycleOwner, Observer { removedOrderId ->
+            removedOrderId ?: return@Observer
+            detectCurrentLocation()
+
+//            ordersPoints.remove(removedOrderId)
+//            updateHeatMap()
+        })
+
+        /* model.orderDeclinedLiveData.observe(viewLifecycleOwner, Observer {
+             it ?: return@Observer
+             dismissOrderView()
+         })*/
+
+
+        model.isStoreCanceled.observe(viewLifecycleOwner, Observer {
+            if (it?.equals(model.orderModel?.id) == true)
+                dismissOrderView()
+        })
+
+
+        observeOrderReceive()
+
+        model.orderDismissedSocket.observe(viewLifecycleOwner, Observer {
+
+            it ?: return@Observer
+            dismissOrderView()
+        })
+
+
+        //Order details
+        model.orderDetailsRes.observe(viewLifecycleOwner, Observer {
+
+            hideDialogLoading()
+
+
+            when (it.status) {
+
+                Status.LOADING -> showDialogLoading()
+
+                Status.SUCCESS -> {
+
+                    if (it.data?.orderStatus ?: OrderStateEnum.ASSIGNING_DRIVER.status > OrderStateEnum.ASSIGNING_DRIVER.status) {
+                        doToast(requireContext(), getString(R.string.order_assigned_to_another_driver))
+                        dismissOrderView()
+                        return@Observer
+                    }
+
+                    if (it.data == null) {
+                        showOrderNotFoundError()
+                        dismissOrderView()
+                        return@Observer
+                    }
+                }
+
+                else -> {
+                    dismissOrderView()
+                }
+            }
+        })
+
+        model.driverAcceptedOrderLiveData.observe(viewLifecycleOwner, Observer {
+
+            hideDialogLoading()
+
+            it ?: return@Observer
+
+            when (it.status) {
+
+                Status.LOADING -> showDialogLoading()
+
+                Status.SUCCESS -> {
+                    navigateToOrderProcess(it.data)
+                }
+
+                else -> {
+
+                    if (!checkInternet(requireContext())) {
+                        showConfirmMessagDialog(getString(R.string.poorConnectionPleaseTryAgain)) {
+                            model.reacceptOrder()
+                        }
+                        return@Observer
+                    }
+
+                    if (model.orderModel?.id.isNullOrEmpty()) {
+                        showOrderNotFoundError()
+                        dismissOrderView()
+                        return@Observer
+                    }
+
+                    it.message?.let {
+                        activity?.let { it1 -> doToast(it1, it, Toast.LENGTH_LONG) }
+                        dismissOrderView()
+                        return@Observer
+                    }
+
+                    model.getOrderDetails(model.orderModel?.id!!)
+                }
+            }
+        })
+
+
+    }
+
+    private fun getDriverStatusLiveData(): LiveData<Boolean?>? {
+
+        val activity = activity
+
+        if (activity is MainActivity)
+            return activity.orderPanelFragment?.getDriverState()
+
+        return null
+
+
+    }
+
+    private fun updateMap() {
+
+
+        try {
+
+            currentLatLng?.let { currentLatLng ->
+
+                map?.clear()
+
+                PolygonUtils.drawPolygonsGeometryMap(map, PolygonUtils.geometries)
+
+                addCurrenLocationMarker(Location("").apply {
+                    latitude = currentLatLng.latitude
+                    longitude = currentLatLng.longitude
+                })
+
+                addMarkers(model.orderModel)
+                updateDistances(model.orderModel)
+                drawHeatMap()
+            }
+        } catch (ex: Exception) {
+            ex.printStackTrace()
+        }
+
+    }
+
+
+    open fun observeOrderReceive() {
+        model.receivedOrderLiveData.observe(viewLifecycleOwner, Observer {
+            it ?: return@Observer
+            addOrderDetailsPandelView(it)
+        })
+    }
+
+    open fun navigateToOrderProcess(orderId: String?) {
+
+
+        val activity = activity
+        if (activity is MainActivity) {
+            activity.navigateToOrderProcessFragment(orderId)
+        }
+
+        navigateToRunningOrder()
+        dismissOrderView()
+    }
+
+    private fun navigateToRunningOrder() {
+        val activity = activity
+
+        if (activity is MainActivity) {
+            activity.mainFragmentModel.refresh()
+            activity.mainFragmentModel.setSelectedTab(1)
+        }
+    }
+
+
+    protected fun checkOnlineStatus(isOnline: Boolean?) {
+
+        Timber.e("checkOnlineStatus $isOnline")
+
+        if (!isOnline!!)
+            dismissOrderView()
+    }
+
+    override fun onMapReady(googleMap: GoogleMap) {
+        map = googleMap
+        setMapStyle(map, requireActivity())
+        detectCurrentLocation()
+        PolygonUtils.drawPolygonsGeometryMap(map, PolygonUtils.geometries)
+    }
+
+    private fun addMarkers(orderModel: OrderModel?) {
+
+        orderModel ?: return
+
+        //store marker
+        map?.addMarker(MarkerOptions().apply {
+            position(LatLng(orderModel?.pickupLocation?.latitude
+                    ?: 0.0, orderModel?.pickupLocation?.longitude ?: 0.0))
+            icon(BitmapDescriptorFactory.fromResource(R.drawable.bitmap_store_new))
+        })
+
+
+        //client marker
+        map?.addMarker(MarkerOptions().apply {
+            position(LatLng(orderModel.dropOffLocation?.latitude
+                    ?: 0.0, orderModel.dropOffLocation?.longitude ?: 0.0))
+            icon(BitmapDescriptorFactory.fromResource(R.drawable.bitmap_user))
+        })
+    }
+
+    private fun detectCurrentLocation() {
+
+        getCurrentLocation { location ->
+            location?.let {
+                currentLatLng = LatLng(it.latitude, it.longitude)
+                updateMap()
+                getHeatMapAPI(location)
+            }
+        }
+    }
+
+    private fun addCurrenLocationMarker(location: Location) {
+
+
+        try {
+            map ?: return
+
+            map?.addMarker(MarkerOptions().apply {
+                position(LatLng(location.latitude, location.longitude))
+                icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_shgardi_current_location))
+            })
+
+            map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 13f))
+
+        } catch (ex: Exception) {
+            ex.printStackTrace()
+        }
+
+
+    }
+
+    private fun getHeatMapAPI(location: Location) {
+        if (!isAdded)
+            return
+        model.getHeatPoint(location.latitude, location.longitude)
+    }
+
+    override fun onPauseFragment() {
+
+    }
+
+    override fun onResumeFragment() {
+        if (!isAdded)
+            return
+    }
+
+//    override fun onAttach(context: Context) {
+//        super.onAttach(context)
+//
+//        if (context is MainActivity)
+//            context.mapHomeFragment = this
+//    }
+
+    //    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+//        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+//        fusedLocationModel?.onRequestPermissionsResult(requestCode, permissions, grantResults)
+//    }
+    private fun getPaymentTypeText(paymentType: Int): CharSequence? {
+        return when (paymentType) {
+            PaymentType.Cash -> context?.getString(R.string.paid_with_cash2)
+            PaymentType.NWallet -> context?.getString(R.string.paid_with_wallet2)
+            PaymentType.Online -> context?.getString(R.string.paid_with_bank2)
+            else -> context?.getString(R.string.paid_with_cash2)
+        }
+    }
+
+    private fun setPaymentImage(paymentType: Int): Drawable? {
+        return when (paymentType) {
+            PaymentType.Cash -> context?.getDrawable(R.drawable.ic_cash_queue)
+            PaymentType.NWallet, PaymentType.Online -> context?.getDrawable(R.drawable.ic_electronic_queue)
+            else -> context?.getDrawable(R.drawable.ic_cash_queue)
+        }
+    }
+
+}

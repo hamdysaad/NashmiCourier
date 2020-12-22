@@ -141,7 +141,6 @@
             android:gravity="center"
             android:padding="5dp"
             app:ccp_contentColor="@color/paynegrey"
-            app:ccp_customMasterCountries="SA,EG"
             app:ccp_defaultPhoneCode="966"
             app:ccp_showArrow="false"
             app:ccp_showFlag="false"

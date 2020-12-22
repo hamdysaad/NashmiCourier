@@ -37,7 +37,7 @@ class ComplainCustomDialog : View.OnClickListener {
     private var btnSubmit: Button? = null
     private var activity: Activity? = null
 
-    fun showComplainDialog(orderNumber: String, mActivity: Activity) {
+    fun showComplainDialog(orderNumber: String?, mActivity: Activity) {
         dialog = Dialog(mActivity)
         activity = mActivity
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
@@ -60,7 +60,8 @@ class ComplainCustomDialog : View.OnClickListener {
             btnSubmit -> {
                 try {
                     dialog?.dismiss()
-                    (activity as MainActivity).navController!!.navigate(R.id.orderDetails)
+                    activity?.onBackPressed()
+//                    (activity as MainActivity).navController?.navigate(R.id.orderProcessFragment)
                 } catch (e: Exception) {
                 }
 

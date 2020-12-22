@@ -28,7 +28,7 @@ import java.lang.RuntimeException
 
 class TutorialFragment : BaseFragment() {
 
-    private lateinit var tutorialType: String
+    private var tutorialType: String? = null
 
 
     var rootView: View? = null
@@ -52,7 +52,7 @@ class TutorialFragment : BaseFragment() {
 
     private fun getTypeofTutorial() {
         try {
-            tutorialType = activity!!.intent!!.extras!!.getString(TUTORIALS_BUNDLE)!!
+            tutorialType = activity?.intent?.extras?.getString(TUTORIALS_BUNDLE)
         } catch (e: Exception) {
             tutorialType = ""
         }
@@ -64,9 +64,9 @@ class TutorialFragment : BaseFragment() {
             // Inflate the layout for this fragment
             val onBoardingFragment = PaperOnboardingFragment.newInstance(getDataForOnboarding())
 
-            val fragmentTransaction = fragmentManager!!.beginTransaction()
-            fragmentTransaction.add(R.id.cl_main_frame_tutorial, onBoardingFragment)
-            fragmentTransaction.commit()
+            val fragmentTransaction = activity?.supportFragmentManager?.beginTransaction()
+            fragmentTransaction?.add(R.id.cl_main_frame_tutorial, onBoardingFragment)
+            fragmentTransaction?.commit()
 
             onBoardingFragment.setOnRightOutListener {
             }
@@ -114,10 +114,10 @@ class TutorialFragment : BaseFragment() {
 
     private fun finishTutorial() {
         if (tutorialType == ARG_SETTING_TUTORIAL) {
-            activity!!.finish()
+            activity?.finish()
         } else {
-            startActivity(Intent(context!!, LoginActivity::class.java))
-            activity!!.finish()
+            startActivity(Intent(context, LoginActivity::class.java))
+            activity?.finish()
         }
 
         FastSave.getInstance().saveString(TUTORIAL_STATE, DISPLAYED)

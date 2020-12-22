@@ -12,17 +12,22 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderType
-import com.mnasat.nashmi.courier.model.runningOrders.Response
+import com.mnasat.nashmi.courier.model.newRunningOrders.Response
+import com.mnasat.nashmi.courier.revamp.order.OrderModel
+import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.utilis.PHOTO_URL
 import com.mnasat.nashmi.courier.utilis.identityURL
 import com.shuhart.stepview.StepView
 import kotlinx.android.synthetic.main.item_running_oder.view.*
+import java.util.*
 
 class RunningOrdersAdapter(private var orders: MutableList<Response>?,
                            private var mContext: Context,
                            private var mListener: OnOrderClickListener)
     : androidx.recyclerview.widget.RecyclerView.Adapter<RunningOrdersAdapter.ViewHolder>() {
+
+    private var messageChatBadgeMap: HashMap<String, ArrayList<MessageResponse>>? = null
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val v = LayoutInflater.from(parent.context)
@@ -35,10 +40,16 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
         //update data
         holder.apply {
             tvStoreName.text = orders?.get(position)?.pickup_Details
-            tvClientNAme.text =  orders?.get(position)?.name
-            tvDeliveryFee.text =  orders?.get(position)?.finalTotal.toString()
-                    .plus(" ")
-                    .plus(mContext.getString(R.string.sar))
+            tvClientNAme.text = orders?.get(position)?.name
+            tvDeliveryFee.text = OrderModel().let {
+                it.orderType = orders?.get(position)?.orderType
+                it.finalTotal = orders?.get(position)?.finalTotal
+                it.paymentType = orders?.get(position)?.paymentType ?: 0
+                it.getFinalTotal(mContext)
+            }
+
+
+            holder.itemView.ibBillRunningOrder.visibility = if (shouldHideInvoice(orders?.get(position))) View.GONE else View.VISIBLE
 
             val statusIndex = orders?.get(position)?.orderStatus!! - 2
             stepView.go(statusIndex, true)
@@ -53,8 +64,15 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
                     .apply(options)
                     .into(tvClientImage)
 
+            ibChatRunningOrder.visibility = if (orders?.get(position)?.orderType in listOf(OrderType.SYSTEM_INTEGRATION_CASH_SILENT, OrderType.SYSTEM_INTEGRATION_SILENT)) View.GONE else View.VISIBLE
+
+            if (orders?.get(position)?.orderType == OrderType.INTEGRATION)
+                ibChatRunningOrder.setImageResource(R.drawable.new_iv_whatsapp)
+            else
+                ibChatRunningOrder.setImageResource(R.drawable.new_iv_chat)
+
             //customize color
-            when ( orders?.get(position)?.orderType) {
+            when (orders?.get(position)?.orderType) {
                 OrderType.PACKAGE -> {
                     setCustomColor(R.color.international_orange, R.drawable.order_process_international_orange_header)
                 }
@@ -76,6 +94,10 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
                 OrderType.PHARMACY -> {
                     setCustomColor(R.color.mountain_meadow, R.drawable.order_process_pharmacy_header)
                 }
+
+                else -> {
+                    setCustomColor(R.color.yellow_orange, R.drawable.order_process_orange_header)
+                }
             }
         }
 
@@ -86,27 +108,54 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
             }
 
             ibCallRunningOrder.setOnClickListener {
-//                mListener.onClickCall(position)
+                mListener.onClickCall(position)
 
             }
             ibChatRunningOrder.setOnClickListener {
-                mListener.onClickChat(position)
+                if (orders?.get(position)?.orderType == OrderType.INTEGRATION)
+                    mListener.onClickWhatsApp(position)
+                else
+                    mListener.onClickChat(position)
 
             }
             ivClientImageRunningOrder.setOnClickListener {
                 context.startActivity(Intent(context!!, PhotoViewActivity::class.java)
-                        .putExtra(PHOTO_URL, identityURL.plus( orders?.get(position)?.profileImageURL)))
+                        .putExtra(PHOTO_URL, identityURL.plus(orders?.get(position)?.profileImageURL)))
             }
-
         }
-
-
 
         holder.itemView.setOnClickListener {
             mListener.onClick(position)
         }
 
+        //addChatMessage badges
 
+        if (messageChatBadgeMap?.size ?: 0 == 0) {
+            holder.chatBadgeTV.visibility = View.GONE
+            holder.chatBadgeTV.text = null
+        } else
+            messageChatBadgeMap?.get(orders?.get(position)?.id)?.let { list ->
+
+                list.size.let {
+                    if (it > 0) {
+                        holder.chatBadgeTV.visibility = View.VISIBLE
+                        holder.chatBadgeTV.text = it.toString()
+                    } else {
+                        holder.chatBadgeTV.visibility = View.GONE
+                        holder.chatBadgeTV.text = null
+                    }
+                }
+            }
+
+    }
+
+    private fun shouldHideInvoice(item: Response?): Boolean {
+        if (item?.orderType in listOf(OrderType.MERCHANT, OrderType.PACKAGE, OrderType.SERVE, OrderType.FOOD, OrderType.INTEGRATION, OrderType.SYSTEM_INTEGRATION, OrderType.SYSTEM_INTEGRATION_CASH, OrderType.SYSTEM_INTEGRATION_SILENT, OrderType.SYSTEM_INTEGRATION_CASH_SILENT)
+                || item?.isInvoiceIssued == true)
+            return true
+
+
+        return false
     }
 
 
@@ -114,14 +163,22 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
         return orders?.size ?: 0
     }
 
+    fun addChatMessageBadges(it: HashMap<String, ArrayList<MessageResponse>>?) {
+        this.messageChatBadgeMap = it
+        notifyDataSetChanged()
+    }
+
+
     inner class ViewHolder(itemView: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView) {
 
         internal var tvStoreName: TextView = itemView.findViewById(R.id.tvStoreNameRunningOrder)
         internal var tvOrderState: TextView = itemView.findViewById(R.id.tvOrderStateRunningOrder)
         internal var tvClientNAme: TextView = itemView.findViewById(R.id.tvClientNameRunningOrder)
+        internal var ibChatRunningOrder: ImageView = itemView.findViewById(R.id.ibChatRunningOrder)
         internal var tvClientImage: ImageView = itemView.findViewById(R.id.ivClientImageRunningOrder)
         internal var tvDeliveryFee: TextView = itemView.findViewById(R.id.tvDeliveryFeeRunningItem)
         internal var stepView: StepView = itemView.findViewById(R.id.stepViewRunningOrder)
+        internal var chatBadgeTV: TextView = itemView.findViewById(R.id.tv_number_of_messages_chat_order_process)
 
         fun setCustomColor(colorId: Int, headerBg: Int) {
             itemView.clFrameRunningOrder.background = ContextCompat.getDrawable(mContext, headerBg)
@@ -142,6 +199,7 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
         fun onClickCall(pos: Int)
         fun onClickBill(pos: Int)
         fun onClickChat(pos: Int)
+        fun onClickWhatsApp(pos: Int)
     }
 
 }

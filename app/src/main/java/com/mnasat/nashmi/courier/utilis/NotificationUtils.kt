@@ -1,9 +1,13 @@
 package com.mnasat.nashmi.courier.utilis
 
 import android.app.Activity
+import android.app.NotificationManager
+import android.content.Context
 import androidx.core.content.ContextCompat.startActivity
 import androidx.core.view.accessibility.AccessibilityEventCompat.setAction
 import android.content.Intent
+import android.os.Build
+import android.provider.Settings
 
 
 object NotificationUtils {
@@ -20,5 +24,21 @@ object NotificationUtils {
         intent.putExtra("android.provider.extra.APP_PACKAGE", activity.packageName)
 
         activity.startActivity(intent)
+    }
+
+    fun shouldOpenNotificationSettings(activity: Activity): Boolean{
+        val notificationManager: NotificationManager = activity.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M
+                && !notificationManager.isNotificationPolicyAccessGranted())
+            return true
+
+        return false
+    }
+    fun openNotificationsSettings(activity: Activity) {
+        val intent = Intent(
+                Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)
+        activity.startActivity(intent)
+
     }
 }

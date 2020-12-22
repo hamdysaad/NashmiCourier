@@ -27,9 +27,9 @@ class Order(
     var pickupLocation: PickupLocation = PickupLocation(),
     var pickupLocationDetails: String = "",
     var price: Double = 0.0,
-    var promoCode: Any = Any(),
+    var promoCode: String? = "",
     var storeDiscount: Double = 0.0,
     var storeDiscountCalc: Double = 0.0,
-    var storeId: Any = Any(),
+    var storeId: String? = "",
     var storeReceivables: Double = 0.0
 )

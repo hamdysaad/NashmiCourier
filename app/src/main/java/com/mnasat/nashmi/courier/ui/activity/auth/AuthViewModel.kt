@@ -67,8 +67,9 @@ class AuthViewModel() : ViewModel() {
     }
 
     var loginWithPasswordResponseLiveData : LiveData<ChangePasswordResponse> = authRepository.loginWithPasswordResponseLiveData
-    fun loginWithPassword(request: LoginWithPasswordModel){
 
+
+    fun loginWithPassword(request: LoginWithPasswordModel){
         authRepository.loginWithPassword(request)
     }
 

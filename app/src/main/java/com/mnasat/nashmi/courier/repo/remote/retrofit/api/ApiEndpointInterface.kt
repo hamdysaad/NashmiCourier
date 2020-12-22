@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.repo.remote.retrofit.api
 
+import com.mnasat.nashmi.courier.model.IntegrationSettings
 import com.mnasat.nashmi.courier.model.appVersion.AppVersionResponse
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangePasswordResponse
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangeUserPasswordModel
@@ -67,8 +68,9 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.transaction.TransactionHistoryResponse
 import com.mnasat.nashmi.courier.model.availableClaimResponse.AvailableClaimsResponse
 import com.mnasat.nashmi.courier.model.isActiveResponse.IsActiveResponse
-import com.mnasat.nashmi.courier.model.newDriverStateResponse.NewDriverStateResponse
+import com.mnasat.nashmi.courier.model.newRunningOrders.NewRunningOrdersResponse
 import com.mnasat.nashmi.courier.model.old_order_details.OldOrderDetails
+import com.mnasat.nashmi.courier.model.settingsResponse.SettingsResponse
 import com.mnasat.nashmi.model.chat_support.chat_sessions.ChatSessionsResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.Notifications.NotificationsResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionRequest
@@ -128,7 +130,10 @@ interface ApiEndpointInterface {
 
     @GET(ApiUrls.ORDER_STATUS)
     fun getOrderStatus(): Observable<Response<GetOrderStatusResponse>>
-
+    @GET("/common/api/1/Settings")
+    fun getSettings(@Query("storeId") storeId: String = "",
+                    @Query("type") type: Int = IntegrationSettings.CourierFixedDeliveryFees
+    ): Deferred<Response<SettingsResponse>>
     /* @GET(ApiUrls.DRIVER_STATE)
      fun getDriverState(): Single<Response<GetDriverOrderStatesResponse>>*/
 
@@ -178,8 +183,8 @@ interface ApiEndpointInterface {
     fun getProfile(): Call<ProfileResponse>
 
     @GET(ApiUrls.CANCELLATION_REASONS)
-    fun getCancellationReason(@Query("orderType") orderType: Int? = 1,
-                              @Query("orderStatus") orderStatus: Int?): Deferred<Response<CancellationReasonResponse>>
+    fun getCancellationReason(@Query("orderType") orderType: Int = 1,
+                              @Query("orderStatus") orderStatus: Int): Deferred<Response<CancellationReasonResponse>>
 
     @POST(ApiUrls.RATE)
     fun rateUser(@Body rateUserModel: RateUserModel): Deferred<Response<RateUserResponse>>
@@ -206,8 +211,7 @@ interface ApiEndpointInterface {
     @GET(ApiUrls.DRIVER_STATE)
     fun getDriverStateAsync(@Query("orderId") orderId:String): Deferred<Response<GetDriverOrderStatesResponse>>
 
-    @GET(ApiUrls.DRIVER_STATE)
-    fun getNewDriverStateAsync(@Query("orderId") orderId:String): Deferred<Response<NewDriverStateResponse>>
+
     @GET("/notifications/api/1/Notification/Driver/Notifications")
     fun getNotifications(@Query("PageIndex") PageIndex: Int,
                          @Query("PageSize") PageSize: Int
@@ -259,7 +263,7 @@ interface ApiEndpointInterface {
 
 
     @GET(ApiUrls.GET_BANKS_LIST)
-    fun getBanksList(): Observable<Response<BanksListResponse>>
+    fun getBanksList(@QueryMap map : HashMap<String, Any>): Observable<Response<BanksListResponse>>
 
 
     @GET(ApiUrls.GET_COMPLAIN_REASONS)
@@ -352,6 +356,10 @@ interface ApiEndpointInterface {
     fun getRunningOrdersAsync()
             : Deferred<Response<RunningOrdersResponse>>
 
+
+    @GET(ApiUrls.NEW_RUNNING_ORDERS)
+    fun getNewRunningOrders()
+            : Deferred<Response<NewRunningOrdersResponse>>
     @GET(ApiUrls.ORDER_QUEUE)
     fun getOrderQueueAsync(
             @Query("Location.Latitude") latitude: Double?,

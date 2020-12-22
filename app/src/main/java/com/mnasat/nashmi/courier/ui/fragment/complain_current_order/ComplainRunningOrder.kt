@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.ui.fragment.complain_current_order
 
 import android.content.Context
+import android.content.pm.PackageManager
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -21,7 +22,9 @@ import com.mnasat.nashmi.courier.ui.dialogs.ComplainCustomDialog
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
+import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper
 import kotlinx.android.synthetic.main.layout_complain_order.*
+import pl.aprilapps.easyphotopicker.EasyImage
 import rx.android.schedulers.AndroidSchedulers
 import java.lang.Exception
 import java.util.concurrent.TimeUnit
@@ -34,20 +37,20 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
                 if (NetworkingUtils.isNetworkConnected) {
                     when {
                         isValidReason && isValidDescription -> complain()
-                        !isValidDescription -> Toast.makeText(activity!!, getString(R.string.minimum_destrcition), Toast.LENGTH_SHORT).show()
-                        !isValidReason -> Toast.makeText(activity!!, getString(R.string.select_complain_reason), Toast.LENGTH_SHORT).show()
+                        !isValidDescription -> Toast.makeText(requireActivity(), getString(R.string.minimum_destrcition), Toast.LENGTH_SHORT).show()
+                        !isValidReason -> Toast.makeText(requireActivity(), getString(R.string.select_complain_reason), Toast.LENGTH_SHORT).show()
                     }
                 }
             }
 
             ibCall -> {
-                makeCall(this.activity!!, supportCallNumber)
+                supportCallNumber?.let { activity?.let { it1 -> makeCallInFragment(it1, it, this) } }
             }
 
             ibChat -> {
                 if (NetworkingUtils.isNetworkConnected) {
 //                    Intercom.client().displayMessenger()
-                    startSupportChat(activity!!, LauncherType.COMPLAIN_ORDER)
+                    startSupportChat(requireActivity(), LauncherType.COMPLAIN_ORDER)
 
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
@@ -62,7 +65,7 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
             complainTitle = reasonsList[position].name
             isValidReason = true
             if (isValidDescription) {
-                btnSend.background = ContextCompat.getDrawable(activity!!, R.drawable.active_btn_rounded_bg)
+                btnSend.background = ContextCompat.getDrawable(requireActivity(), R.drawable.active_btn_rounded_bg)
             }
         } catch (e: Exception) {
         }
@@ -70,11 +73,11 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
     }
 
     private var mListener: OnComplainRunningOrderInteractionListener? = null
-    private var orderNumber = ""
-    private var orderId = ""
-    private var complainReasonId = ""
-    private var supportCallNumber = ""
-    private var orderType = 0
+    private var orderNumber  : String ? = null
+    private var orderId  : String ? = null
+    private var complainReasonId : String ? = null
+    private var supportCallNumber : String ? = null
+    private var orderType : Int ? = null
     private lateinit var viewModel: SuggestAndComplainViewModel
     private var modelRequest: ComplainsModel? = null
     private var complainReasonsAdapter: ComplainReasonsAdapter? = null
@@ -90,10 +93,11 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
 
         viewModel = ViewModelProviders.of(this).get(SuggestAndComplainViewModel::class.java)
 
-        orderNumber = arguments!!.getString(ORDER_NUMBER)!!
-        orderId = arguments!!.getString(ORDER_ID)!!
-        orderType = arguments!!.getInt(ORDER_TYPE)
-        supportCallNumber = arguments!!.getString(PHONE_NUMBER)!!
+        orderNumber = arguments?.getString(ORDER_NUMBER)
+        orderId = arguments?.getString(ORDER_ID)
+        orderType = arguments?.getInt(ORDER_TYPE)
+        supportCallNumber = arguments?.getString(PHONE_NUMBER)
+
 
         return rootView
     }
@@ -111,7 +115,7 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
         if (NetworkingUtils.isNetworkConnected) {
-            viewModel.getComplainReasonsList(orderType)
+            orderType?.let { viewModel.getComplainReasonsList(it) }
         }
 
         observeComplainReasons()
@@ -135,8 +139,8 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
                     isValidDescription = etComment!!.text.toString().trim().length >= 15
 
                     when {
-                        isValidReason && isValidDescription -> btnSend.background = ContextCompat.getDrawable(activity!!, R.drawable.active_btn_rounded_bg)
-                        else -> btnSend.background = ContextCompat.getDrawable(activity!!, R.drawable.unactive_btn_rounded_bg)
+                        isValidReason && isValidDescription -> btnSend.background = ContextCompat.getDrawable(requireActivity(), R.drawable.active_btn_rounded_bg)
+                        else -> btnSend.background = ContextCompat.getDrawable(requireActivity(), R.drawable.unactive_btn_rounded_bg)
                     }
                 }
     }
@@ -147,14 +151,14 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
             if (it == null) return@Observer
 
             val complainDialog = ComplainCustomDialog()
-            complainDialog.showComplainDialog(orderNumber, activity!!)
+            orderNumber?.let { it1 -> complainDialog.showComplainDialog(it1, requireActivity()) }
         })
     }
 
 
     private fun initComplainReasonsList() {
         rvComplainReasons?.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(context)
-        complainReasonsAdapter = ComplainReasonsAdapter(activity!!, reasonsList!!, this)
+        complainReasonsAdapter = activity?.let { ComplainReasonsAdapter(it, reasonsList, this) }
         rvComplainReasons?.adapter = complainReasonsAdapter
     }
 
@@ -185,6 +189,17 @@ class ComplainRunningOrder : Fragment(), RadioAdapter.OnRadiobuttonItemClick, Vi
 
     interface OnComplainRunningOrderInteractionListener {
         fun onComplainRunningOrderInteraction()
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+
+        when (requestCode) {
+            REQUEST_CALL_PERMISSIONS -> {
+                orderId?.let { call(requireActivity(), it) }
+            }
+        }
+
     }
 
 }

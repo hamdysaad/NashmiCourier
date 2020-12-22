@@ -1,12 +1,11 @@
 package com.mnasat.nashmi.courier.utilis
 
+import android.Manifest
 import android.app.Activity
-import android.app.AlarmManager
 import android.app.Application
-import android.app.PendingIntent
-import androidx.lifecycle.ViewModelProviders
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Build
@@ -14,42 +13,43 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
-import androidx.annotation.ColorRes
-import com.google.android.material.bottomsheet.BottomSheetDialog
-import androidx.core.content.ContextCompat
 import android.text.SpannableStringBuilder
 import android.text.method.LinkMovementMethod
 import android.text.style.ClickableSpan
-import android.view.View
-import android.view.WindowManager
-import android.widget.TextView
-import android.widget.Toast
-import com.firebase.ui.auth.AuthUI
-import com.google.firebase.auth.PhoneAuthProvider
-import com.mnasat.nashmi.courier.BuildConfig
-import com.mnasat.nashmi.courier.R
-import java.util.*
-import java.util.concurrent.TimeUnit
 import android.util.Base64
 import android.util.LayoutDirection
 import android.util.Log
 import android.view.KeyEvent
+import android.view.View
+import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
 import android.widget.RadioButton
+import android.widget.TextView
+import android.widget.Toast
+import androidx.annotation.ColorRes
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModelProviders
 import com.appizona.yehiahd.fastsave.FastSave
+import com.firebase.ui.auth.AuthUI
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.firebase.analytics.FirebaseAnalytics
+import com.google.firebase.auth.PhoneAuthProvider
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
+import com.mnasat.nashmi.courier.BuildConfig
+import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
 import com.mnasat.nashmi.courier.utilis.PermissionsUtils.checkCallPermissionInFragment
 import com.mnasat.nashmi.courier.utilis.PermissionsUtils.hasCallPermission
 import java.io.ByteArrayOutputStream
-import kotlin.system.exitProcess
+import java.util.*
+import java.util.concurrent.TimeUnit
 
 
 fun enableFullScreen(activity: androidx.fragment.app.FragmentActivity?) {
@@ -65,6 +65,37 @@ fun enableFullScreen(activity: androidx.fragment.app.FragmentActivity?) {
 
 }
 
+fun goToWhatsapp(context: Context, number: String, text: String) {
+    try {
+        val uri = Uri.parse("smsto:$number")
+        val i = Intent(Intent.ACTION_SENDTO, uri)
+        i.putExtra("sms_body", text)
+        i.setPackage("com.whatsapp")
+        context.startActivity(i)
+    } catch (e: Exception) {
+        doToast(context, "Whatsapp not installed")
+    }
+
+}
+
+fun goToWhatsappIfNotInContacts(context: Context, phoneNumber: String?) {
+        val url = "https://api.whatsapp.com/send?phone=$phoneNumber"
+        val i = Intent(Intent.ACTION_VIEW)
+        i.data = Uri.parse(url)
+        context.startActivity(i)
+//    try {
+//        val i = Intent(Intent.ACTION_SEND)
+//        i.setType("text/plain")
+//        i.putExtra(Intent.EXTRA_TEXT, text)
+//        i.putExtra("jid", number + "@s.whatsapp.net")
+//        i.setPackage("com.whatsapp")
+//        context.startActivity(i)
+//
+//    } catch (e: Exception) {
+//        doToast(context, "Whatsapp not installed")
+//    }
+}
+
 
 fun restartToActivity(context: Context) {
 //    val mStartActivity = Intent(context, LoginActivity::class.java)
@@ -75,7 +106,7 @@ fun restartToActivity(context: Context) {
 //    exitProcess(0)
 
     val intent = Intent(context, LoginActivity::class.java)
-    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
     context?.startActivity(intent)
 }
 
@@ -188,6 +219,7 @@ fun hideKeyboard(activity: Activity) {
         )
     }
 }
+
 fun switchLanguage(activity: Activity?) {
     var langCode = ""
 
@@ -300,8 +332,8 @@ fun hideKeyboardFromActivity(activity: Activity) {
     activity.window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN)
 }
 
-fun doToast(context: Context, message: String) {
-    Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+fun doToast(context: Context, message: String , duration : Int = Toast.LENGTH_SHORT) {
+    Toast.makeText(context, message, duration).show()
 }
 
 
@@ -336,26 +368,36 @@ fun restartApp(activity: Application) {
 }
 
 
-fun makeCall(activity: Activity, phoneNumber: String?) {
+fun makeCall(activity: Activity, phoneNumber: String) {
 
     if (hasCallPermission(activity)) {
-        val intent = Intent(Intent.ACTION_CALL)
-        intent.data = Uri.parse("tel:$phoneNumber")
-        activity.startActivity(intent)
+        call(activity, phoneNumber)
     } else {
         return
     }
 }
+
 fun makeCallInFragment(activity: Activity, phoneNumber: String, fragment: Fragment) {
 
     if (checkCallPermissionInFragment(activity, fragment)) {
-        val intent = Intent(Intent.ACTION_CALL)
-        intent.data = Uri.parse("tel:$phoneNumber")
-        activity.startActivity(intent)
+        call(activity, phoneNumber)
     } else {
         return
     }
 }
+
+fun call(activity: Activity, phoneNumber: String) {
+
+    val intent = Intent(Intent.ACTION_CALL)
+    intent.data = Uri.parse("tel:$phoneNumber")
+
+    if (ActivityCompat.checkSelfPermission(activity, Manifest.permission.CALL_PHONE) != PackageManager.PERMISSION_GRANTED) {
+        return
+    }
+    activity.startActivity(intent)
+
+}
+
 fun setAppViewDirection(): Int {
     var layoutDirection = 0
     if (Locale.getDefault().language == "en") {

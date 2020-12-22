@@ -6,6 +6,7 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
 import androidx.lifecycle.Observer
+import base.shgardi.basestructure.App_base.auth.Auth
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
@@ -20,12 +21,17 @@ import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActi
 import com.mnasat.nashmi.courier.ui.activity.verification.VerificationActivity
 import com.mnasat.nashmi.courier.utilis.*
 import dmax.dialog.SpotsDialog
+import kotlinx.android.synthetic.main.activity_change_phone_number.*
 import kotlinx.android.synthetic.main.sign_in_layout.*
+import kotlinx.android.synthetic.main.sign_in_layout.btnNext
 import org.json.JSONObject
+import org.koin.android.ext.android.inject
 import java.util.*
 
 
 class LoginActivity : BaseActivity() {
+
+    val auth by inject<Auth>()
 
     private val TAG = "LoginActivity"
     private var countryCode: String? = ""
@@ -50,11 +56,13 @@ class LoginActivity : BaseActivity() {
         remoteConfig = initFireBaseRemoteConfig()
         dialog = SpotsDialog.Builder().setCancelable(false).setTheme(R.style.CustomSpotDialog).setContext(this).build()
 
+        tvCountryCode.setCustomMasterCountries(customCountryCodes)
+
         btn_langauge.setOnClickListener {
             changeLanguage()
         }
 
-        model!!.isFCMTokenSent.observe(this, Observer<Boolean> {
+        model.isFCMTokenSent.observe(this, Observer<Boolean> {
             isFCMTokenSent = it
         })
 
@@ -109,10 +117,10 @@ class LoginActivity : BaseActivity() {
             dialog?.dismiss()
 
             if (it?.response == null) return@Observer
-            user.hasPassword = it.response?.hasPassword!!
+            user.hasPassword = it.response?.hasPassword ?: false
             PrefsUtils.setUserInfo(user, this)
 
-            if (!it.response!!.exists!!) {
+            if (it.response?.exists == false) {
                 // todo navigate to verification activity and add observeLoginRespoonse in onCreate
                 val intent = Intent(this@LoginActivity, VerificationActivity::class.java)
                 intent.putExtra("ActivityName", LoginActivity::class.java.name.toString())
@@ -120,14 +128,14 @@ class LoginActivity : BaseActivity() {
                 return@Observer
             }
 
-            if (!it.response!!.hasPassword!!) {
+            if (it.response?.hasPassword == false) {
                 val intent = Intent(this@LoginActivity, VerificationActivity::class.java)
                 intent.putExtra("ActivityName", LoginActivity::class.java.name.toString())
                 startActivity(intent)
                 return@Observer
             }
 
-            if (it.response!!.hasPassword!!) {
+            if (it.response?.hasPassword == true) {
                 login()
                 startActivity(Intent(this@LoginActivity, SetPasswordActivity::class.java))
             }
@@ -135,15 +143,11 @@ class LoginActivity : BaseActivity() {
     }
 
     private fun changeLanguage() {
-        if (btn_langauge.text.toString() != "English") {
-            LocaleUtils.setLocale(this@LoginActivity, LocaleUtils.ARABIC_LANG_CODE)
-        } else {
-            LocaleUtils.setLocale(this@LoginActivity, LocaleUtils.ENGLISH_LANG_CODE)
-        }
+        changeAppLang(this@LoginActivity)
         val refresh = Intent(this@LoginActivity, LoginActivity::class.java)
         refresh.putExtra(LANGUAGE_CHANGED, "true")
         startActivity(refresh)
-        overridePendingTransition(0, 0)
+//        overridePendingTransition(0, 0)
         this@LoginActivity.finish()
     }
 
@@ -163,10 +167,10 @@ class LoginActivity : BaseActivity() {
     private fun login() {
         val user = User()
         user.phoneNumber = "+$countryCode$phoneNumber"
-        model!!.addUser(user)
+        model.addUser(user)
         btnNext.isEnabled = false
         FastSave.getInstance().saveString(IS_MOBILE_VERIFIED, "true")
-        model!!.observableLoginResponse.observe(this, androidx.lifecycle.Observer {
+        model.observableLoginResponse.observe(this, androidx.lifecycle.Observer {
             user.accessToken = it!!.response.access_token
             user.refreshToken = it.response.refreshToken
             user.isComplete = it.response.isComplete
@@ -176,10 +180,18 @@ class LoginActivity : BaseActivity() {
 
             PrefsUtils.setUserInfo(user, this)
 
-            NashmiApplication.accessToken = it!!.response.access_token
+            NashmiApplication.accessToken = it.response.access_token
             NashmiApplication.refreshToken = it.response.refreshToken
-            FastSave.getInstance().saveString(USER_ACCESS_TOKEN, it!!.response.access_token)
+            FastSave.getInstance().saveString(USER_ACCESS_TOKEN, it.response.access_token)
             FastSave.getInstance().saveString(REFRESH_TOKEN, it.response.refreshToken)
+
+            //Save Access token
+            auth.saveAuthData(auth.getAuthData()?.also { auth ->
+                auth.accessToken  = it.response.access_token
+                auth.refreshToken  = it.response.refreshToken
+            })
+
+
         })
     }
 

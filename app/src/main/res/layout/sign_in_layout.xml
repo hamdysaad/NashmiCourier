@@ -75,7 +75,6 @@
                 android:layoutDirection="ltr"
                 app:ccp_showNameCode="false"
                 app:ccp_textSize="12.42sp"
-                app:ccp_customMasterCountries="SA,EG"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintLeft_toLeftOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -84,8 +83,7 @@
                 android:id="@+id/etPhoneNumber"
                 android:layout_width="180dp"
                 android:layout_height="0dp"
-                android:layout_marginLeft="10dp"
-                android:layout_marginRight="10dp"
+                android:layout_marginStart="10dp"
                 android:background="@drawable/edit_txt_rounded_bg"
                 android:gravity="left|center_vertical"
                 android:hint="@string/phone_number"

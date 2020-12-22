@@ -1,20 +1,20 @@
 package com.mnasat.nashmi.courier.ui.multiple.other
 
 import android.content.Context
-import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.FragmentPagerAdapter
 import androidx.fragment.app.FragmentStatePagerAdapter
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.ui.fragment.home.HomeFragment
-import com.mnasat.nashmi.courier.ui.multiple.orderPanel.OrderPanelFragment
+import com.mnasat.nashmi.courier.revamp.home.map.MapHomeFragment
+import com.mnasat.nashmi.courier.revamp.home.order_details.MapOrderDetailsFragment
+import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderPanelFragment
 import com.mnasat.nashmi.courier.ui.multiple.runningOrders.RunningOrdersFragment
 
 
-class MainViewPagerAdapter(fm: androidx.fragment.app.FragmentManager, private val context: Context) : FragmentStatePagerAdapter(fm, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT) {
+class MainViewPagerAdapter(fm: androidx.fragment.app.FragmentManager, private val context: Context) : FragmentStatePagerAdapter(fm) {
+    
     private var orderPanel = OrderPanelFragment()
     private var runningOrder = RunningOrdersFragment()
-    private var map = HomeFragment()
+    private var map = MapHomeFragment()
 
 
     override fun getItem(position: Int): Fragment {
@@ -28,10 +28,6 @@ class MainViewPagerAdapter(fm: androidx.fragment.app.FragmentManager, private va
 
     override fun getCount(): Int {
         return NUM_FRAGMENTS
-    }
-    
-    override fun destroyItem(container: ViewGroup, position: Int, `object`: Any) {
-        super.destroyItem(container, position, `object`)
     }
 
     override fun getPageTitle(position: Int): CharSequence? {

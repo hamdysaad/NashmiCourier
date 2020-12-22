@@ -10,6 +10,7 @@ import androidx.activity.viewModels
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
+import base.shgardi.basestructure.App_base.auth.Auth
 import com.appizona.yehiahd.fastsave.FastSave
 import com.crashlytics.android.Crashlytics
 import com.google.firebase.analytics.FirebaseAnalytics
@@ -27,7 +28,6 @@ import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActi
 import com.mnasat.nashmi.courier.ui.activity.forceUpdate.ForceUpdateActivity
 import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.activity.tutorial.TutorialActivity
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionResponse
 import io.fabric.sdk.android.Fabric
@@ -36,7 +36,9 @@ import kotlinx.android.synthetic.main.force_update_view.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import org.koin.android.ext.android.inject
 import retrofit2.Response
+import timber.log.Timber
 import java.net.ConnectException
 import java.net.UnknownHostException
 import javax.net.ssl.SSLException
@@ -45,6 +47,9 @@ import javax.net.ssl.SSLHandshakeException
 class SplashActivity : BaseActivity(), View.OnClickListener {
     companion object {
     }
+
+    val auth by inject<Auth>()
+    val logoutUtils by inject<LogoutUtils>()
 
     private var mainIntent: Intent? = null
     private var SPLASH_DISPLAY_LENGTH = 1100
@@ -58,10 +63,9 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
 
     public override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_splash)
         Fabric.with(this, Crashlytics())
         enableFullScreen(this)
-        setContentView(R.layout.activity_splash)
-
     }
 
 
@@ -85,7 +89,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
                     if (!isSessionValidate())
                         return@launch
                     Handler().postDelayed({
-                        Log.d("TestingSplash", "calling check validation from oncreate")
+                        Timber.d( "calling check validation from oncreate")
                         finalCheck()
                     }, SPLASH_DISPLAY_LENGTH.toLong())
                 }
@@ -98,23 +102,23 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
 
 
     private suspend fun isSessionValidate(): Boolean {
-        if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isEmpty())
+        if (auth.getAccessToken().isNullOrEmpty())
             return true
 
         try {
             response = viewModel.checkSession()
-            if (!response!!.isSuccessful) {
-                logOut()
+            if (response?.isSuccessful == false) {
+                logoutUtils.logOut()
                 return false
             }
 
-            if (!response!!.body()!!.response.refreshTokenIsValid) {
+            if (response?.body()?.response?.refreshTokenIsValid == false) {
                 doToast(this, getString(R.string.signed_in_from_another_device))
-                logOut()
+                logoutUtils.logOut()
                 return false
             }
         } catch (e: Exception) {
-            Log.d("TestingSplash", "calling check validation from catch isSessionValidate")
+            Timber.d("calling check validation from catch isSessionValidate")
 
             finalCheck()
         } catch (e: SSLHandshakeException) {
@@ -192,6 +196,9 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
     private suspend fun isLatestVersion() {
         try {
             val response = viewModel.getVersion()
+
+            response ?: return
+
             val currentVersion = applicationContext.getVersionName()
             val storeVersion = response.lastVersion
             val minimumVersion = response.minimumSupportVersion
@@ -222,12 +229,12 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
 
     private fun finalCheck() {
         val user = PrefsUtils.getUserInfo(this@SplashActivity)
-        if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "").isEmpty()) {
-            if (FastSave.getInstance().getString(TUTORIAL_STATE, "").isEmpty()) {
-                startActivity(Intent(this, TutorialActivity::class.java))
-                finish()
-                return
-            }
+        if (auth.getAccessToken().isNullOrEmpty() || !auth.isLoggedIn()) {
+//            if (FastSave.getInstance().getString(TUTORIAL_STATE, "").isEmpty()) {
+//                startActivity(Intent(this, TutorialActivity::class.java))
+//                finish()
+//                return
+//            }
             startActivity(Intent(this, LoginActivity::class.java))
             finish()
             return
@@ -271,12 +278,12 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
 
                 if (it.response?.hasPassword!! && user.enteredPassword) {
 
-                    startActivity(Intent(this, MainActivity::class.java))
+                    startActivity(Intent(this, MainActivity::class.java).apply {
+                        putExtra(ORDER_ID , intent.getStringExtra("orderId"))
+                    })
                     finish()
                     return@Observer
                 }
-
-
 
                 startActivity(Intent(this, SetPasswordActivity::class.java))
                 finish()

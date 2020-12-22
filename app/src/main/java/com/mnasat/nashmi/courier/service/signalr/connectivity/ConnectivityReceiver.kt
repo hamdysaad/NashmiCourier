@@ -5,27 +5,28 @@ import android.content.Context
 import android.content.Intent
 import android.net.ConnectivityManager
 import android.os.Build
+import base.shgardi.basestructure.App_base.auth.Auth
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
+import org.koin.core.KoinComponent
+import org.koin.core.inject
 
 
-class ConnectivityReceiver internal constructor(private val mConnectivityReceiverListener: ConnectivityReceiverListener) : BroadcastReceiver() {
+class ConnectivityReceiver internal constructor(private val mConnectivityReceiverListener: ConnectivityReceiverListener) : BroadcastReceiver() , KoinComponent{
+
+    val auth by inject<Auth>()
+
     override fun onReceive(context: Context, intent: Intent) {
         sendLocationConnectivityBroadCast(context, isConnected(context))
         mConnectivityReceiverListener.onNetworkConnectionChanged(isConnected(context))
 //        val serviceIntent = Intent(context, SignalRService::class.java)
         if (isConnected(context)) {
-            if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "") != "") {
-                CoroutineScope(Dispatchers.IO).launch {
-                    SignalRService.instance?.openSocket()
-                }
+            if (auth.getAccessToken() != "") {
+//                SignalRService.getInstance()?.openSocket()
             }
         } else {
-            SignalRService.instance?.closeSocket()
+//            SignalRService.getInstance()?.closeSocket()
         }
     }
 

@@ -59,7 +59,6 @@ class NotificationItemAdapter(
                 Locale.getDefault().language == "ar" -> {
                     itemView.iv_notification_item_icon.rotationY = -180f
                 }
-
             }
 
             when (notification.pushNotificationType.toString()) {
@@ -131,13 +130,21 @@ class NotificationItemAdapter(
                         getColor(context, R.color.new_green)
 
                 )
-                itemView.iv_notification_item_icon.setImageResource(R.drawable.notify_accept)
+                when (Locale.getDefault().language) {
+                    "ar" -> itemView.iv_notification_item_icon.setImageResource(R.drawable.notify_accept)
+                    else -> itemView.iv_notification_item_icon.setImageResource(R.drawable.notify_accept_left)
+
+                }
                 itemView.iv_notification_item_icon.setBackgroundResource(R.drawable.rounded_notfication_new_green)
             } else {
                 itemView.tv_title_notifications_item.setTextColor(
                         getColor(context, R.color.new_green)
                 )
-                itemView.iv_notification_item_icon.setImageResource(R.drawable.notify_accept)
+                when (Locale.getDefault().language) {
+                    "ar" -> itemView.iv_notification_item_icon.setImageResource(R.drawable.notify_accept)
+                    else -> itemView.iv_notification_item_icon.setImageResource(R.drawable.notify_accept_left)
+
+                }
                 itemView.iv_notification_item_icon.setBackgroundResource(R.drawable.rounded_notfication_dimmed_green)
             }
 

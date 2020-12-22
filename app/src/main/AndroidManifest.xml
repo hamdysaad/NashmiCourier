@@ -21,6 +21,7 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.FLASHLIGHT" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
 
     <uses-permission android:name="android.permission.RECEIVE_LAUNCH_BROADCASTS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
@@ -34,6 +35,7 @@
         android:label="@string/app_name2"
         android:largeHeap="true"
         android:networkSecurityConfig="@xml/network_security_config"
+        android:usesCleartextTraffic="true"
         android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
@@ -41,24 +43,27 @@
         tools:replace="android:allowBackup,android:label"
         tools:targetApi="n">
 
+        <activity
+            android:name=".revamp.charge_wallet.CourierChargeWalletActivity"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <data android:scheme="@string/courierSchemaCallback" />
 
-        <!--DSN or Data Source Name-->
-        <meta-data
-            android:name="io.sentry.dsn"
-            android:value="https://5eb4e5c6e8dd49b0a221d1d64a92ecc2@o403440.ingest.sentry.io/5270858" />
+                <action android:name="android.intent.action.VIEW" />
 
-
-        <!--     To initialize the SDK manually, disable the auto initialization.   -->
-        <!--        <meta-data-->
-        <!--            android:name="io.sentry.auto-init"-->
-        <!--            android:value="false" />-->
-
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+            </intent-filter>
+        </activity>
 
         <activity android:name=".ui.compensation.activity.CompensationActivity" />
 
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
             android:resource="@mipmap/ic_launcher" />
+
+
         <!--
  Set color used with incoming notification messages. This is used when no color is set for the incoming
              notification message. See README(https://goo.gl/6BKBk7) for more.
@@ -143,10 +148,6 @@
             android:value="14051b2659fa1ccdb8421e95efcb4af044b4ce85" />
 
         <service
-            android:name=".service.signalr.SignalRService"
-            android:enabled="true" />
-
-        <service
             android:name=".fcm.MyFirebaseMessagingService"
             android:stopWithTask="false">
             <intent-filter>
@@ -182,6 +183,7 @@
                 <action android:name="android.intent.action.BATTERY_LOW"></action>
             </intent-filter>
         </receiver>
+
 
 
         <!-- Define your service -->

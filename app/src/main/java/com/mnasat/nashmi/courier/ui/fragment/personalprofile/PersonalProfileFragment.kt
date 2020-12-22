@@ -25,6 +25,7 @@ import android.graphics.BitmapFactory
 import android.util.Log
 import android.widget.ImageView
 import androidx.activity.addCallback
+import base.shgardi.basestructure.App_base.auth.Auth
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.User
@@ -46,10 +47,19 @@ import kotlinx.android.synthetic.main.fragment_personal_profile.ivIdPhoto
 import kotlinx.android.synthetic.main.fragment_personal_profile.ivLicencePhoto
 import kotlinx.android.synthetic.main.fragment_personal_profile.iv_profile
 import kotlinx.android.synthetic.main.fragment_personal_profile.view.*
+import org.koin.android.ext.android.inject
+import org.koin.androidx.viewmodel.ext.android.viewModel
 import pl.tajchert.nammu.Nammu
 
 
 class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
+
+
+    val auth by inject<Auth>()
+
+    val model : MainActivityViewModel by viewModel()
+
+
     override fun onClick(v: View?) {
         when (v) {
             phoneNumberContainer -> {
@@ -134,7 +144,7 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
             }
         }
 
-        model.completeProfileResponse.observe(this, Observer {
+        model.completeProfileResponse.observe(viewLifecycleOwner, Observer {
 
             doToast(this.requireContext(), getString(R.string.save_user_info_successfully))
             (activity as MainActivity).navController!!.popBackStack()
@@ -149,6 +159,12 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
 
             FastSave.getInstance().saveString(USER_ACCESS_TOKEN, it.response.accessToken)
             FastSave.getInstance().saveString(REFRESH_TOKEN, it.response.refreshToken)
+            //Save Access token
+            auth.saveAuthData(auth.getAuthData()?.also {auth ->
+                auth.accessToken  = it.response.accessToken
+                auth.refreshToken  =it.response.refreshToken
+            })
+
             getProfile()
             Log.d("TestingImage", "fragment observeCompleteProfile after"+user.profilePicturePath)
 
@@ -156,7 +172,7 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
 
         })
 
-        model.failureMessage.observe(this, Observer {
+        model.failureMessage.observe(viewLifecycleOwner, Observer {
             Toast.makeText(context, getString(R.string.server_failure_message).plus(R.string.new_line).plus(it), Toast.LENGTH_LONG).show()
         })
 
@@ -170,7 +186,7 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
 
 
     private fun observeChangePasswordLiveData() {
-        authViewModel.changePasswordLiveData.observe(this, Observer {
+        authViewModel.changePasswordLiveData.observe(viewLifecycleOwner, Observer {
             if (it?.response == null) return@Observer
 
             dialog.dismissDialog()
@@ -182,7 +198,7 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
     }
 
     private fun observeErrorMessage() {
-        authViewModel.errorMessageLiveData.observe(this, Observer {
+        authViewModel.errorMessageLiveData.observe(viewLifecycleOwner, Observer {
             //if (it == null) return@Observer
             Toast.makeText(activity, getString(R.string.old_password_is_long), Toast.LENGTH_SHORT).show()
         })
@@ -197,6 +213,14 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
 
         FastSave.getInstance().saveString(USER_ACCESS_TOKEN, userAccessToken)
         FastSave.getInstance().saveString(REFRESH_TOKEN, refreshToken)
+
+        //Save Access token
+        auth.saveAuthData(auth.getAuthData()?.also {
+            it.accessToken  = userAccessToken
+            it.refreshToken  = refreshToken
+        })
+
+
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -225,9 +249,8 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
     private fun getProfile() {
         if(user.name.isEmpty() || user.email.isEmpty() || user.gender.isEmpty() || user.profilePictureUrl.isEmpty() || user.nationalId.isEmpty())
         {
-            val model = MainActivityViewModel()
             model.getUser()
-            model.profileInfo.observe(this, Observer {
+            model.profileInfo.observe(viewLifecycleOwner, Observer {
                 saveLocal(it)
                 updateUI(it)
             })
@@ -454,7 +477,7 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
 
 
         //check if accessToken not found
-        if (FastSave.getInstance().getString(USER_ACCESS_TOKEN, "") == "") {
+        if (auth.getAccessToken() == "") {
             Toast.makeText(context, getString(R.string.toke_not_found), Toast.LENGTH_SHORT).show()
             return false
         }
