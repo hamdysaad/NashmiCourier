@@ -651,6 +651,9 @@
     <string name="paid">مدفوع</string>
     <string name="finish_orders_then_withdraw">برجاء انهاء الطلبات الحالية اولا</string>
     <string name="order_paid_accept_it">مدفوع استلمه ببلاش</string>
+    <string name="user">العميل</string>
+    <string name="store_name">اسم المتجر</string>
+    <string name="user_name_">اسم العميل</string>
 
 
 </resources>

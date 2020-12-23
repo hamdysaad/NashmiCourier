@@ -64,6 +64,8 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
                     .apply(options)
                     .into(tvClientImage)
 
+            ibChatRunningOrder.visibility = if (orders?.get(position)?.orderType in listOf(OrderType.SYSTEM_INTEGRATION_CASH_SILENT, OrderType.SYSTEM_INTEGRATION_SILENT)) View.GONE else View.VISIBLE
+
             if (orders?.get(position)?.orderType == OrderType.INTEGRATION)
                 ibChatRunningOrder.setImageResource(R.drawable.new_iv_whatsapp)
             else
@@ -148,7 +150,7 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
     }
 
     private fun shouldHideInvoice(item: Response?): Boolean {
-        if (item?.orderType in listOf(OrderType.MERCHANT, OrderType.PACKAGE, OrderType.SERVE, OrderType.FOOD, OrderType.INTEGRATION, OrderType.SYSTEM_INTEGRATION,OrderType.SYSTEM_INTEGRATION_CASH)
+        if (item?.orderType in listOf(OrderType.MERCHANT, OrderType.PACKAGE, OrderType.SERVE, OrderType.FOOD, OrderType.INTEGRATION, OrderType.SYSTEM_INTEGRATION, OrderType.SYSTEM_INTEGRATION_CASH, OrderType.SYSTEM_INTEGRATION_SILENT, OrderType.SYSTEM_INTEGRATION_CASH_SILENT)
                 || item?.isInvoiceIssued == true)
             return true
 

@@ -35,6 +35,7 @@ import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDrive
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
 import com.mnasat.nashmi.courier.model.old_order_details.OldOrderDetails
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
+import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessViewModel
 import com.mnasat.nashmi.courier.revamp.order.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
@@ -213,8 +214,6 @@ class OrderDetailsActivity :
             detectLocation(false)
         })
 
-        observeSettings()
-
         observeDropOffUpdated()
 
         mainActivityViewModel.mLDDriverStateResponse.observe(this@OrderDetailsActivity, Observer {
@@ -343,49 +342,6 @@ class OrderDetailsActivity :
         orderProcessViewModel.orderDropOffUpdated.observe(this@OrderDetailsActivity, Observer {
             if (it == orderId)
                 refreshOrder()
-        })
-    }
-
-
-    private fun observeSettings() {
-
-        viewModel.settingsLiveData.observe(this@OrderDetailsActivity, Observer {
-
-            hideDialogLoading()
-
-            if (it?.response == null) return@Observer
-
-            CoroutineScope(Dispatchers.Main).launch {
-                async {
-                    settings = it.response?.firstOrNull() {
-                        it.type == IntegrationSettings.CourierFixedDeliveryFees
-                    }
-                }.await()
-                async {
-                    tv_deliveryFees.text = settings?.value?.toString()
-                    layout_delivery_fees_discount.visibility = View.VISIBLE
-                    tv_delivery_fee_discount.text = "- " + settings?.value
-                    layout_total_after_discount.visibility = View.VISIBLE
-                    val totalAfterDiscount = if (orderType == OrderType.INTEGRATION)
-                        (finalTotal ?: 0.0) + (settings?.value?.toDouble() ?: 0.0)
-                    else
-                        (price ?: 0.0) + (extraStoreFee ?: 0.0) + (extraFee ?: 0.0)
-
-//                        orderResponse!!.order.femaleFee +
-
-                    text_view_sub_total.text = totalAfterDiscount.toString()
-
-                    showAmountWillBeAdded(settings?.value?.toFloat() ?: 0f)
-
-
-                }.await()
-            }
-
-
-        })
-        viewModel.settingsError.observe(this@OrderDetailsActivity, Observer {
-            hideDialogLoading()
-            doToast(this@OrderDetailsActivity, getString(it))
         })
     }
 
@@ -546,8 +502,9 @@ class OrderDetailsActivity :
         //Handling notes view for all types - old and new
         setNotesText()
 
-        //recyclers old and new
+
         inflateOrderItemsFinal()
+
 
         //the total after discount - final total
         setTotalAfterDiscount()
@@ -565,12 +522,14 @@ class OrderDetailsActivity :
     private fun setDiscounts() {
 
 //        val discount = getDeliveryFeeDiff()
-        val discount = shgardiDebt ?: round(
+        var discount = shgardiDebt ?: round(
 
                 (deliveryFee?.toFloat() ?: 0f) - ((promoDiscount
                         ?: 0f).plus(deliveryFeeAfterDiscount?.toFloat() ?: 0f)),
                 2
         ).toFloat()
+
+
 
         setPromoDiscount()
 
@@ -578,16 +537,24 @@ class OrderDetailsActivity :
 
         showAmountWillBeAdded((promoDiscount ?: 0f).plus(discount))
 
-        if (orderType in listOf(OrderType.INTEGRATION, OrderType.SYSTEM_INTEGRATION_CASH)) {
+        if (orderType in listOf(OrderType.INTEGRATION, OrderType.SYSTEM_INTEGRATION_CASH_SILENT , OrderType.SYSTEM_INTEGRATION_CASH)) {
 
             layout_order_price?.visibility = View.GONE
             layout_shgardi_debt?.visibility = View.GONE
             layout_delivery_fees_container?.visibility = View.GONE
         }
 
-        if (orderType in listOf(OrderType.SYSTEM_INTEGRATION, OrderType.SYSTEM_INTEGRATION_CASH) && (price
-                        ?: 0.0) < 0.0)
-            showAmountWillBeAdded(deliveryFee?.toFloat() ?: 0f)
+        if (orderType in listOf(OrderType.SYSTEM_INTEGRATION, OrderType.SYSTEM_INTEGRATION_SILENT)) {
+            // layout_delivery_fees_container?.visibility = View.GONE
+            showAmountWillBeAdded((deliveryFee?.toFloat() ?: 0f).minus(finalTotal?.toFloat() ?: 0f))
+        }
+        /*if (orderType in listOf(OrderType.SYSTEM_INTEGRATION, OrderType.SYSTEM_INTEGRATION_SILENT) && finalTotal == 0.0) {
+           // layout_delivery_fees_container?.visibility = View.GONE
+            layout_order_price?.visibility = View.GONE
+
+        }*/
+
+
 
         if ((orderType == OrderType.FOOD && (paymentType in listOf(PaymentType.NWallet, PaymentType.Bank))))
             showAmountWillBeAdded(((deliveryFee ?: 0.0) + (extraFee ?: 0.0)).toFloat())
@@ -602,21 +569,32 @@ class OrderDetailsActivity :
 
     private fun setShgardiDebt(discount: Float) {
 
-        if (((orderType in listOf(OrderType.SYSTEM_INTEGRATION, OrderType.SYSTEM_INTEGRATION_CASH)) && (price
-                        ?: 0.0) < 0.0) || (orderType == OrderType.MERCHANT && storeDiscount ?: 0f > 0f)
+        if (((orderType in listOf(
+                        OrderType.SYSTEM_INTEGRATION,
+                        OrderType.SYSTEM_INTEGRATION_SILENT,
+                        OrderType.SYSTEM_INTEGRATION_CASH,
+                        OrderType.SYSTEM_INTEGRATION_CASH_SILENT))
+
+                        && (price ?: 0.0) <= 0.0 || (finalTotal ?: 0.0) <= 0.0)
+
+                || (orderType == OrderType.SYSTEM_INTEGRATION_CASH)
+                || (orderType in listOf(OrderType.SYSTEM_INTEGRATION, OrderType.SYSTEM_INTEGRATION_SILENT) && paymentType == PaymentType.Cash)
+                || (orderType == OrderType.MERCHANT && storeDiscount ?: 0f > 0f)
                 || (orderType == OrderType.FOOD && (paymentType in listOf(PaymentType.NWallet, PaymentType.Bank)))) {
+
             layout_shgardi_debt.visibility = View.GONE
+
             return
         }
 
         if (discount != 0f) {
-
             tvShgardiDebt.text = (-discount).toString()
 
             layout_shgardi_debt.visibility = View.VISIBLE
 
         } else
             layout_shgardi_debt.visibility = View.GONE
+
     }
 
 
@@ -973,13 +951,20 @@ class OrderDetailsActivity :
         if (value?.compareTo(0f) == 0) return
 
         val valueText = abs(value ?: 0f)
+        cl_amount_added.visibility = View.VISIBLE
+
+
+        /*  if (orderType in listOf(OrderType.SYSTEM_INTEGRATION, OrderType.SYSTEM_INTEGRATION_SILENT) && (price
+                          ?: 0.0) > 0.0 && paymentType == PaymentType.Cash) {
+              will_be_added_to_wallet.text = "${getString(R.string.fee_will_removed_from_wallet_part1)} $valueText ${getString(R.string.sar)} ${getString(R.string.fee_will_removed_from_wallet_part2)}"
+              return
+          }*/
 
         will_be_added_to_wallet.text = if (value ?: 0f > 0f)
             "${getString(R.string.fee_will_added_to_wallet_part1)} $valueText ${getString(R.string.sar)} ${getString(R.string.fee_will_added_to_wallet_part2)}"
         else
             "${getString(R.string.fee_will_removed_from_wallet_part1)} $valueText ${getString(R.string.sar)} ${getString(R.string.fee_will_removed_from_wallet_part2)}"
 
-        cl_amount_added.visibility = View.VISIBLE
     }
 
     private fun setNotesText() {
@@ -1118,32 +1103,39 @@ class OrderDetailsActivity :
         }
 
 
-        if (orderType == OrderType.SYSTEM_INTEGRATION && (price ?: 0.0) <= 0.0) {
-            tv_order_price.text = getString(R.string.paid)
-            fees_currency.visibility = View.GONE
-            if (finalTotal == 0.0) layout_total_after_discount.visibility = View.GONE
-            return
-        }
-
 
         //new
         layout_order_price.isEnabled = false
         tv_set_order_price.setTextColor(ContextCompat.getColor(this, R.color.outerspace))
 //        tv_order_price.text = number?.toString()
-        if (number == 0.0) {
+        /*if (number == 0.0) {
             tv_order_price.text = getString(R.string.to_be_determined)
             fees_currency.visibility = View.GONE
-        } else {
-            tv_order_price.text = price.toString()
-            fees_currency.visibility = View.VISIBLE
-        }
+        } else {*/
+        tv_order_price.text = if ((price ?: 0.0) < 0.0) getString(R.string.paid) else price.toString()
+        fees_currency.visibility = View.VISIBLE
+        //   }
 
         if (orderType == OrderType.FOOD && (paymentType in listOf(PaymentType.NWallet, PaymentType.Bank))) {
             tv_order_price.text = getString(R.string.order_paid_accept_it)
+            layout_total_after_discount.visibility = View.GONE
             fees_currency.visibility = View.GONE
-
-
         }
+
+        if (OrderModel(paymentType = paymentType
+                        ?: PaymentType.Cash, orderType = orderType, price = price).shouldShowPaid()) {
+            tv_order_price.text = getString(R.string.paid)
+            fees_currency.visibility = View.GONE
+        }else
+            tv_order_price.text = price?.toString()
+
+        if (orderType in listOf(OrderType.SYSTEM_INTEGRATION,
+                        OrderType.SYSTEM_INTEGRATION_CASH,
+                        OrderType.SYSTEM_INTEGRATION_SILENT,
+                        OrderType.SYSTEM_INTEGRATION_CASH_SILENT)
+                && (paymentType in listOf(PaymentType.NWallet, PaymentType.Online) && finalTotal ?: 0.0 <= 0.0))
+
+            layout_total_after_discount.visibility = View.GONE
     }
 
     private fun showAddInvoice() {
