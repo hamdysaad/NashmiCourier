@@ -191,7 +191,7 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
     }
 
     private fun initBottomDialogWithdraw() {
-        availableServicesDialog = AvailableServicesDialog(requireActivity(), ncb, stc)
+        availableServicesDialog = AvailableServicesDialog(requireActivity())
     }
 
     private fun showBottomDialogWithdraw() {
@@ -225,7 +225,7 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
                 showNotAvailableDialog()
                 return@Observer
             }
-            availableServicesDialog?.showDialog()
+            availableServicesDialog?.showDialog( ncb, stc)
         })
     }
 
