@@ -290,6 +290,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             Timber.e("ordersType ${order?.orderType}")
             setButtonAndContainerSteps((order?.orderStatus
                     ?: OrderStateEnum.DriverAssigned.status) - 3)
+            setIntegrationColors()
         }
 
     }
@@ -300,7 +301,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             Timber.e("ordersType ${order?.orderType}")
             setButtonAndContainerSteps((order?.orderStatus
                     ?: OrderStateEnum.DriverAssigned.status) - 3)
-
+            setIntegrationColors()
             ib_chat_driver_order_process.visibility = View.GONE
 
         }
@@ -313,7 +314,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             Timber.e("ordersType ${order?.orderType}")
             setButtonAndContainerSteps((order?.orderStatus
                     ?: OrderStateEnum.DriverAssigned.status) - 3)
-
+            setIntegrationColors()
             ib_chat_driver_order_process.visibility = View.GONE
 
 
@@ -429,9 +430,10 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             Timber.e("ordersType ${order?.orderType}")
             cv_info_process_order.visibility = View.GONE
             ib_chat_driver_order_process.setImageResource(R.drawable.new_iv_whatsapp)
-            tv_info_process_order.text = getString(R.string.order_from_nearest_pharmacy)
+            // tv_info_process_order.text = getString(R.string.order_from_nearest_pharmacy)
 
-            selectColorsBasedOnOrderType(R.drawable.order_process_selective_yellow_header, R.drawable.cornered_yellow_bg)
+            // selectColorsBasedOnOrderType(R.drawable.order_process_selective_yellow_header, R.drawable.cornered_yellow_bg)
+            setIntegrationColors()
             setStepsColors(R.color.yellow_orange)
 
             //Set change btn text
@@ -447,6 +449,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     val orderFoodViewHolder = object : IOrderTypeView {
         override fun update(order: OrderModel?) {
             Timber.e("ordersType ${order?.orderType}")
+            selectColorsBasedOnOrderType(R.drawable.order_process_jasper_header,R.drawable.cornered_selective_yellow)
+            binding.btnChangeStatus.background = ContextCompat.getDrawable(requireContext(), R.drawable.process_order_bg_btn_orange)
+            setStepsColors(R.color.jasper_2)
 
         }
 
@@ -455,7 +460,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     val orderSysIntegCash = object : IOrderTypeView {
         override fun update(order: OrderModel?) {
             Timber.e("ordersType ${order?.orderType}")
-
+            setIntegrationColors()
         }
 
     }
@@ -754,7 +759,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     private fun setIntegrationDetails(order: OrderModel?) {
 
-        binding.btnChangeStatus.background = ContextCompat.getDrawable(requireContext(), R.drawable.process_order_bg_btn_orange)
 
         if (order?.orderType in listOf(OrderType.SYSTEM_INTEGRATION_SILENT.type, OrderType.SYSTEM_INTEGRATION_CASH_SILENT.type))
             binding.includeSystem.ivChatUser.visibility = View.GONE
@@ -1659,6 +1663,12 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
     override fun onUpdateOrderCanceled() {
+    }
+
+    fun setIntegrationColors() {
+        orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_blue_header)
+        binding.btnChangeStatus.background = ContextCompat.getDrawable(requireContext(), R.drawable.process_order_bg_btn_orange)
+        setStepsColors(R.color.medium_persian_blue)
     }
 
 }

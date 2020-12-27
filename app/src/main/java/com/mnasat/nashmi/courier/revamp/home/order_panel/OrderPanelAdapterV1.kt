@@ -73,8 +73,7 @@ class OrderPanelAdapterV1(
 //            tvDeliveryFee.text = (item?.deliveryFee + item?.extraFee).toString()
 
 
-
-            item?.setupDeliveryFee(mContext , tvDeliveryFee , tvSar)
+            item?.setupDeliveryFee(mContext, tvDeliveryFee, tvSar)
 
 
             tvDistanceFromStoreToClient.text = item?.getFromStoreToClientDistanceFormat()
@@ -107,6 +106,20 @@ class OrderPanelAdapterV1(
                 OrderType.SEARCH -> {
                     tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_selective_yellow_view)
                 }
+
+                OrderType.FOOD -> {
+                    tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_jasper)
+
+                }
+                OrderType.INTEGRATION,
+                OrderType.SYSTEM_INTEGRATION,
+                OrderType.SYSTEM_INTEGRATION_CASH,
+                OrderType.SYSTEM_INTEGRATION_CASH_SILENT,
+                OrderType.SYSTEM_INTEGRATION_SILENT -> {
+                    tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_blue)
+
+                }
+
                 OrderType.MERCHANT -> {
                     tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_merchant_view)
                 }
@@ -122,7 +135,7 @@ class OrderPanelAdapterV1(
                     tvOrderNearest.setTextColor(ContextCompat.getColor(mContext, R.color.dark_slate_blue))
                     ivOrderSeparator.setImageResource(R.drawable.ic_garcey_item)
                 }
-                OrderType.INTEGRATION, OrderType.NORMAL -> {
+                OrderType.NORMAL -> {
                     tvNameQueueItem.setBackgroundResource(R.drawable.top_yellow_cornered_bg)
                     tvOrderNearest.setTextColor(ContextCompat.getColor(mContext, R.color.black))
                 }

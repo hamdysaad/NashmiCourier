@@ -165,6 +165,10 @@ open class OrderModel(
         OrderType.PHARMACY.type -> OrderType.PHARMACY
         OrderType.SERVE.type -> OrderType.SERVE
         OrderType.SYSTEM_INTEGRATION.type -> OrderType.SYSTEM_INTEGRATION
+        OrderType.SYSTEM_INTEGRATION_SILENT.type -> OrderType.SYSTEM_INTEGRATION_SILENT
+        OrderType.SYSTEM_INTEGRATION_CASH.type -> OrderType.SYSTEM_INTEGRATION_CASH
+        OrderType.SYSTEM_INTEGRATION_CASH_SILENT.type -> OrderType.SYSTEM_INTEGRATION_CASH_SILENT
+        OrderType.FOOD.type -> OrderType.FOOD
         OrderType.INTEGRATION.type -> OrderType.INTEGRATION
 
         else -> OrderType.NORMAL
