@@ -17,7 +17,7 @@ import com.mnasat.nashmi.courier.model.availableClaimResponse.ClaimResponse
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.doToast
 
-class AvailableServicesDialog(val activity: Activity,val  ncb: ClaimResponse?,val stc: ClaimResponse?) {
+class AvailableServicesDialog(val activity: Activity) {
 
     var dialog: Dialog? = null
 
@@ -46,10 +46,7 @@ class AvailableServicesDialog(val activity: Activity,val  ncb: ClaimResponse?,va
         radioButtonNcb = dialog?.findViewById(R.id.radioButtonNcb)
         radioButtonStc = dialog?.findViewById(R.id.radioButtonStc)
 
-        if (ncb?.isAvailable == false)
-            cl_ncb?.visibility = View.GONE
-        if (stc?.isAvailable == false)
-            cl_stc?.visibility = View.GONE
+
 
 
         radioButtonNcb?.setOnClickListener {
@@ -76,7 +73,7 @@ class AvailableServicesDialog(val activity: Activity,val  ncb: ClaimResponse?,va
             Log.d("TestingRadio ", "stc "+radioButtonStc?.isChecked.toString())
             Log.d("TestingRadio ", "ncb "+radioButtonNcb?.isChecked.toString())
             if (!radioButtonNcb?.isChecked!! && !radioButtonStc?.isChecked!!) {
-                doToast(activity, activity.getString(R.string.select_service))
+                doToast(activity, activity?.getString(R.string.select_service))
                 return@setOnClickListener
             }
 
@@ -94,7 +91,11 @@ class AvailableServicesDialog(val activity: Activity,val  ncb: ClaimResponse?,va
 
     }
 
-    fun showDialog() {
+    fun showDialog( ncb: ClaimResponse?,stc: ClaimResponse?) {
+        if (ncb?.isAvailable == false)
+            cl_ncb?.visibility = View.GONE
+        if (stc?.isAvailable == false)
+            cl_stc?.visibility = View.GONE
 
         if(dialog?.isShowing == true) return
 
