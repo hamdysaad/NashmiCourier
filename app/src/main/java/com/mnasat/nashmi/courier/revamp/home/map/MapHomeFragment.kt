@@ -111,7 +111,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
         customizeColors(orderModel)
 
 //        if (orderModel?.orderType in listOf(OrderType.SYSTEM_INTEGRATION_CASH_SILENT, OrderType.SYSTEM_INTEGRATION_SILENT))
-            nested_scroll_view.visibility = View.GONE
+        nested_scroll_view.visibility = View.GONE
 
     }
 
@@ -124,7 +124,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
         var clientProfilePic: String = ""
         if (orderModel.buyerInfo != null) {
-            if (orderModel.orderType !in listOf(OrderType.SYSTEM_INTEGRATION , OrderType.SYSTEM_INTEGRATION_CASH , OrderType.SYSTEM_INTEGRATION_CASH_SILENT, OrderType.SYSTEM_INTEGRATION_SILENT)) {
+            if (orderModel.orderType !in listOf(OrderType.SYSTEM_INTEGRATION, OrderType.SYSTEM_INTEGRATION_CASH, OrderType.SYSTEM_INTEGRATION_CASH_SILENT, OrderType.SYSTEM_INTEGRATION_SILENT)) {
                 tvUserName.text = orderModel.buyerInfo?.fullName
                 clientProfilePic = identityURL + orderModel.buyerInfo?.profilePictureUrl
             }
@@ -225,6 +225,28 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
 
                 customizeStuffColors(R.color.yellow_orange)
+
+            }
+
+            OrderType.FOOD -> {
+                orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_jasper_header)
+                tvLocationName.background = ContextCompat.getDrawable(requireActivity(), R.drawable.top_cornered_jasper_view)
+
+
+                customizeStuffColors(R.color.jasper_2)
+
+            }
+
+            OrderType.INTEGRATION,
+            OrderType.SYSTEM_INTEGRATION,
+            OrderType.SYSTEM_INTEGRATION_CASH,
+            OrderType.SYSTEM_INTEGRATION_CASH_SILENT,
+            OrderType.SYSTEM_INTEGRATION_SILENT -> {
+                orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_blue_header)
+                tvLocationName.background = ContextCompat.getDrawable(requireActivity(), R.drawable.top_cornered_blue_view)
+
+
+                customizeStuffColors(R.color.medium_persian_blue)
 
             }
 

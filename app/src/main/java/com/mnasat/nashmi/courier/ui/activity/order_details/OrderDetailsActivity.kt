@@ -362,17 +362,17 @@ class OrderDetailsActivity :
 
 
     private fun initListItems(items: ArrayList<Item>) {
-        rvMainItems?.layoutManager = LinearLayoutManager(this, RecyclerView.VERTICAL, false)
-        orderDetailsAdapter = OrderDetailsAdapter(items, this, this,
+       /* rvMainItems?.layoutManager = LinearLayoutManager(this, RecyclerView.VERTICAL, false)
+        orderDetailsAdapter = OrderDetailsAdapter(items, this,
                 orderType!!)
-        rvMainItems?.adapter = orderDetailsAdapter
+        rvMainItems?.adapter = orderDetailsAdapter*/
     }
 
 
     private fun initExtraStoreOrderDetailsList(extraStoresItems: ArrayList<Item>) {
-        rvExtraStoreItems?.layoutManager = LinearLayoutManager(this)
+       /* rvExtraStoreItems?.layoutManager = LinearLayoutManager(this)
         extraStoreOrderDetailsAdapter = OrderDetailsAdapter(extraStoresItems, this, this)
-        rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter
+        rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter*/
     }
 
 
@@ -977,7 +977,7 @@ class OrderDetailsActivity :
     private fun inflateOrderItems() {
         extraStoresItems.clear()
         orderItems.clear()
-        if (orderResponse?.order?.items != null) {
+       /* if (orderResponse?.order?.items != null) {
             for (i in orderResponse?.order?.items?.indices!!) {
                 if (orderResponse?.order?.items?.get(i)?.isExtra == true) {
                     extraStoresItems.add(orderResponse?.order?.items?.get(i)!!)
@@ -987,7 +987,7 @@ class OrderDetailsActivity :
             }
             initListItems(mapOldItems(orderItems) as ArrayList<Item>)
             initExtraStoreOrderDetailsList(mapOldItems(extraStoresItems) as ArrayList<Item>)
-        }
+        }*/
     }
 
     private fun inflateOrderItemsNew() {
