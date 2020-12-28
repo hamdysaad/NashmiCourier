@@ -183,7 +183,8 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                         toStore = getString(R.string.paid),
                         formCustomer = getString(R.string.paid),
                         deliveryFee = getDeliveryFee()?.sar(),
-                        shgardiDebt = calculateShgardiDebt())))
+                        shgardiDebt = calculateShgardiDebt((order?.deliveryFee ?: 0.0) + (order?.extraFee
+                                ?: 0.0) + (order?.extraStoreFee ?: 0.0)))))
 
         //case system integration online
         listOfCases.add(Case(condition = (order?.orderType == OrderType.SYSTEM_INTEGRATION.type) && order?.isOnline() == true,
