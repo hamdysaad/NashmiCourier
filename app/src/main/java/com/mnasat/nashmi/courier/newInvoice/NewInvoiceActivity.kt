@@ -175,7 +175,8 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                         deliveryFee = getDeliveryFee()?.sar(),
                         toStore = ((order?.priceValue() ?: 0.0) - (order?.storeDiscount
                                 ?: 0.0)).toString().sar(),
-                        formCustomer = ((order?.priceValue() ?: 0.0) + (order?.deliveryFee ?: 0.0)).toString().sar())))
+                        formCustomer = ((order?.priceValue() ?: 0.0) + (order?.deliveryFee
+                                ?: 0.0)).toString().sar())))
 
         //case food online
         listOfCases.add(Case(condition = (order?.orderType == OrderType.FOOD.type) && order?.isOnline() == true,
@@ -183,8 +184,11 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                         toStore = getString(R.string.paid),
                         formCustomer = getString(R.string.paid),
                         deliveryFee = getDeliveryFee()?.sar(),
-                        shgardiDebt = calculateShgardiDebt((order?.deliveryFee ?: 0.0) + (order?.extraFee
-                                ?: 0.0) + (order?.extraStoreFee ?: 0.0)))))
+                        shgardiDebt = calculateShgardiDebt((order?.deliveryFee
+                                ?: 0.0) + (order?.extraFee
+                                ?: 0.0) + (order?.extraStoreFee ?: 0.0)))) {
+            tvFromCustomerStatic.text = getString(R.string.paid_through_wallet_to_store)
+        })
 
         //case system integration online
         listOfCases.add(Case(condition = (order?.orderType == OrderType.SYSTEM_INTEGRATION.type) && order?.isOnline() == true,
