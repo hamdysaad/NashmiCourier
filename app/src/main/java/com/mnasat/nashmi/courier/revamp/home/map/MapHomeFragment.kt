@@ -499,17 +499,8 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
             }
 
 
-            walletVM.onWalletValueRes.observe(viewLifecycleOwner, Observer {
-                val walletValue = it.data?.response?.balance?.toDouble() ?: 0.0
+            walletVM.updateWalletValue()
 
-                if (walletValue <= -100.0) {
-                    DisallowedToAcceptOrderDialog().showDialog(requireActivity()) {
-                        CourierChargeWalletActivity.startChargeWallet(context)
-                    }
-                    return@Observer
-                }
-                model.onAcceptOrder(orderModel, isFromQueue)
-            })
         }
 
 
@@ -544,7 +535,17 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
     }
 
     private fun addObservers() {
+        walletVM.onWalletValueRes.observe(viewLifecycleOwner, Observer {
+            val walletValue = it.data?.response?.balance?.toDouble() ?: 0.0
 
+            if (walletValue <= -100.0) {
+                DisallowedToAcceptOrderDialog().showDialog(requireActivity()) {
+                    CourierChargeWalletActivity.startChargeWallet(context)
+                }
+                return@Observer
+            }
+            model.onAcceptOrder(model.orderModel ?: return@Observer, isFromQueue)
+        })
 
         getDriverStatusLiveData()?.observe(viewLifecycleOwner, Observer {
             it ?: return@Observer
