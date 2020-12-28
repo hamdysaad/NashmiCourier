@@ -452,7 +452,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             selectColorsBasedOnOrderType(R.drawable.order_process_jasper_header,R.drawable.cornered_selective_yellow)
             binding.btnChangeStatus.background = ContextCompat.getDrawable(requireContext(), R.drawable.process_order_bg_btn_orange)
             setStepsColors(R.color.jasper_2)
-
+            setButtonAndContainerSteps((order?.orderStatus
+                    ?: OrderStateEnum.DriverAssigned.status) - 3)
         }
 
     }

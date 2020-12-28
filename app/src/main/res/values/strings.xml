@@ -142,7 +142,7 @@
     <string name="on_way_to_client">On way to client</string>
     <string name="aziz_mohamed">Aziz Mohamed</string>
     <string name="_23_sar">23 SAR</string>
-    <string name="change_status">Change the status of the way to the customer</string>
+    <string name="change_status">Change Status</string>
     <string name="wrong">Something went wrong</string>
     <string name="cancel_order">Cancel order</string>
     <string name="processed">Proceed</string>
