@@ -217,7 +217,8 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                         toStore = order?.handlePrice(this),
                         formCustomer = order?.finalTotal?.toString()?.sar(),
                         deliveryFee = getDeliveryFee()?.sar(),
-                        shgardiDebt = calculateShgardiDebt()
+                        shgardiDebt = calculateShgardiDebt((order?.priceValue() ?: 0.0) + ((order?.deliveryFee ?: 0.0) -(order?.deliveryFeeAfterDiscount
+                                ?: 0.0)))
                 )))
 
         // case system integration online
