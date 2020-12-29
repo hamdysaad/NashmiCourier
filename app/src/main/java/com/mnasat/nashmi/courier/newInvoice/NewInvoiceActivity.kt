@@ -213,17 +213,19 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
 
 
         // 9 , 13
-        //case system integration online
-        listOfCases.add(Case(condition = (order?.isSystemIntegration() ?: false) && order?.isOnline() == true,
+        //Final case system integration
+        listOfCases.add(Case(condition = (order?.isSystemIntegration() ?: false) ,
                 value = CustomDetails(
                         toStore = getString(R.string.paid),
                         formCustomer = if (order?.finalTotal ?: 0.0 <= 0.0) getString(R.string.paid) else order?.finalTotal?.toString()?.sar(),
                         deliveryFee = getDeliveryFee()?.sar(),
                         shgardiDebt = calculateShgardiDebt((order?.deliveryFee
-                                ?: 0.0) - (order?.finalTotal ?: 0.0)))))
+                                ?: 0.0) - (order?.finalTotal ?: 0.0)))){
+            tvFromCustomerStatic.text = getString(R.string.paid_through_wallet_to_store)
+        })
 
         // 8, 11 ,12
-        // Final case system integration cash
+        // Final case system integration
         listOfCases.add(Case(condition = (order?.isSystemIntegrationCash()  ?: false),
                 value = CustomDetails(
                         toStore = order?.finalTotal?.toString()?.sar(),
