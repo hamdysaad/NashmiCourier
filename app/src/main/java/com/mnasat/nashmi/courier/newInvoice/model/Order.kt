@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.newInvoice.model
 import android.content.Context
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderStatus
+import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.data.PaymentType
 
 class Order(
@@ -68,6 +69,12 @@ class Order(
         return paymentType == PaymentType.Cash
     }
 
+    fun isSystemIntegration(): Boolean{
+        return orderType in listOf(OrderType.SYSTEM_INTEGRATION, OrderType.SYSTEM_INTEGRATION_SILENT)
+    }
+    fun isSystemIntegrationCash(): Boolean{
+        return orderType in listOf(OrderType.INTEGRATION, OrderType.SYSTEM_INTEGRATION_CASH,OrderType.SYSTEM_INTEGRATION_CASH_SILENT)
+    }
     fun paymentText(context: Context): String? {
         return when (paymentType) {
             PaymentType.Cash -> context.getString(R.string.paid_with_cash2)

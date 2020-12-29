@@ -212,6 +212,27 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                                 ?: 0.0) + (order?.extraStoreFee ?: 0.0)))))
 
 
+        // 9 , 13
+        //case system integration online
+        listOfCases.add(Case(condition = (order?.isSystemIntegration() ?: false) && order?.isOnline() == true,
+                value = CustomDetails(
+                        toStore = getString(R.string.paid),
+                        formCustomer = if (order?.finalTotal ?: 0.0 <= 0.0) getString(R.string.paid) else order?.finalTotal?.toString()?.sar(),
+                        deliveryFee = getDeliveryFee()?.sar(),
+                        shgardiDebt = calculateShgardiDebt((order?.deliveryFee
+                                ?: 0.0) - (order?.finalTotal ?: 0.0)))))
+
+        // 8, 11 ,12
+        // Final case system integration cash
+        listOfCases.add(Case(condition = (order?.isSystemIntegrationCash()  ?: false),
+                value = CustomDetails(
+                        toStore = order?.finalTotal?.toString()?.sar(),
+                        formCustomer = order?.finalTotal?.toString()?.sar(),
+                        deliveryFee = getDeliveryFee()?.sar(),
+                        shgardiDebt = calculateShgardiDebt()
+                )))
+
+/*
         // case system integration cash
         listOfCases.add(Case(condition = order?.orderType == OrderType.SYSTEM_INTEGRATION.type && order?.isCash() == true,
                 value = CustomDetails(
@@ -235,6 +256,10 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                 )) {
             tvFromCustomerStatic.text = getString(R.string.paid_through_wallet_to_store)
         })
+
+
+        
+ */
         // else
         listOfCases.add(Case(condition = true,
                 value = CustomDetails(
