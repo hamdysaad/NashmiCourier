@@ -37,7 +37,7 @@ object NetworkConstants {
 
     //Base urls
     private  val QA: Int = com.mnasat.nashmi.courier.BuildConfig.QA
-    private const val BASE_URL_PRODUCATION = "https://api.nashmi.co/"
+    private const val BASE_URL_PRODUCATION = "https://api.shgardi.app/"
     private const val BASE_URL_DEVELOPMENT = "http://dev.nashmi.co/"
     private const val BASE_URL_STAGING = "http://stage.nashmi.co/"
 
