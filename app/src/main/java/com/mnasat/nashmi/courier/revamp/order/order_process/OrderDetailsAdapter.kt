@@ -44,12 +44,16 @@ class OrderDetailsAdapter(var items: ArrayList<OrderItemModel>,
         holder.tvQuantity.text = items[position].quantity.toString()
 
         holder.tvDetails.text = items[position].name
+        val imageUrl = if (items[position].imageUrl?.contains("OrderItemsImages") == true)
+            orderingURL + items[position].imageUrl
+        else
+            items[position].imageUrl
 
-
-        if (items[position].imageUrl != null && !items[position].imageUrl.isNullOrEmpty()) {
-            Picasso.get().load(orderItemsImageBaseUrl + items[position].imageUrl).into(holder.ivOrderImage)
+        if (!items[position].imageUrl.isNullOrEmpty()) {
+            Picasso.get().load(imageUrl).into(holder.ivOrderImage)
         }
 
+      /*
         //determine base url to concatenate on it
         val baseURL = when {
             orderType == OrderType.MERCHANT -> {
@@ -63,14 +67,14 @@ class OrderDetailsAdapter(var items: ArrayList<OrderItemModel>,
 
         val photoURL = baseURL + items[position].imageUrl
         Glide.with(mContext).load(photoURL).into(holder.ivOrderImage)
-
+*/
         if (orderType == OrderType.MERCHANT) {
             holder.tvQuantity.visibility = View.GONE
         }
 
         holder.ivOrderImage.setOnClickListener {
             mContext.startActivity(Intent(mContext, PhotoViewActivity::class.java)
-                    .putExtra(PHOTO_URL, photoURL))
+                    .putExtra(PHOTO_URL, imageUrl))
         }
 
         holder.itemView.setOnClickListener {

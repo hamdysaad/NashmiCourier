@@ -462,14 +462,15 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
     }
 
     private fun showOrHideCancelOrder(order: OrderModel) {
-        view__cancel_order_chat.visibility = if(shouldHideCancel(order)) View.GONE else View.VISIBLE
+        view__cancel_order_chat.visibility = if (shouldHideCancel(order)) View.GONE else View.VISIBLE
 
     }
-    private fun shouldHideCancel(order:OrderModel): Boolean{
-        if(order.orderStatus ?: 0 > OrderStateEnum.PICKUP.status)
+
+    private fun shouldHideCancel(order: OrderModel): Boolean {
+        if (order.orderStatus ?: 0 > OrderStateEnum.PICKUP.status)
             return true
 
-        if(order.price != -1.0)
+        if (order.price != -1.0)
             return true
 
         return false
@@ -478,6 +479,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
     @SuppressLint("SetTextI18n")
     private fun assignViews() {
         tvOwnerName.text = orderDetails?.buyerInfo?.fullName
+        tv_order_id_header_chat.text = orderDetails?.orderNumber
         tvRate.text = round(orderDetails?.buyerInfo?.rate ?: 0f, 1).toString()
         if (!orderDetails?.buyerInfo?.profilePictureUrl.isNullOrEmpty())
             Glide.with(requireContext()).load(identityURL.plus(orderDetails?.buyerInfo?.profilePictureUrl)).into(iv_search_driver_loading)

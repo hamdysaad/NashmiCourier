@@ -14,6 +14,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
+import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.wallet.WalletVM
 import com.google.android.gms.maps.CameraUpdateFactory
@@ -111,7 +112,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
         customizeColors(orderModel)
 
 //        if (orderModel?.orderType in listOf(OrderType.SYSTEM_INTEGRATION_CASH_SILENT, OrderType.SYSTEM_INTEGRATION_SILENT))
-            nested_scroll_view.visibility = View.GONE
+        nested_scroll_view.visibility = View.GONE
 
     }
 
@@ -124,7 +125,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
         var clientProfilePic: String = ""
         if (orderModel.buyerInfo != null) {
-            if (orderModel.orderType !in listOf(OrderType.SYSTEM_INTEGRATION , OrderType.SYSTEM_INTEGRATION_CASH , OrderType.SYSTEM_INTEGRATION_CASH_SILENT, OrderType.SYSTEM_INTEGRATION_SILENT)) {
+            if (orderModel.orderType !in listOf(OrderType.SYSTEM_INTEGRATION, OrderType.SYSTEM_INTEGRATION_CASH, OrderType.SYSTEM_INTEGRATION_CASH_SILENT, OrderType.SYSTEM_INTEGRATION_SILENT)) {
                 tvUserName.text = orderModel.buyerInfo?.fullName
                 clientProfilePic = identityURL + orderModel.buyerInfo?.profilePictureUrl
             }
@@ -225,6 +226,28 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
 
                 customizeStuffColors(R.color.yellow_orange)
+
+            }
+
+            OrderType.FOOD -> {
+                orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_jasper_header)
+                tvLocationName.background = ContextCompat.getDrawable(requireActivity(), R.drawable.top_cornered_jasper_view)
+
+
+                customizeStuffColors(R.color.jasper_2)
+
+            }
+
+            OrderType.INTEGRATION,
+            OrderType.SYSTEM_INTEGRATION,
+            OrderType.SYSTEM_INTEGRATION_CASH,
+            OrderType.SYSTEM_INTEGRATION_CASH_SILENT,
+            OrderType.SYSTEM_INTEGRATION_SILENT -> {
+                orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_blue_header)
+                tvLocationName.background = ContextCompat.getDrawable(requireActivity(), R.drawable.top_cornered_blue_view)
+
+
+                customizeStuffColors(R.color.medium_persian_blue)
 
             }
 
@@ -454,7 +477,6 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
     private fun acceptOrder() {
 
-
         val orderModel = model.orderModel
 
 
@@ -463,32 +485,38 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
             return
         }
 
-//        if (!inAcceptDistance()) {
-//            doToast(requireContext(), getString(R.string.this_order_farther_than) +
-//                    "${GeneralConfig.instance.maxAcceptDistance}".plus(" ").plus(getString(R.string.km)))
-//            return
-//        }
-
-        checkInternetConnection {
-
-            if (orderModel.id == null) {
-                showOrderNotFoundError()
-                return@checkInternetConnection
-            }
-
-
-            walletVM.onWalletValueRes.observe(viewLifecycleOwner, Observer {
-                val walletValue = it.data?.response?.balance?.toDouble() ?: 0.0
-
-                if (walletValue <= -100.0) {
-                    DisallowedToAcceptOrderDialog().showDialog(requireActivity()) {
-                        CourierChargeWalletActivity.startChargeWallet(context)
-                    }
-                    return@Observer
-                }
-                model.onAcceptOrder(orderModel, isFromQueue)
-            })
+        if (orderModel.id == null) {
+            showOrderNotFoundError()
+            return
         }
+
+        model.callGetWallet().observe(viewLifecycleOwner, Observer {
+
+            hideDialogLoading()
+
+            when (it.status) {
+
+                Status.LOADING -> showDialogLoading()
+
+                Status.SUCCESS -> {
+                    val walletValue = it.data?.response?.balance?.toDouble() ?: 0.0
+
+                    if (walletValue <= -100.0) {
+                        DisallowedToAcceptOrderDialog().showDialog(requireActivity()) {
+                            CourierChargeWalletActivity.startChargeWallet(context)
+                        }
+                        return@Observer
+                    }
+                    model.onAcceptOrder(orderModel, isFromQueue).observe(viewLifecycleOwner, Observer {
+                        //Observe accept order socket
+                        obserAcceptOrder(it)
+
+                    })
+                }
+
+                else -> activity?.let { it1 -> showErrorToast(it1, getString(R.string.anErrorOccured)) }
+            }
+        })
 
 
     }
@@ -610,47 +638,44 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
             }
         })
 
-        model.driverAcceptedOrderLiveData.observe(viewLifecycleOwner, Observer {
 
-            hideDialogLoading()
+    }
 
-            it ?: return@Observer
+    private fun obserAcceptOrder(it: Resource<String?>) {
+        hideDialogLoading()
+        it ?: return
+        when (it.status) {
 
-            when (it.status) {
+            Status.LOADING -> showDialogLoading()
 
-                Status.LOADING -> showDialogLoading()
-
-                Status.SUCCESS -> {
-                    navigateToOrderProcess(it.data)
-                }
-
-                else -> {
-
-                    if (!checkInternet(requireContext())) {
-                        showConfirmMessagDialog(getString(R.string.poorConnectionPleaseTryAgain)) {
-                            model.reacceptOrder()
-                        }
-                        return@Observer
-                    }
-
-                    if (model.orderModel?.id.isNullOrEmpty()) {
-                        showOrderNotFoundError()
-                        dismissOrderView()
-                        return@Observer
-                    }
-
-                    it.message?.let {
-                        activity?.let { it1 -> doToast(it1, it, Toast.LENGTH_LONG) }
-                        dismissOrderView()
-                        return@Observer
-                    }
-
-                    model.getOrderDetails(model.orderModel?.id!!)
-                }
+            Status.SUCCESS -> {
+                navigateToOrderProcess(it.data)
             }
-        })
 
+            else -> {
 
+                if (!checkInternet(requireContext())) {
+                    showConfirmMessagDialog(getString(R.string.poorConnectionPleaseTryAgain)) {
+                       acceptOrder()
+                    }
+                    return
+                }
+
+                if (model.orderModel?.id.isNullOrEmpty()) {
+                    showOrderNotFoundError()
+                    dismissOrderView()
+                    return
+                }
+
+                it.message?.let {
+                    activity?.let { it1 -> doToast(it1, it, Toast.LENGTH_LONG) }
+                    dismissOrderView()
+                    return
+                }
+
+                model.getOrderDetails(model.orderModel?.id!!)
+            }
+        }
     }
 
     private fun getDriverStatusLiveData(): LiveData<Boolean?>? {

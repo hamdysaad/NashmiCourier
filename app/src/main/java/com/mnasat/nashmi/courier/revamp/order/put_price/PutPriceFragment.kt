@@ -174,11 +174,11 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
             }
             else -> {
 
-                val activity = activity
+                /*val activity = activity
                 if (activity is OrderDetailsActivity) {
                     activity.refreshOrder()
                     activity.removeFragment(this)
-                }
+                }*/
             }
         }
     }
@@ -302,7 +302,7 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
                 if (backStackEntryCount > 0) {
                     when (activity) {
                         is MainActivity -> (activity as MainActivity).removeFragment(this)
-                        else -> (activity as OrderDetailsActivity).removeFragment(this)
+                        else -> {}/*(activity as OrderDetailsActivity).removeFragment(this)*/
                     }
                 }
                 true
