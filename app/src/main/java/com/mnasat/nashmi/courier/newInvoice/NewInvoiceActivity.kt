@@ -153,6 +153,17 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                         toStore = order?.handlePrice(this),
                         formCustomer = order?.finalTotal?.toString()?.sar())))
 
+        //case normal online
+        listOfCases.add(Case(condition = (order?.orderType in listOf(OrderType.NORMAL.type, OrderType.PACKAGE.type, OrderType.GROCERY.type
+                , OrderType.PHARMACY.type, OrderType.MERCHANT.type)) && order?.isOnline() == true,
+                value = CustomDetails(
+                        toStore = order?.handlePrice(this),
+                        formCustomer = getString(R.string.paid),
+                        deliveryFee = getDeliveryFee()?.sar(),
+                        shgardiDebt = calculateShgardiDebt((order?.deliveryFee
+                                ?: 0.0) + (order?.deliveryFee ?: 0.0) + (order?.extraFee
+                                ?: 0.0) + (order?.extraStoreFee ?: 0.0)))))
+
         // case merchant cash -> delivery payment 1
         listOfCases.add(Case(condition = order?.orderType == OrderType.MERCHANT.type && order?.deliveryPaymentType == DeliveryPaymentType.FEES_ON_CUSTOMER /*&& order?.isCash() == true*/,
                 value = CustomDetails(shgardiDebt = calculateShgardiDebt(),
@@ -190,78 +201,45 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
             tvFromCustomerStatic.text = getString(R.string.paid_through_wallet_to_store)
         })
 
-        //case system integration online
-        listOfCases.add(Case(condition = (order?.orderType == OrderType.SYSTEM_INTEGRATION.type) && order?.isOnline() == true,
+        //todo final 9,13 cash
+        listOfCases.add(Case(condition = order?.isSystemIntegration() == true && order?.isCash() == true,
                 value = CustomDetails(
                         toStore = getString(R.string.paid),
-                        formCustomer = if (order?.finalTotal ?: 0.0 <= 0.0) getString(R.string.paid) else order?.finalTotal?.toString()?.sar(),
-                        deliveryFee = getDeliveryFee()?.sar(),
-                        shgardiDebt = calculateShgardiDebt(if (order?.finalTotal ?: 0.0 <= 0.0) order?.deliveryFee
-                        else ((order?.deliveryFee ?: 0.0) - (order?.finalTotal ?: 0.0))))))
-
-
-        //case normal online
-        listOfCases.add(Case(condition = (order?.orderType in listOf(OrderType.NORMAL.type, OrderType.PACKAGE.type, OrderType.GROCERY.type
-                , OrderType.PHARMACY.type, OrderType.MERCHANT.type)) && order?.isOnline() == true,
-                value = CustomDetails(
-                        toStore = order?.handlePrice(this),
-                        formCustomer = getString(R.string.paid),
+                        formCustomer = order?.finalTotal?.toString()?.sar(),
                         deliveryFee = getDeliveryFee()?.sar(),
                         shgardiDebt = calculateShgardiDebt((order?.deliveryFee
-                                ?: 0.0) +  (order?.deliveryFee ?: 0.0) + (order?.extraFee
-                                ?: 0.0) + (order?.extraStoreFee ?: 0.0)))))
-
-
-        // 9 , 13
-        //Final case system integration
-        listOfCases.add(Case(condition = (order?.isSystemIntegration() ?: false) ,
-                value = CustomDetails(
-                        toStore = getString(R.string.paid),
-                        formCustomer = if (order?.finalTotal ?: 0.0 <= 0.0) getString(R.string.paid) else order?.finalTotal?.toString()?.sar(),
-                        deliveryFee = getDeliveryFee()?.sar(),
-                        shgardiDebt = calculateShgardiDebt((order?.deliveryFee
-                                ?: 0.0) - (order?.finalTotal ?: 0.0)))){
-            tvFromCustomerStatic.text = getString(R.string.paid_through_wallet_to_store)
+                                ?: 0.0) - (order?.finalTotal ?: 0.0)))) {
+            tv_toStore_static.text = getString(R.string.paid_through_wallet_to_store)
         })
-
-        // 8, 11 ,12
-        // Final case system integration
-        listOfCases.add(Case(condition = (order?.isSystemIntegrationCash()  ?: false),
+        //todo final 9,13 online
+        listOfCases.add(Case(condition = order?.isSystemIntegration() == true
+        && order?.isOnline() == true,
                 value = CustomDetails(
-                        toStore = order?.finalTotal?.toString()?.sar(),
-                        formCustomer = order?.finalTotal?.toString()?.sar(),
+                        toStore = getString(R.string.paid),
+                        formCustomer = if (order?.finalTotal ?: 0.0 <= 0.0) getString(R.string.paid) else order?.finalTotal?.toString()?.sar(),
                         deliveryFee = getDeliveryFee()?.sar(),
-                        shgardiDebt = calculateShgardiDebt()
-                )))
-
-/*
-        // case system integration cash
-        listOfCases.add(Case(condition = order?.orderType == OrderType.SYSTEM_INTEGRATION.type && order?.isCash() == true,
+                        shgardiDebt = calculateShgardiDebt((order?.deliveryFee
+                                ?: 0.0) - (order?.finalTotal ?: 0.0)))) {
+            tv_toStore_static.text = getString(R.string.paid_through_wallet_to_store)
+        })
+        //todo final 8
+        listOfCases.add(Case(condition = order?.orderType == OrderType.INTEGRATION.type,
                 value = CustomDetails(
-                        toStore = order?.handlePrice(this),
-                        formCustomer = order?.finalTotal?.toString()?.sar(),
+                        toStore = order?.finalTotal?.toString(),
+                        formCustomer = order?.finalTotal?.toString(),
                         deliveryFee = getDeliveryFee()?.sar(),
-                        shgardiDebt = calculateShgardiDebt((order?.priceValue() ?: 0.0) + ((order?.deliveryFee ?: 0.0) -(order?.deliveryFeeAfterDiscount
-                                ?: 0.0)))
-                )))
+                        shgardiDebt = calculateShgardiDebt(order?.deliveryFee))))
 
-        // case system integration online
-
-        listOfCases.add(Case(condition = order?.orderType == OrderType.SYSTEM_INTEGRATION.type && order?.isOnline() == true,
+        //todo final 11,12
+        listOfCases.add(Case(condition = order?.isSystemIntegrationCash() == true,
                 value = CustomDetails(
-                        toStore = if ((order?.priceValue()
+                        toStore = if ((order?.price
                                         ?: 0.0) <= 0.0) getString(R.string.paid) else order?.priceValue()?.toString()?.sar(),
-                        formCustomer = if ((order?.finalTotal
-                                        ?: 0.0) <= 0.0) getString(R.string.paid) else order?.finalTotal?.toString()?.sar(),
+                        formCustomer = order?.finalTotal?.toString(),
                         deliveryFee = getDeliveryFee()?.sar(),
-                        shgardiDebt = calculateShgardiDebt()
-                )) {
-            tvFromCustomerStatic.text = getString(R.string.paid_through_wallet_to_store)
-        })
+                        shgardiDebt = if (order?.isCash() == true) calculateShgardiDebt() else calculateShgardiDebt((order?.deliveryFee
+                                ?: 0.0) - (order?.finalTotal ?: 0.0)))))
 
-
-        
- */
         // else
         listOfCases.add(Case(condition = true,
                 value = CustomDetails(

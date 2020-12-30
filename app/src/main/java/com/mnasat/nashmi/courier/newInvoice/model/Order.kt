@@ -73,7 +73,7 @@ class Order(
         return orderType in listOf(OrderType.SYSTEM_INTEGRATION, OrderType.SYSTEM_INTEGRATION_SILENT)
     }
     fun isSystemIntegrationCash(): Boolean{
-        return orderType in listOf(OrderType.INTEGRATION, OrderType.SYSTEM_INTEGRATION_CASH,OrderType.SYSTEM_INTEGRATION_CASH_SILENT)
+        return orderType in listOf( OrderType.SYSTEM_INTEGRATION_CASH,OrderType.SYSTEM_INTEGRATION_CASH_SILENT)
     }
     fun paymentText(context: Context): String? {
         return when (paymentType) {
