@@ -89,11 +89,12 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
         }
 
         holder.tvQuantity.text = items[position].quantity.toString()
+        val imageUrl = if (items[position].imageUrl?.contains("OrderItemsImages") == true)
+            orderingURL + items[position].imageUrl
+        else
+            items[position].imageUrl
 
-
-        if (items[position].imageUrl != null && items[position].imageUrl?.isNotEmpty() == true) {
-            Picasso.get().load(orderItemsImageBaseUrl + items[position].imageUrl).into(holder.ivOrderImage)
-        }
+            Picasso.get().load(imageUrl).into(holder.ivOrderImage)
 
         //determine base url to concatenate on it
         val baseURL = when {
