@@ -113,9 +113,9 @@ class OrderDetailsActivity :
         }
     }
 
-    override fun onLocationChanged(location: Location?) {
+    override fun onLocationChanged(location: Location) {
         lastLocation = location
-        lastLocationLiveData.postValue(lastLocation)
+        lastLocationLiveData.postValue(location)
     }
 
     override fun onStatusChanged(provider: String, status: Int, extras: Bundle) {
@@ -183,8 +183,8 @@ class OrderDetailsActivity :
     private var extraStoreOrderDetailsAdapter: OrderDetailsAdapter? = null
     private lateinit var viewModel: OrderDetailsViewModel
     private var isImageInvoiced = false
-    private var storeLocationLiveData = MutableLiveData<LatLng>()
-    private var clientLocationLiveData = MutableLiveData<LatLng>()
+    private var storeLocationLiveData = MutableLiveData<LatLng?>()
+    private var clientLocationLiveData = MutableLiveData<LatLng?>()
     private var imageBaseUrlIdentity = NetworkConstants.getBaseUrl() + "identity/"
     private var imageBaseUrlInvoiceImages = NetworkConstants.getBaseUrl() + "ordering/"
     private var extraStoresItems: ArrayList<com.mnasat.nashmi.courier.model.old_order_details.Item> = ArrayList()
@@ -353,8 +353,8 @@ class OrderDetailsActivity :
         try {
             locationManager = getSystemService(Context.LOCATION_SERVICE) as LocationManager
             locationProvider = locationManager?.getBestProvider(Criteria(), false)
-            locationManager?.requestLocationUpdates(locationProvider, 1, 10f, this)
-            lastLocation = locationManager!!.getLastKnownLocation(locationProvider)
+            locationProvider?.let { locationManager?.requestLocationUpdates(it, 1, 10f, this) }
+            lastLocation = locationProvider?.let { locationManager!!.getLastKnownLocation(it) }
         } catch (e: Exception) {
         }
 
@@ -1199,6 +1199,7 @@ class OrderDetailsActivity :
                 map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
         }
     }
+
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
         when (requestCode) {

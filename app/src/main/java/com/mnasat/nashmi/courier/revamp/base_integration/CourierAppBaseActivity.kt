@@ -1,12 +1,15 @@
 package com.mnasat.nashmi.courier.revamp.base_integration
 
+import android.content.Context
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.databinding.ViewDataBinding
-import base.shgardi.basestructure.App_base.AppBaseActivity
+import base.shgardi.basestructure.base.AppBaseThemeActivity
+import base.shgardi.basestructure.localization.LocaleHelper
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.utilis.checkInternet
 import com.mnasat.nashmi.courier.utilis.doToast
 
-abstract class CourierAppBaseActivity<T : ViewDataBinding> : AppBaseActivity<T>() {
+abstract class CourierAppBaseActivity<T : ViewDataBinding> : AppBaseThemeActivity<T>() {
 
 
     fun checkInternetConnection(action: (() -> Unit)?) {
@@ -26,6 +29,11 @@ abstract class CourierAppBaseActivity<T : ViewDataBinding> : AppBaseActivity<T>(
         }
 
         action?.invoke()
+    }
+
+
+    override fun attachBase(base: Context?): Context? {
+        return LocaleHelper.onAttach(base  , AppCompatDelegate.getDefaultNightMode())
     }
 
 }

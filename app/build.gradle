@@ -10,11 +10,11 @@ def QA = 0
 
 
 android {
-    compileSdkVersion 29
+    compileSdkVersion 30
     defaultConfig {
         applicationId "com.mnasat.nashmi.courier"
         minSdkVersion 21
-        targetSdkVersion 29
+        targetSdkVersion 30
         versionCode 87
         versionName "3.51"
         multiDexEnabled true
@@ -87,6 +87,10 @@ android {
         dataBinding = true
         viewBinding = true
     }
+
+//    configurations{
+//        all*.exclude group: 'com.google.guava', module: 'listenablefuture'
+//    }
 }
 
 dependencies {
@@ -298,13 +302,20 @@ dependencies {
     implementation 'com.jakewharton.timber:timber:4.7.1'
 
     //base
-    def coreModule = "com.github.Shgardi:ShgardiBase:v1.7.1"
+    def coreModule = "com.github.Shgardi:ShgardiBase:v1.9.9"
     implementation "$coreModule"
 
     //multidex
     implementation 'androidx.multidex:multidex:2.0.1'
 
     implementation 'com.readystatesoftware.chuck:library:1.1.0'
+
+    implementation 'com.google.guava:guava:27.0.1-android'
+
+
+//    implementation ('com.google.android.libraries.places:places:1.0.0'){
+//        exclude group: 'com.google.guava', module: 'listenablefuture'
+//    }
 }
 
 

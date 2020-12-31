@@ -32,31 +32,8 @@ import io.reactivex.plugins.RxJavaPlugins
 import timber.log.Timber
 
 
-class NashmiApplication : AppBase(), Application.ActivityLifecycleCallbacks {
+class NashmiApplication : AppBase() {
 
-    override fun onActivityPaused(activity: Activity?) {
-
-    }
-
-    override fun onActivityResumed(activity: Activity?) {
-    }
-
-    override fun onActivityStarted(activity: Activity?) {
-    }
-
-    override fun onActivitySaveInstanceState(activity: Activity?, outState: Bundle?) {
-    }
-
-    override fun onActivityStopped(activity: Activity?) {
-//        relaunchNotificationService()
-    }
-
-    override fun onActivityCreated(activity: Activity?, savedInstanceState: Bundle?) {
-    }
-
-    override fun onActivityDestroyed(activity: Activity?) {
-
-    }
 
     companion object {
         var instance: NashmiApplication? = null
@@ -75,7 +52,6 @@ class NashmiApplication : AppBase(), Application.ActivityLifecycleCallbacks {
 
         Timber.e( ApiConstants.getBaseUrl())
 
-        registerActivityLifecycleCallbacks(this)
         FastSave.init(applicationContext)
         NotificationPrefs.init(applicationContext)
         SupportChatPrefs.init(applicationContext)

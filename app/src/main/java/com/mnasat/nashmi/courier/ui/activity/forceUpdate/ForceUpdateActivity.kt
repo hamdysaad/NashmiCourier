@@ -21,9 +21,9 @@ class ForceUpdateActivity : BaseActivity() {
 
     val auth by inject<Auth>()
 
-    lateinit var storeVersion: String
-    lateinit var minimumVersion: String
-    lateinit var currentVersion: String
+     var storeVersion: String? = null
+     var minimumVersion: String ?= null
+     var currentVersion: String ?= null
 
     companion object{
         val TAG: String = ForceUpdateActivity::class.java.simpleName
@@ -37,11 +37,11 @@ class ForceUpdateActivity : BaseActivity() {
         minimumVersion = intent.getStringExtra("minimumVersion")
         currentVersion = applicationContext.getVersionName()
 
-        Log.e(TAG ,storeVersion)
-        Log.e(TAG ,minimumVersion)
-        Log.e(TAG ,currentVersion)
+        Log.e(TAG ,storeVersion ?: "")
+        Log.e(TAG ,minimumVersion ?: "")
+        Log.e(TAG ,currentVersion ?: "")
 
-        btn_skip_update.visibility = if (currentVersion < minimumVersion) View.GONE else View.VISIBLE
+        btn_skip_update.visibility = if (currentVersion?.toInt() ?: 0 < minimumVersion?.toInt() ?: 0) View.GONE else View.VISIBLE
 
 
         btnUpdate.setOnClickListener {
