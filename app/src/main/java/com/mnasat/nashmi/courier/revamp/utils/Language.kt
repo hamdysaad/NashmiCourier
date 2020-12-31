@@ -6,13 +6,13 @@ import base.shgardi.basestructure.localization.LocaleHelper
 object Language {
 
     @JvmStatic
-    fun getLang(context: Context?): LanguageEnum? {
-       return when( LocaleHelper.getLanguage(context)){
-           LanguageEnum.ENGLISH.lang -> LanguageEnum.ENGLISH
-           LanguageEnum.ARABIC.lang -> LanguageEnum.ARABIC
+    fun getLang(context: Context?): LanguageEnum {
+        return when( LocaleHelper.getLanguage(context)){
+            LanguageEnum.ENGLISH.lang -> LanguageEnum.ENGLISH
+            LanguageEnum.ARABIC.lang -> LanguageEnum.ARABIC
 
-           else -> LanguageEnum.ENGLISH
-       }
+            else -> LanguageEnum.ENGLISH
+        }
     }
 
     @JvmStatic
@@ -30,7 +30,7 @@ object Language {
     }
 
     fun refreshLang(context: Context?) {
-        LocaleHelper.setLocale(context , getLang(context)?.lang)
+        LocaleHelper.setLocale(context , getLang(context).lang)
     }
 }
 

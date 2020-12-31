@@ -84,7 +84,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
     private lateinit var model: CompleteProfileViewModel
 
 
-    private var phoneNumber = ""
+    private var phoneNumber : String? = ""
 
     lateinit var userDetails: User
 

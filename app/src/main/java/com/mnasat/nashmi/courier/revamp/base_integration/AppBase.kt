@@ -1,16 +1,19 @@
 package com.mnasat.nashmi.courier.revamp.base_integration
 
 import android.content.Context
+import androidx.appcompat.app.AppCompatDelegate
 import base.shgardi.basestructure.App
 import base.shgardi.basestructure.App_base.data.ApiConstants
 import base.shgardi.basestructure.App_base.data.LogoutCallback
 import base.shgardi.basestructure.base.FlavorType
+import base.shgardi.basestructure.localization.LocaleHelper
 import com.mnasat.nashmi.courier.BuildConfig
 import org.koin.core.module.Module
 
 import com.mnasat.nashmi.courier.revamp.base_integration.coin.appModule
 import com.mnasat.nashmi.courier.revamp.base_integration.coin.repoModule
 import com.mnasat.nashmi.courier.revamp.base_integration.coin.viewModelModule
+import com.mnasat.nashmi.courier.utilis.LocaleUtils
 import com.mnasat.nashmi.courier.utilis.LogoutUtils
 import org.koin.android.ext.android.inject
 
@@ -55,6 +58,10 @@ open class AppBase : App() {
 
     override fun getModulesList(): List<Module> {
         return listOf(appModule , viewModelModule , repoModule)
+    }
+
+    override fun attachBase(base: Context?): Context? {
+        return LocaleHelper.onAttach(base  , AppCompatDelegate.getDefaultNightMode())
     }
 
 }

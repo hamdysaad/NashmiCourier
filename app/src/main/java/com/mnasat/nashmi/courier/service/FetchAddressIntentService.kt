@@ -19,7 +19,7 @@ class FetchAddressIntentService : IntentService("FetchAddressIntentService") {
         //get data from activity
         val lat: Double = intent!!.getDoubleExtra(TAG_FETCHED_LAT, DEFAULT_FETCHED_LAT)
         val lng: Double = intent.getDoubleExtra(TAG_FETCHED_LNG, DEFAULT_FETCHED_LNG)
-        val rec: ResultReceiver = intent.getParcelableExtra(TAG_FETCHED_RESULT_RECEIVER)
+        val rec: ResultReceiver? = intent.getParcelableExtra(TAG_FETCHED_RESULT_RECEIVER)
 
         //fetch addresses
         val geocoder = Geocoder(this, Locale.getDefault())
@@ -41,7 +41,7 @@ class FetchAddressIntentService : IntentService("FetchAddressIntentService") {
             //send cityName to activity to update UI
             val bundle = Bundle()
             bundle.putString(TAG_CITY_NAME, cityName)
-            rec.send(RC_FETSH_ADDRESS_RECEIVER, bundle)
+            rec?.send(RC_FETSH_ADDRESS_RECEIVER, bundle)
         }
 
 

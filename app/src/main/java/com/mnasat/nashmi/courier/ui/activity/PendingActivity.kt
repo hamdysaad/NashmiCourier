@@ -36,7 +36,7 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
 
     val auth by inject<Auth>()
 
-    var isSuspended: String = ""
+    var isSuspended: String? = ""
     private lateinit var model: SettingViewModel
     val mainActivityViewModel: MainActivityViewModel by viewModel()
     private lateinit var viewModel: SplashActivityViewModel

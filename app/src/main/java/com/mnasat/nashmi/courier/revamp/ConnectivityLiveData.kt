@@ -63,11 +63,13 @@ class ConnectivityLiveData(val context: Context) : LiveData<NetworkState>() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
 
             networkCallback = object : ConnectivityManager.NetworkCallback() {
-                override fun onAvailable(network: Network?) {
+
+
+                override fun onAvailable(network: Network) {
                     postValue(NetworkState.CONNECTED)
                 }
 
-                override fun onLost(network: Network?) {
+                override fun onLost(network: Network) {
                     postValue(NetworkState.DISCONNECTED)
                 }
             }
