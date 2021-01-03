@@ -94,6 +94,8 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
         else
             items[position].imageUrl
 
+
+        if(!imageUrl.isNullOrBlank())
             Picasso.get().load(imageUrl).into(holder.ivOrderImage)
 
         //determine base url to concatenate on it
