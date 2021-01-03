@@ -234,7 +234,7 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
         listOfCases.add(Case(condition = order?.isSystemIntegrationCash() == true,
                 value = CustomDetails(
                         toStore = if ((order?.price
-                                        ?: 0.0) <= 0.0) getString(R.string.paid) else order?.priceValue()?.toString()?.sar(),
+                                        ?: 0.0) <= 0.0) "0".sar() else order?.priceValue()?.toString()?.sar(),
                         formCustomer = order?.finalTotal?.toString(),
                         deliveryFee = getDeliveryFee()?.sar(),
                         shgardiDebt = if (order?.isCash() == true) calculateShgardiDebt() else calculateShgardiDebt((order?.deliveryFee
