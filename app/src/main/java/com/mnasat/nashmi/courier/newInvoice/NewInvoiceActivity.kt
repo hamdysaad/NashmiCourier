@@ -161,7 +161,7 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                         formCustomer = getString(R.string.paid),
                         deliveryFee = getDeliveryFee()?.sar(),
                         shgardiDebt = calculateShgardiDebt((order?.deliveryFee
-                                ?: 0.0) + (order?.deliveryFee ?: 0.0) + (order?.extraFee
+                                ?: 0.0) + (order?.priceValue() ?: 0.0) + (order?.extraFee
                                 ?: 0.0) + (order?.extraStoreFee ?: 0.0)))))
 
         // case merchant cash -> delivery payment 1
