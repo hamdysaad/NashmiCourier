@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
@@ -15,7 +16,6 @@ import com.mnasat.nashmi.courier.revamp.order.OrderItemModel
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.utilis.PHOTO_URL
 import com.mnasat.nashmi.courier.utilis.orderingURL
-import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.order_details_item.view.*
 import java.util.*
 
@@ -40,13 +40,12 @@ class OrderDetailsAdapter(var items: ArrayList<OrderItemModel>,
 
         holder.tvDetails.text = items[position].name
 
-        val imageUrl = if (items[position].imageUrl?.contains("OrderItemsImages") == true)
+        val imageUrl: String? = if (items[position].imageUrl?.contains("OrderItemsImages") == true)
             orderingURL + items[position].imageUrl
         else
             items[position].imageUrl
 
-            Picasso.get().load(imageUrl).into(holder.ivOrderImage)
-
+        Glide.with(mContext).load(imageUrl ?: return).into(holder.ivOrderImage)
 
         //determine base url to concatenate on it
         /*val baseURL = when {
