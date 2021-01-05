@@ -422,7 +422,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
         orderModel ?: return
 
-        if (tvProductsDummy.visibility == View.VISIBLE) {
+        if (nested_scroll_view.visibility == View.VISIBLE) {
 
 //            moveViewDownVertically(orderItemsContainer, resources.displayMetrics.density)
             nested_scroll_view.visibility = View.GONE
