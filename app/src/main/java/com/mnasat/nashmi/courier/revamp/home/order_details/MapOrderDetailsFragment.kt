@@ -83,6 +83,7 @@ class MapOrderDetailsFragment : MapHomeFragment(), OnMapReadyCallback, FragmentL
         if (activity is MainActivity) {
             activity.navController?.popBackStack()
             activity.navigateToOrderProcessFragment(orderId)
+            dismissWithoutNavigation()
         }
     }
 
