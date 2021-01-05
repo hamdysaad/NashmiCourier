@@ -111,8 +111,8 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
         customizeColors(orderModel)
 
-//        if (orderModel?.orderType in listOf(OrderType.SYSTEM_INTEGRATION_CASH_SILENT, OrderType.SYSTEM_INTEGRATION_SILENT))
-        nested_scroll_view.visibility = View.GONE
+       //if (orderModel?.orderType in listOf(OrderType.SYSTEM_INTEGRATION_CASH_SILENT, OrderType.SYSTEM_INTEGRATION_SILENT))
+       // nested_scroll_view.visibility = View.GONE
 
     }
 
@@ -204,6 +204,9 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
             rvOrderItems?.adapter = orderDetailsAdapter
             rvOrderItems?.visibility = View.VISIBLE
+            nested_scroll_view.visibility = View.VISIBLE
+            tvProductsDummy?.visibility = View.VISIBLE
+
         }
 
         if (!extraOrderItems.isNullOrEmpty()) {
@@ -213,6 +216,8 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
             rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter
             rvExtraStoreItems?.visibility = View.VISIBLE
             extraStoreContainerHome.visibility = View.VISIBLE
+            nested_scroll_view.visibility = View.VISIBLE
+            tvProductsDummy?.visibility = View.VISIBLE
         }
 
 
