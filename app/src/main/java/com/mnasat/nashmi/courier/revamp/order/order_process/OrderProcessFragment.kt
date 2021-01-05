@@ -731,7 +731,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         ib_chat_driver_order_process.visibility = if (order.orderType in listOf(OrderType.SYSTEM_INTEGRATION_CASH_SILENT.type, OrderType.SYSTEM_INTEGRATION_SILENT.type)) View.GONE else View.VISIBLE
 
         (activity as MainActivity).setFloatingButtonVisibility(false)
-        (activity as MainActivity).showOrHideNotificationButton(true)
+        (activity as MainActivity).showOrHideNotificationButton(false)
         (activity as MainActivity).setToolbarTitle(getString(R.string.app_name) + "#" + order?.orderNumber)
         binding.includeNormal.tvOrderCostDriverProcess.text = if (order.orderType == OrderType.FOOD.type) order.getOrderFoodFees()
         else order.getFinalTotal(context)
@@ -1595,6 +1595,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     override fun onDetach() {
         super.onDetach()
 
+
 //        mainActivity?.showOrHideToolbarButtonsButton(true)
         mainActivity?.showNotificationIcon()
     }
@@ -1612,7 +1613,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     override fun onResume() {
         super.onResume()
         (activity as MainActivity).setFloatingButtonVisibility(false)
-        (activity as MainActivity).showOrHideNotificationButton(true)
+        (activity as MainActivity).showOrHideNotificationButton(false)
         mainActivity?.hideNotificationIcon()
 
         getCurrentLocation {
