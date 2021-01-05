@@ -78,6 +78,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     private var nashmiMarker: Marker? = null
     private var mainActivity: MainActivity? = null
 
+    private var shownUponFirstLaunch = false
 
     /*------START ORDER STATE OBJECTS */
     /*Order Acceptance*/
@@ -826,6 +827,11 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         }
         initOrderDetailsList(orderItems, orderModel.orderType ?: OrderType.NORMAL.type)
         initExtraStoreOrderDetailsList(extraStoresItems)
+
+        if(!shownUponFirstLaunch) {
+            handleVisibilityRelatedToSlider()
+            shownUponFirstLaunch = true
+        }
 
     }
 
