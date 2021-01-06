@@ -3,7 +3,6 @@ package com.mnasat.nashmi.courier.revamp.order.order_details
 
 import android.content.Context
 import android.content.Intent
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -16,10 +15,7 @@ import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
 import com.mnasat.nashmi.courier.revamp.order.OrderItemModel
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.utilis.PHOTO_URL
-import com.mnasat.nashmi.courier.utilis.catalogURL
-import com.mnasat.nashmi.courier.utilis.identityURL
 import com.mnasat.nashmi.courier.utilis.orderingURL
-import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.order_details_item.view.*
 import java.util.*
 
@@ -44,13 +40,15 @@ class OrderDetailsAdapter(var items: ArrayList<OrderItemModel>,
 
         holder.tvDetails.text = items[position].name
 
+        val imageUrl: String? = if (items[position].imageUrl?.contains("OrderItemsImages") == true)
+            orderingURL + items[position].imageUrl
+        else
+            items[position].imageUrl
 
-        if (!items[position].imageUrl.isNullOrEmpty()) {
-            Picasso.get().load(orderItemsImageBaseUrl + items[position].imageUrl).into(holder.ivOrderImage)
-        }
+        Glide.with(mContext).load(imageUrl ?: return).into(holder.ivOrderImage)
 
         //determine base url to concatenate on it
-        val baseURL = when {
+        /*val baseURL = when {
 
             orderType == OrderType.MERCHANT -> {
                 identityURL
@@ -65,14 +63,14 @@ class OrderDetailsAdapter(var items: ArrayList<OrderItemModel>,
 
         val photoURL = baseURL + items[position].imageUrl
         Glide.with(mContext).load(photoURL).into(holder.ivOrderImage)
-
+*/
         if (orderType == OrderType.MERCHANT) {
             holder.tvQuantity.visibility = View.GONE
         }
 
         holder.ivOrderImage.setOnClickListener {
             mContext.startActivity(Intent(mContext, PhotoViewActivity::class.java)
-                    .putExtra(PHOTO_URL, photoURL))
+                    .putExtra(PHOTO_URL, imageUrl))
         }
 
         holder.itemView.setOnClickListener {

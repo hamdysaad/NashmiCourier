@@ -7,10 +7,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.location.Location
-import android.net.ConnectivityManager.NetworkCallback
-import android.net.Network
-import android.net.NetworkCapabilities
-import android.net.NetworkRequest
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -50,6 +46,7 @@ import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
 import com.mnasat.nashmi.courier.model.rate.RateInfo
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
+import com.mnasat.nashmi.courier.newInvoice.NewInvoiceActivity
 import com.mnasat.nashmi.courier.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
@@ -71,7 +68,6 @@ import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.isAppInForeground
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
-import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainActivity
 import com.mnasat.nashmi.courier.ui.compensation.activity.CompensationActivity
@@ -99,7 +95,7 @@ import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT
-import kotlinx.android.synthetic.main.activity_main.*
+import kotlinx.android.synthetic.main.courier_activity_main.*
 import kotlinx.android.synthetic.main.custom_toolbar.*
 import kotlinx.android.synthetic.main.layout_floating_support_button.*
 import kotlinx.coroutines.CoroutineScope
@@ -437,7 +433,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
         detectCurrentLocation()
 
-        setContentView(R.layout.activity_main)
+        setContentView(R.layout.courier_activity_main)
         instance = this
 
         job = Job()
@@ -642,7 +638,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             counter = 0
             val locationLat = intent.getStringExtra(UPDATED_LOCATION_LAT)
             val locationLng = intent.getStringExtra(UPDATED_LOCATION_LNG)
-            sharedViewModel.locationUpdated(locationLat, locationLng)
+            locationLat?.let { locationLng?.let { it1 -> sharedViewModel.locationUpdated(it, it1) } }
             Timber.d("location updated")
         }
     }
@@ -1200,12 +1196,12 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     fun showOrHideToolbarButtonsButton(isShow: Boolean) {
         when {
             isShow -> {
-                ib_menu_main_fragment.visibility = View.VISIBLE
-                ibNotification.visibility = View.VISIBLE
+                ib_menu_main_fragment?.visibility = View.VISIBLE
+                ibNotification?.visibility = View.VISIBLE
             }
             else -> {
-                ib_menu_main_fragment.visibility = View.GONE
-                ibNotification.visibility = View.GONE
+                ib_menu_main_fragment?.visibility = View.GONE
+                ibNotification?.visibility = View.GONE
             }
         }
     }
@@ -1220,15 +1216,15 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
 
     fun setToolbarTitle(title: String) {
-        tvCustomToolbarText.text = title
+        tvCustomToolbarText?.text = title
     }
 
 
     fun showOrHideToolbar(show: Boolean) {
         if (show)
-            appToolbar.visibility = View.VISIBLE
+            appToolbar?.visibility = View.VISIBLE
         else
-            appToolbar.visibility = View.GONE
+            appToolbar?.visibility = View.GONE
 
     }
 
@@ -1447,7 +1443,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
     fun navigateToOrderDetailsActivity(id: String, isRunning: Boolean) {
-        startActivity(Intent(this, OrderDetailsActivity::class.java).putExtra(ORDER_ID, id).putExtra(IS_RUNNING, isRunning))
+        startActivity(Intent(this, NewInvoiceActivity::class.java).putExtra(ORDER_ID, id).putExtra(IS_RUNNING, isRunning))
     }
 
     fun navigateToPutPriceFragment(id: String?) {

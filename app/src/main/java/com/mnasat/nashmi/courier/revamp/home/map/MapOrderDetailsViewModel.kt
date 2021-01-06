@@ -1,7 +1,9 @@
 package com.mnasat.nashmi.courier.revamp.home.map
 
 import androidx.lifecycle.*
+import base.shgardi.basestructure.App_base.WalletValueRes
 import base.shgardi.basestructure.data_layer.Resource
+import base.shgardi.basestructure.wallet.WalletRepo
 import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
 import com.mnasat.nashmi.courier.repo.repo.APICallResult
@@ -18,7 +20,7 @@ import kotlinx.coroutines.launch
 
 class MapOrderDetailsViewModel(
         val orderRepo: OrderRepo,
-        val orderProcess: OrderProcess,
+        val walletRepo: WalletRepo,
         val repo : MainFragmentRepo,
         val signalRService: SignalRService) : ViewModel() {
 
@@ -54,13 +56,6 @@ class MapOrderDetailsViewModel(
         it
     }
 
-    //On driver accept Order
-    val acceptOrderSocketInvokReq  = MutableLiveData<AcceptOrderSocketReq?>()
-
-    val driverAcceptedOrderLiveData = Transformations.switchMap(acceptOrderSocketInvokReq){
-        it ?: return@switchMap MutableLiveData<Resource<String?>>(null)
-        orderRepo.acceptOrderSocket(it)
-    }
 
     //get Order details
     val orderDetailsLD  = MutableLiveData<String>()
@@ -70,8 +65,8 @@ class MapOrderDetailsViewModel(
     }
 
     /*ON DRIVER ACCEPT ORDER*/
-    fun onAcceptOrder(orderModel: OrderModel, isFromQueue: Boolean) {
-        acceptOrderSocketInvokReq.value = AcceptOrderSocketReq(orderModel , isFromQueue)
+    fun onAcceptOrder(orderModel: OrderModel, isFromQueue: Boolean): LiveData<Resource<String?>> {
+       return orderRepo.acceptOrderSocket(AcceptOrderSocketReq(orderModel , isFromQueue))
 
     }
 
@@ -82,7 +77,6 @@ class MapOrderDetailsViewModel(
         removedFromQueueLiveData.value = null
         addedToHeatMapLiveData.value = null
         receivedOrderSocket.value = null
-        acceptOrderSocketInvokReq.value = null
 
 
     }
@@ -96,13 +90,6 @@ class MapOrderDetailsViewModel(
         removedFromQueueLiveData.value = null
         addedToHeatMapLiveData.value = null
         receivedOrderSocket.value = null
-        acceptOrderSocketInvokReq.value = null
-    }
-
-    fun reacceptOrder() {
-        acceptOrderSocketInvokReq.value.let {
-            acceptOrderSocketInvokReq.value = it
-        }
     }
 
     fun getHeatPoint(latitude: Double, longitude: Double) {
@@ -132,6 +119,10 @@ class MapOrderDetailsViewModel(
 
     fun getOrderDetails(id: String) {
         orderDetailsLD.value = id
+    }
+
+    fun callGetWallet(): LiveData<Resource<WalletValueRes?>> {
+        return walletRepo.getWalletValue()
     }
 
 }

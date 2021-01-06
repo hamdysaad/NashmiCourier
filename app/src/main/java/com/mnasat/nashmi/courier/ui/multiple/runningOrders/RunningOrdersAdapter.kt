@@ -86,6 +86,17 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
                     setCustomColor(R.color.brightMaroon, R.drawable.order_process_merchant_header)
 //                    tvStoreName.text = orders[position].pickup_Details
                 }
+                OrderType.FOOD -> {
+                    setCustomColor(R.color.jasper_2, R.drawable.order_process_jasper_header)
+                }
+                OrderType.INTEGRATION,
+                OrderType.SYSTEM_INTEGRATION,
+                OrderType.SYSTEM_INTEGRATION_CASH,
+                OrderType.SYSTEM_INTEGRATION_CASH_SILENT,
+                OrderType.SYSTEM_INTEGRATION_SILENT -> {
+                    setCustomColor(R.color.medium_persian_blue, R.drawable.order_process_blue_header)
+
+                }
 
                 OrderType.GROCERY -> {
                     setCustomColor(R.color.dark_slate_blue, R.drawable.order_process_grocery_header)

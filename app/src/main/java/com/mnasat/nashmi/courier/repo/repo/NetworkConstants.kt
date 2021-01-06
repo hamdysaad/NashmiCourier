@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.repo.repo
 
 import com.mnasat.nashmi.courier.repo.remote.retrofit.FlavorType
+import com.mnasat.nashmi.courier.revamp.base_integration.data.ApiConstants
 
 object NetworkConstants {
 
@@ -36,18 +37,20 @@ object NetworkConstants {
 
 
     //Base urls
-    private  val QA: Int = com.mnasat.nashmi.courier.BuildConfig.QA
-    private const val BASE_URL_PRODUCATION = "https://api.nashmi.co/"
+   /* private  val QA: Int = com.mnasat.nashmi.courier.BuildConfig.QA
+    private const val BASE_URL_PRODUCATION = "https://api.shgardi.app/"
     private const val BASE_URL_DEVELOPMENT = "http://dev.nashmi.co/"
-    private const val BASE_URL_STAGING = "http://stage.nashmi.co/"
+    private const val BASE_URL_STAGING = "http://stage.nashmi.co/"*/
 
     fun getBaseUrl(): String {
-        return when (QA){
+        return ApiConstants.BASE_URL
+
+       /* return when (QA){
             FlavorType.DEVELOPING.value-> BASE_URL_DEVELOPMENT
             FlavorType.STAGING.value-> BASE_URL_STAGING
             FlavorType.PRODUCTION.value-> BASE_URL_PRODUCATION
             else -> BASE_URL_DEVELOPMENT
-        }
+        }*/
 
     }
 }

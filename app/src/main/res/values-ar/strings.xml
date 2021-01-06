@@ -103,7 +103,7 @@
     <string name="id_number_is_required">رقم البطاقة مطلوب</string>
     <string name="connected">متصل الان</string>
     <string name="not_connected">غير متصل</string>
-    <string name="km">كم</string>
+<!--    <string name="km">Km</string>-->
 
     <string name="menu_personal_profile">الملف الشخصي</string>
     <string name="menu_my_orders">طلباتي</string>
@@ -150,7 +150,7 @@
     <string name="on_way_to_client">بالطريق للعميل</string>
     <string name="aziz_mohamed">عزيز محمد</string>
     <string name="_23_sar">23 ريال</string>
-    <string name="change_status">تغيير الحالة لـ بالطريق للعميل</string>
+    <string name="change_status">تغيير الحالة</string>
     <string name="wrong">Something went wrong</string>
     <string name="cancel_order">الغاء الطلب</string>
     <string name="processed">تغيير الحالة</string>
@@ -287,7 +287,7 @@
     <string name="subtotal">المجموع</string>
     <string name="will_be_add_to_wallet">سيتم إضافتها إلى المحفظة</string>
     <string name="the_amount_will_be_added_to_the_wallet_after_delivery_complete">سيتم إضافة المبلغ إلى المحفظة بعد اكتمال التسليم</string>
-    <string name="cash_requirements">النقدية المطلوبة من العميل</string>
+    <string name="cash_requirements">النقدية المستلمة من العميل</string>
     <string name="the_customer_have_promo_code">العميل حصل علي خصم من رمز ترويجي</string>
     <string name="will_be_added_through_the_wallet_and_deducted_from_the_cash">will be added through the wallet and deducted from the cash</string>
 
@@ -617,11 +617,14 @@
     <string name="fee_will_added_to_wallet_part1">سيتم إضافة المبلغ</string>
     <string name="fee_will_added_to_wallet_part2">إلى المحفظة بعد اكتمال التسليم</string>
 
+    <string name="fee_added_to_wallet">سيتم إضافة المبلغ %s ريال إلى المحفظة بعد اكتمال التسليم</string>
+    <string name="fee_removed_from_wallet">سيتم خصم المبلغ %s ريال من محفظتك بعد تسليم الطلب</string>
+
     <string name="fee_will_removed_from_wallet_part1">سيتم خصم المبلغ</string>
     <string name="fee_will_removed_from_wallet_part2">من محفظتك بعد تسليم الطلب</string>
     <string name="billing_image">صورة الفاتورة</string>
     <string name="driver_not_found">لايوجد شقرديه</string>
-    <string name="order_assigned_to_another_driver2" >تم اسناد الطلب</string>
+    <string name="order_assigned_to_another_driver2">تم اسناد الطلب</string>
     <string name="service_type">نوع الخدمة</string>
     <string name="cash_to_store">النقدية المسلمة للمتجر</string>
     <string name="no_notes">لا يوجد</string>
@@ -655,5 +658,6 @@
     <string name="store_name">اسم المتجر</string>
     <string name="user_name_">اسم العميل</string>
 
-
+    <string name="total_delivery_fee">اجمالي سعر التوصيل %s</string>
+    <string name="paid_through_wallet_to_store">المدفوع من خلال المحفظة للمتجر</string>
 </resources>

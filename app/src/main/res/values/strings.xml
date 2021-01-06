@@ -138,11 +138,11 @@
     <string name="azez_mohamed">Azez Mohamed</string>
     <string name="_4_9">4.9</string>
     <string name="done">Done</string>
-    <string name="km">Km</string>
+    <string name="km" translatable="false">Km</string>
     <string name="on_way_to_client">On way to client</string>
     <string name="aziz_mohamed">Aziz Mohamed</string>
     <string name="_23_sar">23 SAR</string>
-    <string name="change_status">Change the status of the way to the customer</string>
+    <string name="change_status">Change Status</string>
     <string name="wrong">Something went wrong</string>
     <string name="cancel_order">Cancel order</string>
     <string name="processed">Proceed</string>
@@ -271,7 +271,7 @@
     <string name="subtotal">Subtotal</string>
     <string name="will_be_add_to_wallet">Will be Added to wallet</string>
     <string name="the_amount_will_be_added_to_the_wallet_after_delivery_complete">The amount will be added to the wallet after delivery complete</string>
-    <string name="cash_requirements">Cash from client</string>
+    <string name="cash_requirements">Cash received from the customer</string>
     <string name="the_customer_have_promo_code">The customer have promo code</string>
     <string name="will_be_added_through_the_wallet_and_deducted_from_the_cash">will be added through the wallet and deducted from the cash</string>
     <string name="details">Transactions details</string>
@@ -608,6 +608,9 @@
     <string name="quantitiy">Qty.</string>
     <string name="category">Item</string>
 
+    <string name="fee_removed_from_wallet">The amount %s SAR will be deducted from your wallet after delivering the order</string>
+    <string name="fee_added_to_wallet">The amount %s SAR will be added to the wallet after delivering the order</string>
+
     <string name="fee_will_removed_from_wallet_part1">The amount</string>
     <string name="fee_will_removed_from_wallet_part2">will be deducted from your wallet after delivering the order</string>
 
@@ -615,7 +618,7 @@
     <string name="fee_will_added_to_wallet_part2">will be added to the wallet after delivering the order</string>
     <string name="billing_image">Invoice Image</string>
     <string name="driver_not_found">Driver Not Found</string>
-    <string name="order_assigned_to_another_driver2" >Courier Assigned</string>
+    <string name="order_assigned_to_another_driver2">Courier Assigned</string>
     <string name="service_type">Service type</string>
     <string name="cash_to_store">Cash to Store</string>
     <string name="no_notes">No Notes</string>
@@ -634,6 +637,8 @@
     <string name="store_name">Store Name</string>
     <string name="user_name_">User Name</string>
 
+    <string name="total_delivery_fee">Total Delivery Fee %s</string>
+    <string name="paid_through_wallet_to_store">Paid through wallet to Store</string>
 
 </resources>
 

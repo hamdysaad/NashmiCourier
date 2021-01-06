@@ -70,6 +70,17 @@ class ListQueueAdapter(private val listQueueOrders: ArrayList<QueueItem>,
                 OrderType.SERVE -> {
                     tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_pink)
                 }
+                 OrderType.FOOD -> {
+                     tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_jasper)
+                }
+                 OrderType.INTEGRATION,
+                OrderType.SYSTEM_INTEGRATION,
+                OrderType.SYSTEM_INTEGRATION_CASH,
+                OrderType.SYSTEM_INTEGRATION_CASH_SILENT,
+                OrderType.SYSTEM_INTEGRATION_SILENT -> {
+                     tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_blue)
+
+                }
                 OrderType.SEARCH -> {
                     tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_selective_yellow_view)
                 }

@@ -1,0 +1,95 @@
+package com.mnasat.nashmi.courier.newInvoice.model
+
+import android.content.Context
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.data.OrderStatus
+import com.mnasat.nashmi.courier.data.OrderType
+import com.mnasat.nashmi.courier.data.PaymentType
+
+class Order(
+        var areaId: Int? = 0,
+        var areaOfWorkId: Int? = 0,
+        var buyerId: String? = "",
+        var buyerInfo: BuyerInfo? = BuyerInfo(),
+        var createdAt: String? = "",
+        var deliveryFee: Double? = 0.0,
+        var deliveryFeeAfterDiscount: Double? = 0.0,
+        var deliveryPaymentType: Int? = 0,
+        var distance: Double? = 0.0,
+        var driverId: String? = "",
+        var dropOffGeoLocation: String? = "",
+        var dropOffLocation: DropOffLocation? = DropOffLocation(),
+        var dropOffLocationDetails: String? = "",
+        var extraFee: Double? = 0.0,
+        var extraStoreFee: Double? = 0.0,
+        var femaleFee: Double? = 0.0,
+        var finalTotal: Double? = 0.0,
+        var id: String? = "",
+        var invoiceImageUrl: String? = "",
+        var isDelivered: Boolean? = false,
+        var isPaid: Boolean? = false,
+        var items: List<Item>? = listOf(),
+        var notes: String? = "",
+        var orderNumber: String? = "",
+        var orderStatus: Int? = 0,
+        var orderType: Int? = 0,
+        var paymentType: Int? = 0,
+        var pickupGeoLocation: String? = "",
+        var pickupLocation: PickupLocation? = PickupLocation(),
+        var pickupLocationDetails: String? = "",
+        var price: Double? = 0.0,
+        var promoCode: String? = "",
+        var promoCodeId: String? = "",
+        var promoDiscount: Double? = 0.0,
+        var storeDiscount: Double? = 0.0,
+        var storeId: String? = "",
+        var storeInfo: BuyerInfo? = BuyerInfo(),
+        var storeReceivables: Double? = 0.0
+) {
+    fun orderStatusText(context: Context): String? {
+        return when (orderStatus) {
+            OrderStatus.SUBMITTED -> context.getString(R.string.order_submit)
+            OrderStatus.ASSIGNING_DRIVER -> context.getString(R.string.order_assiging)
+            OrderStatus.DRIVER_ASSIGNED -> context.getString(R.string.order_is_accepted)
+            OrderStatus.PICKING_UP -> context.getString(R.string.order_picking_up)
+            OrderStatus.DELIVERING -> context.getString(R.string.order_delivering)
+            OrderStatus.DELIVERED -> context.getString(R.string.order_delivered)
+            OrderStatus.CANCELED -> context.getString(R.string.order_cancelled)
+            OrderStatus.NO_DRIVER_FOUND -> context.getString(R.string.order_cancelled_by_system)
+            OrderStatus.CANCELED_BY_SYSTEM -> context.getString(R.string.order_cancelled_by_support)
+            else -> context.getString(R.string.order_submit)
+        }
+    }
+
+    fun isOnline(): Boolean {
+        return paymentType in listOf(PaymentType.NWallet, PaymentType.Online)
+    }
+
+    fun isCash(): Boolean {
+        return paymentType == PaymentType.Cash
+    }
+
+    fun isSystemIntegration(): Boolean{
+        return orderType in listOf(OrderType.SYSTEM_INTEGRATION, OrderType.SYSTEM_INTEGRATION_SILENT)
+    }
+    fun isSystemIntegrationCash(): Boolean{
+        return orderType in listOf( OrderType.SYSTEM_INTEGRATION_CASH,OrderType.SYSTEM_INTEGRATION_CASH_SILENT)
+    }
+    fun paymentText(context: Context): String? {
+        return when (paymentType) {
+            PaymentType.Cash -> context.getString(R.string.paid_with_cash2)
+            PaymentType.NWallet -> context.getString(R.string.paid_with_wallet2)
+            PaymentType.Online -> context.getString(R.string.paid_with_bank2)
+            else -> context.getString(R.string.paid_with_cash2)
+        }
+    }
+
+    fun handlePrice(context: Context): String? {
+        return if (price ?: 0.0 <= -1.0) context.getString(R.string.to_be_determined) else "$price ${context.getString(R.string.sar)}"
+    }
+
+    fun priceValue(): Double? {
+        return if (price ?: 0.0 <= 0) 0.0 else price
+    }
+
+}
