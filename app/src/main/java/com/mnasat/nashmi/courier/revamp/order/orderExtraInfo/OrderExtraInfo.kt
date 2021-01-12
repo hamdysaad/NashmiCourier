@@ -5,7 +5,7 @@ import kotlinx.android.parcel.Parcelize
 import java.io.Serializable
 
 @Parcelize
-class ExtraStoreInfo(
+class OrderExtraInfo(
         var Driver: Driver? = Driver(),
         var Partner: Partner? = Partner(),
         var Customer: Customer? = Customer()

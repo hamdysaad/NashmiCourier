@@ -7,7 +7,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderStatus
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.data.PaymentType
-import com.mnasat.nashmi.courier.revamp.order.orderExtraInfo.ExtraStoreInfo
+import com.mnasat.nashmi.courier.revamp.order.orderExtraInfo.OrderExtraInfo
 
 class Order(
         var areaId: Int? = 0,
@@ -49,14 +49,14 @@ class Order(
         var storeInfo: BuyerInfo? = BuyerInfo(),
         var storeReceivables: Double? = 0.0,
         var orderExtraInfo: String = "",
-        var extraInfoParsed: ExtraStoreInfo? = ExtraStoreInfo()
+        var orderExtraInfoParsed: OrderExtraInfo? = OrderExtraInfo()
 ) {
 
-    fun parseStoreInfo(): ExtraStoreInfo? {
+    fun parseStoreInfo(): OrderExtraInfo? {
         return try {
-            Gson().fromJson(orderExtraInfo, object : TypeToken<ExtraStoreInfo>() {}.type)
+            Gson().fromJson(orderExtraInfo, object : TypeToken<OrderExtraInfo>() {}.type)
         } catch (e: Exception) {
-            ExtraStoreInfo()
+            OrderExtraInfo()
         }
     }
 
@@ -90,7 +90,9 @@ class Order(
     fun isSystemIntegrationCash(): Boolean {
         return orderType in listOf(OrderType.SYSTEM_INTEGRATION_CASH, OrderType.SYSTEM_INTEGRATION_CASH_SILENT)
     }
-
+    fun isAllOrderIntegration(): Boolean {
+        return orderType in listOf(OrderType.SYSTEM_INTEGRATION,OrderType.SYSTEM_INTEGRATION_CASH,OrderType.SYSTEM_INTEGRATION_CASH_SILENT, OrderType.SYSTEM_INTEGRATION_SILENT)
+    }
     fun paymentText(context: Context): String? {
         return when (paymentType) {
             PaymentType.Cash -> context.getString(R.string.paid_with_cash2)

@@ -200,28 +200,6 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                                 ?: 0.0) + (order?.extraStoreFee ?: 0.0)))) {
             tvFromCustomerStatic.text = getString(R.string.paid_through_wallet_to_store)
         })
-
-        //todo final 9,13 cash
-        listOfCases.add(Case(condition = order?.isSystemIntegration() == true && order?.isCash() == true,
-                value = CustomDetails(
-                        toStore = getString(R.string.paid),
-                        formCustomer = order?.finalTotal?.toString()?.sar(),
-                        deliveryFee = getDeliveryFee()?.sar(),
-                        shgardiDebt = calculateShgardiDebt((order?.deliveryFee
-                                ?: 0.0) - (order?.finalTotal ?: 0.0)))) {
-            tv_toStore_static.text = getString(R.string.paid_through_wallet_to_store)
-        })
-        //todo final 9,13 online
-        listOfCases.add(Case(condition = order?.isSystemIntegration() == true
-        && order?.isOnline() == true,
-                value = CustomDetails(
-                        toStore = getString(R.string.paid),
-                        formCustomer = if (order?.finalTotal ?: 0.0 <= 0.0) getString(R.string.paid) else order?.finalTotal?.toString()?.sar(),
-                        deliveryFee = getDeliveryFee()?.sar(),
-                        shgardiDebt = calculateShgardiDebt((order?.deliveryFee
-                                ?: 0.0) - (order?.finalTotal ?: 0.0)))) {
-            tv_toStore_static.text = getString(R.string.paid_through_wallet_to_store)
-        })
         //todo final 8
         listOfCases.add(Case(condition = order?.orderType == OrderType.INTEGRATION.type,
                 value = CustomDetails(
@@ -230,15 +208,7 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                         deliveryFee = getDeliveryFee()?.sar(),
                         shgardiDebt = calculateShgardiDebt(order?.deliveryFee))))
 
-        //todo final 11,12
-        listOfCases.add(Case(condition = order?.isSystemIntegrationCash() == true,
-                value = CustomDetails(
-                        toStore = if ((order?.price
-                                        ?: 0.0) <= 0.0) "0".sar() else order?.priceValue()?.toString()?.sar(),
-                        formCustomer = order?.finalTotal?.toString(),
-                        deliveryFee = getDeliveryFee()?.sar(),
-                        shgardiDebt = if (order?.isCash() == true) calculateShgardiDebt() else calculateShgardiDebt((order?.deliveryFee
-                                ?: 0.0) - (order?.finalTotal ?: 0.0)))))
+        listOfCases.addIntegrationCases()
 
         // else
         listOfCases.add(Case(condition = true,
@@ -335,6 +305,54 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                     ?: 0)
             rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter
         }
+    }
+
+    private fun ArrayList<Case>.addIntegrationCases() {
+        //  old cases -> in case of OrderExtraInfo is empty
+        if (order?.orderExtraInfo.isNullOrEmpty()) {
+            // final 9,13 cash
+            add(Case(condition = order?.isSystemIntegration() == true && order?.isCash() == true,
+                    value = CustomDetails(
+                            toStore = getString(R.string.paid),
+                            formCustomer = order?.finalTotal?.toString()?.sar(),
+                            deliveryFee = getDeliveryFee()?.sar(),
+                            shgardiDebt = calculateShgardiDebt((order?.deliveryFee
+                                    ?: 0.0) - (order?.finalTotal ?: 0.0)))) {
+                tv_toStore_static.text = getString(R.string.paid_through_wallet_to_store)
+            })
+
+            // final 9,13 online
+            add(Case(condition = order?.isSystemIntegration() == true
+                    && order?.isOnline() == true,
+                    value = CustomDetails(
+                            toStore = getString(R.string.paid),
+                            formCustomer = if (order?.finalTotal ?: 0.0 <= 0.0) getString(R.string.paid) else order?.finalTotal?.toString()?.sar(),
+                            deliveryFee = getDeliveryFee()?.sar(),
+                            shgardiDebt = calculateShgardiDebt((order?.deliveryFee
+                                    ?: 0.0) - (order?.finalTotal ?: 0.0)))) {
+                tv_toStore_static.text = getString(R.string.paid_through_wallet_to_store)
+            })
+            // final 11,12
+            add(Case(condition = order?.isSystemIntegrationCash() == true,
+                    value = CustomDetails(
+                            toStore = if ((order?.price
+                                            ?: 0.0) <= 0.0) "0.0".sar() else order?.priceValue()?.toString()?.sar(),
+                            formCustomer = order?.finalTotal?.toString()?.sar(),
+                            deliveryFee = getDeliveryFee()?.sar(),
+                            shgardiDebt = if (order?.isCash() == true) calculateShgardiDebt() else calculateShgardiDebt((order?.deliveryFee
+                                    ?: 0.0) - (order?.finalTotal ?: 0.0)))))
+
+        }
+        // new case for all system integration
+        else
+            add(Case(condition = order?.isAllOrderIntegration() == true,
+                    value = CustomDetails(
+                            toStore = order?.orderExtraInfoParsed?.Driver?.PayToStoreAmount?.toString()?.sar(),
+                            formCustomer = order?.orderExtraInfoParsed?.Driver?.TakeFromCustomerAmount?.toString()?.sar(),
+                            deliveryFee = getDeliveryFee()?.sar(),
+                            shgardiDebt = calculateShgardiDebt(order?.orderExtraInfoParsed?.Partner?.WalletDueAMount)
+                    )))
+
     }
 
 

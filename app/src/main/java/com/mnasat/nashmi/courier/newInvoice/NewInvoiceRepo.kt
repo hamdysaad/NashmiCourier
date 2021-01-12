@@ -28,7 +28,7 @@ class NewInvoiceRepo(
 
             override fun saveCallResult(item: FinalOrderDet?) {
                 item?.response?.order.let{
-                    it?.extraInfoParsed = it?.parseStoreInfo()
+                    it?.orderExtraInfoParsed = it?.parseStoreInfo()
                 }
                 itemsData = item
             }
