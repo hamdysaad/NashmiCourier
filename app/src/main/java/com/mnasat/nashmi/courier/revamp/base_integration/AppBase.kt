@@ -55,6 +55,9 @@ open class AppBase : App() {
 
     }
 
+    override fun getIsDebugBuild(): Boolean = BuildConfig.DEBUG
+
+
 
     override fun getModulesList(): List<Module> {
         return listOf(appModule , viewModelModule , repoModule)
