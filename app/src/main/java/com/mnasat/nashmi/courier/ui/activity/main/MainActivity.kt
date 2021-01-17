@@ -31,6 +31,7 @@ import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import androidx.navigation.ui.NavigationUI
 import base.shgardi.basestructure.base.FusedLocation
+import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.base.authentication.login.model.check_phone_with_password.CheckPhoneNumberWithPasswordModel
 import base.shgardi.basestructure.utils.callUs
@@ -41,7 +42,6 @@ import com.google.android.material.navigation.NavigationView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.SideMenuAdapter
 import com.mnasat.nashmi.courier.data.GeneralConfig
-import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
@@ -101,6 +101,7 @@ import kotlinx.android.synthetic.main.layout_floating_support_button.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 import kotlin.coroutines.CoroutineContext
@@ -156,11 +157,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     val mainFragmentModel by viewModel<MainFragmentViewModel>()
     val walletVM by viewModel<WalletVM>()
 
-
-    override fun onPersonalProfileFragmentInteraction(user: User) {
-        setImage(user.profilePictureUrl, ivProfilePicture!!, applicationContext)
-//        tv_menu_header_user_name.text = user.name //Todo() George to handle it
-    }
+    val profilePref by inject<ProfilePref>()
 
 
     private var walletValue: Double = 0.0
@@ -380,7 +377,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         var instance: MainActivity? = null
     }
 
-    var user: User = User()
 
     private var counter = 0
     private var orderId: String? = ""
@@ -1059,10 +1055,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             setFragmentDestination(R.id.personalProfileFragment, null)
         }
 
-        val user = PrefsUtils.getUserInfo(context = baseContext)
-        PrefsUtils.profilePicturePath.observe(this, Observer {
-            setImage(user.profilePicturePath, ivProfilePicture!!, applicationContext)
-        })
+        val user = profilePref.getUserInfo()
         setImage(user.profilePicturePath, ivProfilePicture!!, applicationContext)
         tvUserName = headerView.findViewById<TextView>(R.id.tv_menu_header_user_name)
         tvUserName!!.text = FastSave.getInstance().getString(USER_NAME, "")
@@ -1260,14 +1253,13 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
     private fun saveLocale(it: ProfileResponse.ProfileInfo?) {
-        user = PrefsUtils.getUserInfo(this!!)
-        user.name = it!!.fullName
-        user.email = it.email
-        if (it.gender != null)
-            user.gender = it.gender
-        user.profilePictureUrl = it.profilePictureUrl
-        user.nationalId = it.nationalId
-        PrefsUtils.setUserInfo(user, this!!)
+        profilePref.setUserInfo(profilePref.getUserInfo().apply {
+            name = it?.fullName
+            email = it?.email
+            gender = it?.gender
+            profilePictureUrl = it?.profilePictureUrl
+            nationalId = it?.nationalId
+        })
     }
 
     fun navigateToOrderProcessFragment(orderId: String?) {
@@ -1458,6 +1450,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
     fun refreshRunningOrder() {
         runningOrderFragment?.refresh()
+    }
+
+    override fun onPersonalProfileFragmentInteraction(user: base.shgardi.basestructure.base.authentication.completeProfile.User) {
+        setImage(user.profilePictureUrl, ivProfilePicture!!, applicationContext)
     }
 }
 

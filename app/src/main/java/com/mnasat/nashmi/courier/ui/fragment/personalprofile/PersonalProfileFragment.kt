@@ -21,9 +21,10 @@ import androidx.activity.addCallback
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import base.shgardi.basestructure.App_base.auth.Auth
+import base.shgardi.basestructure.base.authentication.ProfilePref
+import base.shgardi.basestructure.base.authentication.completeProfile.User
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangePasswordResponse
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangeUserPasswordModel
 import com.mnasat.nashmi.courier.newLibraryAuth.LibraryChangePhoneActivity
@@ -48,6 +49,7 @@ import java.io.File
 
 class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
 
+    val profilePref by inject<ProfilePref>()
 
     val auth by inject<Auth>()
 
@@ -147,8 +149,8 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
 
 
             if (it == null || it.response == null) return@Observer
-            user.accessToken = it.response.accessToken
-            user.refreshToken = it.response.refreshToken
+            /*user.accessToken = it.response.accessToken
+            user.refreshToken = it.response.refreshToken*/
 
             Log.d("TestingImage", "fragment observeCompleteProfile before" + user.profilePicturePath)
 
@@ -241,7 +243,7 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
     }
 
     private fun getProfile() {
-        if (user.name.isEmpty() || user.email.isEmpty() || user.gender.isEmpty() || user.profilePictureUrl.isEmpty() || user.nationalId.isEmpty()) {
+        if (user.name?.isEmpty() == true || user.email?.isEmpty() == true || user.gender?.isEmpty() == true || user.profilePictureUrl?.isEmpty() == true || user.nationalId?.isEmpty() == true) {
             model.getUser()
             model.profileInfo.observe(viewLifecycleOwner, Observer {
                 saveLocal(it)
@@ -254,16 +256,17 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
     }
 
     private fun saveLocal(it: ProfileResponse.ProfileInfo?) {
-        user = PrefsUtils.getUserInfo(requireContext())
-        user.name = it!!.fullName
-        user.email = it.email
-        if (it.gender != null)
-            user.gender = it.gender
-        user.profilePictureUrl = it.profilePictureUrl
-        user.nationalId = it.nationalId
+        user = profilePref.getUserInfo()
+        profilePref.setUserInfo(profilePref.getUserInfo().apply {
+            name = it?.fullName
+            email = it?.email
+            gender = it?.gender
+            profilePictureUrl = it?.profilePictureUrl
+            nationalId = it?.nationalId
+        })
         mListener?.onPersonalProfileFragmentInteraction(user)
-        PrefsUtils.setUserInfo(user, requireContext())
-        FastSave.getInstance().saveString(USER_IMAGE, it.profilePictureUrl)
+        //PrefsUtils.setUserInfo(user, requireContext())
+        FastSave.getInstance().saveString(USER_IMAGE, it?.profilePictureUrl)
 
     }
 
@@ -323,7 +326,7 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
         super.onResume()
         etPhoneNumber.text = FastSave.getInstance().getString(DRIVER_PHONE_NUMBER, "")
         (activity as MainActivity).setToolbarTitle(getString(R.string.personal_profile))
-        user = PrefsUtils.getUserInfo(requireContext())
+        user = profilePref.getUserInfo()
         rootView.etPhoneNumber.setText(user.phoneNumber)
     }
 
@@ -352,13 +355,13 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
                         when (type) {
                             1 -> {
                                 iv_profile.setImageBitmap(bitmap)
-                                user.profilePicture = base64Image
+                                user.profilePicturePath = base64Image
 
                             }
                             2 -> {
                                 ivIdPhoto.scaleType = ImageView.ScaleType.FIT_XY
                                 ivIdPhoto.setImageBitmap(bitmap)
-                                user.nationalIdPicture = base64Image
+                                user.nationalIdImageUrl = base64Image
                             }
                             3 -> {
                                 ivLicencePhoto.scaleType = ImageView.ScaleType.FIT_XY
@@ -392,13 +395,13 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
                             when (type) {
                                 1 -> {
                                     iv_profile.setImageBitmap(bitmap)
-                                    user.profilePicture = base64Image
+                                    user.profilePicturePath = base64Image
 
                                 }
                                 2 -> {
                                     ivIdPhoto.scaleType = ImageView.ScaleType.FIT_XY
                                     ivIdPhoto.setImageBitmap(bitmap)
-                                    user.nationalIdPicture = base64Image
+                                    user.nationalIdImageUrl = base64Image
                                 }
                                 3 -> {
                                     ivLicencePhoto.scaleType = ImageView.ScaleType.FIT_XY

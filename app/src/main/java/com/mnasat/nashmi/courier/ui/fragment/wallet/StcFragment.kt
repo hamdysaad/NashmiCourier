@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.lifecycle.Observer
+import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.wallet.WalletVM
 import com.mnasat.nashmi.courier.R
@@ -19,17 +20,18 @@ import com.mnasat.nashmi.courier.ui.dialogs.CLAIM_SUCCESS
 import com.mnasat.nashmi.courier.ui.dialogs.ClaimResponseDialog
 import com.mnasat.nashmi.courier.ui.fragment.wallet.confirmTransaction.ClaimType
 import com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.WalletViewModel
-import com.mnasat.nashmi.courier.utilis.PrefsUtils
 import com.mnasat.nashmi.courier.utilis.doToast
 import kotlinx.android.synthetic.main.fragment_stc_transfer.*
 import kotlinx.android.synthetic.main.fragment_stc_transfer.view.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class StcFragment : BaseFragment() {
+    val profilePref by inject<ProfilePref>()
 
     val claimResponseDialog = ClaimResponseDialog()
     val mainActivityViewModel by viewModel<MainActivityViewModel>()
@@ -88,7 +90,7 @@ class StcFragment : BaseFragment() {
     }
 
     private fun initView() {
-        etPhoneNumberStc?.setText(PrefsUtils.getUserInfo(requireContext()).phoneNumber)
+        etPhoneNumberStc?.setText(profilePref.getUserInfo().phoneNumber)
     }
 
     private fun observeWalletValueUpdate() {
@@ -97,15 +99,17 @@ class StcFragment : BaseFragment() {
 
             hideDialogLoading()
 
-            when(it.status ){
+            when (it.status) {
 
                 Status.LOADING -> showDialogLoading()
 
                 Status.SUCCESS -> {
                     walletValue = it.data?.response?.balance?.toDouble() ?: 0.0
-                    tv_wallet_value_wallet_stc?.text = walletValue.toString()}
+                    tv_wallet_value_wallet_stc?.text = walletValue.toString()
+                }
 
-                else -> showErrorMsgDialog(it.message ?: context?.getString(R.string.anErrorOccured))
+                else -> showErrorMsgDialog(it.message
+                        ?: context?.getString(R.string.anErrorOccured))
 
             }
 

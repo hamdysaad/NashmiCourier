@@ -9,10 +9,10 @@ import android.widget.Toast
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import base.shgardi.basestructure.App_base.auth.Auth
+import base.shgardi.basestructure.base.authentication.ProfilePref
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.auth.FirebaseAuth
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.newLibraryAuth.NewLibraryLoginActivity
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
@@ -35,12 +35,12 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 class PendingActivity : BaseActivity(), View.OnClickListener {
 
     val auth by inject<Auth>()
+    val profilePref by inject<ProfilePref>()
 
     var isSuspended: String? = ""
     private lateinit var model: SettingViewModel
     val mainActivityViewModel: MainActivityViewModel by viewModel()
     private lateinit var viewModel: SplashActivityViewModel
-    var user: User = User()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -179,14 +179,13 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
     }
 
     private fun saveLocale(it: ProfileResponse.ProfileInfo?) {
-        user = PrefsUtils.getUserInfo(this!!)
-        user.name = it!!.fullName
-        user.email = it.email
-        if (it.gender != null)
-            user.gender = it.gender
-        user.profilePictureUrl = it.profilePictureUrl
-        user.nationalId = it.nationalId
-        PrefsUtils.setUserInfo(user, this!!)
+        profilePref.setUserInfo(profilePref.getUserInfo().apply {
+            name = it?.fullName
+            email = it?.email
+            gender = it?.gender
+            profilePictureUrl = it?.profilePictureUrl
+            nationalId = it?.nationalId
+        })
     }
 
     override fun onBackPressed() {

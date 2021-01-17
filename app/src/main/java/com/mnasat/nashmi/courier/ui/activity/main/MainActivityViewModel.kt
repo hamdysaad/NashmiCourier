@@ -8,7 +8,6 @@ import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDrive
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
-import com.mnasat.nashmi.courier.ui.activity.verification.VerificationViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -23,7 +22,8 @@ class MainActivityViewModel(val signalRService: SignalRService) : ViewModel() {
     var balanceResponse = BalanceResponse()
     var mLDDriverStateResponse = MutableLiveData<GetDriverOrderStatesResponse?>()
     var isDriverHasOrderLiveData = MutableLiveData<GetDriverOrderStatesResponse>()
-//    var balanceResponseLiveData = MutableLiveData<BalanceResponse>()
+
+    //    var balanceResponseLiveData = MutableLiveData<BalanceResponse>()
     private var myJob: Job? = null
 
 
@@ -36,16 +36,16 @@ class MainActivityViewModel(val signalRService: SignalRService) : ViewModel() {
     }
 
 
-    fun getDriverStates(orderId:String) {
+    fun getDriverStates(orderId: String) {
         myJob = CoroutineScope(Dispatchers.IO).launch {
-            mainActivityRepo?.getDriverStates(orderId,object : ResponseListener {
+            mainActivityRepo?.getDriverStates(orderId, object : ResponseListener {
                 override fun onSuccess(response: retrofit2.Response<*>) {
                     driverStateResponse = response.body() as GetDriverOrderStatesResponse
                     mLDDriverStateResponse.postValue(response.body() as GetDriverOrderStatesResponse?)
                 }
 
                 override fun onFailure(response: retrofit2.Response<*>) {
-                    if (response.body() !=null){
+                    if (response.body() != null) {
                         driverStateResponse = response.body() as GetDriverOrderStatesResponse
                         mLDDriverStateResponse.postValue(driverStateResponse)
                     }
@@ -59,21 +59,22 @@ class MainActivityViewModel(val signalRService: SignalRService) : ViewModel() {
     }
 
     val profileInfo: MutableLiveData<ProfileResponse.ProfileInfo> = MutableLiveData()
-    val TAG = VerificationViewModel::class.java.simpleName
+    val TAG = MainActivityViewModel::class.java.simpleName
 
     fun getUser() {
         //call Retrofit
-        Log.d(TAG,"getProfileInfo is being called")
+        Log.d(TAG, "getProfileInfo is being called")
         val call: Call<ProfileResponse> = ApiManager().networkInterface.getProfile(/*"Bearer " + token*/)
         call.enqueue(object : Callback<ProfileResponse> {
             override fun onFailure(call: Call<ProfileResponse>, t: Throwable) {
-                Log.d(TAG,"getProfileInfo failed")
+                Log.d(TAG, "getProfileInfo failed")
             }
+
             override fun onResponse(call: Call<ProfileResponse>, response: retrofit2.Response<ProfileResponse>) {
                 if (response.isSuccessful) {
-                    Log.d(TAG,"getProfileInfo success")
+                    Log.d(TAG, "getProfileInfo success")
                     profileInfo.value = response.body()!!.response
-                    Log.d(TAG,"response:"+response.body()!!.response)
+                    Log.d(TAG, "response:" + response.body()!!.response)
                 }
             }
         })

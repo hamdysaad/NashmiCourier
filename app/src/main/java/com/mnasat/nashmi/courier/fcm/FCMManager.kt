@@ -2,10 +2,8 @@ package com.mnasat.nashmi.courier.fcm
 
 import android.content.Context
 import android.util.Log
-import android.widget.Toast
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.tasks.OnCompleteListener
-import com.google.android.gms.tasks.OnSuccessListener
 import com.google.firebase.iid.FirebaseInstanceId
 import com.google.firebase.messaging.FirebaseMessaging
 import com.mnasat.nashmi.courier.utilis.FIREBASE_TOKEN
@@ -23,7 +21,7 @@ object FCMManager {
     fun subscribeTopic(topic: String) {
         FirebaseMessaging.getInstance().subscribeToTopic(topic).addOnSuccessListener {
 
-            Log.d("Push Notification","AllDriversEnglish")
+            Log.d("Push Notification", "AllDriversEnglish")
         }
     }
 
@@ -42,17 +40,16 @@ object FCMManager {
                         // Get new Instance ID token
                         FCMToken = task.result?.token!!
                         PrefsUtils.saveFCMToken(context, FCMToken)
-                        FastSave.getInstance().saveString(FIREBASE_TOKEN,FCMToken)
+                        FastSave.getInstance().saveString(FIREBASE_TOKEN, FCMToken)
 
                     })
         }
     }
 
 
-
     suspend fun generateFCMToken(): String {
         return suspendCoroutine { continuation ->
-            val savedFCMToken = FastSave.getInstance().getString(FIREBASE_TOKEN,"")
+            val savedFCMToken = FastSave.getInstance().getString(FIREBASE_TOKEN, "")
             if (savedFCMToken.isNotEmpty()) {
                 continuation.resume(savedFCMToken)
                 return@suspendCoroutine
@@ -66,12 +63,11 @@ object FCMManager {
 
                         // Get new Instance ID accessToken
                         val fcmToken = task.result?.token!!
-                        FastSave.getInstance().saveString(FIREBASE_TOKEN,fcmToken)
+                        FastSave.getInstance().saveString(FIREBASE_TOKEN, fcmToken)
                         continuation.resume(fcmToken)
                     })
         }
     }
-
 
 
     /* fun prepareFCMToken(context: Context) {
@@ -85,8 +81,6 @@ object FCMManager {
                      }
          }
      }*/
-
-
 
 
     fun subscribeMainTopic() {

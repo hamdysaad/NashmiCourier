@@ -74,9 +74,9 @@
         <activity android:name=".ui.activity.suggest_complain.SuggestAndComplainActivity" />
         <activity android:name=".ui.activity.order_details.OrderDetailsActivity" />
         <activity android:name=".ui.activity.LocationPermissionActivity" />
-        <activity android:name=".newLibraryAuth.NewLibraryLoginActivity"/>
-        <activity android:name=".newLibraryAuth.LibraryChangePasswordActivity"/>
-        <activity android:name=".newLibraryAuth.LibraryChangePhoneActivity"/>
+        <activity android:name=".newLibraryAuth.NewLibraryLoginActivity" />
+        <activity android:name=".newLibraryAuth.LibraryChangePasswordActivity" />
+        <activity android:name=".newLibraryAuth.LibraryChangePhoneActivity" />
 
         <uses-library
             android:name="org.apache.http.legacy"
@@ -161,14 +161,7 @@
         <activity android:name=".ui.activity.forceUpdate.ForceUpdateActivity" />
         <activity android:name=".ui.fragment.wallet.transaction.TransactionDetailsActivity" />
         <activity android:name=".ui.supportChat.ui.activity.SupportChatActivity" />
-        <activity
-            android:name=".ui.activity.login.LoginActivity"
-            android:label="Login" />
-        <activity android:name=".ui.activity.auth.set_user_password.SetPasswordActivity" />
-        <activity android:name=".ui.activity.verification.VerificationActivity" /> <!-- android:launchMode="singleInstance" -->
-        <activity android:name=".ui.activity.auth.change_phone_number.ChangePhoneNumberActivity" />
-        <activity android:name=".ui.activity.auth.create_password.CreatePasswordActivity" />
-        <activity android:name=".ui.activity.completeprofile.CompleteProfileActivity" /> <!-- android:launchMode="singleInstance" -->
+
         <receiver android:name=".recievers.BatteryReceiver">
             <intent-filter>
                 <action android:name="android.intent.action.BATTERY_LOW" />

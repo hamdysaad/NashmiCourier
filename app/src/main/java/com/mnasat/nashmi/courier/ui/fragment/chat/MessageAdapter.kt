@@ -15,17 +15,19 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.SeekBar
 import android.widget.TextView
+import base.shgardi.basestructure.base.authentication.ProfilePref
 import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.ChatTypes
 import com.mnasat.nashmi.courier.data.ShgardiUserType
 import com.mnasat.nashmi.courier.ui.fragment.chat.Message.Companion.TYPE_TEXT_SENT
 import com.mnasat.nashmi.courier.ui.fragment.chat.Message.Companion.TYPE_VOICE_SEND
-import com.mnasat.nashmi.courier.ui.supportChat.model.SenderType
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.DateUtils.toTimer
 import de.hdodenhof.circleimageview.CircleImageView
+import org.koin.core.KoinComponent
+import org.koin.core.inject
 import java.io.IOException
 import java.util.*
 
@@ -35,11 +37,12 @@ class MessageAdapter(
         private val context: Context,
         private val mMessages: List<Message>
 
-) : androidx.recyclerview.widget.RecyclerView.Adapter<MessageAdapter.ViewHolder>() {
+) : androidx.recyclerview.widget.RecyclerView.Adapter<MessageAdapter.ViewHolder>(), KoinComponent {
     var messageType: Int = 0
     var player: MediaPlayer? = null
     var hasPlayingVoice: Boolean = false
     var voiceCurrentPosition: Int = 0
+    val profilePref by inject<ProfilePref>()
 
 
     override
@@ -116,8 +119,8 @@ class MessageAdapter(
                 viewHolder.ivMessageChatPP?.background =
                         context.getDrawable(R.drawable.bg_border_user)
 
-                    viewHolder.ivMessageChatLogo?.visibility = View.VISIBLE
-                    viewHolder.ivMessageChatLogo?.setImageResource(R.drawable.ic_mini_user)
+                viewHolder.ivMessageChatLogo?.visibility = View.VISIBLE
+                viewHolder.ivMessageChatLogo?.setImageResource(R.drawable.ic_mini_user)
             }
 
             ShgardiUserType.DRIVER -> {
@@ -135,8 +138,8 @@ class MessageAdapter(
                 Glide.with(context).load(profilePicURL).into(viewHolder.ivMessageChatPP!!)
                 viewHolder.ivMessageChatPP?.background =
                         context.getDrawable(R.drawable.bg_border_merchant)
-                    viewHolder.ivMessageChatLogo?.visibility = View.VISIBLE
-                    viewHolder.ivMessageChatLogo?.setImageResource(R.drawable.ic_mini_merchant)
+                viewHolder.ivMessageChatLogo?.visibility = View.VISIBLE
+                viewHolder.ivMessageChatLogo?.setImageResource(R.drawable.ic_mini_merchant)
 
             }
         }
@@ -191,7 +194,7 @@ class MessageAdapter(
         if (message.chatType == ChatTypes.SUPPORT_CHAT) {
             viewHolder.ivMessageChatLogo?.visibility = View.GONE
             if (message.type in TYPE_TEXT_SENT..TYPE_VOICE_SEND) {
-                val profilePicURL = PrefsUtils.getUserInfo(context).profilePicturePath
+                val profilePicURL = profilePref.getUserInfo().profilePicturePath
                 Glide.with(context).load(profilePicURL).into(viewHolder.ivMessageChatPP!!)
             } else {
                 viewHolder.ivMessageChatPP?.setBackgroundResource(R.drawable.ic_chat_session)

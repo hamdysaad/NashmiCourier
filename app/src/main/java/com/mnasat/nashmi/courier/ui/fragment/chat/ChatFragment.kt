@@ -92,8 +92,6 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
     var alreadyShown: Boolean? = null
     var refreshList = false
 
-    lateinit var user: com.mnasat.nashmi.courier.data.User
-
 
     override fun onCreateView(
             inflater: LayoutInflater, container: ViewGroup?,
@@ -101,7 +99,6 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
     ): View? {
         Log.d("TestingCycle ", "onCreateView")
         //init
-        user = PrefsUtils.getUserInfo(requireContext())
         mMessages = mutableListOf()
         rootView = inflater.inflate(R.layout.fragment_chat, container, false)
         recyclerView =
