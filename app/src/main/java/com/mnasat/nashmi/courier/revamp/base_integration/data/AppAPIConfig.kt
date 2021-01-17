@@ -21,8 +21,6 @@ open class AppAPIConfig(
         val context : Context,
         val dispatcher: Dispatcher,
         val gson: Gson,
-        val remoteConfig: FirebaseRemoteConfig,
-        val cacheExpiration: Long,
         val unAuthorizeIntercepter : UnAuthorizeIntercepter) : APIConfig() {
 
 

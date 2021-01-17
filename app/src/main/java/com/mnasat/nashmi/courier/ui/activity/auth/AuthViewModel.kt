@@ -2,12 +2,12 @@ package com.mnasat.nashmi.courier.ui.activity.auth
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.ViewModel
+import base.shgardi.basestructure.base.authentication.login.model.check_phone_with_password.CheckPhoneNumberWithPasswordModel
+import base.shgardi.basestructure.base.authentication.login.model.check_phone_with_password.CheckPhoneNumberWithPasswordResponse
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangePasswordResponse
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangeUserPasswordModel
-import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
-import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordResponse
 import com.mnasat.nashmi.courier.model.auth.login_with_password.LoginWithPasswordModel
 import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordModel
 import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordResponse

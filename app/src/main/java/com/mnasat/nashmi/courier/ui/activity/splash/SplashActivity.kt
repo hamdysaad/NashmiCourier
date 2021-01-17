@@ -3,62 +3,44 @@ package com.mnasat.nashmi.courier.ui.activity.splash
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.os.Handler
 import android.view.View
-import androidx.activity.viewModels
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
 import base.shgardi.basestructure.App_base.auth.Auth
+import base.shgardi.basestructure.base.authentication.ProfilePref
+import base.shgardi.basestructure.base.authentication.completeProfile.userCompleteProfile.UserCompleteProfileActivity
+import base.shgardi.basestructure.base.authentication.login.base.BaseLoginViewModel
+import base.shgardi.basestructure.base.authentication.loginWithPassword.LoginWithPasswordActivity
+import base.shgardi.basestructure.data_layer.Status
 import com.appizona.yehiahd.fastsave.FastSave
 import com.crashlytics.android.Crashlytics
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.perf.FirebasePerformance
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.newLibraryAuth.NewLibraryLoginActivity
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
-import com.mnasat.nashmi.courier.ui.activity.PendingActivity
-import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
-import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
-import com.mnasat.nashmi.courier.ui.activity.auth.set_user_password.SetPasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
-import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
+import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.context
 import com.mnasat.nashmi.courier.ui.activity.forceUpdate.ForceUpdateActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.*
-import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionResponse
 import io.fabric.sdk.android.Fabric
 import kotlinx.android.synthetic.main.activity_no_internet_connection.*
 import kotlinx.android.synthetic.main.force_update_view.*
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
-import retrofit2.Response
-import timber.log.Timber
-import java.net.ConnectException
-import java.net.UnknownHostException
-import javax.net.ssl.SSLException
-import javax.net.ssl.SSLHandshakeException
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class SplashActivity : BaseActivity(), View.OnClickListener {
-    companion object {
-    }
+
+    val profilePref by inject<ProfilePref>()
+    val loginViewModel by viewModel<BaseLoginViewModel>()
 
     val auth by inject<Auth>()
     val logoutUtils by inject<LogoutUtils>()
+    val newModel by viewModel<NewSplashViewModel>()
 
-    private var mainIntent: Intent? = null
-    private var SPLASH_DISPLAY_LENGTH = 1100
-    private lateinit var viewModel: SplashActivityViewModel
     private var mFirebaseAnalytics: FirebaseAnalytics? = null
-    private var lastAppVersionLiveData = MutableLiveData<Boolean>()
-    private var response: Response<CheckSessionResponse>? = null
 
-    lateinit var user: User
-    val authViewModel by viewModels<AuthViewModel>()
 
     public override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -71,7 +53,6 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
     override fun onPostCreate(savedInstanceState: Bundle?) {
         super.onPostCreate(savedInstanceState)
 
-        user = PrefsUtils.getUserInfo(this)
         val myTrace = FirebasePerformance.getInstance().newTrace("test_trace")
         myTrace.start()
 
@@ -80,57 +61,12 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
         logEvent(mFirebaseAnalytics!!, this, "Analytic events", Bundle())
         logView(mFirebaseAnalytics!!, this)
 
-        viewModel = ViewModelProviders.of(this).get(SplashActivityViewModel::class.java)
-        lastAppVersionLiveData.observe(this, Observer {
-            if (it == null) return@Observer
-            if (it) {
-                GlobalScope.launch(Dispatchers.Main) {
-                    if (!isSessionValidate())
-                        return@launch
-                    Handler().postDelayed({
-                        Timber.d("calling check validation from oncreate")
-                        finalCheck()
-                    }, SPLASH_DISPLAY_LENGTH.toLong())
-                }
-            }
-        })
+        finalCheck()
+
+
 
         btnUpdate?.setOnClickListener(this)
         btnRetry?.setOnClickListener(this)
-    }
-
-
-    private suspend fun isSessionValidate(): Boolean {
-        if (auth.getAccessToken().isNullOrEmpty())
-            return true
-
-        try {
-            response = viewModel.checkSession()
-            if (response?.isSuccessful == false) {
-                logoutUtils.logOut()
-                return false
-            }
-
-            if (response?.body()?.response?.refreshTokenIsValid == false) {
-                doToast(this, getString(R.string.signed_in_from_another_device))
-                logoutUtils.logOut()
-                return false
-            }
-        } catch (e: Exception) {
-            Timber.d("calling check validation from catch isSessionValidate")
-
-            finalCheck()
-        } catch (e: SSLHandshakeException) {
-            e.printStackTrace()
-        } catch (e: UnknownHostException) {
-            e.printStackTrace()
-        } catch (e: SSLException) {
-            e.printStackTrace()
-        } catch (e: ConnectException) {
-            e.printStackTrace()
-        }
-
-        return true
     }
 
 
@@ -138,9 +74,6 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
         super.onResume()
         checkNotificationAction()
 
-        GlobalScope.launch(Dispatchers.Main) {
-            isLatestVersion()
-        }
     }
 
     override fun onClick(v: View?) {
@@ -192,107 +125,120 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
         disableFullScreen(this)
     }
 
-    private suspend fun isLatestVersion() {
-        try {
-            val response = viewModel.getVersion()
-
-            response ?: return
-
-            val currentVersion = applicationContext.getVersionName()
-            val storeVersion = response.lastVersion
-            val minimumVersion = response.minimumSupportVersion
-
-            if (currentVersion < storeVersion) {
-                val intent = Intent(this, ForceUpdateActivity::class.java)
-                intent.putExtra("storeVersion", storeVersion)
-                intent.putExtra("minimumVersion", minimumVersion)
-                startActivity(intent)
-                finish()
-                return
-            }
-
-            lastAppVersionLiveData.postValue(true)
-        } catch (e: KotlinNullPointerException) {
-            e.printStackTrace()
-        } catch (e: SSLHandshakeException) {
-            e.printStackTrace()
-        } catch (e: UnknownHostException) {
-            e.printStackTrace()
-        } catch (e: SSLException) {
-            e.printStackTrace()
-        } catch (e: ConnectException) {
-            e.printStackTrace()
-        }
-
-    }
 
     private fun finalCheck() {
-        val user = PrefsUtils.getUserInfo(this@SplashActivity)
-        if (auth.getAccessToken().isNullOrEmpty() || !auth.isLoggedIn()) {
-//            if (FastSave.getInstance().getString(TUTORIAL_STATE, "").isEmpty()) {
-//                startActivity(Intent(this, TutorialActivity::class.java))
-//                finish()
-//                return
-//            }
-            startActivity(Intent(this, NewLibraryLoginActivity::class.java))
-            finish()
-            return
-        }
 
-        if (user.isForgetPassword && user.verified) {
-            startActivity(Intent(this, CreatePasswordActivity::class.java))
-            finish()
-            return
-        }
-
-        viewModel.getDriverActivationState().observe(this, Observer {
-            if (!it.response.isComplete) {
-                startActivity(Intent(this, CompleteProfileActivity::class.java))
-                finish()
-                return@Observer
-            }
-
-            if (it.response.isSuspended || !it.response.isActivated) {
-                startActivity(
-                        Intent(
-                                this,
-                                PendingActivity::class.java
-                        )
-                )
-                finish()
-                return@Observer
-
-
-            }
-
-            authViewModel.checkHasPassword()
-            authViewModel.checkHasPasswordLiveData.observe(this, Observer {
-                if (it?.response == null) return@Observer
-
-                if (!it.response!!.hasPassword!!) {
-                    startActivity(Intent(this, CreatePasswordActivity::class.java))
-                    finish()
-                    return@Observer
+        newModel.getAppVersion().observe(this@SplashActivity, Observer {
+            when (it.status) {
+                Status.LOADING -> {
                 }
+                Status.SUCCESS -> {
 
-                if (it.response?.hasPassword!! && user.enteredPassword) {
+                    if (context.getVersionName().toDoubleOrNull() ?: 0.0 < it.data?.response?.lastVersion?.toDoubleOrNull() ?: 0.0) {
+                        val intent = Intent(this, ForceUpdateActivity::class.java)
+                        intent.putExtra("storeVersion", it.data?.response?.lastVersion)
+                        intent.putExtra("minimumVersion", it.data?.response?.minimumSupportVersion)
+                        startActivity(intent)
+                        finish()
+                        return@Observer
+                    }
 
-                    startActivity(Intent(this, MainActivity::class.java).apply {
-                        putExtra(ORDER_ID, intent.getStringExtra("orderId"))
+                    if (profilePref.getUserInfo().isForgetPassword == true) {
+                        startActivity(Intent(this@SplashActivity, base.shgardi.basestructure.base.authentication.createPassword.base.CreatePasswordActivity::class.java))
+                        finish()
+                        return@Observer
+                    }
+                    if (newModel.auth.getAccessToken().isNullOrEmpty()) {
+                        logoutUtils.logOut()
+                        return@Observer
+                    }
+                    newModel.checkSession().observe(this@SplashActivity, Observer {
+                        when (it.status) {
+                            Status.LOADING -> {
+                            }
+                            Status.SUCCESS -> {
+
+                                if (it.data?.response?.refreshTokenIsValid == false) {
+                                    doToast(this@SplashActivity, getString(R.string.signed_in_from_another_device))
+                                    logoutUtils.logOut()
+                                    return@Observer
+                                }
+                                loginViewModel.isUserExist(profilePref.getUserInfo().phoneNumber
+                                        ?: "", "").observe(this, Observer {
+
+                                    when (it.status) {
+                                        Status.LOADING -> {
+                                        }
+                                        Status.SUCCESS -> {
+                                            if (it.data?.response?.exists == false) {
+                                                startActivity(Intent(this@SplashActivity, NewLibraryLoginActivity::class.java))
+                                                finish()
+                                                return@Observer
+                                            }
+                                            if (profilePref.getUserInfo().isComplete == false) {
+                                                startActivity(Intent(this@SplashActivity, UserCompleteProfileActivity::class.java))
+                                                finish()
+                                                return@Observer
+                                            }
+
+                                            if (it.data?.response?.hasPassword == false) {
+                                                startActivity(Intent(this@SplashActivity, base.shgardi.basestructure.base.authentication.createPassword.base.CreatePasswordActivity::class.java))
+                                                finish()
+                                                return@Observer
+                                            }
+                                            if (profilePref.getUserInfo().hasEnteredPassword == false) {
+                                                profilePref.getUserInfo().phoneNumber?.let { it1 -> LoginWithPasswordActivity.start(this, it1) }
+                                                finish()
+                                                return@Observer
+                                            }
+                                            navigateToMainScreen()
+                                        }
+                                        else -> {
+                                            showErrorMsgDialog(it.message ?: getAnErrorOccuredMsg())
+                                            startActivity(Intent(this@SplashActivity, NewLibraryLoginActivity::class.java))
+                                            finish()
+                                            return@Observer
+                                        }
+                                    }
+                                })
+
+
+                            }
+                            else -> {
+                                showErrorMsgDialog(it.message ?: getAnErrorOccuredMsg())
+                                startActivity(Intent(this@SplashActivity, NewLibraryLoginActivity::class.java))
+                                finish()
+                                return@Observer
+                            }
+                        }
                     })
+
+                }
+                else -> {
+                    doToast(this, it.message ?: getAnErrorOccuredMsg())
+                    startActivity(Intent(this@SplashActivity, NewLibraryLoginActivity::class.java))
                     finish()
                     return@Observer
                 }
-
-                startActivity(Intent(this, SetPasswordActivity::class.java))
-                finish()
-                return@Observer
-
-            })
+            }
         })
 
 
     }
 
+    private fun getAnErrorOccuredMsg(): String {
+        return "Error"
+    }
+
+    private fun navigateToMainScreen() {
+        val int = Intent(this@SplashActivity, MainActivity::class.java)
+        int.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+
+        if (intent.data != null) {
+            int.data = intent.data
+        }
+        startActivity(int)
+        finish()
+    }
 
 }

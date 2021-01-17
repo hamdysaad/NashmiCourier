@@ -31,6 +31,8 @@ import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import androidx.navigation.ui.NavigationUI
 import base.shgardi.basestructure.base.FusedLocation
+import base.shgardi.basestructure.base.authentication.login.UserType
+import base.shgardi.basestructure.base.authentication.login.model.check_phone_with_password.CheckPhoneNumberWithPasswordModel
 import base.shgardi.basestructure.utils.callUs
 import base.shgardi.basestructure.wallet.WalletVM
 import com.appizona.yehiahd.fastsave.FastSave
@@ -41,7 +43,6 @@ import com.mnasat.nashmi.courier.adapters.SideMenuAdapter
 import com.mnasat.nashmi.courier.data.GeneralConfig
 import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.fcm.FCMManager
-import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
 import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
 import com.mnasat.nashmi.courier.model.rate.RateInfo
@@ -63,7 +64,6 @@ import com.mnasat.nashmi.courier.revamp.order.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
-import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.isAppInForeground
@@ -1100,7 +1100,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     private fun checkPhoneNumberWithPassword(phoneNumber: String) {
         CheckPhoneNumberWithPasswordModel().apply {
             this.phoneNumber = phoneNumber
-            userType = USER_TYPE
+            userType = UserType.DRIVER
             authViewModel.checkPhoneNumberWithPassword(this)
         }
 
@@ -1111,7 +1111,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
             if (it?.response == null) return@Observer
 
             if (!it.response!!.hasPassword!!) {
-                startActivity(Intent(this, CreatePasswordActivity::class.java)
+                startActivity(Intent(this, base.shgardi.basestructure.base.authentication.createPassword.base.CreatePasswordActivity::class.java)
                         .putExtra(FROM_MAIN_ACTIVITY, FROM_MAIN_ACTIVITY)
                         .putExtra(USER_PHONE_NUMBER, phoneNumber))
                 return@Observer

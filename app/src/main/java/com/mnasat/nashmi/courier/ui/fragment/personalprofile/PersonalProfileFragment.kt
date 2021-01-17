@@ -3,53 +3,47 @@ package com.mnasat.nashmi.courier.ui.fragment.personalprofile
 
 import android.app.Activity
 import android.content.Context
-import androidx.lifecycle.ViewModelProviders
 import android.content.Intent
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.drawable.BitmapDrawable
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
+import android.util.Log
 import android.util.Patterns
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
-import com.mnasat.nashmi.courier.utilis.*
-
-import pl.aprilapps.easyphotopicker.DefaultCallback
-import pl.aprilapps.easyphotopicker.EasyImage
-import java.io.File
-import androidx.lifecycle.Observer
-import android.graphics.BitmapFactory
-import android.util.Log
 import android.widget.ImageView
+import android.widget.Toast
 import androidx.activity.addCallback
+import androidx.lifecycle.Observer
+import androidx.lifecycle.ViewModelProviders
 import base.shgardi.basestructure.App_base.auth.Auth
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangePasswordResponse
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangeUserPasswordModel
+import com.mnasat.nashmi.courier.newLibraryAuth.LibraryChangePhoneActivity
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
+import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
-import com.mnasat.nashmi.courier.ui.activity.auth.change_phone_number.ChangePhoneNumberActivity
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.ui.dialogs.AuthCustomDialog
 import com.mnasat.nashmi.courier.ui.dialogs.ChangePasswordCustomDialog
-import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
-import kotlinx.android.synthetic.main.activity_complete_profile.*
+import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_personal_profile.*
-import kotlinx.android.synthetic.main.fragment_personal_profile.et_idNumber
-import kotlinx.android.synthetic.main.fragment_personal_profile.ivIdPhoto
-import kotlinx.android.synthetic.main.fragment_personal_profile.ivLicencePhoto
-import kotlinx.android.synthetic.main.fragment_personal_profile.iv_profile
 import kotlinx.android.synthetic.main.fragment_personal_profile.view.*
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import pl.aprilapps.easyphotopicker.DefaultCallback
+import pl.aprilapps.easyphotopicker.EasyImage
 import pl.tajchert.nammu.Nammu
+import java.io.File
 
 
 class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
@@ -57,13 +51,13 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
 
     val auth by inject<Auth>()
 
-    val model : MainActivityViewModel by viewModel()
+    val model: MainActivityViewModel by viewModel()
 
 
     override fun onClick(v: View?) {
         when (v) {
             phoneNumberContainer -> {
-                startActivity(Intent(requireActivity(), ChangePhoneNumberActivity::class.java))
+                startActivity(Intent(requireActivity(), LibraryChangePhoneActivity::class.java))
             }
 
             passwordContainer -> {
@@ -78,10 +72,11 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
     }
 
 
-    private var type: Int=0
+    private var type: Int = 0
     var user: User = User()
     lateinit var rootView: View
     val dialog = ChangePasswordCustomDialog()
+
     //observables
     var editedName: String = ""
     var editedEmail: String = ""
@@ -129,7 +124,7 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
                     profileInfo.licenseNumberPicture = encodeToBase64(bitmap, Bitmap.CompressFormat.JPEG, 50, "")!!
                 }
 
-                if(rootView.et_idNumber.text!!.isNotEmpty())
+                if (rootView.et_idNumber.text!!.isNotEmpty())
                     profileInfo.nationalId = et_idNumber.text.toString()
                 //save in backend
                 model.updateUser(profileInfo)
@@ -155,19 +150,18 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
             user.accessToken = it.response.accessToken
             user.refreshToken = it.response.refreshToken
 
-            Log.d("TestingImage", "fragment observeCompleteProfile before"+user.profilePicturePath)
+            Log.d("TestingImage", "fragment observeCompleteProfile before" + user.profilePicturePath)
 
             FastSave.getInstance().saveString(USER_ACCESS_TOKEN, it.response.accessToken)
             FastSave.getInstance().saveString(REFRESH_TOKEN, it.response.refreshToken)
             //Save Access token
-            auth.saveAuthData(auth.getAuthData()?.also {auth ->
-                auth.accessToken  = it.response.accessToken
-                auth.refreshToken  =it.response.refreshToken
+            auth.saveAuthData(auth.getAuthData()?.also { auth ->
+                auth.accessToken = it.response.accessToken
+                auth.refreshToken = it.response.refreshToken
             })
 
             getProfile()
-            Log.d("TestingImage", "fragment observeCompleteProfile after"+user.profilePicturePath)
-
+            Log.d("TestingImage", "fragment observeCompleteProfile after" + user.profilePicturePath)
 
 
         })
@@ -216,8 +210,8 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
 
         //Save Access token
         auth.saveAuthData(auth.getAuthData()?.also {
-            it.accessToken  = userAccessToken
-            it.refreshToken  = refreshToken
+            it.accessToken = userAccessToken
+            it.refreshToken = refreshToken
         })
 
 
@@ -230,7 +224,7 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
         actions()
 
         getProfile()
-        Log.d("TestingImage", "fragment onViewCreated"+user.profilePicturePath)
+        Log.d("TestingImage", "fragment onViewCreated" + user.profilePicturePath)
 
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
             (activity as MainActivity).navController!!.popBackStack()
@@ -247,14 +241,13 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
     }
 
     private fun getProfile() {
-        if(user.name.isEmpty() || user.email.isEmpty() || user.gender.isEmpty() || user.profilePictureUrl.isEmpty() || user.nationalId.isEmpty())
-        {
+        if (user.name.isEmpty() || user.email.isEmpty() || user.gender.isEmpty() || user.profilePictureUrl.isEmpty() || user.nationalId.isEmpty()) {
             model.getUser()
             model.profileInfo.observe(viewLifecycleOwner, Observer {
                 saveLocal(it)
                 updateUI(it)
             })
-        }else {
+        } else {
             updateUIFromLocale()
         }
 
@@ -286,11 +279,11 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
         setImage(identityURL.plus(it.nationalIdImageUrl), rootView.ivIdPhoto, context = this.requireContext())
         setImage(it.licenseNumberPicture, rootView.ivLicencePhoto, context = this.requireContext())
 
-        if( it.nationalId.isEmpty() || it.nationalId.length > 10){
+        if (it.nationalId.isEmpty() || it.nationalId.length > 10) {
             doToast(requireActivity(), requireActivity().getString(R.string.update_national_id))
             rootView.et_idNumber.setText("")
 
-        }else{
+        } else {
             rootView.et_idNumber.setText(it.nationalId.toString())
         }
 //        if(it.nationalId.isNotEmpty()){
@@ -303,6 +296,7 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
 //        }
 
     }
+
     private fun updateUIFromLocale() {
 
         rootView.et_full_name_personal_profile.setText(user.name)
@@ -467,7 +461,6 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
         }
 
 
-
         // check email is entered but not valid
         val emailStr: String = rootView.et_email_personal_profile.text.toString()
         if (!Patterns.EMAIL_ADDRESS.matcher(emailStr).matches() && emailStr != "") {
@@ -498,7 +491,7 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
             openPickupImageDialog(this, requireActivity())
         }
 
-       rootView.ivLicencePhoto.setOnClickListener {
+        rootView.ivLicencePhoto.setOnClickListener {
             type = 3
             openPickupImageDialog(this, requireActivity())
         }

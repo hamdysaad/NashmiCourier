@@ -74,6 +74,9 @@
         <activity android:name=".ui.activity.suggest_complain.SuggestAndComplainActivity" />
         <activity android:name=".ui.activity.order_details.OrderDetailsActivity" />
         <activity android:name=".ui.activity.LocationPermissionActivity" />
+        <activity android:name=".newLibraryAuth.NewLibraryLoginActivity"/>
+        <activity android:name=".newLibraryAuth.LibraryChangePasswordActivity"/>
+        <activity android:name=".newLibraryAuth.LibraryChangePhoneActivity"/>
 
         <uses-library
             android:name="org.apache.http.legacy"

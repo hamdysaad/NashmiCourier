@@ -2,7 +2,7 @@ package com.mnasat.nashmi.courier.newLibraryAuth
 
 import android.content.Intent
 import base.shgardi.basestructure.base.authentication.login.courierLogin.CourierLoginActivity
-import com.readystatesoftware.chuck.internal.ui.MainActivity
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 
 class NewLibraryLoginActivity  : CourierLoginActivity(){
 

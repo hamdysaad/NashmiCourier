@@ -1,12 +1,15 @@
 package com.mnasat.nashmi.courier.repo.remote.retrofit.api
 
+import androidx.lifecycle.LiveData
 import base.shgardi.basestructure.base.authentication.completeProfile.model.regions.RegionsBaseResponse
+import base.shgardi.basestructure.base.authentication.login.model.check_phone_with_password.CheckPhoneNumberWithPasswordModel
+import base.shgardi.basestructure.base.authentication.login.model.check_phone_with_password.CheckPhoneNumberWithPasswordResponse
+import base.shgardi.basestructure.data_layer.ApiResponse
 import com.mnasat.nashmi.courier.model.IntegrationSettings
 import com.mnasat.nashmi.courier.model.appVersion.AppVersionResponse
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangePasswordResponse
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangeUserPasswordModel
-import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
-import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordResponse
+
 import com.mnasat.nashmi.courier.model.auth.login_with_password.LoginWithPasswordModel
 import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordModel
 import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordResponse
@@ -369,4 +372,12 @@ interface ApiEndpointInterface {
             @Query("highestPrice") highestPrice: Boolean?)
             : Deferred<Response<OrderQueueResponse>>
 
+    @POST("/identity/api/2.0/Account/CheckSession")
+    fun checkSessionAsyncNew(@Body request: CheckSessionRequest): LiveData<ApiResponse<CheckSessionResponse>>
+
+    @GET("/common/api/1.0/MobileSupport/user/androidversion")
+    fun getAppVersionAsyncNew(): LiveData<ApiResponse<AppVersionResponse>>
+
+    @GET("identity/api/2.0/Account/profile/HasPassword")
+    fun checkHasPasswordAsyncNew(): LiveData<ApiResponse<CheckPhoneNumberWithPasswordResponse>>
 }

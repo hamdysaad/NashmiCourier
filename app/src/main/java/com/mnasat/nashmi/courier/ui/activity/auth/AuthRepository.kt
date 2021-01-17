@@ -3,10 +3,10 @@ package com.mnasat.nashmi.courier.ui.activity.auth
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.App_base.auth.Auth
+import base.shgardi.basestructure.base.authentication.login.model.check_phone_with_password.CheckPhoneNumberWithPasswordModel
+import base.shgardi.basestructure.base.authentication.login.model.check_phone_with_password.CheckPhoneNumberWithPasswordResponse
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangePasswordResponse
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangeUserPasswordModel
-import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
-import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordResponse
 import com.mnasat.nashmi.courier.model.auth.login_with_password.LoginWithPasswordModel
 import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordModel
 import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordResponse
@@ -27,7 +27,7 @@ import retrofit2.Response
 
 class AuthRepository : KoinComponent {
 
-    val auth : Auth by inject()
+    val auth: Auth by inject()
 
     private val disposables = CompositeDisposable()
     var _errorMessageLiveData: MutableLiveData<String> = MutableLiveData()
@@ -53,7 +53,7 @@ class AuthRepository : KoinComponent {
                     override fun onNext(response: Response<SetUserPasswordResponse>) {
                         val userPasswordResponse = response.body()
                         when {
-                            response.isSuccessful ->  {
+                            response.isSuccessful -> {
                                 _userPasswordResponseLiveData.postValue(userPasswordResponse)
                             }
                             else -> _errorMessageLiveData.postValue(userPasswordResponse?.message)
@@ -210,10 +210,6 @@ class AuthRepository : KoinComponent {
                 })
 
     }
-
-
-
-
 
 
     var _forgetPasswordResponseLiveData: MutableLiveData<SetUserPasswordResponse> = MutableLiveData()

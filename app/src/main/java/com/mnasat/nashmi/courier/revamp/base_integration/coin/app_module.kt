@@ -24,8 +24,6 @@ val appModule: Module = module {
                     get(),
                     get () ,
                     get() ,
-                    get() ,
-                    get() ,
                     get()
             )
     ) }//ApiService
@@ -34,8 +32,6 @@ val appModule: Module = module {
              EndPointApiConfig(
                      get(),
                     get () ,
-                    get() ,
-                    get() ,
                     get() ,
                     get()
             )

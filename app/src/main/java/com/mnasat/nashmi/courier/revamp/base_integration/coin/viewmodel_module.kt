@@ -11,6 +11,7 @@ import com.mnasat.nashmi.courier.revamp.order.put_price.IssueInvoiceViewModel
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
+import com.mnasat.nashmi.courier.ui.activity.splash.NewSplashViewModel
 import com.mnasat.nashmi.courier.ui.fragment.chat.ChatViewModel
 import com.mnasat.nashmi.courier.ui.fragment.home.HomeViewModel
 import com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.WalletViewModel
@@ -36,4 +37,5 @@ val viewModelModule = module {
     viewModel { MapOrderDetailsViewModel(get(), get(), get(),get()) }
     viewModel { OrderProcessViewModel(get(), get()) }
     viewModel { NewInvoiceViewModel(get()) }
+    viewModel { NewSplashViewModel(get()) }
 }
