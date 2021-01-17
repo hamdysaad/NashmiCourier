@@ -136,6 +136,8 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                 if (it.isExtra == true)
                     extraItems.add(it) else items.add(it)
             }
+        else
+            layout_products.visibility = View.GONE
 
         initListItems(items, extraItems)
     }
