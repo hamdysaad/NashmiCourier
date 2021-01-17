@@ -70,7 +70,6 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                     if (it.data?.response != null)
                         order = it?.data?.response?.order ?: Order()
                     val result = handleDifferentScenarios()
-                    Timber.e("customDetails is deliveryFee ${result?.deliveryFee} to ${result?.toStore} from ${result?.formCustomer} debt ${result?.shgardiDebt}")
                     binding?.customDetails = result
                     binding?.activity = this@NewInvoiceActivity
                     binding?.order = order
@@ -344,14 +343,16 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
 
         }
         // new case for all system integration
-        else
+        else {
+            val driver = order?.orderExtraInfoParsed?.Driver
             add(Case(condition = order?.isAllOrderIntegration() == true,
                     value = CustomDetails(
-                            toStore = order?.orderExtraInfoParsed?.Driver?.PayToStoreAmount?.toString()?.sar(),
-                            formCustomer = order?.orderExtraInfoParsed?.Driver?.TakeFromCustomerAmount?.toString()?.sar(),
-                            deliveryFee = getDeliveryFee()?.sar(),
-                            shgardiDebt = calculateShgardiDebt(order?.orderExtraInfoParsed?.Partner?.WalletDueAMount)
+                            toStore = driver?.PayToStoreAmount?.toString()?.sar(),
+                            formCustomer = driver?.TakeFromCustomerAmount?.toString()?.sar(),
+                            deliveryFee = getDeliveryFee(driver?.FareDueAmount)?.sar(),
+                            shgardiDebt = calculateShgardiDebt(driver?.WalletDueAmount)
                     )))
+        }
 
     }
 
