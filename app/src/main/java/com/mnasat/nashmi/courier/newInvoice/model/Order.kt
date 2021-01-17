@@ -1,10 +1,13 @@
 package com.mnasat.nashmi.courier.newInvoice.model
 
 import android.content.Context
+import com.google.common.reflect.TypeToken
+import com.google.gson.Gson
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderStatus
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.data.PaymentType
+import com.mnasat.nashmi.courier.revamp.order.orderExtraInfo.OrderExtraInfo
 
 class Order(
         var areaId: Int? = 0,
@@ -44,8 +47,19 @@ class Order(
         var storeDiscount: Double? = 0.0,
         var storeId: String? = "",
         var storeInfo: BuyerInfo? = BuyerInfo(),
-        var storeReceivables: Double? = 0.0
+        var storeReceivables: Double? = 0.0,
+        var orderExtraInfo: String = "",
+        var orderExtraInfoParsed: OrderExtraInfo? = OrderExtraInfo()
 ) {
+
+    fun parseStoreInfo(): OrderExtraInfo? {
+        return try {
+            Gson().fromJson(orderExtraInfo, object : TypeToken<OrderExtraInfo>() {}.type)
+        } catch (e: Exception) {
+            OrderExtraInfo()
+        }
+    }
+
     fun orderStatusText(context: Context): String? {
         return when (orderStatus) {
             OrderStatus.SUBMITTED -> context.getString(R.string.order_submit)
@@ -69,11 +83,15 @@ class Order(
         return paymentType == PaymentType.Cash
     }
 
-    fun isSystemIntegration(): Boolean{
+    fun isSystemIntegration(): Boolean {
         return orderType in listOf(OrderType.SYSTEM_INTEGRATION, OrderType.SYSTEM_INTEGRATION_SILENT)
     }
-    fun isSystemIntegrationCash(): Boolean{
-        return orderType in listOf( OrderType.SYSTEM_INTEGRATION_CASH,OrderType.SYSTEM_INTEGRATION_CASH_SILENT)
+
+    fun isSystemIntegrationCash(): Boolean {
+        return orderType in listOf(OrderType.SYSTEM_INTEGRATION_CASH, OrderType.SYSTEM_INTEGRATION_CASH_SILENT)
+    }
+    fun isAllOrderIntegration(): Boolean {
+        return orderType in listOf(OrderType.SYSTEM_INTEGRATION,OrderType.SYSTEM_INTEGRATION_CASH,OrderType.SYSTEM_INTEGRATION_CASH_SILENT, OrderType.SYSTEM_INTEGRATION_SILENT)
     }
     fun paymentText(context: Context): String? {
         return when (paymentType) {
