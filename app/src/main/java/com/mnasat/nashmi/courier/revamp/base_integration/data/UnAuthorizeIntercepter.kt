@@ -12,8 +12,7 @@ import okhttp3.Response
 import org.koin.core.KoinComponent
 import org.koin.core.inject
 import timber.log.Timber
-import java.lang.Exception
-import java.util.HashMap
+import java.util.*
 
 class UnAuthorizeIntercepter private constructor(val auth: Auth, val callback: LogoutCallback) : Interceptor, KoinComponent {
 
@@ -26,16 +25,16 @@ class UnAuthorizeIntercepter private constructor(val auth: Auth, val callback: L
 
         val request = chain.request() //original request
 
-        val response = addHeaderToRequest(request.newBuilder() , auth.getAuthData())?.build()?.let {
-                chain.proceed(it)
-            }
+        val response = addHeaderToRequest(request.newBuilder(), auth.getAuthData())?.build()?.let {
+            chain.proceed(it)
+        }
 
         if (response?.code() == 401) {
 
-           return callRefreshAuthData()?.let {
-               addHeaderToRequest(request.newBuilder() , it)?.build()?.let {req ->
-                   chain.proceed(req)
-               }
+            return callRefreshAuthData()?.let {
+                addHeaderToRequest(request.newBuilder(), it)?.build()?.let { req ->
+                    chain.proceed(req)
+                }
             } ?: response
         }
 
@@ -44,8 +43,8 @@ class UnAuthorizeIntercepter private constructor(val auth: Auth, val callback: L
     }
 
     private fun addHeaderToRequest(
-        builder: Request.Builder?,
-        authData: AuthData?
+            builder: Request.Builder?,
+            authData: AuthData?
     ): Request.Builder? {
 
         builder ?: return null
@@ -61,7 +60,7 @@ class UnAuthorizeIntercepter private constructor(val auth: Auth, val callback: L
 
 
     @Synchronized
-    fun callRefreshAuthData(onSucces : ((AuthData?) -> Unit)? = null , onFailed : (() -> Unit) ? = null): AuthData? {
+    fun callRefreshAuthData(onSucces: ((AuthData?) -> Unit)? = null, onFailed: (() -> Unit)? = null): AuthData? {
 
         Timber.e("getAuthData")
 
@@ -71,7 +70,6 @@ class UnAuthorizeIntercepter private constructor(val auth: Auth, val callback: L
         }).execute().let { res ->
 
 
-
             if (res.isSuccessful) {
 
                 res.body()?.let { body ->
@@ -79,7 +77,7 @@ class UnAuthorizeIntercepter private constructor(val auth: Auth, val callback: L
                     body.response.let { resBody ->
 
                         auth.getAuthData()?.apply {
-                            accessToken = resBody.access_token
+                            accessToken = resBody.accessToken
                             refreshToken = resBody.refreshToken
 
                             auth.saveAuthData(this) // save new access & refresh token
@@ -92,7 +90,7 @@ class UnAuthorizeIntercepter private constructor(val auth: Auth, val callback: L
                 Timber.e("callRefreshAuthData fail")
 
                 //if not logged in
-                if(auth.isLoggedIn()){
+                if (auth.isLoggedIn()) {
                     auth.logout()
                     callback.onLogout()
                 }
@@ -113,15 +111,15 @@ class UnAuthorizeIntercepter private constructor(val auth: Auth, val callback: L
     }
 
 
-    companion object{
+    companion object {
 
-        private var instance : UnAuthorizeIntercepter ? = null
+        private var instance: UnAuthorizeIntercepter? = null
 
         @Synchronized
-        fun getInstance(auth: Auth , callback: LogoutCallback): UnAuthorizeIntercepter? {
+        fun getInstance(auth: Auth, callback: LogoutCallback): UnAuthorizeIntercepter? {
 
-            if(instance == null)
-                instance = UnAuthorizeIntercepter(auth , callback)
+            if (instance == null)
+                instance = UnAuthorizeIntercepter(auth, callback)
 
             return instance
 

@@ -8,25 +8,19 @@ import androidx.activity.viewModels
 import androidx.lifecycle.Observer
 import base.shgardi.basestructure.App_base.auth.Auth
 import com.appizona.yehiahd.fastsave.FastSave
-import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
+import com.mnasat.nashmi.courier.ui.activity.auth.set_user_password.SetPasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
-import com.mnasat.nashmi.courier.ui.activity.auth.set_user_password.SetPasswordActivity
-import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
 import com.mnasat.nashmi.courier.ui.activity.verification.VerificationActivity
 import com.mnasat.nashmi.courier.utilis.*
 import dmax.dialog.SpotsDialog
-import kotlinx.android.synthetic.main.activity_change_phone_number.*
 import kotlinx.android.synthetic.main.sign_in_layout.*
-import kotlinx.android.synthetic.main.sign_in_layout.btnNext
-import org.json.JSONObject
 import org.koin.android.ext.android.inject
-import java.util.*
 
 
 class LoginActivity : BaseActivity() {
@@ -42,9 +36,6 @@ class LoginActivity : BaseActivity() {
 
     var user: User = User()
 
-    private lateinit var remoteConfig: FirebaseRemoteConfig
-    private var driverTerms: String? = null
-    private var driverPrivacy: String? = null
 
     private val authViewModel by viewModels<AuthViewModel>()
     private val model by viewModels<LoginViewModel>()
@@ -53,7 +44,7 @@ class LoginActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.sign_in_layout)
-        remoteConfig = initFireBaseRemoteConfig()
+        // remoteConfig = initFireBaseRemoteConfig()
         dialog = SpotsDialog.Builder().setCancelable(false).setTheme(R.style.CustomSpotDialog).setContext(this).build()
 
         tvCountryCode.setCustomMasterCountries(customCountryCodes)
@@ -85,7 +76,7 @@ class LoginActivity : BaseActivity() {
             if (phoneNumber!!.first() == '0')
                 phoneNumber = phoneNumber!!.substring(1)
 
-            user.phoneNumber =  "+$countryCode$phoneNumber"
+            user.phoneNumber = "+$countryCode$phoneNumber"
             user.countryCode = tvCountryCode.selectedCountryCodeAsInt
             user.numberWithoutCountryCode = phoneNumber.toString()
             PrefsUtils.setUserInfo(user, this)
@@ -94,9 +85,8 @@ class LoginActivity : BaseActivity() {
             checkPhoneNumberWithPassword()
         }
 
-        parseRemoteConfigStaticUrls()
         //set policy and terms text
-        customTextView(tv_terms_policy, this, remoteConfig, driverTerms!!, driverPrivacy!!)
+        //customTextView(tv_terms_policy, this, remoteConfig, driverTerms!!, driverPrivacy!!)
     }
 
 
@@ -187,31 +177,14 @@ class LoginActivity : BaseActivity() {
 
             //Save Access token
             auth.saveAuthData(auth.getAuthData()?.also { auth ->
-                auth.accessToken  = it.response.access_token
-                auth.refreshToken  = it.response.refreshToken
+                auth.accessToken = it.response.access_token
+                auth.refreshToken = it.response.refreshToken
             })
 
 
         })
     }
 
-
-    private fun parseRemoteConfigStaticUrls() {
-        val staticUrlsString = remoteConfig.getString(STATIC_URLS)
-        val staticUrlsJsonObject = JSONObject(staticUrlsString)
-        when {
-            Locale.getDefault().language == "ar" -> {
-                driverTerms = staticUrlsJsonObject.get(DRIVER_TERMS_AR).toString()
-                driverPrivacy = staticUrlsJsonObject.get(DRIVER_PRIVACY_URL_AR).toString()
-
-            }
-            else -> {
-                driverTerms = staticUrlsJsonObject.get(DRIVER_TERMS_EN).toString()
-                driverPrivacy = staticUrlsJsonObject.get(DRIVER_PRIVACY_URL_EN).toString()
-            }
-        }
-        driverPrivacy = staticUrlsJsonObject.get(DRIVER_PRIVACY_URL_EN).toString()
-    }
 
     private fun saveLocale(it: ProfileResponse.ProfileInfo?) {
         user = PrefsUtils.getUserInfo(this!!)

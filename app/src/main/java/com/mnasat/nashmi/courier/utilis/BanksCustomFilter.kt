@@ -2,12 +2,8 @@ package com.mnasat.nashmi.courier.utilis
 
 import android.widget.Filter
 import com.mnasat.nashmi.courier.adapters.BanksListAdapter
-
-import com.mnasat.nashmi.courier.adapters.RegionsListAdapter
 import com.mnasat.nashmi.courier.model.banks_list.Response
-import com.mnasat.nashmi.courier.model.regions.RegionResponse
-
-import java.util.ArrayList
+import java.util.*
 
 /**
  * Created by Shehab on 12/03/2018.

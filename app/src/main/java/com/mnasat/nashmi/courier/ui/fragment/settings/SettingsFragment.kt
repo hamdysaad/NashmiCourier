@@ -12,9 +12,9 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.addCallback
+import base.shgardi.basestructure.utils.driverAbout
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.jakewharton.rxbinding.view.RxView
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
@@ -27,30 +27,27 @@ import com.mnasat.nashmi.courier.ui.dialogs.LogoutDialog
 import com.mnasat.nashmi.courier.ui.multiple.runningOrders.RunningOrderVM
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_settings.*
-import org.json.JSONObject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.util.*
 
 
 class SettingsFragment : BaseFragment() {
 
-    val runningOrderVM : RunningOrderVM by viewModel()
+    val runningOrderVM: RunningOrderVM by viewModel()
 
     interface OnSettingsFragmentInteract {
         fun onSettingsFragmentInteract(type: String)
     }
 
-    private lateinit var remoteConfig: FirebaseRemoteConfig
     private lateinit var model: SettingViewModel
     private lateinit var rootView: View
-    private var driverAbout: String? = null
+
     private var mListener: OnSettingsFragmentInteract? = null
 
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         rootView = inflater.inflate(R.layout.fragment_settings, container, false)
-        remoteConfig = initFireBaseRemoteConfig()
         model = SettingViewModel()
         return rootView
     }
@@ -59,7 +56,6 @@ class SettingsFragment : BaseFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         root.layoutDirection = setAppViewDirection()
-        parseRemoteConfigStaticUrls()
         activity?.runOnUiThread {
 
             if (Locale.getDefault().language == "en") {
@@ -120,9 +116,9 @@ class SettingsFragment : BaseFragment() {
         }
 
         RxView.clicks(aboutUsContainer).subscribe {
-            openWebViewActivity(driverAbout!!, getString(R.string.about_us), requireActivity())
-            remoteConfig.fetch(cacheExpiration!!)
-            remoteConfig.activateFetched()
+            openWebViewActivity(driverAbout ?: "", getString(R.string.about_us), requireActivity())
+            /* remoteConfig.fetch(cacheExpiration!!)
+             remoteConfig.activateFetched()*/
         }
 
         RxView.clicks(notificationSoundContainer).subscribe {
@@ -150,18 +146,18 @@ class SettingsFragment : BaseFragment() {
 
 
 
-        runningOrderVM.newRunningOrdersLiveData.observe(viewLifecycleOwner , androidx.lifecycle.Observer {
+        runningOrderVM.newRunningOrdersLiveData.observe(viewLifecycleOwner, androidx.lifecycle.Observer {
 
             hideDialogLoading()
 
-            if(it?.response?.isEmpty() == true){
+            if (it?.response?.isEmpty() == true) {
                 val logoutDialog = LogoutDialog()
                 logoutDialog.showDialog(requireActivity(), object : LogoutDialog.LogoutDialogListener {
                     override fun onLogout() {
                         model.logout()
                     }
                 })
-            }else
+            } else
                 Toast.makeText(activity, getString(R.string.you_must_complete_order), Toast.LENGTH_SHORT).show()
         })
 
@@ -173,7 +169,7 @@ class SettingsFragment : BaseFragment() {
 
     private fun onLogoutClick() {
 
-        checkInternetConnection{
+        checkInternetConnection {
             showDialogLoading()
             runningOrderVM.getNewRunningOrders()
         }
@@ -225,7 +221,7 @@ class SettingsFragment : BaseFragment() {
         if (isLoggedOut) {
 
 
-       //     MainActivity.instance?.stopService()
+            //     MainActivity.instance?.stopService()
             val fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN, "")
             FCMManager.deleteFCMToken()
             FastSave.getInstance().clearSession()
@@ -244,20 +240,6 @@ class SettingsFragment : BaseFragment() {
 
         } else {
             doToast(requireContext(), getString(R.string.failed_to_logout))
-        }
-    }
-
-
-    private fun parseRemoteConfigStaticUrls() {
-        val staticUrlsString = remoteConfig.getString(STATIC_URLS)
-        val staticUrlsJsonObject = JSONObject(staticUrlsString)
-        when {
-            Locale.getDefault().language == "ar" -> {
-                driverAbout = staticUrlsJsonObject.get(ABOUT_AR).toString()
-            }
-            else -> {
-                driverAbout = staticUrlsJsonObject.get(ABOUT_EN).toString()
-            }
         }
     }
 

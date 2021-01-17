@@ -298,8 +298,10 @@ dependencies {
     implementation 'com.jakewharton.timber:timber:4.7.1'
 
     //base
-    def coreModule = "com.github.Shgardi:ShgardiBase:v1.9.9"
-    implementation "$coreModule"
+    implementation 'com.github.shgardi:shgardibase:v2.0.3'
+
+  /*  def coreModule = "com.github.Shgardi:ShgardiBase:v2.0.3"
+    implementation "$coreModule"*/
 
     //multidex
     implementation 'androidx.multidex:multidex:2.0.1'

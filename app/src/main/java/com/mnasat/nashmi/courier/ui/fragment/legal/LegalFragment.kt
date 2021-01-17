@@ -2,50 +2,44 @@ package com.mnasat.nashmi.courier.ui.fragment.legal
 
 import android.content.Context
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.core.content.ContextCompat
-import com.google.firebase.remoteconfig.FirebaseRemoteConfig
+import androidx.fragment.app.Fragment
+import base.shgardi.basestructure.utils.driverAbout
+import base.shgardi.basestructure.utils.driverPrivacy
+import base.shgardi.basestructure.utils.driverTerms
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.utilis.NetworkingUtils
+import com.mnasat.nashmi.courier.utilis.openWebViewActivity
 import kotlinx.android.synthetic.main.activity_legal.*
 import kotlinx.android.synthetic.main.custom_toolbar.*
-import org.json.JSONObject
-import java.util.*
 
 
 class LegalFragment : Fragment(), View.OnClickListener {
 
     private var mListener: OnLegalFragmentInteractionListener? = null
-    private lateinit var remoteConfig: FirebaseRemoteConfig
-    private var driverTerms: String? = null
-    private var driverPrivacy: String? = null
-    private var driverAbout: String? = null
-
 
     override fun onClick(v: View?) {
         when (v) {
             ib_menu_main_fragment ->
-              mListener?.onLegalFragmentInteraction()
+                mListener?.onLegalFragmentInteraction()
 
             tvTermsAndConditions -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    openWebViewActivity(driverTerms!!, getString(R.string.terms_and_conditions), activity!!)
-                    remoteConfig.fetch(cacheExpiration!!)
-                    remoteConfig.activateFetched()
+                    openWebViewActivity(driverTerms
+                            ?: "", getString(R.string.terms_and_conditions), requireActivity())
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
                 }
             }
             tvPrivacyPolicy -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    openWebViewActivity(driverPrivacy!!, getString(R.string.privacy_policy), activity!!)
-                    remoteConfig.fetch(cacheExpiration!!)
-                    remoteConfig.activateFetched()
+                    openWebViewActivity(driverPrivacy
+                            ?: "", getString(R.string.privacy_policy), requireActivity())
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
                 }
@@ -53,9 +47,9 @@ class LegalFragment : Fragment(), View.OnClickListener {
 
             tvLocationInformation -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    openWebViewActivity(driverAbout!!, getString(R.string.location_information), activity!!)
-                    remoteConfig.fetch(cacheExpiration!!)
-                    remoteConfig.activateFetched()
+                    openWebViewActivity(driverAbout
+                            ?: "", getString(R.string.location_information), requireActivity())
+
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
                 }
@@ -64,43 +58,23 @@ class LegalFragment : Fragment(), View.OnClickListener {
     }
 
 
-
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
-        remoteConfig = initFireBaseRemoteConfig()
         return inflater.inflate(R.layout.activity_legal, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        parseRemoteConfigStaticUrls()
         tvCustomToolbarText.text = getString(R.string.legal)
         ibNotification.visibility = View.GONE
-        ib_menu_main_fragment.setImageDrawable(ContextCompat.getDrawable(activity!!, R.drawable.ic_back))
+        ib_menu_main_fragment.setImageDrawable(ContextCompat.getDrawable(requireActivity(), R.drawable.ic_back))
         ib_menu_main_fragment.setOnClickListener(this)
         tvTermsAndConditions.setOnClickListener(this)
         tvPrivacyPolicy.setOnClickListener(this)
         tvLocationInformation.setOnClickListener(this)
     }
 
-
-    private fun parseRemoteConfigStaticUrls() {
-        val staticUrlsString = remoteConfig.getString(STATIC_URLS)
-        val staticUrlsJsonObject = JSONObject(staticUrlsString)
-        when {
-            Locale.getDefault().language == "ar" -> {
-                driverTerms = staticUrlsJsonObject.get(DRIVER_TERMS_AR).toString()
-                driverPrivacy = staticUrlsJsonObject.get(DRIVER_PRIVACY_URL_AR).toString()
-                driverAbout = staticUrlsJsonObject.get(DRIVER_LOCATION_URL_AR).toString()
-            }
-            else -> {
-                driverTerms = staticUrlsJsonObject.get(DRIVER_TERMS_EN).toString()
-                driverPrivacy = staticUrlsJsonObject.get(DRIVER_PRIVACY_URL_EN).toString()
-                driverAbout = staticUrlsJsonObject.get(DRIVER_LOCATION_URL_EN).toString()
-            }
-        }
-    }
 
     override fun onResume() {
         super.onResume()
@@ -111,6 +85,7 @@ class LegalFragment : Fragment(), View.OnClickListener {
         super.onStop()
         (activity as MainActivity).showOrHideToolbar(true)
     }
+
     override fun onAttach(context: Context) {
         super.onAttach(context)
         if (context is OnLegalFragmentInteractionListener) {

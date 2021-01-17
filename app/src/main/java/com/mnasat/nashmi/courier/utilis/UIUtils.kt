@@ -122,7 +122,7 @@ fun disableFullScreen(activity: androidx.fragment.app.FragmentActivity?) {
 
 
 /*concatenate text view to in inject it with clickable links*/
-fun customTextView(view: TextView, activity: Activity, remoteConfig: FirebaseRemoteConfig, driverTerms: String, driverPrivacy: String) {
+/*fun customTextView(view: TextView, activity: Activity, remoteConfig: FirebaseRemoteConfig, driverTerms: String, driverPrivacy: String) {
     val spanTxt = SpannableStringBuilder("")
     val txt1 = SpannableStringBuilder(activity.getString(R.string.i_agree_to_the))
     val txt2 = SpannableStringBuilder(activity.getString(R.string.terms_and_conditions))
@@ -152,7 +152,7 @@ fun customTextView(view: TextView, activity: Activity, remoteConfig: FirebaseRem
     }, spanTxt.length - txt4.length, spanTxt.length, 0)
     view.movementMethod = LinkMovementMethod.getInstance()
     view.setText(spanTxt, TextView.BufferType.SPANNABLE)
-}
+}*/
 
 /*Use firebaseUI to Authenticate with phone*/
 fun loginWithFirebaseUI(fragmentActivity: androidx.fragment.app.FragmentActivity) {

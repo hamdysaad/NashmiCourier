@@ -31,11 +31,11 @@ import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import androidx.navigation.ui.NavigationUI
 import base.shgardi.basestructure.base.FusedLocation
+import base.shgardi.basestructure.utils.callUs
 import base.shgardi.basestructure.wallet.WalletVM
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.material.navigation.NavigationView
-import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.SideMenuAdapter
 import com.mnasat.nashmi.courier.data.GeneralConfig
@@ -101,7 +101,6 @@ import kotlinx.android.synthetic.main.layout_floating_support_button.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import org.json.JSONObject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 import kotlin.coroutines.CoroutineContext
@@ -397,10 +396,11 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     lateinit var mDrawerToggle: ActionBarDrawerToggle
     var language = ""
     private var lastLocation: Location? = null
-    private var callUs: String? = null
+
+    //private var callUs: String? = null
     var isConnected: Boolean = false
     var statusLiveDate = MutableLiveData<Boolean>()
-    private lateinit var remoteConfig: FirebaseRemoteConfig
+
     private var mListener: MainActivityListener? = null
     private var orderDetails: Response? = null
     var ivProfilePicture: ImageView? = null
@@ -423,10 +423,10 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        ConnectivityLiveData(this).observe(this , Observer {
+        ConnectivityLiveData(this).observe(this, Observer {
             if (!it.isConnected) {
                 startActivity(Intent(this, NoInternetConnection::class.java))
-            }else
+            } else
                 SignalRService.getInstance()?.reconnect()
         })
 
@@ -441,8 +441,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         connectivityReceiver = ConnectivityReceiver()
         batteryReceiver = BatteryReceiver()
 
-        remoteConfig = initFireBaseRemoteConfig()
-        parseRemoteConfigStaticUrls()
+
 //        initIntercomUserData()
         initNavOptions()
         if (NetworkingUtils.isNetworkConnected) {
@@ -620,7 +619,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                             mSocketLocationUpdated, IntentFilter(UPDATE_LOCATION))
 
         } catch (ex: Exception) {
-           ex.printStackTrace()
+            ex.printStackTrace()
         }
 
         if (isOrderFinished) {
@@ -986,9 +985,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
             MENU_CALL_US -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    makeCall(this, callUs!!)
-                    remoteConfig.fetch(cacheExpiration!!)
-                    remoteConfig.activateFetched()
+                    makeCall(this, callUs ?: "")
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
             }
@@ -1078,12 +1075,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
         navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
         NavigationUI.setupWithNavController(navigationView, navController!!)
         navigationView.setNavigationItemSelectedListener(this)//Todo George
-    }
-
-    private fun parseRemoteConfigStaticUrls() {
-        val staticUrlsString = remoteConfig.getString(STATIC_URLS)
-        val staticUrlsJsonObject = JSONObject(staticUrlsString)
-        callUs = staticUrlsJsonObject.get(CALL_US).toString()
     }
 
 
@@ -1305,15 +1296,16 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
             val userProfileImage = order?.buyerInfo?.profilePictureUrl
 
-           /* username?.let {
-                userProfileImage?.let { it1 ->*/
-                    rateDialog.showDialog(this, username ?: "",userProfileImage ?: "", object : RateDialog.RateDialogListener {
-                        override fun onSendRate(rateInfo: RateInfo) {
-                            callRateUser(rateInfo)
-                        }
-                    })
-              /*  }
-            }*/
+            /* username?.let {
+                 userProfileImage?.let { it1 ->*/
+            rateDialog.showDialog(this, username ?: "", userProfileImage
+                    ?: "", object : RateDialog.RateDialogListener {
+                override fun onSendRate(rateInfo: RateInfo) {
+                    callRateUser(rateInfo)
+                }
+            })
+            /*  }
+          }*/
 
         }
     }
@@ -1401,9 +1393,7 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
 
             R.id.nav_call_us -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    makeCall(this, callUs!!)
-                    remoteConfig.fetch(cacheExpiration!!)
-                    remoteConfig.activateFetched()
+                    makeCall(this, callUs ?: "")
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
             }

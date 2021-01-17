@@ -19,10 +19,10 @@ import java.util.concurrent.TimeUnit
 
 object NetworkModule {
 
-    fun remoteConfig(): FirebaseRemoteConfig {
-        val remoteConfig = FirebaseRemoteConfig.getInstance()
-        remoteConfig.setDefaults(R.xml.remote_config_defaults)
-        return remoteConfig
+    fun remoteConfig(): FirebaseRemoteConfig? {
+       /* val remoteConfig = FirebaseRemoteConfig.getInstance()
+        remoteConfig.setDefaults(R.xml.remote_config_defaults)*/
+        return base.shgardi.basestructure.utils.remoteConfig
     }
 
     fun networkInterface(retrofit: Retrofit): ApiEndpointInterface {
@@ -67,7 +67,7 @@ object NetworkModule {
     }
 
 
-    fun cheExpiration(remoteConfig: FirebaseRemoteConfig): Long {
+   /* fun cheExpiration(remoteConfig: FirebaseRemoteConfig): Long {
         val isUsingDeveloperMode = remoteConfig.info.configSettings.isDeveloperModeEnabled
 
         return if (isUsingDeveloperMode) {
@@ -75,7 +75,7 @@ object NetworkModule {
         } else {
             1800 // 30 min in seconds.
         }
-    }
+    }*/
 
 
     fun gson(): Gson {

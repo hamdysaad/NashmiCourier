@@ -7,20 +7,13 @@ import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.view.Gravity
 import android.view.ViewGroup
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import android.view.Window
 import android.widget.EditText
-import com.jakewharton.rxbinding.widget.RxTextView
-
+import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.BanksListAdapter
-import com.mnasat.nashmi.courier.adapters.RegionsListAdapter
 import com.mnasat.nashmi.courier.model.banks_list.Response
-import com.mnasat.nashmi.courier.model.regions.City
-import com.mnasat.nashmi.courier.model.regions.RegionResponse
-import rx.android.schedulers.AndroidSchedulers
-import java.util.concurrent.TimeUnit
+
 
 /**
  * Created by Shehab on 10/03/2018.
@@ -29,12 +22,12 @@ import java.util.concurrent.TimeUnit
 class BanksListDialog : BanksListAdapter.OnBankListAdapterItemClick {
 
     override fun onBankListItemClick(bankName: String, bankId: String) {
-        myListener!!.onBankListInteraction(bankName,bankId)
+        myListener!!.onBankListInteraction(bankName, bankId)
         dialog?.dismiss()
     }
 
     interface OnBanksListInteractListener {
-        fun onBankListInteraction(bankName: String,bankId: String)
+        fun onBankListInteraction(bankName: String, bankId: String)
     }
 
     var dialog: Dialog? = null
@@ -58,7 +51,7 @@ class BanksListDialog : BanksListAdapter.OnBankListAdapterItemClick {
         banksList?.setHasFixedSize(true)
         banksList?.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(context, RecyclerView.VERTICAL, false)
         this.myListener = onBanksListInteractListener
-        adapter = BanksListAdapter(banksArrayListData , this)
+        adapter = BanksListAdapter(banksArrayListData, this)
         banksList?.adapter = adapter
 
         banksArrayListData.clear()

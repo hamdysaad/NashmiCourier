@@ -58,7 +58,7 @@ val appModule: Module = module {
 
     single { NetworkModule.remoteConfig() }//FirebaseRemoteConfig
 
-    single { NetworkModule.cheExpiration(get()) }//cheExpiration
+  //  single { NetworkModule.cheExpiration(get()) }//cheExpiration
 
     single { LogoutUtils(get()) }//LogoutUtils
 

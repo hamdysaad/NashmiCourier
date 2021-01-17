@@ -1,42 +1,41 @@
 package com.mnasat.nashmi.courier.ui.activity.completeprofile
 
 import android.app.Activity
+import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.os.Bundle
+import android.util.Log
+import android.util.Patterns
+import android.widget.ImageView
+import android.widget.Toast
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
-import android.content.Intent
-import android.os.Bundle
-import android.util.Patterns
-import android.widget.Toast
-import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.data.User
-import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
-import com.mnasat.nashmi.courier.utilis.*
-import kotlinx.android.synthetic.main.activity_complete_profile.*
-import android.graphics.BitmapFactory
-import pl.tajchert.nammu.Nammu
-import android.graphics.Bitmap
-import android.util.Log
-import android.view.View
-import android.widget.ImageView
 import base.shgardi.basestructure.App_base.auth.Auth
+import base.shgardi.basestructure.base.authentication.completeProfile.model.regions.RegionResponse
 import com.appizona.yehiahd.fastsave.FastSave
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
-import com.mnasat.nashmi.courier.model.regions.RegionResponse
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
+import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
+import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
-import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivityViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.RegionsCustomDialog
+import com.mnasat.nashmi.courier.utilis.*
+import kotlinx.android.synthetic.main.activity_complete_profile.*
 import kotlinx.android.synthetic.main.toolbar_signup.*
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
-import pl.aprilapps.easyphotopicker.EasyImage
 import pl.aprilapps.easyphotopicker.DefaultCallback
+import pl.aprilapps.easyphotopicker.EasyImage
+import pl.tajchert.nammu.Nammu
 import java.io.File
 import java.io.FileNotFoundException
 
@@ -59,6 +58,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
             user.cityId = cityId
         }
     }
+
 
     val TAG = CompleteProfileActivity::class.java.simpleName
     var user: User = User()
@@ -84,7 +84,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
     private lateinit var model: CompleteProfileViewModel
 
 
-    private var phoneNumber : String? = ""
+    private var phoneNumber: String? = ""
 
     lateinit var userDetails: User
 
@@ -218,10 +218,9 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
 
                 //Save Access token
                 auth.saveAuthData(auth.getAuthData()?.also {
-                    it.accessToken  = driverStatusResponse?.response.access_token
-                    it.refreshToken  = driverStatusResponse?.response.refreshToken
+                    it.accessToken = driverStatusResponse?.response.access_token
+                    it.refreshToken = driverStatusResponse?.response.refreshToken
                 })
-
 
 
                 val userAccessToken = auth.getAccessToken()
@@ -457,6 +456,7 @@ class CompleteProfileActivity : BaseActivity(), RegionsCustomDialog.RegionsListe
         doToast(this, getString(R.string.please_complete_your_profile))
         return
     }
+
 
 }
 

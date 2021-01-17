@@ -5,16 +5,14 @@ import android.app.Dialog
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import android.view.Window
 import android.widget.EditText
+import base.shgardi.basestructure.base.authentication.completeProfile.RegionsListAdapter
+import base.shgardi.basestructure.base.authentication.completeProfile.model.regions.RegionResponse
 import com.jakewharton.rxbinding.widget.RxTextView
 
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.adapters.RegionsListAdapter
-import com.mnasat.nashmi.courier.model.regions.City
-import com.mnasat.nashmi.courier.model.regions.RegionResponse
+
 import rx.android.schedulers.AndroidSchedulers
 import java.util.concurrent.TimeUnit
 

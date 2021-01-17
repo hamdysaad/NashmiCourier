@@ -1,21 +1,17 @@
 package com.mnasat.nashmi.courier.adapters
 
-import androidx.recyclerview.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Filter
 import android.widget.Filterable
 import android.widget.TextView
-
+import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.banks_list.Response
-import com.mnasat.nashmi.courier.model.regions.RegionResponse
 import com.mnasat.nashmi.courier.utilis.BanksCustomFilter
-import com.mnasat.nashmi.courier.utilis.region_custom_filter.RegionsCustomFilter
 import kotlinx.android.synthetic.main.banks_list_item.view.*
-import kotlinx.android.synthetic.main.regions_list_item.view.*
-import java.util.ArrayList
+import java.util.*
 
 class BanksListAdapter(
         var banksList: List<Response>,

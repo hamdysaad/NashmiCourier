@@ -52,8 +52,8 @@ open class AppAPIConfig(
                 .addCallAdapterFactory(RxJava2CallAdapterFactory.create())
                 .addCallAdapterFactory(CoroutineCallAdapterFactory())
 
-        remoteConfig.fetch(cacheExpiration)
-        remoteConfig.activateFetched()
+       /* remoteConfig.fetch(cacheExpiration)
+        remoteConfig.activateFetched()*/
 
     }
 
