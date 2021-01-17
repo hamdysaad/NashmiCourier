@@ -4,7 +4,6 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
-import android.util.Log
 import android.view.View
 import androidx.activity.viewModels
 import androidx.lifecycle.MutableLiveData
@@ -17,6 +16,7 @@ import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.perf.FirebasePerformance
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.User
+import com.mnasat.nashmi.courier.newLibraryAuth.NewLibraryLoginActivity
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
@@ -26,7 +26,6 @@ import com.mnasat.nashmi.courier.ui.activity.auth.set_user_password.SetPasswordA
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
 import com.mnasat.nashmi.courier.ui.activity.forceUpdate.ForceUpdateActivity
-import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionResponse
@@ -80,7 +79,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
         mFirebaseAnalytics = FirebaseAnalytics.getInstance(this)
         logEvent(mFirebaseAnalytics!!, this, "Analytic events", Bundle())
         logView(mFirebaseAnalytics!!, this)
-        
+
         viewModel = ViewModelProviders.of(this).get(SplashActivityViewModel::class.java)
         lastAppVersionLiveData.observe(this, Observer {
             if (it == null) return@Observer
@@ -89,7 +88,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
                     if (!isSessionValidate())
                         return@launch
                     Handler().postDelayed({
-                        Timber.d( "calling check validation from oncreate")
+                        Timber.d("calling check validation from oncreate")
                         finalCheck()
                     }, SPLASH_DISPLAY_LENGTH.toLong())
                 }
@@ -235,7 +234,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
 //                finish()
 //                return
 //            }
-            startActivity(Intent(this, LoginActivity::class.java))
+            startActivity(Intent(this, NewLibraryLoginActivity::class.java))
             finish()
             return
         }
@@ -279,7 +278,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
                 if (it.response?.hasPassword!! && user.enteredPassword) {
 
                     startActivity(Intent(this, MainActivity::class.java).apply {
-                        putExtra(ORDER_ID , intent.getStringExtra("orderId"))
+                        putExtra(ORDER_ID, intent.getStringExtra("orderId"))
                     })
                     finish()
                     return@Observer

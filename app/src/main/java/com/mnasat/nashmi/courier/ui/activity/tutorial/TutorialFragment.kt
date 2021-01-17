@@ -11,19 +11,16 @@ import android.view.ViewGroup
 import com.appizona.yehiahd.fastsave.FastSave
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
-
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
+import com.mnasat.nashmi.courier.newLibraryAuth.NewLibraryLoginActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.utilis.ARG_SETTING_TUTORIAL
 import com.mnasat.nashmi.courier.utilis.DISPLAYED
 import com.mnasat.nashmi.courier.utilis.TUTORIALS_BUNDLE
 import com.mnasat.nashmi.courier.utilis.TUTORIAL_STATE
-
 import com.ramotion.paperonboarding.PaperOnboardingFragment
 import com.ramotion.paperonboarding.PaperOnboardingPage
 import kotlinx.android.synthetic.main.fragment_tutorial.*
-import java.lang.RuntimeException
 
 
 class TutorialFragment : BaseFragment() {
@@ -96,7 +93,7 @@ class TutorialFragment : BaseFragment() {
 
         } catch (e: RuntimeException) {
             e.printStackTrace()
-        } catch (e: IllegalArgumentException){
+        } catch (e: IllegalArgumentException) {
             e.printStackTrace()
         }
 
@@ -116,7 +113,7 @@ class TutorialFragment : BaseFragment() {
         if (tutorialType == ARG_SETTING_TUTORIAL) {
             activity?.finish()
         } else {
-            startActivity(Intent(context, LoginActivity::class.java))
+            startActivity(Intent(context, NewLibraryLoginActivity::class.java))
             activity?.finish()
         }
 

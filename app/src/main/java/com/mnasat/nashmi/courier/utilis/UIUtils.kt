@@ -13,9 +13,6 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
-import android.text.SpannableStringBuilder
-import android.text.method.LinkMovementMethod
-import android.text.style.ClickableSpan
 import android.util.Base64
 import android.util.LayoutDirection
 import android.util.Log
@@ -36,12 +33,11 @@ import com.firebase.ui.auth.AuthUI
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.auth.PhoneAuthProvider
-import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
-import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
+import com.mnasat.nashmi.courier.newLibraryAuth.NewLibraryLoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
@@ -79,10 +75,10 @@ fun goToWhatsapp(context: Context, number: String, text: String) {
 }
 
 fun goToWhatsappIfNotInContacts(context: Context, phoneNumber: String?) {
-        val url = "https://api.whatsapp.com/send?phone=$phoneNumber"
-        val i = Intent(Intent.ACTION_VIEW)
-        i.data = Uri.parse(url)
-        context.startActivity(i)
+    val url = "https://api.whatsapp.com/send?phone=$phoneNumber"
+    val i = Intent(Intent.ACTION_VIEW)
+    i.data = Uri.parse(url)
+    context.startActivity(i)
 //    try {
 //        val i = Intent(Intent.ACTION_SEND)
 //        i.setType("text/plain")
@@ -105,7 +101,7 @@ fun restartToActivity(context: Context) {
 //    mgr[AlarmManager.RTC, System.currentTimeMillis() + 100] = mPendingIntent
 //    exitProcess(0)
 
-    val intent = Intent(context, LoginActivity::class.java)
+    val intent = Intent(context, NewLibraryLoginActivity::class.java)
     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
     context?.startActivity(intent)
 }
@@ -332,7 +328,7 @@ fun hideKeyboardFromActivity(activity: Activity) {
     activity.window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN)
 }
 
-fun doToast(context: Context, message: String , duration : Int = Toast.LENGTH_SHORT) {
+fun doToast(context: Context, message: String, duration: Int = Toast.LENGTH_SHORT) {
     Toast.makeText(context, message, duration).show()
 }
 
@@ -356,7 +352,7 @@ fun restartApp(activity: Activity) {
 }
 
 fun restartApp(activity: Application) {
-    val restartApp = Intent(activity, LoginActivity::class.java)
+    val restartApp = Intent(activity, NewLibraryLoginActivity::class.java)
     restartApp.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     restartApp.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
     restartApp.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
