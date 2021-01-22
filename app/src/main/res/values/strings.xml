@@ -635,6 +635,8 @@
     <string name="store_name">Store Name</string>
     <string name="user_name_">User Name</string>
     <string name="total_delivery_fee">Total Delivery Fee %s</string>
+    <string name="delivery">Delivery</string>
+    <string name="value">Value</string>
     <string name="paid_through_wallet_to_store">Paid through wallet to Store</string>
 
 </resources>

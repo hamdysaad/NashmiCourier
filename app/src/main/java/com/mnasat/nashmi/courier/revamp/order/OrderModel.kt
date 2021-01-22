@@ -197,7 +197,7 @@ open class OrderModel(
         } else {
             tvDeliveryFee?.text = ((deliveryFee?.toFloat()
                     ?: 0f) + (extraFee.toFloat()) + (extraStoreFee?.toFloat() ?: 0f)).toString()
-            tvDeliveryFee?.textSize = 26f
+            //tvDeliveryFee?.textSize = 26f
             tvSar?.visibility = View.VISIBLE
         }
 

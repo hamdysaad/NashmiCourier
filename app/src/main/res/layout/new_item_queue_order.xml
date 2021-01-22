@@ -405,16 +405,13 @@
                 android:layout_width="0dp"
                 android:layout_weight="3"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
+                android:orientation="horizontal">
 
 
                 <ImageView
                     android:id="@+id/imageView31"
-                    android:layout_width="31dp"
-                    android:layout_height="31dp"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
                     android:layout_gravity="center_vertical"
                     android:src="@drawable/ic_delivery_fee_value_queue"
                     app:layout_constraintBottom_toBottomOf="@+id/linearLayout6"
@@ -431,8 +428,7 @@
                     android:text="@string/delivery_value"
                     android:textAlignment="center"
                     android:textColor="@color/trolley_grey"
-                    android:textSize="12sp"
-                    app:layout_constraintBottom_toTopOf="@+id/linearLayout6"
+                    android:textSize="@dimen/_9ssp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@+id/imageView31"
                     app:layout_constraintTop_toTopOf="parent" />
@@ -441,9 +437,8 @@
                     android:id="@+id/linearLayout6"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:orientation="horizontal"
                     app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="@+id/tvDelivery"
                     app:layout_constraintStart_toStartOf="@+id/tvDelivery"
                     app:layout_constraintTop_toBottomOf="@+id/tvDelivery">
 
@@ -451,9 +446,10 @@
                         android:id="@+id/tvDeliveryFee"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
                         android:text="35.0"
-                        android:textColor="@color/davy_gray"
-                        android:textSize="16sp"
+                        android:textColor="@color/dark_jungle_green"
+                        android:textSize="@dimen/_17ssp"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         tools:ignore="HardcodedText" />
@@ -463,11 +459,10 @@
                         android:id="@+id/tvSar"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="5dp"
-                        android:layout_marginEnd="5dp"
+                        android:layout_marginStart="3dp"
                         android:text="@string/sar"
                         android:textColor="@color/mango_tango"
-                        android:textSize="13sp" />
+                        android:textSize="@dimen/_8ssp" />
 
                 </LinearLayout>
 
@@ -478,15 +473,15 @@
                 android:id="@+id/cl_payment"
                 android:layout_width="0dp"
                 android:layout_weight="3"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 app:layout_constraintBottom_toBottomOf="@+id/linearLayout7"
                 app:layout_constraintStart_toEndOf="@+id/linearLayout7"
                 app:layout_constraintTop_toTopOf="@+id/linearLayout7">
 
                 <ImageView
                     android:id="@+id/ivPaymentMethod"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
                     android:src="@drawable/ic_cash_queue"
                     app:layout_constraintBottom_toBottomOf="@+id/tvPaymentType"
                     app:layout_constraintEnd_toStartOf="@+id/textView71"
@@ -498,10 +493,11 @@
                     android:id="@+id/textView71"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
                     android:text="@string/payment_type"
+                    android:textAlignment="center"
                     android:textColor="@color/trolley_grey"
-                    android:textSize="12sp"
-                    app:layout_constraintBottom_toTopOf="@+id/tvPaymentType"
+                    android:textSize="@dimen/_9ssp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@+id/ivPaymentMethod"
                     app:layout_constraintTop_toTopOf="parent" />
@@ -510,11 +506,10 @@
                     android:id="@+id/tvPaymentType"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
-                    android:layout_marginBottom="3dp"
                     android:text="Cash"
+                    android:gravity="center_vertical"
                     android:textColor="@color/dark_jungle_green"
-                    android:textSize="14sp"
+                    android:textSize="@dimen/_11ssp"
                     android:textStyle="bold"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="@+id/textView71"
@@ -531,7 +526,7 @@
                 android:layout_height="wrap_content"
                 android:textStyle="bold"
                 android:textAlignment="center"
-                android:textSize="12sp"
+                android:textSize="@dimen/_11ssp"
                 android:textColor="@color/outer_space"
                 android:text="@string/all_delivery_values_is_yours"
                 app:layout_constraintBottom_toBottomOf="@+id/cl_payment"

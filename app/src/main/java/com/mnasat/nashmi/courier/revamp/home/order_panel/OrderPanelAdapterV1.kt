@@ -12,7 +12,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.GeneralConfig
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.data.PaymentType
-import com.mnasat.nashmi.courier.databinding.ItemQueueOrderBinding
+import com.mnasat.nashmi.courier.databinding.NewItemQueueOrderBinding
 import com.mnasat.nashmi.courier.revamp.base_integration.AppBaseRVAdapter
 import com.mnasat.nashmi.courier.revamp.base_integration.BaseRVAdapter
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
@@ -23,7 +23,7 @@ class OrderPanelAdapterV1(
         val mContext: Context,
         var currentLatLng: Location?,
         val refresh: () -> Unit,
-        val onItemClick: ((OrderModel?) -> Unit)? = null) : AppBaseRVAdapter<OrderModel?, ItemQueueOrderBinding>(mContext) {
+        val onItemClick: ((OrderModel?) -> Unit)? = null) : AppBaseRVAdapter<OrderModel?, NewItemQueueOrderBinding>(mContext) {
 
 
     override val emptylayout: Int
@@ -32,7 +32,7 @@ class OrderPanelAdapterV1(
     override val itemLayoutRes: Int
         get() = R.layout.new_item_queue_order
 
-    override fun bindDataViewHolder(binding: ItemQueueOrderBinding?, item: OrderModel?, position: Int) {
+    override fun bindDataViewHolder(binding: NewItemQueueOrderBinding?, item: OrderModel?, position: Int) {
         binding?.root?.apply {
 
 
