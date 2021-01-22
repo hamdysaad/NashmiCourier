@@ -465,7 +465,7 @@
     <string name="running_order">الطلبات الجارية</string>
     <string name="there_are_no_running_orders_now">لا يوجد طلبات جارية الان</string>
     <string name="go_to_order_panel">اذهب الي قائمة الطلبات واقبل الطلبات وابداء في التوصيل</string>
-    <string name="all_delivery_values_is_yours">قيمة التوصيل لك</string>
+    <string name="all_delivery_values_is_yours">كل قيمة التوصيل لك</string>
     <string name="please_complete_your_profile">برجاء اكمال الملف الشخصي</string>
     <string name="please_create_a_password">برجاء انشاء كلمة مرور</string>
     <string name="you_can_retry_after">يمكنك المحاولة مرة اخرى بعد</string>
@@ -645,8 +645,6 @@
     <string name="to_be_determined">سيتم التحديد لاحقا</string>
     <string name="charge">شحن</string>
     <string name="invoice_available_after_adding_location">الفاتورة ستصبح متاحة بعد قيام العميل باضافة موقعه</string>
-    <string name="delivery">التوصيل</string>
-    <string name="value">قيمة</string>
 
     <string name="without">بدون</string>
     <string name="add">اضافة</string>
@@ -657,7 +655,6 @@
     <string name="user">العميل</string>
     <string name="store_name">اسم المتجر</string>
     <string name="user_name_">اسم العميل</string>
-
     <string name="total_delivery_fee">اجمالي سعر التوصيل %s</string>
     <string name="paid_through_wallet_to_store">المدفوع من خلال المحفظة للمتجر</string>
 </resources>

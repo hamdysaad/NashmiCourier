@@ -17,8 +17,7 @@ import com.mnasat.nashmi.courier.revamp.base_integration.AppBaseRVAdapter
 import com.mnasat.nashmi.courier.revamp.base_integration.BaseRVAdapter
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.ui.dialogs.LocationDeterminedLaterDialog
-import com.mnasat.nashmi.courier.utilis.getAppLanguage
-import kotlinx.android.synthetic.main.item_queue_order.view.*
+import kotlinx.android.synthetic.main.new_item_queue_order.view.*
 
 class OrderPanelAdapterV1(
         val mContext: Context,
@@ -31,19 +30,10 @@ class OrderPanelAdapterV1(
         get() = R.layout.layout_no_orders_queue
 
     override val itemLayoutRes: Int
-        get() = R.layout.item_queue_order
+        get() = R.layout.new_item_queue_order
 
     override fun bindDataViewHolder(binding: ItemQueueOrderBinding?, item: OrderModel?, position: Int) {
         binding?.root?.apply {
-
-            if (getAppLanguage() == "ar-SA") {
-                tvDelivery.text = context.getString(R.string.value)
-                tvValue.text = context.getString(R.string.delivery)
-            } else {
-                tvDelivery.text = context.getString(R.string.delivery)
-                tvValue.text = context.getString(R.string.value)
-
-            }
 
 
             // todo use for merchant order
