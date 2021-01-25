@@ -8,6 +8,7 @@ import com.mnasat.nashmi.courier.data.OrderStatus
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.data.PaymentType
 import com.mnasat.nashmi.courier.revamp.order.orderExtraInfo.OrderExtraInfo
+import kotlin.math.abs
 
 class Order(
         var areaId: Int? = 0,
@@ -90,9 +91,11 @@ class Order(
     fun isSystemIntegrationCash(): Boolean {
         return orderType in listOf(OrderType.SYSTEM_INTEGRATION_CASH, OrderType.SYSTEM_INTEGRATION_CASH_SILENT)
     }
+
     fun isAllOrderIntegration(): Boolean {
-        return orderType in listOf(OrderType.SYSTEM_INTEGRATION,OrderType.SYSTEM_INTEGRATION_CASH,OrderType.SYSTEM_INTEGRATION_CASH_SILENT, OrderType.SYSTEM_INTEGRATION_SILENT)
+        return orderType in listOf(OrderType.SYSTEM_INTEGRATION, OrderType.SYSTEM_INTEGRATION_CASH, OrderType.SYSTEM_INTEGRATION_CASH_SILENT, OrderType.SYSTEM_INTEGRATION_SILENT)
     }
+
     fun paymentText(context: Context): String? {
         return when (paymentType) {
             PaymentType.Cash -> context.getString(R.string.paid_with_cash2)
@@ -103,7 +106,7 @@ class Order(
     }
 
     fun handlePrice(context: Context): String? {
-        return if (price ?: 0.0 <= -1.0) context.getString(R.string.to_be_determined) else "$price ${context.getString(R.string.sar)}"
+        return if (price ?: 0.0 <= -1.0) context.getString(R.string.to_be_determined) else "${abs(price ?: 0.0)} ${context.getString(R.string.sar)}"
     }
 
     fun priceValue(): Double? {
