@@ -117,13 +117,14 @@ open class OrderModel(
         var paymentType: Int = 0
 ) : Serializable, Parcelable {
 
+    val distanceTimes: Double? get() = distance?.times(1.7)
 
     fun calculateDeliveryFee(): CharSequence? {
         return (deliveryFee ?: 0 + extraFee).toString()
     }
 
     fun getFromStoreToClientDistanceFormat(): CharSequence? {
-        return String.format(Locale.ENGLISH,"%.1f", distance)
+        return String.format(Locale.ENGLISH,"%.1f", distanceTimes)
     }
 
     fun getFromCourierToStoreDistanceFormat(currentLocaion: LatLng?): CharSequence? {
@@ -190,7 +191,7 @@ open class OrderModel(
 
     fun setupDeliveryFee(context: Context?, tvDeliveryFee: TextView?, tvSar: TextView?) {
 
-        if (orderType == com.mnasat.nashmi.courier.data.OrderType.MERCHANT && deliveryFee == 0.0 && distance == 0.0) {
+        if (orderType == com.mnasat.nashmi.courier.data.OrderType.MERCHANT && deliveryFee == 0.0 && distanceTimes == 0.0) {
             tvDeliveryFee?.text = context?.getString(R.string.to_be_determined)
             tvDeliveryFee?.textSize = 16f
             tvSar?.visibility = View.GONE
