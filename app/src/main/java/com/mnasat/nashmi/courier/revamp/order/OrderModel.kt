@@ -193,7 +193,7 @@ open class OrderModel(
 
         if (orderType == com.mnasat.nashmi.courier.data.OrderType.MERCHANT && deliveryFee == 0.0 && distanceTimes == 0.0) {
             tvDeliveryFee?.text = context?.getString(R.string.to_be_determined)
-            tvDeliveryFee?.textSize = 16f
+            tvDeliveryFee?.textSize = 12f
             tvSar?.visibility = View.GONE
         } else {
             tvDeliveryFee?.text = ((deliveryFee?.toFloat()
