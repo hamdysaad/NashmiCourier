@@ -136,8 +136,6 @@ class OrderRepo(
 
             override fun getEvent(): String = UPDATE_ORDER_STATE
 
-            override fun getMethodConfirm(): LiveData<Resource<OrderModel?>>? = signalRService.orderStatusUpdated
-
 
         }.asLiveData()
 

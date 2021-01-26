@@ -914,11 +914,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
                 Status.SUCCESS -> updateOrderStateView(it.data)
 
-                Status.ERROR -> {
-                    showErrorMsgDialog(it.message)
-                   orderProcessViewModel.refreshOrder()
-                    hideDialogLoading()
-                }
+                Status.ERROR -> showErrorMsgDialog(it.message)
 
                 else -> orderProcessViewModel.refreshOrder()
             }
