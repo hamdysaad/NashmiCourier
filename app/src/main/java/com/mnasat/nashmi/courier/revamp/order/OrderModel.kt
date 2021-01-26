@@ -65,7 +65,7 @@ open class OrderModel(
         @SerializedName(alternate = arrayOf("PromoCode"), value = "promoCode")
         var promoCode: String? = null,
 
-        @SerializedName(alternate = arrayOf("OrderStatus"), value = "orderStatus")
+        @SerializedName(alternate = arrayOf("OrderStatus", "status"), value = "orderStatus")
         var orderStatus: Int? = null,
 
         @SerializedName(alternate = arrayOf("Distance"), value = "distance")
@@ -114,7 +114,11 @@ open class OrderModel(
         var isPaid: Boolean = false,
 
         @SerializedName(alternate = arrayOf("PaymentType"), value = "paymentType")
-        var paymentType: Int = 0
+        var paymentType: Int = 0,
+
+        @SerializedName(alternate = arrayOf("BySupport"), value = "bySupport")
+        var orderUpdateBySupport: Boolean = false
+
 ) : Serializable, Parcelable {
 
     val distanceTimes: Double? get() = distance?.times(1.7)

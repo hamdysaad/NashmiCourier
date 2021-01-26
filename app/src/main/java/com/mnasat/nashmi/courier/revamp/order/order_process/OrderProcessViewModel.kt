@@ -38,6 +38,8 @@ class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderPro
 
     val signalRService = orderProcess.signalRService
 
+    val orderStatusUpdateListener = signalRService.orderStatusUpdated
+
     var orderModel: OrderModel? = null
 
     val invoiceIssued = signalRService.invoiceIssued
@@ -178,6 +180,7 @@ class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderPro
     }
 
     fun refreshOrder() {
+        Timber.e("TestingUpdate")
         orderModel?.id?.let { initializeOrder(it) }
     }
 
