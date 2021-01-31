@@ -128,7 +128,7 @@ const val APPLY_TAWAKKALNA_URL = "https://permit.shgardi.app/"
 const val PERMESSION_TAWAKKALNA_URL = "https://permit.shgardi.app/home/GetDriverStatus"
 
 
-open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
+open class MainActivity : BaseActivity(),
         SettingsFragment.OnSettingsFragmentInteract,
         FaqFragment.OnFaqFragmentInteract,
         ChatFragment.OnChatFragmentInteract,
@@ -909,122 +909,6 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
     }
 
 
-    override fun menuItemClicked(position: Int) {
-        when (position) {
-            MENU_HOME -> {
-                navController?.popBackStack()
-                navController?.navigate(R.id.mainFragment)
-            }
-            ORDERS_PANEL -> {
-                if (!checkInternet(this))
-                    return
-
-                setToolbarTitle(getString(R.string.orders_panel))
-                setFragmentDestination(R.id.orderPanelFragment, null)
-            }
-            PERSONAL_PROFILE -> {
-                if (!checkInternet(this))
-                    return
-
-                setFragmentDestination(R.id.personalProfileFragment, null)
-            }
-            MENU_MY_ORDERS -> {
-                if (NetworkingUtils.isNetworkConnected) {
-                    setFragmentDestination(R.id.myOrdersFragment, null)
-                    isOrderRunning()
-                } else
-                    startActivity(Intent(this, NoInternetConnection::class.java))
-            }
-
-            MENU_MY_BALANCE -> {
-                if (NetworkingUtils.isNetworkConnected) {
-                    setFragmentDestination(R.id.blanceFragment, null)
-                    isOrderRunning()
-                } else
-                    startActivity(Intent(this, NoInternetConnection::class.java))
-            }
-
-            MENU_MY_WALLET -> {
-
-                navController?.popBackStack()
-
-                val bundle = Bundle()
-                setFragmentDestination(R.id.walletFragment, bundle)
-
-
-            }
-            MENU_BANK_ACCOUNT -> {
-                if (NetworkingUtils.isNetworkConnected) {
-                    setFragmentDestination(R.id.bankAccountsFragment, null)
-                    isOrderRunning()
-                } else
-                    startActivity(Intent(this, NoInternetConnection::class.java))
-
-            }
-            MENU_LIVE_SUPPORT -> {
-                if (NetworkingUtils.isNetworkConnected) {
-//                    Intercom.client().displayMessenger()
-                    startSupportChat(this, LauncherType.HOME_MENU)
-                } else
-                    startActivity(Intent(this, NoInternetConnection::class.java))
-
-            }
-            MENU_TELEGRAM_SUPPORT -> {
-                startSupportTelegram()
-            }
-
-            COMPENSATION -> {
-                if (!NetworkingUtils.isNetworkConnected) {
-                    return
-                }
-                startActivity(Intent(this, CompensationActivity::class.java))
-            }
-
-            SHGRADI_SERVICE -> {
-                askForSystemOverlayPermission(this)
-            }
-
-            MENU_CALL_US -> {
-                if (NetworkingUtils.isNetworkConnected) {
-                    makeCall(this, callUs!!)
-                    remoteConfig.fetch(cacheExpiration!!)
-                    remoteConfig.activateFetched()
-                } else
-                    startActivity(Intent(this, NoInternetConnection::class.java))
-            }
-            MENU_SETTINGS -> {
-                if (NetworkingUtils.isNetworkConnected) {
-                    setFragmentDestination(R.id.settingsFragment, null)
-                    isOrderRunning()
-                } else
-                    startActivity(Intent(this, NoInternetConnection::class.java))
-            }
-
-            MENU_VIDEO_TUTORIAL -> {
-                when {
-                    NetworkingUtils.isNetworkConnected -> openWebViewActivity(VIDEO_TUTORIAL_URL, getString(R.string.video_tutorial), this)
-                    else -> Toast.makeText(this, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
-                }
-            }
-
-            APPLY_TAWAKKALNA -> {
-                when {
-                    NetworkingUtils.isNetworkConnected -> openWebViewActivity(APPLY_TAWAKKALNA_URL, getString(R.string.apply_tawakkalna), this)
-                    else -> Toast.makeText(this, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
-                }
-            }
-
-            PERMESSION_TAWAKKALNA -> {
-                when {
-                    NetworkingUtils.isNetworkConnected -> openWebViewActivity(PERMESSION_TAWAKKALNA_URL, getString(R.string.permission_tawakkalna), this)
-                    else -> Toast.makeText(this, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
-                }
-            }
-
-        }
-        drawer_layout.closeDrawer(GravityCompat.START)
-    }
-
     private fun startSupportTelegram() {
         try {
             val telegramIntent = Intent(Intent.ACTION_VIEW)
@@ -1382,9 +1266,9 @@ open class MainActivity : BaseActivity(), SideMenuAdapter.MenuItemCallback,
                     startActivity(Intent(this, NoInternetConnection::class.java))
 
             }
-            R.id.nav_telegram -> {
+           /* R.id.nav_telegram -> {
                 startSupportTelegram()
-            }
+            }*/
 
             R.id.nav_compensation -> {
                 if (!NetworkingUtils.isNetworkConnected) {

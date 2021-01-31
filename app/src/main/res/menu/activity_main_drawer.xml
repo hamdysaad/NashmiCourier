@@ -40,10 +40,10 @@
             android:icon="@drawable/menu_support"
             android:title="@string/support" />
 
-        <item
-            android:id="@+id/nav_telegram"
-            android:icon="@drawable/menu_telegram"
-            android:title="@string/telegramSupport" />
+<!--        <item-->
+<!--            android:id="@+id/nav_telegram"-->
+<!--            android:icon="@drawable/menu_telegram"-->
+<!--            android:title="@string/telegramSupport" />-->
 
         <item
             android:id="@+id/nav_call_us"

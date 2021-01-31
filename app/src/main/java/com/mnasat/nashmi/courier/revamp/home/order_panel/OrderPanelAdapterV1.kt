@@ -12,38 +12,28 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.GeneralConfig
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.data.PaymentType
-import com.mnasat.nashmi.courier.databinding.ItemQueueOrderBinding
+import com.mnasat.nashmi.courier.databinding.NewItemQueueOrderBinding
 import com.mnasat.nashmi.courier.revamp.base_integration.AppBaseRVAdapter
 import com.mnasat.nashmi.courier.revamp.base_integration.BaseRVAdapter
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.ui.dialogs.LocationDeterminedLaterDialog
-import com.mnasat.nashmi.courier.utilis.getAppLanguage
-import kotlinx.android.synthetic.main.item_queue_order.view.*
+import kotlinx.android.synthetic.main.new_item_queue_order.view.*
 
 class OrderPanelAdapterV1(
         val mContext: Context,
         var currentLatLng: Location?,
         val refresh: () -> Unit,
-        val onItemClick: ((OrderModel?) -> Unit)? = null) : AppBaseRVAdapter<OrderModel?, ItemQueueOrderBinding>(mContext) {
+        val onItemClick: ((OrderModel?) -> Unit)? = null) : AppBaseRVAdapter<OrderModel?, NewItemQueueOrderBinding>(mContext) {
 
 
     override val emptylayout: Int
         get() = R.layout.layout_no_orders_queue
 
     override val itemLayoutRes: Int
-        get() = R.layout.item_queue_order
+        get() = R.layout.new_item_queue_order
 
-    override fun bindDataViewHolder(binding: ItemQueueOrderBinding?, item: OrderModel?, position: Int) {
+    override fun bindDataViewHolder(binding: NewItemQueueOrderBinding?, item: OrderModel?, position: Int) {
         binding?.root?.apply {
-
-            if (getAppLanguage() == "ar-SA") {
-                tvDelivery.text = context.getString(R.string.value)
-                tvValue.text = context.getString(R.string.delivery)
-            } else {
-                tvDelivery.text = context.getString(R.string.delivery)
-                tvValue.text = context.getString(R.string.value)
-
-            }
 
 
             // todo use for merchant order
@@ -55,7 +45,7 @@ class OrderPanelAdapterV1(
             cl_payment.visibility = if (GeneralConfig.instance.showPaymentType) View.VISIBLE else View.GONE
 
             if (item?.orderType == OrderType.MERCHANT) {
-                if (item.deliveryFee == 0.0 && item.distance == 0.0) {
+                if (item.deliveryFee == 0.0 && item.distanceTimes == 0.0) {
                     ll_dropoff_distance.visibility = View.GONE
                     ll_integration_determined_later.visibility = View.VISIBLE
                 } else {

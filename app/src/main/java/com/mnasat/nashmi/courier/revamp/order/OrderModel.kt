@@ -65,7 +65,7 @@ open class OrderModel(
         @SerializedName(alternate = arrayOf("PromoCode"), value = "promoCode")
         var promoCode: String? = null,
 
-        @SerializedName(alternate = arrayOf("OrderStatus"), value = "orderStatus")
+        @SerializedName(alternate = arrayOf("OrderStatus", "status"), value = "orderStatus")
         var orderStatus: Int? = null,
 
         @SerializedName(alternate = arrayOf("Distance"), value = "distance")
@@ -114,16 +114,21 @@ open class OrderModel(
         var isPaid: Boolean = false,
 
         @SerializedName(alternate = arrayOf("PaymentType"), value = "paymentType")
-        var paymentType: Int = 0
+        var paymentType: Int = 0,
+
+        @SerializedName(alternate = arrayOf("BySupport"), value = "bySupport")
+        var orderUpdateBySupport: Boolean = false
+
 ) : Serializable, Parcelable {
 
+    val distanceTimes: Double? get() = distance?.times(1.7)
 
     fun calculateDeliveryFee(): CharSequence? {
         return (deliveryFee ?: 0 + extraFee).toString()
     }
 
     fun getFromStoreToClientDistanceFormat(): CharSequence? {
-        return String.format(Locale.ENGLISH,"%.1f", distance)
+        return String.format(Locale.ENGLISH,"%.1f", distanceTimes)
     }
 
     fun getFromCourierToStoreDistanceFormat(currentLocaion: LatLng?): CharSequence? {
@@ -190,14 +195,13 @@ open class OrderModel(
 
     fun setupDeliveryFee(context: Context?, tvDeliveryFee: TextView?, tvSar: TextView?) {
 
-        if (orderType == com.mnasat.nashmi.courier.data.OrderType.MERCHANT && deliveryFee == 0.0 && distance == 0.0) {
+        if (orderType == com.mnasat.nashmi.courier.data.OrderType.MERCHANT && deliveryFee == 0.0 && distanceTimes == 0.0) {
             tvDeliveryFee?.text = context?.getString(R.string.to_be_determined)
-            tvDeliveryFee?.textSize = 16f
             tvSar?.visibility = View.GONE
         } else {
             tvDeliveryFee?.text = ((deliveryFee?.toFloat()
                     ?: 0f) + (extraFee.toFloat()) + (extraStoreFee?.toFloat() ?: 0f)).toString()
-            tvDeliveryFee?.textSize = 26f
+            //tvDeliveryFee?.textSize = 26f
             tvSar?.visibility = View.VISIBLE
         }
 

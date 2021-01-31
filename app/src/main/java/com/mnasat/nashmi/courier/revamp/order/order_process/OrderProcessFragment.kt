@@ -450,7 +450,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     val orderFoodViewHolder = object : IOrderTypeView {
         override fun update(order: OrderModel?) {
             Timber.e("ordersType ${order?.orderType}")
-            selectColorsBasedOnOrderType(R.drawable.order_process_jasper_header,R.drawable.cornered_selective_yellow)
+            selectColorsBasedOnOrderType(R.drawable.order_process_jasper_header, R.drawable.cornered_selective_yellow)
             binding.btnChangeStatus.background = ContextCompat.getDrawable(requireContext(), R.drawable.process_order_bg_btn_orange)
             setStepsColors(R.color.jasper_2)
             setButtonAndContainerSteps((order?.orderStatus
@@ -828,7 +828,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         initOrderDetailsList(orderItems, orderModel.orderType ?: OrderType.NORMAL.type)
         initExtraStoreOrderDetailsList(extraStoresItems)
 
-        if(!shownUponFirstLaunch) {
+        if (!shownUponFirstLaunch) {
             handleVisibilityRelatedToSlider()
             shownUponFirstLaunch = true
         }
@@ -863,6 +863,17 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
 
     private fun observeLiveData() {
+
+        orderProcessViewModel.orderStatusUpdateListener.observe(viewLifecycleOwner, Observer {
+            if (it.data?.orderUpdateBySupport == true) {
+                orderProcessViewModel.orderModel?.orderUpdateBySupport = false
+                if (it.data?.isOrderCompleted() == true) {
+                    finishOrder(it.data)
+                    return@Observer
+                }
+                orderProcessViewModel.refreshOrder()
+            }
+        })
 
         orderProcessViewModel.initializeOrderRes.observe(viewLifecycleOwner, Observer {
 

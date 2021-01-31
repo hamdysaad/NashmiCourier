@@ -17,10 +17,8 @@ val appModule: Module = module {
     //OrderProcess
     single { OrderProcess(get() , get())}
 
-    single { UnAuthorizeIntercepter.getInstance(get() , get())}
-
     single { ApiServiceFactory.getService<ApiService>(
-            AppAPIConfig(
+            CourierAppAPIConfig(
                     get(),
                     get () ,
                     get() ,

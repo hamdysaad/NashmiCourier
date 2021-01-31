@@ -625,8 +625,6 @@
     <string name="delivery_fee_discount">Delivery Fee Discount</string>
     <string name="to_be_determined">To be determined</string>
     <string name="ask_user_for_location">Communicate with the user to determine his location</string>
-    <string name="delivery">Delivery</string>
-    <string name="value">Value</string>
     <string name="without">Without</string>
     <string name="add">Add</string>
     <string name="shgardi_debt">Shgardi Debt</string>
@@ -636,8 +634,9 @@
     <string name="user">User</string>
     <string name="store_name">Store Name</string>
     <string name="user_name_">User Name</string>
-
     <string name="total_delivery_fee">Total Delivery Fee %s</string>
+    <string name="delivery">Delivery</string>
+    <string name="value">Value</string>
     <string name="paid_through_wallet_to_store">Paid through wallet to Store</string>
 
 </resources>
