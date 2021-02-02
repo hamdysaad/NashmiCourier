@@ -177,16 +177,16 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
         listOfCases.add(Case(condition = order?.orderType == OrderType.MERCHANT.type && order?.deliveryPaymentType == DeliveryPaymentType.FEES_ON_STORE /*&& order?.isCash() == true*/,
                 value = CustomDetails(shgardiDebt = calculateShgardiDebt(0.0),
                         deliveryFee = getDeliveryFee()?.sar(),
-                        toStore = abs(((order?.priceValue() ?: 0.0) - (order?.deliveryFee
-                                ?: 0.0))).toString().sar(),
+                        toStore = ((order?.priceValue() ?: 0.0) - (order?.deliveryFee
+                                ?: 0.0)).toString().sar(),
                         formCustomer = (order?.priceValue() ?: 0.0).toString().sar())))
 
         // case merchant cash -> delivery payment 3, 4
         listOfCases.add(Case(condition = order?.orderType == OrderType.MERCHANT.type && order?.deliveryPaymentType in listOf(DeliveryPaymentType.STORE_PAYS_AMOUNT, DeliveryPaymentType.STORE_PAYS_IN_EXCESS_OF) /*&& order?.isCash() == true*/,
                 value = CustomDetails(shgardiDebt = calculateShgardiDebt(0.0),
                         deliveryFee = getDeliveryFee()?.sar(),
-                        toStore = abs(((order?.priceValue() ?: 0.0) - (order?.storeDiscount
-                                ?: 0.0))).toString().sar(),
+                        toStore = ((order?.priceValue() ?: 0.0) - (order?.storeDiscount
+                                ?: 0.0)).toString().sar(),
                         formCustomer = ((order?.priceValue() ?: 0.0) + (order?.deliveryFeeAfterDiscount
                                 ?: 0.0)).toString().sar())))
 

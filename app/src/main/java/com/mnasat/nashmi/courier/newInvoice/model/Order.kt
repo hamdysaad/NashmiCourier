@@ -106,7 +106,7 @@ class Order(
     }
 
     fun handlePrice(context: Context): String? {
-        return if (price ?: 0.0 <= -1.0) context.getString(R.string.to_be_determined) else "${abs(price ?: 0.0)} ${context.getString(R.string.sar)}"
+        return if (price ?: 0.0 <= -1.0) context.getString(R.string.to_be_determined) else "${price ?: 0.0} ${context.getString(R.string.sar)}"
     }
 
     fun priceValue(): Double? {
