@@ -140,7 +140,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
         // todo handle for order merchant
         if (orderModel.orderType == OrderType.MERCHANT) {
-            if (orderModel.deliveryFee == 0.0 && orderModel.distanceTimes == 0.0) {
+            if (orderModel.deliveryFeeR == 0.0 && orderModel.distanceTimesR == 0.0) {
                 ll_pickup_distance.visibility = View.GONE
                 ll_integration_determined_later.visibility = View.VISIBLE
             }

@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.revamp.order.orderExtraInfo
 
 import android.os.Parcelable
+import com.mnasat.nashmi.courier.utilis.roundDecimal
 import kotlinx.android.parcel.Parcelize
 import java.io.Serializable
 
@@ -17,7 +18,12 @@ data class Driver(
         var WalletDueAmount: Double? = 0.0,
         var PayToStoreAmount: Double? = 0.0,
         var TakeFromCustomerAmount: Double? = 0.0
-) : Parcelable, Serializable
+) : Parcelable, Serializable {
+    val FareDueAmountR: Double? get() = FareDueAmount?.roundDecimal()
+    val WalletDueAmountR: Double? get() = WalletDueAmount?.roundDecimal()
+    val PayToStoreAmountR: Double? get() = PayToStoreAmount?.roundDecimal()
+    val TakeFromCustomerAmountR: Double? get() = TakeFromCustomerAmount?.roundDecimal()
+}
 
 @Parcelize
 data class Partner(

@@ -9,6 +9,7 @@ import com.google.gson.annotations.SerializedName
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.PaymentType
 import com.mnasat.nashmi.courier.utilis.calcDistanceBetweenTwoLocations
+import com.mnasat.nashmi.courier.utilis.roundDecimal
 import kotlinx.android.parcel.Parcelize
 import java.io.Serializable
 import java.util.*
@@ -121,14 +122,24 @@ open class OrderModel(
 
 ) : Serializable, Parcelable {
 
-    val distanceTimes: Double? get() = distance?.times(1.7)
+    val deliveryFeeR: Double? get() = deliveryFee?.roundDecimal()
+    val distanceR: Double? get() = distance?.roundDecimal()
+    val priceR: Double? get() = price?.roundDecimal()
+    val deliveryFeeAfterDiscountR: Double? get() = deliveryFeeAfterDiscount?.roundDecimal()
+    val extraFeeR: Double? get() = extraFee.roundDecimal()
+    val storeDiscountR: Double? get() = storeDiscount?.roundDecimal()
+    val finalTotalR: Double? get() = finalTotal?.roundDecimal()
+    val storeReceivablesR: Double? get() = storeReceivables.roundDecimal()
+    val extraStoreFeeR: Double? get() = extraStoreFee?.roundDecimal()
+
+    val distanceTimesR: Double? get() = distance?.times(1.7)?.roundDecimal()
 
     fun calculateDeliveryFee(): CharSequence? {
-        return (deliveryFee ?: 0 + extraFee).toString()
+        return (deliveryFeeR ?: 0 + extraFee).toString()
     }
 
     fun getFromStoreToClientDistanceFormat(): CharSequence? {
-        return String.format(Locale.ENGLISH,"%.1f", distanceTimes)
+        return String.format(Locale.ENGLISH,"%.1f", distanceTimesR)
     }
 
     fun getFromCourierToStoreDistanceFormat(currentLocaion: LatLng?): CharSequence? {
@@ -195,11 +206,11 @@ open class OrderModel(
 
     fun setupDeliveryFee(context: Context?, tvDeliveryFee: TextView?, tvSar: TextView?) {
 
-        if (orderType == com.mnasat.nashmi.courier.data.OrderType.MERCHANT && deliveryFee == 0.0 && distanceTimes == 0.0) {
+        if (orderType == com.mnasat.nashmi.courier.data.OrderType.MERCHANT && deliveryFee == 0.0 && distanceTimesR == 0.0) {
             tvDeliveryFee?.text = context?.getString(R.string.to_be_determined)
             tvSar?.visibility = View.GONE
         } else {
-            tvDeliveryFee?.text = ((deliveryFee?.toFloat()
+            tvDeliveryFee?.text = ((deliveryFeeR?.toFloat()
                     ?: 0f) + (extraFee.toFloat()) + (extraStoreFee?.toFloat() ?: 0f)).toString()
             //tvDeliveryFee?.textSize = 26f
             tvSar?.visibility = View.VISIBLE
@@ -238,7 +249,7 @@ open class OrderModel(
     fun getOrderFoodFees(): String? {
 
         return if ((orderType == OrderType.FOOD.type) && (paymentType in listOf(PaymentType.NWallet, PaymentType.Online)))
-            ((deliveryFee?.toFloat()
+            ((deliveryFeeR?.toFloat()
                     ?: 0f) + (extraFee.toFloat()) + (extraStoreFee?.toFloat() ?: 0f)).toString()
         else finalTotal.toString()
 
@@ -249,7 +260,7 @@ open class OrderModel(
                         com.mnasat.nashmi.courier.data.OrderType.SYSTEM_INTEGRATION_CASH,
                         com.mnasat.nashmi.courier.data.OrderType.SYSTEM_INTEGRATION_SILENT,
                         com.mnasat.nashmi.courier.data.OrderType.SYSTEM_INTEGRATION_CASH_SILENT)
-                && (finalTotal == null || finalTotal == 0.0)
+                && (finalTotalR == null || finalTotalR == 0.0)
                 || (orderType == OrderType.FOOD.type) && (paymentType in listOf(PaymentType.NWallet, PaymentType.Online))) {
 
 //           if(finalTotal == 0.0){

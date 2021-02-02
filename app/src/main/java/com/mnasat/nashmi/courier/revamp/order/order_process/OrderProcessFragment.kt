@@ -97,7 +97,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     private fun checkIfInvoiceIssuedUpdateToPickUp(order: OrderModel?) {
         when (order?.orderType) {
             OrderType.NORMAL.type, OrderType.GROCERY.type, OrderType.PHARMACY.type -> {
-                if (order.price != -1.0) {
+                if (order.priceR != -1.0) {
                     if (order.orderStatus ?: 0 < OrderStateEnum.PICKUP.status) {
                         orderProcessViewModel.changeState()
                     }
@@ -126,7 +126,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                     when (order?.orderType) {
                         OrderType.NORMAL.type, OrderType.GROCERY.type, OrderType.PHARMACY.type -> {
                             // todo check if invoice is needed and already issued or not and do toast
-                            if ((order.price ?: -1.0) > -1)
+                            if ((order.priceR ?: -1.0) > -1)
                                 defaultChangeStatusBtnBahavoir?.onClick()
                             else
                                 navigatToPutPriceFragment(order)
@@ -373,7 +373,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             setStepsColors(R.color.brightMaroon)
             selectColorsBasedOnOrderType(R.drawable.order_process_merchant_header, R.drawable.cornered_merchant)
             tvStoreReceivableOrderReady.text = if ((order?.storeReceivables
-                            ?: 0.0) > 0.0) order?.storeReceivables?.toString() else "0"
+                            ?: 0.0) > 0.0) order?.storeReceivablesR?.toString() else "0"
 
             //Set change btn text
             setButtonAndContainerSteps((order?.orderStatus
@@ -737,9 +737,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         binding.includeNormal.tvOrderCostDriverProcess.text = if (order.orderType == OrderType.FOOD.type) order.getOrderFoodFees()
         else order.getFinalTotal(context)
 
-        (order.price
-                ?: 0.0) + (order.deliveryFee ?: 0.0) + (order?.extraFee
-                ?: 0.0) + (order.extraStoreFee ?: 0.0)
+        (order.priceR
+                ?: 0.0) + (order.deliveryFeeR ?: 0.0) + (order?.extraFeeR
+                ?: 0.0) + (order.extraStoreFeeR ?: 0.0)
 
         binding.tvLocationName.text = when (order.orderType) {
             OrderType.PHARMACY.type -> getString(R.string.order_from_nearest_pharmacy)

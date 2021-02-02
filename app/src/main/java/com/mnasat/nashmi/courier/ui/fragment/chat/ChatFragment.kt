@@ -484,7 +484,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
         if (!orderDetails?.buyerInfo?.profilePictureUrl.isNullOrEmpty())
             Glide.with(requireContext()).load(identityURL.plus(orderDetails?.buyerInfo?.profilePictureUrl)).into(iv_search_driver_loading)
 
-        tvCost.text = orderDetails?.finalTotal?.toString() + " " + getString(R.string.SAR)
+        tvCost.text = orderDetails?.finalTotalR?.toString() + " " + getString(R.string.SAR)
     }
 
     private fun stopRecorder() {

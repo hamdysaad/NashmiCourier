@@ -45,7 +45,7 @@ class OrderPanelAdapterV1(
             cl_payment.visibility = if (GeneralConfig.instance.showPaymentType) View.VISIBLE else View.GONE
 
             if (item?.orderType == OrderType.MERCHANT) {
-                if (item.deliveryFee == 0.0 && item.distanceTimes == 0.0) {
+                if (item.deliveryFee == 0.0 && item.distanceTimesR == 0.0) {
                     ll_dropoff_distance.visibility = View.GONE
                     ll_integration_determined_later.visibility = View.VISIBLE
                 } else {
