@@ -13,19 +13,18 @@ const val INSTABUG_BETA = "e981dfa1e4d1aaa2289f63a690d958af"
 const val INSTABUG_ALPHA = "52b02c9a7b8b36e7cb375dc9f63d70d5"
 
 val INSTABUG_ID = when (com.mnasat.nashmi.courier.BuildConfig.QA) {
-    0, 1 ->  INSTABUG_BETA // dev && stage
-    else ->  INSTABUG_ALPHA // live
+    0, 1 -> INSTABUG_BETA // dev && stage
+    else -> INSTABUG_ALPHA // live
 }
 
 val BANK_ALAHLI_ID = when (com.mnasat.nashmi.courier.BuildConfig.QA) {
     0, 1 -> BANK_ALAHLI_BETA // dev && stage
-    else ->  BANK_ALAHLI_ALPHA // live
+    else -> BANK_ALAHLI_ALPHA // live
 }
 
-val customCountryCodes = when (com.mnasat.nashmi.courier.BuildConfig.QA) {
-    0, 1 -> "SA,EG" // dev && stage
-    else -> "SA" // live
-}
+
+val customCountryCodes = if (com.mnasat.nashmi.courier.BuildConfig.QA !in listOf(0, 1)
+        && com.mnasat.nashmi.courier.BuildConfig.BUILD_TYPE != "debug") "SA" else "SA,EG"
 
 
 //const val BANK_ALAHLI_ID = "047a9707-8bd5-40ad-be8d-0ca5263609d1" // live
