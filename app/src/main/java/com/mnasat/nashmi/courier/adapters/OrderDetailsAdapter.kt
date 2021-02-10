@@ -94,12 +94,11 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
         else
             items[position].imageUrl
 
-
         if(!imageUrl.isNullOrBlank())
             Picasso.get().load(imageUrl).into(holder.ivOrderImage)
 
         //determine base url to concatenate on it
-        val baseURL = when {
+   /*     val baseURL = when {
             orderType == OrderType.MERCHANT -> {
                 identityURL
             }
@@ -118,18 +117,18 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
         Glide.with(mContext).load(photoURL)
 //                .placeholder(R.drawable.placeholder_order_image)
                 .into(holder.ivOrderImage)
-
+*/
         if (orderType == OrderType.MERCHANT) {
             holder.tvQuantity.visibility = View.GONE
         }
 
         holder.ivOrderImage.setOnClickListener {
             mContext.startActivity(Intent(mContext, PhotoViewActivity::class.java)
-                    .putExtra(PHOTO_URL, photoURL))
+                    .putExtra(PHOTO_URL, imageUrl))
         }
 
         //disabling the imagePreviewing if the endPoint is null
-        if (imageEndPoint.isNullOrEmpty()) {
+        if (imageUrl.isNullOrEmpty()) {
             holder.ivOrderImage.setOnClickListener(null)
         }
 
