@@ -45,6 +45,7 @@ class ImageHandlerSelection {
     private var uploadImageFromGallery: ImageFromGallary? = null
 
 
+    var multipleSelections: Boolean = false
     val onGalleryImageSelected = object : OnAttachmentSelectedListener {
 
         override fun onAttachmentsSelected(attachments: List<AttachmentModel?>) {
@@ -58,7 +59,7 @@ class ImageHandlerSelection {
                     return
                 }
 
-                showImage(attachments.first())
+                    showImage(attachments.first())
             }
         }
     }
@@ -66,7 +67,7 @@ class ImageHandlerSelection {
     val onCameraImagePickedUp = object : OnSelectImageCamListener {
 
         override fun OnTakePhoto(file1: Bitmap?, file: File?, photoURI: Uri?) {
-            showImage(AttachmentModel(file))
+                showImage(AttachmentModel(file))
         }
     }
 
@@ -94,6 +95,7 @@ class ImageHandlerSelection {
             fragment: Fragment,
             imageView: ImageView?,
             onImageSelectedCallback: ((AttachmentModel?) -> Unit)? = null,
+            multipleSelections: Boolean = false,
             isImageFromGallery: Boolean = true) {
 
         this.onImageSelectedAttachmentModelCallback = onImageSelectedCallback
@@ -106,6 +108,7 @@ class ImageHandlerSelection {
 
         this.imageView = imageView
 
+        this.multipleSelections = multipleSelections
         uploadImageFromGallery = ImageFromGallary(fragment, false, onGalleryImageSelected)
 
         uploadImageFromCam = ImageFileFromCamera(fragment, false, onCameraImagePickedUp)
@@ -175,7 +178,6 @@ class ImageHandlerSelection {
             dialog.dismiss()
         }
 
-
         cameraView?.setOnClickListener {
             openCamera()
             dialog.dismiss()
@@ -189,10 +191,10 @@ class ImageHandlerSelection {
 
     private fun openCamera() {
 
-        if (checkWritePermission()) {
+        if (checkCameraPermission()) {
             uploadImageFromCam?.openSAF()
         } else
-            requestWritePermission()
+            requestCameraPermission()
     }
 
     private fun checkWritePermission(): Boolean {
@@ -203,11 +205,20 @@ class ImageHandlerSelection {
             )
         } == PackageManager.PERMISSION_GRANTED
     }
-
+    private fun checkCameraPermission(): Boolean {
+        return context?.let {
+            ContextCompat.checkSelfPermission(
+                    it,
+                    Manifest.permission.CAMERA
+            )
+        } == PackageManager.PERMISSION_GRANTED
+    }
     private fun requestWritePermission() {
         requestPermissionLauncher?.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
     }
-
+    private fun requestCameraPermission() {
+        requestPermissionLauncher?.launch(Manifest.permission.CAMERA)
+    }
     fun getSelectedImageBase64(): String? {
         return convertFilePathToBase64(selectedAttachmentModel?.file?.absolutePath)
     }
@@ -217,6 +228,7 @@ class ImageHandlerSelection {
     private fun showImage(model: AttachmentModel?) {
         selectedAttachmentModel = model
         onImageSelectedAttachmentModelCallback?.invoke(selectedAttachmentModel)
+        if (!multipleSelections)
         imageView?.setImageURI(model?.fileUri)
     }
 
