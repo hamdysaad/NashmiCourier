@@ -85,7 +85,11 @@ fun encodeBitmapToBase64(bitmap: Bitmap, compressFormat: Bitmap.CompressFormat =
     bitmap.compress(compressFormat, quality, byteArrayOS)
     return Base64.encodeToString(byteArrayOS.toByteArray(), Base64.DEFAULT)
 }
-
+fun finalEncodeToBase64(bitmap: Bitmap, compressFormat: Bitmap.CompressFormat = Bitmap.CompressFormat.JPEG, quality: Int = 50): String? {
+    val byteArrayOS = ByteArrayOutputStream()
+    bitmap.compress(compressFormat, quality, byteArrayOS)
+    return Base64.encodeToString(byteArrayOS.toByteArray(), Base64.DEFAULT)
+}
 fun encodeToBase64(filePath: String, compressFormat: Bitmap.CompressFormat = Bitmap.CompressFormat.JPEG, quality: Int = 30): String? {
     try {
         FileInputStream(File(filePath)).use {
