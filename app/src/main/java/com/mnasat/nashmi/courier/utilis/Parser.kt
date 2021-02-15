@@ -183,46 +183,6 @@ object Parser {
         return messageResponse
     }
 
-    fun getOrdersListQueueFromJson(jsonString: String): ArrayList<Response> {
-        val jsonArray: JSONArray = JSONArray(jsonString)
-        val taskQueueList = ArrayList<Response>()
-        var jsonObject: JSONObject? = null
-
-        for (j in 0 until jsonArray.length()) {
-            jsonObject = jsonArray.getJSONObject(j)
-            val order = getClientDataFromJson(jsonObject.toString())
-            taskQueueList.add(order)
-        }
-
-        return taskQueueList
-    }
-
-    fun getQueueItemFromJson(jsonObject: JsonObject): QueueItem {
-        val item = QueueItem()
-        item.id = jsonObject.get("id").asString
-        item.deliveryFee = jsonObject.get("deliveryFee").asDouble
-        item.pickupLocationDetails = jsonObject.get("pickupLocationDetails").asString
-        item.distance = jsonObject.get("distance").asDouble
-        item.extraFee = jsonObject.get("extraFee").asDouble
-        item.extraStoreFee = jsonObject.get("extraStoreFee").asDouble
-        item.orderType = jsonObject.get("orderType").asInt
-        val pickup = jsonObject.get("pickupLocation").asJsonObject
-        item.pickupLocation.latitude = pickup.get("latitude").asDouble
-        item.pickupLocation.longitude = pickup.get("longitude").asDouble
-        return item
-    }
-
-    fun getCourierFromJson(jsonObject: JsonObject): Courier {
-        val courier = Courier()
-        courier.id = jsonObject.get("id").asString
-        courier.name = jsonObject.get("name").asString
-        courier.phoneNumber = jsonObject.get("phoneNumber").asString
-        courier.profilePictureUrl = jsonObject.get("profilePictureUrl").asString
-        courier.rating = jsonObject.get("rating").asDouble
-        courier.isBusy = jsonObject.get("isBusy").asBoolean
-        return courier
-    }
-
     fun getChatMessageFromJson(jsonObject: JsonObject): MessageResponse? {
 
         val messageResponse = MessageResponse()

@@ -26,7 +26,6 @@ import com.mnasat.nashmi.courier.model.issue_invoice.IssueInvoiceModel
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
-import com.mnasat.nashmi.courier.ui.activity.order_details.OrderDetailsActivity
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.layout_put_price.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -58,12 +57,12 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
 
         checkInternetConnection {
 
-            orderId =  arguments?.getString(ORDER_ID)
+            orderId = arguments?.getString(ORDER_ID)
 
             if (orderId.isNullOrEmpty()) {
                 showOrderNotFoundError()
                 goBack()
-            }else
+            } else
                 mainActivityViewModel.getDriverStates(orderId!!)
 
         }
@@ -124,7 +123,8 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
                     goBack()
                 }
 
-                Status.ERROR -> showConfirmMessagDialog(it.message ?:  getString(R.string.poorConnectionPleaseTryAgain)) {
+                Status.ERROR -> showConfirmMessagDialog(it.message
+                        ?: getString(R.string.poorConnectionPleaseTryAgain)) {
                     model.resendIssueInvoice()
                 }
             }
@@ -133,9 +133,9 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
     }
 
     private fun refreshRunningOrders() {
-        Log.d("TestingGoBack" , "triggered ")
+        Log.d("TestingGoBack", "triggered ")
 
-        if(activity is MainActivity)
+        if (activity is MainActivity)
             (activity as MainActivity).refreshRunningOrder()
     }
 
@@ -202,7 +202,6 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
             ex.printStackTrace()
         }
     }
-
 
 
     override fun onStop() {
@@ -302,7 +301,8 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
                 if (backStackEntryCount > 0) {
                     when (activity) {
                         is MainActivity -> (activity as MainActivity).removeFragment(this)
-                        else -> {}/*(activity as OrderDetailsActivity).removeFragment(this)*/
+                        else -> {
+                        }/*(activity as OrderDetailsActivity).removeFragment(this)*/
                     }
                 }
                 true

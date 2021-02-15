@@ -2,7 +2,6 @@ package com.mnasat.nashmi.courier.revamp.order
 
 import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
-import com.mnasat.nashmi.courier.revamp.order.itemDetails.OrderItemDetailsModel
 import com.mnasat.nashmi.courier.revamp.order.newItemDetails.NewItemDetailsModel
 import kotlinx.android.parcel.Parcelize
 

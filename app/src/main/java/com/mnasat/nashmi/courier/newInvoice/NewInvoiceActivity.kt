@@ -20,15 +20,16 @@ import com.mnasat.nashmi.courier.newInvoice.model.CustomDetails
 import com.mnasat.nashmi.courier.newInvoice.model.Item
 import com.mnasat.nashmi.courier.newInvoice.model.Order
 import com.mnasat.nashmi.courier.revamp.order.OrderType
-import com.mnasat.nashmi.courier.ui.activity.order_details.DROP_OFF_LOCATION_MARKER
-import com.mnasat.nashmi.courier.ui.activity.order_details.PICKUP_LOCATION_MARKER
-import com.mnasat.nashmi.courier.ui.activity.order_details.USER_CURRENT_LOCATION_TYPE
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_order_details.*
 import kotlinx.android.synthetic.main.new_invoice_details_card.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.util.*
 import kotlin.math.abs
+
+const val USER_CURRENT_LOCATION_TYPE = 1
+const val PICKUP_LOCATION_MARKER = 2
+const val DROP_OFF_LOCATION_MARKER = 3
 
 class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
 
