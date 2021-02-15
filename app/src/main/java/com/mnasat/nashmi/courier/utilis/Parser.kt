@@ -17,7 +17,7 @@ import com.mnasat.nashmi.courier.model.compensation.questions.GetCompensationQue
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.*
 import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
 import com.mnasat.nashmi.courier.model.queue.QueueItem
-import com.mnasat.nashmi.courier.revamp.order.itemDetails.OrderItemDetailsModel
+import com.mnasat.nashmi.courier.revamp.order.newItemDetails.NewItemDetailsModel
 import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.compensation.bean.*
 import com.mnasat.nashmi.courier.ui.supportChat.model.ReceiveMessageResponse
@@ -154,7 +154,7 @@ object Parser {
 
     fun getSupportChatMessageFromJson(jsonObject: JsonObject): ReceiveMessageResponse {
         val messageResponse = ReceiveMessageResponse()
-        messageResponse.chatSessionId =  jsonObject.get("chatSessionId")?.asString ?: ""
+        messageResponse.chatSessionId = jsonObject.get("chatSessionId")?.asString ?: ""
         messageResponse.chatSessionNumber = jsonObject.get("chatSessionNumber")?.asString ?: ""
         messageResponse.id = jsonObject.get("id")?.asString ?: ""
         messageResponse.meesageType = jsonObject.get("meesageType")?.asInt ?: 0
@@ -228,66 +228,69 @@ object Parser {
         val messageResponse = MessageResponse()
 
         try {
-            messageResponse.orderId = getJsonString(jsonObject , "orderId" )
-            messageResponse.connectionId =   getJsonString(jsonObject , "connectionId" )
-            messageResponse.type =  getJsonInt(jsonObject , "type" ) ?: 0
+            messageResponse.orderId = getJsonString(jsonObject, "orderId")
+            messageResponse.connectionId = getJsonString(jsonObject, "connectionId")
+            messageResponse.type = getJsonInt(jsonObject, "type") ?: 0
 
 
-            messageResponse.isDriver = jsonObject.get("isDriver")?.let { if(it is JsonNull) null else it.asBoolean  } ?: false
-            messageResponse.messageDate = getJsonString(jsonObject , "messageDate" ) ?: ""
-            messageResponse.senderName = getJsonString(jsonObject , "senderName" )
-            messageResponse.senderType =  getJsonInt(jsonObject , "senderType")
+            messageResponse.isDriver = jsonObject.get("isDriver")?.let { if (it is JsonNull) null else it.asBoolean }
+                    ?: false
+            messageResponse.messageDate = getJsonString(jsonObject, "messageDate") ?: ""
+            messageResponse.senderName = getJsonString(jsonObject, "senderName")
+            messageResponse.senderType = getJsonInt(jsonObject, "senderType")
 
             if (!jsonObject.get("senderImageUrl").isJsonNull)
-                messageResponse.senderImageUrl = getJsonString(jsonObject , "senderImageUrl" )
+                messageResponse.senderImageUrl = getJsonString(jsonObject, "senderImageUrl")
 
 
 
             when (messageResponse.type) {
 
                 MessageResponse.TEXT -> {
-                    messageResponse.message = getJsonString(jsonObject , "message" )
+                    messageResponse.message = getJsonString(jsonObject, "message")
                 }
                 MessageResponse.IMAGE -> {
-                    messageResponse.imageUrl = getJsonString(jsonObject , "imageUrl" )
+                    messageResponse.imageUrl = getJsonString(jsonObject, "imageUrl")
                 }
                 MessageResponse.LOCATION -> {
-                    val locationObject = jsonObject.get("location")?.let { if(it is JsonNull) null else it.asJsonObject}
-                    messageResponse.location?.latitude = getJsonDouble(locationObject , "latitude")  ?: 0.0
-                    messageResponse.location?.longitude =  getJsonDouble(locationObject , "longitude") ?: 0.0
+                    val locationObject = jsonObject.get("location")?.let { if (it is JsonNull) null else it.asJsonObject }
+                    messageResponse.location?.latitude = getJsonDouble(locationObject, "latitude")
+                            ?: 0.0
+                    messageResponse.location?.longitude = getJsonDouble(locationObject, "longitude")
+                            ?: 0.0
                 }
                 MessageResponse.VOICE -> {
-                    messageResponse.voiceNoteUrl =  getJsonString(jsonObject , "voiceNoteUrl" )
+                    messageResponse.voiceNoteUrl = getJsonString(jsonObject, "voiceNoteUrl")
                 }
             }
 
             return messageResponse
-        }catch (ex : Exception){
+        } catch (ex: Exception) {
             ex.printStackTrace()
             return null
         }
     }
 
-    private fun getJsonDouble(jsonObject: JsonObject?, s: String): Double?{
-      return  jsonObject?.get(s)?.let {
-          if(it is JsonNull) null
-          else it.asDouble
+    private fun getJsonDouble(jsonObject: JsonObject?, s: String): Double? {
+        return jsonObject?.get(s)?.let {
+            if (it is JsonNull) null
+            else it.asDouble
 
-      }
+        }
     }
 
 
-    private fun getJsonInt(jsonObject: JsonObject, s: String): Int?{
-      return  jsonObject.get(s)?.let {
-          if(it is JsonNull) null
-          else it.asInt
+    private fun getJsonInt(jsonObject: JsonObject, s: String): Int? {
+        return jsonObject.get(s)?.let {
+            if (it is JsonNull) null
+            else it.asInt
 
-      }
+        }
     }
 
     private fun getJsonString(jsonObject: JsonObject, s: String): String? {
         return jsonObject.get(s)?.let {
-            if(it is JsonNull) null
+            if (it is JsonNull) null
             else it.asString
 
         }
@@ -429,8 +432,12 @@ object Parser {
 
     }
 
-    fun parseItemDetails(itemDetail: String): OrderItemDetailsModel? {
-        val type: Type = object : TypeToken<OrderItemDetailsModel>() {}.type
-        return Gson().fromJson(itemDetail, type)
+    fun parseItemDetails(itemDetail: String): NewItemDetailsModel? {
+        val type: Type = object : TypeToken<NewItemDetailsModel>() {}.type
+        return try {
+            Gson().fromJson(itemDetail, type)
+        } catch (e: Exception) {
+            NewItemDetailsModel()
+        }
     }
 }
