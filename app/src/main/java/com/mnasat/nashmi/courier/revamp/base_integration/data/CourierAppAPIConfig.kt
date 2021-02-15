@@ -18,8 +18,7 @@ open class CourierAppAPIConfig(
         context : Context,
         dispatcher: Dispatcher,
         gson: Gson,
-        remoteConfig: FirebaseRemoteConfig,
-        cacheExpiration: Long,
+        val limitAPIIntercepter:  LimitAPIIntercepter,
         unAuthorizeIntercepter : UnAuthorizeIntercepter) : AppAPIConfig(context , dispatcher , unAuthorizeIntercepter , gson) {
 
 
@@ -28,6 +27,8 @@ open class CourierAppAPIConfig(
     }
 
     override fun addOKHttpConfig(client: OkHttpClient.Builder) {
+
+        client.addInterceptor(limitAPIIntercepter)
 
         super.addOKHttpConfig(client)
 

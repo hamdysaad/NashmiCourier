@@ -59,6 +59,8 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
 
         getRunningOrders()
 
+        displayNoRunningOrders()
+
     }
 
     private fun initSwipeToRefresh() {
@@ -100,11 +102,11 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
 
         runningOrderVM.newRunningOrdersLiveData.observe(viewLifecycleOwner, Observer {
 
+            swipeRefreshLayout.isRefreshing = false
+
             it ?: return@Observer
 
             orders.clear()
-
-            swipeRefreshLayout.isRefreshing = false
 
             if (it.response?.isEmpty() == true) {
                 displayNoRunningOrders()
