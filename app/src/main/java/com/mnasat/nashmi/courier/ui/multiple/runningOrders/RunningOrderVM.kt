@@ -64,8 +64,13 @@ class RunningOrderVM(signalRService: SignalRService ,  val repo : MainFragmentRe
 
             when (val response = repo.getNewRunningOrders()) {
                 is APICallResult.Success<*> -> {
-                    val responseBody = response.data as NewRunningOrdersResponse
-                    newRunningOrdersLiveData.postValue(responseBody)
+
+                    val data = response.data
+                    if( data is  NewRunningOrdersResponse){
+                        newRunningOrdersLiveData.postValue(data)
+                    }
+                    else
+                        newRunningOrdersLiveData.postValue(null)
                 }
 
                 is APICallResult.Error<*> -> {

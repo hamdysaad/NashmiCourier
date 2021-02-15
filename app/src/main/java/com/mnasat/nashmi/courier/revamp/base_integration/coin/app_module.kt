@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.revamp.base_integration.coin
 
 import base.shgardi.basestructure.data_layer.ApiServiceFactory
+import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.NEW_RUNNING_ORDERS
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiEndpointInterface
 import com.mnasat.nashmi.courier.revamp.base_integration.data.*
 import com.mnasat.nashmi.courier.revamp.order.OrderProcess
@@ -12,54 +13,69 @@ import org.koin.dsl.module
 val appModule: Module = module {
 
     //SignalRService
-    single { SignalRService.getInstance()   }
+    single {
+        LimitAPIIntercepter(
+                arrayOf(
+                        LimitModel(NEW_RUNNING_ORDERS, 2, 7 * 1000)
+//                        , LimitModel("ordering/api/1/Orders/Driver/State", 2, 15 * 1000)
+                )
+        )
+    }
+
+
+    //SignalRService
+    single { SignalRService.getInstance() }
 
     //OrderProcess
-    single { OrderProcess(get() , get())}
+    single { OrderProcess(get(), get()) }
 
-    single { ApiServiceFactory.getService<ApiService>(
-            CourierAppAPIConfig(
-                    get(),
-                    get () ,
-                    get() ,
-                    get() ,
-                    get() ,
-                    get()
-            )
-    ) }//ApiService
+    single {
+        ApiServiceFactory.getService<ApiService>(
+                CourierAppAPIConfig(
+                        get(),
+                        get(),
+                        get(),
+                        get(),
+                        get()
+                )
+        )
+    }//ApiService
 
-     single { ApiServiceFactory.getService<ApiEndpointInterface>(
-             EndPointApiConfig(
-                     get(),
-                    get () ,
-                    get() ,
-                    get() ,
-                    get() ,
-                    get()
-            )
-    ) }//ApiEndpointInterface
+    single {
+        ApiServiceFactory.getService<ApiEndpointInterface>(
+                EndPointApiConfig(
+                        get(),
+                        get(),
+                        get(),
+                        get(),
+                        get()
+                )
+        )
+    }//ApiEndpointInterface
 
 
+    single {
+        NetworkModule.retrofit(
+                get(), //OKHttpClient
+                get(), //Json
+                get(), //Firebase Remote config
+                get() //cheExpiration
+        )
+    }//Retrofit
 
-     single { NetworkModule.retrofit(
-             get(), //OKHttpClient
-             get(), //Json
-             get(), //Firebase Remote config
-            get() //cheExpiration
-     ) }//Retrofit
-
-     single { NetworkModule.okHttpClient(
-             get(), //UnAuthorizeIntercepter
-             get(), //HttpLoggingInterceptor
-             get() //Dispatcher
-     ) }//okHttpClient
+    single {
+        NetworkModule.okHttpClient(
+                get(), //UnAuthorizeIntercepter
+                get(), //HttpLoggingInterceptor
+                get() //Dispatcher
+        )
+    }//okHttpClient
 
     single { NetworkModule.remoteConfig() }//FirebaseRemoteConfig
 
     single { NetworkModule.cheExpiration(get()) }//cheExpiration
 
     single { LogoutUtils(get()) }//LogoutUtils
-
 
 
 }

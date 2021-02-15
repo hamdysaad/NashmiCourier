@@ -11,10 +11,9 @@ class EndPointApiConfig(
         context: Context,
          dispatcher: Dispatcher,
          gson: Gson,
-         remoteConfig: FirebaseRemoteConfig,
-         cacheExpiration: Long,
+         remoteConfig: LimitAPIIntercepter,
          unAuthorizeIntercepter : UnAuthorizeIntercepter
-) : CourierAppAPIConfig(context , dispatcher, gson, remoteConfig, cacheExpiration, unAuthorizeIntercepter) {
+) : CourierAppAPIConfig(context , dispatcher, gson, remoteConfig, unAuthorizeIntercepter) {
 
     override fun <T> getApiService(): Class<T> {
         return ApiEndpointInterface::class.java as Class<T>
