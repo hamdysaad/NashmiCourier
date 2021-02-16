@@ -9,11 +9,17 @@ data class ItemDetailsModel(
         var itemDetails: String? = null,
         var note: String? = null,
         var price: Double = 0.0,
-        var info: LocalizedName = LocalizedName(),
-        var additions: MutableList<LocalizedName>? = null,
-        var options: MutableList<LocalizedName>? = null,
-        var removes: MutableList<LocalizedName>? = null,
-        var skus: MutableList<LocalizedName>? = null
+        var info: LocalizedName? = LocalizedName(),
+        var additions: MutableList<ItemModel>? = null,
+        var options: MutableList<ItemModel>? = null,
+        var removes: MutableList<ItemModel>? = null,
+        var skus: MutableList<ItemModel>? = null
+) : Parcelable
+
+@Parcelize
+data class ItemModel(
+        var id: String? = "",
+        var localizedName: LocalizedName? = LocalizedName()
 ) : Parcelable
 
 @Parcelize

@@ -61,7 +61,7 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
                         if (i == 0) {
                             textOptions = "${mContext.getString(R.string.add)} "
                         }
-                        textOptions += "${item.itemDetailsModel?.additions?.get(i)
+                        textOptions += "${item.itemDetailsModel?.additions?.get(i)?.localizedName
                                 ?.getName()}${if (i != (item.itemDetailsModel?.additions?.size ?: 1) - 1) ", " else ""}"
 
                     }
@@ -75,7 +75,7 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
                         if (i == 0) {
                             textOptions += "${mContext.getString(R.string.without)} "
                         }
-                        textOptions += "${item.itemDetailsModel?.removes?.get(i)
+                        textOptions += "${item.itemDetailsModel?.removes?.get(i)?.localizedName
                                 ?.getName()}${if (i != (item.itemDetailsModel?.removes?.size ?: 1) - 1) ", " else ""}"
 
                     }
