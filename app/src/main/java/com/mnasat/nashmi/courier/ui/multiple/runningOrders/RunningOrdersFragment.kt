@@ -115,7 +115,7 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
 
             layoutNoRunningOrders.visibility = View.GONE
             rvRunningOrders.visibility = View.VISIBLE
-            orders.addAll(it.response?.toMutableList()!!)
+            it.response?.toMutableList()?.let { it1 -> orders.addAll(it1) }
             adapter.notifyDataSetChanged()
         })
 
