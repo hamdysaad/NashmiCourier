@@ -44,7 +44,7 @@ class MainFragmentViewModel(val signalRService: SignalRService , val repo : Main
     }
     val isDriverActiveLiveData = MutableLiveData<IsActiveResponse>()
     val isDriveActiveError = MutableLiveData<Int>()
-    val orderQueueLiveData = MutableLiveData<List<QueueItem>>()
+    val orderQueueLiveData = MutableLiveData<List<QueueItem>?>()
 
 
     val errorMessage = MutableLiveData<String>()
@@ -93,8 +93,12 @@ class MainFragmentViewModel(val signalRService: SignalRService , val repo : Main
             val highestPrice = (filter == OrdersFilter.HIGHEST_PRICE)
             when (val response = repo.getOrderQueue(latitude, longitude, highestPrice)) {
                 is APICallResult.Success<*> -> {
-                    val queueResponse = response.data as OrderQueueResponse
-                    orderQueueLiveData.postValue(queueResponse.response)
+
+                    val data =response.data
+                    if( data is OrderQueueResponse){
+                        orderQueueLiveData.postValue(data.response)
+                    }else
+                        orderQueueLiveData.postValue(null)
                 }
 
                 is APICallResult.Error<*> -> {

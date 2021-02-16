@@ -4,6 +4,7 @@ package com.mnasat.nashmi.courier.revamp.order
 import android.provider.MediaStore
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MediatorLiveData
+import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.data_layer.*
 import com.mnasat.nashmi.courier.model.ShowUserConfirmedModel
 import com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel
@@ -11,6 +12,7 @@ import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.issue_invoice.IssueInvoiceModel
 import com.mnasat.nashmi.courier.repo.repo.BaseRepository
 import com.mnasat.nashmi.courier.revamp.base_integration.data.ApiService
+import com.mnasat.nashmi.courier.revamp.base_integration.data.CourierBasicNetworkBoundResource
 import com.mnasat.nashmi.courier.revamp.home.order_details.AcceptOrderSocketReq
 import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderQueueRequest
 import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderQueueResponse
@@ -19,6 +21,7 @@ import com.mnasat.nashmi.courier.service.signalr.SocketBoundResource
 import com.mnasat.nashmi.courier.socket.*
 import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter
 import com.mnasat.nashmi.courier.utilis.ISSUE_INVOICE
+import retrofit2.Call
 import timber.log.Timber
 
 class OrderRepo(
@@ -28,11 +31,33 @@ class OrderRepo(
 
     fun callGerOrderDetails(it: String): LiveData<Resource<OrderModel?>> {
 
+        val liveData = MutableLiveData<Resource<OrderModel?>>()
+
         val map = HashMap<String, Any>()
 
         map["orderId"] = it
 
-        return object : NetworkBoundResource<OrderModel?, OrderDetailsRes?>(contextProviders) {
+        object  : CourierBasicNetworkBoundResource<OrderModel?, OrderDetailsRes?>(contextProviders){
+            override fun onResource(resource: Resource<OrderModel?>) {
+
+                liveData.postValue(resource)
+            }
+
+            override fun saveCallResult(item: OrderDetailsRes?) {
+                itemsData = item?.response?.order
+            }
+
+            override fun getResult(): OrderModel?  = itemsData
+
+            override fun createCall(): Call<OrderDetailsRes?> {
+                return apiService.getOrderDetailsCall(map)
+            }
+
+        }
+
+        return  liveData
+
+       /* return object : NetworkBoundResource<OrderModel?, OrderDetailsRes?>(contextProviders) {
             override fun createCall(): LiveData<ApiResponse<OrderDetailsRes?>> {
                 return apiService.getOrderDetails(map)
             }
@@ -44,11 +69,13 @@ class OrderRepo(
 
                 //cache orderDetails
             }
-        }.asLiveData()
+        }.asLiveData()*/
     }
 
 
     fun getOrderQueue(request: OrderQueueRequest): LiveData<Resource<MutableList<OrderModel?>?>> {
+
+        val liveData = MutableLiveData<Resource<MutableList<OrderModel?>?>>()
 
 
         val map = LinkedHashMap<String, Any>()
@@ -57,7 +84,30 @@ class OrderRepo(
         map["Location.Longitude"] = request.latLng.longitude
         map["HighestPrice"] = (request.filter == OrdersFilter.HIGHEST_PRICE)
 
-        return object : NetworkBoundResource<MutableList<OrderModel?>?, OrderQueueResponse?>(contextProviders) {
+        object : CourierBasicNetworkBoundResource<MutableList<OrderModel?>?, OrderQueueResponse?>(contextProviders){
+            override fun onResource(resource: Resource<MutableList<OrderModel?>?>) {
+
+                var res = resource
+
+                if(resource.status == Status.ERROR)
+                    res = Resource.success(null)
+
+                liveData.postValue(res)
+            }
+
+            override fun saveCallResult(item: OrderQueueResponse?) {
+                itemsData = item?.response
+            }
+
+            override fun getResult(): MutableList<OrderModel?>?  = itemsData
+
+            override fun createCall(): Call<OrderQueueResponse?> {
+               return  apiService.getOrderQueueAsyncCall(map)
+            }
+
+        }
+
+        /*return object : NetworkBoundResource<MutableList<OrderModel?>?, OrderQueueResponse?>(contextProviders) {
             override fun createCall(): LiveData<ApiResponse<OrderQueueResponse?>> {
                 return MediatorLiveData<ApiResponse<OrderQueueResponse?>>().apply {
 
@@ -79,7 +129,9 @@ class OrderRepo(
             override fun saveCallResult(item: OrderQueueResponse?) {
                 itemsData = item?.response
             }
-        }.asLiveData()
+        }.asLiveData()*/
+
+        return  liveData
 
     }
 

@@ -11,6 +11,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.data_layer.Resource
+import base.shgardi.basestructure.data_layer.Status
 import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentOrderPanelBinding
@@ -224,14 +225,32 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
     }
 
     private fun refresh() {
-        fetchListQueue()
+        orderPanelVM.refresh()
     }
 
     private fun addObservers() {
 
         orderPanelVM.orderQueueRes.observe(viewLifecycleOwner, Observer {
-            mAdapter.currentLatLng = orderPanelVM.currentLocaton
-            orderQueuelistItemsUtils?.updateData(it)
+
+            hideSwipeToRefresh()
+
+            when(it.status){
+
+                Status.LOADING -> showSwipeToRefresh()
+
+                Status.EMPTY , Status.SUCCESS -> {
+
+                    if(it.data != null){
+                        mAdapter.currentLatLng = orderPanelVM.currentLocaton
+                        orderQueuelistItemsUtils?.updateData(it)
+                    }
+
+                }
+
+                else -> {}
+            }
+
+            it ?: return@Observer
         })
 
         orderPanelVM.addOrderToQueueFromSocket.observe(viewLifecycleOwner, Observer {
@@ -250,6 +269,14 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
             orderPanelVM.refresh()
         })
 
+    }
+
+    private fun hideSwipeToRefresh() {
+        binding.swiperefreshOrderPanel.isRefreshing = false
+    }
+
+    private fun showSwipeToRefresh() {
+        binding.swiperefreshOrderPanel.isRefreshing = true
     }
 
     private fun visibleOrderList() {
@@ -287,7 +314,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
             if (filterType != NEARBY) {
                 filterType = NEARBY
                 setTapsBackground(tvNearby, tvHighestPrice, NEARBY, requireActivity())
-                fetchListQueue()
+               refresh()
             }
         }
 
@@ -295,7 +322,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
             if (filterType != HIGHEST_PRICE) {
                 filterType = HIGHEST_PRICE
                 setTapsBackground(tvHighestPrice, tvNearby, HIGHEST_PRICE, requireActivity())
-                fetchListQueue()
+                refresh()
             }
         }
 

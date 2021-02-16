@@ -638,6 +638,7 @@
     <string name="delivery">Delivery</string>
     <string name="value">Value</string>
     <string name="paid_through_wallet_to_store">Paid through wallet to Store</string>
+    <string name="api_limit_msg">"Wait for (%s seconds) to load "</string>
 
 </resources>
 

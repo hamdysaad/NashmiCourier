@@ -144,7 +144,11 @@ class OrderPanelViewModel(val orderRepo: OrderRepo, val repo : MainFragmentRepo,
             latitude = latLng.latitude
             longitude = latLng.longitude
         }
-        orderQueueReqLD.value = OrderQueueRequest(latLng, filter)
+
+        if(orderQueueReqLD.value == null){
+            orderQueueReqLD.value = OrderQueueRequest(latLng, filter)
+        }
+
     }
 
     fun refresh() {

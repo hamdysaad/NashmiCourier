@@ -4,6 +4,8 @@ import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Transformations
 import androidx.lifecycle.ViewModel
+import base.shgardi.basestructure.data_layer.Resource
+import base.shgardi.basestructure.data_layer.Status
 import com.google.android.gms.maps.model.LatLng
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.model.ShowUserConfirmedModel
@@ -80,6 +82,11 @@ class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderPro
 
     val initializeOrderRes = Transformations.map(orderDetailsRes) {
         Timber.e("status ${it.status}")
+
+        if(it.status == Status.EMPTY){
+            return@map orderProcess.initializeOrderProcess(Resource.Companion.error<OrderModel>(null))
+        }
+
         orderModel = it.data
         it.data?.items?.forEach { orderItemModel: OrderItemModel ->
            orderItemModel.itemDetailsModel =  Parser.parseItemDetails(orderItemModel.itemDetail ?: "")
@@ -159,7 +166,10 @@ class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderPro
 
     fun initializeOrder(orderId: String) {
         Timber.e("orderid $orderId")
-        initializwOrderLivedata.value = orderId
+
+        if(initializwOrderLivedata.value != orderId){
+            initializwOrderLivedata.value = orderId
+        }
     }
 
     fun resubmitChangeOrderStatus() {
@@ -181,7 +191,7 @@ class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderPro
 
     fun refreshOrder() {
         Timber.e("TestingUpdate")
-        orderModel?.id?.let { initializeOrder(it) }
+        orderModel?.id?.let { initializwOrderLivedata.value = it}
     }
 
     fun sendUpdateLocation(latLng: LatLng?) {
