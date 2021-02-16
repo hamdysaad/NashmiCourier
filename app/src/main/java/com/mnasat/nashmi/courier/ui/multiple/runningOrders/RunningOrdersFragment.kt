@@ -68,7 +68,7 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     }
 
     fun refresh() {
-        getRunningOrders()
+        runningOrderVM.refreshRunningOrders()
     }
 
     private fun addObservers() {

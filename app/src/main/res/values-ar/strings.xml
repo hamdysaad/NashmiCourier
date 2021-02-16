@@ -658,4 +658,7 @@
     <string name="user_name_">اسم العميل</string>
     <string name="total_delivery_fee">اجمالي سعر التوصيل %s</string>
     <string name="paid_through_wallet_to_store">المدفوع من خلال المحفظة للمتجر</string>
+    <string name="api_limit_msg">"انتظر(%s ثانية) للتحميل
+
+"</string>
 </resources>

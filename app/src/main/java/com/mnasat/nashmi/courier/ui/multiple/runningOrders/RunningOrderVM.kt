@@ -58,6 +58,8 @@ class RunningOrderVM(signalRService: SignalRService ,  val repo : MainFragmentRe
 
     fun getNewRunningOrders() {
 
+        if(newRunningOrdersLiveData.value?.response != null) return
+
         clearMessageChat()
 
         viewModelScope.launch(Dispatchers.IO) {
@@ -80,6 +82,14 @@ class RunningOrderVM(signalRService: SignalRService ,  val repo : MainFragmentRe
         }
     }
 
+
+    fun refreshRunningOrders(){
+        newRunningOrdersLiveData.value?.response = null
+
+        getNewRunningOrders()
+
+
+    }
 
     fun clearMessageChat() {
         messagesChatMap.clear()

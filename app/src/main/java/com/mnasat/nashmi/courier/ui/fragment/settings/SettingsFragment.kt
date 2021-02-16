@@ -154,6 +154,8 @@ class SettingsFragment : BaseFragment() {
 
             hideDialogLoading()
 
+            it?: return@Observer
+
             if(it?.response?.isEmpty() == true){
                 val logoutDialog = LogoutDialog()
                 logoutDialog.showDialog(requireActivity(), object : LogoutDialog.LogoutDialogListener {

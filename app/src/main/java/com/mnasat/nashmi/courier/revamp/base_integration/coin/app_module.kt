@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.revamp.base_integration.coin
 
 import base.shgardi.basestructure.data_layer.ApiServiceFactory
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.NEW_RUNNING_ORDERS
+import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.ORDER_QUEUE
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiEndpointInterface
 import com.mnasat.nashmi.courier.revamp.base_integration.data.*
 import com.mnasat.nashmi.courier.revamp.order.OrderProcess
@@ -16,8 +17,9 @@ val appModule: Module = module {
     single {
         LimitAPIIntercepter(
                 arrayOf(
-                        LimitModel(NEW_RUNNING_ORDERS, 2, 7 * 1000)
-//                        , LimitModel("ordering/api/1/Orders/Driver/State", 2, 15 * 1000)
+                        LimitModel(NEW_RUNNING_ORDERS, 1, 10 * 1000)
+                        , LimitModel("ordering/api/1/Orders/Driver/State", 2, 10 * 1000)
+                        , LimitModel(ORDER_QUEUE, 2, 10 * 1000)
                 )
         )
     }

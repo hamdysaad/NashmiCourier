@@ -49,6 +49,9 @@ import kotlinx.android.synthetic.main.normal_order_proccess_layout.*
 import kotlinx.android.synthetic.main.system_integration_order_proccess_layout.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
+import java.util.*
+import kotlin.collections.ArrayList
+import kotlin.collections.HashMap
 
 const val NO_EXTRA_PRODUCT_ON_ROAD = "0.0"
 const val PICKUP_LOCATION_MARKER = 2
@@ -163,6 +166,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                     order?.id?.let {
                         orderProcessViewModel.orderRepo.callGerOrderDetails(it).observe(viewLifecycleOwner, Observer {
                             hideDialogLoading()
+
+                            it ?: return@Observer
 
                             when (it.status) {
                                 Status.LOADING -> showDialogLoading()
@@ -902,8 +907,18 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
                     updateOrderStateView(it.data)
                 }
-                else -> showSuccessMsgDialog(it.message) {
-                    activity?.onBackPressed()
+                else -> {
+
+
+                    if(it.message.isNullOrEmpty()){
+                        context?.let { it1 -> doToast(it1,  String.format(Locale.ENGLISH , getString(R.string.api_limit_msg) , 10)) }
+                        activity?.onBackPressed()
+                        return@Observer
+                    }
+
+                    showSuccessMsgDialog(it.message ) {
+                        activity?.onBackPressed()
+                    }
                 }
             }
         })

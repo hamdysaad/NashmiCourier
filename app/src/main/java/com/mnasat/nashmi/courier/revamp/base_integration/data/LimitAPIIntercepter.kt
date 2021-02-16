@@ -5,11 +5,14 @@ import android.os.Handler
 import android.os.Looper
 import base.shgardi.basestructure.App
 import base.shgardi.basestructure.utils.ToastUtils
+import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.utilis.doToast
 import okhttp3.*
 import org.koin.core.KoinComponent
 import timber.log.Timber
+import java.util.*
+import kotlin.collections.HashMap
 
 class LimitAPIIntercepter  constructor(val array  : Array<LimitModel>) : Interceptor, KoinComponent {
 
@@ -33,14 +36,14 @@ class LimitAPIIntercepter  constructor(val array  : Array<LimitModel>) : Interce
             Timber.e("LIMISTED ")
 
             Handler(Looper.getMainLooper()).post {
-                App.appInstance?.applicationContext?.let { doToast(it, "api ${limitModel.path} exceeded ${limitModel.limit} times") }
+                App.appInstance?.applicationContext?.let { doToast(it, String.format(Locale.ENGLISH , it.getString(R.string.api_limit_msg) , limitModel.duration / 1000)) }
 
             }
 
 
             return Response.Builder()
                     .request(request)
-                    .body(ResponseBody.create(MediaType.parse("text/json") , ""))
+                    .body(ResponseBody.create(MediaType.parse("text/json") , "{}"))
                     .protocol(Protocol.HTTP_1_1)
                     .code(204)
                     .message("you exceeded the limit requests")
