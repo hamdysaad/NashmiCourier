@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.newInvoice.model
 
-import com.mnasat.nashmi.courier.revamp.order.newItemDetails.NewItemDetailsModel
+import com.mnasat.nashmi.courier.revamp.order.ItemDetailsModel
 
 class Item(
         var extraPrice: Double? = 0.0,
@@ -12,6 +12,6 @@ class Item(
         var note: String? = "",
         var orderId: String? = "",
         var quantity: Int? = 0,
-        var itemDetailsModel: NewItemDetailsModel? = null
+        var itemDetailsModel: ItemDetailsModel? = null
 
 )

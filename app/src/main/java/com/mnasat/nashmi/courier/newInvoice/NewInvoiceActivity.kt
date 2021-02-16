@@ -20,10 +20,6 @@ import com.mnasat.nashmi.courier.newInvoice.model.CustomDetails
 import com.mnasat.nashmi.courier.newInvoice.model.Item
 import com.mnasat.nashmi.courier.newInvoice.model.Order
 import com.mnasat.nashmi.courier.revamp.order.OrderType
-import com.mnasat.nashmi.courier.revamp.order.newItemDetails.NewItemDetailsModel
-import com.mnasat.nashmi.courier.revamp.order.newItemDetails.ProductAddition
-import com.mnasat.nashmi.courier.revamp.order.newItemDetails.ProductInfo
-import com.mnasat.nashmi.courier.revamp.order.newItemDetails.ProductRemove
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_order_details.*
 import kotlinx.android.synthetic.main.new_invoice_details_card.*
@@ -136,7 +132,7 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
         if (!order?.items.isNullOrEmpty())
             order?.items?.forEach {
                 it.itemDetailsModel = Parser.parseItemDetails(it.itemDetail
-                        ?: "") 
+                        ?: "")
 
                 if (it.isExtra == true)
                     extraItems.add(it) else items.add(it)
