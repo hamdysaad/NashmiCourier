@@ -58,14 +58,21 @@ class RunningOrderVM(signalRService: SignalRService ,  val repo : MainFragmentRe
 
     fun getNewRunningOrders() {
 
+        if(newRunningOrdersLiveData.value?.response != null) return
+
         clearMessageChat()
 
         viewModelScope.launch(Dispatchers.IO) {
 
             when (val response = repo.getNewRunningOrders()) {
                 is APICallResult.Success<*> -> {
-                    val responseBody = response.data as NewRunningOrdersResponse
-                    newRunningOrdersLiveData.postValue(responseBody)
+
+                    val data = response.data
+                    if( data is  NewRunningOrdersResponse){
+                        newRunningOrdersLiveData.postValue(data)
+                    }
+                    else
+                        newRunningOrdersLiveData.postValue(null)
                 }
 
                 is APICallResult.Error<*> -> {
@@ -75,6 +82,14 @@ class RunningOrderVM(signalRService: SignalRService ,  val repo : MainFragmentRe
         }
     }
 
+
+    fun refreshRunningOrders(){
+        newRunningOrdersLiveData.value?.response = null
+
+        getNewRunningOrders()
+
+
+    }
 
     fun clearMessageChat() {
         messagesChatMap.clear()
