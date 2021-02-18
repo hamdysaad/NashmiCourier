@@ -55,28 +55,28 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
             } else {
                 var textOptions = ""
 
-                if (!item.itemDetailsModel?.productAdditions.isNullOrEmpty()) {
+                if (!item.itemDetailsModel?.additions.isNullOrEmpty()) {
                     holder.tvOptions.visibility = View.VISIBLE
-                    for (i in item.itemDetailsModel?.productAdditions?.indices!!) {
+                    for (i in item.itemDetailsModel?.additions?.indices!!) {
                         if (i == 0) {
                             textOptions = "${mContext.getString(R.string.add)} "
                         }
-                        textOptions += "${item.itemDetailsModel?.productAdditions?.get(i)
-                                ?.getName()}${if (i != (item.itemDetailsModel?.productAdditions?.size ?: 1) - 1) ", " else ""}"
+                        textOptions += "${item.itemDetailsModel?.additions?.get(i)?.localizedName
+                                ?.getName()}${if (i != (item.itemDetailsModel?.additions?.size ?: 1) - 1) ", " else ""}"
 
                     }
                 }
 
-                if (!item.itemDetailsModel?.productRemoves.isNullOrEmpty()) {
+                if (!item.itemDetailsModel?.removes.isNullOrEmpty()) {
                     holder.tvOptions.visibility = View.VISIBLE
                     if (textOptions.isNotEmpty())
                         textOptions += " \n"
-                    for (i in item.itemDetailsModel?.productRemoves?.indices!!) {
+                    for (i in item.itemDetailsModel?.removes?.indices!!) {
                         if (i == 0) {
                             textOptions += "${mContext.getString(R.string.without)} "
                         }
-                        textOptions += "${item.itemDetailsModel?.productRemoves?.get(i)
-                                ?.getName()}${if (i != (item.itemDetailsModel?.productRemoves?.size ?: 1) - 1) ", " else ""}"
+                        textOptions += "${item.itemDetailsModel?.removes?.get(i)?.localizedName
+                                ?.getName()}${if (i != (item.itemDetailsModel?.removes?.size ?: 1) - 1) ", " else ""}"
 
                     }
 
@@ -87,8 +87,8 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
             }
         }
 
-        holder.tvDetails.text = if ((!item.itemDetailsModel?.productInfo?.getName().isNullOrEmpty()) && orderType == OrderType.FOOD)
-            item.itemDetailsModel?.productInfo?.getName() else item.name
+        holder.tvDetails.text = if ((!item.itemDetailsModel?.info?.getName().isNullOrEmpty()) && orderType == OrderType.FOOD)
+            item.itemDetailsModel?.info?.getName() else item.name
 
         holder.tvQuantity.text = items[position].quantity.toString()
         val imageUrl = if (items[position].imageUrl?.contains("OrderItemsImages") == true)

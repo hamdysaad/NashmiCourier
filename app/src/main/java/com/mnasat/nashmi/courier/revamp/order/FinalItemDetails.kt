@@ -1,0 +1,32 @@
+package com.mnasat.nashmi.courier.revamp.order
+
+import android.os.Parcelable
+import com.mnasat.nashmi.courier.utilis.getAppLanguage
+import kotlinx.android.parcel.Parcelize
+
+@Parcelize
+data class ItemDetailsModel(
+        var itemDetails: String? = null,
+        var note: String? = null,
+        var price: Double = 0.0,
+        var info: LocalizedName? = LocalizedName(),
+        var additions: MutableList<ItemModel>? = null,
+        var options: MutableList<ItemModel>? = null,
+        var removes: MutableList<ItemModel>? = null,
+        var skus: MutableList<ItemModel>? = null
+) : Parcelable
+
+@Parcelize
+data class ItemModel(
+        var id: String? = "",
+        var localizedName: LocalizedName? = LocalizedName()
+) : Parcelable
+
+@Parcelize
+data class LocalizedName(
+        var ar: String = "",
+        var en: String = ""
+) : Parcelable {
+    fun getName() = if (getAppLanguage() == "en-US") en else ar
+
+}

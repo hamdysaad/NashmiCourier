@@ -6,7 +6,6 @@ import com.google.gson.Gson
 import com.google.gson.JsonNull
 import com.google.gson.JsonObject
 import com.google.gson.reflect.TypeToken
-import com.mnasat.nashmi.courier.data.Courier
 import com.mnasat.nashmi.courier.model.compensation.create.request.CompensationAttachment
 import com.mnasat.nashmi.courier.model.compensation.create.request.CreateCompensationRequest
 import com.mnasat.nashmi.courier.model.compensation.details.CompensationDetailsResponse
@@ -16,8 +15,7 @@ import com.mnasat.nashmi.courier.model.compensation.policy.CompensationPoliciesR
 import com.mnasat.nashmi.courier.model.compensation.questions.GetCompensationQuestionsResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.*
 import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
-import com.mnasat.nashmi.courier.model.queue.QueueItem
-import com.mnasat.nashmi.courier.revamp.order.newItemDetails.NewItemDetailsModel
+import com.mnasat.nashmi.courier.revamp.order.ItemDetailsModel
 import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.compensation.bean.*
 import com.mnasat.nashmi.courier.ui.supportChat.model.ReceiveMessageResponse
@@ -392,12 +390,12 @@ object Parser {
 
     }
 
-    fun parseItemDetails(itemDetail: String): NewItemDetailsModel? {
-        val type: Type = object : TypeToken<NewItemDetailsModel>() {}.type
+    fun parseItemDetails(itemDetail: String): ItemDetailsModel? {
+        val type: Type = object : TypeToken<ItemDetailsModel>() {}.type
         return try {
             Gson().fromJson(itemDetail, type)
         } catch (e: Exception) {
-            NewItemDetailsModel()
+            ItemDetailsModel()
         }
     }
 }
