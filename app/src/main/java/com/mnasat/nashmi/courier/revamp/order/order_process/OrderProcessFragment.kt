@@ -980,6 +980,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         orderProcessViewModel.userOrderPaidConfirmation.observe(viewLifecycleOwner, Observer {
             try {
 
+                it ?: return@Observer
+
                 orderProcessViewModel.refreshOrder()
 
             } catch (e: Exception) {
