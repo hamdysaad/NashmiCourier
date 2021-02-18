@@ -30,13 +30,13 @@ fun getFirebaseToken(callback: (String?) -> Unit) {
 var cacheExpiration: Long? =null
 fun initFireBaseRemoteConfig() : FirebaseRemoteConfig {
     val remoteConfig : FirebaseRemoteConfig = FirebaseRemoteConfig.getInstance()
-    remoteConfig.setDefaults(R.xml.remote_config_defaults)
-    val isUsingDeveloperMode = remoteConfig.info.configSettings.isDeveloperModeEnabled
-    cacheExpiration = if (isUsingDeveloperMode) {
-        0
-    } else {
-        1800 // 30min in seconds.
-    }
+    remoteConfig.setDefaultsAsync(R.xml.remote_config_defaults)
+//    val isUsingDeveloperMode = remoteConfig.info.configSettings
+//    cacheExpiration = if (isUsingDeveloperMode) {
+//        0
+//    } else {
+//        1800 // 30min in seconds.
+//    }
     return remoteConfig
 }
 

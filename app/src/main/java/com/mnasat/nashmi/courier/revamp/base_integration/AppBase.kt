@@ -6,6 +6,7 @@ import base.shgardi.basestructure.App
 import base.shgardi.basestructure.App_base.data.ApiConstants
 import base.shgardi.basestructure.App_base.data.LogoutCallback
 import base.shgardi.basestructure.base.FlavorType
+import base.shgardi.basestructure.huawei.push_notification.PushNotificationHandler
 import base.shgardi.basestructure.localization.LocaleHelper
 import com.mnasat.nashmi.courier.BuildConfig
 import org.koin.core.module.Module
@@ -61,6 +62,10 @@ open class AppBase : App() {
 
     override fun getModulesList(): List<Module> {
         return listOf(appModule , viewModelModule , repoModule)
+    }
+
+    override fun getNotificationHandler(): PushNotificationHandler {
+        TODO("Not yet implemented")
     }
 
     override fun attachBase(base: Context?): Context? {

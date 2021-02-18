@@ -61,18 +61,6 @@ class MainFragment : BaseFragment() {
         model.listenSocketMethods()
     }
 
-    private fun getCurrentLocation() {
-        FusedLocationUtils(requireActivity()).requestLocationUpdates()?.observe(this, Observer {
-
-//            Toast.makeText(context , "MainFragment updateLocation ${it.toString()}" , Toast.LENGTH_LONG).show() // Todo will be removed
-
-
-            currentLatLng = LatLng(it.latitude, it.longitude)
-            model.getOrderQueue(it.latitude, it.longitude)
-            sendCurrentLocation(currentLatLng)
-        })
-    }
-
 
     private fun addObservers() {
 
@@ -106,7 +94,6 @@ class MainFragment : BaseFragment() {
     override fun onResume() {
         super.onResume()
         initUI()
-        getCurrentLocation()
     }
 
     private fun initViewPager() {

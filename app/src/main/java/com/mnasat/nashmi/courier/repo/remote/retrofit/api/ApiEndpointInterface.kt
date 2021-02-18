@@ -1,5 +1,7 @@
 package com.mnasat.nashmi.courier.repo.remote.retrofit.api
 
+import androidx.lifecycle.LiveData
+import base.shgardi.basestructure.data_layer.ApiResponse
 import com.mnasat.nashmi.courier.model.IntegrationSettings
 import com.mnasat.nashmi.courier.model.appVersion.AppVersionResponse
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangePasswordResponse
@@ -366,5 +368,8 @@ interface ApiEndpointInterface {
             @Query("Location.Longitude") longitude: Double?,
             @Query("highestPrice") highestPrice: Boolean?)
             : Deferred<Response<OrderQueueResponse>>
+
+    @GET(ApiUrls.NEW_RUNNING_ORDERS)
+    fun getNewRunningOrdersLD(): LiveData<ApiResponse<NewRunningOrdersResponse?>>
 
 }

@@ -4,6 +4,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import android.view.View
 import androidx.activity.viewModels
@@ -15,6 +16,7 @@ import com.appizona.yehiahd.fastsave.FastSave
 import com.crashlytics.android.Crashlytics
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.perf.FirebasePerformance
+import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
@@ -88,7 +90,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
                 GlobalScope.launch(Dispatchers.Main) {
                     if (!isSessionValidate())
                         return@launch
-                    Handler().postDelayed({
+                    Handler(Looper.getMainLooper()).postDelayed({
                         Timber.d( "calling check validation from oncreate")
                         finalCheck()
                     }, SPLASH_DISPLAY_LENGTH.toLong())
@@ -138,6 +140,11 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
     override fun onResume() {
         super.onResume()
         checkNotificationAction()
+
+        if(BuildConfig.DEBUG) {
+            lastAppVersionLiveData.postValue(true)
+            return
+        }
 
         GlobalScope.launch(Dispatchers.Main) {
             isLatestVersion()
@@ -195,6 +202,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
 
     private suspend fun isLatestVersion() {
         try {
+
             val response = viewModel.getVersion()
 
             response ?: return

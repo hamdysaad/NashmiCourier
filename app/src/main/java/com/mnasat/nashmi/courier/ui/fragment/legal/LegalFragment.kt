@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.core.content.ContextCompat
+import base.shgardi.basestructure.utils.openWebViewActivity
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
@@ -34,18 +35,18 @@ class LegalFragment : Fragment(), View.OnClickListener {
 
             tvTermsAndConditions -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    openWebViewActivity(driverTerms!!, getString(R.string.terms_and_conditions), activity!!)
+                    openWebViewActivity(driverTerms!!, getString(R.string.terms_and_conditions), requireActivity())
                     remoteConfig.fetch(cacheExpiration!!)
-                    remoteConfig.activateFetched()
+                    remoteConfig.activate()
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
                 }
             }
             tvPrivacyPolicy -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    openWebViewActivity(driverPrivacy!!, getString(R.string.privacy_policy), activity!!)
+                    openWebViewActivity(driverPrivacy!!, getString(R.string.privacy_policy), requireActivity())
                     remoteConfig.fetch(cacheExpiration!!)
-                    remoteConfig.activateFetched()
+                    remoteConfig.activate()
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
                 }
@@ -53,9 +54,9 @@ class LegalFragment : Fragment(), View.OnClickListener {
 
             tvLocationInformation -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    openWebViewActivity(driverAbout!!, getString(R.string.location_information), activity!!)
+                    openWebViewActivity(driverAbout!!, getString(R.string.location_information), requireActivity())
                     remoteConfig.fetch(cacheExpiration!!)
-                    remoteConfig.activateFetched()
+                    remoteConfig.activate()
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
                 }

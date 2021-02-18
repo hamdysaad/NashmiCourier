@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.service.signalr
 
-import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.App_base.auth.Auth
 import base.shgardi.basestructure.App_base.auth.AuthData
 import base.shgardi.basestructure.App_base.data.UnAuthorizeIntercepter
@@ -15,6 +14,7 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.SOCKET_URL
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.service.signalr.extenstions.initialListener
 import com.mnasat.nashmi.courier.socket.SOCKET_TAG
+import com.mnasat.nashmi.courier.utilis.SingleLiveEvent
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
 import kotlinx.coroutines.Dispatchers
@@ -42,32 +42,32 @@ open class SignalRService : KoinComponent {
 
     private var hubConnection: com.microsoft.signalr.HubConnection? = null
 
-    val receivedOrder by lazy { MutableLiveData<OrderModel?>() }
-    val receiveMessage by lazy { MutableLiveData<JsonObject?>() }
-    val orderStatusUpdated by lazy { MutableLiveData<Resource<OrderModel?>>() }
+    val receivedOrder by lazy { SingleLiveEvent<OrderModel?>() }
+    val receiveMessage by lazy { SingleLiveEvent<JsonObject?>() }
+    val orderStatusUpdated by lazy { SingleLiveEvent<Resource<OrderModel?>>() }
     val orderHitMap by lazy { PublishSubject.create<JsonObject?>() }
     val orderDecline by lazy { PublishSubject.create<JsonObject?>() }
-    val orderDismissed by lazy { MutableLiveData<String?>() }
-    val orderedCanceled by lazy { MutableLiveData<String?>() }
-    val storeOrderCanceled by lazy { MutableLiveData<String?>() }
-    val orderDropOffUpdated by lazy { MutableLiveData<String?>() }
-    val invoiceIssued by lazy { MutableLiveData<Resource<JsonObject?>>() }
+    val orderDismissed by lazy { SingleLiveEvent<String?>() }
+    val orderedCanceled by lazy { SingleLiveEvent<String?>() }
+    val storeOrderCanceled by lazy { SingleLiveEvent<String?>() }
+    val orderDropOffUpdated by lazy { SingleLiveEvent<String?>() }
+    val invoiceIssued by lazy { SingleLiveEvent<Resource<JsonObject?>>() }
     val invoiceIssuedUpdated by lazy { PublishSubject.create<JsonObject?>() }
-    val closeOrderBySystem by lazy { MutableLiveData<String?>() }
+    val closeOrderBySystem by lazy { SingleLiveEvent<String?>() }
     val orderReassignedBySupport by lazy { PublishSubject.create<JsonObject?>() }
     val receiveListQueue by lazy { PublishSubject.create<JsonObject?>() }
-    val removeOrderFromListQueue by lazy { MutableLiveData<String?>() }
-    val itemAddedToListQueue by lazy { MutableLiveData<JsonObject?>() }
-    val addToOrderQueue by lazy { MutableLiveData<OrderModel?>() }
-    val addToHitMap by lazy { MutableLiveData<MutableMap<String, LatLng>?>() }
-    val driverAcceptedOrder by lazy { MutableLiveData<Resource<Boolean?>>() }
-    val userOrderDeliveredConfirmation by lazy { MutableLiveData<JsonObject?>() }
-    val userOrderPaymentTypeUpdated by lazy { MutableLiveData<JsonObject?>() }
-    val userOrderPaidConfirmation by lazy { MutableLiveData<JsonObject?>() }
+    val removeOrderFromListQueue by lazy { SingleLiveEvent<String?>() }
+    val itemAddedToListQueue by lazy { SingleLiveEvent<JsonObject?>() }
+    val addToOrderQueue by lazy { SingleLiveEvent<OrderModel?>() }
+    val addToHitMap by lazy { SingleLiveEvent<MutableMap<String, LatLng>?>() }
+    val driverAcceptedOrder by lazy { SingleLiveEvent<Resource<Boolean?>>() }
+    val userOrderDeliveredConfirmation by lazy { SingleLiveEvent<JsonObject?>() }
+    val userOrderPaymentTypeUpdated by lazy { SingleLiveEvent<JsonObject?>() }
+    val userOrderPaidConfirmation by lazy { SingleLiveEvent<JsonObject?>() }
 
 
     companion object {
-        val connected = MutableLiveData<Boolean>()
+        val connected = SingleLiveEvent<Boolean>()
         private var instance: SignalRService? = null
         var connectionId: String = ""
 

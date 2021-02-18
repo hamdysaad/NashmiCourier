@@ -136,7 +136,7 @@ fun customTextView(view: TextView, activity: Activity, remoteConfig: FirebaseRem
         override fun onClick(widget: View) {
             openWebViewActivity(driverTerms, activity.getString(R.string.terms_and_conditions), activity)
             remoteConfig.fetch(cacheExpiration!!)
-            remoteConfig.activateFetched()
+            remoteConfig.activate()
         }
     }, spanTxt.length - txt2.length, spanTxt.length, 0)
     spanTxt.append(" ")
@@ -147,7 +147,7 @@ fun customTextView(view: TextView, activity: Activity, remoteConfig: FirebaseRem
         override fun onClick(widget: View) {
             openWebViewActivity(driverPrivacy, activity.getString(R.string.policy_of_privacy), activity)
             remoteConfig.fetch(cacheExpiration!!)
-            remoteConfig.activateFetched()
+            remoteConfig.activate()
         }
     }, spanTxt.length - txt4.length, spanTxt.length, 0)
     view.movementMethod = LinkMovementMethod.getInstance()
