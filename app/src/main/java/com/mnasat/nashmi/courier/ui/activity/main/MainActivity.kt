@@ -11,6 +11,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
+import android.os.Looper
 import android.provider.Settings
 import android.view.Menu
 import android.view.MenuItem
@@ -37,7 +38,6 @@ import com.google.android.gms.maps.model.LatLng
 import com.google.android.material.navigation.NavigationView
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.adapters.SideMenuAdapter
 import com.mnasat.nashmi.courier.data.GeneralConfig
 import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.fcm.FCMManager
@@ -56,6 +56,7 @@ import com.mnasat.nashmi.courier.revamp.ConnectivityLiveData
 import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.revamp.home.map.MapHomeFragment
 import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderPanelFragment
+import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderPanelViewModel
 import com.mnasat.nashmi.courier.revamp.order.OrderContants
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessFragment
@@ -89,6 +90,8 @@ import com.mnasat.nashmi.courier.ui.fragment.personalprofile.PersonalProfileFrag
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
+import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter
+import com.mnasat.nashmi.courier.ui.multiple.runningOrders.RunningOrderVM
 import com.mnasat.nashmi.courier.ui.multiple.runningOrders.RunningOrdersFragment
 import com.mnasat.nashmi.courier.ui.supportChat.model.FloatingButtonObserver
 import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
@@ -157,6 +160,9 @@ open class MainActivity : BaseActivity(),
     val mainFragmentModel by viewModel<MainFragmentViewModel>()
     val walletVM by viewModel<WalletVM>()
 
+    val runningOrderVM by viewModel<RunningOrderVM>()
+    private val orderPanelVM by viewModel<OrderPanelViewModel>()
+
 
     override fun onPersonalProfileFragmentInteraction(user: User) {
         setImage(user.profilePictureUrl, ivProfilePicture!!, applicationContext)
@@ -202,7 +208,7 @@ open class MainActivity : BaseActivity(),
         try {
             val notificationType = FastSave.getInstance().getString(NOTIFICATION_TYPE, "")
 
-            Handler().postDelayed({
+            Handler(Looper.getMainLooper()).postDelayed({
                 when (notificationType) {
                     NotificationType.CHAT_MESSAGE -> {
 
@@ -373,13 +379,6 @@ open class MainActivity : BaseActivity(),
         popUpFragment()
     }
 
-    companion object {
-        var isFcmSent = false
-        var isNotificationChat = false
-        var isOrderFinished = true
-        var isBankAccountFragment = false
-        var instance: MainActivity? = null
-    }
 
     var user: User = User()
 
@@ -430,9 +429,6 @@ open class MainActivity : BaseActivity(),
                 SignalRService.getInstance()?.reconnect()
         })
 
-
-        detectCurrentLocation()
-
         setContentView(R.layout.courier_activity_main)
         instance = this
 
@@ -480,12 +476,26 @@ open class MainActivity : BaseActivity(),
         ib_menu_main_fragment.setOnClickListener(this)
         ibNotification.setOnClickListener(this)
 
+        fetchOrderQueue()
+
+        refreshCurrentOrders()
+
     }
 
+    fun fetchOrderQueue(filter: Int = OrdersFilter.NEARBY) {
 
-    private fun detectCurrentLocation() {
-        fusedLocation = FusedLocation(this)
-        fusedLocation?.getLocation { }
+        getCurrentLocation {
+
+            if(it == null){
+                doToast(this , getString(R.string.need_open_location))
+            }
+
+            orderPanelVM.currentLocaton = it
+
+            val latLng = it.let { it?.latitude?.let { it1 -> LatLng(it1, it?.longitude) } }
+
+            orderPanelVM.getOrderQueue(latLng, filter)
+        }
     }
 
     private fun addObserve() {
@@ -603,6 +613,10 @@ open class MainActivity : BaseActivity(),
 
     override fun onResume() {
         super.onResume()
+
+        registerRefreshOrderPanelBroadcast(true)
+        registerCurrentOrdersBroadcast(true)
+
 
         registerBroadcastUpdateWallet()
 
@@ -755,7 +769,8 @@ open class MainActivity : BaseActivity(),
     override fun onPause() {
         super.onPause()
 
-
+        registerRefreshOrderPanelBroadcast(false)
+        registerCurrentOrdersBroadcast(false)
         registerBroadcastUpdateWallet(false)
 
 
@@ -1287,7 +1302,7 @@ open class MainActivity : BaseActivity(),
                 if (NetworkingUtils.isNetworkConnected) {
                     makeCall(this, callUs!!)
                     remoteConfig.fetch(cacheExpiration!!)
-                    remoteConfig.activateFetched()
+                    remoteConfig.activate()
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
             }
@@ -1350,8 +1365,78 @@ open class MainActivity : BaseActivity(),
 
     }
 
-    fun refreshRunningOrder() {
-        runningOrderFragment?.refresh()
+    val refreshOrderPanelBroadcast = object : BroadcastReceiver() {
+        override fun onReceive(p0: Context?, p1: Intent?) {
+            Timber.e("onReceive ${p1?.getIntExtra(EXTRA_ORDER_FILTER , OrdersFilter.NEARBY)}")
+            val filter =  p1?.getIntExtra(EXTRA_ORDER_FILTER , OrdersFilter.NEARBY)  ?:  OrdersFilter.NEARBY
+            fetchOrderQueue(filter)
+        }
+    }
+
+    val refreshCurrentOrdersBroadcast = object : BroadcastReceiver() {
+        override fun onReceive(p0: Context?, p1: Intent?) {
+            refreshCurrentOrders()
+        }
+    }
+
+    private fun refreshCurrentOrders() {
+        runningOrderVM.refreshRunningOrders()
+    }
+
+    fun registerRefreshOrderPanelBroadcast(b: Boolean) {
+
+        Timber.e("registerRefreshOrderPanelBroadcast $b")
+
+        try {
+
+            if (b)
+                registerReceiver(refreshOrderPanelBroadcast, IntentFilter(refreshOrderPanelAction))
+            else
+                unregisterReceiver(refreshOrderPanelBroadcast)
+
+        } catch (ex: Exception) {
+            ex.printStackTrace()
+        }
+    }
+
+    fun registerCurrentOrdersBroadcast(b: Boolean) {
+
+        Timber.e("registerCurrentOrdersBroadcast $b")
+
+        try {
+
+            if (b)
+                registerReceiver(refreshCurrentOrdersBroadcast, IntentFilter(refreshCurrentOrdersAction))
+            else
+                unregisterReceiver(refreshCurrentOrdersBroadcast)
+
+        } catch (ex: Exception) {
+            ex.printStackTrace()
+        }
+    }
+
+    companion object{
+
+        var isFcmSent = false
+        var isNotificationChat = false
+        var isOrderFinished = true
+        var isBankAccountFragment = false
+        var instance: MainActivity? = null
+
+        const val refreshCurrentOrdersAction = "refresh_current_orders__action"
+        const val refreshOrderPanelAction = "refresh_order_panel_action"
+        const val EXTRA_ORDER_ID = "extra_order_id"
+        const val EXTRA_ORDER_FILTER = "extra_order_filter"
+
+        fun sendRefreshOrderPanelBoradCast(context: Context?, orderFilter : Int = OrdersFilter.NEARBY) {
+            context?.sendBroadcast(Intent(refreshOrderPanelAction).apply {
+                putExtra(EXTRA_ORDER_FILTER, orderFilter)
+            })
+        }
+
+        fun sendRefreshCurrentOrdersBoradCast(context: Context?) {
+            context?.sendBroadcast(Intent(refreshCurrentOrdersAction).apply {})
+        }
     }
 }
 

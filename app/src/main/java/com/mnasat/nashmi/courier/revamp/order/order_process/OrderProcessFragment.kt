@@ -870,6 +870,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     private fun observeLiveData() {
 
         orderProcessViewModel.orderStatusUpdateListener.observe(viewLifecycleOwner, Observer {
+
+            MainActivity.sendRefreshCurrentOrdersBoradCast(context)
+
             if (it.data?.orderUpdateBySupport == true) {
                 orderProcessViewModel.orderModel?.orderUpdateBySupport = false
                 if (it.data?.isOrderCompleted() == true) {
@@ -877,6 +880,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                     return@Observer
                 }
                 orderProcessViewModel.refreshOrder()
+
             }
         })
 
@@ -938,7 +942,10 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
                 Status.LOADING -> showDialogLoading()
 
-                Status.SUCCESS -> updateOrderStateView(it.data)
+                Status.SUCCESS -> {
+                    MainActivity.sendRefreshCurrentOrdersBoradCast(context)
+                    updateOrderStateView(it.data)
+                }
 
                 Status.ERROR -> showErrorMsgDialog(it.message)
 
@@ -948,8 +955,13 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         orderProcessViewModel.invoiceIssued.observe(viewLifecycleOwner, Observer {
 
+
+
             when (it.status) {
-                Status.SUCCESS -> changeStatusBtnBahavoir = defaultChangeStatusBtnBahavoir
+                Status.SUCCESS -> {
+                    changeStatusBtnBahavoir = defaultChangeStatusBtnBahavoir
+                    MainActivity.sendRefreshCurrentOrdersBoradCast(context)
+                }
                 else -> {
                 }
             }
@@ -957,6 +969,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         })
 
         orderProcessViewModel.orderDropOffUpdated.observe(viewLifecycleOwner, Observer {
+
+            MainActivity.sendRefreshCurrentOrdersBoradCast(context)
+
             if (it == orderProcessViewModel.orderModel?.id) {
                 orderProcessViewModel.refreshOrder()
             }
@@ -964,6 +979,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         orderProcessViewModel.userOrderPaidConfirmation.observe(viewLifecycleOwner, Observer {
             try {
+
+                it ?: return@Observer
 
                 orderProcessViewModel.refreshOrder()
 
@@ -973,6 +990,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         orderProcessViewModel.orderDeliveredConfirmation.observe(viewLifecycleOwner, Observer {
             try {
+                MainActivity.sendRefreshCurrentOrdersBoradCast(context)
                 updateOrderStateView(it)
             } catch (e: Exception) {
             }
@@ -1086,6 +1104,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
     private fun orderCenceled() {
+        MainActivity.sendRefreshCurrentOrdersBoradCast(context)
         orderProcessViewModel.finishOrder()
         mainActivity?.onBackPressed()
     }

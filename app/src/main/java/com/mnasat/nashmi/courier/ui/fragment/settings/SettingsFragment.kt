@@ -12,6 +12,9 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.addCallback
+import androidx.lifecycle.observe
+import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.utils.ToastUtils
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
@@ -122,7 +125,7 @@ class SettingsFragment : BaseFragment() {
         RxView.clicks(aboutUsContainer).subscribe {
             openWebViewActivity(driverAbout!!, getString(R.string.about_us), requireActivity())
             remoteConfig.fetch(cacheExpiration!!)
-            remoteConfig.activateFetched()
+            remoteConfig.activate()
         }
 
         RxView.clicks(notificationSoundContainer).subscribe {
@@ -148,25 +151,6 @@ class SettingsFragment : BaseFragment() {
             onLogoutClick()
         }
 
-
-
-        runningOrderVM.newRunningOrdersLiveData.observe(viewLifecycleOwner , androidx.lifecycle.Observer {
-
-            hideDialogLoading()
-
-            it?: return@Observer
-
-            if(it?.response?.isEmpty() == true){
-                val logoutDialog = LogoutDialog()
-                logoutDialog.showDialog(requireActivity(), object : LogoutDialog.LogoutDialogListener {
-                    override fun onLogout() {
-                        model.logout()
-                    }
-                })
-            }else
-                Toast.makeText(activity, getString(R.string.you_must_complete_order), Toast.LENGTH_SHORT).show()
-        })
-
         model.isLoggedOut.observe(viewLifecycleOwner, androidx.lifecycle.Observer { isLoggedOut ->
             doLogout(isLoggedOut!!)
         })
@@ -175,9 +159,29 @@ class SettingsFragment : BaseFragment() {
 
     private fun onLogoutClick() {
 
-        checkInternetConnection{
-            showDialogLoading()
-            runningOrderVM.getNewRunningOrders()
+        runningOrderVM.getRunningOrdersLd().observe(viewLifecycleOwner){
+
+            hideDialogLoading()
+
+            when(it.status){
+
+
+                Status.LOADING -> showDialogLoading()
+
+                Status.SUCCESS -> {
+                    if(it.data?.response?.isEmpty() == true){
+                        val logoutDialog = LogoutDialog()
+                        logoutDialog.showDialog(requireActivity(), object : LogoutDialog.LogoutDialogListener {
+                            override fun onLogout() {
+                                model.logout()
+                            }
+                        })
+                    }else
+                        Toast.makeText(activity, getString(R.string.you_must_complete_order), Toast.LENGTH_SHORT).show()
+                }
+
+                else -> ToastUtils.showErrorToast(requireActivity(), it.message ?: getString(R.string.anErrorOccured))
+            }
         }
     }
 

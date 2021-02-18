@@ -13,12 +13,14 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.Window
 import android.widget.Button
+import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.lifecycle.Observer
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.utils.ToastUtils
 import base.shgardi.basestructure.wallet.WalletVM
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.mnasat.nashmi.courier.R
@@ -30,6 +32,7 @@ import com.mnasat.nashmi.courier.revamp.charge_wallet.CourierChargeWalletActivit
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.AvailableServicesDialog
+import com.mnasat.nashmi.courier.ui.dialogs.LogoutDialog
 import com.mnasat.nashmi.courier.ui.fragment.wallet.transaction.TransactionDetailsActivity
 import com.mnasat.nashmi.courier.ui.multiple.runningOrders.RunningOrderVM
 import com.mnasat.nashmi.courier.utilis.*
@@ -174,13 +177,20 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
         runningOrderVM.newRunningOrdersLiveData.observe(viewLifecycleOwner, androidx.lifecycle.Observer {
 
             hideDialogLoading()
-            numberOfOrders = it?.response?.size ?: 0
 
-            binding.walletFragment = this@WalletFragment
-            /* if (it?.response?.isEmpty() == true) {
 
-                 return@Observer
-             }*/
+            when(it.status){
+
+                Status.LOADING -> showDialogLoading()
+
+                Status.SUCCESS -> {
+                    numberOfOrders = it?.data?.response?.size ?: 0
+                    binding.walletFragment = this@WalletFragment
+
+                }
+
+                else -> ToastUtils.showErrorToast(requireActivity(), it.message ?: getString(R.string.anErrorOccured))
+            }
 
         })
 

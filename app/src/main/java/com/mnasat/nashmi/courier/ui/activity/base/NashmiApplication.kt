@@ -25,6 +25,7 @@ import com.mnasat.nashmi.courier.fcm.FCMManager.subscribeMainTopic
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.revamp.base_integration.AppBase
+import com.mnasat.nashmi.courier.revamp.base_integration.LifecycleApp
 import com.mnasat.nashmi.courier.service.signalr.connectivity.NetworkSchedulerService
 import com.mnasat.nashmi.courier.utilis.CHANNEL_ID
 import com.mnasat.nashmi.courier.utilis.INSTABUG_ID
@@ -32,7 +33,7 @@ import io.reactivex.plugins.RxJavaPlugins
 import timber.log.Timber
 
 
-class NashmiApplication : AppBase() {
+class NashmiApplication : LifecycleApp() {
 
 
     companion object {

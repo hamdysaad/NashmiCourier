@@ -21,7 +21,7 @@ object NetworkModule {
 
     fun remoteConfig(): FirebaseRemoteConfig {
         val remoteConfig = FirebaseRemoteConfig.getInstance()
-        remoteConfig.setDefaults(R.xml.remote_config_defaults)
+        remoteConfig.setDefaultsAsync(R.xml.remote_config_defaults)
         return remoteConfig
     }
 
@@ -68,13 +68,16 @@ object NetworkModule {
 
 
     fun cheExpiration(remoteConfig: FirebaseRemoteConfig): Long {
-        val isUsingDeveloperMode = remoteConfig.info.configSettings.isDeveloperModeEnabled
+       /* val isUsingDeveloperMode = remoteConfig.info.configSettings.isDeveloperModeEnabled
 
         return if (isUsingDeveloperMode) {
             0
         } else {
             1800 // 30 min in seconds.
-        }
+        }*/
+
+
+        return 1800
     }
 
 

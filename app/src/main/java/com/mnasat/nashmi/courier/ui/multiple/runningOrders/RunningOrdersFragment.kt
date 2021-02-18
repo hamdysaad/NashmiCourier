@@ -10,6 +10,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.lifecycle.Observer
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
+import base.shgardi.basestructure.data_layer.Status
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.mlsdev.animatedrv.AnimatedRecyclerView
@@ -32,12 +33,9 @@ import timber.log.Timber
 
 class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAdapter.OnOrderClickListener {
 
-    val orderProcessViewModel by viewModel<OrderProcessViewModel>()
-
     private var orders = mutableListOf<Response>()
 
-    private val mainFragmentModel by sharedViewModel<MainFragmentViewModel>()
-    private val runningOrderVM by viewModel<RunningOrderVM>()
+    private val runningOrderVM by sharedViewModel<RunningOrderVM>()
 
     private lateinit var adapter: RunningOrdersAdapter
 
@@ -57,8 +55,6 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
 
         initSwipeToRefresh()
 
-        getRunningOrders()
-
         displayNoRunningOrders()
 
     }
@@ -68,15 +64,11 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     }
 
     fun refresh() {
-        runningOrderVM.refreshRunningOrders()
+        MainActivity.sendRefreshCurrentOrdersBoradCast(context)
     }
 
     private fun addObservers() {
 
-
-//        runningOrderVM.receiveMessage.observe(viewLifecycleOwner, Observer {
-////            runningOrderVM.onRecieveMessage(it)
-//        })
 
         runningOrderVM.messageBadgesCount.observe(viewLifecycleOwner, Observer {
             adapter.addChatMessageBadges(it)
@@ -102,28 +94,36 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
 
         runningOrderVM.newRunningOrdersLiveData.observe(viewLifecycleOwner, Observer {
 
-            swipeRefreshLayout.isRefreshing = false
+            when(it.status){
 
-            it ?: return@Observer
+                Status.LOADING -> swipeRefreshLayout.isRefreshing = false
 
-            orders.clear()
+                Status.SUCCESS -> {
+                    if (it.data?.response?.isEmpty() == true ) {
+                        displayNoRunningOrders()
+                        return@Observer
+                    }
 
-            if (it.response?.isEmpty() == true) {
-                displayNoRunningOrders()
-                return@Observer
+                    orders.clear()
+
+                    layoutNoRunningOrders.visibility = View.GONE
+                    rvRunningOrders.visibility = View.VISIBLE
+                    orders.addAll(it.data?.response?.toMutableList()!!)
+                    adapter.notifyDataSetChanged()
+                }
+
+                else -> {
+
+
+                }
             }
 
-            layoutNoRunningOrders.visibility = View.GONE
-            rvRunningOrders.visibility = View.VISIBLE
-            orders.addAll(it.response?.toMutableList()!!)
-            adapter.notifyDataSetChanged()
         })
 
     }
 
     private fun getRunningOrders() {
-//        swipeRefreshLayout.isRefreshing = true
-        runningOrderVM.getNewRunningOrders()
+        MainActivity.sendRefreshCurrentOrdersBoradCast(context)
     }
 
     private fun displayNoRunningOrders() {

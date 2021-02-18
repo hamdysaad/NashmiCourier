@@ -658,6 +658,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
             Status.SUCCESS -> {
                 navigateToOrderProcess(it.data)
+                MainActivity.sendRefreshOrderPanelBoradCast(context)
             }
 
             else -> {

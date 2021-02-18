@@ -22,6 +22,7 @@ import com.mnasat.nashmi.courier.newInvoice.model.Order
 import com.mnasat.nashmi.courier.revamp.order.OrderType
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_order_details.*
+import kotlinx.android.synthetic.main.close_order_toolbar.*
 import kotlinx.android.synthetic.main.new_invoice_details_card.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.util.*
@@ -77,11 +78,17 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
 
                 }
                 else -> {
+                    doToast(this , String.format(Locale.ENGLISH , getString(R.string.api_limit_msg )  , 10 ))
+                    finish()
                 }
             }
         })
 
+
+        ivBack?.setOnClickListener { onBackPressed() }
+
     }
+
 
 
     private fun initMap() {

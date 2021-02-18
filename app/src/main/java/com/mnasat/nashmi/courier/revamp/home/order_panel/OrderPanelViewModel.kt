@@ -134,20 +134,19 @@ class OrderPanelViewModel(val orderRepo: OrderRepo, val repo : MainFragmentRepo,
                     errorMessage.postValue(response.toErrorMessage().toString())
                 }
             }
-
         }
     }
 
 
-    fun getOrderQueue(latLng: LatLng, filter: Int = OrdersFilter.NEARBY) {
+    fun getOrderQueue(latLng: LatLng?, filter: Int = OrdersFilter.NEARBY) {
         currentLocaton = Location("").apply {
-            latitude = latLng.latitude
-            longitude = latLng.longitude
+            latitude = latLng?.latitude ?: 0.0
+            longitude = latLng?.longitude ?: 0.0
         }
 
-        if(orderQueueReqLD.value == null){
-            orderQueueReqLD.value = OrderQueueRequest(latLng, filter)
-        }
+
+        orderQueueReqLD.value = OrderQueueRequest(latLng, filter)
+
 
     }
 

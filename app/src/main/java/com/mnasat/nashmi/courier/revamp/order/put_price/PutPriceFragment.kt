@@ -133,10 +133,7 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
     }
 
     private fun refreshRunningOrders() {
-        Log.d("TestingGoBack", "triggered ")
-
-        if (activity is MainActivity)
-            (activity as MainActivity).refreshRunningOrder()
+        MainActivity.sendRefreshCurrentOrdersBoradCast(context)
     }
 
 

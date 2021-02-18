@@ -5,6 +5,13 @@ apply plugin: 'kotlin-android-extensions'
 apply plugin: 'com.google.firebase.firebase-perf'
 apply plugin: 'kotlin-kapt'
 apply plugin: 'com.jakewharton.butterknife'
+apply plugin: 'com.google.gms.google-services'
+apply plugin: 'com.huawei.agconnect'
+
+
+//Apply the Crashlytics Gradle plugin
+apply plugin: 'com.google.firebase.crashlytics'
+
 
 def QA = 0
 
@@ -15,8 +22,8 @@ android {
         applicationId "com.mnasat.nashmi.courier"
         minSdkVersion 21
         targetSdkVersion 30
-        versionCode 19 // 89
-        versionName "1.53" // 3.53
+        versionCode  79 //19
+        versionName  "3.53" // "1.53"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -121,6 +128,15 @@ dependencies {
     implementation 'com.google.firebase:firebase-inappmessaging-display:19.0.7'
     implementation 'com.google.firebase:firebase-analytics:17.4.2'
 
+    // Import the BoM for the Firebase platform
+    implementation platform('com.google.firebase:firebase-bom:26.5.0')
+
+    // Declare the dependencies for the Crashlytics and Analytics libraries
+    // When using the BoM, you don't specify versions in Firebase library dependencies
+    implementation 'com.google.firebase:firebase-crashlytics'
+    implementation 'com.google.firebase:firebase-analytics'
+
+
     //Navigation
     def nav_version = "2.3.0-beta01"
     implementation "androidx.navigation:navigation-fragment-ktx:$nav_version"// use -ktx for Kotlin
@@ -189,7 +205,7 @@ dependencies {
 
     //signalR
     implementation 'com.microsoft.signalr:signalr:3.0.0'
-    implementation group: 'org.slf4j', name: 'slf4j-android', version: '1.7.7'
+//    implementation group: 'org.slf4j', name: 'slf4j-android', version: '1.7.7'
 
 
     implementation 'com.google.firebase:firebase-crash:16.2.1'
@@ -298,7 +314,7 @@ dependencies {
     implementation 'com.jakewharton.timber:timber:4.7.1'
 
     //base
-    def coreModule = "com.github.Shgardi:ShgardiBase:v2.0.5"
+    def coreModule = "com.github.Shgardi:ShgardiBase:v3.0.3"
     implementation "$coreModule"
 
     //multidex
@@ -313,4 +329,3 @@ dependencies {
 repositories {
     mavenCentral()
 }
-apply plugin: 'com.google.gms.google-services'
