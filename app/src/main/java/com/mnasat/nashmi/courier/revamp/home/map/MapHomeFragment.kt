@@ -33,7 +33,7 @@ import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.revamp.charge_wallet.CourierChargeWalletActivity
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.OrderStateEnum
-import com.mnasat.nashmi.courier.revamp.order.order_details.OrderDetailsAdapter
+import com.mnasat.nashmi.courier.revamp.order.order_process.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.dialogs.DisallowedToAcceptOrderDialog
 import com.mnasat.nashmi.courier.ui.dialogs.LocationDeterminedLaterDialog

@@ -39,6 +39,7 @@ class OrderDetailsAdapter(var items: ArrayList<OrderItemModel>,
         holder.tvQuantity.text = items[position].quantity.toString()
 
         holder.tvDetails.text = items[position].name
+
         val imageUrl = if (items[position].imageUrl?.contains("OrderItemsImages") == true)
             orderingURL + items[position].imageUrl
         else
