@@ -18,9 +18,9 @@ val appModule: Module = module {
     single {
         LimitAPIIntercepter(
                 arrayOf(
-                        LimitModel(NEW_RUNNING_ORDERS, 2, 10 * 1000)
-                        , LimitModel("ordering/api/1/Orders/Driver/State", 5, 10 * 1000)
-                        , LimitModel(ORDER_QUEUE, 2, 10 * 1000)
+                        LimitModel(NEW_RUNNING_ORDERS, 10, 20 * 1000)
+                        , LimitModel("ordering/api/1/Orders/Driver/State", 30, 60 * 1000)
+                        , LimitModel(ORDER_QUEUE, 5, 10 * 1000)
                 )
         )
     }
