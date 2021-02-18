@@ -83,6 +83,7 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
                 }
                 val note =
                         if (!item.note.isNullOrEmpty()) "\n ${mContext.getString(R.string.notes)}: ${item.note}" else ""
+                if (note.isNotEmpty()) holder.tvOptions.visibility = View.VISIBLE
                 holder.tvOptions.text = textOptions.plus(note)
             }
         }
