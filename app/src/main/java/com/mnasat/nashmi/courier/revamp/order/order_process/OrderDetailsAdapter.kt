@@ -38,7 +38,10 @@ class OrderDetailsAdapter(var items: ArrayList<OrderItemModel>,
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.tvQuantity.text = items[position].quantity.toString()
 
-        holder.tvDetails.text = items[position].name
+
+        holder.tvDetails.text = if ((!items[position].itemDetailsModel?.getName().isNullOrEmpty()) && orderType == OrderType.FOOD)
+            items[position].itemDetailsModel?.getName() else items[position].name
+
 
         val imageUrl = if (items[position].imageUrl?.contains("OrderItemsImages") == true)
             orderingURL + items[position].imageUrl

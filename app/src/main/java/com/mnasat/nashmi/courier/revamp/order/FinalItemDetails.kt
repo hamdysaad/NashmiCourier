@@ -14,7 +14,9 @@ data class ItemDetailsModel(
         var options: MutableList<ItemModel>? = null,
         var removes: MutableList<ItemModel>? = null,
         var skus: MutableList<ItemModel>? = null
-) : Parcelable
+) : Parcelable {
+    fun getName(): String? = "${info?.getName()} ${skus?.get(0)?.localizedName?.getName()}"
+}
 
 @Parcelize
 data class ItemModel(

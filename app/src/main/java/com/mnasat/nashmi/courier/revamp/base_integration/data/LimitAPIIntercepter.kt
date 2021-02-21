@@ -34,10 +34,10 @@ class LimitAPIIntercepter  constructor(val array  : Array<LimitModel>) : Interce
 
             Timber.e("LIMISTED ")
 
-            Handler(Looper.getMainLooper()).post {
-                App.appInstance?.applicationContext?.let { doToast(it, String.format(Locale.ENGLISH , it.getString(R.string.api_limit_msg) , limitModel.duration / 1000)) }
-
-            }
+//            Handler(Looper.getMainLooper()).post {
+//                App.appInstance?.applicationContext?.let { doToast(it, String.format(Locale.ENGLISH , it.getString(R.string.api_limit_msg) , limitModel.duration / 1000)) }
+//
+//            }
 
 
             return Response.Builder()

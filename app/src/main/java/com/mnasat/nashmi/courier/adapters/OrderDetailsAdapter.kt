@@ -88,8 +88,8 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
             }
         }
 
-        holder.tvDetails.text = if ((!item.itemDetailsModel?.info?.getName().isNullOrEmpty()) && orderType == OrderType.FOOD)
-            item.itemDetailsModel?.info?.getName() else item.name
+        holder.tvDetails.text = if ((!item.itemDetailsModel?.getName().isNullOrEmpty()) && orderType == OrderType.FOOD)
+            item.itemDetailsModel?.getName() else item.name
 
         holder.tvQuantity.text = items[position].quantity.toString()
         val imageUrl = if (items[position].imageUrl?.contains("OrderItemsImages") == true)

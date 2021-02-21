@@ -6,6 +6,7 @@ import com.google.gson.Gson
 import com.google.gson.JsonNull
 import com.google.gson.JsonObject
 import com.google.gson.reflect.TypeToken
+import com.mnasat.nashmi.courier.model.MyCustomDropoff
 import com.mnasat.nashmi.courier.model.compensation.create.request.CompensationAttachment
 import com.mnasat.nashmi.courier.model.compensation.create.request.CreateCompensationRequest
 import com.mnasat.nashmi.courier.model.compensation.details.CompensationDetailsResponse
@@ -38,6 +39,15 @@ object Parser {
                 null
         } catch (e: Exception) {
             return null
+        }
+    }
+
+    fun handleOrderDropOff(dropoff: String): String?{
+        val type: Type = object : TypeToken<MyCustomDropoff>() {}.type
+        return try {
+            (Gson().fromJson(dropoff, type) as? MyCustomDropoff)?.addressDetails
+        }catch (e : Exception){
+            dropoff
         }
     }
 

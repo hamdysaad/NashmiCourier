@@ -52,6 +52,11 @@ class OrderPanelAdapterV1(
                     ll_dropoff_distance.visibility = View.VISIBLE
                     ll_integration_determined_later.visibility = View.GONE
                 }
+                ivStore.setImageResource(R.drawable.ic_store_location)
+            } else {
+                ll_dropoff_distance.visibility = View.VISIBLE
+                ll_integration_determined_later.visibility = View.GONE
+                ivStore.setImageResource(R.drawable.ic_store_location)
             }
             if (item?.orderType == OrderType.INTEGRATION) {
                 ivStore.setImageResource(R.drawable.bask)

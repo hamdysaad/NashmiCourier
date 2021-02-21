@@ -64,7 +64,7 @@ class MyOrdersRecyclerAdapter(var myOrderList: ArrayList<Item>, var mContext: Co
             OrderType.GROCERY -> mContext.getString(R.string.nearest_pharmacy)
             else -> myOrderList[position].pickupDetails
         }
-        holder.tvDistination.text = myOrderList[position].dropOffDetails
+        holder.tvDistination.text = myOrderList[position].handleDropOffDetails()
         holder.tvRecived.text = setOrderStatusText(myOrderList[position].orderStatus.toString(), mContext)
 
         val ORDER_STATUS = myOrderList[position].orderStatus.toString()

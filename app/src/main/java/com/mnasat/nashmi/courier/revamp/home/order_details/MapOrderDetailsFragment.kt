@@ -63,6 +63,10 @@ class MapOrderDetailsFragment : MapHomeFragment(), OnMapReadyCallback, FragmentL
 
                 Status.SUCCESS -> {
                     model.orderModel = it.data
+                    model.orderModel?.items?.forEach {
+                        it.itemDetailsModel = Parser.parseItemDetails(it.itemDetail
+                                ?: "")
+                    }
                     if(it.data?.orderType == OrderType.INTEGRATION.type){
                         model.orderModel?.deliveryFee = deliveryFeeFromOrderQueue
                         it.data?.deliveryFee = deliveryFeeFromOrderQueue
