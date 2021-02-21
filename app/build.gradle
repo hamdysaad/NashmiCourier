@@ -26,6 +26,9 @@ android {
         versionName  "3.55"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        resConfigs "en", "ar"
+
     }
 
 
