@@ -13,6 +13,16 @@ class IDCardFragment : BaseFragment<FragmentIDCardBinding>() {
     private var mListener: AuthNavigationListener? = null
 
     override fun initUI(savedInstanceState: Bundle?) {
+        binding.btnNextFrag.setOnClickListener {
+            if (!validate())
+                return@setOnClickListener
+
+            mListener?.onNavigate()
+        }
+
+        binding.btnBackFrag.setOnClickListener {
+            mListener?.onBack()
+        }
     }
 
     override fun onAttach(context: Context) {
@@ -20,6 +30,10 @@ class IDCardFragment : BaseFragment<FragmentIDCardBinding>() {
         if (context is AuthNavigationListener) {
             mListener = context
         }
+    }
+
+    private fun validate(): Boolean {
+        return false
     }
 
 }

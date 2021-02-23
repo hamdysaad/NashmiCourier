@@ -675,4 +675,7 @@
     <string name="please_take_a_clear_photo_of_the_id_card_face">التقط صورة واضحة لهويتك (الامامية)</string>
     <string name="please_take_a_clear_photo_of_the_id_card_back">التقط صورة واضحة لهويتك (الخلفية)</string>
     <string name="retake_photo">إعادة تصوير</string>
+    <string name="upload">رفع</string>
+    <string name="driving_liscence">رخصة القيادة</string>
+    <string name="live_photo_with_your_id">صورة لك مع هويتك</string>
 </resources>

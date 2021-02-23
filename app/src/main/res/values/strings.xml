@@ -652,6 +652,9 @@
     <string name="please_take_a_clear_photo_of_the_id_card_face">Please, Take a clear photo of the ID Card face</string>
     <string name="please_take_a_clear_photo_of_the_id_card_back">Please, Take a clear photo of the ID Card back</string>
     <string name="retake_photo">Retake Photo</string>
+    <string name="upload">Upload</string>
+    <string name="driving_liscence">Driving License</string>
+    <string name="live_photo_with_your_id">Live Photo with your ID</string>
 
 </resources>
 
