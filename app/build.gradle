@@ -2,7 +2,7 @@
 apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-android-extensions'
-apply plugin: 'com.google.firebase.firebase-perf'
+//apply plugin: 'com.google.firebase.firebase-perf'
 apply plugin: 'kotlin-kapt'
 apply plugin: 'com.jakewharton.butterknife'
 apply plugin: 'com.google.gms.google-services'
@@ -317,7 +317,7 @@ dependencies {
     implementation 'com.jakewharton.timber:timber:4.7.1'
 
     //base
-    def coreModule = "com.github.Shgardi:ShgardiBase:v3.0.3"
+    def coreModule = "com.github.Shgardi:ShgardiBase:v3.1.0"
     implementation "$coreModule"
 
     //multidex
