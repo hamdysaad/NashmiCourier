@@ -648,6 +648,10 @@
     <string name="profile_reviewed_successfully">Your profile is reviewed successfully, And you have got a verification badge.</string>
     <string name="congratulation">Congratulations</string>
     <string name="personal_info">Personal Info</string>
+    <string name="id_card">ID Card</string>
+    <string name="please_take_a_clear_photo_of_the_id_card_face">Please, Take a clear photo of the ID Card face</string>
+    <string name="please_take_a_clear_photo_of_the_id_card_back">Please, Take a clear photo of the ID Card back</string>
+    <string name="retake_photo">Retake Photo</string>
 
 </resources>
 

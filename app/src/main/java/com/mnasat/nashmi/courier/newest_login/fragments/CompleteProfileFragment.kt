@@ -4,18 +4,19 @@ import android.content.Context
 import android.os.Bundle
 import android.util.Patterns
 import android.view.View
-import android.widget.Toast
 import base.shgardi.basestructure.base.BaseFragment
 import base.shgardi.basestructure.base.authentication.completeProfile.User
 import base.shgardi.basestructure.base.authentication.completeProfile.dialog.SelectGenderDialog
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentCompleteProfileBinding
+import com.mnasat.nashmi.courier.newest_login.AuthNavigationListener
 import com.mnasat.nashmi.courier.utilis.GENDER_FEMALE
 import com.mnasat.nashmi.courier.utilis.GENDER_MALE
 import com.mnasat.nashmi.courier.utilis.ImageHandlerSelection
 import com.mnasat.nashmi.courier.utilis.doToast
 
 class CompleteProfileFragment : BaseFragment<FragmentCompleteProfileBinding>() {
+    private var mListener: AuthNavigationListener? = null
 
     private var imageHandlerSelection: ImageHandlerSelection? = null
     var gender: String? = null
@@ -106,10 +107,19 @@ class CompleteProfileFragment : BaseFragment<FragmentCompleteProfileBinding>() {
         }, gender)
     }
 
+
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+        if (context is AuthNavigationListener) {
+            mListener = context
+        }
+    }
+
     fun validateAndNavigate() {
-        if (!validate())
-            return
-        // todo do fragment transaction
+       /* if (!validate())
+            return*/
+
+        mListener?.onNavigate()
     }
 
 }
