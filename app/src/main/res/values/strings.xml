@@ -641,6 +641,9 @@
     <string name="api_limit_msg">"Wait for (%s seconds) to load "</string>
     <string name="profile_update">Profile Update</string>
     <string name="please_update_your_profile_to_avoid_account_suspension">Please update your profile to avoid account suspension</string>
+    <string name="waiting_for_review">Waiting for Review</string>
+    <string name="thank_you_your_submission_has_been_received_and_is_in_review_you_will_be_notified_via_sms_stay_tuned_for_our_confirmation">Thank You! Your submission has been received and is In review, you will be notified via SMS Stay tuned for our confirmation.</string>
+    <string name="okay">Okay</string>
 
 </resources>
 
