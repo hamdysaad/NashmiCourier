@@ -647,6 +647,7 @@
     <string name="welcome_message_review_success">Welcome, %s, Your profile has been created successfully, You are a verified courier now, Congrats!Enjoy using the Shgardi app.</string>
     <string name="profile_reviewed_successfully">Your profile is reviewed successfully, And you have got a verification badge.</string>
     <string name="congratulation">Congratulations</string>
+    <string name="personal_info">Personal Info</string>
 
 </resources>
 

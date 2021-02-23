@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.newest_login.dialogs
 
+import android.app.Dialog
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
@@ -12,20 +13,20 @@ import kotlinx.android.synthetic.main.dialog_waiting_for_review.*
 
 object WaitingForReviewDialog {
 
-    var dialog: BottomSheetDialog? = null
+    var dialog: Dialog? = null
 
     fun showDialog(context: Context) {
 
-        dialog = BottomSheetDialog(context)
+        dialog = Dialog(context)
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog?.setContentView(R.layout.dialog_waiting_for_review)
 
         dialog?.btnConfirm?.setOnClickListener {
-            dialog?.dismissWithAnimation
+            dialog?.dismiss()
         }
 
         dialog?.ivCloseDialog?.setOnClickListener {
-            dialog?.dismissWithAnimation
+            dialog?.dismiss()
         }
 
         val window = dialog?.window

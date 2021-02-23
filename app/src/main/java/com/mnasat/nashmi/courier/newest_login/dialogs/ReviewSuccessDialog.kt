@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.newest_login.dialogs
 
+import android.app.Dialog
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
@@ -14,11 +15,11 @@ import kotlinx.android.synthetic.main.dialog_review_success.*
 import kotlinx.android.synthetic.main.layout_courier_image.*
 
 object ReviewSuccessDialog {
-    var dialog: BottomSheetDialog? = null
+    var dialog: Dialog? = null
 
     fun showDialog(context: Context, reviewType: ReviewSuccessVariation) {
 
-        dialog = BottomSheetDialog(context)
+        dialog = Dialog(context)
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog?.setContentView(R.layout.dialog_review_success)
 
@@ -42,11 +43,11 @@ object ReviewSuccessDialog {
         }
 
         dialog?.btnConfirm?.setOnClickListener {
-            dialog?.dismissWithAnimation
+            dialog?.dismiss()
         }
 
         dialog?.ivCloseDialog?.setOnClickListener {
-            dialog?.dismissWithAnimation
+            dialog?.dismiss()
         }
 
         val window = dialog?.window
