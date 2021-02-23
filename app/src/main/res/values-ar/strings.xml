@@ -658,7 +658,7 @@
     <string name="user_name_">اسم العميل</string>
     <string name="total_delivery_fee">اجمالي سعر التوصيل %s</string>
     <string name="paid_through_wallet_to_store">المدفوع من خلال المحفظة للمتجر</string>
-    <string name="api_limit_msg">"انتظر(%s ثانية) للتحميل
-
-"</string>
+    <string name="api_limit_msg">"انتظر(%s ثانية) للتحميل"</string>
+    <string name="profile_update">تحديث الملف الشخصي</string>
+    <string name="please_update_your_profile_to_avoid_account_suspension">برجاء تحديث الملف الشخصي, منعا لتعليق الحساب</string>
 </resources>

@@ -639,6 +639,8 @@
     <string name="value">Value</string>
     <string name="paid_through_wallet_to_store">Paid through wallet to Store</string>
     <string name="api_limit_msg">"Wait for (%s seconds) to load "</string>
+    <string name="profile_update">Profile Update</string>
+    <string name="please_update_your_profile_to_avoid_account_suspension">Please update your profile to avoid account suspension</string>
 
 </resources>
 
