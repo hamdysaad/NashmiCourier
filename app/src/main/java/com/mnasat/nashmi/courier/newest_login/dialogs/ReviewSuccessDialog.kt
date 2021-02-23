@@ -16,15 +16,30 @@ import kotlinx.android.synthetic.main.layout_courier_image.*
 object ReviewSuccessDialog {
     var dialog: BottomSheetDialog? = null
 
-    fun showDialog(context: Context, name: String? = null, image: String? = null) {
+    fun showDialog(context: Context, reviewType: ReviewSuccessVariation) {
 
         dialog = BottomSheetDialog(context)
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog?.setContentView(R.layout.dialog_review_success)
 
-        setImage(image, (dialog?.iv_courier_image as? ImageView) ?: return, context)
+        when (reviewType) {
+            is ReviewSuccessVariation.WelcomeToShgardi -> {
+                dialog?.tvReviewSuccess?.text = String.format(context.getString(R.string.welcome_message_review_success), reviewType.name)
+                setImage(reviewType.image, (dialog?.iv_courier_image as? ImageView)
+                        ?: return, context)
+                dialog?.btnConfirm?.text = context.getString(R.string.start_shgardi)
+                dialog?.tvDialogTitle?.text = context.getString(R.string.welcome_to_shgardi)
 
-        dialog?.tvReviewSuccess?.text = String.format(context.getString(R.string.welcome_message_review_success), name)
+
+            }
+            is ReviewSuccessVariation.ReviewedSuccessfully -> {
+                dialog?.tvReviewSuccess?.text = context.getString(R.string.profile_reviewed_successfully)
+                setImage(reviewType.image, (dialog?.iv_courier_image as? ImageView)
+                        ?: return, context)
+                dialog?.btnConfirm?.text = context.getString(R.string.confirm)
+                dialog?.tvDialogTitle?.text = context.getString(R.string.congratulation)
+            }
+        }
 
         dialog?.btnConfirm?.setOnClickListener {
             dialog?.dismissWithAnimation
@@ -46,5 +61,10 @@ object ReviewSuccessDialog {
         if (dialog?.isShowing == false)
             dialog?.show()
 
+    }
+
+    sealed class ReviewSuccessVariation {
+        class WelcomeToShgardi(val name: String? = null, val image: String? = null) : ReviewSuccessVariation()
+        class ReviewedSuccessfully(val image: String? = null) : ReviewSuccessVariation()
     }
 }

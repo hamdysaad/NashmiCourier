@@ -668,4 +668,6 @@
 ترقبوا تأكيدنا</string>
     <string name="okay">تأكيد</string>
     <string name="welcome_message_review_success">مرحبا ، %s تم إنشاء حسابك الشخصي بنجاح ,أنت مندوب معتمد الآن ، تهانينا أستمتع بأستخدام تطبيق شقردي</string>
+    <string name="profile_reviewed_successfully"> تم مراجعة ملفك بنجاح وحصلت على شارة الاعتماد</string>
+    <string name="congratulation">تهانينا</string>
 </resources>
