@@ -152,8 +152,8 @@
                         <option name="values">
                           <map>
                             <entry key="assetSourceType" value="FILE" />
-                            <entry key="outputName" value="ic_waiting_for_review" />
-                            <entry key="sourceFile" value="C:\Users\george\Desktop\waiting_for_review\android\drawable\security_on_amico.svg" />
+                            <entry key="outputName" value="ic_shgardi_badge" />
+                            <entry key="sourceFile" value="C:\Users\george\Desktop\ic_shgardi_badge\android\drawable\group_6629.svg" />
                           </map>
                         </option>
                       </PersistentState>
