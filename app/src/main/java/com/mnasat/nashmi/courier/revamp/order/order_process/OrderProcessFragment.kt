@@ -1149,7 +1149,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             nashmiMarker?.isVisible = false
             nashmiMarker?.position = shgardiLatLng
             nashmiMarker?.isVisible = true
-            map?.moveCamera(ShgardiLatLng(latLng.latitude, latLng.longitude), 15f)
+            map?.animateCamera(ShgardiLatLng(latLng.latitude, latLng.longitude), 15f)
 
             orderProcessViewModel.sendUpdateLocation(latLng)
         } catch (ex: Exception) {
