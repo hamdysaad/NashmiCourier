@@ -48,8 +48,8 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
 
 
         val mapFragment = this.supportFragmentManager
-                .findFragmentById(R.id.fragment_map_pickup_location) as ShgardiMapFragment
-        mapFragment.getMapAsync(object : ShgardiOnMapReadyCallback {
+                .findFragmentById(R.id.fragment_map_pickup_location) as? ShgardiMapFragment
+        mapFragment?.getMapAsync(object : ShgardiOnMapReadyCallback {
             override fun onMapReady(iMyMap: IShgardiMap) {
                 map = iMyMap
                 initMap()

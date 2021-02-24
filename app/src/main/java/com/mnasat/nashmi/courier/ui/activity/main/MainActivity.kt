@@ -422,10 +422,10 @@ open class MainActivity : BaseActivity(),
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        ConnectivityLiveData(this).observe(this , Observer {
+        ConnectivityLiveData(this).observe(this, Observer {
             if (!it.isConnected) {
                 startActivity(Intent(this, NoInternetConnection::class.java))
-            }else
+            } else
                 SignalRService.getInstance()?.reconnect()
         })
 
@@ -486,8 +486,8 @@ open class MainActivity : BaseActivity(),
 
         getCurrentLocation {
 
-            if(it == null){
-                doToast(this , getString(R.string.need_open_location))
+            if (it == null) {
+                doToast(this, getString(R.string.need_open_location))
             }
 
             orderPanelVM.currentLocaton = it
@@ -546,7 +546,7 @@ open class MainActivity : BaseActivity(),
         model.getPolygonsGeometry()
 
         model.getPolygonsLiveData.observe(this, Observer { it ->
-            PolygonUtils.saveGeometricPolygon(it.response?.geometries!!)
+            base.shgardi.basestructure.utils.PolygonUtils.saveGeometries(it)
         })
 
     }
@@ -634,7 +634,7 @@ open class MainActivity : BaseActivity(),
                             mSocketLocationUpdated, IntentFilter(UPDATE_LOCATION))
 
         } catch (ex: Exception) {
-           ex.printStackTrace()
+            ex.printStackTrace()
         }
 
         if (isOrderFinished) {
@@ -1204,15 +1204,16 @@ open class MainActivity : BaseActivity(),
 
             val userProfileImage = order?.buyerInfo?.profilePictureUrl
 
-           /* username?.let {
-                userProfileImage?.let { it1 ->*/
-                    rateDialog.showDialog(this, username ?: "",userProfileImage ?: "", object : RateDialog.RateDialogListener {
-                        override fun onSendRate(rateInfo: RateInfo) {
-                            callRateUser(rateInfo)
-                        }
-                    })
-              /*  }
-            }*/
+            /* username?.let {
+                 userProfileImage?.let { it1 ->*/
+            rateDialog.showDialog(this, username ?: "", userProfileImage
+                    ?: "", object : RateDialog.RateDialogListener {
+                override fun onSendRate(rateInfo: RateInfo) {
+                    callRateUser(rateInfo)
+                }
+            })
+            /*  }
+          }*/
 
         }
     }
@@ -1281,9 +1282,9 @@ open class MainActivity : BaseActivity(),
                     startActivity(Intent(this, NoInternetConnection::class.java))
 
             }
-           /* R.id.nav_telegram -> {
-                startSupportTelegram()
-            }*/
+            /* R.id.nav_telegram -> {
+                 startSupportTelegram()
+             }*/
 
             R.id.nav_compensation -> {
                 if (!NetworkingUtils.isNetworkConnected) {
@@ -1367,8 +1368,9 @@ open class MainActivity : BaseActivity(),
 
     val refreshOrderPanelBroadcast = object : BroadcastReceiver() {
         override fun onReceive(p0: Context?, p1: Intent?) {
-            Timber.e("onReceive ${p1?.getIntExtra(EXTRA_ORDER_FILTER , OrdersFilter.NEARBY)}")
-            val filter =  p1?.getIntExtra(EXTRA_ORDER_FILTER , OrdersFilter.NEARBY)  ?:  OrdersFilter.NEARBY
+            Timber.e("onReceive ${p1?.getIntExtra(EXTRA_ORDER_FILTER, OrdersFilter.NEARBY)}")
+            val filter = p1?.getIntExtra(EXTRA_ORDER_FILTER, OrdersFilter.NEARBY)
+                    ?: OrdersFilter.NEARBY
             fetchOrderQueue(filter)
         }
     }
@@ -1415,7 +1417,7 @@ open class MainActivity : BaseActivity(),
         }
     }
 
-    companion object{
+    companion object {
 
         var isFcmSent = false
         var isNotificationChat = false
@@ -1428,7 +1430,7 @@ open class MainActivity : BaseActivity(),
         const val EXTRA_ORDER_ID = "extra_order_id"
         const val EXTRA_ORDER_FILTER = "extra_order_filter"
 
-        fun sendRefreshOrderPanelBoradCast(context: Context?, orderFilter : Int = OrdersFilter.NEARBY) {
+        fun sendRefreshOrderPanelBoradCast(context: Context?, orderFilter: Int = OrdersFilter.NEARBY) {
             context?.sendBroadcast(Intent(refreshOrderPanelAction).apply {
                 putExtra(EXTRA_ORDER_FILTER, orderFilter)
             })

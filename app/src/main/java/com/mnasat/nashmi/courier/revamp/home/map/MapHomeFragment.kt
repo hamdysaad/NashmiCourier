@@ -16,11 +16,12 @@ import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.huawei.map_handler.IShgardiMap
+import base.shgardi.basestructure.huawei.map_handler.ShgardiMapFragment
+import base.shgardi.basestructure.huawei.map_handler.ShgardiOnMapReadyCallback
 import base.shgardi.basestructure.wallet.WalletVM
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
-import com.google.android.gms.maps.OnMapReadyCallback
-import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.*
 import com.google.maps.android.heatmaps.Gradient
 import com.google.maps.android.heatmaps.HeatmapTileProvider
@@ -47,7 +48,7 @@ import timber.log.Timber
 import java.util.*
 
 
-open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnMapReadyCallback, FragmentLifecycle {
+open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(),  FragmentLifecycle {
 
 
     protected var isFromQueue = true
@@ -55,7 +56,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
     private var ordersPoints = mutableMapOf<String, LatLng>()
     private lateinit var mProvider: HeatmapTileProvider
     private var mOverlay: TileOverlay? = null
-    private var map: GoogleMap? = null
+    private var map:  IShgardiMap? = null
     private var currentLatLng: LatLng? = null
 
     val model by viewModel<MapOrderDetailsViewModel>()
@@ -360,8 +361,18 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
     }
 
     private fun initMap() {
-        val mapFragment = childFragmentManager.findFragmentById(R.id.fragmentMapHomeFragment) as? SupportMapFragment
-        mapFragment?.getMapAsync(this)
+        val mapFragment = childFragmentManager.findFragmentById(R.id.fragmentMapHomeFragment) as? ShgardiMapFragment
+        mapFragment?.getMapAsync(object : ShgardiOnMapReadyCallback {
+            override fun onMapReady(iMyMap: IShgardiMap) {
+                map = iMyMap
+                //setMapStyle(map, requireActivity())
+                detectCurrentLocation()
+                base.shgardi.basestructure.utils.PolygonUtils.drawPolygonsGeometryMap(requireContext(),
+                        map ?: return,
+                        base.shgardi.basestructure.utils.PolygonUtils.geometries)
+            }
+
+        })
     }
 
     private fun drawHeatMap() {
@@ -707,8 +718,9 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
             currentLatLng?.let { currentLatLng ->
 
                 map?.clear()
-
-                PolygonUtils.drawPolygonsGeometryMap(map, PolygonUtils.geometries)
+                base.shgardi.basestructure.utils.PolygonUtils.drawPolygonsGeometryMap(requireContext(),
+                        map ?: return,
+                        base.shgardi.basestructure.utils.PolygonUtils.geometries)
 
                 addCurrenLocationMarker(Location("").apply {
                     latitude = currentLatLng.latitude
@@ -764,10 +776,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
     }
 
     override fun onMapReady(googleMap: GoogleMap) {
-        map = googleMap
-        setMapStyle(map, requireActivity())
-        detectCurrentLocation()
-        PolygonUtils.drawPolygonsGeometryMap(map, PolygonUtils.geometries)
+
     }
 
     private fun addMarkers(orderModel: OrderModel?) {
