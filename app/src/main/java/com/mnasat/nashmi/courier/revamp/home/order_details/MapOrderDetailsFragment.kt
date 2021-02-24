@@ -4,20 +4,22 @@ import android.os.Bundle
 import android.view.View
 import androidx.lifecycle.Observer
 import base.shgardi.basestructure.data_layer.Status
-import com.google.android.gms.maps.OnMapReadyCallback
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.revamp.order.order_details.OrderDetailsViewModel
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.revamp.home.map.MapHomeFragment
 import com.mnasat.nashmi.courier.revamp.order.OrderType
+import com.mnasat.nashmi.courier.revamp.order.order_details.OrderDetailsViewModel
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
-import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.utilis.DELIVERY_FEE_ORDER_INTEGRATION
+import com.mnasat.nashmi.courier.utilis.ORDER_ID_LIST_QUEUE
+import com.mnasat.nashmi.courier.utilis.ORDER_IS_FROM_QUEUE
+import com.mnasat.nashmi.courier.utilis.Parser
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
-class MapOrderDetailsFragment : MapHomeFragment(), OnMapReadyCallback, FragmentLifecycle {
+class MapOrderDetailsFragment : MapHomeFragment(), FragmentLifecycle {
 
     var deliveryFeeFromOrderQueue: Double? = null
-    val orderDetailsViewModel : OrderDetailsViewModel by viewModel()
+    val orderDetailsViewModel: OrderDetailsViewModel by viewModel()
 
     override val layoutRes: Int
         get() = R.layout.fragment_home
@@ -35,7 +37,7 @@ class MapOrderDetailsFragment : MapHomeFragment(), OnMapReadyCallback, FragmentL
     private fun checkOrderFromQueue() {
 
         val orderId = arguments?.getString(ORDER_ID_LIST_QUEUE)
-         deliveryFeeFromOrderQueue = arguments?.getDouble(DELIVERY_FEE_ORDER_INTEGRATION)
+        deliveryFeeFromOrderQueue = arguments?.getDouble(DELIVERY_FEE_ORDER_INTEGRATION)
         isFromQueue = arguments?.getBoolean(ORDER_IS_FROM_QUEUE) ?: false
 
 
@@ -49,7 +51,7 @@ class MapOrderDetailsFragment : MapHomeFragment(), OnMapReadyCallback, FragmentL
 
     }
 
-     fun addObservers() {
+    fun addObservers() {
 
         orderDetailsViewModel.orderDetailsRes.observe(viewLifecycleOwner, Observer {
 
@@ -57,9 +59,11 @@ class MapOrderDetailsFragment : MapHomeFragment(), OnMapReadyCallback, FragmentL
 
             hideDialogLoading()
 
-            when(it.status ){
+            when (it.status) {
 
-                Status.LOADING -> {showDialogLoading()}
+                Status.LOADING -> {
+                    showDialogLoading()
+                }
 
                 Status.SUCCESS -> {
                     model.orderModel = it.data
@@ -67,7 +71,7 @@ class MapOrderDetailsFragment : MapHomeFragment(), OnMapReadyCallback, FragmentL
                         it.itemDetailsModel = Parser.parseItemDetails(it.itemDetail
                                 ?: "")
                     }
-                    if(it.data?.orderType == OrderType.INTEGRATION.type){
+                    if (it.data?.orderType == OrderType.INTEGRATION.type) {
                         model.orderModel?.deliveryFee = deliveryFeeFromOrderQueue
                         it.data?.deliveryFee = deliveryFeeFromOrderQueue
                     }
@@ -75,7 +79,9 @@ class MapOrderDetailsFragment : MapHomeFragment(), OnMapReadyCallback, FragmentL
                     addOrderDetailsPandelView(it.data)
                 }
 
-                else -> {showErrorMsgDialog(it.message)}
+                else -> {
+                    showErrorMsgDialog(it.message)
+                }
             }
         })
     }
