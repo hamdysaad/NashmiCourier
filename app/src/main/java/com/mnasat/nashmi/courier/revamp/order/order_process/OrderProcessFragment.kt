@@ -199,9 +199,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                                         return@Observer
                                     }
 
-                                    getCurrentLocation {
 
-                                        it ?: return@getCurrentLocation
+                                    finalGetLocation {
+                                        it ?: return@finalGetLocation
 
                                         if (isLatLngEmptyOrNull(LatLng(order?.dropOffLocation?.latitude
                                                         ?: 0.0, order?.dropOffLocation?.longitude
@@ -210,7 +210,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                                                         ?: 0.0, order?.dropOffLocation?.longitude
                                                         ?: 0.0))
                                                 || isLatLngEmptyOrNull(LatLng(it.latitude, it.longitude)))
-                                            return@getCurrentLocation
+                                            return@finalGetLocation
 
                                         if (!isDriverInRange(it.latitude, it.longitude, order?.dropOffLocation?.latitude,
                                                         order?.dropOffLocation?.longitude)
@@ -219,7 +219,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                                                         OrderType.SYSTEM_INTEGRATION_CASH_SILENT.type,
                                                         OrderType.SYSTEM_INTEGRATION_SILENT.type)) {
                                             doToast(requireActivity(), getString(R.string.change_status_customer))
-                                            return@getCurrentLocation
+                                            return@finalGetLocation
                                         }
 
                                         /*    if (isDriverInRange(it.latitude, it.longitude, order?.dropOffLocation?.latitude,
@@ -234,6 +234,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                                             }*/
                                         defaultChangeStatusBtnBahavoir?.onClick()
                                     }
+
+
                                 }
                                 else -> context?.let { it1 ->
                                     doToast(it1, it.message ?: getString(R.string.anErrorOccured))
@@ -668,11 +670,11 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     private fun animateToAvailableMarkers(order: OrderModel?) {
 
 
-        getCurrentLocation {
+        finalGetLocation {
 
             try {
 
-                it ?: return@getCurrentLocation
+                it ?: return@finalGetLocation
 
                 val myLatLng = LatLng(it.latitude, it.longitude)
 
@@ -1373,9 +1375,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
             linearStoreGoogleMap -> {
                 val order = orderProcessViewModel.orderModel
-                getCurrentLocation {
+                finalGetLocation {
 
-                    it ?: return@getCurrentLocation
+                    it ?: return@finalGetLocation
 
                     loadNavigation(it.latitude, it.longitude, order?.pickupLocation?.latitude, order?.pickupLocation?.longitude)
                 }
@@ -1389,9 +1391,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 when (order?.orderStatus) {
                     OrderStateEnum.SUBMITTED.status -> {
 
-                        getCurrentLocation {
+                        finalGetLocation {
 
-                            it ?: return@getCurrentLocation
+                            it ?: return@finalGetLocation
 
                             loadNavigation(it.latitude, it.longitude, order?.pickupLocation?.latitude, order?.pickupLocation?.longitude)
                         }
@@ -1655,7 +1657,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         (activity as MainActivity).showOrHideNotificationButton(false)
         mainActivity?.hideNotificationIcon()
 
-        getCurrentLocation {
+        finalGetLocation {
             easyWayLocation?.beginUpdates()
         }
     }
@@ -1686,8 +1688,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
     private fun detectLocation() {
-        getCurrentLocation {
-            it ?: return@getCurrentLocation
+        finalGetLocation {
+            it ?: return@finalGetLocation
             updateCourierMarker(LatLng(it.latitude, it.longitude))
         }
     }

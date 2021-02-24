@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.revamp.base_integration
 
 import android.location.Location
 import androidx.databinding.ViewDataBinding
+import base.shgardi.basestructure.App_base.AppBaseActivity
 import base.shgardi.basestructure.App_base.AppBaseFragment
 import base.shgardi.basestructure.base.FusedLocation
 import com.mnasat.nashmi.courier.R
@@ -11,6 +12,11 @@ import com.mnasat.nashmi.courier.utilis.showErrorToast
 abstract class CourierAppBaseAFragment<T : ViewDataBinding> : AppBaseFragment<T>() {
 
     var fusedLocationModel: FusedLocation? = null
+
+    fun finalGetLocation(onDenyCallback: (() -> Unit)? = null, callback: (Location?) -> Unit){
+        if(requireActivity() is AppBaseActivity<*>)
+            (requireActivity() as AppBaseActivity<*>).getCurrentLocation(onDenyCallback, callback)
+    }
 
     fun checkInternetConnection(action :( () -> Unit)? = null ) {
 
