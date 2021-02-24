@@ -13,6 +13,7 @@ import android.location.Location
 import android.net.Uri
 import android.util.Log
 import androidx.core.content.ContextCompat
+import base.shgardi.basestructure.huawei.map_handler.IShgardiMap
 import com.akexorcist.googledirection.DirectionCallback
 import com.akexorcist.googledirection.GoogleDirection
 import com.akexorcist.googledirection.model.Direction

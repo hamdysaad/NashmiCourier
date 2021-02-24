@@ -16,15 +16,16 @@ import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.huawei.map_handler.*
 import com.bumptech.glide.Glide
 import com.example.easywaylocation.EasyWayLocation
 import com.example.easywaylocation.EasyWayLocation.LOCATION_SETTING_REQUEST_CODE
 import com.example.easywaylocation.Listener
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
-import com.google.android.gms.maps.OnMapReadyCallback
-import com.google.android.gms.maps.SupportMapFragment
-import com.google.android.gms.maps.model.*
+import com.google.android.gms.maps.model.LatLng
+import com.google.android.gms.maps.model.LatLngBounds
+import com.google.android.gms.maps.model.Marker
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.PaymentType
 import com.mnasat.nashmi.courier.databinding.FragmentOrderProcessBinding
@@ -60,13 +61,13 @@ const val CURRENT_LOCATION_MARKER = 1
 
 
 class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding>()
-        , OnMapReadyCallback
+        , ShgardiOnMapReadyCallback
         , Listener
         , ChangeDriverStatusCustomDialog.ChangeStatusListener
         , View.OnClickListener
         , GoogleMap.OnInfoWindowClickListener {
 
-    private var map: GoogleMap? = null
+    private var map: IShgardiMap? = null
     private var easyWayLocation: EasyWayLocation? = null
     private var lati: Double? = null
     private var longi: Double? = null
@@ -76,9 +77,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     private var tvOrderPrice: TextView? = null
     private var pickupItemLocation: LatLng? = null
     private var dropOffItemLocation: LatLng? = null
-    private var storeMarker: Marker? = null
-    private var userMarker: Marker? = null
-    private var nashmiMarker: Marker? = null
+    private var storeMarker: IShgardiMarker? = null
+    private var userMarker: IShgardiMarker? = null
+    private var nashmiMarker: IShgardiMarker? = null
     private var mainActivity: MainActivity? = null
 
     private var shownUponFirstLaunch = false
@@ -634,39 +635,34 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         order ?: return
 
-        val storeLatLng: LatLng? = LatLng(order.pickupLocation?.latitude
+        val storeLatLng: ShgardiLatLng? = ShgardiLatLng(order.pickupLocation?.latitude
                 ?: 0.0, order.pickupLocation?.longitude ?: 0.0)
 
 
-        if (!isLatLngEmptyOrNull(storeLatLng))
-            storeMarker = map?.addMarker(
-                    MarkerOptions()
-                            .title(getString(R.string.pick_up))
-                            .position(storeLatLng!!)
-                            .icon(BitmapDescriptorFactory.fromResource(icon))
-
-            )
+        if (!isShgardiLatLngEmpty(storeLatLng)) {
+            val markerOptions = ShgardiMarketOption().position(storeLatLng ?: return)
+            markerOptions.title(getString(R.string.drop_off))
+            markerOptions.icon(R.drawable.bitmap_user)
+            storeMarker = map?.addMarker(markerOptions)
+        }
     }
 
 
     private fun addUserMarker(order: OrderModel?) {
 
-
         userMarker?.remove()
 
         order ?: return
 
-        val userLatLng: LatLng? = LatLng(order.dropOffLocation?.latitude
+        val userLatLng: ShgardiLatLng? = ShgardiLatLng(order.dropOffLocation?.latitude
                 ?: 0.0, order.dropOffLocation?.longitude ?: 0.0)
 
-        if (!isLatLngEmptyOrNull(userLatLng))
-            userMarker = map?.addMarker(
-                    MarkerOptions()
-                            .title(getString(R.string.drop_off))
-                            .position(userLatLng!!)
-                            .icon(BitmapDescriptorFactory.fromResource(R.drawable.bitmap_user))
-
-            )
+        if (!isShgardiLatLngEmpty(userLatLng)) {
+            val markerOptions = ShgardiMarketOption().position(userLatLng ?: return)
+            markerOptions.title(getString(R.string.drop_off))
+            markerOptions.icon(R.drawable.bitmap_user)
+            userMarker = map?.addMarker(markerOptions)
+        }
     }
 
     private fun animateToAvailableMarkers(order: OrderModel?) {
@@ -700,12 +696,13 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
 
 
-                if (!isLatLngEmptyOrNull(LatLng(order?.dropOffLocation?.latitude
+                // todo add latlng bounds
+               /* if (!isLatLngEmptyOrNull(LatLng(order?.dropOffLocation?.latitude
                                 ?: 0.0, order?.dropOffLocation?.longitude ?: 0.0))
                         || !isLatLngEmptyOrNull(LatLng(order?.dropOffLocation?.latitude
                                 ?: 0.0, order?.dropOffLocation?.longitude ?: 0.0))
                         || !isLatLngEmptyOrNull(myLatLng))
-                    map?.animateCamera(CameraUpdateFactory.newLatLngBounds(builder.build(), 150))
+                    map?.animateCamera(CameraUpdateFactory.newLatLngBounds(builder.build(), 150))*/
 
             } catch (ex: Exception) {
                 ex.printStackTrace()
@@ -914,13 +911,13 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 else -> {
 
 
-                    if(it.message.isNullOrEmpty()){
-                        context?.let { it1 -> doToast(it1,  String.format(Locale.ENGLISH , getString(R.string.api_limit_msg) , 10)) }
+                    if (it.message.isNullOrEmpty()) {
+                        context?.let { it1 -> doToast(it1, String.format(Locale.ENGLISH, getString(R.string.api_limit_msg), 10)) }
                         activity?.onBackPressed()
                         return@Observer
                     }
 
-                    showSuccessMsgDialog(it.message ) {
+                    showSuccessMsgDialog(it.message) {
                         activity?.onBackPressed()
                     }
                 }
@@ -954,7 +951,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         })
 
         orderProcessViewModel.invoiceIssued.observe(viewLifecycleOwner, Observer {
-
 
 
             when (it.status) {
@@ -1121,7 +1117,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     override fun initUI(savedInstanceState: Bundle?) {
 
-        val mapFragment = childFragmentManager.findFragmentById(R.id.fragment_map_order_process) as? SupportMapFragment
+        val mapFragment = childFragmentManager.findFragmentById(R.id.fragment_map_order_process) as? ShgardiMapFragment
         mapFragment?.getMapAsync(this)
 
     }
@@ -1155,18 +1151,19 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         try {
             map ?: return
 
+            val shgardiLatLng = ShgardiLatLng(myLatLng.latitude, myLatLng.longitude)
             val latLng = LatLng(myLatLng.latitude, myLatLng.longitude)
-            val markerOptions = MarkerOptions().position(latLng)
+            val markerOptions = ShgardiMarketOption().position(shgardiLatLng)
             markerOptions.title(getString(R.string.you))
-            markerOptions.icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_shgardi_current_location))
+            markerOptions.icon(R.drawable.ic_shgardi_current_location)
 
             if (nashmiMarker == null)
                 nashmiMarker = map?.addMarker(markerOptions)
 
             nashmiMarker?.isVisible = false
-            nashmiMarker?.position = myLatLng
+            nashmiMarker?.position = shgardiLatLng
             nashmiMarker?.isVisible = true
-            map?.moveCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
+            map?.moveCamera(ShgardiLatLng(latLng.latitude, latLng.longitude), 15f)
 
             orderProcessViewModel.sendUpdateLocation(latLng)
         } catch (ex: Exception) {
@@ -1651,15 +1648,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         mainActivity?.showNotificationIcon()
     }
 
-    override fun onMapReady(googleMap: GoogleMap) {
-        map = googleMap
-
-        map?.uiSettings?.isCompassEnabled = false
-        map?.uiSettings?.isRotateGesturesEnabled = false
-        setMapStyle(map, requireActivity(), TAG)
-
-        detectLocation()
-    }
 
     override fun onResume() {
         super.onResume()
@@ -1722,6 +1710,18 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_blue_header)
         binding.btnChangeStatus.background = ContextCompat.getDrawable(requireContext(), R.drawable.process_order_bg_btn_orange)
         setStepsColors(R.color.medium_persian_blue)
+    }
+
+    override fun onMapReady(iMyMap: IShgardiMap) {
+        map = iMyMap
+
+        map?.uiSettingsIsRotateGesturesEnabled = false
+        map?.uiSettingsIsCompassEnabled(false)
+
+        //todo add map style
+       // setMapStyle(map, requireActivity(), TAG)
+
+        detectLocation()
     }
 
 }
