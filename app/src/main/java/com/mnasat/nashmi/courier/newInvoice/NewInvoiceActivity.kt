@@ -7,10 +7,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.base.BaseActivity
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.huawei.map_handler.*
 import com.bumptech.glide.Glide
-import com.google.android.gms.maps.CameraUpdateFactory
-import com.google.android.gms.maps.GoogleMap
-import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
@@ -36,7 +34,7 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
 
     val viewModel: NewInvoiceViewModel by viewModel()
 
-    lateinit var map: GoogleMap
+    var map: IShgardiMap? = null
 
     var order: Order? = Order()
 
@@ -50,13 +48,16 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
 
 
         val mapFragment = this.supportFragmentManager
-                .findFragmentById(R.id.fragment_map_pickup_location) as SupportMapFragment
-        mapFragment.getMapAsync {
-            map = it
-            initMap()
-            setMarkers()
+                .findFragmentById(R.id.fragment_map_pickup_location) as ShgardiMapFragment
+        mapFragment.getMapAsync(object : ShgardiOnMapReadyCallback {
+            override fun onMapReady(iMyMap: IShgardiMap) {
+                map = iMyMap
+                initMap()
+                setMarkers()
+            }
 
-        }
+        })
+
 
         val orderId = intent?.getStringExtra(ORDER_ID)
         val isRunning = intent?.getBooleanExtra(IS_RUNNING, false)
@@ -78,7 +79,7 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
 
                 }
                 else -> {
-                    doToast(this , String.format(Locale.ENGLISH , getString(R.string.api_limit_msg )  , 10 ))
+                    doToast(this, String.format(Locale.ENGLISH, getString(R.string.api_limit_msg), 10))
                     finish()
                 }
             }
@@ -90,36 +91,38 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
     }
 
 
-
     private fun initMap() {
-        map.uiSettings?.isCompassEnabled = false
-        map.uiSettings?.isZoomControlsEnabled = false
-        map.uiSettings?.isScrollGesturesEnabled = false
-        map.uiSettings?.setAllGesturesEnabled(false)
-        setMapStyle(map, this, TAG)
+        map?.uiSettingsIsRotateGesturesEnabled = false
+        map?.uiSettingsIsCompassEnabled(false)
+        //setMapStyle(map, this, TAG)
     }
 
     private fun setMarkers() {
 
-        if (!::map.isInitialized)
-            return
+        map ?: return
 
         if (!isLatLngEmptyOrNull(LatLng(order?.pickupLocation?.latitude
                         ?: 0.0, order?.pickupLocation?.longitude ?: 0.0))) {
-            placeCustomMarkerOnMap(LatLng(order?.pickupLocation?.latitude
-                    ?: 0.0, order?.pickupLocation?.longitude
-                    ?: 0.0), USER_CURRENT_LOCATION_TYPE, map, this, R.drawable.ic_store, PICKUP_LOCATION_MARKER)
-            map.animateCamera(CameraUpdateFactory.newLatLngZoom(LatLng(order?.pickupLocation?.latitude
-                    ?: 0.0, order?.pickupLocation?.longitude ?: 0.0), 15f))
+
+            val storeLatLng = ShgardiLatLng(order?.pickupLocation?.latitude
+                    ?: 0.0, order?.pickupLocation?.longitude ?: 0.0)
+
+            val markerOptions = ShgardiMarketOption().position(storeLatLng)
+            markerOptions.title(getString(R.string.store))
+            markerOptions.icon(R.drawable.ic_store)
+            map?.moveCamera(storeLatLng, 15f)
         }
 
         if (!isLatLngEmptyOrNull(LatLng(order?.dropOffLocation?.latitude
                         ?: 0.0, order?.dropOffLocation?.longitude ?: 0.0))) {
-            placeCustomMarkerOnMap(LatLng(order?.dropOffLocation?.latitude
-                    ?: 0.0, order?.dropOffLocation?.longitude
-                    ?: 0.0), USER_CURRENT_LOCATION_TYPE, map, this, R.drawable.ic_client, DROP_OFF_LOCATION_MARKER)
-            map.animateCamera(CameraUpdateFactory.newLatLngZoom(LatLng(order?.dropOffLocation?.latitude
-                    ?: 0.0, order?.dropOffLocation?.longitude ?: 0.0), 15f))
+
+            val userLatLng = ShgardiLatLng(order?.dropOffLocation?.latitude
+                    ?: 0.0, order?.dropOffLocation?.longitude ?: 0.0)
+
+            val markerOptions = ShgardiMarketOption().position(userLatLng)
+            markerOptions.title(getString(R.string.client))
+            markerOptions.icon(R.drawable.ic_client)
+            map?.moveCamera(userLatLng, 15f)
         }
 
     }
