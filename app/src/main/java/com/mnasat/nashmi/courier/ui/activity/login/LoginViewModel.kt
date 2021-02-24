@@ -1,9 +1,9 @@
 package com.mnasat.nashmi.courier.ui.activity.login
 
 import android.app.Application
-import androidx.lifecycle.MutableLiveData
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.App_base.auth.Auth
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.data.User
@@ -23,9 +23,9 @@ import retrofit2.Callback
 import retrofit2.Response
 
 
-class LoginViewModel(application: Application) : AndroidViewModel(application) , KoinComponent{
+class LoginViewModel(application: Application) : AndroidViewModel(application), KoinComponent {
 
-    val auth : Auth by inject()
+    val auth: Auth by inject()
 
     var tokenMutableLiveData = MutableLiveData<String>().default("")
     var refreshTokenMutableLiveData = MutableLiveData<String>().default("")
@@ -47,12 +47,16 @@ class LoginViewModel(application: Application) : AndroidViewModel(application) ,
         loginRequest.phoneNumber = user.phoneNumber
         loginRequest.userType = USER_TYPE
         loginRequest.deviceType = DEVICE_TYPE
-        if(verificationId?.isNotEmpty() == true)
-        loginRequest.userVerificationId = verificationId
+        if (verificationId?.isNotEmpty() == true)
+            loginRequest.userVerificationId = verificationId
 
         myJob = CoroutineScope(Dispatchers.Main).launch {
             //call retrofit
-            loginRequest.fcmToken = FCMManager.generateFCMToken()
+            FCMManager.prepareFCMToken {
+                loginRequest.fcmToken = it
+                PrefsUtils.saveFCMToken(context, it)
+                FastSave.getInstance().saveString(FIREBASE_TOKEN, it)
+            }
             val call: Call<LoginResponse> = ApiManager().networkInterface.login(loginRequest)
             call.enqueue(object : Callback<LoginResponse> {
                 override fun onFailure(call: Call<LoginResponse>, t: Throwable) {
@@ -78,19 +82,19 @@ class LoginViewModel(application: Application) : AndroidViewModel(application) ,
 
                         //update token and it will update ui
                         tokenMutableLiveData.value = loginResponse.response.access_token
-                        FastSave.getInstance().saveString(USER_ACCESS_TOKEN,loginResponse.response.access_token)
+                        FastSave.getInstance().saveString(USER_ACCESS_TOKEN, loginResponse.response.access_token)
                         Log.d("LoginViewModel", "access token: " + loginResponse.response.access_token)
 
 
                         refreshTokenMutableLiveData.value = loginResponse.response.refreshToken
-                        FastSave.getInstance().saveString(REFRESH_TOKEN,loginResponse.response.refreshToken)
+                        FastSave.getInstance().saveString(REFRESH_TOKEN, loginResponse.response.refreshToken)
                         Log.d("LoginViewModel", "refresh token: " + loginResponse.response.refreshToken)
 
 
                         //Save Access token
                         auth.saveAuthData(auth.getAuthData()?.also {
-                            it.accessToken  = loginResponse.response.access_token
-                            it.refreshToken  = loginResponse.response.refreshToken
+                            it.accessToken = loginResponse.response.access_token
+                            it.refreshToken = loginResponse.response.refreshToken
                         })
 
 

@@ -2,14 +2,17 @@ package com.mnasat.nashmi.courier.fcm
 
 import android.content.Context
 import android.util.Log
-import android.widget.Toast
+import base.shgardi.basestructure.huawei.HmsGmsUtil
+import base.shgardi.basestructure.huawei.push_notification.HsmMessageUtils
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.tasks.OnCompleteListener
-import com.google.android.gms.tasks.OnSuccessListener
 import com.google.firebase.iid.FirebaseInstanceId
 import com.google.firebase.messaging.FirebaseMessaging
+import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.utilis.FIREBASE_TOKEN
-import com.mnasat.nashmi.courier.utilis.PrefsUtils
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
 import java.io.IOException
 import java.util.*
 import kotlin.coroutines.resume
@@ -31,23 +34,62 @@ object FCMManager {
         FirebaseMessaging.getInstance().unsubscribeFromTopic(topic)
     }
 
-    fun prepareFCMToken(context: Context) {
-        if (PrefsUtils.getFCMToken(context) == "") {
-            FirebaseInstanceId.getInstance().instanceId
-                    .addOnCompleteListener(OnCompleteListener { task ->
-                        if (!task.isSuccessful) {
-                            return@OnCompleteListener
-                        }
+    fun prepareFCMToken(context: Context = NashmiApplication.context, callback: ((String) -> Unit)? = null) {
 
-                        // Get new Instance ID token
-                        FCMToken = task.result?.token!!
-                        PrefsUtils.saveFCMToken(context, FCMToken)
-                        FastSave.getInstance().saveString(FIREBASE_TOKEN,FCMToken)
+        when {
+            HmsGmsUtil.isGmsAvailable(context) -> getGmsToken{
 
-                    })
+                GlobalScope.launch(Dispatchers.Main) { callback?.invoke(it)  }
+            }
+            HmsGmsUtil.isHmsAvailable(context) -> getHmsToken(context){
+                GlobalScope.launch(Dispatchers.Main) { callback?.invoke(it)  }
+
+            }
+            else ->   GlobalScope.launch(Dispatchers.Main) { callback?.invoke("")  }
+
+
         }
+
+
+//        if (PrefsUtils.getFCMToken(context) == "") {
+//            FirebaseInstanceId.getInstance().instanceId
+//                    .addOnCompleteListener(OnCompleteListener { task ->
+//                        if (!task.isSuccessful) {
+//                            return@OnCompleteListener
+//                        }
+//
+//                        // Get new Instance ID token
+//                        FCMToken = task.result?.token!!
+//                        PrefsUtils.saveFCMToken(context, FCMToken)
+//                        FastSave.getInstance().saveString(FIREBASE_TOKEN,FCMToken)
+//
+//                    })
+//        }
     }
 
+    fun getGmsToken(callback: (String) -> Unit) {
+
+        FirebaseInstanceId.getInstance().instanceId
+                .addOnCompleteListener(OnCompleteListener { task ->
+                    if (!task.isSuccessful) {
+
+                        callback.invoke("")
+                    }
+
+                    // Get new Instance ID accessToken
+                    val fcmToken = task.result?.token!!
+                    callback.invoke(fcmToken ?: "")
+                })
+
+    }
+
+    fun getHmsToken(context: Context, callback: (String) -> Unit) {
+
+        HsmMessageUtils.getToken(context) {
+            callback(it)
+        }
+
+    }
 
 
     suspend fun generateFCMToken(): String {
