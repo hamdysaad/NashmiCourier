@@ -358,6 +358,8 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
         mapFragment?.getMapAsync(object : ShgardiOnMapReadyCallback {
             override fun onMapReady(iMyMap: IShgardiMap) {
                 map = iMyMap
+                map?.uiSettingsIsRotateGesturesEnabled = false
+                map?.uiSettingsIsCompassEnabled(false)
                 //setMapStyle(map, requireActivity())
                 detectCurrentLocation()
                 base.shgardi.basestructure.utils.PolygonUtils.drawPolygonsGeometryMap(requireContext(),
