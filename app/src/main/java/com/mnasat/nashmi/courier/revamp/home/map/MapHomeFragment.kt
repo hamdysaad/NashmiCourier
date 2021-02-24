@@ -796,7 +796,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
                 icon(R.drawable.ic_shgardi_current_location)
             })
 
-            map?.moveCamera(ShgardiLatLng(location.latitude, location.longitude), 13f)
+            map?.animateCamera(ShgardiLatLng(location.latitude, location.longitude), 13f)
 
         } catch (ex: Exception) {
             ex.printStackTrace()

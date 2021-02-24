@@ -676,27 +676,11 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
                 it ?: return@finalGetLocation
 
-                val myLatLng = LatLng(it.latitude, it.longitude)
-
-                val builder = LatLngBounds.Builder()
-
-                if (!isLatLngEmptyOrNull(myLatLng))
-                    builder.include(myLatLng)
+                val myLatLng = ShgardiLatLng(it.latitude, it.longitude)
 
 
-                if (!isLatLngEmptyOrNull(LatLng(order?.pickupLocation?.latitude
-                                ?: 0.0, order?.pickupLocation?.longitude ?: 0.0)))
-
-                    builder.include(LatLng(order?.pickupLocation?.latitude
-                            ?: 0.0, order?.pickupLocation?.longitude ?: 0.0))
-
-
-                if (!isLatLngEmptyOrNull(LatLng(order?.dropOffLocation?.latitude
-                                ?: 0.0, order?.dropOffLocation?.longitude ?: 0.0)))
-                    builder.include(LatLng(order?.dropOffLocation?.latitude
-                            ?: 0.0, order?.dropOffLocation?.longitude ?: 0.0))
-
-
+                if (!isShgardiLatLngEmpty(myLatLng))
+                map?.animateCamera(myLatLng, 13f)
 
                 // todo add latlng bounds
                /* if (!isLatLngEmptyOrNull(LatLng(order?.dropOffLocation?.latitude
