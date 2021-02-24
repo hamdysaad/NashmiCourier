@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.revamp.base_integration.coin
 
 import base.shgardi.basestructure.data_layer.ApiServiceFactory
+import com.mnasat.nashmi.courier.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.NEW_RUNNING_ORDERS
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.ORDER_QUEUE
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiEndpointInterface
@@ -26,8 +27,10 @@ val appModule: Module = module {
     }
 
 
+    single { MyCustomNotificationHandler() }
+
     //EventLiveDataSingle
-    single { EventLiveDataSingle.getInstance(get() ,  get()) }
+    single { EventLiveDataSingle.getInstance(get(), get()) }
 
 
     //SignalRService
