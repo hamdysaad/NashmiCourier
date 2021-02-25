@@ -775,8 +775,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
     }
 
     private fun detectCurrentLocation() {
-
-        finalGetLocation { location ->
+        getCurrentLocation { location ->
             location?.let {
                 currentLatLng = LatLng(it.latitude, it.longitude)
                 updateMap()

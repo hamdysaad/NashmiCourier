@@ -13,11 +13,6 @@ abstract class CourierAppBaseAFragment<T : ViewDataBinding> : AppBaseFragment<T>
 
     var fusedLocationModel: FusedLocation? = null
 
-    fun finalGetLocation(onDenyCallback: (() -> Unit)? = null, callback: (Location?) -> Unit){
-        if(requireActivity() is AppBaseActivity<*>)
-            (requireActivity() as AppBaseActivity<*>).getCurrentLocation(onDenyCallback, callback)
-    }
-
     fun checkInternetConnection(action :( () -> Unit)? = null ) {
 
         activity?.let {
@@ -46,7 +41,7 @@ abstract class CourierAppBaseAFragment<T : ViewDataBinding> : AppBaseFragment<T>
         doToast(requireActivity() , getString(R.string.orderNotFound))
     }
 
-     fun getCurrentLocation(callback : (Location?) -> Unit){
+     /*fun getCurrentLocation(callback : (Location?) -> Unit){
 
          try {
              fusedLocationModel =  FusedLocation(this)
@@ -63,7 +58,7 @@ abstract class CourierAppBaseAFragment<T : ViewDataBinding> : AppBaseFragment<T>
          }catch (ex : Exception){
              ex.printStackTrace()
          }
-     }
+     }*/
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)

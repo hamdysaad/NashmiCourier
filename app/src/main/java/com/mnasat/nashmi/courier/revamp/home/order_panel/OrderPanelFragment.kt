@@ -58,8 +58,8 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        finalGetLocation {
-            it ?: return@finalGetLocation
+        getCurrentLocation {
+            it ?: return@getCurrentLocation
             currentLatLng = LatLng(it.latitude, it.longitude)
         }
 
@@ -106,8 +106,8 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
         toggleSwitch?.setOnToggledListener { _, isOn ->
             activity?.runOnUiThread {
                 checkInternetConnection {
-                    finalGetLocation {
-                        it ?: return@finalGetLocation
+                    getCurrentLocation {
+                        it ?: return@getCurrentLocation
                         currentLatLng = LatLng(it.latitude, it.longitude)
                         if (isOn) {
                             changeDriverState(isOn)
