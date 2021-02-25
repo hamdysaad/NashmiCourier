@@ -187,7 +187,7 @@ open class SignalRService : KoinComponent {
         }
     }
 
-    private fun refreshToken(onSuccess: (AuthData?) -> Unit, onFailed: (() -> Unit)? = null) {
+    private fun refreshToken(onSuccess: (Auth?) -> Unit, onFailed: (() -> Unit)? = null) {
         unAuthorizeIntercepter.callRefreshAuthData(onSuccess, onFailed)
     }
 
