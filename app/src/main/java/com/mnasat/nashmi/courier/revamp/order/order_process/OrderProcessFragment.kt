@@ -20,6 +20,7 @@ import com.google.android.gms.maps.model.Marker
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.PaymentType
 import com.mnasat.nashmi.courier.databinding.FragmentOrderProcessBinding
+import com.mnasat.nashmi.courier.mRequestLocationUpdates
 import com.mnasat.nashmi.courier.model.OrderCancelReason
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
@@ -602,7 +603,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     private fun initOrderOnMap(orderModel: OrderModel?) {
 
-        detectLocation()
+        //detectLocation()
 
         map ?: return
 
@@ -1210,10 +1211,10 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     private fun requestLocationUpdates() {
         if (isAdded)
-            requestLocationUpdates {
+            mRequestLocationUpdates(locationPermision = locationPermision, onDenyCallback = null, onSuccess = {
                 Timber.e("TestingUpdateLocation ${it?.latitude} ${it?.longitude}")
                 updateCourierMarker(LatLng(it?.latitude ?: 0.0, it?.longitude ?: 0.0))
-            }
+            })
     }
 
     override fun onClick(v: View?) {
@@ -1624,12 +1625,22 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
     private fun detectLocation() {
-        getCurrentLocation {
-            it ?: return@getCurrentLocation
+        requestLocationUpdates {
+            it ?: return@requestLocationUpdates
             updateCourierMarker(LatLng(it.latitude, it.longitude))
         }
     }
 
+
+    override fun onStop() {
+        super.onStop()
+        stopLocationUpdates()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        stopLocationUpdates()
+    }
 
     override fun changeStatus(id: Int) {
 
