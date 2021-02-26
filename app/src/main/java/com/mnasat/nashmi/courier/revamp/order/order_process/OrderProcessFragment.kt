@@ -603,7 +603,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     private fun initOrderOnMap(orderModel: OrderModel?) {
 
-        //detectLocation()
 
         map ?: return
 
@@ -614,7 +613,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         else
             addStoreMarker(orderModel, R.drawable.bitmap_store_new)
 
-        addUserMarker(orderModel)
+         addUserMarker(orderModel)
 
         animateToAvailableMarkers(orderModel)
 
@@ -632,8 +631,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         if (!isShgardiLatLngEmpty(storeLatLng)) {
             val markerOptions = ShgardiMarketOption().position(storeLatLng ?: return)
-            markerOptions.title(getString(R.string.drop_off))
-            markerOptions.icon(R.drawable.bitmap_user)
+            markerOptions.title(getString(R.string.pick_up))
+            markerOptions.icon(icon)
             storeMarker = map?.addMarker(markerOptions)
         }
     }
@@ -1119,6 +1118,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         orderProcessViewModel.reset()
 
         //requestLocationUpdates()
+        detectLocation()
+
     }
 
     private fun updateCourierMarker(myLatLng: LatLng) {
@@ -1142,6 +1143,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
             orderProcessViewModel.sendUpdateLocation(latLng)
         } catch (ex: Exception) {
+            Timber.e("TestingMarker ${ex.localizedMessage}")
+
         }
 
     }
@@ -1209,13 +1212,13 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
 
-    private fun requestLocationUpdates() {
-        if (isAdded)
-            mRequestLocationUpdates(locationPermision = locationPermision, onDenyCallback = null, onSuccess = {
-                Timber.e("TestingUpdateLocation ${it?.latitude} ${it?.longitude}")
-                updateCourierMarker(LatLng(it?.latitude ?: 0.0, it?.longitude ?: 0.0))
-            })
-    }
+    /*  private fun requestLocationUpdates() {
+          if (isAdded)
+              mRequestLocationUpdates(locationPermision = locationPermision, onDenyCallback = null, onSuccess = {
+                  Timber.e("TestingUpdateLocation ${it?.latitude} ${it?.longitude}")
+                  updateCourierMarker(LatLng(it?.latitude ?: 0.0, it?.longitude ?: 0.0))
+              })
+      }*/
 
     override fun onClick(v: View?) {
         when (v) {
@@ -1625,10 +1628,12 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
     private fun detectLocation() {
-        requestLocationUpdates {
-            it ?: return@requestLocationUpdates
-            updateCourierMarker(LatLng(it.latitude, it.longitude))
-        }
+        mRequestLocationUpdates(locationPermision, onDenyCallback = null, onSuccess = {
+            it ?: return@mRequestLocationUpdates
+            Timber.e("TestingUpdateLocation ${it.latitude} ${it.longitude}")
+            if (isAdded)
+                updateCourierMarker(LatLng(it.latitude, it.longitude))
+        })
     }
 
 
@@ -1664,7 +1669,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         //todo add map style
         // setMapStyle(map, requireActivity(), TAG)
 
-        detectLocation()
+
     }
 
 }
