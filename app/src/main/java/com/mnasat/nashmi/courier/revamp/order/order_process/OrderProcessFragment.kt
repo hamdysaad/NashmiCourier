@@ -1118,7 +1118,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         orderProcessViewModel.reset()
 
-        requestLocationUpdates()
+        //requestLocationUpdates()
     }
 
     private fun updateCourierMarker(myLatLng: LatLng) {
