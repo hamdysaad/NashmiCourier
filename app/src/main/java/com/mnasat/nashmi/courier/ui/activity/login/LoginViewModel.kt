@@ -12,10 +12,7 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginRequest
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
 import com.mnasat.nashmi.courier.utilis.*
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.*
 import org.koin.core.KoinComponent
 import org.koin.core.inject
 import retrofit2.Call
@@ -57,6 +54,7 @@ class LoginViewModel(application: Application) : AndroidViewModel(application), 
                 PrefsUtils.saveFCMToken(context, it)
                 FastSave.getInstance().saveString(FIREBASE_TOKEN, it)
             }
+            delay(2000)
             val call: Call<LoginResponse> = ApiManager().networkInterface.login(loginRequest)
             call.enqueue(object : Callback<LoginResponse> {
                 override fun onFailure(call: Call<LoginResponse>, t: Throwable) {
