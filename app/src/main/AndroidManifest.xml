@@ -139,13 +139,21 @@
             android:name="io.fabric.ApiKey"
             android:value="14051b2659fa1ccdb8421e95efcb4af044b4ce85" />
 
-<!--        <service-->
-<!--            android:name=".fcm.MyFirebaseMessagingService"-->
-<!--            android:stopWithTask="false">-->
-<!--            <intent-filter>-->
-<!--                <action android:name="com.google.firebase.MESSAGING_EVENT" />-->
-<!--            </intent-filter>-->
-<!--        </service>-->
+        <service
+            android:name=".huawei.FCMService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".huawei.HCMService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.huawei.push.action.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
         <service
             android:name=".ui.supportChat.socket.SupportChatSocketService"
             android:enabled="true" />
