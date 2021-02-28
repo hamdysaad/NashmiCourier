@@ -762,7 +762,13 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
         storeMarker.title(getString(R.string.store))
         storeMarker.icon(R.drawable.bitmap_store_new)
 
-        map?.addMarker(storeMarker)
+        try {
+            map?.addMarker(storeMarker)
+
+        } catch (e: Exception) {
+
+        }
+
 
         //client marker
         val clientMarker = ShgardiMarketOption().position(ShgardiLatLng(orderModel.dropOffLocation?.latitude
@@ -770,7 +776,13 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
         clientMarker.title(getString(R.string.client))
         clientMarker.icon(R.drawable.bitmap_user)
 
-        map?.addMarker(clientMarker)
+        try {
+            map?.addMarker(clientMarker)
+
+        } catch (e: Exception) {
+
+        }
+
 
     }
 

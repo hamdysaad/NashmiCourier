@@ -613,7 +613,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         else
             addStoreMarker(orderModel, R.drawable.bitmap_store_new)
 
-         addUserMarker(orderModel)
+        addUserMarker(orderModel)
 
         animateToAvailableMarkers(orderModel)
 
@@ -633,7 +633,11 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             val markerOptions = ShgardiMarketOption().position(storeLatLng ?: return)
             markerOptions.title(getString(R.string.pick_up))
             markerOptions.icon(icon)
-            storeMarker = map?.addMarker(markerOptions)
+            try {
+                storeMarker = map?.addMarker(markerOptions)
+            } catch (e: Exception) {
+
+            }
         }
     }
 
@@ -651,7 +655,12 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             val markerOptions = ShgardiMarketOption().position(userLatLng ?: return)
             markerOptions.title(getString(R.string.drop_off))
             markerOptions.icon(R.drawable.bitmap_user)
-            userMarker = map?.addMarker(markerOptions)
+
+            try {
+                userMarker = map?.addMarker(markerOptions)
+            } catch (e: Exception) {
+
+            }
         }
     }
 
@@ -1118,6 +1127,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         orderProcessViewModel.reset()
 
         //requestLocationUpdates()
+
         detectLocation()
 
     }
