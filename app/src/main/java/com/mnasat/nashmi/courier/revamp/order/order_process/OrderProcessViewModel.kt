@@ -194,12 +194,13 @@ class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderPro
         orderModel?.id?.let { initializwOrderLivedata.value = it}
     }
 
-    fun sendUpdateLocation(latLng: LatLng?) {
+    fun sendUpdateLocation(latLng: LatLng?, id: String? = null) {
 
         latLng ?: return
 
         orderProcess.sendUpdateLocation(
                 SendDriverLocationModel().apply {
+                    if(id != null) orderId = id
                     location = Location().apply {
                         latitude = latLng.latitude
                         longitude = latLng.longitude

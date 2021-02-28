@@ -29,6 +29,7 @@ import com.mnasat.nashmi.courier.revamp.charge_wallet.CourierChargeWalletActivit
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.OrderStateEnum
 import com.mnasat.nashmi.courier.revamp.order.order_process.OrderDetailsAdapter
+import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.dialogs.DisallowedToAcceptOrderDialog
 import com.mnasat.nashmi.courier.ui.dialogs.LocationDeterminedLaterDialog
@@ -44,6 +45,7 @@ import java.util.*
 
 open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), FragmentLifecycle {
 
+    val orderProcessViewModel by viewModel<OrderProcessViewModel>()
 
     protected var isFromQueue = true
 
@@ -644,6 +646,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
             Status.LOADING -> showDialogLoading()
 
             Status.SUCCESS -> {
+                orderProcessViewModel.sendUpdateLocation(currentLatLng, it.data)
                 navigateToOrderProcess(it.data)
                 MainActivity.sendRefreshOrderPanelBoradCast(context)
             }
