@@ -7,7 +7,6 @@
 
         <import type="android.content.Context" />
 
-        <import type="com.mnasat.nashmi.BuildConfig" />
 
         <import type="android.view.View" />
 
@@ -17,7 +16,7 @@
 
         <variable
             name="loginActivity"
-            type="com.mnasat.nashmi.menu_auth.activity.LoginActivity" />
+            type="com.mnasat.nashmi.courier.newest_login.activity.LoginActivity" />
 
 
     </data>
@@ -37,18 +36,6 @@
             android:layout_marginStart="25dp"
             android:layout_marginTop="25dp"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <TextView
-            android:id="@+id/tvChangeConfig"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:padding="25dp"
-            android:text="Env"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:visibility="@{BuildConfig.DEBUG?View.VISIBLE:View.GONE}"
-            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
         <ScrollView
@@ -170,13 +157,6 @@
                     app:layout_constraintTop_toBottomOf="@id/layout_passwords" />
 
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/or"
-                    android:textAllCaps="true"
-                    android:textColor="@color/black"
-                    android:textSize="17sp" />
 
 
                 <androidx.constraintlayout.widget.ConstraintLayout
@@ -231,33 +211,6 @@
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:id="@+id/continue_no_login"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="30dp"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginEnd="30dp"
-                    android:background="@drawable/bg_rounded_login_face_id"
-                    android:onClick="@{onWidgetClicked::onClick}"
-                    android:padding="10dp">
-
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:gravity="center_horizontal"
-                        android:text="@string/continue_without_login"
-                        android:textColor="@color/black"
-                        android:textSize="14sp"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-
-                        />
-
-                </androidx.constraintlayout.widget.ConstraintLayout>
 
 
                 <androidx.constraintlayout.widget.ConstraintLayout
