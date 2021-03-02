@@ -17,7 +17,6 @@ import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.huawei.map_handler.*
 import base.shgardi.basestructure.wallet.WalletVM
-import com.google.android.gms.maps.model.LatLng
 import com.google.maps.android.heatmaps.HeatmapTileProvider
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.GeneralConfig
@@ -37,6 +36,7 @@ import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import kotlinx.android.synthetic.main.fragment_home.*
+import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
@@ -45,14 +45,14 @@ import java.util.*
 
 open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), FragmentLifecycle {
 
-    val orderProcessViewModel by viewModel<OrderProcessViewModel>()
+    val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
 
     protected var isFromQueue = true
 
     private var ordersPoints = mutableMapOf<String, ShgardiLatLng>()
     private lateinit var mProvider: HeatmapTileProvider
     private var map: IShgardiMap? = null
-    private var currentLatLng: LatLng? = null
+    private var currentLatLng: ShgardiLatLng? = null
 
     val model by viewModel<MapOrderDetailsViewModel>()
     val walletVM by sharedViewModel<WalletVM>()
@@ -506,7 +506,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
                     }
                     model.onAcceptOrder(orderModel, isFromQueue).observe(viewLifecycleOwner, Observer {
                         //Observe accept order socket
-                        obserAcceptOrder(it)
+                        onOrderAccepted(it)
 
                     })
                 }
@@ -638,7 +638,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
 
     }
 
-    private fun obserAcceptOrder(it: Resource<String?>) {
+    private fun onOrderAccepted(it: Resource<String?>) {
         hideDialogLoading()
         it ?: return
         when (it.status) {
@@ -646,7 +646,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
             Status.LOADING -> showDialogLoading()
 
             Status.SUCCESS -> {
-                orderProcessViewModel.sendUpdateLocation(currentLatLng, it.data)
+                updateDriverLocationSingle.setOrderId(it.data)
                 navigateToOrderProcess(it.data)
                 MainActivity.sendRefreshOrderPanelBoradCast(context)
             }
@@ -792,7 +792,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
     private fun detectCurrentLocation() {
         getCurrentLocation { location ->
             location?.let {
-                currentLatLng = LatLng(it.latitude, it.longitude)
+                currentLatLng = ShgardiLatLng(it.latitude, it.longitude)
                 updateMap()
                 getHeatMapAPI(location)
             }

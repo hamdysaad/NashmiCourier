@@ -10,6 +10,7 @@ import com.mnasat.nashmi.courier.revamp.base_integration.data.*
 import com.mnasat.nashmi.courier.revamp.order.OrderProcess
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.utilis.LogoutUtils
+import com.mnasat.nashmi.courier.utilis.UpdateDriverLocationSingle
 import org.koin.core.module.Module
 import org.koin.dsl.module
 
@@ -31,6 +32,8 @@ val appModule: Module = module {
 
     //EventLiveDataSingle
     single { EventLiveDataSingle.getInstance(get(), get()) }
+
+    single { UpdateDriverLocationSingle(get()) } // UpdateDriverLocationSingle
 
 
     //SignalRService

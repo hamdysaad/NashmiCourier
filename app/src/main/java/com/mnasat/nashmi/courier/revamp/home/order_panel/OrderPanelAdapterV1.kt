@@ -7,6 +7,7 @@ import android.view.View
 import androidx.core.content.ContextCompat
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.GeneralConfig
@@ -77,9 +78,9 @@ class OrderPanelAdapterV1(
                 LocationDeterminedLaterDialog(mContext).showDialog(mContext.getString(R.string.location_determined_later_merchant))
             }
 
-            tvDistanceFromCourierToStore.text = item?.getFromCourierToStoreDistanceFormat(currentLatLng?.let { LatLng(it.latitude, it.longitude) })
+            tvDistanceFromCourierToStore.text = item?.getFromCourierToStoreDistanceFormat(currentLatLng?.let { ShgardiLatLng(it.latitude, it.longitude) })
 
-            tvDistanceFromCourierToClient.text = item?.getFromCourierToClientDistanceFormat(currentLatLng?.let { LatLng(it.latitude, it.longitude) })
+            tvDistanceFromCourierToClient.text = item?.getFromCourierToClientDistanceFormat(currentLatLng?.let { ShgardiLatLng(it.latitude, it.longitude) })
 
             if (item?.orderType == OrderType.GROCERY ||
                     item?.orderType == OrderType.PHARMACY) {
