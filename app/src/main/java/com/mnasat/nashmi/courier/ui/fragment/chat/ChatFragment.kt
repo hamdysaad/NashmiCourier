@@ -550,16 +550,17 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
     private fun sendLocation() {
         GlobalScope.launch(Dispatchers.Main) {
             try {
-                val lastLocationStr = getLastLocation(requireActivity()) ?: return@launch
-                val lastLat = lastLocationStr.split(",")[0].toDouble()
-                val lastLng = lastLocationStr.split(",")[1].toDouble()
-                val messageRequest = MessageRequest()
-                messageRequest.orderId = orderDetails?.id
-                messageRequest.type = MessageResponse.LOCATION
-                messageRequest.location!!.latitude = lastLat
-                messageRequest.location!!.longitude = lastLng
-                model.sendMessage(messageRequest)
-                include_order_chat_actions.visibility = View.GONE
+                getCurrentLocation {
+                    it ?: return@getCurrentLocation
+                    val messageRequest = MessageRequest()
+                    messageRequest.orderId = orderDetails?.id
+                    messageRequest.type = MessageResponse.LOCATION
+                    messageRequest.location?.latitude = it.latitude
+                    messageRequest.location?.longitude = it.longitude
+                    model.sendMessage(messageRequest)
+                    include_order_chat_actions.visibility = View.GONE
+                }
+
             } catch (e: Exception) {
             }
 
