@@ -492,6 +492,7 @@ open class MainActivity : BaseActivity(),
 
         Handler(Looper.getMainLooper()).postDelayed({
             requestUpdateLocation {
+                Timber.e("TestingUpdateUpdate ${it?.latitude} ${it?.longitude}")
                 onUpdateLocation(it)
             }
 

@@ -109,7 +109,7 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
 
             val markerOptions = ShgardiMarketOption().position(storeLatLng)
             markerOptions.title(getString(R.string.store))
-            markerOptions.icon(R.drawable.ic_store)
+            markerOptions.icon(R.drawable.ic_store, this@NewInvoiceActivity)
             map?.addMarker(markerOptions)
             map?.moveCamera(storeLatLng, 15f)
         }
@@ -122,7 +122,7 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
 
             val markerOptions = ShgardiMarketOption().position(userLatLng)
             markerOptions.title(getString(R.string.client))
-            markerOptions.icon(R.drawable.ic_client)
+            markerOptions.icon(R.drawable.ic_client, this@NewInvoiceActivity)
             map?.addMarker(markerOptions)
             map?.moveCamera(userLatLng, 15f)
         }

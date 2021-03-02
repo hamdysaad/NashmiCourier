@@ -633,7 +633,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         if (!isShgardiLatLngEmpty(storeLatLng)) {
             val markerOptions = ShgardiMarketOption().position(storeLatLng ?: return)
             markerOptions.title(getString(R.string.pick_up))
-            markerOptions.icon(icon)
+            markerOptions.icon(icon, requireActivity())
             try {
                 storeMarker = map?.addMarker(markerOptions)
             } catch (e: Exception) {
@@ -655,7 +655,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         if (!isShgardiLatLngEmpty(userLatLng)) {
             val markerOptions = ShgardiMarketOption().position(userLatLng ?: return)
             markerOptions.title(getString(R.string.drop_off))
-            markerOptions.icon(R.drawable.bitmap_user)
+            markerOptions.icon(R.drawable.bitmap_user, requireActivity())
 
             try {
                 userMarker = map?.addMarker(markerOptions)
@@ -1151,7 +1151,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             val shgardiLatLng = ShgardiLatLng(myLatLng.latitude, myLatLng.longitude)
             val markerOptions = ShgardiMarketOption().position(shgardiLatLng)
             markerOptions.title(getString(R.string.you))
-            markerOptions.icon(R.drawable.ic_shgardi_current_location)
+            markerOptions.icon(R.drawable.ic_shgardi_current_location, requireActivity())
 
 
             nashmiMarker?.remove()

@@ -763,7 +763,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
         val storeMarker = ShgardiMarketOption().position(ShgardiLatLng(orderModel?.pickupLocation?.latitude
                 ?: 0.0, orderModel?.pickupLocation?.longitude ?: 0.0))
         storeMarker.title(getString(R.string.store))
-        storeMarker.icon(R.drawable.bitmap_store_new)
+        storeMarker.icon(R.drawable.bitmap_store_new, requireActivity())
 
         try {
             map?.addMarker(storeMarker)
@@ -777,7 +777,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
         val clientMarker = ShgardiMarketOption().position(ShgardiLatLng(orderModel.dropOffLocation?.latitude
                 ?: 0.0, orderModel.dropOffLocation?.longitude ?: 0.0))
         clientMarker.title(getString(R.string.client))
-        clientMarker.icon(R.drawable.bitmap_user)
+        clientMarker.icon(R.drawable.bitmap_user, requireActivity())
 
         try {
             map?.addMarker(clientMarker)
@@ -807,7 +807,8 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
 
             map?.addMarker(ShgardiMarketOption().apply {
                 position(ShgardiLatLng(location.latitude, location.longitude))
-                icon(R.drawable.ic_shgardi_current_location)
+                icon(R.drawable.ic_shgardi_current_location
+                        , requireActivity())
             })
 
             map?.animateCamera(ShgardiLatLng(location.latitude, location.longitude), 13f)
