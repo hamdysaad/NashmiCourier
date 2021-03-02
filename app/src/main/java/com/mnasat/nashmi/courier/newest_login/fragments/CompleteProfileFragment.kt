@@ -106,6 +106,23 @@ class CompleteProfileFragment : BaseFragment<FragmentCompleteProfileBinding>() {
 
         }, gender)
     }
+    fun showRegionsDialog() {
+
+        // todo
+        SelectGenderDialog.showDialog(requireContext(), object : SelectGenderDialog.GenderSelectionListener {
+            override fun onChooseMale() {
+                gender = GENDER_MALE
+                binding.tvGenderType.text = getString(R.string.male)
+            }
+
+            override fun onChooseFemale() {
+                gender = GENDER_FEMALE
+                binding.tvGenderType.text = getString(R.string.female)
+
+            }
+
+        }, gender)
+    }
 
 
     override fun onAttach(context: Context) {

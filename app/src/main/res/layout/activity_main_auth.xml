@@ -32,7 +32,7 @@
         app:sv_stepPadding="0dp"
         app:sv_stepViewStyle="@style/StepView"
         app:sv_steps="@array/arr_order_steps"
-        app:sv_stepsNumber="5"
+        app:sv_stepsNumber="4"
         app:sv_textSize="0sp"
         app:sv_typeface="@font/din_next_lt_arabic_regular" />
 

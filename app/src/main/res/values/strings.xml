@@ -91,7 +91,7 @@
     <string name="verification_code_is_not_correct">The verification code is not correct</string>
     <string name="with_nashmi_dont_worry">Shgardi Deliver Anything</string>
     <string name="we_will_send_activitation_code" tools:ignore="MissingTranslation">We\'ll send you an activation code to document your account</string>
-    <string name="id_number">Id number</string>
+    <string name="id_number">ID number</string>
     <string name="identity_photo">Id number &amp; Image</string>
     <string name="incorrect_phone_number">Incorrect phone number</string>
     <string name="verififcation_code">Confirm code</string>
