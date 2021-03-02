@@ -33,7 +33,7 @@ class IdentitiyCardsFragment : BaseFragment<FragmentIdentityCardsBinding>() {
     }
 
     private fun validate(): Boolean {
-        return false
+        return true
     }
 
 }
