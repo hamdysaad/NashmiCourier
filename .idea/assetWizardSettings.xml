@@ -152,8 +152,8 @@
                         <option name="values">
                           <map>
                             <entry key="assetSourceType" value="FILE" />
-                            <entry key="outputName" value="ic_id_place_holder_back" />
-                            <entry key="sourceFile" value="C:\Users\george\Desktop\ic_id_place_holder_back\android\drawable\group_6590.svg" />
+                            <entry key="outputName" value="ic_photo_with_id" />
+                            <entry key="sourceFile" value="C:\Users\george\Desktop\photoid\android\drawable\mask_group_441.svg" />
                           </map>
                         </option>
                       </PersistentState>

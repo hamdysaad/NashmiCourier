@@ -678,4 +678,7 @@
     <string name="upload">رفع</string>
     <string name="driving_liscence">رخصة القيادة</string>
     <string name="live_photo_with_your_id">صورة لك مع هويتك</string>
+
+    <string name="please_take_a_clear_photo_with_the_id_card">من فضلك ، التقط صورة واضحة لك مع هويتك بجانب وجهك</string>
+
 </resources>

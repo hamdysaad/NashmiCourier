@@ -4,13 +4,14 @@ import android.os.Bundle
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.newest_login.fragments.CompleteProfileFragment
 import com.mnasat.nashmi.courier.newest_login.fragments.IdentitiyCardsFragment
+import com.mnasat.nashmi.courier.newest_login.fragments.PhotoWithIdFragment
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.utilis.doToast
 import kotlinx.android.synthetic.main.activity_main_auth.*
 
 class MainAuthActivity : BaseActivity(), AuthNavigationListener {
 
-    var fragments = arrayOf(CompleteProfileFragment(),  IdentitiyCardsFragment())
+    var fragments = arrayOf(CompleteProfileFragment(), IdentitiyCardsFragment(), PhotoWithIdFragment())
     var step = 0
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
