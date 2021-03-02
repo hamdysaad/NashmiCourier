@@ -53,9 +53,6 @@ import kotlinx.android.synthetic.main.fragment_chat.*
 import kotlinx.android.synthetic.main.fragment_chat.view.*
 import kotlinx.android.synthetic.main.layout_chat_actions.*
 import kotlinx.android.synthetic.main.layout_chat_voice_record.*
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import pl.aprilapps.easyphotopicker.EasyImage
@@ -548,23 +545,22 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
     }
 
     private fun sendLocation() {
-        GlobalScope.launch(Dispatchers.Main) {
-            try {
-                getCurrentLocation {
-                    it ?: return@getCurrentLocation
-                    val messageRequest = MessageRequest()
-                    messageRequest.orderId = orderDetails?.id
-                    messageRequest.type = MessageResponse.LOCATION
-                    messageRequest.location?.latitude = it.latitude
-                    messageRequest.location?.longitude = it.longitude
-                    model.sendMessage(messageRequest)
-                    include_order_chat_actions.visibility = View.GONE
-                }
-
-            } catch (e: Exception) {
+        try {
+            getCurrentLocation {
+                it ?: return@getCurrentLocation
+                val messageRequest = MessageRequest()
+                messageRequest.orderId = orderDetails?.id
+                messageRequest.type = MessageResponse.LOCATION
+                messageRequest.location?.latitude = it.latitude
+                messageRequest.location?.longitude = it.longitude
+                model.sendMessage(messageRequest)
+                include_order_chat_actions.visibility = View.GONE
             }
 
+        } catch (e: Exception) {
         }
+
+       
     }
 
 
