@@ -1,18 +1,16 @@
 package com.mnasat.nashmi.courier.revamp.order.order_process
 
-import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Transformations
 import androidx.lifecycle.ViewModel
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
-import com.google.android.gms.maps.model.LatLng
+import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.model.ShowUserConfirmedModel
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.model.rate.RateUserResponse
-import com.mnasat.nashmi.courier.model.send_driver_location.Location
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.revamp.order.OrderItemModel
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
@@ -192,20 +190,6 @@ class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderPro
     fun refreshOrder() {
         Timber.e("TestingUpdate")
         orderModel?.id?.let { initializwOrderLivedata.value = it}
-    }
-
-    fun sendUpdateLocation(latLng: LatLng?, id: String? = null) {
-
-        latLng ?: return
-
-        orderProcess.sendUpdateLocation(
-                SendDriverLocationModel().apply {
-                    if(id != null) orderId = id
-                    location = Location().apply {
-                        latitude = latLng.latitude
-                        longitude = latLng.longitude
-                    }
-                })
     }
 
     fun invokeShowUserConfirmed(order: OrderModel) {

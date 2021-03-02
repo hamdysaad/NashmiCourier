@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.revamp.order.order_process
 
 
 import android.content.Context
+import android.location.Location
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
@@ -20,7 +21,6 @@ import com.google.android.gms.maps.model.Marker
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.PaymentType
 import com.mnasat.nashmi.courier.databinding.FragmentOrderProcessBinding
-import com.mnasat.nashmi.courier.mRequestLocationUpdates
 import com.mnasat.nashmi.courier.model.OrderCancelReason
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
@@ -39,6 +39,7 @@ import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.vi
 import kotlinx.android.synthetic.main.layout_recycler_order_details.*
 import kotlinx.android.synthetic.main.normal_order_proccess_layout.*
 import kotlinx.android.synthetic.main.system_integration_order_proccess_layout.*
+import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 import java.util.*
@@ -636,7 +637,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             try {
                 storeMarker = map?.addMarker(markerOptions)
             } catch (e: Exception) {
-
+                e.printStackTrace()
             }
         }
     }
@@ -659,7 +660,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             try {
                 userMarker = map?.addMarker(markerOptions)
             } catch (e: Exception) {
-
+                e.printStackTrace()
             }
         }
     }
@@ -1093,6 +1094,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     private var isExpanded: Boolean = false
     private var currentLatLng: LatLng? = null
 
+    val updateDriverLocationSingle by  inject<UpdateDriverLocationSingle> ()
 
     override val layoutRes: Int
         get() = R.layout.fragment_order_process
@@ -1100,8 +1102,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     override fun initUI(savedInstanceState: Bundle?) {
 
-        val mapFragment = childFragmentManager.findFragmentById(R.id.fragment_map_order_process) as? ShgardiMapFragment
-        mapFragment?.getMapAsync(this)
+
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -1115,6 +1116,12 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         val orderId = arguments?.getString(OrderContants.EXTRA_ORDER_ID)
 
+        updateDriverLocationSingle.setOrderId(orderId)
+
+        updateDriverLocationSingle.setOnUpdateLocationCallback{
+            onChangeDriverLocation(it)
+        }
+
         if (orderId != null) {
             orderProcessViewModel.initializeOrder(orderId)
         } else {
@@ -1122,36 +1129,35 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             activity?.onBackPressed()
         }
 
-        observeLiveData()
+
+        val mapFragment = childFragmentManager.findFragmentById(R.id.fragment_map_order_process) as? ShgardiMapFragment
+        mapFragment?.getMapAsync(this)
+
+        //observeLiveData()
 
         orderProcessViewModel.reset()
-
-        //requestLocationUpdates()
-
-        detectLocation()
+        orderProcessViewModel.reset()
 
     }
 
-    private fun updateCourierMarker(myLatLng: LatLng) {
+    private fun updateCourierMarker(myLatLng: Location?) {
 
         try {
+
+            myLatLng ?: return
+
             map ?: return
 
             val shgardiLatLng = ShgardiLatLng(myLatLng.latitude, myLatLng.longitude)
-            val latLng = LatLng(myLatLng.latitude, myLatLng.longitude)
             val markerOptions = ShgardiMarketOption().position(shgardiLatLng)
             markerOptions.title(getString(R.string.you))
             markerOptions.icon(R.drawable.ic_shgardi_current_location)
 
-            if (nashmiMarker == null)
-                nashmiMarker = map?.addMarker(markerOptions)
 
-            nashmiMarker?.isVisible = false
-            nashmiMarker?.position = shgardiLatLng
-            nashmiMarker?.isVisible = true
-            map?.animateCamera(ShgardiLatLng(latLng.latitude, latLng.longitude), 15f)
+            nashmiMarker?.remove()
+            nashmiMarker = map?.addMarker(markerOptions)
+            map?.animateCamera(ShgardiLatLng(shgardiLatLng.latitude, shgardiLatLng.longitude), 15f)
 
-            orderProcessViewModel.sendUpdateLocation(latLng)
         } catch (ex: Exception) {
             Timber.e("TestingMarker ${ex.localizedMessage}")
 
@@ -1637,13 +1643,12 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         }
     }
 
-    private fun detectLocation() {
-        mRequestLocationUpdates(locationPermision, onDenyCallback = null, onSuccess = {
-            it ?: return@mRequestLocationUpdates
-            Timber.e("TestingUpdateLocation ${it.latitude} ${it.longitude}")
-            if (isAdded)
-                updateCourierMarker(LatLng(it.latitude, it.longitude))
-        })
+    private fun onChangeDriverLocation(location: Location?) {
+
+        Timber.e("onChangeDriverLocation ${location.toString()}")
+
+        if (isAdded)
+            updateCourierMarker(location)
     }
 
 
@@ -1675,6 +1680,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         map?.uiSettingsIsRotateGesturesEnabled = false
         map?.uiSettingsIsCompassEnabled(false)
+
+        observeLiveData()
 
         //todo add map style
         // setMapStyle(map, requireActivity(), TAG)

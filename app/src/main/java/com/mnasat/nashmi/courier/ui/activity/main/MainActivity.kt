@@ -32,6 +32,7 @@ import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import androidx.navigation.ui.NavigationUI
 import base.shgardi.basestructure.base.FusedLocation
+import base.shgardi.basestructure.huawei.location_handler.LocationPermissionHandler
 import base.shgardi.basestructure.wallet.WalletVM
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng
@@ -53,6 +54,7 @@ import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.revamp.ConnectivityLiveData
+import com.mnasat.nashmi.courier.revamp.base_integration.EventLiveDataSingle
 import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.revamp.home.map.MapHomeFragment
 import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderPanelFragment
@@ -105,6 +107,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import org.json.JSONObject
+import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 import kotlin.coroutines.CoroutineContext
@@ -162,6 +165,8 @@ open class MainActivity : BaseActivity(),
 
     val runningOrderVM by viewModel<RunningOrderVM>()
     private val orderPanelVM by viewModel<OrderPanelViewModel>()
+
+    val eventLiveDataSingle by inject<EventLiveDataSingle> ()
 
 
     override fun onPersonalProfileFragmentInteraction(user: User) {
@@ -411,6 +416,8 @@ open class MainActivity : BaseActivity(),
     var hasOrder = false
     var currentLatLng: LatLng? = null
 
+    private var locationPermision :  LocationPermissionHandler ? = null
+
     private lateinit var batteryReceiver: BatteryReceiver
 
     var btnOpenIdentity: Button? = null
@@ -421,6 +428,8 @@ open class MainActivity : BaseActivity(),
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        locationPermision = LocationPermissionHandler(this)
 
         ConnectivityLiveData(this).observe(this, Observer {
             if (!it.isConnected) {
@@ -480,6 +489,21 @@ open class MainActivity : BaseActivity(),
 
         refreshCurrentOrders()
 
+
+        Handler(Looper.getMainLooper()).postDelayed({
+            requestUpdateLocation {
+                onUpdateLocation(it)
+            }
+
+        } , 2000)
+
+    }
+
+    private fun onUpdateLocation(it: Location?) {
+
+        Timber.e("onUpdateLocation ${it.toString()}")
+        doToast(this , "onUpdateLocation ${it.toString()}")
+        eventLiveDataSingle.updateLocation(it)
     }
 
     fun fetchOrderQueue(filter: Int = OrdersFilter.NEARBY) {
@@ -616,7 +640,6 @@ open class MainActivity : BaseActivity(),
 
         registerRefreshOrderPanelBroadcast(true)
         registerCurrentOrdersBroadcast(true)
-
 
         registerBroadcastUpdateWallet()
 
@@ -772,7 +795,6 @@ open class MainActivity : BaseActivity(),
         registerRefreshOrderPanelBroadcast(false)
         registerCurrentOrdersBroadcast(false)
         registerBroadcastUpdateWallet(false)
-
 
         try {
 
@@ -1144,9 +1166,9 @@ open class MainActivity : BaseActivity(),
     override fun onDestroy() {
         super.onDestroy()
 
-//        registerNetworkBroadcastReceiver(false)
+        stopLocationUpdates()
 
-//        stopService()
+
         if (ServiceUtils.getStopService(applicationContext)) {
             //stopService()
         } else {
