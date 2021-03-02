@@ -683,5 +683,7 @@
     <string name="profile_completed_successfully">لقد تم انشاء حسابك بنجاح</string>
     <string name="everything_seems_good">كل شيء يبدو جيدا</string>
     <string name="our_team_will_review_all_data_and_contact_you_if_there_is_a_problem_with_the_documents">فريقنا سوف يراجع جميع البيانات وإذا كانت هناك مشكلة بالمرفقات سوف يتواصل معك</string>
+    <string name="sign_out">تسجيل الخروج</string>
+    <string name="you_are_sure_you_want_sign_out">تأكيد تسجيل الخروج ؟</string>
 
 </resources>

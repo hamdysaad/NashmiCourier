@@ -152,8 +152,8 @@
                         <option name="values">
                           <map>
                             <entry key="assetSourceType" value="FILE" />
-                            <entry key="outputName" value="ic_profile_completed_successfully" />
-                            <entry key="sourceFile" value="C:\Users\george\Desktop\profile_completed_successfully\android\drawable\group_6603.svg" />
+                            <entry key="outputName" value="ic_new_sign_out" />
+                            <entry key="sourceFile" value="C:\Users\george\Desktop\ic_new_sign_out\android\drawable\security_on_amico.svg" />
                           </map>
                         </option>
                       </PersistentState>
