@@ -13,6 +13,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
+import android.text.InputType
 import android.text.SpannableStringBuilder
 import android.text.method.LinkMovementMethod
 import android.text.style.ClickableSpan
@@ -23,9 +24,7 @@ import android.view.KeyEvent
 import android.view.View
 import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
-import android.widget.RadioButton
-import android.widget.TextView
-import android.widget.Toast
+import android.widget.*
 import androidx.annotation.ColorRes
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
@@ -454,4 +453,17 @@ fun hideBankAccountNumber(number: String): String {
         finalText = ""
     }
     return finalText
+}
+
+fun setPassVisib(et: EditText?, iv: ImageView?) {
+    if (et?.text?.toString()?.isNullOrEmpty() == true)
+        return
+
+    if (et?.inputType == InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD) {
+        et.inputType = InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+        iv?.setImageResource(R.drawable.ic_auth_eye_off)
+    } else {
+        et?.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+        iv?.setImageResource(R.drawable.ic_auth_eye)
+    }
 }
