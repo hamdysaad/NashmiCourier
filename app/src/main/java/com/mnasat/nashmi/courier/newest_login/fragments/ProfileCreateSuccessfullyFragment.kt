@@ -11,13 +11,11 @@ import com.mnasat.nashmi.courier.newest_login.AuthNavigationListener
 class ProfileCreateSuccessfullyFragment : BaseFragment<FragmentProfileCompletedSuccessfullyBinding>() {
     private var mListener: AuthNavigationListener? = null
 
-
     override val layoutRes: Int
         get() = R.layout.fragment_profile_completed_successfully
 
     override fun initUI(savedInstanceState: Bundle?) {
         binding.btnNextFrag.setOnClickListener {
-
 
             mListener?.onNavigate()
         }
