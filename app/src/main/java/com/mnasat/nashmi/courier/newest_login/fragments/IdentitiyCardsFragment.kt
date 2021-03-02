@@ -4,12 +4,12 @@ import android.content.Context
 import android.os.Bundle
 import base.shgardi.basestructure.base.BaseFragment
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.databinding.FragmentIDCardBinding
+import com.mnasat.nashmi.courier.databinding.FragmentIdentityCardsBinding
 import com.mnasat.nashmi.courier.newest_login.AuthNavigationListener
 
-class IDCardFragment : BaseFragment<FragmentIDCardBinding>() {
+class IdentitiyCardsFragment : BaseFragment<FragmentIdentityCardsBinding>() {
     override val layoutRes: Int
-        get() = R.layout.fragment_i_d_card
+        get() = R.layout.fragment_identity_cards
     private var mListener: AuthNavigationListener? = null
 
     override fun initUI(savedInstanceState: Bundle?) {
