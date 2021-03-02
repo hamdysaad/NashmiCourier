@@ -656,6 +656,9 @@
     <string name="upload">Upload</string>
     <string name="driving_liscence">Driving License</string>
     <string name="live_photo_with_your_id">Live Photo with your ID</string>
+    <string name="profile_completed_successfully">Profile completed successfully</string>
+    <string name="everything_seems_good">Everything seems good</string>
+    <string name="our_team_will_review_all_data_and_contact_you_if_there_is_a_problem_with_the_documents">Our team will review all data And contact you If there is a problem with the documents</string>
 
 </resources>
 
