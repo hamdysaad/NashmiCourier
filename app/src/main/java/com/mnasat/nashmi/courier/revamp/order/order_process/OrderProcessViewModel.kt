@@ -20,6 +20,7 @@ import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
 import com.mnasat.nashmi.courier.ui.multiple.runningOrders.MessageChatBadge
 import com.mnasat.nashmi.courier.utilis.Parser
+import com.mnasat.nashmi.courier.utilis.SingleLiveEvent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -33,7 +34,7 @@ class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderPro
 
     val messagesChatMap = HashMap<String, ArrayList<MessageResponse>>()
 
-    val messageBadgesCount = MutableLiveData<MessageChatBadge>()
+    val messageBadgesCount = SingleLiveEvent<MessageChatBadge>()
 
 
     val signalRService = orderProcess.signalRService

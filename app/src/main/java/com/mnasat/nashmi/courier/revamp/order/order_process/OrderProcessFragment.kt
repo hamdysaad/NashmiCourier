@@ -2,10 +2,13 @@ package com.mnasat.nashmi.courier.revamp.order.order_process
 
 
 import android.content.Context
+import android.content.Intent
 import android.location.Location
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.ColorRes
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
@@ -58,6 +61,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         , View.OnClickListener
         , GoogleMap.OnInfoWindowClickListener {
 
+    private var startForResult: ActivityResultLauncher<Intent>? = null
     private var map: IShgardiMap? = null
     private var lati: Double? = null
     private var longi: Double? = null
@@ -140,7 +144,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         val activity = activity
         if (activity is MainActivity)
-            activity.navigateToPutPriceFragment(order.id)
+            activity.navigateToPutPriceFragment(order.id , startForResult )
     }
 
     /*Order Delivering 5*/
@@ -165,8 +169,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                                 Status.SUCCESS -> {
 
                                     val order = it.data
-
-
 
                                     if (order?.isPaid == false && order.paymentType != PaymentType.Cash) {
                                         doToast(requireContext(), getString(R.string.ask_customer_to_pay))
@@ -939,7 +941,10 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
             when (it.status) {
                 Status.SUCCESS -> {
-                    changeStatusBtnBahavoir = defaultChangeStatusBtnBahavoir
+
+                    orderProcessViewModel.refreshOrder()
+
+//                    changeStatusBtnBahavoir = defaultChangeStatusBtnBahavoir
                     MainActivity.sendRefreshCurrentOrdersBoradCast(context)
                 }
                 else -> {
@@ -1102,6 +1107,11 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     override fun initUI(savedInstanceState: Bundle?) {
 
+        startForResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()){
+
+            orderProcessViewModel.refreshOrder()
+
+        }
 
     }
 

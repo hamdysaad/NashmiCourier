@@ -173,7 +173,10 @@
         <activity android:name=".ui.activity.verification.VerificationActivity" /> <!-- android:launchMode="singleInstance" -->
         <activity android:name=".ui.activity.auth.change_phone_number.ChangePhoneNumberActivity" />
         <activity android:name=".ui.activity.auth.create_password.CreatePasswordActivity" />
-        <activity android:name=".ui.activity.completeprofile.CompleteProfileActivity" /> <!-- android:launchMode="singleInstance" -->
+        <activity android:name=".ui.activity.completeprofile.CompleteProfileActivity" />
+        <activity android:name=".revamp.order.put_price.IssueInvoiceActivity"
+            android:theme="@style/Theme_AppCompat_Translucent"
+            /> <!-- android:launchMode="singleInstance" -->
 
         <receiver android:name=".recievers.BatteryReceiver">
             <intent-filter>

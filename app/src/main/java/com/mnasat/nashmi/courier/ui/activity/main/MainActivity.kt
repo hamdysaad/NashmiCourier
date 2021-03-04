@@ -20,6 +20,8 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.IdRes
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.constraintlayout.widget.ConstraintLayout
@@ -62,7 +64,8 @@ import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderPanelViewModel
 import com.mnasat.nashmi.courier.revamp.order.OrderContants
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessFragment
-import com.mnasat.nashmi.courier.revamp.order.put_price.PutPriceFragment
+import com.mnasat.nashmi.courier.revamp.order.put_price.IssueInvoiceActivity
+import com.mnasat.nashmi.courier.revamp.order.put_price.IssueInvoiceBottomSheetFragment
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
@@ -495,7 +498,6 @@ open class MainActivity : BaseActivity(),
                 Timber.e("TestingUpdateUpdate ${it?.latitude} ${it?.longitude}")
                 onUpdateLocation(it)
             }
-
         } , 2000)
 
     }
@@ -1369,8 +1371,9 @@ open class MainActivity : BaseActivity(),
         startActivity(Intent(this, NewInvoiceActivity::class.java).putExtra(ORDER_ID, id).putExtra(IS_RUNNING, isRunning))
     }
 
-    fun navigateToPutPriceFragment(id: String?) {
-        id?.let { PutPriceFragment.newInstance(it) }?.let { addFragmentWithMargin(it) }
+    fun navigateToPutPriceFragment(id: String?, startForResult: ActivityResultLauncher<Intent>?) {
+
+       IssueInvoiceActivity.navigateToPutPriceFragment(startForResult , this , id)
     }
 
     fun hideNotificationIcon() {

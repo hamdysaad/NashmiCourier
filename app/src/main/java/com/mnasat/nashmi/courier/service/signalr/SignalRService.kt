@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.service.signalr
 
 import base.shgardi.basestructure.App_base.auth.Auth
-import base.shgardi.basestructure.App_base.auth.AuthData
 import base.shgardi.basestructure.App_base.data.UnAuthorizeIntercepter
 import base.shgardi.basestructure.data_layer.Resource
 import com.google.android.gms.maps.model.LatLng
@@ -109,7 +108,7 @@ open class SignalRService : KoinComponent {
     }
 
     @Synchronized
-    suspend fun openSocket(count: Int = 0) {
+    fun openSocket(count: Int = 0) {
 
         if(count > 20 ) return
 
@@ -223,6 +222,19 @@ open class SignalRService : KoinComponent {
                         return@launch
                     } else {
 
+
+                        if (count > 10) {
+                            onError.invoke(Gson().fromJson(soketError, SocketErrorHandler::class.java)?.message)
+                            return@launch
+                        }
+
+
+                        if(isObjectNotReference(soketError)){
+                            openSocket()
+                            invokeMethod(event, parameters, onSuccess, onError, count + 1)
+                            return@launch
+                        }
+
                         if (!isConnected() || isUnauthorized(soketError)) {
                             refreshToken(
                                     onSuccess = {
@@ -236,10 +248,6 @@ open class SignalRService : KoinComponent {
                             return@launch
                         }
 
-                        if (count > 10) {
-                            onError.invoke(Gson().fromJson(soketError, SocketErrorHandler::class.java)?.message)
-                            return@launch
-                        }
 
                         openSocket()
                         invokeMethod(event, parameters, onSuccess, onError, count + 1)
@@ -264,9 +272,19 @@ open class SignalRService : KoinComponent {
 
     }
 
+    private fun isObjectNotReference(soketError: JsonObject?): Boolean {
+        try {
+            return Gson().fromJson(soketError, SocketErrorHandler::class.java)?.errorType == 2
+        } catch (ex: java.lang.Exception) {
+            ex.printStackTrace()
+        }
+
+        return false
+    }
+
     private fun isUnauthorized(soketError: JsonObject?): Boolean {
         try {
-            return Gson().fromJson(soketError, SocketErrorHandler::class.java)?.type == 0
+            return Gson().fromJson(soketError, SocketErrorHandler::class.java)?.errorType == 0
         } catch (ex: java.lang.Exception) {
             ex.printStackTrace()
         }
