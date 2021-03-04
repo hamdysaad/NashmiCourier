@@ -32,11 +32,6 @@ import timber.log.Timber
 class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderProcess) : ViewModel() {
 
 
-    val messagesChatMap = HashMap<String, ArrayList<MessageResponse>>()
-
-    val messageBadgesCount = SingleLiveEvent<MessageChatBadge>()
-
-
     val signalRService = orderProcess.signalRService
 
     val orderStatusUpdateListener = signalRService.orderStatusUpdated
@@ -91,7 +86,6 @@ class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderPro
            orderItemModel.itemDetailsModel =  Parser.parseItemDetails(orderItemModel.itemDetail ?: "")
         }
 
-        clearMessageChat()
         orderProcess.initializeOrderProcess(it)
     }
 
@@ -107,9 +101,9 @@ class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderPro
 
     var orderProcessRepo = OrderProcessRepo()
 
-    val receiveMessageResponse = signalRService.receiveMessage
+//    val receiveMessageResponse = signalRService.receiveMessage
 
-    val closeOrderBySystemResponse = signalRService.closeOrderBySystem
+//    val closeOrderBySystemResponse = signalRService.closeOrderBySystem
 
 
     private var myJob: Job? = null
@@ -123,36 +117,6 @@ class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderPro
     }
 
 
-    fun rateUser(rateUserModel: RateUserModel) {
-        myJob = CoroutineScope(Dispatchers.IO).launch {
-            orderProcessRepo?.rateUser(rateUserModel, object : ResponseListener {
-                override fun onSuccess(response: Response<*>) {
-                    rateUserResponse = response.body() as RateUserResponse
-                    observerRateResponse.postValue(rateUserResponse)
-                    rateStatusCode.postValue(200)
-
-                }
-
-                override fun onFailure(response: Response<*>) {
-                    if (response.body() != null) {
-                        rateUserResponse = response.body() as RateUserResponse
-                        observerRateResponse.postValue(rateUserResponse)
-
-                    } else {
-                        rateStatusCode.postValue(response.code())
-                        if (response.code() != 401) {
-                            observerRateResponse.postValue(rateUserResponse)
-                        }
-                    }
-                    rateStatusCode.postValue(response.code())
-                }
-
-                override fun onFailure() {
-                    rateStatusCode.postValue(500)
-                }
-            })
-        }
-    }
 
     override fun onCleared() {
         super.onCleared()
@@ -212,36 +176,6 @@ class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderPro
     fun resubmitUserConfirmation() {
         ShowUserConfirmedModelLD.value?.let {
             ShowUserConfirmedModelLD.value = it
-        }
-    }
-
-    fun clearMessageChat() {
-        messagesChatMap.clear()
-        messageBadgesCount.value = null
-    }
-
-    fun onRecieveMessage(messageJson: JsonObject?) {
-
-        messageJson ?: return
-
-        val message = Parser.getChatMessageFromJson(messageJson)
-
-        message?.orderId?.let { orderId ->
-
-            val list = messagesChatMap[orderId] ?: ArrayList()
-
-            //if messageFound
-            list.forEach {
-                if (it.messageDate == message.messageDate) {
-                    messageBadgesCount.value = MessageChatBadge(orderId, list.size.toString())
-                    return
-                }
-            }
-
-            list.add(message)
-            messagesChatMap[orderId] = list
-            messageBadgesCount.value = MessageChatBadge(orderId, list.size.toString())
-
         }
     }
 

@@ -21,16 +21,21 @@ import com.mnasat.nashmi.courier.model.newRunningOrders.Response
 import com.mnasat.nashmi.courier.revamp.order.OrderType
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.fragment.chat.ChatUnreadMessagesEventSingle
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.NotificationType
 import com.mnasat.nashmi.courier.utilis.goToWhatsappIfNotInContacts
 import com.mnasat.nashmi.courier.utilis.makeCall
 import kotlinx.android.synthetic.main.fragment_running_orders.*
+import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import timber.log.Timber
 
 
 class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAdapter.OnOrderClickListener {
+
+
+    val chatUnreadMessagesEventSingle by inject<ChatUnreadMessagesEventSingle>()
 
     private var startForResult: ActivityResultLauncher<Intent>? = null
 
@@ -39,6 +44,7 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     private val runningOrderVM by sharedViewModel<RunningOrderVM>()
 
     private lateinit var adapter: RunningOrdersAdapter
+
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -73,11 +79,6 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     }
 
     private fun addObservers() {
-
-
-        runningOrderVM.messageBadgesCount.observe(viewLifecycleOwner, Observer {
-            adapter.addChatMessageBadges(it)
-        })
 
 
         runningOrderVM.closeOrderBySystemResponse.observe(viewLifecycleOwner, Observer {
@@ -138,7 +139,7 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
 
     private fun initAdapter() {
         try {
-            adapter = RunningOrdersAdapter(orders, requireContext(), this)
+            adapter = RunningOrdersAdapter(orders, requireContext(), chatUnreadMessagesEventSingle ,  viewLifecycleOwner , this)
             val rvRecent = rvRunningOrders as AnimatedRecyclerView
             rvRecent.adapter = adapter
             adapter.notifyDataSetChanged()

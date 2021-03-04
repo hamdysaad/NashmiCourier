@@ -53,6 +53,7 @@ import kotlinx.android.synthetic.main.fragment_chat.*
 import kotlinx.android.synthetic.main.fragment_chat.view.*
 import kotlinx.android.synthetic.main.layout_chat_actions.*
 import kotlinx.android.synthetic.main.layout_chat_voice_record.*
+import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import pl.aprilapps.easyphotopicker.EasyImage
@@ -60,6 +61,9 @@ import java.io.File
 
 
 class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
+
+
+    val chatUnreadMessagesEventSingle by inject<ChatUnreadMessagesEventSingle>()
 
 
     private var orderDetails: OrderModel? = null
@@ -257,6 +261,8 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
                 alreadyShown = true
 
             }
+
+
         })
 
 
@@ -718,6 +724,16 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
         })
     }
 
+    override fun onStart() {
+        super.onStart()
+
+        chatUnreadMessagesEventSingle.onStart(getOrderId())
+    }
+
+    private fun getOrderId(): String {
+        return  model.orderId
+    }
+
     override fun onDetach() {
         super.onDetach()
         Log.d("TestingCycle ", "onDetach")
@@ -732,6 +748,13 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
         (activity as MainActivity).showOrHideNotificationButton(true)
     }
 
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+
+        chatUnreadMessagesEventSingle.onDestory()
+
+    }
 
     override fun onImageItemClick(
             position: Int,

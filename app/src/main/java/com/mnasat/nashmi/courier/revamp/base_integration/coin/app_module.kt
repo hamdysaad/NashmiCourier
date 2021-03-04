@@ -9,6 +9,7 @@ import com.mnasat.nashmi.courier.revamp.base_integration.EventLiveDataSingle
 import com.mnasat.nashmi.courier.revamp.base_integration.data.*
 import com.mnasat.nashmi.courier.revamp.order.OrderProcess
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
+import com.mnasat.nashmi.courier.ui.fragment.chat.ChatUnreadMessagesEventSingle
 import com.mnasat.nashmi.courier.utilis.LogoutUtils
 import com.mnasat.nashmi.courier.utilis.UpdateDriverLocationSingle
 import org.koin.core.module.Module
@@ -28,6 +29,7 @@ val appModule: Module = module {
     }
 
 
+    single { ChatUnreadMessagesEventSingle(get()) }
     single { MyCustomNotificationHandler() }
 
     //EventLiveDataSingle

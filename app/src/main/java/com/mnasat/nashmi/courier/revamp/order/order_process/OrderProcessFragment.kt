@@ -34,6 +34,7 @@ import com.mnasat.nashmi.courier.revamp.order.order_type.IOrderTypeView
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.dialogs.*
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
+import com.mnasat.nashmi.courier.ui.fragment.chat.ChatUnreadMessagesEventSingle
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_order_process.*
 import kotlinx.android.synthetic.main.layout_order_is_ready.*
@@ -55,11 +56,9 @@ const val DROP_OFF_LOCATION_MARKER = 3
 const val CURRENT_LOCATION_MARKER = 1
 
 
-class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding>()
-        , ShgardiOnMapReadyCallback
-        , ChangeDriverStatusCustomDialog.ChangeStatusListener
-        , View.OnClickListener
-        , GoogleMap.OnInfoWindowClickListener {
+class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding>(), ShgardiOnMapReadyCallback, ChangeDriverStatusCustomDialog.ChangeStatusListener, View.OnClickListener, GoogleMap.OnInfoWindowClickListener {
+
+    val chatUnreadMessagesEventSingle by inject<ChatUnreadMessagesEventSingle>()
 
     private var startForResult: ActivityResultLauncher<Intent>? = null
     private var map: IShgardiMap? = null
@@ -144,7 +143,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         val activity = activity
         if (activity is MainActivity)
-            activity.navigateToPutPriceFragment(order.id , startForResult )
+            activity.navigateToPutPriceFragment(order.id, startForResult)
     }
 
     /*Order Delivering 5*/
@@ -707,10 +706,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         ibIssueInvoice.visibility = if (needInvoice()) View.VISIBLE else View.GONE
 
-        if (order.orderType in listOf(OrderType.SYSTEM_INTEGRATION.type
-                        , OrderType.SYSTEM_INTEGRATION_CASH_SILENT.type
-                        , OrderType.SYSTEM_INTEGRATION_CASH.type
-                        , OrderType.SYSTEM_INTEGRATION_SILENT.type)) {
+        if (order.orderType in listOf(OrderType.SYSTEM_INTEGRATION.type, OrderType.SYSTEM_INTEGRATION_CASH_SILENT.type, OrderType.SYSTEM_INTEGRATION_CASH.type, OrderType.SYSTEM_INTEGRATION_SILENT.type)) {
 
             include_normal.visibility = View.GONE
             include_system.visibility = View.VISIBLE
@@ -881,18 +877,27 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                         return@Observer
                     }
 
-
-
                     checkIfInvoiceIssuedUpdateToPickUp(it?.data?.orderModel)
 
-
-//                    if ((it.data?.orderModel?.orderStatus ?: OrderStateEnum.ASSIGNING_DRIVER.status) < OrderStateEnum.DriverAssigned.status) {
-//                        doToast(requireContext(), getString(R.string.order_assigned_to_another_driver))
-//                        activity?.onBackPressed()
-//                        return@Observer
-//                    }
-
                     updateOrderStateView(it.data)
+
+
+                    val orderId = it.data?.getOrder()?.id
+
+                    chatUnreadMessagesEventSingle.registerUnReadMessages(orderId, viewLifecycleOwner) {
+
+
+                        if (it == 0) {
+                            tv_number_of_messages_chat_order_process.visibility = View.GONE
+                            tv_number_of_messages_chat_order_process.text = null
+                            return@registerUnReadMessages
+                        }
+
+                        tv_number_of_messages_chat_order_process.visibility = View.VISIBLE
+                        tv_number_of_messages_chat_order_process.text = it.toString()
+
+                    }
+
                 }
                 else -> {
 
@@ -981,29 +986,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             }
         })
 
-
-        orderProcessViewModel.messageBadgesCount.observe(viewLifecycleOwner, Observer {
-
-            val orderId = orderProcessViewModel.orderModel?.id
-
-
-            if (it == null || it.count == "0") {
-                tv_number_of_messages_chat_order_process.visibility = View.GONE
-                tv_number_of_messages_chat_order_process.text = null
-                return@Observer
-            }
-
-            if (orderId.isNullOrEmpty()) return@Observer
-
-            if (orderId == it.orderId) {
-                tv_number_of_messages_chat_order_process.visibility = View.VISIBLE
-                tv_number_of_messages_chat_order_process.text = it.count
-            }
-        })
-
-        orderProcessViewModel.receiveMessageResponse.observe(viewLifecycleOwner, Observer {
-            orderProcessViewModel.onRecieveMessage(it)
-        })
 
         orderProcessViewModel.isOrderCanceled.observe(viewLifecycleOwner, Observer {
             if (it != null) {
@@ -1099,7 +1081,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     private var isExpanded: Boolean = false
     private var currentLatLng: LatLng? = null
 
-    val updateDriverLocationSingle by  inject<UpdateDriverLocationSingle> ()
+    val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
 
     override val layoutRes: Int
         get() = R.layout.fragment_order_process
@@ -1107,7 +1089,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     override fun initUI(savedInstanceState: Bundle?) {
 
-        startForResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()){
+        startForResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
 
             orderProcessViewModel.refreshOrder()
 
@@ -1128,7 +1110,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         updateDriverLocationSingle.setOrderId(orderId)
 
-        updateDriverLocationSingle.setOnUpdateLocationCallback{
+        updateDriverLocationSingle.setOnUpdateLocationCallback {
             onChangeDriverLocation(it)
         }
 
@@ -1377,8 +1359,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                         }
                     }
                     else -> {
-                        loadNavigation(order?.pickupLocation?.latitude, order?.pickupLocation?.longitude
-                                , order?.dropOffLocation?.latitude, order?.dropOffLocation?.longitude)
+                        loadNavigation(order?.pickupLocation?.latitude, order?.pickupLocation?.longitude, order?.dropOffLocation?.latitude, order?.dropOffLocation?.longitude)
                     }
                 }
             }
@@ -1524,8 +1505,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 loadNavigationView("" + pickupLat,
                         "" + pickupLong,
                         "" + dropOffLat,
-                        "" + dropOffLng
-                        , requireActivity())
+                        "" + dropOffLng, requireActivity())
             } catch (e: Exception) {
                 e.printStackTrace()
             }

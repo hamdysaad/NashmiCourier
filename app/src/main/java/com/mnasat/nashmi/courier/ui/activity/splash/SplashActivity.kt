@@ -255,7 +255,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
         }
 
         viewModel.getDriverActivationState().observe(this, Observer {
-            if (!it.response.isComplete) {
+            if (!it.response.isComplete && !it.response.isActivated) {
                 startActivity(Intent(this, CompleteProfileActivity::class.java))
                 finish()
                 return@Observer
