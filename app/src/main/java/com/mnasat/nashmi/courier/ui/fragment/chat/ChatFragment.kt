@@ -18,6 +18,7 @@ import android.util.Log
 import android.view.*
 import android.widget.Toast
 import androidx.lifecycle.Observer
+import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
 import com.appizona.yehiahd.fastsave.FastSave
 import com.bumptech.glide.Glide
@@ -56,6 +57,7 @@ import kotlinx.android.synthetic.main.layout_chat_voice_record.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import pl.aprilapps.easyphotopicker.EasyImage
@@ -91,8 +93,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
 
     var alreadyShown: Boolean? = null
     var refreshList = false
-
-    lateinit var user: com.mnasat.nashmi.courier.data.User
+    val profilePref by inject<ProfilePref>()
 
 
     override fun onCreateView(
@@ -101,7 +102,6 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
     ): View? {
         Log.d("TestingCycle ", "onCreateView")
         //init
-        user = PrefsUtils.getUserInfo(requireContext())
         mMessages = mutableListOf()
         rootView = inflater.inflate(R.layout.fragment_chat, container, false)
         recyclerView =

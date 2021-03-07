@@ -32,6 +32,9 @@ import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import androidx.navigation.ui.NavigationUI
 import base.shgardi.basestructure.base.FusedLocation
+import base.shgardi.basestructure.base.authentication.ProfilePref
+import base.shgardi.basestructure.base.authentication.completeProfile.User
+import base.shgardi.basestructure.base.authentication.createPassword.base.CreatePasswordActivity
 import base.shgardi.basestructure.wallet.WalletVM
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng
@@ -39,7 +42,6 @@ import com.google.android.material.navigation.NavigationView
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.GeneralConfig
-import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
@@ -66,7 +68,6 @@ import com.mnasat.nashmi.courier.revamp.order.put_price.PutPriceFragment
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
-import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.isAppInForeground
@@ -107,6 +108,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import org.json.JSONObject
+import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 import kotlin.coroutines.CoroutineContext
@@ -381,6 +383,7 @@ open class MainActivity : BaseActivity(),
         popUpFragment()
     }
 
+    val profilePref by inject<ProfilePref>()
 
     var user: User = User()
 
@@ -487,7 +490,7 @@ open class MainActivity : BaseActivity(),
     }
 
     private fun checkIfUserIsComplete() {
-        if (!user.isComplete)
+        if (user.isComplete == false)
             UpdateProfileDialog.showDialog(this@MainActivity) {
                 startActivity(Intent(this@MainActivity, MainAuthActivity::class.java))
                 finish()
@@ -973,10 +976,10 @@ open class MainActivity : BaseActivity(),
             setFragmentDestination(R.id.personalProfileFragment, null)
         }
 
-        val user = PrefsUtils.getUserInfo(context = baseContext)
-        PrefsUtils.profilePicturePath.observe(this, Observer {
-            setImage(user.profilePicturePath, ivProfilePicture!!, applicationContext)
-        })
+        val user = profilePref.getUserInfo()
+//        profi.profilePicturePath.observe(this, Observer {
+//            setImage(user.profilePicturePath, ivProfilePicture!!, applicationContext)
+//        })
         setImage(user.profilePicturePath, ivProfilePicture!!, applicationContext)
         tvUserName = headerView.findViewById<TextView>(R.id.tv_menu_header_user_name)
         tvUserName!!.text = FastSave.getInstance().getString(USER_NAME, "")
@@ -1180,14 +1183,13 @@ open class MainActivity : BaseActivity(),
     }
 
     private fun saveLocale(it: ProfileResponse.ProfileInfo?) {
-        user = PrefsUtils.getUserInfo(this!!)
-        user.name = it!!.fullName
-        user.email = it.email
-        if (it.gender != null)
-            user.gender = it.gender
-        user.profilePictureUrl = it.profilePictureUrl
-        user.nationalId = it.nationalId
-        PrefsUtils.setUserInfo(user, this!!)
+        profilePref.setUserInfo(profilePref.getUserInfo().apply {
+            name = it?.fullName
+            email = it?.email
+            gender = it?.gender
+            profilePictureUrl = it?.profilePictureUrl
+            nationalId = it?.nationalId
+        })
     }
 
     fun navigateToOrderProcessFragment(orderId: String?) {

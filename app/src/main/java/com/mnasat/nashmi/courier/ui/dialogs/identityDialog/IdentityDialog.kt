@@ -10,12 +10,17 @@ import android.view.ViewGroup
 import android.view.Window
 import android.widget.ImageView
 import android.widget.TextView
+import base.shgardi.basestructure.base.authentication.ProfilePref
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.DateUtils.extractDateFinal
+import com.mnasat.nashmi.courier.utilis.USER_IMAGE
+import com.mnasat.nashmi.courier.utilis.doToast
+import com.mnasat.nashmi.courier.utilis.setImage
+import org.koin.core.KoinComponent
+import org.koin.core.inject
 
-class IdentityDialog {
+class IdentityDialog : KoinComponent {
     var dialog: Dialog? = null
     var context: Context? = null
     var ivCancel: ImageView? = null
@@ -25,6 +30,7 @@ class IdentityDialog {
     var tvStatus: TextView? = null
     var ivStatus: ImageView? = null
     var ivProfileIdentity: ImageView? = null
+    val profilePref by inject<ProfilePref>()
 
     init {
 
@@ -37,7 +43,7 @@ class IdentityDialog {
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog?.setContentView(R.layout.identity_layout)
         dialog?.setCancelable(true)
-        val user = PrefsUtils.getUserInfo(context = activity)
+        val user = profilePref.getUserInfo()
 
         tvCourierName = dialog?.findViewById(R.id.tvCourierName)
         tvCourierId = dialog?.findViewById(R.id.tvIdentityNumber)
@@ -64,7 +70,7 @@ class IdentityDialog {
 
         tvCourierName!!.text = user.name
         tvDate!!.text = extractDateFinal()
-        if (user.nationalId.isEmpty() || user.nationalId.length != 10) {
+        if (user.nationalId?.isEmpty() == true || user.nationalId?.length != 10) {
             doToast(activity, activity.getString(R.string.update_national_id))
             tvCourierId!!.text = ""
 

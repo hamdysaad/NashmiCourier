@@ -5,30 +5,28 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.util.Log
 import android.view.View
 import androidx.activity.viewModels
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import base.shgardi.basestructure.App_base.auth.Auth
+import base.shgardi.basestructure.base.authentication.ProfilePref
+import base.shgardi.basestructure.base.authentication.completeProfile.courierCompleteProfile.NewestCourierCompleteProfileActivity
+import base.shgardi.basestructure.base.authentication.createPassword.base.CreatePasswordActivity
 import com.appizona.yehiahd.fastsave.FastSave
 import com.crashlytics.android.Crashlytics
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.perf.FirebasePerformance
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
+import com.mnasat.nashmi.courier.ui.activity.LibraryLoginActivity
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
-import com.mnasat.nashmi.courier.ui.activity.auth.create_password.CreatePasswordActivity
-import com.mnasat.nashmi.courier.ui.activity.auth.set_user_password.SetPasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
-import com.mnasat.nashmi.courier.ui.activity.completeprofile.CompleteProfileActivity
 import com.mnasat.nashmi.courier.ui.activity.forceUpdate.ForceUpdateActivity
-import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionResponse
@@ -51,6 +49,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
     }
 
     val auth by inject<Auth>()
+    val profilePref by inject<ProfilePref>()
     val logoutUtils by inject<LogoutUtils>()
 
     private var mainIntent: Intent? = null
@@ -60,7 +59,6 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
     private var lastAppVersionLiveData = MutableLiveData<Boolean>()
     private var response: Response<CheckSessionResponse>? = null
 
-    lateinit var user: User
     val authViewModel by viewModels<AuthViewModel>()
 
     public override fun onCreate(savedInstanceState: Bundle?) {
@@ -74,7 +72,6 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
     override fun onPostCreate(savedInstanceState: Bundle?) {
         super.onPostCreate(savedInstanceState)
 
-        user = PrefsUtils.getUserInfo(this)
         val myTrace = FirebasePerformance.getInstance().newTrace("test_trace")
         myTrace.start()
 
@@ -82,7 +79,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
         mFirebaseAnalytics = FirebaseAnalytics.getInstance(this)
         logEvent(mFirebaseAnalytics!!, this, "Analytic events", Bundle())
         logView(mFirebaseAnalytics!!, this)
-        
+
         viewModel = ViewModelProviders.of(this).get(SplashActivityViewModel::class.java)
         lastAppVersionLiveData.observe(this, Observer {
             if (it == null) return@Observer
@@ -91,7 +88,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
                     if (!isSessionValidate())
                         return@launch
                     Handler(Looper.getMainLooper()).postDelayed({
-                        Timber.d( "calling check validation from oncreate")
+                        Timber.d("calling check validation from oncreate")
                         finalCheck()
                     }, SPLASH_DISPLAY_LENGTH.toLong())
                 }
@@ -141,7 +138,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
         super.onResume()
         checkNotificationAction()
 
-        if(BuildConfig.DEBUG) {
+        if (BuildConfig.DEBUG) {
             lastAppVersionLiveData.postValue(true)
             return
         }
@@ -236,19 +233,20 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
     }
 
     private fun finalCheck() {
-        val user = PrefsUtils.getUserInfo(this@SplashActivity)
+        val user = profilePref.getUserInfo()
         if (auth.getAccessToken().isNullOrEmpty() || !auth.isLoggedIn()) {
 //            if (FastSave.getInstance().getString(TUTORIAL_STATE, "").isEmpty()) {
 //                startActivity(Intent(this, TutorialActivity::class.java))
 //                finish()
 //                return
 //            }
-            startActivity(Intent(this, LoginActivity::class.java))
+            startActivity(Intent(this, LibraryLoginActivity::class.java))
             finish()
             return
         }
+        //todo library add verified and entered pass
 
-        if (user.isForgetPassword && user.verified) {
+        if (user.isForgetPassword == true/* && user.verified*/) {
             startActivity(Intent(this, CreatePasswordActivity::class.java))
             finish()
             return
@@ -256,7 +254,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
 
         viewModel.getDriverActivationState().observe(this, Observer {
             if (!it.response.isComplete) {
-                startActivity(Intent(this, CompleteProfileActivity::class.java))
+                startActivity(Intent(this, NewestCourierCompleteProfileActivity::class.java))
                 finish()
                 return@Observer
             }
@@ -284,16 +282,16 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
                     return@Observer
                 }
 
-                if (it.response?.hasPassword!! && user.enteredPassword) {
+                if (it.response?.hasPassword!! /*&& user.enteredPassword*/) {
 
                     startActivity(Intent(this, MainActivity::class.java).apply {
-                        putExtra(ORDER_ID , intent.getStringExtra("orderId"))
+                        putExtra(ORDER_ID, intent.getStringExtra("orderId"))
                     })
                     finish()
                     return@Observer
                 }
 
-                startActivity(Intent(this, SetPasswordActivity::class.java))
+                startActivity(Intent(this, CreatePasswordActivity::class.java))
                 finish()
                 return@Observer
 

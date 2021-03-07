@@ -18,14 +18,15 @@ import androidx.activity.addCallback
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import base.shgardi.basestructure.App_base.auth.Auth
+import base.shgardi.basestructure.base.authentication.ProfilePref
+import base.shgardi.basestructure.base.authentication.changePhone.ChangePhoneActivity
+import base.shgardi.basestructure.base.authentication.completeProfile.User
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.data.User
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangePasswordResponse
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangeUserPasswordModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
-import com.mnasat.nashmi.courier.ui.activity.auth.change_phone_number.ChangePhoneNumberActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
@@ -41,6 +42,7 @@ import timber.log.Timber
 
 
 class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
+    val profilePref by inject<ProfilePref>()
 
 
     val auth by inject<Auth>()
@@ -51,7 +53,7 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
     override fun onClick(v: View?) {
         when (v) {
             phoneNumberContainer -> {
-                startActivity(Intent(requireActivity(), ChangePhoneNumberActivity::class.java))
+                startActivity(Intent(requireActivity(), ChangePhoneActivity::class.java))
             }
 
             passwordContainer -> {
@@ -143,9 +145,11 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
 
 
             if (it == null || it.response == null) return@Observer
-            user.accessToken = it.response.accessToken
-            user.refreshToken = it.response.refreshToken
 
+            auth.saveAuthData(auth.getAuthData().apply {
+                this?.accessToken = it.response.accessToken
+                this?.refreshToken = it.response.refreshToken
+            })
             Log.d("TestingImage", "fragment observeCompleteProfile before" + user.profilePicturePath)
 
             FastSave.getInstance().saveString(USER_ACCESS_TOKEN, it.response.accessToken)
@@ -243,7 +247,6 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
                 1 -> {
                     setImage(imageHandlerSelection?.getSelectedImagePath(), rootView.iv_profile, requireContext())
                     profileImage = imageHandlerSelection?.getSelectedImageBase64() ?: ""
-                    user.profilePicture = profileImage ?: ""
                     user.profilePicturePath = profileImage ?: ""
                     user.profilePictureUrl = profileImage ?: ""
                 }
@@ -251,7 +254,7 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
                     rootView.ivIdPhoto.scaleType = ImageView.ScaleType.FIT_XY
                     setImage(imageHandlerSelection?.getSelectedImagePath(), rootView.ivIdPhoto, requireContext())
                     nationIdImage = imageHandlerSelection?.getSelectedImageBase64() ?: ""
-                    user.nationalIdPicture = nationIdImage ?: ""
+                    user.nationalIdImageUrl = nationIdImage ?: ""
                 }
                 3 -> {
                     rootView.ivLicencePhoto.scaleType = ImageView.ScaleType.FIT_XY
@@ -266,7 +269,8 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
     }
 
     private fun getProfile() {
-        if (user.name.isEmpty() || user.email.isEmpty() || user.gender.isEmpty() || user.profilePictureUrl.isEmpty() || user.nationalId.isEmpty()) {
+        if (user.name?.isEmpty() == true || user.email?.isEmpty() == true || user.gender?.isEmpty() == true ||
+                user.profilePictureUrl?.isEmpty() == true || user.nationalId?.isEmpty() == true) {
             model.getUser()
             model.profileInfo.observe(viewLifecycleOwner, Observer {
                 saveLocal(it)
@@ -279,16 +283,15 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
     }
 
     private fun saveLocal(it: ProfileResponse.ProfileInfo?) {
-        user = PrefsUtils.getUserInfo(requireContext())
-        user.name = it!!.fullName
-        user.email = it.email
-        if (it.gender != null)
-            user.gender = it.gender
-        user.profilePictureUrl = it.profilePictureUrl
-        user.nationalId = it.nationalId
+        profilePref.setUserInfo(profilePref.getUserInfo().apply {
+            name = it?.fullName
+            email = it?.email
+            gender = it?.gender
+            profilePictureUrl = it?.profilePictureUrl
+            nationalId = it?.nationalId
+        })
         mListener?.onPersonalProfileFragmentInteraction(user)
-        PrefsUtils.setUserInfo(user, requireContext())
-        FastSave.getInstance().saveString(USER_IMAGE, it.profilePictureUrl)
+
 
     }
 
@@ -348,7 +351,7 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
         super.onResume()
         etPhoneNumber.text = FastSave.getInstance().getString(DRIVER_PHONE_NUMBER, "")
         (activity as MainActivity).setToolbarTitle(getString(R.string.personal_profile))
-        user = PrefsUtils.getUserInfo(requireContext())
+        user = profilePref.getUserInfo()
         rootView.etPhoneNumber.setText(user.phoneNumber)
     }
 
