@@ -22,7 +22,7 @@ import java.util.*
 class LegalFragment : Fragment(), View.OnClickListener {
 
     private var mListener: OnLegalFragmentInteractionListener? = null
-    private lateinit var remoteConfig: FirebaseRemoteConfig
+    private  var remoteConfig: FirebaseRemoteConfig ? = null
     private var driverTerms: String? = null
     private var driverPrivacy: String? = null
     private var driverAbout: String? = null
@@ -35,18 +35,18 @@ class LegalFragment : Fragment(), View.OnClickListener {
 
             tvTermsAndConditions -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    openWebViewActivity(driverTerms!!, getString(R.string.terms_and_conditions), requireActivity())
-                    remoteConfig.fetch(cacheExpiration!!)
-                    remoteConfig.activate()
+                    openWebViewActivity(driverTerms, getString(R.string.terms_and_conditions), requireActivity())
+                    cacheExpiration?.let { remoteConfig?.fetch(it) }
+                    remoteConfig?.activate()
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
                 }
             }
             tvPrivacyPolicy -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    openWebViewActivity(driverPrivacy!!, getString(R.string.privacy_policy), requireActivity())
-                    remoteConfig.fetch(cacheExpiration!!)
-                    remoteConfig.activate()
+                    openWebViewActivity(driverPrivacy, getString(R.string.privacy_policy), requireActivity())
+                    cacheExpiration?.let { remoteConfig?.fetch(it) }
+                    remoteConfig?.activate()
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
                 }
@@ -54,9 +54,9 @@ class LegalFragment : Fragment(), View.OnClickListener {
 
             tvLocationInformation -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    openWebViewActivity(driverAbout!!, getString(R.string.location_information), requireActivity())
-                    remoteConfig.fetch(cacheExpiration!!)
-                    remoteConfig.activate()
+                    openWebViewActivity(driverAbout, getString(R.string.location_information), requireActivity())
+                    cacheExpiration?.let { remoteConfig?.fetch(it) }
+                    remoteConfig?.activate()
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
                 }
@@ -76,10 +76,10 @@ class LegalFragment : Fragment(), View.OnClickListener {
         super.onViewCreated(view, savedInstanceState)
 
         parseRemoteConfigStaticUrls()
-        tvCustomToolbarText.text = getString(R.string.legal)
-        ibNotification.visibility = View.GONE
-        ib_menu_main_fragment.setImageDrawable(ContextCompat.getDrawable(activity!!, R.drawable.ic_back))
-        ib_menu_main_fragment.setOnClickListener(this)
+        tvCustomToolbarText?.text = getString(R.string.legal)
+        ibNotification?.visibility = View.GONE
+        ib_menu_main_fragment?.setImageDrawable(activity?.let { ContextCompat.getDrawable(it, R.drawable.ic_back) })
+        ib_menu_main_fragment?.setOnClickListener(this)
         tvTermsAndConditions.setOnClickListener(this)
         tvPrivacyPolicy.setOnClickListener(this)
         tvLocationInformation.setOnClickListener(this)
@@ -87,7 +87,7 @@ class LegalFragment : Fragment(), View.OnClickListener {
 
 
     private fun parseRemoteConfigStaticUrls() {
-        val staticUrlsString = remoteConfig.getString(STATIC_URLS)
+        val staticUrlsString = remoteConfig?.getString(STATIC_URLS) ?: return
         val staticUrlsJsonObject = JSONObject(staticUrlsString)
         when {
             Locale.getDefault().language == "ar" -> {
