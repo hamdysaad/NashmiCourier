@@ -71,7 +71,6 @@ open class SignalRService : KoinComponent {
         var connectionId: String = ""
 
 
-
         //start service from any activity
         @Synchronized
         fun getInstance(): SignalRService? {
@@ -85,7 +84,7 @@ open class SignalRService : KoinComponent {
 
     }
 
-    open fun getConnId(): String?{
+    open fun getConnId(): String? {
         return connectionId
     }
 
@@ -110,11 +109,11 @@ open class SignalRService : KoinComponent {
     @Synchronized
     fun openSocket(count: Int = 0) {
 
-        if(count > 20 ) return
+        if (count > 20) return
 
         if (auth.getAccessToken().isNullOrEmpty()) return
 
-        if(isConnected()) return
+        if (isConnected()) return
 
         Timber.e("openSocket")
 
@@ -156,7 +155,7 @@ open class SignalRService : KoinComponent {
             Timber.e("Exception message  ${e.message}")
             Timber.e("Exception ${Gson().toJson(e)}")
 
-            if(count < 20 ) onExceptionConnection(e , count + 1)
+            if (count < 20) onExceptionConnection(e, count + 1)
         }
     }
 
@@ -169,7 +168,7 @@ open class SignalRService : KoinComponent {
     }
 
     @Synchronized
-    fun onExceptionConnection(it: java.lang.Exception? , count: Int = 0) {
+    fun onExceptionConnection(it: java.lang.Exception?, count: Int = 0) {
         Timber.e("onExceptionConnection")
         Timber.e("onExceptionConnection ${soketError.toString()}")
         try {
@@ -177,10 +176,10 @@ open class SignalRService : KoinComponent {
                 Timber.e("401")
                 refreshToken(
                         onSuccess = {
-                            GlobalScope.launch(Dispatchers.IO) {  openSocket(count) }
+                            GlobalScope.launch(Dispatchers.IO) { openSocket(count) }
                         })
 
-            } else  GlobalScope.launch(Dispatchers.IO) {  openSocket(count) }
+            } else GlobalScope.launch(Dispatchers.IO) { openSocket(count) }
         } catch (ex: java.lang.Exception) {
             ex.printStackTrace()
         }
@@ -229,8 +228,8 @@ open class SignalRService : KoinComponent {
                         }
 
 
-                        if(isObjectNotReference(soketError)){
-                            openSocket()
+                        if (isObjectNotReference(soketError)) {
+                            reconnect()
                             invokeMethod(event, parameters, onSuccess, onError, count + 1)
                             return@launch
                         }
@@ -238,7 +237,7 @@ open class SignalRService : KoinComponent {
                         if (!isConnected() || isUnauthorized(soketError)) {
                             refreshToken(
                                     onSuccess = {
-                                        GlobalScope.launch(Dispatchers.IO) {  openSocket() }
+                                        GlobalScope.launch(Dispatchers.IO) { openSocket() }
                                         invokeMethod(event, parameters, onSuccess, onError, count + 1)
                                     },
                                     onFailed = {
