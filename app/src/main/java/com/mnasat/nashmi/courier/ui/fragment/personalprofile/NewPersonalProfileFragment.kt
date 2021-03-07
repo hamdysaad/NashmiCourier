@@ -26,7 +26,11 @@ class NewPersonalProfileFragment : BaseFragment<FragmentPersonalProfileNewBindin
         get() = R.layout.fragment_personal_profile_new
 
     override fun initUI(savedInstanceState: Bundle?) {
+
+        binding.newPersonalProfileFragment = this@NewPersonalProfileFragment
         val user = profilePref.getUserInfo()
+        binding.user = user
+
         binding.etFullName.text = user.name
         binding.etEmail.text = user.email
         binding.tvIdNumber.text = user.nationalId
@@ -47,7 +51,7 @@ class NewPersonalProfileFragment : BaseFragment<FragmentPersonalProfileNewBindin
             hideDialogLoading()
             when (it.status) {
                 Status.SUCCESS -> {
-                    binding.tvAddress.text = "${getString(R.string.ksa)}, ${it.data?.response?.city}},${it.data?.response?.area}} "
+                    binding.tvAddress.text = "${getString(R.string.ksa)}, ${it.data?.response?.city}}, ${it.data?.response?.area}} "
                 }
                 Status.LOADING -> {
                     showDialogLoading()

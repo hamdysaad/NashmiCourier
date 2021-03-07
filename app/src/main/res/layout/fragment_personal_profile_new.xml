@@ -5,6 +5,9 @@
 
     <data>
 
+        <variable
+            name="user"
+            type="base.shgardi.basestructure.base.authentication.completeProfile.User" />
 
         <variable
             name="newPersonalProfileFragment"
@@ -168,7 +171,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="-6dp"
                                 android:background="@null"
-                                android:text="05XXXXXXXXXX"
+                                android:text="@{user.phoneNumber}"
                                 android:textAlignment="viewStart"
                                 android:textColor="@color/darkgray_3"
                                 android:textSize="15sp"
@@ -306,6 +309,7 @@
                         <TextView
                             android:textSize="14sp"
                             android:textColor="@color/taupe"
+                            android:text="@{user.name}"
 
                             android:id="@+id/et_full_name"
                             android:layout_width="0dp"
@@ -379,6 +383,7 @@
                             android:textSize="14sp"
                             android:textColor="@color/taupe"
                             android:id="@+id/et_email"
+                            android:text="@{user.email}"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="15dp"
@@ -448,6 +453,8 @@
                             android:textColor="@color/taupe"
                             android:id="@+id/tvIdNumber"
                             android:layout_width="0dp"
+                            android:text="@{user.nationalId}"
+
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="15dp"
                             android:background="@null"
@@ -517,6 +524,8 @@
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="15dp"
                             android:background="@null"
+                            android:text="@{user.nationalId}"
+
                             android:paddingStart="10dp"
                             android:singleLine="true"
                             android:textAlignment="viewStart"
@@ -584,7 +593,8 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="15dp"
-                            android:text="@string/select"
+                            android:text="@{user.gender}"
+
                             android:paddingStart="10dp"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toStartOf="@+id/imageView37"
