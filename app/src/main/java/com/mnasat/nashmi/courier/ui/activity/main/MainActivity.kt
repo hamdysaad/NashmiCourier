@@ -489,8 +489,7 @@ open class MainActivity : BaseActivity(),
     }
 
     private fun checkIfUseActivated() {
-        if (user.isActivated == false)
-            WaitingForReviewDialog.showDialog(this@MainActivity)
+        if (user.isActivated == false) WaitingForReviewDialog.showDialog(this@MainActivity)
     }
 
     fun fetchOrderQueue(filter: Int = OrdersFilter.NEARBY) {
