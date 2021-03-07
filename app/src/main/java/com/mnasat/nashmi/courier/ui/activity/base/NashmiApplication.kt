@@ -28,6 +28,7 @@ import com.mnasat.nashmi.courier.revamp.base_integration.AppBase
 import com.mnasat.nashmi.courier.revamp.base_integration.LifecycleApp
 import com.mnasat.nashmi.courier.service.signalr.connectivity.NetworkSchedulerService
 import com.mnasat.nashmi.courier.utilis.CHANNEL_ID
+import com.mnasat.nashmi.courier.utilis.CompleteProfilePrefs
 import com.mnasat.nashmi.courier.utilis.INSTABUG_ID
 import io.reactivex.plugins.RxJavaPlugins
 import timber.log.Timber
@@ -57,6 +58,7 @@ class NashmiApplication : LifecycleApp() {
         NotificationPrefs.init(applicationContext)
         SupportChatPrefs.init(applicationContext)
         MultipleOrderPrefs.init(applicationContext)
+        CompleteProfilePrefs.init(applicationContext)
         instance = this
         context = applicationContext
 //        Intercom.initialize(this, "android_sdk-8fcf45fb92073d0a54f28892ec2899b43fa94360", "t7nc7v52")

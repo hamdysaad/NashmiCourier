@@ -168,9 +168,13 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         //USER ACTIVATED
         if (remoteMessage.data["notificationType"] == NotificationType.USER_ACTIVATED) {
             try {
+
+                LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(Intent(NotificationType.USER_ACTIVATED))
+
                 val intent = Intent(NashmiApplication.instance, MainActivity::class.java)
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
                 NashmiApplication.instance!!.startActivity(intent)
+
             } catch (e: Exception) {
                 e.printStackTrace()
             }

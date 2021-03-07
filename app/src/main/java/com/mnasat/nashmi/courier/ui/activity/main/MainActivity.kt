@@ -49,6 +49,7 @@ import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
 import com.mnasat.nashmi.courier.model.rate.RateInfo
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.newInvoice.NewInvoiceActivity
+import com.mnasat.nashmi.courier.newest_login.dialogs.ReviewSuccessDialog
 import com.mnasat.nashmi.courier.newest_login.dialogs.WaitingForReviewDialog
 import com.mnasat.nashmi.courier.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
@@ -426,7 +427,7 @@ open class MainActivity : BaseActivity(),
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        checkIfUseActivated()
+        checkIfUserActivated()
 
         ConnectivityLiveData(this).observe(this, Observer {
             if (!it.isConnected) {
@@ -488,8 +489,16 @@ open class MainActivity : BaseActivity(),
 
     }
 
-    private fun checkIfUseActivated() {
-        if (user.isActivated == false) WaitingForReviewDialog.showDialog(this@MainActivity)
+    private fun checkIfUserActivated() {
+        if (user.isActivated == false) {
+            WaitingForReviewDialog.showDialog(this@MainActivity)
+            return
+        }
+        if (CompleteProfilePrefs.getStatus().isFirstLogin && !CompleteProfilePrefs.getStatus().isSeen) {
+            ReviewSuccessDialog.showDialog(this@MainActivity,
+                    ReviewSuccessDialog.ReviewSuccessVariation.WelcomeToShgardi(name = profilePref.getUserInfo().name,
+                            image = profilePref.getUserInfo().profilePictureUrl))
+        }
     }
 
     fun fetchOrderQueue(filter: Int = OrdersFilter.NEARBY) {
@@ -641,6 +650,11 @@ open class MainActivity : BaseActivity(),
             LocalBroadcastManager
                     .getInstance(this)
                     .registerReceiver(
+                            userActivated, IntentFilter(NotificationType.USER_ACTIVATED))
+
+            LocalBroadcastManager
+                    .getInstance(this)
+                    .registerReceiver(
                             mSocketLocationUpdated, IntentFilter(UPDATE_LOCATION))
 
         } catch (ex: Exception) {
@@ -678,7 +692,12 @@ open class MainActivity : BaseActivity(),
         walletVM.updateWalletValue()
     }
 
-
+    private val userActivated = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            ReviewSuccessDialog.showDialog(this@MainActivity,
+                    ReviewSuccessDialog.ReviewSuccessVariation.ReviewedSuccessfully(image = profilePref.getUserInfo().profilePictureUrl))
+        }
+    }
     private val mSocketOrderReceived = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             counter = 0
@@ -791,6 +810,8 @@ open class MainActivity : BaseActivity(),
             rateDialog = null
             if (mSocketOrderReceived.isOrderedBroadcast)
                 unregisterReceiver(mSocketOrderReceived)
+            if (userActivated.isOrderedBroadcast)
+                unregisterReceiver(userActivated)
             if (mSocketLocationUpdated.isOrderedBroadcast)
                 unregisterReceiver(mSocketLocationUpdated)
             if (mFCMWalletUpdated.isOrderedBroadcast)
