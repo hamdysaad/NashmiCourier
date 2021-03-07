@@ -40,7 +40,7 @@ import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
-import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
+import com.mnasat.nashmi.courier.ui.activity.LibraryLoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
@@ -78,10 +78,10 @@ fun goToWhatsapp(context: Context, number: String, text: String) {
 }
 
 fun goToWhatsappIfNotInContacts(context: Context, phoneNumber: String?) {
-        val url = "https://api.whatsapp.com/send?phone=$phoneNumber"
-        val i = Intent(Intent.ACTION_VIEW)
-        i.data = Uri.parse(url)
-        context.startActivity(i)
+    val url = "https://api.whatsapp.com/send?phone=$phoneNumber"
+    val i = Intent(Intent.ACTION_VIEW)
+    i.data = Uri.parse(url)
+    context.startActivity(i)
 //    try {
 //        val i = Intent(Intent.ACTION_SEND)
 //        i.setType("text/plain")
@@ -104,7 +104,7 @@ fun restartToActivity(context: Context) {
 //    mgr[AlarmManager.RTC, System.currentTimeMillis() + 100] = mPendingIntent
 //    exitProcess(0)
 
-    val intent = Intent(context, LoginActivity::class.java)
+    val intent = Intent(context, LibraryLoginActivity::class.java)
     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
     context?.startActivity(intent)
 }
@@ -331,7 +331,7 @@ fun hideKeyboardFromActivity(activity: Activity) {
     activity.window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN)
 }
 
-fun doToast(context: Context, message: String , duration : Int = Toast.LENGTH_SHORT) {
+fun doToast(context: Context, message: String, duration: Int = Toast.LENGTH_SHORT) {
     Toast.makeText(context, message, duration).show()
 }
 
@@ -355,7 +355,7 @@ fun restartApp(activity: Activity) {
 }
 
 fun restartApp(activity: Application) {
-    val restartApp = Intent(activity, LoginActivity::class.java)
+    val restartApp = Intent(activity, LibraryLoginActivity::class.java)
     restartApp.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     restartApp.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
     restartApp.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)

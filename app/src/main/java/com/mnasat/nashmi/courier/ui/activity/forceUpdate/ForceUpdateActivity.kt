@@ -8,8 +8,8 @@ import android.view.View
 import base.shgardi.basestructure.App_base.auth.Auth
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.ui.activity.LibraryLoginActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
-import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
 import com.mnasat.nashmi.courier.utilis.getVersionName
@@ -50,7 +50,7 @@ class ForceUpdateActivity : BaseActivity() {
 
         btn_skip_update.setOnClickListener {
             if (auth.getAccessToken().isNullOrEmpty() || !auth.isLoggedIn()) {
-                startActivity(Intent(this, LoginActivity::class.java))
+                startActivity(Intent(this, LibraryLoginActivity::class.java))
                 finish()
                 return@setOnClickListener
             }

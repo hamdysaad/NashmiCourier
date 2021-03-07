@@ -49,8 +49,7 @@ import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
 import com.mnasat.nashmi.courier.model.rate.RateInfo
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.newInvoice.NewInvoiceActivity
-import com.mnasat.nashmi.courier.newest_login.MainAuthActivity
-import com.mnasat.nashmi.courier.newest_login.dialogs.UpdateProfileDialog
+import com.mnasat.nashmi.courier.newest_login.dialogs.WaitingForReviewDialog
 import com.mnasat.nashmi.courier.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
@@ -427,7 +426,7 @@ open class MainActivity : BaseActivity(),
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        checkIfUserIsComplete()
+        checkIfUseActivated()
 
         ConnectivityLiveData(this).observe(this, Observer {
             if (!it.isConnected) {
@@ -489,12 +488,9 @@ open class MainActivity : BaseActivity(),
 
     }
 
-    private fun checkIfUserIsComplete() {
-        if (user.isComplete == false)
-            UpdateProfileDialog.showDialog(this@MainActivity) {
-                startActivity(Intent(this@MainActivity, MainAuthActivity::class.java))
-                finish()
-            }
+    private fun checkIfUseActivated() {
+        if (user.isActivated == false)
+            WaitingForReviewDialog.showDialog(this@MainActivity)
     }
 
     fun fetchOrderQueue(filter: Int = OrdersFilter.NEARBY) {

@@ -69,17 +69,18 @@
             android:name="com.google.firebase.messaging.default_notification_color"
             android:resource="@color/colorAccent" />
 
+        <activity android:name=".ui.activity.LibraryLoginActivity" />
         <activity android:name=".ui.activity.bank.CreateBankAccount" />
         <activity android:name=".ui.activity.photoviewer.PhotoViewActivity" />
         <activity android:name=".ui.activity.suggest_complain.SuggestAndComplainActivity" />
         <activity android:name=".ui.activity.order_details.OrderDetailsActivity" />
         <activity android:name=".ui.activity.LocationPermissionActivity" />
         <activity android:name=".newest_login.MainAuthActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
+            <!--            <intent-filter>-->
+            <!--                <action android:name="android.intent.action.MAIN" />-->
 
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
+            <!--                <category android:name="android.intent.category.LAUNCHER" />-->
+            <!--            </intent-filter>-->
         </activity>
 
         <uses-library
@@ -89,7 +90,11 @@
         <service android:name=".service.FetchAddressIntentService" />
 
         <activity android:name=".ui.activity.splash.SplashActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
 
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
 
