@@ -72,6 +72,7 @@ object ApiUrls {
     const val RUNNING_ORDERS = "commonquery/api/1/CommonQuery/Driver/CurrentOrders"
     const val ORDER_QUEUE = "ordering/api/1/Orders/OrderQueue"
     const val NEW_RUNNING_ORDERS = "ordering/api/1/Orders/Driver/CurrentOrders"
+    const val DRIVER_AREA_CITY = "location/api/1/DriverLocation/DriverAreaCity"
     const val CLAIM_REQUEST_TYPE = "payments/api/1/PaymentSetting/ClaimRequestType"
 
 

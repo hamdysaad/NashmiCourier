@@ -13,6 +13,7 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.fragment.chat.ChatViewModel
 import com.mnasat.nashmi.courier.ui.fragment.home.HomeViewModel
+import com.mnasat.nashmi.courier.ui.fragment.personalprofile.NewPersonalProfileViewModel
 import com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.WalletViewModel
 import com.mnasat.nashmi.courier.ui.multiple.runningOrders.RunningOrderVM
 import org.koin.androidx.viewmodel.dsl.viewModel
@@ -36,4 +37,5 @@ val viewModelModule = module {
     viewModel { MapOrderDetailsViewModel(get(), get(), get(),get()) }
     viewModel { OrderProcessViewModel(get(), get()) }
     viewModel { NewInvoiceViewModel(get()) }
+    viewModel { NewPersonalProfileViewModel(get()) }
 }

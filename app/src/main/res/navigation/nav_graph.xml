@@ -52,6 +52,18 @@
         android:name="com.mnasat.nashmi.courier.ui.fragment.personalprofile.PersonalProfileFragment"
         android:label="@string/personal_profile"
         tools:layout="@layout/fragment_personal_profile" />
+
+    <fragment
+        android:id="@+id/newPersonalProfileFragment"
+        android:name="com.mnasat.nashmi.courier.ui.fragment.personalprofile.NewPersonalProfileFragment"
+        android:label="@string/personal_profile"
+        tools:layout="@layout/fragment_personal_profile_new" />
+
+    <fragment
+        android:id="@+id/newCardsFragment"
+        android:name="com.mnasat.nashmi.courier.ui.fragment.personalprofile.NewCardsFragment"
+        android:label="@string/documents_info"
+        tools:layout="@layout/fragment_new_cards" />
     <fragment
         android:id="@+id/myOrdersFragment"
         android:name="com.mnasat.nashmi.courier.ui.fragment.myorders.MyOrdersFragment"

@@ -962,13 +962,13 @@ open class MainActivity : BaseActivity(),
             if (!checkInternet(this@MainActivity))
                 return@setOnClickListener
 
-            setFragmentDestination(R.id.personalProfileFragment, null)
+            setFragmentDestination(R.id.newPersonalProfileFragment, null)
         }
         clNameHeader!!.setOnClickListener {
             if (!checkInternet(this@MainActivity))
                 return@setOnClickListener
 
-            setFragmentDestination(R.id.personalProfileFragment, null)
+            setFragmentDestination(R.id.newPersonalProfileFragment, null)
         }
 
         val user = profilePref.getUserInfo()

@@ -661,6 +661,9 @@
     <string name="our_team_will_review_all_data_and_contact_you_if_there_is_a_problem_with_the_documents">Our team will review all data And contact you If there is a problem with the documents</string>
     <string name="sign_out">Sign Out</string>
     <string name="you_are_sure_you_want_sign_out">You are sure you want Sign out ?</string>
+    <string name="documents_info">Documents Info</string>
+    <string name="all_data_is_valid">All data is valid</string>
+    <string name="address">Address</string>
 
 </resources>
 
