@@ -46,6 +46,9 @@ class NewPersonalProfileFragment : BaseFragment<FragmentPersonalProfileNewBindin
         binding.containerPasswordProfile.setOnClickListener {
             startActivity(Intent(requireActivity(), ChangePhoneActivity::class.java))
         }
+        binding.imageCloseScreen.setOnClickListener {
+            requireActivity().onBackPressed()
+        }
 
         viewModel.getDriverCityArea().observe(viewLifecycleOwner, Observer {
             hideDialogLoading()
