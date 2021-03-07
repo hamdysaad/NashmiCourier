@@ -43,7 +43,7 @@ class SettingsFragment : BaseFragment() {
         fun onSettingsFragmentInteract(type: String)
     }
 
-    private lateinit var remoteConfig: FirebaseRemoteConfig
+    private var remoteConfig: FirebaseRemoteConfig ? = null
     private lateinit var model: SettingViewModel
     private lateinit var rootView: View
     private var driverAbout: String? = null
@@ -123,9 +123,9 @@ class SettingsFragment : BaseFragment() {
         }
 
         RxView.clicks(aboutUsContainer).subscribe {
-            openWebViewActivity(driverAbout!!, getString(R.string.about_us), requireActivity())
-            remoteConfig.fetch(cacheExpiration!!)
-            remoteConfig.activate()
+            driverAbout?.let { it1 -> openWebViewActivity(it1, getString(R.string.about_us), requireActivity()) }
+            cacheExpiration?.let { it1 -> remoteConfig?.fetch(it1) }
+            remoteConfig?.activate()
         }
 
         RxView.clicks(notificationSoundContainer).subscribe {
@@ -255,7 +255,7 @@ class SettingsFragment : BaseFragment() {
 
 
     private fun parseRemoteConfigStaticUrls() {
-        val staticUrlsString = remoteConfig.getString(STATIC_URLS)
+        val staticUrlsString = remoteConfig?.getString(STATIC_URLS) ?: return
         val staticUrlsJsonObject = JSONObject(staticUrlsString)
         when {
             Locale.getDefault().language == "ar" -> {
