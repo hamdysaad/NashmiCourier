@@ -2,12 +2,9 @@ package com.mnasat.nashmi.courier.newest_login.dialogs
 
 import android.app.Dialog
 import android.content.Context
-import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
 import android.view.Gravity
 import android.view.ViewGroup
 import android.view.Window
-import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.mnasat.nashmi.courier.R
 import kotlinx.android.synthetic.main.dialog_update_profile.*
 
