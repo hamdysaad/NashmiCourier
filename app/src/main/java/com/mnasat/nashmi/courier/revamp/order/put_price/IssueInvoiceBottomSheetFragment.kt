@@ -162,7 +162,7 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
 
     private fun sendIssueInvoice() {
         try {
-            if (!etPrice.text.toString().isDigitsOnly()) {
+            if (etPrice.text.isNullOrEmpty()  ||  !etPrice.text.toString().isDigitsOnly()) {
                 doToast(requireContext(), getString(R.string.wrong_invoice_value))
                 return
             }
@@ -197,6 +197,7 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
 
         } catch (ex: NumberFormatException) {
             ex.printStackTrace()
+            doToast(requireContext(), getString(R.string.wrong_invoice_value))
         }
     }
 

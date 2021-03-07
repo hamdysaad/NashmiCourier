@@ -238,13 +238,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
     private fun finalCheck() {
         val user = PrefsUtils.getUserInfo(this@SplashActivity)
         if (auth.getAccessToken().isNullOrEmpty() || !auth.isLoggedIn()) {
-//            if (FastSave.getInstance().getString(TUTORIAL_STATE, "").isEmpty()) {
-//                startActivity(Intent(this, TutorialActivity::class.java))
-//                finish()
-//                return
-//            }
-            startActivity(Intent(this, LoginActivity::class.java))
-            finish()
+            startLogin()
             return
         }
 
@@ -254,37 +248,37 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
             return
         }
 
-        viewModel.getDriverActivationState().observe(this, Observer {
-            if (!it.response.isComplete && !it.response.isActivated) {
-                startActivity(Intent(this, CompleteProfileActivity::class.java))
+        authViewModel.checkHasPassword()
+        authViewModel.checkHasPasswordLiveData.observe(this, Observer {
+            if (it?.response == null) return@Observer
+
+            if (it.response?.hasPassword == false) {
+                startActivity(Intent(this, CreatePasswordActivity::class.java))
                 finish()
                 return@Observer
             }
 
-            if (it.response.isSuspended || !it.response.isActivated) {
-                startActivity(
-                        Intent(
-                                this,
-                                PendingActivity::class.java
-                        )
-                )
-                finish()
-                return@Observer
 
-
-            }
-
-            authViewModel.checkHasPassword()
-            authViewModel.checkHasPasswordLiveData.observe(this, Observer {
-                if (it?.response == null) return@Observer
-
-                if (!it.response!!.hasPassword!!) {
-                    startActivity(Intent(this, CreatePasswordActivity::class.java))
+            viewModel.getDriverActivationState().observe(this, Observer {
+                if (!it.response.isComplete && !it.response.isActivated) {
+                    startActivity(Intent(this, CompleteProfileActivity::class.java))
                     finish()
                     return@Observer
                 }
 
-                if (it.response?.hasPassword!! && user.enteredPassword) {
+                if (it.response.isSuspended || !it.response.isActivated) {
+                    startActivity(
+                            Intent(
+                                    this,
+                                    PendingActivity::class.java
+                            )
+                    )
+                    finish()
+                    return@Observer
+
+                }
+
+                if (!it.response.hasPassword && user.enteredPassword) {
 
                     startActivity(Intent(this, MainActivity::class.java).apply {
                         putExtra(ORDER_ID , intent.getStringExtra("orderId"))
@@ -293,14 +287,21 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
                     return@Observer
                 }
 
-                startActivity(Intent(this, SetPasswordActivity::class.java))
-                finish()
-                return@Observer
+                startLogin()
+
 
             })
+
+
         })
 
 
+
+    }
+
+    private fun startLogin() {
+        startActivity(Intent(this, LoginActivity::class.java))
+        finish()
     }
 
 
