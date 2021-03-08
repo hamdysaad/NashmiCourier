@@ -664,6 +664,7 @@
     <string name="documents_info">Documents Info</string>
     <string name="all_data_is_valid">All data is valid</string>
     <string name="address">Address</string>
+    <string name="courier">Courier</string>
 
 </resources>
 

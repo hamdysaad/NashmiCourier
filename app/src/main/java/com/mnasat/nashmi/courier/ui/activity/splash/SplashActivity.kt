@@ -32,6 +32,7 @@ import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionResponse
 import io.fabric.sdk.android.Fabric
 import kotlinx.android.synthetic.main.activity_no_internet_connection.*
+import kotlinx.android.synthetic.main.activity_splash_new.*
 import kotlinx.android.synthetic.main.force_update_view.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
@@ -63,9 +64,18 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
 
     public override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_splash)
+        setContentView(R.layout.activity_splash_new)
         Fabric.with(this, Crashlytics())
         enableFullScreen(this)
+        handleLocale()
+    }
+
+    private fun handleLocale() {
+        if (getAppLanguage() == "ar-SA") {
+            tv_splash_shgardi.text = getString(R.string.courier)
+            tv_splash_courier.text = getString(R.string.shgardi)
+        }
+
     }
 
 

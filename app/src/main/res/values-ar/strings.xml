@@ -688,5 +688,6 @@
     <string name="documents_info">معلومات الوثائق</string>
     <string name="all_data_is_valid">جميع البيانات صحيحة</string>
     <string name="address">العنوان</string>
+    <string name="courier">مندوب</string>
 
 </resources>
