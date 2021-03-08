@@ -2,10 +2,10 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
     android:id="@+id/sideMenuHeader"
-    android:elevation="5dp"
-    android:layout_height="wrap_content">
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:elevation="5dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/cl_change_language_menu_header"
@@ -80,12 +80,49 @@
         android:maxWidth="50dp"
         android:maxHeight="50dp"
         android:padding="3dp"
-            android:src="@drawable/ic_avatar_person"
+        android:src="@drawable/ic_avatar_person"
         app:civ_circle_background_color="@color/yellow_orange"
         app:layout_constraintEnd_toStartOf="@+id/clNameHeader"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/cl_change_language_menu_header" />
 
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="wrap_content"
+        android:id="@+id/cl_pp_reviewd"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="15dp"
+        app:layout_constraintBottom_toBottomOf="@+id/btnOpenIdentity"
+        app:layout_constraintEnd_toStartOf="@+id/clNameHeader"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/cl_change_language_menu_header">
+
+        <de.hdodenhof.circleimageview.CircleImageView
+            android:id="@+id/iv_courier_image"
+            android:layout_width="75dp"
+            android:layout_height="75dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_border_courier_image"
+            android:padding="15dp"
+            android:src="@drawable/profile_default_image"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_width="35dp"
+            android:layout_height="35dp"
+            android:layout_gravity="bottom|center"
+            android:scaleType="fitXY"
+            app:layout_constraintBottom_toTopOf="@id/iv_courier_image"
+            app:layout_constraintEnd_toStartOf="@id/iv_courier_image"
+            app:layout_constraintStart_toEndOf="@+id/iv_courier_image"
+            app:layout_constraintTop_toBottomOf="@+id/iv_courier_image"
+            app:layout_constraintVertical_bias="0.16000003"
+            app:srcCompat="@drawable/ic_shgardi_badge" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/clNameHeader"
@@ -113,8 +150,8 @@
             android:id="@+id/tv_menu_header_user_name"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="Mohamed taha"
             android:paddingStart="10dp"
+            android:text="Mohamed taha"
             android:textAlignment="viewStart"
             android:textColor="@color/outer_space"
             android:textSize="18sp"

@@ -66,7 +66,7 @@ class NewPersonalProfileFragment : BaseFragment<FragmentPersonalProfileNewBindin
             }
         })
 
-        setImage(identityURL + user.profilePictureUrl, binding.ivProfilePicture, requireContext())
+        setImage(user.profilePictureUrl, binding.ivProfilePicture, requireContext())
 
         binding.cardImagesValid.setOnClickListener {
             MainActivity.instance?.navController?.navigate(R.id.newCardsFragment)

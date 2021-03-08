@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.utilis
 
 import base.shgardi.basestructure.App_base.auth.Auth
 import base.shgardi.basestructure.base.authentication.ProfilePref
+import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.auth.FirebaseAuth
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
@@ -25,6 +26,7 @@ class LogoutUtils(val auth : Auth): KoinComponent{
 
         SignalRService.getInstance()?.stopSocket()
         profilePref.clear()
+        CompleteProfilePrefs.clear()
 
         NashmiApplication.instance?.baseContext?.let { restartToActivity(it) }
     }

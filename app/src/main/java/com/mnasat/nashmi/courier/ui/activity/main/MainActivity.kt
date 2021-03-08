@@ -410,6 +410,8 @@ open class MainActivity : BaseActivity(),
     private var mListener: MainActivityListener? = null
     private var orderDetails: Response? = null
     var ivProfilePicture: ImageView? = null
+    var ClPPReviewed: ConstraintLayout? = null
+    var ivProfilePictureReviewed: ImageView? = null
     var rateDialog: RateDialog? = null
     private lateinit var connectivityReceiver: ConnectivityReceiver
 
@@ -505,7 +507,7 @@ open class MainActivity : BaseActivity(),
             }
             return
         }
-        if (CompleteProfilePrefs.getStatus().isFirstLogin && !CompleteProfilePrefs.getStatus().isSeen) {
+        if (!CompleteProfilePrefs.getStatus().isSeen) {
             ReviewSuccessDialog.showDialog(this@MainActivity,
                     ReviewSuccessDialog.ReviewSuccessVariation.WelcomeToShgardi(name = profilePref.getUserInfo().name,
                             image = profilePref.getUserInfo().profilePictureUrl))
@@ -984,6 +986,8 @@ open class MainActivity : BaseActivity(),
 
     private fun customizeSideMenu() {
         ivProfilePicture = headerView.findViewById<ImageView>(R.id.iv_profile_picture_menu)
+        ClPPReviewed = headerView.findViewById<ConstraintLayout>(R.id.cl_pp_reviewd)
+        ivProfilePictureReviewed = headerView.findViewById<ImageView>(R.id.iv_courier_image)
         btnOpenIdentity = headerView.findViewById<Button>(R.id.btnOpenIdentity)
         clChangeLang = headerView.findViewById<ConstraintLayout>(R.id.cl_change_language_menu_header)
         clNameHeader = headerView.findViewById<ConstraintLayout>(R.id.clNameHeader) //Todo() George
@@ -1012,8 +1016,13 @@ open class MainActivity : BaseActivity(),
 //            setImage(user.profilePicturePath, ivProfilePicture!!, applicationContext)
 //        })
         setImage(user.profilePictureUrl, ivProfilePicture!!, applicationContext)
+        setImage(user.profilePictureUrl, ivProfilePictureReviewed!!, applicationContext)
         tvUserName = headerView.findViewById<TextView>(R.id.tv_menu_header_user_name)
         tvUserName!!.text = FastSave.getInstance().getString(USER_NAME, "")
+
+        if (user.isActivated == true) ivProfilePicture?.visibility = View.INVISIBLE else ClPPReviewed?.visibility = View.INVISIBLE
+
+
     }
 
     private fun setupNavigation() {
