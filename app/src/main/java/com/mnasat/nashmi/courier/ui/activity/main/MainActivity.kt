@@ -36,7 +36,6 @@ import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
 import base.shgardi.basestructure.base.authentication.completeProfile.courierCompleteProfile.NewestCourierCompleteProfileActivity
 import base.shgardi.basestructure.base.authentication.completeProfile.courierCompleteProfile.dialogs.WaitingForReviewDialog
-import base.shgardi.basestructure.base.authentication.createPassword.base.CreatePasswordActivity
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.wallet.WalletVM
 import com.appizona.yehiahd.fastsave.FastSave
@@ -1012,7 +1011,7 @@ open class MainActivity : BaseActivity(),
 //        profi.profilePicturePath.observe(this, Observer {
 //            setImage(user.profilePicturePath, ivProfilePicture!!, applicationContext)
 //        })
-        setImage(user.profilePicturePath, ivProfilePicture!!, applicationContext)
+        setImage(user.profilePictureUrl, ivProfilePicture!!, applicationContext)
         tvUserName = headerView.findViewById<TextView>(R.id.tv_menu_header_user_name)
         tvUserName!!.text = FastSave.getInstance().getString(USER_NAME, "")
     }
@@ -1041,7 +1040,7 @@ open class MainActivity : BaseActivity(),
 //                FastSave.getInstance().saveString(USER_PHONE_NUMBER, it.phoneNumber)
                 FastSave.getInstance().saveString(DRIVER_PHONE_NUMBER, it.phoneNumber)
                 FastSave.getInstance().saveString(USER_IMAGE, it.profilePictureUrl)
-                setImage(it.profilePictureUrl, ivProfilePicture!!, applicationContext)
+                setImage(identityURL + it.profilePictureUrl, ivProfilePicture!!, applicationContext)
                 tvUserName?.text = it.fullName
 //                initIntercomUserData()
                 saveLocale(it)
@@ -1062,17 +1061,17 @@ open class MainActivity : BaseActivity(),
     }
 
     private fun observeCheckPhoneNumberLiveData(phoneNumber: String) {
-       /* authViewModel.checkPhoneNumberLiveData.observe(this, Observer {
-            if (it?.response == null) return@Observer
+        /* authViewModel.checkPhoneNumberLiveData.observe(this, Observer {
+             if (it?.response == null) return@Observer
 
-            if (!it.response!!.hasPassword!!) {
-                startActivity(Intent(this, CreatePasswordActivity::class.java)
-                        .putExtra(FROM_MAIN_ACTIVITY, FROM_MAIN_ACTIVITY)
-                        .putExtra(USER_PHONE_NUMBER, phoneNumber))
-                return@Observer
-            }
+             if (!it.response!!.hasPassword!!) {
+                 startActivity(Intent(this, CreatePasswordActivity::class.java)
+                         .putExtra(FROM_MAIN_ACTIVITY, FROM_MAIN_ACTIVITY)
+                         .putExtra(USER_PHONE_NUMBER, phoneNumber))
+                 return@Observer
+             }
 
-        })*/
+         })*/
     }
 
     private fun isOrderRunning() {
@@ -1219,7 +1218,7 @@ open class MainActivity : BaseActivity(),
             name = it?.fullName
             email = it?.email
             gender = it?.gender
-            profilePictureUrl = it?.profilePictureUrl
+            profilePictureUrl = identityURL + it?.profilePictureUrl
             nationalId = it?.nationalId
 
 
@@ -1228,7 +1227,7 @@ open class MainActivity : BaseActivity(),
             nationalIdImageUrl = identityURL + it?.nationalIdImageUrl
             id = it?.id
             licenseNumberPicture = identityURL + it?.licenseNumberPicture
-            profilePicturePath =  identityURL +it?.profilePicture
+            profilePicturePath = identityURL + it?.profilePictureUrl
         })
     }
 

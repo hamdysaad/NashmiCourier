@@ -117,7 +117,7 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
                     profileInfo.profilePicture = profileImage ?: ""
 
                 if (nationIdImage != null) {
-                    profileInfo.nationalIdPicture = nationIdImage ?: ""
+                    profileInfo.nationalIdImageUrl = nationIdImage ?: ""
                 }
                 if (liscenceNumberImage != null) {
                     profileInfo.licenseNumberPicture = liscenceNumberImage ?: ""

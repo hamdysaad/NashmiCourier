@@ -37,8 +37,7 @@ class NewPersonalProfileFragment : BaseFragment<FragmentPersonalProfileNewBindin
         binding.etFullName.text = user.name
         binding.etEmail.text = user.email
         binding.tvIdNumber.text = user.nationalId
-        // todo login
-        binding.tvLicenceNo.text = user.nationalId
+        binding.tvLicenceNo.text = user.licenseNumber
         binding.tvGenderType.text = user.gender
 
         binding.tvPhoneNumberChange.text = user.phoneNumber
@@ -67,7 +66,7 @@ class NewPersonalProfileFragment : BaseFragment<FragmentPersonalProfileNewBindin
             }
         })
 
-        setImage(identityURL + user.profilePicturePath, binding.ivProfilePicture, requireContext())
+        setImage(identityURL + user.profilePictureUrl, binding.ivProfilePicture, requireContext())
 
         binding.cardImagesValid.setOnClickListener {
             MainActivity.instance?.navController?.navigate(R.id.newCardsFragment)

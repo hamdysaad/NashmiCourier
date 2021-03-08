@@ -79,11 +79,11 @@ class IdentityDialog : KoinComponent {
 
         }
 
-        setImage(FastSave.getInstance().getString(USER_IMAGE, ""), ivProfileIdentity!!, activity)
+        //setImage(FastSave.getInstance().getString(USER_IMAGE, ""), ivProfileIdentity!!, activity)
 
         Log.d("TestingImage", "dialog " + user.profilePicturePath)
         Log.d("TestingImage", "dialog " + FastSave.getInstance().getString(USER_IMAGE, ""))
-//        setImage(user.profilePicturePath,  ivProfileIdentity!!, activity)
+       setImage(user.profilePictureUrl,  ivProfileIdentity!!, activity)
 
 
         dialog?.window!!.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
