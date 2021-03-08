@@ -428,6 +428,8 @@ open class MainActivity : BaseActivity(),
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        user = profilePref.getUserInfo()
+
         checkIfUserActivated()
 
         ConnectivityLiveData(this).observe(this, Observer {

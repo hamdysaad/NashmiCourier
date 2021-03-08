@@ -114,7 +114,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
                         if (isOn) {
                             if (profilePref.getUserInfo().isActivated == false) {
                                 MainActivity.instance?.showWaitingForReviewDialog()
-                                Handler(Looper.getMainLooper()).postDelayed({ toggleSwitch?.isOn = true }, 400)
+                                Handler(Looper.getMainLooper()).postDelayed({ toggleSwitch?.isOn = false }, 400)
                                 return@getCurrentLocation
                             }
                             changeDriverState(isOn)
@@ -149,8 +149,8 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
         Timber.e("isOnline $isOnline")
         checkOnlineStatus(isOnline)
 
-        if (toggleSwitch?.isOn != isOnline)
-            toggleSwitch?.isOn = isOnline
+      /*  if (toggleSwitch?.isOn != isOnline)
+            toggleSwitch?.isOn = isOnline*/
     }
 
     private fun checkOnlineStatus(isOnline: Boolean) {

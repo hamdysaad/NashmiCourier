@@ -9,6 +9,7 @@ import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.changePassword.ChangePasswordActivity
 import base.shgardi.basestructure.base.authentication.changePhone.ChangePhoneActivity
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.utils.hideActionBar
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentPersonalProfileNewBinding
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
@@ -41,10 +42,10 @@ class NewPersonalProfileFragment : BaseFragment<FragmentPersonalProfileNewBindin
         binding.tvPhoneNumberChange.text = user.phoneNumber
 
         binding.containerPhoneProfile.setOnClickListener {
-            startActivity(Intent(requireActivity(), ChangePasswordActivity::class.java))
+            startActivity(Intent(requireActivity(), ChangePhoneActivity::class.java))
         }
         binding.containerPasswordProfile.setOnClickListener {
-            startActivity(Intent(requireActivity(), ChangePhoneActivity::class.java))
+            startActivity(Intent(requireActivity(), ChangePasswordActivity::class.java))
         }
         binding.imageCloseScreen.setOnClickListener {
             requireActivity().onBackPressed()
@@ -54,7 +55,7 @@ class NewPersonalProfileFragment : BaseFragment<FragmentPersonalProfileNewBindin
             hideDialogLoading()
             when (it.status) {
                 Status.SUCCESS -> {
-                    binding.tvAddress.text = "${getString(R.string.ksa)}, ${it.data?.response?.city}}, ${it.data?.response?.area}} "
+                    binding.tvAddress.text = "${getString(R.string.ksa)}, ${it.data?.response?.city}, ${it.data?.response?.area}"
                 }
                 Status.LOADING -> {
                     showDialogLoading()

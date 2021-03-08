@@ -21,6 +21,7 @@ import base.shgardi.basestructure.App_base.auth.Auth
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.changePhone.ChangePhoneActivity
 import base.shgardi.basestructure.base.authentication.completeProfile.User
+import base.shgardi.basestructure.utils.ImageHandlerSelection
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangePasswordResponse
