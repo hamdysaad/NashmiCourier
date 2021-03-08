@@ -1221,6 +1221,14 @@ open class MainActivity : BaseActivity(),
             gender = it?.gender
             profilePictureUrl = it?.profilePictureUrl
             nationalId = it?.nationalId
+
+
+            natilonalityWithProfileImage = identityURL + it?.photoWithIdImageURL
+            licenseNumber = identityURL + it?.licenseNumber
+            nationalIdImageUrl = identityURL + it?.nationalIdImageUrl
+            id = it?.id
+            licenseNumberPicture = identityURL + it?.licenseNumberPicture
+            profilePicturePath =  identityURL +it?.profilePicture
         })
     }
 
