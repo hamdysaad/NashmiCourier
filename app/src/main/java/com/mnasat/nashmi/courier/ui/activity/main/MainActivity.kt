@@ -492,7 +492,7 @@ open class MainActivity : BaseActivity(),
 
     private fun checkIfUserActivated() {
         if (user.isActivated == false) {
-            WaitingForReviewDialog.showDialog(this@MainActivity)
+            showWaitingForReviewDialog()
             return
         }
         if (CompleteProfilePrefs.getStatus().isFirstLogin && !CompleteProfilePrefs.getStatus().isSeen) {
@@ -500,6 +500,10 @@ open class MainActivity : BaseActivity(),
                     ReviewSuccessDialog.ReviewSuccessVariation.WelcomeToShgardi(name = profilePref.getUserInfo().name,
                             image = profilePref.getUserInfo().profilePictureUrl))
         }
+    }
+
+     fun showWaitingForReviewDialog() {
+        WaitingForReviewDialog.showDialog(this@MainActivity)
     }
 
     fun fetchOrderQueue(filter: Int = OrdersFilter.NEARBY) {
@@ -651,7 +655,7 @@ open class MainActivity : BaseActivity(),
             LocalBroadcastManager
                     .getInstance(this)
                     .registerReceiver(
-                            userActivated, IntentFilter(NotificationType.USER_ACTIVATED))
+                            userActivatedReceived, IntentFilter(NotificationType.USER_ACTIVATED))
 
             LocalBroadcastManager
                     .getInstance(this)
@@ -693,7 +697,7 @@ open class MainActivity : BaseActivity(),
         walletVM.updateWalletValue()
     }
 
-    private val userActivated = object : BroadcastReceiver() {
+    private val userActivatedReceived = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             ReviewSuccessDialog.showDialog(this@MainActivity,
                     ReviewSuccessDialog.ReviewSuccessVariation.ReviewedSuccessfully(image = profilePref.getUserInfo().profilePictureUrl))
@@ -811,8 +815,8 @@ open class MainActivity : BaseActivity(),
             rateDialog = null
             if (mSocketOrderReceived.isOrderedBroadcast)
                 unregisterReceiver(mSocketOrderReceived)
-            if (userActivated.isOrderedBroadcast)
-                unregisterReceiver(userActivated)
+            if (userActivatedReceived.isOrderedBroadcast)
+                unregisterReceiver(userActivatedReceived)
             if (mSocketLocationUpdated.isOrderedBroadcast)
                 unregisterReceiver(mSocketLocationUpdated)
             if (mFCMWalletUpdated.isOrderedBroadcast)

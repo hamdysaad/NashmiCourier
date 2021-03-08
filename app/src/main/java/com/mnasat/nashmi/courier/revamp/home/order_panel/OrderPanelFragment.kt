@@ -11,6 +11,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.observe
 import androidx.recyclerview.widget.LinearLayoutManager
+import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.ToastUtils
@@ -32,13 +33,14 @@ import com.mnasat.nashmi.courier.utilis.VibrationUtils
 import com.mnasat.nashmi.courier.utilis.checkInternet
 import com.mnasat.nashmi.courier.utilis.doToast
 import kotlinx.android.synthetic.main.fragment_order_panel.*
+import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
-import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 
 
 class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(), ListQueueAdapter.OnListQueueOrdersItemClickListener {
 
+    val profilePref by inject<ProfilePref>()
     private var currentLatLng: LatLng? = null
 
     val runningOrderVM by sharedViewModel<RunningOrderVM>()
@@ -110,14 +112,19 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
                         it ?: return@getCurrentLocation
                         currentLatLng = LatLng(it.latitude, it.longitude)
                         if (isOn) {
+                            if (profilePref.getUserInfo().isActivated == false) {
+                                MainActivity.instance?.showWaitingForReviewDialog()
+                                Handler(Looper.getMainLooper()).postDelayed({ toggleSwitch?.isOn = true }, 400)
+                                return@getCurrentLocation
+                            }
                             changeDriverState(isOn)
                         } else {
 
-                            runningOrderVM.getRunningOrdersLd().observe(viewLifecycleOwner){
+                            runningOrderVM.getRunningOrdersLd().observe(viewLifecycleOwner) {
 
                                 hideDialogLoading()
 
-                                when(it.status){
+                                when (it.status) {
 
 
                                     Status.LOADING -> showDialogLoading()
@@ -126,7 +133,8 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
                                         switchConnect(!it.data?.response.isNullOrEmpty())
                                     }
 
-                                    else -> ToastUtils.showErrorToast(requireActivity(), it.message ?: getString(R.string.anErrorOccured))
+                                    else -> ToastUtils.showErrorToast(requireActivity(), it.message
+                                            ?: getString(R.string.anErrorOccured))
                                 }
 
                             }
@@ -209,7 +217,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
     }
 
     private fun refresh() {
-        MainActivity.sendRefreshOrderPanelBoradCast(context , filterType)
+        MainActivity.sendRefreshOrderPanelBoradCast(context, filterType)
     }
 
     private fun addObservers() {
@@ -218,20 +226,21 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
 
             hideSwipeToRefresh()
 
-            when(it.status){
+            when (it.status) {
 
                 Status.LOADING -> showSwipeToRefresh()
 
-                Status.EMPTY , Status.SUCCESS -> {
+                Status.EMPTY, Status.SUCCESS -> {
 
-                    if(it.data != null){
+                    if (it.data != null) {
                         mAdapter.currentLatLng = orderPanelVM.currentLocaton
                         orderQueuelistItemsUtils?.updateData(it)
                     }
 
                 }
 
-                else -> {}
+                else -> {
+                }
             }
 
             it ?: return@Observer
@@ -298,7 +307,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
             if (filterType != NEARBY) {
                 filterType = NEARBY
                 setTapsBackground(tvNearby, tvHighestPrice, NEARBY, requireActivity())
-               refresh()
+                refresh()
             }
         }
 

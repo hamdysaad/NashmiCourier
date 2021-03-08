@@ -20,6 +20,7 @@ import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavDeepLinkBuilder
+import base.shgardi.basestructure.base.authentication.ProfilePref
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
@@ -48,12 +49,13 @@ import timber.log.Timber
 
 
 
-class MyFirebaseMessagingService : FirebaseMessagingService() {
+class MyFirebaseMessagingService : FirebaseMessagingService(){
     private var withSound: Boolean = false
     internal var mNotificationId = 0
     var notificationSound: Uri? = null
     var notificationBuilder: NotificationCompat.Builder? = null
     private val TAG = "FCM Service"
+    val profilePref by inject<ProfilePref>()
 
 
 
@@ -170,7 +172,9 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             try {
 
                 LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(Intent(NotificationType.USER_ACTIVATED))
-
+                profilePref.setUserInfo(profilePref.getUserInfo().apply {
+                    this.isActivated = true
+                })
                 val intent = Intent(NashmiApplication.instance, MainActivity::class.java)
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
                 NashmiApplication.instance!!.startActivity(intent)
