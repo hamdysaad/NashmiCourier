@@ -64,6 +64,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
             it ?: return@getCurrentLocation
             currentLatLng = LatLng(it.latitude, it.longitude)
         }
+        showNotConnected()
 
         initSwitchBtn()
 
