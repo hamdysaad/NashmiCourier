@@ -495,12 +495,13 @@ open class MainActivity : BaseActivity(),
     }
 
     private fun checkIfUserActivated() {
+
         if (profilePref.newUserWaitForReview == true) {
             showWaitingForReviewDialog()
             return
         }
         if (profilePref.oldUserNeedUpdate == true) {
-            UpdateProfileDialog.showDialog(this@MainActivity, true) {
+            UpdateProfileDialog.showDialog(this@MainActivity, GeneralConfig.instance.forceUpdateDriverProfile) {
                 startActivity(Intent(this@MainActivity, NewestCourierCompleteProfileActivity::class.java))
             }
             return

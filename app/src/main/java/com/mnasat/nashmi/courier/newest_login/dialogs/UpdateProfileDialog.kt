@@ -13,7 +13,7 @@ object UpdateProfileDialog {
 
     var dialog: Dialog? = null
 
-    fun showDialog(context: Context, canBeCanceled: Boolean? = false, navigateToCompleteProfile: (() -> Unit)? = null) {
+    fun showDialog(context: Context, forceUpdate: Boolean? = false, navigateToCompleteProfile: (() -> Unit)? = null) {
 
         dialog = Dialog(context)
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
@@ -24,13 +24,13 @@ object UpdateProfileDialog {
             navigateToCompleteProfile?.invoke()
         }
 
-        if (canBeCanceled == true) dialog?.ivCloseDialog?.visibility = View.GONE
+        if (forceUpdate == true) dialog?.ivCloseDialog?.visibility = View.GONE
 
         dialog?.ivCloseDialog?.setOnClickListener {
             dialog?.dismiss()
         }
 
-        dialog?.setCancelable(canBeCanceled ?: false)
+        dialog?.setCancelable(forceUpdate == false)
 
         val window = dialog?.window
         window?.setLayout(
