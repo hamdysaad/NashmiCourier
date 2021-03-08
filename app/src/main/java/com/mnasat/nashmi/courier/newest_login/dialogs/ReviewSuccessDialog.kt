@@ -8,7 +8,7 @@ import android.view.Gravity
 import android.view.ViewGroup
 import android.view.Window
 import android.widget.ImageView
-import com.google.android.material.bottomsheet.BottomSheetDialog
+import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.utilis.setImage
 import kotlinx.android.synthetic.main.dialog_review_success.*
@@ -43,11 +43,16 @@ object ReviewSuccessDialog {
         }
 
         dialog?.btnConfirm?.setOnClickListener {
+            setIsSeen()
             dialog?.dismiss()
         }
 
         dialog?.ivCloseDialog?.setOnClickListener {
+            setIsSeen()
             dialog?.dismiss()
+        }
+        dialog?.setOnDismissListener {
+            setIsSeen()
         }
 
         val window = dialog?.window
@@ -62,7 +67,10 @@ object ReviewSuccessDialog {
         if (dialog?.isShowing == false)
             dialog?.show()
 
+
     }
+
+    fun setIsSeen() = CompleteProfilePrefs.saveStatus(CompleteProfilePrefs.LoginStatus(isFirstLogin = true, isSeen = true))
 
     sealed class ReviewSuccessVariation {
         class WelcomeToShgardi(val name: String? = null, val image: String? = null) : ReviewSuccessVariation()
