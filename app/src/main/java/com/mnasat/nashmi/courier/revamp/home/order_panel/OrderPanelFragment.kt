@@ -149,8 +149,8 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
         Timber.e("isOnline $isOnline")
         checkOnlineStatus(isOnline)
 
-      /*  if (toggleSwitch?.isOn != isOnline)
-            toggleSwitch?.isOn = isOnline*/
+       if (toggleSwitch?.isOn != isOnline)
+            toggleSwitch?.isOn = isOnline
     }
 
     private fun checkOnlineStatus(isOnline: Boolean) {
