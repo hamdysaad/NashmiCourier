@@ -5,6 +5,7 @@ import base.shgardi.basestructure.base.BaseFragment
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentNewCardsBinding
+import com.mnasat.nashmi.courier.utilis.identityURL
 import com.mnasat.nashmi.courier.utilis.setImage
 import org.koin.android.ext.android.inject
 
@@ -12,10 +13,12 @@ class NewCardsFragment : BaseFragment<FragmentNewCardsBinding>() {
 
     val profilePref by inject<ProfilePref>()
     override fun initUI(savedInstanceState: Bundle?) {
-        setImage(profilePref.NationalIdImageUrl, binding.ivIdCard, requireContext())
-        //todo login add here driver licence and photo with id
-        //setImage(profilePref.CommercialRegisteration, binding.ib, requireContext())
-        setImage(profilePref.NationalIdImageUrl, binding.ivPhotoWithId, requireContext())
+
+        setImage(identityURL + profilePref.getUserInfo().nationalIdImageUrl, binding.ivIdCard, requireContext())
+
+        setImage(profilePref.getUserInfo().licenseNumberPicture, binding.ivDriverLiscence, requireContext())
+
+        setImage(profilePref.getUserInfo().natilonalityWithProfileImage, binding.ivPhotoWithId, requireContext())
     }
 
     override val layoutRes: Int
