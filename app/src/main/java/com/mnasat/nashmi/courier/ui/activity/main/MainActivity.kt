@@ -998,7 +998,14 @@ open class MainActivity : BaseActivity(),
             mainFragmentModel.isDriverActive()
 
         }
-        ivProfilePicture!!.setOnClickListener {
+        ivProfilePicture?.setOnClickListener {
+            if (!checkInternet(this@MainActivity))
+                return@setOnClickListener
+
+            setFragmentDestination(R.id.newPersonalProfileFragment, null)
+        }
+
+        ClPPReviewed?.setOnClickListener {
             if (!checkInternet(this@MainActivity))
                 return@setOnClickListener
 
