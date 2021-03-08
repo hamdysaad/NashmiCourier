@@ -35,6 +35,7 @@ import base.shgardi.basestructure.base.FusedLocation
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
 import base.shgardi.basestructure.base.authentication.createPassword.base.CreatePasswordActivity
+import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.wallet.WalletVM
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng

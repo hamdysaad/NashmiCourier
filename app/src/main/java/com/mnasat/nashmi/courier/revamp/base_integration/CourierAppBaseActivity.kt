@@ -6,11 +6,14 @@ import androidx.databinding.ViewDataBinding
 import base.shgardi.basestructure.base.AppBaseThemeActivity
 import base.shgardi.basestructure.localization.LocaleHelper
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.checkInternet
 import com.mnasat.nashmi.courier.utilis.doToast
 
 abstract class CourierAppBaseActivity<T : ViewDataBinding> : AppBaseThemeActivity<T>() {
 
+    override val mainActivity: Class<*>?
+        get() = MainActivity::class.java
 
     fun checkInternetConnection(action: (() -> Unit)?) {
         if (!checkInternet(this)) {
@@ -33,7 +36,7 @@ abstract class CourierAppBaseActivity<T : ViewDataBinding> : AppBaseThemeActivit
 
 
     override fun attachBase(base: Context?): Context? {
-        return LocaleHelper.onAttach(base  , AppCompatDelegate.getDefaultNightMode())
+        return LocaleHelper.onAttach(base, AppCompatDelegate.getDefaultNightMode())
     }
 
 }
