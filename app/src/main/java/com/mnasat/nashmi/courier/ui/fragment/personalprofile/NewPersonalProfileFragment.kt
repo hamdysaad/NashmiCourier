@@ -9,10 +9,10 @@ import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.changePassword.ChangePasswordActivity
 import base.shgardi.basestructure.base.authentication.changePhone.ChangePhoneActivity
 import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.utils.hideActionBar
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentPersonalProfileNewBinding
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.utilis.identityURL
 import com.mnasat.nashmi.courier.utilis.setImage
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -65,7 +65,7 @@ class NewPersonalProfileFragment : BaseFragment<FragmentPersonalProfileNewBindin
             }
         })
 
-        setImage(user.profilePicturePath, binding.ivProfilePicture, requireContext())
+        setImage(identityURL + user.profilePicturePath, binding.ivProfilePicture, requireContext())
 
         binding.cardImagesValid.setOnClickListener {
             MainActivity.instance?.navController?.navigate(R.id.newCardsFragment)

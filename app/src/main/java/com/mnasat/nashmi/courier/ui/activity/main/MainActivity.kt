@@ -34,6 +34,7 @@ import androidx.navigation.ui.NavigationUI
 import base.shgardi.basestructure.base.FusedLocation
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
+import base.shgardi.basestructure.base.authentication.completeProfile.courierCompleteProfile.NewestCourierCompleteProfileActivity
 import base.shgardi.basestructure.base.authentication.completeProfile.courierCompleteProfile.dialogs.WaitingForReviewDialog
 import base.shgardi.basestructure.base.authentication.createPassword.base.CreatePasswordActivity
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
@@ -52,6 +53,7 @@ import com.mnasat.nashmi.courier.model.rate.RateInfo
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.newInvoice.NewInvoiceActivity
 import com.mnasat.nashmi.courier.newest_login.dialogs.ReviewSuccessDialog
+import com.mnasat.nashmi.courier.newest_login.dialogs.UpdateProfileDialog
 import com.mnasat.nashmi.courier.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
@@ -493,8 +495,14 @@ open class MainActivity : BaseActivity(),
     }
 
     private fun checkIfUserActivated() {
-        if (user.isActivated == false) {
+        if (profilePref.newUserWaitForReview == true) {
             showWaitingForReviewDialog()
+            return
+        }
+        if (profilePref.oldUserNeedUpdate == true) {
+            UpdateProfileDialog.showDialog(this@MainActivity) {
+                startActivity(Intent(this@MainActivity, NewestCourierCompleteProfileActivity::class.java))
+            }
             return
         }
         if (CompleteProfilePrefs.getStatus().isFirstLogin && !CompleteProfilePrefs.getStatus().isSeen) {
@@ -504,7 +512,7 @@ open class MainActivity : BaseActivity(),
         }
     }
 
-     fun showWaitingForReviewDialog() {
+    fun showWaitingForReviewDialog() {
         WaitingForReviewDialog.showDialog(this@MainActivity)
     }
 
