@@ -665,6 +665,7 @@
     <string name="all_data_is_valid">All data is valid</string>
     <string name="address">Address</string>
     <string name="courier">Courier</string>
+    <string name="order_price_exceed">You have exceeded the order price limit. </string>
 
 </resources>
 
