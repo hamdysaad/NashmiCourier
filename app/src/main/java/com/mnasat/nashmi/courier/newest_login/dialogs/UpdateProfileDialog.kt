@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.newest_login.dialogs
 import android.app.Dialog
 import android.content.Context
 import android.view.Gravity
+import android.view.View
 import android.view.ViewGroup
 import android.view.Window
 import com.mnasat.nashmi.courier.R
@@ -12,7 +13,7 @@ object UpdateProfileDialog {
 
     var dialog: Dialog? = null
 
-    fun showDialog(context: Context, navigateToCompleteProfile: (() -> Unit)? = null) {
+    fun showDialog(context: Context, canBeCanceled: Boolean? = false, navigateToCompleteProfile: (() -> Unit)? = null) {
 
         dialog = Dialog(context)
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
@@ -23,9 +24,13 @@ object UpdateProfileDialog {
             navigateToCompleteProfile?.invoke()
         }
 
+        if (canBeCanceled == true) dialog?.ivCloseDialog?.visibility = View.GONE
+
         dialog?.ivCloseDialog?.setOnClickListener {
             dialog?.dismiss()
         }
+
+        dialog?.setCancelable(canBeCanceled ?: false)
 
         val window = dialog?.window
         window?.setLayout(

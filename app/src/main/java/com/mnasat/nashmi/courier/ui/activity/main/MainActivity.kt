@@ -500,7 +500,7 @@ open class MainActivity : BaseActivity(),
             return
         }
         if (profilePref.oldUserNeedUpdate == true) {
-            UpdateProfileDialog.showDialog(this@MainActivity) {
+            UpdateProfileDialog.showDialog(this@MainActivity, true) {
                 startActivity(Intent(this@MainActivity, NewestCourierCompleteProfileActivity::class.java))
             }
             return
@@ -1061,7 +1061,7 @@ open class MainActivity : BaseActivity(),
     }
 
     private fun observeCheckPhoneNumberLiveData(phoneNumber: String) {
-        authViewModel.checkPhoneNumberLiveData.observe(this, Observer {
+       /* authViewModel.checkPhoneNumberLiveData.observe(this, Observer {
             if (it?.response == null) return@Observer
 
             if (!it.response!!.hasPassword!!) {
@@ -1071,7 +1071,7 @@ open class MainActivity : BaseActivity(),
                 return@Observer
             }
 
-        })
+        })*/
     }
 
     private fun isOrderRunning() {

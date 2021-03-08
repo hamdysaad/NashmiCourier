@@ -14,6 +14,7 @@ import org.koin.core.module.Module
 import com.mnasat.nashmi.courier.revamp.base_integration.coin.appModule
 import com.mnasat.nashmi.courier.revamp.base_integration.coin.repoModule
 import com.mnasat.nashmi.courier.revamp.base_integration.coin.viewModelModule
+import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.LocaleUtils
 import com.mnasat.nashmi.courier.utilis.LogoutUtils
 import org.koin.android.ext.android.inject
@@ -67,6 +68,10 @@ open class AppBase : App() {
     override fun getNotificationHandler(): PushNotificationHandler {
         TODO("Not yet implemented")
     }
+
+    override var mainActivity: Class<*>
+        get() = MainActivity::class.java
+        set(value) {}
 
     override fun attachBase(base: Context?): Context? {
         return LocaleHelper.onAttach(base  , AppCompatDelegate.getDefaultNightMode())

@@ -61,7 +61,7 @@ object ReviewSuccessDialog {
                 ViewGroup.LayoutParams.WRAP_CONTENT
         )
         window?.setGravity(Gravity.BOTTOM)
-        window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+      //  window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         window?.setWindowAnimations(R.style.DialogAnimationSlideUp)
 
         if (dialog?.isShowing == false)
