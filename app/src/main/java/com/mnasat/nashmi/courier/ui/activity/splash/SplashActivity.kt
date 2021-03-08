@@ -122,7 +122,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
             }
 
             if (response?.body()?.response?.refreshTokenIsValid == false) {
-                doToast(this, getString(R.string.signed_in_from_another_device))
+                //doToast(this, getString(R.string.signed_in_from_another_device))
                 logoutUtils.logOut()
                 return false
             }

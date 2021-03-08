@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.revamp.base_integration
 
+
 import android.content.Context
 import androidx.appcompat.app.AppCompatDelegate
 import base.shgardi.basestructure.App
@@ -9,28 +10,28 @@ import base.shgardi.basestructure.base.FlavorType
 import base.shgardi.basestructure.huawei.push_notification.PushNotificationHandler
 import base.shgardi.basestructure.localization.LocaleHelper
 import com.mnasat.nashmi.courier.BuildConfig
-import org.koin.core.module.Module
-
 import com.mnasat.nashmi.courier.revamp.base_integration.coin.appModule
 import com.mnasat.nashmi.courier.revamp.base_integration.coin.repoModule
 import com.mnasat.nashmi.courier.revamp.base_integration.coin.viewModelModule
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.utilis.LocaleUtils
 import com.mnasat.nashmi.courier.utilis.LogoutUtils
 import org.koin.android.ext.android.inject
-
-
+import org.koin.core.module.Module
 import timber.log.Timber
 
 
 open class AppBase : App() {
+
+    override fun generateFcmToken(): String? {
+        return ""
+    }
 
     private val logoutUtils by inject<LogoutUtils>()
 
     override fun onCreate() {
         super.onCreate()
 
-        Timber.e( ApiConstants.getBaseUrl())
+        Timber.e(ApiConstants.getBaseUrl())
 
         if (BuildConfig.DEBUG) {
             Timber.plant(Timber.DebugTree())
@@ -41,28 +42,27 @@ open class AppBase : App() {
 
 
     override fun getLogoutCallback(): LogoutCallback {
-       return object : LogoutCallback{
-           override fun onLogout() {
-               Timber.e("getLogoutCallback")
-               logoutUtils.logOut()
-           }
+        return object : LogoutCallback {
+            override fun onLogout() {
+                Timber.e("getLogoutCallback")
+                logoutUtils.logOut()
+            }
 
-       }
+        }
     }
 
-    override fun getBuildType(): FlavorType = when( BuildConfig.QA){
+    override fun getBuildType(): FlavorType = when (BuildConfig.QA) {
         FlavorType.DEV.value -> FlavorType.DEV
         FlavorType.STAGING.value -> FlavorType.STAGING
-        else-> FlavorType.PROD
+        else -> FlavorType.PROD
 
     }
 
     override fun getIsDebugBuild(): Boolean = BuildConfig.DEBUG
 
 
-
     override fun getModulesList(): List<Module> {
-        return listOf(appModule , viewModelModule , repoModule)
+        return listOf(appModule, viewModelModule, repoModule)
     }
 
     override fun getNotificationHandler(): PushNotificationHandler {
@@ -74,7 +74,7 @@ open class AppBase : App() {
         set(value) {}
 
     override fun attachBase(base: Context?): Context? {
-        return LocaleHelper.onAttach(base  , AppCompatDelegate.getDefaultNightMode())
+        return LocaleHelper.onAttach(base, AppCompatDelegate.getDefaultNightMode())
     }
 
 }
