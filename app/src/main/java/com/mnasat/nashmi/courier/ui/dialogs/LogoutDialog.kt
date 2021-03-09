@@ -9,6 +9,7 @@ import android.view.ViewGroup
 import android.view.Window
 import android.widget.Button
 import android.widget.ImageView
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.mnasat.nashmi.courier.R
 
 /**
@@ -24,13 +25,13 @@ object LogoutDialog : View.OnClickListener {
     var mListener: LogoutDialogListener? = null
 
     internal var context: Context? = null
-    var dialog: Dialog? = null
+    var dialog: BottomSheetDialog? = null
     var btnNo: Button? = null
     var btnYes: Button? = null
     var ivClose: ImageView? = null
 
     fun showDialog(activity: Activity, logoutDialogListener: LogoutDialogListener) {
-        dialog = Dialog(activity)
+        dialog = BottomSheetDialog(activity)
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
        // dialog?.setCancelable(false);
         dialog?.setContentView(R.layout.layout_new_sign_out)
