@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.repo.remote.retrofit.api
 
 import androidx.lifecycle.LiveData
 import base.shgardi.basestructure.data_layer.ApiResponse
+import base.shgardi.basestructure.polygons.PolygonsResponse
 import com.mnasat.nashmi.courier.model.IntegrationSettings
 import com.mnasat.nashmi.courier.model.appVersion.AppVersionResponse
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangePasswordResponse
@@ -78,7 +79,6 @@ import com.mnasat.nashmi.model.chat_support.chat_sessions.ChatSessionsResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.Notifications.NotificationsResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionRequest
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionResponse
-import com.mnasat.nashmi.repo.remote.retrofit.dto.polygons.PolygonsResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.refreshToken.RefreshTokenRequest
 import com.mnasat.nashmi.repo.remote.retrofit.dto.refreshToken.RefreshTokenResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.supportChat.SupportChatResponse

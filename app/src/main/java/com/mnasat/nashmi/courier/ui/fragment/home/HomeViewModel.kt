@@ -3,6 +3,8 @@ package com.mnasat.nashmi.courier.ui.fragment.home
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import base.shgardi.basestructure.polygons.Geometries
+import base.shgardi.basestructure.polygons.PolygonsResponse
 import com.mnasat.nashmi.courier.model.direction.Direction
 import com.mnasat.nashmi.courier.model.generalConfiguration.GeneralConfigurationResponse
 import com.mnasat.nashmi.courier.repo.repo.APICallResult
@@ -16,7 +18,7 @@ class HomeViewModel : ViewModel() {
 
     //api observers
 
-    val getPolygonsLiveData = MutableLiveData<kotlin.collections.List<base.shgardi.basestructure.polygons.Geometries>>()
+    val getPolygonsLiveData = MutableLiveData<List<Geometries>>()
     val getDirectionLiveData = MutableLiveData<Direction>()
     val getGeneralConfigLiveData = MutableLiveData<GeneralConfigurationResponse>()
     val errorMessage = MutableLiveData<String>()
@@ -27,7 +29,7 @@ class HomeViewModel : ViewModel() {
 
             when (val response = repo.getPolygonsGeometryAsync()) {
                 is APICallResult.Success<*> -> {
-                    val polygonsResponse = response.data as base.shgardi.basestructure.polygons.PolygonsResponse
+                    val polygonsResponse = response.data as PolygonsResponse
                     polygonsResponse.response ?: return@launch
                     getPolygonsLiveData.postValue(polygonsResponse.response.geometries)
                 }

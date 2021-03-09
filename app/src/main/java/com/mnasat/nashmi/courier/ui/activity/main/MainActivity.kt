@@ -21,7 +21,6 @@ import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.IdRes
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.constraintlayout.widget.ConstraintLayout
@@ -40,6 +39,7 @@ import base.shgardi.basestructure.base.authentication.completeProfile.courierCom
 import base.shgardi.basestructure.base.authentication.completeProfile.courierCompleteProfile.dialogs.WaitingForReviewDialog
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.huawei.location_handler.LocationPermissionHandler
+import base.shgardi.basestructure.utils.PolygonUtils
 import base.shgardi.basestructure.wallet.WalletVM
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng
@@ -71,7 +71,6 @@ import com.mnasat.nashmi.courier.revamp.order.OrderContants
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessFragment
 import com.mnasat.nashmi.courier.revamp.order.put_price.IssueInvoiceActivity
-import com.mnasat.nashmi.courier.revamp.order.put_price.IssueInvoiceBottomSheetFragment
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
@@ -606,7 +605,7 @@ open class MainActivity : BaseActivity(),
         model.getPolygonsGeometry()
 
         model.getPolygonsLiveData.observe(this, Observer { it ->
-            base.shgardi.basestructure.utils.PolygonUtils.saveGeometries(it)
+            PolygonUtils.saveGeometries(it)
         })
 
     }
