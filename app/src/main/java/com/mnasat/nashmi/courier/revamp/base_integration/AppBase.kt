@@ -11,6 +11,7 @@ import base.shgardi.basestructure.huawei.push_notification.PushNotificationHandl
 import base.shgardi.basestructure.localization.LocaleHelper
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.MyCustomNotificationHandler
+import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.revamp.base_integration.coin.appModule
 import com.mnasat.nashmi.courier.revamp.base_integration.coin.repoModule
 import com.mnasat.nashmi.courier.revamp.base_integration.coin.viewModelModule
@@ -23,9 +24,7 @@ import timber.log.Timber
 
 open class AppBase : App() {
 
-    override fun generateFcmToken(): String? {
-        return ""
-    }
+    override fun generateFcmToken(context: Context, callback: ((String?) -> Unit)?) = FCMManager.prepareFCMToken(callback = callback)
 
     private val logoutUtils by inject<LogoutUtils>()
     private val notificationHandler by inject<MyCustomNotificationHandler>()
