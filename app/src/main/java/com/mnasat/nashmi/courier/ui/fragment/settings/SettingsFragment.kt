@@ -170,8 +170,7 @@ class SettingsFragment : BaseFragment() {
 
                 Status.SUCCESS -> {
                     if(it.data?.response?.isEmpty() == true){
-                        val logoutDialog = LogoutDialog()
-                        logoutDialog.showDialog(requireActivity(), object : LogoutDialog.LogoutDialogListener {
+                        LogoutDialog.showDialog(requireActivity(), object : LogoutDialog.LogoutDialogListener {
                             override fun onLogout() {
                                 model.logout()
                             }

@@ -87,8 +87,7 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
     override fun onClick(v: View?) {
         when (v) {
             btnLogout -> {
-                val logoutDialog = LogoutDialog()
-                logoutDialog.showDialog(this, object : LogoutDialog.LogoutDialogListener {
+                LogoutDialog.showDialog(this, object : LogoutDialog.LogoutDialogListener {
                     override fun onLogout() {
                         model.logout()
                     }

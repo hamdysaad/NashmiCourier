@@ -15,7 +15,7 @@ import com.mnasat.nashmi.courier.R
  * Created by Shehab on 10/03/2018.
  */
 
-class LogoutDialog : View.OnClickListener {
+object LogoutDialog : View.OnClickListener {
 
     interface LogoutDialogListener {
         fun onLogout()
@@ -52,6 +52,7 @@ class LogoutDialog : View.OnClickListener {
         window?.setGravity(Gravity.BOTTOM)
         //window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         window?.setWindowAnimations(R.style.DialogAnimation)
+        if(dialog?.isShowing == false)
         dialog?.show()
     }
 
