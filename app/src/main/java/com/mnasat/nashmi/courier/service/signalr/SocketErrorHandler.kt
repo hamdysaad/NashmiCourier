@@ -2,7 +2,7 @@ package com.mnasat.nashmi.courier.service.signalr
 
 class SocketErrorHandler {
 
-    val type :  Int? = null
+    val errorType :  Int? = null
 
     var message : String ? = null
 }

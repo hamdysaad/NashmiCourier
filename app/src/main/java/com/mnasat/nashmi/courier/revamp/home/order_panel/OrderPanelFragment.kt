@@ -63,6 +63,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
         getCurrentLocation {
             it ?: return@getCurrentLocation
             currentLatLng = LatLng(it.latitude, it.longitude)
+            changeDriverState(true)
         }
         showNotConnected()
 

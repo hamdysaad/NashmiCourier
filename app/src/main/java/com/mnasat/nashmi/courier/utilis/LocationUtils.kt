@@ -8,6 +8,7 @@ import android.util.Log
 import android.widget.Toast
 import androidx.core.app.ActivityCompat
 import androidx.lifecycle.MutableLiveData
+import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.google.android.gms.location.*
 import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.recievers.BatteryReceiver
@@ -93,6 +94,9 @@ class LocationUtils {
 }
 
 fun isLatLngEmptyOrNull(latLng: LatLng?): Boolean {
+    return latLng == null || latLng.latitude == 0.0 || latLng.longitude == 0.0
+}
+fun isShgardiLatLngEmpty(latLng: ShgardiLatLng?): Boolean {
     return latLng == null || latLng.latitude == 0.0 || latLng.longitude == 0.0
 }
 

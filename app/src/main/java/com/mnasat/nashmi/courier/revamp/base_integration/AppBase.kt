@@ -10,6 +10,7 @@ import base.shgardi.basestructure.base.FlavorType
 import base.shgardi.basestructure.huawei.push_notification.PushNotificationHandler
 import base.shgardi.basestructure.localization.LocaleHelper
 import com.mnasat.nashmi.courier.BuildConfig
+import com.mnasat.nashmi.courier.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.revamp.base_integration.coin.appModule
 import com.mnasat.nashmi.courier.revamp.base_integration.coin.repoModule
 import com.mnasat.nashmi.courier.revamp.base_integration.coin.viewModelModule
@@ -27,6 +28,7 @@ open class AppBase : App() {
     }
 
     private val logoutUtils by inject<LogoutUtils>()
+    private val notificationHandler by inject<MyCustomNotificationHandler>()
 
     override fun onCreate() {
         super.onCreate()
@@ -66,7 +68,7 @@ open class AppBase : App() {
     }
 
     override fun getNotificationHandler(): PushNotificationHandler {
-        TODO("Not yet implemented")
+        return notificationHandler
     }
 
     override var mainActivity: Class<*>

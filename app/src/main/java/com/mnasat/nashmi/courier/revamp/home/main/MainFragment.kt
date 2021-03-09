@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.lifecycle.Observer
 import androidx.viewpager.widget.ViewPager
+import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessViewModel
@@ -68,10 +69,6 @@ class MainFragment : BaseFragment() {
             if (viewPagerMain?.currentItem == HomeTabs.RUNNING_ORDER)
                 viewPagerMain?.currentItem = HomeTabs.ORDER_PANEL
         })
-    }
-
-    private fun sendCurrentLocation(latLng: LatLng?) {
-        orderProcessViewModel.sendUpdateLocation(latLng)
     }
 
     private fun setSpecificTab() {

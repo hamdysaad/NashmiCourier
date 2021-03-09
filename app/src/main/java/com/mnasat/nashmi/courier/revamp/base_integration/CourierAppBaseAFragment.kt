@@ -1,15 +1,25 @@
 package com.mnasat.nashmi.courier.revamp.base_integration
 
 import android.location.Location
+import android.os.Bundle
 import androidx.databinding.ViewDataBinding
+import base.shgardi.basestructure.App_base.AppBaseActivity
 import base.shgardi.basestructure.App_base.AppBaseFragment
 import base.shgardi.basestructure.base.FusedLocation
+import base.shgardi.basestructure.huawei.location_handler.LocationPermissionHandler
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.utilis.doToast
 import com.mnasat.nashmi.courier.utilis.showErrorToast
 
 abstract class CourierAppBaseAFragment<T : ViewDataBinding> : AppBaseFragment<T>() {
 
+     var locationPermision: LocationPermissionHandler? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        locationPermision = LocationPermissionHandler(this)
+
+    }
     var fusedLocationModel: FusedLocation? = null
 
     fun checkInternetConnection(action :( () -> Unit)? = null ) {
@@ -40,7 +50,7 @@ abstract class CourierAppBaseAFragment<T : ViewDataBinding> : AppBaseFragment<T>
         doToast(requireActivity() , getString(R.string.orderNotFound))
     }
 
-     fun getCurrentLocation(callback : (Location?) -> Unit){
+     /*fun getCurrentLocation(callback : (Location?) -> Unit){
 
          try {
              fusedLocationModel =  FusedLocation(this)
@@ -57,7 +67,7 @@ abstract class CourierAppBaseAFragment<T : ViewDataBinding> : AppBaseFragment<T>
          }catch (ex : Exception){
              ex.printStackTrace()
          }
-     }
+     }*/
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)

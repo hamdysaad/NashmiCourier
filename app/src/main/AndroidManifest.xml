@@ -149,10 +149,18 @@
             android:value="14051b2659fa1ccdb8421e95efcb4af044b4ce85" />
 
         <service
-            android:name=".fcm.MyFirebaseMessagingService"
-            android:stopWithTask="false">
+            android:name=".huawei.FCMService"
+            android:exported="true">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".huawei.HCMService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.huawei.push.action.MESSAGING_EVENT" />
             </intent-filter>
         </service>
         <service
@@ -174,7 +182,11 @@
         <activity android:name=".ui.activity.verification.VerificationActivity" /> <!-- android:launchMode="singleInstance" -->
         <activity android:name=".ui.activity.auth.change_phone_number.ChangePhoneNumberActivity" />
         <activity android:name=".ui.activity.auth.create_password.CreatePasswordActivity" />
-        <activity android:name=".ui.activity.completeprofile.CompleteProfileActivity" /> <!-- android:launchMode="singleInstance" -->
+        <activity android:name=".ui.activity.completeprofile.CompleteProfileActivity" />
+        <activity android:name=".revamp.order.put_price.IssueInvoiceActivity"
+            android:theme="@style/Theme_AppCompat_Translucent"
+            /> <!-- android:launchMode="singleInstance" -->
+
         <receiver android:name=".recievers.BatteryReceiver">
             <intent-filter>
                 <action android:name="android.intent.action.BATTERY_LOW" />
@@ -194,6 +206,8 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+
+
     </application>
 
 </manifest>

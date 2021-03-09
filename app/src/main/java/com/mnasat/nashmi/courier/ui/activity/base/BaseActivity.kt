@@ -56,6 +56,7 @@ open class BaseActivity : CourierAppBaseActivity<ViewDataBinding>() {
                         })
     }
 
+
     override val layoutRes: Int
         get() = 0
 

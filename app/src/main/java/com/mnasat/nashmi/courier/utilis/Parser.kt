@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.utilis
 
+import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng
 import com.google.gson.Gson
@@ -264,10 +265,12 @@ object Parser {
         }
     }
 
-    fun getListOfOrdersHitMap(response: OrdersHitMapResponse): MutableMap<String, LatLng> {
-        val ordersPoints = mutableMapOf<String, LatLng>()
+    fun getListOfOrdersHitMap(response: OrdersHitMapResponse): MutableMap<String, ShgardiLatLng> {
+        val ordersPoints = mutableMapOf<String, ShgardiLatLng>()
+
+
         response.response?.forEach {
-            ordersPoints[it.orderId] = LatLng(it.latitude, it.longitude)
+            ordersPoints[it.orderId] = ShgardiLatLng(it.latitude, it.longitude)
         }
 
         return ordersPoints

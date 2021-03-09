@@ -20,6 +20,8 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.IdRes
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.constraintlayout.widget.ConstraintLayout
@@ -37,6 +39,7 @@ import base.shgardi.basestructure.base.authentication.completeProfile.User
 import base.shgardi.basestructure.base.authentication.completeProfile.courierCompleteProfile.NewestCourierCompleteProfileActivity
 import base.shgardi.basestructure.base.authentication.completeProfile.courierCompleteProfile.dialogs.WaitingForReviewDialog
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
+import base.shgardi.basestructure.huawei.location_handler.LocationPermissionHandler
 import base.shgardi.basestructure.wallet.WalletVM
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng
@@ -59,6 +62,7 @@ import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.revamp.ConnectivityLiveData
+import com.mnasat.nashmi.courier.revamp.base_integration.EventLiveDataSingle
 import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.revamp.home.map.MapHomeFragment
 import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderPanelFragment
@@ -66,7 +70,8 @@ import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderPanelViewModel
 import com.mnasat.nashmi.courier.revamp.order.OrderContants
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessFragment
-import com.mnasat.nashmi.courier.revamp.order.put_price.PutPriceFragment
+import com.mnasat.nashmi.courier.revamp.order.put_price.IssueInvoiceActivity
+import com.mnasat.nashmi.courier.revamp.order.put_price.IssueInvoiceBottomSheetFragment
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
@@ -168,6 +173,8 @@ open class MainActivity : BaseActivity(),
 
     val runningOrderVM by viewModel<RunningOrderVM>()
     private val orderPanelVM by viewModel<OrderPanelViewModel>()
+
+    val eventLiveDataSingle by inject<EventLiveDataSingle> ()
 
 
     override fun onPersonalProfileFragmentInteraction(user: User) {
@@ -406,7 +413,7 @@ open class MainActivity : BaseActivity(),
     private var callUs: String? = null
     var isConnected: Boolean = false
     var statusLiveDate = MutableLiveData<Boolean>()
-    private lateinit var remoteConfig: FirebaseRemoteConfig
+    private  var remoteConfig: FirebaseRemoteConfig? = null
     private var mListener: MainActivityListener? = null
     private var orderDetails: Response? = null
     var ivProfilePicture: ImageView? = null
@@ -419,6 +426,8 @@ open class MainActivity : BaseActivity(),
     var runningOrders = 0
     var hasOrder = false
     var currentLatLng: LatLng? = null
+
+    private var locationPermision :  LocationPermissionHandler ? = null
 
     private lateinit var batteryReceiver: BatteryReceiver
 
@@ -493,6 +502,21 @@ open class MainActivity : BaseActivity(),
 
         refreshCurrentOrders()
 
+
+        Handler(Looper.getMainLooper()).postDelayed({
+            requestUpdateLocation {
+                Timber.e("TestingUpdateUpdate ${it?.latitude} ${it?.longitude}")
+                onUpdateLocation(it)
+            }
+        } , 2000)
+
+    }
+
+    private fun onUpdateLocation(it: Location?) {
+
+        Timber.e("onUpdateLocation ${it.toString()}")
+        doToast(this , "onUpdateLocation ${it.toString()}")
+        eventLiveDataSingle.updateLocation(it)
     }
 
     private fun checkIfUserActivated() {
@@ -582,7 +606,7 @@ open class MainActivity : BaseActivity(),
         model.getPolygonsGeometry()
 
         model.getPolygonsLiveData.observe(this, Observer { it ->
-            PolygonUtils.saveGeometricPolygon(it.response?.geometries!!)
+            base.shgardi.basestructure.utils.PolygonUtils.saveGeometries(it)
         })
 
     }
@@ -652,7 +676,6 @@ open class MainActivity : BaseActivity(),
 
         registerRefreshOrderPanelBroadcast(true)
         registerCurrentOrdersBroadcast(true)
-
 
         registerBroadcastUpdateWallet()
 
@@ -818,7 +841,6 @@ open class MainActivity : BaseActivity(),
         registerRefreshOrderPanelBroadcast(false)
         registerCurrentOrdersBroadcast(false)
         registerBroadcastUpdateWallet(false)
-
 
         try {
 
@@ -1042,7 +1064,7 @@ open class MainActivity : BaseActivity(),
     }
 
     private fun parseRemoteConfigStaticUrls() {
-        val staticUrlsString = remoteConfig.getString(STATIC_URLS)
+        val staticUrlsString = remoteConfig?.getString(STATIC_URLS)
         val staticUrlsJsonObject = JSONObject(staticUrlsString)
         callUs = staticUrlsJsonObject.get(CALL_US).toString()
     }
@@ -1191,8 +1213,8 @@ open class MainActivity : BaseActivity(),
 
     fun showOrHideNotificationButton(isShow: Boolean) {
         when {
-            isShow -> ibNotification.visibility = View.VISIBLE
-            else -> ibNotification.visibility = View.GONE
+            isShow -> ibNotification?.visibility = View.VISIBLE
+            else -> ibNotification?.visibility = View.GONE
         }
     }
 
@@ -1206,9 +1228,9 @@ open class MainActivity : BaseActivity(),
     override fun onDestroy() {
         super.onDestroy()
 
-//        registerNetworkBroadcastReceiver(false)
+        stopLocationUpdates()
 
-//        stopService()
+
         if (ServiceUtils.getStopService(applicationContext)) {
             //stopService()
         } else {
@@ -1370,9 +1392,9 @@ open class MainActivity : BaseActivity(),
 
             R.id.nav_call_us -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    makeCall(this, callUs!!)
-                    remoteConfig.fetch(cacheExpiration!!)
-                    remoteConfig.activate()
+                    callUs?.let { makeCall(this, it) }
+                    cacheExpiration?.let { remoteConfig?.fetch(it) }
+                    remoteConfig?.activate()
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
             }
@@ -1415,8 +1437,9 @@ open class MainActivity : BaseActivity(),
         startActivity(Intent(this, NewInvoiceActivity::class.java).putExtra(ORDER_ID, id).putExtra(IS_RUNNING, isRunning))
     }
 
-    fun navigateToPutPriceFragment(id: String?) {
-        id?.let { PutPriceFragment.newInstance(it) }?.let { addFragmentWithMargin(it) }
+    fun navigateToPutPriceFragment(id: String?, startForResult: ActivityResultLauncher<Intent>?) {
+
+       IssueInvoiceActivity.navigateToPutPriceFragment(startForResult , this , id)
     }
 
     fun hideNotificationIcon() {

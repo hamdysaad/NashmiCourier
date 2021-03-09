@@ -109,7 +109,7 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
             }
         })
 
-        model.sendIssueInvoiceConfirm.observe(viewLifecycleOwner, Observer {
+        /*model.sendIssueInvoiceConfirm.observe(viewLifecycleOwner, Observer {
 
             hideDialogLoading()
 
@@ -119,17 +119,13 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
 
                 Status.SUCCESS -> {
                     refreshRunningOrders()
-
                     goBack()
                 }
 
-                Status.ERROR -> showConfirmMessagDialog(it.message
-                        ?: getString(R.string.poorConnectionPleaseTryAgain)) {
-                    model.resendIssueInvoice()
-                }
+                else  -> context?.let { it1 -> doToast(it1, it.message ?: getString(R.string.anErrorOccured)) }
             }
 
-        })
+        })*/
     }
 
     private fun refreshRunningOrders() {
@@ -162,22 +158,7 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
     }
 
     private fun goBack() {
-        when (activity) {
-
-
-            is MainActivity -> {
-                (activity as MainActivity).removeFragment(this)
-                refreshRunningOrders()
-            }
-            else -> {
-
-                /*val activity = activity
-                if (activity is OrderDetailsActivity) {
-                    activity.refreshOrder()
-                    activity.removeFragment(this)
-                }*/
-            }
-        }
+       activity?.onBackPressed()
     }
 
     private fun sendIssueInvoice() {
@@ -289,7 +270,7 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
 
     override fun onResume() {
         super.onResume()
-        initOnBackPressed()
+        //initOnBackPressed()
     }
 
     private fun initOnBackPressed() {
@@ -313,7 +294,7 @@ class PutPriceFragment : BaseFragment(), View.OnClickListener {
 
     companion object {
         @JvmStatic
-        fun newInstance(orderId: String) =
+        fun newInstance(orderId: String?) =
                 PutPriceFragment().apply {
                     arguments = Bundle().apply {
                         putString(ORDER_ID, orderId)
