@@ -269,7 +269,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
                 return@Observer
             }
 
-            if (it.response.isSuspended || !it.response.isActivated) {
+            if (it.response.isSuspended/* || !it.response.isActivated*/) {
                 startActivity(
                         Intent(
                                 this,
