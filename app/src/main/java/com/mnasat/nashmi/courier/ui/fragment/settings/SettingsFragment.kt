@@ -13,7 +13,9 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.lifecycle.observe
+import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.ToastUtils
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.auth.FirebaseAuth
@@ -31,11 +33,14 @@ import com.mnasat.nashmi.courier.ui.multiple.runningOrders.RunningOrderVM
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_settings.*
 import org.json.JSONObject
+import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import org.koin.core.inject
 import java.util.*
 
 
 class SettingsFragment : BaseFragment() {
+    val profilePref by inject<ProfilePref>()
 
     val runningOrderVM : RunningOrderVM by viewModel()
 
@@ -236,7 +241,8 @@ class SettingsFragment : BaseFragment() {
             FastSave.getInstance().clearSession()
             FirebaseAuth.getInstance().signOut()
             FastSave.getInstance().saveString(IS_FIRST_LOGIN, FALSE)
-
+            profilePref.clear()
+            CompleteProfilePrefs.clear()
             restartToActivity(requireContext())
 
 //            val restartApp = Intent(activity, LoginActivity::class.java)
