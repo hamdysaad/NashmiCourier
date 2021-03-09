@@ -37,8 +37,8 @@ import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
 import base.shgardi.basestructure.base.authentication.completeProfile.courierCompleteProfile.NewestCourierCompleteProfileActivity
 import base.shgardi.basestructure.base.authentication.completeProfile.courierCompleteProfile.dialogs.WaitingForReviewDialog
-import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.huawei.location_handler.LocationPermissionHandler
+import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.PolygonUtils
 import base.shgardi.basestructure.wallet.WalletVM
 import com.appizona.yehiahd.fastsave.FastSave
@@ -95,7 +95,6 @@ import com.mnasat.nashmi.courier.ui.fragment.legal.LegalFragment
 import com.mnasat.nashmi.courier.ui.fragment.myorders.MyOrdersFragment
 import com.mnasat.nashmi.courier.ui.fragment.notifications.NotificationsFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel
-import com.mnasat.nashmi.courier.ui.fragment.personalprofile.PersonalProfileFragment
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
@@ -154,7 +153,7 @@ open class MainActivity : BaseActivity(),
         NotificationsFragment.OnNotificationsFragmentInteractionListener,
         BankAccountsFragment.OnBankAccountsFragmentInteractionListener,
         ComplainRunningOrder.OnComplainRunningOrderInteractionListener,
-        PersonalProfileFragment.OnPersonalProfileInteractionListener,
+        /*PersonalProfileFragment.OnPersonalProfileInteractionListener,*/
         CoroutineScope, View.OnClickListener, NavigationView.OnNavigationItemSelectedListener {
 
 
@@ -173,13 +172,13 @@ open class MainActivity : BaseActivity(),
     val runningOrderVM by viewModel<RunningOrderVM>()
     private val orderPanelVM by viewModel<OrderPanelViewModel>()
 
-    val eventLiveDataSingle by inject<EventLiveDataSingle> ()
+    val eventLiveDataSingle by inject<EventLiveDataSingle>()
 
 
-    override fun onPersonalProfileFragmentInteraction(user: User) {
-        setImage(user.profilePictureUrl, ivProfilePicture!!, applicationContext)
-//        tv_menu_header_user_name.text = user.name //Todo() George to handle it
-    }
+    /*  override fun onPersonalProfileFragmentInteraction(user: User) {
+          setImage(user.profilePictureUrl, ivProfilePicture!!, applicationContext)
+  //        tv_menu_header_user_name.text = user.name //Todo() George to handle it
+      }*/
 
 
     private var walletValue: Double = 0.0
@@ -412,7 +411,7 @@ open class MainActivity : BaseActivity(),
     private var callUs: String? = null
     var isConnected: Boolean = false
     var statusLiveDate = MutableLiveData<Boolean>()
-    private  var remoteConfig: FirebaseRemoteConfig? = null
+    private var remoteConfig: FirebaseRemoteConfig? = null
     private var mListener: MainActivityListener? = null
     private var orderDetails: Response? = null
     var ivProfilePicture: ImageView? = null
@@ -426,7 +425,7 @@ open class MainActivity : BaseActivity(),
     var hasOrder = false
     var currentLatLng: LatLng? = null
 
-    private var locationPermision :  LocationPermissionHandler ? = null
+    private var locationPermision: LocationPermissionHandler? = null
 
     private lateinit var batteryReceiver: BatteryReceiver
 
@@ -507,14 +506,14 @@ open class MainActivity : BaseActivity(),
                 Timber.e("TestingUpdateUpdate ${it?.latitude} ${it?.longitude}")
                 onUpdateLocation(it)
             }
-        } , 2000)
+        }, 2000)
 
     }
 
     private fun onUpdateLocation(it: Location?) {
 
         Timber.e("onUpdateLocation ${it.toString()}")
-        doToast(this , "onUpdateLocation ${it.toString()}")
+        doToast(this, "onUpdateLocation ${it.toString()}")
         eventLiveDataSingle.updateLocation(it)
     }
 
@@ -1438,7 +1437,7 @@ open class MainActivity : BaseActivity(),
 
     fun navigateToPutPriceFragment(id: String?, startForResult: ActivityResultLauncher<Intent>?) {
 
-       IssueInvoiceActivity.navigateToPutPriceFragment(startForResult , this , id)
+        IssueInvoiceActivity.navigateToPutPriceFragment(startForResult, this, id)
     }
 
     fun hideNotificationIcon() {
