@@ -152,8 +152,10 @@ class SettingsFragment : BaseFragment() {
             askForSystemOverlayPermission(requireActivity())
         }
 
-        RxView.clicks(logoutContainer).subscribe {
-            onLogoutClick()
+        ClickUtills.canClick {
+            RxView.clicks(logoutContainer).subscribe {
+                onLogoutClick()
+            }
         }
 
         model.isLoggedOut.observe(viewLifecycleOwner, androidx.lifecycle.Observer { isLoggedOut ->
