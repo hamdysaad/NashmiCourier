@@ -40,7 +40,6 @@ import base.shgardi.basestructure.base.authentication.completeProfile.courierCom
 import base.shgardi.basestructure.base.authentication.completeProfile.courierCompleteProfile.dialogs.WaitingForReviewDialog
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.huawei.location_handler.LocationPermissionHandler
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.PolygonUtils
@@ -298,14 +297,6 @@ open class MainActivity : BaseActivity(),
         } , 2000)
 
     }
-
-
-
-    override fun onPersonalProfileFragmentInteraction(user: User) {
-        setImage(user.profilePictureUrl, ivProfilePicture!!, applicationContext)
-//        tv_menu_header_user_name.text = user.name //Todo() George to handle it
-    }
-
 
     private var walletValue: Double = 0.0
     override val coroutineContext: CoroutineContext
