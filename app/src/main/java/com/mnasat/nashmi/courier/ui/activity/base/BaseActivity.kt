@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.ui.activity.base
 
 
 import android.content.pm.ActivityInfo
+import android.location.Location
 import android.os.Bundle
 import android.os.Handler
 import android.util.Log
@@ -64,6 +65,11 @@ open class BaseActivity : CourierAppBaseActivity<ViewDataBinding>() {
 
     override fun initUI(savedInstanceState: Bundle?) {
 
+    }
+
+
+    override fun getCurrentLocation(onDenyCallback: (() -> Unit)?, callback: (Location?) -> Unit) {
+        super.getCurrentLocation(onDenyCallback, callback)
     }
 
 

@@ -69,6 +69,7 @@ import com.mnasat.nashmi.courier.revamp.ConnectivityLiveData
 import com.mnasat.nashmi.courier.revamp.base_integration.EventLiveDataSingle
 import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.revamp.home.map.MapHomeFragment
+import com.mnasat.nashmi.courier.revamp.home.map.MapOrderDetailsViewModel
 import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderPanelFragment
 import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderPanelViewModel
 import com.mnasat.nashmi.courier.revamp.order.OrderContants
@@ -118,6 +119,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import org.json.JSONObject
 import org.koin.android.ext.android.inject
+import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 import kotlin.coroutines.CoroutineContext
@@ -175,7 +177,7 @@ open class MainActivity : BaseActivity(),
 
     val runningOrderVM by viewModel<RunningOrderVM>()
     private val orderPanelVM by viewModel<OrderPanelViewModel>()
-
+    val mapOrderDetailsViewModel by viewModel<MapOrderDetailsViewModel>()
     val eventLiveDataSingle by inject<EventLiveDataSingle>()
 
 
@@ -213,8 +215,6 @@ open class MainActivity : BaseActivity(),
     var runningOrders = 0
     var hasOrder = false
     var currentLatLng: LatLng? = null
-
-    private var locationPermision :  LocationPermissionHandler ? = null
 
     private lateinit var batteryReceiver: BatteryReceiver
 
@@ -284,17 +284,9 @@ open class MainActivity : BaseActivity(),
         ib_menu_main_fragment.setOnClickListener(this)
         ibNotification.setOnClickListener(this)
 
-        fetchOrderQueue()
 
         refreshCurrentOrders()
 
-
-        Handler(Looper.getMainLooper()).postDelayed({
-            requestUpdateLocation {
-                Timber.e("TestingUpdateUpdate ${it?.latitude} ${it?.longitude}")
-                onUpdateLocation(it)
-            }
-        } , 2000)
 
     }
 
@@ -518,13 +510,20 @@ open class MainActivity : BaseActivity(),
 
     private fun checkIfUserActivated() {
 
-        if (profilePref.newUserWaitForReview == true) {
-            showWaitingForReviewDialog()
-            orderPanelVM.statusLiveDate.postValue(Resource.success(false))
-            return
-        }
+
 
         getCurrentLocation { currentLatLng ->
+
+            Timber.e("getCurrentLocation : ${currentLatLng.toString()}")
+
+            mapOrderDetailsViewModel.currentLocation.postValue(currentLatLng)
+            orderPanelVM.currentLocation.postValue(currentLatLng)
+
+            if (profilePref.newUserWaitForReview == true) {
+                showWaitingForReviewDialog()
+                orderPanelVM.statusLiveDate.postValue(Resource.success(false))
+                return@getCurrentLocation
+            }
 
             orderPanelVM.getDriverStatusLD().observe(this){
 
@@ -540,6 +539,15 @@ open class MainActivity : BaseActivity(),
 
                 }
             }
+
+            Handler(Looper.getMainLooper()).postDelayed({
+                requestUpdateLocation {
+                    Timber.e("TestingUpdateUpdate ${it?.latitude} ${it?.longitude}")
+                    onUpdateLocation(it)
+                }
+            } , 2000)
+
+            fetchOrderQueue()
         }
 
         if (profilePref.oldUserNeedUpdate == true) {

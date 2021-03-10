@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.revamp.home.order_panel
 
 
 import android.content.Context
+import android.location.Location
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -41,7 +42,7 @@ import timber.log.Timber
 class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(), ListQueueAdapter.OnListQueueOrdersItemClickListener {
 
     val profilePref by inject<ProfilePref>()
-    private var currentLatLng: LatLng? = null
+    private var currentLatLng: Location? = null
 
     val runningOrderVM by sharedViewModel<RunningOrderVM>()
 
@@ -60,9 +61,10 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        getCurrentLocation {
-            it ?: return@getCurrentLocation
-            currentLatLng = LatLng(it.latitude, it.longitude)
+        orderPanelVM.currentLocation.observe(viewLifecycleOwner) { location ->
+
+            currentLatLng = location
+
         }
 
         initSwitchBtn()
@@ -398,11 +400,6 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
         if (activity is MainActivity) {
             (activity as MainActivity).navigateToMapOrderDetailsFragment(orderId, integrationDeliveryFee)
         }
-    }
-
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
-        Timber.e("onRequestPermissionsResult")
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
     }
 
 

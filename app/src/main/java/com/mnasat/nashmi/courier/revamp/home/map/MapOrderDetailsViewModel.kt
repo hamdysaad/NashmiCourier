@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.revamp.home.map
 
+import android.location.Location
 import androidx.lifecycle.*
 import base.shgardi.basestructure.App_base.WalletValueRes
 import base.shgardi.basestructure.data_layer.Resource
@@ -26,6 +27,7 @@ class MapOrderDetailsViewModel(
         val signalRService: SignalRService) : ViewModel() {
 
 
+    val currentLocation =  MutableLiveData<Location?>()
 
     var orderModel: OrderModel? = null
 
