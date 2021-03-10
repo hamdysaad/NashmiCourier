@@ -115,6 +115,7 @@ import kotlinx.coroutines.Job
 import org.json.JSONObject
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import ru.nikartm.support.ImageBadgeView
 import timber.log.Timber
 import kotlin.coroutines.CoroutineContext
 
@@ -433,6 +434,7 @@ open class MainActivity : BaseActivity(),
     var tvUserName: TextView? = null
     var clChangeLang: ConstraintLayout? = null
     var clNameHeader: ConstraintLayout? = null
+    var badge_update: ImageBadgeView? = null
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -451,6 +453,7 @@ open class MainActivity : BaseActivity(),
 
         setContentView(R.layout.courier_activity_main)
         instance = this
+
 
         job = Job()
 
@@ -524,15 +527,20 @@ open class MainActivity : BaseActivity(),
             return
         }
         if (profilePref.oldUserNeedUpdate == true) {
-            UpdateProfileDialog.showDialog(this@MainActivity, GeneralConfig.instance.forceUpdateDriverProfile) {
-                startActivity(Intent(this@MainActivity, NewestCourierCompleteProfileActivity::class.java))
-            }
+            showUpdateProfileDialog()
             return
         }
         if (!CompleteProfilePrefs.getStatus().isSeen) {
             ReviewSuccessDialog.showDialog(this@MainActivity,
                     ReviewSuccessDialog.ReviewSuccessVariation.WelcomeToShgardi(name = profilePref.getUserInfo().name,
                             image = profilePref.getUserInfo().profilePictureUrl))
+        }
+    }
+
+    private fun showUpdateProfileDialog() {
+
+        UpdateProfileDialog.showDialog(this@MainActivity, GeneralConfig.instance.forceUpdateDriverProfile) {
+            startActivity(Intent(this@MainActivity, NewestCourierCompleteProfileActivity::class.java))
         }
     }
 
@@ -1011,31 +1019,25 @@ open class MainActivity : BaseActivity(),
         btnOpenIdentity = headerView.findViewById<Button>(R.id.btnOpenIdentity)
         clChangeLang = headerView.findViewById<ConstraintLayout>(R.id.cl_change_language_menu_header)
         clNameHeader = headerView.findViewById<ConstraintLayout>(R.id.clNameHeader) //Todo() George
+        badge_update = headerView.findViewById<ImageBadgeView>(R.id.badge_update) //Todo() George
 
-        btnOpenIdentity!!.setOnClickListener {
+        badge_update?.visibility = if (profilePref.oldUserNeedUpdate == true) View.VISIBLE else View.GONE
+
+        btnOpenIdentity?.setOnClickListener {
             if (drawerLayout.isDrawerOpen(GravityCompat.START))
                 drawerLayout.closeDrawer(GravityCompat.START)
             mainFragmentModel.isDriverActive()
 
         }
         ivProfilePicture?.setOnClickListener {
-            if (!checkInternet(this@MainActivity))
-                return@setOnClickListener
-
-            setFragmentDestination(R.id.newPersonalProfileFragment, null)
+            navigateToEitherUpdateOrProfileFragment()
         }
 
         ClPPReviewed?.setOnClickListener {
-            if (!checkInternet(this@MainActivity))
-                return@setOnClickListener
-
-            setFragmentDestination(R.id.newPersonalProfileFragment, null)
+            navigateToEitherUpdateOrProfileFragment()
         }
-        clNameHeader!!.setOnClickListener {
-            if (!checkInternet(this@MainActivity))
-                return@setOnClickListener
-
-            setFragmentDestination(R.id.newPersonalProfileFragment, null)
+        clNameHeader?.setOnClickListener {
+            navigateToEitherUpdateOrProfileFragment()
         }
 
         val user = profilePref.getUserInfo()
@@ -1045,11 +1047,21 @@ open class MainActivity : BaseActivity(),
         setImage(user.profilePictureUrl, ivProfilePicture!!, applicationContext)
         setImage(user.profilePictureUrl, ivProfilePictureReviewed!!, applicationContext)
         tvUserName = headerView.findViewById<TextView>(R.id.tv_menu_header_user_name)
-        tvUserName!!.text = FastSave.getInstance().getString(USER_NAME, "")
+        tvUserName?.text = FastSave.getInstance().getString(USER_NAME, "")
 
-        if (user.isActivated == true) ivProfilePicture?.visibility = View.INVISIBLE else ClPPReviewed?.visibility = View.INVISIBLE
+        if (user.isActivated == true && user.isComplete == true) ivProfilePicture?.visibility = View.INVISIBLE else ClPPReviewed?.visibility = View.INVISIBLE
 
 
+    }
+
+    private fun navigateToEitherUpdateOrProfileFragment() {
+        if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
+            drawerLayout.closeDrawer(GravityCompat.START)
+        }
+        if (profilePref.oldUserNeedUpdate == true)
+            showUpdateProfileDialog()
+        else
+            setFragmentDestination(R.id.newPersonalProfileFragment, null)
     }
 
     private fun setupNavigation() {

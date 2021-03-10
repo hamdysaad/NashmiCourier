@@ -7,6 +7,8 @@
     android:layout_height="wrap_content"
     android:elevation="5dp">
 
+
+
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/cl_change_language_menu_header"
         android:layout_width="wrap_content"
@@ -87,8 +89,8 @@
         app:layout_constraintTop_toBottomOf="@+id/cl_change_language_menu_header" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="wrap_content"
         android:id="@+id/cl_pp_reviewd"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="10dp"
         android:layout_marginTop="15dp"
@@ -136,20 +138,51 @@
         app:layout_constraintTop_toTopOf="@+id/iv_profile_picture_menu">
 
 
-        <ImageView
-            android:id="@+id/imageView8"
-            android:layout_width="25dp"
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/fl_side_menu"
+            android:layout_width="wrap_content"
             android:layout_height="0dp"
-            android:src="@drawable/tv_name_badge"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/tv_menu_header_user_name"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/tv_menu_header_user_name" />
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@+id/imageView8"
+                android:layout_width="25dp"
+                android:layout_height="0dp"
+                android:src="@drawable/tv_name_badge"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/badge_update"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_bias="0.506" />
+
+            <ru.nikartm.support.ImageBadgeView
+                android:id="@+id/badge_update"
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:layout_gravity="center_vertical"
+                android:elevation="7dp"
+                android:visibility="visible"
+                app:ibv_badgeColor="@color/coral_red"
+                app:ibv_badgeLimitValue="true"
+                app:ibv_badgeTextColor="@color/coral_red"
+                app:ibv_showCounter="false"
+                app:ibv_visibleBadge="true"
+                app:layout_constraintBottom_toBottomOf="@+id/imageView8"
+                app:layout_constraintEnd_toStartOf="@+id/imageView8"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/imageView8"
+                app:layout_constraintVertical_bias="0.0" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
         <TextView
             android:id="@+id/tv_menu_header_user_name"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="5dp"
             android:paddingStart="10dp"
             android:text="Mohamed taha"
             android:textAlignment="viewStart"
@@ -157,7 +190,7 @@
             android:textSize="18sp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@+id/imageView8"
+            app:layout_constraintStart_toEndOf="@+id/fl_side_menu"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0.0"
             tools:ignore="HardcodedText" />
