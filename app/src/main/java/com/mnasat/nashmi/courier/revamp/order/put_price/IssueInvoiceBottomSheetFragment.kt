@@ -2,12 +2,15 @@ package com.mnasat.nashmi.courier.revamp.order.put_price
 
 import android.content.Context
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.core.os.bundleOf
 import androidx.core.text.isDigitsOnly
+import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.FragmentManager
 import androidx.lifecycle.Observer
 import base.shgardi.basestructure.App_base.AppBaseActivity
@@ -19,7 +22,10 @@ import com.mnasat.nashmi.courier.databinding.LayoutPutPriceBinding
 import com.mnasat.nashmi.courier.model.issue_invoice.IssueInvoiceModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
-import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.utilis.ClickUtills
+import com.mnasat.nashmi.courier.utilis.ORDER_ID
+import com.mnasat.nashmi.courier.utilis.askForWriteToExternalStoragePermission
+import com.mnasat.nashmi.courier.utilis.doToast
 import kotlinx.android.synthetic.main.layout_put_price.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import pl.tajchert.nammu.Nammu
@@ -87,9 +93,27 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
 
         dialog?.setCancelable(false)
 
+        observePriceValue()
+
         btnSend?.setOnClickListener(this)
         uploadPhoto?.setOnClickListener(this)
         ivClose?.setOnClickListener(this)
+    }
+
+    private fun observePriceValue() {
+        binding.etPrice.addTextChangedListener {
+            try {
+                if ((binding.etPrice.text?.toString()?.toFloat() ?: 0.0f) > 5000) {
+                    binding.etPrice.error = getString(R.string.order_price_exceed)
+                    binding.etPrice.setText(5000.toString())
+                   Handler(Looper.getMainLooper()).postDelayed({
+                       binding.etPrice.error = null
+                   }, 1000)
+                }
+            } catch (e: Exception) {
+
+            }
+        }
     }
 
 
@@ -153,12 +177,17 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
 
     private fun sendIssueInvoice() {
         try {
-            if (etPrice.text.isNullOrEmpty()  ||  !etPrice.text.toString().isDigitsOnly()) {
+            if (etPrice.text.isNullOrEmpty() || !etPrice.text.toString().isDigitsOnly()) {
                 doToast(requireContext(), getString(R.string.wrong_invoice_value))
                 return
             }
             if (etPrice.text.toString().toFloat() < 0.0) {
                 doToast(requireContext(), getString(R.string.wrong_invoice_value))
+                return
+            }
+
+            if (etPrice.text.toString().toFloat() > 5000f) {
+                doToast(requireContext(), getString(R.string.order_price_exceed))
                 return
             }
             issueInvoiceModel.invoicePrice = if (etPrice.text.isNotEmpty()) etPrice.text.toString().toFloat() else 0.0f

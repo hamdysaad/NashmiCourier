@@ -137,7 +137,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
                 android:layout_marginBottom="28dp"
-                android:background="@drawable/unactive_btn_rounded_bg"
+                android:background="@drawable/active_btn_rounded_bg"
                 android:text="@string/btnSend"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
