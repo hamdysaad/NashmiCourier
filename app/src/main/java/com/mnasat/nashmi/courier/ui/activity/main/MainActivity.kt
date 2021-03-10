@@ -290,7 +290,7 @@ open class MainActivity : BaseActivity(),
 
     }
 
-    private var walletValue: Double = 0.0
+    private var walletValue: String = "0.0"
     override val coroutineContext: CoroutineContext
         get() = Dispatchers.Main + job!!
 
@@ -686,7 +686,7 @@ open class MainActivity : BaseActivity(),
 
         walletVM.onWalletValueRes.observe(this, Observer {
             Timber.d("TestingWalletValue main %s", it.data?.response?.balance ?: "0")
-            walletValue = it.data?.response?.balance?.toDouble() ?: 0.0
+            walletValue = it.data?.response?.balance?.toDouble()?.toFloat2DigitString() ?: "0.0"
             navigationView.menu.findItem(R.id.nav_wallet).title = getString(R.string.wallet)
                     .plus("  ")
                     .plus(walletValue)
