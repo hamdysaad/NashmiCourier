@@ -47,11 +47,11 @@
             app:destination="@id/nearbyOrdersFragment" />
     </fragment>
 
-    <fragment
-        android:id="@+id/personalProfileFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.personalprofile.PersonalProfileFragment"
-        android:label="@string/personal_profile"
-        tools:layout="@layout/fragment_personal_profile" />
+<!--    <fragment-->
+<!--        android:id="@+id/personalProfileFragment"-->
+<!--        android:name="com.mnasat.nashmi.courier.ui.fragment.personalprofile.PersonalProfileFragment"-->
+<!--        android:label="@string/personal_profile"-->
+<!--        tools:layout="@layout/fragment_personal_profile" />-->
 
     <fragment
         android:id="@+id/newPersonalProfileFragment"

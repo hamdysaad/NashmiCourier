@@ -42,6 +42,7 @@ import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.huawei.location_handler.LocationPermissionHandler
+import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.PolygonUtils
 import base.shgardi.basestructure.wallet.WalletVM
 import com.appizona.yehiahd.fastsave.FastSave
@@ -99,7 +100,6 @@ import com.mnasat.nashmi.courier.ui.fragment.legal.LegalFragment
 import com.mnasat.nashmi.courier.ui.fragment.myorders.MyOrdersFragment
 import com.mnasat.nashmi.courier.ui.fragment.notifications.NotificationsFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel
-import com.mnasat.nashmi.courier.ui.fragment.personalprofile.PersonalProfileFragment
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
@@ -158,7 +158,7 @@ open class MainActivity : BaseActivity(),
         NotificationsFragment.OnNotificationsFragmentInteractionListener,
         BankAccountsFragment.OnBankAccountsFragmentInteractionListener,
         ComplainRunningOrder.OnComplainRunningOrderInteractionListener,
-        PersonalProfileFragment.OnPersonalProfileInteractionListener,
+        /*PersonalProfileFragment.OnPersonalProfileInteractionListener,*/
         CoroutineScope, View.OnClickListener, NavigationView.OnNavigationItemSelectedListener {
 
 
@@ -177,7 +177,7 @@ open class MainActivity : BaseActivity(),
     val runningOrderVM by viewModel<RunningOrderVM>()
     private val orderPanelVM by viewModel<OrderPanelViewModel>()
 
-    val eventLiveDataSingle by inject<EventLiveDataSingle> ()
+    val eventLiveDataSingle by inject<EventLiveDataSingle>()
 
 
     val profilePref by inject<ProfilePref>()
@@ -1465,7 +1465,7 @@ open class MainActivity : BaseActivity(),
 
     fun navigateToPutPriceFragment(id: String?, startForResult: ActivityResultLauncher<Intent>?) {
 
-       IssueInvoiceActivity.navigateToPutPriceFragment(startForResult , this , id)
+        IssueInvoiceActivity.navigateToPutPriceFragment(startForResult, this, id)
     }
 
     fun hideNotificationIcon() {
