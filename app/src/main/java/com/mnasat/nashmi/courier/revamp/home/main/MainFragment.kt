@@ -7,7 +7,6 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.lifecycle.Observer
 import androidx.viewpager.widget.ViewPager
-import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessViewModel
@@ -16,7 +15,6 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
 import com.mnasat.nashmi.courier.ui.multiple.other.MainViewPagerAdapter
 import com.mnasat.nashmi.courier.utilis.ARG_SPECIFIC_MAIN_TAB
-import com.mnasat.nashmi.courier.utilis.FusedLocationUtils
 import com.mnasat.nashmi.courier.utilis.getAppLanguage
 import kotlinx.android.synthetic.main.fragment_main.*
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel

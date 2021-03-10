@@ -26,6 +26,8 @@ import timber.log.Timber
 class OrderPanelViewModel(val orderRepo: OrderRepo, val repo : MainFragmentRepo, val signalRService: SignalRService) : ViewModel() {
 
 
+    val currentLocation =  MutableLiveData<Location?>()
+
     val errorMessage = MutableLiveData<String>()
 
     var statusLiveDate = MutableLiveData<Resource<Boolean?>>()

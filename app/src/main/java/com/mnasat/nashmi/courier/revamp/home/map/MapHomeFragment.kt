@@ -12,6 +12,7 @@ import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
+import androidx.lifecycle.observe
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
@@ -54,8 +55,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
     private var map: IShgardiMap? = null
     private var currentLatLng: ShgardiLatLng? = null
 
-    val model by viewModel<MapOrderDetailsViewModel>()
-    val walletVM by sharedViewModel<WalletVM>()
+    val model by sharedViewModel<MapOrderDetailsViewModel>()
 
     override val layoutRes: Int
         get() = R.layout.fragment_home
@@ -68,9 +68,6 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
         initMap()
 
         addListeners()
-
-
-//       moveViewDownVertically(orderItemsContainer, resources.displayMetrics.density)
 
         addObservers()
     }
@@ -363,7 +360,15 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
                 map?.uiSettingsIsRotateGesturesEnabled = false
                 map?.uiSettingsIsCompassEnabled(false)
                 //setMapStyle(map, requireActivity())
-                detectCurrentLocation()
+
+                model.currentLocation.observe(viewLifecycleOwner){ location ->
+                    location?.let {
+                        currentLatLng = ShgardiLatLng(it.latitude, it.longitude)
+                        updateMap()
+                        getHeatMapAPI(location)
+                    }
+                }
+
                 base.shgardi.basestructure.utils.PolygonUtils.drawPolygonsGeometryMap(requireContext(),
                         map ?: return,
                         base.shgardi.basestructure.utils.PolygonUtils.geometries)
