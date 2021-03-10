@@ -63,9 +63,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
         getCurrentLocation {
             it ?: return@getCurrentLocation
             currentLatLng = LatLng(it.latitude, it.longitude)
-            changeDriverState(true)
         }
-        showNotConnected()
 
         initSwitchBtn()
 
@@ -86,28 +84,37 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
 
         Timber.e("initSwitchBtn")
 
-        orderPanelVM.changeDriverStatusLiveData.value = null
-        orderPanelVM.getDriverStatusLiveData.value = null
-
-        orderPanelVM.getDriverStatusLiveData.observe(viewLifecycleOwner, Observer {
-            if (it?.response == null)
-                return@Observer
-            orderPanelVM.statusLiveDate.value = it?.response?.isOnline
-        })
-
-        orderPanelVM.changeDriverStatusLiveData.observe(viewLifecycleOwner, Observer {
-            it ?: return@Observer
-            orderPanelVM.statusLiveDate.value = it.response.isOnline
-        })
-
-
         orderPanelVM.statusLiveDate.observe(viewLifecycleOwner, Observer {
+
             it ?: return@Observer
-            VibrationUtils.playVibrationTick(requireContext(), 75)
-            updateViewBasedConnected(it)
+
+
+            when (it.status) {
+
+                Status.SUCCESS -> {
+                    onToggleSwitchChecked(it.data ?: false)
+                }
+
+                else -> {}
+            }
         })
+
+        toggleSwitch?.setOnClickListener {
+
+            Timber.e(" toggleSwitch?.setOnClickListener  %s", toggleSwitch?.isOn)
+
+            val isOn = !(toggleSwitch?.isOn ?: false)
+
+            onChangeDriverState(isOn)
+        }
 
         toggleSwitch?.setOnToggledListener { _, isOn ->
+            Timber.e(" toggleSwitch?.setOnToggledListener  %s", isOn)
+            onToggleSwitchChecked(isOn )
+        }
+
+
+        /*toggleSwitch?.setOnToggledListener { _, isOn ->
             activity?.runOnUiThread {
                 checkInternetConnection {
                     getCurrentLocation {
@@ -144,14 +151,54 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
                     }
                 }
             }
+        }*/
+    }
+
+    private fun onChangeDriverState(isOn: Boolean) {
+
+        //toggleSwitch?.isOn = isOn
+
+        if (!isOn) {
+
+            runningOrderVM.getRunningOrdersLd().observe(viewLifecycleOwner) {
+
+                //hideDialogLoading()
+
+                when (it.status) {
+
+
+                    Status.LOADING -> {}
+
+                    Status.SUCCESS -> {
+                        switchConnect(!it.data?.response.isNullOrEmpty(), isOn)
+                    }
+
+                    else -> ToastUtils.showErrorToast(requireActivity(), it.message
+                            ?: getString(R.string.anErrorOccured))
+                }
+            }
         }
+
+        else if (profilePref.getUserInfo().isActivated == false || profilePref.newUserWaitForReview == true) {
+
+            MainActivity.instance?.showWaitingForReviewDialog()
+            Handler(Looper.getMainLooper()).postDelayed({ onToggleSwitchChecked(false)}, 1000)
+
+        } else
+            switchConnect(false, isOn)
+    }
+
+    private fun onToggleSwitchChecked(isOn: Boolean) {
+        checkOnlineStatus(isOn)
+        VibrationUtils.playVibrationTick(requireContext(), 75)
+        toggleSwitch?.isOn = isOn
     }
 
     private fun updateViewBasedConnected(isOnline: Boolean) {
         Timber.e("isOnline $isOnline")
         checkOnlineStatus(isOnline)
 
-       if (toggleSwitch?.isOn != isOnline)
+        if (toggleSwitch?.isOn != isOnline)
             toggleSwitch?.isOn = isOnline
     }
 
@@ -171,18 +218,20 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
         })
     }
 
-    private fun switchConnect(hasOrder: Boolean) {
+    private fun switchConnect(hasOrder: Boolean, isOn: Boolean) {
 
         if (hasOrder) {
             doToast(requireContext(), getString(R.string.you_have_running_order))
-            Handler(Looper.getMainLooper()).postDelayed({ toggleSwitch?.isOn = true }, 400)
+            Handler(Looper.getMainLooper()).postDelayed({ onToggleSwitchChecked(true)}, 400)
             if (currentLatLng == null) {
                 doToast(requireContext(), getString(R.string.open_gps))
                 return
             }
 
+
+
         } else {
-            changeDriverState(false)
+            changeDriverState(isOn)
         }
     }
 
@@ -365,7 +414,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
             context.orderPanelFragment = this
     }
 
-    fun getDriverState(): LiveData<Boolean?>? {
+    fun getDriverState(): LiveData<Resource<Boolean?>> {
         return orderPanelVM.statusLiveDate
     }
 
