@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.ui.dialogs
 
 import android.app.Activity
-import android.app.Dialog
 import android.content.Context
 import android.view.Gravity
 import android.view.View
@@ -33,7 +32,7 @@ object LogoutDialog : View.OnClickListener {
     fun showDialog(activity: Activity, logoutDialogListener: LogoutDialogListener) {
         dialog = BottomSheetDialog(activity)
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
-       // dialog?.setCancelable(false);
+        // dialog?.setCancelable(false);
         dialog?.setContentView(R.layout.layout_new_sign_out)
         mListener = logoutDialogListener
 
@@ -53,8 +52,8 @@ object LogoutDialog : View.OnClickListener {
         window?.setGravity(Gravity.BOTTOM)
         //window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         window?.setWindowAnimations(R.style.DialogAnimation)
-        if(dialog?.isShowing == false)
-        dialog?.show()
+        if (dialog?.isShowing == false)
+            dialog?.show()
     }
 
     override fun onClick(v: View?) {

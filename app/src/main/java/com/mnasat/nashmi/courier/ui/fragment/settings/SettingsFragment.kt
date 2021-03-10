@@ -35,20 +35,19 @@ import kotlinx.android.synthetic.main.fragment_settings.*
 import org.json.JSONObject
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
-import org.koin.core.inject
 import java.util.*
 
 
 class SettingsFragment : BaseFragment() {
     val profilePref by inject<ProfilePref>()
 
-    val runningOrderVM : RunningOrderVM by viewModel()
+    val runningOrderVM: RunningOrderVM by viewModel()
 
     interface OnSettingsFragmentInteract {
         fun onSettingsFragmentInteract(type: String)
     }
 
-    private var remoteConfig: FirebaseRemoteConfig ? = null
+    private var remoteConfig: FirebaseRemoteConfig? = null
     private lateinit var model: SettingViewModel
     private lateinit var rootView: View
     private var driverAbout: String? = null
@@ -152,8 +151,9 @@ class SettingsFragment : BaseFragment() {
             askForSystemOverlayPermission(requireActivity())
         }
 
-        ClickUtills.canClick {
-            RxView.clicks(logoutContainer).subscribe {
+
+        RxView.clicks(logoutContainer).subscribe {
+            ClickUtills.canClick {
                 onLogoutClick()
             }
         }
@@ -166,27 +166,28 @@ class SettingsFragment : BaseFragment() {
 
     private fun onLogoutClick() {
 
-        runningOrderVM.getRunningOrdersLd().observe(viewLifecycleOwner){
+        runningOrderVM.getRunningOrdersLd().observe(viewLifecycleOwner) {
 
             hideDialogLoading()
 
-            when(it.status){
+            when (it.status) {
 
 
                 Status.LOADING -> showDialogLoading()
 
                 Status.SUCCESS -> {
-                    if(it.data?.response?.isEmpty() == true){
+                    if (it.data?.response?.isEmpty() == true) {
                         LogoutDialog.showDialog(requireActivity(), object : LogoutDialog.LogoutDialogListener {
                             override fun onLogout() {
                                 model.logout()
                             }
                         })
-                    }else
+                    } else
                         Toast.makeText(activity, getString(R.string.you_must_complete_order), Toast.LENGTH_SHORT).show()
                 }
 
-                else -> ToastUtils.showErrorToast(requireActivity(), it.message ?: getString(R.string.anErrorOccured))
+                else -> ToastUtils.showErrorToast(requireActivity(), it.message
+                        ?: getString(R.string.anErrorOccured))
             }
         }
     }
@@ -237,7 +238,7 @@ class SettingsFragment : BaseFragment() {
         if (isLoggedOut) {
 
 
-       //     MainActivity.instance?.stopService()
+            //     MainActivity.instance?.stopService()
             val fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN, "")
             FCMManager.deleteFCMToken()
             FastSave.getInstance().clearSession()
