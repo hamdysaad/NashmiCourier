@@ -551,7 +551,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
 
         getDriverStatusLiveData()?.observe(viewLifecycleOwner, Observer {
             it ?: return@Observer
-            checkOnlineStatus(it)
+            checkOnlineStatus(it.data?: false)
         })
 
 
@@ -677,7 +677,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
         }
     }
 
-    private fun getDriverStatusLiveData(): LiveData<Boolean?>? {
+    private fun getDriverStatusLiveData(): LiveData<Resource<Boolean?>>? {
 
         val activity = activity
 

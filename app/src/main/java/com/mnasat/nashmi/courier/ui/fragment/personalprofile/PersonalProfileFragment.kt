@@ -69,12 +69,13 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
     }
 
 
-    private var type: Int = 0
     var user: User = User()
     lateinit var rootView: View
     val dialog = ChangePasswordCustomDialog()
 
     private var imageHandlerSelection: ImageHandlerSelection? = null
+    private var idImageHandlerSelection: ImageHandlerSelection? = null
+    private var licenceImageHandlerSelection: ImageHandlerSelection? = null
 
 
     //observables
@@ -241,29 +242,30 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
         observeErrorMessage()
 
 
-        imageHandlerSelection = ImageHandlerSelection(fragment = this, imageView = rootView.iv_profile, multipleSelections = true, onImageSelectedCallback = {
+        imageHandlerSelection = ImageHandlerSelection(fragment = this, imageView = rootView.iv_profile, onImageSelectedCallback = {
             enableConfirmButton()
             Timber.e("TestingImage  ${it?.file}")
-            when (type) {
-                1 -> {
-                    setImage(imageHandlerSelection?.getSelectedImagePath(), rootView.iv_profile, requireContext())
-                    profileImage = imageHandlerSelection?.getSelectedImageBase64() ?: ""
-                    user.profilePicturePath = profileImage ?: ""
-                    user.profilePictureUrl = profileImage ?: ""
-                }
-                2 -> {
-                    rootView.ivIdPhoto.scaleType = ImageView.ScaleType.FIT_XY
-                    setImage(imageHandlerSelection?.getSelectedImagePath(), rootView.ivIdPhoto, requireContext())
-                    nationIdImage = imageHandlerSelection?.getSelectedImageBase64() ?: ""
-                    user.nationalIdImageUrl = nationIdImage ?: ""
-                }
-                3 -> {
-                    rootView.ivLicencePhoto.scaleType = ImageView.ScaleType.FIT_XY
-                    setImage(imageHandlerSelection?.getSelectedImagePath(), rootView.ivLicencePhoto, requireContext())
-                    liscenceNumberImage = imageHandlerSelection?.getSelectedImageBase64()
-                    user.licenseNumberPicture = liscenceNumberImage ?: ""
-                }
-            }
+            profileImage = it?.toBase64()
+            user.profilePicturePath = profileImage ?: ""
+            user.profilePictureUrl = profileImage ?: ""
+
+        })
+
+        idImageHandlerSelection = ImageHandlerSelection(fragment = this, imageView = rootView.iv_profile, onImageSelectedCallback =
+        {
+            enableConfirmButton()
+            Timber.e("TestingImage  ${it?.file}")
+            nationIdImage = it?.toBase64()
+            user.nationalIdImageUrl = nationIdImage ?: ""
+        })
+
+        licenceImageHandlerSelection = ImageHandlerSelection(fragment = this, imageView = rootView.iv_profile, onImageSelectedCallback =
+        {
+            enableConfirmButton()
+            Timber.e("TestingImage  ${it?.file}")
+            liscenceNumberImage = it?.toBase64()
+            user.licenseNumberPicture = liscenceNumberImage ?: ""
+
         })
 
 
@@ -416,19 +418,16 @@ class PersonalProfileFragment : BaseFragment(), View.OnClickListener {
 
     private fun actions() {
         rootView.iv_select_view.setOnClickListener {
-            type = 1
             imageHandlerSelection?.openPickupImageDialog()
         }
 
 
         rootView.ivIdPhoto.setOnClickListener {
-            type = 2
-            imageHandlerSelection?.openPickupImageDialog()
+            idImageHandlerSelection?.openPickupImageDialog()
         }
 
         rootView.ivLicencePhoto.setOnClickListener {
-            type = 3
-            imageHandlerSelection?.openPickupImageDialog()
+            licenceImageHandlerSelection?.openPickupImageDialog()
         }
 
 

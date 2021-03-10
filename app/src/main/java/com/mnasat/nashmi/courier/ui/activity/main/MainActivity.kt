@@ -27,6 +27,7 @@ import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.GravityCompat
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
+import androidx.lifecycle.observe
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
@@ -37,6 +38,8 @@ import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
 import base.shgardi.basestructure.base.authentication.completeProfile.courierCompleteProfile.NewestCourierCompleteProfileActivity
 import base.shgardi.basestructure.base.authentication.completeProfile.courierCompleteProfile.dialogs.WaitingForReviewDialog
+import base.shgardi.basestructure.data_layer.Resource
+import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.huawei.location_handler.LocationPermissionHandler
 import base.shgardi.basestructure.utils.PolygonUtils
@@ -50,6 +53,7 @@ import com.mnasat.nashmi.courier.data.GeneralConfig
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
+import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
 import com.mnasat.nashmi.courier.model.rate.RateInfo
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
@@ -174,6 +178,127 @@ open class MainActivity : BaseActivity(),
     private val orderPanelVM by viewModel<OrderPanelViewModel>()
 
     val eventLiveDataSingle by inject<EventLiveDataSingle> ()
+
+
+    val profilePref by inject<ProfilePref>()
+
+    var user: User = User()
+
+    private var counter = 0
+    private var orderId: String? = ""
+    private var userId: String? = ""
+    private var TAG = MainActivity::class.java.simpleName
+    private var job: Job? = null
+    lateinit var navOptions: NavOptions
+    var navController: NavController? = null
+    lateinit var drawerLayout: androidx.drawerlayout.widget.DrawerLayout
+    lateinit var navigationView: NavigationView
+    private lateinit var headerView: View
+
+    lateinit var mDrawerToggle: ActionBarDrawerToggle
+    var language = ""
+    private var lastLocation: Location? = null
+    private var callUs: String? = null
+    var isConnected: Boolean = false
+    var statusLiveDate = MutableLiveData<Boolean>()
+    private  var remoteConfig: FirebaseRemoteConfig? = null
+    private var mListener: MainActivityListener? = null
+    private var orderDetails: Response? = null
+    var ivProfilePicture: ImageView? = null
+    var ClPPReviewed: ConstraintLayout? = null
+    var ivProfilePictureReviewed: ImageView? = null
+    var rateDialog: RateDialog? = null
+    private lateinit var connectivityReceiver: ConnectivityReceiver
+
+
+    var runningOrders = 0
+    var hasOrder = false
+    var currentLatLng: LatLng? = null
+
+    private var locationPermision :  LocationPermissionHandler ? = null
+
+    private lateinit var batteryReceiver: BatteryReceiver
+
+    var btnOpenIdentity: Button? = null
+    var tvUserName: TextView? = null
+    var clChangeLang: ConstraintLayout? = null
+    var clNameHeader: ConstraintLayout? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        user = profilePref.getUserInfo()
+
+        checkIfUserActivated()
+
+        ConnectivityLiveData(this).observe(this, Observer {
+            if (!it.isConnected) {
+                startActivity(Intent(this, NoInternetConnection::class.java))
+            } else
+                SignalRService.getInstance()?.reconnect()
+        })
+
+        setContentView(R.layout.courier_activity_main)
+        instance = this
+
+        job = Job()
+
+        connectivityReceiver = ConnectivityReceiver()
+        batteryReceiver = BatteryReceiver()
+
+        remoteConfig = initFireBaseRemoteConfig()
+        parseRemoteConfigStaticUrls()
+//        initIntercomUserData()
+        initNavOptions()
+        if (NetworkingUtils.isNetworkConnected) {
+            mainActivityViewModel.getUser()
+            observeProfileInfo()
+        }
+        setFloatingButtonVisibility(false)
+        runOnUiThread {
+            initSideMenuDirectionAndBg()
+            setupNavigation()
+            customizeSideMenu() //Todo George
+            initSideMenuAnimation()
+//            prepareLoggedInMenuItems("")
+
+            val intent = intent
+            if (intent != null) {
+                if (intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)) {
+                    isFcmSent = intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)
+                } else if (intent.getStringExtra(ACCEPT_ORDER) == ACCEPT_ORDER) {
+                    sharedViewModel.acceptOrderAutomatically(true)
+                }
+            }
+        }
+
+        observeWalletValue()
+
+        checkNotification()
+        observeSupportNotifications()
+        addSideMenuListeners()
+        loadInitialAPI()
+
+        addObserve()
+
+        fbOrderReceived.setOnClickListener(this)
+        ib_menu_main_fragment.setOnClickListener(this)
+        ibNotification.setOnClickListener(this)
+
+        fetchOrderQueue()
+
+        refreshCurrentOrders()
+
+
+        Handler(Looper.getMainLooper()).postDelayed({
+            requestUpdateLocation {
+                Timber.e("TestingUpdateUpdate ${it?.latitude} ${it?.longitude}")
+                onUpdateLocation(it)
+            }
+        } , 2000)
+
+    }
+
 
 
     override fun onPersonalProfileFragmentInteraction(user: User) {
@@ -391,130 +516,12 @@ open class MainActivity : BaseActivity(),
         popUpFragment()
     }
 
-    val profilePref by inject<ProfilePref>()
 
-    var user: User = User()
-
-    private var counter = 0
-    private var orderId: String? = ""
-    private var userId: String? = ""
-    private var TAG = MainActivity::class.java.simpleName
-    private var job: Job? = null
-    lateinit var navOptions: NavOptions
-    var navController: NavController? = null
-    lateinit var drawerLayout: androidx.drawerlayout.widget.DrawerLayout
-    lateinit var navigationView: NavigationView
-    private lateinit var headerView: View
-
-    lateinit var mDrawerToggle: ActionBarDrawerToggle
-    var language = ""
-    private var lastLocation: Location? = null
-    private var callUs: String? = null
-    var isConnected: Boolean = false
-    var statusLiveDate = MutableLiveData<Boolean>()
-    private  var remoteConfig: FirebaseRemoteConfig? = null
-    private var mListener: MainActivityListener? = null
-    private var orderDetails: Response? = null
-    var ivProfilePicture: ImageView? = null
-    var ClPPReviewed: ConstraintLayout? = null
-    var ivProfilePictureReviewed: ImageView? = null
-    var rateDialog: RateDialog? = null
-    private lateinit var connectivityReceiver: ConnectivityReceiver
-
-
-    var runningOrders = 0
-    var hasOrder = false
-    var currentLatLng: LatLng? = null
-
-    private var locationPermision :  LocationPermissionHandler ? = null
-
-    private lateinit var batteryReceiver: BatteryReceiver
-
-    var btnOpenIdentity: Button? = null
-    var tvUserName: TextView? = null
-    var clChangeLang: ConstraintLayout? = null
-    var clNameHeader: ConstraintLayout? = null
-
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-
-        user = profilePref.getUserInfo()
-
-        checkIfUserActivated()
-
-        ConnectivityLiveData(this).observe(this, Observer {
-            if (!it.isConnected) {
-                startActivity(Intent(this, NoInternetConnection::class.java))
-            } else
-                SignalRService.getInstance()?.reconnect()
-        })
-
-        setContentView(R.layout.courier_activity_main)
-        instance = this
-
-        job = Job()
-
-        connectivityReceiver = ConnectivityReceiver()
-        batteryReceiver = BatteryReceiver()
-
-        remoteConfig = initFireBaseRemoteConfig()
-        parseRemoteConfigStaticUrls()
-//        initIntercomUserData()
-        initNavOptions()
-        if (NetworkingUtils.isNetworkConnected) {
-            mainActivityViewModel.getUser()
-            observeProfileInfo()
-        }
-        setFloatingButtonVisibility(false)
-        runOnUiThread {
-            initSideMenuDirectionAndBg()
-            setupNavigation()
-            customizeSideMenu() //Todo George
-            initSideMenuAnimation()
-//            prepareLoggedInMenuItems("")
-
-            val intent = intent
-            if (intent != null) {
-                if (intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)) {
-                    isFcmSent = intent.getBooleanExtra(IS_FCM_TOKEN_SENT, false)
-                } else if (intent.getStringExtra(ACCEPT_ORDER) == ACCEPT_ORDER) {
-                    sharedViewModel.acceptOrderAutomatically(true)
-                }
-            }
-        }
-
-        observeWalletValue()
-
-        checkNotification()
-        observeSupportNotifications()
-        addSideMenuListeners()
-        loadInitialAPI()
-
-        addObserve()
-
-        fbOrderReceived.setOnClickListener(this)
-        ib_menu_main_fragment.setOnClickListener(this)
-        ibNotification.setOnClickListener(this)
-
-        fetchOrderQueue()
-
-        refreshCurrentOrders()
-
-
-        Handler(Looper.getMainLooper()).postDelayed({
-            requestUpdateLocation {
-                Timber.e("TestingUpdateUpdate ${it?.latitude} ${it?.longitude}")
-                onUpdateLocation(it)
-            }
-        } , 2000)
-
-    }
 
     private fun onUpdateLocation(it: Location?) {
 
         Timber.e("onUpdateLocation ${it.toString()}")
-        doToast(this , "onUpdateLocation ${it.toString()}")
+        //doToast(this , "onUpdateLocation ${it.toString()}")
         eventLiveDataSingle.updateLocation(it)
     }
 
@@ -522,8 +529,28 @@ open class MainActivity : BaseActivity(),
 
         if (profilePref.newUserWaitForReview == true) {
             showWaitingForReviewDialog()
+            orderPanelVM.statusLiveDate.postValue(Resource.success(false))
             return
         }
+
+        getCurrentLocation { currentLatLng ->
+
+            orderPanelVM.getDriverStatusLD().observe(this){
+
+                orderPanelVM.statusLiveDate.postValue(it)
+
+                if(it.status != Status.LOADING && it.data == false && profilePref.getUserInfo().isActivated == true  && profilePref.newUserWaitForReview == false){
+
+                    orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
+                        isOnline = true
+                        latitude = currentLatLng?.latitude
+                        longitude = currentLatLng?.longitude
+                    })
+
+                }
+            }
+        }
+
         if (profilePref.oldUserNeedUpdate == true) {
             UpdateProfileDialog.showDialog(this@MainActivity, GeneralConfig.instance.forceUpdateDriverProfile) {
                 startActivity(Intent(this@MainActivity, NewestCourierCompleteProfileActivity::class.java))
