@@ -22,64 +22,6 @@
 
         android:orientation="vertical">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/view_header"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:padding="10dp"
-            app:layout_constraintBottom_toTopOf="@+id/scrollView4"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
-
-
-            <ImageView
-                android:id="@+id/image_close_screen"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:padding="12dp"
-                android:src="@drawable/ic_back_black"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:yAxis="@{null}"
-                android:onClick="@{(v) -> newPersonalProfileFragment.goBack()}"
-                tools:ignore="ContentDescription" />
-
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/edit_profile"
-                android:textColor="@color/black"
-                android:textSize="19sp"
-                android:textStyle="bold"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-
-                />
-
-
-            <TextView
-                android:id="@+id/tv_skip"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:padding="5dp"
-                android:text="@string/skip"
-                android:textColor="@color/outrageous_orange"
-                android:textSize="19sp"
-                android:textStyle="bold"
-                android:visibility="gone"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-
-                />
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
 
         <ScrollView
             android:id="@+id/scrollView4"
@@ -89,7 +31,7 @@
             app:layout_constraintBottom_toTopOf="@+id/card_images_valid"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/view_header">
+            app:layout_constraintTop_toTopOf="parent">
 
 
             <LinearLayout
@@ -128,6 +70,7 @@
 
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
+
                 <androidx.cardview.widget.CardView
                     android:id="@+id/container_phone_profile"
                     android:layout_width="match_parent"
@@ -136,12 +79,11 @@
                     android:layout_marginTop="10dp"
                     android:layout_marginEnd="20dp"
                     android:layout_marginBottom="7dp"
+                    app:cardBackgroundColor="@color/color_card_food_item"
                     app:cardCornerRadius="8dp"
                     app:cardElevation="3dp"
-                    app:cardBackgroundColor="@color/color_card_food_item"
                     app:cardUseCompatPadding="true"
-                    app:contentPadding="15dp"
-                    >
+                    app:contentPadding="15dp">
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:layout_width="match_parent"
@@ -187,8 +129,8 @@
                         <ImageView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:padding="10dp"
                             android:background="@drawable/normak_cornered_bg"
+                            android:padding="10dp"
                             android:src="@drawable/ic_icon_awesome_pen"
                             android:textAlignment="viewStart"
                             app:layout_constraintBottom_toBottomOf="parent"
@@ -259,15 +201,17 @@
                         <ImageView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:padding="10dp"
                             android:background="@drawable/normak_cornered_bg"
-                            android:src="@drawable/ic_icon_awesome_pen"                            app:layout_constraintBottom_toBottomOf="parent"
+                            android:padding="10dp"
+                            android:src="@drawable/ic_icon_awesome_pen"
+                            app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintTop_toTopOf="parent" />
 
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
                 </androidx.cardview.widget.CardView>
+
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
@@ -282,9 +226,9 @@
                     android:layout_marginTop="15dp"
                     android:layout_marginEnd="20dp"
                     android:layout_marginBottom="7dp"
+                    app:cardBackgroundColor="@color/color_card_food_item"
                     app:cardCornerRadius="8dp"
                     app:cardElevation="3dp"
-                    app:cardBackgroundColor="@color/color_card_food_item"
                     app:cardUseCompatPadding="true"
                     app:contentPadding="15dp"
 
@@ -298,31 +242,31 @@
                             android:id="@+id/tv_full_name"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:paddingStart="10dp"
                             android:text="@string/full_name"
                             android:textColor="@color/black"
                             android:textStyle="normal"
-                            android:paddingStart="10dp"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
                             app:layout_constraintVertical_bias="0.060000002" />
 
                         <TextView
-                            android:textSize="14sp"
-                            android:textColor="@color/taupe"
-                            android:text="@{user.name}"
-
                             android:id="@+id/et_full_name"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
+
                             android:layout_marginEnd="10dp"
                             android:background="@null"
                             android:hint="@string/write_your_name"
-
                             android:paddingStart="10dp"
                             android:singleLine="true"
+                            android:text="@{user.name}"
+
                             android:textAlignment="viewStart"
+                            android:textColor="@color/taupe"
                             android:textColorHint="@color/order_anything_tips"
+                            android:textSize="14sp"
 
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toStartOf="@+id/imageView33"
@@ -352,8 +296,8 @@
                     android:layout_marginStart="20dp"
                     android:layout_marginEnd="20dp"
                     android:layout_marginBottom="7dp"
-                    app:cardCornerRadius="8dp"
                     app:cardBackgroundColor="@color/color_card_food_item"
+                    app:cardCornerRadius="8dp"
 
                     app:cardElevation="3dp"
                     app:cardUseCompatPadding="true"
@@ -369,11 +313,11 @@
                             android:id="@+id/tv_email"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:paddingStart="10dp"
                             android:paddingEnd="20dp"
                             android:text="@string/email"
                             android:textColor="@color/black"
                             android:textStyle="normal"
-                            android:paddingStart="10dp"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
@@ -381,10 +325,7 @@
                             tools:ignore="RtlSymmetry" />
 
                         <TextView
-                            android:textSize="14sp"
-                            android:textColor="@color/taupe"
                             android:id="@+id/et_email"
-                            android:text="@{user.email}"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="15dp"
@@ -392,8 +333,11 @@
                             android:hint="ex. john@domain.com"
                             android:paddingStart="10dp"
                             android:singleLine="true"
+                            android:text="@{user.email}"
                             android:textAlignment="viewStart"
+                            android:textColor="@color/taupe"
                             android:textColorHint="@color/order_anything_tips"
+                            android:textSize="14sp"
 
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toStartOf="@+id/imageView34"
@@ -415,14 +359,15 @@
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
                 </androidx.cardview.widget.CardView>
+
                 <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="20dp"
                     android:layout_marginEnd="20dp"
                     android:layout_marginBottom="7dp"
-                    app:cardCornerRadius="8dp"
                     app:cardBackgroundColor="@color/color_card_food_item"
+                    app:cardCornerRadius="8dp"
 
                     app:cardElevation="3dp"
                     app:cardUseCompatPadding="true"
@@ -438,10 +383,10 @@
                             android:id="@+id/tv_id_number_static"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:paddingStart="10dp"
                             android:paddingEnd="20dp"
                             android:text="@string/id_number"
                             android:textColor="@color/black"
-                            android:paddingStart="10dp"
                             android:textStyle="normal"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
@@ -450,19 +395,19 @@
                             tools:ignore="RtlSymmetry" />
 
                         <TextView
-                            android:textSize="14sp"
-                            android:textColor="@color/taupe"
                             android:id="@+id/tvIdNumber"
                             android:layout_width="0dp"
-                            android:text="@{user.nationalId}"
-
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="15dp"
                             android:background="@null"
+
                             android:paddingStart="10dp"
                             android:singleLine="true"
+                            android:text="@{user.nationalId}"
                             android:textAlignment="viewStart"
+                            android:textColor="@color/taupe"
                             android:textColorHint="@color/order_anything_tips"
+                            android:textSize="14sp"
 
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toStartOf="@+id/imageView35"
@@ -483,14 +428,15 @@
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
                 </androidx.cardview.widget.CardView>
+
                 <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="20dp"
                     android:layout_marginEnd="20dp"
                     android:layout_marginBottom="7dp"
-                    app:cardCornerRadius="8dp"
                     app:cardBackgroundColor="@color/color_card_food_item"
+                    app:cardCornerRadius="8dp"
 
                     app:cardElevation="3dp"
                     app:cardUseCompatPadding="true"
@@ -506,10 +452,10 @@
                             android:id="@+id/tv_licence_number_static"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:paddingStart="10dp"
                             android:paddingEnd="20dp"
                             android:text="@string/licence_no"
                             android:textColor="@color/black"
-                            android:paddingStart="10dp"
                             android:textStyle="normal"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
@@ -518,19 +464,19 @@
                             tools:ignore="RtlSymmetry" />
 
                         <TextView
-                            android:textSize="14sp"
-                            android:textColor="@color/taupe"
                             android:id="@+id/tvLicenceNo"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="15dp"
                             android:background="@null"
-                            android:text="@{user.nationalId}"
-
                             android:paddingStart="10dp"
                             android:singleLine="true"
+                            android:text="@{user.nationalId}"
+
                             android:textAlignment="viewStart"
+                            android:textColor="@color/taupe"
                             android:textColorHint="@color/order_anything_tips"
+                            android:textSize="14sp"
 
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toStartOf="@+id/imageView36"
@@ -559,9 +505,9 @@
                     android:layout_marginStart="20dp"
                     android:layout_marginEnd="20dp"
                     android:layout_marginBottom="7dp"
+                    app:cardBackgroundColor="@color/color_card_food_item"
                     app:cardCornerRadius="8dp"
                     app:cardElevation="3dp"
-                    app:cardBackgroundColor="@color/color_card_food_item"
 
                     app:cardUseCompatPadding="true"
                     app:contentPadding="15dp"
@@ -577,10 +523,10 @@
                             android:id="@+id/textView75"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:paddingStart="10dp"
                             android:text="@string/gender"
                             android:textColor="@color/black"
                             android:textStyle="normal"
-                            android:paddingStart="10dp"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
@@ -588,15 +534,15 @@
 
 
                         <TextView
-                            android:textSize="14sp"
-                            android:textColor="@color/taupe"
                             android:id="@+id/tvGenderType"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="15dp"
-                            android:text="@{user.gender}"
-
                             android:paddingStart="10dp"
+                            android:text="@{user.gender}"
+                            android:textColor="@color/taupe"
+
+                            android:textSize="14sp"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toStartOf="@+id/imageView37"
                             app:layout_constraintStart_toStartOf="@+id/textView75"
@@ -616,15 +562,16 @@
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
                 </androidx.cardview.widget.CardView>
+
                 <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="20dp"
                     android:layout_marginEnd="20dp"
                     android:layout_marginBottom="7dp"
+                    app:cardBackgroundColor="@color/color_card_food_item"
                     app:cardCornerRadius="8dp"
                     app:cardElevation="3dp"
-                    app:cardBackgroundColor="@color/color_card_food_item"
 
                     app:cardUseCompatPadding="true"
                     app:contentPadding="15dp"
@@ -639,10 +586,10 @@
                             android:id="@+id/textView275"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:paddingStart="10dp"
                             android:text="@string/address"
                             android:textColor="@color/black"
                             android:textStyle="normal"
-                            android:paddingStart="10dp"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
@@ -651,13 +598,13 @@
 
                         <TextView
                             android:id="@+id/tvAddress"
-                            android:textSize="14sp"
-                            android:textColor="@color/taupe"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="15dp"
-                            android:text="@string/select"
                             android:paddingStart="10dp"
+                            android:text="@string/select"
+                            android:textColor="@color/taupe"
+                            android:textSize="14sp"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toStartOf="@+id/imageView347"
                             app:layout_constraintStart_toStartOf="@+id/textView275"
@@ -677,11 +624,6 @@
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
                 </androidx.cardview.widget.CardView>
-
-
-
-
-
 
 
             </LinearLayout>

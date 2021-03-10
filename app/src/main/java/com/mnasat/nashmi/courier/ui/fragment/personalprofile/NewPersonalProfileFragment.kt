@@ -48,9 +48,9 @@ class NewPersonalProfileFragment : BaseFragment<FragmentPersonalProfileNewBindin
         binding.containerPasswordProfile.setOnClickListener {
             startActivity(Intent(requireActivity(), ChangePasswordActivity::class.java))
         }
-        binding.imageCloseScreen.setOnClickListener {
+        /*binding.imageCloseScreen.setOnClickListener {
             requireActivity().onBackPressed()
-        }
+        }*/
 
         viewModel.getDriverCityArea().observe(viewLifecycleOwner, Observer {
             hideDialogLoading()
@@ -73,6 +73,11 @@ class NewPersonalProfileFragment : BaseFragment<FragmentPersonalProfileNewBindin
         }
 
 
+    }
+
+    override fun onResume() {
+        super.onResume()
+        (activity as MainActivity).setToolbarTitle(getString(R.string.edit_profile))
     }
 
     fun goBack() {
