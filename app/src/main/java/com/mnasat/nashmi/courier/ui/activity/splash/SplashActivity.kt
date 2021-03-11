@@ -14,6 +14,7 @@ import base.shgardi.basestructure.App_base.auth.Auth
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.courierCompleteProfile.NewestCourierCompleteProfileActivity
 import base.shgardi.basestructure.base.authentication.createPassword.base.CreatePasswordActivity
+import base.shgardi.basestructure.base.authentication.login.courierLogin.CourierLoginActivity
 import com.appizona.yehiahd.fastsave.FastSave
 import com.crashlytics.android.Crashlytics
 import com.google.firebase.analytics.FirebaseAnalytics
@@ -22,7 +23,6 @@ import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
-import com.mnasat.nashmi.courier.ui.activity.LibraryLoginActivity
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
@@ -250,7 +250,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
 //                finish()
 //                return
 //            }
-            startActivity(Intent(this, LibraryLoginActivity::class.java))
+            startActivity(Intent(this, CourierLoginActivity::class.java))
             finish()
             return
         }

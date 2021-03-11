@@ -30,6 +30,7 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProviders
+import base.shgardi.basestructure.base.authentication.login.courierLogin.CourierLoginActivity
 import com.appizona.yehiahd.fastsave.FastSave
 import com.firebase.ui.auth.AuthUI
 import com.google.android.material.bottomsheet.BottomSheetDialog
@@ -40,7 +41,6 @@ import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
-import com.mnasat.nashmi.courier.ui.activity.LibraryLoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
@@ -104,7 +104,7 @@ fun restartToActivity(context: Context) {
 //    mgr[AlarmManager.RTC, System.currentTimeMillis() + 100] = mPendingIntent
 //    exitProcess(0)
 
-    val intent = Intent(context, LibraryLoginActivity::class.java)
+    val intent = Intent(context, CourierLoginActivity::class.java)
     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
     context?.startActivity(intent)
 }
@@ -355,7 +355,7 @@ fun restartApp(activity: Activity) {
 }
 
 fun restartApp(activity: Application) {
-    val restartApp = Intent(activity, LibraryLoginActivity::class.java)
+    val restartApp = Intent(activity, CourierLoginActivity::class.java)
     restartApp.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     restartApp.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
     restartApp.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)

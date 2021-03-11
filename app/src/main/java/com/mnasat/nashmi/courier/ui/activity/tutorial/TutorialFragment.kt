@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import base.shgardi.basestructure.base.authentication.login.courierLogin.CourierLoginActivity
 import com.appizona.yehiahd.fastsave.FastSave
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
@@ -116,7 +117,7 @@ class TutorialFragment : BaseFragment() {
         if (tutorialType == ARG_SETTING_TUTORIAL) {
             activity?.finish()
         } else {
-            startActivity(Intent(context, LibraryLoginActivity::class.java))
+            startActivity(Intent(context, CourierLoginActivity::class.java))
             activity?.finish()
         }
 

@@ -11,6 +11,7 @@ import androidx.lifecycle.ViewModelProviders
 import base.shgardi.basestructure.App_base.auth.Auth
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
+import base.shgardi.basestructure.base.authentication.login.courierLogin.CourierLoginActivity
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.auth.FirebaseAuth
 import com.mnasat.nashmi.courier.R
@@ -167,7 +168,7 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
             FastSave.getInstance().clearSession()
             FirebaseAuth.getInstance().signOut()
             FastSave.getInstance().saveString(IS_FIRST_LOGIN, FALSE)
-            val restartApp = Intent(this, LibraryLoginActivity::class.java)
+            val restartApp = Intent(this, CourierLoginActivity::class.java)
             restartApp.flags = Intent.FLAG_ACTIVITY_NEW_TASK
             restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
             restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
@@ -189,7 +190,7 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
     }
 
     override fun onBackPressed() {
-        val intent = Intent(this, LibraryLoginActivity::class.java)
+        val intent = Intent(this, CourierLoginActivity::class.java)
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         startActivity(intent)
         finish()
