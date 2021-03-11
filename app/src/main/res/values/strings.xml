@@ -644,7 +644,7 @@
     <string name="waiting_for_review">Waiting for Review</string>
     <string name="thank_you_your_submission_has_been_received_and_is_in_review_you_will_be_notified_via_sms_stay_tuned_for_our_confirmation">Thank You! Your submission has been received and is In review, you will be notified via SMS Stay tuned for our confirmation.</string>
     <string name="okay">Okay</string>
-    <string name="welcome_message_review_success">Welcome, %s, Your profile has been created successfully, You are a verified courier now, Congrats!Enjoy using the Shgardi app.</string>
+    <string name="welcome_message_review_success">Welcome, %s,You are a verified courier now, Congrats!\nEnjoy using Shgardi app\nStart Shgardi Button.</string>
     <string name="profile_reviewed_successfully">Your profile is reviewed successfully, And you have got a verification badge.</string>
     <string name="congratulation">Congratulations</string>
     <string name="personal_info">Personal Info</string>

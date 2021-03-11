@@ -40,7 +40,6 @@ import base.shgardi.basestructure.base.authentication.completeProfile.courierCom
 import base.shgardi.basestructure.base.authentication.completeProfile.courierCompleteProfile.dialogs.WaitingForReviewDialog
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.huawei.location_handler.LocationPermissionHandler
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.PolygonUtils
 import base.shgardi.basestructure.wallet.WalletVM
@@ -119,7 +118,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import org.json.JSONObject
 import org.koin.android.ext.android.inject
-import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import ru.nikartm.support.ImageBadgeView
 import timber.log.Timber
@@ -203,7 +201,7 @@ open class MainActivity : BaseActivity(),
     private var callUs: String? = null
     var isConnected: Boolean = false
     var statusLiveDate = MutableLiveData<Boolean>()
-    private  var remoteConfig: FirebaseRemoteConfig? = null
+    private var remoteConfig: FirebaseRemoteConfig? = null
     private var mListener: MainActivityListener? = null
     private var orderDetails: Response? = null
     var ivProfilePicture: ImageView? = null
@@ -502,7 +500,6 @@ open class MainActivity : BaseActivity(),
     }
 
 
-
     private fun onUpdateLocation(it: Location?) {
 
         Timber.e("onUpdateLocation ${it.toString()}")
@@ -511,7 +508,6 @@ open class MainActivity : BaseActivity(),
     }
 
     private fun checkIfUserActivated() {
-
 
 
         getCurrentLocation { currentLatLng ->
@@ -527,11 +523,11 @@ open class MainActivity : BaseActivity(),
                 return@getCurrentLocation
             }
 
-            orderPanelVM.getDriverStatusLD().observe(this){
+            orderPanelVM.getDriverStatusLD().observe(this) {
 
                 orderPanelVM.statusLiveDate.postValue(it)
 
-                if(it.status != Status.LOADING && it.data == false && profilePref.getUserInfo().isActivated == true  && profilePref.newUserWaitForReview == false){
+                if (it.status != Status.LOADING && it.data == false && profilePref.getUserInfo().isActivated == true && profilePref.newUserWaitForReview == false) {
 
                     orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
                         isOnline = true
@@ -547,7 +543,7 @@ open class MainActivity : BaseActivity(),
                     Timber.e("TestingUpdateUpdate ${it?.latitude} ${it?.longitude}")
                     onUpdateLocation(it)
                 }
-            } , 2000)
+            }, 2000)
 
             fetchOrderQueue()
         }
@@ -557,9 +553,8 @@ open class MainActivity : BaseActivity(),
             return
         }
         if (!CompleteProfilePrefs.getStatus().isSeen) {
-            ReviewSuccessDialog.showDialog(this@MainActivity,
-                    ReviewSuccessDialog.ReviewSuccessVariation.WelcomeToShgardi(name = profilePref.getUserInfo().name,
-                            image = profilePref.getUserInfo().profilePictureUrl))
+            ReviewSuccessDialog.showDialog(this@MainActivity, name = profilePref.getUserInfo().name,
+                    image = profilePref.getUserInfo().profilePictureUrl)
         }
     }
 
@@ -766,8 +761,8 @@ open class MainActivity : BaseActivity(),
 
     private val userActivatedReceived = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
-            ReviewSuccessDialog.showDialog(this@MainActivity,
-                    ReviewSuccessDialog.ReviewSuccessVariation.ReviewedSuccessfully(image = profilePref.getUserInfo().profilePictureUrl))
+            ReviewSuccessDialog.showDialog(this@MainActivity, name = profilePref.getUserInfo().name,
+                    image = profilePref.getUserInfo().profilePictureUrl)
         }
     }
     private val mSocketOrderReceived = object : BroadcastReceiver() {
