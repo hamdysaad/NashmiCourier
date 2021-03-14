@@ -683,7 +683,6 @@
                     android:layout_height="35dp"
                     android:background="@drawable/normak_cornered_bg"
                     android:padding="10dp"
-                    android:src="@drawable/ib_fr_ic_arrow_right"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@+id/etImagesValid"
