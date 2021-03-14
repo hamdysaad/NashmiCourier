@@ -154,9 +154,9 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
                 profilePref.setUserInfo(profilePref.getUserInfo().apply {
                     this.isActivated = true
                 })
-                val intent = Intent(NashmiApplication.instance, MainActivity::class.java)
+               /* val intent = Intent(NashmiApplication.instance, MainActivity::class.java)
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                NashmiApplication.instance!!.startActivity(intent)
+                NashmiApplication.instance!!.startActivity(intent)*/
             } catch (e: Exception) {
                 e.printStackTrace()
             }
