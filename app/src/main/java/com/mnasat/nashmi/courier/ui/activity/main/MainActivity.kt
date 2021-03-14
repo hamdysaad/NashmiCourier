@@ -763,6 +763,8 @@ open class MainActivity : BaseActivity(),
         override fun onReceive(context: Context, intent: Intent) {
             ReviewSuccessDialog.showDialog(this@MainActivity, name = profilePref.getUserInfo().name,
                     image = profilePref.getUserInfo().profilePictureUrl)
+            if (user.isActivated == true && user.isComplete == true) ivProfilePicture?.visibility = View.INVISIBLE else ClPPReviewed?.visibility = View.INVISIBLE
+
         }
     }
     private val mSocketOrderReceived = object : BroadcastReceiver() {
