@@ -764,11 +764,13 @@ open class MainActivity : BaseActivity(),
             ReviewSuccessDialog.showDialog(this@MainActivity, name = profilePref.getUserInfo().name,
                     image = profilePref.getUserInfo().profilePictureUrl)
             if (user.isActivated == true && user.isComplete == true) ivProfilePicture?.visibility = View.INVISIBLE else ClPPReviewed?.visibility = View.INVISIBLE
-            orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
-                isOnline = true
-                latitude = currentLatLng?.latitude
-                longitude = currentLatLng?.longitude
-            })
+            getCurrentLocation { currentLatLng ->
+                orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
+                    isOnline = true
+                    latitude = currentLatLng?.latitude
+                    longitude = currentLatLng?.longitude
+                })
+            }
         }
     }
     private val mSocketOrderReceived = object : BroadcastReceiver() {
