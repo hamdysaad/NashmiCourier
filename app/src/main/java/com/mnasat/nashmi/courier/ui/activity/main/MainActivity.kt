@@ -1110,6 +1110,7 @@ open class MainActivity : BaseActivity(),
                 FastSave.getInstance().saveString(DRIVER_PHONE_NUMBER, it.phoneNumber)
                 FastSave.getInstance().saveString(USER_IMAGE, it.profilePictureUrl)
                 setImage(identityURL + it.profilePictureUrl, ivProfilePicture!!, applicationContext)
+                setImage(identityURL + it.profilePictureUrl, ivProfilePictureReviewed!!, applicationContext)
                 tvUserName?.text = it.fullName
 //                initIntercomUserData()
                 saveLocale(it)
