@@ -552,7 +552,7 @@ open class MainActivity : BaseActivity(),
             showUpdateProfileDialog()
             return
         }
-        if ((profilePref.oldUserNeedUpdate == false || profilePref.newUserWaitForReview == false) && !CompleteProfilePrefs.getStatus().isSeen) {
+        if (profilePref.oldUserNeedUpdate == false && profilePref.newUserWaitForReview == false && !CompleteProfilePrefs.getStatus().isSeen) {
             ReviewSuccessDialog.showDialog(this@MainActivity, name = profilePref.getUserInfo().name,
                     image = profilePref.getUserInfo().profilePictureUrl)
         }
