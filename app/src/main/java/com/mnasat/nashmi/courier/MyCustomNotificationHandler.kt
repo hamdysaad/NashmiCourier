@@ -17,6 +17,7 @@ import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavDeepLinkBuilder
+import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.huawei.push_notification.PushNotificationHandler
 import base.shgardi.basestructure.huawei.push_notification.ShgardiRemoteMessages
 import com.appizona.yehiahd.fastsave.FastSave
@@ -31,6 +32,7 @@ import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.supportChat.model.FloatingButtonObserver
 import com.mnasat.nashmi.courier.utilis.*
+import org.koin.android.ext.android.inject
 import org.koin.core.inject
 import timber.log.Timber
 
@@ -40,6 +42,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
     var notificationSound: Uri? = null
     var notificationBuilder: NotificationCompat.Builder? = null
     private val TAG = "FCM Service"
+    val profilePref by inject<ProfilePref>()
 
 
     val signalRService: SignalRService by inject()
@@ -147,6 +150,10 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
         //USER ACTIVATED
         if (remoteMessage.data["notificationType"] == NotificationType.USER_ACTIVATED) {
             try {
+                LocalBroadcastManager.getInstance(context).sendBroadcast(Intent(NotificationType.USER_ACTIVATED))
+                profilePref.setUserInfo(profilePref.getUserInfo().apply {
+                    this.isActivated = true
+                })
                 val intent = Intent(NashmiApplication.instance, MainActivity::class.java)
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
                 NashmiApplication.instance!!.startActivity(intent)

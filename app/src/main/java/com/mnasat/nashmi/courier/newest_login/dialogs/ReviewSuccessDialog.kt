@@ -26,7 +26,7 @@ object ReviewSuccessDialog {
         setImage(image, (dialog?.iv_courier_image as? ImageView)
                 ?: return, context)
         dialog?.btnConfirm?.text = context.getString(R.string.start_shgardi)
-        dialog?.tvDialogTitle?.text = context.getString(R.string.welcome_to_shgardi)
+       // dialog?.tvDialogTitle?.text = context.getString(R.string.welcome_to_shgardi)
 
 
         dialog?.btnConfirm?.setOnClickListener {

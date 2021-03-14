@@ -263,6 +263,12 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
         }
 
         viewModel.getDriverActivationState().observe(this, Observer {
+            profilePref.setUserInfo(profilePref.getUserInfo().apply {
+                isActivated = it.response.isActivated
+                isComplete = it.response.isComplete
+                isSuspended = it.response.isSuspended
+            })
+
             if (!it.response.isComplete) {
                 startActivity(Intent(this, NewestCourierCompleteProfileActivity::class.java))
                 finish()
