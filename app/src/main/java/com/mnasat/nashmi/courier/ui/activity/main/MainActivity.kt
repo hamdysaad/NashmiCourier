@@ -273,6 +273,15 @@ open class MainActivity : BaseActivity(),
 
         observeWalletValue()
 
+        try {
+            LocalBroadcastManager
+                    .getInstance(this)
+                    .registerReceiver(
+                            userActivatedReceived, IntentFilter(NotificationType.USER_ACTIVATED))
+        } catch (e: Exception) {
+
+        }
+
         checkNotification()
         observeSupportNotifications()
         addSideMenuListeners()
@@ -714,10 +723,7 @@ open class MainActivity : BaseActivity(),
                     .registerReceiver(
                             mSocketOrderReceived, IntentFilter(ORDER_DETAILS))
 
-            LocalBroadcastManager
-                    .getInstance(this)
-                    .registerReceiver(
-                            userActivatedReceived, IntentFilter(NotificationType.USER_ACTIVATED))
+
 
             LocalBroadcastManager
                     .getInstance(this)
