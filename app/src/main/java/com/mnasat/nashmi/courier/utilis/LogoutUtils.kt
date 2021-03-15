@@ -11,7 +11,7 @@ import org.koin.core.KoinComponent
 import org.koin.core.inject
 
 
-class LogoutUtils(val auth : Auth): KoinComponent{
+class LogoutUtils(val auth: Auth) : KoinComponent {
 
     val profilePref by inject<ProfilePref>()
 
@@ -25,8 +25,12 @@ class LogoutUtils(val auth : Auth): KoinComponent{
         FirebaseAuth.getInstance().signOut()
 
         SignalRService.getInstance()?.stopSocket()
-        profilePref.clear()
-        CompleteProfilePrefs.clear()
+        try {
+            profilePref.clear()
+            CompleteProfilePrefs.clear()
+        } catch (e: Exception) {
+            
+        }
 
         NashmiApplication.instance?.baseContext?.let { restartToActivity(it) }
     }
