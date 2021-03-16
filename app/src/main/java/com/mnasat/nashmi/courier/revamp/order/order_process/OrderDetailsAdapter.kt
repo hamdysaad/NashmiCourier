@@ -14,6 +14,7 @@ import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
 import com.mnasat.nashmi.courier.revamp.order.OrderItemModel
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.utilis.PHOTO_URL
+import com.mnasat.nashmi.courier.utilis.catalogURL
 import com.mnasat.nashmi.courier.utilis.orderingURL
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.order_details_item.view.*
@@ -45,6 +46,8 @@ class OrderDetailsAdapter(var items: ArrayList<OrderItemModel>,
 
         val imageUrl = if (items[position].imageUrl?.contains("OrderItemsImages") == true)
             orderingURL + items[position].imageUrl
+        else if (items[position].imageUrl?.contains("ProductImages") == true)
+            catalogURL + items[position].imageUrl
         else
             items[position].imageUrl
 
