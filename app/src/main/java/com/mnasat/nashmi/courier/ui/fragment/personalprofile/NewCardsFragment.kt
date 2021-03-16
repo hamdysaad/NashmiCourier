@@ -27,6 +27,8 @@ class NewCardsFragment : BaseFragment<FragmentNewCardsBinding>() {
     override fun onResume() {
         super.onResume()
         (activity as MainActivity).setToolbarTitle(getString(R.string.documents_info))
+        (activity as MainActivity).showOrHideToolbarButtonsButton(false)
+
 
     }
 }

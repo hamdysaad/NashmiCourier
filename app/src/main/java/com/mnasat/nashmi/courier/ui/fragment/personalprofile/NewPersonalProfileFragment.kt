@@ -78,6 +78,8 @@ class NewPersonalProfileFragment : BaseFragment<FragmentPersonalProfileNewBindin
     override fun onResume() {
         super.onResume()
         (activity as MainActivity).setToolbarTitle(getString(R.string.edit_profile))
+        (activity as MainActivity).showOrHideToolbarButtonsButton(false)
+
     }
 
     fun goBack() {

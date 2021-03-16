@@ -293,6 +293,7 @@ open class MainActivity : BaseActivity(),
         fbOrderReceived.setOnClickListener(this)
         ib_menu_main_fragment.setOnClickListener(this)
         ibNotification.setOnClickListener(this)
+        ibBack.setOnClickListener(this)
 
 
         refreshCurrentOrders()
@@ -848,6 +849,8 @@ open class MainActivity : BaseActivity(),
                     Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.notificationsFragment, null, navOptions)
                 }
 
+            ibBack -> onBackPressed()
+
         }
 
     }
@@ -1227,10 +1230,12 @@ open class MainActivity : BaseActivity(),
             isShow -> {
                 ib_menu_main_fragment?.visibility = View.VISIBLE
                 ibNotification?.visibility = View.VISIBLE
+                ibBack?.visibility = View.GONE
             }
             else -> {
                 ib_menu_main_fragment?.visibility = View.GONE
                 ibNotification?.visibility = View.GONE
+                ibBack?.visibility = View.VISIBLE
             }
         }
     }
