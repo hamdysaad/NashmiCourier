@@ -317,12 +317,11 @@ dependencies {
     implementation 'com.jakewharton.timber:timber:4.7.1'
 
     //base
-    def coreModule = "com.github.shgardi:shgardibase:v3.4.3"
+    def coreModule = "com.github.shgardi:shgardibase:v3.4.5"
     implementation "$coreModule"
 
     //multidex
     implementation 'androidx.multidex:multidex:2.0.1'
-
 
     implementation 'com.google.guava:guava:27.0.1-android'
 
