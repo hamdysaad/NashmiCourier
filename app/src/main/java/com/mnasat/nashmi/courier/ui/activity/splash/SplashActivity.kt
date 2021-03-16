@@ -269,7 +269,7 @@ class SplashActivity : BaseActivity(), View.OnClickListener {
                 isSuspended = it.response.isSuspended
             })
 
-            if (!it.response.isComplete) {
+            if (!it.response.isComplete && profilePref.oldUserNeedUpdate == false) {
                 startActivity(Intent(this, NewestCourierCompleteProfileActivity::class.java))
                 finish()
                 return@Observer

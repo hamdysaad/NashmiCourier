@@ -228,6 +228,8 @@ open class MainActivity : BaseActivity(),
 
         user = profilePref.getUserInfo()
 
+        loadInitialAPI()
+
         checkIfUserActivated()
 
         ConnectivityLiveData(this).observe(this, Observer {
@@ -285,7 +287,6 @@ open class MainActivity : BaseActivity(),
         checkNotification()
         observeSupportNotifications()
         addSideMenuListeners()
-        loadInitialAPI()
 
         addObserve()
 
@@ -557,10 +558,7 @@ open class MainActivity : BaseActivity(),
             fetchOrderQueue()
         }
 
-        if (profilePref.oldUserNeedUpdate == true) {
-            showUpdateProfileDialog()
-            return
-        }
+
         if (profilePref.oldUserNeedUpdate == false && profilePref.newUserWaitForReview == false && !CompleteProfilePrefs.getStatus().isSeen) {
             ReviewSuccessDialog.showDialog(this@MainActivity, name = profilePref.getUserInfo().name,
                     image = profilePref.getUserInfo().profilePictureUrl)
@@ -623,7 +621,9 @@ open class MainActivity : BaseActivity(),
             GeneralConfig.instance = it.response!!
 
             Timber.e("loadInitialAPI: ${it.response.compensationFeature}")
-
+            if (profilePref.oldUserNeedUpdate == true) {
+                showUpdateProfileDialog()
+            }
             //For testing if it true
 //            it.response.compensationFeature = true
 
