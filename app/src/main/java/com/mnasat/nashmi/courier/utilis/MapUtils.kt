@@ -13,7 +13,7 @@ import android.location.Location
 import android.net.Uri
 import android.util.Log
 import androidx.core.content.ContextCompat
-import base.shgardi.basestructure.huawei.map_handler.IShgardiMap
+import androidx.core.content.ContextCompat.startActivity
 import com.akexorcist.googledirection.DirectionCallback
 import com.akexorcist.googledirection.GoogleDirection
 import com.akexorcist.googledirection.model.Direction
@@ -27,6 +27,7 @@ import com.mnasat.nashmi.courier.revamp.order.order_process.CURRENT_LOCATION_MAR
 import com.mnasat.nashmi.courier.socket.MessageResponse
 import java.io.IOException
 import java.util.*
+
 
 object MapUtils {
 
@@ -234,8 +235,8 @@ fun isDriverInRange(pickupLocationLat: Double?, pickupLocationLng: Double?,
                     dropoffLocationLat: Double?, dropoffLocationLng: Double?): Boolean {
 
     val distance = FloatArray(2)
-    Location.distanceBetween(pickupLocationLat ?: 0.0, pickupLocationLng?: 0.0,
-            dropoffLocationLat?: 0.0, dropoffLocationLng?: 0.0, distance)
+    Location.distanceBetween(pickupLocationLat ?: 0.0, pickupLocationLng ?: 0.0,
+            dropoffLocationLat ?: 0.0, dropoffLocationLng ?: 0.0, distance)
 
     return distance[0] <= 500 //* 100
 }
@@ -244,18 +245,28 @@ fun isDriverInRange(pickupLocationLat: Double?, pickupLocationLng: Double?,
 fun loadNavigationView(sourceLat: String?, sourceLng: String?, destinationLat: String, destinationLng: String, activity: Activity) {
     try {
 
-        val sourseAddress =  if(sourceLat.isNullOrBlank() || sourceLng.isNullOrBlank()) "" else "saddr=$sourceLat,$sourceLng&"
+        val sourseAddress = if (sourceLat.isNullOrBlank() || sourceLng.isNullOrBlank()) "" else "$sourceLat,$sourceLng"
+        val distinationAddtess = "$destinationLat,$destinationLng"
+
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("http://maps.google.com/maps?daddr=$distinationAddtess&saddr=$sourseAddress"))
+        activity.startActivity(intent)
+
+
+       /* val sourseAddress = if (sourceLat.isNullOrBlank() || sourceLng.isNullOrBlank()) "" else "saddr=$sourceLat,$sourceLng&"
         val distinationAddtess = "daddr=$destinationLat,$destinationLng"
 
-        val uri = """http://maps.google.com/maps?${sourseAddress+distinationAddtess}"""
+        val uri = """http://maps.google.com/maps?${sourseAddress + distinationAddtess}"""
         //  val uri = """http://maps.google.com/maps?daddr=$destinationLat,$destinationLng"""
-        val mapIntent = Intent(Intent.ACTION_VIEW, Uri.parse(uri))
+        val mapIntent = Intent(Intent.ACTION_VIEW)
+        mapIntent.data = Uri.parse(uri)
         mapIntent.setPackage("com.google.android.apps.maps")
-        if (mapIntent.resolveActivity(activity!!.packageManager) != null) {
+        if (mapIntent.resolveActivity(activity.packageManager) != null) {
             mapIntent.setClassName("com.google.android.apps.maps", "com.google.android.maps.MapsActivity")
-            activity.startActivity(mapIntent)
         }
+
+        activity.startActivity(mapIntent)*/
     } catch (e: Exception) {
+        e.printStackTrace()
     }
 
 }
