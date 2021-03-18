@@ -775,7 +775,7 @@ open class MainActivity : BaseActivity(),
 
             val isActivated = intent.getBooleanExtra("isActivated", false)
 
-            if (isActivated && !CompleteProfilePrefs.getStatus().isSeen) {
+            if (isActivated) {
                 getCurrentLocation { currentLatLng ->
                     orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
                         isOnline = true
@@ -783,6 +783,7 @@ open class MainActivity : BaseActivity(),
                         longitude = currentLatLng?.longitude
                     })
                 }
+
                 showReviewSuccess()
 
             } else {
