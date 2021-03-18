@@ -80,7 +80,7 @@ object FCMManager {
                     }
 
                     // Get new Instance ID accessToken
-                    val fcmToken = task.result?.token!!
+                    val fcmToken = task.result?.token ?: ""
                     callback.invoke(fcmToken ?: "")
                 })
 

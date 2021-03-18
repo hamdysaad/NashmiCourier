@@ -561,9 +561,13 @@ open class MainActivity : BaseActivity(),
 
 
         if (profilePref.oldUserNeedUpdate == false && profilePref.newUserWaitForReview == false && !CompleteProfilePrefs.getStatus().isSeen) {
-            ReviewSuccessDialog.showDialog(this@MainActivity, name = profilePref.getUserInfo().name,
-                    image = profilePref.getUserInfo().profilePictureUrl)
+            showReviewSuccess()
         }
+    }
+
+    private fun showReviewSuccess() {
+        ReviewSuccessDialog.showDialog(this@MainActivity, name = profilePref.getUserInfo().name,
+                image = profilePref.getUserInfo().profilePictureUrl)
     }
 
     private fun showUpdateProfileDialog() {
@@ -768,16 +772,25 @@ open class MainActivity : BaseActivity(),
 
     private val userActivatedReceived = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
-            ReviewSuccessDialog.showDialog(this@MainActivity, name = profilePref.getUserInfo().name,
-                    image = profilePref.getUserInfo().profilePictureUrl)
-            if (user.isActivated == true && user.isComplete == true) ivProfilePicture?.visibility = View.INVISIBLE else ClPPReviewed?.visibility = View.INVISIBLE
-            getCurrentLocation { currentLatLng ->
-                orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
-                    isOnline = true
-                    latitude = currentLatLng?.latitude
-                    longitude = currentLatLng?.longitude
-                })
+
+            val isActivated = intent.getBooleanExtra("isActivated", false)
+
+            if (isActivated && !CompleteProfilePrefs.getStatus().isSeen) {
+                getCurrentLocation { currentLatLng ->
+                    orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
+                        isOnline = true
+                        latitude = currentLatLng?.latitude
+                        longitude = currentLatLng?.longitude
+                    })
+                }
+                showReviewSuccess()
+
+            } else {
+                showWaitingForReviewDialog()
+                orderPanelVM.statusLiveDate.postValue(Resource.success(false))
             }
+            if (isActivated && user.isComplete == true) ivProfilePicture?.visibility = View.INVISIBLE else ClPPReviewed?.visibility = View.INVISIBLE
+
         }
     }
     private val mSocketOrderReceived = object : BroadcastReceiver() {

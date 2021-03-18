@@ -150,13 +150,18 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
         //USER ACTIVATED
         if (remoteMessage.data["notificationType"] == NotificationType.USER_ACTIVATED) {
             try {
-                LocalBroadcastManager.getInstance(context).sendBroadcast(Intent(NotificationType.USER_ACTIVATED))
+                val isActivated = remoteMessage.data["isActivated"]?.toBoolean()
                 profilePref.setUserInfo(profilePref.getUserInfo().apply {
-                    this.isActivated = true
+                    this.isActivated = isActivated
+                    Timber.e("TestingIsActivated fcm ${remoteMessage.data["isActivated"]?.toBoolean()}")
                 })
-               /* val intent = Intent(NashmiApplication.instance, MainActivity::class.java)
-                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                NashmiApplication.instance!!.startActivity(intent)*/
+                LocalBroadcastManager.getInstance(context).sendBroadcast(Intent(NotificationType.USER_ACTIVATED).apply {
+                    putExtra("isActivated", isActivated)
+                })
+
+                /* val intent = Intent(NashmiApplication.instance, MainActivity::class.java)
+                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                 NashmiApplication.instance!!.startActivity(intent)*/
             } catch (e: Exception) {
                 e.printStackTrace()
             }
