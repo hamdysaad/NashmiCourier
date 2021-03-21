@@ -6,8 +6,8 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import base.shgardi.basestructure.App_base.auth.Auth
-import base.shgardi.basestructure.base.authentication.login.courierLogin.CourierLoginActivity
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.enhance_auth.auth.courierLogin.CourierLoginActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.getVersionName

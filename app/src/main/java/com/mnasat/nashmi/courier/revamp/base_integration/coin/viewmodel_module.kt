@@ -1,6 +1,9 @@
 package com.mnasat.nashmi.courier.revamp.base_integration.coin
 
 
+import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.CourierCompleteProfileViewModel
+import com.mnasat.nashmi.courier.enhance_auth.auth.courierLogin.CourierLoginViewModel
+import com.mnasat.nashmi.courier.enhance_auth.splash.SplashActivityViewModel
 import com.mnasat.nashmi.courier.newInvoice.NewInvoiceViewModel
 import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.revamp.home.map.MapOrderDetailsViewModel
@@ -38,4 +41,7 @@ val viewModelModule = module {
     viewModel { OrderProcessViewModel(get(), get()) }
     viewModel { NewInvoiceViewModel(get()) }
     viewModel { NewPersonalProfileViewModel(get()) }
+    viewModel { CourierCompleteProfileViewModel(get()) }
+    viewModel { CourierLoginViewModel(get()) }
+    viewModel { SplashActivityViewModel(get(), get()) }
 }

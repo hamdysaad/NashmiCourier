@@ -6,11 +6,11 @@ import android.os.Bundle
 import androidx.lifecycle.Observer
 import base.shgardi.basestructure.base.BaseFragment
 import base.shgardi.basestructure.base.authentication.ProfilePref
-import base.shgardi.basestructure.base.authentication.changePassword.ChangePasswordActivity
 import base.shgardi.basestructure.base.authentication.changePhone.ChangePhoneActivity
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentPersonalProfileNewBinding
+import com.mnasat.nashmi.courier.enhance_auth.auth.changePassword.ChangePasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.setAppViewDirection
 import com.mnasat.nashmi.courier.utilis.setImage

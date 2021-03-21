@@ -11,10 +11,11 @@ import androidx.lifecycle.ViewModelProviders
 import base.shgardi.basestructure.App_base.auth.Auth
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
-import base.shgardi.basestructure.base.authentication.login.courierLogin.CourierLoginActivity
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.auth.FirebaseAuth
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.enhance_auth.auth.courierLogin.CourierLoginActivity
+import com.mnasat.nashmi.courier.enhance_auth.splash.SplashActivity
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
@@ -22,7 +23,6 @@ import com.mnasat.nashmi.courier.ui.activity.main.APPLY_TAWAKKALNA_URL
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
-import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivityViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.LogoutDialog
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel

@@ -30,7 +30,6 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProviders
-import base.shgardi.basestructure.base.authentication.login.courierLogin.CourierLoginActivity
 import com.appizona.yehiahd.fastsave.FastSave
 import com.firebase.ui.auth.AuthUI
 import com.google.android.material.bottomsheet.BottomSheetDialog
@@ -39,6 +38,7 @@ import com.google.firebase.auth.PhoneAuthProvider
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.enhance_auth.auth.courierLogin.CourierLoginActivity
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity

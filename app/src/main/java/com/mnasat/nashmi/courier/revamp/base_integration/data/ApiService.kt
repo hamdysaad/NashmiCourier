@@ -1,21 +1,44 @@
 package com.mnasat.nashmi.courier.revamp.base_integration.data
 
 import androidx.lifecycle.LiveData
+import base.shgardi.basestructure.App_base.LoginResponse
+import base.shgardi.basestructure.base.authentication.completeProfile.model.CompleteProfileResponse
+import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.data_layer.ApiResponse
+import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.dialogs.FinalRegionsResponse
+import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.dialogs.model.nationIdResponse.NationalIdResponse
 import com.mnasat.nashmi.courier.model.old_order_details.OldOrderDetails
 import com.mnasat.nashmi.courier.newInvoice.model.FinalOrderDet
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderQueueResponse
 import com.mnasat.nashmi.courier.revamp.order.OrderDetailsRes
+import com.mnasat.nashmi.courier.ui.fragment.personalprofile.model.DriverAreaCityResponse
 import com.squareup.okhttp.Call
-import retrofit2.http.GET
-import retrofit2.http.Query
-import retrofit2.http.QueryMap
+import okhttp3.RequestBody
+import retrofit2.Response
+import retrofit2.http.*
 import java.util.LinkedHashMap
 
 
 interface ApiService {
 
+    @GET(base.shgardi.basestructure.App_base.data.ApiUrls.REGIONS)
+    fun getFinalRegions(): LiveData<ApiResponse<FinalRegionsResponse?>>
+    @GET(ApiUrls.DRIVER_AREA_CITY)
+    fun getDriverAreaCity(): LiveData<ApiResponse<DriverAreaCityResponse?>>
+
+    @GET(base.shgardi.basestructure.App_base.data.ApiUrls.VALIDATE_NATIONAL_ID)
+    fun validateNationalID(@Query("NationalId") NationalId: String? = null,
+                           @Query("UserTypeId") UserTypeId: Int = UserType.DRIVER): LiveData<ApiResponse<NationalIdResponse?>>
+
+    @Headers("Accept: multipart/form-data")
+    @POST("/identity/api/2.1/Account/Driver/Profile")
+    fun completeProfileDriver(
+            @Body files: RequestBody?
+    ): LiveData<ApiResponse<CompleteProfileResponse?>>
+
+    @GET(base.shgardi.basestructure.App_base.data.ApiUrls.USER_ACTIVATION_STATUS)
+    fun getDriverActivationState(): LiveData<Response<LoginResponse>>
 
     @GET("ordering/api/1/Orders/Driver/State")
     fun getOrderDetails(@QueryMap map: HashMap<String, Any>): LiveData<ApiResponse<OrderDetailsRes?>>

@@ -10,8 +10,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.databinding.ViewDataBinding
 import com.google.android.gms.maps.MapView
 import com.google.firebase.perf.FirebasePerformance
+import com.mnasat.nashmi.courier.enhance_auth.splash.SplashActivity
 import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseActivity
-import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.utilis.CrashlyticsUtils
 import com.mnasat.nashmi.courier.utilis.getDeepLink
 import rx.Observable

@@ -667,7 +667,6 @@
 تم استلام طلبك وهو قيد المراجعة. سيتم إخطارك عبر الرسائل القصيرة
 ترقبوا تأكيدنا</string>
     <string name="okay">تأكيد</string>
-    <string name="welcome_message_review_success">مرحبا ، %sأنت مندوب معتمد الآن ، تهانينا\nأستمتع بأستخدام تطبيق شقردي \nابدأ أستخدام شقردي</string>
     <string name="profile_reviewed_successfully"> تم مراجعة ملفك بنجاح وحصلت على شارة الاعتماد</string>
     <string name="congratulation">تهانينا</string>
     <string name="personal_info">البيانات الشخصية</string>
@@ -687,5 +686,6 @@
     <string name="address">العنوان</string>
     <string name="courier">مندوب</string>
     <string name="order_price_exceed">لقد تجاوزت الحد الأقصى لسعر الطلب</string>
+    <string name="welcome_message_review_success">مرحبا ، %sأنت مندوب معتمد الآن ، تهانينا\nأستمتع بأستخدام تطبيق شقردي \nابدأ أستخدام شقردي</string>
 
 </resources>

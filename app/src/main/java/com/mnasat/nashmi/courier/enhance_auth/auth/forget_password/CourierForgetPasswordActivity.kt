@@ -1,0 +1,52 @@
+package com.mnasat.nashmi.courier.enhance_auth.auth.forget_password
+
+import android.content.Context
+import android.content.Intent
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.observe
+import base.shgardi.basestructure.base.authentication.createPassword.base.AbstractCreatePasswordActivity
+import base.shgardi.basestructure.base.authentication.verificationActivity.model.SetUserPasswordResponse
+import base.shgardi.basestructure.data_layer.Resource
+import base.shgardi.basestructure.data_layer.Status
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.enhance_auth.auth.login_with_password.CourierLoginWithPasswordActivity
+
+class CourierForgetPasswordActivity : AbstractCreatePasswordActivity() {
+
+    override fun onCreatePasswordSuccess(phoneNumber: String?) {
+
+        getCreatePasswordViewModel().getProfile().observe(this){
+
+            hideDialogLoading()
+
+            when(it.status ){
+
+
+                Status.LOADING -> showDialogLoading()
+
+                Status.SUCCESS -> {
+                    CourierLoginWithPasswordActivity.start(this , phoneNumber)
+                    finish()
+                }
+
+                else -> toast(it.message ?: getString(R.string.anErrorOccured))
+            }
+
+        }
+
+    }
+
+
+    override fun createPassword(pass: String): LiveData<Resource<SetUserPasswordResponse?>> {
+        return getCreatePasswordViewModel().forgetPassword(pass)
+    }
+
+
+    companion object{
+
+        fun start(context: Context?){
+            context?.startActivity(Intent(context , CourierForgetPasswordActivity::class.java))
+        }
+    }
+
+}

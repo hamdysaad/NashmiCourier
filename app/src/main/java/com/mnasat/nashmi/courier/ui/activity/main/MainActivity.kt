@@ -36,9 +36,6 @@ import androidx.navigation.ui.NavigationUI
 import base.shgardi.basestructure.base.FusedLocation
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
-import base.shgardi.basestructure.base.authentication.completeProfile.courierCompleteProfile.NewestCourierCompleteProfileActivity
-import base.shgardi.basestructure.base.authentication.completeProfile.courierCompleteProfile.dialogs.WaitingForReviewDialog
-import base.shgardi.basestructure.base.authentication.completeProfile.courierCompleteProfile.dialogs.model.ReviewSuccessDialog
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
@@ -50,6 +47,8 @@ import com.google.android.material.navigation.NavigationView
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.GeneralConfig
+import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.NewestCourierCompleteProfileActivity
+import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.dialogs.WaitingForReviewDialog
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
@@ -58,6 +57,7 @@ import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
 import com.mnasat.nashmi.courier.model.rate.RateInfo
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.newInvoice.NewInvoiceActivity
+import com.mnasat.nashmi.courier.newest_login.dialogs.ReviewSuccessDialog
 import com.mnasat.nashmi.courier.newest_login.dialogs.UpdateProfileDialog
 import com.mnasat.nashmi.courier.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver

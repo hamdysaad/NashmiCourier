@@ -96,7 +96,7 @@
 
         <service android:name=".service.FetchAddressIntentService" />
 
-        <activity android:name=".ui.activity.splash.SplashActivity">
+        <activity android:name=".enhance_auth.splash.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -192,6 +192,16 @@
         <activity android:name=".revamp.order.put_price.IssueInvoiceActivity"
             android:theme="@style/Theme_AppCompat_Translucent"
             /> <!-- android:launchMode="singleInstance" -->
+        <activity android:name=".enhance_auth.auth.changePassword.ChangePasswordActivity"/>
+        <activity android:name=".enhance_auth.auth.courierCompleteProfile.NewestCourierCompleteProfileActivity"/>
+        <activity android:name=".enhance_auth.auth.courierLogin.CourierLoginActivity"/>
+        <activity android:name=".enhance_auth.auth.create_password.CourierCreatePasswordActivity"/>
+        <activity android:name=".enhance_auth.auth.forget_password.CourierForgetPasswordActivity"/>
+        <activity android:name=".enhance_auth.auth.forget_password.CourierVerifyForgetPassword"/>
+        <activity android:name=".enhance_auth.auth.login_with_password.CourierLoginWithPasswordActivity"/>
+        <activity android:name=".enhance_auth.CourierBaseLoginActivity"/>
+        <activity android:name=".enhance_auth.auth.courierCompleteProfile.CourierCreateAccountVerificationActivity"/>
+
 
         <receiver android:name=".recievers.BatteryReceiver">
             <intent-filter>
