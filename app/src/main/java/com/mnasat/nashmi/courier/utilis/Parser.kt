@@ -45,7 +45,7 @@ object Parser {
     fun handleOrderDropOff(dropoff: String): String?{
         val type: Type = object : TypeToken<MyCustomDropoff>() {}.type
         return try {
-            (Gson().fromJson(dropoff, type) as? MyCustomDropoff)?.addressDetails
+            (Gson().fromJson(dropoff, type) as? MyCustomDropoff)?.dropOffAddress
         }catch (e : Exception){
             dropoff
         }
