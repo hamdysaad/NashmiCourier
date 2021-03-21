@@ -399,7 +399,7 @@ open class MainActivity : BaseActivity(),
     private var callUs: String? = null
     var isConnected: Boolean = false
     var statusLiveDate = MutableLiveData<Boolean>()
-    private lateinit var remoteConfig: FirebaseRemoteConfig
+    private  var remoteConfig: FirebaseRemoteConfig? = null
     private var mListener: MainActivityListener? = null
     private var orderDetails: Response? = null
     var ivProfilePicture: ImageView? = null
@@ -980,7 +980,7 @@ open class MainActivity : BaseActivity(),
     }
 
     private fun parseRemoteConfigStaticUrls() {
-        val staticUrlsString = remoteConfig.getString(STATIC_URLS)
+        val staticUrlsString = remoteConfig?.getString(STATIC_URLS)
         val staticUrlsJsonObject = JSONObject(staticUrlsString)
         callUs = staticUrlsJsonObject.get(CALL_US).toString()
     }
@@ -1129,8 +1129,8 @@ open class MainActivity : BaseActivity(),
 
     fun showOrHideNotificationButton(isShow: Boolean) {
         when {
-            isShow -> ibNotification.visibility = View.VISIBLE
-            else -> ibNotification.visibility = View.GONE
+            isShow -> ibNotification?.visibility = View.VISIBLE
+            else -> ibNotification?.visibility = View.GONE
         }
     }
 
@@ -1300,9 +1300,9 @@ open class MainActivity : BaseActivity(),
 
             R.id.nav_call_us -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    makeCall(this, callUs!!)
-                    remoteConfig.fetch(cacheExpiration!!)
-                    remoteConfig.activate()
+                    callUs?.let { makeCall(this, it) }
+                    cacheExpiration?.let { remoteConfig?.fetch(it) }
+                    remoteConfig?.activate()
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
             }
