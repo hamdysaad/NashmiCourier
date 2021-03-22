@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.ui.fragment.settings
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import base.shgardi.basestructure.App_base.auth.Auth
+import base.shgardi.basestructure.data_layer.Resource
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
@@ -22,13 +23,15 @@ class SettingViewModel : ViewModel() ,KoinComponent {
 
     val auth by inject<Auth>()
 
-    val isLoggedOut = MutableLiveData<Boolean>()
+
     var changeLanguageStatus = MutableLiveData<String>()
     var loginResponse = LoginResponse()
     private val mDisposable = CompositeDisposable()
 
 
-    fun logout() {
+    fun logout(): MutableLiveData<Resource<Boolean>> {
+        val isLoggedOut = MutableLiveData<Resource<Boolean>>()
+        isLoggedOut.postValue(Resource.loading(false))
         mDisposable.add(ApiManager().networkInterface.logout()
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
@@ -36,17 +39,20 @@ class SettingViewModel : ViewModel() ,KoinComponent {
                     override fun onSuccess(response: Response<Void>) {
                         val statusCode = response.code()
                          if (statusCode == 200) {
-                            isLoggedOut.postValue(true)
+                            isLoggedOut.postValue(Resource.success(true))
                         } else {
-                            isLoggedOut.postValue(false)
+                            isLoggedOut.postValue(Resource.success(false))
                         }
                     }
 
                     override fun onError(e: Throwable) {
                         e.printStackTrace()
+                        isLoggedOut.postValue(Resource.error(e.message))
                     }
 
                 }))
+
+        return isLoggedOut
     }
 
 

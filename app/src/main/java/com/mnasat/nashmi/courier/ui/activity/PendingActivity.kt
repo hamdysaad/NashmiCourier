@@ -11,6 +11,9 @@ import androidx.lifecycle.ViewModelProviders
 import base.shgardi.basestructure.App_base.auth.Auth
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
+import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.utils.CompleteProfilePrefs
+import base.shgardi.basestructure.utils.ToastUtils
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.auth.FirebaseAuth
 import com.mnasat.nashmi.courier.R
@@ -76,8 +79,23 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
 
         observeProfileInfo()
 
-        model.isLoggedOut.observe(this, androidx.lifecycle.Observer { isLoggedOut ->
-            doLogout(isLoggedOut!!)
+        model.logout().observe(this, androidx.lifecycle.Observer {
+
+
+            hideDialogLoading()
+
+            when (it.status) {
+
+                Status.LOADING -> showDialogLoading()
+
+                Status.SUCCESS -> {
+
+                    val isLoggedOut = it.data ?: false
+                    doLogout(isLoggedOut)
+                }
+
+                else -> ToastUtils.showErrorToast(this, it.message ?: getString(R.string.anErrorOccured))
+            }
         })
 
         btnLogout.setOnClickListener(this)

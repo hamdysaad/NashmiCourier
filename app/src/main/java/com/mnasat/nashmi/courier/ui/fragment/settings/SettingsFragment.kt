@@ -23,6 +23,7 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.jakewharton.rxbinding.view.RxView
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.enhance_auth.auth.courierLogin.CourierLoginActivity
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
@@ -158,10 +159,6 @@ class SettingsFragment : BaseFragment() {
             }
         }
 
-        model.isLoggedOut.observe(viewLifecycleOwner, androidx.lifecycle.Observer { isLoggedOut ->
-            doLogout(isLoggedOut!!)
-        })
-
     }
 
     private fun onLogoutClick() {
@@ -179,7 +176,8 @@ class SettingsFragment : BaseFragment() {
                     if (it.data?.response?.isEmpty() == true) {
                         LogoutDialog.showDialog(requireActivity(), object : LogoutDialog.LogoutDialogListener {
                             override fun onLogout() {
-                                model.logout()
+
+                                logout()
                             }
                         })
                     } else
@@ -188,6 +186,39 @@ class SettingsFragment : BaseFragment() {
 
                 else -> ToastUtils.showErrorToast(requireActivity(), it.message
                         ?: getString(R.string.anErrorOccured))
+            }
+        }
+    }
+
+    private fun logout() {
+        model.logout().observe(viewLifecycleOwner ){
+
+            hideDialogLoading()
+
+            when(it.status){
+
+                Status.LOADING -> showDialogLoading()
+
+                Status.SUCCESS -> {
+
+                    val isLoggedOut = it.data ?: false
+
+                    if (isLoggedOut) {
+
+                        FirebaseAuth.getInstance().signOut()
+                        FastSave.getInstance().saveString(IS_FIRST_LOGIN, FALSE)
+                        profilePref.clear()
+                        CompleteProfilePrefs.clear()
+                        CourierLoginActivity.start(context)
+                        activity?.finish()
+
+
+                    } else {
+                        doToast(requireContext(), getString(R.string.failed_to_logout))
+                    }
+                }
+
+                else  -> activity?.let { it1 -> ToastUtils.showErrorToast(it1, it.message ?: getString(R.string.anErrorOccured)) }
             }
         }
     }
@@ -231,33 +262,6 @@ class SettingsFragment : BaseFragment() {
             mListener = activity as OnSettingsFragmentInteract?
         } catch (e: ClassCastException) {
             throw ClassCastException(requireActivity().toString() + " must implement OnHeadlineSelectedListener")
-        }
-    }
-
-    private fun doLogout(isLoggedOut: Boolean) {
-        if (isLoggedOut) {
-
-
-            //     MainActivity.instance?.stopService()
-            val fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN, "")
-            FCMManager.deleteFCMToken()
-            FastSave.getInstance().clearSession()
-            FirebaseAuth.getInstance().signOut()
-            FastSave.getInstance().saveString(IS_FIRST_LOGIN, FALSE)
-            profilePref.clear()
-            CompleteProfilePrefs.clear()
-            restartToActivity(requireContext())
-
-//            val restartApp = Intent(activity, LoginActivity::class.java)
-//            restartApp.flags = Intent.FLAG_ACTIVITY_NEW_TASK
-//            restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-//            restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
-//            activity?.finish()
-//            activity?.startActivity(restartApp)
-
-
-        } else {
-            doToast(requireContext(), getString(R.string.failed_to_logout))
         }
     }
 
