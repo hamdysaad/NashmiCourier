@@ -98,9 +98,7 @@ open class NewestCourierCompleteProfileActivity : CompleteProfileActivity<Activi
                     model.updateRequest(CompleteProfileRequest())
 
                     if (profilePref.newUserWaitForReview == true)
-                        WaitingForReviewDialog.showDialog(this@NewestCourierCompleteProfileActivity) {
-                            finishActivityAndPreventBack()
-                        }
+                        WaitingForReviewDialog().showDialog(this@NewestCourierCompleteProfileActivity) { finishActivityAndPreventBack() }
                     if (profilePref.oldUserNeedUpdate == false
                             && profilePref.newUserWaitForReview == false
                             && !CompleteProfilePrefs.getStatus().isSeen

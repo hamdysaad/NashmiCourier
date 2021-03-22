@@ -32,7 +32,6 @@ import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.supportChat.model.FloatingButtonObserver
 import com.mnasat.nashmi.courier.utilis.*
-import org.koin.android.ext.android.inject
 import org.koin.core.inject
 import timber.log.Timber
 
@@ -149,22 +148,11 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
         //USER ACTIVATED
         if (remoteMessage.data["notificationType"] == NotificationType.USER_ACTIVATED) {
-            try {
-                val isActivated = remoteMessage.data["isActivated"]?.toBoolean()
-                profilePref.setUserInfo(profilePref.getUserInfo().apply {
-                    this.isActivated = isActivated
-                    Timber.e("TestingIsActivated fcm ${remoteMessage.data["isActivated"]?.toBoolean()}")
-                })
-                LocalBroadcastManager.getInstance(context).sendBroadcast(Intent(NotificationType.USER_ACTIVATED).apply {
-                    putExtra("isActivated", isActivated)
-                })
 
-                /* val intent = Intent(NashmiApplication.instance, MainActivity::class.java)
-                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                 NashmiApplication.instance!!.startActivity(intent)*/
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
+
+            handleUserActivation(context, remoteMessage)
+
+
 
             return
         }
@@ -232,6 +220,38 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
     }
 
+    private fun handleUserActivation(context: Context, remoteMessage: ShgardiRemoteMessages) {
+
+        try {
+            val isActivated = remoteMessage.data["isActivated"]?.toBoolean()
+            val title = remoteMessage.data["title"]?.toString()
+            val message = remoteMessage.data["message"] ?: (if(isActivated == true) context.getString(R.string.user_activated)  else context.getString(R.string.user_deactived_msg) )
+
+            profilePref.setUserInfo(profilePref.getUserInfo().apply {
+                this.isActivated = isActivated
+                Timber.e("TestingIsActivated fcm ${remoteMessage.data["isActivated"]?.toBoolean()}")
+            })
+
+            LocalBroadcastManager.getInstance(context).sendBroadcast(Intent(NotificationType.USER_ACTIVATED).apply {
+                putExtra("isActivated", isActivated)
+            })
+
+
+            sendNotification(
+                    context = context,
+                    remoteMessage = ShgardiRemoteMessages(
+                            data = HashMap<String, String>().toMutableMap(),
+                            body = message,
+                            title = null,
+                            isHasNotification = true),
+                    withSoundB = true
+            )
+
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
     private fun onUserOrderRecieveConfirmation(orderId: String?) {
 //        val intent = Intent(USER_ORDER_DELIVERED_CONFIRMATION)
         SignalRService.getInstance()?.userOrderDeliveredConfirmation?.postValue(JsonObject().apply { addProperty("orderId", orderId) })
@@ -274,7 +294,9 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
     }
 
     @SuppressLint("WrongConstant")
-    private fun sendNotification(context: Context, remoteMessage: ShgardiRemoteMessages) {
+    private fun sendNotification(context: Context, remoteMessage: ShgardiRemoteMessages , withSoundB : Boolean = false) {
+
+        var withSound = withSoundB
 
         val intent = Intent(context, MainActivity::class.java)
 
@@ -324,8 +346,6 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
             }
 
         } else {
-            withSound = false
-
             try {
                 setNotificationBuilder(context, withSound, remoteMessage, pendingIntent)
 

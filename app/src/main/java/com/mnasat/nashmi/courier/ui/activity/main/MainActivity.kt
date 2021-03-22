@@ -162,6 +162,7 @@ open class MainActivity : BaseActivity(),
         CoroutineScope, View.OnClickListener, NavigationView.OnNavigationItemSelectedListener {
 
 
+    private var waitingForReviewDialog: WaitingForReviewDialog ? = null
     var runningOrderFragment: RunningOrdersFragment? = null
     private var fusedLocation: FusedLocation? = null
     var mapHomeFragment: MapHomeFragment? = null
@@ -578,7 +579,9 @@ open class MainActivity : BaseActivity(),
     }
 
     fun showWaitingForReviewDialog() {
-        WaitingForReviewDialog.showDialog(this@MainActivity)
+
+        waitingForReviewDialog = WaitingForReviewDialog ()
+        waitingForReviewDialog?.showDialog(this@MainActivity)
     }
 
     fun fetchOrderQueue(filter: Int = OrdersFilter.NEARBY) {
@@ -784,6 +787,7 @@ open class MainActivity : BaseActivity(),
                     })
                 }
 
+                hideReviewDialog()
                 showReviewSuccess()
 
             } else {
@@ -794,6 +798,11 @@ open class MainActivity : BaseActivity(),
 
         }
     }
+
+    private fun hideReviewDialog() {
+        waitingForReviewDialog?.dismiss()
+    }
+
     private val mSocketOrderReceived = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             counter = 0

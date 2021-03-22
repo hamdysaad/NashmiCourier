@@ -9,11 +9,11 @@ import android.view.Window
 import com.mnasat.nashmi.courier.R
 import kotlinx.android.synthetic.main.dialog_waiting_for_review.*
 
-object WaitingForReviewDialog {
+class WaitingForReviewDialog {
 
     var dialog: Dialog? = null
 
-    fun showDialog(context: Activity, callback: (() -> Unit)? = null) {
+    fun showDialog(context: Activity, callback: (() -> Unit)? = null ) {
 
         if (dialog == null) {
             dialog = Dialog(context)
@@ -43,6 +43,11 @@ object WaitingForReviewDialog {
         if (dialog?.isShowing == false && !context.isFinishing)
             dialog?.show()
 
+    }
+
+
+    fun dismiss(){
+        dialog?.dismiss()
     }
 }
 
