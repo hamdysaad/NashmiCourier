@@ -7,6 +7,7 @@ import com.mnasat.nashmi.courier.enhance_auth.auth.login_with_password.CourierLo
 
 class CourierCreatePasswordActivity : AbstractCreatePasswordActivity() {
 
+
     override fun onCreatePasswordSuccess(phoneNumber: String?) {
         CourierLoginWithPasswordActivity.start(this , phoneNumber)
         finish()
