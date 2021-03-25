@@ -1,4 +1,4 @@
-//package com.example.shgardibase.courier_test.auth.courierCompleteProfile.model
+//package com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.model
 //
 //import android.os.Parcelable
 //import kotlinx.android.parcel.Parcelize

@@ -23,7 +23,7 @@ class FinalAreasAdapter(
     }
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RegionsViewHolder {
         return RegionsViewHolder(
-                LayoutInflater.from(parent.context).inflate(R.layout.item_final_regions, parent, false)
+            LayoutInflater.from(parent.context).inflate(R.layout.item_final_regions, parent, false)
         )
     }
 

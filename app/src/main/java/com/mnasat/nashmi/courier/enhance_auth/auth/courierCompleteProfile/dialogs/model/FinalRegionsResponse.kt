@@ -1,9 +1,7 @@
-package com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.dialogs
-
-import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.dialogs.model.Response
+package com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.dialogs.model
 
 class FinalRegionsResponse(
-        var message: String? = "",
-        var response: List<Response>? = listOf(),
-        var status: String? = ""
+    var message: String? = "",
+    var response: List<Response>? = listOf(),
+    var status: String? = ""
 )

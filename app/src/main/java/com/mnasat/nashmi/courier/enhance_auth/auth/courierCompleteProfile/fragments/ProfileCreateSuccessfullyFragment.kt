@@ -7,15 +7,15 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentProfileCompletedSuccessfullyBinding
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.AuthNavigationListener
 
-
 class ProfileCreateSuccessfullyFragment :
-        BaseFragment<FragmentProfileCompletedSuccessfullyBinding>() {
+    BaseFragment<FragmentProfileCompletedSuccessfullyBinding>() {
     private var mListener: AuthNavigationListener? = null
 
     override val layoutRes: Int
         get() = R.layout.fragment_profile_completed_successfully
 
     override fun initUI(savedInstanceState: Bundle?) {
+
 
 
         binding.btnNextFrag.setOnClickListener {

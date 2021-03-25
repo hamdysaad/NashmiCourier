@@ -14,11 +14,12 @@ import com.mnasat.nashmi.courier.enhance_auth.auth.create_password.CourierCreate
 class CourierCreateAccountVerificationActivity : AbstractVerificationActivity() {
 
 
+
     companion object {
 
         fun start(
-                context: Context,
-                phoneNumber: String
+            context: Context,
+            phoneNumber: String
         ) {
             val intent = Intent(context, CourierCreateAccountVerificationActivity::class.java)
             intent.putExtra(PHONE_NUMBER, phoneNumber)

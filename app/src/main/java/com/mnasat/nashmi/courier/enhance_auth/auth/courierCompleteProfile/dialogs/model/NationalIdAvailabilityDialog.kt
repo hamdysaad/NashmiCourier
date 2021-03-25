@@ -13,9 +13,9 @@ object NationalIdAvailabilityDialog {
     var dialog: BottomSheetDialog? = null
 
     fun showDialog(
-            context: Context,
-            numberEncrypted: String? = "",
-            navigateToLogin: (() -> Unit)? = null
+        context: Context,
+        numberEncrypted: String? = "",
+        navigateToLogin: (() -> Unit)? = null
     ) {
 
         dialog = BottomSheetDialog(context)
@@ -28,15 +28,15 @@ object NationalIdAvailabilityDialog {
         }
 
         dialog?.tvNationalIdNumber?.text =
-                String.format(
-                        context.getString(R.string.sorry_this_id_number_is_already_used_by_another_account_the_used_phone_number_s),
-                        numberEncrypted
-                )
+            String.format(
+                context.getString(R.string.sorry_this_id_number_is_already_used_by_another_account_the_used_phone_number_s),
+                numberEncrypted
+            )
 
         val window = dialog?.window
         window?.setLayout(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT
         )
         window?.setGravity(Gravity.BOTTOM)
         dialog?.setCancelable(false)

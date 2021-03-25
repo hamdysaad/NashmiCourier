@@ -5,14 +5,14 @@ import base.shgardi.basestructure.App_base.auth.Auth
 import base.shgardi.basestructure.App_base.data.BaseApiService
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.base.CompleteProfileRepo
+import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.dialogs.model.FinalRegionsResponse
+import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.dialogs.model.nationIdResponse.NationalIdResponse
 import base.shgardi.basestructure.base.authentication.completeProfile.model.CompleteProfileRequest
 import base.shgardi.basestructure.base.authentication.completeProfile.model.CompleteProfileResponse
 import base.shgardi.basestructure.data_layer.ApiResponse
 import base.shgardi.basestructure.data_layer.ContextProviders
 import base.shgardi.basestructure.data_layer.NetworkBoundResource
 import base.shgardi.basestructure.data_layer.Resource
-import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.dialogs.FinalRegionsResponse
-import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.dialogs.model.nationIdResponse.NationalIdResponse
 import com.mnasat.nashmi.courier.revamp.base_integration.data.ApiService
 import com.mnasat.nashmi.courier.ui.fragment.personalprofile.model.DriverAreaCityResponse
 import okhttp3.MultipartBody
@@ -29,45 +29,45 @@ class CourierCompleteProfileRepo(
 
     override fun completeProfile(user: Any?): LiveData<Resource<CompleteProfileResponse?>> {
         return object : NetworkBoundResource<CompleteProfileResponse?, CompleteProfileResponse?>(
-                contextProviders
+            contextProviders
         ) {
             override fun createCall(): LiveData<ApiResponse<CompleteProfileResponse?>> {
                 val request = user as? CompleteProfileRequest
 
                 val builder =
-                        MultipartBody.Builder().setType(MultipartBody.FORM)
+                    MultipartBody.Builder().setType(MultipartBody.FORM)
 
                 try {
                     builder.addFormDataPart("fullName", request?.fullName ?: "")
-                            .addFormDataPart("email", request?.email ?: "")
-                            .addFormDataPart("nationalId", request?.nationalId ?: "")
-                            .addFormDataPart("email", request?.email ?: "")
-                            .addFormDataPart("gender", request?.gender ?: "")
-                            .addFormDataPart("areaId", request?.areaId?.toString() ?: "")
-                            .addFormDataPart("cityId", request?.cityId?.toString() ?: "")
-                            .addFormDataPart(
-                                    "licenceImage",
-                                    request?.licenceImage?.name,
-                                    RequestBody.create(MultipartBody.FORM, request?.licenceImage)
+                        .addFormDataPart("email", request?.email ?: "")
+                        .addFormDataPart("nationalId", request?.nationalId ?: "")
+                        .addFormDataPart("email", request?.email ?: "")
+                        .addFormDataPart("gender", request?.gender ?: "")
+                        .addFormDataPart("areaId", request?.areaId?.toString() ?: "")
+                        .addFormDataPart("cityId", request?.cityId?.toString() ?: "")
+                        .addFormDataPart(
+                            "licenceImage",
+                            request?.licenceImage?.name,
+                            RequestBody.create(MultipartBody.FORM, request?.licenceImage)
+                        )
+                        .addFormDataPart(
+                            "natilonalityWithProfileImage",
+                            request?.natilonalityWithProfileImage?.name,
+                            RequestBody.create(
+                                MultipartBody.FORM,
+                                request?.natilonalityWithProfileImage
                             )
-                            .addFormDataPart(
-                                    "natilonalityWithProfileImage",
-                                    request?.natilonalityWithProfileImage?.name,
-                                    RequestBody.create(
-                                            MultipartBody.FORM,
-                                            request?.natilonalityWithProfileImage
-                                    )
-                            )
-                            .addFormDataPart(
-                                    "nationalityImage",
-                                    request?.nationalityImage?.name,
-                                    RequestBody.create(MultipartBody.FORM, request?.nationalityImage)
-                            )
-                            .addFormDataPart(
-                                    "profileImage",
-                                    request?.profileImage?.name,
-                                    RequestBody.create(MultipartBody.FORM, request?.profileImage)
-                            )
+                        )
+                        .addFormDataPart(
+                            "nationalityImage",
+                            request?.nationalityImage?.name,
+                            RequestBody.create(MultipartBody.FORM, request?.nationalityImage)
+                        )
+                        .addFormDataPart(
+                            "profileImage",
+                            request?.profileImage?.name,
+                            RequestBody.create(MultipartBody.FORM, request?.profileImage)
+                        )
                 } catch (e: Exception) {
 
                 }
@@ -88,7 +88,7 @@ class CourierCompleteProfileRepo(
                 hashMap.put("nationalityImage", mRequestBody(request.nationalityImage))
                 hashMap.put("profileImage", mRequestBody(request.profileImage))*/
 
-                return apiService.completeProfileDriver(builder.build())
+                return baseApiService.completeProfileDriver(builder.build())
             }
 
             override fun getResult(): CompleteProfileResponse? {
@@ -116,7 +116,7 @@ class CourierCompleteProfileRepo(
 
     fun getRegions(): LiveData<Resource<FinalRegionsResponse>> {
         return object :
-                NetworkBoundResource<FinalRegionsResponse, FinalRegionsResponse?>(contextProviders) {
+            NetworkBoundResource<FinalRegionsResponse, FinalRegionsResponse?>(contextProviders) {
             override fun saveCallResult(item: FinalRegionsResponse?) {
                 itemsData = item
             }
@@ -129,10 +129,9 @@ class CourierCompleteProfileRepo(
 
         }.asLiveData()
     }
-
     fun validateNationalId(nationalId: String?): LiveData<Resource<NationalIdResponse>> {
         return object :
-                NetworkBoundResource<NationalIdResponse, NationalIdResponse?>(contextProviders) {
+            NetworkBoundResource<NationalIdResponse, NationalIdResponse?>(contextProviders) {
             override fun saveCallResult(item: NationalIdResponse?) {
                 itemsData = item
             }
@@ -145,7 +144,6 @@ class CourierCompleteProfileRepo(
 
         }.asLiveData()
     }
-
     fun getDriverAreaCity(): LiveData<Resource<DriverAreaCityResponse?>> {
         return object : NetworkBoundResource<DriverAreaCityResponse?, DriverAreaCityResponse?>(contextProviders) {
             override fun createCall(): LiveData<ApiResponse<DriverAreaCityResponse?>> {

@@ -2,9 +2,9 @@ package com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.dialo
 
 
 class NationalIdResponse(
-    var message: String? = "",
-    var response: Response = Response(),
-    var status: String? = ""
+        var message: String? = "",
+        var response: Response = Response(),
+        var status: String? = ""
 )
 
 class Response(

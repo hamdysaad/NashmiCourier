@@ -2,31 +2,31 @@ package com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.dialo
 
 import android.app.Activity
 import android.app.Dialog
-import android.content.Context
 import android.view.Gravity
 import android.view.ViewGroup
 import android.view.Window
 import com.mnasat.nashmi.courier.R
 import kotlinx.android.synthetic.main.dialog_waiting_for_review.*
 
-class WaitingForReviewDialog {
+object WaitingForReviewDialog {
 
     var dialog: Dialog? = null
+    var activity: Activity? = null
+    fun showDialog(context: Activity, callback: (() -> Unit)? = null) {
 
-    fun showDialog(context: Activity, callback: (() -> Unit)? = null ) {
-
+        this.activity = context
         if (dialog == null) {
             dialog = Dialog(context)
             dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
             dialog?.setContentView(R.layout.dialog_waiting_for_review)
             val window = dialog?.window
             window?.setLayout(
-                    ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
             )
             window?.setGravity(Gravity.BOTTOM)
             // window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-            window?.setWindowAnimations(base.shgardi.basestructure.R.style.DialogAnimationSlideUp)
+            window?.setWindowAnimations(R.style.DialogAnimationSlideUp)
 
             dialog?.btnConfirm?.setOnClickListener {
                 dialog?.dismiss()
@@ -45,10 +45,11 @@ class WaitingForReviewDialog {
 
     }
 
-
-    fun dismiss(){
-        dialog?.dismiss()
+    fun isShowingDismiss() {
+        if (dialog?.isShowing == true && activity?.isFinishing == false)
+            dialog?.dismiss()
     }
 }
+
 
 

@@ -8,8 +8,8 @@ import base.shgardi.basestructure.base.authentication.createPassword.base.Abstra
 import base.shgardi.basestructure.base.authentication.verificationActivity.model.SetUserPasswordResponse
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
-import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.enhance_auth.auth.login_with_password.CourierLoginWithPasswordActivity
+import com.mnasat.nashmi.courier.R
 
 class CourierForgetPasswordActivity : AbstractCreatePasswordActivity() {
 

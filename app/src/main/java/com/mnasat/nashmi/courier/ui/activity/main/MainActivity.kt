@@ -36,6 +36,7 @@ import androidx.navigation.ui.NavigationUI
 import base.shgardi.basestructure.base.FusedLocation
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
+import base.shgardi.basestructure.base.authentication.completeProfile.courierCompleteProfile.dialogs.model.ReviewSuccessDialog
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
@@ -57,7 +58,6 @@ import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
 import com.mnasat.nashmi.courier.model.rate.RateInfo
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.newInvoice.NewInvoiceActivity
-import com.mnasat.nashmi.courier.newest_login.dialogs.ReviewSuccessDialog
 import com.mnasat.nashmi.courier.newest_login.dialogs.UpdateProfileDialog
 import com.mnasat.nashmi.courier.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
@@ -162,7 +162,6 @@ open class MainActivity : BaseActivity(),
         CoroutineScope, View.OnClickListener, NavigationView.OnNavigationItemSelectedListener {
 
 
-    private var waitingForReviewDialog: WaitingForReviewDialog ? = null
     var runningOrderFragment: RunningOrdersFragment? = null
     private var fusedLocation: FusedLocation? = null
     var mapHomeFragment: MapHomeFragment? = null
@@ -316,6 +315,12 @@ open class MainActivity : BaseActivity(),
         }
     }
 
+    private fun dismissDialogs() {
+        WaitingForReviewDialog.dialog?.dismiss()
+        ReviewSuccessDialog.dialog?.dismiss()
+        WaitingForReviewDialog.isShowingDismiss()
+        ReviewSuccessDialog.isShowingDismiss()
+    }
 
     private fun checkNotification() {
 
@@ -567,21 +572,26 @@ open class MainActivity : BaseActivity(),
     }
 
     private fun showReviewSuccess() {
-        ReviewSuccessDialog.showDialog(this@MainActivity, name = profilePref.getUserInfo().name,
-                image = profilePref.getUserInfo().profilePictureUrl)
+        try {
+            dismissDialogs()
+            ReviewSuccessDialog.showDialog(this, name = profilePref.getUserInfo().name,
+                    image = profilePref.getUserInfo().profilePictureUrl)
+        }catch (ex : Exception){ex.printStackTrace()}
+
     }
 
     private fun showUpdateProfileDialog() {
-
+        dismissDialogs()
         UpdateProfileDialog.showDialog(this@MainActivity, GeneralConfig.instance.forceUpdateDriverProfile) {
             startActivity(Intent(this@MainActivity, NewestCourierCompleteProfileActivity::class.java))
         }
     }
 
     fun showWaitingForReviewDialog() {
+        dismissDialogs()
+        if (WaitingForReviewDialog.dialog?.isShowing != true)
 
-        waitingForReviewDialog = WaitingForReviewDialog ()
-        waitingForReviewDialog?.showDialog(this@MainActivity)
+            WaitingForReviewDialog.showDialog(this@MainActivity)
     }
 
     fun fetchOrderQueue(filter: Int = OrdersFilter.NEARBY) {
@@ -776,33 +786,31 @@ open class MainActivity : BaseActivity(),
     private val userActivatedReceived = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
 
-            val isActivated = intent.getBooleanExtra("isActivated", false)
+            val isActivie = intent.getBooleanExtra("isActivated", false)
 
-            if (isActivated) {
-                getCurrentLocation { currentLatLng ->
-                    orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
-                        isOnline = true
-                        latitude = currentLatLng?.latitude
-                        longitude = currentLatLng?.longitude
-                    })
-                }
-
-                hideReviewDialog()
-                showReviewSuccess()
-
-            } else {
+            if (isActivie) {
+                WaitingForReviewDialog.dialog?.dismiss()
+                if (ReviewSuccessDialog.dialog?.isShowing != true)
+                    ReviewSuccessDialog.showDialog(this@MainActivity, name = profilePref.getUserInfo().name,
+                            image = profilePref.getUserInfo().profilePictureUrl)
+            } else
                 showWaitingForReviewDialog()
-                orderPanelVM.statusLiveDate.postValue(Resource.success(false))
+
+            getCurrentLocation { currentLatLng ->
+                orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
+                    isOnline = isActivie
+                    latitude = currentLatLng?.latitude
+                    longitude = currentLatLng?.longitude
+                })
             }
-            if (isActivated && user.isComplete == true) ivProfilePicture?.visibility = View.INVISIBLE else ClPPReviewed?.visibility = View.INVISIBLE
+
+            if (user.isActivated == true && user.isComplete == true)
+                ivProfilePicture?.visibility = View.INVISIBLE
+            else
+                ClPPReviewed?.visibility = View.INVISIBLE
 
         }
     }
-
-    private fun hideReviewDialog() {
-        waitingForReviewDialog?.dismiss()
-    }
-
     private val mSocketOrderReceived = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             counter = 0
@@ -1604,6 +1612,11 @@ open class MainActivity : BaseActivity(),
 
         fun sendRefreshCurrentOrdersBoradCast(context: Context?) {
             context?.sendBroadcast(Intent(refreshCurrentOrdersAction).apply {})
+        }
+
+        fun start(context: Context?){
+
+            context?.startActivity(Intent(context , MainActivity::class.java))
         }
     }
 }

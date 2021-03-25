@@ -5,7 +5,7 @@ import base.shgardi.basestructure.App_base.LoginResponse
 import base.shgardi.basestructure.base.authentication.completeProfile.model.CompleteProfileResponse
 import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.data_layer.ApiResponse
-import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.dialogs.FinalRegionsResponse
+import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.dialogs.model.FinalRegionsResponse
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.dialogs.model.nationIdResponse.NationalIdResponse
 import com.mnasat.nashmi.courier.model.old_order_details.OldOrderDetails
 import com.mnasat.nashmi.courier.newInvoice.model.FinalOrderDet
@@ -13,7 +13,6 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderQueueResponse
 import com.mnasat.nashmi.courier.revamp.order.OrderDetailsRes
 import com.mnasat.nashmi.courier.ui.fragment.personalprofile.model.DriverAreaCityResponse
-import com.squareup.okhttp.Call
 import okhttp3.RequestBody
 import retrofit2.Response
 import retrofit2.http.*

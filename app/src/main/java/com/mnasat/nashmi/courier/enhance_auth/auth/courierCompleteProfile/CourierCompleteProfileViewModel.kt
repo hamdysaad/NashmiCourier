@@ -4,13 +4,13 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.base.CompleteProfileViewModel
+import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.dialogs.model.FinalRegionsResponse
 import base.shgardi.basestructure.base.authentication.completeProfile.model.CompleteProfileRequest
 import base.shgardi.basestructure.data_layer.Resource
-import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.dialogs.FinalRegionsResponse
 import org.koin.core.inject
 
 class CourierCompleteProfileViewModel(val mRepo: CourierCompleteProfileRepo) :
-        CompleteProfileViewModel(mRepo) {
+    CompleteProfileViewModel(mRepo) {
     val profilePref by inject<ProfilePref>()
     val request = MutableLiveData<CompleteProfileRequest?>()
 
@@ -37,5 +37,6 @@ class CourierCompleteProfileViewModel(val mRepo: CourierCompleteProfileRepo) :
     fun updateRequest(mRequest: CompleteProfileRequest?) {
         request.value = mRequest
     }
+
 
 }
