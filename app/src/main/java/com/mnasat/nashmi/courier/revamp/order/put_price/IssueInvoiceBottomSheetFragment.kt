@@ -24,11 +24,10 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.utilis.ClickUtills
 import com.mnasat.nashmi.courier.utilis.ORDER_ID
-import com.mnasat.nashmi.courier.utilis.askForWriteToExternalStoragePermission
 import com.mnasat.nashmi.courier.utilis.doToast
 import kotlinx.android.synthetic.main.layout_put_price.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
-import pl.tajchert.nammu.Nammu
+//import pl.tajchert.nammu.Nammu
 
 class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnClickListener {
 
@@ -50,11 +49,10 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         return LayoutPutPriceBinding.inflate(inflater).let {
 
-
             binding = it
 
-            Nammu.init(activity)
-            askForWriteToExternalStoragePermission(requireActivity())
+            initImageHandler()
+
 
             orderId = arguments?.getString(ORDER_ID)
 
@@ -65,11 +63,7 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
                 mainActivityViewModel.getDriverStates(orderId!!)
 
 
-            initImageHandler()
-
-
             observeOrderState()
-
 
             it.root
         }
@@ -77,8 +71,7 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
 
     private fun initImageHandler() {
         imageHandler = ImageHandlerSelection(this, binding.ivImage, onImageSelectedCallback = {
-            base64Image = imageHandler?.getSelectedImageBase64()!!
-
+            base64Image = imageHandler?.getSelectedImageBase64() ?: ""
         })
 
     }

@@ -588,10 +588,14 @@ open class MainActivity : BaseActivity(),
     }
 
     fun showWaitingForReviewDialog() {
-        dismissDialogs()
-        if (WaitingForReviewDialog.dialog?.isShowing != true)
+        try {
+            dismissDialogs()
+            if (WaitingForReviewDialog.dialog?.isShowing != true)
 
-            WaitingForReviewDialog.showDialog(this@MainActivity)
+                WaitingForReviewDialog.showDialog(this@MainActivity)
+        }catch (ex : Exception){ex.printStackTrace()}
+
+
     }
 
     fun fetchOrderQueue(filter: Int = OrdersFilter.NEARBY) {
