@@ -103,7 +103,7 @@
     <string name="id_number_is_required">رقم البطاقة مطلوب</string>
     <string name="connected">متصل الان</string>
     <string name="not_connected">غير متصل</string>
-<!--    <string name="km">Km</string>-->
+    <!--    <string name="km">Km</string>-->
 
     <string name="menu_personal_profile">الملف الشخصي</string>
     <string name="menu_my_orders">طلباتي</string>
@@ -658,7 +658,36 @@
     <string name="user_name_">اسم العميل</string>
     <string name="total_delivery_fee">اجمالي سعر التوصيل %s</string>
     <string name="paid_through_wallet_to_store">المدفوع من خلال المحفظة للمتجر</string>
-    <string name="api_limit_msg">"انتظر(%s ثانية) للتحميل
+    <string name="api_limit_msg">"انتظر(%s ثانية) للتحميل"</string>
+    <string name="profile_update">تحديث الملف الشخصي</string>
+    <string name="please_update_your_profile_to_avoid_account_suspension">برجاء تحديث الملف الشخصي, منعا لتعليق الحساب</string>
+    <string name="waiting_for_review">بانتظار المراجعة</string>
+    <string name="thank_you_your_submission_has_been_received_and_is_in_review_you_will_be_notified_via_sms_stay_tuned_for_our_confirmation">
+شكرا لك!
+تم استلام طلبك وهو قيد المراجعة. سيتم إخطارك عبر الرسائل القصيرة
+ترقبوا تأكيدنا</string>
+    <string name="okay">تأكيد</string>
+    <string name="profile_reviewed_successfully"> تم مراجعة ملفك بنجاح وحصلت على شارة الاعتماد</string>
+    <string name="congratulation">تهانينا</string>
+    <string name="personal_info">البيانات الشخصية</string>
+    <string name="id_card">بطاقة الهوية</string>
+    <string name="retake_photo">إعادة تصوير</string>
+    <string name="upload">رفع</string>
+    <string name="driving_liscence">رخصة القيادة</string>
+    <string name="live_photo_with_your_id">صورة لك مع هويتك</string>
 
-"</string>
+    <string name="profile_completed_successfully">لقد تم انشاء حسابك بنجاح</string>
+    <string name="everything_seems_good">كل شيء يبدو جيدا</string>
+    <string name="our_team_will_review_all_data_and_contact_you_if_there_is_a_problem_with_the_documents">فريقنا سوف يراجع جميع البيانات وإذا كانت هناك مشكلة بالمرفقات سوف يتواصل معك</string>
+    <string name="sign_out">تسجيل الخروج</string>
+    <string name="you_are_sure_you_want_sign_out">تأكيد تسجيل الخروج ؟</string>
+    <string name="documents_info">معلومات المستندات</string>
+    <string name="all_data_is_valid">جميع البيانات صحيحة</string>
+    <string name="address">العنوان</string>
+    <string name="courier">مندوب</string>
+    <string name="order_price_exceed">لقد تجاوزت الحد الأقصى لسعر الطلب</string>
+    <string name="welcome_message_review_success">مرحبا ، %sأنت مندوب معتمد الآن ، تهانينا\nأستمتع بأستخدام تطبيق شقردي \nابدأ أستخدام شقردي</string>
+    <string name="user_activated">مبروك تم تفعيل حسابك</string>
+    <string name="user_deactived_msg">عفواً تم ايقاف حسابك من فضلك تواصل مع الدعم</string>
+
 </resources>

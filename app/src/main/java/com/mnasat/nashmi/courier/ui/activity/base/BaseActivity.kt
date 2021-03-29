@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.ui.activity.base
 
 
 import android.content.pm.ActivityInfo
+import android.location.Location
 import android.os.Bundle
 import android.os.Handler
 import android.util.Log
@@ -9,8 +10,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.databinding.ViewDataBinding
 import com.google.android.gms.maps.MapView
 import com.google.firebase.perf.FirebasePerformance
+import com.mnasat.nashmi.courier.enhance_auth.splash.SplashActivity
 import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseActivity
-import com.mnasat.nashmi.courier.ui.activity.splash.SplashActivity
 import com.mnasat.nashmi.courier.utilis.CrashlyticsUtils
 import com.mnasat.nashmi.courier.utilis.getDeepLink
 import rx.Observable
@@ -56,6 +57,7 @@ open class BaseActivity : CourierAppBaseActivity<ViewDataBinding>() {
                         })
     }
 
+
     override val layoutRes: Int
         get() = 0
 
@@ -63,6 +65,11 @@ open class BaseActivity : CourierAppBaseActivity<ViewDataBinding>() {
 
     override fun initUI(savedInstanceState: Bundle?) {
 
+    }
+
+
+    override fun getCurrentLocation(onDenyCallback: (() -> Unit)?, callback: (Location?) -> Unit) {
+        super.getCurrentLocation(onDenyCallback, callback)
     }
 
 

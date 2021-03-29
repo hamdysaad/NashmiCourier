@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.revamp.base_integration.coin
 
 import base.shgardi.basestructure.data_layer.ApiServiceFactory
+import com.mnasat.nashmi.courier.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.NEW_RUNNING_ORDERS
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.ORDER_QUEUE
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiEndpointInterface
@@ -8,7 +9,9 @@ import com.mnasat.nashmi.courier.revamp.base_integration.EventLiveDataSingle
 import com.mnasat.nashmi.courier.revamp.base_integration.data.*
 import com.mnasat.nashmi.courier.revamp.order.OrderProcess
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
+import com.mnasat.nashmi.courier.ui.fragment.chat.ChatUnreadMessagesEventSingle
 import com.mnasat.nashmi.courier.utilis.LogoutUtils
+import com.mnasat.nashmi.courier.utilis.UpdateDriverLocationSingle
 import org.koin.core.module.Module
 import org.koin.dsl.module
 
@@ -26,8 +29,13 @@ val appModule: Module = module {
     }
 
 
+    single { ChatUnreadMessagesEventSingle(get()) }
+    single { MyCustomNotificationHandler() }
+
     //EventLiveDataSingle
-    single { EventLiveDataSingle.getInstance(get() ,  get()) }
+    single { EventLiveDataSingle.getInstance(get(), get()) }
+
+    single { UpdateDriverLocationSingle(get()) } // UpdateDriverLocationSingle
 
 
     //SignalRService

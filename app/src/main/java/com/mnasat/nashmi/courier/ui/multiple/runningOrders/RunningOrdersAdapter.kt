@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.LifecycleOwner
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
 import com.mnasat.nashmi.courier.R
@@ -16,6 +17,7 @@ import com.mnasat.nashmi.courier.model.newRunningOrders.Response
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
+import com.mnasat.nashmi.courier.ui.fragment.chat.ChatUnreadMessagesEventSingle
 import com.mnasat.nashmi.courier.utilis.PHOTO_URL
 import com.mnasat.nashmi.courier.utilis.identityURL
 import com.shuhart.stepview.StepView
@@ -24,6 +26,8 @@ import java.util.*
 
 class RunningOrdersAdapter(private var orders: MutableList<Response>?,
                            private var mContext: Context,
+                           private var chatUnreadMessagesEventSingle: ChatUnreadMessagesEventSingle,
+                           private var lifecycleOwner: LifecycleOwner,
                            private var mListener: OnOrderClickListener)
     : androidx.recyclerview.widget.RecyclerView.Adapter<RunningOrdersAdapter.ViewHolder>() {
 
@@ -140,23 +144,19 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
         }
 
         //addChatMessage badges
+        chatUnreadMessagesEventSingle.registerUnReadMessages(orders?.get(position)?.id, lifecycleOwner) {
 
-        if (messageChatBadgeMap?.size ?: 0 == 0) {
-            holder.chatBadgeTV.visibility = View.GONE
-            holder.chatBadgeTV.text = null
-        } else
-            messageChatBadgeMap?.get(orders?.get(position)?.id)?.let { list ->
 
-                list.size.let {
-                    if (it > 0) {
-                        holder.chatBadgeTV.visibility = View.VISIBLE
-                        holder.chatBadgeTV.text = it.toString()
-                    } else {
-                        holder.chatBadgeTV.visibility = View.GONE
-                        holder.chatBadgeTV.text = null
-                    }
-                }
+            if (it > 0) {
+                holder.chatBadgeTV.visibility = View.VISIBLE
+                holder.chatBadgeTV.text = it.toString()
+            } else {
+                holder.chatBadgeTV.visibility = View.GONE
+                holder.chatBadgeTV.text = null
             }
+
+
+        }
 
     }
 
@@ -165,18 +165,12 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
                 || item?.isInvoiceIssued == true)
             return true
 
-
         return false
     }
 
 
     override fun getItemCount(): Int {
         return orders?.size ?: 0
-    }
-
-    fun addChatMessageBadges(it: HashMap<String, ArrayList<MessageResponse>>?) {
-        this.messageChatBadgeMap = it
-        notifyDataSetChanged()
     }
 
 

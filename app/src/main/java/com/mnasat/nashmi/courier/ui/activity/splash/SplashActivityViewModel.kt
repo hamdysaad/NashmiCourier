@@ -73,7 +73,7 @@ class SplashActivityViewModel : ViewModel(), ResponseListener , KoinComponent {
 
 
 
-    suspend fun getVersion(): com.mnasat.nashmi.courier.model.appVersion.Response? {
+   /* suspend fun getVersion(): com.mnasat.nashmi.courier.enhance_auth.splash.appVersion.Response? {
         return withTimeout(TIMEOUT) {
 
             try {
@@ -83,6 +83,6 @@ class SplashActivityViewModel : ViewModel(), ResponseListener , KoinComponent {
             }
         }
 
-    }
+    }*/
 
 }

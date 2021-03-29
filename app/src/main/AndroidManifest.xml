@@ -6,11 +6,11 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"   tools:node="replace" tools:ignore="ScopedStorage" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.CAMERA" android:maxSdkVersion="21" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.DISABLE_KEYGUARD" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
@@ -22,9 +22,10 @@
     <uses-permission android:name="android.permission.FLASHLIGHT" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
-
     <uses-permission android:name="android.permission.RECEIVE_LAUNCH_BROADCASTS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="com.huawei.permission.SECURITY_DIAGNOSE" />
+
 
     <application
         android:name=".ui.activity.base.NashmiApplication"
@@ -74,6 +75,13 @@
         <activity android:name=".ui.activity.suggest_complain.SuggestAndComplainActivity" />
         <activity android:name=".ui.activity.order_details.OrderDetailsActivity" />
         <activity android:name=".ui.activity.LocationPermissionActivity" />
+        <activity android:name=".newest_login.MainAuthActivity">
+            <!--            <intent-filter>-->
+            <!--                <action android:name="android.intent.action.MAIN" />-->
+
+            <!--                <category android:name="android.intent.category.LAUNCHER" />-->
+            <!--            </intent-filter>-->
+        </activity>
 
         <uses-library
             android:name="org.apache.http.legacy"
@@ -81,7 +89,7 @@
 
         <service android:name=".service.FetchAddressIntentService" />
 
-        <activity android:name=".ui.activity.splash.SplashActivity">
+        <activity android:name=".enhance_auth.splash.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -140,10 +148,18 @@
             android:value="14051b2659fa1ccdb8421e95efcb4af044b4ce85" />
 
         <service
-            android:name=".fcm.MyFirebaseMessagingService"
-            android:stopWithTask="false">
+            android:name=".huawei.FCMService"
+            android:exported="true">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".huawei.HCMService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.huawei.push.action.MESSAGING_EVENT" />
             </intent-filter>
         </service>
         <service
@@ -165,7 +181,21 @@
         <activity android:name=".ui.activity.verification.VerificationActivity" /> <!-- android:launchMode="singleInstance" -->
         <activity android:name=".ui.activity.auth.change_phone_number.ChangePhoneNumberActivity" />
         <activity android:name=".ui.activity.auth.create_password.CreatePasswordActivity" />
-        <activity android:name=".ui.activity.completeprofile.CompleteProfileActivity" /> <!-- android:launchMode="singleInstance" -->
+        <activity android:name=".ui.activity.completeprofile.CompleteProfileActivity" />
+        <activity android:name=".revamp.order.put_price.IssueInvoiceActivity"
+            android:theme="@style/Theme_AppCompat_Translucent"
+            /> <!-- android:launchMode="singleInstance" -->
+        <activity android:name=".enhance_auth.auth.changePassword.ChangePasswordActivity"/>
+        <activity android:name=".enhance_auth.auth.courierCompleteProfile.NewestCourierCompleteProfileActivity"/>
+        <activity android:name=".enhance_auth.auth.courierLogin.CourierLoginActivity"/>
+        <activity android:name=".enhance_auth.auth.create_password.CourierCreatePasswordActivity"/>
+        <activity android:name=".enhance_auth.auth.forget_password.CourierForgetPasswordActivity"/>
+        <activity android:name=".enhance_auth.auth.forget_password.CourierVerifyForgetPassword"/>
+        <activity android:name=".enhance_auth.auth.login_with_password.CourierLoginWithPasswordActivity"/>
+        <activity android:name=".enhance_auth.CourierBaseLoginActivity"/>
+        <activity android:name=".enhance_auth.auth.courierCompleteProfile.CourierCreateAccountVerificationActivity"/>
+
+
         <receiver android:name=".recievers.BatteryReceiver">
             <intent-filter>
                 <action android:name="android.intent.action.BATTERY_LOW" />
@@ -185,6 +215,8 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+
+
     </application>
 
 </manifest>

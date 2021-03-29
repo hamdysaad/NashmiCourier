@@ -58,7 +58,6 @@ import kotlinx.android.synthetic.main.layout_chat_voice_record.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.launch
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import pl.aprilapps.easyphotopicker.EasyImage
 import java.io.File
@@ -370,22 +369,18 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
 
 
     private fun sendCurrentLocation() {
-
-        launch {
-            val lastLocationStr = getLastLocation(requireActivity()) ?: return@launch
-            try {
-                val lastLat = lastLocationStr.split(",")[0].toDouble()
-                val lastLng = lastLocationStr.split(",")[1].toDouble()
+        try {
+            getCurrentLocation {
+                it ?: return@getCurrentLocation
                 val request = SendMessageRequest()
                 request.chatSessionId = sessionInfo.id
                 request.type = MessageResponse.LOCATION
-                request.location!!.latitude = lastLat
-                request.location!!.longitude = lastLng
+                request.location!!.latitude = it.latitude
+                request.location!!.longitude = it.longitude
                 showDialogLoading()
                 socketViewModel.sendMessage(request)
-            } catch (e: NumberFormatException) {
-
             }
+        } catch (e: Exception) {
 
         }
     }

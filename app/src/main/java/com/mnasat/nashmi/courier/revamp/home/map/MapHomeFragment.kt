@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.revamp.home.map
 
 import android.annotation.SuppressLint
-import android.graphics.Color
 import android.graphics.PorterDuff
 import android.graphics.drawable.Drawable
 import android.location.Location
@@ -13,16 +12,12 @@ import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
+import androidx.lifecycle.observe
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.huawei.map_handler.*
 import base.shgardi.basestructure.wallet.WalletVM
-import com.google.android.gms.maps.CameraUpdateFactory
-import com.google.android.gms.maps.GoogleMap
-import com.google.android.gms.maps.OnMapReadyCallback
-import com.google.android.gms.maps.SupportMapFragment
-import com.google.android.gms.maps.model.*
-import com.google.maps.android.heatmaps.Gradient
 import com.google.maps.android.heatmaps.HeatmapTileProvider
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.GeneralConfig
@@ -34,6 +29,7 @@ import com.mnasat.nashmi.courier.revamp.charge_wallet.CourierChargeWalletActivit
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.OrderStateEnum
 import com.mnasat.nashmi.courier.revamp.order.order_process.OrderDetailsAdapter
+import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.dialogs.DisallowedToAcceptOrderDialog
 import com.mnasat.nashmi.courier.ui.dialogs.LocationDeterminedLaterDialog
@@ -41,25 +37,25 @@ import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import kotlinx.android.synthetic.main.fragment_home.*
+import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 import java.util.*
 
 
-open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnMapReadyCallback, FragmentLifecycle {
+open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), FragmentLifecycle {
 
+    val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
 
     protected var isFromQueue = true
 
-    private var ordersPoints = mutableMapOf<String, LatLng>()
+    private var ordersPoints = mutableMapOf<String, ShgardiLatLng>()
     private lateinit var mProvider: HeatmapTileProvider
-    private var mOverlay: TileOverlay? = null
-    private var map: GoogleMap? = null
-    private var currentLatLng: LatLng? = null
+    private var map: IShgardiMap? = null
+    private var currentLatLng: ShgardiLatLng? = null
 
-    val model by viewModel<MapOrderDetailsViewModel>()
-    val walletVM by sharedViewModel<WalletVM>()
+    val model by sharedViewModel<MapOrderDetailsViewModel>()
 
     override val layoutRes: Int
         get() = R.layout.fragment_home
@@ -72,9 +68,6 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
         initMap()
 
         addListeners()
-
-
-//       moveViewDownVertically(orderItemsContainer, resources.displayMetrics.density)
 
         addObservers()
     }
@@ -111,8 +104,8 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
         customizeColors(orderModel)
 
-       //if (orderModel?.orderType in listOf(OrderType.SYSTEM_INTEGRATION_CASH_SILENT, OrderType.SYSTEM_INTEGRATION_SILENT))
-       // nested_scroll_view.visibility = View.GONE
+        //if (orderModel?.orderType in listOf(OrderType.SYSTEM_INTEGRATION_CASH_SILENT, OrderType.SYSTEM_INTEGRATION_SILENT))
+        // nested_scroll_view.visibility = View.GONE
 
     }
 
@@ -360,43 +353,43 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
     }
 
     private fun initMap() {
-        val mapFragment = childFragmentManager.findFragmentById(R.id.fragmentMapHomeFragment) as? SupportMapFragment
-        mapFragment?.getMapAsync(this)
+        val mapFragment = childFragmentManager.findFragmentById(R.id.fragmentMapHomeFragment) as? ShgardiMapFragment
+        mapFragment?.getMapAsync(object : ShgardiOnMapReadyCallback {
+            override fun onMapReady(iMyMap: IShgardiMap) {
+                map = iMyMap
+                map?.uiSettingsIsRotateGesturesEnabled = false
+                map?.uiSettingsIsCompassEnabled(false)
+                //setMapStyle(map, requireActivity())
+
+                model.currentLocation.observe(viewLifecycleOwner){ location ->
+                    location?.let {
+                        currentLatLng = ShgardiLatLng(it.latitude, it.longitude)
+                        updateMap()
+                        getHeatMapAPI(location)
+                    }
+                }
+
+                base.shgardi.basestructure.utils.PolygonUtils.drawPolygonsGeometryMap(requireContext(),
+                        map ?: return,
+                        base.shgardi.basestructure.utils.PolygonUtils.geometries)
+            }
+
+        })
     }
 
     private fun drawHeatMap() {
         if (ordersPoints.isEmpty())
             return
 
-        val redHeat: IntArray = intArrayOf(Color.rgb(255, 0, 0))
-        val startPoints: FloatArray = floatArrayOf(1f)
-        val gradientGreen = Gradient(redHeat, startPoints)
-
-
-        mProvider = HeatmapTileProvider.Builder()
-                .data(ordersPoints.values)
-                .radius(50)
-                .gradient(gradientGreen)
-                .build()
-
         try {
 
-            mOverlay = map?.addTileOverlay(TileOverlayOptions().tileProvider(mProvider))
+            map?.drawHitmap((ordersPoints.values as? ArrayList<ShgardiLatLng>) ?: return)
 
         } catch (e: Exception) {
 
         }
 
     }
-
-    /* private fun updateHeatMap() {
-         if (!::mProvider.isInitialized)
-             return
-
-         map?.clear()
-         addMarkers(model.orderModel)
-         drawHeatMap()
-     }*/
 
 
     @SuppressLint("ClickableViewAccessibility")
@@ -465,7 +458,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
         }
     }
 
-    fun dismissWithoutNavigation(){
+    fun dismissWithoutNavigation() {
         model.orderModel ?: return
         model.onDismissOrder()
         btn_detect_location?.visibility = View.VISIBLE
@@ -473,7 +466,8 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
         hideViewWithSlideDown(orderItemsContainer)
         detectCurrentLocation()
     }
-     fun dismissOrderView() {
+
+    fun dismissOrderView() {
         try {
             dismissWithoutNavigation()
             navigateToOrderPanel()
@@ -517,7 +511,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
                     }
                     model.onAcceptOrder(orderModel, isFromQueue).observe(viewLifecycleOwner, Observer {
                         //Observe accept order socket
-                        obserAcceptOrder(it)
+                        onOrderAccepted(it)
 
                     })
                 }
@@ -562,7 +556,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
         getDriverStatusLiveData()?.observe(viewLifecycleOwner, Observer {
             it ?: return@Observer
-            checkOnlineStatus(it)
+            checkOnlineStatus(it.data?: false)
         })
 
 
@@ -649,7 +643,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
     }
 
-    private fun obserAcceptOrder(it: Resource<String?>) {
+    private fun onOrderAccepted(it: Resource<String?>) {
         hideDialogLoading()
         it ?: return
         when (it.status) {
@@ -657,6 +651,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
             Status.LOADING -> showDialogLoading()
 
             Status.SUCCESS -> {
+                updateDriverLocationSingle.setOrderId(it.data)
                 navigateToOrderProcess(it.data)
                 MainActivity.sendRefreshOrderPanelBoradCast(context)
             }
@@ -665,7 +660,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
 
                 if (!checkInternet(requireContext())) {
                     showConfirmMessagDialog(getString(R.string.poorConnectionPleaseTryAgain)) {
-                       acceptOrder()
+                        acceptOrder()
                     }
                     return
                 }
@@ -687,7 +682,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
         }
     }
 
-    private fun getDriverStatusLiveData(): LiveData<Boolean?>? {
+    private fun getDriverStatusLiveData(): LiveData<Resource<Boolean?>>? {
 
         val activity = activity
 
@@ -707,8 +702,9 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
             currentLatLng?.let { currentLatLng ->
 
                 map?.clear()
-
-                PolygonUtils.drawPolygonsGeometryMap(map, PolygonUtils.geometries)
+                base.shgardi.basestructure.utils.PolygonUtils.drawPolygonsGeometryMap(requireContext(),
+                        map ?: return,
+                        base.shgardi.basestructure.utils.PolygonUtils.geometries)
 
                 addCurrenLocationMarker(Location("").apply {
                     latitude = currentLatLng.latitude
@@ -763,38 +759,45 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
             dismissOrderView()
     }
 
-    override fun onMapReady(googleMap: GoogleMap) {
-        map = googleMap
-        setMapStyle(map, requireActivity())
-        detectCurrentLocation()
-        PolygonUtils.drawPolygonsGeometryMap(map, PolygonUtils.geometries)
-    }
 
     private fun addMarkers(orderModel: OrderModel?) {
 
         orderModel ?: return
 
         //store marker
-        map?.addMarker(MarkerOptions().apply {
-            position(LatLng(orderModel?.pickupLocation?.latitude
-                    ?: 0.0, orderModel?.pickupLocation?.longitude ?: 0.0))
-            icon(BitmapDescriptorFactory.fromResource(R.drawable.bitmap_store_new))
-        })
+        val storeMarker = ShgardiMarketOption().position(ShgardiLatLng(orderModel?.pickupLocation?.latitude
+                ?: 0.0, orderModel?.pickupLocation?.longitude ?: 0.0))
+        storeMarker.title(getString(R.string.store))
+        storeMarker.icon(R.drawable.bitmap_store_new, requireActivity())
+
+        try {
+            map?.addMarker(storeMarker)
+
+        } catch (e: Exception) {
+
+        }
 
 
         //client marker
-        map?.addMarker(MarkerOptions().apply {
-            position(LatLng(orderModel.dropOffLocation?.latitude
-                    ?: 0.0, orderModel.dropOffLocation?.longitude ?: 0.0))
-            icon(BitmapDescriptorFactory.fromResource(R.drawable.bitmap_user))
-        })
+        val clientMarker = ShgardiMarketOption().position(ShgardiLatLng(orderModel.dropOffLocation?.latitude
+                ?: 0.0, orderModel.dropOffLocation?.longitude ?: 0.0))
+        clientMarker.title(getString(R.string.client))
+        clientMarker.icon(R.drawable.bitmap_user, requireActivity())
+
+        try {
+            map?.addMarker(clientMarker)
+
+        } catch (e: Exception) {
+
+        }
+
+
     }
 
     private fun detectCurrentLocation() {
-
         getCurrentLocation { location ->
             location?.let {
-                currentLatLng = LatLng(it.latitude, it.longitude)
+                currentLatLng = ShgardiLatLng(it.latitude, it.longitude)
                 updateMap()
                 getHeatMapAPI(location)
             }
@@ -807,12 +810,13 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), OnM
         try {
             map ?: return
 
-            map?.addMarker(MarkerOptions().apply {
-                position(LatLng(location.latitude, location.longitude))
-                icon(BitmapDescriptorFactory.fromResource(R.drawable.ic_shgardi_current_location))
+            map?.addMarker(ShgardiMarketOption().apply {
+                position(ShgardiLatLng(location.latitude, location.longitude))
+                icon(R.drawable.ic_shgardi_current_location
+                        , requireActivity())
             })
 
-            map?.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 13f))
+            map?.animateCamera(ShgardiLatLng(location.latitude, location.longitude), 13f)
 
         } catch (ex: Exception) {
             ex.printStackTrace()

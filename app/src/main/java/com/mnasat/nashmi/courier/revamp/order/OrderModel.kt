@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Parcelable
 import android.view.View
 import android.widget.TextView
+import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.google.android.gms.maps.model.LatLng
 import com.google.gson.annotations.SerializedName
 import com.mnasat.nashmi.courier.R
@@ -142,7 +143,7 @@ open class OrderModel(
         return String.format(Locale.ENGLISH,"%.1f", distanceTimesR)
     }
 
-    fun getFromCourierToStoreDistanceFormat(currentLocaion: LatLng?): CharSequence? {
+    fun getFromCourierToStoreDistanceFormat(currentLocaion: ShgardiLatLng?): CharSequence? {
 
         currentLocaion ?: return "0.0"
 
@@ -157,7 +158,7 @@ open class OrderModel(
         return String.format(Locale.ENGLISH,"%.1f", distance)
     }
 
-    fun getFromCourierToClientDistanceFormat(currentLocaion: LatLng?): CharSequence? {
+    fun getFromCourierToClientDistanceFormat(currentLocaion: ShgardiLatLng?): CharSequence? {
         currentLocaion ?: return "0.0"
 
         val distance = calcDistanceBetweenTwoLocations(

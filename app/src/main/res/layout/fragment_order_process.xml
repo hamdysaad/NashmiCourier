@@ -8,6 +8,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
+
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/root"
             android:layout_width="match_parent"
@@ -18,7 +19,7 @@
 
             <fragment
                 android:id="@+id/fragment_map_order_process"
-                android:name="com.google.android.gms.maps.SupportMapFragment"
+                android:name="base.shgardi.basestructure.huawei.map_handler.ShgardiMapFragment"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 tools:ignore="FragmentTagUsage" />

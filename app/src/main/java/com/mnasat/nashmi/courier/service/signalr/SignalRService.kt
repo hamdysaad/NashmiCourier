@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.service.signalr
 
 import base.shgardi.basestructure.App_base.auth.Auth
-import base.shgardi.basestructure.App_base.auth.AuthData
 import base.shgardi.basestructure.App_base.data.UnAuthorizeIntercepter
 import base.shgardi.basestructure.data_layer.Resource
 import com.google.android.gms.maps.model.LatLng
@@ -72,7 +71,6 @@ open class SignalRService : KoinComponent {
         var connectionId: String = ""
 
 
-
         //start service from any activity
         @Synchronized
         fun getInstance(): SignalRService? {
@@ -86,7 +84,7 @@ open class SignalRService : KoinComponent {
 
     }
 
-    open fun getConnId(): String?{
+    open fun getConnId(): String? {
         return connectionId
     }
 
@@ -109,13 +107,13 @@ open class SignalRService : KoinComponent {
     }
 
     @Synchronized
-    suspend fun openSocket(count: Int = 0) {
+    fun openSocket(count: Int = 0) {
 
-        if(count > 20 ) return
+        if (count > 20) return
 
         if (auth.getAccessToken().isNullOrEmpty()) return
 
-        if(isConnected()) return
+        if (isConnected()) return
 
         Timber.e("openSocket")
 
@@ -157,7 +155,7 @@ open class SignalRService : KoinComponent {
             Timber.e("Exception message  ${e.message}")
             Timber.e("Exception ${Gson().toJson(e)}")
 
-            if(count < 20 ) onExceptionConnection(e , count + 1)
+            if (count < 20) onExceptionConnection(e, count + 1)
         }
     }
 
@@ -170,7 +168,7 @@ open class SignalRService : KoinComponent {
     }
 
     @Synchronized
-    fun onExceptionConnection(it: java.lang.Exception? , count: Int = 0) {
+    fun onExceptionConnection(it: java.lang.Exception?, count: Int = 0) {
         Timber.e("onExceptionConnection")
         Timber.e("onExceptionConnection ${soketError.toString()}")
         try {
@@ -178,16 +176,16 @@ open class SignalRService : KoinComponent {
                 Timber.e("401")
                 refreshToken(
                         onSuccess = {
-                            GlobalScope.launch(Dispatchers.IO) {  openSocket(count) }
+                            GlobalScope.launch(Dispatchers.IO) { openSocket(count) }
                         })
 
-            } else  GlobalScope.launch(Dispatchers.IO) {  openSocket(count) }
+            } else GlobalScope.launch(Dispatchers.IO) { openSocket(count) }
         } catch (ex: java.lang.Exception) {
             ex.printStackTrace()
         }
     }
 
-    private fun refreshToken(onSuccess: (AuthData?) -> Unit, onFailed: (() -> Unit)? = null) {
+    private fun refreshToken(onSuccess: (Auth?) -> Unit, onFailed: (() -> Unit)? = null) {
         unAuthorizeIntercepter.callRefreshAuthData(onSuccess, onFailed)
     }
 
@@ -223,10 +221,23 @@ open class SignalRService : KoinComponent {
                         return@launch
                     } else {
 
+
+                        if (count > 10) {
+                            onError.invoke(Gson().fromJson(soketError, SocketErrorHandler::class.java)?.message)
+                            return@launch
+                        }
+
+
+                        if (isObjectNotReference(soketError)) {
+                            reconnect()
+                            invokeMethod(event, parameters, onSuccess, onError, count + 1)
+                            return@launch
+                        }
+
                         if (!isConnected() || isUnauthorized(soketError)) {
                             refreshToken(
                                     onSuccess = {
-                                        GlobalScope.launch(Dispatchers.IO) {  openSocket() }
+                                        GlobalScope.launch(Dispatchers.IO) { openSocket() }
                                         invokeMethod(event, parameters, onSuccess, onError, count + 1)
                                     },
                                     onFailed = {
@@ -236,10 +247,6 @@ open class SignalRService : KoinComponent {
                             return@launch
                         }
 
-                        if (count > 10) {
-                            onError.invoke(Gson().fromJson(soketError, SocketErrorHandler::class.java)?.message)
-                            return@launch
-                        }
 
                         openSocket()
                         invokeMethod(event, parameters, onSuccess, onError, count + 1)
@@ -264,9 +271,19 @@ open class SignalRService : KoinComponent {
 
     }
 
+    private fun isObjectNotReference(soketError: JsonObject?): Boolean {
+        try {
+            return Gson().fromJson(soketError, SocketErrorHandler::class.java)?.errorType == 2
+        } catch (ex: java.lang.Exception) {
+            ex.printStackTrace()
+        }
+
+        return false
+    }
+
     private fun isUnauthorized(soketError: JsonObject?): Boolean {
         try {
-            return Gson().fromJson(soketError, SocketErrorHandler::class.java)?.type == 0
+            return Gson().fromJson(soketError, SocketErrorHandler::class.java)?.errorType == 0
         } catch (ex: java.lang.Exception) {
             ex.printStackTrace()
         }

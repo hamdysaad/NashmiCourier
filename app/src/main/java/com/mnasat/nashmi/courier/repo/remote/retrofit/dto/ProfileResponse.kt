@@ -16,6 +16,9 @@ class ProfileResponse() {
         @SerializedName("fullName")
         var fullName: String = ""
 
+        @SerializedName("phoneNumber")
+        var phoneNumber: String = ""
+
         @SerializedName("email")
         var email: String = ""
 
@@ -28,21 +31,23 @@ class ProfileResponse() {
         @SerializedName("profilePicture")
         var profilePicture: String = ""
 
-        @SerializedName("phoneNumber")
-        var phoneNumber: String = ""
-
-        @SerializedName("nationalIdImageUrl")
-        var nationalIdImageUrl: String = ""
-
-        @SerializedName("licenseNumberPicture")
-        var licenseNumberPicture: String = ""
-
-        @SerializedName("nationalIdPicture")
-        var nationalIdPicture: String = ""
+        @SerializedName("id")
+        var id: String = ""
 
         @SerializedName("nationalId")
         var nationalId: String = ""
 
+        @SerializedName("nationalIdImageUrl")
+        var nationalIdImageUrl: String = ""
+
+        @SerializedName("licenseNumber")
+        var licenseNumber: String = ""
+
+        @SerializedName("licenseNumberPicture")
+        var licenseNumberPicture: String = ""
+
+        @SerializedName("photoWithIdImageURL")
+        var photoWithIdImageURL: String = ""
 
     }
 

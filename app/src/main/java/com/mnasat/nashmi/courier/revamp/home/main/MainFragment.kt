@@ -15,7 +15,6 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
 import com.mnasat.nashmi.courier.ui.multiple.other.MainViewPagerAdapter
 import com.mnasat.nashmi.courier.utilis.ARG_SPECIFIC_MAIN_TAB
-import com.mnasat.nashmi.courier.utilis.FusedLocationUtils
 import com.mnasat.nashmi.courier.utilis.getAppLanguage
 import kotlinx.android.synthetic.main.fragment_main.*
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
@@ -68,10 +67,6 @@ class MainFragment : BaseFragment() {
             if (viewPagerMain?.currentItem == HomeTabs.RUNNING_ORDER)
                 viewPagerMain?.currentItem = HomeTabs.ORDER_PANEL
         })
-    }
-
-    private fun sendCurrentLocation(latLng: LatLng?) {
-        orderProcessViewModel.sendUpdateLocation(latLng)
     }
 
     private fun setSpecificTab() {

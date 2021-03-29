@@ -35,6 +35,9 @@ class GeneralConfig {
     @SerializedName("showQuquePaymentMethod")
     var showPaymentType: Boolean = false
 
+    @SerializedName("forceUpdateDriverProfile")
+    var forceUpdateDriverProfile: Boolean = false
+
     @SerializedName("squareSecrets")
     var squareSecrets: List<SquareSecret> = mutableListOf()
 

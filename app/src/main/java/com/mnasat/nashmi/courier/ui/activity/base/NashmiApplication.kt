@@ -2,8 +2,6 @@ package com.mnasat.nashmi.courier.ui.activity.base
 
 
 import android.annotation.SuppressLint
-import android.app.Activity
-import android.app.Application
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.job.JobInfo
@@ -11,7 +9,6 @@ import android.app.job.JobScheduler
 import android.content.ComponentName
 import android.content.Context
 import android.os.Build
-import android.os.Bundle
 import androidx.annotation.RequiresApi
 import base.shgardi.basestructure.App_base.data.ApiConstants
 import com.appizona.yehiahd.fastsave.FastSave
@@ -24,7 +21,6 @@ import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.fcm.FCMManager.subscribeMainTopic
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
-import com.mnasat.nashmi.courier.revamp.base_integration.AppBase
 import com.mnasat.nashmi.courier.revamp.base_integration.LifecycleApp
 import com.mnasat.nashmi.courier.service.signalr.connectivity.NetworkSchedulerService
 import com.mnasat.nashmi.courier.utilis.CHANNEL_ID
@@ -51,7 +47,7 @@ class NashmiApplication : LifecycleApp() {
     override fun onCreate() {
         super.onCreate()
 
-        Timber.e( ApiConstants.getBaseUrl())
+        Timber.e(ApiConstants.getBaseUrl())
 
         FastSave.init(applicationContext)
         NotificationPrefs.init(applicationContext)
@@ -81,6 +77,7 @@ class NashmiApplication : LifecycleApp() {
                         InstabugInvocationEvent.SHAKE)
                 .build()
     }
+
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private fun scheduleNetworkAlarmJob() {
         val myJob = JobInfo.Builder(0, ComponentName(this, NetworkSchedulerService::class.java))

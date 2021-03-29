@@ -14,12 +14,13 @@ import com.mnasat.nashmi.courier.revamp.order.order_steps.OrderDeliveringStep
 import com.mnasat.nashmi.courier.revamp.order.order_steps.OrderPickupStep
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
+import com.mnasat.nashmi.courier.utilis.SingleLiveEvent
 import timber.log.Timber
 
 class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService) {
 
 
-    val orderRefreshLivedata = MutableLiveData<AbstractOrderStep?>()
+    val orderRefreshLivedata = SingleLiveEvent<AbstractOrderStep?>()
 
     private var currentStep: AbstractOrderStep? = null
 
@@ -178,7 +179,6 @@ class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService)
     }
 
     fun sendUpdateLocation(request: SendDriverLocationModel) {
-        signalRService.invokeMethod(UPDATE_DRIVER_LOCATION, request.apply { orderId = currentStep?.orderModel?.id }, {}, {})
     }
 
     fun cancelOrderBySocket(it: CancelOrderModel): LiveData<Resource<Boolean?>> {
