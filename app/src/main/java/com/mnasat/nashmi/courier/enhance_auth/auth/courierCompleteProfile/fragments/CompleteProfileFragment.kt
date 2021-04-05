@@ -134,6 +134,11 @@ class CompleteProfileFragment : BaseFragment<FragmentCompleteProfileBinding>() {
             binding.etFullName.requestFocus()
             return false
         }
+        if (binding.etFullName.text?.length ?: 0 > 50) {
+            binding.etFullName.error = getString(R.string.maximum_50_letter)
+            binding.etFullName.requestFocus()
+            return false
+        }
         if (binding.etFullName.text?.matches("[A-Za-z ]*".toRegex()) == false
             && binding.etFullName.text?.matches("[ ء-ي]*".toRegex()) == false
         ) {
