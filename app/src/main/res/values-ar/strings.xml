@@ -689,5 +689,6 @@
     <string name="welcome_message_review_success">مرحبا ، %sأنت مندوب معتمد الآن ، تهانينا\nأستمتع بأستخدام تطبيق شقردي \nابدأ أستخدام شقردي</string>
     <string name="user_activated">مبروك تم تفعيل حسابك</string>
     <string name="user_deactived_msg">عفواً تم ايقاف حسابك من فضلك تواصل مع الدعم</string>
+    <string name="order_price_range">متوسط سعر الطلب</string>
 
 </resources>

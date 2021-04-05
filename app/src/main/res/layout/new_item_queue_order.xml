@@ -564,6 +564,11 @@
                 app:layout_constraintStart_toEndOf="@+id/cl_payment"
                 app:layout_constraintTop_toTopOf="@+id/cl_payment" />
 
+            <include layout="@layout/layout_order_price_range"
+                android:layout_width="0dp"
+                android:visibility="gone"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"/>
 
         </LinearLayout>
 

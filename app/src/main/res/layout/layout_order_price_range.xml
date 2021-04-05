@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingTop="3dp"
+        android:paddingStart="2dp"
+        android:paddingEnd="2dp"
+        android:text="@string/order_price_range"
+        android:textAlignment="center"
+        android:textColor="@color/outer_space_2"
+        android:textSize="@dimen/_8ssp" />
+
+    <TextView
+        android:id="@+id/tv_order_price_range"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingTop="3dp"
+        android:paddingStart="2dp"
+        android:paddingEnd="2dp"
+        android:paddingBottom="3dp"
+        android:padding="5dp"
+        android:layout_gravity="center_horizontal"
+        android:textAlignment="center"
+        android:textColor="@color/dark_jungle_green"
+        android:textSize="@dimen/_9ssp"
+        tools:text="200 to 500" />
+</LinearLayout>

@@ -665,6 +665,7 @@
     <string name="welcome_message_review_success">Welcome, %s,You are a verified courier now, Congrats!\nEnjoy using Shgardi app\nStart Shgardi Button.</string>
     <string name="user_activated">Congratulation, You are activated</string>
     <string name="user_deactived_msg">Sorry!!,You are deactivated please contact with support</string>
+    <string name="order_price_range">Order Price Range</string>
 
 </resources>
 
