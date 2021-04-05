@@ -21,6 +21,7 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.RecyclerView
+import base.shgardi.basestructure.utils.ImageHandlerSelection
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
@@ -88,6 +89,8 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
     var y1Coordinate: Float = 0.0f
     var y2Coordinate: Float = 0.0f
 
+    private var chatImageHandlerSelection: ImageHandlerSelection? = null
+
     override val coroutineContext: CoroutineContext
         get() = mJob + Dispatchers.Main
 
@@ -119,7 +122,7 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
             linear_voice_note.setBackgroundResource(R.drawable.voice_record_gradient_bg_ar)
         }
 
-
+        initImageHandler()
         sessionInfo = getSessionInfo()
 
         model.getChat(sessionInfo)
@@ -228,7 +231,8 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
 
 
         ib_image_support_chat_horizontal.setOnClickListener {
-            openPickupImageDialog(this, requireActivity())
+            chatImageHandlerSelection?.openPickupImageDialog()
+
         }
 
         ib_location_support_chat_horizontal.setOnClickListener {
@@ -236,7 +240,8 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
         }
 
         ib_image_support_chat_vertical.setOnClickListener {
-            openPickupImageDialog(this, requireActivity())
+            chatImageHandlerSelection?.openPickupImageDialog()
+
         }
 
         ib_location_support_chat_vertical.setOnClickListener {
@@ -342,6 +347,26 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
             mAdapter?.player!!.pause()
         } catch (e: Exception) {
         }
+    }
+
+    private fun initImageHandler() {
+        chatImageHandlerSelection = ImageHandlerSelection(
+                fragment = this@SupportChatFragment,
+                imageView = null,
+                onImageSelectedCallback = {
+                    if (NetworkingUtils.isNetworkConnected) {
+                        val req = SendMessageRequest()
+                        req.chatSessionId = sessionInfo.id
+                        req.imageBase64 = it?.toBase64() ?: ""
+                        req.type = MessageResponse.IMAGE
+                        showDialogLoading()
+                        socketViewModel.sendMessage(req)
+
+                    } else {
+                        Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+                    }
+                }
+        )
     }
 
     private fun initVoiceFooter() {
@@ -469,51 +494,6 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
         }
     }
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, intent: Intent?) {
-        if (resultCode != Activity.RESULT_OK) {
-            return
-        }
-
-        super.onActivityResult(requestCode, resultCode, intent)
-
-
-        when (requestCode) {
-            RC_OPEN_GALLERY -> {
-                val bitmap: Bitmap? = getImageFromGallery(requireActivity(), intent)
-                if (bitmap == null) {
-                    Toast.makeText(context, "invalid image", Toast.LENGTH_SHORT).show()
-                    return
-                }
-
-                val req = SendMessageRequest()
-                req.chatSessionId = sessionInfo.id
-                req.imageBase64 = encodeBitmapToBase64(bitmap)!!
-                req.type = MessageResponse.IMAGE
-                showDialogLoading()
-                socketViewModel.sendMessage(req)
-
-
-            }
-            else -> EasyImage.handleActivityResult(requestCode, resultCode, intent, activity, object : DefaultCallback() {
-                override fun onImagePickerError(e: Exception?, source: EasyImage.ImageSource?, type: Int) {
-                    e!!.printStackTrace()
-                }
-
-                override fun onImagesPicked(imageFiles: List<File>, source: EasyImage.ImageSource, easyImageType: Int) {
-                    val imagePath = imageFiles[0].absoluteFile.toString()
-                    val base64Image = encodeToBase64(imagePath)
-
-                    val req = SendMessageRequest()
-                    req.chatSessionId = sessionInfo.id
-                    req.imageBase64 = base64Image!!
-                    req.type = MessageResponse.IMAGE
-                    showDialogLoading()
-                    socketViewModel.sendMessage(req)
-                }
-            })
-        }
-
-    }
 
     private fun stopRecorder() {
         try {

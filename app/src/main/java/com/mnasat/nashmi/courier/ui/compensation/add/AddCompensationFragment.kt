@@ -1,37 +1,32 @@
 package com.mnasat.nashmi.courier.ui.compensation.add
 
 
-import android.app.Activity
-import android.content.Intent
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
+import base.shgardi.basestructure.utils.ImageHandlerSelection
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.compensation.activity.CompensationActivity
 import com.mnasat.nashmi.courier.ui.compensation.bean.*
 import com.mnasat.nashmi.courier.ui.compensation.ordersDialog.SelectOrderDialog
 import com.mnasat.nashmi.courier.ui.compensation.policyDialog.CompensationPolicyDialog
 import com.mnasat.nashmi.courier.ui.compensation.successDialog.CompensationSentDialog
-import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
-import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.utilis.checkInternet
+import com.mnasat.nashmi.courier.utilis.doToast
 import kotlinx.android.synthetic.main.fragment_add_compensation.*
 import kotlinx.android.synthetic.main.layout_compensation_attached_images.*
 import kotlinx.android.synthetic.main.layout_compensation_questions.*
 import kotlinx.android.synthetic.main.layout_compensation_select_image.*
 import kotlinx.android.synthetic.main.layout_header_compensation.*
-import pl.aprilapps.easyphotopicker.DefaultCallback
-import pl.aprilapps.easyphotopicker.EasyImage
-import java.io.File
 import java.util.*
 
 
@@ -45,6 +40,15 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
     private var compensation = CompensationItem()
     val model by viewModels<AddCompensationViewModel>()
 
+    private var imageHandlerExtraInvoice: ImageHandlerSelection? = null
+    private var imageHandlerExtraStore: ImageHandlerSelection? = null
+    private var imageHandlerExtraOrder: ImageHandlerSelection? = null
+
+
+    private var imageHandlerExtra1: ImageHandlerSelection? = null
+    private var imageHandlerExtra2: ImageHandlerSelection? = null
+    private var imageHandlerExtra3: ImageHandlerSelection? = null
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         return inflater.inflate(R.layout.fragment_add_compensation, container, false)
@@ -52,7 +56,6 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
 
         initHeader()
 
@@ -72,10 +75,10 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
 
     private fun initOrderNumberDialog() {
         LinearSelectCompensationOrderNumber.setOnClickListener {
-            if (!checkInternet(context!!))
+            if (!checkInternet(requireContext()))
                 return@setOnClickListener
 
-            SelectOrderDialog().showDialog(this, activity!!, object : SelectOrderDialog.SelectOrderNumberListener {
+            SelectOrderDialog().showDialog(this, requireActivity(), object : SelectOrderDialog.SelectOrderNumberListener {
                 override fun onSelectOrderNumber(orderItem: OrderItem) {
                     tvSelectedOrderNumber.text = orderItem.orderNumber
                     compensation.orderNumber = orderItem.orderNumber
@@ -86,23 +89,86 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
         }
     }
 
+
     private fun initOtherImageSelection() {
+
+        imageHandlerExtraInvoice = ImageHandlerSelection(
+                fragment = this@AddCompensationFragment,
+                imageView = uploadCompensationInvoiceImage,
+                onImageSelectedCallback = {
+                    removeCompensationInvoiceImage.isVisible = true
+                    saveImage(it?.toBase64() ?: "", ImageType.INVOICE)
+
+
+                }
+        )
+
+        imageHandlerExtraStore = ImageHandlerSelection(
+                fragment = this@AddCompensationFragment,
+                imageView = uploadCompensationStoreImage,
+                onImageSelectedCallback = {
+                    removeCompensationStoreImage.isVisible = true
+                    saveImage(it?.toBase64() ?: "", ImageType.STORE)
+
+
+                }
+        )
+        imageHandlerExtraOrder = ImageHandlerSelection(
+                fragment = this@AddCompensationFragment,
+                imageView = uploadCompensationOrderImage,
+                onImageSelectedCallback = {
+                    removeCompensationOrderImage.isVisible = true
+                    saveImage(it?.toBase64() ?: "", ImageType.ORDER)
+
+
+                }
+        )
+        imageHandlerExtra1 = ImageHandlerSelection(
+                fragment = this@AddCompensationFragment,
+                imageView = uploadOtherImage1,
+                onImageSelectedCallback = {
+                    removeOtherImage1.isVisible = true
+                    saveImage(it?.toBase64() ?: "", ImageType.OTHER)
+
+                }
+        )
+        imageHandlerExtra2 = ImageHandlerSelection(
+                fragment = this@AddCompensationFragment,
+                imageView = uploadOtherImage2,
+                onImageSelectedCallback = {
+                    removeOtherImage2.isVisible = true
+                    saveImage(it?.toBase64() ?: "", ImageType.OTHER)
+
+                }
+        )
+        imageHandlerExtra3 = ImageHandlerSelection(
+                fragment = this@AddCompensationFragment,
+                imageView = uploadOtherImage3,
+                onImageSelectedCallback = {
+                    removeOtherImage3.isVisible = true
+                    saveImage(it?.toBase64() ?: "", ImageType.OTHER)
+
+                }
+        )
+
+
         uploadOtherImage1.setOnClickListener {
             imageType = ImageType.OTHER
             otherImageType = OtherImageType.ONE
-            openPickupImageDialog(this, activity!!)
+            imageHandlerExtra1?.openPickupImageDialog()
+
         }
 
         uploadOtherImage2.setOnClickListener {
             imageType = ImageType.OTHER
             otherImageType = OtherImageType.TWO
-            openPickupImageDialog(this, activity!!)
+            imageHandlerExtra2?.openPickupImageDialog()
         }
 
         uploadOtherImage3.setOnClickListener {
             imageType = ImageType.OTHER
             otherImageType = OtherImageType.THREE
-            openPickupImageDialog(this, activity!!)
+            imageHandlerExtra3?.openPickupImageDialog()
         }
 
         removeOtherImage1.setOnClickListener {
@@ -130,7 +196,6 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
             return
 
 
-
         if (compensation.type == CompensationType.ORDER_AMOUNT && !checkAmountValidation()) {
             return
         }
@@ -148,19 +213,19 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
         compensation.notes = etCompensationNote.text.toString().trim()
 
         model.createCompensation(compensation)
-        model.createLiveData.observe(this, androidx.lifecycle.Observer {
-            CompensationSentDialog().showDialog(activity!!, it.response.compensationNumber, this)
+        model.createLiveData.observe(viewLifecycleOwner, androidx.lifecycle.Observer {
+            CompensationSentDialog().showDialog(requireActivity(), it.response.compensationNumber, this)
         })
 
-        model.createCompensationError.observe(this, androidx.lifecycle.Observer {
-            doToast(context!!, getString(R.string.this_order_has_compensation_already))
+        model.createCompensationError.observe(viewLifecycleOwner, androidx.lifecycle.Observer {
+            doToast(requireContext(), getString(R.string.this_order_has_compensation_already))
         })
     }
 
     private fun checkOtherValidation(): Boolean {
         if (compensation.images.isEmpty()) {
             YoYo.with(Techniques.Shake).duration(500).playOn(cardUploadOtherImage1)
-            doToast(context!!, getString(R.string.upload_at_least_one_image))
+            doToast(requireContext(), getString(R.string.upload_at_least_one_image))
             return false
         }
 
@@ -180,7 +245,7 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
         if (compensation.images.isEmpty()) {
             YoYo.with(Techniques.Shake).duration(500).playOn(linearCompensationInvoiceImage)
             YoYo.with(Techniques.Shake).duration(500).playOn(linearCompensationOrderImage)
-            doToast(context!!, getString(R.string.invoice_image_and_store_image_is_mandatory))
+            doToast(requireContext(), getString(R.string.invoice_image_and_store_image_is_mandatory))
             return false
         }
 
@@ -199,13 +264,13 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
     }
 
     private fun checkGeneralValidation(): Boolean {
-        if (!checkInternet(context!!))
+        if (!checkInternet(requireContext()))
             return false
 
         if (compensation.orderId.isEmpty()) {
             scrollViewAddCompensation.scrollTo(0, tvSelectCompensationOrderNumber.top)
             YoYo.with(Techniques.Shake).duration(500).playOn(LinearSelectCompensationOrderNumber)
-            doToast(context!!, getString(R.string.please_select_order_id))
+            doToast(requireContext(), getString(R.string.please_select_order_id))
             return false
         }
 
@@ -214,7 +279,7 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
 
     private fun getQuestions() {
         model.getQuestions(compensation.type)
-        model.questionsLiveData.observe(this, androidx.lifecycle.Observer {
+        model.questionsLiveData.observe(viewLifecycleOwner, androidx.lifecycle.Observer {
             questions.clear()
             questions.addAll(it)
             questionsAdapter!!.notifyDataSetChanged()
@@ -225,10 +290,10 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
     private fun initHeader() {
         ivNewCompensation.setImageResource(R.drawable.icon_feather_info)
         ivNewCompensation.setOnClickListener {
-            if (!checkInternet(context!!))
+            if (!checkInternet(requireContext()))
                 return@setOnClickListener
 
-            CompensationPolicyDialog().showDialog(this, activity!!)
+            CompensationPolicyDialog().showDialog(this, requireActivity())
         }
 
         btnSubmitCompensation.setOnClickListener {
@@ -237,108 +302,27 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
 
     }
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, intent: Intent?) {
-        if (resultCode != Activity.RESULT_OK) {
-            return
-        }
 
-        super.onActivityResult(requestCode, resultCode, intent)
-
-
-        when (requestCode) {
-            RC_OPEN_GALLERY -> {
-                val bitmap: Bitmap? = getImageFromGallery(this.activity!!, intent)
-                if (bitmap == null) {
-                    Toast.makeText(context, "invalid image", Toast.LENGTH_SHORT).show()
-                    return
-                }
-                setSelectedImage(bitmap)
-            }
-            else -> EasyImage.handleActivityResult(requestCode, resultCode, intent, activity, object : DefaultCallback() {
-                override fun onImagePickerError(e: Exception?, source: EasyImage.ImageSource?, type: Int) {
-                    e!!.printStackTrace()
-                }
-
-                override fun onImagesPicked(imageFiles: List<File>, source: EasyImage.ImageSource, easyImageType: Int) {
-                    val imagePath = imageFiles[0].absoluteFile.toString()
-                    var bitmap = BitmapFactory.decodeFile(imagePath)
-                    bitmap = BitmapUtils.rotateBitmap(imagePath, bitmap)
-                    setSelectedImage(bitmap)
-                }
-            })
-        }
-
-    }
-
-    private fun setSelectedImage(bitmap: Bitmap) {
-
-        when (imageType) {
-            ImageType.INVOICE -> {
-                uploadCompensationInvoiceImage.setImageBitmap(bitmap)
-                removeCompensationInvoiceImage.visibility = View.VISIBLE
-                saveImage(bitmap, ImageType.INVOICE)
-            }
-
-            ImageType.STORE -> {
-                uploadCompensationStoreImage.setImageBitmap(bitmap)
-                removeCompensationStoreImage.visibility = View.VISIBLE
-                saveImage(bitmap, ImageType.STORE)
-            }
-
-            ImageType.ORDER -> {
-                uploadCompensationOrderImage.setImageBitmap(bitmap)
-                removeCompensationOrderImage.visibility = View.VISIBLE
-                saveImage(bitmap, ImageType.ORDER)
-            }
-
-            ImageType.OTHER -> {
-                when (otherImageType) {
-                    OtherImageType.ONE -> {
-                        uploadOtherImage1.setImageBitmap(bitmap)
-                        removeOtherImage1.visibility = View.VISIBLE
-                        saveImage(bitmap, ImageType.OTHER)
-                    }
-
-                    OtherImageType.TWO -> {
-                        uploadOtherImage2.setImageBitmap(bitmap)
-                        removeOtherImage2.visibility = View.VISIBLE
-                        saveImage(bitmap, ImageType.OTHER)
-                    }
-
-                    OtherImageType.THREE -> {
-                        uploadOtherImage3.setImageBitmap(bitmap)
-                        removeOtherImage3.visibility = View.VISIBLE
-                        saveImage(bitmap, ImageType.OTHER)
-                    }
-                }
-
-            }
-            else -> return
-        }
-
-
-    }
-
-    private fun saveImage(bitmap: Bitmap, ImageType: Int) {
+    private fun saveImage(bitmap64: String?, ImageType: Int) {
         val compensationImage = CompensationImage()
         compensationImage.id = ImageType
-        compensationImage.base64 = encodeBitmapToBase64(bitmap)!!
+        compensationImage.base64 = bitmap64 ?: ""
         compensation.images.add(compensationImage)
     }
 
     private fun initImageSelection() {
         uploadCompensationInvoiceImage.setOnClickListener {
-            openPickupImageDialog(this, activity!!)
+            imageHandlerExtraInvoice?.openPickupImageDialog()
             imageType = ImageType.INVOICE
         }
 
         uploadCompensationStoreImage.setOnClickListener {
-            openPickupImageDialog(this, activity!!)
+            imageHandlerExtraStore?.openPickupImageDialog()
             imageType = ImageType.STORE
         }
 
         uploadCompensationOrderImage.setOnClickListener {
-            openPickupImageDialog(this, activity!!)
+            imageHandlerExtraOrder?.openPickupImageDialog()
             imageType = ImageType.ORDER
         }
 
@@ -375,8 +359,8 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
 
     private fun initTabs() {
 
-        tvCompensationTabDeliveryFee.setTextColor(ContextCompat.getColor(context!!, R.color.white))
-        tvCompensationTabDeliveryFee.setBackgroundColor(ContextCompat.getColor(context!!, R.color.yellow_orange))
+        tvCompensationTabDeliveryFee.setTextColor(ContextCompat.getColor(requireContext(), R.color.white))
+        tvCompensationTabDeliveryFee.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.yellow_orange))
         compensation.type = CompensationType.DELIVERY_FEE
         include_select_image_compensation_add.visibility = View.VISIBLE
         tvOtherImageTitle.text = getString(R.string.upload_images)
@@ -394,7 +378,7 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
         })
 
         ivBackCompensation.setOnClickListener {
-            activity!!.onBackPressed()
+            requireActivity().onBackPressed()
         }
 
         tvCompensationTabOther.setOnClickListener {
@@ -403,7 +387,7 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
             include_questions_compensation_add.visibility = View.GONE
             includeUploadOtherImage.visibility = View.VISIBLE
             include_select_image_compensation_add.visibility = View.GONE
-            tvCompensationTabOther.setTextColor(ContextCompat.getColor(context!!, R.color.white))
+            tvCompensationTabOther.setTextColor(ContextCompat.getColor(requireContext(), R.color.white))
             if (Locale.getDefault().language == "ar") {
                 tvCompensationTabOther.setBackgroundResource(R.drawable.curved_yellow_bg_right)
             } else {
@@ -425,8 +409,8 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
             include_questions_compensation_add.visibility = View.VISIBLE
             includeUploadOtherImage.visibility = View.GONE
             include_select_image_compensation_add.visibility = View.VISIBLE
-            tvCompensationTabDeliveryFee.setTextColor(ContextCompat.getColor(context!!, R.color.white))
-            tvCompensationTabDeliveryFee.setBackgroundColor(ContextCompat.getColor(context!!, R.color.yellow_orange))
+            tvCompensationTabDeliveryFee.setTextColor(ContextCompat.getColor(requireContext(), R.color.white))
+            tvCompensationTabDeliveryFee.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.yellow_orange))
             resetAttachedImage()
             resetQuestions()
 
@@ -440,7 +424,7 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
             includeUploadOtherImage.visibility = View.GONE
             include_select_image_compensation_add.visibility = View.VISIBLE
 
-            tvCompensationTabOrderAmount.setTextColor(ContextCompat.getColor(context!!, R.color.white))
+            tvCompensationTabOrderAmount.setTextColor(ContextCompat.getColor(requireContext(), R.color.white))
             if (Locale.getDefault().language == "ar") {
                 tvCompensationTabOrderAmount.setBackgroundResource(R.drawable.curved_yellow_bg_left)
             } else {
@@ -472,23 +456,23 @@ class AddCompensationFragment : BaseFragment(), CompensationQuestionAdapter.OnAn
     private fun initQuestionsAdapter() {
         questions.clear()
         layoutManager = LinearLayoutManager(activity)
-        questionsAdapter = CompensationQuestionAdapter(questions, context!!, this)
+        questionsAdapter = CompensationQuestionAdapter(questions, requireContext(), this)
         rvCompensationQuestionsList.layoutManager = layoutManager
         rvCompensationQuestionsList.setHasFixedSize(true)
         rvCompensationQuestionsList.adapter = questionsAdapter
     }
 
     private fun invalidateTabs() {
-        tvCompensationTabOther.setTextColor(ContextCompat.getColor(context!!, R.color.dimgray))
-        tvCompensationTabDeliveryFee.setTextColor(ContextCompat.getColor(context!!, R.color.dimgray))
-        tvCompensationTabOrderAmount.setTextColor(ContextCompat.getColor(context!!, R.color.dimgray))
+        tvCompensationTabOther.setTextColor(ContextCompat.getColor(requireContext(), R.color.dimgray))
+        tvCompensationTabDeliveryFee.setTextColor(ContextCompat.getColor(requireContext(), R.color.dimgray))
+        tvCompensationTabOrderAmount.setTextColor(ContextCompat.getColor(requireContext(), R.color.dimgray))
 
 
         compensation.images.clear()
         compensation.notes = ""
         etCompensationNote.text.clear()
 
-        tvCompensationTabDeliveryFee.setBackgroundColor(ContextCompat.getColor(context!!, R.color.white))
+        tvCompensationTabDeliveryFee.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.white))
 
         if (Locale.getDefault().language == "ar") {
             tvCompensationTabOrderAmount.setBackgroundResource(R.drawable.curved_white_bg_left)
