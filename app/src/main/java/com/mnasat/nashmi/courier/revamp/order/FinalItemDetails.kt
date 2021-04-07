@@ -21,6 +21,7 @@ data class ItemDetailsModel(
 @Parcelize
 data class ItemModel(
         var id: String? = "",
+        var price :Double? = 0.0,
         var localizedName: LocalizedName? = LocalizedName()
 ) : Parcelable
 
