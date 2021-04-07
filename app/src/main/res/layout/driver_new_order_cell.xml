@@ -588,8 +588,14 @@
                             </androidx.constraintlayout.widget.ConstraintLayout>
 
                         </LinearLayout>
-
+                        <include layout="@layout/layout_order_price_range"
+                            android:layout_width="0dp"
+                            android:id="@+id/include_layout_order_range"
+                            android:visibility="gone"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="2"/>
                         <TextView
+                            android:id="@+id/tvFeesAreYours"
                             android:layout_width="0dp"
                             android:layout_height="match_parent"
                             android:layout_gravity="center_vertical"

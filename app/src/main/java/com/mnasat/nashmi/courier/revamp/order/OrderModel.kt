@@ -5,8 +5,10 @@ import android.os.Parcelable
 import android.view.View
 import android.widget.TextView
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
-import com.google.android.gms.maps.model.LatLng
 import com.google.gson.annotations.SerializedName
+import com.mnasat.nashmi.courier.PriceRanges.RangeA
+import com.mnasat.nashmi.courier.PriceRanges.RangeB
+import com.mnasat.nashmi.courier.PriceRanges.RangeC
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.PaymentType
 import com.mnasat.nashmi.courier.utilis.calcDistanceBetweenTwoLocations
@@ -119,7 +121,10 @@ open class OrderModel(
         var paymentType: Int = 0,
 
         @SerializedName(alternate = arrayOf("BySupport"), value = "bySupport")
-        var orderUpdateBySupport: Boolean = false
+        var orderUpdateBySupport: Boolean = false,
+
+        @SerializedName(alternate = arrayOf("EstimatingOrderPrice"), value = "estimatingOrderPrice")
+        var estimatingOrderPrice: Int? = null
 
 ) : Serializable, Parcelable {
 
@@ -140,7 +145,7 @@ open class OrderModel(
     }
 
     fun getFromStoreToClientDistanceFormat(): CharSequence? {
-        return String.format(Locale.ENGLISH,"%.1f", distanceTimesR)
+        return String.format(Locale.ENGLISH, "%.1f", distanceTimesR)
     }
 
     fun getFromCourierToStoreDistanceFormat(currentLocaion: ShgardiLatLng?): CharSequence? {
@@ -155,7 +160,7 @@ open class OrderModel(
         )
 
 
-        return String.format(Locale.ENGLISH,"%.1f", distance)
+        return String.format(Locale.ENGLISH, "%.1f", distance)
     }
 
     fun getFromCourierToClientDistanceFormat(currentLocaion: ShgardiLatLng?): CharSequence? {
@@ -169,7 +174,7 @@ open class OrderModel(
         )
 
 
-        return String.format(Locale.ENGLISH,"%.1f", distance)
+        return String.format(Locale.ENGLISH, "%.1f", distance)
     }
 
     fun getOrderTypeEnum(): OrderType = when (orderType) {
@@ -281,9 +286,18 @@ open class OrderModel(
                 ?: 0.0) <= 0.0) && paymentType in listOf(PaymentType.NWallet, PaymentType.Online))
     }
 
-    fun isOrderSysInteg(): Boolean{
+    fun isOrderSysInteg(): Boolean {
         return orderType in listOf(OrderType.SYSTEM_INTEGRATION.type, OrderType.SYSTEM_INTEGRATION_CASH.type,
                 OrderType.SYSTEM_INTEGRATION_CASH_SILENT.type, OrderType.SYSTEM_INTEGRATION_SILENT.type)
+    }
+
+    fun extractOrderPriceRange(context: Context?): String? {
+        return when (estimatingOrderPrice) {
+            RangeA -> context?.getString(R.string.less_than_100_sar)
+            RangeB -> context?.getString(R.string._200_300_sar)
+            RangeC -> context?.getString(R.string._300_400_sar)
+            else -> context?.getString(R.string.more_than_500_sar)
+        }
     }
 
 }

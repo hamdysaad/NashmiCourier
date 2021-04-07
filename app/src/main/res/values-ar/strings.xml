@@ -690,5 +690,8 @@
     <string name="user_activated">مبروك تم تفعيل حسابك</string>
     <string name="user_deactived_msg">عفواً تم ايقاف حسابك من فضلك تواصل مع الدعم</string>
     <string name="order_price_range">متوسط سعر الطلب</string>
-
+    <string name="less_than_100_sar">أقل من 100 ريال</string>
+    <string name="_200_300_sar">200-300 ريال</string>
+    <string name="_300_400_sar">300-400 ريال</string>
+    <string name="more_than_500_sar">أكثر من 500 ريال</string>
 </resources>

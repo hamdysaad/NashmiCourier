@@ -17,7 +17,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.huawei.map_handler.*
-import base.shgardi.basestructure.wallet.WalletVM
 import com.google.maps.android.heatmaps.HeatmapTileProvider
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.GeneralConfig
@@ -29,7 +28,6 @@ import com.mnasat.nashmi.courier.revamp.charge_wallet.CourierChargeWalletActivit
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.OrderStateEnum
 import com.mnasat.nashmi.courier.revamp.order.order_process.OrderDetailsAdapter
-import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.dialogs.DisallowedToAcceptOrderDialog
 import com.mnasat.nashmi.courier.ui.dialogs.LocationDeterminedLaterDialog
@@ -37,9 +35,9 @@ import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import kotlinx.android.synthetic.main.fragment_home.*
+import kotlinx.android.synthetic.main.layout_order_price_range.*
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
-import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 import java.util.*
 
@@ -154,6 +152,13 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
         setImage(clientProfilePic, iv_user as ImageView, requireContext())
         val pickupGeoLocation = orderModel.pickupLocationDetails
         tvLocationName.text = pickupGeoLocation
+
+        if (orderModel.estimatingOrderPrice != null) {
+            tvFeesAreYours.visibility = View.GONE
+            include_layout_order_range.visibility = View.VISIBLE
+            tv_order_price_range.text = orderModel.extractOrderPriceRange(requireContext())
+
+        }
 
     }
 
@@ -361,7 +366,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
                 map?.uiSettingsIsCompassEnabled(false)
                 //setMapStyle(map, requireActivity())
 
-                model.currentLocation.observe(viewLifecycleOwner){ location ->
+                model.currentLocation.observe(viewLifecycleOwner) { location ->
                     location?.let {
                         currentLatLng = ShgardiLatLng(it.latitude, it.longitude)
                         updateMap()
@@ -556,7 +561,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
 
         getDriverStatusLiveData()?.observe(viewLifecycleOwner, Observer {
             it ?: return@Observer
-            checkOnlineStatus(it.data?: false)
+            checkOnlineStatus(it.data ?: false)
         })
 
 
