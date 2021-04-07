@@ -13,7 +13,7 @@ data class ItemDetailsModel(
         var additions: MutableList<ItemModel>? = null,
         var options: MutableList<ItemModel>? = null,
         var removes: MutableList<ItemModel>? = null,
-        var skus: MutableList<ItemModel>? = null
+        var skus: MutableList<ItemSkus>? = null
 ) : Parcelable {
     fun getName(): String? = "${info?.getName()} ${skus?.get(0)?.localizedName?.getName()}"
 }
@@ -21,8 +21,17 @@ data class ItemDetailsModel(
 @Parcelize
 data class ItemModel(
         var id: String? = "",
-        var price :Double? = 0.0,
+        var price: Double? = 0.0,
         var localizedName: LocalizedName? = LocalizedName()
+) : Parcelable
+
+@Parcelize
+data class ItemSkus(
+        var localizedName: LocalizedName? = LocalizedName(),
+        var id: String? = "",
+        var price: Double? = 0.0,
+        var priceAfterDiscount: Double? = 0.0,
+        var hasDiscount: Boolean? = false
 ) : Parcelable
 
 @Parcelize
