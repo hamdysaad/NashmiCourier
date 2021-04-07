@@ -62,10 +62,7 @@
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
             android:resource="@mipmap/ic_launcher" />
-        <!--
- Set color used with incoming notification messages. This is used when no color is set for the incoming
-             notification message. See README(https://goo.gl/6BKBk7) for more.
-        -->
+
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_color"
             android:resource="@color/colorAccent" />
@@ -73,15 +70,7 @@
         <activity android:name=".ui.activity.bank.CreateBankAccount" />
         <activity android:name=".ui.activity.photoviewer.PhotoViewActivity" />
         <activity android:name=".ui.activity.suggest_complain.SuggestAndComplainActivity" />
-        <activity android:name=".ui.activity.order_details.OrderDetailsActivity" />
         <activity android:name=".ui.activity.LocationPermissionActivity" />
-        <activity android:name=".newest_login.MainAuthActivity">
-            <!--            <intent-filter>-->
-            <!--                <action android:name="android.intent.action.MAIN" />-->
-
-            <!--                <category android:name="android.intent.category.LAUNCHER" />-->
-            <!--            </intent-filter>-->
-        </activity>
 
         <uses-library
             android:name="org.apache.http.legacy"
@@ -162,9 +151,7 @@
                 <action android:name="com.huawei.push.action.MESSAGING_EVENT" />
             </intent-filter>
         </service>
-        <service
-            android:name=".ui.supportChat.socket.SupportChatSocketService"
-            android:enabled="true" />
+
 
         <activity android:name=".ui.activity.PendingActivity" />
         <activity android:name=".ui.activity.Test" />
@@ -174,14 +161,7 @@
         <activity android:name=".ui.activity.forceUpdate.ForceUpdateActivity" />
         <activity android:name=".ui.fragment.wallet.transaction.TransactionDetailsActivity" />
         <activity android:name=".ui.supportChat.ui.activity.SupportChatActivity" />
-        <activity
-            android:name=".ui.activity.login.LoginActivity"
-            android:label="Login" />
-        <activity android:name=".ui.activity.auth.set_user_password.SetPasswordActivity" />
-        <activity android:name=".ui.activity.verification.VerificationActivity" /> <!-- android:launchMode="singleInstance" -->
-        <activity android:name=".ui.activity.auth.change_phone_number.ChangePhoneNumberActivity" />
-        <activity android:name=".ui.activity.auth.create_password.CreatePasswordActivity" />
-        <activity android:name=".ui.activity.completeprofile.CompleteProfileActivity" />
+
         <activity android:name=".revamp.order.put_price.IssueInvoiceActivity"
             android:theme="@style/Theme_AppCompat_Translucent"
             /> <!-- android:launchMode="singleInstance" -->

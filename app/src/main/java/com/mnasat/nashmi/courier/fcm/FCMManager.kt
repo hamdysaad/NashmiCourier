@@ -16,6 +16,7 @@ import com.mnasat.nashmi.courier.utilis.FIREBASE_TOKEN
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import timber.log.Timber
 import java.io.IOException
 import java.util.*
 import kotlin.coroutines.resume
@@ -72,18 +73,20 @@ object FCMManager {
 
     fun getGmsToken(callback: (String) -> Unit) {
 
-        FirebaseInstanceId.getInstance().instanceId
-                .addOnCompleteListener(OnCompleteListener { task ->
-                    if (!task.isSuccessful) {
 
-                        callback.invoke("")
-                    }
+        FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
 
-                    // Get new Instance ID accessToken
-                    val fcmToken = task.result?.token ?: ""
-                    callback.invoke(fcmToken ?: "")
-                })
+            Timber.e("task.result ${task.result}")
 
+            if (!task.isSuccessful) {
+                callback.invoke("")
+                return@addOnCompleteListener
+            }
+
+            // Get new Instance ID accessToken
+            val fcmToken = task.result ?: ""
+            callback.invoke(fcmToken ?: "")
+        }
     }
 
     fun getHmsToken(context: Context, callback: (String) -> Unit) {

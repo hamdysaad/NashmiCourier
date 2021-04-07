@@ -26,8 +26,11 @@ object HsmMessageUtils {
                     if (!TextUtils.isEmpty(token)) {
                         sendRegTokenToServer(token)
                         callback(token)
-
+                        return
                     }
+
+                    callback("")
+
                 } catch (e: ApiException) {
                     e.printStackTrace()
                 }
