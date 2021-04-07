@@ -294,9 +294,9 @@ open class OrderModel(
     fun extractOrderPriceRange(context: Context?): String? {
         return when (estimatingOrderPrice) {
             RangeA -> context?.getString(R.string.less_than_100_sar)
-            RangeB -> context?.getString(R.string._200_300_sar)
-            RangeC -> context?.getString(R.string._300_400_sar)
-            else -> context?.getString(R.string.more_than_500_sar)
+            RangeB -> context?.getString(R.string._100_200_sar)
+            RangeC -> context?.getString(R.string._200_400_sar)
+            else -> context?.getString(R.string.more_than_400_sar)
         }
     }
 
