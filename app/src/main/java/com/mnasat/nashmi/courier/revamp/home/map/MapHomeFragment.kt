@@ -149,7 +149,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
         tvAddressDistance?.text = orderModel.getFromCourierToStoreDistanceFormat(currentLatLng)
 
         //user info
-        setImage(clientProfilePic, iv_user as ImageView, requireContext())
+        if (clientProfilePic.isNotEmpty()) setImage(clientProfilePic, iv_user as ImageView, requireContext())
         val pickupGeoLocation = orderModel.pickupLocationDetails
         tvLocationName.text = pickupGeoLocation
 
