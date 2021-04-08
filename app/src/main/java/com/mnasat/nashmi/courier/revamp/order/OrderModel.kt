@@ -291,6 +291,8 @@ open class OrderModel(
                 OrderType.SYSTEM_INTEGRATION_CASH_SILENT.type, OrderType.SYSTEM_INTEGRATION_SILENT.type)
     }
 
+    fun needEstimatePrice(): Boolean? = orderType in listOf(OrderType.GROCERY.type, OrderType.PHARMACY.type, OrderType.NORMAL.type)
+
     fun extractOrderPriceRange(context: Context?): String? {
         return when (estimatingOrderPrice) {
             RangeA -> context?.getString(R.string.less_than_100_sar)

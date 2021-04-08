@@ -91,10 +91,10 @@ class OrderPanelAdapterV1(
                 llDistanceTo.visibility = View.GONE
             }
 
-            if (item?.orderType in listOf(OrderType.GROCERY, OrderType.PHARMACY, OrderType.NORMAL)) {
+            if (item?.needEstimatePrice() == true) {
                 tv_delivery_value_is_yours.visibility = View.GONE
                 include_layout_order_range.visibility = View.VISIBLE
-                tv_order_price_range.text = item?.extractOrderPriceRange(mContext)
+                tv_order_price_range.text = item.extractOrderPriceRange(mContext)
             } else {
                 tv_delivery_value_is_yours.visibility = View.VISIBLE
                 include_layout_order_range.visibility = View.GONE
