@@ -548,8 +548,14 @@
 
 
             </LinearLayout>
-
+            <include layout="@layout/layout_order_price_range"
+                android:layout_width="0dp"
+                android:id="@+id/include_layout_order_range"
+                android:visibility="gone"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"/>
             <TextView
+                android:id="@+id/tv_delivery_value_is_yours"
                 android:layout_width="0dp"
                 android:layout_weight="2"
                 android:padding="3dp"
