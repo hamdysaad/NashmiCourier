@@ -666,6 +666,9 @@
     <string name="user_activated">Congratulation, You are activated</string>
     <string name="user_deactived_msg">Sorry!!,You are deactivated please contact with support</string>
     <string name="order_price_range">Order Price Range</string>
-
+    <string name="less_than_100_sar">Less than 100 SAR</string>
+    <string name="_100_200_sar">100-200 SAR</string>
+    <string name="_200_400_sar">200- 400 SAR</string>
+    <string name="more_than_400_sar">More than 400 SAR</string>
 </resources>
 
