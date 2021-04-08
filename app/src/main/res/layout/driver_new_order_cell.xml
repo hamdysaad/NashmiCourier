@@ -447,7 +447,7 @@
                             android:layout_height="wrap_content"
                             android:orientation="horizontal"
                             app:layout_constraintBottom_toBottomOf="parent"
-                            app:layout_constraintEnd_toStartOf="@+id/cl_payment"
+                            app:layout_constraintEnd_toStartOf="@+id/view11"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent">
 
@@ -517,8 +517,8 @@
                             android:layout_height="wrap_content"
                             android:orientation="horizontal"
                             app:layout_constraintBottom_toBottomOf="parent"
-                            app:layout_constraintEnd_toStartOf="@+id/tvFeesAreYours"
-                            app:layout_constraintStart_toEndOf="@+id/constraintLayout19"
+                            app:layout_constraintEnd_toStartOf="@+id/view112"
+                            app:layout_constraintStart_toEndOf="@+id/view11"
                             app:layout_constraintTop_toTopOf="parent"
                             app:layout_constraintVertical_bias="0.545">
 
@@ -565,6 +565,19 @@
 
                         </LinearLayout>
 
+                        <View
+                            android:id="@+id/view112"
+                            android:layout_width="2dp"
+                            android:layout_height="25dp"
+                            android:layout_margin="10dp"
+                            android:layout_marginStart="1dp"
+                            android:background="@color/grey_200"
+                            android:visibility="visible"
+                            app:layout_constraintBottom_toBottomOf="@+id/cl_payment"
+                            app:layout_constraintEnd_toStartOf="@+id/tvFeesAreYours"
+                            app:layout_constraintStart_toEndOf="@+id/cl_payment"
+                            app:layout_constraintTop_toTopOf="@+id/cl_payment" />
+
                         <include
                             android:id="@+id/include_layout_order_range"
                             layout="@layout/layout_order_price_range"
@@ -574,7 +587,7 @@
                             android:visibility="invisible"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toEndOf="@+id/cl_payment"
+                            app:layout_constraintStart_toEndOf="@+id/view112"
                             app:layout_constraintTop_toTopOf="parent" />
 
                         <TextView
@@ -590,18 +603,20 @@
                             android:textStyle="bold"
                             app:layout_constraintBottom_toBottomOf="@+id/cl_payment"
                             app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toEndOf="@+id/cl_payment"
+                            app:layout_constraintStart_toEndOf="@+id/view112"
                             app:layout_constraintTop_toTopOf="@+id/cl_payment" />
 
                         <View
                             android:id="@+id/view11"
                             android:layout_width="2dp"
-                            android:layout_height="match_parent"
+                            android:layout_height="25dp"
                             android:layout_margin="10dp"
                             android:background="@color/grey_200"
-                            android:visibility="gone"
-                            tools:layout_editor_absoluteX="10dp"
-                            tools:layout_editor_absoluteY="10dp" />
+                            android:visibility="visible"
+                            app:layout_constraintBottom_toBottomOf="@+id/constraintLayout19"
+                            app:layout_constraintEnd_toStartOf="@+id/cl_payment"
+                            app:layout_constraintStart_toEndOf="@+id/constraintLayout19"
+                            app:layout_constraintTop_toTopOf="@+id/constraintLayout19" />
                     </androidx.constraintlayout.widget.ConstraintLayout>
                 </LinearLayout>
 
