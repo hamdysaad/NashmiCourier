@@ -124,8 +124,8 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
 
         if (GeneralConfig.instance.showPaymentType) {
             tvPaymentType.text = getPaymentTypeText(orderModel.paymentType)
-            ivPaymentMethod.setImageDrawable(setPaymentImage(orderModel?.paymentType
-                    ?: PaymentType.Cash))
+//            ivPaymentMethod.setImageDrawable(setPaymentImage(orderModel?.paymentType
+//                    ?: PaymentType.Cash))
         }
         cl_payment.visibility = if (GeneralConfig.instance.showPaymentType) View.VISIBLE else View.GONE
 
@@ -154,7 +154,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
         tvLocationName.text = pickupGeoLocation
 
         if (orderModel.needEstimatePrice() == true) {
-            tvFeesAreYours.visibility = View.GONE
+            tvFeesAreYours.visibility = View.INVISIBLE
             include_layout_order_range.visibility = View.VISIBLE
             tv_order_price_range.text = orderModel.extractOrderPriceRange(requireContext())
 

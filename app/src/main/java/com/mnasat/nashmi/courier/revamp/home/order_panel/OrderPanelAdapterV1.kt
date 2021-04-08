@@ -41,7 +41,7 @@ class OrderPanelAdapterV1(
             //update UI
 
             tvPaymentType.text = getPaymentTypeText(item?.paymentType ?: PaymentType.Cash)
-            ivPaymentMethod.setImageDrawable(setPaymentImage(item?.paymentType ?: PaymentType.Cash))
+            //ivPaymentMethod.setImageDrawable(setPaymentImage(item?.paymentType ?: PaymentType.Cash))
 
             cl_payment.visibility = if (GeneralConfig.instance.showPaymentType) View.VISIBLE else View.GONE
 
@@ -92,12 +92,12 @@ class OrderPanelAdapterV1(
             }
 
             if (item?.needEstimatePrice() == true) {
-                tv_delivery_value_is_yours.visibility = View.GONE
+                tv_delivery_value_is_yours.visibility = View.INVISIBLE
                 include_layout_order_range.visibility = View.VISIBLE
                 tv_order_price_range.text = item.extractOrderPriceRange(mContext)
             } else {
                 tv_delivery_value_is_yours.visibility = View.VISIBLE
-                include_layout_order_range.visibility = View.GONE
+                include_layout_order_range.visibility = View.INVISIBLE
             }
 
             //customize color
