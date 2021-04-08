@@ -154,10 +154,12 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
         tvLocationName.text = pickupGeoLocation
 
         if (orderModel.needEstimatePrice() == true) {
-            tvFeesAreYours.visibility = View.INVISIBLE
             include_layout_order_range.visibility = View.VISIBLE
+            view112.visibility = View.VISIBLE
             tv_order_price_range.text = orderModel.extractOrderPriceRange(requireContext())
-
+        }else {
+            include_layout_order_range.visibility = View.GONE
+            view112.visibility = View.GONE
         }
 
     }

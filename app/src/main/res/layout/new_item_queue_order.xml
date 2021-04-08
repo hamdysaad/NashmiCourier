@@ -543,7 +543,7 @@
                 android:background="@color/grey_200"
                 android:visibility="visible"
                 app:layout_constraintBottom_toBottomOf="@+id/cl_payment"
-                app:layout_constraintEnd_toStartOf="@+id/tv_delivery_value_is_yours"
+                app:layout_constraintEnd_toStartOf="@+id/include_layout_order_range"
                 app:layout_constraintStart_toEndOf="@+id/cl_payment"
                 app:layout_constraintTop_toTopOf="@+id/cl_payment" />
 
@@ -553,26 +553,11 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_weight="2"
-                android:visibility="invisible"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/view1w1"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <TextView
-                android:id="@+id/tv_delivery_value_is_yours"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:padding="3dp"
-                android:text="@string/all_delivery_values_is_yours"
-                android:textAlignment="center"
-                android:textColor="@color/outer_space_2"
-                android:textSize="12sp"
-                android:textStyle="bold"
-                app:layout_constraintBottom_toBottomOf="@+id/cl_payment"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@+id/view1w1"
-                app:layout_constraintTop_toTopOf="@+id/cl_payment" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 

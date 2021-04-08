@@ -570,11 +570,10 @@
                             android:layout_width="2dp"
                             android:layout_height="25dp"
                             android:layout_margin="10dp"
-                            android:layout_marginStart="1dp"
                             android:background="@color/grey_200"
                             android:visibility="visible"
                             app:layout_constraintBottom_toBottomOf="@+id/cl_payment"
-                            app:layout_constraintEnd_toStartOf="@+id/tvFeesAreYours"
+                            app:layout_constraintEnd_toStartOf="@+id/include_layout_order_range"
                             app:layout_constraintStart_toEndOf="@+id/cl_payment"
                             app:layout_constraintTop_toTopOf="@+id/cl_payment" />
 
@@ -584,27 +583,10 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_weight="2"
-                            android:visibility="invisible"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toEndOf="@+id/view112"
                             app:layout_constraintTop_toTopOf="parent" />
-
-                        <TextView
-                            android:id="@+id/tvFeesAreYours"
-                            android:layout_width="wrap_content"
-                            android:layout_height="match_parent"
-                            android:layout_gravity="center_vertical"
-                            android:gravity="center_vertical"
-                            android:text="@string/all_delivery_values_is_yours"
-                            android:textAlignment="center"
-                            android:textColor="@color/outer_space_2"
-                            android:textSize="12sp"
-                            android:textStyle="bold"
-                            app:layout_constraintBottom_toBottomOf="@+id/cl_payment"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toEndOf="@+id/view112"
-                            app:layout_constraintTop_toTopOf="@+id/cl_payment" />
 
                         <View
                             android:id="@+id/view11"
