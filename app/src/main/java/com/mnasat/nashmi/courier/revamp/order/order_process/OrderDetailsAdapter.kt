@@ -10,12 +10,11 @@ import android.widget.ImageView
 import android.widget.TextView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderType
+import com.mnasat.nashmi.courier.handleImageUrl
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
 import com.mnasat.nashmi.courier.revamp.order.OrderItemModel
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.utilis.PHOTO_URL
-import com.mnasat.nashmi.courier.utilis.catalogURL
-import com.mnasat.nashmi.courier.utilis.orderingURL
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.order_details_item.view.*
 import java.util.*
@@ -43,15 +42,9 @@ class OrderDetailsAdapter(var items: ArrayList<OrderItemModel>,
         holder.tvDetails.text = if ((!items[position].itemDetailsModel?.getName().isNullOrEmpty()) && orderType == OrderType.FOOD)
             items[position].itemDetailsModel?.getName() else items[position].name
 
+        val imageUrl = handleImageUrl(items[position].imageUrl)
 
-        val imageUrl = if (items[position].imageUrl?.contains("OrderItemsImages") == true)
-            orderingURL + items[position].imageUrl
-        else if (items[position].imageUrl?.contains("ProductImages") == true)
-            catalogURL + items[position].imageUrl
-        else
-            items[position].imageUrl
-
-        if (!items[position].imageUrl.isNullOrEmpty()) {
+        if (!imageUrl.isNullOrEmpty()) {
             Picasso.get().load(imageUrl).into(holder.ivOrderImage)
         }
 

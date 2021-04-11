@@ -152,8 +152,8 @@
                         <option name="values">
                           <map>
                             <entry key="assetSourceType" value="FILE" />
-                            <entry key="outputName" value="ic_next_arrow_red" />
-                            <entry key="sourceFile" value="C:\Users\george\Desktop\ic_next_arrow_red\android\drawable\group_6650.svg" />
+                            <entry key="outputName" value="ic_remove_items" />
+                            <entry key="sourceFile" value="C:\Users\george\Desktop\android\drawable\icon_awesome_plus_1.svg" />
                           </map>
                         </option>
                       </PersistentState>
