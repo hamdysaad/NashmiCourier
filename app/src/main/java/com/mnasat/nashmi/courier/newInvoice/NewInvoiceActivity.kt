@@ -317,68 +317,48 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
 
     private fun initListItems(items: ArrayList<Item>, extraItems: ArrayList<Item>) {
         if (!items.isNullOrEmpty()) {
-            CoroutineScope(Dispatchers.IO).launch {
-                val finalList = withContext(Dispatchers.IO) {
-                    val mainList = mutableListOf<CustomItemHandler>()
-                    items.forEach { item ->
-                        val itemsModel: ItemDetailsModel? = item.itemDetailsModel
-                        val additions = mutableListOf<ItemModel>()
-                        additions.addAll(itemsModel?.additions ?: return@forEach)
-                        additions.addAll(itemsModel?.options ?: return@forEach)
+            if (order?.isFood() == true) {
+                CoroutineScope(Dispatchers.IO).launch {
+                    val finalList = withContext(Dispatchers.IO) {
+                        val mainList = mutableListOf<CustomItemHandler>()
+                        items.forEach { item ->
+                            val itemsModel: ItemDetailsModel? = item.itemDetailsModel
+                            val additions = mutableListOf<ItemModel>()
+                            additions.addAll(itemsModel?.additions ?: return@forEach)
+                            additions.addAll(itemsModel?.options ?: return@forEach)
 
-                        mainList.add(CustomItemHandler(additions = additions,
-                                removals = itemsModel?.removes,
-                                note = item?.note,
-                                itemName = itemsModel?.info?.getName(),
-                                quantity = item.quantity,
-                                sandwichPrice = itemsModel?.skus?.get(0)?.price,
-                                totalPrice = itemsModel?.price,
-                                image = handleImageUrl(item.imageUrl),
-                                sandSize = itemsModel.skus?.get(0)?.localizedName?.getName()))
+                            mainList.add(CustomItemHandler(additions = additions,
+                                    removals = itemsModel?.removes,
+                                    note = item?.note,
+                                    itemName = itemsModel?.info?.getName(),
+                                    quantity = item.quantity,
+                                    sandwichPrice = itemsModel?.skus?.get(0)?.price,
+                                    totalPrice = itemsModel?.price,
+                                    image = handleImageUrl(item.imageUrl),
+                                    sandSize = itemsModel.skus?.get(0)?.localizedName?.getName()))
+                        }
+                        mainList
                     }
-                    mainList
+                    withContext(Dispatchers.Main) {
+                        rvMainItems?.layoutManager = LinearLayoutManager(this@NewInvoiceActivity, RecyclerView.VERTICAL, false)
+                        //orderDetailsAdapter = OrderDetailsAdapter(items, this, order?.orderType ?: 0)
+                        rvMainItems?.adapter = FinalOrderDetailsAdapter(finalList, this@NewInvoiceActivity)
+                    }
                 }
-                withContext(Dispatchers.Main) {
-                    rvMainItems?.layoutManager = LinearLayoutManager(this@NewInvoiceActivity, RecyclerView.VERTICAL, false)
-                    //orderDetailsAdapter = OrderDetailsAdapter(items, this, order?.orderType ?: 0)
-                    rvMainItems?.adapter = FinalOrderDetailsAdapter(finalList, this@NewInvoiceActivity)
-                }
+            } else {
+                rvMainItems?.layoutManager = LinearLayoutManager(this, RecyclerView.VERTICAL, false)
+                orderDetailsAdapter = OrderDetailsAdapter(items, this, order?.orderType ?: 0)
+                rvMainItems?.adapter = orderDetailsAdapter
             }
-
-
         }
-
         if (!extraItems.isNullOrEmpty()) {
-            CoroutineScope(Dispatchers.IO).launch {
-                val finalList = withContext(Dispatchers.IO) {
-                    val extraList = mutableListOf<CustomItemHandler>()
-                    items.forEach { item ->
-                        val itemsModel: ItemDetailsModel? = item.itemDetailsModel
-                        val additions = mutableListOf<ItemModel>()
-                        additions.addAll(itemsModel?.additions ?: return@forEach)
-                        additions.addAll(itemsModel?.options ?: return@forEach)
-
-                        extraList.add(CustomItemHandler(additions = additions,
-                                removals = itemsModel?.removes,
-                                note = item?.note,
-                                itemName = itemsModel?.info?.getName(),
-                                quantity = item.quantity,
-                                sandwichPrice = itemsModel?.skus?.get(0)?.price,
-                                totalPrice = itemsModel?.price,
-                                image = handleImageUrl(item.imageUrl),
-                                sandSize = itemsModel.skus?.get(0)?.localizedName?.getName()))
-                    }
-                    extraList
-                }
-
-                withContext(Dispatchers.Main) {
-                    rvExtraStoreItems.visibility = View.VISIBLE
-                    rvExtraStoreItems?.layoutManager = LinearLayoutManager(this@NewInvoiceActivity)
-                    rvExtraStoreItems?.adapter = FinalOrderDetailsAdapter(finalList, this@NewInvoiceActivity)
-                }
+            if (order?.isFood() == false) {
+                rvExtraStoreItems.visibility = View.VISIBLE
+                rvExtraStoreItems?.layoutManager = LinearLayoutManager(this)
+                extraStoreOrderDetailsAdapter = OrderDetailsAdapter(extraItems, this, order?.orderType
+                        ?: 0)
+                rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter
             }
-
-
         }
     }
 

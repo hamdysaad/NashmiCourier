@@ -94,6 +94,10 @@ class Order(
         return paymentType == PaymentType.Cash
     }
 
+    fun isFood(): Boolean {
+        return orderType == OrderType.FOOD
+    }
+
     fun isSystemIntegration(): Boolean {
         return orderType in listOf(OrderType.SYSTEM_INTEGRATION, OrderType.SYSTEM_INTEGRATION_SILENT)
     }

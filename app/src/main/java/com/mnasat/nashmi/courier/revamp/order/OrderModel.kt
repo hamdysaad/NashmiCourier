@@ -198,6 +198,8 @@ open class OrderModel(
 
     fun isOrderCompleted(): Boolean = orderStatus == OrderStateEnum.DELIVERED.status
 
+    fun isOrderFood() = orderType == OrderType.FOOD.type
+
     fun shouldUpdateOrderToPickingUp(): Boolean {
         when (orderType) {
             OrderType.NORMAL.type, OrderType.GROCERY.type, OrderType.PHARMACY.type -> {
