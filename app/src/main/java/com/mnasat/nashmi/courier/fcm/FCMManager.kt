@@ -51,24 +51,7 @@ object FCMManager {
             }
             else -> GlobalScope.launch(Dispatchers.Main) { callback?.invoke("") }
 
-
         }
-
-
-//        if (PrefsUtils.getFCMToken(context) == "") {
-//            FirebaseInstanceId.getInstance().instanceId
-//                    .addOnCompleteListener(OnCompleteListener { task ->
-//                        if (!task.isSuccessful) {
-//                            return@OnCompleteListener
-//                        }
-//
-//                        // Get new Instance ID token
-//                        FCMToken = task.result?.token!!
-//                        PrefsUtils.saveFCMToken(context, FCMToken)
-//                        FastSave.getInstance().saveString(FIREBASE_TOKEN,FCMToken)
-//
-//                    })
-//        }
     }
 
     fun getGmsToken(callback: (String) -> Unit) {
@@ -89,50 +72,13 @@ object FCMManager {
         }
     }
 
-    fun getHmsToken(context: Context, callback: (String) -> Unit) {
+    private fun getHmsToken(context: Context, callback: (String) -> Unit) {
 
         HsmMessageUtils.getToken(context) {
             callback(it)
         }
 
     }
-
-
-    suspend fun generateFCMToken(): String {
-        return suspendCoroutine { continuation ->
-            val savedFCMToken = FastSave.getInstance().getString(FIREBASE_TOKEN, "")
-            if (savedFCMToken.isNotEmpty()) {
-                continuation.resume(savedFCMToken)
-                return@suspendCoroutine
-            }
-            FirebaseInstanceId.getInstance().instanceId
-                    .addOnCompleteListener(OnCompleteListener { task ->
-                        if (!task.isSuccessful) {
-                            continuation.resume("")
-                            return@OnCompleteListener
-                        }
-
-                        // Get new Instance ID accessToken
-                        val fcmToken = task.result?.token!!
-                        FastSave.getInstance().saveString(FIREBASE_TOKEN, fcmToken)
-                        continuation.resume(fcmToken)
-                    })
-        }
-    }
-
-
-    /* fun prepareFCMToken(context: Context) {
-         if (PrefsUtils.getFCMToken(context) == "") {
-             FirebaseInstanceId.getInstance().instanceId
-                     .addOnSuccessListener {
-                         // Get new Instance ID token
-                         FCMToken = it.token
-                         PrefsUtils.saveFCMToken(context, FCMToken)
-
-                     }
-         }
-     }*/
-
 
     fun subscribeMainTopic() {
         when (Locale.getDefault().language) {
