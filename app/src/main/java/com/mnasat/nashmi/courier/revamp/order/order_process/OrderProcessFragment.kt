@@ -46,6 +46,10 @@ import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.vi
 import kotlinx.android.synthetic.main.layout_recycler_order_details.*
 import kotlinx.android.synthetic.main.normal_order_proccess_layout.*
 import kotlinx.android.synthetic.main.system_integration_order_proccess_layout.*
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
@@ -1570,56 +1574,66 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     private fun initOrderDetailsList(orderItems: ArrayList<OrderItemModel>, orderType: Int) {
 
         if (!orderItems.isNullOrEmpty()) {
-            rvDetails?.layoutManager = LinearLayoutManager(requireContext(), RecyclerView.VERTICAL, false)
+            CoroutineScope(Dispatchers.IO).launch {
+                val finalList = withContext(Dispatchers.IO) {
+                    val mainList = mutableListOf<CustomItemHandler>()
+                    orderItems.forEach { item ->
+                        val itemsModel: ItemDetailsModel? = item.itemDetailsModel
+                        val additions = mutableListOf<ItemModel>()
+                        additions.addAll(itemsModel?.additions ?: return@forEach)
+                        additions.addAll(itemsModel?.options ?: return@forEach)
 
-            val mainList = mutableListOf<CustomItemHandler>()
-            orderItems.forEach { item ->
-                val itemsModel: ItemDetailsModel? = item.itemDetailsModel
-                val additions = mutableListOf<ItemModel>()
-                additions.addAll(itemsModel?.additions ?: return)
-                additions.addAll(itemsModel?.options ?: return)
-
-                mainList.add(CustomItemHandler(additions = additions,
-                        removals = itemsModel?.removes,
-                        note = item?.note,
-                        itemName = itemsModel?.info?.getName(),
-                        quantity = item.quantity,
-                        sandwichPrice = itemsModel?.skus?.get(0)?.price,
-                        totalPrice = itemsModel?.price,
-                        image = handleImageUrl(item.imageUrl),
-                        sandSize = itemsModel.skus?.get(0)?.localizedName?.getName()))
+                        mainList.add(CustomItemHandler(additions = additions,
+                                removals = itemsModel?.removes,
+                                note = item?.note,
+                                itemName = itemsModel?.info?.getName(),
+                                quantity = item.quantity,
+                                sandwichPrice = itemsModel?.skus?.get(0)?.price,
+                                totalPrice = itemsModel?.price,
+                                image = handleImageUrl(item.imageUrl),
+                                sandSize = itemsModel.skus?.get(0)?.localizedName?.getName()))
+                    }
+                    mainList
+                }
+                withContext(Dispatchers.Main) {
+                    rvDetails?.layoutManager = LinearLayoutManager(requireContext(), RecyclerView.VERTICAL, false)
+                    rvDetails?.adapter = FinalOrderDetailsAdapter(finalList, requireContext())
+                }
             }
-            rvDetails?.adapter = FinalOrderDetailsAdapter(mainList, requireContext())
 
         }
     }
 
     private fun initExtraStoreOrderDetailsList(orderItems: ArrayList<OrderItemModel>) {
 
-
         if (!orderItems.isNullOrEmpty()) {
+            CoroutineScope(Dispatchers.IO).launch {
+                val finalList = withContext(Dispatchers.IO) {
+                    val mainList = mutableListOf<CustomItemHandler>()
+                    orderItems.forEach { item ->
+                        val itemsModel: ItemDetailsModel? = item.itemDetailsModel
+                        val additions = mutableListOf<ItemModel>()
+                        additions.addAll(itemsModel?.additions ?: return@forEach)
+                        additions.addAll(itemsModel?.options ?: return@forEach)
 
-            val mainList = mutableListOf<CustomItemHandler>()
-            orderItems.forEach { item ->
-                val itemsModel: ItemDetailsModel? = item.itemDetailsModel
-                val additions = mutableListOf<ItemModel>()
-                additions.addAll(itemsModel?.additions ?: return)
-                additions.addAll(itemsModel?.options ?: return)
-
-                mainList.add(CustomItemHandler(additions = additions,
-                        removals = itemsModel?.removes,
-                        note = item?.note,
-                        itemName = itemsModel?.info?.getName(),
-                        quantity = item.quantity,
-                        sandwichPrice = itemsModel?.skus?.get(0)?.price,
-                        totalPrice = itemsModel?.price,
-                        image = handleImageUrl(item.imageUrl),
-                        sandSize = itemsModel.skus?.get(0)?.localizedName?.getName()))
+                        mainList.add(CustomItemHandler(additions = additions,
+                                removals = itemsModel?.removes,
+                                note = item?.note,
+                                itemName = itemsModel?.info?.getName(),
+                                quantity = item.quantity,
+                                sandwichPrice = itemsModel?.skus?.get(0)?.price,
+                                totalPrice = itemsModel?.price,
+                                image = handleImageUrl(item.imageUrl),
+                                sandSize = itemsModel.skus?.get(0)?.localizedName?.getName()))
+                    }
+                    mainList
+                }
+                withContext(Dispatchers.Main) {
+                    rvExtraStoreItems?.layoutManager = LinearLayoutManager(requireContext(), RecyclerView.VERTICAL, false)
+                    rvExtraStoreItems?.setHasFixedSize(false)
+                    rvExtraStoreItems?.adapter = FinalOrderDetailsAdapter(finalList, requireContext())
+                }
             }
-            rvExtraStoreItems?.layoutManager = LinearLayoutManager(requireContext(), RecyclerView.VERTICAL, false)
-            rvExtraStoreItems?.setHasFixedSize(false)
-            rvExtraStoreItems?.adapter = FinalOrderDetailsAdapter(mainList, requireContext())
-
         }
     }
 

@@ -36,6 +36,10 @@ import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import kotlinx.android.synthetic.main.fragment_home.*
 import kotlinx.android.synthetic.main.layout_order_price_range.*
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import timber.log.Timber
@@ -199,62 +203,95 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
         if (!orderItems.isNullOrEmpty()) {
             rvOrderItems?.layoutManager = LinearLayoutManager(context)
 
-            val mainList = mutableListOf<CustomItemHandler>()
-            orderItems.forEach { item ->
-                val itemsModel: ItemDetailsModel? = item.itemDetailsModel
-                val additions = mutableListOf<ItemModel>()
-                additions.addAll(itemsModel?.additions ?: return)
-                additions.addAll(itemsModel?.options ?: return)
+            CoroutineScope(Dispatchers.IO).launch {
+                val finalList = withContext(Dispatchers.IO) {
+                    val mainList = mutableListOf<CustomItemHandler>()
+                    orderItems.forEach { item ->
+                        val itemsModel: ItemDetailsModel? = item.itemDetailsModel
+                        val additions = mutableListOf<ItemModel>()
+                        additions.addAll(itemsModel?.additions ?: return@forEach)
+                        additions.addAll(itemsModel?.options ?: return@forEach)
 
-                mainList.add(CustomItemHandler(additions = additions,
-                        removals = itemsModel?.removes,
-                        note = item?.note,
-                        itemName = itemsModel?.info?.getName(),
-                        quantity = item.quantity,
-                        sandwichPrice = itemsModel?.skus?.get(0)?.price,
-                        totalPrice = itemsModel?.price,
-                        image = handleImageUrl(item.imageUrl),
-                        sandSize = itemsModel.skus?.get(0)?.localizedName?.getName()))
+                        mainList.add(CustomItemHandler(additions = additions,
+                                removals = itemsModel?.removes,
+                                note = item?.note,
+                                itemName = itemsModel?.info?.getName(),
+                                quantity = item.quantity,
+                                sandwichPrice = itemsModel?.skus?.get(0)?.price,
+                                totalPrice = itemsModel?.price,
+                                image = handleImageUrl(item.imageUrl),
+                                sandSize = itemsModel.skus?.get(0)?.localizedName?.getName()))
+                    }
+                    mainList
+                }
+
+                withContext(Dispatchers.Main) {
+                    val orderDetailsAdapter = FinalOrderDetailsAdapter(finalList, requireContext())
+
+                    rvOrderItems?.adapter = orderDetailsAdapter
+                    rvOrderItems?.visibility = View.VISIBLE
+                    nested_scroll_view.visibility = View.VISIBLE
+                    tvProductsDummy?.visibility = View.VISIBLE
+                }
             }
+//            val mainList = mutableListOf<CustomItemHandler>()
+//            orderItems.forEach { item ->
+//                val itemsModel: ItemDetailsModel? = item.itemDetailsModel
+//                val additions = mutableListOf<ItemModel>()
+//                additions.addAll(itemsModel?.additions ?: return)
+//                additions.addAll(itemsModel?.options ?: return)
+//
+//                mainList.add(CustomItemHandler(additions = additions,
+//                        removals = itemsModel?.removes,
+//                        note = item?.note,
+//                        itemName = itemsModel?.info?.getName(),
+//                        quantity = item.quantity,
+//                        sandwichPrice = itemsModel?.skus?.get(0)?.price,
+//                        totalPrice = itemsModel?.price,
+//                        image = handleImageUrl(item.imageUrl),
+//                        sandSize = itemsModel.skus?.get(0)?.localizedName?.getName()))
+//            }
 
-            val orderDetailsAdapter = FinalOrderDetailsAdapter(mainList, requireContext())
-
-            rvOrderItems?.adapter = orderDetailsAdapter
-            rvOrderItems?.visibility = View.VISIBLE
-            nested_scroll_view.visibility = View.VISIBLE
-            tvProductsDummy?.visibility = View.VISIBLE
 
         }
 
         if (!extraOrderItems.isNullOrEmpty()) {
 
             rvExtraStoreItems?.layoutManager = LinearLayoutManager(context)
+            CoroutineScope(Dispatchers.IO).launch {
+                val finalList = withContext(Dispatchers.IO) {
+                    val mainList = mutableListOf<CustomItemHandler>()
+                    extraOrderItems.forEach { item ->
+                        val itemsModel: ItemDetailsModel? = item.itemDetailsModel
+                        val additions = mutableListOf<ItemModel>()
+                        additions.addAll(itemsModel?.additions ?: return@forEach)
+                        additions.addAll(itemsModel?.options ?: return@forEach)
 
-            val mainList = mutableListOf<CustomItemHandler>()
-            extraOrderItems.forEach { item ->
-                val itemsModel: ItemDetailsModel? = item.itemDetailsModel
-                val additions = mutableListOf<ItemModel>()
-                additions.addAll(itemsModel?.additions ?: return)
-                additions.addAll(itemsModel?.options ?: return)
-
-                mainList.add(CustomItemHandler(additions = additions,
-                        removals = itemsModel?.removes,
-                        note = item?.note,
-                        itemName = itemsModel?.info?.getName(),
-                        quantity = item.quantity,
-                        sandwichPrice = itemsModel?.skus?.get(0)?.price,
-                        totalPrice = itemsModel?.price,
-                        image = handleImageUrl(item.imageUrl),
-                        sandSize = itemsModel.skus?.get(0)?.localizedName?.getName()))
+                        mainList.add(CustomItemHandler(additions = additions,
+                                removals = itemsModel?.removes,
+                                note = item?.note,
+                                itemName = itemsModel?.info?.getName(),
+                                quantity = item.quantity,
+                                sandwichPrice = itemsModel?.skus?.get(0)?.price,
+                                totalPrice = itemsModel?.price,
+                                image = handleImageUrl(item.imageUrl),
+                                sandSize = itemsModel.skus?.get(0)?.localizedName?.getName()))
+                    }
+                    mainList
+                }
+                withContext(Dispatchers.Main){
+                    val extraStoreOrderDetailsAdapter = FinalOrderDetailsAdapter(finalList, requireContext())
+                    rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter
+                    rvExtraStoreItems?.visibility = View.VISIBLE
+                    extraStoreContainerHome.visibility = View.VISIBLE
+                    nested_scroll_view.visibility = View.VISIBLE
+                    tvProductsDummy?.visibility = View.VISIBLE
+                }
             }
 
 
-            val extraStoreOrderDetailsAdapter = FinalOrderDetailsAdapter(mainList, requireContext())
-            rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter
-            rvExtraStoreItems?.visibility = View.VISIBLE
-            extraStoreContainerHome.visibility = View.VISIBLE
-            nested_scroll_view.visibility = View.VISIBLE
-            tvProductsDummy?.visibility = View.VISIBLE
+
+
         }
 
 
