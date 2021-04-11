@@ -19,8 +19,6 @@
             android:layout_height="50dp"
             android:layout_marginStart="5dp"
             android:layout_marginTop="5dp"
-            android:layout_marginEnd="5dp"
-            app:layout_constraintEnd_toStartOf="@+id/tvQuantity"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:srcCompat="@drawable/placeholder_order_image" />
@@ -34,13 +32,13 @@
             android:textSize="14sp"
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="@+id/tvMainName"
-            app:layout_constraintEnd_toStartOf="@+id/tvMainName"
             app:layout_constraintStart_toEndOf="@+id/iv_item_image"
             app:layout_constraintTop_toTopOf="@+id/tvMainName" />
 
         <TextView
             android:id="@+id/tvMainName"
             android:layout_width="0dp"
+            android:textAlignment="viewStart"
             android:layout_height="wrap_content"
             android:layout_marginStart="15dp"
             android:text="Sandwich Chicken sadn asjond asnd asld "
@@ -55,14 +53,14 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="end"
-            android:layout_marginEnd="10dp"
+            android:layout_marginStart="5dp"
             android:gravity="end"
             android:text="200 SAR"
             android:textColor="@color/taupe"
             android:textSize="14sp"
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="@+id/tvMainName"
-            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/tvMainName"
             app:layout_constraintTop_toTopOf="@+id/tvMainName" />
 
 
@@ -91,6 +89,7 @@
 
             <TextView
                 android:id="@+id/tvMainItemSize"
+                android:textAlignment="viewStart"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="15dp"
