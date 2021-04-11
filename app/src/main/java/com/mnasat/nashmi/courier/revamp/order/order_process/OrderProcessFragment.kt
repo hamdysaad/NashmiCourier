@@ -15,6 +15,7 @@ import androidx.lifecycle.Observer
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.huawei.map_handler.*
 import com.bumptech.glide.Glide
@@ -24,6 +25,8 @@ import com.google.android.gms.maps.model.Marker
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.PaymentType
 import com.mnasat.nashmi.courier.databinding.FragmentOrderProcessBinding
+import com.mnasat.nashmi.courier.finalItems.FinalOrderDetailsAdapter
+import com.mnasat.nashmi.courier.handleImageUrl
 import com.mnasat.nashmi.courier.model.OrderCancelReason
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
@@ -36,11 +39,14 @@ import com.mnasat.nashmi.courier.ui.dialogs.*
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
 import com.mnasat.nashmi.courier.ui.fragment.chat.ChatUnreadMessagesEventSingle
 import com.mnasat.nashmi.courier.utilis.*
+import kotlinx.android.synthetic.main.activity_order_details.*
 import kotlinx.android.synthetic.main.fragment_order_process.*
 import kotlinx.android.synthetic.main.layout_order_is_ready.*
 import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.*
 import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.view.*
 import kotlinx.android.synthetic.main.layout_recycler_order_details.*
+import kotlinx.android.synthetic.main.layout_recycler_order_details.rvExtraStoreItems
+import kotlinx.android.synthetic.main.layout_recycler_order_details.tvProductsDummy
 import kotlinx.android.synthetic.main.normal_order_proccess_layout.*
 import kotlinx.android.synthetic.main.system_integration_order_proccess_layout.*
 import org.koin.android.ext.android.inject
@@ -1565,16 +1571,59 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
     private fun initOrderDetailsList(orderItems: ArrayList<OrderItemModel>, orderType: Int) {
-        rvDetails?.layoutManager = LinearLayoutManager(context)
-        val orderDetailsAdapter = OrderDetailsAdapter(orderItems, requireActivity(), orderType = orderType)
-        rvDetails?.adapter = orderDetailsAdapter
+
+        if (!orderItems.isNullOrEmpty()) {
+            rvDetails?.layoutManager = LinearLayoutManager(requireContext(), RecyclerView.VERTICAL, false)
+
+            val mainList = mutableListOf<CustomItemHandler>()
+            orderItems.forEach { item ->
+                val itemsModel: ItemDetailsModel? = item.itemDetailsModel
+                val additions = mutableListOf<ItemModel>()
+                additions.addAll(itemsModel?.additions ?: return)
+                additions.addAll(itemsModel?.options ?: return)
+
+                mainList.add(CustomItemHandler(additions = additions,
+                        removals = itemsModel?.removes,
+                        note = item?.note,
+                        itemName = itemsModel?.info?.getName(),
+                        quantity = item.quantity,
+                        sandwichPrice = itemsModel?.skus?.get(0)?.price,
+                        totalPrice = itemsModel?.price,
+                        image = handleImageUrl(item.imageUrl),
+                        sandSize = itemsModel.skus?.get(0)?.localizedName?.getName()))
+            }
+            rvDetails?.adapter = FinalOrderDetailsAdapter(mainList, requireContext())
+
+        }
     }
 
     private fun initExtraStoreOrderDetailsList(orderItems: ArrayList<OrderItemModel>) {
-        rvExtraStoreItems?.layoutManager = LinearLayoutManager(context)
-        rvExtraStoreItems?.setHasFixedSize(false)
-        val extraStoreOrderDetailsAdapter = OrderDetailsAdapter(orderItems, requireContext())
-        rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter
+
+
+        if (!orderItems.isNullOrEmpty()) {
+
+            val mainList = mutableListOf<CustomItemHandler>()
+            orderItems.forEach { item ->
+                val itemsModel: ItemDetailsModel? = item.itemDetailsModel
+                val additions = mutableListOf<ItemModel>()
+                additions.addAll(itemsModel?.additions ?: return)
+                additions.addAll(itemsModel?.options ?: return)
+
+                mainList.add(CustomItemHandler(additions = additions,
+                        removals = itemsModel?.removes,
+                        note = item?.note,
+                        itemName = itemsModel?.info?.getName(),
+                        quantity = item.quantity,
+                        sandwichPrice = itemsModel?.skus?.get(0)?.price,
+                        totalPrice = itemsModel?.price,
+                        image = handleImageUrl(item.imageUrl),
+                        sandSize = itemsModel.skus?.get(0)?.localizedName?.getName()))
+            }
+            rvExtraStoreItems?.layoutManager = LinearLayoutManager(requireContext(), RecyclerView.VERTICAL, false)
+            rvExtraStoreItems?.setHasFixedSize(false)
+            rvExtraStoreItems?.adapter = FinalOrderDetailsAdapter(mainList, requireContext())
+
+        }
     }
 
 
