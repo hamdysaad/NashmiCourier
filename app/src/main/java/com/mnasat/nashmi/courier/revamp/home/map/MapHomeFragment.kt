@@ -229,7 +229,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
                     }
 
                     withContext(Dispatchers.Main) {
-                        val orderDetailsAdapter = FinalOrderDetailsAdapter(finalList, requireContext())
+                        val orderDetailsAdapter = FinalOrderDetailsAdapter(finalList, requireContext(), false)
 
                         rvOrderItems?.adapter = orderDetailsAdapter
                         rvOrderItems?.visibility = View.VISIBLE

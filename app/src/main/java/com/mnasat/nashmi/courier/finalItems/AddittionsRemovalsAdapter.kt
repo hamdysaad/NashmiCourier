@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
@@ -12,7 +13,8 @@ import com.mnasat.nashmi.courier.revamp.order.ItemModel
 import kotlinx.android.synthetic.main.item_additions_removal.view.*
 
 class AddittionsRemovalsAdapter(var items: MutableList<ItemModel>?,
-                                var mContext: Context) : RecyclerView.Adapter<AddittionsRemovalsAdapter.ViewHolder>() {
+                                var mContext: Context,
+                                var isAccepted: Boolean = true) : RecyclerView.Adapter<AddittionsRemovalsAdapter.ViewHolder>() {
 
     companion object {
         val TAG = OrderDetailsAdapter::class.simpleName
@@ -28,6 +30,7 @@ class AddittionsRemovalsAdapter(var items: MutableList<ItemModel>?,
         holder.apply {
             tvName.text = item?.localizedName?.getName()
             tvPrice.text = "${item?.price} ${mContext.getString(R.string.sar)}"
+            tvPrice.isVisible = isAccepted
         }
 
     }

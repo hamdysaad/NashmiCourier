@@ -17,7 +17,8 @@ import com.mnasat.nashmi.courier.utilis.setImage
 import kotlinx.android.synthetic.main.layout_new_order_item.view.*
 
 class FinalOrderDetailsAdapter(var items: MutableList<CustomItemHandler>,
-                               var mContext: Context) : RecyclerView.Adapter<FinalOrderDetailsAdapter.ViewHolder>() {
+                               var mContext: Context,
+var isAccepted: Boolean = true) : RecyclerView.Adapter<FinalOrderDetailsAdapter.ViewHolder>() {
 
     companion object {
         val TAG = OrderDetailsAdapter::class.simpleName
@@ -33,6 +34,10 @@ class FinalOrderDetailsAdapter(var items: MutableList<CustomItemHandler>,
 
         holder.apply {
             setImage(item.image, ivItemImage, mContext)
+
+            tvMainPrice.isVisible = isAccepted
+            tvTotalPrice.isVisible = isAccepted
+
             tvQuantity.text = "${item.quantity}x"
             tvMainName.text = item.itemName
             tvMainItemSize.text = item.sandSize
@@ -49,7 +54,7 @@ class FinalOrderDetailsAdapter(var items: MutableList<CustomItemHandler>,
 
             rvAdditions.apply {
                 layoutManager = LinearLayoutManager(mContext)
-                adapter = AddittionsRemovalsAdapter(item.additions, mContext)
+                adapter = AddittionsRemovalsAdapter(item.additions, mContext, isAccepted)
             }
 
             rvRemovals.isVisible = !item.removals.isNullOrEmpty()
@@ -58,7 +63,7 @@ class FinalOrderDetailsAdapter(var items: MutableList<CustomItemHandler>,
 
             rvRemovals.apply {
                 layoutManager = LinearLayoutManager(mContext)
-                adapter = AddittionsRemovalsAdapter(item.removals, mContext)
+                adapter = AddittionsRemovalsAdapter(item.removals, mContext, isAccepted)
             }
 
 
