@@ -23,11 +23,11 @@ import com.mnasat.nashmi.courier.data.GeneralConfig
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.data.PaymentType
 import com.mnasat.nashmi.courier.databinding.FragmentHomeBinding
+import com.mnasat.nashmi.courier.finalItems.FinalOrderDetailsAdapter
+import com.mnasat.nashmi.courier.handleImageUrl
 import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.revamp.charge_wallet.CourierChargeWalletActivity
-import com.mnasat.nashmi.courier.revamp.order.OrderModel
-import com.mnasat.nashmi.courier.revamp.order.OrderStateEnum
-import com.mnasat.nashmi.courier.revamp.order.order_process.OrderDetailsAdapter
+import com.mnasat.nashmi.courier.revamp.order.*
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.dialogs.DisallowedToAcceptOrderDialog
 import com.mnasat.nashmi.courier.ui.dialogs.LocationDeterminedLaterDialog
@@ -157,7 +157,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
             include_layout_order_range.visibility = View.VISIBLE
             view112.visibility = View.VISIBLE
             tv_order_price_range.text = orderModel.extractOrderPriceRange(requireContext())
-        }else {
+        } else {
             include_layout_order_range.visibility = View.GONE
             view112.visibility = View.GONE
         }
@@ -199,8 +199,25 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
         if (!orderItems.isNullOrEmpty()) {
             rvOrderItems?.layoutManager = LinearLayoutManager(context)
 
-            val orderDetailsAdapter = OrderDetailsAdapter(orderItems, requireContext(), orderType = orderModel.orderType?.toInt()
-                    ?: OrderType.NORMAL)
+            val mainList = mutableListOf<CustomItemHandler>()
+            orderItems.forEach { item ->
+                val itemsModel: ItemDetailsModel? = item.itemDetailsModel
+                val additions = mutableListOf<ItemModel>()
+                additions.addAll(itemsModel?.additions ?: return)
+                additions.addAll(itemsModel?.options ?: return)
+
+                mainList.add(CustomItemHandler(additions = additions,
+                        removals = itemsModel?.removes,
+                        note = item?.note,
+                        itemName = itemsModel?.info?.getName(),
+                        quantity = item.quantity,
+                        sandwichPrice = itemsModel?.skus?.get(0)?.price,
+                        totalPrice = itemsModel?.price,
+                        image = handleImageUrl(item.imageUrl),
+                        sandSize = itemsModel.skus?.get(0)?.localizedName?.getName()))
+            }
+
+            val orderDetailsAdapter = FinalOrderDetailsAdapter(mainList, requireContext())
 
             rvOrderItems?.adapter = orderDetailsAdapter
             rvOrderItems?.visibility = View.VISIBLE
@@ -210,9 +227,29 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
         }
 
         if (!extraOrderItems.isNullOrEmpty()) {
+
             rvExtraStoreItems?.layoutManager = LinearLayoutManager(context)
-            val extraStoreOrderDetailsAdapter = OrderDetailsAdapter(extraOrderItems, requireContext(),
-                    orderType = orderModel.orderType?.toInt() ?: OrderType.NORMAL)
+
+            val mainList = mutableListOf<CustomItemHandler>()
+            extraOrderItems.forEach { item ->
+                val itemsModel: ItemDetailsModel? = item.itemDetailsModel
+                val additions = mutableListOf<ItemModel>()
+                additions.addAll(itemsModel?.additions ?: return)
+                additions.addAll(itemsModel?.options ?: return)
+
+                mainList.add(CustomItemHandler(additions = additions,
+                        removals = itemsModel?.removes,
+                        note = item?.note,
+                        itemName = itemsModel?.info?.getName(),
+                        quantity = item.quantity,
+                        sandwichPrice = itemsModel?.skus?.get(0)?.price,
+                        totalPrice = itemsModel?.price,
+                        image = handleImageUrl(item.imageUrl),
+                        sandSize = itemsModel.skus?.get(0)?.localizedName?.getName()))
+            }
+
+
+            val extraStoreOrderDetailsAdapter = FinalOrderDetailsAdapter(mainList, requireContext())
             rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter
             rvExtraStoreItems?.visibility = View.VISIBLE
             extraStoreContainerHome.visibility = View.VISIBLE
