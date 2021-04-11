@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.newInvoice
 
 import android.os.Bundle
 import android.view.View
+import androidx.core.view.isVisible
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -24,7 +25,15 @@ import com.mnasat.nashmi.courier.revamp.order.ItemDetailsModel
 import com.mnasat.nashmi.courier.revamp.order.ItemModel
 import com.mnasat.nashmi.courier.revamp.order.OrderType
 import com.mnasat.nashmi.courier.utilis.*
+import kotlinx.android.synthetic.main.activity_new_invoice.*
 import kotlinx.android.synthetic.main.activity_order_details.*
+import kotlinx.android.synthetic.main.activity_order_details.image_order_status
+import kotlinx.android.synthetic.main.activity_order_details.image_view_billing
+import kotlinx.android.synthetic.main.activity_order_details.ivUserPhoto
+import kotlinx.android.synthetic.main.activity_order_details.layout_invoice_image_container
+import kotlinx.android.synthetic.main.activity_order_details.layout_products
+import kotlinx.android.synthetic.main.activity_order_details.rvExtraStoreItems
+import kotlinx.android.synthetic.main.activity_order_details.rvMainItems
 import kotlinx.android.synthetic.main.close_order_toolbar.*
 import kotlinx.android.synthetic.main.new_invoice_details_card.*
 import kotlinx.coroutines.CoroutineScope
@@ -318,6 +327,7 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
     private fun initListItems(items: ArrayList<Item>, extraItems: ArrayList<Item>) {
         if (!items.isNullOrEmpty()) {
             if (order?.isFood() == true) {
+                text_price.isVisible = true
                 CoroutineScope(Dispatchers.IO).launch {
                     val finalList = withContext(Dispatchers.IO) {
                         val mainList = mutableListOf<CustomItemHandler>()

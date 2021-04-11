@@ -218,7 +218,7 @@
     <string name="select_app_language">اختر لغة التطبيق</string>
     <string name="please_select_order_id">اختر رقم الطلب</string>
     <string name="set_a_price_for_the_order">ضع سعر للطلب</string>
-    <string name="price">Price</string>
+    <string name="price">السعر</string>
     <string name="you_can_upload_a_photo_of_the_invoice">ارفع صورة الفاتورة</string>
     <string name="order_details">تفاصيل الطلب</string>
     <string name="thank_you_for_rating">تم التقييم بنجاح</string>
