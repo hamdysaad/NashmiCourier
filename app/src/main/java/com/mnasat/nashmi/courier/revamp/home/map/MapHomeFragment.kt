@@ -238,6 +238,8 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
                     }
                 }
             } else {
+                rvOrderItems?.layoutManager = LinearLayoutManager(context)
+
                 val orderDetailsAdapter = OrderDetailsAdapter(orderItems, requireContext(), orderType = orderModel.orderType?.toInt()
                         ?: OrderType.NORMAL)
 
@@ -245,6 +247,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
                 rvOrderItems?.visibility = View.VISIBLE
                 nested_scroll_view.visibility = View.VISIBLE
                 tvProductsDummy?.visibility = View.VISIBLE
+
             }
         }
 
