@@ -80,7 +80,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="زود دخلك واخدم غيرك"
+                android:text="وصل بدون عمولة كل قیمة التوصیل لك"
                 android:textAllCaps="true"
                 android:textColor="@color/black"
                 android:textSize="18sp" />
@@ -91,7 +91,8 @@
                 android:layout_gravity="center_horizontal"
                 android:text="Increase your income"
                 android:textColor="@color/black"
-                android:textSize="18sp" />
+                android:textSize="18sp"
+                android:visibility="gone"/>
 
         </LinearLayout>
 
