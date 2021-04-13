@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name">Shgardia</string>
-    <string name="app_name2">Shgardia</string>
+    <string name="app_name">Shgardi Captain</string>
+    <string name="app_name2">Shgardi Captain</string>
     <string name="freshchat_file_provider_authority" translatable="false">com.mnasat.nashmi.courier.provider</string>
     <string name="fresh_chat_app_id" translatable="false" tools:ignore="TypographyDashes">d69f0e74-9b34-4fb9-9129-7730b9870328</string>
     <string name="fresh_chat_key" translatable="false" tools:ignore="TypographyDashes">c8cce4ec-11d1-4b6f-be21-5a6007b55d5b</string>
