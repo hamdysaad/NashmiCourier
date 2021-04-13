@@ -35,10 +35,21 @@ public class Item implements Serializable {
     @SerializedName("orderNumber")
     @Expose
     private String orderNumber;
+    @SerializedName("dropOffAddress")
+    @Expose
+    private String dropOffAddress;
     @SerializedName("createdAt")
     @Expose
     private String createdAt;
     private final static long serialVersionUID = 5688208770844133407L;
+
+    public String getDropOffAddress() {
+        return dropOffAddress;
+    }
+
+    public void setDropOffAddress(String dropOffAddress) {
+        this.dropOffAddress = dropOffAddress;
+    }
 
     public String getId() {
         return id;
