@@ -518,7 +518,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
     fun dismissOrderView() {
         try {
             dismissWithoutNavigation()
-            navigateToOrderPanel()
+//            navigateToOrderPanel()
         } catch (ex: Exception) {
             ex.printStackTrace()
             navigateToOrderPanel()
