@@ -1284,8 +1284,9 @@ open class MainActivity : BaseActivity(),
     }
 
 
-    fun setToolbarTitle(title: String) {
+    fun setToolbarTitle(title: String, fontSize: Float = 20f) {
         tvCustomToolbarText?.text = title
+        tvCustomToolbarText?.textSize = fontSize
     }
 
 
