@@ -13,7 +13,6 @@ import com.mnasat.nashmi.courier.revamp.order.order_steps.OrderDeliveredStep
 import com.mnasat.nashmi.courier.revamp.order.order_steps.OrderDeliveringStep
 import com.mnasat.nashmi.courier.revamp.order.order_steps.OrderPickupStep
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
-import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
 import com.mnasat.nashmi.courier.utilis.SingleLiveEvent
 import timber.log.Timber
 

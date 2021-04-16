@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.utilis
 
 import android.location.Location
+import com.mnasat.nashmi.courier.model.send_driver_location.LocationLatLng
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
@@ -38,10 +39,10 @@ class UpdateDriverLocationSingle(val signalRService: SignalRService ) {
         val requestParam =  SendDriverLocationModel().apply {
 
             this.orderId = orderId
-            location = it
+            location = LocationLatLng(it.latitude , it.longitude)
         }
 
-        signalRService.invokeMethod(UPDATE_DRIVER_LOCATION, requestParam, {}, {})
+        signalRService.invokeMethod(UPDATE_DRIVER_LOCATION,requestParam, {}, {})
 
         callback?.invoke(it)
     }
