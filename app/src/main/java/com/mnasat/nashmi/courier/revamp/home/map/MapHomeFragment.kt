@@ -162,9 +162,13 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
             include_layout_order_range.visibility = View.VISIBLE
             view112.visibility = View.VISIBLE
             tv_order_price_range.text = orderModel.extractOrderPriceRange(requireContext())
+            cl_order_price.visibility = View.GONE
+            view11.visibility = View.GONE
         } else {
             include_layout_order_range.visibility = View.GONE
             view112.visibility = View.GONE
+            cl_order_price.visibility = View.VISIBLE
+            view11.visibility = View.VISIBLE
         }
 
     }
