@@ -724,7 +724,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         (activity as MainActivity).setFloatingButtonVisibility(false)
         (activity as MainActivity).showOrHideNotificationButton(false)
-        (activity as MainActivity).setToolbarTitle(getString(R.string.app_name) + "#" + order?.orderNumber)
+        (activity as MainActivity).setToolbarTitle(getString(R.string.shgardi) + "#" + order?.orderNumber)
         binding.includeNormal.tvOrderCostDriverProcess.text = if (order.orderType == OrderType.FOOD.type) order.getOrderFoodFees()
         else order.getFinalTotal(context)
 
