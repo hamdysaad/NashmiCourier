@@ -4,7 +4,6 @@ import android.content.Context
 import android.util.Log
 import base.shgardi.basestructure.huawei.HmsGmsUtil
 import com.google.firebase.iid.FirebaseInstanceId
-import com.google.firebase.messaging.FirebaseMessaging
 import com.huawei.agconnect.config.AGConnectServicesConfig
 import com.huawei.hms.aaid.HmsInstanceId
 import com.mnasat.nashmi.courier.huawei.HsmMessageUtils
@@ -15,7 +14,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import org.koin.core.KoinComponent
-import org.koin.core.inject
 import timber.log.Timber
 import java.io.IOException
 import java.util.*
@@ -38,6 +36,11 @@ object FCMManager : KoinComponent {
     }
 
     fun prepareFCMToken(context: Context = NashmiApplication.context, callback: ((String) -> Unit)? = null) {
+
+        if (!checkInternet(context)) {
+            callback?.invoke("")
+            return
+        }
 
         when {
             HmsGmsUtil.isGmsAvailable(context) -> getGmsToken {
