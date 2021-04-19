@@ -3,8 +3,6 @@ package com.mnasat.nashmi.courier.fcm
 import android.content.Context
 import android.util.Log
 import base.shgardi.basestructure.huawei.HmsGmsUtil
-import com.appizona.yehiahd.fastsave.FastSave
-import com.google.android.gms.tasks.OnCompleteListener
 import com.google.firebase.iid.FirebaseInstanceId
 import com.google.firebase.messaging.FirebaseMessaging
 import com.huawei.agconnect.config.AGConnectServicesConfig
@@ -12,15 +10,12 @@ import com.huawei.hms.aaid.HmsInstanceId
 import com.mnasat.nashmi.courier.huawei.HsmMessageUtils
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.context
-import com.mnasat.nashmi.courier.utilis.FIREBASE_TOKEN
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import java.io.IOException
 import java.util.*
-import kotlin.coroutines.resume
-import kotlin.coroutines.suspendCoroutine
 
 object FCMManager {
     var FCMToken: String = ""
@@ -56,26 +51,33 @@ object FCMManager {
 
     fun getGmsToken(callback: (String) -> Unit) {
 
+        try {
+            FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
 
-        FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
+                Timber.e("task.result ${task.result}")
 
-            Timber.e("task.result ${task.result}")
+                if (!task.isSuccessful) {
+                    callback.invoke("")
+                    return@addOnCompleteListener
+                }
 
-            if (!task.isSuccessful) {
-                callback.invoke("")
-                return@addOnCompleteListener
+                // Get new Instance ID accessToken
+                val fcmToken = task.result ?: ""
+                callback.invoke(fcmToken ?: "")
             }
-
-            // Get new Instance ID accessToken
-            val fcmToken = task.result ?: ""
-            callback.invoke(fcmToken ?: "")
+        } catch (e: Exception) {
+            callback.invoke("")
         }
     }
 
     private fun getHmsToken(context: Context, callback: (String) -> Unit) {
 
-        HsmMessageUtils.getToken(context) {
-            callback(it)
+        try {
+            HsmMessageUtils.getToken(context) {
+                callback.invoke(it)
+            }
+        } catch (e: Exception) {
+            callback.invoke("")
         }
 
     }
