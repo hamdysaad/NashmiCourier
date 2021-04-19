@@ -61,15 +61,14 @@ object FCMManager : KoinComponent {
         try {
             MyFirebaseMessagingInstance.getInstance()?.token?.addOnCompleteListener { task ->
 
-                Timber.e("task.result ${task.result}")
-                Timber.e("MyInstance ${MyFirebaseMessagingInstance.getInstance()}")
-                Timber.e("MyInstance2 ${MyFirebaseMessagingInstance.getInstance()}")
-                Timber.e("MyInstance3 ${MyFirebaseMessagingInstance.getInstance()}")
 
                 if (!task.isSuccessful) {
                     callback.invoke("")
                     return@addOnCompleteListener
                 }
+
+
+                Timber.e("task.result ${task.result}")
 
                 // Get new Instance ID accessToken
                 val fcmToken = task.result ?: ""
@@ -108,21 +107,21 @@ object FCMManager : KoinComponent {
 
     fun deleteFCMToken() {
         if (HmsGmsUtil.isGmsAvailable(context)) {
-            Thread(Runnable {
+            Thread {
                 try {
                     FirebaseInstanceId.getInstance().deleteInstanceId()
                 } catch (e: IOException) {
                     e.printStackTrace()
                 }
-            }).start()
+            }.start()
         } else {
-            Thread(Runnable {
+            Thread {
                 try {
                     HmsInstanceId.getInstance(context).deleteToken(AGConnectServicesConfig.fromContext(context).getString("client/app_id"), "HCM")
                 } catch (e: IOException) {
                     e.printStackTrace()
                 }
-            }).start()
+            }.start()
         }
 
     }
