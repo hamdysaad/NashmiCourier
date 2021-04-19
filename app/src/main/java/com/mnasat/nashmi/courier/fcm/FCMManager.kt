@@ -10,27 +10,31 @@ import com.huawei.hms.aaid.HmsInstanceId
 import com.mnasat.nashmi.courier.huawei.HsmMessageUtils
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.context
+import com.mnasat.nashmi.courier.utilis.checkInternet
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import org.koin.core.KoinComponent
+import org.koin.core.inject
 import timber.log.Timber
 import java.io.IOException
 import java.util.*
 
-object FCMManager {
+object FCMManager : KoinComponent {
     var FCMToken: String = ""
     var AR_TOPIC = "AllDriversArabic"
     var EN_TOPIC = "AllDriversEnglish"
 
+
     fun subscribeTopic(topic: String) {
-        FirebaseMessaging.getInstance().subscribeToTopic(topic).addOnSuccessListener {
+        MyFirebaseMessagingInstance.getInstance()?.subscribeToTopic(topic)?.addOnSuccessListener {
 
             Log.d("Push Notification", "AllDriversEnglish")
         }
     }
 
     fun unSubscribeTopic(topic: String) {
-        FirebaseMessaging.getInstance().unsubscribeFromTopic(topic)
+        MyFirebaseMessagingInstance.getInstance()?.unsubscribeFromTopic(topic)
     }
 
     fun prepareFCMToken(context: Context = NashmiApplication.context, callback: ((String) -> Unit)? = null) {
@@ -52,9 +56,12 @@ object FCMManager {
     fun getGmsToken(callback: (String) -> Unit) {
 
         try {
-            FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
+            MyFirebaseMessagingInstance.getInstance()?.token?.addOnCompleteListener { task ->
 
                 Timber.e("task.result ${task.result}")
+                Timber.e("MyInstance ${MyFirebaseMessagingInstance.getInstance()}")
+                Timber.e("MyInstance2 ${MyFirebaseMessagingInstance.getInstance()}")
+                Timber.e("MyInstance3 ${MyFirebaseMessagingInstance.getInstance()}")
 
                 if (!task.isSuccessful) {
                     callback.invoke("")
