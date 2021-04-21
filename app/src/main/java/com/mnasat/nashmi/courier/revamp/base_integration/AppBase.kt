@@ -22,9 +22,9 @@ import org.koin.core.module.Module
 import timber.log.Timber
 
 
-open class AppBase : App() {
+open  class AppBase : App() {
 
-    override fun generateFcmToken(context: Context, callback: ((String?) -> Unit)?) = FCMManager.prepareFCMToken(callback = callback)
+    override fun generateFcmToken(context: Context, callback: (String?) -> Unit ) = FCMManager.prepareFCMToken(callback = callback)
 
     private val logoutUtils by inject<LogoutUtils>()
     private val notificationHandler by inject<MyCustomNotificationHandler>()
