@@ -15,36 +15,43 @@ object UpdateProfileDialog {
 
     fun showDialog(context: Context, forceUpdate: Boolean? = false, navigateToCompleteProfile: (() -> Unit)? = null) {
 
-        if(dialog == null){
-            dialog = Dialog(context)
-            dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
-            dialog?.setContentView(R.layout.dialog_update_profile)
+        try {
+            if(dialog == null){
+                dialog = Dialog(context)
+                dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
+                dialog?.setContentView(R.layout.dialog_update_profile)
 
-            dialog?.btnCompleteProfile?.setOnClickListener {
-                dialog?.dismiss()
-                navigateToCompleteProfile?.invoke()
+                dialog?.btnCompleteProfile?.setOnClickListener {
+                    dialog?.dismiss()
+                    navigateToCompleteProfile?.invoke()
+                }
+
+                if (forceUpdate == true) dialog?.ivCloseDialog?.visibility = View.GONE
+
+                dialog?.ivCloseDialog?.setOnClickListener {
+                    dialog?.dismiss()
+                }
+
+                dialog?.setCancelable(forceUpdate == false)
+
+                val window = dialog?.window
+                window?.setLayout(
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT
+                )
+                window?.setGravity(Gravity.BOTTOM)
+                //window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+                window?.setWindowAnimations(R.style.DialogAnimationSlideUp)
             }
 
-            if (forceUpdate == true) dialog?.ivCloseDialog?.visibility = View.GONE
+            if (dialog?.isShowing == false)
+                dialog?.show()
 
-            dialog?.ivCloseDialog?.setOnClickListener {
-                dialog?.dismiss()
-            }
-
-            dialog?.setCancelable(forceUpdate == false)
-
-            val window = dialog?.window
-            window?.setLayout(
-                    ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT
-            )
-            window?.setGravity(Gravity.BOTTOM)
-            //window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-            window?.setWindowAnimations(R.style.DialogAnimationSlideUp)
+        }catch (ex : Exception){
+            ex.printStackTrace()
         }
 
-        if (dialog?.isShowing == false)
-            dialog?.show()
+
 
     }
 }

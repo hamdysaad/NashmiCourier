@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.ui.activity.main
 
-/*import io.intercom.android.sdk.Intercom
-import io.intercom.android.sdk.UserAttributes*/
+
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -36,7 +35,6 @@ import androidx.navigation.ui.NavigationUI
 import base.shgardi.basestructure.base.FusedLocation
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
-import base.shgardi.basestructure.base.authentication.completeProfile.courierCompleteProfile.dialogs.model.ReviewSuccessDialog
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
@@ -58,6 +56,7 @@ import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
 import com.mnasat.nashmi.courier.model.rate.RateInfo
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.newInvoice.NewInvoiceActivity
+import com.mnasat.nashmi.courier.newest_login.dialogs.ReviewSuccessDialog
 import com.mnasat.nashmi.courier.newest_login.dialogs.UpdateProfileDialog
 import com.mnasat.nashmi.courier.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
@@ -124,25 +123,10 @@ import timber.log.Timber
 import kotlin.coroutines.CoroutineContext
 
 
-const val MENU_HOME = 0
-const val ORDERS_PANEL = 1
-const val PERSONAL_PROFILE = 2
-const val MENU_MY_ORDERS = 3
+
 const val MENU_MY_BALANCE = 4
-const val MENU_MY_WALLET = 5
-const val MENU_BANK_ACCOUNT = 6
-const val MENU_LIVE_SUPPORT = 7
-const val MENU_TELEGRAM_SUPPORT = 8
-const val MENU_CALL_US = 9
-const val COMPENSATION = 10
-const val SHGRADI_SERVICE = 11
-const val MENU_SETTINGS = 12
-const val MENU_VIDEO_TUTORIAL = 13
-const val APPLY_TAWAKKALNA = 14
-const val PERMESSION_TAWAKKALNA = 15
 const val VIDEO_TUTORIAL_URL = "https://www.youtube.com/embed/qQdKN0T-hEo?rel=0"
 const val APPLY_TAWAKKALNA_URL = "https://permit.shgardi.app/"
-const val PERMESSION_TAWAKKALNA_URL = "https://permit.shgardi.app/home/GetDriverStatus"
 
 
 open class MainActivity : BaseActivity(),
@@ -158,7 +142,6 @@ open class MainActivity : BaseActivity(),
         NotificationsFragment.OnNotificationsFragmentInteractionListener,
         BankAccountsFragment.OnBankAccountsFragmentInteractionListener,
         ComplainRunningOrder.OnComplainRunningOrderInteractionListener,
-        /*PersonalProfileFragment.OnPersonalProfileInteractionListener,*/
         CoroutineScope, View.OnClickListener, NavigationView.OnNavigationItemSelectedListener {
 
 
@@ -316,10 +299,15 @@ open class MainActivity : BaseActivity(),
     }
 
     private fun dismissDialogs() {
-        WaitingForReviewDialog.dialog?.dismiss()
-        ReviewSuccessDialog.dialog?.dismiss()
-        WaitingForReviewDialog.isShowingDismiss()
-        ReviewSuccessDialog.isShowingDismiss()
+        try {
+            WaitingForReviewDialog.dialog?.dismiss()
+            ReviewSuccessDialog.dialog?.dismiss()
+            WaitingForReviewDialog.isShowingDismiss()
+            ReviewSuccessDialog.isShowingDismiss()
+        }catch (ex : Exception){
+            ex.printStackTrace()
+        }
+
     }
 
     private fun checkNotification() {

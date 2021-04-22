@@ -70,10 +70,6 @@ open  class AppBase : App() {
         return notificationHandler
     }
 
-    override var mainActivity: Class<*>
-        get() = MainActivity::class.java
-        set(value) {}
-
     override fun attachBase(base: Context?): Context? {
         return LocaleHelper.onAttach(base, AppCompatDelegate.getDefaultNightMode())
     }

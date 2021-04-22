@@ -39,11 +39,14 @@ import com.mnasat.nashmi.courier.ui.dialogs.*
 import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancelOrderDialog
 import com.mnasat.nashmi.courier.ui.fragment.chat.ChatUnreadMessagesEventSingle
 import com.mnasat.nashmi.courier.utilis.*
+import kotlinx.android.synthetic.main.activity_new_invoice.*
 import kotlinx.android.synthetic.main.fragment_order_process.*
 import kotlinx.android.synthetic.main.layout_order_is_ready.*
 import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.*
 import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.view.*
 import kotlinx.android.synthetic.main.layout_recycler_order_details.*
+import kotlinx.android.synthetic.main.layout_recycler_order_details.rvExtraStoreItems
+import kotlinx.android.synthetic.main.layout_recycler_order_details.tvProductsDummy
 import kotlinx.android.synthetic.main.normal_order_proccess_layout.*
 import kotlinx.android.synthetic.main.system_integration_order_proccess_layout.*
 import kotlinx.coroutines.CoroutineScope
@@ -1708,6 +1711,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
     override fun onMapReady(iMyMap: IShgardiMap) {
+
+        if(view == null) return
+
         map = iMyMap
 
         map?.uiSettingsIsRotateGesturesEnabled = false

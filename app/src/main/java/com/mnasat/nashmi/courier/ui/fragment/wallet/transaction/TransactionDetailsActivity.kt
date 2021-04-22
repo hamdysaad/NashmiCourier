@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.ui.fragment.wallet.transaction
 
 import android.os.Bundle
 import android.util.Log
+import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.TransactionItem
@@ -18,8 +19,23 @@ class TransactionDetailsActivity : BaseActivity() {
         setContentView(R.layout.activity_transaction_details)
 
         try {
-            transaction = intent.getSerializableExtra(ARG_TRANASCTION_DETAILS) as TransactionItem
+
+            val transactionExtra = intent.getSerializableExtra(ARG_TRANASCTION_DETAILS) as TransactionItem?
+
+            if(transactionExtra == null){
+                ToastUtils.showErrorToast(this , getString(R.string.anErrorOccured))
+                onBackPressed()
+                return
+            }
+
+            transaction =  transactionExtra
+
+
         } catch (e: Exception) {
+            e.printStackTrace()
+            ToastUtils.showErrorToast(this , getString(R.string.anErrorOccured))
+            onBackPressed()
+            return
         }
 
 
