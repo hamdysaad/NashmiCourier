@@ -141,7 +141,7 @@ open class OrderModel(
     val distanceTimesR: Double? get() = distance?.times(1.7)?.roundDecimal()
 
     fun calculateDeliveryFee(): CharSequence? {
-        return (deliveryFeeR ?: 0 + extraFee).toString()
+        return ((deliveryFeeR ?: 0.0) + (extraFeeR ?: 0.0)).toString()
     }
 
     fun getFromStoreToClientDistanceFormat(): CharSequence? {
@@ -219,7 +219,7 @@ open class OrderModel(
             tvSar?.visibility = View.GONE
         } else {
             tvDeliveryFee?.text = ((deliveryFeeR?.toFloat()
-                    ?: 0f) + (extraFee.toFloat()) + (extraStoreFee?.toFloat() ?: 0f)).toString()
+                    ?: 0f) + (extraFeeR?.toFloat() ?: 0f) + (extraStoreFeeR?.toFloat() ?: 0f)).toString()
             //tvDeliveryFee?.textSize = 26f
             tvSar?.visibility = View.VISIBLE
         }
@@ -258,8 +258,8 @@ open class OrderModel(
 
         return if ((orderType == OrderType.FOOD.type) && (paymentType in listOf(PaymentType.NWallet, PaymentType.Online)))
             ((deliveryFeeR?.toFloat()
-                    ?: 0f) + (extraFee.toFloat()) + (extraStoreFee?.toFloat() ?: 0f)).toString()
-        else finalTotal.toString()
+                    ?: 0f) + (extraFeeR?.toFloat() ?: 0f) + (extraStoreFeeR?.toFloat() ?: 0f)).toString()
+        else finalTotalR?.toString()
 
     }
 
@@ -276,7 +276,7 @@ open class OrderModel(
 //           }else
 //               finalTotal?.toString()
         } else
-            finalTotal.toString()
+            finalTotalR?.toString()
                     .plus(" ")
                     .plus(mContext?.getString(R.string.sar))
     }

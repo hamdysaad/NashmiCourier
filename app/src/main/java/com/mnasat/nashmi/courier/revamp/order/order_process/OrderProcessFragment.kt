@@ -381,7 +381,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             includeOrderReady.visibility = View.VISIBLE
             setStepsColors(R.color.brightMaroon)
             selectColorsBasedOnOrderType(R.drawable.order_process_merchant_header, R.drawable.cornered_merchant)
-            tvStoreReceivableOrderReady.text = if ((order?.storeReceivables
+            tvStoreReceivableOrderReady.text = if ((order?.storeReceivablesR
                             ?: 0.0) > 0.0) order?.storeReceivablesR?.toString() else "0"
 
             //Set change btn text
