@@ -289,7 +289,7 @@
     <string name="the_amount_will_be_added_to_the_wallet_after_delivery_complete">سيتم إضافة المبلغ إلى المحفظة بعد اكتمال التسليم</string>
     <string name="cash_requirements">النقدية المستلمة من العميل</string>
     <string name="the_customer_have_promo_code">العميل حصل علي خصم من رمز ترويجي</string>
-    <string name="will_be_added_through_the_wallet_and_deducted_from_the_cash">will be added through the wallet and deducted from the cash</string>
+    <string name="will_be_added_through_the_wallet_and_deducted_from_the_cash">سيتم اضافة مبلغ خصم الرمز الترويجي للمحفظة</string>
 
     <string name="details">تفاصيل العملية</string>
     <string name="wallet_deposit">محفظة الودائع</string>
