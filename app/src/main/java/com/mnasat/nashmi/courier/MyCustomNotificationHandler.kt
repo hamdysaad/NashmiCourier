@@ -207,10 +207,11 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
 
 
-        if (remoteMessage?.data.isNotEmpty()) {
-            Log.d(TAG, "Message data : " + remoteMessage.data)
-            sendNotification(context, remoteMessage)
-        }
+//        if (remoteMessage?.data.isNotEmpty()) {
+//            Log.d(TAG, "Message data : " + remoteMessage.data)
+//            sendNotification(context, remoteMessage)
+//            return
+//        }
 
 
         if (remoteMessage != null) {

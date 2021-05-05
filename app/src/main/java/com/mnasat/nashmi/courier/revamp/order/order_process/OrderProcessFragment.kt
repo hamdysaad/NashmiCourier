@@ -68,6 +68,7 @@ const val CURRENT_LOCATION_MARKER = 1
 
 class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding>(), ShgardiOnMapReadyCallback, ChangeDriverStatusCustomDialog.ChangeStatusListener, View.OnClickListener, GoogleMap.OnInfoWindowClickListener {
 
+    private var isCanceld: Boolean = false
     val chatUnreadMessagesEventSingle by inject<ChatUnreadMessagesEventSingle>()
 
     private var startForResult: ActivityResultLauncher<Intent>? = null
@@ -1080,10 +1081,16 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         })
     }
 
+    @Synchronized
     private fun orderCenceled() {
-        MainActivity.sendRefreshCurrentOrdersBoradCast(context)
-        orderProcessViewModel.finishOrder()
-        mainActivity?.onBackPressed()
+        if(!isCanceld){
+            MainActivity.sendRefreshCurrentOrdersBoradCast(context)
+            orderProcessViewModel.finishOrder()
+            isCanceld = true
+            mainActivity?.onBackPressed()
+
+        }
+
     }
 
     val orderProcessViewModel by viewModel<OrderProcessViewModel>()
