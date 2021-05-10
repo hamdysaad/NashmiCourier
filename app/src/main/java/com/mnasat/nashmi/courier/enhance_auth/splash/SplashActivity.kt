@@ -1,5 +1,7 @@
 package com.mnasat.nashmi.courier.enhance_auth.splash
 
+import android.app.AlertDialog
+import android.content.DialogInterface
 import android.content.Intent
 import android.os.Bundle
 import androidx.lifecycle.observe
@@ -13,6 +15,7 @@ import com.mnasat.nashmi.courier.enhance_auth.auth.create_password.CourierCreate
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.forceUpdate.ForceUpdateActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.utilis.isInternetConnected
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class SplashActivity : BaseActivity<ActivitySplashNewBinding>() {
@@ -23,6 +26,12 @@ class SplashActivity : BaseActivity<ActivitySplashNewBinding>() {
     override fun onPostCreate(savedInstanceState: Bundle?) {
         super.onPostCreate(savedInstanceState)
 
+        prapareApp()
+
+
+    }
+
+    private fun prapareApp() {
         viewModel.prepareApp(this).observe(this) {
 
             when (it) {
@@ -49,8 +58,21 @@ class SplashActivity : BaseActivity<ActivitySplashNewBinding>() {
                     openSuspendActivity()
                 }
                 is PrepareAppErrorAction -> {
-                    ToastUtils.showErrorToast(this, it.message
-                            ?: getString(R.string.anErrorOccured))
+
+                    val msg =  if(isInternetConnected(this)){
+                        it.message ?: getString(R.string.anErrorOccured)
+                    }else
+                        getString(R.string.no_internet_connection)
+
+                    AlertDialog.Builder(this)
+                        .setMessage(msg)
+                        .setPositiveButton(R.string.retry) { p0, p1 ->
+                            prapareApp()
+                            p0.dismiss()
+                        }
+                        .setNegativeButton(R.string.close) { p0, p1 -> finish() }
+                        .create()
+                        .show()
                 }
             }
 
