@@ -4,11 +4,15 @@ import android.content.Context
 import android.os.Parcelable
 import android.view.View
 import android.widget.TextView
-import com.google.android.gms.maps.model.LatLng
+import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.google.gson.annotations.SerializedName
+import com.mnasat.nashmi.courier.PriceRanges.RangeA
+import com.mnasat.nashmi.courier.PriceRanges.RangeB
+import com.mnasat.nashmi.courier.PriceRanges.RangeC
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.PaymentType
 import com.mnasat.nashmi.courier.utilis.calcDistanceBetweenTwoLocations
+import com.mnasat.nashmi.courier.utilis.roundDecimal
 import kotlinx.android.parcel.Parcelize
 import java.io.Serializable
 import java.util.*
@@ -117,21 +121,34 @@ open class OrderModel(
         var paymentType: Int = 0,
 
         @SerializedName(alternate = arrayOf("BySupport"), value = "bySupport")
-        var orderUpdateBySupport: Boolean = false
+        var orderUpdateBySupport: Boolean = false,
+
+        @SerializedName(alternate = arrayOf("EstimatingOrderPrice"), value = "estimatingOrderPrice")
+        var estimatingOrderPrice: Int? = null
 
 ) : Serializable, Parcelable {
 
-    val distanceTimes: Double? get() = distance?.times(1.7)
+    val deliveryFeeR: Double? get() = deliveryFee?.roundDecimal()
+    val distanceR: Double? get() = distance?.roundDecimal()
+    val priceR: Double? get() = price?.roundDecimal()
+    val deliveryFeeAfterDiscountR: Double? get() = deliveryFeeAfterDiscount?.roundDecimal()
+    val extraFeeR: Double? get() = extraFee.roundDecimal()
+    val storeDiscountR: Double? get() = storeDiscount?.roundDecimal()
+    val finalTotalR: Double? get() = finalTotal?.roundDecimal()
+    val storeReceivablesR: Double? get() = storeReceivables.roundDecimal()
+    val extraStoreFeeR: Double? get() = extraStoreFee?.roundDecimal()
+
+    val distanceTimesR: Double? get() = distance?.times(1.7)?.roundDecimal()
 
     fun calculateDeliveryFee(): CharSequence? {
-        return (deliveryFee ?: 0 + extraFee).toString()
+        return ((deliveryFeeR ?: 0.0) + (extraFeeR ?: 0.0)).toString()
     }
 
     fun getFromStoreToClientDistanceFormat(): CharSequence? {
-        return String.format(Locale.ENGLISH,"%.1f", distanceTimes)
+        return String.format(Locale.ENGLISH, "%.1f", distanceTimesR)
     }
 
-    fun getFromCourierToStoreDistanceFormat(currentLocaion: LatLng?): CharSequence? {
+    fun getFromCourierToStoreDistanceFormat(currentLocaion: ShgardiLatLng?): CharSequence? {
 
         currentLocaion ?: return "0.0"
 
@@ -143,10 +160,10 @@ open class OrderModel(
         )
 
 
-        return String.format(Locale.ENGLISH,"%.1f", distance)
+        return String.format(Locale.ENGLISH, "%.1f", distance)
     }
 
-    fun getFromCourierToClientDistanceFormat(currentLocaion: LatLng?): CharSequence? {
+    fun getFromCourierToClientDistanceFormat(currentLocaion: ShgardiLatLng?): CharSequence? {
         currentLocaion ?: return "0.0"
 
         val distance = calcDistanceBetweenTwoLocations(
@@ -157,7 +174,7 @@ open class OrderModel(
         )
 
 
-        return String.format(Locale.ENGLISH,"%.1f", distance)
+        return String.format(Locale.ENGLISH, "%.1f", distance)
     }
 
     fun getOrderTypeEnum(): OrderType = when (orderType) {
@@ -181,6 +198,8 @@ open class OrderModel(
 
     fun isOrderCompleted(): Boolean = orderStatus == OrderStateEnum.DELIVERED.status
 
+    fun isOrderFood() = orderType == OrderType.FOOD.type
+
     fun shouldUpdateOrderToPickingUp(): Boolean {
         when (orderType) {
             OrderType.NORMAL.type, OrderType.GROCERY.type, OrderType.PHARMACY.type -> {
@@ -195,12 +214,12 @@ open class OrderModel(
 
     fun setupDeliveryFee(context: Context?, tvDeliveryFee: TextView?, tvSar: TextView?) {
 
-        if (orderType == com.mnasat.nashmi.courier.data.OrderType.MERCHANT && deliveryFee == 0.0 && distanceTimes == 0.0) {
+        if (orderType == com.mnasat.nashmi.courier.data.OrderType.MERCHANT && deliveryFee == 0.0 && distanceTimesR == 0.0) {
             tvDeliveryFee?.text = context?.getString(R.string.to_be_determined)
             tvSar?.visibility = View.GONE
         } else {
-            tvDeliveryFee?.text = ((deliveryFee?.toFloat()
-                    ?: 0f) + (extraFee.toFloat()) + (extraStoreFee?.toFloat() ?: 0f)).toString()
+            tvDeliveryFee?.text = ((deliveryFeeR?.toFloat()
+                    ?: 0f) + (extraFeeR?.toFloat() ?: 0f) + (extraStoreFeeR?.toFloat() ?: 0f)).toString()
             //tvDeliveryFee?.textSize = 26f
             tvSar?.visibility = View.VISIBLE
         }
@@ -238,9 +257,9 @@ open class OrderModel(
     fun getOrderFoodFees(): String? {
 
         return if ((orderType == OrderType.FOOD.type) && (paymentType in listOf(PaymentType.NWallet, PaymentType.Online)))
-            ((deliveryFee?.toFloat()
-                    ?: 0f) + (extraFee.toFloat()) + (extraStoreFee?.toFloat() ?: 0f)).toString()
-        else finalTotal.toString()
+            ((deliveryFeeR?.toFloat()
+                    ?: 0f) + (extraFeeR?.toFloat() ?: 0f) + (extraStoreFeeR?.toFloat() ?: 0f)).toString()
+        else finalTotalR?.toString()
 
     }
 
@@ -249,7 +268,7 @@ open class OrderModel(
                         com.mnasat.nashmi.courier.data.OrderType.SYSTEM_INTEGRATION_CASH,
                         com.mnasat.nashmi.courier.data.OrderType.SYSTEM_INTEGRATION_SILENT,
                         com.mnasat.nashmi.courier.data.OrderType.SYSTEM_INTEGRATION_CASH_SILENT)
-                && (finalTotal == null || finalTotal == 0.0)
+                && (finalTotalR == null || finalTotalR == 0.0)
                 || (orderType == OrderType.FOOD.type) && (paymentType in listOf(PaymentType.NWallet, PaymentType.Online))) {
 
 //           if(finalTotal == 0.0){
@@ -257,7 +276,7 @@ open class OrderModel(
 //           }else
 //               finalTotal?.toString()
         } else
-            finalTotal.toString()
+            finalTotalR?.toString()
                     .plus(" ")
                     .plus(mContext?.getString(R.string.sar))
     }
@@ -269,9 +288,20 @@ open class OrderModel(
                 ?: 0.0) <= 0.0) && paymentType in listOf(PaymentType.NWallet, PaymentType.Online))
     }
 
-    fun isOrderSysInteg(): Boolean{
+    fun isOrderSysInteg(): Boolean {
         return orderType in listOf(OrderType.SYSTEM_INTEGRATION.type, OrderType.SYSTEM_INTEGRATION_CASH.type,
                 OrderType.SYSTEM_INTEGRATION_CASH_SILENT.type, OrderType.SYSTEM_INTEGRATION_SILENT.type)
+    }
+
+    fun needEstimatePrice(): Boolean? = orderType in listOf(OrderType.GROCERY.type, OrderType.PHARMACY.type, OrderType.NORMAL.type)
+
+    fun extractOrderPriceRange(context: Context?): String? {
+        return when (estimatingOrderPrice) {
+            RangeA -> context?.getString(R.string.less_than_100_sar)
+            RangeB -> context?.getString(R.string._100_200_sar)
+            RangeC -> context?.getString(R.string._200_400_sar)
+            else -> context?.getString(R.string.more_than_400_sar)
+        }
     }
 
 }

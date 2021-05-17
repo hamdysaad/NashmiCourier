@@ -7,7 +7,7 @@ import android.view.View
 import androidx.core.content.ContextCompat
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
-import com.google.android.gms.maps.model.LatLng
+import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.GeneralConfig
 import com.mnasat.nashmi.courier.data.OrderType
@@ -17,6 +17,7 @@ import com.mnasat.nashmi.courier.revamp.base_integration.AppBaseRVAdapter
 import com.mnasat.nashmi.courier.revamp.base_integration.BaseRVAdapter
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.ui.dialogs.LocationDeterminedLaterDialog
+import kotlinx.android.synthetic.main.layout_order_price_range.view.*
 import kotlinx.android.synthetic.main.new_item_queue_order.view.*
 
 class OrderPanelAdapterV1(
@@ -40,18 +41,23 @@ class OrderPanelAdapterV1(
             //update UI
 
             tvPaymentType.text = getPaymentTypeText(item?.paymentType ?: PaymentType.Cash)
-            ivPaymentMethod.setImageDrawable(setPaymentImage(item?.paymentType ?: PaymentType.Cash))
+            //ivPaymentMethod.setImageDrawable(setPaymentImage(item?.paymentType ?: PaymentType.Cash))
 
             cl_payment.visibility = if (GeneralConfig.instance.showPaymentType) View.VISIBLE else View.GONE
 
             if (item?.orderType == OrderType.MERCHANT) {
-                if (item.deliveryFee == 0.0 && item.distanceTimes == 0.0) {
+                if (item.deliveryFee == 0.0 && item.distanceTimesR == 0.0) {
                     ll_dropoff_distance.visibility = View.GONE
                     ll_integration_determined_later.visibility = View.VISIBLE
                 } else {
                     ll_dropoff_distance.visibility = View.VISIBLE
                     ll_integration_determined_later.visibility = View.GONE
                 }
+                ivStore.setImageResource(R.drawable.ic_store_location)
+            } else {
+                ll_dropoff_distance.visibility = View.VISIBLE
+                ll_integration_determined_later.visibility = View.GONE
+                ivStore.setImageResource(R.drawable.ic_store_location)
             }
             if (item?.orderType == OrderType.INTEGRATION) {
                 ivStore.setImageResource(R.drawable.bask)
@@ -72,9 +78,9 @@ class OrderPanelAdapterV1(
                 LocationDeterminedLaterDialog(mContext).showDialog(mContext.getString(R.string.location_determined_later_merchant))
             }
 
-            tvDistanceFromCourierToStore.text = item?.getFromCourierToStoreDistanceFormat(currentLatLng?.let { LatLng(it.latitude, it.longitude) })
+            tvDistanceFromCourierToStore.text = item?.getFromCourierToStoreDistanceFormat(currentLatLng?.let { ShgardiLatLng(it.latitude, it.longitude) })
 
-            tvDistanceFromCourierToClient.text = item?.getFromCourierToClientDistanceFormat(currentLatLng?.let { LatLng(it.latitude, it.longitude) })
+            tvDistanceFromCourierToClient.text = item?.getFromCourierToClientDistanceFormat(currentLatLng?.let { ShgardiLatLng(it.latitude, it.longitude) })
 
             if (item?.orderType == OrderType.GROCERY ||
                     item?.orderType == OrderType.PHARMACY) {
@@ -83,6 +89,15 @@ class OrderPanelAdapterV1(
             } else {
                 llDistanceFromTo.visibility = View.VISIBLE
                 llDistanceTo.visibility = View.GONE
+            }
+
+            if (item?.needEstimatePrice() == true) {
+                include_layout_order_range.visibility = View.VISIBLE
+                view1w1.visibility = View.VISIBLE
+                tv_order_price_range.text = item.extractOrderPriceRange(mContext)
+            } else {
+                include_layout_order_range.visibility = View.GONE
+                view1w1.visibility = View.GONE
             }
 
             //customize color

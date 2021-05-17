@@ -34,15 +34,28 @@
             android:id="@+id/tvDetails"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="5dp"
             android:gravity="center_horizontal"
             android:textAlignment="center"
             android:textColor="@color/liver"
             android:textSize="14sp"
-            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintBottom_toTopOf="@+id/tvOptions"
             app:layout_constraintEnd_toStartOf="@id/tvQuantity"
             app:layout_constraintStart_toEndOf="@id/ivOrderImage"
             app:layout_constraintTop_toTopOf="parent" />
 
+        <TextView
+            android:id="@+id/tvOptions"
+            android:layout_width="0dp"
+            android:visibility="gone"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="5dp"
+            android:textColor="@color/davy_grey"
+            android:textSize="11sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@+id/tvDetails"
+            app:layout_constraintStart_toStartOf="@+id/tvDetails"
+            app:layout_constraintTop_toBottomOf="@+id/tvDetails" />
 
         <de.hdodenhof.circleimageview.CircleImageView
             android:id="@+id/ivOrderImage"

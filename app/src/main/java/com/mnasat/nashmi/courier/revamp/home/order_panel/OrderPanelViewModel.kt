@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.revamp.home.order_panel
 
 import android.location.Location
 import androidx.lifecycle.*
+import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
@@ -25,14 +26,11 @@ import timber.log.Timber
 class OrderPanelViewModel(val orderRepo: OrderRepo, val repo : MainFragmentRepo, val signalRService: SignalRService) : ViewModel() {
 
 
-    val changeDriverStatusLiveData = MutableLiveData<DriverStatusResponse?>()
-
-    val getDriverStatusLiveData = MutableLiveData<DriverStatusResponse?>()
-
+    val currentLocation =  MutableLiveData<Location?>()
 
     val errorMessage = MutableLiveData<String>()
 
-    var statusLiveDate = MutableLiveData<Boolean?>()
+    var statusLiveDate = MutableLiveData<Resource<Boolean?>>()
 
     var currentLocaton: Location? = null
 
@@ -74,10 +72,6 @@ class OrderPanelViewModel(val orderRepo: OrderRepo, val repo : MainFragmentRepo,
         null
     }
 
-    init {
-        Timber.e("init")
-        getDriverStatus()
-    }
 
     val orderQueueReqLD = MutableLiveData<OrderQueueRequest>()
 
@@ -94,7 +88,6 @@ class OrderPanelViewModel(val orderRepo: OrderRepo, val repo : MainFragmentRepo,
                 if (it?.id == orderModel.id)
                     return true
             }
-
         }
 
         return false
@@ -103,51 +96,60 @@ class OrderPanelViewModel(val orderRepo: OrderRepo, val repo : MainFragmentRepo,
     fun changeDriverStatus(request: ChangeDriverStatusModel) {
         viewModelScope.launch(Dispatchers.Main) {
 
+            statusLiveDate.postValue(Resource.loading(false))
+
             when (val response = repo.changeDriverStatus(request)) {
                 is APICallResult.Success<*> -> {
                     val driverStatusResponse = response.data as DriverStatusResponse
                     if (driverStatusResponse.response == null)
                         return@launch
-                    changeDriverStatusLiveData.postValue(driverStatusResponse)
+                    statusLiveDate.postValue(Resource.success(driverStatusResponse.response?.isOnline))
                 }
 
                 is APICallResult.Error<*> -> {
-                    errorMessage.postValue(response.toErrorMessage().toString())
+                    statusLiveDate.postValue(Resource.Companion.error(response.toErrorMessage().toString()))
                 }
             }
-
         }
     }
 
-    fun getDriverStatus() {
+    fun getDriverStatusLD(): MutableLiveData<Resource<Boolean?>> {
+
+        val statusLiveDate = MutableLiveData<Resource<Boolean?>>()
+
+
         viewModelScope.launch(Dispatchers.Main) {
+
+            statusLiveDate.postValue(Resource.loading(null))
 
             when (val response = repo.getDriverStatus()) {
                 is APICallResult.Success<*> -> {
                     val driverStatusResponse = response.data as DriverStatusResponse
                     if (driverStatusResponse.response == null)
                         return@launch
-                    getDriverStatusLiveData.postValue(driverStatusResponse)
+                    statusLiveDate.postValue(Resource.success(driverStatusResponse?.response?.isOnline ?: false))
                 }
 
                 is APICallResult.Error<*> -> {
-                    errorMessage.postValue(response.toErrorMessage().toString())
+                    statusLiveDate.postValue(Resource.error(response.toErrorMessage().toString()))
                 }
             }
-
         }
+
+        return statusLiveDate
     }
 
 
-    fun getOrderQueue(latLng: LatLng, filter: Int = OrdersFilter.NEARBY) {
+
+    fun getOrderQueue(latLng: LatLng?, filter: Int = OrdersFilter.NEARBY) {
         currentLocaton = Location("").apply {
-            latitude = latLng.latitude
-            longitude = latLng.longitude
+            latitude = latLng?.latitude ?: 0.0
+            longitude = latLng?.longitude ?: 0.0
         }
 
-        if(orderQueueReqLD.value == null){
-            orderQueueReqLD.value = OrderQueueRequest(latLng, filter)
-        }
+
+        orderQueueReqLD.value = OrderQueueRequest(latLng, filter)
+
 
     }
 

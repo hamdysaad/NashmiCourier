@@ -176,12 +176,16 @@ class ChatViewModel(val repo :  ChatFragmentRepo) : ViewModel() {
                         if (msgResponse.senderType == ShgardiUserType.DRIVER) Message.TYPE_TEXT_SENT else Message.TYPE_TEXT_RECEIVED
 
 
-                Log.d("TestingMessage ", "viewModel " + msgResponse.senderType!!)
+                Log.d("TestingMessage ", "viewModel " + msgResponse.senderType)
                 receivedMessage.postValue(
-                        Message.Builder(senderType).message(msgResponse.message!!)
-                                .time(msgResponse.messageDate.toTimeOnly()).chatType(ChatTypes.ORDER_CHAT)
-                                .senderType(msgResponse.senderType!!).senderName(msgResponse.senderName!!)
-                                .senderImage(msgResponse.senderImageUrl).build()
+                        msgResponse.senderName?.let {
+                            msgResponse.senderType?.let { it1 ->
+                                Message.Builder(senderType).message(msgResponse.message!!)
+                                        .time(msgResponse.messageDate.toTimeOnly()).chatType(ChatTypes.ORDER_CHAT)
+                                        .senderType(it1).senderName(it)
+                                        .senderImage(msgResponse.senderImageUrl).build()
+                            }
+                        }
                 )
             }
 

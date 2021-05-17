@@ -1,8 +1,6 @@
 package com.mnasat.nashmi.courier.service.signalr
 
-import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.App_base.auth.Auth
-import base.shgardi.basestructure.App_base.auth.AuthData
 import base.shgardi.basestructure.App_base.data.UnAuthorizeIntercepter
 import base.shgardi.basestructure.data_layer.Resource
 import com.google.android.gms.maps.model.LatLng
@@ -15,6 +13,7 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.SOCKET_URL
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.service.signalr.extenstions.initialListener
 import com.mnasat.nashmi.courier.socket.SOCKET_TAG
+import com.mnasat.nashmi.courier.utilis.SingleLiveEvent
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
 import kotlinx.coroutines.Dispatchers
@@ -42,35 +41,34 @@ open class SignalRService : KoinComponent {
 
     private var hubConnection: com.microsoft.signalr.HubConnection? = null
 
-    val receivedOrder by lazy { MutableLiveData<OrderModel?>() }
-    val receiveMessage by lazy { MutableLiveData<JsonObject?>() }
-    val orderStatusUpdated by lazy { MutableLiveData<Resource<OrderModel?>>() }
+    val receivedOrder by lazy { SingleLiveEvent<OrderModel?>() }
+    val receiveMessage by lazy { SingleLiveEvent<JsonObject?>() }
+    val orderStatusUpdated by lazy { SingleLiveEvent<Resource<OrderModel?>>() }
     val orderHitMap by lazy { PublishSubject.create<JsonObject?>() }
     val orderDecline by lazy { PublishSubject.create<JsonObject?>() }
-    val orderDismissed by lazy { MutableLiveData<String?>() }
-    val orderedCanceled by lazy { MutableLiveData<String?>() }
-    val storeOrderCanceled by lazy { MutableLiveData<String?>() }
-    val orderDropOffUpdated by lazy { MutableLiveData<String?>() }
-    val invoiceIssued by lazy { MutableLiveData<Resource<JsonObject?>>() }
+    val orderDismissed by lazy { SingleLiveEvent<String?>() }
+    val orderedCanceled by lazy { SingleLiveEvent<String?>() }
+    val storeOrderCanceled by lazy { SingleLiveEvent<String?>() }
+    val orderDropOffUpdated by lazy { SingleLiveEvent<String?>() }
+    val invoiceIssued by lazy { SingleLiveEvent<Resource<JsonObject?>>() }
     val invoiceIssuedUpdated by lazy { PublishSubject.create<JsonObject?>() }
-    val closeOrderBySystem by lazy { MutableLiveData<String?>() }
+    val closeOrderBySystem by lazy { SingleLiveEvent<String?>() }
     val orderReassignedBySupport by lazy { PublishSubject.create<JsonObject?>() }
     val receiveListQueue by lazy { PublishSubject.create<JsonObject?>() }
-    val removeOrderFromListQueue by lazy { MutableLiveData<String?>() }
-    val itemAddedToListQueue by lazy { MutableLiveData<JsonObject?>() }
-    val addToOrderQueue by lazy { MutableLiveData<OrderModel?>() }
-    val addToHitMap by lazy { MutableLiveData<MutableMap<String, LatLng>?>() }
-    val driverAcceptedOrder by lazy { MutableLiveData<Resource<Boolean?>>() }
-    val userOrderDeliveredConfirmation by lazy { MutableLiveData<JsonObject?>() }
-    val userOrderPaymentTypeUpdated by lazy { MutableLiveData<JsonObject?>() }
-    val userOrderPaidConfirmation by lazy { MutableLiveData<JsonObject?>() }
+    val removeOrderFromListQueue by lazy { SingleLiveEvent<String?>() }
+    val itemAddedToListQueue by lazy { SingleLiveEvent<JsonObject?>() }
+    val addToOrderQueue by lazy { SingleLiveEvent<OrderModel?>() }
+    val addToHitMap by lazy { SingleLiveEvent<MutableMap<String, LatLng>?>() }
+    val driverAcceptedOrder by lazy { SingleLiveEvent<Resource<Boolean?>>() }
+    val userOrderDeliveredConfirmation by lazy { SingleLiveEvent<JsonObject?>() }
+    val userOrderPaymentTypeUpdated by lazy { SingleLiveEvent<JsonObject?>() }
+    val userOrderPaidConfirmation by lazy { SingleLiveEvent<JsonObject?>() }
 
 
     companion object {
-        val connected = MutableLiveData<Boolean>()
+        val connected = SingleLiveEvent<Boolean>()
         private var instance: SignalRService? = null
         var connectionId: String = ""
-
 
 
         //start service from any activity
@@ -86,7 +84,7 @@ open class SignalRService : KoinComponent {
 
     }
 
-    open fun getConnId(): String?{
+    open fun getConnId(): String? {
         return connectionId
     }
 
@@ -109,13 +107,13 @@ open class SignalRService : KoinComponent {
     }
 
     @Synchronized
-    suspend fun openSocket(count: Int = 0) {
+    fun openSocket(count: Int = 0) {
 
-        if(count > 20 ) return
+        if (count > 20) return
 
         if (auth.getAccessToken().isNullOrEmpty()) return
 
-        if(isConnected()) return
+        if (isConnected()) return
 
         Timber.e("openSocket")
 
@@ -157,7 +155,7 @@ open class SignalRService : KoinComponent {
             Timber.e("Exception message  ${e.message}")
             Timber.e("Exception ${Gson().toJson(e)}")
 
-            if(count < 20 ) onExceptionConnection(e , count + 1)
+            if (count < 20) onExceptionConnection(e, count + 1)
         }
     }
 
@@ -170,7 +168,7 @@ open class SignalRService : KoinComponent {
     }
 
     @Synchronized
-    fun onExceptionConnection(it: java.lang.Exception? , count: Int = 0) {
+    fun onExceptionConnection(it: java.lang.Exception?, count: Int = 0) {
         Timber.e("onExceptionConnection")
         Timber.e("onExceptionConnection ${soketError.toString()}")
         try {
@@ -178,16 +176,16 @@ open class SignalRService : KoinComponent {
                 Timber.e("401")
                 refreshToken(
                         onSuccess = {
-                            GlobalScope.launch(Dispatchers.IO) {  openSocket(count) }
+                            GlobalScope.launch(Dispatchers.IO) { openSocket(count) }
                         })
 
-            } else  GlobalScope.launch(Dispatchers.IO) {  openSocket(count) }
+            } else GlobalScope.launch(Dispatchers.IO) { openSocket(count) }
         } catch (ex: java.lang.Exception) {
             ex.printStackTrace()
         }
     }
 
-    private fun refreshToken(onSuccess: (AuthData?) -> Unit, onFailed: (() -> Unit)? = null) {
+    private fun refreshToken(onSuccess: (Auth?) -> Unit, onFailed: (() -> Unit)? = null) {
         unAuthorizeIntercepter.callRefreshAuthData(onSuccess, onFailed)
     }
 
@@ -223,10 +221,23 @@ open class SignalRService : KoinComponent {
                         return@launch
                     } else {
 
+
+                        if (count > 10) {
+                            onError.invoke(Gson().fromJson(soketError, SocketErrorHandler::class.java)?.message)
+                            return@launch
+                        }
+
+
+                        if (isObjectNotReference(soketError)) {
+                            reconnect()
+                            invokeMethod(event, parameters, onSuccess, onError, count + 1)
+                            return@launch
+                        }
+
                         if (!isConnected() || isUnauthorized(soketError)) {
                             refreshToken(
                                     onSuccess = {
-                                        GlobalScope.launch(Dispatchers.IO) {  openSocket() }
+                                        GlobalScope.launch(Dispatchers.IO) { openSocket() }
                                         invokeMethod(event, parameters, onSuccess, onError, count + 1)
                                     },
                                     onFailed = {
@@ -236,10 +247,6 @@ open class SignalRService : KoinComponent {
                             return@launch
                         }
 
-                        if (count > 10) {
-                            onError.invoke(Gson().fromJson(soketError, SocketErrorHandler::class.java)?.message)
-                            return@launch
-                        }
 
                         openSocket()
                         invokeMethod(event, parameters, onSuccess, onError, count + 1)
@@ -264,9 +271,19 @@ open class SignalRService : KoinComponent {
 
     }
 
+    private fun isObjectNotReference(soketError: JsonObject?): Boolean {
+        try {
+            return Gson().fromJson(soketError, SocketErrorHandler::class.java)?.errorType == 2
+        } catch (ex: java.lang.Exception) {
+            ex.printStackTrace()
+        }
+
+        return false
+    }
+
     private fun isUnauthorized(soketError: JsonObject?): Boolean {
         try {
-            return Gson().fromJson(soketError, SocketErrorHandler::class.java)?.type == 0
+            return Gson().fromJson(soketError, SocketErrorHandler::class.java)?.errorType == 0
         } catch (ex: java.lang.Exception) {
             ex.printStackTrace()
         }

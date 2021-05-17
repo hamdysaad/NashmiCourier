@@ -17,9 +17,8 @@ import kotlin.collections.HashMap
 class LimitAPIIntercepter  constructor(val array  : Array<LimitModel>) : Interceptor, KoinComponent {
 
 
-    val map = HashMap<String , CountDownTimer?>();
+    val map = HashMap<String , CountDownTimerModel?>();
 
-    var count = 0;
 
     @Synchronized
     override fun intercept(chain: Interceptor.Chain): Response? {
@@ -35,10 +34,10 @@ class LimitAPIIntercepter  constructor(val array  : Array<LimitModel>) : Interce
 
             Timber.e("LIMISTED ")
 
-            Handler(Looper.getMainLooper()).post {
-                App.appInstance?.applicationContext?.let { doToast(it, String.format(Locale.ENGLISH , it.getString(R.string.api_limit_msg) , limitModel.duration / 1000)) }
-
-            }
+//            Handler(Looper.getMainLooper()).post {
+//                App.appInstance?.applicationContext?.let { doToast(it, String.format(Locale.ENGLISH , it.getString(R.string.api_limit_msg) , limitModel.duration / 1000)) }
+//
+//            }
 
 
             return Response.Builder()
@@ -65,34 +64,44 @@ class LimitAPIIntercepter  constructor(val array  : Array<LimitModel>) : Interce
 
     private fun isLimmited(path: String, limitModel: LimitModel): Boolean {
 
+
+
         if( map[path] == null) {
+
+            var cd : CountDownTimer
+
             Handler(Looper.getMainLooper()).post {
 
-                map[path] = object : CountDownTimer(limitModel.duration , 1 * 1000){
+                cd = object : CountDownTimer(limitModel.duration , 1 * 1000){
                     override fun onTick(p0: Long) {
                         Timber.e("onTick p0 = $p0")
                     }
 
                     override fun onFinish() {
-                        count = 0
                         map[path] = null
                     }
                 }
 
-                map[path]?.start()
+                map[path] = CountDownTimerModel(cd , 0)
+                map[path]?.cd?.start()
             }
-            count++
+            map[path]?.incrementCount()
 
             return false
         }
 
 
-        return if(count < limitModel.limit){
-            count++
+        return if((map[path]?.count ?: 0) < limitModel.limit){
+            map[path]?.incrementCount()
             false
 
         }else true
 
     }
 
+}
+
+class CountDownTimerModel(var cd :  CountDownTimer , var count : Int){
+
+    fun incrementCount() {count++}
 }

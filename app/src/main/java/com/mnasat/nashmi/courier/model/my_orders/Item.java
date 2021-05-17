@@ -1,11 +1,12 @@
 package com.mnasat.nashmi.courier.model.my_orders;
 
 import java.io.Serializable;
+
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
+import com.mnasat.nashmi.courier.utilis.Parser;
 
-public class Item implements Serializable
-{
+public class Item implements Serializable {
 
     @SerializedName("id")
     @Expose
@@ -34,10 +35,21 @@ public class Item implements Serializable
     @SerializedName("orderNumber")
     @Expose
     private String orderNumber;
+    @SerializedName("dropOffAddress")
+    @Expose
+    private String dropOffAddress;
     @SerializedName("createdAt")
     @Expose
     private String createdAt;
     private final static long serialVersionUID = 5688208770844133407L;
+
+    public String getDropOffAddress() {
+        return dropOffAddress;
+    }
+
+    public void setDropOffAddress(String dropOffAddress) {
+        this.dropOffAddress = dropOffAddress;
+    }
 
     public String getId() {
         return id;
@@ -65,6 +77,10 @@ public class Item implements Serializable
 
     public String getDropOffDetails() {
         return dropOffDetails;
+    }
+
+    public String handleDropOffDetails() {
+        return Parser.INSTANCE.handleOrderDropOff(dropOffDetails);
     }
 
     public void setDropOffDetails(String dropOffDetails) {

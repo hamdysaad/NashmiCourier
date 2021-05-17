@@ -8,7 +8,7 @@ import com.mnasat.nashmi.courier.data.OrderStatus
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.data.PaymentType
 import com.mnasat.nashmi.courier.revamp.order.orderExtraInfo.OrderExtraInfo
-import kotlin.math.abs
+import com.mnasat.nashmi.courier.utilis.roundDecimal
 
 class Order(
         var areaId: Int? = 0,
@@ -53,6 +53,16 @@ class Order(
         var orderExtraInfoParsed: OrderExtraInfo? = OrderExtraInfo()
 ) {
 
+    val deliveryFeeR: Double? get() = deliveryFee?.roundDecimal()
+    val distanceR: Double? get() = distance?.roundDecimal()
+    val priceR: Double? get() = price?.roundDecimal()
+    val deliveryFeeAfterDiscountR: Double? get() = deliveryFeeAfterDiscount?.roundDecimal()
+    val extraFeeR: Double? get() = extraFee?.roundDecimal()
+    val storeDiscountR: Double? get() = storeDiscount?.roundDecimal()
+    val finalTotalR: Double? get() = finalTotal?.roundDecimal()
+    val storeReceivablesR: Double? get() = storeReceivables?.roundDecimal()
+    val extraStoreFeeR: Double? get() = extraStoreFee?.roundDecimal()
+
     fun parseStoreInfo(): OrderExtraInfo? {
         return try {
             Gson().fromJson(orderExtraInfo, object : TypeToken<OrderExtraInfo>() {}.type)
@@ -84,6 +94,10 @@ class Order(
         return paymentType == PaymentType.Cash
     }
 
+    fun isFood(): Boolean {
+        return orderType == OrderType.FOOD
+    }
+
     fun isSystemIntegration(): Boolean {
         return orderType in listOf(OrderType.SYSTEM_INTEGRATION, OrderType.SYSTEM_INTEGRATION_SILENT)
     }
@@ -106,11 +120,11 @@ class Order(
     }
 
     fun handlePrice(context: Context): String? {
-        return if (price ?: 0.0 <= -1.0) context.getString(R.string.to_be_determined) else "${abs(price ?: 0.0)} ${context.getString(R.string.sar)}"
+        return if (priceR ?: 0.0 <= -1.0) context.getString(R.string.to_be_determined) else "${priceR ?: 0.0} ${context.getString(R.string.sar)}"
     }
 
     fun priceValue(): Double? {
-        return if (price ?: 0.0 <= 0) 0.0 else price
+        return if (priceR ?: 0.0 <= 0) 0.0 else priceR
     }
 
 }

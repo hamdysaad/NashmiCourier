@@ -1,8 +1,7 @@
 package com.mnasat.nashmi.courier.ui.multiple.runningOrders
 
-import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.*
+import base.shgardi.basestructure.data_layer.Resource
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.model.newRunningOrders.NewRunningOrdersResponse
 import com.mnasat.nashmi.courier.model.runningOrders.RunningOrdersResponse
@@ -12,6 +11,7 @@ import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentRepo
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.utilis.Parser
+import com.mnasat.nashmi.courier.utilis.SingleLiveEvent
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -22,11 +22,7 @@ class RunningOrderVM(signalRService: SignalRService ,  val repo : MainFragmentRe
 
     val messageBadgesCount = MutableLiveData<HashMap<String , ArrayList<MessageResponse>>>()
 
-
-    val runningOrdersLiveData = MutableLiveData<RunningOrdersResponse?>()
-    val newRunningOrdersLiveData = MutableLiveData<NewRunningOrdersResponse?>()
-
-
+    val newRunningOrdersLiveData = MediatorLiveData<Resource<NewRunningOrdersResponse?>>()
 
     val errorMessage = MutableLiveData<String>()
 
@@ -37,30 +33,19 @@ class RunningOrderVM(signalRService: SignalRService ,  val repo : MainFragmentRe
 
     val orderCanceled = signalRService.orderedCanceled
 
-//    fun getRunningOrders() {
-//
-//        clearMessageChat()
-//
-//        viewModelScope.launch(Dispatchers.IO) {
-//
-//            when (val response = repo.getRunningOrders()) {
-//                is APICallResult.Success<*> -> {
-//                    val responseBody = response.data as RunningOrdersResponse
-//                    runningOrdersLiveData.postValue(responseBody)
-//                }
-//
-//                is APICallResult.Error<*> -> {
-//                    errorMessage.postValue(response.toErrorMessage().toString())
-//                }
-//            }
-//        }
-//    }
-
     fun getNewRunningOrders() {
 
-        if(newRunningOrdersLiveData.value?.response != null) return
-
         clearMessageChat()
+
+        newRunningOrdersLiveData.addSource(repo.getNewRunningOrdersLD()){
+            newRunningOrdersLiveData.postValue(it)
+        }
+    }
+
+    fun getRunningOrdersLd() : LiveData<Resource<NewRunningOrdersResponse?>>{
+
+        val newRunningOrdersLiveData = MutableLiveData<Resource<NewRunningOrdersResponse?>>()
+
 
         viewModelScope.launch(Dispatchers.IO) {
 
@@ -69,26 +54,24 @@ class RunningOrderVM(signalRService: SignalRService ,  val repo : MainFragmentRe
 
                     val data = response.data
                     if( data is  NewRunningOrdersResponse){
-                        newRunningOrdersLiveData.postValue(data)
+                        newRunningOrdersLiveData.postValue(Resource.success(data))
                     }
                     else
-                        newRunningOrdersLiveData.postValue(null)
+                        newRunningOrdersLiveData.postValue(Resource.success(null))
                 }
 
                 is APICallResult.Error<*> -> {
-                    errorMessage.postValue(response.toErrorMessage().toString())
+                    newRunningOrdersLiveData.postValue(Resource.error(response.toErrorMessage().toString()))
                 }
             }
         }
+
+        return newRunningOrdersLiveData
     }
 
 
     fun refreshRunningOrders(){
-        newRunningOrdersLiveData.value?.response = null
-
         getNewRunningOrders()
-
-
     }
 
     fun clearMessageChat() {

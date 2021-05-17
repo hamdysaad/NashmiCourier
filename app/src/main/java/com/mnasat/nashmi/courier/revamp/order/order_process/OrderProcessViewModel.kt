@@ -1,18 +1,16 @@
 package com.mnasat.nashmi.courier.revamp.order.order_process
 
-import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Transformations
 import androidx.lifecycle.ViewModel
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
-import com.google.android.gms.maps.model.LatLng
+import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.model.ShowUserConfirmedModel
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.model.rate.RateUserResponse
-import com.mnasat.nashmi.courier.model.send_driver_location.Location
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.revamp.order.OrderItemModel
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
@@ -22,6 +20,7 @@ import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
 import com.mnasat.nashmi.courier.ui.multiple.runningOrders.MessageChatBadge
 import com.mnasat.nashmi.courier.utilis.Parser
+import com.mnasat.nashmi.courier.utilis.SingleLiveEvent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -31,11 +30,6 @@ import timber.log.Timber
 
 
 class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderProcess) : ViewModel() {
-
-
-    val messagesChatMap = HashMap<String, ArrayList<MessageResponse>>()
-
-    val messageBadgesCount = MutableLiveData<MessageChatBadge>()
 
 
     val signalRService = orderProcess.signalRService
@@ -92,7 +86,6 @@ class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderPro
            orderItemModel.itemDetailsModel =  Parser.parseItemDetails(orderItemModel.itemDetail ?: "")
         }
 
-        clearMessageChat()
         orderProcess.initializeOrderProcess(it)
     }
 
@@ -108,9 +101,9 @@ class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderPro
 
     var orderProcessRepo = OrderProcessRepo()
 
-    val receiveMessageResponse = signalRService.receiveMessage
+//    val receiveMessageResponse = signalRService.receiveMessage
 
-    val closeOrderBySystemResponse = signalRService.closeOrderBySystem
+//    val closeOrderBySystemResponse = signalRService.closeOrderBySystem
 
 
     private var myJob: Job? = null
@@ -124,36 +117,6 @@ class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderPro
     }
 
 
-    fun rateUser(rateUserModel: RateUserModel) {
-        myJob = CoroutineScope(Dispatchers.IO).launch {
-            orderProcessRepo?.rateUser(rateUserModel, object : ResponseListener {
-                override fun onSuccess(response: Response<*>) {
-                    rateUserResponse = response.body() as RateUserResponse
-                    observerRateResponse.postValue(rateUserResponse)
-                    rateStatusCode.postValue(200)
-
-                }
-
-                override fun onFailure(response: Response<*>) {
-                    if (response.body() != null) {
-                        rateUserResponse = response.body() as RateUserResponse
-                        observerRateResponse.postValue(rateUserResponse)
-
-                    } else {
-                        rateStatusCode.postValue(response.code())
-                        if (response.code() != 401) {
-                            observerRateResponse.postValue(rateUserResponse)
-                        }
-                    }
-                    rateStatusCode.postValue(response.code())
-                }
-
-                override fun onFailure() {
-                    rateStatusCode.postValue(500)
-                }
-            })
-        }
-    }
 
     override fun onCleared() {
         super.onCleared()
@@ -194,19 +157,6 @@ class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderPro
         orderModel?.id?.let { initializwOrderLivedata.value = it}
     }
 
-    fun sendUpdateLocation(latLng: LatLng?) {
-
-        latLng ?: return
-
-        orderProcess.sendUpdateLocation(
-                SendDriverLocationModel().apply {
-                    location = Location().apply {
-                        latitude = latLng.latitude
-                        longitude = latLng.longitude
-                    }
-                })
-    }
-
     fun invokeShowUserConfirmed(order: OrderModel) {
 
         ShowUserConfirmedModelLD.value = ShowUserConfirmedModel().apply {
@@ -226,36 +176,6 @@ class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderPro
     fun resubmitUserConfirmation() {
         ShowUserConfirmedModelLD.value?.let {
             ShowUserConfirmedModelLD.value = it
-        }
-    }
-
-    fun clearMessageChat() {
-        messagesChatMap.clear()
-        messageBadgesCount.value = null
-    }
-
-    fun onRecieveMessage(messageJson: JsonObject?) {
-
-        messageJson ?: return
-
-        val message = Parser.getChatMessageFromJson(messageJson)
-
-        message?.orderId?.let { orderId ->
-
-            val list = messagesChatMap[orderId] ?: ArrayList()
-
-            //if messageFound
-            list.forEach {
-                if (it.messageDate == message.messageDate) {
-                    messageBadgesCount.value = MessageChatBadge(orderId, list.size.toString())
-                    return
-                }
-            }
-
-            list.add(message)
-            messagesChatMap[orderId] = list
-            messageBadgesCount.value = MessageChatBadge(orderId, list.size.toString())
-
         }
     }
 

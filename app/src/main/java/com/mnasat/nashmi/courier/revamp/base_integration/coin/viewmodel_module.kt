@@ -1,6 +1,9 @@
 package com.mnasat.nashmi.courier.revamp.base_integration.coin
 
 
+import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.CourierCompleteProfileViewModel
+import com.mnasat.nashmi.courier.enhance_auth.auth.courierLogin.CourierLoginViewModel
+import com.mnasat.nashmi.courier.enhance_auth.splash.SplashActivityViewModel
 import com.mnasat.nashmi.courier.newInvoice.NewInvoiceViewModel
 import com.mnasat.nashmi.courier.revamp.home.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.revamp.home.map.MapOrderDetailsViewModel
@@ -13,6 +16,7 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.fragment.chat.ChatViewModel
 import com.mnasat.nashmi.courier.ui.fragment.home.HomeViewModel
+import com.mnasat.nashmi.courier.ui.fragment.personalprofile.NewPersonalProfileViewModel
 import com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.WalletViewModel
 import com.mnasat.nashmi.courier.ui.multiple.runningOrders.RunningOrderVM
 import org.koin.androidx.viewmodel.dsl.viewModel
@@ -36,4 +40,8 @@ val viewModelModule = module {
     viewModel { MapOrderDetailsViewModel(get(), get(), get(),get()) }
     viewModel { OrderProcessViewModel(get(), get()) }
     viewModel { NewInvoiceViewModel(get()) }
+    viewModel { NewPersonalProfileViewModel(get()) }
+    viewModel { CourierCompleteProfileViewModel(get()) }
+    viewModel { CourierLoginViewModel(get()) }
+    viewModel { SplashActivityViewModel(get(), get()) }
 }

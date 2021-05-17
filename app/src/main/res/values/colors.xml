@@ -13,6 +13,7 @@
     <color name="taupegray">#8e8e8e</color>
     <color name="platinum">#e1e1e1</color>
     <color name="outer_space">#4a4a4a</color>
+    <color name="outer_space_2">#464646</color>
     <color name="davy_grey">#5c5c5c</color>
     <color name="gainsboro">#dadaed</color>
     <color name="gold_new">#d99204</color>
@@ -30,6 +31,7 @@
     <color name="platinum_1">#e6e6e6</color>
     <color name="silver">#b9b9b9</color>
     <color name="trolley_grey">#7e7e7e</color>
+    <color name="trolley_grey_2">#808080</color>
     <color name="dark_jungle_green">#1a1a1a</color>
     <color name="oxford_blue">#142c48</color>
     <color name="silver_1">#FFBFBFBF</color>
@@ -71,6 +73,7 @@
     <color name="colorCardView_50">#95F7F7F7</color>
     <color name="grey_200">#EEEEEE</color>
     <color name="grey_500">#a4a4a4</color>
+    <color name="light_yellow">#f5cb5e</color>
     <color name="grey_100">#F5F5F5</color>
     <color name="grey_800">#212121</color>
     <color name="yellow_orange">#FFFAAF3B</color>
@@ -151,6 +154,8 @@
     <color name="inactive_gray">#DAD8D8</color>
     <color name="jasper_2">#de3f3f</color>
     <color name="medium_persian_blue">#0067a7</color>
+    <color name="order_anything_tips">#9b9b9b</color>
+    <color name="color_card_food_item">#ffffff</color>
 
 
 </resources>

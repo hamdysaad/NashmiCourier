@@ -2,10 +2,10 @@ package com.mnasat.nashmi.courier.revamp.charge_wallet
 
 import android.content.Context
 import android.content.Intent
-import base.shgardi.basestructure.wallet.charge_wallet.ChargeWalletActivity
+import base.shgardi.basestructure.wallet.charge_wallet.AbstractChargeWalletActivity
 import com.mnasat.nashmi.courier.R
 
-class CourierChargeWalletActivity : ChargeWalletActivity() {
+class CourierChargeWalletActivity : AbstractChargeWalletActivity() {
 
     override val schema: String
         get() = getString(R.string.courierSchemaCallback)

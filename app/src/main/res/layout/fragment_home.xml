@@ -42,7 +42,7 @@
 
         <fragment
             android:id="@+id/fragmentMapHomeFragment"
-            android:name="com.google.android.gms.maps.SupportMapFragment"
+            android:name="base.shgardi.basestructure.huawei.map_handler.ShgardiMapFragment"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 

@@ -8,7 +8,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
-import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.newInvoice.model.Item
@@ -16,7 +15,6 @@ import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.utilis.PHOTO_URL
 import com.mnasat.nashmi.courier.utilis.catalogURL
-import com.mnasat.nashmi.courier.utilis.identityURL
 import com.mnasat.nashmi.courier.utilis.orderingURL
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.order_list_item.view.*
@@ -29,7 +27,7 @@ val orderItemsImageBaseUrl = NetworkConstants.getBaseUrl() + "ordering/"
 
 class OrderDetailsAdapter(var items: ArrayList<Item>,
                           var mContext: Context,
-                        /*  internal var mListener: OnItemClickListener? = null,*/
+        /*  internal var mListener: OnItemClickListener? = null,*/
                           val orderType: Int = OrderType.NORMAL) : androidx.recyclerview.widget.RecyclerView.Adapter<OrderDetailsAdapter.ViewHolder>() {
 
     companion object {
@@ -44,80 +42,66 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
 
-        if (!items[position].itemDetail.isNullOrEmpty()) {
-            var textOptions = ""
+        val item = items[position]
 
-            if (!items[position].itemDetailsModel?.itemDetails.isNullOrEmpty()) {
+        if (!item.itemDetail.isNullOrEmpty() && orderType == OrderType.FOOD) {
+            if (!item.itemDetailsModel?.itemDetails.isNullOrEmpty()) {
+
+                val note =
+                        if (!item.note.isNullOrEmpty()) "\n ${mContext.getString(R.string.notes)}: ${item.note}" else ""
+
                 holder.tvOptions.visibility = View.VISIBLE
-                holder.tvOptions.text = items[position].itemDetailsModel?.itemDetails
-                /*  for (i in items[position].itemDetailsModel?.productAdditions?.indices!!) {
-                      if (i == 0) {
-                          textOptions = "${mContext.getString(R.string.add)} "
-                      }
-                      textOptions += "${items[position].itemDetailsModel?.productAdditions?.get(i)?.name}${if (i != (items[position].itemDetailsModel?.productAdditions?.size ?: 1) - 1) ", " else ""}"
+                holder.tvOptions.text =
+                        item.itemDetailsModel?.itemDetails?.plus(note)
+            } else {
+                var textOptions = ""
 
-                  }*/
+                if (!item.itemDetailsModel?.additions.isNullOrEmpty()) {
+                    holder.tvOptions.visibility = View.VISIBLE
+                    for (i in item.itemDetailsModel?.additions?.indices!!) {
+                        if (i == 0) {
+                            textOptions = "${mContext.getString(R.string.add)} "
+                        }
+                        textOptions += "${item.itemDetailsModel?.additions?.get(i)?.localizedName
+                                ?.getName()}${if (i != (item.itemDetailsModel?.additions?.size ?: 1) - 1) ", " else ""}"
+
+                    }
+                }
+
+                if (!item.itemDetailsModel?.removes.isNullOrEmpty()) {
+                    holder.tvOptions.visibility = View.VISIBLE
+                    if (textOptions.isNotEmpty())
+                        textOptions += " \n"
+                    for (i in item.itemDetailsModel?.removes?.indices!!) {
+                        if (i == 0) {
+                            textOptions += "${mContext.getString(R.string.without)} "
+                        }
+                        textOptions += "${item.itemDetailsModel?.removes?.get(i)?.localizedName
+                                ?.getName()}${if (i != (item.itemDetailsModel?.removes?.size ?: 1) - 1) ", " else ""}"
+
+                    }
+
+                }
+                val note =
+                        if (!item.note.isNullOrEmpty()) "\n ${mContext.getString(R.string.notes)}: ${item.note}" else ""
+                if (note.isNotEmpty()) holder.tvOptions.visibility = View.VISIBLE
+                holder.tvOptions.text = textOptions.plus(note)
             }
-
-            /*   if (!items[position].itemDetailsModel?.productRemoves.isNullOrEmpty()) {
-                   holder.tvOptions.visibility = View.VISIBLE
-                   if (textOptions.isNotEmpty())
-                       textOptions += " \n"
-                   for (i in items[position].itemDetailsModel?.productRemoves?.indices!!) {
-                       if (i == 0) {
-                           textOptions += "${mContext.getString(R.string.without)} "
-                       }
-                       textOptions += "${items[position].itemDetailsModel?.productRemoves?.get(i)?.name}${if (i != (items[position].itemDetailsModel?.productRemoves?.size ?: 1) - 1) ", " else ""}"
-
-                   }
-
-               }
-
-               holder.tvOptions.text = textOptions
-
-               if (!items[position].itemDetailsModel?.itemDetails.isNullOrEmpty()) {
-                   holder.separator.visibility = View.VISIBLE
-                   holder.tvExtraDetails.visibility = View.VISIBLE
-                   holder.tvExtraDetails.text = items[position].itemDetailsModel?.itemDetails
-
-               }*/
-            // todo add size
-            holder.tvDetails.text = items[position].name
-
-        } else {
-            holder.tvDetails.text = items[position].name
         }
+
+        holder.tvDetails.text = if ((!item.itemDetailsModel?.getName().isNullOrEmpty()) && orderType == OrderType.FOOD)
+            item.itemDetailsModel?.getName() else item.name
 
         holder.tvQuantity.text = items[position].quantity.toString()
         val imageUrl = if (items[position].imageUrl?.contains("OrderItemsImages") == true)
             orderingURL + items[position].imageUrl
+        else if (items[position].imageUrl?.contains("ProductImages") == true)
+            catalogURL + items[position].imageUrl
         else
             items[position].imageUrl
 
-
-        if(!imageUrl.isNullOrBlank())
+        if (!imageUrl.isNullOrBlank())
             Picasso.get().load(imageUrl).into(holder.ivOrderImage)
-
-        //determine base url to concatenate on it
-        val baseURL = when {
-            orderType == OrderType.MERCHANT -> {
-                identityURL
-            }
-            (orderType in OrderType.GROCERY..OrderType.PHARMACY
-                    && items[position].isFromCatalog != null &&
-                    items[position].isFromCatalog == true) -> {
-                catalogURL
-            }
-            else -> orderingURL
-        }
-
-        val imageEndPoint: String? = items[position].imageUrl
-        val photoURL: String? = baseURL + imageEndPoint
-//        Log.e(TAG, "imageEndPoint: ${imageEndPoint}" )
-
-        Glide.with(mContext).load(photoURL)
-//                .placeholder(R.drawable.placeholder_order_image)
-                .into(holder.ivOrderImage)
 
         if (orderType == OrderType.MERCHANT) {
             holder.tvQuantity.visibility = View.GONE
@@ -125,18 +109,18 @@ class OrderDetailsAdapter(var items: ArrayList<Item>,
 
         holder.ivOrderImage.setOnClickListener {
             mContext.startActivity(Intent(mContext, PhotoViewActivity::class.java)
-                    .putExtra(PHOTO_URL, photoURL))
+                    .putExtra(PHOTO_URL, imageUrl))
         }
 
         //disabling the imagePreviewing if the endPoint is null
-        if (imageEndPoint.isNullOrEmpty()) {
+        if (imageUrl.isNullOrEmpty()) {
             holder.ivOrderImage.setOnClickListener(null)
         }
 
         holder.itemView.setOnClickListener {
-          /*  if (mListener == null)
-                return@setOnClickListener
-            mListener!!.onOrderDetailsItemClick(position)*/
+            /*  if (mListener == null)
+                  return@setOnClickListener
+              mListener!!.onOrderDetailsItemClick(position)*/
         }
 
         //checking if the pos == the last recyclerView item

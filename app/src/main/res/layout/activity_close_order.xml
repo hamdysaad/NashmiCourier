@@ -974,7 +974,7 @@
                             android:layout_height="@dimen/_15sdp"
                             android:layout_marginStart="16dp"
                             android:scaleType="fitXY"
-                            android:src="@drawable/ic_phone_info"
+                            android:src="@drawable/ic_phone_info_2"
                             app:layout_constraintBottom_toBottomOf="@+id/tvPaymentType"
                             app:layout_constraintEnd_toStartOf="@+id/tvPaymentType"
                             app:layout_constraintStart_toStartOf="parent"

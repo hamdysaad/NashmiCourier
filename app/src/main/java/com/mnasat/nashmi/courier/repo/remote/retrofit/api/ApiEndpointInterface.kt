@@ -1,5 +1,8 @@
 package com.mnasat.nashmi.courier.repo.remote.retrofit.api
 
+import androidx.lifecycle.LiveData
+import base.shgardi.basestructure.data_layer.ApiResponse
+import base.shgardi.basestructure.polygons.PolygonsResponse
 import com.mnasat.nashmi.courier.model.IntegrationSettings
 import com.mnasat.nashmi.courier.model.appVersion.AppVersionResponse
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangePasswordResponse
@@ -11,6 +14,7 @@ import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordMod
 import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordResponse
 import com.mnasat.nashmi.courier.model.auth.validate_phone_number.ValidatePhoneNumberModel
 import com.mnasat.nashmi.courier.model.auth.validate_phone_number.ValidatePhoneNumberResponse
+import com.mnasat.nashmi.courier.model.availableClaimResponse.AvailableClaimsResponse
 import com.mnasat.nashmi.courier.model.balance.BalanceResponse
 import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.BankAccountModel
 import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.CreateBankAccountResponse
@@ -43,10 +47,13 @@ import com.mnasat.nashmi.courier.model.fcm.FcmResponse
 import com.mnasat.nashmi.courier.model.fcm_token_update.FcmModel
 import com.mnasat.nashmi.courier.model.generalConfiguration.GeneralConfigurationResponse
 import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
+import com.mnasat.nashmi.courier.model.isActiveResponse.IsActiveResponse
 import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
 import com.mnasat.nashmi.courier.model.markAsRead.MarkAsReadRequest
 import com.mnasat.nashmi.courier.model.markAsRead.MarkAsReadResponse
 import com.mnasat.nashmi.courier.model.my_orders.MyOrdersResponse
+import com.mnasat.nashmi.courier.model.newRunningOrders.NewRunningOrdersResponse
+import com.mnasat.nashmi.courier.model.old_order_details.OldOrderDetails
 import com.mnasat.nashmi.courier.model.order_details.OrderDetailsResponse
 import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
 import com.mnasat.nashmi.courier.model.orders_id.GetOrdersIdResponse
@@ -58,6 +65,7 @@ import com.mnasat.nashmi.courier.model.rate.RateUserResponse
 import com.mnasat.nashmi.courier.model.refresh_token.RefreshTokenModel
 import com.mnasat.nashmi.courier.model.regions.RegionsBaseResponse
 import com.mnasat.nashmi.courier.model.runningOrders.RunningOrdersResponse
+import com.mnasat.nashmi.courier.model.settingsResponse.SettingsResponse
 import com.mnasat.nashmi.courier.model.userClaimRequest.UserClaimRequest
 import com.mnasat.nashmi.courier.model.userClaimResponse.UserClaimResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
@@ -66,16 +74,11 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginRequest
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.transaction.TransactionHistoryResponse
-import com.mnasat.nashmi.courier.model.availableClaimResponse.AvailableClaimsResponse
-import com.mnasat.nashmi.courier.model.isActiveResponse.IsActiveResponse
-import com.mnasat.nashmi.courier.model.newRunningOrders.NewRunningOrdersResponse
-import com.mnasat.nashmi.courier.model.old_order_details.OldOrderDetails
-import com.mnasat.nashmi.courier.model.settingsResponse.SettingsResponse
+import com.mnasat.nashmi.courier.ui.fragment.personalprofile.model.DriverAreaCityResponse
 import com.mnasat.nashmi.model.chat_support.chat_sessions.ChatSessionsResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.Notifications.NotificationsResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionRequest
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionResponse
-import com.mnasat.nashmi.repo.remote.retrofit.dto.polygons.PolygonsResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.refreshToken.RefreshTokenRequest
 import com.mnasat.nashmi.repo.remote.retrofit.dto.refreshToken.RefreshTokenResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.supportChat.SupportChatResponse
@@ -130,6 +133,7 @@ interface ApiEndpointInterface {
 
     @GET(ApiUrls.ORDER_STATUS)
     fun getOrderStatus(): Observable<Response<GetOrderStatusResponse>>
+
     @GET("/common/api/1/Settings")
     fun getSettings(@Query("storeId") storeId: String = "",
                     @Query("type") type: Int = IntegrationSettings.CourierFixedDeliveryFees
@@ -209,7 +213,7 @@ interface ApiEndpointInterface {
     fun getOldOrdersDetails(@Query(ApiUrls.ORDER_ID) orderId: String): Deferred<Response<OldOrderDetails>>
 
     @GET(ApiUrls.DRIVER_STATE)
-    fun getDriverStateAsync(@Query("orderId") orderId:String): Deferred<Response<GetDriverOrderStatesResponse>>
+    fun getDriverStateAsync(@Query("orderId") orderId: String): Deferred<Response<GetDriverOrderStatesResponse>>
 
 
     @GET("/notifications/api/1/Notification/Driver/Notifications")
@@ -263,7 +267,7 @@ interface ApiEndpointInterface {
 
 
     @GET(ApiUrls.GET_BANKS_LIST)
-    fun getBanksList(@QueryMap map : HashMap<String, Any>): Observable<Response<BanksListResponse>>
+    fun getBanksList(@QueryMap map: HashMap<String, Any>): Observable<Response<BanksListResponse>>
 
 
     @GET(ApiUrls.GET_COMPLAIN_REASONS)
@@ -360,11 +364,18 @@ interface ApiEndpointInterface {
     @GET(ApiUrls.NEW_RUNNING_ORDERS)
     fun getNewRunningOrders()
             : Deferred<Response<NewRunningOrdersResponse>>
+
     @GET(ApiUrls.ORDER_QUEUE)
     fun getOrderQueueAsync(
             @Query("Location.Latitude") latitude: Double?,
             @Query("Location.Longitude") longitude: Double?,
             @Query("highestPrice") highestPrice: Boolean?)
             : Deferred<Response<OrderQueueResponse>>
+
+    @GET(ApiUrls.NEW_RUNNING_ORDERS)
+    fun getNewRunningOrdersLD(): LiveData<ApiResponse<NewRunningOrdersResponse?>>
+
+    @GET(ApiUrls.DRIVER_AREA_CITY)
+    fun getDriverAreaCity(): LiveData<ApiResponse<DriverAreaCityResponse?>>
 
 }

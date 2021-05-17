@@ -16,8 +16,8 @@
     <string name="server_failure_message">رسالة خطا من الخادم</string>
     <string name="langauge_code">ar</string>
     <string name="change_langauge">English</string>
-    <string name="app_name">الشقردية</string>
-    <string name="app_name2">الشقردية</string>
+    <string name="app_name">كابتن شقردي</string>
+    <string name="app_name2">كابتن شقردي</string>
     <string name="login_with_phone">التسجيل برقم الجوال</string>
     <string name="or">او</string>
     <string name="skip_without_login">متابعة بدون تسجيل</string>
@@ -103,7 +103,7 @@
     <string name="id_number_is_required">رقم البطاقة مطلوب</string>
     <string name="connected">متصل الان</string>
     <string name="not_connected">غير متصل</string>
-<!--    <string name="km">Km</string>-->
+    <!--    <string name="km">Km</string>-->
 
     <string name="menu_personal_profile">الملف الشخصي</string>
     <string name="menu_my_orders">طلباتي</string>
@@ -218,7 +218,7 @@
     <string name="select_app_language">اختر لغة التطبيق</string>
     <string name="please_select_order_id">اختر رقم الطلب</string>
     <string name="set_a_price_for_the_order">ضع سعر للطلب</string>
-    <string name="price">Price</string>
+    <string name="price">السعر</string>
     <string name="you_can_upload_a_photo_of_the_invoice">ارفع صورة الفاتورة</string>
     <string name="order_details">تفاصيل الطلب</string>
     <string name="thank_you_for_rating">تم التقييم بنجاح</string>
@@ -289,7 +289,7 @@
     <string name="the_amount_will_be_added_to_the_wallet_after_delivery_complete">سيتم إضافة المبلغ إلى المحفظة بعد اكتمال التسليم</string>
     <string name="cash_requirements">النقدية المستلمة من العميل</string>
     <string name="the_customer_have_promo_code">العميل حصل علي خصم من رمز ترويجي</string>
-    <string name="will_be_added_through_the_wallet_and_deducted_from_the_cash">will be added through the wallet and deducted from the cash</string>
+    <string name="will_be_added_through_the_wallet_and_deducted_from_the_cash">سيتم اضافة مبلغ خصم الرمز الترويجي للمحفظة</string>
 
     <string name="details">تفاصيل العملية</string>
     <string name="wallet_deposit">محفظة الودائع</string>
@@ -658,7 +658,40 @@
     <string name="user_name_">اسم العميل</string>
     <string name="total_delivery_fee">اجمالي سعر التوصيل %s</string>
     <string name="paid_through_wallet_to_store">المدفوع من خلال المحفظة للمتجر</string>
-    <string name="api_limit_msg">"انتظر(%s ثانية) للتحميل
+    <string name="api_limit_msg">"انتظر(%s ثانية) للتحميل"</string>
+    <string name="profile_update">تحديث الملف الشخصي</string>
+    <string name="please_update_your_profile_to_avoid_account_suspension">برجاء تحديث الملف الشخصي, منعا لتعليق الحساب</string>
+    <string name="waiting_for_review">بانتظار المراجعة</string>
+    <string name="thank_you_your_submission_has_been_received_and_is_in_review_you_will_be_notified_via_sms_stay_tuned_for_our_confirmation">
+شكرا لك!
+تم استلام طلبك وهو قيد المراجعة. سيتم إخطارك عبر الرسائل القصيرة
+ترقبوا تأكيدنا</string>
+    <string name="okay">تأكيد</string>
+    <string name="profile_reviewed_successfully"> تم مراجعة ملفك بنجاح وحصلت على شارة الاعتماد</string>
+    <string name="congratulation">تهانينا</string>
+    <string name="personal_info">البيانات الشخصية</string>
+    <string name="id_card">بطاقة الهوية</string>
+    <string name="retake_photo">إعادة تصوير</string>
+    <string name="upload">رفع</string>
+    <string name="driving_liscence">رخصة القيادة</string>
+    <string name="live_photo_with_your_id">صورة لك مع هويتك</string>
 
-"</string>
+    <string name="profile_completed_successfully">لقد تم انشاء حسابك بنجاح</string>
+    <string name="everything_seems_good">كل شيء يبدو جيدا</string>
+    <string name="our_team_will_review_all_data_and_contact_you_if_there_is_a_problem_with_the_documents">فريقنا سوف يراجع جميع البيانات وإذا كانت هناك مشكلة بالمرفقات سوف يتواصل معك</string>
+    <string name="sign_out">تسجيل الخروج</string>
+    <string name="you_are_sure_you_want_sign_out">تأكيد تسجيل الخروج ؟</string>
+    <string name="documents_info">معلومات المستندات</string>
+    <string name="all_data_is_valid">جميع البيانات صحيحة</string>
+    <string name="address">العنوان</string>
+    <string name="courier">مندوب</string>
+    <string name="order_price_exceed">لقد تجاوزت الحد الأقصى لسعر الطلب</string>
+    <string name="welcome_message_review_success">مرحبا ، %sأنت مندوب معتمد الآن ، تهانينا\nأستمتع بأستخدام تطبيق شقردي \nابدأ أستخدام شقردي</string>
+    <string name="user_activated">مبروك تم تفعيل حسابك</string>
+    <string name="user_deactived_msg">عفواً تم ايقاف حسابك من فضلك تواصل مع الدعم</string>
+    <string name="order_price_range">متوسط سعر الطلب</string>
+    <string name="less_than_100_sar">أقل من 100 ريال</string>
+    <string name="_100_200_sar">100-200 ريال</string>
+    <string name="_200_400_sar">200-400 ريال</string>
+    <string name="more_than_400_sar">أكثر من 400 ريال</string>
 </resources>

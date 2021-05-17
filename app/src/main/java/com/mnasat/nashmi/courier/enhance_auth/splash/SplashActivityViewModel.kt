@@ -1,0 +1,177 @@
+package com.mnasat.nashmi.courier.enhance_auth.splash
+
+import android.content.Context
+import androidx.lifecycle.MediatorLiveData
+import androidx.lifecycle.ViewModel
+import base.shgardi.basestructure.App_base.common.appVersion.CommonRepo
+import base.shgardi.basestructure.base.authentication.AuthRepo
+import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.utils.getVersionName
+import com.mnasat.nashmi.courier.model.appVersion.AppVersionResponse
+import java.net.ConnectException
+import java.net.UnknownHostException
+import javax.net.ssl.SSLException
+import javax.net.ssl.SSLHandshakeException
+
+
+class SplashActivityViewModel(val authRepo: AuthRepo, val commonRepo: CommonRepo) : ViewModel() {
+
+
+    fun prepareApp(context: Context): MediatorLiveData<PrepareAppResultAction> {
+
+        val mediatorLiveData = MediatorLiveData<PrepareAppResultAction>()
+
+        mediatorLiveData.addSource(commonRepo.checkAppVersion()) {
+
+            when (it.status) {
+
+                Status.LOADING -> {
+                }
+
+                Status.SUCCESS -> {
+
+                    if (forceUpdate(context, it.data)) {
+                        mediatorLiveData.postValue(PrepareAppForceUpdate(it.data?.response))
+                        return@addSource
+                    }
+
+                    checkSession(mediatorLiveData)
+                }
+
+                else -> {
+                    mediatorLiveData.postValue(PrepareAppErrorAction(it.message))
+
+                }
+            }
+        }
+
+        return mediatorLiveData
+
+
+    }
+
+    private fun forceUpdate(context: Context, data: AppVersionResponse?): Boolean {
+
+        try {
+
+            val response = data?.response
+            val currentVersion = context.getVersionName()
+            val minimumVersion = response?.minimumSupportVersion ?: currentVersion
+
+            return currentVersion < minimumVersion
+
+        } catch (e: KotlinNullPointerException) {
+            e.printStackTrace()
+        } catch (e: SSLHandshakeException) {
+            e.printStackTrace()
+        } catch (e: UnknownHostException) {
+            e.printStackTrace()
+        } catch (e: SSLException) {
+            e.printStackTrace()
+        } catch (e: ConnectException) {
+            e.printStackTrace()
+        }
+
+
+        return false
+
+    }
+
+    private fun checkSession(mediatorLiveData: MediatorLiveData<PrepareAppResultAction>) {
+
+        if (!authRepo.isLoggedIn()) {
+            mediatorLiveData.postValue(PrepareAppLogoutAction())
+            return
+        }
+
+        mediatorLiveData.addSource(authRepo.checkSesscion()) {
+
+            when (it.status) {
+
+                Status.LOADING -> {
+                }
+
+                Status.SUCCESS -> {
+
+                    if (it.data == false) {
+                        mediatorLiveData.postValue(PrepareAppLogoutAction())
+                        return@addSource
+                    }
+
+                    checkUserActivation(mediatorLiveData)
+                }
+
+                else -> {
+                    mediatorLiveData.postValue(PrepareAppErrorAction(it.message))
+                }
+            }
+        }
+    }
+
+    private fun checkUserActivation(mediatorLiveData: MediatorLiveData<PrepareAppResultAction>) {
+
+
+        mediatorLiveData.addSource(authRepo.getUserActivationStatus()) {
+
+            when (it.status) {
+
+                Status.LOADING -> {
+                }
+
+                Status.SUCCESS -> {
+                    if (it.data?.response?.isCompleted == false) {
+                        mediatorLiveData.postValue(PrepareAppCompleteProfileAction(authRepo.profilePref.getUserInfo().phoneNumber
+                                ?: ""))
+                        return@addSource
+                    }
+
+                    if (it.data?.response?.isSuspended == true) {
+                        mediatorLiveData.postValue(PrepareAppSuspendAction())
+
+                        return@addSource
+
+                    }
+
+                    checkHasPassword(mediatorLiveData)
+
+                }
+
+                else -> {
+                    mediatorLiveData.postValue(PrepareAppErrorAction(it.message))
+                }
+            }
+        }
+    }
+
+    private fun checkHasPassword(mediatorLiveData: MediatorLiveData<PrepareAppResultAction>) {
+
+        mediatorLiveData.addSource(authRepo.checkHasPassword()) {
+
+            when (it.status) {
+
+                Status.LOADING -> {
+                }
+
+                Status.SUCCESS -> {
+
+                    if (it.data == false) {
+                        mediatorLiveData.postValue(PrepareAppCreatePasswordAction())
+                        return@addSource
+                    }
+
+
+                    mediatorLiveData.postValue(PrepareAppCreateOpenHomeAction())
+
+                }
+
+                else -> {
+                    mediatorLiveData.postValue(PrepareAppErrorAction(it.message))
+
+                }
+            }
+        }
+
+    }
+
+
+}

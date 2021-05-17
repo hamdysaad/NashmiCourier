@@ -6,11 +6,11 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"   tools:node="replace" tools:ignore="ScopedStorage" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.CAMERA" android:maxSdkVersion="21" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.DISABLE_KEYGUARD" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
@@ -22,9 +22,10 @@
     <uses-permission android:name="android.permission.FLASHLIGHT" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
-
     <uses-permission android:name="android.permission.RECEIVE_LAUNCH_BROADCASTS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="com.huawei.permission.SECURITY_DIAGNOSE" />
+
 
     <application
         android:name=".ui.activity.base.NashmiApplication"
@@ -61,10 +62,7 @@
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
             android:resource="@mipmap/ic_launcher" />
-        <!--
- Set color used with incoming notification messages. This is used when no color is set for the incoming
-             notification message. See README(https://goo.gl/6BKBk7) for more.
-        -->
+
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_color"
             android:resource="@color/colorAccent" />
@@ -72,7 +70,6 @@
         <activity android:name=".ui.activity.bank.CreateBankAccount" />
         <activity android:name=".ui.activity.photoviewer.PhotoViewActivity" />
         <activity android:name=".ui.activity.suggest_complain.SuggestAndComplainActivity" />
-        <activity android:name=".ui.activity.order_details.OrderDetailsActivity" />
         <activity android:name=".ui.activity.LocationPermissionActivity" />
 
         <uses-library
@@ -81,7 +78,7 @@
 
         <service android:name=".service.FetchAddressIntentService" />
 
-        <activity android:name=".ui.activity.splash.SplashActivity">
+        <activity android:name=".enhance_auth.splash.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -140,15 +137,21 @@
             android:value="14051b2659fa1ccdb8421e95efcb4af044b4ce85" />
 
         <service
-            android:name=".fcm.MyFirebaseMessagingService"
-            android:stopWithTask="false">
+            android:name=".huawei.FCMService"
+            android:exported="true">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
         </service>
+
         <service
-            android:name=".ui.supportChat.socket.SupportChatSocketService"
-            android:enabled="true" />
+            android:name=".huawei.HCMService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.huawei.push.action.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
 
         <activity android:name=".ui.activity.PendingActivity" />
         <activity android:name=".ui.activity.Test" />
@@ -158,14 +161,21 @@
         <activity android:name=".ui.activity.forceUpdate.ForceUpdateActivity" />
         <activity android:name=".ui.fragment.wallet.transaction.TransactionDetailsActivity" />
         <activity android:name=".ui.supportChat.ui.activity.SupportChatActivity" />
-        <activity
-            android:name=".ui.activity.login.LoginActivity"
-            android:label="Login" />
-        <activity android:name=".ui.activity.auth.set_user_password.SetPasswordActivity" />
-        <activity android:name=".ui.activity.verification.VerificationActivity" /> <!-- android:launchMode="singleInstance" -->
-        <activity android:name=".ui.activity.auth.change_phone_number.ChangePhoneNumberActivity" />
-        <activity android:name=".ui.activity.auth.create_password.CreatePasswordActivity" />
-        <activity android:name=".ui.activity.completeprofile.CompleteProfileActivity" /> <!-- android:launchMode="singleInstance" -->
+
+        <activity android:name=".revamp.order.put_price.IssueInvoiceActivity"
+            android:theme="@style/Theme_AppCompat_Translucent"
+            /> <!-- android:launchMode="singleInstance" -->
+        <activity android:name=".enhance_auth.auth.changePassword.ChangePasswordActivity"/>
+        <activity android:name=".enhance_auth.auth.courierCompleteProfile.NewestCourierCompleteProfileActivity"/>
+        <activity android:name=".enhance_auth.auth.courierLogin.CourierLoginActivity"/>
+        <activity android:name=".enhance_auth.auth.create_password.CourierCreatePasswordActivity"/>
+        <activity android:name=".enhance_auth.auth.forget_password.CourierForgetPasswordActivity"/>
+        <activity android:name=".enhance_auth.auth.forget_password.CourierVerifyForgetPassword"/>
+        <activity android:name=".enhance_auth.auth.login_with_password.CourierLoginWithPasswordActivity"/>
+        <activity android:name=".enhance_auth.CourierBaseLoginActivity"/>
+        <activity android:name=".enhance_auth.auth.courierCompleteProfile.CourierCreateAccountVerificationActivity"/>
+
+
         <receiver android:name=".recievers.BatteryReceiver">
             <intent-filter>
                 <action android:name="android.intent.action.BATTERY_LOW" />
@@ -175,6 +185,18 @@
             android:name=".service.signalr.connectivity.NetworkSchedulerService"
             android:exported="true"
             android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+
     </application>
 
 </manifest>

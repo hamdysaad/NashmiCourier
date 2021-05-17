@@ -3,11 +3,12 @@ package com.mnasat.nashmi.courier.ui.fragment.home
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import base.shgardi.basestructure.polygons.Geometries
+import base.shgardi.basestructure.polygons.PolygonsResponse
 import com.mnasat.nashmi.courier.model.direction.Direction
 import com.mnasat.nashmi.courier.model.generalConfiguration.GeneralConfigurationResponse
 import com.mnasat.nashmi.courier.repo.repo.APICallResult
 import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
-import com.mnasat.nashmi.repo.remote.retrofit.dto.polygons.PolygonsResponse
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -17,11 +18,10 @@ class HomeViewModel : ViewModel() {
 
     //api observers
 
-    val getPolygonsLiveData = MutableLiveData<PolygonsResponse>()
+    val getPolygonsLiveData = MutableLiveData<List<Geometries>>()
     val getDirectionLiveData = MutableLiveData<Direction>()
     val getGeneralConfigLiveData = MutableLiveData<GeneralConfigurationResponse>()
     val errorMessage = MutableLiveData<String>()
-
 
 
     fun getPolygonsGeometry() {
@@ -30,9 +30,8 @@ class HomeViewModel : ViewModel() {
             when (val response = repo.getPolygonsGeometryAsync()) {
                 is APICallResult.Success<*> -> {
                     val polygonsResponse = response.data as PolygonsResponse
-                    if (polygonsResponse.response == null)
-                        return@launch
-                    getPolygonsLiveData.postValue(polygonsResponse)
+                    polygonsResponse.response ?: return@launch
+                    getPolygonsLiveData.postValue(polygonsResponse.response.geometries)
                 }
 
                 is APICallResult.Error<*> -> {
@@ -61,8 +60,6 @@ class HomeViewModel : ViewModel() {
 
         }
     }
-
-
 
 
 }

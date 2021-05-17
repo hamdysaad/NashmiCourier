@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name">Shgardia</string>
-    <string name="app_name2">Shgardia</string>
+    <string name="app_name">Shgardi Captain</string>
+    <string name="app_name2">Shgardi Captain</string>
     <string name="freshchat_file_provider_authority" translatable="false">com.mnasat.nashmi.courier.provider</string>
     <string name="fresh_chat_app_id" translatable="false" tools:ignore="TypographyDashes">d69f0e74-9b34-4fb9-9129-7730b9870328</string>
     <string name="fresh_chat_key" translatable="false" tools:ignore="TypographyDashes">c8cce4ec-11d1-4b6f-be21-5a6007b55d5b</string>
@@ -91,7 +91,7 @@
     <string name="verification_code_is_not_correct">The verification code is not correct</string>
     <string name="with_nashmi_dont_worry">Shgardi Deliver Anything</string>
     <string name="we_will_send_activitation_code" tools:ignore="MissingTranslation">We\'ll send you an activation code to document your account</string>
-    <string name="id_number">Id number</string>
+    <string name="id_number">ID number</string>
     <string name="identity_photo">Id number &amp; Image</string>
     <string name="incorrect_phone_number">Incorrect phone number</string>
     <string name="verififcation_code">Confirm code</string>
@@ -639,6 +639,36 @@
     <string name="value">Value</string>
     <string name="paid_through_wallet_to_store">Paid through wallet to Store</string>
     <string name="api_limit_msg">"Wait for (%s seconds) to load "</string>
-
+    <string name="profile_update">Profile Update</string>
+    <string name="please_update_your_profile_to_avoid_account_suspension">Please update your profile to avoid account suspension</string>
+    <string name="waiting_for_review">Waiting for Review</string>
+    <string name="thank_you_your_submission_has_been_received_and_is_in_review_you_will_be_notified_via_sms_stay_tuned_for_our_confirmation">Thank You! Your submission has been received and is In review, you will be notified via SMS Stay tuned for our confirmation.</string>
+    <string name="okay">Okay</string>
+    <string name="profile_reviewed_successfully">Your profile is reviewed successfully, And you have got a verification badge.</string>
+    <string name="congratulation">Congratulations</string>
+    <string name="personal_info">Personal Info</string>
+    <string name="id_card">ID Card</string>
+    <string name="retake_photo">Retake Photo</string>
+    <string name="upload">Upload</string>
+    <string name="driving_liscence">Driving License</string>
+    <string name="live_photo_with_your_id">Live Photo with your ID</string>
+    <string name="profile_completed_successfully">Profile completed successfully</string>
+    <string name="everything_seems_good">Everything seems good</string>
+    <string name="our_team_will_review_all_data_and_contact_you_if_there_is_a_problem_with_the_documents">Our team will review all data And contact you If there is a problem with the documents</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="you_are_sure_you_want_sign_out">You are sure you want Sign out ?</string>
+    <string name="documents_info">Documents Info</string>
+    <string name="all_data_is_valid">All data is valid</string>
+    <string name="address">Address</string>
+    <string name="courier">Courier</string>
+    <string name="order_price_exceed">You have exceeded the order price limit. </string>
+    <string name="welcome_message_review_success">Welcome, %s,You are a verified courier now, Congrats!\nEnjoy using Shgardi app\nStart Shgardi Button.</string>
+    <string name="user_activated">Congratulation, You are activated</string>
+    <string name="user_deactived_msg">Sorry!!,You are deactivated please contact with support</string>
+    <string name="order_price_range">Order Price Range</string>
+    <string name="less_than_100_sar">Less than 100 SAR</string>
+    <string name="_100_200_sar">100-200 SAR</string>
+    <string name="_200_400_sar">200- 400 SAR</string>
+    <string name="more_than_400_sar">More than 400 SAR</string>
 </resources>
 

@@ -18,7 +18,9 @@ import android.util.Log
 import android.view.*
 import android.widget.Toast
 import androidx.lifecycle.Observer
+import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.utils.ImageHandlerSelection
 import com.appizona.yehiahd.fastsave.FastSave
 import com.bumptech.glide.Glide
 import com.daimajia.androidanimations.library.Techniques
@@ -53,9 +55,7 @@ import kotlinx.android.synthetic.main.fragment_chat.*
 import kotlinx.android.synthetic.main.fragment_chat.view.*
 import kotlinx.android.synthetic.main.layout_chat_actions.*
 import kotlinx.android.synthetic.main.layout_chat_voice_record.*
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.launch
+import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import pl.aprilapps.easyphotopicker.DefaultCallback
 import pl.aprilapps.easyphotopicker.EasyImage
@@ -64,6 +64,10 @@ import java.io.File
 
 class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
 
+
+    val chatUnreadMessagesEventSingle by inject<ChatUnreadMessagesEventSingle>()
+
+    private var chatImageHandlerSelection: ImageHandlerSelection? = null
 
     private var orderDetails: OrderModel? = null
     private lateinit var recyclerView: androidx.recyclerview.widget.RecyclerView
@@ -91,8 +95,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
 
     var alreadyShown: Boolean? = null
     var refreshList = false
-
-    lateinit var user: com.mnasat.nashmi.courier.data.User
+    val profilePref by inject<ProfilePref>()
 
 
     override fun onCreateView(
@@ -101,7 +104,6 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
     ): View? {
         Log.d("TestingCycle ", "onCreateView")
         //init
-        user = PrefsUtils.getUserInfo(requireContext())
         mMessages = mutableListOf()
         rootView = inflater.inflate(R.layout.fragment_chat, container, false)
         recyclerView =
@@ -138,6 +140,9 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        initImageHandler()
+
         getOrderDetails()
         assignOnClicks()
         registerBroadcastReceiver()
@@ -219,6 +224,26 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
 
     }
 
+    private fun initImageHandler() {
+        chatImageHandlerSelection = ImageHandlerSelection(
+                fragment = this@ChatFragment,
+                imageView = null,
+                onImageSelectedCallback = {
+                    if (NetworkingUtils.isNetworkConnected) {
+                        val req = MessageRequest()
+                        if (orderDetails != null)
+                            req.orderId = orderDetails?.id
+                        req.imageBase64 = it?.toBase64()
+                        req.type = MessageResponse.IMAGE
+                        model.sendMessage(req)
+
+                    } else {
+                        Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+                    }
+                }
+        )
+    }
+
     private fun observeResponses() {
         SignalRService.connected.observe(
                 viewLifecycleOwner,
@@ -260,6 +285,8 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
                 alreadyShown = true
 
             }
+
+
         })
 
 
@@ -377,7 +404,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
         }
 
         ib_image_chat_horizontal.setOnClickListener {
-            openPickupImageDialog(this, requireActivity())
+            chatImageHandlerSelection?.openPickupImageDialog()
         }
 
         ib_location_chat_horizontal.setOnClickListener {
@@ -484,7 +511,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
         if (!orderDetails?.buyerInfo?.profilePictureUrl.isNullOrEmpty())
             Glide.with(requireContext()).load(identityURL.plus(orderDetails?.buyerInfo?.profilePictureUrl)).into(iv_search_driver_loading)
 
-        tvCost.text = orderDetails?.finalTotal?.toString() + " " + getString(R.string.SAR)
+        tvCost.text = orderDetails?.finalTotalR?.toString() + " " + getString(R.string.SAR)
     }
 
     private fun stopRecorder() {
@@ -501,7 +528,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
 
 
         view__select_image_chat?.setOnClickListener {
-            openPickupImageDialog(this, requireActivity())
+            chatImageHandlerSelection?.openPickupImageDialog()
             include_order_chat_actions.visibility = View.GONE
         }
 
@@ -548,22 +575,22 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
     }
 
     private fun sendLocation() {
-        GlobalScope.launch(Dispatchers.Main) {
-            try {
-                val lastLocationStr = getLastLocation(requireActivity()) ?: return@launch
-                val lastLat = lastLocationStr.split(",")[0].toDouble()
-                val lastLng = lastLocationStr.split(",")[1].toDouble()
+        try {
+            getCurrentLocation {
+                it ?: return@getCurrentLocation
                 val messageRequest = MessageRequest()
                 messageRequest.orderId = orderDetails?.id
                 messageRequest.type = MessageResponse.LOCATION
-                messageRequest.location!!.latitude = lastLat
-                messageRequest.location!!.longitude = lastLng
+                messageRequest.location?.latitude = it.latitude
+                messageRequest.location?.longitude = it.longitude
                 model.sendMessage(messageRequest)
                 include_order_chat_actions.visibility = View.GONE
-            } catch (e: Exception) {
             }
 
+        } catch (e: Exception) {
         }
+
+
     }
 
 
@@ -582,70 +609,6 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
     }
 
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, intent: Intent?) {
-        if (resultCode != Activity.RESULT_OK) {
-            return
-        }
-
-        super.onActivityResult(requestCode, resultCode, intent)
-
-        if (requestCode == 9068) {
-            EasyImage.handleActivityResult(
-                    requestCode,
-                    resultCode,
-                    intent,
-                    activity,
-                    object : DefaultCallback() {
-                        override fun onImagePickerError(
-                                e: Exception?,
-                                source: EasyImage.ImageSource?,
-                                type: Int
-                        ) {
-                            e!!.printStackTrace()
-                        }
-
-                        override fun onImagesPicked(
-                                imageFiles: List<File>,
-                                source: EasyImage.ImageSource,
-                                easyImageType: Int
-                        ) {
-                            val imagePath = imageFiles[0].absoluteFile.toString()
-                            val base64Image = encodeToBase64(imagePath)
-
-                            val req = MessageRequest()
-                            req.orderId = orderDetails?.id
-                            req.imageBase64 = base64Image!!
-                            req.type = MessageResponse.IMAGE
-                            model.sendMessage(req)
-                        }
-                    })
-
-        }
-
-        if (requestCode == RC_OPEN_GALLERY) {
-            val bitmap: Bitmap? = getSelectedImageFromGallery(this.requireActivity(), intent)
-            if (bitmap == null) {
-                Toast.makeText(context, "invalid image", Toast.LENGTH_SHORT).show()
-                return
-            }
-
-            if (NetworkingUtils.isNetworkConnected) {
-                val req = MessageRequest()
-                if (orderDetails != null)
-                    req.orderId = orderDetails?.id
-                else
-                    req.orderId = FastSave.getInstance().getString(ORDER_ID, "")
-                req.imageBase64 = encodeBitmapToBase64(bitmap)!!
-                req.type = MessageResponse.IMAGE
-                model.sendMessage(req)
-            } else {
-                Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-            }
-
-
-        }
-
-    }
 
     override fun onAttach(activity: Context) {
         super.onAttach(activity)
@@ -721,6 +684,16 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
         })
     }
 
+    override fun onStart() {
+        super.onStart()
+
+        chatUnreadMessagesEventSingle.onStart(getOrderId())
+    }
+
+    private fun getOrderId(): String {
+        return model.orderId
+    }
+
     override fun onDetach() {
         super.onDetach()
         Log.d("TestingCycle ", "onDetach")
@@ -735,6 +708,13 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
         (activity as MainActivity).showOrHideNotificationButton(true)
     }
 
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+
+        chatUnreadMessagesEventSingle.onDestory()
+
+    }
 
     override fun onImageItemClick(
             position: Int,
@@ -811,8 +791,8 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
 
         when (requestCode) {
             REQUEST_CALL_PERMISSIONS -> orderDetailsViewModel.getOrderModel()?.buyerInfo?.phoneNumber?.let { call(requireActivity(), it) }
-            REQUEST_EXTERNAL_STORE -> askForCameraPermissionInFragment(requireActivity(), this@ChatFragment)
-            REQUEST_CAMERA_PERMISSION -> EasyImage.openCameraForImage(this@ChatFragment, 0)
+//            REQUEST_EXTERNAL_STORE -> askForCameraPermissionInFragment(requireActivity(), this@ChatFragment)
+//            REQUEST_CAMERA_PERMISSION -> EasyImage.openCameraForImage(this@ChatFragment, 0)
             REQUEST_RECORD_AUDIO_PERMISSION -> RecordHelper.permissionToRecordAccepted = grantResults[0] == PackageManager.PERMISSION_GRANTED
         }
 

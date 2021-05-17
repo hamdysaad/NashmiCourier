@@ -52,6 +52,7 @@ class MyOrdersRecyclerAdapter(var myOrderList: ArrayList<Item>, var mContext: Co
             ORDER_PACKAGE -> setRootAndDateBackground(holder,R.drawable.my_orders_cell_international_yellow_bg,R.drawable.date_rounded_orange_corners)
             EXTRA_FEES -> setRootAndDateBackground(holder,R.drawable.my_orders_cell_darkpink_bg,R.drawable.date_rounded_darkpink_corners)
             OrderType.MERCHANT -> setRootAndDateBackground(holder,R.drawable.my_orders_cell_merchant_bg,R.drawable.date_rounded_merchant_corners)
+            OrderType.FOOD -> setRootAndDateBackground(holder,R.drawable.my_orders_cell_food_bg,R.drawable.date_rounded_food_corners)
             OrderType.PHARMACY -> setRootAndDateBackground(holder,R.drawable.my_orders_cell_pharmacy_bg,R.drawable.date_rounded_pharmacy_corners)
             OrderType.GROCERY -> setRootAndDateBackground(holder,R.drawable.my_orders_cell_grocery_bg,R.drawable.date_rounded_grocery_corners)
             else -> setRootAndDateBackground(holder,R.drawable.my_orders_cell_yellow_bg,R.drawable.date_rounded_corners)
@@ -64,7 +65,7 @@ class MyOrdersRecyclerAdapter(var myOrderList: ArrayList<Item>, var mContext: Co
             OrderType.GROCERY -> mContext.getString(R.string.nearest_pharmacy)
             else -> myOrderList[position].pickupDetails
         }
-        holder.tvDistination.text = myOrderList[position].dropOffDetails
+        holder.tvDistination.text = myOrderList[position].dropOffAddress
         holder.tvRecived.text = setOrderStatusText(myOrderList[position].orderStatus.toString(), mContext)
 
         val ORDER_STATUS = myOrderList[position].orderStatus.toString()

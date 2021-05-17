@@ -12,12 +12,18 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.addCallback
+import androidx.lifecycle.observe
+import base.shgardi.basestructure.base.authentication.ProfilePref
+import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.utils.CompleteProfilePrefs
+import base.shgardi.basestructure.utils.ToastUtils
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.jakewharton.rxbinding.view.RxView
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.enhance_auth.auth.courierLogin.CourierLoginActivity
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
@@ -28,19 +34,21 @@ import com.mnasat.nashmi.courier.ui.multiple.runningOrders.RunningOrderVM
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_settings.*
 import org.json.JSONObject
+import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.util.*
 
 
 class SettingsFragment : BaseFragment() {
+    val profilePref by inject<ProfilePref>()
 
-    val runningOrderVM : RunningOrderVM by viewModel()
+    val runningOrderVM: RunningOrderVM by viewModel()
 
     interface OnSettingsFragmentInteract {
         fun onSettingsFragmentInteract(type: String)
     }
 
-    private lateinit var remoteConfig: FirebaseRemoteConfig
+    private var remoteConfig: FirebaseRemoteConfig? = null
     private lateinit var model: SettingViewModel
     private lateinit var rootView: View
     private var driverAbout: String? = null
@@ -120,9 +128,9 @@ class SettingsFragment : BaseFragment() {
         }
 
         RxView.clicks(aboutUsContainer).subscribe {
-            openWebViewActivity(driverAbout!!, getString(R.string.about_us), requireActivity())
-            remoteConfig.fetch(cacheExpiration!!)
-            remoteConfig.activateFetched()
+            driverAbout?.let { it1 -> openWebViewActivity(it1, getString(R.string.about_us), requireActivity()) }
+            cacheExpiration?.let { it1 -> remoteConfig?.fetch(it1) }
+            remoteConfig?.activate()
         }
 
         RxView.clicks(notificationSoundContainer).subscribe {
@@ -144,40 +152,74 @@ class SettingsFragment : BaseFragment() {
             askForSystemOverlayPermission(requireActivity())
         }
 
+
         RxView.clicks(logoutContainer).subscribe {
-            onLogoutClick()
+            ClickUtills.canClick {
+                onLogoutClick()
+            }
         }
-
-
-
-        runningOrderVM.newRunningOrdersLiveData.observe(viewLifecycleOwner , androidx.lifecycle.Observer {
-
-            hideDialogLoading()
-
-            it?: return@Observer
-
-            if(it?.response?.isEmpty() == true){
-                val logoutDialog = LogoutDialog()
-                logoutDialog.showDialog(requireActivity(), object : LogoutDialog.LogoutDialogListener {
-                    override fun onLogout() {
-                        model.logout()
-                    }
-                })
-            }else
-                Toast.makeText(activity, getString(R.string.you_must_complete_order), Toast.LENGTH_SHORT).show()
-        })
-
-        model.isLoggedOut.observe(viewLifecycleOwner, androidx.lifecycle.Observer { isLoggedOut ->
-            doLogout(isLoggedOut!!)
-        })
 
     }
 
     private fun onLogoutClick() {
 
-        checkInternetConnection{
-            showDialogLoading()
-            runningOrderVM.getNewRunningOrders()
+        runningOrderVM.getRunningOrdersLd().observe(viewLifecycleOwner) {
+
+            hideDialogLoading()
+
+            when (it.status) {
+
+
+                Status.LOADING -> showDialogLoading()
+
+                Status.SUCCESS -> {
+                    if (it.data?.response?.isEmpty() == true) {
+                        LogoutDialog.showDialog(requireActivity(), object : LogoutDialog.LogoutDialogListener {
+                            override fun onLogout() {
+
+                                logout()
+                            }
+                        })
+                    } else
+                        Toast.makeText(activity, getString(R.string.you_must_complete_order), Toast.LENGTH_SHORT).show()
+                }
+
+                else -> ToastUtils.showErrorToast(requireActivity(), it.message
+                        ?: getString(R.string.anErrorOccured))
+            }
+        }
+    }
+
+    private fun logout() {
+        model.logout().observe(viewLifecycleOwner ){
+
+            hideDialogLoading()
+
+            when(it.status){
+
+                Status.LOADING -> showDialogLoading()
+
+                Status.SUCCESS -> {
+
+                    val isLoggedOut = it.data ?: false
+
+                    if (isLoggedOut) {
+
+                        FirebaseAuth.getInstance().signOut()
+                        FastSave.getInstance().saveString(IS_FIRST_LOGIN, FALSE)
+                        profilePref.clear()
+                        CompleteProfilePrefs.clear()
+                        CourierLoginActivity.start(context)
+                        activity?.finish()
+
+
+                    } else {
+                        doToast(requireContext(), getString(R.string.failed_to_logout))
+                    }
+                }
+
+                else  -> activity?.let { it1 -> ToastUtils.showErrorToast(it1, it.message ?: getString(R.string.anErrorOccured)) }
+            }
         }
     }
 
@@ -223,35 +265,9 @@ class SettingsFragment : BaseFragment() {
         }
     }
 
-    private fun doLogout(isLoggedOut: Boolean) {
-        if (isLoggedOut) {
-
-
-       //     MainActivity.instance?.stopService()
-            val fcmToken = FastSave.getInstance().getString(FIREBASE_TOKEN, "")
-            FCMManager.deleteFCMToken()
-            FastSave.getInstance().clearSession()
-            FirebaseAuth.getInstance().signOut()
-            FastSave.getInstance().saveString(IS_FIRST_LOGIN, FALSE)
-
-            restartToActivity(requireContext())
-
-//            val restartApp = Intent(activity, LoginActivity::class.java)
-//            restartApp.flags = Intent.FLAG_ACTIVITY_NEW_TASK
-//            restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-//            restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
-//            activity?.finish()
-//            activity?.startActivity(restartApp)
-
-
-        } else {
-            doToast(requireContext(), getString(R.string.failed_to_logout))
-        }
-    }
-
 
     private fun parseRemoteConfigStaticUrls() {
-        val staticUrlsString = remoteConfig.getString(STATIC_URLS)
+        val staticUrlsString = remoteConfig?.getString(STATIC_URLS) ?: return
         val staticUrlsJsonObject = JSONObject(staticUrlsString)
         when {
             Locale.getDefault().language == "ar" -> {

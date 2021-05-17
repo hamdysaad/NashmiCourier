@@ -8,6 +8,7 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.gson.Gson
 import com.jakewharton.retrofit2.adapter.kotlin.coroutines.CoroutineCallAdapterFactory
 import com.jakewharton.retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory
+import com.mnasat.nashmi.courier.BuildConfig
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import okhttp3.Dispatcher
@@ -73,7 +74,9 @@ open class CourierAppAPIConfig(
 
 
     override fun getHeaders(): HashMap<String, String>? {
-        return HashMap<String, String>()
+        return HashMap<String, String>().apply {
+            put("AppVersion", "Android-Courier-${BuildConfig.VERSION_NAME}")
+        }
     }
 
 }

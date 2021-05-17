@@ -1,12 +1,13 @@
 package com.mnasat.nashmi.courier.utilis
 
+import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng
 import com.google.gson.Gson
 import com.google.gson.JsonNull
 import com.google.gson.JsonObject
 import com.google.gson.reflect.TypeToken
-import com.mnasat.nashmi.courier.data.Courier
+import com.mnasat.nashmi.courier.model.MyCustomDropoff
 import com.mnasat.nashmi.courier.model.compensation.create.request.CompensationAttachment
 import com.mnasat.nashmi.courier.model.compensation.create.request.CreateCompensationRequest
 import com.mnasat.nashmi.courier.model.compensation.details.CompensationDetailsResponse
@@ -16,8 +17,7 @@ import com.mnasat.nashmi.courier.model.compensation.policy.CompensationPoliciesR
 import com.mnasat.nashmi.courier.model.compensation.questions.GetCompensationQuestionsResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.*
 import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
-import com.mnasat.nashmi.courier.model.queue.QueueItem
-import com.mnasat.nashmi.courier.revamp.order.itemDetails.OrderItemDetailsModel
+import com.mnasat.nashmi.courier.revamp.order.ItemDetailsModel
 import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.compensation.bean.*
 import com.mnasat.nashmi.courier.ui.supportChat.model.ReceiveMessageResponse
@@ -40,6 +40,15 @@ object Parser {
                 null
         } catch (e: Exception) {
             return null
+        }
+    }
+
+    fun handleOrderDropOff(dropoff: String): String?{
+        val type: Type = object : TypeToken<MyCustomDropoff>() {}.type
+        return try {
+            (Gson().fromJson(dropoff, type) as? MyCustomDropoff)?.dropOffAddress
+        }catch (e : Exception){
+            dropoff
         }
     }
 
@@ -154,7 +163,7 @@ object Parser {
 
     fun getSupportChatMessageFromJson(jsonObject: JsonObject): ReceiveMessageResponse {
         val messageResponse = ReceiveMessageResponse()
-        messageResponse.chatSessionId =  jsonObject.get("chatSessionId")?.asString ?: ""
+        messageResponse.chatSessionId = jsonObject.get("chatSessionId")?.asString ?: ""
         messageResponse.chatSessionNumber = jsonObject.get("chatSessionNumber")?.asString ?: ""
         messageResponse.id = jsonObject.get("id")?.asString ?: ""
         messageResponse.meesageType = jsonObject.get("meesageType")?.asInt ?: 0
@@ -183,120 +192,85 @@ object Parser {
         return messageResponse
     }
 
-    fun getOrdersListQueueFromJson(jsonString: String): ArrayList<Response> {
-        val jsonArray: JSONArray = JSONArray(jsonString)
-        val taskQueueList = ArrayList<Response>()
-        var jsonObject: JSONObject? = null
-
-        for (j in 0 until jsonArray.length()) {
-            jsonObject = jsonArray.getJSONObject(j)
-            val order = getClientDataFromJson(jsonObject.toString())
-            taskQueueList.add(order)
-        }
-
-        return taskQueueList
-    }
-
-    fun getQueueItemFromJson(jsonObject: JsonObject): QueueItem {
-        val item = QueueItem()
-        item.id = jsonObject.get("id").asString
-        item.deliveryFee = jsonObject.get("deliveryFee").asDouble
-        item.pickupLocationDetails = jsonObject.get("pickupLocationDetails").asString
-        item.distance = jsonObject.get("distance").asDouble
-        item.extraFee = jsonObject.get("extraFee").asDouble
-        item.extraStoreFee = jsonObject.get("extraStoreFee").asDouble
-        item.orderType = jsonObject.get("orderType").asInt
-        val pickup = jsonObject.get("pickupLocation").asJsonObject
-        item.pickupLocation.latitude = pickup.get("latitude").asDouble
-        item.pickupLocation.longitude = pickup.get("longitude").asDouble
-        return item
-    }
-
-    fun getCourierFromJson(jsonObject: JsonObject): Courier {
-        val courier = Courier()
-        courier.id = jsonObject.get("id").asString
-        courier.name = jsonObject.get("name").asString
-        courier.phoneNumber = jsonObject.get("phoneNumber").asString
-        courier.profilePictureUrl = jsonObject.get("profilePictureUrl").asString
-        courier.rating = jsonObject.get("rating").asDouble
-        courier.isBusy = jsonObject.get("isBusy").asBoolean
-        return courier
-    }
-
     fun getChatMessageFromJson(jsonObject: JsonObject): MessageResponse? {
 
         val messageResponse = MessageResponse()
 
         try {
-            messageResponse.orderId = getJsonString(jsonObject , "orderId" )
-            messageResponse.connectionId =   getJsonString(jsonObject , "connectionId" )
-            messageResponse.type =  getJsonInt(jsonObject , "type" ) ?: 0
+            messageResponse.orderId = getJsonString(jsonObject, "orderId")
+            messageResponse.connectionId = getJsonString(jsonObject, "connectionId")
+            messageResponse.type = getJsonInt(jsonObject, "type") ?: 0
 
 
-            messageResponse.isDriver = jsonObject.get("isDriver")?.let { if(it is JsonNull) null else it.asBoolean  } ?: false
-            messageResponse.messageDate = getJsonString(jsonObject , "messageDate" ) ?: ""
-            messageResponse.senderName = getJsonString(jsonObject , "senderName" )
-            messageResponse.senderType =  getJsonInt(jsonObject , "senderType")
+            messageResponse.isDriver = jsonObject.get("isDriver")?.let { if (it is JsonNull) null else it.asBoolean }
+                    ?: false
+            messageResponse.messageDate = getJsonString(jsonObject, "messageDate") ?: ""
+            messageResponse.senderName = getJsonString(jsonObject, "senderName")
+            messageResponse.senderType = getJsonInt(jsonObject, "senderType")
 
             if (!jsonObject.get("senderImageUrl").isJsonNull)
-                messageResponse.senderImageUrl = getJsonString(jsonObject , "senderImageUrl" )
+                messageResponse.senderImageUrl = getJsonString(jsonObject, "senderImageUrl")
 
 
 
             when (messageResponse.type) {
 
                 MessageResponse.TEXT -> {
-                    messageResponse.message = getJsonString(jsonObject , "message" )
+                    messageResponse.message = getJsonString(jsonObject, "message")
                 }
                 MessageResponse.IMAGE -> {
-                    messageResponse.imageUrl = getJsonString(jsonObject , "imageUrl" )
+                    messageResponse.imageUrl = getJsonString(jsonObject, "imageUrl")
                 }
                 MessageResponse.LOCATION -> {
-                    val locationObject = jsonObject.get("location")?.let { if(it is JsonNull) null else it.asJsonObject}
-                    messageResponse.location?.latitude = getJsonDouble(locationObject , "latitude")  ?: 0.0
-                    messageResponse.location?.longitude =  getJsonDouble(locationObject , "longitude") ?: 0.0
+                    val locationObject = jsonObject.get("location")?.let { if (it is JsonNull) null else it.asJsonObject }
+                    messageResponse.location?.latitude = getJsonDouble(locationObject, "latitude")
+                            ?: 0.0
+                    messageResponse.location?.longitude = getJsonDouble(locationObject, "longitude")
+                            ?: 0.0
                 }
                 MessageResponse.VOICE -> {
-                    messageResponse.voiceNoteUrl =  getJsonString(jsonObject , "voiceNoteUrl" )
+                    messageResponse.voiceNoteUrl = getJsonString(jsonObject, "voiceNoteUrl")
                 }
             }
 
             return messageResponse
-        }catch (ex : Exception){
+        } catch (ex: Exception) {
             ex.printStackTrace()
             return null
         }
     }
 
-    private fun getJsonDouble(jsonObject: JsonObject?, s: String): Double?{
-      return  jsonObject?.get(s)?.let {
-          if(it is JsonNull) null
-          else it.asDouble
+    private fun getJsonDouble(jsonObject: JsonObject?, s: String): Double? {
+        return jsonObject?.get(s)?.let {
+            if (it is JsonNull) null
+            else it.asDouble
 
-      }
+        }
     }
 
 
-    private fun getJsonInt(jsonObject: JsonObject, s: String): Int?{
-      return  jsonObject.get(s)?.let {
-          if(it is JsonNull) null
-          else it.asInt
+    private fun getJsonInt(jsonObject: JsonObject, s: String): Int? {
+        return jsonObject.get(s)?.let {
+            if (it is JsonNull) null
+            else it.asInt
 
-      }
+        }
     }
 
     private fun getJsonString(jsonObject: JsonObject, s: String): String? {
         return jsonObject.get(s)?.let {
-            if(it is JsonNull) null
+            if (it is JsonNull) null
             else it.asString
 
         }
     }
 
-    fun getListOfOrdersHitMap(response: OrdersHitMapResponse): MutableMap<String, LatLng> {
-        val ordersPoints = mutableMapOf<String, LatLng>()
+    fun getListOfOrdersHitMap(response: OrdersHitMapResponse): MutableMap<String, ShgardiLatLng> {
+        val ordersPoints = mutableMapOf<String, ShgardiLatLng>()
+
+
         response.response?.forEach {
-            ordersPoints[it.orderId] = LatLng(it.latitude, it.longitude)
+            ordersPoints[it.orderId] = ShgardiLatLng(it.latitude, it.longitude)
         }
 
         return ordersPoints
@@ -429,8 +403,12 @@ object Parser {
 
     }
 
-    fun parseItemDetails(itemDetail: String): OrderItemDetailsModel? {
-        val type: Type = object : TypeToken<OrderItemDetailsModel>() {}.type
-        return Gson().fromJson(itemDetail, type)
+    fun parseItemDetails(itemDetail: String): ItemDetailsModel? {
+        val type: Type = object : TypeToken<ItemDetailsModel>() {}.type
+        return try {
+            Gson().fromJson(itemDetail, type)
+        } catch (e: Exception) {
+            ItemDetailsModel()
+        }
     }
 }

@@ -13,6 +13,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
+import android.text.InputType
 import android.text.SpannableStringBuilder
 import android.text.method.LinkMovementMethod
 import android.text.style.ClickableSpan
@@ -23,9 +24,7 @@ import android.view.KeyEvent
 import android.view.View
 import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
-import android.widget.RadioButton
-import android.widget.TextView
-import android.widget.Toast
+import android.widget.*
 import androidx.annotation.ColorRes
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
@@ -39,9 +38,9 @@ import com.google.firebase.auth.PhoneAuthProvider
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.enhance_auth.auth.courierLogin.CourierLoginActivity
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
-import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
@@ -79,10 +78,10 @@ fun goToWhatsapp(context: Context, number: String, text: String) {
 }
 
 fun goToWhatsappIfNotInContacts(context: Context, phoneNumber: String?) {
-        val url = "https://api.whatsapp.com/send?phone=$phoneNumber"
-        val i = Intent(Intent.ACTION_VIEW)
-        i.data = Uri.parse(url)
-        context.startActivity(i)
+    val url = "https://api.whatsapp.com/send?phone=$phoneNumber"
+    val i = Intent(Intent.ACTION_VIEW)
+    i.data = Uri.parse(url)
+    context.startActivity(i)
 //    try {
 //        val i = Intent(Intent.ACTION_SEND)
 //        i.setType("text/plain")
@@ -105,7 +104,7 @@ fun restartToActivity(context: Context) {
 //    mgr[AlarmManager.RTC, System.currentTimeMillis() + 100] = mPendingIntent
 //    exitProcess(0)
 
-    val intent = Intent(context, LoginActivity::class.java)
+    val intent = Intent(context, CourierLoginActivity::class.java)
     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
     context?.startActivity(intent)
 }
@@ -136,7 +135,7 @@ fun customTextView(view: TextView, activity: Activity, remoteConfig: FirebaseRem
         override fun onClick(widget: View) {
             openWebViewActivity(driverTerms, activity.getString(R.string.terms_and_conditions), activity)
             remoteConfig.fetch(cacheExpiration!!)
-            remoteConfig.activateFetched()
+            remoteConfig.activate()
         }
     }, spanTxt.length - txt2.length, spanTxt.length, 0)
     spanTxt.append(" ")
@@ -147,7 +146,7 @@ fun customTextView(view: TextView, activity: Activity, remoteConfig: FirebaseRem
         override fun onClick(widget: View) {
             openWebViewActivity(driverPrivacy, activity.getString(R.string.policy_of_privacy), activity)
             remoteConfig.fetch(cacheExpiration!!)
-            remoteConfig.activateFetched()
+            remoteConfig.activate()
         }
     }, spanTxt.length - txt4.length, spanTxt.length, 0)
     view.movementMethod = LinkMovementMethod.getInstance()
@@ -332,7 +331,7 @@ fun hideKeyboardFromActivity(activity: Activity) {
     activity.window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN)
 }
 
-fun doToast(context: Context, message: String , duration : Int = Toast.LENGTH_SHORT) {
+fun doToast(context: Context, message: String, duration: Int = Toast.LENGTH_SHORT) {
     Toast.makeText(context, message, duration).show()
 }
 
@@ -356,7 +355,7 @@ fun restartApp(activity: Activity) {
 }
 
 fun restartApp(activity: Application) {
-    val restartApp = Intent(activity, LoginActivity::class.java)
+    val restartApp = Intent(activity, CourierLoginActivity::class.java)
     restartApp.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     restartApp.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
     restartApp.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
@@ -454,4 +453,17 @@ fun hideBankAccountNumber(number: String): String {
         finalText = ""
     }
     return finalText
+}
+
+fun setPassVisib(et: EditText?, iv: ImageView?) {
+    if (et?.text?.toString()?.isNullOrEmpty() == true)
+        return
+
+    if (et?.inputType == InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD) {
+        et.inputType = InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+        iv?.setImageResource(R.drawable.ic_auth_eye_off)
+    } else {
+        et?.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+        iv?.setImageResource(R.drawable.ic_auth_eye)
+    }
 }

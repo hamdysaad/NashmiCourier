@@ -1,8 +1,10 @@
 package com.mnasat.nashmi.courier.revamp.home.map
 
+import android.location.Location
 import androidx.lifecycle.*
 import base.shgardi.basestructure.App_base.WalletValueRes
 import base.shgardi.basestructure.data_layer.Resource
+import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import base.shgardi.basestructure.wallet.WalletRepo
 import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
@@ -25,10 +27,11 @@ class MapOrderDetailsViewModel(
         val signalRService: SignalRService) : ViewModel() {
 
 
+    val currentLocation =  MutableLiveData<Location?>()
 
     var orderModel: OrderModel? = null
 
-    val getHeatMapLiveData = MutableLiveData<MutableMap<String, LatLng>>()
+    val getHeatMapLiveData = MutableLiveData<MutableMap<String, ShgardiLatLng>>()
 
     val errorMessage = MutableLiveData<String>()
 

@@ -6,8 +6,7 @@
     android:layout_height="match_parent"
     android:layoutDirection="locale"
     android:orientation="vertical"
-    android:textDirection="locale"
-    tools:context=".ui.activity.order_details.OrderDetailsActivity">
+    android:textDirection="locale">
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scrollView"

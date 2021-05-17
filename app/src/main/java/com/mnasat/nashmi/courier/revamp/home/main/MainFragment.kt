@@ -15,7 +15,6 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
 import com.mnasat.nashmi.courier.ui.multiple.other.MainViewPagerAdapter
 import com.mnasat.nashmi.courier.utilis.ARG_SPECIFIC_MAIN_TAB
-import com.mnasat.nashmi.courier.utilis.FusedLocationUtils
 import com.mnasat.nashmi.courier.utilis.getAppLanguage
 import kotlinx.android.synthetic.main.fragment_main.*
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
@@ -61,18 +60,6 @@ class MainFragment : BaseFragment() {
         model.listenSocketMethods()
     }
 
-    private fun getCurrentLocation() {
-        FusedLocationUtils(requireActivity()).requestLocationUpdates()?.observe(this, Observer {
-
-//            Toast.makeText(context , "MainFragment updateLocation ${it.toString()}" , Toast.LENGTH_LONG).show() // Todo will be removed
-
-
-            currentLatLng = LatLng(it.latitude, it.longitude)
-            model.getOrderQueue(it.latitude, it.longitude)
-            sendCurrentLocation(currentLatLng)
-        })
-    }
-
 
     private fun addObservers() {
 
@@ -80,10 +67,6 @@ class MainFragment : BaseFragment() {
             if (viewPagerMain?.currentItem == HomeTabs.RUNNING_ORDER)
                 viewPagerMain?.currentItem = HomeTabs.ORDER_PANEL
         })
-    }
-
-    private fun sendCurrentLocation(latLng: LatLng?) {
-        orderProcessViewModel.sendUpdateLocation(latLng)
     }
 
     private fun setSpecificTab() {
@@ -106,7 +89,6 @@ class MainFragment : BaseFragment() {
     override fun onResume() {
         super.onResume()
         initUI()
-        getCurrentLocation()
     }
 
     private fun initViewPager() {

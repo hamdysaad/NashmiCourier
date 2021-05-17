@@ -30,7 +30,7 @@ object ApiUrls {
     const val ORDERS_IDS = "ordering/api/1/Orders/GetOrdersIds"
     const val GOOGLE_MAPS_DIRECTIONS_API = "https://maps.googleapis.com/maps/api/"
     const val MY_ORDERS = "commonquery/api/1/CommonQuery/Driver/myOrderPaginated"
-    const val PROFILE = "identity/api/2.0/Account/profile"
+    const val PROFILE = "identity/api/2.1/Account/profile"
     const val CANCELLATION_REASONS = "ordering/api/1.0/CancellationReason/CancelationReasons"
     const val RATE = "rating/api/1/OrderRating/orderrate"
     const val CHAT = "ordering/api/1.1/Chat/GetChats"
@@ -68,10 +68,11 @@ object ApiUrls {
     const val GET_COMPENSATION_POLICIES = "complaint/api/1/CompensationPolicy/GetAll"
     const val GET_COMPENSATION_DETAILS = "/complaint/api/1/Compensation/{id}/"
     const val CREATE_COMPENSATION = "/complaint/api/1/Compensation/Create"
-    const val GENERAL_CONFIGURATION = "/common/api/1/GeneralConfiguration/GeneralConfiguration"
+    const val GENERAL_CONFIGURATION = "/common/api/1/GeneralConfiguration/GeneralConfigurationMobile"
     const val RUNNING_ORDERS = "commonquery/api/1/CommonQuery/Driver/CurrentOrders"
     const val ORDER_QUEUE = "ordering/api/1/Orders/OrderQueue"
     const val NEW_RUNNING_ORDERS = "ordering/api/1/Orders/Driver/CurrentOrders"
+    const val DRIVER_AREA_CITY = "location/api/1/DriverLocation/DriverAreaCity"
     const val CLAIM_REQUEST_TYPE = "payments/api/1/PaymentSetting/ClaimRequestType"
 
 
