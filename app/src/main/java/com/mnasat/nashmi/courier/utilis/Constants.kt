@@ -6,6 +6,9 @@ const val TRANSFER_STATUS = "TRANSFER_STATUS"
 const val TRANSFER_DONE = "TRANSFER_DONE"
 const val TRANSFER_FAILED = "TRANSFER_FAILED"
 
+const val VIDEO_TUTORIAL_URL = "https://www.youtube.com/watch?v=YzusXluClvo&ab_channel=%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%B4%D9%82%D8%B1%D8%AF%D9%8A"
+
+
 const val BANK_ALAHLI_BETA = "00612720-ca7f-4f25-974e-c4e86a27de95"
 const val BANK_ALAHLI_ALPHA = "047a9707-8bd5-40ad-be8d-0ca5263609d1"
 

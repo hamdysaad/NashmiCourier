@@ -123,9 +123,7 @@ import timber.log.Timber
 import kotlin.coroutines.CoroutineContext
 
 
-
 const val MENU_MY_BALANCE = 4
-const val VIDEO_TUTORIAL_URL = "https://www.youtube.com/embed/qQdKN0T-hEo?rel=0"
 const val APPLY_TAWAKKALNA_URL = "https://permit.shgardi.app/"
 
 
@@ -304,7 +302,7 @@ open class MainActivity : BaseActivity(),
             ReviewSuccessDialog.dialog?.dismiss()
             WaitingForReviewDialog.isShowingDismiss()
             ReviewSuccessDialog.isShowingDismiss()
-        }catch (ex : Exception){
+        } catch (ex: Exception) {
             ex.printStackTrace()
         }
 
@@ -564,7 +562,9 @@ open class MainActivity : BaseActivity(),
             dismissDialogs()
             ReviewSuccessDialog.showDialog(this, name = profilePref.getUserInfo().name,
                     image = profilePref.getUserInfo().profilePictureUrl)
-        }catch (ex : Exception){ex.printStackTrace()}
+        } catch (ex: Exception) {
+            ex.printStackTrace()
+        }
 
     }
 
@@ -581,7 +581,9 @@ open class MainActivity : BaseActivity(),
             if (WaitingForReviewDialog.dialog?.isShowing != true)
 
                 WaitingForReviewDialog.showDialog(this@MainActivity)
-        }catch (ex : Exception){ex.printStackTrace()}
+        } catch (ex: Exception) {
+            ex.printStackTrace()
+        }
 
 
     }
@@ -1483,7 +1485,9 @@ open class MainActivity : BaseActivity(),
 
             R.id.nav_use_application -> {
                 when {
-                    NetworkingUtils.isNetworkConnected -> openWebViewActivity(VIDEO_TUTORIAL_URL, getString(R.string.video_tutorial), this)
+
+                    NetworkingUtils.isNetworkConnected ->
+                        openWebViewActivity(VIDEO_TUTORIAL_URL, getString(R.string.video_tutorial), this)
                     else -> Toast.makeText(this, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
                 }
             }
@@ -1607,9 +1611,9 @@ open class MainActivity : BaseActivity(),
             context?.sendBroadcast(Intent(refreshCurrentOrdersAction).apply {})
         }
 
-        fun start(context: Context?){
+        fun start(context: Context?) {
 
-            context?.startActivity(Intent(context , MainActivity::class.java))
+            context?.startActivity(Intent(context, MainActivity::class.java))
         }
     }
 }
