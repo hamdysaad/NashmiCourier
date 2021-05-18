@@ -122,7 +122,7 @@ dependencies {
     implementation 'com.google.firebase:firebase-auth:19.3.1'
     implementation 'com.firebaseui:firebase-ui-auth:4.1.0'
     implementation 'com.google.firebase:firebase-crash:16.2.1'
-    implementation 'com.crashlytics.sdk.android:crashlytics:17.2.2'
+//    implementation 'com.crashlytics.sdk.android:crashlytics:17.2.2'
     implementation 'com.google.firebase:firebase-crashlytics:17.0.1'
 
     implementation 'com.google.firebase:firebase-database:19.3.0'
