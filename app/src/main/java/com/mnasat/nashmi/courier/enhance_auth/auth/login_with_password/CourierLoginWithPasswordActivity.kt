@@ -18,6 +18,8 @@ class CourierLoginWithPasswordActivity : AbstractLoginWithPasswordActivity() {
         finish()
     }
 
+    override fun setTitleAndSlogan() {}
+
 
     override fun openForgetVerification(phoneNumber : String?) {
         CourierVerifyForgetPassword.start(this , phoneNumber)

@@ -1,10 +1,11 @@
 package com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile
 
 import androidx.lifecycle.LiveData
+import base.shgardi.basestructure.App
 import base.shgardi.basestructure.App_base.auth.Auth
 import base.shgardi.basestructure.App_base.data.BaseApiService
+import base.shgardi.basestructure.base.authentication.AuthRepo
 import base.shgardi.basestructure.base.authentication.ProfilePref
-import base.shgardi.basestructure.base.authentication.completeProfile.base.CompleteProfileRepo
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.dialogs.model.FinalRegionsResponse
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.dialogs.model.nationIdResponse.NationalIdResponse
 import base.shgardi.basestructure.base.authentication.completeProfile.model.CompleteProfileRequest
@@ -21,13 +22,13 @@ import okhttp3.RequestBody
 
 class CourierCompleteProfileRepo(
         val apiService: ApiService,
-        BaseApiService: BaseApiService,
-        contextProviders: ContextProviders,
-        auth: Auth,
-        profilePref: ProfilePref
-) : CompleteProfileRepo(BaseApiService, contextProviders, auth, profilePref) {
+         BaseApiService: BaseApiService,
+         contextProviders: ContextProviders,
+         auth: Auth,
+        profilePref: ProfilePref,
+        app:App) : AuthRepo(auth ,BaseApiService , profilePref , contextProviders , app) {
 
-    override fun completeProfile(user: Any?): LiveData<Resource<CompleteProfileResponse?>> {
+   override fun completeProfile(user: Any?): LiveData<Resource<CompleteProfileResponse?>> {
         return object : NetworkBoundResource<CompleteProfileResponse?, CompleteProfileResponse?>(
             contextProviders
         ) {

@@ -18,7 +18,7 @@ val repoModule = module {
     single { OrderRepo(get(), get(), get()) }
     single { NewInvoiceRepo(get(), get()) }
     single { NewPersonalProfileRepo() }
-    single { CourierCompleteProfileRepo(get(), get(), get(), get(), get()) }
-    single { CourierLoginRepo(get(), get(), get(), get()) }
+    single { CourierCompleteProfileRepo(get(), get(), get(), get(), get() , get()) }
+    single { CourierLoginRepo(get(), get(), get(), get(), get()) }
 
 }
