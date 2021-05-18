@@ -60,36 +60,37 @@ class NewInvoiceRepo(
         val oldUser = old?.user
         val oldStore = old?.store
 
-        new.response?.order = Order(orderType = oldOrder?.orderType
-                ?: 0, orderStatus = oldOrder?.orderStatus ?: 0, id = oldOrder?.id
-                ?: "", deliveryFee = oldOrder?.deliveryFee
-                ?: 0.0, deliveryFeeAfterDiscount = oldOrder?.deliveryFeeAfterDiscount ?: 0.0,
-                distance = oldOrder?.distance ?: 0.0, driverId = oldOrder?.driverId
-                ?: "", finalTotal = oldOrder?.finalTotal ?: 0.0, extraFee = oldOrder?.extraFee
-                ?: 0.0, extraStoreFee = oldOrder?.extraStoreFee
-                ?: 0.0, deliveryPaymentType = oldOrder?.deliveryPaymentType
-                ?: 0, femaleFee = oldOrder?.femaleFee
-                ?: 0.0, invoiceImageUrl = oldOrder?.invoiceImageUrl ?: "", notes = oldOrder?.notes
-                ?: "", orderNumber = oldOrder?.orderNumber ?: "", price = oldOrder?.price
-                ?: 0.0, storeDiscount = oldOrder?.storeDiscount ?: 0.0, buyerId = oldOrder?.buyerId
-                ?: "", paymentType = oldOrder?.paymentType
-                ?: 0, storeReceivables = oldOrder?.storeReceivables
-                ?: 0.0, promoCode = oldOrder?.promoCode
-                ?: "", dropOffGeoLocation = oldOrder?.dropOffGeoLocation
-                ?: "", dropOffLocationDetails = oldOrder?.dropOffLocationDetails
-                ?: "", pickupLocation = PickupLocation(oldOrder?.pickupLocation?.latitude
-                ?: 0.0, oldOrder?.pickupLocation?.longitude
-                ?: 0.0), pickupGeoLocation = oldOrder?.pickupGeoLocation
-                ?: "", pickupLocationDetails = oldOrder?.pickupLocationDetails
-                ?: "", dropOffLocation = DropOffLocation(oldOrder?.dropOffLocation?.latitude
-                ?: 0.0, oldOrder?.dropOffLocation?.longitude
-                ?: 0.0), buyerInfo = BuyerInfo(oldUser?.fullName ?: "", oldUser?.id
-                ?: "", oldUser?.phoneNumber ?: "", oldUser?.profilePictureUrl ?: "", oldUser?.rate
-                ?: 0.0), storeId = old?.store?.id ?: "", storeInfo = BuyerInfo(oldStore?.fullName
-                ?: "", oldStore?.id
-                ?: "", oldStore?.phoneNumber ?: "", oldStore?.profilePictureUrl
-                ?: "", oldStore?.rate
-                ?: 0.0), items = oldOrder?.items ?: listOf())
+        new.response?.order = Order(
+            orderType = oldOrder?.orderType ?: 0,
+            orderStatus = oldOrder?.orderStatus ?: 0,
+            id = oldOrder?.id ?: "", deliveryFee = oldOrder?.deliveryFee ?: 0.0,
+            deliveryFeeAfterDiscount = oldOrder?.deliveryFeeAfterDiscount ?: 0.0,
+            distance = oldOrder?.distance ?: 0.0,
+            driverId = oldOrder?.driverId ?: "",
+            finalTotal = oldOrder?.finalTotal ?: 0.0,
+            extraFee = oldOrder?.extraFee ?: 0.0,
+            extraStoreFee = oldOrder?.extraStoreFee ?: 0.0,
+            deliveryPaymentType = oldOrder?.deliveryPaymentType ?: 0,
+            femaleFee = oldOrder?.femaleFee ?: 0.0,
+            invoiceImageUrl = oldOrder?.invoiceImageUrl ?: "",
+            notes = oldOrder?.notes ?: "",
+            orderNumber = oldOrder?.orderNumber ?: "",
+            price = oldOrder?.price ?: 0.0,
+            parnterPromoDiscount = oldOrder?.parnterPromoDiscount,
+            storeDiscount = oldOrder?.storeDiscount ?: 0.0,
+            buyerId = oldOrder?.buyerId ?: "",
+            paymentType = oldOrder?.paymentType ?: 0,
+            storeReceivables = oldOrder?.storeReceivables ?: 0.0,
+            promoCode = oldOrder?.promoCode ?: "",
+            dropOffGeoLocation = oldOrder?.dropOffGeoLocation ?: "",
+            dropOffLocationDetails = oldOrder?.dropOffLocationDetails ?: "",
+            pickupLocation = PickupLocation(oldOrder?.pickupLocation?.latitude ?: 0.0, oldOrder?.pickupLocation?.longitude ?: 0.0),
+            pickupGeoLocation = oldOrder?.pickupGeoLocation ?: "",
+            pickupLocationDetails = oldOrder?.pickupLocationDetails ?: "",
+            dropOffLocation = DropOffLocation(oldOrder?.dropOffLocation?.latitude ?: 0.0, oldOrder?.dropOffLocation?.longitude ?: 0.0),
+            buyerInfo = BuyerInfo(oldUser?.fullName ?: "", oldUser?.id ?: "", oldUser?.phoneNumber ?: "", oldUser?.profilePictureUrl ?: "", oldUser?.rate ?: 0.0),
+            storeId = old?.store?.id ?: "", storeInfo = BuyerInfo(oldStore?.fullName ?: "", oldStore?.id ?: "", oldStore?.phoneNumber ?: "", oldStore?.profilePictureUrl ?: "", oldStore?.rate ?: 0.0),
+            items = oldOrder?.items ?: listOf())
 
         return new
     }

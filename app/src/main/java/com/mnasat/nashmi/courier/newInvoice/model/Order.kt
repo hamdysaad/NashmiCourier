@@ -45,6 +45,7 @@ class Order(
         var promoCode: String? = "",
         var promoCodeId: String? = "",
         var promoDiscount: Double? = 0.0,
+        var parnterPromoDiscount: Double? = 0.0,
         var storeDiscount: Double? = 0.0,
         var storeId: String? = "",
         var storeInfo: BuyerInfo? = BuyerInfo(),
@@ -62,6 +63,7 @@ class Order(
     val finalTotalR: Double? get() = finalTotal?.roundDecimal()
     val storeReceivablesR: Double? get() = storeReceivables?.roundDecimal()
     val extraStoreFeeR: Double? get() = extraStoreFee?.roundDecimal()
+    val parnterPromoDiscountR: Double? get() = parnterPromoDiscount?.roundDecimal()
 
     fun parseStoreInfo(): OrderExtraInfo? {
         return try {

@@ -233,6 +233,15 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                                 ?: 0.0) + (order?.extraStoreFeeR ?: 0.0)))) {
             tvFromCustomerStatic.text = getString(R.string.paid_through_wallet_to_store)
         })
+
+        //case food cash
+        listOfCases.add(Case(condition = (order?.orderType == OrderType.FOOD.type) && order?.isOnline() == false,
+                value = CustomDetails(
+                        toStore = ( (order?.priceValue() ?: 0.0) - (order?.parnterPromoDiscountR ?: 0.0)).toString().sar() ,
+                        formCustomer = order?.finalTotalR?.toString()?.sar(),
+                        deliveryFee = getDeliveryFee()?.sar(),
+                        shgardiDebt = calculateShgardiDebt((order?.deliveryFeeR ?: 0.0) + (order?.extraFeeR ?: 0.0) + (order?.extraStoreFeeR ?: 0.0)))))
+
         //todo final 8
         listOfCases.add(Case(condition = order?.orderType == OrderType.INTEGRATION.type,
                 value = CustomDetails(
