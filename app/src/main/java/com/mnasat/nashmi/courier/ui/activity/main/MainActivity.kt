@@ -109,6 +109,7 @@ import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT
+import io.intercom.android.sdk.Intercom
 import kotlinx.android.synthetic.main.courier_activity_main.*
 import kotlinx.android.synthetic.main.custom_toolbar.*
 import kotlinx.android.synthetic.main.layout_floating_support_button.*
@@ -1442,8 +1443,8 @@ open class MainActivity : BaseActivity(),
             }
             R.id.nav_support -> {
                 if (NetworkingUtils.isNetworkConnected) {
-//                    Intercom.client().displayMessenger()
-                    startSupportChat(this@MainActivity, LauncherType.HOME_MENU)
+                    Intercom.client().displayMessenger()
+                  //  startSupportChat(this@MainActivity, LauncherType.HOME_MENU)
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
 
