@@ -69,7 +69,7 @@ class NashmiApplication : LifecycleApp() {
     }
 
     private fun integrateWithInterCome() {
-        Intercom.initialize(this,INTERCOM_API_KEY, INTERCOM_APP_ID)
+      Intercom.initialize(this,INTERCOM_API_KEY, INTERCOM_APP_ID)
     }
 
     private fun addGeneralizedRxErrorHandler() {
