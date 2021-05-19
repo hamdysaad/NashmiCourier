@@ -237,7 +237,7 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
         //case food cash
         listOfCases.add(Case(condition = (order?.orderType == OrderType.FOOD.type) && order?.isOnline() == false,
                 value = CustomDetails(
-                        toStore = ( (order?.priceValue() ?: 0.0) - (order?.parnterPromoDiscountR ?: 0.0)).toString().sar() ,
+                        toStore = ( (order?.priceValue() ?: 0.0) - (order?.partnerPromoDiscountR ?: 0.0)).toString().sar() ,
                         formCustomer = order?.finalTotalR?.toString()?.sar(),
                         deliveryFee = getDeliveryFee()?.sar(),
                         shgardiDebt = calculateShgardiDebt((order?.deliveryFeeR ?: 0.0) + (order?.extraFeeR ?: 0.0) + (order?.extraStoreFeeR ?: 0.0)))))

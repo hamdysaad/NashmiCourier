@@ -125,9 +125,7 @@ class OrderPanelViewModel(val orderRepo: OrderRepo, val repo : MainFragmentRepo,
             when (val response = repo.getDriverStatus()) {
                 is APICallResult.Success<*> -> {
                     val driverStatusResponse = response.data as DriverStatusResponse
-                    if (driverStatusResponse.response == null)
-                        return@launch
-                    statusLiveDate.postValue(Resource.success(driverStatusResponse?.response?.isOnline ?: false))
+                    statusLiveDate.postValue(Resource.success(driverStatusResponse.response?.isOnline ?: false))
                 }
 
                 is APICallResult.Error<*> -> {

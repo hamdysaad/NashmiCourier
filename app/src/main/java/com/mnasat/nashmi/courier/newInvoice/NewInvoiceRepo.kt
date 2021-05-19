@@ -76,7 +76,7 @@ class NewInvoiceRepo(
             notes = oldOrder?.notes ?: "",
             orderNumber = oldOrder?.orderNumber ?: "",
             price = oldOrder?.price ?: 0.0,
-            parnterPromoDiscount = oldOrder?.parnterPromoDiscount,
+            partnerPromoDiscount = oldOrder?.partnerPromoDiscount,
             storeDiscount = oldOrder?.storeDiscount ?: 0.0,
             buyerId = oldOrder?.buyerId ?: "",
             paymentType = oldOrder?.paymentType ?: 0,

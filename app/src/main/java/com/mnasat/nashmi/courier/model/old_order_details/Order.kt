@@ -28,7 +28,7 @@ class Order(
     var pickupLocationDetails: String = "",
     var price: Double = 0.0,
     var promoCode: String? = "",
-    var parnterPromoDiscount: Double? = 0.0,
+    var partnerPromoDiscount: Double? = 0.0,
     var storeDiscount: Double = 0.0,
     var storeDiscountCalc: Double = 0.0,
     var storeId: String? = "",

@@ -115,45 +115,6 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
             onToggleSwitchChecked(isOn )
         }
 
-
-        /*toggleSwitch?.setOnToggledListener { _, isOn ->
-            activity?.runOnUiThread {
-                checkInternetConnection {
-                    getCurrentLocation {
-                        it ?: return@getCurrentLocation
-                        currentLatLng = LatLng(it.latitude, it.longitude)
-                        if (isOn) {
-                            if (profilePref.getUserInfo().isActivated == false) {
-                                MainActivity.instance?.showWaitingForReviewDialog()
-                                Handler(Looper.getMainLooper()).postDelayed({ toggleSwitch?.isOn = false }, 400)
-                                return@getCurrentLocation
-                            }
-                            changeDriverState(isOn)
-                        } else {
-
-                            runningOrderVM.getRunningOrdersLd().observe(viewLifecycleOwner) {
-
-                                hideDialogLoading()
-
-                                when (it.status) {
-
-
-                                    Status.LOADING -> showDialogLoading()
-
-                                    Status.SUCCESS -> {
-                                        switchConnect(!it.data?.response.isNullOrEmpty())
-                                    }
-
-                                    else -> ToastUtils.showErrorToast(requireActivity(), it.message
-                                            ?: getString(R.string.anErrorOccured))
-                                }
-
-                            }
-                        }
-                    }
-                }
-            }
-        }*/
     }
 
     private fun onChangeDriverState(isOn: Boolean) {
