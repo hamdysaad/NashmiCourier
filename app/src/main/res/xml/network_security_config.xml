@@ -14,4 +14,8 @@
         <domain includeSubdomains="true">dev.nashmi.co</domain>
     </domain-config>
 
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">k8s-default-ingresss-b10e4b9819-1657726550.eu-central-1.elb.amazonaws.com</domain>
+    </domain-config>
+
 </network-security-config>

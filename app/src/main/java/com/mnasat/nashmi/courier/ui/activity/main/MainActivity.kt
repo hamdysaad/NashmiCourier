@@ -576,16 +576,14 @@ open class MainActivity : BaseActivity(),
     }
 
     fun showWaitingForReviewDialog() {
-        try {
-            dismissDialogs()
-            if (WaitingForReviewDialog.dialog?.isShowing != true)
-
+        Handler(Looper.getMainLooper()).post {
+            try {
+                dismissDialogs()
                 WaitingForReviewDialog.showDialog(this@MainActivity)
-        } catch (ex: Exception) {
-            ex.printStackTrace()
+            } catch (ex: Exception) {
+                ex.printStackTrace()
+            }
         }
-
-
     }
 
     fun fetchOrderQueue(filter: Int = OrdersFilter.NEARBY) {

@@ -144,7 +144,12 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
 
         else if (profilePref.getUserInfo().isActivated == false || profilePref.newUserWaitForReview == true) {
 
-            MainActivity.instance?.showWaitingForReviewDialog()
+            val activity = activity
+
+            if(activity is MainActivity){
+                activity.showWaitingForReviewDialog()
+            }
+
             Handler(Looper.getMainLooper()).postDelayed({ onToggleSwitchChecked(false)}, 1000)
 
         } else
