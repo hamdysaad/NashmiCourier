@@ -157,7 +157,9 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), OnOrderListener {
     }
 
     private fun noOrdersFound() {
-        noData.visibility = View.GONE
+        progressBar.visibility = View.GONE
+        rvMyOrders.visibility = View.GONE
+        noData.visibility = View.VISIBLE
     }
 
 }
