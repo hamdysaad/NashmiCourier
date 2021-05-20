@@ -9,6 +9,8 @@ import com.mnasat.nashmi.courier.R
 import kotlinx.android.synthetic.main.webview_policy.*
 import android.view.MenuItem
 import android.view.View
+import android.webkit.WebView
+import android.webkit.WebViewClient
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import kotlinx.android.synthetic.main.custom_toolbar.*
 import kotlinx.android.synthetic.main.fragment_chat.*
@@ -34,6 +36,7 @@ class WebViewActivity : BaseActivity(),View.OnClickListener {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.webview_policy)
 
+        showDialogLoading()
         //get data from previous activity url and title
         val url:String? = intent.getStringExtra("URL")
         val title:String?= intent.getStringExtra("TITLE")
@@ -55,6 +58,14 @@ class WebViewActivity : BaseActivity(),View.OnClickListener {
         wv_policy.settings.setAppCacheEnabled(false)
         //load url
         url?.let { wv_policy!!.loadUrl(it) }
+
+        wv_policy.webViewClient = object : WebViewClient() {
+            override fun onPageFinished(view: WebView?, url: String?) {
+                super.onPageFinished(view, url)
+                hideDialogLoading()
+            }
+
+        }
 
     }
 

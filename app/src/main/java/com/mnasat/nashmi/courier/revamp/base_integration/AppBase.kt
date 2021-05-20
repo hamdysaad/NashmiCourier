@@ -48,13 +48,13 @@ open  class AppBase : App() {
                 Timber.e("getLogoutCallback")
                 logoutUtils.logOut()
             }
-
         }
     }
 
     override fun getBuildType(): FlavorType = when (BuildConfig.QA) {
         FlavorType.DEV.value -> FlavorType.DEV
         FlavorType.STAGING.value -> FlavorType.STAGING
+        FlavorType.AWS.value -> FlavorType.AWS
         else -> FlavorType.PROD
 
     }

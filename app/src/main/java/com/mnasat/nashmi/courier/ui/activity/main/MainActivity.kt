@@ -124,24 +124,23 @@ import kotlin.coroutines.CoroutineContext
 
 
 const val MENU_MY_BALANCE = 4
-const val VIDEO_TUTORIAL_URL = "https://www.youtube.com/embed/qQdKN0T-hEo?rel=0"
 const val APPLY_TAWAKKALNA_URL = "https://permit.shgardi.app/"
 
 
 open class MainActivity : BaseActivity(),
-    SettingsFragment.OnSettingsFragmentInteract,
-    FaqFragment.OnFaqFragmentInteract,
-    ChatFragment.OnChatFragmentInteract,
-    OrderProcessFragment.OnOrderProcessFragmentInteract,
-    BalancePerWeekFragment.OnBalancePerWeekInteractionListener,
-    BalanceFragment.OnBalanceInteractionListener,
-    BalancePerDayFragment.OnBalancePerDayInteractionListener,
-    MyOrdersFragment.OnMyOrdersFragmentInteractionListener,
-    LegalFragment.OnLegalFragmentInteractionListener,
-    NotificationsFragment.OnNotificationsFragmentInteractionListener,
-    BankAccountsFragment.OnBankAccountsFragmentInteractionListener,
-    ComplainRunningOrder.OnComplainRunningOrderInteractionListener,
-    CoroutineScope, View.OnClickListener, NavigationView.OnNavigationItemSelectedListener {
+        SettingsFragment.OnSettingsFragmentInteract,
+        FaqFragment.OnFaqFragmentInteract,
+        ChatFragment.OnChatFragmentInteract,
+        OrderProcessFragment.OnOrderProcessFragmentInteract,
+        BalancePerWeekFragment.OnBalancePerWeekInteractionListener,
+        BalanceFragment.OnBalanceInteractionListener,
+        BalancePerDayFragment.OnBalancePerDayInteractionListener,
+        MyOrdersFragment.OnMyOrdersFragmentInteractionListener,
+        LegalFragment.OnLegalFragmentInteractionListener,
+        NotificationsFragment.OnNotificationsFragmentInteractionListener,
+        BankAccountsFragment.OnBankAccountsFragmentInteractionListener,
+        ComplainRunningOrder.OnComplainRunningOrderInteractionListener,
+        CoroutineScope, View.OnClickListener, NavigationView.OnNavigationItemSelectedListener {
 
 
     var runningOrderFragment: RunningOrdersFragment? = null
@@ -259,10 +258,9 @@ open class MainActivity : BaseActivity(),
 
         try {
             LocalBroadcastManager
-                .getInstance(this)
-                .registerReceiver(
-                    userActivatedReceived, IntentFilter(NotificationType.USER_ACTIVATED)
-                )
+                    .getInstance(this)
+                    .registerReceiver(
+                            userActivatedReceived, IntentFilter(NotificationType.USER_ACTIVATED))
         } catch (e: Exception) {
 
         }
@@ -291,8 +289,7 @@ open class MainActivity : BaseActivity(),
     override fun onMyOrdersFragmentInteraction(type: String, orderId: String) {
         when (type) {
             DRIVER_HAS_ORDER_ASSIGNED ->
-                Navigation.findNavController(this, R.id.my_nav_host_fragment)
-                    .navigate(R.id.orderProcessFragment, null, navOptions)
+                Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.orderProcessFragment, null, navOptions)
 
             DRIVER_DOESNT_HAVE_ORDER -> navigateToOrderDetailsActivity(orderId, false)
 
@@ -319,8 +316,7 @@ open class MainActivity : BaseActivity(),
             return
 
         if (NotificationPrefs.getNotificationType() == NotificationType.CHAT_SUPPORT_MESSAGE
-            && SupportChatPrefs.isLaunchFromNotification()
-        ) {
+                && SupportChatPrefs.isLaunchFromNotification()) {
             startSupportChat(this, LauncherType.NOTIFICATION)
             NotificationPrefs.clear()
             return
@@ -346,12 +342,8 @@ open class MainActivity : BaseActivity(),
                             val args = Bundle().apply {
                                 putString(ORDER_ID, orderId)
                             }
-                            args.putSerializable(
-                                NOTIFICATION_TYPE,
-                                FastSave.getInstance().getString(NOTIFICATION_TYPE, "")
-                            )
-                            Navigation.findNavController(this, R.id.my_nav_host_fragment)
-                                .navigate(R.id.chatFragment, args, null)
+                            args.putSerializable(NOTIFICATION_TYPE, FastSave.getInstance().getString(NOTIFICATION_TYPE, ""))
+                            Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.chatFragment, args, null)
                         }
                     }
 
@@ -376,15 +368,13 @@ open class MainActivity : BaseActivity(),
         val args = Bundle()
         args.putString(ORDER_PER_WEEK_DATE_FROM, dateFrom)
         args.putString(ORDER_PER_WEEK_DATE_TO, dateTo)
-        Navigation.findNavController(this, R.id.my_nav_host_fragment)
-            .navigate(R.id.balancePerWeekFragment, args, navOptions)
+        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.balancePerWeekFragment, args, navOptions)
     }
 
     override fun onBalancePerWeekFragmentInteraction(orderDate: String) {
         val args = Bundle()
         args.putString(ORDER_DATE, orderDate)
-        Navigation.findNavController(this, R.id.my_nav_host_fragment)
-            .navigate(R.id.balancePerDayFragment, args, navOptions)
+        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.balancePerDayFragment, args, navOptions)
     }
 
     override fun onBalancePerDayFragmentInteraction() {
@@ -395,12 +385,10 @@ open class MainActivity : BaseActivity(),
     override fun onSettingsFragmentInteract(type: String) {
         when (type) {
             NAVIGATE_TO_FAQ ->
-                Navigation.findNavController(this, R.id.my_nav_host_fragment)
-                    .navigate(R.id.faqFragment, null, navOptions)
+                Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.faqFragment, null, navOptions)
 
             NAVIGATE_TO_LEGAL ->
-                Navigation.findNavController(this, R.id.my_nav_host_fragment)
-                    .navigate(R.id.legalFragment, null, navOptions)
+                Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.legalFragment, null, navOptions)
 
             else -> startActivity(Intent(this, SuggestAndComplainActivity::class.java))
         }
@@ -422,25 +410,15 @@ open class MainActivity : BaseActivity(),
     override fun onOrderProcessFragmentInteract(userData: Response) {
         val args = Bundle()
         args.putSerializable(ARG_COURIER, userData)
-        Navigation.findNavController(this, R.id.my_nav_host_fragment)
-            .navigate(R.id.chatFragment, args/*, navOptions*/)
+        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.chatFragment, args/*, navOptions*/)
     }
 
-    override fun onOrderProcessFragmentInteract(
-        orderNumber: String,
-        orderId: String,
-        orderType: Int
-    ) {
+    override fun onOrderProcessFragmentInteract(orderNumber: String, orderId: String, orderType: Int) {
         navigateToComplainCurrentOrder(orderNumber, orderId, orderType)
     }
 
 
-    override fun onOrderProcessFragmentInteractRate(
-        orderId: String,
-        userId: String,
-        userName: String,
-        userProfileImage: String
-    ) {
+    override fun onOrderProcessFragmentInteractRate(orderId: String, userId: String, userName: String, userProfileImage: String) {
         // to check if has running order or not after finish order
 
         checkInternetConnection {
@@ -449,15 +427,11 @@ open class MainActivity : BaseActivity(),
             rateDialog = RateDialog()
             counter++
             if (counter < 2)
-                rateDialog?.showDialog(
-                    this,
-                    userName,
-                    userProfileImage,
-                    object : RateDialog.RateDialogListener {
-                        override fun onSendRate(rateInfo: RateInfo) {
-                            callRateUser(rateInfo)
-                        }
-                    })
+                rateDialog?.showDialog(this, userName, userProfileImage, object : RateDialog.RateDialogListener {
+                    override fun onSendRate(rateInfo: RateInfo) {
+                        callRateUser(rateInfo)
+                    }
+                })
         }
     }
 
@@ -509,10 +483,8 @@ open class MainActivity : BaseActivity(),
     override fun onChatFragmentInteract(type: Int, imgPath: String) {
         when (type) {
             PHOTO_VIEW -> {
-                startActivity(
-                    Intent(this@MainActivity, PhotoViewActivity::class.java)
-                        .putExtra(PHOTO_URL, orderingURL.plus(imgPath))
-                )
+                startActivity(Intent(this@MainActivity, PhotoViewActivity::class.java)
+                        .putExtra(PHOTO_URL, orderingURL.plus(imgPath)))
             }
         }
     }
@@ -588,10 +560,8 @@ open class MainActivity : BaseActivity(),
     private fun showReviewSuccess() {
         try {
             dismissDialogs()
-            ReviewSuccessDialog.showDialog(
-                this, name = profilePref.getUserInfo().name,
-                image = profilePref.getUserInfo().profilePictureUrl
-            )
+            ReviewSuccessDialog.showDialog(this, name = profilePref.getUserInfo().name,
+                    image = profilePref.getUserInfo().profilePictureUrl)
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
@@ -600,30 +570,20 @@ open class MainActivity : BaseActivity(),
 
     private fun showUpdateProfileDialog() {
         dismissDialogs()
-        UpdateProfileDialog.showDialog(
-            this@MainActivity,
-            GeneralConfig.instance.forceUpdateDriverProfile
-        ) {
-            startActivity(
-                Intent(
-                    this@MainActivity,
-                    NewestCourierCompleteProfileActivity::class.java
-                )
-            )
+        UpdateProfileDialog.showDialog(this@MainActivity, GeneralConfig.instance.forceUpdateDriverProfile) {
+            startActivity(Intent(this@MainActivity, NewestCourierCompleteProfileActivity::class.java))
         }
     }
 
     fun showWaitingForReviewDialog() {
-        try {
-            dismissDialogs()
-            if (WaitingForReviewDialog.dialog?.isShowing != true)
-
+        Handler(Looper.getMainLooper()).post {
+            try {
+                dismissDialogs()
                 WaitingForReviewDialog.showDialog(this@MainActivity)
-        } catch (ex: Exception) {
-            ex.printStackTrace()
+            } catch (ex: Exception) {
+                ex.printStackTrace()
+            }
         }
-
-
     }
 
     fun fetchOrderQueue(filter: Int = OrdersFilter.NEARBY) {
@@ -657,8 +617,7 @@ open class MainActivity : BaseActivity(),
         orderProcessViewModel.rateStatusCode.observe(this, Observer {
             if (it == null)
                 return@Observer
-            Toast.makeText(this, getString(R.string.thank_you_for_rating), Toast.LENGTH_SHORT)
-                .show()
+            Toast.makeText(this, getString(R.string.thank_you_for_rating), Toast.LENGTH_SHORT).show()
 
         })
     }
@@ -722,8 +681,7 @@ open class MainActivity : BaseActivity(),
     private fun observeSupportNotifications() {
         if (SupportChatPrefs.getFloatingButtonCounter() > 0) {
             include_floating_support.visibility = View.VISIBLE
-            tv_counter_support_floating.text =
-                SupportChatPrefs.getFloatingButtonCounter().toString()
+            tv_counter_support_floating.text = SupportChatPrefs.getFloatingButtonCounter().toString()
         }
 
         FloatingButtonObserver.isVisible.observe(this, Observer { isVisible ->
@@ -751,10 +709,10 @@ open class MainActivity : BaseActivity(),
             Timber.d("TestingWalletValue main %s", it.data?.response?.balance ?: "0")
             walletValue = it.data?.response?.balance?.toDouble()?.toFloat2DigitString() ?: "0.0"
             navigationView.menu.findItem(R.id.nav_wallet).title = getString(R.string.wallet)
-                .plus("  ")
-                .plus(walletValue)
-                .plus(" ")
-                .plus(getString(R.string.currency_unit))
+                    .plus("  ")
+                    .plus(walletValue)
+                    .plus(" ")
+                    .plus(getString(R.string.currency_unit))
         })
     }
 
@@ -771,18 +729,16 @@ open class MainActivity : BaseActivity(),
 
         try {
             LocalBroadcastManager
-                .getInstance(this)
-                .registerReceiver(
-                    mSocketOrderReceived, IntentFilter(ORDER_DETAILS)
-                )
+                    .getInstance(this)
+                    .registerReceiver(
+                            mSocketOrderReceived, IntentFilter(ORDER_DETAILS))
 
 
 
             LocalBroadcastManager
-                .getInstance(this)
-                .registerReceiver(
-                    mSocketLocationUpdated, IntentFilter(UPDATE_LOCATION)
-                )
+                    .getInstance(this)
+                    .registerReceiver(
+                            mSocketLocationUpdated, IntentFilter(UPDATE_LOCATION))
 
         } catch (ex: Exception) {
             ex.printStackTrace()
@@ -803,14 +759,7 @@ open class MainActivity : BaseActivity(),
             counter = 0
             val locationLat = intent.getStringExtra(UPDATED_LOCATION_LAT)
             val locationLng = intent.getStringExtra(UPDATED_LOCATION_LNG)
-            locationLat?.let {
-                locationLng?.let { it1 ->
-                    sharedViewModel.locationUpdated(
-                        it,
-                        it1
-                    )
-                }
-            }
+            locationLat?.let { locationLng?.let { it1 -> sharedViewModel.locationUpdated(it, it1) } }
             Timber.d("location updated")
         }
     }
@@ -834,10 +783,8 @@ open class MainActivity : BaseActivity(),
             if (isActivie) {
                 WaitingForReviewDialog.dialog?.dismiss()
                 if (ReviewSuccessDialog.dialog?.isShowing != true)
-                    ReviewSuccessDialog.showDialog(
-                        this@MainActivity, name = profilePref.getUserInfo().name,
-                        image = profilePref.getUserInfo().profilePictureUrl
-                    )
+                    ReviewSuccessDialog.showDialog(this@MainActivity, name = profilePref.getUserInfo().name,
+                            image = profilePref.getUserInfo().profilePictureUrl)
             } else
                 showWaitingForReviewDialog()
 
@@ -906,14 +853,9 @@ open class MainActivity : BaseActivity(),
         when (v) {
             fbOrderReceived -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    Navigation.findNavController(this, R.id.my_nav_host_fragment)
-                        .navigate(R.id.mainFragment, null, navOptions)
+                    Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.mainFragment, null, navOptions)
                 } else {
-                    Toast.makeText(
-                        this,
-                        getString(R.string.no_internet_connection),
-                        Toast.LENGTH_SHORT
-                    ).show()
+                    Toast.makeText(this, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
                 }
             }
             ib_menu_main_fragment -> {
@@ -927,8 +869,7 @@ open class MainActivity : BaseActivity(),
                 if (isBankAccountFragment) {
                     startActivity(Intent(this, CreateBankAccount::class.java))
                 } else {
-                    Navigation.findNavController(this, R.id.my_nav_host_fragment)
-                        .navigate(R.id.notificationsFragment, null, navOptions)
+                    Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.notificationsFragment, null, navOptions)
                 }
 
             ibBack -> onBackPressed()
@@ -957,8 +898,7 @@ open class MainActivity : BaseActivity(),
 
 
     fun setFloatingButtonVisibility(isVisible: Boolean) {
-        if (isVisible) fbOrderReceived.visibility = View.VISIBLE else fbOrderReceived.visibility =
-            View.GONE
+        if (isVisible) fbOrderReceived.visibility = View.VISIBLE else fbOrderReceived.visibility = View.GONE
     }
 
 
@@ -1011,16 +951,14 @@ open class MainActivity : BaseActivity(),
 
     fun addFragment(fragment: androidx.fragment.app.Fragment) {
         normalFragContainer.visibility = View.VISIBLE
-        supportFragmentManager.beginTransaction().add(R.id.normalFragContainer, fragment)
-            .addToBackStack("").commit()
+        supportFragmentManager.beginTransaction().add(R.id.normalFragContainer, fragment).addToBackStack("").commit()
     }
 
 
     fun addFragmentWithMargin(fragment: androidx.fragment.app.Fragment) {
         emptyView.visibility = View.VISIBLE
         normalFragContainer.visibility = View.VISIBLE
-        supportFragmentManager.beginTransaction().add(R.id.normalFragContainer, fragment)
-            .addToBackStack("").commit()
+        supportFragmentManager.beginTransaction().add(R.id.normalFragContainer, fragment).addToBackStack("").commit()
     }
 
     fun removeFragment(fragment: androidx.fragment.app.Fragment) {
@@ -1029,8 +967,7 @@ open class MainActivity : BaseActivity(),
     }
 
     private fun initSideMenuAnimation() {
-        mDrawerToggle = object :
-            ActionBarDrawerToggle(this, drawerLayout, null, R.string.app_name, R.string.app_name) {
+        mDrawerToggle = object : ActionBarDrawerToggle(this, drawerLayout, null, R.string.app_name, R.string.app_name) {
             override fun onDrawerClosed(view: View) {
             }
 
@@ -1059,11 +996,11 @@ open class MainActivity : BaseActivity(),
 
     private fun initNavOptions() {
         navOptions = NavOptions.Builder()
-            .setEnterAnim(R.anim.nothing)
-            .setExitAnim(R.anim.nothing)
-            .setPopEnterAnim(R.anim.nothing)
-            .setPopExitAnim(R.anim.nothing)
-            .build()
+                .setEnterAnim(R.anim.nothing)
+                .setExitAnim(R.anim.nothing)
+                .setPopEnterAnim(R.anim.nothing)
+                .setPopExitAnim(R.anim.nothing)
+                .build()
     }
 
     public fun navigateToHome() {
@@ -1084,8 +1021,7 @@ open class MainActivity : BaseActivity(),
         args.putSerializable(ORDER_ID, orderId)
         args.putSerializable(ORDER_TYPE, orderType)
         args.putSerializable(PHONE_NUMBER, callUs)
-        Navigation.findNavController(this, R.id.my_nav_host_fragment)
-            .navigate(R.id.complainRunningOrderFragment, args, navOptions)
+        Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.complainRunningOrderFragment, args, navOptions)
     }
 
 
@@ -1097,9 +1033,8 @@ open class MainActivity : BaseActivity(),
         }
 
         LocalBroadcastManager.getInstance(this)
-            .registerReceiver(
-                mFCMWalletUpdated, IntentFilter(PAYMENT)
-            )
+                .registerReceiver(
+                        mFCMWalletUpdated, IntentFilter(PAYMENT))
 
     }
 
@@ -1112,10 +1047,7 @@ open class MainActivity : BaseActivity(),
             return
         }
 
-        this.registerReceiver(
-            connectivityReceiver,
-            IntentFilter(ConnectivityReceiver.ConnectivityAction)
-        )
+        this.registerReceiver(connectivityReceiver, IntentFilter(ConnectivityReceiver.ConnectivityAction))
 
 
         connectivityReceiver.isConnect.observe(this, Observer { isConnect ->
@@ -1146,13 +1078,11 @@ open class MainActivity : BaseActivity(),
         ClPPReviewed = headerView.findViewById<ConstraintLayout>(R.id.cl_pp_reviewd)
         ivProfilePictureReviewed = headerView.findViewById<ImageView>(R.id.iv_courier_image)
         btnOpenIdentity = headerView.findViewById<Button>(R.id.btnOpenIdentity)
-        clChangeLang =
-            headerView.findViewById<ConstraintLayout>(R.id.cl_change_language_menu_header)
+        clChangeLang = headerView.findViewById<ConstraintLayout>(R.id.cl_change_language_menu_header)
         clNameHeader = headerView.findViewById<ConstraintLayout>(R.id.clNameHeader) //Todo() George
         badge_update = headerView.findViewById<ImageBadgeView>(R.id.badge_update) //Todo() George
 
-        badge_update?.visibility =
-            if (profilePref.oldUserNeedUpdate == true) View.VISIBLE else View.GONE
+        badge_update?.visibility = if (profilePref.oldUserNeedUpdate == true) View.VISIBLE else View.GONE
 
         btnOpenIdentity?.setOnClickListener {
             if (drawerLayout.isDrawerOpen(GravityCompat.START))
@@ -1180,8 +1110,7 @@ open class MainActivity : BaseActivity(),
         tvUserName = headerView.findViewById<TextView>(R.id.tv_menu_header_user_name)
         tvUserName?.text = FastSave.getInstance().getString(USER_NAME, "")
 
-        if (user.isActivated == true && user.isComplete == true) ivProfilePicture?.visibility =
-            View.INVISIBLE else ClPPReviewed?.visibility = View.INVISIBLE
+        if (user.isActivated == true && user.isComplete == true) ivProfilePicture?.visibility = View.INVISIBLE else ClPPReviewed?.visibility = View.INVISIBLE
 
 
     }
@@ -1221,11 +1150,7 @@ open class MainActivity : BaseActivity(),
                 FastSave.getInstance().saveString(DRIVER_PHONE_NUMBER, it.phoneNumber)
                 FastSave.getInstance().saveString(USER_IMAGE, it.profilePictureUrl)
                 setImage(identityURL + it.profilePictureUrl, ivProfilePicture!!, applicationContext)
-                setImage(
-                    identityURL + it.profilePictureUrl,
-                    ivProfilePictureReviewed!!,
-                    applicationContext
-                )
+                setImage(identityURL + it.profilePictureUrl, ivProfilePictureReviewed!!, applicationContext)
                 tvUserName?.text = it.fullName
 //                initIntercomUserData()
                 saveLocale(it)
@@ -1448,7 +1373,7 @@ open class MainActivity : BaseActivity(),
             /* username?.let {
                  userProfileImage?.let { it1 ->*/
             rateDialog.showDialog(this, username ?: "", userProfileImage
-                ?: "", object : RateDialog.RateDialogListener {
+                    ?: "", object : RateDialog.RateDialogListener {
                 override fun onSendRate(rateInfo: RateInfo) {
                     callRateUser(rateInfo)
                 }
@@ -1558,16 +1483,10 @@ open class MainActivity : BaseActivity(),
 
             R.id.nav_use_application -> {
                 when {
-                    NetworkingUtils.isNetworkConnected -> openWebViewActivity(
-                        VIDEO_TUTORIAL_URL,
-                        getString(R.string.video_tutorial),
-                        this
-                    )
-                    else -> Toast.makeText(
-                        this,
-                        getString(R.string.no_internet),
-                        Toast.LENGTH_SHORT
-                    ).show()
+
+                    NetworkingUtils.isNetworkConnected ->
+                        openWebViewActivity(VIDEO_TUTORIAL_URL, getString(R.string.video_tutorial), this)
+                    else -> Toast.makeText(this, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
                 }
             }
 
@@ -1592,10 +1511,7 @@ open class MainActivity : BaseActivity(),
     }
 
     fun navigateToOrderDetailsActivity(id: String, isRunning: Boolean) {
-        startActivity(
-            Intent(this, NewInvoiceActivity::class.java).putExtra(ORDER_ID, id)
-                .putExtra(IS_RUNNING, isRunning)
-        )
+        startActivity(Intent(this, NewInvoiceActivity::class.java).putExtra(ORDER_ID, id).putExtra(IS_RUNNING, isRunning))
     }
 
     fun navigateToPutPriceFragment(id: String?, startForResult: ActivityResultLauncher<Intent>?) {
@@ -1611,11 +1527,7 @@ open class MainActivity : BaseActivity(),
         ibNotification?.visibility = View.VISIBLE
     }
 
-    override fun onRequestPermissionsResult(
-        requestCode: Int,
-        permissions: Array<out String>,
-        grantResults: IntArray
-    ) {
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         fusedLocation?.onRequestPermissionsResult(requestCode, permissions, grantResults)
         orderPanelFragment?.onRequestPermissionsResult(requestCode, permissions, grantResults)
@@ -1627,7 +1539,7 @@ open class MainActivity : BaseActivity(),
         override fun onReceive(p0: Context?, p1: Intent?) {
             Timber.e("onReceive ${p1?.getIntExtra(EXTRA_ORDER_FILTER, OrdersFilter.NEARBY)}")
             val filter = p1?.getIntExtra(EXTRA_ORDER_FILTER, OrdersFilter.NEARBY)
-                ?: OrdersFilter.NEARBY
+                    ?: OrdersFilter.NEARBY
             fetchOrderQueue(filter)
         }
     }
@@ -1665,10 +1577,7 @@ open class MainActivity : BaseActivity(),
         try {
 
             if (b)
-                registerReceiver(
-                    refreshCurrentOrdersBroadcast,
-                    IntentFilter(refreshCurrentOrdersAction)
-                )
+                registerReceiver(refreshCurrentOrdersBroadcast, IntentFilter(refreshCurrentOrdersAction))
             else
                 unregisterReceiver(refreshCurrentOrdersBroadcast)
 
@@ -1690,10 +1599,7 @@ open class MainActivity : BaseActivity(),
         const val EXTRA_ORDER_ID = "extra_order_id"
         const val EXTRA_ORDER_FILTER = "extra_order_filter"
 
-        fun sendRefreshOrderPanelBoradCast(
-            context: Context?,
-            orderFilter: Int = OrdersFilter.NEARBY
-        ) {
+        fun sendRefreshOrderPanelBoradCast(context: Context?, orderFilter: Int = OrdersFilter.NEARBY) {
             context?.sendBroadcast(Intent(refreshOrderPanelAction).apply {
                 putExtra(EXTRA_ORDER_FILTER, orderFilter)
             })
