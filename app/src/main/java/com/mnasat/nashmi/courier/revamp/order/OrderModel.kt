@@ -174,7 +174,7 @@ open class OrderModel(
         )
 
 
-        return String.format(Locale.ENGLISH, "%.1f", distance.times(1.7))
+        return String.format(Locale.ENGLISH, "%.1f", distance)
     }
 
     fun getOrderTypeEnum(): OrderType = when (orderType) {
