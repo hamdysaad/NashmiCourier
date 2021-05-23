@@ -27,6 +27,8 @@ import com.mnasat.nashmi.courier.utilis.ORDER_ID
 import com.mnasat.nashmi.courier.utilis.doToast
 import kotlinx.android.synthetic.main.layout_put_price.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import org.koin.ext.isFloat
+
 //import pl.tajchert.nammu.Nammu
 
 class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnClickListener {
@@ -46,7 +48,11 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
     var v: View? = null
 
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         return LayoutPutPriceBinding.inflate(inflater).let {
 
             binding = it
@@ -99,9 +105,9 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
                 if ((binding.etPrice.text?.toString()?.toFloat() ?: 0.0f) > 5000) {
                     binding.etPrice.error = getString(R.string.order_price_exceed)
                     binding.etPrice.setText(5000.toString())
-                   Handler(Looper.getMainLooper()).postDelayed({
-                       binding.etPrice.error = null
-                   }, 1000)
+                    Handler(Looper.getMainLooper()).postDelayed({
+                        binding.etPrice.error = null
+                    }, 1000)
                 }
             } catch (e: Exception) {
 
@@ -111,17 +117,19 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
 
 
     private fun observeOrderState() {
-        mainActivityViewModel.mLDDriverStateResponse.observe(viewLifecycleOwner, Observer { orderStateResponse ->
+        mainActivityViewModel.mLDDriverStateResponse.observe(
+            viewLifecycleOwner,
+            Observer { orderStateResponse ->
 
-            if (orderStateResponse != null && orderStateResponse.response != null) {
+                if (orderStateResponse != null && orderStateResponse.response != null) {
 
-                model.orderModelResponse = orderStateResponse.response
+                    model.orderModelResponse = orderStateResponse.response
 
-                if (orderStateResponse.response?.order?.deliveryFeeAfterDiscount != orderStateResponse.response?.order?.deliveryFee) {
-                    promoCodeContainer.visibility = View.VISIBLE
+                    if (orderStateResponse.response?.order?.deliveryFeeAfterDiscount != orderStateResponse.response?.order?.deliveryFee) {
+                        promoCodeContainer.visibility = View.VISIBLE
+                    }
                 }
-            }
-        })
+            })
     }
 
     private fun showDialogLoading() {
@@ -144,7 +152,11 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
                 btnSend -> {
 
                     if (base64Image.isEmpty()) {
-                        Toast.makeText(activity, getString(R.string.please_upload_invoice_image), Toast.LENGTH_SHORT).show()
+                        Toast.makeText(
+                            activity,
+                            getString(R.string.please_upload_invoice_image),
+                            Toast.LENGTH_SHORT
+                        ).show()
                         return@canClick
                     }
 
@@ -170,7 +182,7 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
 
     private fun sendIssueInvoice() {
         try {
-            if (etPrice.text.isNullOrEmpty() || !etPrice.text.toString().isDigitsOnly()) {
+            if (etPrice.text.isNullOrEmpty() || !etPrice.text.toString().isFloat()) {
                 doToast(requireContext(), getString(R.string.wrong_invoice_value))
                 return
             }
@@ -183,7 +195,8 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
                 doToast(requireContext(), getString(R.string.order_price_exceed))
                 return
             }
-            issueInvoiceModel.invoicePrice = if (etPrice.text.isNotEmpty()) etPrice.text.toString().toFloat() else 0.0f
+            issueInvoiceModel.invoicePrice =
+                if (etPrice.text.isNotEmpty()) etPrice.text.toString().toFloat() else 0.0f
             issueInvoiceModel.invoicePicture = base64Image
             issueInvoiceModel.orderId = orderId
 
@@ -230,7 +243,10 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
             val bottomSheetDialogFragment = IssueInvoiceBottomSheetFragment()
 
             bottomSheetDialogFragment.arguments = bundleOf(ORDER_ID to orderId)
-            bottomSheetDialogFragment.show(fragmentManager, IssueInvoiceBottomSheetFragment.javaClass.simpleName)
+            bottomSheetDialogFragment.show(
+                fragmentManager,
+                IssueInvoiceBottomSheetFragment.javaClass.simpleName
+            )
         }
     }
 }

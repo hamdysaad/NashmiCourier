@@ -122,7 +122,8 @@
     <fragment
         android:id="@+id/legalFragment"
         android:name="com.mnasat.nashmi.courier.ui.fragment.legal.LegalFragment"
-        android:label="LegalFragment" />
+        android:label="LegalFragment"
+        tools:layout="@layout/activity_legal"/>
     <fragment
         android:id="@+id/notificationsFragment"
         android:name="com.mnasat.nashmi.courier.ui.fragment.notifications.NotificationsFragment"

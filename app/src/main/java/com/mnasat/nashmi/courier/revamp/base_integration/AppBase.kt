@@ -51,16 +51,20 @@ open  class AppBase : App() {
         }
     }
 
-    override fun getBuildType(): FlavorType = when (BuildConfig.QA) {
-        FlavorType.DEV.value -> FlavorType.DEV
-        FlavorType.STAGING.value -> FlavorType.STAGING
-        FlavorType.AWS.value -> FlavorType.AWS
-        else -> FlavorType.PROD
-
+    override fun getBuildType(): FlavorType {
+        return when(BuildConfig.QA){
+            FlavorType.DEV.value -> FlavorType.DEV
+            FlavorType.STAGING.value -> FlavorType.STAGING
+            FlavorType.PROD.value -> FlavorType.PROD
+            FlavorType.AWS.value -> FlavorType.AWS
+            else  -> FlavorType.DEV
+        }
     }
 
     override fun getIsDebugBuild(): Boolean = BuildConfig.DEBUG
 
+    override val isDebug: Boolean
+        get() = BuildConfig.DEBUG
 
     override fun getModulesList(): List<Module> {
         return listOf(appModule, viewModelModule, repoModule)

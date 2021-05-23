@@ -25,7 +25,8 @@ import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_my_orders.*
 
 
-class MyOrdersFragment : androidx.fragment.app.Fragment(), MyOrdersRecyclerAdapter.OnItemClickListener, View.OnClickListener {
+class MyOrdersFragment : androidx.fragment.app.Fragment(),
+    MyOrdersRecyclerAdapter.OnItemClickListener, View.OnClickListener {
 
     override fun onClick(v: View?) {
         when (v?.id) {
@@ -41,10 +42,17 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), MyOrdersRecyclerAdapt
     override fun onMyOrderItemClick(position: Int) {
         if (myOrdersList[position].orderStatus != null) {
             when {
-                myOrdersList[position].id == FastSave.getInstance().getString(ORDER_ID, "Driver_has_Order") ->
-                    mListener?.onMyOrdersFragmentInteraction(DRIVER_HAS_ORDER_ASSIGNED, myOrdersList[position].id)
+                myOrdersList[position].id == FastSave.getInstance()
+                    .getString(ORDER_ID, "Driver_has_Order") ->
+                    mListener?.onMyOrdersFragmentInteraction(
+                        DRIVER_HAS_ORDER_ASSIGNED,
+                        myOrdersList[position].id
+                    )
                 else ->
-                    mListener?.onMyOrdersFragmentInteraction(DRIVER_DOESNT_HAVE_ORDER, myOrdersList[position].id)
+                    mListener?.onMyOrdersFragmentInteraction(
+                        DRIVER_DOESNT_HAVE_ORDER,
+                        myOrdersList[position].id
+                    )
             }
         }
     }
@@ -59,8 +67,10 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), MyOrdersRecyclerAdapt
     private var pageIndex = 1
     private var pageSize = 10
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
-                              savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         myOrdersList.clear()
         return inflater.inflate(R.layout.fragment_my_orders, container, false)
     }
@@ -86,14 +96,16 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), MyOrdersRecyclerAdapt
         if (NetworkingUtils.isNetworkConnected) {
             viewModel.getMyOrders(pageIndex, pageSize)
         } else
-            Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+            Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT)
+                .show()
 
         viewModel.observedMyordersResponse.observe(viewLifecycleOwner, Observer {
             if (it == null || it.response == null) return@Observer
             progressBar.visibility = View.GONE
             when {
                 it.response.items.size > 0 -> {
-                    val oldOrders = it.response.items.filterNot { it.orderStatus in Order.ASSIGNING_DRIVER..Order.Delivering }
+                    val oldOrders =
+                        it.response.items.filterNot { it.orderStatus in Order.ASSIGNING_DRIVER..Order.Delivering }
                     myOrdersList.addAll(oldOrders)
                     myOrdersAdapter?.notifyDataSetChanged()
                     if (it.response.hasNextPage) {
@@ -119,7 +131,11 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), MyOrdersRecyclerAdapt
 
         viewModel.suggestStatusCode.observe(viewLifecycleOwner, Observer {
             if (it != null && (it == 400 || it == 500))
-                Toast.makeText(activity, getString(R.string.something_went_wrong), Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    activity,
+                    getString(R.string.something_went_wrong),
+                    Toast.LENGTH_SHORT
+                ).show()
         })
     }
 
@@ -153,10 +169,14 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), MyOrdersRecyclerAdapt
     }
 
     private fun activeAndDimmedBackground(activeView: TextView, dimmedView: TextView) {
-        activeView.background = activity?.let { ContextCompat.getDrawable(it, R.drawable.curved_yellow_bg) }
-        activity?.let { ContextCompat.getColor(it, R.color.white) }?.let { activeView.setTextColor(it) }
-        dimmedView.background = activity?.let { ContextCompat.getDrawable(it, R.drawable.curved_white_bg) }
-        activity?.let { ContextCompat.getColor(it, R.color.outer_space) }?.let { dimmedView.setTextColor(it) }
+        activeView.background =
+            activity?.let { ContextCompat.getDrawable(it, R.drawable.curved_yellow_bg) }
+        activity?.let { ContextCompat.getColor(it, R.color.white) }
+            ?.let { activeView.setTextColor(it) }
+        dimmedView.background =
+            activity?.let { ContextCompat.getDrawable(it, R.drawable.curved_white_bg) }
+        activity?.let { ContextCompat.getColor(it, R.color.outer_space) }
+            ?.let { dimmedView.setTextColor(it) }
     }
 
 

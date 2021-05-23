@@ -1,20 +1,17 @@
 package com.mnasat.nashmi.courier.adapters
 
-import androidx.recyclerview.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.model.order_numbers.OrderNumbersResponse
 import com.mnasat.nashmi.courier.model.orders_id.Response
 import kotlinx.android.synthetic.main.order_list_item.view.*
 
-class OrderNumberAdapter(var orderNumberList: List<Response>, var mListener: OrderNumberItemClickListener) : RecyclerView.Adapter<OrderNumberAdapter.ViewHolder>() {
+class OrderNumberAdapter(var orderNumberList: List<Response>) : RecyclerView.Adapter<OrderNumberAdapter.ViewHolder>() {
 
-    interface OrderNumberItemClickListener {
-        fun onOrderNumberItemClick(position: Int, orderDetails: Response)
-    }
+
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         return ViewHolder(LayoutInflater.from(parent.context)
@@ -41,7 +38,7 @@ class OrderNumberAdapter(var orderNumberList: List<Response>, var mListener: Ord
         val txtOrderName: TextView = itemView.txtOrderName
 
         override fun onClick(v: View) {
-            mListener.onOrderNumberItemClick(adapterPosition, orderNumberList[adapterPosition])
+            //mListener.onOrderNumberItemClick(adapterPosition, orderNumberList[adapterPosition])
         }
     }
 }

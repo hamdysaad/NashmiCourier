@@ -885,7 +885,7 @@ open class MainActivity : BaseActivity(),
             "en-US" -> {
                 language = "en-US"
                 ib_menu_main_fragment.rotationY = -180f
-                nav_view.setBackgroundResource(R.drawable.ic_side_menu_right_bg)
+                nav_view.setBackgroundResource(R.drawable._45944)
             }
             "ar-SA" -> {
                 language = "ar-SA"
