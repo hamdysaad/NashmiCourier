@@ -138,7 +138,7 @@ open class OrderModel(
     val storeReceivablesR: Double? get() = storeReceivables.roundDecimal()
     val extraStoreFeeR: Double? get() = extraStoreFee?.roundDecimal()
 
-    val distanceTimesR: Double? get() = distance?.times(1.7)?.roundDecimal()
+    val distanceTimesR: Double? get() = distance?.roundDecimal()
 
     fun calculateDeliveryFee(): CharSequence? {
         return ((deliveryFeeR ?: 0.0) + (extraFeeR ?: 0.0)).toString()
@@ -160,7 +160,7 @@ open class OrderModel(
         )
 
 
-        return String.format(Locale.ENGLISH, "%.1f", distance)
+        return String.format(Locale.ENGLISH, "%.1f", distance.times(1.7))
     }
 
     fun getFromCourierToClientDistanceFormat(currentLocaion: ShgardiLatLng?): CharSequence? {
@@ -174,7 +174,7 @@ open class OrderModel(
         )
 
 
-        return String.format(Locale.ENGLISH, "%.1f", distance)
+        return String.format(Locale.ENGLISH, "%.1f", distance.times(1.7))
     }
 
     fun getOrderTypeEnum(): OrderType = when (orderType) {
