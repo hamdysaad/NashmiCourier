@@ -768,21 +768,6 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
 
     }
 
-    /*private fun goBack() {
-        try {
-            if (NetworkingUtils.isNetworkConnected) {
-                if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
-                    mListener?.onChatFragmentInteract(PUSH_NOTIFICATION_BACK)
-                } else {
-                    mListener?.onChatFragmentInteract(BACK)
-                }
-            } else {
-                Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-            }
-        } catch (e: Exception) {
-
-        }
-    }*/
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)

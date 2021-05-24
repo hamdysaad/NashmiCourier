@@ -38,7 +38,7 @@ class MainActivityViewModel(val signalRService: SignalRService) : ViewModel() {
 
     fun getDriverStates(orderId:String) {
         myJob = CoroutineScope(Dispatchers.IO).launch {
-            mainActivityRepo?.getDriverStates(orderId,object : ResponseListener {
+            mainActivityRepo.getDriverStates(orderId,object : ResponseListener {
                 override fun onSuccess(response: retrofit2.Response<*>) {
                     driverStateResponse = response.body() as GetDriverOrderStatesResponse
                     mLDDriverStateResponse.postValue(response.body() as GetDriverOrderStatesResponse?)

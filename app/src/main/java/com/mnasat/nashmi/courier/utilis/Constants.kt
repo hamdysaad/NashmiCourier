@@ -8,6 +8,8 @@ const val TRANSFER_DONE = "TRANSFER_DONE"
 const val TRANSFER_FAILED = "TRANSFER_FAILED"
 
 const val VIDEO_TUTORIAL_URL = "https://www.youtube.com/embed/YzusXluClvo?rel=0"
+const val MENU_MY_BALANCE = 4
+const val APPLY_TAWAKKALNA_URL = "https://permit.shgardi.app/"
 
 
 const val BANK_ALAHLI_BETA = "00612720-ca7f-4f25-974e-c4e86a27de95"

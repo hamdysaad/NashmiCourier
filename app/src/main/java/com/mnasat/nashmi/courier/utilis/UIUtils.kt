@@ -53,13 +53,15 @@ import java.util.concurrent.TimeUnit
 
 fun enableFullScreen(activity: androidx.fragment.app.FragmentActivity?) {
     //show system UI
-    activity!!.window?.setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN,
-            WindowManager.LayoutParams.FLAG_FULLSCREEN)
+    activity!!.window?.setFlags(
+        WindowManager.LayoutParams.FLAG_FULLSCREEN,
+        WindowManager.LayoutParams.FLAG_FULLSCREEN
+    )
 
     //show navigation bar
     activity.window!!.decorView.systemUiVisibility =
-            View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
-                    View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+        View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
+                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
 
 
 }
@@ -114,14 +116,21 @@ fun disableFullScreen(activity: androidx.fragment.app.FragmentActivity?) {
     activity!!.window!!.clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN)
 
     //hide navigation bar
-    activity.window!!.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_VISIBLE or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+    activity.window!!.decorView.systemUiVisibility =
+        View.SYSTEM_UI_FLAG_VISIBLE or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
 
 
 }
 
 
 /*concatenate text view to in inject it with clickable links*/
-fun customTextView(view: TextView, activity: Activity, remoteConfig: FirebaseRemoteConfig, driverTerms: String, driverPrivacy: String) {
+fun customTextView(
+    view: TextView,
+    activity: Activity,
+    remoteConfig: FirebaseRemoteConfig,
+    driverTerms: String,
+    driverPrivacy: String
+) {
     val spanTxt = SpannableStringBuilder("")
     val txt1 = SpannableStringBuilder(activity.getString(R.string.i_agree_to_the))
     val txt2 = SpannableStringBuilder(activity.getString(R.string.terms_and_conditions))
@@ -133,7 +142,11 @@ fun customTextView(view: TextView, activity: Activity, remoteConfig: FirebaseRem
     spanTxt.append(txt2)
     spanTxt.setSpan(object : ClickableSpan() {
         override fun onClick(widget: View) {
-            openWebViewActivity(driverTerms, activity.getString(R.string.terms_and_conditions), activity)
+            openWebViewActivity(
+                driverTerms,
+                activity.getString(R.string.terms_and_conditions),
+                activity
+            )
             remoteConfig.fetch(cacheExpiration!!)
             remoteConfig.activate()
         }
@@ -144,7 +157,11 @@ fun customTextView(view: TextView, activity: Activity, remoteConfig: FirebaseRem
     spanTxt.append(txt4)
     spanTxt.setSpan(object : ClickableSpan() {
         override fun onClick(widget: View) {
-            openWebViewActivity(driverPrivacy, activity.getString(R.string.policy_of_privacy), activity)
+            openWebViewActivity(
+                driverPrivacy,
+                activity.getString(R.string.policy_of_privacy),
+                activity
+            )
             remoteConfig.fetch(cacheExpiration!!)
             remoteConfig.activate()
         }
@@ -158,22 +175,28 @@ fun loginWithFirebaseUI(fragmentActivity: androidx.fragment.app.FragmentActivity
 
     //Choose authentication providers
     val providers = arrayListOf(
-            AuthUI.IdpConfig.PhoneBuilder().build())
+        AuthUI.IdpConfig.PhoneBuilder().build()
+    )
 
     // login by mobile number
     fragmentActivity.startActivityForResult(
-            AuthUI.getInstance()
-                    .createSignInIntentBuilder()
-                    .setTheme(R.style.AppTheme)
-                    .setIsSmartLockEnabled(!BuildConfig.DEBUG /* credentials */, true /* hints */)
-                    .setAvailableProviders(providers)
-                    .build(),
-            RC_FIREBASE_SIGN_IN)
+        AuthUI.getInstance()
+            .createSignInIntentBuilder()
+            .setTheme(R.style.AppTheme)
+            .setIsSmartLockEnabled(!BuildConfig.DEBUG /* credentials */, true /* hints */)
+            .setAvailableProviders(providers)
+            .build(),
+        RC_FIREBASE_SIGN_IN
+    )
 
 }
 
 
-fun loginWithFirebase(fragmentActivity: androidx.fragment.app.FragmentActivity, phoneNumber: String, callbacks: PhoneAuthProvider.OnVerificationStateChangedCallbacks) {
+fun loginWithFirebase(
+    fragmentActivity: androidx.fragment.app.FragmentActivity,
+    phoneNumber: String,
+    callbacks: PhoneAuthProvider.OnVerificationStateChangedCallbacks
+) {
 
     Log.d("TestingFirebase ", "LoginWithFirebase Triggered")
 
@@ -187,13 +210,18 @@ fun loginWithFirebase(fragmentActivity: androidx.fragment.app.FragmentActivity, 
     Log.v("loginWithFirebase", "verifyPhoneNumber $phoneNumber")
     if (phoneNumber.isNotEmpty()) {
         PhoneAuthProvider.getInstance().verifyPhoneNumber(
-                phoneNumber,      // Phone number to verify
-                60,               // Timeout duration
-                TimeUnit.SECONDS, // Unit of timeout
-                fragmentActivity,             // Activity (for callback binding)
-                callbacks)
+            phoneNumber,      // Phone number to verify
+            60,               // Timeout duration
+            TimeUnit.SECONDS, // Unit of timeout
+            fragmentActivity,             // Activity (for callback binding)
+            callbacks
+        )
     } else {
-        Toast.makeText(fragmentActivity, fragmentActivity.getString(R.string.write_your_phone_number), Toast.LENGTH_LONG).show()
+        Toast.makeText(
+            fragmentActivity,
+            fragmentActivity.getString(R.string.write_your_phone_number),
+            Toast.LENGTH_LONG
+        ).show()
     }
 }
 
@@ -213,8 +241,8 @@ fun hideKeyboard(activity: Activity) {
     val inputManager = activity.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
     if (activity.currentFocus != null) {
         inputManager.hideSoftInputFromWindow(
-                activity.currentFocus!!.windowToken,
-                InputMethodManager.HIDE_NOT_ALWAYS
+            activity.currentFocus!!.windowToken,
+            InputMethodManager.HIDE_NOT_ALWAYS
         )
     }
 }
@@ -249,7 +277,11 @@ fun openWebViewActivity(url: String, titleRes: String, activity: Activity) {
 }
 
 
-fun openChangeLangDialog(activity: Activity, context: Context, fragment: androidx.fragment.app.Fragment) {
+fun openChangeLangDialog(
+    activity: Activity,
+    context: Context,
+    fragment: androidx.fragment.app.Fragment
+) {
     //create BottomSheetDialog
     val view = activity.layoutInflater.inflate(R.layout.bottom_sheet_language, null)
     val dialog = BottomSheetDialog(activity)
@@ -304,12 +336,24 @@ fun openChangeLangDialog(activity: Activity, context: Context, fragment: android
     dialog.show()
 }
 
-fun textColor(activeTxtView: TextView, dimmedTxtView: TextView, activity: Activity, @ColorRes activeColorId: Int, @ColorRes dimmedColorId: Int) {
+fun textColor(
+    activeTxtView: TextView,
+    dimmedTxtView: TextView,
+    activity: Activity,
+    @ColorRes activeColorId: Int,
+    @ColorRes dimmedColorId: Int
+) {
     activeTxtView.setTextColor(ContextCompat.getColor(activity, activeColorId))
     dimmedTxtView.setTextColor(ContextCompat.getColor(activity, dimmedColorId))
 }
 
-fun textColor(activeTxtView: RadioButton, dimmedTxtView: RadioButton, activity: Activity, @ColorRes activeColorId: Int, @ColorRes dimmedColorId: Int) {
+fun textColor(
+    activeTxtView: RadioButton,
+    dimmedTxtView: RadioButton,
+    activity: Activity,
+    @ColorRes activeColorId: Int,
+    @ColorRes dimmedColorId: Int
+) {
     activeTxtView.setTextColor(ContextCompat.getColor(activity, activeColorId))
     dimmedTxtView.setTextColor(ContextCompat.getColor(activity, dimmedColorId))
 }
@@ -376,6 +420,19 @@ fun makeCall(activity: Activity, phoneNumber: String) {
     }
 }
 
+
+private fun startSupportTelegram(activity: Activity) {
+    try {
+        val telegramIntent = Intent(Intent.ACTION_VIEW)
+        telegramIntent.data = Uri.parse("http://telegram.me/shgardibot")
+        activity.startActivity(telegramIntent)
+    } catch (e: java.lang.Exception) {
+        // show error message
+        showErrorToast(activity, activity.getString(R.string.cantOpenTelegram))
+    }
+}
+
+
 fun makeCallInFragment(activity: Activity, phoneNumber: String, fragment: Fragment) {
 
     if (checkCallPermissionInFragment(activity, fragment)) {
@@ -390,7 +447,11 @@ fun call(activity: Activity, phoneNumber: String) {
     val intent = Intent(Intent.ACTION_CALL)
     intent.data = Uri.parse("tel:$phoneNumber")
 
-    if (ActivityCompat.checkSelfPermission(activity, Manifest.permission.CALL_PHONE) != PackageManager.PERMISSION_GRANTED) {
+    if (ActivityCompat.checkSelfPermission(
+            activity,
+            Manifest.permission.CALL_PHONE
+        ) != PackageManager.PERMISSION_GRANTED
+    ) {
         return
     }
     activity.startActivity(intent)
