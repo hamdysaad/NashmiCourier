@@ -64,6 +64,7 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), OnOrderListener {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        (activity as MainActivity).hideNotificationIcon()
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
             (activity as MainActivity).navController!!.popBackStack()
             (activity as MainActivity).navController!!.navigate(R.id.mainFragment)
