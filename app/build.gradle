@@ -22,8 +22,8 @@ android {
         applicationId "com.mnasat.nashmi.courier"
         minSdkVersion 21
         targetSdkVersion 30
-        versionCode  10 // 100
-        versionName  "1.64" // 3.64
+        versionCode  101 // 100
+        versionName  "3.65" // 3.64
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
@@ -325,7 +325,7 @@ dependencies {
     implementation 'com.jakewharton.timber:timber:4.7.1'
 
     //base
-    def coreModule = "com.github.shgardi:shgardibase:v3.9.0"
+    def coreModule = "com.github.shgardi:shgardibase:v3.9.4"
     implementation "$coreModule"
 
     //multidex

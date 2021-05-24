@@ -22,7 +22,7 @@ import java.util.*
 class LegalFragment : Fragment(), View.OnClickListener {
 
     private var mListener: OnLegalFragmentInteractionListener? = null
-    private  var remoteConfig: FirebaseRemoteConfig ? = null
+    private var remoteConfig: FirebaseRemoteConfig? = null
     private var driverTerms: String? = null
     private var driverPrivacy: String? = null
     private var driverAbout: String? = null
@@ -30,44 +30,60 @@ class LegalFragment : Fragment(), View.OnClickListener {
 
     override fun onClick(v: View?) {
         when (v) {
-            ib_menu_main_fragment ->
-              mListener?.onLegalFragmentInteraction()
+            ibNotification ->
+                mListener?.onLegalFragmentInteraction()
 
             tvTermsAndConditions -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    openWebViewActivity(driverTerms, getString(R.string.terms_and_conditions), requireActivity())
+                    openWebViewActivity(
+                        driverTerms,
+                        getString(R.string.terms_and_conditions),
+                        requireActivity()
+                    )
                     cacheExpiration?.let { remoteConfig?.fetch(it) }
                     remoteConfig?.activate()
                 } else {
-                    Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT)
+                        .show()
                 }
             }
             tvPrivacyPolicy -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    openWebViewActivity(driverPrivacy, getString(R.string.privacy_policy), requireActivity())
+                    openWebViewActivity(
+                        driverPrivacy,
+                        getString(R.string.privacy_policy),
+                        requireActivity()
+                    )
                     cacheExpiration?.let { remoteConfig?.fetch(it) }
                     remoteConfig?.activate()
                 } else {
-                    Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT)
+                        .show()
                 }
             }
 
             tvLocationInformation -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    openWebViewActivity(driverAbout, getString(R.string.location_information), requireActivity())
+                    openWebViewActivity(
+                        driverAbout,
+                        getString(R.string.location_information),
+                        requireActivity()
+                    )
                     cacheExpiration?.let { remoteConfig?.fetch(it) }
                     remoteConfig?.activate()
                 } else {
-                    Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT)
+                        .show()
                 }
             }
         }
     }
 
 
-
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
-                              savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         remoteConfig = initFireBaseRemoteConfig()
         return inflater.inflate(R.layout.activity_legal, container, false)
     }
@@ -77,9 +93,14 @@ class LegalFragment : Fragment(), View.OnClickListener {
 
         parseRemoteConfigStaticUrls()
         tvCustomToolbarText?.text = getString(R.string.legal)
-        ibNotification?.visibility = View.GONE
-        ib_menu_main_fragment?.setImageDrawable(activity?.let { ContextCompat.getDrawable(it, R.drawable.ic_back) })
-        ib_menu_main_fragment?.setOnClickListener(this)
+        ib_menu_main_fragment?.visibility = View.GONE
+        ibNotification?.setImageDrawable(activity?.let {
+            ContextCompat.getDrawable(
+                it,
+                R.drawable.ic_back
+            )
+        })
+        ibNotification?.setOnClickListener(this)
         tvTermsAndConditions.setOnClickListener(this)
         tvPrivacyPolicy.setOnClickListener(this)
         tvLocationInformation.setOnClickListener(this)
@@ -112,12 +133,13 @@ class LegalFragment : Fragment(), View.OnClickListener {
         super.onStop()
         (activity as MainActivity).showOrHideToolbar(true)
     }
+
     override fun onAttach(context: Context) {
         super.onAttach(context)
         if (context is OnLegalFragmentInteractionListener) {
             mListener = context
         } else {
-            throw RuntimeException(context.toString() + " must implement OnFragmentInteractionListener")
+            throw RuntimeException("$context must implement OnFragmentInteractionListener")
         }
     }
 
