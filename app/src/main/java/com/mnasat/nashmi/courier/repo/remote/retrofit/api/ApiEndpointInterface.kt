@@ -135,8 +135,9 @@ interface ApiEndpointInterface {
     fun getOrderStatus(): Observable<Response<GetOrderStatusResponse>>
 
     @GET("/common/api/1/Settings")
-    fun getSettings(@Query("storeId") storeId: String = "",
-                    @Query("type") type: Int = IntegrationSettings.CourierFixedDeliveryFees
+    fun getSettings(
+        @Query("storeId") storeId: String = "",
+        @Query("type") type: Int = IntegrationSettings.CourierFixedDeliveryFees
     ): Deferred<Response<SettingsResponse>>
     /* @GET(ApiUrls.DRIVER_STATE)
      fun getDriverState(): Single<Response<GetDriverOrderStatesResponse>>*/
@@ -155,18 +156,20 @@ interface ApiEndpointInterface {
 
     @GET("directions/json")
     fun getDirectionTo(
-            @Url url: String
-            , @Query("origin") origin: String
-            , @Query("destination") destination: String
-            , @Query("key") key: String)
+        @Url url: String,
+        @Query("origin") origin: String,
+        @Query("destination") destination: String,
+        @Query("key") key: String
+    )
             : Call<Direction>
 
     @GET("directions/json")
     fun getDirectionToAsync(
-            @Url url: String
-            , @Query("origin") origin: String
-            , @Query("destination") destination: String
-            , @Query("key") key: String)
+        @Url url: String,
+        @Query("origin") origin: String,
+        @Query("destination") destination: String,
+        @Query("key") key: String
+    )
             : Deferred<Response<Direction>>
 
 
@@ -180,15 +183,20 @@ interface ApiEndpointInterface {
     fun getOrdersId(): Deferred<Response<GetOrdersIdResponse>>
 
     @GET(ApiUrls.MY_ORDERS)
-    fun getMyOrders(@Query("PageIndex") pageIndex: Int, @Query("PageSize") pageSize: Int): Deferred<Response<MyOrdersResponse>>
+    fun getMyOrders(
+        @Query("PageIndex") pageIndex: Int,
+        @Query("PageSize") pageSize: Int
+    ): Deferred<Response<MyOrdersResponse>>
 
 
     @GET(ApiUrls.PROFILE)
     fun getProfile(): Call<ProfileResponse>
 
     @GET(ApiUrls.CANCELLATION_REASONS)
-    fun getCancellationReason(@Query("orderType") orderType: Int = 1,
-                              @Query("orderStatus") orderStatus: Int): Deferred<Response<CancellationReasonResponse>>
+    fun getCancellationReason(
+        @Query("orderType") orderType: Int = 1,
+        @Query("orderStatus") orderStatus: Int
+    ): Deferred<Response<CancellationReasonResponse>>
 
     @POST(ApiUrls.RATE)
     fun rateUser(@Body rateUserModel: RateUserModel): Deferred<Response<RateUserResponse>>
@@ -201,7 +209,10 @@ interface ApiEndpointInterface {
     fun getOrdersPerYear(@Query("date") currentYear: String): Deferred<Response<OrdersPerYearResponse>>
 
     @GET(ApiUrls.ORDERS_PER_WEEK)
-    fun getOrdersPerWeek(@Query("datefrom") dateFrom: String, @Query("dateto") dateTo: String): Deferred<Response<OrdersPerYearResponse>>
+    fun getOrdersPerWeek(
+        @Query("datefrom") dateFrom: String,
+        @Query("dateto") dateTo: String
+    ): Deferred<Response<OrdersPerYearResponse>>
 
     @GET(ApiUrls.ORDERS_PER_DAY)
     fun getOrdersPerDay(@Query("CreatedDate") createdAt: String): Deferred<Response<OrdersPerDayResponse>>
@@ -217,8 +228,9 @@ interface ApiEndpointInterface {
 
 
     @GET("/notifications/api/1/Notification/Driver/Notifications")
-    fun getNotifications(@Query("PageIndex") PageIndex: Int,
-                         @Query("PageSize") PageSize: Int
+    fun getNotifications(
+        @Query("PageIndex") PageIndex: Int,
+        @Query("PageSize") PageSize: Int
     ): Deferred<Response<NotificationsResponse>>
 
 
@@ -240,8 +252,8 @@ interface ApiEndpointInterface {
 
     @GET("/nwallet/api/1/NWallet/TransactionsByYearMonth")
     fun getTransactionHistory(
-            @Query("PageIndex") PageIndex: Int = 1,
-            @Query("PageSize") PageSize: Int = 100000
+        @Query("PageIndex") PageIndex: Int = 1,
+        @Query("PageSize") PageSize: Int = 100000
     ): Deferred<Response<TransactionHistoryResponse>>
 
     @POST("payments/api/1/BalanceClaim/UserClaimRequest")
@@ -251,8 +263,10 @@ interface ApiEndpointInterface {
     fun createBankAccount(@Body request: BankAccountModel): Observable<Response<CreateBankAccountResponse>>
 
     @GET(ApiUrls.GET_BANK_ACCOUNT)
-    fun getBankAccount(@Query("PageIndex") PageIndex: Int = 1,
-                       @Query("PageSize") PageSize: Int = 10): Observable<Response<GetBankAccountsResponse>>
+    fun getBankAccount(
+        @Query("PageIndex") PageIndex: Int = 1,
+        @Query("PageSize") PageSize: Int = 10
+    ): Observable<Response<GetBankAccountsResponse>>
 
 
     @PUT(ApiUrls.UPDATE_PERSONAL_PROFILE)
@@ -317,8 +331,9 @@ interface ApiEndpointInterface {
 
     @GET(ApiUrls.ORDERS_HIT_MAP)
     fun getOrdersHitMapAsync(
-            @Query("latitude") latitude: Double,
-            @Query("longitude") longitude: Double): Deferred<Response<OrdersHitMapResponse>>
+        @Query("latitude") latitude: Double,
+        @Query("longitude") longitude: Double
+    ): Deferred<Response<OrdersHitMapResponse>>
 
     @GET(ApiUrls.GET_COMPENSATION_QUESTIONS)
     fun getCompensationQuestionsAsync(@Query("compensationType") type: Int = 1): Deferred<Response<GetCompensationQuestionsResponse>>
@@ -339,8 +354,8 @@ interface ApiEndpointInterface {
 
     @GET(ApiUrls.GET_COMPENSATION_LIST)
     fun getCompensationsListAsync(
-            @Query("PageIndex") PageIndex: Int = 1,
-            @Query("PageSize") PageSize: Int = 10
+        @Query("PageIndex") PageIndex: Int = 1,
+        @Query("PageSize") PageSize: Int = 10
     ): Deferred<Response<CompensationListResponse>>
 
     @GET(ApiUrls.GET_COMPENSATION_DETAILS)
@@ -367,9 +382,10 @@ interface ApiEndpointInterface {
 
     @GET(ApiUrls.ORDER_QUEUE)
     fun getOrderQueueAsync(
-            @Query("Location.Latitude") latitude: Double?,
-            @Query("Location.Longitude") longitude: Double?,
-            @Query("highestPrice") highestPrice: Boolean?)
+        @Query("Location.Latitude") latitude: Double?,
+        @Query("Location.Longitude") longitude: Double?,
+        @Query("highestPrice") highestPrice: Boolean?
+    )
             : Deferred<Response<OrderQueueResponse>>
 
     @GET(ApiUrls.NEW_RUNNING_ORDERS)

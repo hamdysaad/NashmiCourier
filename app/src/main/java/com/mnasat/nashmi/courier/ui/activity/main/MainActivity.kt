@@ -124,8 +124,8 @@ import timber.log.Timber
 import kotlin.coroutines.CoroutineContext
 
 
+
 const val MENU_MY_BALANCE = 4
-const val VIDEO_TUTORIAL_URL = "https://www.youtube.com/embed/qQdKN0T-hEo?rel=0"
 const val APPLY_TAWAKKALNA_URL = "https://permit.shgardi.app/"
 
 
@@ -304,7 +304,7 @@ open class MainActivity : BaseActivity(),
             ReviewSuccessDialog.dialog?.dismiss()
             WaitingForReviewDialog.isShowingDismiss()
             ReviewSuccessDialog.isShowingDismiss()
-        } catch (ex: Exception) {
+        }catch (ex : Exception){
             ex.printStackTrace()
         }
 
@@ -564,9 +564,7 @@ open class MainActivity : BaseActivity(),
             dismissDialogs()
             ReviewSuccessDialog.showDialog(this, name = profilePref.getUserInfo().name,
                     image = profilePref.getUserInfo().profilePictureUrl)
-        } catch (ex: Exception) {
-            ex.printStackTrace()
-        }
+        }catch (ex : Exception){ex.printStackTrace()}
 
     }
 
@@ -578,16 +576,14 @@ open class MainActivity : BaseActivity(),
     }
 
     fun showWaitingForReviewDialog() {
-        try {
-            dismissDialogs()
-            if (WaitingForReviewDialog.dialog?.isShowing != true)
-
+        Handler(Looper.getMainLooper()).post {
+            try {
+                dismissDialogs()
                 WaitingForReviewDialog.showDialog(this@MainActivity)
-        } catch (ex: Exception) {
-            ex.printStackTrace()
+            } catch (ex: Exception) {
+                ex.printStackTrace()
+            }
         }
-
-
     }
 
     fun fetchOrderQueue(filter: Int = OrdersFilter.NEARBY) {
@@ -889,7 +885,7 @@ open class MainActivity : BaseActivity(),
             "en-US" -> {
                 language = "en-US"
                 ib_menu_main_fragment.rotationY = -180f
-                nav_view.setBackgroundResource(R.drawable.ic_side_menu_right_bg)
+                nav_view.setBackgroundResource(R.drawable._45944)
             }
             "ar-SA" -> {
                 language = "ar-SA"
@@ -1492,7 +1488,9 @@ open class MainActivity : BaseActivity(),
 
             R.id.nav_use_application -> {
                 when {
-                    NetworkingUtils.isNetworkConnected -> openWebViewActivity(VIDEO_TUTORIAL_URL, getString(R.string.video_tutorial), this)
+
+                    NetworkingUtils.isNetworkConnected ->
+                        openWebViewActivity(VIDEO_TUTORIAL_URL, getString(R.string.video_tutorial), this)
                     else -> Toast.makeText(this, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
                 }
             }
@@ -1616,9 +1614,9 @@ open class MainActivity : BaseActivity(),
             context?.sendBroadcast(Intent(refreshCurrentOrdersAction).apply {})
         }
 
-        fun start(context: Context?) {
+        fun start(context: Context?){
 
-            context?.startActivity(Intent(context, MainActivity::class.java))
+            context?.startActivity(Intent(context , MainActivity::class.java))
         }
     }
 }

@@ -33,10 +33,10 @@
         android:id="@+id/tvTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:drawableStart="@drawable/ic_signup_user"
+        android:drawablePadding="10dp"
         android:text="@string/signup"
         android:textColor="@color/dimgray"
-        android:drawableStart="@drawable/ic_signup_user"
-       android:drawablePadding="10dp"
         android:textSize="15sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -47,7 +47,6 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-
         android:background="@color/platinum"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

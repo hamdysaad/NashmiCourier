@@ -313,6 +313,7 @@
                                 android:gravity="center"
                                 android:orientation="vertical"
                                 android:visibility="gone"
+                                tools:visibility="visible"
                                 app:layout_constraintEnd_toStartOf="@id/ll_courier_info"
                                 app:layout_constraintStart_toEndOf="@id/ll_user_info"
                                 app:layout_constraintTop_toTopOf="parent"

@@ -50,8 +50,6 @@ class FaqFragment : androidx.fragment.app.Fragment(), View.OnClickListener {
         rv_faq.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(activity)
         rv_faq.visibility = View.GONE
 
-        if (Locale.getDefault().language == "ar")
-            ib_menu_main_fragment.rotationY = 180f
 
         if (NetworkingUtils.isNetworkConnected)
             model.faqData(activity)
@@ -76,7 +74,7 @@ class FaqFragment : androidx.fragment.app.Fragment(), View.OnClickListener {
 
         ibNotification.visibility = View.GONE
         tvCustomToolbarText.text = getString(R.string.faq)
-        ib_menu_main_fragment.setImageDrawable(ContextCompat.getDrawable(activity!!, R.drawable.ic_back))
+        ib_menu_main_fragment?.setImageDrawable(activity?.let { ContextCompat.getDrawable(it, R.drawable.ic_back) })
         ib_menu_main_fragment.setOnClickListener(this)
     }
 

@@ -6,8 +6,8 @@ import android.os.Bundle
 import androidx.core.view.isVisible
 import androidx.lifecycle.Observer
 import androidx.lifecycle.observe
-import base.shgardi.basestructure.base.authentication.completeProfile.base.CompleteProfileActivity
-import base.shgardi.basestructure.base.authentication.completeProfile.base.CompleteProfileViewModel
+import base.shgardi.basestructure.base.authentication.completeProfile.base.AbstractCompleteProfileActivity
+import base.shgardi.basestructure.base.authentication.completeProfile.base.BaseCompleteProfileViewModel
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.fragments.CompleteProfileFragment
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.fragments.IdentitiyCardsFragment
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.fragments.PhotoWithIdFragment
@@ -27,7 +27,7 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import kotlinx.android.synthetic.main.activity_main_auth.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
-open class NewestCourierCompleteProfileActivity : CompleteProfileActivity<ActivityMainAuthBinding>(), AuthNavigationListener {
+open class NewestCourierCompleteProfileActivity : AbstractCompleteProfileActivity<ActivityMainAuthBinding>(), AuthNavigationListener {
 
 
     val model: CourierCompleteProfileViewModel by viewModel()
@@ -45,9 +45,13 @@ open class NewestCourierCompleteProfileActivity : CompleteProfileActivity<Activi
         ProfileCreateSuccessfullyFragment()
     )
     var step = 0
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main_auth)
+
+    override val layoutRes: Int
+        get() = R.layout.activity_main_auth
+
+    override fun initUI(savedInstanceState: Bundle?) {
+        super.initUI(savedInstanceState)
+
 
         model.request.observe(this@NewestCourierCompleteProfileActivity) {
             courierRequest = it
@@ -57,8 +61,6 @@ open class NewestCourierCompleteProfileActivity : CompleteProfileActivity<Activi
         image_close_screen.setOnClickListener {
             onBackPressed()
         }
-
-
     }
 
     private fun setStepView() {
@@ -189,9 +191,6 @@ open class NewestCourierCompleteProfileActivity : CompleteProfileActivity<Activi
         return true
     }
 
-    override val layoutRes: Int
-        get() = R.layout.activity_main_auth
-
 
     companion object{
 
@@ -203,14 +202,13 @@ open class NewestCourierCompleteProfileActivity : CompleteProfileActivity<Activi
         }
     }
 
-    override fun getViewModel(): CompleteProfileViewModel? {
+    override fun getViewModel(): BaseCompleteProfileViewModel? {
         return  model
     }
 
     override fun goToMain() {
         MainActivity.start(this)
     }
-
 
 }
 

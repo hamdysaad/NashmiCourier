@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.repo.repo
 
-import com.mnasat.nashmi.courier.repo.remote.retrofit.FlavorType
 import com.mnasat.nashmi.courier.revamp.base_integration.data.ApiConstants
 
 object NetworkConstants {
