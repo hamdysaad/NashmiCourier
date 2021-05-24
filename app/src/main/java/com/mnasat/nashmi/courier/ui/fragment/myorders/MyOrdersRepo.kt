@@ -1,15 +1,11 @@
 package com.mnasat.nashmi.courier.ui.fragment.myorders
 
-import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
+import androidx.paging.Pager
+import androidx.paging.PagingConfig
+import androidx.paging.PagingData
+import com.mnasat.nashmi.courier.model.my_orders.Item
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
-import com.mnasat.nashmi.courier.utilis.TIMEOUT
-import kotlinx.coroutines.TimeoutCancellationException
-import kotlinx.coroutines.withTimeout
-import java.lang.RuntimeException
-import java.net.ConnectException
-import java.net.UnknownHostException
-import javax.net.ssl.SSLException
-import javax.net.ssl.SSLHandshakeException
+import kotlinx.coroutines.flow.Flow
 
 
 class MyOrdersRepo {
@@ -25,32 +21,24 @@ class MyOrdersRepo {
         }
 
 
-    suspend fun getMyOrders(pageIndex: Int, pageSize: Int, responseListener: ResponseListener) {
-        try {
-            withTimeout(TIMEOUT) {
-                val result = ApiManager().networkInterface.getMyOrders(pageIndex, pageSize).await()
-                when {
-                    result.code() == 200 -> responseListener.onSuccess(result)
-                    result.code() == 500 || result.code() == 400 -> responseListener.onFailure()
-                    else -> responseListener.onFailure(result)
-                }
-            }
-        } catch (e: RuntimeException) {
-            e.printStackTrace()
-        } catch (e: Throwable) {
-            e.printStackTrace()
-        } catch (e: TimeoutCancellationException) {
-            e.printStackTrace()
-        } catch (e: SSLHandshakeException){
-            e.printStackTrace()
-        } catch(e : UnknownHostException){
-            e.printStackTrace()
-        } catch(e : SSLException){
-            e.printStackTrace()
-        } catch(e : ConnectException){
-            e.printStackTrace()
-        }
+    fun getOrderList(): Flow<PagingData<Item>> {
+        return Pager(
+            config = PagingConfig(pageSize = 10, enablePlaceholders = false),
+            pagingSourceFactory = {
+                object : AbstractPagingSource<Item>() {
 
+                    override val startPageIndex: Int
+                        get() = 1
+
+                    override suspend fun fetchData(PageIndex: Int, PageSize: Int): List<Item> {
+                        val response =
+                            ApiManager().networkInterface.getMyOrders(PageIndex, PageSize).await()
+                        return response.body()?.response?.items!!
+                    }
+
+                }.getPagingSource()
+            }
+        ).flow
     }
 
 

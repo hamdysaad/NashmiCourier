@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.utilis
 
+import com.mnasat.nashmi.courier.BuildConfig.QA
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
 
 const val TRANSFER_STATUS = "TRANSFER_STATUS"
@@ -213,6 +214,13 @@ const val FORGET_PASSWORD = "forget_password"
 const val FROM_CHANGE_PHONE_NUMBER = "from_change_phone_number"
 const val FROM_MAIN_ACTIVITY = "from_main_activity"
 const val ARG_SPECIFIC_MAIN_TAB = "argMainTabs"
+
+//intercom
+val INTERCOM_API_KEY = if (QA in listOf(0, 1)) "android_sdk-2f99f73ca61c6e58235175cd2367cb3f6f5add66"
+else "android_sdk-55ad0466df81e8cc560accb9c2383e7f021a5b47"
+
+val INTERCOM_APP_ID = if (QA in listOf(0, 1)) "erkb4h7s" else "cp8tj2fn"
+
 
 
 

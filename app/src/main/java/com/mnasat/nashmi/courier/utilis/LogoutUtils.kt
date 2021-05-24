@@ -7,6 +7,7 @@ import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.auth.FirebaseAuth
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
+import io.intercom.android.sdk.IntercomPushManager
 import org.koin.core.KoinComponent
 import org.koin.core.inject
 
@@ -19,7 +20,7 @@ class LogoutUtils(val auth: Auth) : KoinComponent {
     fun logOut() {
 
         auth.logout()
-
+        logoutFromIntercom()
         FastSave.getInstance().saveString(IS_TOKEN_REFRESHED, "false")
         FastSave.getInstance().clearSession()
         FirebaseAuth.getInstance().signOut()
