@@ -60,7 +60,6 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:background="@android:color/transparent"
-
         android:gravity="center|center_horizontal"
         android:text="@string/app_name"
         android:textColor="@color/outer_space"

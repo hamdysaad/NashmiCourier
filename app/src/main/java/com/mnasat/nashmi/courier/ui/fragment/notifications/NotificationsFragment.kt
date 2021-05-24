@@ -78,11 +78,9 @@ class NotificationsFragment : BaseFragment(),
                     })
         }
 
-        if (view != null) {
-            model.hasNextPage.observe(viewLifecycleOwner, Observer {
-                hasNextPage = it
-            })
-        }
+        model.hasNextPage.observe(viewLifecycleOwner, Observer {
+            hasNextPage = it
+        })
 
         model.extractedItems.observe(viewLifecycleOwner, Observer {
 

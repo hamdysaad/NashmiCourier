@@ -2,56 +2,25 @@ package com.mnasat.nashmi.courier.ui.fragment.myorders
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
+import androidx.lifecycle.viewModelScope
+import androidx.paging.ExperimentalPagingApi
+import androidx.paging.PagingData
+import androidx.paging.cachedIn
+import com.mnasat.nashmi.courier.model.my_orders.Item
 import com.mnasat.nashmi.courier.model.my_orders.MyOrdersResponse
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.launch
-import retrofit2.Response
+import kotlinx.coroutines.flow.Flow
 
 class MyOrdersViewModel : ViewModel() {
-    private var myJob: Job? = null
+
     private var myOrdersRepo = MyOrdersRepo().instance
-    var suggestStatusCode = MutableLiveData<Int>()
-    var myOrdersResponse: MyOrdersResponse? = null
-    var observedMyordersResponse = MutableLiveData<MyOrdersResponse>()
-    var observeResponseMessage = MutableLiveData<String>()
 
+    val pageBaseReq = MutableLiveData<Int>()
 
-
-
-    fun getMyOrders(pageIndex: Int, pageSize:Int) {
-        myJob = CoroutineScope(Dispatchers.IO).launch {
-            myOrdersRepo?.getMyOrders(pageIndex,pageSize,object : ResponseListener {
-                override fun onSuccess(response: Response<*>) {
-                    myOrdersResponse = response.body() as MyOrdersResponse
-                    if (myOrdersResponse != null) {
-                        observedMyordersResponse.postValue(myOrdersResponse)
-                        suggestStatusCode.postValue(200)
-                    }
-                }
-
-                override fun onFailure(response: Response<*>) {
-                    suggestStatusCode.postValue(response.code())
-                    if (response.code() != 401){
-                        observeResponseMessage.postValue(myOrdersResponse!!.message)
-                    }
-                }
-
-                override fun onFailure() {
-                    suggestStatusCode.postValue(500)
-                }
-            })
-
-
-        }
+    fun getMyOrdersList(): Flow<PagingData<Item>> {
+        return myOrdersRepo?.getOrderList()!!.cachedIn(viewModelScope)
     }
-
-
 
     override fun onCleared() {
         super.onCleared()
-        myJob?.cancel()
     }
 }
