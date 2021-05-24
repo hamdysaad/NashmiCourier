@@ -109,6 +109,7 @@ import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT
+import io.intercom.android.sdk.Intercom
 import kotlinx.android.synthetic.main.courier_activity_main.*
 import kotlinx.android.synthetic.main.custom_toolbar.*
 import kotlinx.android.synthetic.main.layout_floating_support_button.*
@@ -121,6 +122,7 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 import ru.nikartm.support.ImageBadgeView
 import timber.log.Timber
 import kotlin.coroutines.CoroutineContext
+
 
 
 const val MENU_MY_BALANCE = 4
@@ -302,7 +304,7 @@ open class MainActivity : BaseActivity(),
             ReviewSuccessDialog.dialog?.dismiss()
             WaitingForReviewDialog.isShowingDismiss()
             ReviewSuccessDialog.isShowingDismiss()
-        } catch (ex: Exception) {
+        }catch (ex : Exception){
             ex.printStackTrace()
         }
 
@@ -562,9 +564,7 @@ open class MainActivity : BaseActivity(),
             dismissDialogs()
             ReviewSuccessDialog.showDialog(this, name = profilePref.getUserInfo().name,
                     image = profilePref.getUserInfo().profilePictureUrl)
-        } catch (ex: Exception) {
-            ex.printStackTrace()
-        }
+        }catch (ex : Exception){ex.printStackTrace()}
 
     }
 
@@ -1152,12 +1152,17 @@ open class MainActivity : BaseActivity(),
                 setImage(identityURL + it.profilePictureUrl, ivProfilePicture!!, applicationContext)
                 setImage(identityURL + it.profilePictureUrl, ivProfilePictureReviewed!!, applicationContext)
                 tvUserName?.text = it.fullName
-//                initIntercomUserData()
+                initIntercom(it)
                 saveLocale(it)
                 checkPhoneNumberWithPassword(it.phoneNumber)
                 observeCheckPhoneNumberLiveData(it.phoneNumber)
             } //Todo George
         })
+    }
+
+    private fun initIntercom(profile: ProfileResponse.ProfileInfo) {
+        registerIntercomUser(profile.email)
+        initIntercomUserData(profile)
     }
 
 
@@ -1442,8 +1447,8 @@ open class MainActivity : BaseActivity(),
             }
             R.id.nav_support -> {
                 if (NetworkingUtils.isNetworkConnected) {
-//                    Intercom.client().displayMessenger()
-                    startSupportChat(this@MainActivity, LauncherType.HOME_MENU)
+                    Intercom.client().displayMessenger()
+                    //  startSupportChat(this@MainActivity, LauncherType.HOME_MENU)
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
 
@@ -1609,9 +1614,9 @@ open class MainActivity : BaseActivity(),
             context?.sendBroadcast(Intent(refreshCurrentOrdersAction).apply {})
         }
 
-        fun start(context: Context?) {
+        fun start(context: Context?){
 
-            context?.startActivity(Intent(context, MainActivity::class.java))
+            context?.startActivity(Intent(context , MainActivity::class.java))
         }
     }
 }
