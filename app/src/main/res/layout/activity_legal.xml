@@ -9,6 +9,7 @@
         android:id="@+id/appToolbar"
         layout="@layout/custom_toolbar"
          />
+
     <TextView
         android:id="@+id/tvTermsAndConditions"
         android:layout_width="match_parent"
@@ -25,7 +26,7 @@
         android:paddingBottom="20dp"
         android:text="@string/terms_and_conditions"
         android:textColor="@color/dimgray"
-        app:drawableStartCompat="@drawable/conditions" />
+        android:drawableStart="@drawable/conditions" />
 
 
     <TextView
@@ -42,7 +43,7 @@
         android:paddingBottom="20dp"
         android:text="@string/privacy_policy"
         android:textColor="@color/dimgray"
-        app:drawableStartCompat="@drawable/privicy" />
+        android:drawableStart="@drawable/privicy" />
 
 
     <TextView
@@ -59,5 +60,5 @@
         android:paddingBottom="20dp"
         android:text="@string/location_information"
         android:textColor="@color/dimgray"
-        app:drawableStartCompat="@drawable/loction_info" />
+        android:drawableStart="@drawable/loction_info" />
 </LinearLayout>

@@ -8,11 +8,10 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.location.Location
 import android.net.Uri
-import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.provider.Settings
+import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
@@ -110,7 +109,6 @@ import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT
-import io.intercom.android.sdk.Intercom
 import kotlinx.android.synthetic.main.courier_activity_main.*
 import kotlinx.android.synthetic.main.custom_toolbar.*
 import kotlinx.android.synthetic.main.layout_floating_support_button.*
@@ -211,6 +209,10 @@ open class MainActivity : BaseActivity(),
 
         checkIfUserActivated()
 
+        navController?.addOnDestinationChangedListener(NavController.OnDestinationChangedListener { controller, destination, arguments ->
+
+            Log.d("dsetination ", destination.id.toString()+arguments.toString())
+        })
         ConnectivityLiveData(this).observe(this, Observer {
             if (!it.isConnected) {
                 startActivity(Intent(this, NoInternetConnection::class.java))
@@ -236,7 +238,6 @@ open class MainActivity : BaseActivity(),
         }
         setFloatingButtonVisibility(false)
         runOnUiThread {
-            initSideMenuDirectionAndBg()
             setupNavigation()
             customizeSideMenu() //Todo George
             initSideMenuAnimation()
@@ -929,26 +930,8 @@ open class MainActivity : BaseActivity(),
             ibBack -> onBackPressed()
 
         }
-
     }
 
-
-    private fun initSideMenuDirectionAndBg() {
-        drawer_layout.layoutDirection = setAppViewDirection()
-        when (getAppLanguage()) {
-            "en-US" -> {
-                language = "en-US"
-                ib_menu_main_fragment.rotationY = -180f
-                nav_view.setBackgroundResource(R.drawable.ic_side_menu_right_bg)
-            }
-            "ar-SA" -> {
-                language = "ar-SA"
-                ib_menu_main_fragment.rotationY = 180f
-                nav_view.setBackgroundResource(R.drawable.ic_side_menu_left_bg)
-//                sideMenuHeader.setBackgroundResource(R.drawable.top_curved_left_header)
-            }
-        }
-    }
 
 
     fun setFloatingButtonVisibility(isVisible: Boolean) {
@@ -962,9 +945,7 @@ open class MainActivity : BaseActivity(),
         registerRefreshOrderPanelBroadcast(false)
         registerCurrentOrdersBroadcast(false)
         registerBroadcastUpdateWallet(false)
-
         try {
-
             rateDialog = null
             if (mSocketOrderReceived.isOrderedBroadcast)
                 unregisterReceiver(mSocketOrderReceived)
@@ -1053,7 +1034,6 @@ open class MainActivity : BaseActivity(),
 
 
     private fun registerBroadcastUpdateWallet(b: Boolean = true) {
-
         if (!b) {
             LocalBroadcastManager.getInstance(this).unregisterReceiver(mFCMWalletUpdated)
             return
@@ -1063,44 +1043,6 @@ open class MainActivity : BaseActivity(),
             .registerReceiver(
                 mFCMWalletUpdated, IntentFilter(PAYMENT)
             )
-
-    }
-
-    private fun registerNetworkBroadcastReceiver(b: Boolean = true) {
-
-        if (!b) {
-
-            this.unregisterReceiver(connectivityReceiver)
-
-            return
-        }
-
-        this.registerReceiver(
-            connectivityReceiver,
-            IntentFilter(ConnectivityReceiver.ConnectivityAction)
-        )
-
-
-        connectivityReceiver.isConnect.observe(this, Observer { isConnect ->
-
-            if (isConnect == true) {
-                startActivity(Intent(this, NoInternetConnection::class.java))
-            }
-        })
-
-
-    }
-
-
-    private fun startSupportTelegram() {
-        try {
-            val telegramIntent = Intent(Intent.ACTION_VIEW)
-            telegramIntent.data = Uri.parse("http://telegram.me/shgardibot")
-            startActivity(telegramIntent)
-        } catch (e: java.lang.Exception) {
-            // show error message
-            showErrorToast(this, getString(R.string.cantOpenTelegram))
-        }
     }
 
 
@@ -1180,7 +1122,6 @@ open class MainActivity : BaseActivity(),
             if (it != null) {
                 FastSave.getInstance().saveString(USER_NAME, it.fullName)
                 FastSave.getInstance().saveString(USER_EMAIL, it.email)
-//                FastSave.getInstance().saveString(USER_PHONE_NUMBER, it.phoneNumber)
                 FastSave.getInstance().saveString(DRIVER_PHONE_NUMBER, it.phoneNumber)
                 FastSave.getInstance().saveString(USER_IMAGE, it.profilePictureUrl)
                 setImage(identityURL + it.profilePictureUrl, ivProfilePicture!!, applicationContext)
@@ -1209,7 +1150,6 @@ open class MainActivity : BaseActivity(),
             userType = USER_TYPE
             authViewModel.checkPhoneNumberWithPassword(this)
         }
-
     }
 
 
@@ -1253,16 +1193,6 @@ open class MainActivity : BaseActivity(),
                 drawerLayout.closeDrawer(GravityCompat.START)
             }
             navController?.navigate(resId, bundle, navOptions)
-        }
-
-    }
-
-    private fun setFragmentDestinationWithNoTransition(@IdRes resId: Int, bundle: Bundle?) {
-        runOnUiThread {
-            if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
-                drawerLayout.closeDrawer(GravityCompat.START)
-            }
-            navController!!.navigate(resId, bundle, null)
         }
 
     }

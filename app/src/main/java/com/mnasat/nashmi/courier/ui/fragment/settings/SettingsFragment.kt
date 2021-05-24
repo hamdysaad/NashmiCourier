@@ -13,6 +13,7 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.lifecycle.observe
+import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
@@ -92,7 +93,8 @@ class SettingsFragment : BaseFragment() {
 
         RxView.clicks(legalContainer).subscribe {
             if (isAdded) {
-                mListener?.onSettingsFragmentInteract(NAVIGATE_TO_LEGAL)
+                //   mListener?.onSettingsFragmentInteract(NAVIGATE_TO_LEGAL)
+               findNavController().navigate(R.id.faqFragment)
             }
         }
 
