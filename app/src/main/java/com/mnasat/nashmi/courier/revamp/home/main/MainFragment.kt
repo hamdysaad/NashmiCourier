@@ -34,6 +34,7 @@ class MainFragment : BaseFragment() {
         var instance: MainFragment? = null
     }
 
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         instance = this

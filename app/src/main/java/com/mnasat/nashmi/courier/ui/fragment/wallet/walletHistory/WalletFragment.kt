@@ -119,18 +119,13 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
             displayAllTransactionHistory()
         })
 
-//        ib_back_header_wallet_main.setOnClickListener {
-//            activity?.onBackPressed()
-//        }
-
-
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
             if (sliding_layout.panelState == SlidingUpPanelLayout.PanelState.EXPANDED) {
                 sliding_layout.panelState = SlidingUpPanelLayout.PanelState.COLLAPSED
                 return@addCallback
             }
-            (activity as MainActivity).navController!!.popBackStack()
-            (activity as MainActivity).navController!!.navigate(R.id.mainFragment)
+            (activity as MainActivity).navController.popBackStack()
+            (activity as MainActivity).navController.navigate(R.id.mainFragment)
         })
 
 
@@ -446,7 +441,7 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
         walletVM.updateWalletValue()
     }
 
-    fun enableWithdraw(): Boolean? {
+    fun enableWithdraw(): Boolean {
         return walletValue > 0 && numberOfOrders == 0
     }
 

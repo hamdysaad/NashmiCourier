@@ -29,6 +29,7 @@
                 android:id="@+id/container"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:layout_marginTop="55dp"
                 android:layoutDirection="ltr">
 
 
@@ -44,14 +45,6 @@
             </FrameLayout>
         </LinearLayout>
 
-
-        <include
-            android:id="@+id/appToolbar"
-            layout="@layout/custom_toolbar"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
 
         <androidx.cardview.widget.CardView
             android:id="@+id/fbOrderReceived"
@@ -77,6 +70,12 @@
 
         </androidx.cardview.widget.CardView>
 
+        <include
+            android:id="@+id/appToolbar"
+            layout="@layout/main_toolbar"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
 
         <include
@@ -96,14 +95,13 @@
         android:layout_width="@dimen/_220sdp"
         android:layout_height="match_parent"
         android:layout_gravity="start"
-        app:itemHorizontalPadding="@dimen/_20sdp"
-        android:theme="@style/AppTheme.Drawer"
         android:background="@drawable/ic_side_menu_right_bg"
         android:fitsSystemWindows="true"
-        app:itemTextColor="@color/liver"
+        android:theme="@style/AppTheme.Drawer"
         app:headerLayout="@layout/nav_header_main"
+        app:itemHorizontalPadding="@dimen/_20sdp"
+        app:itemTextColor="@color/liver"
         app:menu="@menu/activity_main_drawer">
-
 
 
     </com.google.android.material.navigation.NavigationView>

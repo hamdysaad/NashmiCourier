@@ -10,32 +10,20 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.navigation.fragment.findNavController
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.FaqExpandableAdapter
 import com.mnasat.nashmi.courier.model.faq.Question
 import com.mnasat.nashmi.courier.model.faq.Response
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
-import kotlinx.android.synthetic.main.custom_toolbar.*
 import kotlinx.android.synthetic.main.fragment_faq.*
+import kotlinx.android.synthetic.main.main_toolbar.*
 import java.util.*
 
 
-class FaqFragment : androidx.fragment.app.Fragment(), View.OnClickListener {
+class FaqFragment : androidx.fragment.app.Fragment() {
 
-    interface OnFaqFragmentInteract {
-        fun onFaqFragmentInteract()
-    }
-
-    override fun onClick(v: View?) {
-        when (v?.id) {
-            R.id.ib_menu_main_fragment -> {
-                mListener?.onFaqFragmentInteract()
-            }
-        }
-    }
-
-    private var mListener: OnFaqFragmentInteract? = null
     private var adapter: FaqExpandableAdapter? = null
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
@@ -71,34 +59,7 @@ class FaqFragment : androidx.fragment.app.Fragment(), View.OnClickListener {
             rv_faq.adapter = adapter
             rv_faq.visibility = View.VISIBLE
         })
-
-        ibNotification.visibility = View.GONE
-        tvCustomToolbarText.text = getString(R.string.faq)
-        ib_menu_main_fragment?.setImageDrawable(activity?.let { ContextCompat.getDrawable(it, R.drawable.ic_back) })
-        ib_menu_main_fragment.setOnClickListener(this)
     }
 
-    override fun onResume() {
-        super.onResume()
-        if (isAdded) {
-            (activity as MainActivity).showOrHideToolbar(false)
-            (activity as MainActivity).showOrHideNotificationButton(false)
-        }
-    }
-
-    override fun onStop() {
-        super.onStop()
-        (activity as MainActivity).showOrHideToolbar(true)
-        (activity as MainActivity).showOrHideNotificationButton(true)
-    }
-
-    override fun onAttach(activity: Context) {
-        super.onAttach(activity)
-        try {
-            mListener = activity as OnFaqFragmentInteract?
-        } catch (e: ClassCastException) {
-            throw ClassCastException(activity.toString() + " must implement OnHeadlineSelectedListener")
-        }
-    }
 
 }

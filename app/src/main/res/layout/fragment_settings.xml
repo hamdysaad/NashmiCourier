@@ -11,10 +11,6 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <View
-            android:id="@+id/emptyView"
-            android:layout_width="match_parent"
-            android:layout_height="56dp" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/legalContainer"
@@ -158,16 +154,11 @@
                 android:layout_gravity="center_vertical"
                 android:layout_marginStart="10dp"
                 android:layout_weight="3"
+                android:drawableEnd="@drawable/ic_more2"
                 android:drawablePadding="10dp"
                 android:text="@string/about_us"
                 android:textColor="@color/dimgray" />
 
-            <ImageView
-                android:id="@+id/aboutAppArrow"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_more" />
 
         </LinearLayout>
         <LinearLayout
@@ -198,16 +189,11 @@
                 android:layout_gravity="center_vertical"
                 android:layout_marginStart="10dp"
                 android:layout_weight="3"
+                android:drawableEnd="@drawable/ic_more2"
                 android:drawablePadding="10dp"
                 android:text="@string/notification_sound"
                 android:textColor="@color/dimgray" />
 
-            <ImageView
-                android:id="@+id/notificationSoundAppArrow"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_more" />
 
         </LinearLayout>
 
@@ -246,17 +232,12 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="3"
+                android:drawableEnd="@drawable/ic_more2"
                 android:drawableStart="@drawable/ic_setting_3"
                 android:drawablePadding="10dp"
                 android:text="@string/questions_and_answers"
                 android:textColor="@color/dimgray" />
 
-            <ImageView
-                android:id="@+id/questionsAndAnswersArrow"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_more" />
         </LinearLayout>
 
 
@@ -323,15 +304,10 @@
                 android:layout_weight="1"
                 android:drawablePadding="10dp"
                 android:gravity="center"
+                android:drawableEnd="@drawable/ic_more2"
                 android:text="@string/english"
                 android:textColor="@color/dimgray" />
 
-            <ImageView
-                android:id="@+id/appLangArrow"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_more" />
         </LinearLayout>
 
         <LinearLayout

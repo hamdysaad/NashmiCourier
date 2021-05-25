@@ -20,9 +20,6 @@ import com.mnasat.nashmi.courier.model.complains.ComplainsModel
 import com.mnasat.nashmi.courier.model.orders_id.Response
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.utilis.*
-import kotlinx.android.synthetic.main.custom_toolbar.ib_menu_main_fragment
-import kotlinx.android.synthetic.main.custom_toolbar.ibNotification
-import kotlinx.android.synthetic.main.custom_toolbar.tvCustomToolbarText
 import kotlinx.android.synthetic.main.fragment_help.*
 import kotlinx.android.synthetic.main.suggest_complain_toolbar.*
 import rx.android.schedulers.AndroidSchedulers

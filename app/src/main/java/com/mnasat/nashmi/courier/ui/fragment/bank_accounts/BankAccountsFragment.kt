@@ -2,10 +2,8 @@ package com.mnasat.nashmi.courier.ui.fragment.bank_accounts
 
 import android.annotation.SuppressLint
 import android.app.AlertDialog
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -16,7 +14,6 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import atownsend.swipeopenhelper.SwipeOpenItemTouchHelper
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item
 import com.mnasat.nashmi.courier.ui.activity.bank.BankAccountViewModel
@@ -32,7 +29,7 @@ import timber.log.Timber
 const val CREATE_BANK_ACCOUNT_REQUEST_CODE = 1
 
 class BankAccountsFragment : Fragment(), View.OnClickListener,
-        BankAccountsAdapter.OnBankAccountAdapterListener {
+    BankAccountsAdapter.OnBankAccountAdapterListener {
 
     override fun onSetPrimary(position: Int, oldPosition: Int?, accountId: String?) {
 
@@ -49,67 +46,49 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
         }
 
         activity?.let {
-            DeleteBankAccountDialog().showDialog(it, object : DeleteBankAccountDialog.DeleteBankAccountDialogListener {
-            override fun onDialogConfirmed() {
-                dialog?.show()
-                deletedBankItemPosition = position
-                model.deleteBankAccount(bankId!!)
-            }
-        })
+            DeleteBankAccountDialog().showDialog(
+                it,
+                object : DeleteBankAccountDialog.DeleteBankAccountDialogListener {
+                    override fun onDialogConfirmed() {
+                        dialog?.show()
+                        deletedBankItemPosition = position
+                        model.deleteBankAccount(bankId!!)
+                    }
+                })
         }
 
     }
 
-
-    private val TAG = BankAccountsFragment::class.java.simpleName
-    private var listener: OnBankAccountsFragmentInteractionListener? = null
     lateinit var model: BankAccountViewModel
     private var bankAccountsAdapter: BankAccountsAdapter? = null
     private var layoutManager: RecyclerView.LayoutManager? = null
     private var bankAccountsList: ArrayList<Item> = ArrayList()
     private var deletedBankItemPosition = -1
     private var dialog: AlertDialog? = null
-    lateinit var rootview: View
 
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
-                              savedInstanceState: Bundle?): View? {
-        rootview = inflater.inflate(R.layout.fragment_bank_accounts, container, false)
-        rootview.layoutDirection = setAppViewDirection()
-        return rootview
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        val rootView = inflater.inflate(R.layout.fragment_bank_accounts, container, false)
+        rootView.layoutDirection = setAppViewDirection()
+        return rootView
     }
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        dialog = SpotsDialog.Builder().setCancelable(false).setTheme(R.style.CustomSpotDialog).setContext(activity).build()
+        dialog = SpotsDialog.Builder().setCancelable(false).setTheme(R.style.CustomSpotDialog)
+            .setContext(activity).build()
 
         activity?.onBackPressedDispatcher?.addCallback(this, onBackPressed = {
-            (activity as MainActivity).navController!!.popBackStack()
-            (activity as MainActivity).navController!!.navigate(R.id.mainFragment)
+            (activity as MainActivity).navController.popBackStack()
+            (activity as MainActivity).navController.navigate(R.id.mainFragment)
         })
-
 
         initBankAccountList()
         btnAddAccount.setOnClickListener(this)
-
-
-        //fot testing showing dialogFragmentTransferStatus dialog
-//        val dialogFragmentTransferStatus =
-//                DialogFragmentTransferStatus.newInstance();
-//        val bundle: Bundle =  Bundle()
-//        bundle.putString(TRANSFER_STATUS, TRANSFER_DONE)
-////        bundle.putString(TRANSFER_STATUS, TRANSFER_FAILED)
-//        dialogFragmentTransferStatus.arguments = bundle
-//        dialogFragmentTransferStatus.show(childFragmentManager,
-//                DialogFragmentTransferStatus::javaClass.name)
-
-//        fot testing showing dialogFragmentDeleteAccount dialog
-//        val dialogFragmentDeleteAccount =
-//                DialogFragmentDeleteAccount.newInstance();
-//        dialogFragmentDeleteAccount.show(childFragmentManager,
-//                DialogFragmentDeleteAccount::javaClass.name)
-
 
     }
 
@@ -126,11 +105,11 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
         model = ViewModelProviders.of(this).get(BankAccountViewModel::class.java)
-
+        if (NetworkingUtils.isNetworkConnected) {
+            model.getBankAccounts()
+        }
         observeGetBankAccountsLiveData()
         observeDeleteBankAccount()
-
-
     }
 
 
@@ -162,7 +141,8 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
 
     private fun initBankAccountList() {
         layoutManager = LinearLayoutManager(activity)
-        bankAccountsAdapter = activity?.let { BankAccountsAdapter(true, bankAccountsList, it, this) }
+        bankAccountsAdapter =
+            activity?.let { BankAccountsAdapter(true, bankAccountsList, it, this) }
         rvBankAccounts.layoutManager = layoutManager
         rvBankAccounts.setHasFixedSize(true)
         rvBankAccounts.adapter = bankAccountsAdapter
@@ -170,20 +150,20 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
 
     private fun observeGetBankAccountsLiveData() {
         model.getBankAccountsLiveData.observe(viewLifecycleOwner, Observer {
-            Timber.d( "observe")
-            if(it == null) return@Observer
-            if(it.response == null) return@Observer
-                if (it.response.items.isEmpty()) {
-                    emptyViewContainer.visibility = View.VISIBLE
-                    rvBankAccounts.visibility = View.GONE
-                    Timber.d( "items empty ")
+            Timber.d("observe")
+            if (it == null) return@Observer
+            if (it.response == null) return@Observer
+            if (it.response.items.isEmpty()) {
+                emptyViewContainer.visibility = View.VISIBLE
+                rvBankAccounts.visibility = View.GONE
+                Timber.d("items empty ")
 
-                } else {
-                    Timber.d( "items not empty ")
-                    bankAccountsList.clear()
-                    bankAccountsList.addAll(it.response.items)
-                    bankAccountsAdapter?.notifyDataSetChanged()
-                }
+            } else {
+                Timber.d("items not empty ")
+                bankAccountsList.clear()
+                bankAccountsList.addAll(it.response.items)
+                bankAccountsAdapter?.notifyDataSetChanged()
+            }
 
         })
     }
@@ -192,8 +172,8 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == CREATE_BANK_ACCOUNT_REQUEST_CODE) {
             try {
-                Timber.d( "onResult")
-                Timber.d( "OnActivityResult")
+                Timber.d("onResult")
+                Timber.d("OnActivityResult")
                 if (NetworkingUtils.isNetworkConnected) {
                     model.getBankAccounts()
                 }
@@ -204,52 +184,5 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
         }
     }
 
-
-    override fun onResume() {
-        super.onResume()
-        (activity as MainActivity).setToolbarTitle(getString(R.string.bank_account))
-        (activity as MainActivity).setNotificationIcon(R.drawable.ic_add_bank_account)
-        MainActivity.isBankAccountFragment = true
-        if (NetworkingUtils.isNetworkConnected) {
-            model.getBankAccounts()
-        }
-    }
-
-    override fun onStop() {
-        super.onStop()
-//        (activity as MainActivity).removeMarginBetweenToolbarAndFrag()
-        (activity as MainActivity).setNotificationIcon(R.drawable.ic_nav_bell)
-
-        MainActivity.isBankAccountFragment = false
-    }
-
-
-    override fun onAttach(context: Context) {
-        super.onAttach(context)
-
-//        if(context is MainActivity){
-//            context.setMarginBetweenToolbarAndFrag()
-//        }
-
-        if (context is OnBankAccountsFragmentInteractionListener) {
-            listener = context
-        } else {
-            throw RuntimeException("$context must implement OnFragmentInteractionListener")
-        }
-    }
-
-    override fun onDetach() {
-        super.onDetach()
-        listener = null
-//
-//        val activity = activity
-//        if(activity is MainActivity)
-//            activity.removeMarginBetweenToolbarAndFrag()
-    }
-
-
-    interface OnBankAccountsFragmentInteractionListener {
-        fun onBankAccountsFragmentInteraction()
-    }
 
 }

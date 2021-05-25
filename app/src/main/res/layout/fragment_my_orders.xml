@@ -6,10 +6,7 @@
     android:layout_height="match_parent"
     android:background="@color/whitesmoke"
     android:orientation="vertical"
-    android:paddingTop="50dp"
     tools:context=".ui.fragment.myorders.MyOrdersFragment">
-
-
 
 
     <androidx.constraintlayout.widget.ConstraintLayout

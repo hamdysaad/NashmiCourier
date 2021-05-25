@@ -7,7 +7,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.location.Location
-import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -31,6 +30,8 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
+import androidx.navigation.findNavController
+import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.NavigationUI
 import base.shgardi.basestructure.base.FusedLocation
 import base.shgardi.basestructure.base.authentication.ProfilePref
@@ -82,7 +83,6 @@ import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.isAppInForeground
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
-import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainActivity
 import com.mnasat.nashmi.courier.ui.compensation.activity.CompensationActivity
 import com.mnasat.nashmi.courier.ui.dialogs.identityDialog.IdentityDialog
 import com.mnasat.nashmi.courier.ui.dialogs.rate.RateDialog
@@ -92,14 +92,10 @@ import com.mnasat.nashmi.courier.ui.fragment.balance.BalancePerWeekFragment
 import com.mnasat.nashmi.courier.ui.fragment.bank_accounts.BankAccountsFragment
 import com.mnasat.nashmi.courier.ui.fragment.chat.ChatFragment
 import com.mnasat.nashmi.courier.ui.fragment.complain_current_order.ComplainRunningOrder
-import com.mnasat.nashmi.courier.ui.fragment.faq.FaqFragment
 import com.mnasat.nashmi.courier.ui.fragment.home.HomeViewModel
-import com.mnasat.nashmi.courier.ui.fragment.legal.LegalFragment
 import com.mnasat.nashmi.courier.ui.fragment.myorders.MyOrdersFragment
-import com.mnasat.nashmi.courier.ui.fragment.notifications.NotificationsFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel
 import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
-import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
 import com.mnasat.nashmi.courier.ui.multiple.bean.HomeTabs
 import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter
 import com.mnasat.nashmi.courier.ui.multiple.runningOrders.RunningOrderVM
@@ -109,9 +105,10 @@ import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT
+import com.mnasat.nashmi.courier.utilis.extentions.setSafeOnClickListener
 import kotlinx.android.synthetic.main.courier_activity_main.*
-import kotlinx.android.synthetic.main.custom_toolbar.*
 import kotlinx.android.synthetic.main.layout_floating_support_button.*
+import kotlinx.android.synthetic.main.main_toolbar.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -124,17 +121,12 @@ import kotlin.coroutines.CoroutineContext
 
 
 open class MainActivity : BaseActivity(),
-    SettingsFragment.OnSettingsFragmentInteract,
-    FaqFragment.OnFaqFragmentInteract,
     ChatFragment.OnChatFragmentInteract,
     OrderProcessFragment.OnOrderProcessFragmentInteract,
     BalancePerWeekFragment.OnBalancePerWeekInteractionListener,
     BalanceFragment.OnBalanceInteractionListener,
     BalancePerDayFragment.OnBalancePerDayInteractionListener,
     MyOrdersFragment.OnMyOrdersFragmentInteractionListener,
-    LegalFragment.OnLegalFragmentInteractionListener,
-    NotificationsFragment.OnNotificationsFragmentInteractionListener,
-    BankAccountsFragment.OnBankAccountsFragmentInteractionListener,
     ComplainRunningOrder.OnComplainRunningOrderInteractionListener,
     CoroutineScope, View.OnClickListener, NavigationView.OnNavigationItemSelectedListener {
 
@@ -156,6 +148,7 @@ open class MainActivity : BaseActivity(),
     val mapOrderDetailsViewModel by viewModel<MapOrderDetailsViewModel>()
     val eventLiveDataSingle by inject<EventLiveDataSingle>()
 
+    lateinit var navController: NavController
 
     val profilePref by inject<ProfilePref>()
 
@@ -167,7 +160,6 @@ open class MainActivity : BaseActivity(),
     private var TAG = MainActivity::class.java.simpleName
     private var job: Job? = null
     lateinit var navOptions: NavOptions
-    var navController: NavController? = null
     lateinit var drawerLayout: androidx.drawerlayout.widget.DrawerLayout
     lateinit var navigationView: NavigationView
     private lateinit var headerView: View
@@ -200,6 +192,26 @@ open class MainActivity : BaseActivity(),
     var clNameHeader: ConstraintLayout? = null
     var badge_update: ImageBadgeView? = null
 
+    private val navigationListener =
+        NavController.OnDestinationChangedListener { controller, destination, arguments ->
+            tvCustomToolbarText.text = destination.label.toString()
+
+            if (destination.id == R.id.mainFragment) {
+                ib_menu_back.visibility = View.GONE
+                ib_menu_main_fragment.visibility = View.VISIBLE
+            } else {
+                ib_menu_back.visibility = View.VISIBLE
+                ib_menu_main_fragment.visibility = View.GONE
+            }
+
+            if (destination.id == R.id.bankAccountsFragment)
+                ibNotification.setImageResource(R.drawable.ic_add_bank_account)
+            else
+                ibNotification.setImageResource(R.drawable.ic_nav_bell)
+
+            Log.d("dsetination ", destination.id.toString() + arguments.toString())
+        }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -209,10 +221,6 @@ open class MainActivity : BaseActivity(),
 
         checkIfUserActivated()
 
-        navController?.addOnDestinationChangedListener(NavController.OnDestinationChangedListener { controller, destination, arguments ->
-
-            Log.d("dsetination ", destination.id.toString()+arguments.toString())
-        })
         ConnectivityLiveData(this).observe(this, Observer {
             if (!it.isConnected) {
                 startActivity(Intent(this, NoInternetConnection::class.java))
@@ -230,7 +238,6 @@ open class MainActivity : BaseActivity(),
 
         remoteConfig = initFireBaseRemoteConfig()
         parseRemoteConfigStaticUrls()
-//        initIntercomUserData()
         initNavOptions()
         if (NetworkingUtils.isNetworkConnected) {
             mainActivityViewModel.getUser()
@@ -276,9 +283,11 @@ open class MainActivity : BaseActivity(),
         ibNotification.setOnClickListener(this)
         ibBack.setOnClickListener(this)
 
-
         refreshCurrentOrders()
 
+        ib_menu_back.setSafeOnClickListener {
+            navController.popBackStack()
+        }
 
     }
 
@@ -390,28 +399,6 @@ open class MainActivity : BaseActivity(),
     }
 
 
-    override fun onSettingsFragmentInteract(type: String) {
-        when (type) {
-            NAVIGATE_TO_FAQ ->
-                Navigation.findNavController(this, R.id.my_nav_host_fragment)
-                    .navigate(R.id.faqFragment, null, navOptions)
-
-            NAVIGATE_TO_LEGAL ->
-                Navigation.findNavController(this, R.id.my_nav_host_fragment)
-                    .navigate(R.id.legalFragment, null, navOptions)
-
-            else -> startActivity(Intent(this, SuggestAndComplainActivity::class.java))
-        }
-    }
-
-
-    override fun onNotificationsFragmentInteraction(type: Int) {
-        when (type) {
-            BACK -> popUpFragment()
-        }
-    }
-
-
     override fun onOrderProcessFragmentInteract() {
         sharedViewModel.orderCancelledBySystemLiveData.value = false
         restartOrderCycle()
@@ -516,21 +503,7 @@ open class MainActivity : BaseActivity(),
     }
 
 
-    override fun onBankAccountsFragmentInteraction() {
-        popUpFragment()
-    }
-
-    override fun onFaqFragmentInteract() {
-        popUpFragment()
-    }
-
-    override fun onLegalFragmentInteraction() {
-        popUpFragment()
-    }
-
-
     private fun onUpdateLocation(it: Location?) {
-
         Timber.e("onUpdateLocation ${it.toString()}")
         //doToast(this , "onUpdateLocation ${it.toString()}")
         eventLiveDataSingle.updateLocation(it)
@@ -736,13 +709,7 @@ open class MainActivity : BaseActivity(),
         }
     }
 
-
-    fun setNotificationIcon(drawable: Int) {
-        ibNotification.setImageResource(drawable)
-    }
-
     fun observeWalletValue() {
-
         walletVM.onWalletValueRes.observe(this, Observer {
             Timber.d("TestingWalletValue main %s", it.data?.response?.balance ?: "0")
             walletValue = it.data?.response?.balance?.toDouble()?.toFloat2DigitString() ?: "0.0"
@@ -762,6 +729,7 @@ open class MainActivity : BaseActivity(),
         registerCurrentOrdersBroadcast(true)
 
         registerBroadcastUpdateWallet()
+        navController.addOnDestinationChangedListener(navigationListener)
 
         isAppInForeground = true
 
@@ -771,8 +739,6 @@ open class MainActivity : BaseActivity(),
                 .registerReceiver(
                     mSocketOrderReceived, IntentFilter(ORDER_DETAILS)
                 )
-
-
 
             LocalBroadcastManager
                 .getInstance(this)
@@ -920,7 +886,7 @@ open class MainActivity : BaseActivity(),
                 }
             }
             ibNotification ->
-                if (isBankAccountFragment) {
+                if (navController.currentDestination?.id == R.id.bankAccountsFragment) {
                     startActivity(Intent(this, CreateBankAccount::class.java))
                 } else {
                     Navigation.findNavController(this, R.id.my_nav_host_fragment)
@@ -933,7 +899,6 @@ open class MainActivity : BaseActivity(),
     }
 
 
-
     fun setFloatingButtonVisibility(isVisible: Boolean) {
         if (isVisible) fbOrderReceived.visibility = View.VISIBLE else fbOrderReceived.visibility =
             View.GONE
@@ -942,6 +907,7 @@ open class MainActivity : BaseActivity(),
 
     override fun onPause() {
         super.onPause()
+        navController.removeOnDestinationChangedListener(navigationListener)
         registerRefreshOrderPanelBroadcast(false)
         registerCurrentOrdersBroadcast(false)
         registerBroadcastUpdateWallet(false)
@@ -1106,8 +1072,16 @@ open class MainActivity : BaseActivity(),
         navigationView = findViewById(R.id.nav_view)
         headerView = navigationView.getHeaderView(0)
         navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
-        NavigationUI.setupWithNavController(navigationView, navController!!)
+        NavigationUI.setupWithNavController(navigationView, navController)
         navigationView.setNavigationItemSelectedListener(this)//Todo George
+
+        val destination = navController.currentDestination?.id
+        val appBarConfiguration = AppBarConfiguration
+            .Builder(destination!!)
+            .build()
+//        subAppToolbar?.setupWithNavController(findNavController(), appBarConfiguration)
+//        tvCustomToolbarText?.text = subAppToolbar.title
+
     }
 
     private fun parseRemoteConfigStaticUrls() {
@@ -1192,7 +1166,7 @@ open class MainActivity : BaseActivity(),
             if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
                 drawerLayout.closeDrawer(GravityCompat.START)
             }
-            navController?.navigate(resId, bundle, navOptions)
+            navController.navigate(resId, bundle, navOptions)
         }
 
     }
@@ -1335,7 +1309,7 @@ open class MainActivity : BaseActivity(),
     }
 
     fun navigateToChat(id: String) {
-        navController?.navigate(R.id.chatFragment, Bundle().apply {
+        navController.navigate(R.id.chatFragment, Bundle().apply {
             putString(ORDER_ID, id)
         })
     }
@@ -1345,8 +1319,8 @@ open class MainActivity : BaseActivity(),
         when (item.itemId) {
 
             R.id.nav_home -> {
-                navController?.popBackStack()
-                navController?.navigate(R.id.mainFragment)
+                navController.popBackStack()
+                navController.navigate(R.id.mainFragment)
             }
 
             R.id.nav_my_orders -> {
@@ -1522,11 +1496,8 @@ open class MainActivity : BaseActivity(),
     }
 
     fun registerCurrentOrdersBroadcast(b: Boolean) {
-
         Timber.e("registerCurrentOrdersBroadcast $b")
-
         try {
-
             if (b)
                 registerReceiver(
                     refreshCurrentOrdersBroadcast,

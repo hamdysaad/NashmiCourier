@@ -157,7 +157,4 @@ class NotificationsFragment : BaseFragment(),
     override fun onNotificationsItemItemClick(position: Int, notifications: NotificationsItem) {
     }
 
-    interface OnNotificationsFragmentInteractionListener {
-        fun onNotificationsFragmentInteraction(type: Int)
-    }
 }

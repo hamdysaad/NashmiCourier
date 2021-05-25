@@ -3,7 +3,6 @@ package com.mnasat.nashmi.courier.ui.fragment.settings
 
 import android.app.Activity
 import android.content.ActivityNotFoundException
-import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -11,7 +10,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.activity.addCallback
 import androidx.lifecycle.observe
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.base.authentication.ProfilePref
@@ -25,9 +23,9 @@ import com.jakewharton.rxbinding.view.RxView
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierLogin.CourierLoginActivity
-import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainActivity
 import com.mnasat.nashmi.courier.ui.activity.tutorial.TutorialActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeLanguageDialog
 import com.mnasat.nashmi.courier.ui.dialogs.LogoutDialog
@@ -43,21 +41,18 @@ import java.util.*
 class SettingsFragment : BaseFragment() {
     val profilePref by inject<ProfilePref>()
 
-    val runningOrderVM: RunningOrderVM by viewModel()
-
-    interface OnSettingsFragmentInteract {
-        fun onSettingsFragmentInteract(type: String)
-    }
+    private val runningOrderVM: RunningOrderVM by viewModel()
 
     private var remoteConfig: FirebaseRemoteConfig? = null
     private lateinit var model: SettingViewModel
     private lateinit var rootView: View
     private var driverAbout: String? = null
-    private var mListener: OnSettingsFragmentInteract? = null
 
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
-                              savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
         rootView = inflater.inflate(R.layout.fragment_settings, container, false)
         remoteConfig = initFireBaseRemoteConfig()
         model = SettingViewModel()
@@ -69,40 +64,20 @@ class SettingsFragment : BaseFragment() {
         super.onViewCreated(view, savedInstanceState)
         root.layoutDirection = setAppViewDirection()
         parseRemoteConfigStaticUrls()
-        activity?.runOnUiThread {
-
-            if (Locale.getDefault().language == "en") {
-                tvAppLangText.text = getString(R.string.english)
-                aboutAppArrow.rotationY = 180f
-                notificationSoundAppArrow.rotationY = 180f
-                appLangArrow.rotationY = 180f
-                questionsAndAnswersArrow.rotationY = 180f
-                shqardyArrow.rotationY = 180f
-            } else {
-                tvAppLangText.text = getString(R.string.arabic)
-            }
-        }
-
-        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
-            (activity as MainActivity).navController!!.popBackStack()
-            (activity as MainActivity).navController!!.navigate(R.id.mainFragment)
-        })
 
         tv_version_no_setting.text = requireContext().getVersionName()
 
-
         RxView.clicks(legalContainer).subscribe {
-            if (isAdded) {
-                //   mListener?.onSettingsFragmentInteract(NAVIGATE_TO_LEGAL)
-               findNavController().navigate(R.id.faqFragment)
-            }
+            findNavController().navigate(R.id.legalFragment)
         }
 
 
         RxView.clicks(tutorialContainer).subscribe {
             if (isAdded) {
-                requireActivity().startActivity(Intent(requireActivity(), TutorialActivity::class.java)
-                        .putExtra(TUTORIALS_BUNDLE, ARG_SETTING_TUTORIAL))
+                requireActivity().startActivity(
+                    Intent(requireActivity(), TutorialActivity::class.java)
+                        .putExtra(TUTORIALS_BUNDLE, ARG_SETTING_TUTORIAL)
+                )
 
             }
         }
@@ -114,9 +89,12 @@ class SettingsFragment : BaseFragment() {
         }
 
         RxView.clicks(tvSuggestAndComplain).subscribe {
-            if (isAdded) {
-                mListener?.onSettingsFragmentInteract("")
-            }
+            requireContext().startActivity(
+                Intent(
+                    requireContext(),
+                    SuggestAndComplainActivity::class.java
+                )
+            )
         }
 
         RxView.clicks(shareContainer).subscribe {
@@ -124,13 +102,17 @@ class SettingsFragment : BaseFragment() {
         }
 
         RxView.clicks(questionsAndAnswersContainer).subscribe {
-            if (activity != null) {
-                mListener?.onSettingsFragmentInteract(NAVIGATE_TO_FAQ)
-            }
+            findNavController().navigate(R.id.faqFragment)
         }
 
         RxView.clicks(aboutUsContainer).subscribe {
-            driverAbout?.let { it1 -> openWebViewActivity(it1, getString(R.string.about_us), requireActivity()) }
+            driverAbout?.let { it1 ->
+                openWebViewActivity(
+                    it1,
+                    getString(R.string.about_us),
+                    requireActivity()
+                )
+            }
             cacheExpiration?.let { it1 -> remoteConfig?.fetch(it1) }
             remoteConfig?.activate()
         }
@@ -145,7 +127,8 @@ class SettingsFragment : BaseFragment() {
                     val changeLanguageDialog = ChangeLanguageDialog()
                     changeLanguageDialog.showDialog(requireActivity(), this)
                 } else {
-                    Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT)
+                        .show()
                 }
             }
         }
@@ -176,28 +159,36 @@ class SettingsFragment : BaseFragment() {
 
                 Status.SUCCESS -> {
                     if (it.data?.response?.isEmpty() == true) {
-                        LogoutDialog.showDialog(requireActivity(), object : LogoutDialog.LogoutDialogListener {
-                            override fun onLogout() {
+                        LogoutDialog.showDialog(
+                            requireActivity(),
+                            object : LogoutDialog.LogoutDialogListener {
+                                override fun onLogout() {
 
-                                logout()
-                            }
-                        })
+                                    logout()
+                                }
+                            })
                     } else
-                        Toast.makeText(activity, getString(R.string.you_must_complete_order), Toast.LENGTH_SHORT).show()
+                        Toast.makeText(
+                            activity,
+                            getString(R.string.you_must_complete_order),
+                            Toast.LENGTH_SHORT
+                        ).show()
                 }
 
-                else -> ToastUtils.showErrorToast(requireActivity(), it.message
-                        ?: getString(R.string.anErrorOccured))
+                else -> ToastUtils.showErrorToast(
+                    requireActivity(), it.message
+                        ?: getString(R.string.anErrorOccured)
+                )
             }
         }
     }
 
     private fun logout() {
-        model.logout().observe(viewLifecycleOwner ){
+        model.logout().observe(viewLifecycleOwner) {
 
             hideDialogLoading()
 
-            when(it.status){
+            when (it.status) {
 
                 Status.LOADING -> showDialogLoading()
 
@@ -214,13 +205,17 @@ class SettingsFragment : BaseFragment() {
                         CourierLoginActivity.start(context)
                         activity?.finish()
 
-
                     } else {
                         doToast(requireContext(), getString(R.string.failed_to_logout))
                     }
                 }
 
-                else  -> activity?.let { it1 -> ToastUtils.showErrorToast(it1, it.message ?: getString(R.string.anErrorOccured)) }
+                else -> activity?.let { it1 ->
+                    ToastUtils.showErrorToast(
+                        it1,
+                        it.message ?: getString(R.string.anErrorOccured)
+                    )
+                }
             }
         }
     }
@@ -231,7 +226,8 @@ class SettingsFragment : BaseFragment() {
             val goMarket = Intent(Intent.ACTION_VIEW, uri)
             startActivity(goMarket)
         } catch (e: ActivityNotFoundException) {
-            val uri = Uri.parse("https://play.google.com/store/apps/details?id=" + activity?.packageName + "")
+            val uri =
+                Uri.parse("https://play.google.com/store/apps/details?id=" + activity?.packageName + "")
             val goMarket = Intent(Intent.ACTION_VIEW, uri)
             startActivity(goMarket)
         }
@@ -243,7 +239,8 @@ class SettingsFragment : BaseFragment() {
             shareIntent.type = "text/plain"
             shareIntent.putExtra(Intent.EXTRA_SUBJECT, "My application name")
             var shareMessage = "\nLet me recommend you this application\n\n"
-            shareMessage = shareMessage + "https://play.google.com/store/apps/details?id=" + BuildConfig.APPLICATION_ID + "\n\n"
+            shareMessage =
+                shareMessage + "https://play.google.com/store/apps/details?id=" + BuildConfig.APPLICATION_ID + "\n\n"
             shareIntent.putExtra(Intent.EXTRA_TEXT, shareMessage)
             startActivity(Intent.createChooser(shareIntent, "choose one"))
         } catch (e: Exception) {
@@ -253,30 +250,21 @@ class SettingsFragment : BaseFragment() {
 
     override fun onResume() {
         super.onResume()
-        (activity as MainActivity).setToolbarTitle(getString(R.string.settings))
+       // (activity as MainActivity).setToolbarTitle(getString(R.string.settings))
 //        (activity as MainActivity).showOrHideNotificationButton(false)
         (activity as MainActivity).showOrHideToolbar(true)
-    }
-
-    override fun onAttach(activity: Context) {
-        super.onAttach(activity)
-        try {
-            mListener = activity as OnSettingsFragmentInteract?
-        } catch (e: ClassCastException) {
-            throw ClassCastException(requireActivity().toString() + " must implement OnHeadlineSelectedListener")
-        }
     }
 
 
     private fun parseRemoteConfigStaticUrls() {
         val staticUrlsString = remoteConfig?.getString(STATIC_URLS) ?: return
         val staticUrlsJsonObject = JSONObject(staticUrlsString)
-        when {
-            Locale.getDefault().language == "ar" -> {
-                driverAbout = staticUrlsJsonObject.get(ABOUT_AR).toString()
+        driverAbout = when (Locale.getDefault().language) {
+            "ar" -> {
+                staticUrlsJsonObject.get(ABOUT_AR).toString()
             }
             else -> {
-                driverAbout = staticUrlsJsonObject.get(ABOUT_EN).toString()
+                staticUrlsJsonObject.get(ABOUT_EN).toString()
             }
         }
     }

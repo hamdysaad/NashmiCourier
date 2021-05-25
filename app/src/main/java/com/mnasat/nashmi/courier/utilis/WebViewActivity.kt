@@ -12,9 +12,7 @@ import android.view.View
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
-import kotlinx.android.synthetic.main.custom_toolbar.*
-import kotlinx.android.synthetic.main.fragment_chat.*
-import kotlinx.android.synthetic.main.layout_chat_voice_record.*
+import kotlinx.android.synthetic.main.main_toolbar.*
 import java.util.*
 
 /**
