@@ -694,4 +694,8 @@
     <string name="_100_200_sar">100-200 ريال</string>
     <string name="_200_400_sar">200-400 ريال</string>
     <string name="more_than_400_sar">أكثر من 400 ريال</string>
+    <string name="transaction_fee">عمولة التحويل(1.15%)</string>
+    <string name="no_transaction_fee">لا يوجد عمولة تحويل</string>
+    <string name="the_transaction_fee_amount_is_1_15">سيتم خصم عمولة السحب 1.15%</string>
+    <string name="max_transaction_value">حد اقصي %s ريال سعودي</string>
 </resources>

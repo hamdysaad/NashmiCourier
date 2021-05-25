@@ -290,13 +290,13 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:layout_marginBottom="25dp"
+            android:layout_marginBottom="1dp"
             android:background="@drawable/white_rounded_corners"
             android:elevation="5dp"
             android:hint="@string/example_50_sar"
-            android:inputType="number"
+            android:inputType="numberDecimal"
             android:lines="1"
-            android:maxLength="4"
+            android:maxLength="7"
             android:maxLines="1"
             android:minWidth="@dimen/_250sdp"
             android:paddingTop="10dp"
@@ -306,15 +306,32 @@
             android:textColor="@color/junglegreen"
             android:textColorHint="@color/silver_2"
             android:textSize="14sp"
+            app:layout_constraintBottom_toTopOf="@+id/tvTransactionFees"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tvStaticAmountStc" />
+
+
+        <TextView
+            android:id="@+id/tvTransactionFees"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"
+            android:text="@string/the_transaction_fee_amount_is_1_15"
+            android:textAlignment="center"
+            android:textColor="@color/medium_jungle_green"
+            android:textSize="12sp"
+            app:layout_constraintBottom_toTopOf="@+id/btnTransferStc"
+            app:layout_constraintEnd_toEndOf="@+id/etAmountStc"
+            app:layout_constraintStart_toStartOf="@+id/etAmountStc"
+            app:layout_constraintTop_toBottomOf="@+id/etAmountStc" />
+
 
         <Button
             android:id="@+id/btnTransferStc"
             android:layout_width="290dp"
             android:layout_height="45dp"
-            android:layout_marginTop="50dp"
+            android:layout_marginTop="15dp"
             android:layout_marginBottom="25dp"
             android:background="@drawable/extra_rounded_yellow_orange"
             android:paddingStart="10dp"
@@ -327,7 +344,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/etAmountStc" />
+            app:layout_constraintTop_toBottomOf="@+id/tvTransactionFees" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>

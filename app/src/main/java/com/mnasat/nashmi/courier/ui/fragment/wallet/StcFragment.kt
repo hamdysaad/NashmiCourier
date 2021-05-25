@@ -1,9 +1,12 @@
 package com.mnasat.nashmi.courier.ui.fragment.wallet
 
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.widget.addTextChangedListener
 import androidx.lifecycle.Observer
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
@@ -21,6 +24,8 @@ import com.mnasat.nashmi.courier.ui.dialogs.ClaimResponseDialog
 import com.mnasat.nashmi.courier.ui.fragment.wallet.confirmTransaction.ClaimType
 import com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.WalletViewModel
 import com.mnasat.nashmi.courier.utilis.doToast
+import com.mnasat.nashmi.courier.utilis.roundDecimal
+import kotlinx.android.synthetic.main.fragment_help.*
 import kotlinx.android.synthetic.main.fragment_stc_transfer.*
 import kotlinx.android.synthetic.main.fragment_stc_transfer.view.*
 import kotlinx.coroutines.Dispatchers
@@ -31,7 +36,7 @@ import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class StcFragment : BaseFragment() {
-
+    var amountAdded: Double? = 0.0
     val claimResponseDialog = ClaimResponseDialog()
     val mainActivityViewModel by viewModel<MainActivityViewModel>()
     private val walletViewModel by viewModel<WalletViewModel>()
@@ -44,6 +49,9 @@ class StcFragment : BaseFragment() {
 
     val profilePref by inject<ProfilePref>()
     val walletVM by sharedViewModel<WalletVM>()
+
+    var maxTransactionValue: Double? = 0.0
+    var maxFeesValue: Double? = 0.0
 
     private var walletValue: Double = 0.0
 
@@ -59,9 +67,14 @@ class StcFragment : BaseFragment() {
 
         initView()
 
+        rootview.tvTransactionFees.text = String.format(getString(R.string.the_transaction_fee_amount_is_1_15), "1.15%")
+
         observeWalletValueUpdate()
 
         observeClaimResponse()
+
+        addEditTextWatcher()
+
 //        rootview.etPhoneNumberStc.setText(PrefsUtils.getUserInfo(requireContext()).phoneNumber)
 
         btnTransferStc.setOnClickListener {
@@ -89,6 +102,38 @@ class StcFragment : BaseFragment() {
         }
     }
 
+    private fun addEditTextWatcher() {
+        rootview.etAmountStc.addTextChangedListener {
+            if (it?.toString()?.isEmpty() == true) {
+                rootview.tvTransactionFees.text = String.format(getString(R.string.the_transaction_fee_amount_is_1_15), "1.15%")
+                return@addTextChangedListener
+            }
+
+            amountAdded = it?.toString()?.toDoubleOrNull()
+
+            if ((amountAdded ?: 0.0) > (maxTransactionValue ?: 0.0)) {
+                rootview.etAmountStc.error = String.format(getString(R.string.max_transaction_value), maxTransactionValue?.toString().orEmpty())
+                rootview.etAmountStc.setText(maxTransactionValue?.toString())
+                Handler(Looper.getMainLooper()).postDelayed({
+                    rootview.etAmountStc.error = null
+                }, 1000)
+                rootview.tvTransactionFees.text = String.format(getString(R.string.the_transaction_fee_amount_is_1_15),
+                        maxFeesValue?.toString() + " ${getString(R.string.sar)}")
+                return@addTextChangedListener
+            }
+            rootview.tvTransactionFees.text = String.format(getString(R.string.the_transaction_fee_amount_is_1_15),
+                    amountAdded?.times(.115)?.roundDecimal()?.toString() + " ${getString(R.string.sar)}")
+
+        }
+    }
+
+    private fun handleTransactionFees() {
+        if (!isAdded) return
+        maxFeesValue = walletValue.times(.115).roundDecimal()
+        maxTransactionValue = walletValue - (maxFeesValue ?: 0.0)
+        rootview.etAmountStc.hint = String.format(getString(R.string.max_transaction_value), maxTransactionValue?.toString().orEmpty())
+    }
+
     private fun initView() {
         etPhoneNumberStc?.setText(profilePref.getUserInfo().phoneNumber)
     }
@@ -106,6 +151,7 @@ class StcFragment : BaseFragment() {
                 Status.SUCCESS -> {
                     walletValue = it.data?.response?.balance?.toDouble() ?: 0.0
                     tv_wallet_value_wallet_stc?.text = walletValue.toString()
+                    handleTransactionFees()
                 }
 
                 else -> showErrorMsgDialog(it.message
@@ -181,15 +227,15 @@ class StcFragment : BaseFragment() {
             return false
         }
         try {
-            if (Integer.parseInt(rootview.etAmountStc.text.toString()) == 0) {
+            if (rootview.etAmountStc?.text?.toString()?.toDoubleOrNull() ?: 0.0 == 0.0) {
                 rootview.etAmountStc.error = getString(R.string.please_insert_the_amount_to_be_transferred)
                 return false
             }
-            if (Integer.parseInt(etAmountStc.text.toString()) > 2000) {
+            if ((etAmountStc.text?.toString()?.toDoubleOrNull() ?: 0.0 )> 2000) {
                 doToast(requireContext(), getString(R.string.max_value_for_transaction))
                 return false
             }
-            if (Integer.parseInt(etAmountStc.text.toString()) > walletValue) {
+            if ((etAmountStc.text?.toString()?.toDoubleOrNull() ?: 0.0 )> walletValue) {
                 doToast(requireContext(), getString(R.string.not_enough_balance))
                 rootview.etAmountStc.error = getString(R.string.amount_cannot_be_greater_than) + " " + walletValue
                 return false
@@ -209,6 +255,7 @@ class StcFragment : BaseFragment() {
         (activity as MainActivity).navController!!.popBackStack()
         (activity as MainActivity).navController!!.navigate(R.id.walletFragment)
     }
+
 
     override fun onResume() {
         super.onResume()
