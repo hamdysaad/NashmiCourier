@@ -17,10 +17,7 @@ import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
-import com.mnasat.nashmi.courier.ui.dialogs.BottomDialogConfirmationDialog
-import com.mnasat.nashmi.courier.ui.dialogs.CLAIM_FAILED
-import com.mnasat.nashmi.courier.ui.dialogs.CLAIM_SUCCESS
-import com.mnasat.nashmi.courier.ui.dialogs.ClaimResponseDialog
+import com.mnasat.nashmi.courier.ui.dialogs.*
 import com.mnasat.nashmi.courier.ui.fragment.wallet.confirmTransaction.ClaimType
 import com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.WalletViewModel
 import com.mnasat.nashmi.courier.utilis.doToast
@@ -37,6 +34,7 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class StcFragment : BaseFragment() {
     var amountAdded: Double? = 0.0
+    var transactionFees: Double? = 0.0
     val claimResponseDialog = ClaimResponseDialog()
     val mainActivityViewModel by viewModel<MainActivityViewModel>()
     private val walletViewModel by viewModel<WalletViewModel>()
@@ -83,20 +81,29 @@ class StcFragment : BaseFragment() {
 
                 activity?.let { activity ->
                     btnTransferStc.isEnabled = false
-                    BottomDialogConfirmationDialog.showDialog(
-                            activity = activity,
-                            icon = R.drawable.ic_stc,
-                            title = activity.getString(R.string.withdraw_confirmation_title),
-                            description = String.format(activity.getString(R.string.withdraw_confirmation_desc), rootview.etAmountStc.text.toString(), rootview.etPhoneNumberStc.text.toString()),
-                            onYesClickCallback = {
-                                GlobalScope.launch(Dispatchers.Main) {
-                                    walletViewModel.claimMoney(request)
-                                }
-                            },
-                            onNoClickCallback = {
-                                btnTransferStc.isEnabled = true
-                            }
-                    )
+
+
+                    NewStcConfirmationDialog(requireActivity()).showDialog(amountAdded, transactionFees, {
+                        GlobalScope.launch(Dispatchers.Main) {
+                            walletViewModel.claimMoney(request)
+                        }
+                    }, {
+                        btnTransferStc.isEnabled = true
+                    })
+
+
+//                    BottomDialogConfirmationDialog.showDialog(
+//                            activity = activity,
+//                            icon = R.drawable.ic_stc,
+//                            title = activity.getString(R.string.withdraw_confirmation_title),
+//                            description = String.format(activity.getString(R.string.withdraw_confirmation_desc), rootview.etAmountStc.text.toString(), rootview.etPhoneNumberStc.text.toString()),
+//                            onYesClickCallback = {
+//
+//                            },
+//                            onNoClickCallback = {
+//                                btnTransferStc.isEnabled = true
+//                            }
+//                    )
                 }
             }
         }
@@ -121,8 +128,10 @@ class StcFragment : BaseFragment() {
                         maxFeesValue?.toString() + " ${getString(R.string.sar)}")
                 return@addTextChangedListener
             }
+
+            transactionFees = amountAdded?.times(.115)?.roundDecimal()
             rootview.tvTransactionFees.text = String.format(getString(R.string.the_transaction_fee_amount_is_1_15),
-                    amountAdded?.times(.115)?.roundDecimal()?.toString() + " ${getString(R.string.sar)}")
+                    transactionFees?.toString() + " ${getString(R.string.sar)}")
 
         }
     }
@@ -231,11 +240,11 @@ class StcFragment : BaseFragment() {
                 rootview.etAmountStc.error = getString(R.string.please_insert_the_amount_to_be_transferred)
                 return false
             }
-            if ((etAmountStc.text?.toString()?.toDoubleOrNull() ?: 0.0 )> 2000) {
+            if ((etAmountStc.text?.toString()?.toDoubleOrNull() ?: 0.0) > 2000) {
                 doToast(requireContext(), getString(R.string.max_value_for_transaction))
                 return false
             }
-            if ((etAmountStc.text?.toString()?.toDoubleOrNull() ?: 0.0 )> walletValue) {
+            if ((etAmountStc.text?.toString()?.toDoubleOrNull() ?: 0.0) > walletValue) {
                 doToast(requireContext(), getString(R.string.not_enough_balance))
                 rootview.etAmountStc.error = getString(R.string.amount_cannot_be_greater_than) + " " + walletValue
                 return false
