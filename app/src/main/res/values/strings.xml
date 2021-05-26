@@ -676,5 +676,8 @@
     <string name="max_transaction_value">Maximum transaction value is %s SAR</string>
     <string name="in_addition_to_transaction_fees">In addition to Transaction Fees 1.5%</string>
     <string name="final_withdrawal_amount">Final withdrawal amount</string>
+    <string name="confirm_withdrawal">Confirm withdrawal</string>
+    <string name="stc_wallet_no">Stc Wallet number</string>
+
 </resources>
 

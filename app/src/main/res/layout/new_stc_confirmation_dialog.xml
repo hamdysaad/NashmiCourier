@@ -14,7 +14,24 @@
         android:background="@drawable/logout_background"
         android:gravity="center_horizontal"
         android:orientation="vertical">
-
+        <TextView
+            android:id="@+id/tvServicesHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/services_header_bg"
+            android:elevation="5dp"
+            android:paddingStart="20dp"
+            android:paddingTop="15dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="15dp"
+            android:text="@string/confirm_withdrawal"
+            android:textAlignment="center"
+            android:textColor="@color/black"
+            android:textSize="20sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
         <ImageView
             android:id="@+id/iconIV"
@@ -40,7 +57,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/iconIV"
-            tools:text="رقم محفظة stc" />
+            android:text="@string/stc_wallet_no" />
 
         <TextView
             android:id="@+id/descTV"

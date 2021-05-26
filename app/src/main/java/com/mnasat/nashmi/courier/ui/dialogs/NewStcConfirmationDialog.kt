@@ -32,6 +32,7 @@ class NewStcConfirmationDialog(val activity: Activity) {
         dialog?.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         dialog?.btnYes?.setOnClickListener {
             yesCallback?.invoke()
+            dialog?.setOnDismissListener(null)
             dialog?.dismiss()
         }
         dialog?.btnNo?.setOnClickListener {
@@ -39,12 +40,19 @@ class NewStcConfirmationDialog(val activity: Activity) {
             dialog?.dismiss()
         }
 
+
+        dialog?.setOnDismissListener {
+            noCallback?.invoke()
+        }
+
+
     }
 
-    fun showDialog(transferAmount: Double?, transactionFees: Double?, yesCallback: (() -> Unit)?, noCallback: (() -> Unit)?) {
+    fun showDialog(phoneNumber:String? , transferAmount: Double?, transactionFees: Double?, yesCallback: (() -> Unit)?, noCallback: (() -> Unit)?) {
         this.yesCallback = yesCallback
         this.noCallback = noCallback
 
+        dialog?.descTV?.text = phoneNumber
         dialog?.tvTransferAmount?.text = "$transferAmount ${context?.getString(R.string.sar)}"
         dialog?.tvTransactionFees?.text = "$transactionFees ${context?.getString(R.string.sar)}"
         dialog?.tvFinalWithdrawalAmount?.text = "${transferAmount?.plus(transactionFees ?: 0.0)} ${context?.getString(R.string.sar)}"

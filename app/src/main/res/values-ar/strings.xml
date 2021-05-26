@@ -700,4 +700,6 @@
     <string name="max_transaction_value">حد اقصي %s ريال سعودي</string>
     <string name="in_addition_to_transaction_fees">بالاضافة الي عمولة التحويل 1.15%</string>
     <string name="final_withdrawal_amount">اجمالي قيمة السحب من المحفظة</string>
+    <string name="stc_wallet_no">رقم محفظة stc</string>
+    <string name="confirm_withdrawal">تأكيد السحب</string>
 </resources>

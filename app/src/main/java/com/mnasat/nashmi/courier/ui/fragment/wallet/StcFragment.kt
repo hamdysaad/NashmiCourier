@@ -6,12 +6,12 @@ import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.core.widget.addTextChangedListener
 import androidx.lifecycle.Observer
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.wallet.WalletVM
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.addMyCustomTextChangedListener
 import com.mnasat.nashmi.courier.model.userClaimRequest.UserClaimRequest
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
@@ -20,14 +20,13 @@ import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.*
 import com.mnasat.nashmi.courier.ui.fragment.wallet.confirmTransaction.ClaimType
 import com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.WalletViewModel
+import com.mnasat.nashmi.courier.utilis.ClickUtills
 import com.mnasat.nashmi.courier.utilis.doToast
 import com.mnasat.nashmi.courier.utilis.roundDecimal
 import kotlinx.android.synthetic.main.fragment_help.*
 import kotlinx.android.synthetic.main.fragment_stc_transfer.*
 import kotlinx.android.synthetic.main.fragment_stc_transfer.view.*
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.*
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -76,20 +75,19 @@ class StcFragment : BaseFragment() {
 //        rootview.etPhoneNumberStc.setText(PrefsUtils.getUserInfo(requireContext()).phoneNumber)
 
         btnTransferStc.setOnClickListener {
-            if (validate()) {
+            ClickUtills.canClick {
+                if (validate()) {
 
+                    activity?.let { activity ->
+                        btnTransferStc.isEnabled = false
 
-                activity?.let { activity ->
-                    btnTransferStc.isEnabled = false
-
-
-                    NewStcConfirmationDialog(requireActivity()).showDialog(amountAdded, transactionFees, {
-                        GlobalScope.launch(Dispatchers.Main) {
-                            walletViewModel.claimMoney(request)
-                        }
-                    }, {
-                        btnTransferStc.isEnabled = true
-                    })
+                        NewStcConfirmationDialog(requireActivity()).showDialog(rootview.etConfirmPhoneNumberStc.text.toString(), amountAdded, transactionFees, {
+                            GlobalScope.launch(Dispatchers.Main) {
+                                walletViewModel.claimMoney(request)
+                            }
+                        }, {
+                            btnTransferStc.isEnabled = true
+                        })
 
 
 //                    BottomDialogConfirmationDialog.showDialog(
@@ -104,16 +102,19 @@ class StcFragment : BaseFragment() {
 //                                btnTransferStc.isEnabled = true
 //                            }
 //                    )
+                    }
                 }
             }
         }
     }
 
     private fun addEditTextWatcher() {
-        rootview.etAmountStc.addTextChangedListener {
+        rootview.etAmountStc.addMyCustomTextChangedListener {
+
+
             if (it?.toString()?.isEmpty() == true) {
                 rootview.tvTransactionFees.text = String.format(getString(R.string.the_transaction_fee_amount_is_1_15), "1.15%")
-                return@addTextChangedListener
+                return@addMyCustomTextChangedListener
             }
 
             amountAdded = it?.toString()?.toDoubleOrNull()
@@ -121,17 +122,24 @@ class StcFragment : BaseFragment() {
             if ((amountAdded ?: 0.0) > (maxTransactionValue ?: 0.0)) {
                 rootview.etAmountStc.error = String.format(getString(R.string.max_transaction_value), maxTransactionValue?.toString().orEmpty())
                 rootview.etAmountStc.setText(maxTransactionValue?.toString())
+                transactionFees = maxFeesValue
+
                 Handler(Looper.getMainLooper()).postDelayed({
                     rootview.etAmountStc.error = null
                 }, 1000)
                 rootview.tvTransactionFees.text = String.format(getString(R.string.the_transaction_fee_amount_is_1_15),
                         maxFeesValue?.toString() + " ${getString(R.string.sar)}")
-                return@addTextChangedListener
+                return@addMyCustomTextChangedListener
             }
 
+
             transactionFees = amountAdded?.times(.115)?.roundDecimal()
+
+
+
             rootview.tvTransactionFees.text = String.format(getString(R.string.the_transaction_fee_amount_is_1_15),
                     transactionFees?.toString() + " ${getString(R.string.sar)}")
+
 
         }
     }
@@ -254,7 +262,7 @@ class StcFragment : BaseFragment() {
         }
 
 
-        request = UserClaimRequest(amount = Integer.parseInt(rootview.etAmountStc.text.toString()), claimType = ClaimType.STCPay.value, mobileNumber = rootview.etConfirmPhoneNumberStc.text.toString())
+        request = UserClaimRequest(amount = rootview.etAmountStc.text.toString().toDoubleOrNull(), claimType = ClaimType.STCPay.value, mobileNumber = rootview.etConfirmPhoneNumberStc.text.toString())
         return true
 
 
