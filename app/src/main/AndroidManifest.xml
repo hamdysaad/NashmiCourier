@@ -153,6 +153,7 @@
         </service>
 
 
+        <activity android:name=".ui.TestNotificationActivity"/>
         <activity android:name=".ui.activity.PendingActivity" />
         <activity android:name=".ui.activity.Test" />
         <activity

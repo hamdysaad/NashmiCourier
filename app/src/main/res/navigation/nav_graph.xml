@@ -175,11 +175,7 @@
         android:name="com.mnasat.nashmi.courier.ui.fragment.wallet.selectAccount.SelectAccountFragment"
         android:label="fragment_account_details"
         tools:layout="@layout/fragment_select_account" />
-    <fragment
-        android:id="@+id/testNotification"
-        android:name="base.shgardi.basestructure.notify_func.testNotificationsFragment.TestNotificationsFragment"
-        android:label="fragment_test_notification"
-        tools:layout="@layout/fragment_test_notifications" />
+
     <fragment
         android:id="@+id/stcFragment"
         android:name="com.mnasat.nashmi.courier.ui.fragment.wallet.StcFragment"

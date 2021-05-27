@@ -15,7 +15,6 @@ import androidx.activity.addCallback
 import androidx.core.view.isVisible
 import androidx.fragment.app.setFragmentResultListener
 import androidx.lifecycle.observe
-import base.shgardi.basestructure.App
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
@@ -27,9 +26,8 @@ import com.jakewharton.rxbinding.view.RxView
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierLogin.CourierLoginActivity
-import com.mnasat.nashmi.courier.revamp.base_integration.AppBase
+import com.mnasat.nashmi.courier.ui.TestNotificationActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
-import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.tutorial.TutorialActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeLanguageDialog
@@ -41,7 +39,6 @@ import kotlinx.android.synthetic.main.fragment_settings.view.*
 import org.json.JSONObject
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
-import timber.log.Timber
 import java.util.*
 
 
@@ -123,7 +120,7 @@ class SettingsFragment : BaseFragment() {
         }
         RxView.clicks(testNotificationsContainer).subscribe {
             if (isAdded) {
-                (requireActivity() as MainActivity).navController?.navigate(R.id.testNotification)
+                TestNotificationActivity.start(requireActivity())
 
             }
         }
