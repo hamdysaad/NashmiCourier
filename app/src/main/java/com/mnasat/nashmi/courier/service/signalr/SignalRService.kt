@@ -12,6 +12,7 @@ import com.microsoft.signalr.HubConnectionState
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.SOCKET_URL
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.service.signalr.extenstions.initialListener
+import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.socket.SOCKET_TAG
 import com.mnasat.nashmi.courier.utilis.SingleLiveEvent
 import io.reactivex.Single
@@ -42,7 +43,7 @@ open class SignalRService : KoinComponent {
     private var hubConnection: com.microsoft.signalr.HubConnection? = null
 
     val receivedOrder by lazy { SingleLiveEvent<OrderModel?>() }
-    val receiveMessage by lazy { SingleLiveEvent<JsonObject?>() }
+    val receiveMessage by lazy { SingleLiveEvent<MessageResponse?>() }
     val orderStatusUpdated by lazy { SingleLiveEvent<Resource<OrderModel?>>() }
     val orderHitMap by lazy { PublishSubject.create<JsonObject?>() }
     val orderDecline by lazy { PublishSubject.create<JsonObject?>() }

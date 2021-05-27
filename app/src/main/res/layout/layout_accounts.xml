@@ -49,11 +49,12 @@
 
             <ImageView
                 android:id="@+id/imageView8"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:scaleType="fitXY"
+                android:layout_width="150dp"
+                android:layout_height="82dp"
+                android:scaleType="centerCrop"
                 android:src="@drawable/ic_ncb"
-                app:layout_constraintBottom_toTopOf="@+id/radioButtonNcb"
+                app:layout_constraintBottom_toTopOf="@+id/typeTV"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -62,10 +63,26 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/bank_account"
+                android:textSize="12sp"
+                android:textColor="@color/taupe"
+                android:textAlignment="center"
+                app:layout_constraintBottom_toTopOf="@+id/type_no_tip"
                 app:layout_constraintEnd_toEndOf="@+id/imageView8"
                 app:layout_constraintStart_toStartOf="@+id/imageView8"
-                app:layout_constraintTop_toBottomOf="@+id/imageView8"
-                android:textAlignment="center"/>
+                app:layout_constraintTop_toBottomOf="@+id/imageView8" />
+
+            <TextView
+                android:id="@+id/type_no_tip"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/no_transaction_fee"
+                android:textColor="@color/taupe_gray"
+                android:textSize="12sp"
+                app:layout_constraintBottom_toTopOf="@+id/radioButtonNcb"
+                app:layout_constraintEnd_toEndOf="@+id/typeTV"
+                app:layout_constraintStart_toStartOf="@+id/typeTV"
+                app:layout_constraintTop_toBottomOf="@+id/typeTV" />
+
             <RadioButton
                 android:id="@+id/radioButtonNcb"
                 android:layout_width="wrap_content"
@@ -73,9 +90,9 @@
                 android:checked="false"
                 android:gravity="center"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="@+id/imageView8"
-                app:layout_constraintStart_toStartOf="@+id/imageView8"
-                app:layout_constraintTop_toBottomOf="@+id/typeTV" />
+                app:layout_constraintEnd_toEndOf="@+id/type_no_tip"
+                app:layout_constraintStart_toStartOf="@+id/type_no_tip"
+                app:layout_constraintTop_toBottomOf="@+id/type_no_tip" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -90,25 +107,39 @@
 
             <ImageView
                 android:id="@+id/imageView18"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:scaleType="fitXY"
+                android:layout_width="150dp"
+                android:layout_height="75dp"
+                android:scaleType="fitCenter"
                 android:src="@drawable/ic_stc"
-                app:layout_constraintBottom_toTopOf="@+id/radioButtonStc"
+                app:layout_constraintBottom_toTopOf="@+id/StctypeTV"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/type_tip"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/transaction_fee"
+                android:textColor="@color/taupe_gray"
+                android:textSize="12sp"
+                app:layout_constraintBottom_toTopOf="@+id/radioButtonStc"
+                app:layout_constraintEnd_toEndOf="@+id/StctypeTV"
+                app:layout_constraintStart_toStartOf="@+id/StctypeTV"
+                app:layout_constraintTop_toBottomOf="@+id/StctypeTV" />
 
             <TextView
                 android:id="@+id/StctypeTV"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/STC"
-                android:layout_marginTop="10dp"
+                android:textAlignment="center"
+                android:textColor="@color/taupe"
+                android:textSize="12sp"
+                app:layout_constraintBottom_toTopOf="@+id/type_tip"
                 app:layout_constraintEnd_toEndOf="@+id/imageView18"
                 app:layout_constraintStart_toStartOf="@+id/imageView18"
-                app:layout_constraintTop_toBottomOf="@+id/imageView18"
-                android:textAlignment="center"/>
+                app:layout_constraintTop_toBottomOf="@+id/imageView18" />
 
             <RadioButton
                 android:id="@+id/radioButtonStc"
@@ -117,9 +148,9 @@
                 android:checked="false"
                 android:gravity="center"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="@+id/imageView18"
-                app:layout_constraintStart_toStartOf="@+id/imageView18"
-                app:layout_constraintTop_toBottomOf="@+id/StctypeTV" />
+                app:layout_constraintEnd_toEndOf="@+id/type_tip"
+                app:layout_constraintStart_toStartOf="@+id/type_tip"
+                app:layout_constraintTop_toBottomOf="@+id/type_tip" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>

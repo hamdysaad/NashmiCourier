@@ -10,6 +10,7 @@ import com.microsoft.signalr.Action1
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.service.signalr.enums.SocketMethodListener
+import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.socket.SOCKET_TAG
 import timber.log.Timber
 
@@ -74,8 +75,13 @@ private fun SignalRService.orderReceived() {
 
 private fun SignalRService.receiveMessage() {
     subscribe<JsonObject>(SocketMethodListener.RECEIVE_MESSAGE.method, Action1 {
-        Timber.e("$SOCKET_TAG RECEIVE_MESSAGE listener=$it")
-        receiveMessage.postValue(it)
+        try {
+            Timber.e("$SOCKET_TAG RECEIVE_MESSAGE listener=$it")
+            val messageResponse = Gson().fromJson(it.toString() , MessageResponse::class.java)
+            receiveMessage.postValue(messageResponse)
+        }catch (ex : Exception){ex.printStackTrace()}
+
+
     })
 }
 

@@ -70,17 +70,15 @@ class AvailableServicesDialog(val activity: Activity) {
         }
 
         btnConfirm?.setOnClickListener {
-            Log.d("TestingRadio ", "stc "+radioButtonStc?.isChecked.toString())
-            Log.d("TestingRadio ", "ncb "+radioButtonNcb?.isChecked.toString())
-            if (!radioButtonNcb?.isChecked!! && !radioButtonStc?.isChecked!!) {
+            if (radioButtonNcb?.isChecked == false && radioButtonStc?.isChecked == false) {
                 doToast(activity, activity?.getString(R.string.select_service))
                 return@setOnClickListener
             }
 
-            if(radioButtonNcb?.isChecked!!)
-                (activity as MainActivity).navController!!.navigate(R.id.accountDetailsFragment)
+            if (radioButtonNcb?.isChecked!!)
+                (activity as MainActivity).navController?.navigate(R.id.accountDetailsFragment)
 
-            if(radioButtonStc?.isChecked!!)
+            if (radioButtonStc?.isChecked!!)
                 (activity as MainActivity).navController?.navigate(R.id.stcFragment)
 
             dialog?.dismiss()
@@ -91,16 +89,16 @@ class AvailableServicesDialog(val activity: Activity) {
 
     }
 
-    fun showDialog( ncb: ClaimResponse?,stc: ClaimResponse?) {
+    fun showDialog(ncb: ClaimResponse?, stc: ClaimResponse?) {
         if (ncb?.isAvailable == false)
             cl_ncb?.visibility = View.GONE
         if (stc?.isAvailable == false)
             cl_stc?.visibility = View.GONE
 
-        if(dialog?.isShowing == true) return
+        if (dialog?.isShowing == true) return
 
         if (!activity.isFinishing)
-            if(!dialog?.isShowing!!)
+            if (!dialog?.isShowing!!)
                 dialog?.show()
     }
 }

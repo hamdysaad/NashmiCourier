@@ -33,12 +33,8 @@ class ChatUnreadMessagesEventSingle(val signalRService: SignalRService) {
 
 
     /*From socket or push notification*/
-    private fun onReceiveMessage(messageJson: JsonObject?) {
-
-        messageJson ?: return
-
-        val message = Parser.getChatMessageFromJson(messageJson)
-
+    private fun onReceiveMessage(messageResponse: MessageResponse?) {
+        val message = messageResponse
         message?.orderId?.let { orderId ->
 
             val list = allMessages[orderId] ?: mutableListOf()
