@@ -147,7 +147,7 @@ class StcFragment : BaseFragment() {
     private fun handleTransactionFees() {
         if (!isAdded) return
         maxFeesValue = walletValue.times(.115).roundDecimal()
-        maxTransactionValue = walletValue - (maxFeesValue ?: 0.0)
+        maxTransactionValue = (walletValue - (maxFeesValue ?: 0.0)).roundDecimal()
         rootview.etAmountStc.hint = String.format(getString(R.string.max_transaction_value), maxTransactionValue?.toString().orEmpty())
     }
 
