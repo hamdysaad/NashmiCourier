@@ -85,7 +85,7 @@ open class NewestCourierCompleteProfileActivity : AbstractCompleteProfileActivit
                     try {
                         courierRequest?.profileImage?.delete()
                         courierRequest?.nationalityImage?.delete()
-                        courierRequest?.licenceImage?.delete()
+                        //courierRequest?.licenceImage?.delete()
                         courierRequest?.natilonalityWithProfileImage?.delete()
                     } catch (e: Exception) {
 

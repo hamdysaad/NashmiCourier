@@ -6,6 +6,7 @@
     <data>
 
     </data>
+
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -63,13 +64,14 @@
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/cl_upload_id"
-                    android:elevation="5dp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="25dp"
                     android:layout_marginTop="15dp"
+                    android:layout_marginBottom="15dp"
                     android:layout_marginEnd="25dp"
-                    android:background="@drawable/white_cornered_bg_10dp">
+                    android:background="@drawable/white_cornered_bg_10dp"
+                    android:elevation="5dp">
 
                     <TextView
                         android:id="@+id/tvUploadId"
@@ -90,84 +92,92 @@
                         app:layout_constraintTop_toTopOf="parent" />
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <View
+                <androidx.appcompat.widget.LinearLayoutCompat
                     android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginStart="25dp"
-                    android:layout_marginTop="35dp"
-                    android:layout_marginEnd="25dp"
-                    android:alpha=".4"
-                    android:background="@color/ash_grey" />
-
-                <TextView
-                    android:layout_width="wrap_content"
+                    android:visibility="gone"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="start"
-                    android:layout_marginStart="25dp"
-                    android:layout_marginTop="15dp"
-                    android:text="@string/driving_liscence"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
+                    android:orientation="vertical">
 
-                <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/ivDriverLiscence"
-                    android:layout_width="150dp"
-                    android:layout_height="100dp"
-                    android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="25dp"
-                    android:scaleType="fitXY"
-                    app:srcCompat="@drawable/ic_id_place_holder_front" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="15dp"
-                    android:text="@string/please_take_a_clear_photo_of_the_id_card_back"
-                    android:textColor="@color/trolley_grey_2"
-                    android:textSize="12sp" />
-
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:id="@+id/cl_upload_liscenece"
-                    android:layout_width="match_parent"
-                    android:elevation="5dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="25dp"
-                    android:layout_marginTop="15dp"
-                    android:layout_marginEnd="25dp"
-                    android:layout_marginBottom="25dp"
-                    android:background="@drawable/white_cornered_bg_10dp">
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="25dp"
+                        android:layout_marginTop="35dp"
+                        android:layout_marginEnd="25dp"
+                        android:alpha=".4"
+                        android:background="@color/ash_grey" />
 
                     <TextView
-                        android:id="@+id/tvUploadLicence"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:drawableStart="@drawable/orange_new_camera"
-                        android:drawablePadding="15dp"
-                        android:gravity="center_vertical"
-                        android:padding="10dp"
-                        android:text="@string/upload"
-                        android:textAllCaps="false"
-                        android:textColor="@color/outer_space"
-                        android:textSize="14sp"
-                        android:textStyle="bold"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
-                </androidx.constraintlayout.widget.ConstraintLayout>
+                        android:layout_gravity="start"
+                        android:layout_marginStart="25dp"
+                        android:layout_marginTop="15dp"
+                        android:text="@string/driving_liscence"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/ivDriverLiscence"
+                        android:layout_width="150dp"
+                        android:layout_height="100dp"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="25dp"
+                        android:scaleType="fitXY"
+                        app:srcCompat="@drawable/ic_id_place_holder_front" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="15dp"
+                        android:text="@string/please_take_a_clear_photo_of_the_id_card_back"
+                        android:textColor="@color/trolley_grey_2"
+                        android:textSize="12sp" />
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/cl_upload_liscenece"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="25dp"
+                        android:layout_marginTop="15dp"
+                        android:layout_marginEnd="25dp"
+                        android:layout_marginBottom="25dp"
+                        android:background="@drawable/white_cornered_bg_10dp"
+                        android:elevation="5dp">
+
+                        <TextView
+                            android:id="@+id/tvUploadLicence"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:drawableStart="@drawable/orange_new_camera"
+                            android:drawablePadding="15dp"
+                            android:gravity="center_vertical"
+                            android:padding="10dp"
+                            android:text="@string/upload"
+                            android:textAllCaps="false"
+                            android:textColor="@color/outer_space"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
 
 
+                </androidx.appcompat.widget.LinearLayoutCompat>
             </LinearLayout>
 
         </ScrollView>
+
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/linearLayout8"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/white"
-            android:layoutDirection="ltr"
             android:gravity="center_horizontal"
+            android:layoutDirection="ltr"
             android:orientation="horizontal"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -183,13 +193,13 @@
                 android:layout_marginEnd="25dp"
                 android:layout_marginBottom="25dp"
                 android:background="@drawable/stroke_grey"
+                android:elevation="5dp"
+                android:padding="15dp"
                 android:text="@string/back"
                 android:textAllCaps="false"
                 android:textColor="@color/black"
                 android:textSize="16sp"
                 android:textStyle="bold"
-                android:padding="15dp"
-                android:elevation="5dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@+id/btnNextFrag"
                 app:layout_constraintStart_toStartOf="parent"
@@ -200,17 +210,17 @@
                 android:id="@+id/btnNextFrag"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:elevation="5dp"
                 android:layout_marginStart="25dp"
                 android:layout_marginTop="25dp"
-                android:background="@drawable/rounded_yellow_25"
                 android:layout_marginEnd="25dp"
                 android:layout_marginBottom="25dp"
-                android:textAllCaps="false"
+                android:background="@drawable/rounded_yellow_25"
+                android:elevation="5dp"
+                android:padding="15dp"
                 android:text="@string/next"
+                android:textAllCaps="false"
                 android:textSize="16sp"
                 android:textStyle="bold"
-                android:padding="15dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/btnBackFrag"

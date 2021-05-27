@@ -46,11 +46,11 @@ class CourierCompleteProfileRepo(
                         .addFormDataPart("gender", request?.gender ?: "")
                         .addFormDataPart("areaId", request?.areaId?.toString() ?: "")
                         .addFormDataPart("cityId", request?.cityId?.toString() ?: "")
-                        .addFormDataPart(
-                            "licenceImage",
-                            request?.licenceImage?.name,
-                            RequestBody.create(MultipartBody.FORM, request?.licenceImage)
-                        )
+//                        .addFormDataPart(
+//                            "licenceImage",
+//                            request?.licenceImage?.name,
+//                            RequestBody.create(MultipartBody.FORM, request?.natilonalityWithProfileImage)
+//                        )
                         .addFormDataPart(
                             "natilonalityWithProfileImage",
                             request?.natilonalityWithProfileImage?.name,
