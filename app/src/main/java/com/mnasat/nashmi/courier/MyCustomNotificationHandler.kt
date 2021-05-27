@@ -23,6 +23,7 @@ import base.shgardi.basestructure.huawei.push_notification.ShgardiRemoteMessages
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.Gson
 import com.google.gson.JsonObject
+import com.mnasat.nashmi.courier.chat.MessageFCMModel
 import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
 import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
@@ -70,16 +71,14 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
         if (remoteMessage.data["notificationType"] == NotificationType.CHAT_MESSAGE) {
             try {
 
-                val messageJson = createChatMessageJson(remoteMessage.data["message"])
+                val messageFCMModel = Gson().fromJson(remoteMessage.data.toString() , MessageFCMModel::class.java)
 
                 SoundUtils.playReceiveChatMessageSound()
-                SignalRService.getInstance()?.receiveMessage?.postValue(messageJson)
-
+                SignalRService.getInstance()?.receiveMessage?.postValue(messageFCMModel.toMessageResponse())
                 sendNotification(context, remoteMessage)
-
                 //Send Message broadcast
                 LocalBroadcastManager.getInstance(NashmiApplication.context).sendBroadcast(Intent(NotificationType.CHAT_MESSAGE).apply {
-                    putExtra("argChatMessage", messageJson?.toString())
+                    putExtra("argChatMessage", messageFCMModel.toMessageResponse()?.toString())
                 })
 
 
@@ -461,7 +460,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
         val jsonObject = JsonObject()
 
         jsonObject.addProperty("orderId", data["OrderId"].asString)
-        jsonObject.addProperty("connectionId", data["ConnectionId"]?.asString)
+//        jsonObject.addProperty("connectionId", data["ConnectionId"]?.asString ?: "")
         jsonObject.addProperty("type", data["Type"]?.asString)
         jsonObject.addProperty("isDriver", data["IsDriver"]?.asString)
         jsonObject.addProperty("messageDate", data["MessageDate"]?.asString)
@@ -472,7 +471,6 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
         jsonObject.addProperty("imageUrl", data["ImageUrl"]?.asString)
         jsonObject.addProperty("voiceNoteUrl", data["VoiceNoteUrl"]?.asString)
         jsonObject.add("location", JsonObject().apply {
-
             addProperty("latitude", data["Latitude"]?.asString)
             addProperty("longitude", data["Longitude"]?.asString)
         })

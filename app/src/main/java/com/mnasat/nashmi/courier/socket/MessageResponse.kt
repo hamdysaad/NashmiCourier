@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.socket
 
+import com.google.gson.Gson
 import com.google.gson.annotations.Expose
 import com.google.gson.annotations.SerializedName
 import com.mnasat.nashmi.courier.data.ShgardiUserType
@@ -60,7 +61,7 @@ class MessageResponse : Serializable {
     var senderImageUrl: String? = null
 
 
-    inner class Location {
+     inner class Location {
         @SerializedName("latitude")
         @Expose
         var latitude: Double = 0.0
@@ -70,6 +71,10 @@ class MessageResponse : Serializable {
         var longitude: Double? = 0.0
     }
 
+
+    override fun toString(): String {
+        return Gson().toJson(this)
+    }
 
     companion object {
         const val TEXT = 1
