@@ -15,20 +15,29 @@
 
 
     <FrameLayout
-        android:id="@+id/include_no_internet_notifications_fragment"
+        android:id="@+id/include_no_notifications_fragment"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:visibility="gone"
-        tools:visibility="visible"
+        tools:visibility="gone"
+        android:foregroundGravity="center"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" >
 
-        <include
-            layout="@layout/layout_no_internet_connection"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />
+      <TextView
+          android:id="@+id/tv_no_data_provided"
+          android:layout_width="match_parent"
+          android:layout_height="match_parent"
+          android:textAlignment="center"
+          android:gravity="center"
+          android:layout_marginTop="10dp"
+          android:text="@string/there_are_no_notification"
+          app:layout_constraintEnd_toEndOf="parent"
+          app:layout_constraintStart_toStartOf="parent"
+          app:layout_constraintTop_toBottomOf="@id/iv_no_data_icon"
+          android:textSize="29sp"
+          android:textColor="@color/yellow_orange" />
 
     </FrameLayout>
 
