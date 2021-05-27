@@ -127,7 +127,7 @@
     <fragment
         android:id="@+id/notificationsFragment"
         android:name="com.mnasat.nashmi.courier.ui.fragment.notifications.NotificationsFragment"
-        android:label="fragment_notifications"
+        android:label="@string/notifications"
         tools:layout="@layout/fragment_notifications" />
 
     <fragment

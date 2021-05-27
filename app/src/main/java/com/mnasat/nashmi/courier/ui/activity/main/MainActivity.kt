@@ -23,6 +23,7 @@ import androidx.annotation.IdRes
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.GravityCompat
+import androidx.core.view.marginTop
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.observe
@@ -209,7 +210,6 @@ open class MainActivity : BaseActivity(),
             else
                 ibNotification.setImageResource(R.drawable.ic_nav_bell)
 
-            Log.d("dsetination ", destination.id.toString() + arguments.toString())
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {

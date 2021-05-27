@@ -11,6 +11,8 @@
     <dimen name="new_order_side_margin">50dp</dimen>
     <dimen name="nashmi_tool_bar">60dp</dimen>
     <dimen name="spacing">8dp</dimen>
+    <dimen name="toolbare_margin_top">56dp</dimen>
+
 
 
     <dimen name="speed_text_size">50sp</dimen>

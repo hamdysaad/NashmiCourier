@@ -89,15 +89,12 @@ class NotificationsFragment : BaseFragment(),
             if (it.isEmpty()) {
                 include_no_internet_notifications_fragment.visibility = View.VISIBLE
                 rv_notifications_fragments.visibility = View.GONE
-                include_no_internet_notifications_fragment.visibility = View.GONE
                 return@Observer
             }
             Timber.d( "size %s", it.size)
             mAdapterNotification.setNotifications(it)
             include_no_internet_notifications_fragment.visibility = View.GONE
             rv_notifications_fragments.visibility = View.VISIBLE
-
-            include_no_internet_notifications_fragment.visibility = View.GONE
         })
 
         model.errorSingleLiveEvent.observe(viewLifecycleOwner, Observer {

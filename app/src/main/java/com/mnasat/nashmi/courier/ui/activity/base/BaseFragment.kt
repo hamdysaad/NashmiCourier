@@ -6,7 +6,6 @@ import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.utilis.CrashlyticsUtils
 
 
-// TODO: 5/25/2021  remove this class after make other fragments implements other basefragment
 open class BaseFragment : CourierAppBaseAFragment<ViewDataBinding>() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
