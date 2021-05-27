@@ -372,18 +372,6 @@
                       </LayoutPositions>
                     </value>
                   </entry>
-                  <entry key="personalProfileFragment">
-                    <value>
-                      <LayoutPositions>
-                        <option name="myPosition">
-                          <Point>
-                            <option name="x" value="744" />
-                            <option name="y" value="12" />
-                          </Point>
-                        </option>
-                      </LayoutPositions>
-                    </value>
-                  </entry>
                   <entry key="pickupLocationFragment">
                     <value>
                       <LayoutPositions>
@@ -444,6 +432,18 @@
                     </value>
                   </entry>
                   <entry key="stcFragment">
+                    <value>
+                      <LayoutPositions>
+                        <option name="myPosition">
+                          <Point>
+                            <option name="x" value="12" />
+                            <option name="y" value="12" />
+                          </Point>
+                        </option>
+                      </LayoutPositions>
+                    </value>
+                  </entry>
+                  <entry key="testNotification">
                     <value>
                       <LayoutPositions>
                         <option name="myPosition">

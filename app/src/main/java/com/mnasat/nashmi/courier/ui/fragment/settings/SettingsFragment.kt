@@ -12,7 +12,10 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.addCallback
+import androidx.core.view.isVisible
+import androidx.fragment.app.setFragmentResultListener
 import androidx.lifecycle.observe
+import base.shgardi.basestructure.App
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
@@ -24,8 +27,9 @@ import com.jakewharton.rxbinding.view.RxView
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierLogin.CourierLoginActivity
-import com.mnasat.nashmi.courier.fcm.FCMManager
+import com.mnasat.nashmi.courier.revamp.base_integration.AppBase
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
+import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.tutorial.TutorialActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeLanguageDialog
@@ -33,9 +37,11 @@ import com.mnasat.nashmi.courier.ui.dialogs.LogoutDialog
 import com.mnasat.nashmi.courier.ui.multiple.runningOrders.RunningOrderVM
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_settings.*
+import kotlinx.android.synthetic.main.fragment_settings.view.*
 import org.json.JSONObject
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import timber.log.Timber
 import java.util.*
 
 
@@ -68,6 +74,17 @@ class SettingsFragment : BaseFragment() {
         super.onViewCreated(view, savedInstanceState)
         root.layoutDirection = setAppViewDirection()
         parseRemoteConfigStaticUrls()
+
+        setFragmentResultListener("testNotification") { requestKey, bundle ->
+            // We use a String here, but any type that can be put in a Bundle is supported
+            val result = bundle.getBoolean("notificationStatus")
+
+            try {
+                rootView.iv_notifications_not_active?.isVisible = !result
+            } catch (e: Exception) {
+            }
+        }
+
         activity?.runOnUiThread {
 
             if (Locale.getDefault().language == "en") {
@@ -83,8 +100,8 @@ class SettingsFragment : BaseFragment() {
         }
 
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
-            (activity as MainActivity).navController!!.popBackStack()
-            (activity as MainActivity).navController!!.navigate(R.id.mainFragment)
+            (activity as MainActivity).navController?.popBackStack()
+            (activity as MainActivity).navController?.navigate(R.id.mainFragment)
         })
 
         tv_version_no_setting.text = requireContext().getVersionName()
@@ -101,6 +118,12 @@ class SettingsFragment : BaseFragment() {
             if (isAdded) {
                 requireActivity().startActivity(Intent(requireActivity(), TutorialActivity::class.java)
                         .putExtra(TUTORIALS_BUNDLE, ARG_SETTING_TUTORIAL))
+
+            }
+        }
+        RxView.clicks(testNotificationsContainer).subscribe {
+            if (isAdded) {
+                (requireActivity() as MainActivity).navController?.navigate(R.id.testNotification)
 
             }
         }
@@ -191,11 +214,11 @@ class SettingsFragment : BaseFragment() {
     }
 
     private fun logout() {
-        model.logout().observe(viewLifecycleOwner ){
+        model.logout().observe(viewLifecycleOwner) {
 
             hideDialogLoading()
 
-            when(it.status){
+            when (it.status) {
 
                 Status.LOADING -> showDialogLoading()
 
@@ -218,7 +241,9 @@ class SettingsFragment : BaseFragment() {
                     }
                 }
 
-                else  -> activity?.let { it1 -> ToastUtils.showErrorToast(it1, it.message ?: getString(R.string.anErrorOccured)) }
+                else -> activity?.let { it1 ->
+                    ToastUtils.showErrorToast(it1, it.message ?: getString(R.string.anErrorOccured))
+                }
             }
         }
     }
