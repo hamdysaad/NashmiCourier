@@ -12,6 +12,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.addCallback
+import androidx.core.view.isVisible
+import androidx.fragment.app.setFragmentResultListener
 import androidx.lifecycle.observe
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
@@ -24,7 +26,7 @@ import com.jakewharton.rxbinding.view.RxView
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierLogin.CourierLoginActivity
-import com.mnasat.nashmi.courier.fcm.FCMManager
+import com.mnasat.nashmi.courier.ui.TestNotificationActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.activity.tutorial.TutorialActivity
@@ -33,6 +35,7 @@ import com.mnasat.nashmi.courier.ui.dialogs.LogoutDialog
 import com.mnasat.nashmi.courier.ui.multiple.runningOrders.RunningOrderVM
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_settings.*
+import kotlinx.android.synthetic.main.fragment_settings.view.*
 import org.json.JSONObject
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -48,11 +51,17 @@ class SettingsFragment : BaseFragment() {
         fun onSettingsFragmentInteract(type: String)
     }
 
+
+
     private var remoteConfig: FirebaseRemoteConfig? = null
     private lateinit var model: SettingViewModel
     private lateinit var rootView: View
     private var driverAbout: String? = null
     private var mListener: OnSettingsFragmentInteract? = null
+
+   companion object{
+       var instance: SettingsFragment? = null
+   }
 
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
@@ -68,6 +77,10 @@ class SettingsFragment : BaseFragment() {
         super.onViewCreated(view, savedInstanceState)
         root.layoutDirection = setAppViewDirection()
         parseRemoteConfigStaticUrls()
+
+        instance = this
+
+
         activity?.runOnUiThread {
 
             if (Locale.getDefault().language == "en") {
@@ -83,8 +96,8 @@ class SettingsFragment : BaseFragment() {
         }
 
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
-            (activity as MainActivity).navController!!.popBackStack()
-            (activity as MainActivity).navController!!.navigate(R.id.mainFragment)
+            (activity as MainActivity).navController?.popBackStack()
+            (activity as MainActivity).navController?.navigate(R.id.mainFragment)
         })
 
         tv_version_no_setting.text = requireContext().getVersionName()
@@ -101,6 +114,12 @@ class SettingsFragment : BaseFragment() {
             if (isAdded) {
                 requireActivity().startActivity(Intent(requireActivity(), TutorialActivity::class.java)
                         .putExtra(TUTORIALS_BUNDLE, ARG_SETTING_TUTORIAL))
+
+            }
+        }
+        RxView.clicks(testNotificationsContainer).subscribe {
+            if (isAdded) {
+                TestNotificationActivity.startForResult(requireActivity())
 
             }
         }
@@ -161,6 +180,14 @@ class SettingsFragment : BaseFragment() {
 
     }
 
+     fun removeNotificationIcon() {
+        try {
+            rootView.iv_notifications_not_active?.isVisible = false
+        } catch (e: Exception) {
+        }
+    }
+
+
     private fun onLogoutClick() {
 
         runningOrderVM.getRunningOrdersLd().observe(viewLifecycleOwner) {
@@ -191,11 +218,11 @@ class SettingsFragment : BaseFragment() {
     }
 
     private fun logout() {
-        model.logout().observe(viewLifecycleOwner ){
+        model.logout().observe(viewLifecycleOwner) {
 
             hideDialogLoading()
 
-            when(it.status){
+            when (it.status) {
 
                 Status.LOADING -> showDialogLoading()
 
@@ -218,7 +245,9 @@ class SettingsFragment : BaseFragment() {
                     }
                 }
 
-                else  -> activity?.let { it1 -> ToastUtils.showErrorToast(it1, it.message ?: getString(R.string.anErrorOccured)) }
+                else -> activity?.let { it1 ->
+                    ToastUtils.showErrorToast(it1, it.message ?: getString(R.string.anErrorOccured))
+                }
             }
         }
     }

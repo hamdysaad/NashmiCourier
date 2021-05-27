@@ -175,6 +175,7 @@
         android:name="com.mnasat.nashmi.courier.ui.fragment.wallet.selectAccount.SelectAccountFragment"
         android:label="fragment_account_details"
         tools:layout="@layout/fragment_select_account" />
+
     <fragment
         android:id="@+id/stcFragment"
         android:name="com.mnasat.nashmi.courier.ui.fragment.wallet.StcFragment"

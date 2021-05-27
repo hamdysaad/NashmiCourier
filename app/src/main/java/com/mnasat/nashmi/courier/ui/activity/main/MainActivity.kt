@@ -76,6 +76,7 @@ import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessFragment
 import com.mnasat.nashmi.courier.revamp.order.put_price.IssueInvoiceActivity
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
+import com.mnasat.nashmi.courier.ui.NOTIFICATION_ACTIVITY_REQUEST_CODE
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
@@ -122,7 +123,6 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 import ru.nikartm.support.ImageBadgeView
 import timber.log.Timber
 import kotlin.coroutines.CoroutineContext
-
 
 
 const val MENU_MY_BALANCE = 4
@@ -304,7 +304,7 @@ open class MainActivity : BaseActivity(),
             ReviewSuccessDialog.dialog?.dismiss()
             WaitingForReviewDialog.isShowingDismiss()
             ReviewSuccessDialog.isShowingDismiss()
-        }catch (ex : Exception){
+        } catch (ex: Exception) {
             ex.printStackTrace()
         }
 
@@ -564,7 +564,9 @@ open class MainActivity : BaseActivity(),
             dismissDialogs()
             ReviewSuccessDialog.showDialog(this, name = profilePref.getUserInfo().name,
                     image = profilePref.getUserInfo().profilePictureUrl)
-        }catch (ex : Exception){ex.printStackTrace()}
+        } catch (ex: Exception) {
+            ex.printStackTrace()
+        }
 
     }
 
@@ -1217,6 +1219,11 @@ open class MainActivity : BaseActivity(),
         if (requestCode == DRAW_OVER_OTHER_APP_PERMISSION) {
             restartApplication(this)
         }
+
+        if (requestCode == NOTIFICATION_ACTIVITY_REQUEST_CODE && resultCode == RESULT_OK) {
+            val result: Boolean? = data?.getBooleanExtra("notification_result", false)
+            if (result == true) SettingsFragment.instance?.removeNotificationIcon()
+        }
     }
 
     override fun onSupportNavigateUp(): Boolean {
@@ -1614,9 +1621,9 @@ open class MainActivity : BaseActivity(),
             context?.sendBroadcast(Intent(refreshCurrentOrdersAction).apply {})
         }
 
-        fun start(context: Context?){
+        fun start(context: Context?) {
 
-            context?.startActivity(Intent(context , MainActivity::class.java))
+            context?.startActivity(Intent(context, MainActivity::class.java))
         }
     }
 }
