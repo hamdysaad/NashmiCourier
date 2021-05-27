@@ -132,7 +132,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="10dp"
         android:layout_marginEnd="10dp"
-        app:layout_constraintBottom_toTopOf="@+id/btnOpenIdentity"
+        app:layout_constraintBottom_toBottomOf="@+id/btnOpenIdentity"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/iv_profile_picture_menu"
         app:layout_constraintTop_toTopOf="@+id/iv_profile_picture_menu">
@@ -207,6 +207,7 @@
         android:elevation="5dp"
         android:paddingStart="25dp"
         android:paddingEnd="25dp"
+        android:visibility="gone"
         android:text="@string/digital_identity"
         android:textAllCaps="false"
         android:textColor="@color/liver"
