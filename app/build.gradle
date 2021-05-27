@@ -26,6 +26,7 @@ android {
         versionName  "3.65" // 3.64
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        ndkVersion = "20.0.5594570"
 
         resConfigs "en", "ar"
 
@@ -103,6 +104,7 @@ android {
         dataBinding = true
         viewBinding = true
     }
+    ndkVersion ndkVersion
 }
 
 dependencies {
