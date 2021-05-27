@@ -5,8 +5,8 @@
     <solid android:color="@color/yellow_orange"/>
     <corners
 
-        android:topRightRadius="45dp"
-        android:topLeftRadius="45dp"
+        android:topRightRadius="20dp"
+        android:topLeftRadius="20dp"
 
         />
 

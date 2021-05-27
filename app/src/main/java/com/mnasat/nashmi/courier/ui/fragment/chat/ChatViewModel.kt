@@ -40,7 +40,7 @@ class ChatViewModel(val repo :  ChatFragmentRepo) : ViewModel() {
 
         Timber.e("receiveMessage ${it}")
 
-        val msgResponse = Parser.getChatMessageFromJson(it)
+        val msgResponse = it
 
         if (orderId == msgResponse?.orderId) {
             SoundUtils.playSendChatMessageSound()
