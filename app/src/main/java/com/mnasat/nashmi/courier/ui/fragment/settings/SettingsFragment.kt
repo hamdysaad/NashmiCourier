@@ -51,11 +51,17 @@ class SettingsFragment : BaseFragment() {
         fun onSettingsFragmentInteract(type: String)
     }
 
+
+
     private var remoteConfig: FirebaseRemoteConfig? = null
     private lateinit var model: SettingViewModel
     private lateinit var rootView: View
     private var driverAbout: String? = null
     private var mListener: OnSettingsFragmentInteract? = null
+
+   companion object{
+       var instance: SettingsFragment? = null
+   }
 
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
@@ -72,15 +78,8 @@ class SettingsFragment : BaseFragment() {
         root.layoutDirection = setAppViewDirection()
         parseRemoteConfigStaticUrls()
 
-        setFragmentResultListener("testNotification") { requestKey, bundle ->
-            // We use a String here, but any type that can be put in a Bundle is supported
-            val result = bundle.getBoolean("notificationStatus")
+        instance = this
 
-            try {
-                rootView.iv_notifications_not_active?.isVisible = !result
-            } catch (e: Exception) {
-            }
-        }
 
         activity?.runOnUiThread {
 
@@ -120,7 +119,7 @@ class SettingsFragment : BaseFragment() {
         }
         RxView.clicks(testNotificationsContainer).subscribe {
             if (isAdded) {
-                TestNotificationActivity.start(requireActivity())
+                TestNotificationActivity.startForResult(requireActivity())
 
             }
         }
@@ -180,6 +179,14 @@ class SettingsFragment : BaseFragment() {
         }
 
     }
+
+     fun removeNotificationIcon() {
+        try {
+            rootView.iv_notifications_not_active?.isVisible = false
+        } catch (e: Exception) {
+        }
+    }
+
 
     private fun onLogoutClick() {
 
