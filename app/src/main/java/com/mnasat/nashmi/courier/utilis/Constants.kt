@@ -216,10 +216,15 @@ const val FROM_MAIN_ACTIVITY = "from_main_activity"
 const val ARG_SPECIFIC_MAIN_TAB = "argMainTabs"
 
 //intercom
-val INTERCOM_API_KEY = if (QA in listOf(0, 1)) "android_sdk-2f99f73ca61c6e58235175cd2367cb3f6f5add66"
-else "android_sdk-55ad0466df81e8cc560accb9c2383e7f021a5b47"
+val INTERCOM_API_KEY = if (QA in listOf(0, 1))
+    "android_sdk-2f99f73ca61c6e58235175cd2367cb3f6f5add66" // dev or stage
+else
+    "android_sdk-066efa2d3832fbf4d08632e44a508a4e77c1b534" // "android_sdk-55ad0466df81e8cc560accb9c2383e7f021a5b47" // production
 
-val INTERCOM_APP_ID = if (QA in listOf(0, 1)) "erkb4h7s" else "cp8tj2fn"
+val INTERCOM_APP_ID = if (QA in listOf(0, 1))
+    "erkb4h7s" // DEV OR STAGE
+else
+    "romgpw6w" //"cp8tj2fn" //PROD
 
 
 
