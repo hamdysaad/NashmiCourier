@@ -348,8 +348,8 @@ dependencies {
     testImplementation "androidx.paging:paging-common:$paging_version"
 
    //  add intercom integration
-    implementation 'io.intercom.android:intercom-sdk-base:5.+'
-    implementation 'io.intercom.android:intercom-sdk:5.+'
+    implementation 'io.intercom.android:intercom-sdk-base:8.0.0'
+    implementation 'io.intercom.android:intercom-sdk:8.0.0'
 
 }
 
