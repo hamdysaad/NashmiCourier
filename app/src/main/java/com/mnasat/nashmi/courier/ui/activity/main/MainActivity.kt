@@ -572,7 +572,7 @@ open class MainActivity : BaseActivity(),
 
     private fun showUpdateProfileDialog() {
         dismissDialogs()
-        UpdateProfileDialog.showDialog(this@MainActivity, GeneralConfig.instance.forceUpdateDriverProfile) {
+        UpdateProfileDialog.showDialog(this@MainActivity, GeneralConfig.instance?.forceUpdateDriverProfile) {
             startActivity(Intent(this@MainActivity, NewestCourierCompleteProfileActivity::class.java))
         }
     }
@@ -630,7 +630,10 @@ open class MainActivity : BaseActivity(),
         val model = HomeViewModel()
         model.getGeneralConfiguration()
         model.getGeneralConfigLiveData.observe(this, Observer {
-            GeneralConfig.instance = it.response!!
+
+            it.response ?: return@Observer
+
+            GeneralConfig.instance = it.response
 
             Timber.e("loadInitialAPI: ${it.response.compensationFeature}")
             if (profilePref.oldUserNeedUpdate == true) {
@@ -645,7 +648,7 @@ open class MainActivity : BaseActivity(),
             //Getting the compensationFeature menu item
             val compensationFeatureMenuItem: MenuItem = mainNavMenu.findItem(R.id.nav_compensation)
             //Setting the visibility of the menu item
-            compensationFeatureMenuItem.isVisible = it.response.compensationFeature
+            compensationFeatureMenuItem.isVisible = it.response.compensationFeature ?: false
 
 
         })
@@ -1452,14 +1455,15 @@ open class MainActivity : BaseActivity(),
                     startActivity(Intent(this, NoInternetConnection::class.java))
 
             }
-            R.id.nav_support -> {
-                if (NetworkingUtils.isNetworkConnected) {
-                    Intercom.client().displayMessenger()
-                    //  startSupportChat(this@MainActivity, LauncherType.HOME_MENU)
-                } else
-                    startActivity(Intent(this, NoInternetConnection::class.java))
 
+            //Support
+            R.id.nav_support -> {
+                if(GeneralConfig.instance?.useIntercomeChat == true){
+                    Intercom.client().displayMessenger()
+                }else
+                    startSupportChat(this@MainActivity, LauncherType.HOME_MENU)
             }
+
             /* R.id.nav_telegram -> {
                  startSupportTelegram()
              }*/
