@@ -64,7 +64,6 @@ class NashmiApplication : LifecycleApp() {
         subscribeMainTopic()
         scheduleNetworkAlarmJob()
         addGeneralizedRxErrorHandler()
-        initInstaBug()
         integrateWithInterCome()
     }
 
@@ -77,12 +76,7 @@ class NashmiApplication : LifecycleApp() {
         }
     }
 
-    private fun initInstaBug() {
-        Instabug.Builder(this, INSTABUG_ID)
-                .setInvocationEvents(
-                        InstabugInvocationEvent.SHAKE)
-                .build()
-    }
+
 
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private fun scheduleNetworkAlarmJob() {

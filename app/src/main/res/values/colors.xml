@@ -97,6 +97,7 @@
     <color name="battleship_grey">#838383</color>
     <color name="dimgray_opcity">#546c6c6c</color>
     <color name="darkjunglegreen_3">#1f1f1f</color>
+    <color name="dark_green">#1f1f1f</color>
     <color name="snow_1">#fcfcfc</color>
     <color name="snow_2">#fdfdfd</color>
     <color name="snow_3">#f0f0f0</color>

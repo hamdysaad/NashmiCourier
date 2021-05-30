@@ -40,15 +40,15 @@ class TestNotificationActivity : BaseActivity() {
     }
 
 
-
     override fun onBackPressed() {
-       setMyResult()
+        setMyResult()
         finish()
     }
 
     private fun setMyResult() {
         setResult(Activity.RESULT_OK, Intent().apply {
-            putExtra("notification_result", notificaitonFragment.viewModel.statusPassed.value)
+            putExtra("notification_result", notificaitonFragment.viewModel.statusPassed.value?.data
+                    ?: false)
         })
     }
 }
