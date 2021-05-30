@@ -127,12 +127,12 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
             }
         }
 
-        if (GeneralConfig.instance.showPaymentType) {
+        if (GeneralConfig.instance?.showPaymentType == true) {
             tvPaymentType.text = getPaymentTypeText(orderModel.paymentType)
 //            ivPaymentMethod.setImageDrawable(setPaymentImage(orderModel?.paymentType
 //                    ?: PaymentType.Cash))
         }
-        cl_payment.visibility = if (GeneralConfig.instance.showPaymentType) View.VISIBLE else View.GONE
+        cl_payment.visibility = if (GeneralConfig.instance?.showPaymentType == true) View.VISIBLE else View.GONE
 
         // todo handle for order merchant
         if (orderModel.orderType == OrderType.MERCHANT) {
@@ -578,17 +578,14 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
 
     private fun inAcceptDistance(): Boolean {
 
-
         val orderModel = model.orderModel
 
         orderModel ?: return false
 
-
         currentLatLng ?: return false
 
-        if (GeneralConfig.instance.maxAcceptDistance == 0)
+        if (GeneralConfig.instance?.maxAcceptDistance == 0)
             return false
-
 
         val distanceToPickup = calcDistanceBetweenTwoLocations(
                 currentLatLng?.latitude,
@@ -599,8 +596,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
 
         Timber.e(distanceToPickup.toString())
 
-        return distanceToPickup <= GeneralConfig.instance.maxAcceptDistance.toFloat()
-
+        return distanceToPickup <= (GeneralConfig.instance?.maxAcceptDistance?.toFloat() ?: 0f)
     }
 
     private fun addObservers() {

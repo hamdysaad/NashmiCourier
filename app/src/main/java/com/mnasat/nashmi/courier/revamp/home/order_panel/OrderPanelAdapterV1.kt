@@ -43,7 +43,7 @@ class OrderPanelAdapterV1(
             tvPaymentType.text = getPaymentTypeText(item?.paymentType ?: PaymentType.Cash)
             //ivPaymentMethod.setImageDrawable(setPaymentImage(item?.paymentType ?: PaymentType.Cash))
 
-            cl_payment.visibility = if (GeneralConfig.instance.showPaymentType) View.VISIBLE else View.GONE
+            cl_payment.visibility = if (GeneralConfig.instance?.showPaymentType == true) View.VISIBLE else View.GONE
 
             if (item?.orderType == OrderType.MERCHANT) {
                 if (item.deliveryFee == 0.0 && item.distanceTimesR == 0.0) {
