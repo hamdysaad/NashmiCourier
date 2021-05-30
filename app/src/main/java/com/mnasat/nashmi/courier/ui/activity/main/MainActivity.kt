@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.ui.activity.main
 
 
+import android.app.Application
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -80,6 +81,7 @@ import com.mnasat.nashmi.courier.ui.NOTIFICATION_ACTIVITY_REQUEST_CODE
 import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
 import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
 import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
+import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.isAppInForeground
 import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
@@ -111,6 +113,7 @@ import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT
 import io.intercom.android.sdk.Intercom
+import io.intercom.android.sdk.push.IntercomPushClient
 import kotlinx.android.synthetic.main.courier_activity_main.*
 import kotlinx.android.synthetic.main.custom_toolbar.*
 import kotlinx.android.synthetic.main.layout_floating_support_button.*
@@ -143,6 +146,8 @@ open class MainActivity : BaseActivity(),
         BankAccountsFragment.OnBankAccountsFragmentInteractionListener,
         ComplainRunningOrder.OnComplainRunningOrderInteractionListener,
         CoroutineScope, View.OnClickListener, NavigationView.OnNavigationItemSelectedListener {
+
+    private val intercomPushClient = IntercomPushClient()
 
 
     var runningOrderFragment: RunningOrdersFragment? = null
@@ -1165,6 +1170,9 @@ open class MainActivity : BaseActivity(),
     private fun initIntercom(profile: ProfileResponse.ProfileInfo) {
         registerIntercomUser(profile.email)
         initIntercomUserData(profile)
+        FCMManager.prepareFCMToken {
+            intercomPushClient.sendTokenToIntercom((NashmiApplication.instance) as Application, it)
+        }
     }
 
 

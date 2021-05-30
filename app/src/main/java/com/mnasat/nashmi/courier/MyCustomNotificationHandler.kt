@@ -1,10 +1,7 @@
 package com.mnasat.nashmi.courier
 
 import android.annotation.SuppressLint
-import android.app.Notification
-import android.app.NotificationChannel
-import android.app.NotificationManager
-import android.app.PendingIntent
+import android.app.*
 import android.content.Context
 import android.content.Intent
 import android.graphics.BitmapFactory
@@ -33,6 +30,7 @@ import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.supportChat.model.FloatingButtonObserver
 import com.mnasat.nashmi.courier.utilis.*
+import io.intercom.android.sdk.push.IntercomPushClient
 import org.koin.core.inject
 import timber.log.Timber
 
@@ -43,19 +41,21 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
     var notificationBuilder: NotificationCompat.Builder? = null
     private val TAG = "FCM Service"
     val profilePref by inject<ProfilePref>()
+    private val intercomPushClient = IntercomPushClient()
 
 
     val signalRService: SignalRService by inject()
 
     val logoutUtils by inject<LogoutUtils>()
+
     override fun handleNotification(context: Context, remoteMessage: ShgardiRemoteMessages) {
         super.handleNotification(context, remoteMessage)
 
-        /*  //intercom notification
-          if (intercomPushClient.isIntercomPush(remoteMessage!!.data)) {
-              showIntercomNotification(remoteMessage)
-              return
-          }*/
+        //intercom notification
+        if (intercomPushClient.isIntercomPush(remoteMessage.data)) {
+            intercomPushClient.handlePush((NashmiApplication.instance) as Application, remoteMessage.data)
+            return
+        }
 
         Timber.e("onMessageReceived ${remoteMessage.data}")
 
@@ -71,7 +71,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
         if (remoteMessage.data["notificationType"] == NotificationType.CHAT_MESSAGE) {
             try {
 
-                val messageFCMModel = Gson().fromJson(remoteMessage.data.toString() , MessageFCMModel::class.java)
+                val messageFCMModel = Gson().fromJson(remoteMessage.data.toString(), MessageFCMModel::class.java)
 
                 SoundUtils.playReceiveChatMessageSound()
                 SignalRService.getInstance()?.receiveMessage?.postValue(messageFCMModel.toMessageResponse())
@@ -205,7 +205,6 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
         }
 
 
-
 //        if (remoteMessage?.data.isNotEmpty()) {
 //            Log.d(TAG, "Message data : " + remoteMessage.data)
 //            sendNotification(context, remoteMessage)
@@ -225,7 +224,8 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
         try {
             val isActivated = remoteMessage.data["isActivated"]?.toBoolean()
             val title = remoteMessage.data["title"]?.toString()
-            val message = remoteMessage.data["message"] ?: (if(isActivated == true) context.getString(R.string.user_activated)  else context.getString(R.string.user_deactived_msg) )
+            val message = remoteMessage.data["message"]
+                    ?: (if (isActivated == true) context.getString(R.string.user_activated) else context.getString(R.string.user_deactived_msg))
 
             profilePref.setUserInfo(profilePref.getUserInfo().apply {
                 this.isActivated = isActivated
@@ -294,7 +294,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
     }
 
     @SuppressLint("WrongConstant")
-    private fun sendNotification(context: Context, remoteMessage: ShgardiRemoteMessages , withSoundB : Boolean = false) {
+    private fun sendNotification(context: Context, remoteMessage: ShgardiRemoteMessages, withSoundB: Boolean = false) {
 
         var withSound = withSoundB
 
