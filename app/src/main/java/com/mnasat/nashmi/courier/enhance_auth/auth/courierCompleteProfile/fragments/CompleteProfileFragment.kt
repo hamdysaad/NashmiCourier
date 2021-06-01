@@ -58,7 +58,7 @@ class CompleteProfileFragment : BaseFragment<FragmentCompleteProfileBinding>() {
 
             setImage(
                     if (courierRequest?.profileImage != null) {
-                        if (URLUtil.isValidUrl(courierRequest?.profileImage?.toString()))
+                        if (courierRequest?.profileImage?.toString()?.contains("com.mnasat.nashmi.courier") == false)
                             NetworkConstants.getBaseUrl() + courierRequest?.profileImage.toString()
                         else courierRequest?.profileImage.toString()
 

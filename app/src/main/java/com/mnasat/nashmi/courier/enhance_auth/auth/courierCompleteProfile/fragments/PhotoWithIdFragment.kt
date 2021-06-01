@@ -2,7 +2,6 @@ package com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.fragm
 
 import android.content.Context
 import android.os.Bundle
-import android.webkit.URLUtil
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.observe
 import base.shgardi.basestructure.NetworkConstants
@@ -38,7 +37,7 @@ class PhotoWithIdFragment : BaseFragment<FragmentPhotoWithIdBinding>() {
         if (courierRequest?.natilonalityWithProfileImage != null || profilePref.getUserInfo().natilonalityWithProfileImage?.isEmpty() == false) {
             setImage(
                     if (courierRequest?.natilonalityWithProfileImage != null) {
-                        if (URLUtil.isValidUrl(courierRequest?.natilonalityWithProfileImage.toString()))
+                        if (courierRequest?.natilonalityWithProfileImage?.toString()?.contains("com.mnasat.nashmi.courier") == false)
                             NetworkConstants.getBaseUrl() + courierRequest?.natilonalityWithProfileImage.toString()
                         else
                             courierRequest?.natilonalityWithProfileImage.toString()

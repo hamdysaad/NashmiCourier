@@ -97,7 +97,7 @@ class IdentitiyCardsFragment : BaseFragment<FragmentIdentityCardsBinding>() {
         if (courierRequest?.licenceImage != null || profilePref.getUserInfo().licenseNumberPicture?.isEmpty() == false) {
             setImage(
                     if (courierRequest?.licenceImage != null) {
-                        if (URLUtil.isValidUrl(courierRequest?.licenceImage.toString()))
+                        if (courierRequest?.licenceImage?.toString()?.contains("com.mnasat.nashmi.courier") == false)
                             NetworkConstants.getBaseUrl() + courierRequest?.licenceImage.toString()
                         else courierRequest?.licenceImage.toString()
                     } else
