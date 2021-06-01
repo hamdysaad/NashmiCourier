@@ -19,6 +19,7 @@ import java.net.URL
 import android.provider.MediaStore.Images
 import java.lang.Exception
 import java.lang.RuntimeException
+import java.util.*
 
 
 fun setImage(imgPath: String?, imageView: ImageView, context: Context) {
@@ -240,4 +241,19 @@ fun getImageUri(inContext: Context, inImage: Bitmap): Uri {
     inImage.compress(Bitmap.CompressFormat.JPEG, 100, bytes)
     val path = Images.Media.insertImage(inContext.contentResolver, inImage, "Title", null)
     return Uri.parse(path)
+}
+
+fun createFileFromImage(context: Context, bitmap: Bitmap?): File? {
+    val filesDir: File = context.applicationContext.filesDir
+    val imageFile = File(filesDir, "${UUID.randomUUID()}.jpg")
+
+    val os: OutputStream
+    try {
+        os = FileOutputStream(imageFile)
+        bitmap?.compress(Bitmap.CompressFormat.JPEG, 50, os)
+        os.flush()
+        os.close()
+    } catch (e: Exception) {
+    }
+    return imageFile
 }

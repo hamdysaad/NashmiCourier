@@ -4,11 +4,13 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.base.BaseCompleteProfileViewModel
-import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.dialogs.model.FinalRegionsResponse
 import base.shgardi.basestructure.base.authentication.completeProfile.model.CompleteProfileRequest
 import base.shgardi.basestructure.data_layer.Resource
+import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.dialogs.model.FinalRegionsResponse
+import java.io.File
+import java.net.URI
 
-class CourierCompleteProfileViewModel(val mRepo: CourierCompleteProfileRepo ) : BaseCompleteProfileViewModel(mRepo) {
+class CourierCompleteProfileViewModel(val mRepo: CourierCompleteProfileRepo) : BaseCompleteProfileViewModel(mRepo) {
 
     val request = MutableLiveData<CompleteProfileRequest?>()
     val profilePref: ProfilePref = mRepo.profilePref
@@ -22,6 +24,12 @@ class CourierCompleteProfileViewModel(val mRepo: CourierCompleteProfileRepo ) : 
             //this.licenseNumber = profilePref.getUserInfo().licenseNumber
             this.cityId = profilePref.getUserInfo().cityId
             this.areaId = profilePref.getUserInfo().areaId
+            if (!profilePref.getUserInfo().profilePicturePath.isNullOrEmpty())
+                this.profileImage = File(URI(profilePref.getUserInfo().profilePicturePath).path)
+            if (!profilePref.getUserInfo().nationalIdImageUrl.isNullOrEmpty())
+                this.nationalityImage = File(URI(profilePref.getUserInfo().nationalIdImageUrl).path)
+            if (!profilePref.getUserInfo().natilonalityWithProfileImage.isNullOrEmpty())
+                this.natilonalityWithProfileImage = File(URI(profilePref.getUserInfo().natilonalityWithProfileImage).path)
         }
     }
 
