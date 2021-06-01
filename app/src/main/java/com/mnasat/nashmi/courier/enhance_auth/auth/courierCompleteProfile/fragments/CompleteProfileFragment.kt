@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Bundle
 import android.util.Patterns
 import android.view.View
+import android.webkit.URLUtil
 import androidx.lifecycle.observe
 import base.shgardi.basestructure.App_base.GENDER_FEMALE
 import base.shgardi.basestructure.App_base.GENDER_MALE
@@ -56,7 +57,12 @@ class CompleteProfileFragment : BaseFragment<FragmentCompleteProfileBinding>() {
             binding.selectedRegion = selectedRegion
 
             setImage(
-                    if (courierRequest?.profileImage != null) NetworkConstants.getBaseUrl()+courierRequest?.profileImage.toString() else profilePref.getUserInfo().profilePicturePath,
+                    if (courierRequest?.profileImage != null) {
+                        if (URLUtil.isValidUrl(courierRequest?.profileImage?.toString()))
+                            NetworkConstants.getBaseUrl() + courierRequest?.profileImage.toString()
+                        else courierRequest?.profileImage.toString()
+
+                    } else profilePref.getUserInfo().profilePicturePath,
                     binding.ivProfilePicture,
                     requireContext()
             )

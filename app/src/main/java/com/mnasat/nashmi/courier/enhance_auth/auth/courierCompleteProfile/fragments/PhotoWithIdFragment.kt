@@ -2,12 +2,12 @@ package com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.fragm
 
 import android.content.Context
 import android.os.Bundle
+import android.webkit.URLUtil
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.observe
+import base.shgardi.basestructure.NetworkConstants
 import base.shgardi.basestructure.base.BaseFragment
 import base.shgardi.basestructure.base.authentication.ProfilePref
-import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.AuthNavigationListener
-import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.CourierCompleteProfileViewModel
 import base.shgardi.basestructure.base.authentication.completeProfile.model.CompleteProfileRequest
 import base.shgardi.basestructure.utils.ImageHandlerSelection
 import base.shgardi.basestructure.utils.compressBitmap
@@ -15,6 +15,8 @@ import base.shgardi.basestructure.utils.doToast
 import base.shgardi.basestructure.utils.setImage
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentPhotoWithIdBinding
+import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.AuthNavigationListener
+import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.CourierCompleteProfileViewModel
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 
@@ -35,10 +37,15 @@ class PhotoWithIdFragment : BaseFragment<FragmentPhotoWithIdBinding>() {
 
         if (courierRequest?.natilonalityWithProfileImage != null || profilePref.getUserInfo().natilonalityWithProfileImage?.isEmpty() == false) {
             setImage(
-                if (courierRequest?.natilonalityWithProfileImage != null) courierRequest?.natilonalityWithProfileImage.toString() else
-                    profilePref.getUserInfo().natilonalityWithProfileImage,
-                binding.ivPhotoWithId,
-                requireContext()
+                    if (courierRequest?.natilonalityWithProfileImage != null) {
+                        if (URLUtil.isValidUrl(courierRequest?.natilonalityWithProfileImage.toString()))
+                            NetworkConstants.getBaseUrl() + courierRequest?.natilonalityWithProfileImage.toString()
+                        else
+                            courierRequest?.natilonalityWithProfileImage.toString()
+                    } else
+                        profilePref.getUserInfo().natilonalityWithProfileImage,
+                    binding.ivPhotoWithId,
+                    requireContext()
             )
             handleButtonNationalityWithIdSelected()
         }
@@ -46,7 +53,7 @@ class PhotoWithIdFragment : BaseFragment<FragmentPhotoWithIdBinding>() {
 
         imageHandlerSelection = ImageHandlerSelection(this, binding.ivPhotoWithId, {
             courierRequest?.natilonalityWithProfileImage = compressBitmap(
-                requireContext(), imageHandlerSelection?.getSelectedAttachmentModel()?.toBitmap()
+                    requireContext(), imageHandlerSelection?.getSelectedAttachmentModel()?.toBitmap()
                     ?: return@ImageHandlerSelection
             )
             handleButtonNationalityWithIdSelected()
@@ -75,15 +82,15 @@ class PhotoWithIdFragment : BaseFragment<FragmentPhotoWithIdBinding>() {
 
     private fun handleButtonNationalityWithIdSelected() {
         binding.clUploadPhotoWithId.background = ContextCompat.getDrawable(
-            requireContext(),
-            R.drawable.bg_outrageous_orange_10
+                requireContext(),
+                R.drawable.bg_outrageous_orange_10
         )
         binding.tvUploadPhotoWithId.text = getString(R.string.retake_photo)
         binding.tvUploadPhotoWithId.setTextColor(
-            ContextCompat.getColor(
-                requireContext(),
-                R.color.white
-            )
+                ContextCompat.getColor(
+                        requireContext(),
+                        R.color.white
+                )
         )
         binding.tvUploadPhotoWithId.setCompoundDrawables(null, null, null, null)
     }
