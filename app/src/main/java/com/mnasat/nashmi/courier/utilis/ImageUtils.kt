@@ -1,31 +1,27 @@
 package com.mnasat.nashmi.courier.utilis
 
-import android.app.Activity
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Matrix
+import android.graphics.drawable.Drawable
 import android.net.Uri
+import android.os.Build
+import android.provider.MediaStore.Images
 import android.util.Base64
 import android.webkit.URLUtil
 import android.widget.ImageView
-import com.bumptech.glide.Glide
-import com.squareup.picasso.Picasso
-import java.io.*
-import android.os.Build
-import android.provider.MediaStore
 import androidx.exifinterface.media.ExifInterface
-import java.net.URL
-import android.provider.MediaStore.Images
-import java.lang.Exception
-import java.lang.RuntimeException
+import com.bumptech.glide.Glide
+import com.bumptech.glide.request.target.CustomTarget
+import java.io.*
 import java.util.*
 
 
 fun setImage(imgPath: String?, imageView: ImageView, context: Context) {
 
     try {
-        if(imgPath.isNullOrEmpty())
+        if (imgPath.isNullOrEmpty())
             return
 
 
@@ -49,12 +45,41 @@ fun setImage(imgPath: String?, imageView: ImageView, context: Context) {
 
         Glide.with(context).load(imgFile).into(imageView)
 
-    }catch (e: Exception){
+    } catch (e: Exception) {
 
     }
 }
 
-fun encodeToBase64(bitmap: Bitmap, compressFormat: Bitmap.CompressFormat = Bitmap.CompressFormat.JPEG, quality: Int = 50,dummyValue : String): String? {
+fun extractFileFromBitmap(context: Context, bitmap: Bitmap?): File? {
+    val filesDir: File = context.applicationContext.filesDir
+    val imageFile = File(filesDir, "${UUID.randomUUID()}.jpg")
+
+    val os: OutputStream
+    try {
+        os = FileOutputStream(imageFile)
+        bitmap?.compress(Bitmap.CompressFormat.JPEG, 100, os)
+        os.flush()
+        os.close()
+    } catch (e: Exception) {
+    }
+    return imageFile
+}
+
+fun getFileFromImageView(imagePath: String?, context: Context, callback: (File?) -> Unit) {
+    Glide.with(context).asBitmap().load(imagePath).into(object : CustomTarget<Bitmap>() {
+        override fun onResourceReady(resource: Bitmap, transition: com.bumptech.glide.request.transition.Transition<in Bitmap>?) {
+            callback(extractFileFromBitmap(context, resource))
+        }
+
+        override fun onLoadCleared(placeholder: Drawable?) {
+
+        }
+
+    })
+}
+
+
+fun encodeToBase64(bitmap: Bitmap, compressFormat: Bitmap.CompressFormat = Bitmap.CompressFormat.JPEG, quality: Int = 50, dummyValue: String): String? {
     val byteArrayOS = ByteArrayOutputStream()
     bitmap.compress(compressFormat, quality, byteArrayOS)
     return Base64.encodeToString(byteArrayOS.toByteArray(), Base64.DEFAULT)
@@ -86,11 +111,13 @@ fun encodeBitmapToBase64(bitmap: Bitmap, compressFormat: Bitmap.CompressFormat =
     bitmap.compress(compressFormat, quality, byteArrayOS)
     return Base64.encodeToString(byteArrayOS.toByteArray(), Base64.DEFAULT)
 }
+
 fun finalEncodeToBase64(bitmap: Bitmap, compressFormat: Bitmap.CompressFormat = Bitmap.CompressFormat.JPEG, quality: Int = 50): String? {
     val byteArrayOS = ByteArrayOutputStream()
     bitmap.compress(compressFormat, quality, byteArrayOS)
     return Base64.encodeToString(byteArrayOS.toByteArray(), Base64.DEFAULT)
 }
+
 fun encodeToBase64(filePath: String, compressFormat: Bitmap.CompressFormat = Bitmap.CompressFormat.JPEG, quality: Int = 30): String? {
     try {
         FileInputStream(File(filePath)).use {
@@ -100,7 +127,7 @@ fun encodeToBase64(filePath: String, compressFormat: Bitmap.CompressFormat = Bit
 
     } catch (e: FileNotFoundException) {
         return null
-    } catch( e: OutOfMemoryError){
+    } catch (e: OutOfMemoryError) {
         return null
     }
 }

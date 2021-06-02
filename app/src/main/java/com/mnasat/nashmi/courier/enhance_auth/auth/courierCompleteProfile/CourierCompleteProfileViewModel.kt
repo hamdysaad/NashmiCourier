@@ -10,12 +10,16 @@ import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.dialog
 import java.io.File
 import java.net.URI
 
-class CourierCompleteProfileViewModel(val mRepo: CourierCompleteProfileRepo) : BaseCompleteProfileViewModel(mRepo) {
+open class CourierCompleteProfileViewModel(val mRepo: CourierCompleteProfileRepo) : BaseCompleteProfileViewModel(mRepo) {
 
     val request = MutableLiveData<CompleteProfileRequest?>()
     val profilePref: ProfilePref = mRepo.profilePref
 
     init {
+        initRequest()
+    }
+
+     fun initRequest() {
         request.value = CompleteProfileRequest().apply {
             this.email = profilePref.getUserInfo().email
             this.fullName = profilePref.getUserInfo().name
@@ -24,13 +28,17 @@ class CourierCompleteProfileViewModel(val mRepo: CourierCompleteProfileRepo) : B
             //this.licenseNumber = profilePref.getUserInfo().licenseNumber
             this.cityId = profilePref.getUserInfo().cityId
             this.areaId = profilePref.getUserInfo().areaId
-            if (!profilePref.getUserInfo().profilePicturePath.isNullOrEmpty())
-                this.profileImage = File(URI(profilePref.getUserInfo().profilePicturePath).path)
-            if (!profilePref.getUserInfo().nationalIdImageUrl.isNullOrEmpty())
-                this.nationalityImage = File(URI(profilePref.getUserInfo().nationalIdImageUrl).path)
-            if (!profilePref.getUserInfo().natilonalityWithProfileImage.isNullOrEmpty())
-                this.natilonalityWithProfileImage = File(URI(profilePref.getUserInfo().natilonalityWithProfileImage).path)
+            handleImages(this)
         }
+    }
+
+    open fun handleImages(completeProfileRequest: CompleteProfileRequest) {
+        if (!profilePref.getUserInfo().profilePicturePath.isNullOrEmpty())
+            completeProfileRequest.profileImage = File(URI(profilePref.getUserInfo().profilePicturePath).path)
+        if (!profilePref.getUserInfo().nationalIdImageUrl.isNullOrEmpty())
+            completeProfileRequest.nationalityImage = File(URI(profilePref.getUserInfo().nationalIdImageUrl).path)
+        if (!profilePref.getUserInfo().natilonalityWithProfileImage.isNullOrEmpty())
+            completeProfileRequest.natilonalityWithProfileImage = File(URI(profilePref.getUserInfo().natilonalityWithProfileImage).path)
     }
 
 

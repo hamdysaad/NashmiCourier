@@ -49,6 +49,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.GeneralConfig
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.NewestCourierCompleteProfileActivity
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.dialogs.WaitingForReviewDialog
+import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.NewestCourierUpdateProfileActivity
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
@@ -578,7 +579,7 @@ open class MainActivity : BaseActivity(),
     private fun showUpdateProfileDialog() {
         dismissDialogs()
         UpdateProfileDialog.showDialog(this@MainActivity, GeneralConfig.instance?.forceUpdateDriverProfile) {
-            startActivity(Intent(this@MainActivity, NewestCourierCompleteProfileActivity::class.java))
+            startActivity(Intent(this@MainActivity, NewestCourierUpdateProfileActivity::class.java))
         }
     }
 

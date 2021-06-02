@@ -85,11 +85,19 @@ import com.mnasat.nashmi.repo.remote.retrofit.dto.supportChat.SupportChatRespons
 import io.reactivex.Observable
 import io.reactivex.Single
 import kotlinx.coroutines.Deferred
+import okhttp3.RequestBody
 import retrofit2.Call
 import retrofit2.Response
 import retrofit2.http.*
 
 interface ApiEndpointInterface {
+
+    @Headers("Accept: multipart/form-data")
+    @PUT("/identity/api/2.1/Account/Driver/Profile")
+    fun updateProfileDriver(
+            @Body files: RequestBody?
+    ): LiveData<ApiResponse<String?>>
+
 
     @POST(ApiUrls.COMPLETE_PROFILE)
     fun completeProfile(@Body completeProfileRequest: CompleteProfileRequest/*, @Header("Authorization") authHeader: String*/)

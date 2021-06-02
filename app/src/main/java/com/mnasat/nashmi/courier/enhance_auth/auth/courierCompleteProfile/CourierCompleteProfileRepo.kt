@@ -20,7 +20,7 @@ import okhttp3.MultipartBody
 import okhttp3.RequestBody
 
 
-class CourierCompleteProfileRepo(
+open class CourierCompleteProfileRepo(
         val apiService: ApiService,
          BaseApiService: BaseApiService,
          contextProviders: ContextProviders,

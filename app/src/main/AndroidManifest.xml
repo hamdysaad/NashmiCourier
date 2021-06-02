@@ -175,7 +175,7 @@
         <activity android:name=".enhance_auth.auth.login_with_password.CourierLoginWithPasswordActivity"/>
         <activity android:name=".enhance_auth.CourierBaseLoginActivity"/>
         <activity android:name=".enhance_auth.auth.courierCompleteProfile.CourierCreateAccountVerificationActivity"/>
-
+        <activity android:name=".enhance_auth.auth.courierCompleteProfile.update_profile.NewestCourierUpdateProfileActivity"/>
 
         <receiver android:name=".recievers.BatteryReceiver">
             <intent-filter>

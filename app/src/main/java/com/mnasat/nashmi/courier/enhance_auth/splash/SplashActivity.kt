@@ -1,15 +1,13 @@
 package com.mnasat.nashmi.courier.enhance_auth.splash
 
 import android.app.AlertDialog
-import android.content.DialogInterface
 import android.content.Intent
 import android.os.Bundle
 import androidx.lifecycle.observe
 import base.shgardi.basestructure.base.BaseActivity
-import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivitySplashNewBinding
-import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.NewestCourierCompleteProfileActivity
+import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.NewestCourierUpdateProfileActivity
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierLogin.CourierLoginActivity
 import com.mnasat.nashmi.courier.enhance_auth.auth.create_password.CourierCreatePasswordActivity
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
@@ -59,20 +57,20 @@ class SplashActivity : BaseActivity<ActivitySplashNewBinding>() {
                 }
                 is PrepareAppErrorAction -> {
 
-                    val msg =  if(isInternetConnected(this)){
+                    val msg = if (isInternetConnected(this)) {
                         it.message ?: getString(R.string.anErrorOccured)
-                    }else
+                    } else
                         getString(R.string.no_internet_connection)
 
                     AlertDialog.Builder(this)
-                        .setMessage(msg)
-                        .setPositiveButton(R.string.retry) { p0, p1 ->
-                            prapareApp()
-                            p0.dismiss()
-                        }
-                        .setNegativeButton(R.string.close) { p0, p1 -> finish() }
-                        .create()
-                        .show()
+                            .setMessage(msg)
+                            .setPositiveButton(R.string.retry) { p0, p1 ->
+                                prapareApp()
+                                p0.dismiss()
+                            }
+                            .setNegativeButton(R.string.close) { p0, p1 -> finish() }
+                            .create()
+                            .show()
                 }
             }
 
@@ -102,7 +100,7 @@ class SplashActivity : BaseActivity<ActivitySplashNewBinding>() {
     }
 
     private fun openCompleteProfileActivity(it: PrepareAppCompleteProfileAction) {
-        NewestCourierCompleteProfileActivity.start(this, it.mobile)
+        startActivity(Intent(this@SplashActivity, NewestCourierUpdateProfileActivity::class.java))
         finish()
     }
 

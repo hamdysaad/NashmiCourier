@@ -17,6 +17,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentIdentityCardsBinding
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.AuthNavigationListener
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.CourierCompleteProfileViewModel
+import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.NewestCourierCompleteProfileActivity
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 
@@ -33,8 +34,6 @@ class IdentitiyCardsFragment : BaseFragment<FragmentIdentityCardsBinding>() {
 
 
     var courierRequest: CompleteProfileRequest? = CompleteProfileRequest()
-
-    val viewModel by sharedViewModel<CourierCompleteProfileViewModel>()
 
     override fun initUI(savedInstanceState: Bundle?) {
 
@@ -79,20 +78,35 @@ class IdentitiyCardsFragment : BaseFragment<FragmentIdentityCardsBinding>() {
 //        )
 
 
-        viewModel.request.observe(viewLifecycleOwner) {
+        getMyViewModel()?.request?.observe(viewLifecycleOwner) {
             courierRequest = it
+
+            if (courierRequest?.nationalityImage != null || profilePref.getUserInfo().nationalityImage?.isEmpty() == false) {
+                setImage(
+                        if (courierRequest?.nationalityImage != null) {
+                            if (courierRequest?.nationalityImage?.toString()?.contains("com.mnasat.nashmi.courier") == false)
+                                NetworkConstants.getBaseUrl() + courierRequest?.nationalityImage.toString()
+                            else
+                                courierRequest?.nationalityImage.toString()
+                        } else
+                            profilePref.getUserInfo().nationalityImage,
+                        binding.ivIdCard,
+                        requireContext()
+                )
+                handleButtonIdSelected()
+            }
         }
 
 
-        if (courierRequest?.nationalityImage != null || profilePref.getUserInfo().nationalityImage?.isEmpty() == false) {
-            setImage(
-                    if (courierRequest?.nationalityImage != null) courierRequest?.nationalityImage.toString() else
-                        profilePref.getUserInfo().nationalityImage,
-                    binding.ivIdCard,
-                    requireContext()
-            )
-            handleButtonIdSelected()
-        }
+//        if (courierRequest?.nationalityImage != null || profilePref.getUserInfo().nationalityImage?.isEmpty() == false) {
+//            setImage(
+//                    if (courierRequest?.nationalityImage != null) courierRequest?.nationalityImage.toString() else
+//                        profilePref.getUserInfo().nationalityImage,
+//                    binding.ivIdCard,
+//                    requireContext()
+//            )
+//            handleButtonIdSelected()
+//        }
 
         if (courierRequest?.licenceImage != null || profilePref.getUserInfo().licenseNumberPicture?.isEmpty() == false) {
             setImage(
@@ -115,7 +129,7 @@ class IdentitiyCardsFragment : BaseFragment<FragmentIdentityCardsBinding>() {
             if (!validate())
                 return@setOnClickListener
 
-            viewModel.updateRequest(courierRequest)
+            getMyViewModel()?.updateRequest(courierRequest)
             mListener?.onNavigate()
         }
 
@@ -185,6 +199,12 @@ class IdentitiyCardsFragment : BaseFragment<FragmentIdentityCardsBinding>() {
 //        }
         return true
     }
+    fun getMyViewModel(): CourierCompleteProfileViewModel? {
+        val activity = requireActivity()
+        if (activity is NewestCourierCompleteProfileActivity)
+            return activity.getCompleteProfileViewModel()
 
+        return null
+    }
 
 }
