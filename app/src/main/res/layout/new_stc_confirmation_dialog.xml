@@ -97,7 +97,7 @@
                 android:text="@string/withdrawal_amount"
                 android:textColor="@color/taupe"
                 android:textSize="14sp"
-                app:layout_constraintBottom_toTopOf="@+id/textView762"
+                app:layout_constraintBottom_toTopOf="@+id/tvTransactionVat"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -118,7 +118,7 @@
                 tools:text="444 SAR" />
 
             <TextView
-                android:id="@+id/textView762"
+                android:id="@+id/tvTransactionVat"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="5dp"
@@ -144,7 +144,7 @@
                 android:textSize="14sp"
                 app:layout_constraintBottom_toTopOf="@+id/view2"
                 app:layout_constraintEnd_toEndOf="@+id/tvTransferAmount"
-                app:layout_constraintTop_toTopOf="@+id/textView762"
+                app:layout_constraintTop_toTopOf="@+id/tvTransactionVat"
                 tools:text="5.17 SAR" />
 
             <View
@@ -155,7 +155,7 @@
                 android:layout_marginTop="15dp"
                 android:layout_marginEnd="15dp"
                 android:background="@color/grey_200"
-                app:layout_constraintTop_toBottomOf="@id/textView762" />
+                app:layout_constraintTop_toBottomOf="@id/tvTransactionVat" />
 
             <TextView
                 android:id="@+id/textView7622"
@@ -168,7 +168,7 @@
                 android:textColor="@color/taupe"
                 android:textSize="14sp"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="@+id/textView762"
+                app:layout_constraintStart_toStartOf="@+id/tvTransactionVat"
                 app:layout_constraintTop_toBottomOf="@id/view2" />
 
             <TextView
