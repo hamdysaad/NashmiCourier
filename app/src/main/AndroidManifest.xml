@@ -117,7 +117,7 @@
             android:hardwareAccelerated="true"
             android:label=""
             android:theme="@style/AppTheme.NoActionBar"
-            android:windowSoftInputMode="adjustPan" />
+            android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.activity.enablelocation.EnableLocationActivity" />
         <activity android:name=".ui.activity.nointernetconnection.NoInternetConnection" />
 
