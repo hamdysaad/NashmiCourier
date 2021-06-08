@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.ui.fragment.complain_current_order
 
 import android.content.Context
-import android.content.pm.PackageManager
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -17,14 +16,12 @@ import com.mnasat.nashmi.courier.adapters.ComplainReasonsAdapter
 import com.mnasat.nashmi.courier.adapters.RadioAdapter
 import com.mnasat.nashmi.courier.model.complain_reasons.Response
 import com.mnasat.nashmi.courier.model.complains.ComplainsModel
-import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainViewModel
+import com.mnasat.nashmi.courier.presentation.suggestcomplain.SuggestAndComplainViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.ComplainCustomDialog
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
-import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper
 import kotlinx.android.synthetic.main.layout_complain_order.*
-import pl.aprilapps.easyphotopicker.EasyImage
 import rx.android.schedulers.AndroidSchedulers
 import java.lang.Exception
 import java.util.concurrent.TimeUnit

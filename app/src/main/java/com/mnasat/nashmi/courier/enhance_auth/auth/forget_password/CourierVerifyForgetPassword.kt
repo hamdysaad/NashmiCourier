@@ -6,12 +6,9 @@ import base.shgardi.basestructure.App_base.PHONE_NUMBER
 import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.base.authentication.login.model.LoginResult
 import base.shgardi.basestructure.base.authentication.verificationActivity.AbstractVerificationActivity
-import com.mnasat.nashmi.courier.enhance_auth.auth.courierLogin.CourierLoginViewModel
-import org.koin.android.ext.android.inject
 
 class CourierVerifyForgetPassword : AbstractVerificationActivity() {
 
-    val model: CourierLoginViewModel by inject()
 
     companion object {
 

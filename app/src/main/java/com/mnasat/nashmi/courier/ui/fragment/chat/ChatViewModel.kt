@@ -5,22 +5,16 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Transformations
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.google.gson.JsonObject
-import com.mnasat.nashmi.courier.data.ChatTypes
-import com.mnasat.nashmi.courier.data.ShgardiUserType
-import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
+import com.mnasat.nashmi.courier.presentation.models.ChatTypes
+import com.mnasat.nashmi.courier.presentation.models.ShgardiUserType
 import com.mnasat.nashmi.courier.model.chat.GetChatResponse
 import com.mnasat.nashmi.courier.repo.repo.APICallResult
 import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
-import com.mnasat.nashmi.courier.socket.DRIVER_CANCEL_ORDER
 import com.mnasat.nashmi.courier.socket.MessageRequest
 import com.mnasat.nashmi.courier.socket.MessageResponse
-import com.mnasat.nashmi.courier.socket.SEND_MESSAGE_GROUP
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.DateUtils.toTimeOnly
-import io.reactivex.android.schedulers.AndroidSchedulers
-import io.reactivex.schedulers.Schedulers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import timber.log.Timber
@@ -181,7 +175,8 @@ class ChatViewModel(val repo :  ChatFragmentRepo) : ViewModel() {
                         msgResponse.senderName?.let {
                             msgResponse.senderType?.let { it1 ->
                                 Message.Builder(senderType).message(msgResponse.message!!)
-                                        .time(msgResponse.messageDate.toTimeOnly()).chatType(ChatTypes.ORDER_CHAT)
+                                        .time(msgResponse.messageDate.toTimeOnly()).chatType(
+                                        ChatTypes.ORDER_CHAT)
                                         .senderType(it1).senderName(it)
                                         .senderImage(msgResponse.senderImageUrl).build()
                             }

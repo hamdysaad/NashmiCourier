@@ -4,8 +4,8 @@ import android.os.Bundle
 import androidx.navigation.NavController
 import androidx.navigation.Navigation
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.repo.local.NotificationPrefs
-import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
+import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
+import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.utilis.ARG_COMPENSATION_ID
 import com.mnasat.nashmi.courier.utilis.NOTIFICATION_COMPENSATION_ID
 

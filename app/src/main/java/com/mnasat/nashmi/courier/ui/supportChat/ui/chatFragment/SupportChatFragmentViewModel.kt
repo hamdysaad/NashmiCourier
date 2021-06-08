@@ -2,7 +2,7 @@ package com.mnasat.nashmi.courier.ui.supportChat.ui.chatFragment
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.mnasat.nashmi.courier.data.ChatTypes
+import com.mnasat.nashmi.courier.presentation.models.ChatTypes
 import com.mnasat.nashmi.courier.model.markAsRead.MarkAsReadRequest
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.ui.fragment.chat.Message

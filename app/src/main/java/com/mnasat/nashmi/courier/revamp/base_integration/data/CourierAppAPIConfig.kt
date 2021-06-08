@@ -7,6 +7,7 @@ import base.shgardi.basestructure.interfaces.NetworkErrorHandler
 import com.google.gson.Gson
 import com.jakewharton.retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory
 import com.mnasat.nashmi.courier.BuildConfig
+import com.mnasat.nashmi.courier.data.remote.ApiService
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit

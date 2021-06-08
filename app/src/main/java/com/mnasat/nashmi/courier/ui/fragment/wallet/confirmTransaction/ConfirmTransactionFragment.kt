@@ -11,9 +11,9 @@ import base.shgardi.basestructure.wallet.WalletVM
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item
 import com.mnasat.nashmi.courier.model.userClaimRequest.UserClaimRequest
-import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
+import com.mnasat.nashmi.courier.presentation.base.BaseFragment
+import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.CLAIM_FAILED
 import com.mnasat.nashmi.courier.ui.dialogs.CLAIM_SUCCESS
 import com.mnasat.nashmi.courier.ui.dialogs.ClaimResponseDialog

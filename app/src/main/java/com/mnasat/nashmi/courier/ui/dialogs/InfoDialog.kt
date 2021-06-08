@@ -14,7 +14,7 @@ import androidx.fragment.app.Fragment
 import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.revamp.order.BuyerInfoModel
-import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
+import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.utilis.PHOTO_URL
 import com.mnasat.nashmi.courier.utilis.identityURL
 import kotlinx.android.synthetic.main.user_info_dialog_layout.*

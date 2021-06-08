@@ -3,8 +3,8 @@ package com.mnasat.nashmi.courier.service
 import base.shgardi.basestructure.App_base.auth.Auth
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
-import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.accessToken
-import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.refreshToken
+import com.mnasat.nashmi.courier.presentation.NashmiApplication.Companion.accessToken
+import com.mnasat.nashmi.courier.presentation.NashmiApplication.Companion.refreshToken
 import com.mnasat.nashmi.courier.utilis.REFRESH_TOKEN
 import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
 import com.mnasat.nashmi.repo.remote.retrofit.dto.refreshToken.RefreshTokenRequest

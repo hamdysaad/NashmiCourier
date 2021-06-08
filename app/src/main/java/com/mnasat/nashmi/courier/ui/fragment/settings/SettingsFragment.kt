@@ -22,14 +22,14 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.jakewharton.rxbinding.view.RxView
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.enhance_auth.auth.courierLogin.CourierLoginActivity
-import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.activity.suggest_complain.SuggestAndComplainActivity
-import com.mnasat.nashmi.courier.ui.activity.tutorial.TutorialActivity
+import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginActivity
+import com.mnasat.nashmi.courier.presentation.base.BaseFragment
+import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.suggestcomplain.SuggestAndComplainActivity
+import com.mnasat.nashmi.courier.presentation.tutorial.TutorialActivity
 import com.mnasat.nashmi.courier.ui.dialogs.ChangeLanguageDialog
 import com.mnasat.nashmi.courier.ui.dialogs.LogoutDialog
-import com.mnasat.nashmi.courier.ui.multiple.runningOrders.RunningOrderVM
+import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_settings.*
 import org.json.JSONObject
@@ -41,7 +41,7 @@ import java.util.*
 class SettingsFragment : BaseFragment() {
     val profilePref by inject<ProfilePref>()
 
-    private val runningOrderVM: RunningOrderVM by viewModel()
+    private val runningOrderViewModel: RunningOrderViewModel by viewModel()
 
     private var remoteConfig: FirebaseRemoteConfig? = null
     private lateinit var model: SettingViewModel
@@ -148,7 +148,7 @@ class SettingsFragment : BaseFragment() {
 
     private fun onLogoutClick() {
 
-        runningOrderVM.getRunningOrdersLd().observe(viewLifecycleOwner) {
+        runningOrderViewModel.getRunningOrdersLd().observe(viewLifecycleOwner) {
 
             hideDialogLoading()
 

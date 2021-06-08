@@ -5,7 +5,7 @@ import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.view.Window
-import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.dialogs.model.City
+import com.mnasat.nashmi.courier.domain.models.responses.City
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.dialogs.model.FinalCitiesAdapter
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.dialogs.model.Response
 import com.google.android.material.bottomsheet.BottomSheetDialog

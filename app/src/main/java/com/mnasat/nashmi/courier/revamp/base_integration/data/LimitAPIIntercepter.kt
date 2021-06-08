@@ -3,15 +3,9 @@ package com.mnasat.nashmi.courier.revamp.base_integration.data
 import android.os.CountDownTimer
 import android.os.Handler
 import android.os.Looper
-import base.shgardi.basestructure.App
-import base.shgardi.basestructure.utils.ToastUtils
-import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
-import com.mnasat.nashmi.courier.utilis.doToast
 import okhttp3.*
 import org.koin.core.KoinComponent
 import timber.log.Timber
-import java.util.*
 import kotlin.collections.HashMap
 
 class LimitAPIIntercepter  constructor(val array  : Array<LimitModel>) : Interceptor, KoinComponent {

@@ -1,10 +1,9 @@
 package com.mnasat.nashmi.courier.ui.fragment.wallet.transaction
 
 import android.os.Bundle
-import android.util.Log
 import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
+import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.TransactionItem
 import com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.TransactionType
 import com.mnasat.nashmi.courier.utilis.*

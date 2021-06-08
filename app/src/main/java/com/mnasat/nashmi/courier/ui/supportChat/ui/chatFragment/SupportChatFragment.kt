@@ -2,10 +2,8 @@ package com.mnasat.nashmi.courier.ui.supportChat.ui.chatFragment
 
 
 import android.annotation.SuppressLint
-import android.app.Activity
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.graphics.Bitmap
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.text.Editable
@@ -25,12 +23,11 @@ import base.shgardi.basestructure.utils.ImageHandlerSelection
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.data.ChatTypes
-import com.mnasat.nashmi.courier.data.OrderState
-import com.mnasat.nashmi.courier.repo.local.SupportChatPrefs
+import com.mnasat.nashmi.courier.presentation.models.ChatTypes
+import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
+import com.mnasat.nashmi.courier.presentation.base.BaseFragment
+import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.socket.MessageResponse
-import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
-import com.mnasat.nashmi.courier.ui.activity.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.ui.fragment.chat.Message
 import com.mnasat.nashmi.courier.ui.fragment.chat.MessageAdapter
 import com.mnasat.nashmi.courier.ui.supportChat.model.ReceiveMessageResponse
@@ -59,8 +56,6 @@ import kotlinx.android.synthetic.main.layout_chat_voice_record.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import pl.aprilapps.easyphotopicker.DefaultCallback
-import pl.aprilapps.easyphotopicker.EasyImage
 import java.io.File
 import java.util.*
 import kotlin.coroutines.CoroutineContext
@@ -77,7 +72,6 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
     val model by viewModels<SupportChatFragmentViewModel>()
     lateinit var socketViewModel: SupportSocketViewModel
     lateinit var dialog: com.google.android.material.bottomsheet.BottomSheetDialog
-    private lateinit var orderState: OrderState
     private var isNeedRefresh: Boolean = false
     lateinit var rootView: View
     private lateinit var mJob: Job
@@ -487,7 +481,8 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
 
             MessageResponse.VOICE -> {
                 val senderType = if (msgResponse.senderType == SenderType.DRIVER) Message.TYPE_VOICE_SEND else Message.TYPE_VOICE_RECEIVED
-                mMessages.add(Message.Builder(senderType).message(msgResponse.voiceNoteUrl).chatType(ChatTypes.SUPPORT_CHAT)
+                mMessages.add(Message.Builder(senderType).message(msgResponse.voiceNoteUrl).chatType(
+                    ChatTypes.SUPPORT_CHAT)
                         .time(msgResponse.messageDate.toTime()).build())
             }
 

@@ -10,8 +10,8 @@ import base.shgardi.basestructure.base.authentication.changePhone.ChangePhoneAct
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentPersonalProfileNewBinding
-import com.mnasat.nashmi.courier.enhance_auth.auth.changePassword.ChangePasswordActivity
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.presentation.authentications.ChangePasswordActivity
+import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.utilis.setAppViewDirection
 import com.mnasat.nashmi.courier.utilis.setImage
 import org.koin.android.ext.android.inject

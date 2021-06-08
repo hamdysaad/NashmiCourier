@@ -2,7 +2,6 @@ package com.mnasat.nashmi.courier.ui.fragment.notifications
 
 import android.content.Context
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -12,12 +11,11 @@ import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.notifications.NotificationsItem
-import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.presentation.base.BaseFragment
+import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.utilis.doToast
-import com.mnasat.nashmi.courier.utilis.isInternetConnected
-import com.mnasat.nashmi.notifications.NotificationGroupAdapter
-import com.mnasat.nashmi.notifications.NotificationItemAdapter
+import com.mnasat.nashmi.courier.presentation.notifications.NotificationGroupAdapter
+import com.mnasat.nashmi.courier.presentation.notifications.NotificationItemAdapter
 import kotlinx.android.synthetic.main.fragment_notifications.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope

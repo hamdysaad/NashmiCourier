@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.utilis
 import android.media.RingtoneManager
 import android.net.Uri
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
+import com.mnasat.nashmi.courier.presentation.NashmiApplication
 
 
 object SoundUtils {

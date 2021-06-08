@@ -4,16 +4,14 @@ package com.mnasat.nashmi.courier.utilis
 import android.annotation.SuppressLint
 import android.os.Bundle
 import androidx.core.content.ContextCompat
-import androidx.appcompat.app.AppCompatActivity
 import com.mnasat.nashmi.courier.R
 import kotlinx.android.synthetic.main.webview_policy.*
 import android.view.MenuItem
 import android.view.View
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
+import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import kotlinx.android.synthetic.main.main_toolbar.*
-import java.util.*
 
 /**
  * Desc : Activity represent custom WebView Open in the app

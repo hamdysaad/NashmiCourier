@@ -8,8 +8,8 @@ import base.shgardi.basestructure.base.authentication.login.model.LoginResult
 import base.shgardi.basestructure.base.authentication.verificationActivity.AbstractVerificationActivity
 import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.enhance_auth.auth.courierLogin.CourierLoginActivity
-import com.mnasat.nashmi.courier.enhance_auth.auth.create_password.CourierCreatePasswordActivity
+import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginActivity
+import com.mnasat.nashmi.courier.presentation.authentications.CourierCreatePasswordActivity
 
 class CourierCreateAccountVerificationActivity : AbstractVerificationActivity() {
 

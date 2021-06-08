@@ -16,8 +16,8 @@ import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.MyOrdersRecyclerAdapter
 import com.mnasat.nashmi.courier.model.my_orders.Item
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.listener.OnOrderListener
+import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.listener.OnOrderListener
 import com.mnasat.nashmi.courier.utilis.DRIVER_DOESNT_HAVE_ORDER
 import com.mnasat.nashmi.courier.utilis.DRIVER_HAS_ORDER_ASSIGNED
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils

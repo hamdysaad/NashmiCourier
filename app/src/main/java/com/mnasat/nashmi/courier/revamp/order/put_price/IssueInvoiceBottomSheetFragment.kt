@@ -9,7 +9,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.core.os.bundleOf
-import androidx.core.text.isDigitsOnly
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.FragmentManager
 import androidx.lifecycle.Observer
@@ -20,8 +19,8 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.LayoutPutPriceBinding
 import com.mnasat.nashmi.courier.model.issue_invoice.IssueInvoiceModel
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
+import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
 import com.mnasat.nashmi.courier.utilis.ClickUtills
 import com.mnasat.nashmi.courier.utilis.ORDER_ID
 import com.mnasat.nashmi.courier.utilis.doToast

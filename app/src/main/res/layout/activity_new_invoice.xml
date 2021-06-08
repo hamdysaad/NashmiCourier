@@ -7,15 +7,15 @@
 
         <variable
             name="activity"
-            type="com.mnasat.nashmi.courier.newInvoice.NewInvoiceActivity" />
+            type="com.mnasat.nashmi.courier.presentation.invoiceorder.NewInvoiceActivity" />
 
         <variable
             name="customDetails"
-            type="com.mnasat.nashmi.courier.newInvoice.model.CustomDetails" />
+            type="com.mnasat.nashmi.courier.presentation.models.CustomDetails" />
 
         <variable
             name="order"
-            type="com.mnasat.nashmi.courier.newInvoice.model.Order" />
+            type="com.mnasat.nashmi.courier.presentation.models.Order" />
 
     </data>
 

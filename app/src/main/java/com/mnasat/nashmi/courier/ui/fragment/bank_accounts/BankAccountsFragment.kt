@@ -16,9 +16,9 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item
-import com.mnasat.nashmi.courier.ui.activity.bank.BankAccountViewModel
-import com.mnasat.nashmi.courier.ui.activity.bank.CreateBankAccount
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.presentation.bankaccounts.BankAccountViewModel
+import com.mnasat.nashmi.courier.presentation.bankaccounts.CreateBankAccountActivity
+import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.ui.dialogs.DeleteBankAccountDialog
 import com.mnasat.nashmi.courier.utilis.*
 import dmax.dialog.SpotsDialog
@@ -96,7 +96,7 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
     override fun onClick(v: View?) {
         when (v) {
             btnAddAccount -> {
-                val intent = Intent(activity, CreateBankAccount::class.java)
+                val intent = Intent(activity, CreateBankAccountActivity::class.java)
                 this.startActivityForResult(intent, CREATE_BANK_ACCOUNT_REQUEST_CODE)
             }
         }

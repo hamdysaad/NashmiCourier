@@ -1,7 +1,8 @@
-package com.mnasat.nashmi.model.chat_support.chat_sessions
+package com.mnasat.nashmi.courier.model.chat_support.chat_sessions
 
 import com.google.gson.annotations.Expose
 import com.google.gson.annotations.SerializedName
+import com.mnasat.nashmi.model.chat_support.chat_sessions.Response
 import java.io.Serializable
 
 class ChatSessionsResponse : Serializable {

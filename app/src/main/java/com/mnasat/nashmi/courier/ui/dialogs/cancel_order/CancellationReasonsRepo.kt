@@ -2,14 +2,6 @@ package com.mnasat.nashmi.courier.ui.dialogs.cancel_order
 
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.repo.BaseRepository
-import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
-import com.mnasat.nashmi.courier.utilis.TIMEOUT
-import kotlinx.coroutines.TimeoutCancellationException
-import kotlinx.coroutines.withTimeout
-import java.net.ConnectException
-import java.net.UnknownHostException
-import javax.net.ssl.SSLException
-import javax.net.ssl.SSLHandshakeException
 
 
 class CancellationReasonsRepo : BaseRepository() {

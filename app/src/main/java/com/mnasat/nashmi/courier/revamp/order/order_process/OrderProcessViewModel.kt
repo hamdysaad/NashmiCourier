@@ -5,27 +5,15 @@ import androidx.lifecycle.Transformations
 import androidx.lifecycle.ViewModel
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
-import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.model.ShowUserConfirmedModel
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
-import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.model.rate.RateUserResponse
-import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.revamp.order.OrderItemModel
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.OrderProcess
 import com.mnasat.nashmi.courier.revamp.order.OrderRepo
-import com.mnasat.nashmi.courier.socket.MessageResponse
-import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
-import com.mnasat.nashmi.courier.ui.multiple.runningOrders.MessageChatBadge
 import com.mnasat.nashmi.courier.utilis.Parser
-import com.mnasat.nashmi.courier.utilis.SingleLiveEvent
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.launch
-import retrofit2.Response
 import timber.log.Timber
 
 

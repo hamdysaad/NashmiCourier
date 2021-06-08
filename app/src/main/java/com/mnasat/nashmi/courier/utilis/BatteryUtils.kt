@@ -7,10 +7,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.os.BatteryManager
 import android.os.Build
-import android.util.Log
-import android.widget.TextView
 import com.mnasat.nashmi.courier.recievers.BatteryReceiver
-import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 
 
 class BatteryUtils {

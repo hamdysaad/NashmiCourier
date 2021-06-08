@@ -2,13 +2,8 @@ package com.mnasat.nashmi.courier.ui.dialogs.cancel_order
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
 import com.mnasat.nashmi.courier.model.cancellation_reason.CancellationReasonResponse
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.launch
-import retrofit2.Response
 
 class CancellationReasonsViewModel : ViewModel() {
     private var myJob: Job? = null

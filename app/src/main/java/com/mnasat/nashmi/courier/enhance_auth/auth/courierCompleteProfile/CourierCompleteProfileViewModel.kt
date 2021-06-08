@@ -4,11 +4,12 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.base.BaseCompleteProfileViewModel
-import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.dialogs.model.FinalRegionsResponse
 import base.shgardi.basestructure.base.authentication.completeProfile.model.CompleteProfileRequest
 import base.shgardi.basestructure.data_layer.Resource
+import com.mnasat.nashmi.courier.domain.models.responses.FinalRegionsResponse
 
-class CourierCompleteProfileViewModel(val mRepo: CourierCompleteProfileRepo ) : BaseCompleteProfileViewModel(mRepo) {
+class CourierCompleteProfileViewModel(val mRepo: CourierCompleteProfileRepo) :
+    BaseCompleteProfileViewModel(mRepo) {
 
     val request = MutableLiveData<CompleteProfileRequest?>()
     val profilePref: ProfilePref = mRepo.profilePref

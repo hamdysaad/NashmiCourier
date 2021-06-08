@@ -4,7 +4,6 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.pm.PackageManager
 import android.location.Location
-import android.util.Log
 import android.widget.Toast
 import androidx.core.app.ActivityCompat
 import androidx.lifecycle.MutableLiveData
@@ -12,7 +11,6 @@ import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.google.android.gms.location.*
 import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.recievers.BatteryReceiver
-import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 
 class LocationUtils {
 

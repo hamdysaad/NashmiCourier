@@ -4,8 +4,8 @@ import android.content.Context
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter.HIGHEST_PRICE
-import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter.NEARBY
+import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.HIGHEST_PRICE
+import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.NEARBY
 
 
 fun setTapsBackground(activeView: TextView, dimmedView: TextView,type: Int ,activity: Context) {

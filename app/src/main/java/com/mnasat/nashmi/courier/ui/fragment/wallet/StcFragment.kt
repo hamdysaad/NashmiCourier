@@ -13,10 +13,10 @@ import base.shgardi.basestructure.wallet.WalletVM
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.addMyCustomTextChangedListener
 import com.mnasat.nashmi.courier.model.userClaimRequest.UserClaimRequest
-import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
-import com.mnasat.nashmi.courier.ui.activity.main.SharedViewModel
+import com.mnasat.nashmi.courier.presentation.base.BaseFragment
+import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
+import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.*
 import com.mnasat.nashmi.courier.ui.fragment.wallet.confirmTransaction.ClaimType
 import com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.WalletViewModel

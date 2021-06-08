@@ -5,10 +5,10 @@ import android.view.View
 import androidx.lifecycle.Observer
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.revamp.home.map.MapHomeFragment
+import com.mnasat.nashmi.courier.presentation.home.map.MapHomeFragment
 import com.mnasat.nashmi.courier.revamp.order.OrderType
 import com.mnasat.nashmi.courier.revamp.order.order_details.OrderDetailsViewModel
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.DELIVERY_FEE_ORDER_INTEGRATION
 import com.mnasat.nashmi.courier.utilis.ORDER_ID_LIST_QUEUE

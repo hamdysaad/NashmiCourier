@@ -11,11 +11,10 @@ import base.shgardi.basestructure.huawei.push_notification.PushNotificationHandl
 import base.shgardi.basestructure.localization.LocaleHelper
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.MyCustomNotificationHandler
-import com.mnasat.nashmi.courier.fcm.FCMManager
+import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.revamp.base_integration.coin.appModule
 import com.mnasat.nashmi.courier.revamp.base_integration.coin.repoModule
 import com.mnasat.nashmi.courier.revamp.base_integration.coin.viewModelModule
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.LogoutUtils
 import org.koin.android.ext.android.inject
 import org.koin.core.module.Module

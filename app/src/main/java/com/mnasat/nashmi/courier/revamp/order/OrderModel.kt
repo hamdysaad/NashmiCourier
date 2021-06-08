@@ -10,7 +10,7 @@ import com.mnasat.nashmi.courier.PriceRanges.RangeA
 import com.mnasat.nashmi.courier.PriceRanges.RangeB
 import com.mnasat.nashmi.courier.PriceRanges.RangeC
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.data.PaymentType
+import com.mnasat.nashmi.courier.presentation.models.PaymentType
 import com.mnasat.nashmi.courier.utilis.calcDistanceBetweenTwoLocations
 import com.mnasat.nashmi.courier.utilis.roundDecimal
 import kotlinx.android.parcel.Parcelize
@@ -214,7 +214,7 @@ open class OrderModel(
 
     fun setupDeliveryFee(context: Context?, tvDeliveryFee: TextView?, tvSar: TextView?) {
 
-        if (orderType == com.mnasat.nashmi.courier.data.OrderType.MERCHANT && deliveryFee == 0.0 && distanceTimesR == 0.0) {
+        if (orderType == com.mnasat.nashmi.courier.presentation.models.OrderType.MERCHANT && deliveryFee == 0.0 && distanceTimesR == 0.0) {
             tvDeliveryFee?.text = context?.getString(R.string.to_be_determined)
             tvSar?.visibility = View.GONE
         } else {
@@ -226,15 +226,15 @@ open class OrderModel(
 
 
         /*when (orderType) {
-            com.mnasat.nashmi.courier.data.OrderType.FOOD,
-            com.mnasat.nashmi.courier.data.OrderType.INTEGRATION,
-            com.mnasat.nashmi.courier.data.OrderType.SYSTEM_INTEGRATION,
-            com.mnasat.nashmi.courier.data.OrderType.SYSTEM_INTEGRATION_CASH -> {
+            com.mnasat.nashmi.courier.presentation.models.OrderType.FOOD,
+            com.mnasat.nashmi.courier.presentation.models.OrderType.INTEGRATION,
+            com.mnasat.nashmi.courier.presentation.models.OrderType.SYSTEM_INTEGRATION,
+            com.mnasat.nashmi.courier.presentation.models.OrderType.SYSTEM_INTEGRATION_CASH -> {
                 tvDeliveryFee?.text = (deliveryFee ?: 0f).toString()
                 tvDeliveryFee?.textSize = 26f
                 tvSar?.visibility = View.VISIBLE
             }
-            com.mnasat.nashmi.courier.data.OrderType.MERCHANT -> {
+            com.mnasat.nashmi.courier.presentation.models.OrderType.MERCHANT -> {
                 if (deliveryFee == 0.0 && distance == 0.0) {
                     tvDeliveryFee?.text = context?.getString(R.string.to_be_determined)
                     tvDeliveryFee?.textSize = 16f
@@ -264,10 +264,11 @@ open class OrderModel(
     }
 
     fun getFinalTotal(mContext: Context?): String? {
-        return if (orderType in listOf(com.mnasat.nashmi.courier.data.OrderType.SYSTEM_INTEGRATION,
-                        com.mnasat.nashmi.courier.data.OrderType.SYSTEM_INTEGRATION_CASH,
-                        com.mnasat.nashmi.courier.data.OrderType.SYSTEM_INTEGRATION_SILENT,
-                        com.mnasat.nashmi.courier.data.OrderType.SYSTEM_INTEGRATION_CASH_SILENT)
+        return if (orderType in listOf(
+                com.mnasat.nashmi.courier.presentation.models.OrderType.SYSTEM_INTEGRATION,
+                        com.mnasat.nashmi.courier.presentation.models.OrderType.SYSTEM_INTEGRATION_CASH,
+                        com.mnasat.nashmi.courier.presentation.models.OrderType.SYSTEM_INTEGRATION_SILENT,
+                        com.mnasat.nashmi.courier.presentation.models.OrderType.SYSTEM_INTEGRATION_CASH_SILENT)
                 && (finalTotalR == null || finalTotalR == 0.0)
                 || (orderType == OrderType.FOOD.type) && (paymentType in listOf(PaymentType.NWallet, PaymentType.Online))) {
 

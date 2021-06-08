@@ -9,21 +9,18 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.paging.PagingDataAdapter
 import androidx.recyclerview.widget.DiffUtil
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.data.OrderType
+import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.model.my_orders.Item
-import com.mnasat.nashmi.courier.model.my_orders.Response
-import com.mnasat.nashmi.courier.ui.listener.OnOrderListener
+import com.mnasat.nashmi.courier.presentation.listener.OnOrderListener
 import com.mnasat.nashmi.courier.utilis.DateUtils.convertDateToDay
 import com.mnasat.nashmi.courier.utilis.DateUtils.convertDateToMonth
 import kotlinx.android.synthetic.main.my_orders_list_item.view.*
 import kotlinx.android.synthetic.main.my_wallet_list_item.view.tvPrice
-import java.util.ArrayList
 
 /**
  * Created by shehab on 1/29/2018.

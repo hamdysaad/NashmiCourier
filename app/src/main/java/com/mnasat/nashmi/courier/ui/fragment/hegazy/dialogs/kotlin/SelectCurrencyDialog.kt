@@ -11,7 +11,7 @@ import android.view.ViewGroup
 import android.view.Window
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.adapters.currency.CurrencyAdapter
+import com.mnasat.nashmi.courier.presentation.currency.CurrencyAdapter
 import com.mnasat.nashmi.courier.model.currency.CurrenciesResponse
 import kotlinx.android.synthetic.main.dialog_select_currency.*
 

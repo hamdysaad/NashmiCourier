@@ -9,7 +9,6 @@ import base.shgardi.basestructure.huawei.location_handler.LocationPermissionHand
 import base.shgardi.basestructure.huawei.location_handler.UpdateLocationHandler
 import base.shgardi.basestructure.localization.LocaleHelper
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.checkInternet
 import com.mnasat.nashmi.courier.utilis.doToast
 import kotlinx.coroutines.Dispatchers

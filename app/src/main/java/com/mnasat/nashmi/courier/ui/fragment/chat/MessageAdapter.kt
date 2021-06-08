@@ -18,8 +18,8 @@ import android.widget.TextView
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.data.ChatTypes
-import com.mnasat.nashmi.courier.data.ShgardiUserType
+import com.mnasat.nashmi.courier.presentation.models.ChatTypes
+import com.mnasat.nashmi.courier.presentation.models.ShgardiUserType
 import com.mnasat.nashmi.courier.ui.fragment.chat.Message.Companion.TYPE_TEXT_SENT
 import com.mnasat.nashmi.courier.ui.fragment.chat.Message.Companion.TYPE_VOICE_SEND
 import com.mnasat.nashmi.courier.ui.supportChat.ui.utils.RecordHelper

@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.ui.supportChat.ui.sessionFragment
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
-import com.mnasat.nashmi.model.chat_support.chat_sessions.ChatSessionsResponse
+import com.mnasat.nashmi.courier.model.chat_support.chat_sessions.ChatSessionsResponse
 import io.reactivex.Observer
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable

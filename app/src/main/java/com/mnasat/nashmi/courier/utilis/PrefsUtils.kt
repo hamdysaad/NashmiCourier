@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.utilis
 import androidx.lifecycle.MutableLiveData
 import android.content.Context
 import android.content.SharedPreferences
-import com.mnasat.nashmi.courier.data.User
+import com.mnasat.nashmi.courier.presentation.models.User
 
 class PrefsUtils {
     companion object {

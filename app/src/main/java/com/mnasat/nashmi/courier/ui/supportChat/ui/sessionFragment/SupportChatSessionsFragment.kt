@@ -13,14 +13,14 @@ import androidx.lifecycle.ViewModelProviders
 import androidx.navigation.Navigation
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.data.ChatMessageType
-import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
+import com.mnasat.nashmi.courier.presentation.models.ChatMessageType
+import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.supportChat.model.SessionStatus
 import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.SupportSocketViewModel
 import com.mnasat.nashmi.courier.utilis.CHAT_SESSION_DATA
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import com.mnasat.nashmi.courier.utilis.Parser
-import com.mnasat.nashmi.model.chat_support.chat_sessions.ChatSessionsResponse
+import com.mnasat.nashmi.courier.model.chat_support.chat_sessions.ChatSessionsResponse
 import com.mnasat.nashmi.model.chat_support.chat_sessions.Response
 import com.xwray.groupie.GroupAdapter
 import com.xwray.groupie.ViewHolder

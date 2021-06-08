@@ -5,8 +5,7 @@ import android.content.Context.VIBRATOR_SERVICE
 import android.os.Build
 import android.os.VibrationEffect
 import android.os.Vibrator
-import androidx.core.content.ContextCompat.getSystemService
-import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
+
 class VibrationUtils {
     companion object{
         fun playVibration(context: Context,time: Long ) {

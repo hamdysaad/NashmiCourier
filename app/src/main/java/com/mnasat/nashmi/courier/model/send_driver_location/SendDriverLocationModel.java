@@ -1,11 +1,10 @@
 
 package com.mnasat.nashmi.courier.model.send_driver_location;
 
-import android.location.Location;
-
-import java.io.Serializable;
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
+
+import java.io.Serializable;
 
 public class SendDriverLocationModel implements Serializable
 {

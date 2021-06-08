@@ -9,7 +9,7 @@ import androidx.core.app.NotificationManagerCompat
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.messaging.RemoteMessage
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
+import com.mnasat.nashmi.courier.presentation.NashmiApplication
 import com.mnasat.nashmi.courier.utilis.NotificationType.INTERCOM_NOTIFICATION
 /*import io.intercom.android.sdk.Intercom
 import io.intercom.android.sdk.identity.Registration*/

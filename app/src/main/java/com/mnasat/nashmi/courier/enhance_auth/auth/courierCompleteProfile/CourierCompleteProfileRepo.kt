@@ -6,27 +6,27 @@ import base.shgardi.basestructure.App_base.auth.Auth
 import base.shgardi.basestructure.App_base.data.BaseApiService
 import base.shgardi.basestructure.base.authentication.AuthRepo
 import base.shgardi.basestructure.base.authentication.ProfilePref
-import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.dialogs.model.FinalRegionsResponse
-import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.dialogs.model.nationIdResponse.NationalIdResponse
+import com.mnasat.nashmi.courier.domain.models.responses.NationalIdResponse
 import base.shgardi.basestructure.base.authentication.completeProfile.model.CompleteProfileRequest
 import base.shgardi.basestructure.base.authentication.completeProfile.model.CompleteProfileResponse
 import base.shgardi.basestructure.data_layer.ApiResponse
 import base.shgardi.basestructure.data_layer.ContextProviders
 import base.shgardi.basestructure.data_layer.NetworkBoundResource
 import base.shgardi.basestructure.data_layer.Resource
-import com.mnasat.nashmi.courier.revamp.base_integration.data.ApiService
+import com.mnasat.nashmi.courier.data.remote.ApiService
+import com.mnasat.nashmi.courier.domain.models.responses.FinalRegionsResponse
 import com.mnasat.nashmi.courier.ui.fragment.personalprofile.model.DriverAreaCityResponse
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
 
 
 class CourierCompleteProfileRepo(
-        val apiService: ApiService,
-         BaseApiService: BaseApiService,
-         contextProviders: ContextProviders,
-         auth: Auth,
-        profilePref: ProfilePref,
-        app:App) : AuthRepo(auth ,BaseApiService , profilePref , contextProviders , app) {
+    val apiService: ApiService,
+    BaseApiService: BaseApiService,
+    contextProviders: ContextProviders,
+    auth: Auth,
+    profilePref: ProfilePref,
+    app:App) : AuthRepo(auth ,BaseApiService , profilePref , contextProviders , app) {
 
    override fun completeProfile(user: Any?): LiveData<Resource<CompleteProfileResponse?>> {
         return object : NetworkBoundResource<CompleteProfileResponse?, CompleteProfileResponse?>(

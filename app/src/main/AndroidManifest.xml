@@ -28,7 +28,7 @@
 
 
     <application
-        android:name=".ui.activity.base.NashmiApplication"
+        android:name=".presentation.NashmiApplication"
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name2"
@@ -41,7 +41,7 @@
         tools:ignore="GoogleAppIndexingWarning"
         tools:replace="android:allowBackup,android:label"
         tools:targetApi="n">
-        <activity android:name=".newInvoice.NewInvoiceActivity">
+        <activity android:name=".presentation.invoiceorder.NewInvoiceActivity">
 
         </activity>
         <activity
@@ -67,10 +67,10 @@
             android:name="com.google.firebase.messaging.default_notification_color"
             android:resource="@color/colorAccent" />
 
-        <activity android:name=".ui.activity.bank.CreateBankAccount" />
-        <activity android:name=".ui.activity.photoviewer.PhotoViewActivity" />
-        <activity android:name=".ui.activity.suggest_complain.SuggestAndComplainActivity" />
-        <activity android:name=".ui.activity.LocationPermissionActivity" />
+        <activity android:name=".presentation.bankaccounts.CreateBankAccountActivity" />
+        <activity android:name=".presentation.photoviewer.PhotoViewActivity" />
+        <activity android:name=".presentation.suggestcomplain.SuggestAndComplainActivity" />
+        <activity android:name=".presentation.locationpermission.LocationPermissionActivity" />
 
         <uses-library
             android:name="org.apache.http.legacy"
@@ -78,7 +78,7 @@
 
         <service android:name=".service.FetchAddressIntentService" />
 
-        <activity android:name=".enhance_auth.splash.SplashActivity">
+        <activity android:name="com.mnasat.nashmi.courier.presentation.splash.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -113,13 +113,12 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.activity.main.MainActivity"
+            android:name=".presentation.MainActivity"
             android:hardwareAccelerated="true"
             android:label=""
             android:theme="@style/AppTheme.NoActionBar"
             android:windowSoftInputMode="adjustPan" />
-        <activity android:name=".ui.activity.enablelocation.EnableLocationActivity" />
-        <activity android:name=".ui.activity.nointernetconnection.NoInternetConnection" />
+        <activity android:name=".presentation.nointernetconnection.NoInternetConnection" />
 
         <meta-data
             android:name="com.google.android.gms.version"
@@ -129,7 +128,7 @@
             android:value="@string/google_maps_key" />
 
         <activity
-            android:name=".ui.activity.base.BaseActivity"
+            android:name=".presentation.base.BaseActivity"
             android:screenOrientation="fullSensor" />
 
         <meta-data
@@ -137,7 +136,7 @@
             android:value="14051b2659fa1ccdb8421e95efcb4af044b4ce85" />
 
         <service
-            android:name=".huawei.FCMService"
+            android:name="com.mnasat.nashmi.courier.notifications.huawei.FCMService"
             android:exported="true">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
@@ -145,7 +144,7 @@
         </service>
 
         <service
-            android:name=".huawei.HCMService"
+            android:name="com.mnasat.nashmi.courier.notifications.huawei.HCMService"
             android:exported="false">
             <intent-filter>
                 <action android:name="com.huawei.push.action.MESSAGING_EVENT" />
@@ -153,26 +152,25 @@
         </service>
 
 
-        <activity android:name=".ui.activity.PendingActivity" />
-        <activity android:name=".ui.activity.Test" />
+        <activity android:name=".presentation.shagardicourierpending.PendingActivity" />
         <activity
-            android:name=".ui.activity.tutorial.TutorialActivity"
+            android:name=".presentation.tutorial.TutorialActivity"
             android:theme="@style/activityTheme" />
-        <activity android:name=".ui.activity.forceUpdate.ForceUpdateActivity" />
+        <activity android:name=".presentation.forceupdate.ForceUpdateActivity" />
         <activity android:name=".ui.fragment.wallet.transaction.TransactionDetailsActivity" />
         <activity android:name=".ui.supportChat.ui.activity.SupportChatActivity" />
 
         <activity android:name=".revamp.order.put_price.IssueInvoiceActivity"
             android:theme="@style/Theme_AppCompat_Translucent"
             /> <!-- android:launchMode="singleInstance" -->
-        <activity android:name=".enhance_auth.auth.changePassword.ChangePasswordActivity"/>
+        <activity android:name="com.mnasat.nashmi.courier.presentation.authentications.ChangePasswordActivity"/>
         <activity android:name=".enhance_auth.auth.courierCompleteProfile.NewestCourierCompleteProfileActivity"/>
-        <activity android:name=".enhance_auth.auth.courierLogin.CourierLoginActivity"/>
-        <activity android:name=".enhance_auth.auth.create_password.CourierCreatePasswordActivity"/>
+        <activity android:name=".presentation.authentications.login.CourierLoginActivity"/>
+        <activity android:name=".presentation.authentications.CourierCreatePasswordActivity"/>
         <activity android:name=".enhance_auth.auth.forget_password.CourierForgetPasswordActivity"/>
         <activity android:name=".enhance_auth.auth.forget_password.CourierVerifyForgetPassword"/>
         <activity android:name=".enhance_auth.auth.login_with_password.CourierLoginWithPasswordActivity"/>
-        <activity android:name=".enhance_auth.CourierBaseLoginActivity"/>
+        <activity android:name=".presentation.base.CourierBaseLoginActivity"/>
         <activity android:name=".enhance_auth.auth.courierCompleteProfile.CourierCreateAccountVerificationActivity"/>
 
 

@@ -1,28 +1,16 @@
 package com.mnasat.nashmi.courier.ui.fragment.orderprocess
 
-import android.annotation.SuppressLint
-import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
-import com.microsoft.signalr.Action1
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.model.rate.RateUserResponse
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.model.update_order_status.UpdateOrderStatusModel
-import com.mnasat.nashmi.courier.service.signalr.SignalRService
 
-import com.mnasat.nashmi.courier.socket.*
-import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
-import com.mnasat.nashmi.courier.utilis.DISALLOWED_OPERATION
-import com.mnasat.nashmi.courier.utilis.ORDER_ID
-import com.mnasat.nashmi.courier.utilis.Parser
-import com.mnasat.nashmi.courier.utilis.SOCKET_ERROR
-import io.reactivex.android.schedulers.AndroidSchedulers
-import io.reactivex.schedulers.Schedulers
+import com.mnasat.nashmi.courier.presentation.ResponseListener
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

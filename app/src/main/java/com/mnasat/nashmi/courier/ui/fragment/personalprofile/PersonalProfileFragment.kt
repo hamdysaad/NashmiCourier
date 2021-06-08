@@ -27,11 +27,11 @@
 //import com.mnasat.nashmi.courier.model.auth.change_password.ChangePasswordResponse
 //import com.mnasat.nashmi.courier.model.auth.change_password.ChangeUserPasswordModel
 //import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
-//import com.mnasat.nashmi.courier.ui.activity.auth.AuthViewModel
-//import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
-//import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-//import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
-//import com.mnasat.nashmi.courier.ui.activity.nointernetconnection.NoInternetConnection
+//import com.mnasat.nashmi.courier.presentation.authentications.AuthViewModel
+//import com.mnasat.nashmi.courier.presentation.base.BaseFragment
+//import com.mnasat.nashmi.courier.presentation.MainActivity
+//import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
+//import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 //import com.mnasat.nashmi.courier.ui.dialogs.AuthCustomDialog
 //import com.mnasat.nashmi.courier.ui.dialogs.ChangePasswordCustomDialog
 //import com.mnasat.nashmi.courier.utilis.*

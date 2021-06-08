@@ -13,7 +13,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.Window
 import android.widget.Button
-import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.lifecycle.Observer
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
@@ -29,12 +28,11 @@ import com.mnasat.nashmi.courier.model.availableClaimResponse.ClaimResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.transaction.TransactionHistoryResponse
 import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.revamp.charge_wallet.CourierChargeWalletActivity
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivityViewModel
+import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
 import com.mnasat.nashmi.courier.ui.dialogs.AvailableServicesDialog
-import com.mnasat.nashmi.courier.ui.dialogs.LogoutDialog
 import com.mnasat.nashmi.courier.ui.fragment.wallet.transaction.TransactionDetailsActivity
-import com.mnasat.nashmi.courier.ui.multiple.runningOrders.RunningOrderVM
+import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.DateUtils.getMonthName
 import com.sothree.slidinguppanel.SlidingUpPanelLayout
@@ -63,7 +61,7 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
     private lateinit var accountsView: View
 
     val mainActivityViewModel by viewModel<MainActivityViewModel>()
-    val runningOrderVM: RunningOrderVM by viewModel()
+    val runningOrderViewModel: RunningOrderViewModel by viewModel()
 
     val walletVM by sharedViewModel<WalletVM>()
 
@@ -164,12 +162,12 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
     private fun getRunningOrders() {
         checkInternetConnection {
             showDialogLoading()
-            runningOrderVM.getNewRunningOrders()
+            runningOrderViewModel.getNewRunningOrders()
         }
     }
 
     private fun observeRunningOrders() {
-        runningOrderVM.newRunningOrdersLiveData.observe(viewLifecycleOwner, androidx.lifecycle.Observer {
+        runningOrderViewModel.newRunningOrdersLiveData.observe(viewLifecycleOwner, androidx.lifecycle.Observer {
 
             hideDialogLoading()
 
@@ -189,7 +187,7 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
 
         })
 
-        runningOrderVM.errorMessage.observe(viewLifecycleOwner, Observer {
+        runningOrderViewModel.errorMessage.observe(viewLifecycleOwner, Observer {
             hideDialogLoading()
             doToast(requireContext(), it)
         })

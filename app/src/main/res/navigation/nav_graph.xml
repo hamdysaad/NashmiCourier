@@ -91,7 +91,7 @@
     </fragment>
     <fragment
         android:id="@+id/balancePerDayFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.balance.BalancePerDayFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.balance.balanceperday.BalancePerDayFragment"
         android:label="@string/my_wallet"
         tools:layout="@layout/fragment_my_wallet" />
 
@@ -106,7 +106,7 @@
 
     <fragment
         android:id="@+id/blanceFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.balance.BalanceFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.balance.BalanceFragment"
         android:label="fragment_blance"
         tools:layout="@layout/fragment_blance">
         <action
@@ -115,7 +115,7 @@
     </fragment>
     <fragment
         android:id="@+id/balancePerWeekFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.balance.BalancePerWeekFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.balance.balanveperweek.BalancePerWeekFragment"
         android:label="fragment_balance_per_week"
         tools:layout="@layout/fragment_balance_per_week" />
 
@@ -157,17 +157,17 @@
         tools:layout="@layout/fragment_identity" />
     <fragment
         android:id="@+id/mainFragment"
-        android:name="com.mnasat.nashmi.courier.revamp.home.main.MainFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.home.main.MainFragment"
         android:label="@string/app_name"
         tools:layout="@layout/fragment_main" />
     <fragment
         android:id="@+id/runningOrdersFragment"
-        android:name="com.mnasat.nashmi.courier.ui.multiple.runningOrders.RunningOrdersFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrdersFragment"
         android:label="fragment_running_orders"
         tools:layout="@layout/fragment_running_orders" />
     <fragment
         android:id="@+id/orderPanelFragment"
-        android:name="com.mnasat.nashmi.courier.revamp.home.order_panel.OrderPanelFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelFragment"
         android:label="fragment_order_panel"
         tools:layout="@layout/fragment_order_panel" />
     <fragment

@@ -1,23 +1,15 @@
 package com.mnasat.nashmi.courier.ui.fragment.chat
 
 
-import android.os.CountDownTimer
 import androidx.lifecycle.LiveData
-import androidx.lifecycle.MediatorLiveData
-import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.data_layer.ContextProviders
 import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
-import com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.repo.BaseRepository
-import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.service.signalr.SocketBoundResource
-import com.mnasat.nashmi.courier.socket.*
-import com.mnasat.nashmi.courier.utilis.SoundUtils
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.launch
+import com.mnasat.nashmi.courier.socket.MessageRequest
+import com.mnasat.nashmi.courier.socket.SEND_MESSAGE_GROUP
 import timber.log.Timber
 
 

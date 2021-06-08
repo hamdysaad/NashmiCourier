@@ -12,18 +12,18 @@ import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.fragme
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.fragments.IdentitiyCardsFragment
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.fragments.PhotoWithIdFragment
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.fragments.ProfileCreateSuccessfullyFragment
-import com.mnasat.nashmi.courier.newest_login.dialogs.ReviewSuccessDialog
+import com.mnasat.nashmi.courier.presentation.dialogs.ReviewSuccessDialog
 import base.shgardi.basestructure.base.authentication.completeProfile.model.CompleteProfileRequest
 import base.shgardi.basestructure.base.authentication.loginWithPassword.AbstractLoginWithPasswordActivity.Companion.EXTRA_PHONE
-import com.mnasat.nashmi.courier.enhance_auth.auth.courierLogin.CourierLoginActivity
+import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginActivity
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.doToast
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityMainAuthBinding
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.dialogs.WaitingForReviewDialog
-import com.mnasat.nashmi.courier.enhance_auth.auth.create_password.CourierCreatePasswordActivity
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.presentation.authentications.CourierCreatePasswordActivity
+import com.mnasat.nashmi.courier.presentation.MainActivity
 import kotlinx.android.synthetic.main.activity_main_auth.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 

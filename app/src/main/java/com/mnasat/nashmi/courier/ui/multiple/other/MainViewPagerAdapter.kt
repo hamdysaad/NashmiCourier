@@ -4,10 +4,9 @@ import android.content.Context
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentStatePagerAdapter
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.revamp.home.map.MapHomeFragment
-import com.mnasat.nashmi.courier.revamp.home.order_details.MapOrderDetailsFragment
-import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderPanelFragment
-import com.mnasat.nashmi.courier.ui.multiple.runningOrders.RunningOrdersFragment
+import com.mnasat.nashmi.courier.presentation.home.map.MapHomeFragment
+import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelFragment
+import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrdersFragment
 
 
 class MainViewPagerAdapter(fm: androidx.fragment.app.FragmentManager, private val context: Context) : FragmentStatePagerAdapter(fm) {

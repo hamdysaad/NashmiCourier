@@ -8,19 +8,18 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.dialogs.model.Response
 import kotlinx.android.synthetic.main.item_final_regions.view.*
 
-class FinalAreasAdapter(
-
-) : RecyclerView.Adapter<FinalAreasAdapter.RegionsViewHolder>() {
+class FinalAreasAdapter : RecyclerView.Adapter<FinalAreasAdapter.RegionsViewHolder>() {
     var mCallback: ((Response?) -> Unit)? = null
-    var mItems =  listOf<Response>()
-    fun setItems(items: List<Response>){
+    var mItems = listOf<Response>()
+    fun setItems(items: List<Response>) {
         mItems = items
         notifyDataSetChanged()
     }
 
-    fun setCallback(callback: ((Response?) -> Unit)? = null){
+    fun setCallback(callback: ((Response?) -> Unit)? = null) {
         this.mCallback = callback
     }
+
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RegionsViewHolder {
         return RegionsViewHolder(
             LayoutInflater.from(parent.context).inflate(R.layout.item_final_regions, parent, false)

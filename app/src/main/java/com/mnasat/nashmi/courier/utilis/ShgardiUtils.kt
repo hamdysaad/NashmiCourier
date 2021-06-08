@@ -1,13 +1,11 @@
 package com.mnasat.nashmi.courier.utilis
 
 import android.app.Activity
-import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
-import androidx.core.app.ActivityCompat.startActivityForResult
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.presentation.MainActivity
 
 const val DRAW_OVER_OTHER_APP_PERMISSION = 123
 fun askForSystemOverlayPermission(activity: Activity) {

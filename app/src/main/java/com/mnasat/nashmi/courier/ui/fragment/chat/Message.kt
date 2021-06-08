@@ -1,7 +1,5 @@
 package com.mnasat.nashmi.courier.ui.fragment.chat
 
-import com.mnasat.nashmi.courier.data.ChatTypes
-
 
 class Message private constructor() {
 

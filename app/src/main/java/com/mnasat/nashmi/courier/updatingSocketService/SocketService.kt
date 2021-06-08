@@ -31,7 +31,7 @@
 //import com.google.android.gms.location.*
 //import com.google.gson.JsonObject
 //import com.mnasat.nashmi.courier.R
-//import com.mnasat.nashmi.courier.fcm.MyFirebaseMessagingService.Companion.NOTIFICATION_CHANNEL_ID
+//import com.mnasat.nashmi.courier.notifications.fcm.MyFirebaseMessagingService.Companion.NOTIFICATION_CHANNEL_ID
 //import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 //import com.mnasat.nashmi.courier.recievers.BatteryReceiver
 //import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
@@ -40,10 +40,10 @@
 //import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 //import com.mnasat.nashmi.courier.socket.SocketTypes
 //import com.mnasat.nashmi.courier.socket.UPDATE_DRIVER_LOCATION
-//import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
-//import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication.Companion.isAppInForeground
+//import com.mnasat.nashmi.courier.presentation.NashmiApplication
+//import com.mnasat.nashmi.courier.presentation.NashmiApplication.Companion.isAppInForeground
 //import com.mnasat.nashmi.courier.ui.activity.login.LoginActivity
-//import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+//import com.mnasat.nashmi.courier.presentation.MainActivity
 //import com.mnasat.nashmi.courier.utilis.*
 //import com.smartarmenia.dotnetcoresignalrclientjava.*
 //import org.java_websocket.exceptions.WebsocketNotConnectedException

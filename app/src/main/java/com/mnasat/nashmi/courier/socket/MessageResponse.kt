@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.socket
 import com.google.gson.Gson
 import com.google.gson.annotations.Expose
 import com.google.gson.annotations.SerializedName
-import com.mnasat.nashmi.courier.data.ShgardiUserType
+import com.mnasat.nashmi.courier.presentation.models.ShgardiUserType
 import java.io.Serializable
 
 class MessageResponse : Serializable {

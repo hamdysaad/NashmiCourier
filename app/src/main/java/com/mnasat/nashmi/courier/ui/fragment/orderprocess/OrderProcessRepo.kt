@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.ui.fragment.orderprocess
 
-import com.mnasat.nashmi.courier.ui.activity.main.ResponseListener
+import com.mnasat.nashmi.courier.presentation.ResponseListener
 import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.model.rate.RateUserModel

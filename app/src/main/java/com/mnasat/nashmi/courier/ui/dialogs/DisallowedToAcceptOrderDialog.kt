@@ -9,7 +9,6 @@ import android.view.ViewGroup
 import android.view.Window
 import android.widget.Button
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 
 class DisallowedToAcceptOrderDialog {
     var mActivity: Activity? = null

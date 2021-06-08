@@ -3,22 +3,17 @@ package com.mnasat.nashmi.courier.ui.fragment.faq
 
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
-import android.content.Context
 import android.os.Bundle
-import androidx.core.content.ContextCompat
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.navigation.fragment.findNavController
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.adapters.FaqExpandableAdapter
 import com.mnasat.nashmi.courier.model.faq.Question
 import com.mnasat.nashmi.courier.model.faq.Response
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.utilis.NetworkingUtils
 import kotlinx.android.synthetic.main.fragment_faq.*
-import kotlinx.android.synthetic.main.main_toolbar.*
 import java.util.*
 
 

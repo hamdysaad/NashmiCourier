@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.revamp.order
 
 
-import android.provider.MediaStore
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.MutableLiveData
@@ -11,23 +10,23 @@ import com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.issue_invoice.IssueInvoiceModel
 import com.mnasat.nashmi.courier.repo.repo.BaseRepository
-import com.mnasat.nashmi.courier.revamp.base_integration.data.ApiService
+import com.mnasat.nashmi.courier.data.remote.ApiService
 import com.mnasat.nashmi.courier.revamp.base_integration.data.CourierBasicNetworkBoundResource
-import com.mnasat.nashmi.courier.revamp.home.order_details.AcceptOrderSocketReq
-import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderQueueRequest
-import com.mnasat.nashmi.courier.revamp.home.order_panel.OrderQueueResponse
+import com.mnasat.nashmi.courier.domain.models.requests.AcceptOrderSocketReq
+import com.mnasat.nashmi.courier.domain.models.requests.OrderQueueRequest
+import com.mnasat.nashmi.courier.domain.models.responses.OrderQueueResponse
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.service.signalr.SocketBoundResource
 import com.mnasat.nashmi.courier.socket.*
-import com.mnasat.nashmi.courier.ui.multiple.bean.OrdersFilter
+import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter
 import com.mnasat.nashmi.courier.utilis.ISSUE_INVOICE
 import retrofit2.Call
 import timber.log.Timber
 
 class OrderRepo(
-        val apiService: ApiService,
-        val contextProviders: ContextProviders,
-        val signalRService: SignalRService) : BaseRepository() {
+    val apiService: ApiService,
+    val contextProviders: ContextProviders,
+    val signalRService: SignalRService) : BaseRepository() {
 
     fun callGerOrderDetails(it: String): LiveData<Resource<OrderModel?>> {
 

@@ -5,7 +5,7 @@ import android.content.Intent
 import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.base.authentication.loginWithPassword.AbstractLoginWithPasswordActivity
 import com.mnasat.nashmi.courier.enhance_auth.auth.forget_password.CourierVerifyForgetPassword
-import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.presentation.MainActivity
 
 class CourierLoginWithPasswordActivity : AbstractLoginWithPasswordActivity() {
 

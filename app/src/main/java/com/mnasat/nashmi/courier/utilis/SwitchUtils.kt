@@ -2,7 +2,6 @@ package com.mnasat.nashmi.courier.utilis
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.mnasat.nashmi.courier.data.User
 
 class SwitchUtils {
     companion object{
