@@ -12,7 +12,6 @@ import android.widget.Toast
 import com.appizona.yehiahd.fastsave.FastSave
 import com.jakewharton.rxbinding.widget.RxTextView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.adapters.OrderNumberAdapter
 import com.mnasat.nashmi.courier.model.complains.ComplainsModel
 import com.mnasat.nashmi.courier.model.orders_id.Response
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity

@@ -38,12 +38,12 @@ import com.google.firebase.auth.PhoneAuthProvider
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginActivity
+import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
 import com.mnasat.nashmi.courier.presentation.MainActivity
-import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
-import com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment
+import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
+import com.mnasat.nashmi.courier.presentation.settings.SettingsFragment
 import com.mnasat.nashmi.courier.utilis.PermissionsUtils.checkCallPermissionInFragment
 import com.mnasat.nashmi.courier.utilis.PermissionsUtils.hasCallPermission
 import java.io.ByteArrayOutputStream
@@ -106,7 +106,7 @@ fun restartToActivity(context: Context) {
 //    mgr[AlarmManager.RTC, System.currentTimeMillis() + 100] = mPendingIntent
 //    exitProcess(0)
 
-    val intent = Intent(context, CourierLoginActivity::class.java)
+    val intent = Intent(context, CourierLoginWithPhoneActivity::class.java)
     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
     context?.startActivity(intent)
 }
@@ -399,7 +399,7 @@ fun restartApp(activity: Activity) {
 }
 
 fun restartApp(activity: Application) {
-    val restartApp = Intent(activity, CourierLoginActivity::class.java)
+    val restartApp = Intent(activity, CourierLoginWithPhoneActivity::class.java)
     restartApp.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     restartApp.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
     restartApp.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)

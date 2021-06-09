@@ -5,7 +5,7 @@ import android.net.ConnectivityManager
 import android.net.NetworkInfo
 import android.telephony.TelephonyManager
 
-import com.mnasat.nashmi.courier.presentation.NashmiApplication
+import com.mnasat.nashmi.courier.base.NashmiApplication
 
 /**
  * Created by pentavalue on 4/17/2018.

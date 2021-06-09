@@ -12,7 +12,7 @@
 
     <fragment
         android:id="@+id/faqFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.faq.FaqFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.faq.FaqFragment"
         android:label="@string/faq"
         tools:layout="@layout/fragment_faq">
 
@@ -20,7 +20,7 @@
 
     <fragment
         android:id="@+id/complainRunningOrderFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.complain_current_order.ComplainRunningOrder"
+        android:name="com.mnasat.nashmi.courier.presentation.complainorder.ComplainRunningOrderFragment"
         android:label="@string/complains"
         tools:layout="@layout/fragment_complain_running_order">
 
@@ -66,14 +66,14 @@
         tools:layout="@layout/fragment_new_cards" />
     <fragment
         android:id="@+id/myOrdersFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.myorders.MyOrdersFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.orders.myorders.MyOrdersFragment"
         android:label="@string/my_orders"
         tools:layout="@layout/fragment_my_orders" />
 
 
     <fragment
         android:id="@+id/settingsFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.settings.SettingsFragment"
         android:label="@string/settings"
         tools:layout="@layout/fragment_settings">
 
@@ -97,7 +97,7 @@
 
     <fragment
         android:id="@+id/chatFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.chat.ChatFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.chat.ChatFragment"
         android:label="@string/app_name"
         tools:layout="@layout/fragment_chat">
 
@@ -121,7 +121,7 @@
 
     <fragment
         android:id="@+id/legalFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.legal.LegalFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.legal.LegalFragment"
         android:label="@string/legal"
         tools:layout="@layout/fragment_legal"/>
     <fragment
@@ -137,7 +137,7 @@
         tools:layout="@layout/fragment_wallet" />
     <fragment
         android:id="@+id/bankAccountsFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.bank_accounts.BankAccountsFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.bankaccountlist.BankAccountsFragment"
         android:label="@string/bank_account"
         tools:layout="@layout/fragment_bank_accounts" />
     <fragment
@@ -147,7 +147,7 @@
         tools:layout="@layout/fragment_nearby_orders" />
     <fragment
         android:id="@+id/homeFragment"
-        android:name="com.mnasat.nashmi.courier.revamp.home.order_details.MapOrderDetailsFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.home.map.MapOrderDetailsFragment"
         android:label="@string/app_name"
         tools:layout="@layout/fragment_home" />
     <fragment

@@ -13,7 +13,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_10sdp"
         android:orientation="vertical"
-        tools:context=".presentation.bankaccounts.CreateBankAccountActivity">
+        tools:context=".presentation.addbankaccount.CreateBankAccountActivity">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"

@@ -12,16 +12,15 @@ import base.shgardi.basestructure.huawei.map_handler.*
 import com.bumptech.glide.Glide
 import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
-import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.databinding.ActivityNewInvoiceBinding
-import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
 import com.mnasat.nashmi.courier.handleImageUrl
 import com.mnasat.nashmi.courier.presentation.models.Case
-import com.mnasat.nashmi.courier.presentation.utiles.InvoiceOrderScenarioHandler
 import com.mnasat.nashmi.courier.presentation.models.CustomDetails
 import com.mnasat.nashmi.courier.presentation.models.Item
 import com.mnasat.nashmi.courier.presentation.models.Order
+import com.mnasat.nashmi.courier.presentation.models.OrderStatus
+import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
+import com.mnasat.nashmi.courier.presentation.utiles.InvoiceOrderScenarioHandler
 import com.mnasat.nashmi.courier.revamp.order.CustomItemHandler
 import com.mnasat.nashmi.courier.revamp.order.ItemDetailsModel
 import com.mnasat.nashmi.courier.revamp.order.ItemModel
@@ -58,8 +57,8 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
 
     var order: Order? = Order()
 
-    private var orderDetailsAdapter: OrderDetailsAdapter? = null
-    private var extraStoreOrderDetailsAdapter: OrderDetailsAdapter? = null
+    private var invoiceOrderProductsAdapter: InvoiceOrderProductsAdapter? = null
+    private var extraStoreInvoiceOrderProductsAdapter: InvoiceOrderProductsAdapter? = null
 
     override val layoutRes: Int
         get() = R.layout.activity_new_invoice
@@ -483,26 +482,25 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                             RecyclerView.VERTICAL,
                             false
                         )
-                        //orderDetailsAdapter = OrderDetailsAdapter(items, this, order?.orderType ?: 0)
                         rvMainItems?.adapter =
                             FinalOrderDetailsAdapter(finalList, this@NewInvoiceActivity)
                     }
                 }
             } else {
                 rvMainItems?.layoutManager = LinearLayoutManager(this, RecyclerView.VERTICAL, false)
-                orderDetailsAdapter = OrderDetailsAdapter(items, this, order?.orderType ?: 0)
-                rvMainItems?.adapter = orderDetailsAdapter
+                invoiceOrderProductsAdapter = InvoiceOrderProductsAdapter(items, this, order?.orderType ?: 0)
+                rvMainItems?.adapter = invoiceOrderProductsAdapter
             }
         }
         if (!extraItems.isNullOrEmpty()) {
             if (order?.isFood() == false) {
                 rvExtraStoreItems.visibility = View.VISIBLE
                 rvExtraStoreItems?.layoutManager = LinearLayoutManager(this)
-                extraStoreOrderDetailsAdapter = OrderDetailsAdapter(
+                extraStoreInvoiceOrderProductsAdapter = InvoiceOrderProductsAdapter(
                     extraItems, this, order?.orderType
                         ?: 0
                 )
-                rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter
+                rvExtraStoreItems?.adapter = extraStoreInvoiceOrderProductsAdapter
             }
         }
     }

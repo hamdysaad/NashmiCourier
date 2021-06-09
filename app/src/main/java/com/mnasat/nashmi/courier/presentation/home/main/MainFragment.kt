@@ -13,7 +13,6 @@ import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessViewMode
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.utiles.HomeTabs
-import com.mnasat.nashmi.courier.ui.multiple.other.MainViewPagerAdapter
 import com.mnasat.nashmi.courier.utilis.ARG_SPECIFIC_MAIN_TAB
 import com.mnasat.nashmi.courier.utilis.getAppLanguage
 import kotlinx.android.synthetic.main.fragment_main.*

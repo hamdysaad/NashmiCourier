@@ -11,7 +11,6 @@ import androidx.core.view.isVisible
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.revamp.order.CustomItemHandler
 import com.mnasat.nashmi.courier.utilis.setImage
 import kotlinx.android.synthetic.main.layout_new_order_item.view.*
@@ -23,7 +22,7 @@ class FinalOrderDetailsAdapter(
 ) : RecyclerView.Adapter<FinalOrderDetailsAdapter.ViewHolder>() {
 
     companion object {
-        val TAG = OrderDetailsAdapter::class.simpleName
+        val TAG = FinalOrderDetailsAdapter::class.simpleName
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {

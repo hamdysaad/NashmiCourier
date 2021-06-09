@@ -6,7 +6,7 @@ import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.auth.FirebaseAuth
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
-import com.mnasat.nashmi.courier.presentation.NashmiApplication
+import com.mnasat.nashmi.courier.base.NashmiApplication
 import org.koin.core.KoinComponent
 import org.koin.core.inject
 

@@ -7,7 +7,7 @@
     android:background="@color/whitesmoke"
     android:orientation="vertical"
     android:paddingTop="50dp"
-    tools:context=".ui.fragment.myorders.MyOrdersFragment">
+    tools:context=".presentation.orders.myorders.MyOrdersFragment">
 
 
     <androidx.constraintlayout.widget.ConstraintLayout

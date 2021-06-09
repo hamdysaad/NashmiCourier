@@ -26,7 +26,7 @@ import com.mnasat.nashmi.courier.databinding.FragmentHomeBinding
 import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
 import com.mnasat.nashmi.courier.handleImageUrl
 import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
-import com.mnasat.nashmi.courier.revamp.charge_wallet.CourierChargeWalletActivity
+import com.mnasat.nashmi.courier.presentation.chargewallet.CourierChargeWalletActivity
 import com.mnasat.nashmi.courier.revamp.order.*
 import com.mnasat.nashmi.courier.revamp.order.order_process.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.MainActivity

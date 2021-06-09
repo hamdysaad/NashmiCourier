@@ -7,20 +7,12 @@ import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.view.Gravity
 import android.view.ViewGroup
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import android.view.Window
 import android.widget.EditText
-import com.jakewharton.rxbinding.widget.RxTextView
-
+import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.adapters.BanksListAdapter
-import com.mnasat.nashmi.courier.adapters.RegionsListAdapter
 import com.mnasat.nashmi.courier.model.banks_list.Response
-import com.mnasat.nashmi.courier.model.regions.City
-import com.mnasat.nashmi.courier.model.regions.RegionResponse
-import rx.android.schedulers.AndroidSchedulers
-import java.util.concurrent.TimeUnit
+import com.mnasat.nashmi.courier.presentation.addbankaccount.BanksListAdapter
 
 /**
  * Created by Shehab on 10/03/2018.

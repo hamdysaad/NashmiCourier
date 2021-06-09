@@ -6,7 +6,7 @@ import android.view.ViewGroup
 import androidx.core.content.ContextCompat.getColor
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.notifications.NotificationsItem
-import com.mnasat.nashmi.courier.presentation.NashmiApplication.Companion.context
+import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.context
 import com.mnasat.nashmi.courier.utilis.DateUtils.extractDateToNewFormat
 import com.mnasat.nashmi.courier.utilis.DateUtils.getTodayDate
 import com.mnasat.nashmi.courier.utilis.NotificationType

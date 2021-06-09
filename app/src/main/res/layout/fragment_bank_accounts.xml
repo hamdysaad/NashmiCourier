@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:paddingTop="@dimen/toolbare_margin_top"
     android:background="@color/white"
-    tools:context=".ui.fragment.bank_accounts.BankAccountsFragment">
+    tools:context=".presentation.bankaccountlist.BankAccountsFragment">
 
    <androidx.recyclerview.widget.RecyclerView
        android:id="@+id/rvBankAccounts"

@@ -29,9 +29,9 @@ import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
-import com.mnasat.nashmi.courier.presentation.NashmiApplication
+import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.presentation.MainActivity
-import com.mnasat.nashmi.courier.ui.supportChat.model.FloatingButtonObserver
+import com.mnasat.nashmi.courier.presentation.models.FloatingButtonObserver
 import com.mnasat.nashmi.courier.utilis.*
 import org.koin.core.inject
 import timber.log.Timber

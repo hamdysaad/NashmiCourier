@@ -11,7 +11,7 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.ui.compensation.add.AddCompensationViewModel
+import com.mnasat.nashmi.courier.presentation.compensation.addCompensation.AddCompensationViewModel
 import com.mnasat.nashmi.courier.ui.compensation.bean.OrderItem
 import kotlinx.android.synthetic.main.dialog_compensation_order_number.*
 import java.util.ArrayList

@@ -13,11 +13,11 @@ import androidx.recyclerview.widget.RecyclerView
 import atownsend.swipeopenhelper.SwipeOpenItemTouchHelper
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item
-import com.mnasat.nashmi.courier.presentation.bankaccounts.BankAccountViewModel
-import com.mnasat.nashmi.courier.presentation.bankaccounts.CreateBankAccountActivity
+import com.mnasat.nashmi.courier.presentation.addbankaccount.BankAccountViewModel
+import com.mnasat.nashmi.courier.presentation.addbankaccount.CreateBankAccountActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.MainActivity
-import com.mnasat.nashmi.courier.ui.fragment.bank_accounts.BankAccountsAdapter
+import com.mnasat.nashmi.courier.presentation.bankaccountlist.BankAccountsAdapter
 import com.mnasat.nashmi.courier.utilis.BANK_ALAHLI_ID
 import com.mnasat.nashmi.courier.utilis.STATUS_SUCCESS
 import com.mnasat.nashmi.courier.utilis.doToast

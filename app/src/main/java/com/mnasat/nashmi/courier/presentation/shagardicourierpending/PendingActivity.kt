@@ -16,7 +16,7 @@ import base.shgardi.basestructure.utils.ToastUtils
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.auth.FirebaseAuth
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginActivity
+import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
@@ -25,8 +25,8 @@ import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.ui.dialogs.LogoutDialog
-import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
-import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
+import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
+import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_pending.*
 import kotlinx.android.synthetic.main.main_toolbar.view.*
@@ -194,7 +194,7 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
             FastSave.getInstance().clearSession()
             FirebaseAuth.getInstance().signOut()
             FastSave.getInstance().saveString(IS_FIRST_LOGIN, FALSE)
-            val restartApp = Intent(this, CourierLoginActivity::class.java)
+            val restartApp = Intent(this, CourierLoginWithPhoneActivity::class.java)
             restartApp.flags = Intent.FLAG_ACTIVITY_NEW_TASK
             restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
             restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
@@ -216,7 +216,7 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
     }
 
     override fun onBackPressed() {
-        val intent = Intent(this, CourierLoginActivity::class.java)
+        val intent = Intent(this, CourierLoginWithPhoneActivity::class.java)
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         startActivity(intent)
         finish()

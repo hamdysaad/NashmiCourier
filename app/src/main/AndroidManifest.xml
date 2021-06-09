@@ -28,7 +28,7 @@
 
 
     <application
-        android:name=".presentation.NashmiApplication"
+        android:name=".base.NashmiApplication"
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name2"
@@ -45,7 +45,7 @@
 
         </activity>
         <activity
-            android:name=".revamp.charge_wallet.CourierChargeWalletActivity"
+            android:name=".presentation.chargewallet.CourierChargeWalletActivity"
             android:launchMode="singleTask"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -57,7 +57,7 @@
                 <category android:name="android.intent.category.BROWSABLE" />
             </intent-filter>
         </activity>
-        <activity android:name=".ui.compensation.activity.CompensationActivity" />
+        <activity android:name=".presentation.compensation.CompensationActivity" />
 
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
@@ -67,7 +67,7 @@
             android:name="com.google.firebase.messaging.default_notification_color"
             android:resource="@color/colorAccent" />
 
-        <activity android:name=".presentation.bankaccounts.CreateBankAccountActivity" />
+        <activity android:name=".presentation.addbankaccount.CreateBankAccountActivity" />
         <activity android:name=".presentation.photoviewer.PhotoViewActivity" />
         <activity android:name=".presentation.suggestcomplain.SuggestAndComplainActivity" />
         <activity android:name=".presentation.locationpermission.LocationPermissionActivity" />
@@ -158,23 +158,23 @@
             android:theme="@style/activityTheme" />
         <activity android:name=".presentation.forceupdate.ForceUpdateActivity" />
         <activity android:name=".ui.fragment.wallet.transaction.TransactionDetailsActivity" />
-        <activity android:name=".ui.supportChat.ui.activity.SupportChatActivity" />
+        <activity android:name=".presentation.supportchat.SupportChatActivity" />
 
         <activity android:name=".revamp.order.put_price.IssueInvoiceActivity"
             android:theme="@style/Theme_AppCompat_Translucent"
             /> <!-- android:launchMode="singleInstance" -->
         <activity android:name="com.mnasat.nashmi.courier.presentation.authentications.ChangePasswordActivity"/>
-        <activity android:name=".enhance_auth.auth.courierCompleteProfile.NewestCourierCompleteProfileActivity"/>
-        <activity android:name=".presentation.authentications.login.CourierLoginActivity"/>
+        <activity android:name=".presentation.completeprofile.NewestCourierCompleteProfileActivity"/>
+        <activity android:name=".presentation.authentications.login.CourierLoginWithPhoneActivity"/>
         <activity android:name=".presentation.authentications.CourierCreatePasswordActivity"/>
-        <activity android:name=".enhance_auth.auth.forget_password.CourierForgetPasswordActivity"/>
-        <activity android:name=".enhance_auth.auth.forget_password.CourierVerifyForgetPassword"/>
-        <activity android:name=".enhance_auth.auth.login_with_password.CourierLoginWithPasswordActivity"/>
+        <activity android:name=".presentation.authentications.forgetpassword.CourierForgetPasswordActivity"/>
+        <activity android:name=".presentation.authentications.forgetpassword.CourierVerifyForgetPassword"/>
+        <activity android:name=".presentation.authentications.login.CourierLoginWithPasswordActivity"/>
         <activity android:name=".presentation.base.CourierBaseLoginActivity"/>
-        <activity android:name=".enhance_auth.auth.courierCompleteProfile.CourierCreateAccountVerificationActivity"/>
+        <activity android:name=".presentation.authentications.createaccount.CourierCreateAccountVerificationActivity"/>
 
 
-        <receiver android:name=".recievers.BatteryReceiver">
+        <receiver android:name=".base.socket.recievers.BatteryReceiver">
             <intent-filter>
                 <action android:name="android.intent.action.BATTERY_LOW" />
             </intent-filter>

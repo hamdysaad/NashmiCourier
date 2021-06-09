@@ -45,8 +45,8 @@ import com.google.android.material.navigation.NavigationView
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.models.GeneralConfig
-import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.NewestCourierCompleteProfileActivity
-import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.dialogs.WaitingForReviewDialog
+import com.mnasat.nashmi.courier.presentation.completeprofile.NewestCourierCompleteProfileActivity
+import com.mnasat.nashmi.courier.presentation.waitforreview.WaitingForReviewDialog
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
@@ -57,8 +57,8 @@ import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.presentation.invoiceorder.NewInvoiceActivity
 import com.mnasat.nashmi.courier.presentation.dialogs.ReviewSuccessDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.UpdateProfileDialog
-import com.mnasat.nashmi.courier.recievers.BatteryReceiver
-import com.mnasat.nashmi.courier.recievers.ConnectivityReceiver
+import com.mnasat.nashmi.courier.base.socket.recievers.BatteryReceiver
+import com.mnasat.nashmi.courier.base.socket.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
@@ -76,31 +76,30 @@ import com.mnasat.nashmi.courier.revamp.order.put_price.IssueInvoiceActivity
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.socket.ACCEPT_ORDER
 import com.mnasat.nashmi.courier.presentation.authentications.AuthViewModel
-import com.mnasat.nashmi.courier.presentation.bankaccounts.CreateBankAccountActivity
+import com.mnasat.nashmi.courier.presentation.addbankaccount.CreateBankAccountActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
-import com.mnasat.nashmi.courier.presentation.NashmiApplication.Companion.isAppInForeground
+import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.isAppInForeground
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
-import com.mnasat.nashmi.courier.ui.compensation.activity.CompensationActivity
+import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
 import com.mnasat.nashmi.courier.ui.dialogs.identityDialog.IdentityDialog
 import com.mnasat.nashmi.courier.ui.dialogs.rate.RateDialog
 import com.mnasat.nashmi.courier.presentation.balance.BalanceFragment
 import com.mnasat.nashmi.courier.presentation.balance.balanceperday.BalancePerDayFragment
 import com.mnasat.nashmi.courier.presentation.balance.balanveperweek.BalancePerWeekFragment
-import com.mnasat.nashmi.courier.ui.fragment.chat.ChatFragment
-import com.mnasat.nashmi.courier.ui.fragment.complain_current_order.ComplainRunningOrder
-import com.mnasat.nashmi.courier.ui.fragment.home.HomeViewModel
-import com.mnasat.nashmi.courier.ui.fragment.myorders.MyOrdersFragment
+import com.mnasat.nashmi.courier.presentation.chat.ChatFragment
+import com.mnasat.nashmi.courier.presentation.complainorder.ComplainRunningOrderFragment
+import com.mnasat.nashmi.courier.presentation.orders.myorders.MyOrdersFragment
 import com.mnasat.nashmi.courier.ui.fragment.orderprocess.OrderProcessViewModel
-import com.mnasat.nashmi.courier.ui.fragment.settings.SettingViewModel
+import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.HomeTabs
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrdersFragment
 import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
-import com.mnasat.nashmi.courier.ui.supportChat.model.FloatingButtonObserver
-import com.mnasat.nashmi.courier.ui.supportChat.model.LauncherType
-import com.mnasat.nashmi.courier.ui.supportChat.ui.activity.startSupportChat
+import com.mnasat.nashmi.courier.presentation.models.FloatingButtonObserver
+import com.mnasat.nashmi.courier.presentation.models.LauncherType
+import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.NotificationType.PAYMENT
 import com.mnasat.nashmi.courier.utilis.extentions.setSafeOnClickListener
@@ -125,7 +124,7 @@ open class MainActivity : BaseActivity(),
     BalanceFragment.OnBalanceInteractionListener,
     BalancePerDayFragment.OnBalancePerDayInteractionListener,
     MyOrdersFragment.OnMyOrdersFragmentInteractionListener,
-    ComplainRunningOrder.OnComplainRunningOrderInteractionListener,
+    ComplainRunningOrderFragment.OnComplainRunningOrderInteractionListener,
     CoroutineScope, View.OnClickListener, NavigationView.OnNavigationItemSelectedListener {
 
 
@@ -1404,20 +1403,6 @@ open class MainActivity : BaseActivity(),
                     ).show()
                 }
             }
-
-//                    APPLY_TAWAKKALNA -> {
-//                        when {
-//                            NetworkingUtils.isNetworkConnected -> openWebViewActivity(APPLY_TAWAKKALNA_URL, getString(R.string.apply_tawakkalna), this)
-//                            else -> Toast.makeText(this, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
-//                        }
-//                    }
-//
-//                    PERMESSION_TAWAKKALNA -> {
-//                        when {
-//                            NetworkingUtils.isNetworkConnected -> openWebViewActivity(PERMESSION_TAWAKKALNA_URL, getString(R.string.permission_tawakkalna), this)
-//                            else -> Toast.makeText(this, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
-//                        }
-//                    }
 
 
         }

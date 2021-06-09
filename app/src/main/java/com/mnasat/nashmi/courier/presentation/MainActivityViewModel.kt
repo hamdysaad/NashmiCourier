@@ -23,7 +23,8 @@ class MainActivityViewModel(val signalRService: SignalRService) : ViewModel() {
     var balanceResponse = BalanceResponse()
     var mLDDriverStateResponse = MutableLiveData<GetDriverOrderStatesResponse?>()
     var isDriverHasOrderLiveData = MutableLiveData<GetDriverOrderStatesResponse>()
-//    var balanceResponseLiveData = MutableLiveData<BalanceResponse>()
+
+    //    var balanceResponseLiveData = MutableLiveData<BalanceResponse>()
     private var myJob: Job? = null
 
 
@@ -36,16 +37,16 @@ class MainActivityViewModel(val signalRService: SignalRService) : ViewModel() {
     }
 
 
-    fun getDriverStates(orderId:String) {
+    fun getDriverStates(orderId: String) {
         myJob = CoroutineScope(Dispatchers.IO).launch {
-            mainActivityRepo.getDriverStates(orderId,object : ResponseListener {
+            mainActivityRepo.getDriverStates(orderId, object : ResponseListener {
                 override fun onSuccess(response: retrofit2.Response<*>) {
                     driverStateResponse = response.body() as GetDriverOrderStatesResponse
                     mLDDriverStateResponse.postValue(response.body() as GetDriverOrderStatesResponse?)
                 }
 
                 override fun onFailure(response: retrofit2.Response<*>) {
-                    if (response.body() !=null){
+                    if (response.body() != null) {
                         driverStateResponse = response.body() as GetDriverOrderStatesResponse
                         mLDDriverStateResponse.postValue(driverStateResponse)
                     }
@@ -63,17 +64,22 @@ class MainActivityViewModel(val signalRService: SignalRService) : ViewModel() {
 
     fun getUser() {
         //call Retrofit
-        Log.d(TAG,"getProfileInfo is being called")
-        val call: Call<ProfileResponse> = ApiManager().networkInterface.getProfile(/*"Bearer " + token*/)
+        Log.d(TAG, "getProfileInfo is being called")
+        val call: Call<ProfileResponse> =
+            ApiManager().networkInterface.getProfile(/*"Bearer " + token*/)
         call.enqueue(object : Callback<ProfileResponse> {
             override fun onFailure(call: Call<ProfileResponse>, t: Throwable) {
-                Log.d(TAG,"getProfileInfo failed")
+                Log.d(TAG, "getProfileInfo failed")
             }
-            override fun onResponse(call: Call<ProfileResponse>, response: retrofit2.Response<ProfileResponse>) {
+
+            override fun onResponse(
+                call: Call<ProfileResponse>,
+                response: retrofit2.Response<ProfileResponse>
+            ) {
                 if (response.isSuccessful) {
-                    Log.d(TAG,"getProfileInfo success")
+                    Log.d(TAG, "getProfileInfo success")
                     profileInfo.value = response.body()!!.response
-                    Log.d(TAG,"response:"+response.body()!!.response)
+                    Log.d(TAG, "response:" + response.body()!!.response)
                 }
             }
         })

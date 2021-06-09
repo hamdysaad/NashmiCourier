@@ -10,7 +10,7 @@ import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.google.android.gms.location.*
 import com.google.android.gms.maps.model.LatLng
-import com.mnasat.nashmi.courier.recievers.BatteryReceiver
+import com.mnasat.nashmi.courier.base.socket.recievers.BatteryReceiver
 
 class LocationUtils {
 

@@ -120,7 +120,7 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
             viewLifecycleOwner,
             Observer { orderStateResponse ->
 
-                if (orderStateResponse != null && orderStateResponse.response != null) {
+                if (orderStateResponse?.response != null) {
 
                     model.orderModelResponse = orderStateResponse.response
 

@@ -2,7 +2,6 @@ package com.mnasat.nashmi.courier.utilis
 
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.appizona.yehiahd.fastsave.FastSave
-import com.google.android.gms.maps.model.LatLng
 import com.google.gson.Gson
 import com.google.gson.JsonNull
 import com.google.gson.JsonObject
@@ -20,7 +19,7 @@ import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
 import com.mnasat.nashmi.courier.revamp.order.ItemDetailsModel
 import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.ui.compensation.bean.*
-import com.mnasat.nashmi.courier.ui.supportChat.model.ReceiveMessageResponse
+import com.mnasat.nashmi.courier.domain.models.responses.ReceiveMessageResponse
 import com.mnasat.nashmi.courier.utilis.DateUtils.toTimeDate
 import org.json.JSONArray
 import org.json.JSONObject
@@ -148,12 +147,12 @@ object Parser {
         if (!jsonObject.getDouble("deliveryFee").isNaN()) {
             val price = jsonObject.getDouble("deliveryFee")
             response.price = price
-            response.order.deliveryFee = price
+            response.order!!.deliveryFee = price
         }
         if (!jsonObject.getDouble("distance").isNaN()) {
             val distance = jsonObject.getDouble("distance")
             response.distance = distance
-            response.order.distance = distance
+            response.order!!.distance = distance
         }
         val orderNumber = jsonObject.get("orderNumber").toString()
         response.orderNumber = orderNumber

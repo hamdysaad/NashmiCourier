@@ -7,9 +7,9 @@ import androidx.lifecycle.observe
 import base.shgardi.basestructure.base.BaseActivity
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivitySplashNewBinding
-import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.NewestCourierCompleteProfileActivity
+import com.mnasat.nashmi.courier.presentation.completeprofile.NewestCourierCompleteProfileActivity
 import com.mnasat.nashmi.courier.presentation.authentications.CourierCreatePasswordActivity
-import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginActivity
+import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
 import com.mnasat.nashmi.courier.presentation.forceupdate.ForceUpdateActivity
 import com.mnasat.nashmi.courier.presentation.MainActivity
@@ -84,7 +84,7 @@ class SplashActivity : BaseActivity<ActivitySplashNewBinding>() {
 
     private fun logout(it: PrepareAppLogoutAction) {
 //        showSuccessMsgDialog("logout")
-        CourierLoginActivity.start(this)
+        CourierLoginWithPhoneActivity.start(this)
         finish()
     }
 

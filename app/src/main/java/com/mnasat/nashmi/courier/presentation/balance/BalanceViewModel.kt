@@ -5,7 +5,7 @@ import androidx.lifecycle.ViewModel
 import com.mnasat.nashmi.courier.presentation.ResponseListener
 import com.mnasat.nashmi.courier.model.orders_per_day.OrdersPerDayResponse
 import com.mnasat.nashmi.courier.model.orders_per_year.OrdersPerYearResponse
-import com.mnasat.nashmi.courier.ui.fragment.balance.BalanceRepo
+import com.mnasat.nashmi.courier.data.source.repositries.BalanceRepo
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

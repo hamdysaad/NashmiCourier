@@ -61,7 +61,7 @@ class MessageResponse : Serializable {
     var senderImageUrl: String? = null
 
 
-     inner class Location {
+    inner class Location {
         @SerializedName("latitude")
         @Expose
         var latitude: Double = 0.0

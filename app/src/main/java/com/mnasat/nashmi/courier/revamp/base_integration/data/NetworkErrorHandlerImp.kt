@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.revamp.base_integration.data
 import base.shgardi.basestructure.interfaces.NetworkErrorHandler
 import com.google.gson.Gson
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.NashmiApplication
+import com.mnasat.nashmi.courier.base.NashmiApplication
 import timber.log.Timber
 import java.io.IOException
 import java.lang.Exception

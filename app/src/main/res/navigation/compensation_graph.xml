@@ -7,7 +7,7 @@
 
     <fragment
         android:id="@+id/compensationListFragment"
-        android:name="com.mnasat.nashmi.courier.ui.compensation.list.CompensationListFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.compensation.compensationlist.CompensationListFragment"
         android:label="fragment_compensation_list"
         tools:layout="@layout/fragment_compensation_list">
         <action
@@ -19,12 +19,12 @@
     </fragment>
     <fragment
         android:id="@+id/compensationDetailsFragment"
-        android:name="com.mnasat.nashmi.courier.ui.compensation.details.CompensationDetailsFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.compensation.compensationdetails.CompensationDetailsFragment"
         android:label="fragment_compensation_details"
         tools:layout="@layout/fragment_compensation_details" />
     <fragment
         android:id="@+id/addCompensationFragment"
-        android:name="com.mnasat.nashmi.courier.ui.compensation.add.AddCompensationFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.compensation.addCompensation.AddCompensationFragment"
         android:label="fragment_add_compensation"
         tools:layout="@layout/fragment_add_compensation" />
 </navigation>

@@ -7,8 +7,8 @@ import com.google.firebase.iid.FirebaseInstanceId
 import com.huawei.agconnect.config.AGConnectServicesConfig
 import com.huawei.hms.aaid.HmsInstanceId
 import com.mnasat.nashmi.courier.notifications.huawei.HsmMessageUtils
-import com.mnasat.nashmi.courier.presentation.NashmiApplication
-import com.mnasat.nashmi.courier.presentation.NashmiApplication.Companion.context
+import com.mnasat.nashmi.courier.base.NashmiApplication
+import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.context
 import com.mnasat.nashmi.courier.utilis.checkInternet
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope

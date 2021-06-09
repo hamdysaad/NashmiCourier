@@ -8,7 +8,6 @@ import android.widget.TextView
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.adapters.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.revamp.order.ItemModel
 import kotlinx.android.synthetic.main.item_additions_removal.view.*
 
@@ -17,7 +16,7 @@ class AdditionsRemovalsAdapter(var items: MutableList<ItemModel>?,
                                var isAccepted: Boolean = true) : RecyclerView.Adapter<AdditionsRemovalsAdapter.ViewHolder>() {
 
     companion object {
-        val TAG = OrderDetailsAdapter::class.simpleName
+        val TAG = AdditionsRemovalsAdapter::class.simpleName
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
