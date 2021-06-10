@@ -11,8 +11,8 @@ import androidx.lifecycle.Observer
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.socket.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
-import com.mnasat.nashmi.courier.utilis.NetworkingUtils
-import com.mnasat.nashmi.courier.utilis.doToast
+import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
+import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import kotlinx.android.synthetic.main.activity_no_internet_connection.*
 
 class NoInternetConnection : BaseActivity() ,View.OnClickListener{

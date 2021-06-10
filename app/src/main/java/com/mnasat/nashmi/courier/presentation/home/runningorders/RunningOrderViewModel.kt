@@ -8,8 +8,8 @@ import com.mnasat.nashmi.courier.repo.repo.APICallResult
 import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
 import com.mnasat.nashmi.courier.data.source.repositries.MainFragmentRepo
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
-import com.mnasat.nashmi.courier.socket.MessageResponse
-import com.mnasat.nashmi.courier.utilis.Parser
+import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
+import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 

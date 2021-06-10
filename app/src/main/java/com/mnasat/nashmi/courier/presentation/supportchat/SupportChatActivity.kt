@@ -11,15 +11,15 @@ import androidx.navigation.NavController
 import androidx.navigation.Navigation
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.socket.SupportSignalRService
+import com.mnasat.nashmi.courier.base.socket.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
-import com.mnasat.nashmi.courier.service.GeneralConnectivityReceiver
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.models.FloatingButtonObserver
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
-import com.mnasat.nashmi.courier.utilis.ARG_LAUNCH_SUPPORT
-import com.mnasat.nashmi.courier.utilis.CHAT_SESSION_DATA
-import com.mnasat.nashmi.courier.utilis.NetworkingUtils
-import com.mnasat.nashmi.courier.utilis.SnackbarUtils
+import com.mnasat.nashmi.courier.presentation.utiles.ARG_LAUNCH_SUPPORT
+import com.mnasat.nashmi.courier.presentation.utiles.CHAT_SESSION_DATA
+import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
+import com.mnasat.nashmi.courier.presentation.utiles.SnackbarUtils
 import com.mnasat.nashmi.model.chat_support.chat_sessions.Response
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -30,8 +30,8 @@ class SupportChatActivity : BaseActivity() {
 
 
     var navController: NavController? = null
-    var launcherType: Int = LauncherType.HOME_MENU
-    private var connectivityReceiver: GeneralConnectivityReceiver? = null
+    private var launcherType: Int = LauncherType.HOME_MENU
+    private var connectivityReceiver: ConnectivityReceiver? = null
     private var isNeedRefresh: Boolean = false
 
 
@@ -48,26 +48,22 @@ class SupportChatActivity : BaseActivity() {
             registerBroadcastReceiver()
         }, 200)
 
-
     }
 
     private fun registerBroadcastReceiver() {
-        connectivityReceiver = GeneralConnectivityReceiver()
+        connectivityReceiver = ConnectivityReceiver()
         val filter = IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION)
         registerReceiver(connectivityReceiver, filter)
         connectivityReceiver?.isConnect?.observe(this, Observer { isConnect ->
 
             if (isConnect) {
                 isNeedRefresh = isConnect
-                SnackbarUtils.showNoInternet(this, window.decorView.findViewById(android.R.id.content))
+                SnackbarUtils.showNoInternet(
+                    this,
+                    window.decorView.findViewById(android.R.id.content)
+                )
             }
 
-//            if (!isConnect!!) {
-//                if (isNeedRefresh) {
-//                    finish()
-//                    startSupportChat(this)
-//                }
-//            }
         })
     }
 
@@ -114,8 +110,6 @@ class SupportChatActivity : BaseActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-//        if (SupportChatSocketService.instance != null)
-//            SupportChatSocketService.instance!!.stopSelf()
         if (connectivityReceiver != null)
             unregisterReceiver(connectivityReceiver)
     }

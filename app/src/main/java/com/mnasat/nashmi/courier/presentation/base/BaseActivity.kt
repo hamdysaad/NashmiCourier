@@ -12,8 +12,7 @@ import com.google.android.gms.maps.MapView
 import com.google.firebase.perf.FirebasePerformance
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
 import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseActivity
-import com.mnasat.nashmi.courier.utilis.CrashlyticsUtils
-import com.mnasat.nashmi.courier.utilis.getDeepLink
+import com.mnasat.nashmi.courier.presentation.utiles.getDeepLink
 import rx.Observable
 import rx.android.schedulers.AndroidSchedulers
 import rx.schedulers.Schedulers
@@ -29,7 +28,6 @@ open class BaseActivity : CourierAppBaseActivity<ViewDataBinding>() {
 
 
         val myTrace = FirebasePerformance.getInstance().newTrace("test_trace")
-        CrashlyticsUtils.setCurrentActivityKey(this::class.java.simpleName)
         myTrace.start()
 
         Handler().postDelayed({

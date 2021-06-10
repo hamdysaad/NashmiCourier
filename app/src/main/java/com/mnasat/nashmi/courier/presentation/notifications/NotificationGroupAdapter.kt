@@ -8,7 +8,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.notifications.NotificationsItem
-import com.mnasat.nashmi.courier.utilis.DateUtils.getTodayDate
+import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.getTodayDate
 
 class NotificationGroupAdapter(
     private val listener: NotificationItemAdapter.NotificationsItemClickListener,

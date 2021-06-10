@@ -7,7 +7,7 @@ import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
 import com.mnasat.nashmi.courier.presentation.ResponseListener
-import com.mnasat.nashmi.courier.utilis.IS_TOKEN_REFRESHED
+import com.mnasat.nashmi.courier.presentation.utiles.IS_TOKEN_REFRESHED
 import io.reactivex.Observer
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
@@ -57,7 +57,8 @@ class SplashScreenRepository : KoinComponent {
                         if (statusCode == 200) {
                             responseListener.onSuccess(response)
                         } else if (statusCode == 400 || statusCode == 401) {
-                            Log.d("SplashScreen", "" + FastSave.getInstance().getString(IS_TOKEN_REFRESHED, ""))
+                            Log.d("SplashScreen", "" + FastSave.getInstance().getString(
+                                IS_TOKEN_REFRESHED, ""))
                             if (FastSave.getInstance().getString(IS_TOKEN_REFRESHED, "") == "false") {
                                 return
                             } else {

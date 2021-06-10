@@ -10,9 +10,9 @@ import com.mnasat.nashmi.courier.model.OrderCancelReason
 import com.mnasat.nashmi.courier.model.cancellation_reason.CancellationReasonResponse
 import com.mnasat.nashmi.courier.repo.repo.APICallResult
 import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
-import com.mnasat.nashmi.courier.ui.dialogs.cancel_order.CancellationReasonsRepo
-import com.mnasat.nashmi.courier.utilis.checkInternet
-import com.mnasat.nashmi.courier.utilis.doToast
+import com.mnasat.nashmi.courier.data.source.repositries.CancellationReasonsRepo
+import com.mnasat.nashmi.courier.presentation.utiles.checkInternet
+import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import kotlinx.android.synthetic.main.dialog_cancel_order.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope

@@ -1,9 +1,7 @@
 package com.mnasat.nashmi.courier.revamp.order
 
 import android.os.Parcelable
-import com.mnasat.nashmi.courier.utilis.catalogURL
-import com.mnasat.nashmi.courier.utilis.getAppLanguage
-import com.mnasat.nashmi.courier.utilis.orderingURL
+import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 import kotlinx.android.parcel.Parcelize
 
 @Parcelize

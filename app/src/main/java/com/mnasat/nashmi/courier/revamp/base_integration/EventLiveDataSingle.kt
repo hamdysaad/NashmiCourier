@@ -4,11 +4,8 @@ import android.content.Context
 import android.location.Location
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
-import com.google.firebase.messaging.RemoteMessage
-import com.google.gson.JsonObject
-import com.mnasat.nashmi.courier.revamp.order.OrderRepo
-import com.mnasat.nashmi.courier.utilis.SingleLiveEvent
-import com.mnasat.nashmi.courier.utilis.UpdateDriverLocationSingle
+import com.mnasat.nashmi.courier.presentation.utiles.SingleLiveEvent
+import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 
 class EventLiveDataSingle private constructor(val context: Context, val updateDriverLocationSingle: UpdateDriverLocationSingle) {
 

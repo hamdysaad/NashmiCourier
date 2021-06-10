@@ -6,9 +6,9 @@ import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.base.socket.SupportSignalRService
 import com.mnasat.nashmi.courier.domain.models.requests.SendMessageRequest
-import com.mnasat.nashmi.courier.utilis.ORDER_ID
-import com.mnasat.nashmi.courier.utilis.ORDER_NUMBER
-import com.mnasat.nashmi.courier.utilis.SUPPORT_SEND_MESSAGE
+import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID
+import com.mnasat.nashmi.courier.presentation.utiles.ORDER_NUMBER
+import com.mnasat.nashmi.courier.presentation.utiles.SUPPORT_SEND_MESSAGE
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
 

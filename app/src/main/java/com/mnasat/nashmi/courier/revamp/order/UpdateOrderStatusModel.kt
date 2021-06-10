@@ -1,35 +1,19 @@
-package com.mnasat.nashmi.courier.revamp.order;
+package com.mnasat.nashmi.courier.revamp.order
 
-import com.google.gson.annotations.Expose;
-import com.google.gson.annotations.SerializedName;
+import com.google.gson.annotations.Expose
+import com.google.gson.annotations.SerializedName
+import java.io.Serializable
 
-import java.io.Serializable;
-
-public class UpdateOrderStatusModel implements Serializable
-{
-
+class UpdateOrderStatusModel : Serializable {
     @SerializedName("orderId")
     @Expose
-    private String orderId;
+    var orderId: String? = null
+
     @SerializedName("status")
     @Expose
-    private Integer status;
-    private final static long serialVersionUID = 2515516946624266336L;
+    var status: Int? = null
 
-    public String getOrderId() {
-        return orderId;
+    companion object {
+        private const val serialVersionUID = 2515516946624266336L
     }
-
-    public void setOrderId(String orderId) {
-        this.orderId = orderId;
-    }
-
-    public Integer getStatus() {
-        return status;
-    }
-
-    public void setStatus(Integer status) {
-        this.status = status;
-    }
-
 }

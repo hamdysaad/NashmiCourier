@@ -22,17 +22,16 @@ import com.mnasat.nashmi.courier.revamp.order.OrderType
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.ChatUnreadMessagesEventSingle
-import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
-import com.mnasat.nashmi.courier.utilis.NotificationType
-import com.mnasat.nashmi.courier.utilis.goToWhatsappIfNotInContacts
-import com.mnasat.nashmi.courier.utilis.makeCall
+import com.mnasat.nashmi.courier.presentation.utiles.NotificationType
+import com.mnasat.nashmi.courier.presentation.utiles.goToWhatsappIfNotInContacts
+import com.mnasat.nashmi.courier.presentation.utiles.makeCall
 import kotlinx.android.synthetic.main.fragment_running_orders.*
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import timber.log.Timber
 
 
-class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAdapter.OnOrderClickListener {
+class RunningOrdersFragment : BaseFragment(), RunningOrdersAdapter.OnOrderClickListener {
 
 
     val chatUnreadMessagesEventSingle by inject<ChatUnreadMessagesEventSingle>()
@@ -149,14 +148,6 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
         }
     }
 
-    override fun onPauseFragment() {
-    }
-
-    override fun onResumeFragment() {
-        if (!isAdded)
-            return
-    }
-
     override fun onResume() {
         super.onResume()
         registerMessageBroadcastReceiver(true)
@@ -233,7 +224,8 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
         }
 
 
-        LocalBroadcastManager.getInstance(requireContext()).registerReceiver(messageRecieveBroadcast, IntentFilter(NotificationType.CHAT_MESSAGE))
+        LocalBroadcastManager.getInstance(requireContext()).registerReceiver(messageRecieveBroadcast, IntentFilter(
+            NotificationType.CHAT_MESSAGE))
 
 
     }

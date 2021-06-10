@@ -19,20 +19,19 @@ import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.huawei.map_handler.*
 import com.google.maps.android.heatmaps.HeatmapTileProvider
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.databinding.FragmentHomeBinding
+import com.mnasat.nashmi.courier.handleImageUrl
+import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.wallet.chargewallet.CourierChargeWalletActivity
 import com.mnasat.nashmi.courier.presentation.models.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.models.PaymentType
-import com.mnasat.nashmi.courier.databinding.FragmentHomeBinding
 import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
-import com.mnasat.nashmi.courier.handleImageUrl
 import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
-import com.mnasat.nashmi.courier.presentation.chargewallet.CourierChargeWalletActivity
 import com.mnasat.nashmi.courier.revamp.order.*
 import com.mnasat.nashmi.courier.revamp.order.order_process.OrderDetailsAdapter
-import com.mnasat.nashmi.courier.presentation.MainActivity
-import com.mnasat.nashmi.courier.ui.dialogs.DisallowedToAcceptOrderDialog
-import com.mnasat.nashmi.courier.ui.dialogs.LocationDeterminedLaterDialog
-import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
+import com.mnasat.nashmi.courier.presentation.disableacceptorder.DisallowedToAcceptOrderDialog
+import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import kotlinx.android.synthetic.main.fragment_home.*
@@ -47,7 +46,7 @@ import timber.log.Timber
 import java.util.*
 
 
-open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), FragmentLifecycle {
+open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
 
     val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
 
@@ -883,26 +882,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
         model.getHeatPoint(location.latitude, location.longitude)
     }
 
-    override fun onPauseFragment() {
 
-    }
-
-    override fun onResumeFragment() {
-        if (!isAdded)
-            return
-    }
-
-//    override fun onAttach(context: Context) {
-//        super.onAttach(context)
-//
-//        if (context is MainActivity)
-//            context.mapHomeFragment = this
-//    }
-
-    //    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
-//        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-//        fusedLocationModel?.onRequestPermissionsResult(requestCode, permissions, grantResults)
-//    }
     private fun getPaymentTypeText(paymentType: Int): CharSequence? {
         return when (paymentType) {
             PaymentType.Cash -> context?.getString(R.string.paid_with_cash2)

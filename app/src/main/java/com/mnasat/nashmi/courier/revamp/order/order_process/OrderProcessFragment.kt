@@ -35,9 +35,14 @@ import com.mnasat.nashmi.courier.revamp.order.*
 import com.mnasat.nashmi.courier.revamp.order.order_step_view.StepViewHandler
 import com.mnasat.nashmi.courier.revamp.order.order_type.IOrderTypeView
 import com.mnasat.nashmi.courier.presentation.MainActivity
-import com.mnasat.nashmi.courier.ui.dialogs.*
 import com.mnasat.nashmi.courier.presentation.cancelorder.CancelOrderDialog
+import com.mnasat.nashmi.courier.presentation.changedriverstatus.ChangeDriverStatusCustomDialog
+import com.mnasat.nashmi.courier.presentation.dialog.ClientWalletInfoDialog
+import com.mnasat.nashmi.courier.presentation.dialog.InfoDialog
+import com.mnasat.nashmi.courier.presentation.dialog.OrderAlertConfirmOrderDialog
+import com.mnasat.nashmi.courier.presentation.home.map.LocationDeterminedLaterDialog
 import com.mnasat.nashmi.courier.presentation.models.ChatUnreadMessagesEventSingle
+import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_new_invoice.*
 import kotlinx.android.synthetic.main.fragment_order_process.*

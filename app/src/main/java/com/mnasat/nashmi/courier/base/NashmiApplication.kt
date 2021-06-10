@@ -22,10 +22,10 @@ import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
 import com.mnasat.nashmi.courier.revamp.base_integration.LifecycleApp
 import com.mnasat.nashmi.courier.service.signalr.connectivity.NetworkSchedulerService
-import com.mnasat.nashmi.courier.utilis.CHANNEL_ID
-import com.mnasat.nashmi.courier.utilis.INSTABUG_ID
-import com.mnasat.nashmi.courier.utilis.INTERCOM_API_KEY
-import com.mnasat.nashmi.courier.utilis.INTERCOM_APP_ID
+import com.mnasat.nashmi.courier.presentation.utiles.CHANNEL_ID
+import com.mnasat.nashmi.courier.presentation.utiles.INSTABUG_ID
+import com.mnasat.nashmi.courier.presentation.utiles.INTERCOM_API_KEY
+import com.mnasat.nashmi.courier.presentation.utiles.INTERCOM_APP_ID
 import io.intercom.android.sdk.Intercom
 import io.reactivex.plugins.RxJavaPlugins
 import timber.log.Timber
@@ -69,7 +69,7 @@ class NashmiApplication : LifecycleApp() {
     }
 
     private fun integrateWithInterCome() {
-      Intercom.initialize(this,INTERCOM_API_KEY, INTERCOM_APP_ID)
+      Intercom.initialize(this, INTERCOM_API_KEY, INTERCOM_APP_ID)
     }
 
     private fun addGeneralizedRxErrorHandler() {

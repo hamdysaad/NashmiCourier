@@ -1,7 +1,5 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
-import com.mnasat.nashmi.courier.socket.MessageResponse
-
 class ReceiveMessageResponse {
     var chatSessionId: String = ""
     var chatSessionNumber: String = ""

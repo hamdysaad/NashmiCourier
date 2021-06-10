@@ -27,9 +27,10 @@ import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.suggestcomplain.SuggestAndComplainActivity
 import com.mnasat.nashmi.courier.presentation.tutorial.TutorialActivity
-import com.mnasat.nashmi.courier.ui.dialogs.ChangeLanguageDialog
-import com.mnasat.nashmi.courier.ui.dialogs.LogoutDialog
+import com.mnasat.nashmi.courier.presentation.changelanguage.ChangeLanguageDialog
+import com.mnasat.nashmi.courier.presentation.logout.LogoutDialog
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
+import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_settings.*
 import org.json.JSONObject

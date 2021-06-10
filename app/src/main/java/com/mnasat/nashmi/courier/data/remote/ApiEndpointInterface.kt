@@ -74,7 +74,7 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginRequest
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
 import com.mnasat.nashmi.courier.domain.models.responses.TransactionHistoryResponse
-import com.mnasat.nashmi.courier.ui.fragment.personalprofile.model.DriverAreaCityResponse
+import com.mnasat.nashmi.courier.domain.models.responses.DriverAreaCityResponse
 import com.mnasat.nashmi.courier.model.chat_support.chat_sessions.ChatSessionsResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.Notifications.NotificationsResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionRequest

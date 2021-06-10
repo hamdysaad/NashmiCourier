@@ -4,8 +4,8 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.observe
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
-import com.mnasat.nashmi.courier.socket.MessageResponse
-import com.mnasat.nashmi.courier.utilis.SingleLiveEvent
+import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
+import com.mnasat.nashmi.courier.presentation.utiles.SingleLiveEvent
 
 class ChatUnreadMessagesEventSingle(val signalRService: SignalRService) {
 

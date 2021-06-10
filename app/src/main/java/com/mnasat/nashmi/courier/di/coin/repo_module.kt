@@ -5,9 +5,9 @@ import com.mnasat.nashmi.courier.data.source.repositries.CourierCompleteProfileR
 import com.mnasat.nashmi.courier.data.source.repositries.CourierLoginRepo
 import com.mnasat.nashmi.courier.data.source.repositries.InvoiceOrderRepo
 import com.mnasat.nashmi.courier.data.source.repositries.MainFragmentRepo
-import com.mnasat.nashmi.courier.revamp.order.OrderRepo
+import com.mnasat.nashmi.courier.data.source.repositries.OrderRepo
 import com.mnasat.nashmi.courier.data.source.repositries.ChatFragmentRepo
-import com.mnasat.nashmi.courier.ui.fragment.personalprofile.NewPersonalProfileRepo
+import com.mnasat.nashmi.courier.data.source.repositries.NewPersonalProfileRepo
 import org.koin.dsl.module
 
 

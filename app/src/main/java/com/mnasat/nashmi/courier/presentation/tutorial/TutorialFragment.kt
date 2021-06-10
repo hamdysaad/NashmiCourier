@@ -14,10 +14,10 @@ import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
-import com.mnasat.nashmi.courier.utilis.ARG_SETTING_TUTORIAL
-import com.mnasat.nashmi.courier.utilis.DISPLAYED
-import com.mnasat.nashmi.courier.utilis.TUTORIALS_BUNDLE
-import com.mnasat.nashmi.courier.utilis.TUTORIAL_STATE
+import com.mnasat.nashmi.courier.presentation.utiles.ARG_SETTING_TUTORIAL
+import com.mnasat.nashmi.courier.presentation.utiles.DISPLAYED
+import com.mnasat.nashmi.courier.presentation.utiles.TUTORIALS_BUNDLE
+import com.mnasat.nashmi.courier.presentation.utiles.TUTORIAL_STATE
 import com.ramotion.paperonboarding.PaperOnboardingFragment
 import com.ramotion.paperonboarding.PaperOnboardingPage
 import kotlinx.android.synthetic.main.fragment_tutorial.*

@@ -4,7 +4,7 @@ import java.io.Serializable;
 
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
-import com.mnasat.nashmi.courier.utilis.Parser;
+import com.mnasat.nashmi.courier.presentation.utiles.Parser;
 
 public class Item implements Serializable {
 

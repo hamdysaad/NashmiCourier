@@ -13,9 +13,9 @@ import com.mnasat.nashmi.courier.presentation.models.Item
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
-import com.mnasat.nashmi.courier.utilis.PHOTO_URL
-import com.mnasat.nashmi.courier.utilis.catalogURL
-import com.mnasat.nashmi.courier.utilis.orderingURL
+import com.mnasat.nashmi.courier.presentation.utiles.PHOTO_URL
+import com.mnasat.nashmi.courier.presentation.utiles.catalogURL
+import com.mnasat.nashmi.courier.presentation.utiles.orderingURL
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.order_list_item.view.*
 import java.util.*

@@ -8,14 +8,13 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.revamp.order.OrderType
 import com.mnasat.nashmi.courier.revamp.order.order_details.OrderDetailsViewModel
 import com.mnasat.nashmi.courier.presentation.MainActivity
-import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
-import com.mnasat.nashmi.courier.utilis.DELIVERY_FEE_ORDER_INTEGRATION
-import com.mnasat.nashmi.courier.utilis.ORDER_ID_LIST_QUEUE
-import com.mnasat.nashmi.courier.utilis.ORDER_IS_FROM_QUEUE
-import com.mnasat.nashmi.courier.utilis.Parser
+import com.mnasat.nashmi.courier.presentation.utiles.DELIVERY_FEE_ORDER_INTEGRATION
+import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID_LIST_QUEUE
+import com.mnasat.nashmi.courier.presentation.utiles.ORDER_IS_FROM_QUEUE
+import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
-class MapOrderDetailsFragment : MapHomeFragment(), FragmentLifecycle {
+class MapOrderDetailsFragment : MapHomeFragment() {
 
     var deliveryFeeFromOrderQueue: Double? = null
     val orderDetailsViewModel: OrderDetailsViewModel by viewModel()

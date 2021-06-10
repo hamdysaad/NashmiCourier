@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.utiles
 
-import com.mnasat.nashmi.courier.socket.MessageResponse
+import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
 
 class MessageFCMModel{
 

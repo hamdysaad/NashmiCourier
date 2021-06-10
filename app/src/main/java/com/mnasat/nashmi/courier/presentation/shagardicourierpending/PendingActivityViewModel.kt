@@ -8,7 +8,7 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
 import com.mnasat.nashmi.courier.presentation.ResponseListener
 import com.mnasat.nashmi.courier.data.source.repositries.SplashScreenRepository
-import com.mnasat.nashmi.courier.utilis.TIMEOUT
+import com.mnasat.nashmi.courier.presentation.utiles.TIMEOUT
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionRequest
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionResponse
 import kotlinx.coroutines.withTimeout

@@ -8,8 +8,8 @@ import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
 import com.mnasat.nashmi.courier.repo.repo.BaseRepository
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.service.signalr.SocketBoundResource
-import com.mnasat.nashmi.courier.socket.MessageRequest
-import com.mnasat.nashmi.courier.socket.SEND_MESSAGE_GROUP
+import com.mnasat.nashmi.courier.domain.models.requests.MessageRequest
+import com.mnasat.nashmi.courier.presentation.utiles.SEND_MESSAGE_GROUP
 import timber.log.Timber
 
 

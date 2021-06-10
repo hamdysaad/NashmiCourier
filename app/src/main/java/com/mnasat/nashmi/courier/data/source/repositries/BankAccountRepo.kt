@@ -11,7 +11,7 @@ import com.mnasat.nashmi.courier.model.bank_account.set_bank_acc_primary.SetBank
 import com.mnasat.nashmi.courier.model.bank_account.set_bank_acc_primary.SetBankAccAsPrimaryResponse
 import com.mnasat.nashmi.courier.model.banks_list.BanksListResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
-import com.mnasat.nashmi.courier.utilis.IS_TOKEN_REFRESHED
+import com.mnasat.nashmi.courier.presentation.utiles.IS_TOKEN_REFRESHED
 import io.reactivex.Observer
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable

@@ -18,10 +18,10 @@ import com.mnasat.nashmi.courier.model.my_orders.Item
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.listener.OnOrderListener
 import com.mnasat.nashmi.courier.ui.fragment.myorders.MyOrdersViewModel
-import com.mnasat.nashmi.courier.utilis.DRIVER_DOESNT_HAVE_ORDER
-import com.mnasat.nashmi.courier.utilis.DRIVER_HAS_ORDER_ASSIGNED
-import com.mnasat.nashmi.courier.utilis.NetworkingUtils
-import com.mnasat.nashmi.courier.utilis.ORDER_ID
+import com.mnasat.nashmi.courier.presentation.utiles.DRIVER_DOESNT_HAVE_ORDER
+import com.mnasat.nashmi.courier.presentation.utiles.DRIVER_HAS_ORDER_ASSIGNED
+import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
+import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID
 import kotlinx.android.synthetic.main.fragment_my_orders.*
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch

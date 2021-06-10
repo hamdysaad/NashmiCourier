@@ -23,13 +23,3 @@ class BuyerInfoModel(
         @SerializedName(alternate = arrayOf("Rate"), value = "rate")
         var rate: Float? = null
 ) : Parcelable
-
-/*
-*
-* "id": "8691a521-9102-4ced-b1f9-28150a8d3f0f",
-        "fullName": "Hamza",
-        "phoneNumber": "+201012341234",
-        "profilePictureUrl": "UsersProfileImages/5506c860-32ad-4f11-982c-512d9269e244.jpg",
-        "rate": 0.0
-*
-* */

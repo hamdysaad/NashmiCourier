@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.presentation.tutorial
 import android.os.Bundle
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
-import com.mnasat.nashmi.courier.utilis.enableFullScreen
+import com.mnasat.nashmi.courier.presentation.utiles.enableFullScreen
 import java.lang.Exception
 
 class TutorialActivity : BaseActivity() {

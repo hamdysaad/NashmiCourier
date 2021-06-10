@@ -13,10 +13,10 @@ import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.orders_per_year.Response
 import com.mnasat.nashmi.courier.presentation.balance.BalanceViewModel
-import com.mnasat.nashmi.courier.utilis.DateUtils.extractDate
-import com.mnasat.nashmi.courier.utilis.NetworkingUtils
-import com.mnasat.nashmi.courier.utilis.ORDER_PER_WEEK_DATE_FROM
-import com.mnasat.nashmi.courier.utilis.ORDER_PER_WEEK_DATE_TO
+import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.extractDate
+import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
+import com.mnasat.nashmi.courier.presentation.utiles.ORDER_PER_WEEK_DATE_FROM
+import com.mnasat.nashmi.courier.presentation.utiles.ORDER_PER_WEEK_DATE_TO
 import kotlinx.android.synthetic.main.fragment_balance_per_week.*
 import kotlinx.android.synthetic.main.fragment_blance.container
 import kotlinx.android.synthetic.main.fragment_blance.noDataContainer

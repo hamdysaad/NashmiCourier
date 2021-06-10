@@ -11,7 +11,7 @@
 
         <variable
             name="newPersonalProfileFragment"
-            type="com.mnasat.nashmi.courier.ui.fragment.personalprofile.NewPersonalProfileFragment" />
+            type="com.mnasat.nashmi.courier.presentation.courierprofile.NewPersonalProfileFragment" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout

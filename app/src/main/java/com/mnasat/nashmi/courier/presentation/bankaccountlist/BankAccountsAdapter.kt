@@ -13,7 +13,7 @@ import androidx.recyclerview.widget.RecyclerView
 import atownsend.swipeopenhelper.SwipeOpenViewHolder
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item
-import com.mnasat.nashmi.courier.utilis.hideBankAccountNumber
+import com.mnasat.nashmi.courier.presentation.utiles.hideBankAccountNumber
 import kotlinx.android.synthetic.main.item_bank_accounts.view.*
 import timber.log.Timber
 import java.util.*

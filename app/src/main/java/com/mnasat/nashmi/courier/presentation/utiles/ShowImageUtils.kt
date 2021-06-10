@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier
 
-import com.mnasat.nashmi.courier.utilis.catalogURL
-import com.mnasat.nashmi.courier.utilis.orderingURL
+import com.mnasat.nashmi.courier.presentation.utiles.catalogURL
+import com.mnasat.nashmi.courier.presentation.utiles.orderingURL
 
 fun handleImageUrl(imageUrl: String?): String? {
     return if (imageUrl?.contains("OrderItemsImages") == true)

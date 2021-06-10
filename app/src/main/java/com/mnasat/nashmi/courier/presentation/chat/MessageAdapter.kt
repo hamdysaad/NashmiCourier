@@ -24,11 +24,11 @@ import com.mnasat.nashmi.courier.presentation.models.Message.Companion.TYPE_TEXT
 import com.mnasat.nashmi.courier.presentation.models.Message.Companion.TYPE_VOICE_SEND
 import com.mnasat.nashmi.courier.presentation.utiles.RecordHelper
 import com.mnasat.nashmi.courier.presentation.models.Message
-import com.mnasat.nashmi.courier.utilis.DateUtils.toTimer
-import com.mnasat.nashmi.courier.utilis.MapUtils
-import com.mnasat.nashmi.courier.utilis.complaintURL
-import com.mnasat.nashmi.courier.utilis.identityURL
-import com.mnasat.nashmi.courier.utilis.orderingURL
+import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTimer
+import com.mnasat.nashmi.courier.presentation.utiles.MapUtils
+import com.mnasat.nashmi.courier.presentation.utiles.complaintURL
+import com.mnasat.nashmi.courier.presentation.utiles.identityURL
+import com.mnasat.nashmi.courier.presentation.utiles.orderingURL
 import de.hdodenhof.circleimageview.CircleImageView
 import org.koin.core.KoinComponent
 import org.koin.core.inject

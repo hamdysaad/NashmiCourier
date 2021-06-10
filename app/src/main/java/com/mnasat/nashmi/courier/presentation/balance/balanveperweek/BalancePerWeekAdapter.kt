@@ -1,16 +1,15 @@
 package com.mnasat.nashmi.courier.presentation.balance.balanveperweek
 
 import android.content.Context
-import androidx.recyclerview.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.orders_per_year.Response
-import com.mnasat.nashmi.courier.utilis.DateUtils.convertDateToDay
-import com.mnasat.nashmi.courier.utilis.DateUtils.convertDateToDayOfWeek
-import com.mnasat.nashmi.courier.utilis.DateUtils.extractDate
+import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.convertDateToDay
+import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.convertDateToDayOfWeek
+import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.extractDate
 
 import java.util.ArrayList
 

@@ -2,7 +2,7 @@ package com.mnasat.nashmi.courier.data.source.repositries
 
 import com.mnasat.nashmi.courier.presentation.ResponseListener
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
-import com.mnasat.nashmi.courier.utilis.TIMEOUT
+import com.mnasat.nashmi.courier.presentation.utiles.TIMEOUT
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.withTimeout
 import java.lang.RuntimeException

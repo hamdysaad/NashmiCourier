@@ -21,9 +21,9 @@ import com.mnasat.nashmi.courier.databinding.LayoutPutPriceBinding
 import com.mnasat.nashmi.courier.model.issue_invoice.IssueInvoiceModel
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
-import com.mnasat.nashmi.courier.utilis.ClickUtills
-import com.mnasat.nashmi.courier.utilis.ORDER_ID
-import com.mnasat.nashmi.courier.utilis.doToast
+import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
+import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID
+import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import kotlinx.android.synthetic.main.layout_put_price.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import org.koin.ext.isFloat

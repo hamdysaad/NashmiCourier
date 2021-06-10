@@ -3,13 +3,9 @@ package com.mnasat.nashmi.courier.service.signalr
 import android.os.CountDownTimer
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MediatorLiveData
-import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.data_layer.ContextProviders
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
-import com.mnasat.nashmi.courier.revamp.order.OrderModel
-import com.mnasat.nashmi.courier.socket.SEND_MESSAGE_GROUP
-import com.mnasat.nashmi.courier.socket.UPDATE_ORDER_STATE
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 

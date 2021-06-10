@@ -9,12 +9,12 @@ import com.mnasat.nashmi.courier.model.compensation.policy.CompensationPoliciesR
 import com.mnasat.nashmi.courier.model.compensation.questions.GetCompensationQuestionsResponse
 import com.mnasat.nashmi.courier.repo.repo.APICallResult
 import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
-import com.mnasat.nashmi.courier.ui.compensation.bean.CompensationItem
-import com.mnasat.nashmi.courier.ui.compensation.bean.OrderItem
-import com.mnasat.nashmi.courier.ui.compensation.bean.Policy
-import com.mnasat.nashmi.courier.ui.compensation.bean.Question
+import com.mnasat.nashmi.courier.presentation.models.CompensationItem
+import com.mnasat.nashmi.courier.presentation.models.OrderItem
+import com.mnasat.nashmi.courier.presentation.models.Policy
+import com.mnasat.nashmi.courier.presentation.models.Question
 import com.mnasat.nashmi.courier.data.source.repositries.CompensationRepo
-import com.mnasat.nashmi.courier.utilis.Parser
+import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import kotlinx.coroutines.launch
 import java.util.*
 
@@ -81,7 +81,7 @@ class AddCompensationViewModel : ViewModel() {
     fun createCompensation(compensation: CompensationItem) {
         viewModelScope.launch {
 
-            val request=Parser.createCompensationRequest(compensation)
+            val request= Parser.createCompensationRequest(compensation)
 
             when (val response = repo.createCompensation(request)) {
                 is APICallResult.Success<*> -> {

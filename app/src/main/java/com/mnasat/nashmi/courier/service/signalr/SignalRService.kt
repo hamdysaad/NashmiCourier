@@ -12,9 +12,9 @@ import com.microsoft.signalr.HubConnectionState
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.SOCKET_URL
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.service.signalr.extenstions.initialListener
-import com.mnasat.nashmi.courier.socket.MessageResponse
-import com.mnasat.nashmi.courier.socket.SOCKET_TAG
-import com.mnasat.nashmi.courier.utilis.SingleLiveEvent
+import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
+import com.mnasat.nashmi.courier.presentation.utiles.SOCKET_TAG
+import com.mnasat.nashmi.courier.presentation.utiles.SingleLiveEvent
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
 import kotlinx.coroutines.Dispatchers

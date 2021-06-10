@@ -24,6 +24,7 @@ import com.bumptech.glide.Glide
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.base.socket.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.model.OrderCancelReason
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.presentation.MainActivity
@@ -31,24 +32,23 @@ import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.cancelorder.CancelOrderDialog
 import com.mnasat.nashmi.courier.presentation.home.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
-import com.mnasat.nashmi.courier.presentation.utiles.RecordHelper
 import com.mnasat.nashmi.courier.presentation.utiles.RecordHelper.REQUEST_RECORD_AUDIO_PERMISSION
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.OrderStateEnum
 import com.mnasat.nashmi.courier.revamp.order.order_details.OrderDetailsViewModel
 import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessViewModel
-import com.mnasat.nashmi.courier.service.GeneralConnectivityReceiver
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
-import com.mnasat.nashmi.courier.socket.MessageRequest
-import com.mnasat.nashmi.courier.socket.MessageResponse
+import com.mnasat.nashmi.courier.domain.models.requests.MessageRequest
+import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
 import com.mnasat.nashmi.courier.presentation.models.ChatUnreadMessagesEventSingle
 import com.mnasat.nashmi.courier.presentation.models.Message
+import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.ui.supportChat.ui.chatFragment.isSwipingLeftOrRight
 import com.mnasat.nashmi.courier.utilis.*
-import com.mnasat.nashmi.courier.utilis.Config.MAX_VOICE_NOTE
-import com.mnasat.nashmi.courier.utilis.DateUtils.toTimer
-import com.mnasat.nashmi.courier.utilis.PermissionsUtils.hasRecordPermission
-import com.mnasat.nashmi.courier.utilis.PermissionsUtils.requestRecordPermission
+import com.mnasat.nashmi.courier.presentation.utiles.Config.MAX_VOICE_NOTE
+import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTimer
+import com.mnasat.nashmi.courier.presentation.utiles.PermissionsUtils.hasRecordPermission
+import com.mnasat.nashmi.courier.presentation.utiles.PermissionsUtils.requestRecordPermission
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
 import kotlinx.android.synthetic.main.fragment_chat.*
@@ -78,7 +78,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
     private val mainFragmentViewModel by viewModel<MainFragmentViewModel>()
     lateinit var dialog: com.google.android.material.bottomsheet.BottomSheetDialog
     private var isNeedRefresh: Boolean = false
-    private lateinit var connectivityReceiver: GeneralConnectivityReceiver
+    private lateinit var connectivityReceiver: ConnectivityReceiver
     private lateinit var compositeDisposable: CompositeDisposable
     private lateinit var keyBoardDisposable: Disposable
     lateinit var rootView: View
@@ -149,16 +149,6 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
         initVoiceFooter()
         RecordHelper.init(requireActivity())
 
-//        if (Locale.getDefault().language == "ar") {
-//            gif_voice_note.rotationY = 180f
-//            btn_send_message.rotationY = 180f
-//            linear_voice_note.setBackgroundResource(R.drawable.voice_record_gradient_bg_ar)
-//        }
-
-
-        /*requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
-            goBack()
-        })*/
 
         observeResponses()
 
@@ -662,7 +652,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
     }
 
     private fun registerBroadcastReceiver() {
-        connectivityReceiver = GeneralConnectivityReceiver()
+        connectivityReceiver = ConnectivityReceiver()
         val filter = IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION)
         requireActivity().registerReceiver(connectivityReceiver, filter)
         connectivityReceiver.isConnect.observe(viewLifecycleOwner, Observer { isConnect ->
@@ -675,7 +665,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
 
             if (!isConnect!!) {
                 if (isNeedRefresh) {
-                    (activity as MainActivity).navController!!.navigate(R.id.chatFragment)
+                    (activity as MainActivity).navController.navigate(R.id.chatFragment)
                     SnackbarUtils.dismissNoInternet()
                 }
             }

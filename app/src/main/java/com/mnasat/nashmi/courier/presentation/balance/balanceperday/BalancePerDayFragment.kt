@@ -12,8 +12,8 @@ import android.widget.Toast
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.orders_per_day.Response
 import com.mnasat.nashmi.courier.presentation.balance.BalanceViewModel
-import com.mnasat.nashmi.courier.utilis.NetworkingUtils
-import com.mnasat.nashmi.courier.utilis.ORDER_DATE
+import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
+import com.mnasat.nashmi.courier.presentation.utiles.ORDER_DATE
 import kotlinx.android.synthetic.main.fragment_my_wallet.*
 import java.util.ArrayList
 

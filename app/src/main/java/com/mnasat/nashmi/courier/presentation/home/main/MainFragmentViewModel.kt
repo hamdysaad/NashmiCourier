@@ -18,7 +18,7 @@ import com.mnasat.nashmi.courier.service.signalr.SignalRService
 
 import com.mnasat.nashmi.courier.presentation.models.SelectedTabModel
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter
-import com.mnasat.nashmi.courier.utilis.SOCKET_ERROR
+import com.mnasat.nashmi.courier.presentation.utiles.SOCKET_ERROR
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch

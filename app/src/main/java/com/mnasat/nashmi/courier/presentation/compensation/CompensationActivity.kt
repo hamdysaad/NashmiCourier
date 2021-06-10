@@ -6,8 +6,8 @@ import androidx.navigation.Navigation
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
-import com.mnasat.nashmi.courier.utilis.ARG_COMPENSATION_ID
-import com.mnasat.nashmi.courier.utilis.NOTIFICATION_COMPENSATION_ID
+import com.mnasat.nashmi.courier.presentation.utiles.ARG_COMPENSATION_ID
+import com.mnasat.nashmi.courier.presentation.utiles.NOTIFICATION_COMPENSATION_ID
 
 class CompensationActivity : BaseActivity() {
 

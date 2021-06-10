@@ -13,8 +13,8 @@ import androidx.lifecycle.ViewModelProviders
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.orders_per_year.Response
 import com.mnasat.nashmi.courier.presentation.MainActivity
-import com.mnasat.nashmi.courier.utilis.DateUtils.getCurrentYear
-import com.mnasat.nashmi.courier.utilis.NetworkingUtils
+import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.getCurrentYear
+import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
 import kotlinx.android.synthetic.main.fragment_blance.*
 import java.util.*
 

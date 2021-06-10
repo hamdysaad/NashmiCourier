@@ -12,12 +12,12 @@ import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
 import com.mnasat.nashmi.courier.presentation.compensation.addCompensation.AddCompensationViewModel
-import com.mnasat.nashmi.courier.ui.compensation.bean.CompensationItem
-import com.mnasat.nashmi.courier.ui.compensation.successDialog.CantCompensateDialog
+import com.mnasat.nashmi.courier.presentation.models.CompensationItem
+import com.mnasat.nashmi.courier.presentation.compensation.CantCompensateDialog
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
-import com.mnasat.nashmi.courier.utilis.ARG_COMPENSATION_ID
-import com.mnasat.nashmi.courier.utilis.checkInternet
-import com.mnasat.nashmi.courier.utilis.doToast
+import com.mnasat.nashmi.courier.presentation.utiles.ARG_COMPENSATION_ID
+import com.mnasat.nashmi.courier.presentation.utiles.checkInternet
+import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import kotlinx.android.synthetic.main.fragment_compensation_list.*
 import kotlinx.android.synthetic.main.layout_header_compensation.*
 import kotlinx.android.synthetic.main.layout_no_compensation.*

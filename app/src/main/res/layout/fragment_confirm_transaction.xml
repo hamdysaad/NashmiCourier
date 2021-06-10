@@ -6,13 +6,13 @@
     android:layout_marginTop="50dp"
     android:background="@color/white"
     android:layout_height="match_parent"
-    tools:context=".ui.fragment.wallet.confirmTransaction.ConfirmTransactionFragment">
+    tools:context=".presentation.wallettransactions.ConfirmTransactionFragment">
 
 <androidx.constraintlayout.widget.ConstraintLayout
     android:layout_width="match_parent"
     android:background="@color/white"
     android:layout_height="wrap_content"
-    tools:context=".ui.fragment.wallet.confirmTransaction.ConfirmTransactionFragment">
+    tools:context=".presentation.wallettransactions.ConfirmTransactionFragment">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/constraintLayout13"

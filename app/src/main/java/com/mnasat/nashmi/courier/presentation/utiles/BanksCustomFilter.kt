@@ -18,7 +18,7 @@ class BanksCustomFilter(internal var filterList: ArrayList<Response>, internal v
         val results = Filter.FilterResults()
 
         //CHECK CONSTRAINT VALIDITY
-        if (constraint != null && constraint.length > 0) {
+        if (constraint != null && constraint.isNotEmpty()) {
             //CHANGE TO UPPER
             constraint = constraint.toString().toUpperCase()
             //STORE OUR FILTERED PLAYERS

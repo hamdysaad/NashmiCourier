@@ -15,7 +15,7 @@ import base.shgardi.basestructure.data_layer.NetworkBoundResource
 import base.shgardi.basestructure.data_layer.Resource
 import com.mnasat.nashmi.courier.data.remote.ApiService
 import com.mnasat.nashmi.courier.domain.models.responses.FinalRegionsResponse
-import com.mnasat.nashmi.courier.ui.fragment.personalprofile.model.DriverAreaCityResponse
+import com.mnasat.nashmi.courier.domain.models.responses.DriverAreaCityResponse
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
 

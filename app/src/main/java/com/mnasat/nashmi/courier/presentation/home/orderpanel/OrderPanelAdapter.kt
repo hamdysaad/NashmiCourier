@@ -16,7 +16,7 @@ import com.mnasat.nashmi.courier.databinding.NewItemQueueOrderBinding
 import com.mnasat.nashmi.courier.revamp.base_integration.AppBaseRVAdapter
 import com.mnasat.nashmi.courier.revamp.base_integration.BaseRVAdapter
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
-import com.mnasat.nashmi.courier.ui.dialogs.LocationDeterminedLaterDialog
+import com.mnasat.nashmi.courier.presentation.home.map.LocationDeterminedLaterDialog
 import kotlinx.android.synthetic.main.layout_order_price_range.view.*
 import kotlinx.android.synthetic.main.new_item_queue_order.view.*
 

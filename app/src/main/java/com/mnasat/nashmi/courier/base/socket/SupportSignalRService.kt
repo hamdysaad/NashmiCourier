@@ -5,8 +5,8 @@ import com.google.gson.JsonObject
 import com.microsoft.signalr.Action1
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
-import com.mnasat.nashmi.courier.socket.SOCKET_TAG
 import com.mnasat.nashmi.courier.presentation.utiles.ChatSocketMethodListener
+import com.mnasat.nashmi.courier.presentation.utiles.SOCKET_TAG
 import io.reactivex.subjects.PublishSubject
 import timber.log.Timber
 

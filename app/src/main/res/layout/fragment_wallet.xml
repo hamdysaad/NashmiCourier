@@ -6,7 +6,7 @@
 
         <variable
             name="walletFragment"
-            type="com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.WalletFragment" />
+            type="com.mnasat.nashmi.courier.presentation.wallet.WalletFragment" />
 
         <variable
             name="balanceValue"

@@ -9,7 +9,7 @@ import com.huawei.hms.aaid.HmsInstanceId
 import com.mnasat.nashmi.courier.notifications.huawei.HsmMessageUtils
 import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.context
-import com.mnasat.nashmi.courier.utilis.checkInternet
+import com.mnasat.nashmi.courier.presentation.utiles.checkInternet
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch

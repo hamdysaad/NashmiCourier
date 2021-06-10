@@ -7,9 +7,9 @@ import androidx.core.content.ContextCompat.getColor
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.notifications.NotificationsItem
 import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.context
-import com.mnasat.nashmi.courier.utilis.DateUtils.extractDateToNewFormat
-import com.mnasat.nashmi.courier.utilis.DateUtils.getTodayDate
-import com.mnasat.nashmi.courier.utilis.NotificationType
+import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.extractDateToNewFormat
+import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.getTodayDate
+import com.mnasat.nashmi.courier.presentation.utiles.NotificationType
 import kotlinx.android.synthetic.main.item_notifications.view.*
 import java.util.*
 

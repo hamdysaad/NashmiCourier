@@ -11,8 +11,8 @@ import com.mnasat.nashmi.courier.model.rate.RateUserResponse
 import com.mnasat.nashmi.courier.revamp.order.OrderItemModel
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.OrderProcess
-import com.mnasat.nashmi.courier.revamp.order.OrderRepo
-import com.mnasat.nashmi.courier.utilis.Parser
+import com.mnasat.nashmi.courier.data.source.repositries.OrderRepo
+import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import kotlinx.coroutines.Job
 import timber.log.Timber
 

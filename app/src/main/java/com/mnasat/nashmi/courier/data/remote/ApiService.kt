@@ -11,8 +11,8 @@ import com.mnasat.nashmi.courier.model.old_order_details.OldOrderDetails
 import com.mnasat.nashmi.courier.presentation.models.FinalOrderDet
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.domain.models.responses.OrderQueueResponse
-import com.mnasat.nashmi.courier.revamp.order.OrderDetailsRes
-import com.mnasat.nashmi.courier.ui.fragment.personalprofile.model.DriverAreaCityResponse
+import com.mnasat.nashmi.courier.domain.models.responses.OrderDetailsRes
+import com.mnasat.nashmi.courier.domain.models.responses.DriverAreaCityResponse
 import okhttp3.RequestBody
 import retrofit2.Response
 import retrofit2.http.*

@@ -1,11 +1,9 @@
 package com.mnasat.nashmi.courier.revamp.base_integration
 
-import android.os.Bundle
 import androidx.databinding.ViewDataBinding
 import base.shgardi.basestructure.App_base.AppBaseFragment
-import base.shgardi.basestructure.base.FusedLocation
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.utilis.doToast
+import com.mnasat.nashmi.courier.presentation.utiles.doToast
 
 abstract class CourierAppBaseAFragment<T : ViewDataBinding> : AppBaseFragment<T>() {
 

@@ -17,8 +17,8 @@ import com.mnasat.nashmi.courier.model.changePhone.ChangePhoneRequest
 import com.mnasat.nashmi.courier.model.changePhone.ChangePhoneResponse
 import com.mnasat.nashmi.courier.data.source.repositries.AuthRepository
 import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.context
-import com.mnasat.nashmi.courier.utilis.FIREBASE_TOKEN
-import com.mnasat.nashmi.courier.utilis.PrefsUtils
+import com.mnasat.nashmi.courier.presentation.utiles.FIREBASE_TOKEN
+import com.mnasat.nashmi.courier.presentation.utiles.PrefsUtils
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

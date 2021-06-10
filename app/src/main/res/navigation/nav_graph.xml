@@ -55,13 +55,13 @@
 
     <fragment
         android:id="@+id/newPersonalProfileFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.personalprofile.NewPersonalProfileFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.courierprofile.NewPersonalProfileFragment"
         android:label="@string/personal_profile"
         tools:layout="@layout/fragment_personal_profile_new" />
 
     <fragment
         android:id="@+id/newCardsFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.personalprofile.NewCardsFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.courierprofile.NewCardsFragment"
         android:label="@string/documents_info"
         tools:layout="@layout/fragment_new_cards" />
     <fragment
@@ -126,13 +126,13 @@
         tools:layout="@layout/fragment_legal"/>
     <fragment
         android:id="@+id/notificationsFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.notifications.NotificationsFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.notifications.NotificationsFragment"
         android:label="@string/notifications"
         tools:layout="@layout/fragment_notifications" />
 
     <fragment
         android:id="@+id/walletFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.WalletFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.wallet.WalletFragment"
         android:label="fragment_wallet"
         tools:layout="@layout/fragment_wallet" />
     <fragment
@@ -172,17 +172,17 @@
         tools:layout="@layout/fragment_order_panel" />
     <fragment
         android:id="@+id/accountDetailsFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.wallet.selectAccount.SelectAccountFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.selectBankAccount.SelectAccountFragment"
         android:label="fragment_account_details"
         tools:layout="@layout/fragment_select_account" />
     <fragment
         android:id="@+id/stcFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.wallet.StcFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.wallet.StcFragment"
         android:label="fragment_stc_transfer"
         tools:layout="@layout/fragment_stc_transfer" />
     <fragment
         android:id="@+id/confirmTransactionFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.wallet.confirmTransaction.ConfirmTransactionFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.wallettransactions.ConfirmTransactionFragment"
         android:label="fragment_confirm_transaction"
         tools:layout="@layout/fragment_confirm_transaction" />
 

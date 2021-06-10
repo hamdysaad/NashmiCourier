@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.model.chat
 
 import com.google.gson.annotations.SerializedName
-import com.mnasat.nashmi.courier.socket.MessageResponse
+import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
 
 class GetChatResponse {
 

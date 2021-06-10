@@ -15,11 +15,11 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.model.newRunningOrders.Response
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
-import com.mnasat.nashmi.courier.socket.MessageResponse
+import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
 import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.presentation.models.ChatUnreadMessagesEventSingle
-import com.mnasat.nashmi.courier.utilis.PHOTO_URL
-import com.mnasat.nashmi.courier.utilis.identityURL
+import com.mnasat.nashmi.courier.presentation.utiles.PHOTO_URL
+import com.mnasat.nashmi.courier.presentation.utiles.identityURL
 import com.shuhart.stepview.StepView
 import kotlinx.android.synthetic.main.item_running_oder.view.*
 import java.util.*

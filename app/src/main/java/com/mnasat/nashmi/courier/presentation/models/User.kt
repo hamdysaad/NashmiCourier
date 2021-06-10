@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.models
 
 import android.graphics.Bitmap
-import com.mnasat.nashmi.courier.utilis.GENDER_MALE
+import com.mnasat.nashmi.courier.presentation.utiles.GENDER_MALE
 
 class User {
     //collect data

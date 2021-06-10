@@ -11,12 +11,13 @@ import com.mnasat.nashmi.courier.presentation.models.ShgardiUserType
 import com.mnasat.nashmi.courier.repo.repo.APICallResult
 import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
-import com.mnasat.nashmi.courier.socket.MessageRequest
-import com.mnasat.nashmi.courier.socket.MessageResponse
+import com.mnasat.nashmi.courier.domain.models.requests.MessageRequest
+import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
 import com.mnasat.nashmi.courier.data.source.repositries.ChatFragmentRepo
 import com.mnasat.nashmi.courier.presentation.models.Message
 import com.mnasat.nashmi.courier.utilis.*
-import com.mnasat.nashmi.courier.utilis.DateUtils.toTimeOnly
+import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTimeOnly
+import com.mnasat.nashmi.courier.presentation.utiles.SoundUtils
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import timber.log.Timber

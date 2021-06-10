@@ -7,7 +7,7 @@ import android.view.ViewGroup
 import android.widget.RadioButton
 import android.widget.TextView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.ui.compensation.bean.Question
+import com.mnasat.nashmi.courier.presentation.models.Question
 import kotlinx.android.synthetic.main.item_compensation_question.view.*
 import java.util.ArrayList
 

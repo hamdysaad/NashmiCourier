@@ -34,6 +34,7 @@
         android:elevation="1dp"
         android:padding="20dp"
         android:scaleX="-1"
+        android:visibility="visible"
         android:src="@drawable/side_menu_orange"
         app:chainUseRtl="true"
         app:layout_constraintBottom_toBottomOf="parent"

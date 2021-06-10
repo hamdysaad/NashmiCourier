@@ -12,7 +12,8 @@ import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.GetBankAcco
 import com.mnasat.nashmi.courier.model.bank_account.set_bank_acc_primary.SetBankAccAsPrimaryModel
 import com.mnasat.nashmi.courier.model.bank_account.set_bank_acc_primary.SetBankAccAsPrimaryResponse
 import com.mnasat.nashmi.courier.model.banks_list.BanksListResponse
-import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.presentation.utiles.OBSERVALABL_INITIAL_VALUE
+import com.mnasat.nashmi.courier.presentation.utiles.default
 import retrofit2.Response
 
 class BankAccountViewModel : ViewModel() {

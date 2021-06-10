@@ -45,7 +45,7 @@
 
         </activity>
         <activity
-            android:name=".presentation.chargewallet.CourierChargeWalletActivity"
+            android:name=".presentation.wallet.chargewallet.CourierChargeWalletActivity"
             android:launchMode="singleTask"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -76,7 +76,6 @@
             android:name="org.apache.http.legacy"
             android:required="false" />
 
-        <service android:name=".service.FetchAddressIntentService" />
 
         <activity android:name="com.mnasat.nashmi.courier.presentation.splash.SplashActivity">
             <intent-filter>
@@ -99,7 +98,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".utilis.WebViewActivity"
+            android:name=".presentation.generalwebview.WebViewActivity"
             android:exported="false"
             android:label="WebView">
             <meta-data
@@ -157,7 +156,7 @@
             android:name=".presentation.tutorial.TutorialActivity"
             android:theme="@style/activityTheme" />
         <activity android:name=".presentation.forceupdate.ForceUpdateActivity" />
-        <activity android:name=".ui.fragment.wallet.transaction.TransactionDetailsActivity" />
+        <activity android:name=".presentation.wallettransactions.TransactionDetailsActivity" />
         <activity android:name=".presentation.supportchat.SupportChatActivity" />
 
         <activity android:name=".revamp.order.put_price.IssueInvoiceActivity"

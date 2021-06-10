@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.di.coin
 
 import base.shgardi.basestructure.data_layer.ApiServiceFactory
-import com.mnasat.nashmi.courier.MyCustomNotificationHandler
+import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.data.remote.ApiEndpointInterface
 import com.mnasat.nashmi.courier.data.remote.ApiService
 import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.NEW_RUNNING_ORDERS
@@ -11,8 +11,8 @@ import com.mnasat.nashmi.courier.revamp.base_integration.data.*
 import com.mnasat.nashmi.courier.revamp.order.OrderProcess
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.presentation.models.ChatUnreadMessagesEventSingle
-import com.mnasat.nashmi.courier.utilis.LogoutUtils
-import com.mnasat.nashmi.courier.utilis.UpdateDriverLocationSingle
+import com.mnasat.nashmi.courier.presentation.utiles.LogoutUtils
+import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import org.koin.core.module.Module
 import org.koin.dsl.module
 

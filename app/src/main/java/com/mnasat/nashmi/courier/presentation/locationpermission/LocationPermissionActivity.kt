@@ -6,7 +6,7 @@ import androidx.core.app.ActivityCompat
 import android.view.View
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
-import com.mnasat.nashmi.courier.utilis.startSettingsInstalledAppDetails
+import com.mnasat.nashmi.courier.presentation.utiles.startSettingsInstalledAppDetails
 import kotlinx.android.synthetic.main.activity_location_permission.*
 
 class LocationPermissionActivity : BaseActivity(), View.OnClickListener {

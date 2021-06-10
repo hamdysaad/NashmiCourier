@@ -11,7 +11,7 @@ import androidx.lifecycle.ViewModelProviders
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.faq.Question
 import com.mnasat.nashmi.courier.model.faq.Response
-import com.mnasat.nashmi.courier.utilis.NetworkingUtils
+import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
 import kotlinx.android.synthetic.main.fragment_faq.*
 import java.util.*
 

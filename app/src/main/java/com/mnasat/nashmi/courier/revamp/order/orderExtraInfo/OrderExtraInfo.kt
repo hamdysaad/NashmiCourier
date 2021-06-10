@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.revamp.order.orderExtraInfo
 
 import android.os.Parcelable
-import com.mnasat.nashmi.courier.utilis.roundDecimal
+import com.mnasat.nashmi.courier.presentation.utiles.roundDecimal
 import kotlinx.android.parcel.Parcelize
 import java.io.Serializable
 

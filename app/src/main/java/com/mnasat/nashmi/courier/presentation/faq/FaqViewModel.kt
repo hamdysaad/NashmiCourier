@@ -8,8 +8,8 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.faq.FaqResponse
 import com.mnasat.nashmi.courier.model.faq.Response
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
-import com.mnasat.nashmi.courier.utilis.OBSERVALABL_INITIAL_VALUE
-import com.mnasat.nashmi.courier.utilis.default
+import com.mnasat.nashmi.courier.presentation.utiles.OBSERVALABL_INITIAL_VALUE
+import com.mnasat.nashmi.courier.presentation.utiles.default
 import retrofit2.Call
 import retrofit2.Callback
 

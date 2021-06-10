@@ -4,11 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.net.ConnectivityManager
-import android.os.Build
 import base.shgardi.basestructure.App_base.auth.Auth
-import com.appizona.yehiahd.fastsave.FastSave
-import com.mnasat.nashmi.courier.service.signalr.SignalRService
-import com.mnasat.nashmi.courier.utilis.USER_ACCESS_TOKEN
 import org.koin.core.KoinComponent
 import org.koin.core.inject
 

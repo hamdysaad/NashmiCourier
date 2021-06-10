@@ -4,7 +4,7 @@ import android.annotation.SuppressLint
 import base.shgardi.basestructure.huawei.push_notification.toShgardiRemoteMessage
 import com.huawei.hms.push.HmsMessageService
 import com.huawei.hms.push.RemoteMessage
-import com.mnasat.nashmi.courier.MyCustomNotificationHandler
+import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
 import org.koin.android.ext.android.inject
 import timber.log.Timber
 

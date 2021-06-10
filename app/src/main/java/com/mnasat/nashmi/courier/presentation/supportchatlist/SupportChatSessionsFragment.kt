@@ -17,9 +17,9 @@ import com.mnasat.nashmi.courier.presentation.models.ChatMessageType
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.models.SessionStatus
 import com.mnasat.nashmi.courier.presentation.supportchat.SupportSocketViewModel
-import com.mnasat.nashmi.courier.utilis.CHAT_SESSION_DATA
-import com.mnasat.nashmi.courier.utilis.NetworkingUtils
-import com.mnasat.nashmi.courier.utilis.Parser
+import com.mnasat.nashmi.courier.presentation.utiles.CHAT_SESSION_DATA
+import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
+import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import com.mnasat.nashmi.courier.model.chat_support.chat_sessions.ChatSessionsResponse
 import com.mnasat.nashmi.model.chat_support.chat_sessions.Response
 import com.xwray.groupie.GroupAdapter

@@ -9,7 +9,7 @@ import androidx.fragment.app.Fragment
 import base.shgardi.basestructure.utils.openWebViewActivity
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.fragment_legal.*
 import org.json.JSONObject
 import java.util.*

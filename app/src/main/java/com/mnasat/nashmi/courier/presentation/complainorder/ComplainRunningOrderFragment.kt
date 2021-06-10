@@ -15,10 +15,11 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.complain_reasons.Response
 import com.mnasat.nashmi.courier.model.complains.ComplainsModel
 import com.mnasat.nashmi.courier.presentation.suggestcomplain.SuggestAndComplainViewModel
-import com.mnasat.nashmi.courier.ui.dialogs.ComplainCustomDialog
+import com.mnasat.nashmi.courier.presentation.dialog.ComplainCustomDialog
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
+import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.layout_complain_order.*
 import rx.android.schedulers.AndroidSchedulers
 import java.lang.Exception

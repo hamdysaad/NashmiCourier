@@ -7,9 +7,9 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.ui.compensation.bean.CompensationItem
-import com.mnasat.nashmi.courier.ui.compensation.bean.CompensationStatus
-import com.mnasat.nashmi.courier.ui.compensation.bean.toText
+import com.mnasat.nashmi.courier.presentation.models.CompensationItem
+import com.mnasat.nashmi.courier.presentation.models.CompensationStatus
+import com.mnasat.nashmi.courier.presentation.models.toText
 import kotlinx.android.synthetic.main.item_compensation_request.view.*
 import java.util.*
 

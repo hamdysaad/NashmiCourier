@@ -3,8 +3,8 @@ package com.mnasat.nashmi.courier.presentation.photoviewer
 import android.os.Bundle
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
-import com.mnasat.nashmi.courier.utilis.PHOTO_URL
-import com.mnasat.nashmi.courier.utilis.setImage
+import com.mnasat.nashmi.courier.presentation.utiles.PHOTO_URL
+import com.mnasat.nashmi.courier.presentation.utiles.setImage
 import kotlinx.android.synthetic.main.fragment_photo_view.*
 
 class PhotoViewActivity : BaseActivity() {
