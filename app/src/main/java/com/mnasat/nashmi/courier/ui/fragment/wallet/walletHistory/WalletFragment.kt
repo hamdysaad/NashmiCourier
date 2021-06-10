@@ -25,7 +25,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentWalletBinding
 import com.mnasat.nashmi.courier.model.availableClaimResponse.ClaimResponse
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.transaction.TransactionHistoryResponse
+import com.mnasat.nashmi.courier.domain.models.responses.TransactionHistoryResponse
 import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.chargewallet.CourierChargeWalletActivity
 import com.mnasat.nashmi.courier.presentation.MainActivity
@@ -45,7 +45,8 @@ import timber.log.Timber
 import java.net.UnknownHostException
 
 
-class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), TransactionHistoryAdapter.OnItemClickListener {
+class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(),
+    TransactionHistoryAdapter.OnItemClickListener {
 
 
     private var availableServicesDialog: AvailableServicesDialog? = null
@@ -86,7 +87,7 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
         getRunningOrders()
 
         btnWithdraw.setOnClickListener {
-            if (enableWithdraw() == true)
+            if (enableWithdraw())
                 showBottomDialogWithdraw()
             else
                 doToast(requireContext(), getString(R.string.finish_orders_then_withdraw))
@@ -130,7 +131,11 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
         sliding_layout.addPanelSlideListener(object : SlidingUpPanelLayout.PanelSlideListener {
             override fun onPanelSlide(panel: View?, slideOffset: Float) {}
 
-            override fun onPanelStateChanged(panel: View?, previousState: SlidingUpPanelLayout.PanelState?, newState: SlidingUpPanelLayout.PanelState?) {
+            override fun onPanelStateChanged(
+                panel: View?,
+                previousState: SlidingUpPanelLayout.PanelState?,
+                newState: SlidingUpPanelLayout.PanelState?
+            ) {
                 if (newState == SlidingUpPanelLayout.PanelState.COLLAPSED) {
                     try {
                         cl_wallet_panel.setBackgroundResource(R.drawable.top_cornered_yellow)
@@ -167,25 +172,30 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
     }
 
     private fun observeRunningOrders() {
-        runningOrderViewModel.newRunningOrdersLiveData.observe(viewLifecycleOwner, androidx.lifecycle.Observer {
+        runningOrderViewModel.newRunningOrdersLiveData.observe(
+            viewLifecycleOwner,
+            androidx.lifecycle.Observer {
 
-            hideDialogLoading()
+                hideDialogLoading()
 
 
-            when(it.status){
+                when (it.status) {
 
-                Status.LOADING -> showDialogLoading()
+                    Status.LOADING -> showDialogLoading()
 
-                Status.SUCCESS -> {
-                    numberOfOrders = it?.data?.response?.size ?: 0
-                    binding.walletFragment = this@WalletFragment
+                    Status.SUCCESS -> {
+                        numberOfOrders = it?.data?.response?.size ?: 0
+                        binding.walletFragment = this@WalletFragment
 
+                    }
+
+                    else -> ToastUtils.showErrorToast(
+                        requireActivity(),
+                        it.message ?: getString(R.string.anErrorOccured)
+                    )
                 }
 
-                else -> ToastUtils.showErrorToast(requireActivity(), it.message ?: getString(R.string.anErrorOccured))
-            }
-
-        })
+            })
 
         runningOrderViewModel.errorMessage.observe(viewLifecycleOwner, Observer {
             hideDialogLoading()
@@ -228,7 +238,7 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
                 showNotAvailableDialog()
                 return@Observer
             }
-            availableServicesDialog?.showDialog( ncb, stc)
+            availableServicesDialog?.showDialog(ncb, stc)
         })
     }
 
@@ -270,8 +280,10 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
                     binding.balanceValue = walletValue
                 }
 
-                else -> showErrorMsgDialog(it.message
-                        ?: context?.getString(R.string.anErrorOccured))
+                else -> showErrorMsgDialog(
+                    it.message
+                        ?: context?.getString(R.string.anErrorOccured)
+                )
 
             }
 
@@ -280,31 +292,31 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
 
 
     private fun parseTransactionHistoryResponse(response: TransactionHistoryResponse): MutableList<Any> {
-        response.response.forEach { yearResponse ->
-            yearResponse.monthData.forEach { monthResponse ->
+        response.transactionsList?.forEach { yearResponse ->
+            yearResponse.monthData?.forEach { monthResponse ->
                 val monthItem = TransactionMonthItem()
                 monthItem.yearName = yearResponse.year.toString()
-                monthItem.monthName = monthResponse.month.getMonthName()
+                monthItem.monthName = monthResponse.month?.getMonthName().toString()
                 transactions.add(monthItem)
-                monthResponse.dayData.forEach {
+                monthResponse.dayData?.forEach {
                     val transactionItem = TransactionItem()
                     if (it.amount != null)
-                        transactionItem.amount = it.amount
+                        transactionItem.amount = it.amount!!
 
                     if (it.createdAt != null)
-                        transactionItem.createdAt = it.createdAt
+                        transactionItem.createdAt = it.createdAt!!
 
                     if (it.description != null)
-                        transactionItem.description = it.description
+                        transactionItem.description = it.description!!
 
                     if (it.transactionNumber != null)
-                        transactionItem.transactionNumber = it!!.transactionNumber as String
+                        transactionItem.transactionNumber = it.transactionNumber as String
 
                     if (it.transactionType != null)
-                        transactionItem.transactionType = it.transactionType
+                        transactionItem.transactionType = it.transactionType!!
 
                     if (it.transactionTypeId != null)
-                        transactionItem.transactionTypeId = it.transactionTypeId
+                        transactionItem.transactionTypeId = it.transactionTypeId!!
 
                     if (it.paymentId != null)
                         transactionItem.paymentId = it.paymentId as String
@@ -401,7 +413,10 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
 
 
             dialog?.window!!.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-            dialog!!.window!!.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+            dialog!!.window!!.setLayout(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            )
             if (!dialog!!.isShowing)
                 dialog?.show()
         }
@@ -417,14 +432,17 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(), Transac
     private fun registerBroadcastUpdateWallet(b: Boolean = true) {
 
         if (!b) {
-            context?.let { LocalBroadcastManager.getInstance(it).unregisterReceiver(mFCMWalletUpdated) }
+            context?.let {
+                LocalBroadcastManager.getInstance(it).unregisterReceiver(mFCMWalletUpdated)
+            }
             return
         }
 
         context?.let {
             LocalBroadcastManager.getInstance(it)
-                    .registerReceiver(
-                            mFCMWalletUpdated, IntentFilter(NotificationType.PAYMENT))
+                .registerReceiver(
+                    mFCMWalletUpdated, IntentFilter(NotificationType.PAYMENT)
+                )
         }
 
     }

@@ -8,7 +8,7 @@ import com.mnasat.nashmi.courier.model.availableClaimResponse.AvailableClaimsRes
 import com.mnasat.nashmi.courier.model.userClaimRequest.UserClaimRequest
 import com.mnasat.nashmi.courier.model.userClaimResponse.UserClaimResponse
 import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.transaction.TransactionHistoryResponse
+import com.mnasat.nashmi.courier.domain.models.responses.TransactionHistoryResponse
 import com.mnasat.nashmi.courier.repo.repo.APICallResult
 import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
 import com.mnasat.nashmi.courier.utilis.Parser
@@ -40,7 +40,7 @@ class WalletViewModel : ViewModel() {
                 return@launch
             }
 
-            if (response.body()!!.response.isNullOrEmpty()) {
+            if (response.body()!!.transactionsList.isNullOrEmpty()) {
                 errorMessage.postValue(response.code().toString().plus(" No Transactions Found"))
                 return@launch
             }
