@@ -1228,8 +1228,9 @@ open class MainActivity : BaseActivity(),
                     applicationContext
                 )
                 tvUserName?.text = it.fullName
-                initIntercom(it)
                 saveLocale(it)
+                initIntercom(it)
+
                 checkPhoneNumberWithPassword(it.phoneNumber)
                 observeCheckPhoneNumberLiveData(it.phoneNumber)
             } //Todo George
@@ -1238,11 +1239,13 @@ open class MainActivity : BaseActivity(),
 
     private fun initIntercom(profile: ProfileResponse.ProfileInfo) {
 
+        logoutFromIntercom()
         base.shgardi.basestructure.intercom.registerIntercomUser(
             profile.email ?: return
         )
 
         base.shgardi.basestructure.intercom.initIntercomUserData(
+            userId = profilePref.getUserInfo().id.orEmpty(),
             name = profilePref.getUserInfo().name,
             email = profile.email,
             phoneNumber = profile.phoneNumber,
@@ -1265,7 +1268,6 @@ open class MainActivity : BaseActivity(),
         }
 
     }
-
 
 
     private fun observeCheckPhoneNumberLiveData(phoneNumber: String) {
@@ -1434,6 +1436,7 @@ open class MainActivity : BaseActivity(),
         profilePref.setUserInfo(profilePref.getUserInfo().apply {
             name = it?.fullName
             email = it?.email
+            id = it?.id
             gender = it?.gender
             profilePictureUrl = identityURL + it?.profilePictureUrl
             nationalId = it?.nationalId
