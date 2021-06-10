@@ -54,18 +54,18 @@ class CourierUpdateProfileRepo(apiService: ApiService,
                                     request?.natilonalityWithProfileImage?.name,
                                     RequestBody.create(
                                             MultipartBody.FORM,
-                                            request?.natilonalityWithProfileImage
+                                            request?.natilonalityWithProfileImage!!
                                     )
                             )
                             .addFormDataPart(
                                     "nationalityImage",
                                     request?.nationalityImage?.name,
-                                    RequestBody.create(MultipartBody.FORM, request?.nationalityImage)
+                                    RequestBody.create(MultipartBody.FORM, request?.nationalityImage!!)
                             )
                             .addFormDataPart(
                                     "profileImage",
                                     request?.profileImage?.name,
-                                    RequestBody.create(MultipartBody.FORM, request?.profileImage)
+                                    RequestBody.create(MultipartBody.FORM, request?.profileImage!!)
                             )
                 } catch (e: Exception) {
 

@@ -26,10 +26,10 @@ class PersonalProfileViewModel : ViewModel() {
             }
 
             override fun onResponse(call: Call<CompleteProfileResponse>, response: Response<CompleteProfileResponse>) {
-                if (response.raw().code() == 200) {
+                if (response.code() == 200) {
                     completeProfileResponse.value = response.body()
                 } else {
-                    failureMessage.postValue(response.raw().code().toString())
+                    failureMessage.postValue(response.code().toString())
                 }
             }
 

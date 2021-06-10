@@ -2,12 +2,12 @@ package com.mnasat.nashmi.courier.utilis
 
 import base.shgardi.basestructure.App_base.auth.Auth
 import base.shgardi.basestructure.base.authentication.ProfilePref
+import base.shgardi.basestructure.intercom.logoutFromIntercom
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.auth.FirebaseAuth
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
-import io.intercom.android.sdk.IntercomPushManager
 import org.koin.core.KoinComponent
 import org.koin.core.inject
 
