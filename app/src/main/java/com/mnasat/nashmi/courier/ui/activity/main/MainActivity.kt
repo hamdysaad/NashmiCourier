@@ -1410,7 +1410,6 @@ open class MainActivity : BaseActivity(),
 
         stopLocationUpdates()
 
-        logoutFromIntercom()
 
         if (ServiceUtils.getStopService(applicationContext)) {
             //stopService()

@@ -51,6 +51,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
         super.handleNotification(context, remoteMessage)
 
         //intercom notification
+        Timber.e("onMessageReceived ${remoteMessage.data}")
 
         handlePush(
             (NashmiApplication.instance) as Application,
@@ -63,7 +64,6 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
         )
 
 
-        Timber.e("onMessageReceived ${remoteMessage.data}")
 
         if (remoteMessage.data["notificationType"] == NotificationType.COMPENSATION_REQUEST) {
             val compensationId = remoteMessage.data[NOTIFICATION_COMPENSATION_ID_KEY]
