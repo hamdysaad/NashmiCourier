@@ -8,8 +8,8 @@ import base.shgardi.basestructure.polygons.PolygonsResponse
 import com.mnasat.nashmi.courier.data.source.repositries.HomeRepo
 import com.mnasat.nashmi.courier.model.direction.Direction
 import com.mnasat.nashmi.courier.model.generalConfiguration.GeneralConfigurationResponse
-import com.mnasat.nashmi.courier.repo.repo.APICallResult
-import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
+import com.mnasat.nashmi.courier.data.remote.APICallResult
+import com.mnasat.nashmi.courier.data.remote.toErrorMessage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 

@@ -15,7 +15,7 @@ class NetworkErrorHandlerImp : NetworkErrorHandler {
 
     override fun getErrorFromBody(errorBody: String?): String? {
         Timber.e("getErrorFromBody $errorBody")
-        val context  = NashmiApplication.instance?.applicationContext
+        val context  = NashmiApplication.context.applicationContext
         return try {
             Gson().fromJson(errorBody  , AppErrorBaseResponse::class.java).getError()
         }catch (ex : Exception){
@@ -28,7 +28,7 @@ class NetworkErrorHandlerImp : NetworkErrorHandler {
 
         Timber.e(error)
 
-        val context  = NashmiApplication.instance?.applicationContext
+        val context  = NashmiApplication.context.applicationContext
 
        return when(error){
 

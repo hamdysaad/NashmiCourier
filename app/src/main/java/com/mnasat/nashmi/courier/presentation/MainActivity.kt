@@ -44,62 +44,60 @@ import com.google.android.gms.maps.model.LatLng
 import com.google.android.material.navigation.NavigationView
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.models.GeneralConfig
-import com.mnasat.nashmi.courier.presentation.completeprofile.NewestCourierCompleteProfileActivity
-import com.mnasat.nashmi.courier.presentation.waitforreview.WaitingForReviewDialog
-import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
-import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
-import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
-import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
-import com.mnasat.nashmi.courier.model.rate.RateInfo
-import com.mnasat.nashmi.courier.model.rate.RateUserModel
-import com.mnasat.nashmi.courier.presentation.invoiceorder.NewInvoiceActivity
-import com.mnasat.nashmi.courier.presentation.dialogs.ReviewSuccessDialog
-import com.mnasat.nashmi.courier.presentation.dialogs.UpdateProfileDialog
+import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.isAppInForeground
 import com.mnasat.nashmi.courier.base.socket.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.base.socket.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
-import com.mnasat.nashmi.courier.revamp.ConnectivityLiveData
-import com.mnasat.nashmi.courier.revamp.base_integration.EventLiveDataSingle
+import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
+import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.DriverOrderResponse
+import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
+import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
+import com.mnasat.nashmi.courier.model.rate.RateInfo
+import com.mnasat.nashmi.courier.model.rate.RateUserModel
+import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
+import com.mnasat.nashmi.courier.presentation.addbankaccount.CreateBankAccountActivity
+import com.mnasat.nashmi.courier.presentation.authentications.AuthViewModel
+import com.mnasat.nashmi.courier.presentation.balance.BalanceFragment
+import com.mnasat.nashmi.courier.presentation.balance.balanceperday.BalancePerDayFragment
+import com.mnasat.nashmi.courier.presentation.balance.balanveperweek.BalancePerWeekFragment
+import com.mnasat.nashmi.courier.presentation.base.BaseActivity
+import com.mnasat.nashmi.courier.presentation.chat.ChatFragment
+import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
+import com.mnasat.nashmi.courier.presentation.complainorder.ComplainRunningOrderFragment
+import com.mnasat.nashmi.courier.presentation.completeprofile.NewestCourierCompleteProfileActivity
+import com.mnasat.nashmi.courier.presentation.dialog.IdentityDialog
+import com.mnasat.nashmi.courier.presentation.dialogs.ReviewSuccessDialog
+import com.mnasat.nashmi.courier.presentation.dialogs.UpdateProfileDialog
 import com.mnasat.nashmi.courier.presentation.home.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.presentation.home.map.MapHomeFragment
 import com.mnasat.nashmi.courier.presentation.home.map.MapOrderDetailsViewModel
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelFragment
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelViewModel
-import com.mnasat.nashmi.courier.revamp.order.OrderContants
-import com.mnasat.nashmi.courier.revamp.order.OrderModel
-import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessFragment
-import com.mnasat.nashmi.courier.revamp.order.put_price.IssueInvoiceActivity
-import com.mnasat.nashmi.courier.service.signalr.SignalRService
-import com.mnasat.nashmi.courier.presentation.authentications.AuthViewModel
-import com.mnasat.nashmi.courier.presentation.addbankaccount.CreateBankAccountActivity
-import com.mnasat.nashmi.courier.presentation.base.BaseActivity
-import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.isAppInForeground
-import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
-import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
-import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
-import com.mnasat.nashmi.courier.presentation.dialog.IdentityDialog
-import com.mnasat.nashmi.courier.presentation.rate.RateDialog
-import com.mnasat.nashmi.courier.presentation.balance.BalanceFragment
-import com.mnasat.nashmi.courier.presentation.balance.balanceperday.BalancePerDayFragment
-import com.mnasat.nashmi.courier.presentation.balance.balanveperweek.BalancePerWeekFragment
-import com.mnasat.nashmi.courier.presentation.chat.ChatFragment
-import com.mnasat.nashmi.courier.presentation.complainorder.ComplainRunningOrderFragment
-import com.mnasat.nashmi.courier.presentation.orders.myorders.MyOrdersFragment
-import com.mnasat.nashmi.courier.presentation.orders.OrderProcessViewModel
-import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrdersFragment
-import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
+import com.mnasat.nashmi.courier.presentation.invoiceorder.NewInvoiceActivity
+import com.mnasat.nashmi.courier.presentation.issueinvoice.IssueInvoiceActivity
 import com.mnasat.nashmi.courier.presentation.models.FloatingButtonObserver
+import com.mnasat.nashmi.courier.presentation.models.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
+import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
+import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
+import com.mnasat.nashmi.courier.presentation.orders.myorders.MyOrdersFragment
+import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderProcessFragment
+import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
+import com.mnasat.nashmi.courier.presentation.rate.RateDialog
+import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
+import com.mnasat.nashmi.courier.presentation.waitforreview.WaitingForReviewDialog
+import com.mnasat.nashmi.courier.revamp.ConnectivityLiveData
+import com.mnasat.nashmi.courier.revamp.base_integration.EventLiveDataSingle
+import com.mnasat.nashmi.courier.revamp.order.OrderModel
+import com.mnasat.nashmi.courier.base.signalr.SignalRService
+import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.extentions.setSafeOnClickListener
 import kotlinx.android.synthetic.main.courier_activity_main.*
 import kotlinx.android.synthetic.main.layout_floating_support_button.*
@@ -134,7 +132,6 @@ open class MainActivity : BaseActivity(),
     val sharedViewModel by viewModel<SharedViewModel>()
     val authViewModel by viewModel<AuthViewModel>()
     val mainActivityViewModel: MainActivityViewModel by viewModel()
-    val orderProcessViewModel: OrderProcessViewModel by viewModel()
     val mainFragmentModel by viewModel<MainFragmentViewModel>()
     val walletVM by viewModel<WalletVM>()
 
@@ -152,7 +149,6 @@ open class MainActivity : BaseActivity(),
     private var counter = 0
     private var orderId: String? = ""
     private var userId: String? = ""
-    private var TAG = MainActivity::class.java.simpleName
     private var job: Job? = null
     lateinit var navOptions: NavOptions
     lateinit var drawerLayout: androidx.drawerlayout.widget.DrawerLayout
@@ -167,7 +163,7 @@ open class MainActivity : BaseActivity(),
     var statusLiveDate = MutableLiveData<Boolean>()
     private var remoteConfig: FirebaseRemoteConfig? = null
     private var mListener: MainActivityListener? = null
-    private var orderDetails: Response? = null
+    private var orderDetails: DriverOrderResponse? = null
     var ivProfilePicture: ImageView? = null
     var ClPPReviewed: ConstraintLayout? = null
     var ivProfilePictureReviewed: ImageView? = null
@@ -398,7 +394,7 @@ open class MainActivity : BaseActivity(),
         restartOrderCycle()
     }
 
-    override fun onOrderProcessFragmentInteract(userData: Response) {
+    override fun onOrderProcessFragmentInteract(userData: DriverOrderResponse) {
         val args = Bundle()
         args.putSerializable(ARG_COURIER, userData)
         Navigation.findNavController(this, R.id.my_nav_host_fragment)
@@ -617,7 +613,7 @@ open class MainActivity : BaseActivity(),
             doToast(this@MainActivity, getString(it))
         })
 
-        orderProcessViewModel.rateStatusCode.observe(this, Observer {
+        mainActivityViewModel.rateStatusCode.observe(this, Observer {
             if (it == null)
                 return@Observer
             Toast.makeText(this, getString(R.string.thank_you_for_rating), Toast.LENGTH_SHORT)
@@ -852,7 +848,7 @@ open class MainActivity : BaseActivity(),
             it.userId = userId
 
         }.apply {
-            orderProcessViewModel.rateUser(rateUserModel)
+            mainActivityViewModel.rateUser(rateUserModel)
             counter = 0
         }
 
@@ -1263,16 +1259,16 @@ open class MainActivity : BaseActivity(),
     }
 
     fun navigateToOrderProcessFragment(orderId: String?) {
-        navController?.navigate(R.id.orderProcessFragment, Bundle().apply {
+        navController.navigate(R.id.orderProcessFragment, Bundle().apply {
 
-            putString(OrderContants.EXTRA_ORDER_ID, orderId)
+            putString(EXTRA_ORDER_ID, orderId)
 
         })
     }
 
     fun navigateToMapOrderDetailsFragment(orderId: String, integrationDeliveryFee: Double?) {
 //        navController?.popBackStack()
-        navController?.navigate(R.id.homeFragment, Bundle().apply {
+        navController.navigate(R.id.homeFragment, Bundle().apply {
             putString(ORDER_ID_LIST_QUEUE, orderId)
             putDouble(DELIVERY_FEE_ORDER_INTEGRATION, integrationDeliveryFee ?: 0.0)
             putBoolean(ORDER_IS_FROM_QUEUE, true)
@@ -1501,7 +1497,6 @@ open class MainActivity : BaseActivity(),
 
         const val refreshCurrentOrdersAction = "refresh_current_orders__action"
         const val refreshOrderPanelAction = "refresh_order_panel_action"
-        const val EXTRA_ORDER_ID = "extra_order_id"
         const val EXTRA_ORDER_FILTER = "extra_order_filter"
 
         fun sendRefreshOrderPanelBoradCast(

@@ -6,7 +6,7 @@ import androidx.lifecycle.Observer
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.revamp.order.OrderType
-import com.mnasat.nashmi.courier.revamp.order.order_details.OrderDetailsViewModel
+import com.mnasat.nashmi.courier.presentation.orderdetails.OrderDetailsViewModel
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.utiles.DELIVERY_FEE_ORDER_INTEGRATION
 import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID_LIST_QUEUE

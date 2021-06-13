@@ -29,7 +29,7 @@ import com.mnasat.nashmi.courier.presentation.models.PaymentType
 import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
 import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.revamp.order.*
-import com.mnasat.nashmi.courier.revamp.order.order_process.OrderDetailsAdapter
+import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.disableacceptorder.DisallowedToAcceptOrderDialog
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.utilis.*
@@ -53,7 +53,6 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
     protected var isFromQueue = true
 
     private var ordersPoints = mutableMapOf<String, ShgardiLatLng>()
-    private lateinit var mProvider: HeatmapTileProvider
     private var map: IShgardiMap? = null
     private var currentLatLng: ShgardiLatLng? = null
 
@@ -118,7 +117,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
         orderModel ?: return
 
 
-        var clientProfilePic: String = ""
+        var clientProfilePic = ""
         if (orderModel.buyerInfo != null) {
             if (orderModel.orderType !in listOf(OrderType.SYSTEM_INTEGRATION, OrderType.SYSTEM_INTEGRATION_CASH, OrderType.SYSTEM_INTEGRATION_CASH_SILENT, OrderType.SYSTEM_INTEGRATION_SILENT)) {
                 tvUserName.text = orderModel.buyerInfo?.fullName
@@ -216,15 +215,15 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
                             val itemsModel: ItemDetailsModel? = item.itemDetailsModel
                             val additions = mutableListOf<ItemModel>()
                             additions.addAll(itemsModel?.additions ?: return@forEach)
-                            additions.addAll(itemsModel?.options ?: return@forEach)
+                            additions.addAll(itemsModel.options ?: return@forEach)
 
                             mainList.add(CustomItemHandler(additions = additions,
-                                    removals = itemsModel?.removes,
-                                    note = item?.note,
-                                    itemName = itemsModel?.info?.getName(),
+                                    removals = itemsModel.removes,
+                                    note = item.note,
+                                    itemName = itemsModel.info?.getName(),
                                     quantity = item.quantity,
-                                    sandwichPrice = itemsModel?.skus?.get(0)?.price,
-                                    totalPrice = itemsModel?.price,
+                                    sandwichPrice = itemsModel.skus?.get(0)?.price,
+                                    totalPrice = itemsModel.price,
                                     image = handleImageUrl(item.imageUrl),
                                     sandSize = itemsModel.skus?.get(0)?.localizedName?.getName()))
                         }
@@ -257,7 +256,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
         if (!extraOrderItems.isNullOrEmpty()) {
             rvExtraStoreItems?.layoutManager = LinearLayoutManager(context)
             val extraStoreOrderDetailsAdapter = OrderDetailsAdapter(extraOrderItems, requireContext(),
-                    orderType = orderModel.orderType?.toInt() ?: OrderType.NORMAL)
+                    orderType = orderModel.orderType ?: OrderType.NORMAL)
             rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter
             rvExtraStoreItems?.visibility = View.VISIBLE
             extraStoreContainerHome.visibility = View.VISIBLE
@@ -268,7 +267,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
     }
 
     private fun customizeColors(orderModel: OrderModel?) {
-        when (orderModel?.orderType?.toInt()) {
+        when (orderModel?.orderType) {
             OrderType.NORMAL -> {
                 orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_orange_header)
                 tvLocationName.background = ContextCompat.getDrawable(requireActivity(), R.drawable.top_cornered_yellow_view)
@@ -816,8 +815,8 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
         orderModel ?: return
 
         //store marker
-        val storeMarker = ShgardiMarketOption().position(ShgardiLatLng(orderModel?.pickupLocation?.latitude
-                ?: 0.0, orderModel?.pickupLocation?.longitude ?: 0.0))
+        val storeMarker = ShgardiMarketOption().position(ShgardiLatLng(orderModel.pickupLocation?.latitude
+                ?: 0.0, orderModel.pickupLocation?.longitude ?: 0.0))
         storeMarker.title(getString(R.string.store))
         storeMarker.icon(R.drawable.bitmap_store_new, requireActivity())
 

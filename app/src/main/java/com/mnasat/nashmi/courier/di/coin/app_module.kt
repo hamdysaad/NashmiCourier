@@ -4,12 +4,13 @@ import base.shgardi.basestructure.data_layer.ApiServiceFactory
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.data.remote.ApiEndpointInterface
 import com.mnasat.nashmi.courier.data.remote.ApiService
-import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.NEW_RUNNING_ORDERS
-import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls.ORDER_QUEUE
+import com.mnasat.nashmi.courier.data.remote.ApiUrlsConstants.NEW_RUNNING_ORDERS
+import com.mnasat.nashmi.courier.data.remote.ApiUrlsConstants.ORDER_QUEUE
 import com.mnasat.nashmi.courier.revamp.base_integration.EventLiveDataSingle
 import com.mnasat.nashmi.courier.revamp.base_integration.data.*
 import com.mnasat.nashmi.courier.revamp.order.OrderProcess
-import com.mnasat.nashmi.courier.service.signalr.SignalRService
+import com.mnasat.nashmi.courier.base.signalr.SignalRService
+import com.mnasat.nashmi.courier.data.remote.LimitApiInterceptor
 import com.mnasat.nashmi.courier.presentation.models.ChatUnreadMessagesEventSingle
 import com.mnasat.nashmi.courier.presentation.utiles.LogoutUtils
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
@@ -20,7 +21,7 @@ val appModule: Module = module {
 
     //SignalRService
     single {
-        LimitAPIIntercepter(
+        LimitApiInterceptor(
             arrayOf(
                 LimitModel(NEW_RUNNING_ORDERS, 10, 20 * 1000),
                 LimitModel("ordering/api/1/Orders/Driver/State", 30, 60 * 1000),

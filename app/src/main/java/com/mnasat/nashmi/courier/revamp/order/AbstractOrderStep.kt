@@ -3,8 +3,8 @@ package com.mnasat.nashmi.courier.revamp.order
 import androidx.lifecycle.LiveData
 import base.shgardi.basestructure.data_layer.Resource
 import com.mnasat.nashmi.courier.data.source.repositries.OrderRepo
-import com.mnasat.nashmi.courier.revamp.order.order_step_view.StepViewHandler
-import com.mnasat.nashmi.courier.revamp.order.order_type.IOrderTypeView
+import com.mnasat.nashmi.courier.presentation.listeners.OrderStepViewHandler
+import com.mnasat.nashmi.courier.presentation.listeners.OrderTypeView
 import timber.log.Timber
 
 
@@ -27,8 +27,8 @@ abstract class AbstractOrderStep(var orderModel: OrderModel?, val orderRepo: Ord
 
     }
 
-    fun updateView(stepViewHandler: StepViewHandler?, orderTypeViewHandler: IOrderTypeView?){
-        stepViewHandler?.update(getOrder())
+    fun updateView(orderStepViewHandler: OrderStepViewHandler?, orderTypeViewHandler: OrderTypeView?){
+        orderStepViewHandler?.update(getOrder())
         orderTypeViewHandler?.update(getOrder())
     }
 

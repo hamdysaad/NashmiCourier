@@ -14,7 +14,7 @@ import androidx.lifecycle.ViewModelProviders
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.BankAccountModel
 import com.mnasat.nashmi.courier.model.banks_list.Response
-import com.mnasat.nashmi.courier.model.currency.CurrenciesResponse
+import com.mnasat.nashmi.courier.domain.models.responses.CurrenciesResponse
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.banklist.BanksListDialog
 import com.mnasat.nashmi.courier.presentation.bankaccountlist.CREATE_BANK_ACCOUNT_REQUEST_CODE

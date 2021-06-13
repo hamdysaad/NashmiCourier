@@ -35,9 +35,9 @@ import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.presentation.utiles.RecordHelper.REQUEST_RECORD_AUDIO_PERMISSION
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.OrderStateEnum
-import com.mnasat.nashmi.courier.revamp.order.order_details.OrderDetailsViewModel
-import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessViewModel
-import com.mnasat.nashmi.courier.service.signalr.SignalRService
+import com.mnasat.nashmi.courier.presentation.orderdetails.OrderDetailsViewModel
+import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderProcessViewModel
+import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.domain.models.requests.MessageRequest
 import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
 import com.mnasat.nashmi.courier.presentation.models.ChatUnreadMessagesEventSingle

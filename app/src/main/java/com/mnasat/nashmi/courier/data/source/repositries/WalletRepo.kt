@@ -2,9 +2,8 @@ package com.mnasat.nashmi.courier.data.source.repositries
 
 import com.mnasat.nashmi.courier.model.userClaimRequest.UserClaimRequest
 import com.mnasat.nashmi.courier.model.userClaimResponse.UserClaimResponse
-import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
-import com.mnasat.nashmi.courier.repo.repo.BaseRepository
-import kotlinx.coroutines.Deferred
+import com.mnasat.nashmi.courier.data.remote.ApiManager
+import com.mnasat.nashmi.courier.data.remote.BaseRepository
 import retrofit2.Response
 
 class WalletRepo: BaseRepository(){

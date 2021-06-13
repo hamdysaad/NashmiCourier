@@ -4,10 +4,10 @@ package com.mnasat.nashmi.courier.data.source.repositries
 import androidx.lifecycle.LiveData
 import base.shgardi.basestructure.data_layer.ContextProviders
 import base.shgardi.basestructure.data_layer.Resource
-import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
-import com.mnasat.nashmi.courier.repo.repo.BaseRepository
-import com.mnasat.nashmi.courier.service.signalr.SignalRService
-import com.mnasat.nashmi.courier.service.signalr.SocketBoundResource
+import com.mnasat.nashmi.courier.data.remote.ApiManager
+import com.mnasat.nashmi.courier.data.remote.BaseRepository
+import com.mnasat.nashmi.courier.base.signalr.SignalRService
+import com.mnasat.nashmi.courier.base.signalr.SocketBoundResource
 import com.mnasat.nashmi.courier.domain.models.requests.MessageRequest
 import com.mnasat.nashmi.courier.presentation.utiles.SEND_MESSAGE_GROUP
 import timber.log.Timber

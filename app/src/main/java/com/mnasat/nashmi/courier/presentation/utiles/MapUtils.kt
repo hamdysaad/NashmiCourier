@@ -22,7 +22,7 @@ import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.model.*
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.revamp.order.order_process.CURRENT_LOCATION_MARKER
+import com.mnasat.nashmi.courier.presentation.orders.orderprocess.CURRENT_LOCATION_MARKER
 import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
 import java.io.IOException
 import java.util.*

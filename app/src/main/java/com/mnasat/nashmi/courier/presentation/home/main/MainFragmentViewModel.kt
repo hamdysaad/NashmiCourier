@@ -6,14 +6,14 @@ import androidx.lifecycle.viewModelScope
 import com.google.gson.JsonObject
 import com.microsoft.signalr.Action1
 import com.mnasat.nashmi.courier.data.source.repositries.MainFragmentRepo
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.DriverOrderResponse
 import com.mnasat.nashmi.courier.model.isActiveResponse.IsActiveResponse
 import com.mnasat.nashmi.courier.model.queue.OrderQueueResponse
 import com.mnasat.nashmi.courier.model.queue.QueueItem
-import com.mnasat.nashmi.courier.repo.repo.APICallResult
-import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
+import com.mnasat.nashmi.courier.data.remote.APICallResult
+import com.mnasat.nashmi.courier.data.remote.toErrorMessage
 import com.mnasat.nashmi.courier.revamp.order.OrderProcess
-import com.mnasat.nashmi.courier.service.signalr.SignalRService
+import com.mnasat.nashmi.courier.base.signalr.SignalRService
 
 
 import com.mnasat.nashmi.courier.presentation.models.SelectedTabModel
@@ -41,7 +41,7 @@ class MainFragmentViewModel(val signalRService: SignalRService, val repo : MainF
     val socketErrorLiveData = MutableLiveData<String>()
 
 
-    val orderReceivedLiveData = MutableLiveData<Response>()
+    val orderReceivedLiveData = MutableLiveData<DriverOrderResponse>()
 
     val orderStatusResponse = MutableLiveData<JsonObject>()
     var isOrderCanceled = MutableLiveData<Boolean>()

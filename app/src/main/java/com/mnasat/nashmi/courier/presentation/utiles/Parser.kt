@@ -1,11 +1,12 @@
 package com.mnasat.nashmi.courier.presentation.utiles
 
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
-import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.Gson
 import com.google.gson.JsonNull
 import com.google.gson.JsonObject
 import com.google.gson.reflect.TypeToken
+import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
+import com.mnasat.nashmi.courier.domain.models.responses.ReceiveMessageResponse
 import com.mnasat.nashmi.courier.model.MyCustomDropoff
 import com.mnasat.nashmi.courier.model.compensation.create.request.CompensationAttachment
 import com.mnasat.nashmi.courier.model.compensation.create.request.CreateCompensationRequest
@@ -14,20 +15,10 @@ import com.mnasat.nashmi.courier.model.compensation.list.CompensationListRespons
 import com.mnasat.nashmi.courier.model.compensation.myOrdersToday.MyOrdersTodayResponse
 import com.mnasat.nashmi.courier.model.compensation.policy.CompensationPoliciesResponse
 import com.mnasat.nashmi.courier.model.compensation.questions.GetCompensationQuestionsResponse
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.*
 import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
-import com.mnasat.nashmi.courier.revamp.order.ItemDetailsModel
-import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
-import com.mnasat.nashmi.courier.domain.models.responses.ReceiveMessageResponse
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.DropOffLocation
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Item
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Order
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.PickupLocation
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.User
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTimeDate
-import org.json.JSONArray
+import com.mnasat.nashmi.courier.revamp.order.ItemDetailsModel
 import org.json.JSONObject
 import java.lang.reflect.Type
 

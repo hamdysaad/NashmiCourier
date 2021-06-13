@@ -5,8 +5,8 @@ import base.shgardi.basestructure.data_layer.ApiResponse
 import base.shgardi.basestructure.data_layer.ContextProviders
 import base.shgardi.basestructure.data_layer.NetworkBoundResource
 import base.shgardi.basestructure.data_layer.Resource
-import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
-import com.mnasat.nashmi.courier.repo.repo.BaseRepository
+import com.mnasat.nashmi.courier.data.remote.ApiManager
+import com.mnasat.nashmi.courier.data.remote.BaseRepository
 import com.mnasat.nashmi.courier.domain.models.responses.DriverAreaCityResponse
 import org.koin.core.KoinComponent
 import org.koin.core.inject

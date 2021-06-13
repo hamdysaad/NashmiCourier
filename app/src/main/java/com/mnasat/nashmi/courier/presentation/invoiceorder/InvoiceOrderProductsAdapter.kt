@@ -12,7 +12,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.models.Item
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
-import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
+import com.mnasat.nashmi.courier.data.remote.NetworkConstants
 import com.mnasat.nashmi.courier.presentation.utiles.PHOTO_URL
 import com.mnasat.nashmi.courier.presentation.utiles.catalogURL
 import com.mnasat.nashmi.courier.presentation.utiles.orderingURL

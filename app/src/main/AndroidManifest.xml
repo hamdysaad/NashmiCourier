@@ -159,7 +159,7 @@
         <activity android:name=".presentation.wallettransactions.TransactionDetailsActivity" />
         <activity android:name=".presentation.supportchat.SupportChatActivity" />
 
-        <activity android:name=".revamp.order.put_price.IssueInvoiceActivity"
+        <activity android:name=".presentation.issueinvoice.IssueInvoiceActivity"
             android:theme="@style/Theme_AppCompat_Translucent"
             /> <!-- android:launchMode="singleInstance" -->
         <activity android:name="com.mnasat.nashmi.courier.presentation.authentications.ChangePasswordActivity"/>
@@ -179,7 +179,7 @@
             </intent-filter>
         </receiver> <!-- Define your service -->
         <service
-            android:name=".service.signalr.connectivity.NetworkSchedulerService"
+            android:name="com.mnasat.nashmi.courier.base.signalr.connectivity.NetworkSchedulerService"
             android:exported="true"
             android:permission="android.permission.BIND_JOB_SERVICE" />
 

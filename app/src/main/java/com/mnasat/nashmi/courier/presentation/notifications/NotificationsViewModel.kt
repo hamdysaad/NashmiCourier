@@ -4,8 +4,8 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mnasat.nashmi.courier.model.notifications.NotificationsItem
-import com.mnasat.nashmi.courier.repo.repo.APICallResult
-import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
+import com.mnasat.nashmi.courier.data.remote.APICallResult
+import com.mnasat.nashmi.courier.data.remote.toErrorMessage
 import com.mnasat.nashmi.courier.data.source.repositries.NotificationsRepo
 import com.mnasat.nashmi.courier.presentation.utiles.groupNotificationsByDate
 import com.mnasat.nashmi.repo.remote.retrofit.dto.Notifications.NotificationsResponse

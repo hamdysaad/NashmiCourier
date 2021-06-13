@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.utiles
 
 import com.mnasat.nashmi.courier.BuildConfig.QA
-import com.mnasat.nashmi.courier.repo.repo.NetworkConstants
+import com.mnasat.nashmi.courier.data.remote.NetworkConstants
 
 const val TRANSFER_STATUS = "TRANSFER_STATUS"
 const val TRANSFER_DONE = "TRANSFER_DONE"
@@ -224,5 +224,6 @@ else "android_sdk-55ad0466df81e8cc560accb9c2383e7f021a5b47"
 val INTERCOM_APP_ID = if (QA in listOf(0, 1)) "erkb4h7s" else "cp8tj2fn"
 
 
+val EXTRA_ORDER_ID: String = "extra_order_id"
 
 

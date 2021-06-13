@@ -9,15 +9,15 @@ import com.mnasat.nashmi.courier.model.ShowUserConfirmedModel
 import com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel
 import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
 import com.mnasat.nashmi.courier.model.issue_invoice.IssueInvoiceModel
-import com.mnasat.nashmi.courier.repo.repo.BaseRepository
+import com.mnasat.nashmi.courier.data.remote.BaseRepository
 import com.mnasat.nashmi.courier.data.remote.ApiService
 import com.mnasat.nashmi.courier.revamp.base_integration.data.CourierBasicNetworkBoundResource
 import com.mnasat.nashmi.courier.domain.models.requests.AcceptOrderSocketReq
 import com.mnasat.nashmi.courier.domain.models.requests.OrderQueueRequest
 import com.mnasat.nashmi.courier.domain.models.responses.OrderQueueResponse
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import com.mnasat.nashmi.courier.service.signalr.SignalRService
-import com.mnasat.nashmi.courier.service.signalr.SocketBoundResource
+import com.mnasat.nashmi.courier.base.signalr.SignalRService
+import com.mnasat.nashmi.courier.base.signalr.SocketBoundResource
 import com.mnasat.nashmi.courier.domain.models.responses.OrderDetailsRes
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.revamp.order.UpdateOrderStatusModel
@@ -157,7 +157,7 @@ class OrderRepo(
 
             override fun getEvent(): String = ACCEPT_ORDER_FROM_LIST_QUEUE
 
-            override fun getMethodConfirm(): LiveData<Resource<String?>>? {
+            override fun getMethodConfirm(): LiveData<Resource<String?>> {
 
                 return MediatorLiveData<Resource<String?>>().apply {
                     addSource(signalRService.driverAcceptedOrder) {
@@ -211,13 +211,13 @@ class OrderRepo(
 
             override fun getEvent(): String = ISSUE_INVOICE
 
-            override fun getSuccessData(): Boolean? = true
+            override fun getSuccessData(): Boolean = true
 
 
         }.asLiveData()
     }
 
-    fun cancelOrderBySocket(it: CancelOrderModel , onInvokeSuccess : () -> Unit): LiveData<Resource<Boolean?>> {
+    fun cancelOrderBySocket(it: CancelOrderModel): LiveData<Resource<Boolean?>> {
 
         return object : SocketBoundResource<Boolean?>(contextProviders, signalRService) {
 
@@ -233,7 +233,7 @@ class OrderRepo(
 
             override fun getEvent(): String = DRIVER_CANCEL_ORDER
 
-            override fun getSuccessData(): Boolean? = true
+            override fun getSuccessData(): Boolean = true
 
         }.asLiveData()
     }
@@ -256,7 +256,7 @@ class OrderRepo(
 
             override fun getEvent(): String = ShowUserConfirmed
 
-            override fun getSuccessData(): Boolean? = true
+            override fun getSuccessData(): Boolean = true
 
         }.asLiveData()
 

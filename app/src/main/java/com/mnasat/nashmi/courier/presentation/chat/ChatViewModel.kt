@@ -8,9 +8,9 @@ import androidx.lifecycle.viewModelScope
 import com.mnasat.nashmi.courier.model.chat.GetChatResponse
 import com.mnasat.nashmi.courier.presentation.models.ChatTypes
 import com.mnasat.nashmi.courier.presentation.models.ShgardiUserType
-import com.mnasat.nashmi.courier.repo.repo.APICallResult
-import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
-import com.mnasat.nashmi.courier.service.signalr.SignalRService
+import com.mnasat.nashmi.courier.data.remote.APICallResult
+import com.mnasat.nashmi.courier.data.remote.toErrorMessage
+import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.domain.models.requests.MessageRequest
 import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
 import com.mnasat.nashmi.courier.data.source.repositries.ChatFragmentRepo

@@ -2,7 +2,7 @@ package com.mnasat.nashmi.courier.data.source.repositries
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
+import com.mnasat.nashmi.courier.data.remote.ApiManager
 import com.mnasat.nashmi.courier.model.chat_support.chat_sessions.ChatSessionsResponse
 import io.reactivex.Observer
 import io.reactivex.android.schedulers.AndroidSchedulers

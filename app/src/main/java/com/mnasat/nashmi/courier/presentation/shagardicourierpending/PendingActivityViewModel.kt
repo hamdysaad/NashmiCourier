@@ -4,8 +4,8 @@ package com.mnasat.nashmi.courier.presentation.shagardicourierpending
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import base.shgardi.basestructure.App_base.auth.Auth
-import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
+import com.mnasat.nashmi.courier.data.remote.ApiManager
+import com.mnasat.nashmi.courier.domain.models.responses.LoginResponse
 import com.mnasat.nashmi.courier.presentation.ResponseListener
 import com.mnasat.nashmi.courier.data.source.repositries.SplashScreenRepository
 import com.mnasat.nashmi.courier.presentation.utiles.TIMEOUT

@@ -8,10 +8,10 @@ import com.mnasat.nashmi.courier.data.source.repositries.WalletRepo
 import com.mnasat.nashmi.courier.model.availableClaimResponse.AvailableClaimsResponse
 import com.mnasat.nashmi.courier.model.userClaimRequest.UserClaimRequest
 import com.mnasat.nashmi.courier.model.userClaimResponse.UserClaimResponse
-import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
+import com.mnasat.nashmi.courier.data.remote.ApiManager
 import com.mnasat.nashmi.courier.domain.models.responses.TransactionHistoryResponse
-import com.mnasat.nashmi.courier.repo.repo.APICallResult
-import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
+import com.mnasat.nashmi.courier.data.remote.APICallResult
+import com.mnasat.nashmi.courier.data.remote.toErrorMessage
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import com.mnasat.nashmi.courier.presentation.utiles.TIMEOUT
 import kotlinx.coroutines.Dispatchers

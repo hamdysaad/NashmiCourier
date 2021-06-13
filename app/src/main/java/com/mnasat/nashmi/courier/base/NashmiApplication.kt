@@ -21,7 +21,7 @@ import com.mnasat.nashmi.courier.notifications.fcm.FCMManager.subscribeMainTopic
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
 import com.mnasat.nashmi.courier.revamp.base_integration.LifecycleApp
-import com.mnasat.nashmi.courier.service.signalr.connectivity.NetworkSchedulerService
+import com.mnasat.nashmi.courier.base.signalr.connectivity.NetworkSchedulerService
 import com.mnasat.nashmi.courier.presentation.utiles.CHANNEL_ID
 import com.mnasat.nashmi.courier.presentation.utiles.INSTABUG_ID
 import com.mnasat.nashmi.courier.presentation.utiles.INTERCOM_API_KEY
@@ -35,9 +35,8 @@ class NashmiApplication : LifecycleApp() {
 
 
     companion object {
-        var instance: NashmiApplication? = null
+        // var instance: NashmiApplication? = null
         var isAppInForeground = true
-
         var accessToken: String = ""
         var refreshToken: String = ""
 
@@ -55,12 +54,12 @@ class NashmiApplication : LifecycleApp() {
         NotificationPrefs.init(applicationContext)
         SupportChatPrefs.init(applicationContext)
         MultipleOrderPrefs.init(applicationContext)
-        instance = this
+        //  instance = this
         context = applicationContext
 //        Intercom.initialize(this, "android_sdk-8fcf45fb92073d0a54f28892ec2899b43fa94360", "t7nc7v52")
         MapsInitializer.initialize(this)
         createNotificationChannel(CHANNEL_ID)
-       // FCMManager.prepareFCMToken(baseContext)
+        // FCMManager.prepareFCMToken(baseContext)
         subscribeMainTopic()
         scheduleNetworkAlarmJob()
         addGeneralizedRxErrorHandler()
@@ -69,7 +68,7 @@ class NashmiApplication : LifecycleApp() {
     }
 
     private fun integrateWithInterCome() {
-      Intercom.initialize(this, INTERCOM_API_KEY, INTERCOM_APP_ID)
+        Intercom.initialize(this, INTERCOM_API_KEY, INTERCOM_APP_ID)
     }
 
     private fun addGeneralizedRxErrorHandler() {
@@ -79,39 +78,33 @@ class NashmiApplication : LifecycleApp() {
 
     private fun initInstaBug() {
         Instabug.Builder(this, INSTABUG_ID)
-                .setInvocationEvents(
-                        InstabugInvocationEvent.SHAKE)
-                .build()
+            .setInvocationEvents(
+                InstabugInvocationEvent.SHAKE
+            )
+            .build()
     }
 
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private fun scheduleNetworkAlarmJob() {
         val myJob = JobInfo.Builder(0, ComponentName(this, NetworkSchedulerService::class.java))
-                .setRequiresCharging(true)
-                .setMinimumLatency(1000)
-                .setOverrideDeadline(2000)
-                .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
-                .setPersisted(true)
-                .build()
+            .setRequiresCharging(true)
+            .setMinimumLatency(1000)
+            .setOverrideDeadline(2000)
+            .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+            .setPersisted(true)
+            .build()
         val jobScheduler = getSystemService(Context.JOB_SCHEDULER_SERVICE) as JobScheduler
         jobScheduler.schedule(myJob)
     }
 
-/*    private fun initAudioConverter(){
-        AndroidAudioConverter.load(this, object : ILoadCallback {
-            override fun onSuccess() {
-                // Great!
-            }
-
-            override fun onFailure(error: Exception) {
-                // FFmpeg is not supported by device
-            }
-        })
-    }*/
 
     private fun createNotificationChannel(channelType: String) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val notificationChannel = NotificationChannel(channelType, getString(R.string.app_name2), NotificationManager.IMPORTANCE_HIGH)
+            val notificationChannel = NotificationChannel(
+                channelType,
+                getString(R.string.app_name2),
+                NotificationManager.IMPORTANCE_HIGH
+            )
             notificationChannel.description = "Notification Channel"
 
             val manager: NotificationManager = getSystemService(NotificationManager::class.java)

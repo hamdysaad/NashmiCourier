@@ -9,7 +9,6 @@ import com.mnasat.nashmi.courier.domain.models.responses.FinalRegionsResponse
 import com.mnasat.nashmi.courier.domain.models.responses.NationalIdResponse
 import com.mnasat.nashmi.courier.model.old_order_details.OldOrderDetails
 import com.mnasat.nashmi.courier.presentation.models.FinalOrderDet
-import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
 import com.mnasat.nashmi.courier.domain.models.responses.OrderQueueResponse
 import com.mnasat.nashmi.courier.domain.models.responses.OrderDetailsRes
 import com.mnasat.nashmi.courier.domain.models.responses.DriverAreaCityResponse
@@ -23,7 +22,7 @@ interface ApiService {
 
     @GET(base.shgardi.basestructure.App_base.data.ApiUrls.REGIONS)
     fun getFinalRegions(): LiveData<ApiResponse<FinalRegionsResponse?>>
-    @GET(ApiUrls.DRIVER_AREA_CITY)
+    @GET(ApiUrlsConstants.DRIVER_AREA_CITY)
     fun getDriverAreaCity(): LiveData<ApiResponse<DriverAreaCityResponse?>>
 
     @GET(base.shgardi.basestructure.App_base.data.ApiUrls.VALIDATE_NATIONAL_ID)
@@ -50,11 +49,11 @@ interface ApiService {
     @GET("ordering/api/1/Orders/OrderQueue")
     fun getOrderQueueAsync(@QueryMap map: HashMap<String, Any>): LiveData<ApiResponse<OrderQueueResponse?>>
 
-    @GET(ApiUrls.OLD_ORDER_DETAILS)
-    fun getOldOrdersDetails(@Query(ApiUrls.ORDER_ID) orderId: String): LiveData<ApiResponse<OldOrderDetails?>>
+    @GET(ApiUrlsConstants.OLD_ORDER_DETAILS)
+    fun getOldOrdersDetails(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): LiveData<ApiResponse<OldOrderDetails?>>
 
-    @GET(ApiUrls.DRIVER_STATE)
-    fun getDriverStateAsync(@Query(ApiUrls.ORDER_ID) orderId: String): LiveData<ApiResponse<FinalOrderDet?>>
+    @GET(ApiUrlsConstants.DRIVER_STATE)
+    fun getDriverStateAsync(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): LiveData<ApiResponse<FinalOrderDet?>>
 
 
     @GET("ordering/api/1/Orders/OrderQueue")

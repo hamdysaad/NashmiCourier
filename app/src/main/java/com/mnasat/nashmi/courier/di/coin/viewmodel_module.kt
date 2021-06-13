@@ -8,9 +8,9 @@ import com.mnasat.nashmi.courier.presentation.invoiceorder.InvoiceOrderViewModel
 import com.mnasat.nashmi.courier.presentation.home.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.presentation.home.map.MapOrderDetailsViewModel
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelViewModel
-import com.mnasat.nashmi.courier.revamp.order.order_details.OrderDetailsViewModel
-import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessViewModel
-import com.mnasat.nashmi.courier.revamp.order.put_price.IssueInvoiceViewModel
+import com.mnasat.nashmi.courier.presentation.orderdetails.OrderDetailsViewModel
+import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderProcessViewModel
+import com.mnasat.nashmi.courier.presentation.issueinvoice.IssueInvoiceViewModel
 import com.mnasat.nashmi.courier.presentation.authentications.AuthViewModel
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivityViewModel
 import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
@@ -29,13 +29,12 @@ val viewModelModule = module {
     viewModel { WalletViewModel() }
     viewModel { RunningOrderViewModel(get(), get()) }
     viewModel { ChatViewModel(get()) }
-    viewModel { com.mnasat.nashmi.courier.presentation.orders.OrderProcessViewModel() }
     viewModel { AuthViewModel() }
     viewModel { SharedViewModel(get()) }
     viewModel { IssueInvoiceViewModel(get()) }
     viewModel { OrderPanelViewModel(get(), get(), get()) }
     viewModel { MainFragmentViewModel(get(), get(), get()) }
-    viewModel { MainActivityViewModel(get()) }
+    viewModel { MainActivityViewModel(get(), get()) }
     viewModel { OrderDetailsViewModel(get()) }
     viewModel { HomeViewModel() }
     viewModel { MapOrderDetailsViewModel(get(), get(), get(),get()) }

@@ -4,7 +4,7 @@ import android.location.Location
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.mnasat.nashmi.courier.service.signalr.SignalRService
+import com.mnasat.nashmi.courier.base.signalr.SignalRService
 
 import org.koin.core.KoinComponent
 

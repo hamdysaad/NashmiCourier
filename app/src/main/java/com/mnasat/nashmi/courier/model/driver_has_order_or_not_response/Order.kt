@@ -17,9 +17,6 @@ class Order : Serializable {
     @Expose
     var orderNumber: String? = null
 
-    @SerializedName("pickupLocation")
-    @Expose
-    var pickupLocation: PickupLocation? = null
 
     @SerializedName("pickupLocationDetails")
     @Expose
@@ -126,9 +123,6 @@ class Order : Serializable {
     @Expose
     var extraStoreFee = 0.0
 
-    @SerializedName("items")
-    @Expose
-    var items: List<Item>? = null
 
     @SerializedName("isDelivered")
     @Expose
@@ -141,7 +135,6 @@ class Order : Serializable {
     @SerializedName("paymentType")
     @Expose
     var paymentType = 0
-    var extraStoreItems: List<Item>? = null
 
     companion object {
         private const val serialVersionUID = -2993482903897103729L

@@ -4,8 +4,8 @@ package com.mnasat.nashmi.courier.data.source.repositries
 import android.util.Log
 import base.shgardi.basestructure.App_base.auth.Auth
 import com.appizona.yehiahd.fastsave.FastSave
-import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
+import com.mnasat.nashmi.courier.data.remote.ApiManager
+import com.mnasat.nashmi.courier.domain.models.responses.LoginResponse
 import com.mnasat.nashmi.courier.presentation.ResponseListener
 import com.mnasat.nashmi.courier.presentation.utiles.IS_TOKEN_REFRESHED
 import io.reactivex.Observer

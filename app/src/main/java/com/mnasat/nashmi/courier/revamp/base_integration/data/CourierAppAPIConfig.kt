@@ -8,19 +8,20 @@ import com.google.gson.Gson
 import com.jakewharton.retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.data.remote.ApiService
-import com.mnasat.nashmi.courier.service.signalr.SignalRService
+import com.mnasat.nashmi.courier.base.signalr.SignalRService
+import com.mnasat.nashmi.courier.data.remote.LimitApiInterceptor
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import okhttp3.Dispatcher
 import java.util.HashMap
 
 open class CourierAppAPIConfig(
-        context : Context,
-        dispatcher: Dispatcher,
-        gson: Gson,
-        val limitAPIIntercepter:  LimitAPIIntercepter,
-        val signalRService: SignalRService,
-        unAuthorizeIntercepter : UnAuthorizeIntercepter) : AppAPIConfig(context , dispatcher , unAuthorizeIntercepter , gson) {
+    context : Context,
+    dispatcher: Dispatcher,
+    gson: Gson,
+    val limitApiInterceptor: LimitApiInterceptor,
+    val signalRService: SignalRService,
+    unAuthorizeIntercepter : UnAuthorizeIntercepter) : AppAPIConfig(context , dispatcher , unAuthorizeIntercepter , gson) {
 
 
     init {
@@ -29,7 +30,7 @@ open class CourierAppAPIConfig(
 
     override fun addOKHttpConfig(client: OkHttpClient.Builder) {
 
-        client.addInterceptor(limitAPIIntercepter)
+        client.addInterceptor(limitApiInterceptor)
 
         super.addOKHttpConfig(client)
     }

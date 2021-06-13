@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.revamp.base_integration.data
 
 import base.shgardi.basestructure.data_layer.BaseResponseModel
-import timber.log.Timber
 
 
 abstract class AppBaseResponse : BaseResponseModel() {

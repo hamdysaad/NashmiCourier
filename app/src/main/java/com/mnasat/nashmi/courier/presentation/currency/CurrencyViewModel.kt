@@ -3,10 +3,10 @@ package com.mnasat.nashmi.courier.presentation.currency
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.mnasat.nashmi.courier.model.currency.AvailableCurrenciesResponse
+import com.mnasat.nashmi.courier.domain.models.responses.AvailableCurrenciesResponse
 import com.mnasat.nashmi.courier.data.source.repositries.CurrencyRepo
-import com.mnasat.nashmi.courier.repo.repo.APICallResult
-import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
+import com.mnasat.nashmi.courier.data.remote.APICallResult
+import com.mnasat.nashmi.courier.data.remote.toErrorMessage
 import kotlinx.coroutines.launch
 
 class CurrencyViewModel : ViewModel() {

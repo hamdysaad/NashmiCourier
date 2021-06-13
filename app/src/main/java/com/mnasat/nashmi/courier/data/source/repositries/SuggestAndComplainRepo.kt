@@ -5,7 +5,7 @@ import androidx.lifecycle.MutableLiveData
 import com.mnasat.nashmi.courier.presentation.ResponseListener
 import com.mnasat.nashmi.courier.model.complain_reasons.ComplainReasonsResponse
 import com.mnasat.nashmi.courier.model.complains.ComplainsModel
-import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
+import com.mnasat.nashmi.courier.data.remote.ApiManager
 import com.mnasat.nashmi.courier.presentation.utiles.TIMEOUT
 import io.reactivex.Observer
 import io.reactivex.android.schedulers.AndroidSchedulers

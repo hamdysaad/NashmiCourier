@@ -8,31 +8,31 @@ import com.mnasat.nashmi.courier.base.NashmiApplication
 
 object SoundUtils {
 
-    val uriString = "android.resource://" + NashmiApplication.instance?.packageName + "/"
+    val uriString = "android.resource://" + NashmiApplication.context?.packageName + "/"
 
     fun playSendChatMessageSound() {
         val notificationSound = Uri.parse(uriString + R.raw.send_chat_message)
 
-        val ringTone = RingtoneManager.getRingtone(NashmiApplication.instance, notificationSound)
+        val ringTone = RingtoneManager.getRingtone(NashmiApplication.context, notificationSound)
         ringTone.play()
     }
 
     fun playReceiveSupportMessageSound() {
         val notificationSound = Uri.parse(uriString + R.raw.support_message)
 
-        val ringTone = RingtoneManager.getRingtone(NashmiApplication.instance, notificationSound)
+        val ringTone = RingtoneManager.getRingtone(NashmiApplication.context, notificationSound)
         ringTone.play()
     }
     fun playNewOrder() {
         val notificationSound = Uri.parse(uriString + R.raw.newest_order_sound)
 
-        val ringTone = RingtoneManager.getRingtone(NashmiApplication.instance, notificationSound)
+        val ringTone = RingtoneManager.getRingtone(NashmiApplication.context, notificationSound)
         ringTone.play()
     }
     fun playReceiveChatMessageSound() {
         val notificationSound = Uri.parse(uriString + R.raw.client_courier_chat)
 
-        val ringTone = RingtoneManager.getRingtone(NashmiApplication.instance, notificationSound)
+        val ringTone = RingtoneManager.getRingtone(NashmiApplication.context, notificationSound)
         ringTone.play()
     }
 

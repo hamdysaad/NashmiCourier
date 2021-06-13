@@ -7,8 +7,8 @@ import com.mnasat.nashmi.courier.model.compensation.create.response.CreateCompen
 import com.mnasat.nashmi.courier.model.compensation.myOrdersToday.MyOrdersTodayResponse
 import com.mnasat.nashmi.courier.model.compensation.policy.CompensationPoliciesResponse
 import com.mnasat.nashmi.courier.model.compensation.questions.GetCompensationQuestionsResponse
-import com.mnasat.nashmi.courier.repo.repo.APICallResult
-import com.mnasat.nashmi.courier.repo.repo.toErrorMessage
+import com.mnasat.nashmi.courier.data.remote.APICallResult
+import com.mnasat.nashmi.courier.data.remote.toErrorMessage
 import com.mnasat.nashmi.courier.presentation.models.CompensationItem
 import com.mnasat.nashmi.courier.presentation.models.OrderItem
 import com.mnasat.nashmi.courier.presentation.models.Policy

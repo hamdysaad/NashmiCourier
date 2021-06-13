@@ -14,7 +14,7 @@ import com.mnasat.nashmi.courier.model.auth.validate_phone_number.ValidatePhoneN
 import com.mnasat.nashmi.courier.model.auth.validate_phone_number.ValidatePhoneNumberResponse
 import com.mnasat.nashmi.courier.model.changePhone.ChangePhoneRequest
 import com.mnasat.nashmi.courier.model.changePhone.ChangePhoneResponse
-import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
+import com.mnasat.nashmi.courier.data.remote.ApiManager
 import io.reactivex.Observer
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable

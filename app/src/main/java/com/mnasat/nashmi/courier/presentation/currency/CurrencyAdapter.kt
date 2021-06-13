@@ -7,7 +7,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.model.currency.CurrenciesResponse
+import com.mnasat.nashmi.courier.domain.models.responses.CurrenciesResponse
 import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.context
 import kotlinx.android.synthetic.main.item_currency.view.*
 import java.util.*

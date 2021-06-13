@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.utiles
 
 import base.shgardi.basestructure.App_base.INTERCOM_USER_TYPE
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
+import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import io.intercom.android.sdk.Intercom
 import io.intercom.android.sdk.UserAttributes
 import io.intercom.android.sdk.identity.Registration

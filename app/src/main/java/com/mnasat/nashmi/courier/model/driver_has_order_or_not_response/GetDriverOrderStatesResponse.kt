@@ -15,7 +15,7 @@ class GetDriverOrderStatesResponse : Serializable {
 
     @SerializedName("response")
     @Expose
-    var response: Response? = null
+    var driverOrderResponse: DriverOrderResponse? = null
 
     companion object {
         private const val serialVersionUID = 6005405930104284947L

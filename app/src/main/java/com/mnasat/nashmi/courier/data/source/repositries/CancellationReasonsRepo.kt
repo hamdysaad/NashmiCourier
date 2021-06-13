@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.data.source.repositries
 
-import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
-import com.mnasat.nashmi.courier.repo.repo.BaseRepository
+import com.mnasat.nashmi.courier.data.remote.ApiManager
+import com.mnasat.nashmi.courier.data.remote.BaseRepository
 
 
 class CancellationReasonsRepo : BaseRepository() {

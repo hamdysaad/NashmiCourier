@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.model.order_details;
 
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.Response;
+import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.DriverOrderResponse;
 
 public class OrderDetailsResponse {
 
@@ -15,7 +15,7 @@ public class OrderDetailsResponse {
     private String message;
     @SerializedName("response")
     @Expose
-    private Response response;
+    private DriverOrderResponse driverOrderResponse;
 
     public String getStatus() {
         return status;
@@ -33,12 +33,12 @@ public class OrderDetailsResponse {
         this.message = message;
     }
 
-    public Response getResponse() {
-        return response;
+    public DriverOrderResponse getResponse() {
+        return driverOrderResponse;
     }
 
-    public void setResponse(Response response) {
-        this.response = response;
+    public void setResponse(DriverOrderResponse driverOrderResponse) {
+        this.driverOrderResponse = driverOrderResponse;
     }
 
 }

@@ -33,13 +33,13 @@ class ListItemsUtils(val context: Context?,
 
     }
 
-    open fun setupRecyclarView() {
+    fun setupRecyclarView() {
         recyclerView?.layoutManager = LinearLayoutManager(context)
         recyclerView?.adapter = listAdapter
     }
 
 
-    open fun updateData(data: Resource<List<*>?>?) {
+    fun updateData(data: Resource<List<*>?>?) {
         if (data == null || recyclerView == null) return
         (recyclerView.adapter as AppBaseRVAdapter<*, *>).submitData(data)
         updateRefreshIndicator()

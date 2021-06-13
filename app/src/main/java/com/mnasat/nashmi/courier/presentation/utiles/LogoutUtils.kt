@@ -5,7 +5,7 @@ import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.auth.FirebaseAuth
-import com.mnasat.nashmi.courier.service.signalr.SignalRService
+import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.base.NashmiApplication
 import org.koin.core.KoinComponent
 import org.koin.core.inject
@@ -29,10 +29,10 @@ class LogoutUtils(val auth: Auth) : KoinComponent {
             profilePref.clear()
             CompleteProfilePrefs.clear()
         } catch (e: Exception) {
-            
+
         }
 
-        NashmiApplication.instance?.baseContext?.let { restartToActivity(it) }
+        restartToActivity(NashmiApplication.context)
     }
 }
 

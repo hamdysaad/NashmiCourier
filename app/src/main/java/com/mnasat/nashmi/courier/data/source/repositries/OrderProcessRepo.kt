@@ -2,7 +2,7 @@ package com.mnasat.nashmi.courier.data.source.repositries
 
 import com.mnasat.nashmi.courier.presentation.ResponseListener
 import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
-import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
+import com.mnasat.nashmi.courier.data.remote.ApiManager
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.presentation.utiles.TIMEOUT
 import io.reactivex.Observer
@@ -19,7 +19,7 @@ import java.net.UnknownHostException
 import javax.net.ssl.SSLException
 import javax.net.ssl.SSLHandshakeException
 
-class OrderProcessRepo {
+class OrderProcessRepo() {
 
     private val disposables = CompositeDisposable()
     private var getOrderStatusResponse = GetOrderStatusResponse()

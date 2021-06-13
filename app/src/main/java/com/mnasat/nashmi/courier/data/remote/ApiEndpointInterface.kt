@@ -3,6 +3,10 @@ package com.mnasat.nashmi.courier.data.remote
 import androidx.lifecycle.LiveData
 import base.shgardi.basestructure.data_layer.ApiResponse
 import base.shgardi.basestructure.polygons.PolygonsResponse
+import com.mnasat.nashmi.courier.domain.models.responses.AvailableCurrenciesResponse
+import com.mnasat.nashmi.courier.domain.models.responses.DriverAreaCityResponse
+import com.mnasat.nashmi.courier.domain.models.responses.GetCompleteProfileResponse
+import com.mnasat.nashmi.courier.domain.models.responses.TransactionHistoryResponse
 import com.mnasat.nashmi.courier.model.IntegrationSettings
 import com.mnasat.nashmi.courier.model.appVersion.AppVersionResponse
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangePasswordResponse
@@ -26,6 +30,7 @@ import com.mnasat.nashmi.courier.model.cancellation_reason.CancellationReasonRes
 import com.mnasat.nashmi.courier.model.changePhone.ChangePhoneRequest
 import com.mnasat.nashmi.courier.model.changePhone.ChangePhoneResponse
 import com.mnasat.nashmi.courier.model.chat.GetChatResponse
+import com.mnasat.nashmi.courier.model.chat_support.chat_sessions.ChatSessionsResponse
 import com.mnasat.nashmi.courier.model.compensation.create.request.CreateCompensationRequest
 import com.mnasat.nashmi.courier.model.compensation.create.response.CreateCompensationResponse
 import com.mnasat.nashmi.courier.model.compensation.details.CompensationDetailsResponse
@@ -36,8 +41,6 @@ import com.mnasat.nashmi.courier.model.compensation.questions.GetCompensationQue
 import com.mnasat.nashmi.courier.model.complain_reasons.ComplainReasonsResponse
 import com.mnasat.nashmi.courier.model.complains.ComplainsModel
 import com.mnasat.nashmi.courier.model.complains.ComplainsResponse
-import com.mnasat.nashmi.courier.model.complete_profile.CompleteProfileResponse
-import com.mnasat.nashmi.courier.model.currency.AvailableCurrenciesResponse
 import com.mnasat.nashmi.courier.model.direction.Direction
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
@@ -68,14 +71,8 @@ import com.mnasat.nashmi.courier.model.runningOrders.RunningOrdersResponse
 import com.mnasat.nashmi.courier.model.settingsResponse.SettingsResponse
 import com.mnasat.nashmi.courier.model.userClaimRequest.UserClaimRequest
 import com.mnasat.nashmi.courier.model.userClaimResponse.UserClaimResponse
-import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.CompleteProfileRequest
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginRequest
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
-import com.mnasat.nashmi.courier.domain.models.responses.TransactionHistoryResponse
-import com.mnasat.nashmi.courier.domain.models.responses.DriverAreaCityResponse
-import com.mnasat.nashmi.courier.model.chat_support.chat_sessions.ChatSessionsResponse
+import com.mnasat.nashmi.courier.domain.models.responses.LoginResponse
+import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.Notifications.NotificationsResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionRequest
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionResponse
@@ -91,47 +88,43 @@ import retrofit2.http.*
 
 interface ApiEndpointInterface {
 
-    @POST(ApiUrls.COMPLETE_PROFILE)
-    fun completeProfile(@Body completeProfileRequest: CompleteProfileRequest/*, @Header("Authorization") authHeader: String*/)
-            : Call<CompleteProfileResponse>
 
-
-    @GET(ApiUrls.FAQ)
+    @GET(ApiUrlsConstants.FAQ)
     fun faq(): Call<FaqResponse>
 
-    @GET(ApiUrls.DRIVER_STATUS)
+    @GET(ApiUrlsConstants.DRIVER_STATUS)
     fun getDriverStatus(): Observable<Response<DriverStatusResponse>>
 
-    @GET(ApiUrls.DRIVER_STATUS)
+    @GET(ApiUrlsConstants.DRIVER_STATUS)
     fun getDriverStatusAsync(): Deferred<Response<DriverStatusResponse>>
 
-    @GET(ApiUrls.IS_DRIVER_ACTIVE)
+    @GET(ApiUrlsConstants.IS_DRIVER_ACTIVE)
     fun isDriverActive(): Deferred<Response<IsActiveResponse>>
 
-    @POST(ApiUrls.DRIVER_STATUS)
+    @POST(ApiUrlsConstants.DRIVER_STATUS)
     fun postDriverStatus(@Body driverStatusModel: ChangeDriverStatusModel): Observable<Response<DriverStatusResponse>>
 
-    @POST(ApiUrls.DRIVER_STATUS)
+    @POST(ApiUrlsConstants.DRIVER_STATUS)
     fun postDriverStatusAsync(@Body driverStatusModel: ChangeDriverStatusModel): Deferred<Response<DriverStatusResponse>>
 
-    @POST(ApiUrls.UPDATE_FCM_TOKEN)
+    @POST(ApiUrlsConstants.UPDATE_FCM_TOKEN)
     fun updateFcmToken(@Body fcmModel: FcmModel): Call<FcmResponse>
 
-    @POST(ApiUrls.REFRESH_TOKEN)
+    @POST(ApiUrlsConstants.REFRESH_TOKEN)
     fun refreshToken(@Body refreshToken: RefreshTokenModel): Call<LoginResponse>
 
-    @POST(ApiUrls.REFRESH_TOKEN)
+    @POST(ApiUrlsConstants.REFRESH_TOKEN)
     fun getRefreshTokenAsync(@Body refreshToken: RefreshTokenRequest): Deferred<Response<RefreshTokenResponse>>
 
-    @POST(ApiUrls.REFRESH_TOKEN)
+    @POST(ApiUrlsConstants.REFRESH_TOKEN)
     fun refreshUserToken(@Body refreshToken: RefreshTokenModel): Observable<LoginResponse>
 
 
-    @POST(ApiUrls.CHANGE_LANGUAGE)
+    @POST(ApiUrlsConstants.CHANGE_LANGUAGE)
     fun changeLanguage(@Body request: LanguageRequest): Single<Response<LoginResponse>>
 
 
-    @GET(ApiUrls.ORDER_STATUS)
+    @GET(ApiUrlsConstants.ORDER_STATUS)
     fun getOrderStatus(): Observable<Response<GetOrderStatusResponse>>
 
     @GET("/common/api/1/Settings")
@@ -142,16 +135,13 @@ interface ApiEndpointInterface {
     /* @GET(ApiUrls.DRIVER_STATE)
      fun getDriverState(): Single<Response<GetDriverOrderStatesResponse>>*/
 
-    @POST(ApiUrls.LOGOUT)
+    @POST(ApiUrlsConstants.LOGOUT)
     fun logout(): Single<Response<Void>>
 
-    @POST(ApiUrls.LOGIN)
-    fun login(@Body loginRequest: LoginRequest): Call<LoginResponse>
-
-    @GET(ApiUrls.USER_ACTIVATION_STATUS)
+    @GET(ApiUrlsConstants.USER_ACTIVATION_STATUS)
     fun getDriverActivationState(): Observable<Response<LoginResponse>>
 
-    @GET(ApiUrls.REGIONS)
+    @GET(ApiUrlsConstants.REGIONS)
     fun getRegions(): Observable<Response<RegionsBaseResponse>>
 
     @GET("directions/json")
@@ -173,57 +163,57 @@ interface ApiEndpointInterface {
             : Deferred<Response<Direction>>
 
 
-    @POST(ApiUrls.COMPLAINS)
+    @POST(ApiUrlsConstants.COMPLAINS)
     fun complains(@Body complainsModel: ComplainsModel): Deferred<Response<ComplainsResponse>>
 
-    @POST(ApiUrls.SUGGEST)
+    @POST(ApiUrlsConstants.SUGGEST)
     fun suggest(@Body complainsModel: ComplainsModel): Deferred<Response<ComplainsResponse>>
 
-    @GET(ApiUrls.ORDERS_IDS)
+    @GET(ApiUrlsConstants.ORDERS_IDS)
     fun getOrdersId(): Deferred<Response<GetOrdersIdResponse>>
 
-    @GET(ApiUrls.MY_ORDERS)
+    @GET(ApiUrlsConstants.MY_ORDERS)
     fun getMyOrders(
         @Query("PageIndex") pageIndex: Int,
         @Query("PageSize") pageSize: Int
     ): Deferred<Response<MyOrdersResponse>>
 
 
-    @GET(ApiUrls.PROFILE)
+    @GET(ApiUrlsConstants.PROFILE)
     fun getProfile(): Call<ProfileResponse>
 
-    @GET(ApiUrls.CANCELLATION_REASONS)
+    @GET(ApiUrlsConstants.CANCELLATION_REASONS)
     fun getCancellationReason(
         @Query("orderType") orderType: Int = 1,
         @Query("orderStatus") orderStatus: Int
     ): Deferred<Response<CancellationReasonResponse>>
 
-    @POST(ApiUrls.RATE)
+    @POST(ApiUrlsConstants.RATE)
     fun rateUser(@Body rateUserModel: RateUserModel): Deferred<Response<RateUserResponse>>
 
 
-    @GET(ApiUrls.CHAT)
+    @GET(ApiUrlsConstants.CHAT)
     fun getChats(@Query("orderId") orderId: String): Deferred<Response<GetChatResponse>>
 
-    @GET(ApiUrls.ORDERS_PER_YEAR)
+    @GET(ApiUrlsConstants.ORDERS_PER_YEAR)
     fun getOrdersPerYear(@Query("date") currentYear: String): Deferred<Response<OrdersPerYearResponse>>
 
-    @GET(ApiUrls.ORDERS_PER_WEEK)
+    @GET(ApiUrlsConstants.ORDERS_PER_WEEK)
     fun getOrdersPerWeek(
         @Query("datefrom") dateFrom: String,
         @Query("dateto") dateTo: String
     ): Deferred<Response<OrdersPerYearResponse>>
 
-    @GET(ApiUrls.ORDERS_PER_DAY)
+    @GET(ApiUrlsConstants.ORDERS_PER_DAY)
     fun getOrdersPerDay(@Query("CreatedDate") createdAt: String): Deferred<Response<OrdersPerDayResponse>>
 
-    @GET(ApiUrls.ORDER_DETAILS)
-    fun getOrdersDetails(@Query(ApiUrls.ORDER_ID) orderId: String): Deferred<Response<OrderDetailsResponse>>
+    @GET(ApiUrlsConstants.ORDER_DETAILS)
+    fun getOrdersDetails(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): Deferred<Response<OrderDetailsResponse>>
 
-    @GET(ApiUrls.OLD_ORDER_DETAILS)
-    fun getOldOrdersDetails(@Query(ApiUrls.ORDER_ID) orderId: String): Deferred<Response<OldOrderDetails>>
+    @GET(ApiUrlsConstants.OLD_ORDER_DETAILS)
+    fun getOldOrdersDetails(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): Deferred<Response<OldOrderDetails>>
 
-    @GET(ApiUrls.DRIVER_STATE)
+    @GET(ApiUrlsConstants.DRIVER_STATE)
     fun getDriverStateAsync(@Query("orderId") orderId: String): Deferred<Response<GetDriverOrderStatesResponse>>
 
 
@@ -240,7 +230,7 @@ interface ApiEndpointInterface {
     @GET("/location/api/1.1/SupportedLocation/AllPolygonsGeometry")
     fun getPolygonsGeometryAsync(): Deferred<Response<PolygonsResponse>>
 
-    @GET(ApiUrls.BALANCE)
+    @GET(ApiUrlsConstants.BALANCE)
     fun getBalance(): Deferred<Response<BalanceResponse>>
 
 
@@ -259,32 +249,32 @@ interface ApiEndpointInterface {
     @POST("payments/api/1/BalanceClaim/UserClaimRequest")
     fun claimMoney(@Body request: UserClaimRequest): Deferred<Response<UserClaimResponse>>
 
-    @POST(ApiUrls.BANK_ACCOUNT)
+    @POST(ApiUrlsConstants.BANK_ACCOUNT)
     fun createBankAccount(@Body request: BankAccountModel): Observable<Response<CreateBankAccountResponse>>
 
-    @GET(ApiUrls.GET_BANK_ACCOUNT)
+    @GET(ApiUrlsConstants.GET_BANK_ACCOUNT)
     fun getBankAccount(
         @Query("PageIndex") PageIndex: Int = 1,
         @Query("PageSize") PageSize: Int = 10
     ): Observable<Response<GetBankAccountsResponse>>
 
 
-    @PUT(ApiUrls.UPDATE_PERSONAL_PROFILE)
+    @PUT(ApiUrlsConstants.UPDATE_PERSONAL_PROFILE)
     fun updateProfile(@Body profileInfo: ProfileResponse.ProfileInfo)
-            : Call<CompleteProfileResponse>
+            : Call<GetCompleteProfileResponse>
 
-    @POST(ApiUrls.SET_BANK_ACCOUNT_PRIMARY)
+    @POST(ApiUrlsConstants.SET_BANK_ACCOUNT_PRIMARY)
     fun setPrimaryBankAccount(@Body request: SetBankAccAsPrimaryModel): Observable<Response<SetBankAccAsPrimaryResponse>>
 
-    @HTTP(method = "DELETE", path = ApiUrls.DELETE_BANK_ACCOUNT, hasBody = true)
+    @HTTP(method = "DELETE", path = ApiUrlsConstants.DELETE_BANK_ACCOUNT, hasBody = true)
     fun deleteBankAccount(@Body request: SetBankAccAsPrimaryModel): Observable<Response<BanksListResponse>>
 
 
-    @GET(ApiUrls.GET_BANKS_LIST)
+    @GET(ApiUrlsConstants.GET_BANKS_LIST)
     fun getBanksList(@QueryMap map: HashMap<String, Any>): Observable<Response<BanksListResponse>>
 
 
-    @GET(ApiUrls.GET_COMPLAIN_REASONS)
+    @GET(ApiUrlsConstants.GET_COMPLAIN_REASONS)
     fun getComplainReasonsList(@Query("orderType") orderType: Int): Observable<Response<ComplainReasonsResponse>>
 
 
@@ -299,88 +289,88 @@ interface ApiEndpointInterface {
     fun markAsReadAsync(@Body request: MarkAsReadRequest): Deferred<Response<MarkAsReadResponse>>
 
 
-    @POST(ApiUrls.SET_USER_PASSWORD)
+    @POST(ApiUrlsConstants.SET_USER_PASSWORD)
     fun setUserPassword(@Body request: SetUserPasswordModel): Observable<Response<SetUserPasswordResponse>>
 
 
-    @POST(ApiUrls.VALIDATE_PHONE_NUMBER)
+    @POST(ApiUrlsConstants.VALIDATE_PHONE_NUMBER)
     fun validatePhoneNumber(@Body request: ValidatePhoneNumberModel): Observable<Response<ValidatePhoneNumberResponse>>
 
 
-    @POST(ApiUrls.CHANGE_PASSWORD)
+    @POST(ApiUrlsConstants.CHANGE_PASSWORD)
     fun changePassword(@Body request: ChangeUserPasswordModel): Observable<Response<ChangePasswordResponse>>
 
-    @POST(ApiUrls.LOGIN_WITH_PASSWORD)
+    @POST(ApiUrlsConstants.LOGIN_WITH_PASSWORD)
     fun loginWithPassword(@Body request: LoginWithPasswordModel): Observable<Response<ChangePasswordResponse>>
 
-    @POST(ApiUrls.CHECK_PHONE_NUMBER_WITH_PASSWORD)
+    @POST(ApiUrlsConstants.CHECK_PHONE_NUMBER_WITH_PASSWORD)
     fun checkPhoneNumberWithPassword(@Body request: CheckPhoneNumberWithPasswordModel): Observable<Response<CheckPhoneNumberWithPasswordResponse>>
 
-    @POST(ApiUrls.CHANGE_PHONE_NUMBER)
+    @POST(ApiUrlsConstants.CHANGE_PHONE_NUMBER)
     fun changePhoneNumber(@Body request: CheckPhoneNumberWithPasswordModel): Observable<Response<SetUserPasswordResponse>>
 
 
-    @POST(ApiUrls.CHANGE_PHONE_NUMBER)
+    @POST(ApiUrlsConstants.CHANGE_PHONE_NUMBER)
     fun newChangePhoneNumber(@Body request: ChangePhoneRequest): Observable<Response<ChangePhoneResponse>>
 
-    @POST(ApiUrls.FORGET_PASSWORD)
+    @POST(ApiUrlsConstants.FORGET_PASSWORD)
     fun forgetPassword(@Body request: CheckPhoneNumberWithPasswordModel): Observable<Response<SetUserPasswordResponse>>
 
-    @GET(ApiUrls.HAS_PASSWORD)
+    @GET(ApiUrlsConstants.HAS_PASSWORD)
     fun checkHasPassword(): Observable<Response<CheckPhoneNumberWithPasswordResponse>>
 
-    @GET(ApiUrls.ORDERS_HIT_MAP)
+    @GET(ApiUrlsConstants.ORDERS_HIT_MAP)
     fun getOrdersHitMapAsync(
         @Query("latitude") latitude: Double,
         @Query("longitude") longitude: Double
     ): Deferred<Response<OrdersHitMapResponse>>
 
-    @GET(ApiUrls.GET_COMPENSATION_QUESTIONS)
+    @GET(ApiUrlsConstants.GET_COMPENSATION_QUESTIONS)
     fun getCompensationQuestionsAsync(@Query("compensationType") type: Int = 1): Deferred<Response<GetCompensationQuestionsResponse>>
 
-    @GET(ApiUrls.GET_MY_ORDERS_TODAY)
+    @GET(ApiUrlsConstants.GET_MY_ORDERS_TODAY)
     fun getMyOrdersTodayAsync(): Deferred<Response<MyOrdersTodayResponse>>
 
-    @GET(ApiUrls.GET_AVAILABLE_CURRENCIES)
+    @GET(ApiUrlsConstants.GET_AVAILABLE_CURRENCIES)
     fun getAvailableCurrenciesAsync():
             Deferred<Response<AvailableCurrenciesResponse>>
 
-    @GET(ApiUrls.CLAIM_REQUEST_TYPE)
+    @GET(ApiUrlsConstants.CLAIM_REQUEST_TYPE)
     fun getAvailableClaimsAsync():
             Deferred<Response<AvailableClaimsResponse>>
 
-    @GET(ApiUrls.GET_COMPENSATION_POLICIES)
+    @GET(ApiUrlsConstants.GET_COMPENSATION_POLICIES)
     fun getCompensationsPoliciesAsync(): Deferred<Response<CompensationPoliciesResponse>>
 
-    @GET(ApiUrls.GET_COMPENSATION_LIST)
+    @GET(ApiUrlsConstants.GET_COMPENSATION_LIST)
     fun getCompensationsListAsync(
         @Query("PageIndex") PageIndex: Int = 1,
         @Query("PageSize") PageSize: Int = 10
     ): Deferred<Response<CompensationListResponse>>
 
-    @GET(ApiUrls.GET_COMPENSATION_DETAILS)
+    @GET(ApiUrlsConstants.GET_COMPENSATION_DETAILS)
     fun getCompensationDetailsAsync(@Path("id") id: String)
             : Deferred<Response<CompensationDetailsResponse>>
 
 
-    @POST(ApiUrls.CREATE_COMPENSATION)
+    @POST(ApiUrlsConstants.CREATE_COMPENSATION)
     fun createCompensationAsync(@Body request: CreateCompensationRequest)
             : Deferred<Response<CreateCompensationResponse>>
 
-    @GET(ApiUrls.GENERAL_CONFIGURATION)
+    @GET(ApiUrlsConstants.GENERAL_CONFIGURATION)
     fun getGeneralConfigurationAsync()
             : Deferred<Response<GeneralConfigurationResponse>>
 
-    @GET(ApiUrls.RUNNING_ORDERS)
+    @GET(ApiUrlsConstants.RUNNING_ORDERS)
     fun getRunningOrdersAsync()
             : Deferred<Response<RunningOrdersResponse>>
 
 
-    @GET(ApiUrls.NEW_RUNNING_ORDERS)
+    @GET(ApiUrlsConstants.NEW_RUNNING_ORDERS)
     fun getNewRunningOrders()
             : Deferred<Response<NewRunningOrdersResponse>>
 
-    @GET(ApiUrls.ORDER_QUEUE)
+    @GET(ApiUrlsConstants.ORDER_QUEUE)
     fun getOrderQueueAsync(
         @Query("Location.Latitude") latitude: Double?,
         @Query("Location.Longitude") longitude: Double?,
@@ -388,10 +378,10 @@ interface ApiEndpointInterface {
     )
             : Deferred<Response<OrderQueueResponse>>
 
-    @GET(ApiUrls.NEW_RUNNING_ORDERS)
+    @GET(ApiUrlsConstants.NEW_RUNNING_ORDERS)
     fun getNewRunningOrdersLD(): LiveData<ApiResponse<NewRunningOrdersResponse?>>
 
-    @GET(ApiUrls.DRIVER_AREA_CITY)
+    @GET(ApiUrlsConstants.DRIVER_AREA_CITY)
     fun getDriverAreaCity(): LiveData<ApiResponse<DriverAreaCityResponse?>>
 
 }

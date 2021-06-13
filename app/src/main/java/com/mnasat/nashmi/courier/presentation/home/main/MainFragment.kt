@@ -9,7 +9,7 @@ import androidx.lifecycle.Observer
 import androidx.viewpager.widget.ViewPager
 import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessViewModel
+import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderProcessViewModel
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.utiles.HomeTabs

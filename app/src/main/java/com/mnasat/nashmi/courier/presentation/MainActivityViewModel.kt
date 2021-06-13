@@ -4,25 +4,35 @@ import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.mnasat.nashmi.courier.data.source.repositries.MainActivityRepo
+import com.mnasat.nashmi.courier.data.source.repositries.OrderProcessRepo
 import com.mnasat.nashmi.courier.model.balance.BalanceResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
-import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.ProfileResponse
-import com.mnasat.nashmi.courier.service.signalr.SignalRService
+import com.mnasat.nashmi.courier.model.rate.RateUserModel
+import com.mnasat.nashmi.courier.model.rate.RateUserResponse
+import com.mnasat.nashmi.courier.data.remote.ApiManager
+import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
+import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import retrofit2.Call
 import retrofit2.Callback
+import retrofit2.Response
 
-class MainActivityViewModel(val signalRService: SignalRService) : ViewModel() {
+class MainActivityViewModel(
+    val signalRService: SignalRService,
+    val orderProcessRepo: OrderProcessRepo
+) : ViewModel() {
 
     var mainActivityRepo = MainActivityRepo()
     var driverStateResponse = GetDriverOrderStatesResponse()
     var balanceResponse = BalanceResponse()
     var mLDDriverStateResponse = MutableLiveData<GetDriverOrderStatesResponse?>()
     var isDriverHasOrderLiveData = MutableLiveData<GetDriverOrderStatesResponse>()
+    var rateStatusCode = MutableLiveData<Int>()
+    var observerRateResponse = MutableLiveData<RateUserResponse>()
+    private var rateUserResponse: RateUserResponse? = null
 
     //    var balanceResponseLiveData = MutableLiveData<BalanceResponse>()
     private var myJob: Job? = null
@@ -83,6 +93,37 @@ class MainActivityViewModel(val signalRService: SignalRService) : ViewModel() {
                 }
             }
         })
+    }
+
+
+    fun rateUser(rateUserModel: RateUserModel) {
+        myJob = CoroutineScope(Dispatchers.IO).launch {
+            orderProcessRepo.rateUser(rateUserModel, object : ResponseListener {
+                override fun onSuccess(response: Response<*>) {
+                    rateUserResponse = response.body() as RateUserResponse
+                    observerRateResponse.postValue(rateUserResponse)
+                    rateStatusCode.postValue(200)
+                }
+
+                override fun onFailure(response: Response<*>) {
+                    if (response.body() != null) {
+                        rateUserResponse = response.body() as RateUserResponse
+                        observerRateResponse.postValue(rateUserResponse)
+
+                    } else {
+                        rateStatusCode.postValue(response.code())
+                        if (response.code() != 401) {
+                            observerRateResponse.postValue(rateUserResponse)
+                        }
+                    }
+                    rateStatusCode.postValue(response.code())
+                }
+
+                override fun onFailure() {
+                    rateStatusCode.postValue(500)
+                }
+            })
+        }
     }
 
     override fun onCleared() {

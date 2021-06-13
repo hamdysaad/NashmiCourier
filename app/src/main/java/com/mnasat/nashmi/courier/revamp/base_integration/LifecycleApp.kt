@@ -9,9 +9,10 @@ import org.koin.android.ext.android.inject
 import timber.log.Timber
 import java.util.concurrent.atomic.AtomicBoolean
 
-open class LifecycleApp : ContextApp(), Application.ActivityLifecycleCallbacks {
+open class LifecycleApp : AppBase(), Application.ActivityLifecycleCallbacks {
 
     val eventLiveDataSingle by inject<EventLiveDataSingle>()
+    var mCurrentActivity: Activity? = null
 
     private val applicationBackgrounded: AtomicBoolean = AtomicBoolean(true)
 

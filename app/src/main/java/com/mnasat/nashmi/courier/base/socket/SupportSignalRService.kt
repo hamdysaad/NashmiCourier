@@ -3,8 +3,8 @@ package com.mnasat.nashmi.courier.base.socket
 import android.util.Log
 import com.google.gson.JsonObject
 import com.microsoft.signalr.Action1
-import com.mnasat.nashmi.courier.repo.remote.retrofit.ApiUrls
-import com.mnasat.nashmi.courier.service.signalr.SignalRService
+import com.mnasat.nashmi.courier.data.remote.ApiUrlsConstants
+import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.presentation.utiles.ChatSocketMethodListener
 import com.mnasat.nashmi.courier.presentation.utiles.SOCKET_TAG
 import io.reactivex.subjects.PublishSubject
@@ -70,7 +70,7 @@ class SupportSignalRService private constructor() : SignalRService() {
     }
 
     override fun getSocketUrl(): String? {
-        return ApiUrls.SUPPORT_SOCKET_URL
+        return ApiUrlsConstants.SUPPORT_SOCKET_URL
     }
 
 

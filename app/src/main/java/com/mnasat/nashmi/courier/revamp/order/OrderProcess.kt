@@ -12,7 +12,7 @@ import com.mnasat.nashmi.courier.revamp.order.order_steps.OrderAcceptanceStep
 import com.mnasat.nashmi.courier.revamp.order.order_steps.OrderDeliveredStep
 import com.mnasat.nashmi.courier.revamp.order.order_steps.OrderDeliveringStep
 import com.mnasat.nashmi.courier.revamp.order.order_steps.OrderPickupStep
-import com.mnasat.nashmi.courier.service.signalr.SignalRService
+import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.presentation.utiles.SingleLiveEvent
 import timber.log.Timber
 
@@ -181,9 +181,7 @@ class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService)
     }
 
     fun cancelOrderBySocket(it: CancelOrderModel): LiveData<Resource<Boolean?>> {
-        return orderRepo.cancelOrderBySocket(it) {
-            finishOrder()
-        }
+        return orderRepo.cancelOrderBySocket(it)
 
     }
 

@@ -5,8 +5,8 @@ import androidx.lifecycle.ViewModel
 import base.shgardi.basestructure.App_base.auth.Auth
 import base.shgardi.basestructure.data_layer.Resource
 import com.appizona.yehiahd.fastsave.FastSave
-import com.mnasat.nashmi.courier.repo.remote.retrofit.api.ApiManager
-import com.mnasat.nashmi.courier.repo.remote.retrofit.dto.LoginResponse
+import com.mnasat.nashmi.courier.data.remote.ApiManager
+import com.mnasat.nashmi.courier.domain.models.responses.LoginResponse
 import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
 import com.mnasat.nashmi.courier.presentation.utiles.REFRESH_TOKEN
 import com.mnasat.nashmi.courier.presentation.utiles.USER_ACCESS_TOKEN
@@ -31,7 +31,8 @@ class SettingViewModel : ViewModel() ,KoinComponent {
     fun logout(): MutableLiveData<Resource<Boolean>> {
         val isLoggedOut = MutableLiveData<Resource<Boolean>>()
         isLoggedOut.postValue(Resource.loading(false))
-        mDisposable.add(ApiManager().networkInterface.logout()
+        mDisposable.add(
+            ApiManager().networkInterface.logout()
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeWith(object : DisposableSingleObserver<Response<Void>>() {
@@ -57,7 +58,8 @@ class SettingViewModel : ViewModel() ,KoinComponent {
 
     var count = 0
     fun changeServerLanguage(request: LanguageRequest) {
-        mDisposable.add(ApiManager().networkInterface.changeLanguage(request)
+        mDisposable.add(
+            ApiManager().networkInterface.changeLanguage(request)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeWith(object : DisposableSingleObserver<Response<LoginResponse>>() {
