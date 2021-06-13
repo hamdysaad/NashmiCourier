@@ -1241,7 +1241,7 @@ open class MainActivity : BaseActivity(),
 
         logoutFromIntercom()
         base.shgardi.basestructure.intercom.registerIntercomUser(
-            profile.email ?: return
+            "${USER_TYPE}_${profilePref.getUserInfo().phoneNumber}_2" ?: return
         )
 
         base.shgardi.basestructure.intercom.initIntercomUserData(
@@ -1253,7 +1253,9 @@ open class MainActivity : BaseActivity(),
             userType = USER_TYPE
         )
         FCMManager.prepareFCMToken(this@MainActivity) {
-            sendTokenToServer(application, it)
+            sendTokenToServer(application,  if (it.contains("fcmTokenProvider"))
+                it.removeSuffix("/fcmTokenProvider_2")
+            else it)
         }
 
 
