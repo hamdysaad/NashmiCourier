@@ -5,8 +5,8 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.mnasat.nashmi.courier.presentation.ResponseListener
 import com.mnasat.nashmi.courier.model.complain_reasons.ComplainReasonsResponse
-import com.mnasat.nashmi.courier.model.complains.ComplainsModel
-import com.mnasat.nashmi.courier.model.complains.ComplainsResponse
+import com.mnasat.nashmi.courier.domain.models.requests.ComplainsRequest
+import com.mnasat.nashmi.courier.domain.models.responses.GetComplainsResponse
 import com.mnasat.nashmi.courier.model.orders_id.GetOrdersIdResponse
 import com.mnasat.nashmi.courier.data.source.repositries.SuggestAndComplainRepo
 import kotlinx.coroutines.CoroutineScope
@@ -18,27 +18,27 @@ import retrofit2.Response
 class SuggestAndComplainViewModel : ViewModel() {
     private var myJob: Job? = null
     private var helpRepo = SuggestAndComplainRepo().instance
-    var suggestResponse = MutableLiveData<ComplainsResponse>()
+    var suggestResponse = MutableLiveData<GetComplainsResponse>()
     var suggestStatusCode = MutableLiveData<Int>()
-    var complainResponse: ComplainsResponse? = null
+    var complainResponseGet: GetComplainsResponse? = null
     var ordersIdsResponse: GetOrdersIdResponse? = null
     var observedOrdersIdResponse = MutableLiveData<GetOrdersIdResponse>()
     var observeResponseMessage = MutableLiveData<String>()
 
 
-    fun sendComplain(complainsModel: ComplainsModel) {
+    fun sendComplain(complainsRequest: ComplainsRequest) {
         myJob = CoroutineScope(Dispatchers.IO).launch {
-            helpRepo?.sendComplain(complainsModel, object : ResponseListener {
+            helpRepo?.sendComplain(complainsRequest, object : ResponseListener {
                 override fun onSuccess(response: Response<*>) {
-                    suggestResponse.postValue(response.body() as ComplainsResponse)
+                    suggestResponse.postValue(response.body() as GetComplainsResponse)
                 }
 
                 override fun onFailure(response: Response<*>) {
-                    complainResponse = response.body() as ComplainsResponse
+                    complainResponseGet = response.body() as GetComplainsResponse
                     suggestStatusCode.postValue(response.code())
-                    suggestResponse.postValue(response.body() as ComplainsResponse)
+                    suggestResponse.postValue(response.body() as GetComplainsResponse)
                     if (response.code() != 401){
-                        observeResponseMessage.postValue(complainResponse!!.message)
+                        observeResponseMessage.postValue(complainResponseGet!!.message)
                     }
                 }
 
@@ -50,25 +50,25 @@ class SuggestAndComplainViewModel : ViewModel() {
     }
 
 
-    fun sendSuggest(complainsModel: ComplainsModel) {
+    fun sendSuggest(complainsRequest: ComplainsRequest) {
         myJob = CoroutineScope(Dispatchers.IO).launch {
-            helpRepo?.sendSuggest(complainsModel, object : ResponseListener {
+            helpRepo?.sendSuggest(complainsRequest, object : ResponseListener {
                 override fun onSuccess(response: Response<*>) {
-                    complainResponse = response.body() as ComplainsResponse
-                    if (complainResponse != null) {
-                        suggestResponse.postValue(response.body() as ComplainsResponse)
+                    complainResponseGet = response.body() as GetComplainsResponse
+                    if (complainResponseGet != null) {
+                        suggestResponse.postValue(response.body() as GetComplainsResponse)
                         suggestStatusCode.postValue(200)
                     }
                 }
 
                 override fun onFailure(response: Response<*>) {
-                    complainResponse = response.body() as ComplainsResponse
-                    if (complainResponse != null) {
+                    complainResponseGet = response.body() as GetComplainsResponse
+                    if (complainResponseGet != null) {
                         suggestStatusCode.postValue(response.code())
-                        suggestResponse.postValue(complainResponse)
+                        suggestResponse.postValue(complainResponseGet)
 
                         if (response.code() != 401){
-                            observeResponseMessage.postValue(complainResponse!!.message)
+                            observeResponseMessage.postValue(complainResponseGet!!.message)
                         }
                     }
                 }

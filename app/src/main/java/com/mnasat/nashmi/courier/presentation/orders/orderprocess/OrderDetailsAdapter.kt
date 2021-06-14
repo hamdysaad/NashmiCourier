@@ -12,7 +12,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.handleImageUrl
 import com.mnasat.nashmi.courier.data.remote.NetworkConstants
-import com.mnasat.nashmi.courier.revamp.order.OrderItemModel
+import com.mnasat.nashmi.courier.presentation.models.OrderItemModel
 import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.presentation.utiles.PHOTO_URL
 import com.squareup.picasso.Picasso

@@ -1,4 +1,5 @@
 package com.mnasat.nashmi.courier.model.old_order_details
+import com.mnasat.nashmi.courier.presentation.models.DropOffLocation
 import com.mnasat.nashmi.courier.presentation.models.Item
 class Order(
     var buyerId: String = "",

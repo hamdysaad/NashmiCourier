@@ -6,7 +6,7 @@ import android.os.Bundle
 import androidx.activity.result.ActivityResultLauncher
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivituIssueInvoiceBinding
-import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseActivity
+import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID
 
 class IssueInvoiceActivity : CourierAppBaseActivity<ActivituIssueInvoiceBinding>() {

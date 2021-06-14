@@ -9,7 +9,7 @@ import com.google.gson.internal.LinkedTreeMap
 import com.microsoft.signalr.Action1
 import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
 import com.mnasat.nashmi.courier.presentation.utiles.SOCKET_TAG
-import com.mnasat.nashmi.courier.revamp.order.OrderModel
+import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.base.signalr.enums.SocketMethodListener
 import timber.log.Timber

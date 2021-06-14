@@ -9,7 +9,7 @@ import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.CreateBa
 import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.GetBankAccountsResponse
 import com.mnasat.nashmi.courier.model.bank_account.set_bank_acc_primary.SetBankAccAsPrimaryModel
 import com.mnasat.nashmi.courier.model.bank_account.set_bank_acc_primary.SetBankAccAsPrimaryResponse
-import com.mnasat.nashmi.courier.model.banks_list.BanksListResponse
+import com.mnasat.nashmi.courier.domain.models.responses.BanksListResponse
 import com.mnasat.nashmi.courier.data.remote.ApiManager
 import com.mnasat.nashmi.courier.presentation.utiles.IS_TOKEN_REFRESHED
 import io.reactivex.Observer

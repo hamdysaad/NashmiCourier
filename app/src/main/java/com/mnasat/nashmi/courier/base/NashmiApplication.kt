@@ -20,7 +20,7 @@ import com.mnasat.nashmi.courier.data.local.prefrences.MultipleOrderPrefs
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager.subscribeMainTopic
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
-import com.mnasat.nashmi.courier.revamp.base_integration.LifecycleApp
+import com.mnasat.nashmi.courier.presentation.base.LifecycleApp
 import com.mnasat.nashmi.courier.base.signalr.connectivity.NetworkSchedulerService
 import com.mnasat.nashmi.courier.presentation.utiles.CHANNEL_ID
 import com.mnasat.nashmi.courier.presentation.utiles.INSTABUG_ID

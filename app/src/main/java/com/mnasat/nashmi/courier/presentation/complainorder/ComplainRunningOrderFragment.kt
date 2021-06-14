@@ -13,7 +13,7 @@ import androidx.lifecycle.ViewModelProviders
 import com.jakewharton.rxbinding.widget.RxTextView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.complain_reasons.Response
-import com.mnasat.nashmi.courier.model.complains.ComplainsModel
+import com.mnasat.nashmi.courier.domain.models.requests.ComplainsRequest
 import com.mnasat.nashmi.courier.presentation.suggestcomplain.SuggestAndComplainViewModel
 import com.mnasat.nashmi.courier.presentation.dialog.ComplainCustomDialog
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
@@ -97,7 +97,7 @@ class ComplainRunningOrderFragment : Fragment(), RadioAdapter.OnRadiobuttonItemC
     private var supportCallNumber: String? = null
     private var orderType: Int? = null
     private lateinit var viewModel: SuggestAndComplainViewModel
-    private var modelRequest: ComplainsModel? = null
+    private var requestRequest: ComplainsRequest? = null
     private var complainReasonsAdapter: ComplainReasonsAdapter? = null
     private var reasonsList: ArrayList<Response> = ArrayList()
     private var complainTitle = ""
@@ -190,12 +190,12 @@ class ComplainRunningOrderFragment : Fragment(), RadioAdapter.OnRadiobuttonItemC
     }
 
     private fun complain() {
-        modelRequest = ComplainsModel()
-        modelRequest?.description = etComment.text.toString()
-        modelRequest?.title = complainTitle
-        modelRequest?.orderId = orderId
-        modelRequest?.ComplaintTypeId = complainReasonId
-        viewModel.sendComplain(modelRequest!!)
+        requestRequest = ComplainsRequest()
+        requestRequest?.description = etComment.text.toString()
+        requestRequest?.title = complainTitle
+        requestRequest?.orderId = orderId
+        requestRequest?.ComplaintTypeId = complainReasonId
+        viewModel.sendComplain(requestRequest!!)
     }
 
 

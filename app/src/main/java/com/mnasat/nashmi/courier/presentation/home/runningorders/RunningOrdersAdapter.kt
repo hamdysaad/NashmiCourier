@@ -14,7 +14,7 @@ import com.bumptech.glide.request.RequestOptions
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.model.newRunningOrders.Response
-import com.mnasat.nashmi.courier.revamp.order.OrderModel
+import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
 import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.presentation.models.ChatUnreadMessagesEventSingle

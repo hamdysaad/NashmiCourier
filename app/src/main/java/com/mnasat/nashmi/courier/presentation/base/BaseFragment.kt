@@ -2,7 +2,6 @@ package com.mnasat.nashmi.courier.presentation.base
 
 import android.os.Bundle
 import androidx.databinding.ViewDataBinding
-import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
 
 
 open class BaseFragment : CourierAppBaseAFragment<ViewDataBinding>() {

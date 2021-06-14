@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.utiles
 
 import android.widget.Filter
-import com.mnasat.nashmi.courier.model.banks_list.Response
+import com.mnasat.nashmi.courier.domain.models.responses.BanksList
 import com.mnasat.nashmi.courier.presentation.addbankaccount.BanksListAdapter
 import java.util.*
 
@@ -10,7 +10,7 @@ import java.util.*
  */
 
 //This is the class that will search our data.
-class BanksCustomFilter(internal var filterList: ArrayList<Response>, internal var adapter: BanksListAdapter) : Filter() {
+class BanksCustomFilter(internal var filterList: ArrayList<BanksList>, internal var adapter: BanksListAdapter) : Filter() {
 
     //FILTERING OCURS
     override fun performFiltering(constraint: CharSequence?): Filter.FilterResults {
@@ -22,11 +22,11 @@ class BanksCustomFilter(internal var filterList: ArrayList<Response>, internal v
             //CHANGE TO UPPER
             constraint = constraint.toString().toUpperCase()
             //STORE OUR FILTERED PLAYERS
-            val filteredCountries = ArrayList<Response>()
+            val filteredCountries = ArrayList<BanksList>()
 
             for (i in filterList.indices) {
                 //CHECK
-                if (filterList[i].name.toUpperCase().contains(constraint)) {
+                if (filterList[i].name?.toUpperCase()?.contains(constraint) == true) {
                     //ADD PLAYER TO FILTERED PLAYERS
                     filteredCountries.add(filterList[i])
                 }
@@ -46,7 +46,7 @@ class BanksCustomFilter(internal var filterList: ArrayList<Response>, internal v
 
     override fun publishResults(charSequence: CharSequence, filterResults: Filter.FilterResults) {
 
-        adapter.banksList = filterResults.values as ArrayList<Response>
+        adapter.banksList = filterResults.values as ArrayList<BanksList>
         //REFRESH
         adapter.notifyDataSetChanged()
     }

@@ -26,7 +26,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentOrderProcessBinding
 import com.mnasat.nashmi.courier.handleImageUrl
 import com.mnasat.nashmi.courier.model.OrderCancelReason
-import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
+import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.DriverOrderResponse
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.cancelorder.CancelOrderDialog
@@ -38,12 +38,12 @@ import com.mnasat.nashmi.courier.presentation.home.map.LocationDeterminedLaterDi
 import com.mnasat.nashmi.courier.presentation.listeners.ChangeStatusBtnBehavior
 import com.mnasat.nashmi.courier.presentation.listeners.OrderStepViewHandler
 import com.mnasat.nashmi.courier.presentation.listeners.OrderTypeView
-import com.mnasat.nashmi.courier.presentation.models.ChatUnreadMessagesEventSingle
-import com.mnasat.nashmi.courier.presentation.models.PaymentType
 import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
+import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
+import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.revamp.order.*
+import com.mnasat.nashmi.courier.presentation.utiles.OrderType
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_new_invoice.*
 import kotlinx.android.synthetic.main.fragment_order_process.*
@@ -1724,7 +1724,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                                 val cancelOrder = CancelOrderModel()
                                 cancelOrder.orderId = order.id
                                 if (!extra.isNullOrEmpty()) {
-                                    cancelOrder.CancellationReasonDesc = extra
+                                    cancelOrder.cancellationReasonDesc = extra
                                 }
                                 cancelOrder.cancellationReasonId = "" + reason.id
 

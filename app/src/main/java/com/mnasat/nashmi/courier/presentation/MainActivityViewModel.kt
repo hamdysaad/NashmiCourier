@@ -5,7 +5,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.mnasat.nashmi.courier.data.source.repositries.MainActivityRepo
 import com.mnasat.nashmi.courier.data.source.repositries.OrderProcessRepo
-import com.mnasat.nashmi.courier.model.balance.BalanceResponse
+import com.mnasat.nashmi.courier.domain.models.responses.BalanceResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.model.rate.RateUserResponse

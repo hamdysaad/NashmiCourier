@@ -24,9 +24,9 @@ import base.shgardi.basestructure.wallet.WalletVM
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentWalletBinding
-import com.mnasat.nashmi.courier.model.availableClaimResponse.ClaimResponse
+import com.mnasat.nashmi.courier.domain.models.responses.ClaimResponse
 import com.mnasat.nashmi.courier.domain.models.responses.TransactionHistoryResponse
-import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
+import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
 import com.mnasat.nashmi.courier.presentation.dialog.AvailableServicesDialog

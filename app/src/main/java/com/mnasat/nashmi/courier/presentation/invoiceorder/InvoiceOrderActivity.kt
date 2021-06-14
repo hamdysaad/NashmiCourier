@@ -21,10 +21,10 @@ import com.mnasat.nashmi.courier.presentation.models.Order
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import com.mnasat.nashmi.courier.revamp.order.CustomItemHandler
-import com.mnasat.nashmi.courier.revamp.order.ItemDetailsModel
-import com.mnasat.nashmi.courier.revamp.order.ItemModel
-import com.mnasat.nashmi.courier.revamp.order.OrderType
+import com.mnasat.nashmi.courier.presentation.models.CustomItemHandler
+import com.mnasat.nashmi.courier.presentation.models.ItemDetailsModel
+import com.mnasat.nashmi.courier.presentation.models.ItemModel
+import com.mnasat.nashmi.courier.presentation.utiles.OrderType
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_new_invoice.*
 import kotlinx.android.synthetic.main.activity_order_details.*

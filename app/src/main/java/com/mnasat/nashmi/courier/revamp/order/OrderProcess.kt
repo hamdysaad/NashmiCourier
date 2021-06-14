@@ -5,7 +5,7 @@ import androidx.lifecycle.MediatorLiveData
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.data.source.repositries.OrderRepo
-import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
+import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.model.issue_invoice.IssueInvoiceModel
 import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
 import com.mnasat.nashmi.courier.revamp.order.order_steps.OrderAcceptanceStep
@@ -13,6 +13,9 @@ import com.mnasat.nashmi.courier.revamp.order.order_steps.OrderDeliveredStep
 import com.mnasat.nashmi.courier.revamp.order.order_steps.OrderDeliveringStep
 import com.mnasat.nashmi.courier.revamp.order.order_steps.OrderPickupStep
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
+import com.mnasat.nashmi.courier.presentation.models.OrderModel
+import com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum
+import com.mnasat.nashmi.courier.presentation.utiles.OrderType
 import com.mnasat.nashmi.courier.presentation.utiles.SingleLiveEvent
 import timber.log.Timber
 

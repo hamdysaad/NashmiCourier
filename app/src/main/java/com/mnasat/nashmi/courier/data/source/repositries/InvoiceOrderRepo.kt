@@ -37,7 +37,7 @@ class InvoiceOrderRepo(
         }.asLiveData()
     }
 
-    fun getOldOrderDetails(orderId: String): LiveData<Resource<FinalOrderDet?>> {
+    private fun getOldOrderDetails(orderId: String): LiveData<Resource<FinalOrderDet?>> {
         return object : NetworkBoundResource<FinalOrderDet?, OldOrderDetails?>(contextProviders) {
             override fun createCall(): LiveData<ApiResponse<OldOrderDetails?>> {
                 return apiService.getOldOrdersDetails(orderId)
@@ -54,7 +54,7 @@ class InvoiceOrderRepo(
         }.asLiveData()
     }
 
-    fun parseOldOrderDetailsResponse(response: OldOrderDetails?): FinalOrderDet? {
+    fun parseOldOrderDetailsResponse(response: OldOrderDetails?): FinalOrderDet {
         val new = FinalOrderDet()
         val old = response?.response
 

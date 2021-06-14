@@ -5,7 +5,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Transformations
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.mnasat.nashmi.courier.model.chat.GetChatResponse
+import com.mnasat.nashmi.courier.domain.models.responses.GetChatResponse
 import com.mnasat.nashmi.courier.presentation.models.ChatTypes
 import com.mnasat.nashmi.courier.presentation.models.ShgardiUserType
 import com.mnasat.nashmi.courier.data.remote.APICallResult

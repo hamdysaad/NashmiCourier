@@ -3,7 +3,6 @@ package com.mnasat.nashmi.courier.data.remote
 import android.os.CountDownTimer
 import android.os.Handler
 import android.os.Looper
-import com.mnasat.nashmi.courier.revamp.base_integration.data.LimitModel
 import okhttp3.*
 import org.koin.core.KoinComponent
 import timber.log.Timber
@@ -26,13 +25,7 @@ class LimitApiInterceptor  constructor(val array  : Array<LimitModel>) : Interce
 
         if( limitModel != null && isLimmited(request.url().toString() , limitModel) ){
 
-            Timber.e("LIMISTED ")
-
-//            Handler(Looper.getMainLooper()).post {
-//                App.appInstance?.applicationContext?.let { doToast(it, String.format(Locale.ENGLISH , it.getString(R.string.api_limit_msg) , limitModel.duration / 1000)) }
-//
-//            }
-
+            Timber.e("LIMITED ")
 
             return Response.Builder()
                     .request(request)
@@ -99,3 +92,5 @@ class CountDownTimerModel(var cd :  CountDownTimer , var count : Int){
 
     fun incrementCount() {count++}
 }
+
+class LimitModel (val path : String , val limit : Int ,val duration : Long)

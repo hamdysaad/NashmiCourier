@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.listeners
 
-import com.mnasat.nashmi.courier.revamp.order.OrderModel
+import com.mnasat.nashmi.courier.presentation.models.OrderModel
 
 
 interface OrderStepViewHandler {

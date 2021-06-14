@@ -5,7 +5,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mnasat.nashmi.courier.data.source.repositries.WalletRepo
-import com.mnasat.nashmi.courier.model.availableClaimResponse.AvailableClaimsResponse
+import com.mnasat.nashmi.courier.domain.models.responses.AvailableClaimsResponse
 import com.mnasat.nashmi.courier.model.userClaimRequest.UserClaimRequest
 import com.mnasat.nashmi.courier.model.userClaimResponse.UserClaimResponse
 import com.mnasat.nashmi.courier.data.remote.ApiManager

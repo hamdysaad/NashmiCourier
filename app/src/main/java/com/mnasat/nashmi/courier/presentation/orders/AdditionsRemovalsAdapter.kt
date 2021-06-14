@@ -8,7 +8,7 @@ import android.widget.TextView
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.revamp.order.ItemModel
+import com.mnasat.nashmi.courier.presentation.models.ItemModel
 import kotlinx.android.synthetic.main.item_additions_removal.view.*
 
 class AdditionsRemovalsAdapter(var items: MutableList<ItemModel>?,

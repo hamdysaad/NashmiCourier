@@ -9,8 +9,8 @@ import android.widget.Toast
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.model.faq.Question
-import com.mnasat.nashmi.courier.model.faq.Response
+import com.mnasat.nashmi.courier.domain.models.responses.Question
+import com.mnasat.nashmi.courier.domain.models.responses.FaqResponse
 import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
 import kotlinx.android.synthetic.main.fragment_faq.*
 import java.util.*
@@ -40,15 +40,15 @@ class FaqFragment : androidx.fragment.app.Fragment() {
         else
             Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT)
                 .show()
-        model.data.observe(viewLifecycleOwner, Observer<List<Response>> {
+        model.data.observe(viewLifecycleOwner, Observer<List<FaqResponse>> {
 
             faqProgressbar.visibility = View.GONE
-            val dummy = ArrayList<Response>()
+            val dummy = ArrayList<FaqResponse>()
             for (i in it!!.indices) {
-                val question: Question = it[i].question
-                val questionList = ArrayList<Question>()
+                val question: Question? = it[i].question
+                val questionList = ArrayList<Question?>()
                 questionList.add(question)
-                val response = Response(it[i].question.title, questionList)
+                val response = FaqResponse(it[i].question?.title, questionList)
                 dummy.add(response)
             }
 

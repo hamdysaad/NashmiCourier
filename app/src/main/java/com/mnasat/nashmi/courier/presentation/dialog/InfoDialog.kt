@@ -13,7 +13,7 @@ import android.widget.TextView
 import androidx.fragment.app.Fragment
 import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.revamp.order.BuyerInfoModel
+import com.mnasat.nashmi.courier.presentation.models.BuyerInfoModel
 import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.presentation.utiles.PHOTO_URL
 import com.mnasat.nashmi.courier.presentation.utiles.identityURL

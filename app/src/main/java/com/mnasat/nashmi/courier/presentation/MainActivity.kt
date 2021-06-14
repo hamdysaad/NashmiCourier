@@ -93,9 +93,9 @@ import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
 import com.mnasat.nashmi.courier.presentation.waitforreview.WaitingForReviewDialog
-import com.mnasat.nashmi.courier.revamp.ConnectivityLiveData
-import com.mnasat.nashmi.courier.revamp.base_integration.EventLiveDataSingle
-import com.mnasat.nashmi.courier.revamp.order.OrderModel
+import com.mnasat.nashmi.courier.presentation.utiles.ConnectivityLiveData
+import com.mnasat.nashmi.courier.presentation.base.EventLiveDataSingle
+import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.extentions.setSafeOnClickListener

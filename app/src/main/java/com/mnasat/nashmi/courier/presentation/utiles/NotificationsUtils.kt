@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.utiles
 
-import com.mnasat.nashmi.courier.model.notifications.NotificationsItem
+import com.mnasat.nashmi.courier.domain.models.responses.NotificationsItem
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.extractDateToNewFormat
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

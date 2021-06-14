@@ -12,8 +12,8 @@ import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordMod
 import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordResponse
 import com.mnasat.nashmi.courier.model.auth.validate_phone_number.ValidatePhoneNumberModel
 import com.mnasat.nashmi.courier.model.auth.validate_phone_number.ValidatePhoneNumberResponse
-import com.mnasat.nashmi.courier.model.changePhone.ChangePhoneRequest
-import com.mnasat.nashmi.courier.model.changePhone.ChangePhoneResponse
+import com.mnasat.nashmi.courier.domain.models.requests.ChangePhoneRequest
+import com.mnasat.nashmi.courier.domain.models.responses.ChangePhoneResponse
 import com.mnasat.nashmi.courier.data.remote.ApiManager
 import io.reactivex.Observer
 import io.reactivex.android.schedulers.AndroidSchedulers

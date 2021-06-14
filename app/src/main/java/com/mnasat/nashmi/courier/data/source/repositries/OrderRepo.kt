@@ -6,12 +6,12 @@ import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.data_layer.*
 import com.mnasat.nashmi.courier.model.ShowUserConfirmedModel
-import com.mnasat.nashmi.courier.model.accept_order.AcceptOrderModel
-import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
+import com.mnasat.nashmi.courier.domain.models.responses.AcceptOrderModel
+import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.model.issue_invoice.IssueInvoiceModel
 import com.mnasat.nashmi.courier.data.remote.BaseRepository
 import com.mnasat.nashmi.courier.data.remote.ApiService
-import com.mnasat.nashmi.courier.revamp.base_integration.data.CourierBasicNetworkBoundResource
+import com.mnasat.nashmi.courier.data.remote.configrations.CourierBasicNetworkBoundResource
 import com.mnasat.nashmi.courier.domain.models.requests.AcceptOrderSocketReq
 import com.mnasat.nashmi.courier.domain.models.requests.OrderQueueRequest
 import com.mnasat.nashmi.courier.domain.models.responses.OrderQueueResponse
@@ -19,8 +19,8 @@ import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.base.signalr.SocketBoundResource
 import com.mnasat.nashmi.courier.domain.models.responses.OrderDetailsRes
-import com.mnasat.nashmi.courier.revamp.order.OrderModel
-import com.mnasat.nashmi.courier.revamp.order.UpdateOrderStatusModel
+import com.mnasat.nashmi.courier.presentation.models.OrderModel
+import com.mnasat.nashmi.courier.presentation.models.UpdateOrderStatusModel
 import retrofit2.Call
 import timber.log.Timber
 

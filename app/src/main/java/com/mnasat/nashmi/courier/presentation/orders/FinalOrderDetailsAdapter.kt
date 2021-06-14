@@ -11,7 +11,7 @@ import androidx.core.view.isVisible
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.revamp.order.CustomItemHandler
+import com.mnasat.nashmi.courier.presentation.models.CustomItemHandler
 import com.mnasat.nashmi.courier.presentation.utiles.setImage
 import kotlinx.android.synthetic.main.layout_new_order_item.view.*
 

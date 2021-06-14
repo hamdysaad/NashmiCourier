@@ -71,16 +71,6 @@ class PendingActivityViewModel() : ViewModel(), ResponseListener, KoinComponent 
 
 
 
-    /* suspend fun getVersion(): com.mnasat.nashmi.courier.enhance_auth.splash.appVersion.Response? {
-         return withTimeout(TIMEOUT) {
 
-             try {
-                 ApiManager().networkInterface.getAppVersion().await().body()!!.response
-             }catch (ex : Exception){
-                 null
-             }
-         }
-
-     }*/
 
 }

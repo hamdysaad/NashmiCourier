@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
-import com.mnasat.nashmi.courier.revamp.base_integration.data.AppBaseResponse
-import com.mnasat.nashmi.courier.revamp.order.OrderModel
+import com.mnasat.nashmi.courier.data.remote.configrations.AppBaseResponse
+import com.mnasat.nashmi.courier.presentation.models.OrderModel
 
 class OrderDetailsRes : AppBaseResponse() {
 

@@ -12,7 +12,7 @@ import android.widget.Toast
 import com.appizona.yehiahd.fastsave.FastSave
 import com.jakewharton.rxbinding.widget.RxTextView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.model.complains.ComplainsModel
+import com.mnasat.nashmi.courier.domain.models.requests.ComplainsRequest
 import com.mnasat.nashmi.courier.model.orders_id.Response
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
@@ -26,7 +26,7 @@ class SuggestAndComplainActivity : BaseActivity(), View.OnClickListener {
 
     var ordersNumberList = ArrayList<Response>()
     private lateinit var viewModel: SuggestAndComplainViewModel
-    private var modelRequest: ComplainsModel? = null
+    private var requestRequest: ComplainsRequest? = null
     private var orderId = ""
     private var adapter: OrderNumberAdapter? = null
     private var isValied = false
@@ -106,10 +106,10 @@ class SuggestAndComplainActivity : BaseActivity(), View.OnClickListener {
 
     private fun suggest() {
         progressBar.visibility = View.VISIBLE
-        modelRequest = ComplainsModel()
-        modelRequest?.title = etComplainAddress.text.toString()
-        modelRequest?.description = etComment.text.toString()
-        viewModel.sendSuggest(modelRequest!!)
+        requestRequest = ComplainsRequest()
+        requestRequest?.title = etComplainAddress.text.toString()
+        requestRequest?.description = etComment.text.toString()
+        viewModel.sendSuggest(requestRequest!!)
     }
 
 

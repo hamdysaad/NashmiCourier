@@ -1,7 +1,5 @@
 package com.mnasat.nashmi.courier.presentation.models
 
-import com.mnasat.nashmi.courier.revamp.order.ItemDetailsModel
-
 class Item(
         var extraPrice: Double? = 0.0,
         var imageUrl: String? = "",

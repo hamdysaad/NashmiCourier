@@ -5,10 +5,10 @@ import base.shgardi.basestructure.data_layer.ApiResponse
 import base.shgardi.basestructure.data_layer.ContextProviders
 import base.shgardi.basestructure.data_layer.NetworkBoundResource
 import base.shgardi.basestructure.data_layer.Resource
-import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
-import com.mnasat.nashmi.courier.model.newRunningOrders.NewRunningOrdersResponse
 import com.mnasat.nashmi.courier.data.remote.ApiManager
 import com.mnasat.nashmi.courier.data.remote.BaseRepository
+import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
+import com.mnasat.nashmi.courier.model.newRunningOrders.NewRunningOrdersResponse
 import org.koin.core.KoinComponent
 import org.koin.core.inject
 
@@ -28,11 +28,6 @@ class MainFragmentRepo : BaseRepository() , KoinComponent{
     }
 
 
-    suspend fun getRunningOrders(): Any {
-        return callApi(call = {
-            ApiManager().networkInterface.getRunningOrdersAsync().await()
-        })
-    }
 
 
      fun getNewRunningOrdersLD(): LiveData<Resource<NewRunningOrdersResponse?>> {

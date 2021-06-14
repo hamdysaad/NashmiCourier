@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.presentation.orderdetails
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Transformations
 import androidx.lifecycle.ViewModel
-import com.mnasat.nashmi.courier.revamp.order.OrderModel
+import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.data.source.repositries.OrderRepo
 
 class OrderDetailsViewModel(val orderRepo: OrderRepo) : ViewModel() {

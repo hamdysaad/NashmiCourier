@@ -26,15 +26,15 @@ import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.socket.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.model.OrderCancelReason
-import com.mnasat.nashmi.courier.model.cancel_order.CancelOrderModel
+import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.cancelorder.CancelOrderDialog
 import com.mnasat.nashmi.courier.presentation.home.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.presentation.utiles.RecordHelper.REQUEST_RECORD_AUDIO_PERMISSION
-import com.mnasat.nashmi.courier.revamp.order.OrderModel
-import com.mnasat.nashmi.courier.revamp.order.OrderStateEnum
+import com.mnasat.nashmi.courier.presentation.models.OrderModel
+import com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum
 import com.mnasat.nashmi.courier.presentation.orderdetails.OrderDetailsViewModel
 import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderProcessViewModel
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
@@ -532,7 +532,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
                             cancelOrder.orderId = orderDetails?.id
                             cancelOrder.cancellationReasonId = "" + reason.id
                             if (!extra.isNullOrEmpty()) {
-                                cancelOrder.CancellationReasonDesc = extra
+                                cancelOrder.cancellationReasonDesc = extra
                             }
                             orderProcessViewModel.sendCancelReason(cancelOrder)
 

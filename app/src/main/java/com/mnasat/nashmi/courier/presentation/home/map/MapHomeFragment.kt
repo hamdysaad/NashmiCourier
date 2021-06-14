@@ -17,20 +17,18 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.huawei.map_handler.*
-import com.google.maps.android.heatmaps.HeatmapTileProvider
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentHomeBinding
 import com.mnasat.nashmi.courier.handleImageUrl
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.wallet.chargewallet.CourierChargeWalletActivity
-import com.mnasat.nashmi.courier.presentation.models.GeneralConfig
-import com.mnasat.nashmi.courier.presentation.models.OrderType
-import com.mnasat.nashmi.courier.presentation.models.PaymentType
 import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
-import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseAFragment
+import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.revamp.order.*
 import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.disableacceptorder.DisallowedToAcceptOrderDialog
+import com.mnasat.nashmi.courier.presentation.models.*
+import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
@@ -217,7 +215,8 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
                             additions.addAll(itemsModel?.additions ?: return@forEach)
                             additions.addAll(itemsModel.options ?: return@forEach)
 
-                            mainList.add(CustomItemHandler(additions = additions,
+                            mainList.add(
+                                CustomItemHandler(additions = additions,
                                     removals = itemsModel.removes,
                                     note = item.note,
                                     itemName = itemsModel.info?.getName(),
@@ -225,7 +224,8 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
                                     sandwichPrice = itemsModel.skus?.get(0)?.price,
                                     totalPrice = itemsModel.price,
                                     image = handleImageUrl(item.imageUrl),
-                                    sandSize = itemsModel.skus?.get(0)?.localizedName?.getName()))
+                                    sandSize = itemsModel.skus?.get(0)?.localizedName?.getName())
+                            )
                         }
                         mainList
                     }

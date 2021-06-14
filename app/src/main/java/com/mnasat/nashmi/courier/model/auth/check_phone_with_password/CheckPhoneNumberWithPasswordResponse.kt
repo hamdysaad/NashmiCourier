@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.model.auth.check_phone_with_password
 import java.io.Serializable
 import com.google.gson.annotations.Expose
 import com.google.gson.annotations.SerializedName
-import com.mnasat.nashmi.courier.revamp.base_integration.data.AppBaseResponse
+import com.mnasat.nashmi.courier.data.remote.configrations.AppBaseResponse
 
 class CheckPhoneNumberWithPasswordResponse : AppBaseResponse() ,Serializable {
 

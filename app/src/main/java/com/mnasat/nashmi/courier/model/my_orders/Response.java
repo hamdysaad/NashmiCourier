@@ -1,13 +1,12 @@
 package com.mnasat.nashmi.courier.model.my_orders;
 
-import java.io.Serializable;
-import java.util.List;
-
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 
-public class Response implements Serializable
-{
+import java.io.Serializable;
+import java.util.List;
+
+public class Response implements Serializable {
     @SerializedName("pageIndex")
     @Expose
     private Integer pageIndex;

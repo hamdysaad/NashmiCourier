@@ -11,7 +11,6 @@ import androidx.databinding.ViewDataBinding
 import com.google.android.gms.maps.MapView
 import com.google.firebase.perf.FirebasePerformance
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
-import com.mnasat.nashmi.courier.revamp.base_integration.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.utiles.getDeepLink
 import rx.Observable
 import rx.android.schedulers.AndroidSchedulers

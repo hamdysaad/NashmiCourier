@@ -1,19 +1,21 @@
 package com.mnasat.nashmi.courier.di.coin
 
 import base.shgardi.basestructure.data_layer.ApiServiceFactory
-import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
+import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.data.remote.ApiEndpointInterface
 import com.mnasat.nashmi.courier.data.remote.ApiService
 import com.mnasat.nashmi.courier.data.remote.ApiUrlsConstants.NEW_RUNNING_ORDERS
 import com.mnasat.nashmi.courier.data.remote.ApiUrlsConstants.ORDER_QUEUE
-import com.mnasat.nashmi.courier.revamp.base_integration.EventLiveDataSingle
-import com.mnasat.nashmi.courier.revamp.base_integration.data.*
-import com.mnasat.nashmi.courier.revamp.order.OrderProcess
-import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.data.remote.LimitApiInterceptor
+import com.mnasat.nashmi.courier.data.remote.LimitModel
+import com.mnasat.nashmi.courier.data.remote.configrations.CourierAppAPIConfig
+import com.mnasat.nashmi.courier.data.remote.configrations.EndPointApiConfig
 import com.mnasat.nashmi.courier.presentation.models.ChatUnreadMessagesEventSingle
 import com.mnasat.nashmi.courier.presentation.utiles.LogoutUtils
+import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
+import com.mnasat.nashmi.courier.presentation.base.EventLiveDataSingle
+import com.mnasat.nashmi.courier.revamp.order.OrderProcess
 import org.koin.core.module.Module
 import org.koin.dsl.module
 

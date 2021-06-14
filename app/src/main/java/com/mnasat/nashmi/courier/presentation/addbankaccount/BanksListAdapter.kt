@@ -8,17 +8,17 @@ import android.widget.Filterable
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.model.banks_list.Response
+import com.mnasat.nashmi.courier.domain.models.responses.BanksList
 import com.mnasat.nashmi.courier.presentation.utiles.BanksCustomFilter
 import kotlinx.android.synthetic.main.banks_list_item.view.*
 import java.util.*
 
 class BanksListAdapter(
-        var banksList: List<Response>,
-        var myListener: OnBankListAdapterItemClick
+    var banksList: List<BanksList>,
+    var myListener: OnBankListAdapterItemClick
 ) : RecyclerView.Adapter<BanksListAdapter.ViewHolder>() , Filterable {
 
-    var filterList: List<Response> = ArrayList()
+    var filterList: List<BanksList> = ArrayList()
     var filter: BanksCustomFilter? = null
 
     init {
@@ -27,7 +27,7 @@ class BanksListAdapter(
 
     override fun getFilter(): Filter {
         if (filter == null) {
-            filter = BanksCustomFilter(filterList as ArrayList<Response>, this)
+            filter = BanksCustomFilter(filterList as ArrayList<BanksList>, this)
         }
 
         return filter!!
@@ -51,7 +51,7 @@ class BanksListAdapter(
     }
 
     interface OnBankListAdapterItemClick {
-        fun onBankListItemClick(bankName: String, bankId: String)
+        fun onBankListItemClick(bankName: String?, bankId: String?)
     }
 
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {

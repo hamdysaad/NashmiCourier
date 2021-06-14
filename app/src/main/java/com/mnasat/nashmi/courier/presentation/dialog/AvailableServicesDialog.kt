@@ -12,7 +12,7 @@ import android.widget.RadioButton
 import androidx.constraintlayout.widget.ConstraintLayout
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.model.availableClaimResponse.ClaimResponse
+import com.mnasat.nashmi.courier.domain.models.responses.ClaimResponse
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 

@@ -18,7 +18,7 @@ import com.mnasat.nashmi.courier.model.compensation.questions.GetCompensationQue
 import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTimeDate
-import com.mnasat.nashmi.courier.revamp.order.ItemDetailsModel
+import com.mnasat.nashmi.courier.presentation.models.ItemDetailsModel
 import org.json.JSONObject
 import java.lang.reflect.Type
 

@@ -4,7 +4,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.mnasat.nashmi.courier.presentation.ResponseListener
 import com.mnasat.nashmi.courier.model.complain_reasons.ComplainReasonsResponse
-import com.mnasat.nashmi.courier.model.complains.ComplainsModel
+import com.mnasat.nashmi.courier.domain.models.requests.ComplainsRequest
 import com.mnasat.nashmi.courier.data.remote.ApiManager
 import com.mnasat.nashmi.courier.presentation.utiles.TIMEOUT
 import io.reactivex.Observer
@@ -32,11 +32,11 @@ class SuggestAndComplainRepo {
             return repository
         }
 
-    suspend fun sendComplain(complainsModel: ComplainsModel, responseListener: ResponseListener) {
+    suspend fun sendComplain(complainsRequest: ComplainsRequest, responseListener: ResponseListener) {
         try {
             withTimeout(TIMEOUT) {
                 val result =
-                        ApiManager().networkInterface.complains(complainsModel).await()
+                        ApiManager().networkInterface.complains(complainsRequest).await()
 
 
                 when {
@@ -63,10 +63,10 @@ class SuggestAndComplainRepo {
     }
 
 
-    suspend fun sendSuggest(complainsModel: ComplainsModel, responseListener: ResponseListener) {
+    suspend fun sendSuggest(complainsRequest: ComplainsRequest, responseListener: ResponseListener) {
         try {
             withTimeout(TIMEOUT) {
-                val result = ApiManager().networkInterface.suggest(complainsModel).await()
+                val result = ApiManager().networkInterface.suggest(complainsRequest).await()
                 when {
                     result.code() == 200 -> responseListener.onSuccess(result)
                     result.code() == 500 || result.code() == 400 -> responseListener.onFailure()

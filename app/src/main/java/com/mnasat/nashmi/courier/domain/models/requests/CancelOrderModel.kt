@@ -1,46 +1,23 @@
-package com.mnasat.nashmi.courier.model.cancel_order;
+package com.mnasat.nashmi.courier.domain.models.requests
 
-import java.io.Serializable;
-import com.google.gson.annotations.Expose;
-import com.google.gson.annotations.SerializedName;
+import android.os.Parcelable
+import com.google.gson.annotations.Expose
+import com.google.gson.annotations.SerializedName
+import kotlinx.android.parcel.Parcelize
+import java.io.Serializable
 
-public class CancelOrderModel implements Serializable
-{
-
+@Parcelize
+class CancelOrderModel : Parcelable {
     @SerializedName("orderId")
     @Expose
-    private String orderId;
+    var orderId: String? = null
+
     @SerializedName("cancellationReasonId")
     @Expose
-    private String cancellationReasonId;
-    private final static long serialVersionUID = -566193703154586375L;
+    var cancellationReasonId: String? = null
 
     @SerializedName("CancellationReasonDesc")
     @Expose
-    public String CancellationReasonDesc;
-
-    public String getCancellationReasonDesc() {
-        return CancellationReasonDesc;
-    }
-
-    public void setCancellationReasonDesc(String cancellationReasonDesc) {
-        CancellationReasonDesc = cancellationReasonDesc;
-    }
-
-    public String getOrderId() {
-        return orderId;
-    }
-
-    public void setOrderId(String orderId) {
-        this.orderId = orderId;
-    }
-
-    public String getCancellationReasonId() {
-        return cancellationReasonId;
-    }
-
-    public void setCancellationReasonId(String cancellationReasonId) {
-        this.cancellationReasonId = cancellationReasonId;
-    }
+    var cancellationReasonDesc: String? = null
 
 }

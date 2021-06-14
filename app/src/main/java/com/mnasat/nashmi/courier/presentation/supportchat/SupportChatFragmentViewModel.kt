@@ -42,7 +42,7 @@ class SupportChatFragmentViewModel : ViewModel() {
                     return@launch
                 }
 
-                val messageItems = response.body()!!.response
+                val messageItems = response.body()!!.supportMessageList
                 val messages = mutableListOf<Message>()
                 for (item in messageItems) {
                     try {

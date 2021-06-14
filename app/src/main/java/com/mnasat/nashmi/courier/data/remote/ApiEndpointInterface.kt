@@ -3,12 +3,7 @@ package com.mnasat.nashmi.courier.data.remote
 import androidx.lifecycle.LiveData
 import base.shgardi.basestructure.data_layer.ApiResponse
 import base.shgardi.basestructure.polygons.PolygonsResponse
-import com.mnasat.nashmi.courier.domain.models.responses.AvailableCurrenciesResponse
-import com.mnasat.nashmi.courier.domain.models.responses.DriverAreaCityResponse
-import com.mnasat.nashmi.courier.domain.models.responses.GetCompleteProfileResponse
-import com.mnasat.nashmi.courier.domain.models.responses.TransactionHistoryResponse
-import com.mnasat.nashmi.courier.model.IntegrationSettings
-import com.mnasat.nashmi.courier.model.appVersion.AppVersionResponse
+import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangePasswordResponse
 import com.mnasat.nashmi.courier.model.auth.change_password.ChangeUserPasswordModel
 import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
@@ -18,18 +13,18 @@ import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordMod
 import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordResponse
 import com.mnasat.nashmi.courier.model.auth.validate_phone_number.ValidatePhoneNumberModel
 import com.mnasat.nashmi.courier.model.auth.validate_phone_number.ValidatePhoneNumberResponse
-import com.mnasat.nashmi.courier.model.availableClaimResponse.AvailableClaimsResponse
-import com.mnasat.nashmi.courier.model.balance.BalanceResponse
+import com.mnasat.nashmi.courier.domain.models.responses.AvailableClaimsResponse
+import com.mnasat.nashmi.courier.domain.models.responses.BalanceResponse
 import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.BankAccountModel
 import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.CreateBankAccountResponse
 import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.GetBankAccountsResponse
 import com.mnasat.nashmi.courier.model.bank_account.set_bank_acc_primary.SetBankAccAsPrimaryModel
 import com.mnasat.nashmi.courier.model.bank_account.set_bank_acc_primary.SetBankAccAsPrimaryResponse
-import com.mnasat.nashmi.courier.model.banks_list.BanksListResponse
-import com.mnasat.nashmi.courier.model.cancellation_reason.CancellationReasonResponse
-import com.mnasat.nashmi.courier.model.changePhone.ChangePhoneRequest
-import com.mnasat.nashmi.courier.model.changePhone.ChangePhoneResponse
-import com.mnasat.nashmi.courier.model.chat.GetChatResponse
+import com.mnasat.nashmi.courier.domain.models.responses.BanksListResponse
+import com.mnasat.nashmi.courier.domain.models.responses.CancellationReasonResponse
+import com.mnasat.nashmi.courier.domain.models.requests.ChangePhoneRequest
+import com.mnasat.nashmi.courier.domain.models.responses.ChangePhoneResponse
+import com.mnasat.nashmi.courier.domain.models.responses.GetChatResponse
 import com.mnasat.nashmi.courier.model.chat_support.chat_sessions.ChatSessionsResponse
 import com.mnasat.nashmi.courier.model.compensation.create.request.CreateCompensationRequest
 import com.mnasat.nashmi.courier.model.compensation.create.response.CreateCompensationResponse
@@ -39,15 +34,12 @@ import com.mnasat.nashmi.courier.model.compensation.myOrdersToday.MyOrdersTodayR
 import com.mnasat.nashmi.courier.model.compensation.policy.CompensationPoliciesResponse
 import com.mnasat.nashmi.courier.model.compensation.questions.GetCompensationQuestionsResponse
 import com.mnasat.nashmi.courier.model.complain_reasons.ComplainReasonsResponse
-import com.mnasat.nashmi.courier.model.complains.ComplainsModel
-import com.mnasat.nashmi.courier.model.complains.ComplainsResponse
-import com.mnasat.nashmi.courier.model.direction.Direction
+import com.mnasat.nashmi.courier.domain.models.requests.ComplainsRequest
+import com.mnasat.nashmi.courier.domain.models.responses.GetComplainsResponse
 import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.model.drivier_status.DriverStatusResponse
-import com.mnasat.nashmi.courier.model.faq.FaqResponse
-import com.mnasat.nashmi.courier.model.fcm.FcmResponse
-import com.mnasat.nashmi.courier.model.fcm_token_update.FcmModel
+import com.mnasat.nashmi.courier.domain.models.responses.GetFaqResponse
 import com.mnasat.nashmi.courier.model.generalConfiguration.GeneralConfigurationResponse
 import com.mnasat.nashmi.courier.model.get_order_status.GetOrderStatusResponse
 import com.mnasat.nashmi.courier.model.isActiveResponse.IsActiveResponse
@@ -56,8 +48,6 @@ import com.mnasat.nashmi.courier.model.markAsRead.MarkAsReadRequest
 import com.mnasat.nashmi.courier.model.markAsRead.MarkAsReadResponse
 import com.mnasat.nashmi.courier.model.my_orders.MyOrdersResponse
 import com.mnasat.nashmi.courier.model.newRunningOrders.NewRunningOrdersResponse
-import com.mnasat.nashmi.courier.model.old_order_details.OldOrderDetails
-import com.mnasat.nashmi.courier.model.order_details.OrderDetailsResponse
 import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
 import com.mnasat.nashmi.courier.model.orders_id.GetOrdersIdResponse
 import com.mnasat.nashmi.courier.model.orders_per_day.OrdersPerDayResponse
@@ -65,20 +55,12 @@ import com.mnasat.nashmi.courier.model.orders_per_year.OrdersPerYearResponse
 import com.mnasat.nashmi.courier.model.queue.OrderQueueResponse
 import com.mnasat.nashmi.courier.model.rate.RateUserModel
 import com.mnasat.nashmi.courier.model.rate.RateUserResponse
-import com.mnasat.nashmi.courier.model.refresh_token.RefreshTokenModel
-import com.mnasat.nashmi.courier.model.regions.RegionsBaseResponse
-import com.mnasat.nashmi.courier.model.runningOrders.RunningOrdersResponse
-import com.mnasat.nashmi.courier.model.settingsResponse.SettingsResponse
 import com.mnasat.nashmi.courier.model.userClaimRequest.UserClaimRequest
 import com.mnasat.nashmi.courier.model.userClaimResponse.UserClaimResponse
-import com.mnasat.nashmi.courier.domain.models.responses.LoginResponse
-import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
-import com.mnasat.nashmi.repo.remote.retrofit.dto.Notifications.NotificationsResponse
+import com.mnasat.nashmi.courier.domain.models.responses.NotificationsResponse
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionRequest
 import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionResponse
-import com.mnasat.nashmi.repo.remote.retrofit.dto.refreshToken.RefreshTokenRequest
-import com.mnasat.nashmi.repo.remote.retrofit.dto.refreshToken.RefreshTokenResponse
-import com.mnasat.nashmi.repo.remote.retrofit.dto.supportChat.SupportChatResponse
+import com.mnasat.nashmi.courier.domain.models.responses.SupportChatResponse
 import io.reactivex.Observable
 import io.reactivex.Single
 import kotlinx.coroutines.Deferred
@@ -90,10 +72,8 @@ interface ApiEndpointInterface {
 
 
     @GET(ApiUrlsConstants.FAQ)
-    fun faq(): Call<FaqResponse>
+    fun faq(): Call<GetFaqResponse>
 
-    @GET(ApiUrlsConstants.DRIVER_STATUS)
-    fun getDriverStatus(): Observable<Response<DriverStatusResponse>>
 
     @GET(ApiUrlsConstants.DRIVER_STATUS)
     fun getDriverStatusAsync(): Deferred<Response<DriverStatusResponse>>
@@ -101,23 +81,9 @@ interface ApiEndpointInterface {
     @GET(ApiUrlsConstants.IS_DRIVER_ACTIVE)
     fun isDriverActive(): Deferred<Response<IsActiveResponse>>
 
-    @POST(ApiUrlsConstants.DRIVER_STATUS)
-    fun postDriverStatus(@Body driverStatusModel: ChangeDriverStatusModel): Observable<Response<DriverStatusResponse>>
 
     @POST(ApiUrlsConstants.DRIVER_STATUS)
     fun postDriverStatusAsync(@Body driverStatusModel: ChangeDriverStatusModel): Deferred<Response<DriverStatusResponse>>
-
-    @POST(ApiUrlsConstants.UPDATE_FCM_TOKEN)
-    fun updateFcmToken(@Body fcmModel: FcmModel): Call<FcmResponse>
-
-    @POST(ApiUrlsConstants.REFRESH_TOKEN)
-    fun refreshToken(@Body refreshToken: RefreshTokenModel): Call<LoginResponse>
-
-    @POST(ApiUrlsConstants.REFRESH_TOKEN)
-    fun getRefreshTokenAsync(@Body refreshToken: RefreshTokenRequest): Deferred<Response<RefreshTokenResponse>>
-
-    @POST(ApiUrlsConstants.REFRESH_TOKEN)
-    fun refreshUserToken(@Body refreshToken: RefreshTokenModel): Observable<LoginResponse>
 
 
     @POST(ApiUrlsConstants.CHANGE_LANGUAGE)
@@ -127,13 +93,6 @@ interface ApiEndpointInterface {
     @GET(ApiUrlsConstants.ORDER_STATUS)
     fun getOrderStatus(): Observable<Response<GetOrderStatusResponse>>
 
-    @GET("/common/api/1/Settings")
-    fun getSettings(
-        @Query("storeId") storeId: String = "",
-        @Query("type") type: Int = IntegrationSettings.CourierFixedDeliveryFees
-    ): Deferred<Response<SettingsResponse>>
-    /* @GET(ApiUrls.DRIVER_STATE)
-     fun getDriverState(): Single<Response<GetDriverOrderStatesResponse>>*/
 
     @POST(ApiUrlsConstants.LOGOUT)
     fun logout(): Single<Response<Void>>
@@ -141,33 +100,13 @@ interface ApiEndpointInterface {
     @GET(ApiUrlsConstants.USER_ACTIVATION_STATUS)
     fun getDriverActivationState(): Observable<Response<LoginResponse>>
 
-    @GET(ApiUrlsConstants.REGIONS)
-    fun getRegions(): Observable<Response<RegionsBaseResponse>>
-
-    @GET("directions/json")
-    fun getDirectionTo(
-        @Url url: String,
-        @Query("origin") origin: String,
-        @Query("destination") destination: String,
-        @Query("key") key: String
-    )
-            : Call<Direction>
-
-    @GET("directions/json")
-    fun getDirectionToAsync(
-        @Url url: String,
-        @Query("origin") origin: String,
-        @Query("destination") destination: String,
-        @Query("key") key: String
-    )
-            : Deferred<Response<Direction>>
 
 
     @POST(ApiUrlsConstants.COMPLAINS)
-    fun complains(@Body complainsModel: ComplainsModel): Deferred<Response<ComplainsResponse>>
+    fun complains(@Body complainsRequest: ComplainsRequest): Deferred<Response<GetComplainsResponse>>
 
     @POST(ApiUrlsConstants.SUGGEST)
-    fun suggest(@Body complainsModel: ComplainsModel): Deferred<Response<ComplainsResponse>>
+    fun suggest(@Body complainsRequest: ComplainsRequest): Deferred<Response<GetComplainsResponse>>
 
     @GET(ApiUrlsConstants.ORDERS_IDS)
     fun getOrdersId(): Deferred<Response<GetOrdersIdResponse>>
@@ -207,11 +146,6 @@ interface ApiEndpointInterface {
     @GET(ApiUrlsConstants.ORDERS_PER_DAY)
     fun getOrdersPerDay(@Query("CreatedDate") createdAt: String): Deferred<Response<OrdersPerDayResponse>>
 
-    @GET(ApiUrlsConstants.ORDER_DETAILS)
-    fun getOrdersDetails(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): Deferred<Response<OrderDetailsResponse>>
-
-    @GET(ApiUrlsConstants.OLD_ORDER_DETAILS)
-    fun getOldOrdersDetails(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): Deferred<Response<OldOrderDetails>>
 
     @GET(ApiUrlsConstants.DRIVER_STATE)
     fun getDriverStateAsync(@Query("orderId") orderId: String): Deferred<Response<GetDriverOrderStatesResponse>>
@@ -225,9 +159,6 @@ interface ApiEndpointInterface {
 
 
     @GET("/location/api/1.1/SupportedLocation/AllPolygonsGeometry")
-    fun getPloygonsGeometry(): Deferred<Response<PolygonsResponse>>
-
-    @GET("/location/api/1.1/SupportedLocation/AllPolygonsGeometry")
     fun getPolygonsGeometryAsync(): Deferred<Response<PolygonsResponse>>
 
     @GET(ApiUrlsConstants.BALANCE)
@@ -237,8 +168,6 @@ interface ApiEndpointInterface {
     @POST("/identity/api/2.0/Account/CheckSession")
     fun checkSession(@Body request: CheckSessionRequest): Deferred<Response<CheckSessionResponse>>
 
-    @GET("/common/api/1.0/MobileSupport/driver/androidversion")
-    fun getAppVersion(): Deferred<Response<AppVersionResponse>>
 
     @GET("/nwallet/api/1/NWallet/TransactionsByYearMonth")
     fun getTransactionHistory(
@@ -259,9 +188,6 @@ interface ApiEndpointInterface {
     ): Observable<Response<GetBankAccountsResponse>>
 
 
-    @PUT(ApiUrlsConstants.UPDATE_PERSONAL_PROFILE)
-    fun updateProfile(@Body profileInfo: ProfileResponse.ProfileInfo)
-            : Call<GetCompleteProfileResponse>
 
     @POST(ApiUrlsConstants.SET_BANK_ACCOUNT_PRIMARY)
     fun setPrimaryBankAccount(@Body request: SetBankAccAsPrimaryModel): Observable<Response<SetBankAccAsPrimaryResponse>>
@@ -360,10 +286,6 @@ interface ApiEndpointInterface {
     @GET(ApiUrlsConstants.GENERAL_CONFIGURATION)
     fun getGeneralConfigurationAsync()
             : Deferred<Response<GeneralConfigurationResponse>>
-
-    @GET(ApiUrlsConstants.RUNNING_ORDERS)
-    fun getRunningOrdersAsync()
-            : Deferred<Response<RunningOrdersResponse>>
 
 
     @GET(ApiUrlsConstants.NEW_RUNNING_ORDERS)

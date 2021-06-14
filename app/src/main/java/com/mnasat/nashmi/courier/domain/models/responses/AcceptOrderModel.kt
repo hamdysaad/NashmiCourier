@@ -1,23 +1,15 @@
-package com.mnasat.nashmi.courier.model.accept_order;
+package com.mnasat.nashmi.courier.domain.models.responses
 
-import java.io.Serializable;
-import com.google.gson.annotations.Expose;
-import com.google.gson.annotations.SerializedName;
+import com.google.gson.annotations.Expose
+import com.google.gson.annotations.SerializedName
+import java.io.Serializable
 
-public class AcceptOrderModel implements Serializable
-{
-
+class AcceptOrderModel : Serializable {
     @SerializedName("orderId")
     @Expose
-    private String orderId;
-    private final static long serialVersionUID = 1758724687606079212L;
+    var orderId: String? = null
 
-    public String getOrderId() {
-        return orderId;
+    companion object {
+        private const val serialVersionUID = 1758724687606079212L
     }
-
-    public void setOrderId(String orderId) {
-        this.orderId = orderId;
-    }
-
 }

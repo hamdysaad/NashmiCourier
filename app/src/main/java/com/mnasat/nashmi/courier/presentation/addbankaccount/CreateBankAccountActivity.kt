@@ -13,7 +13,7 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.BankAccountModel
-import com.mnasat.nashmi.courier.model.banks_list.Response
+import com.mnasat.nashmi.courier.domain.models.responses.BanksList
 import com.mnasat.nashmi.courier.domain.models.responses.CurrenciesResponse
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.banklist.BanksListDialog
@@ -25,18 +25,19 @@ import com.mnasat.nashmi.courier.presentation.utiles.*
 import dmax.dialog.SpotsDialog
 import kotlinx.android.synthetic.main.activity_create_bank_account.*
 
-class CreateBankAccountActivity : BaseActivity(), View.OnClickListener, BanksListDialog.OnBanksListInteractListener {
+class CreateBankAccountActivity : BaseActivity(), View.OnClickListener,
+    BanksListDialog.OnBanksListInteractListener {
     private var currencies = ArrayList<CurrenciesResponse>()
 
-    override fun onBankListInteraction(bankName: String, bankId: String) {
+    override fun onBankListInteraction(bankName: String?, bankId: String?) {
         etBankName.setText(bankName)
-        this.bankId = bankId
+        this.bankId = bankId.toString()
     }
 
     val currecnyViewModel by viewModels<CurrencyViewModel>()
 
     lateinit var model: BankAccountViewModel
-    private var banksList: ArrayList<Response> = ArrayList()
+    private var banksList: ArrayList<BanksList> = ArrayList()
     private var bankId = ""
     var selectedItemInAdapter = ""
     private var dialog: AlertDialog? = null
@@ -45,7 +46,8 @@ class CreateBankAccountActivity : BaseActivity(), View.OnClickListener, BanksLis
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_create_bank_account)
         mainContainerBank.layoutDirection = setAppViewDirection()
-        dialog = SpotsDialog.Builder().setCancelable(false).setTheme(R.style.CustomSpotDialog).setContext(this).build()
+        dialog = SpotsDialog.Builder().setCancelable(false).setTheme(R.style.CustomSpotDialog)
+            .setContext(this).build()
 
         model = ViewModelProviders.of(this).get(BankAccountViewModel::class.java)
         etBankName.inputType = InputType.TYPE_NULL
@@ -76,23 +78,30 @@ class CreateBankAccountActivity : BaseActivity(), View.OnClickListener, BanksLis
             currencies.clear()
             currencies = it.response as ArrayList<CurrenciesResponse>
             SelectCurrencyDialog().showDialog(
-                    this@CreateBankAccountActivity,
-                    currencies,
-                    object : SelectCurrencyDialog.SelectCurrencyListener {
-                        override fun onSelectCurrency(currency: CurrenciesResponse, pos: Int) {
-                            if (!currency.isActive) {
-                                doToast(this@CreateBankAccountActivity, getString(R.string.currency_is_not_supported))
-                                return
-                            }
-                            selectedItemInAdapter = currency.id
-                            etBanCurrency.setText(currency.name)
-                            selectedCurrencyItem = currency.id
-                            Log.d("SelectedPosition ", "in activity " + pos.toString())
-                            Log.d("SelectedPosition ", "in activity " + selectedItemInAdapter.toString())
-
+                this@CreateBankAccountActivity,
+                currencies,
+                object : SelectCurrencyDialog.SelectCurrencyListener {
+                    override fun onSelectCurrency(currency: CurrenciesResponse, pos: Int) {
+                        if (!currency.isActive) {
+                            doToast(
+                                this@CreateBankAccountActivity,
+                                getString(R.string.currency_is_not_supported)
+                            )
+                            return
                         }
-                    },
-                    selectedItemInAdapter)
+                        selectedItemInAdapter = currency.id
+                        etBanCurrency.setText(currency.name)
+                        selectedCurrencyItem = currency.id
+                        Log.d("SelectedPosition ", "in activity " + pos.toString())
+                        Log.d(
+                            "SelectedPosition ",
+                            "in activity " + selectedItemInAdapter.toString()
+                        )
+
+                    }
+                },
+                selectedItemInAdapter
+            )
 
         })
     }
@@ -119,8 +128,8 @@ class CreateBankAccountActivity : BaseActivity(), View.OnClickListener, BanksLis
 
     private fun observeBanksList() {
         model.banksLitsLiveData.observe(this, Observer {
-            if (it == null || it.response == null) return@Observer
-            banksList.addAll(it.response)
+            if (it?.response == null) return@Observer
+            banksList.addAll(it.response!!)
         })
     }
 
@@ -130,7 +139,10 @@ class CreateBankAccountActivity : BaseActivity(), View.OnClickListener, BanksLis
             if (it != null) {
                 dialog?.dismiss()
                 val intent = Intent()
-                setResult(CREATE_BANK_ACCOUNT_REQUEST_CODE, intent) // You can also send result without any data using setResult(int resultCode)
+                setResult(
+                    CREATE_BANK_ACCOUNT_REQUEST_CODE,
+                    intent
+                ) // You can also send result without any data using setResult(int resultCode)
                 finish()
             }
         })
@@ -156,7 +168,11 @@ class CreateBankAccountActivity : BaseActivity(), View.OnClickListener, BanksLis
                 dialog?.show()
                 model.createBankAccount(request)
             } else
-                Toast.makeText(this@CreateBankAccountActivity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    this@CreateBankAccountActivity,
+                    getString(R.string.no_internet_connection),
+                    Toast.LENGTH_SHORT
+                ).show()
         }
     }
 
@@ -192,7 +208,6 @@ class CreateBankAccountActivity : BaseActivity(), View.OnClickListener, BanksLis
             return false
         }
 //        Log.e(TAG, "validate: " + checkIsLetterOrDigit(etIBAN.text))
-
 
 
         if (etAccountNumber.text.toString().trim().length < 10) {
