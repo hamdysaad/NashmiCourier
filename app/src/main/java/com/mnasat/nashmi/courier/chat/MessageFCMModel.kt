@@ -2,7 +2,6 @@ package com.mnasat.nashmi.courier.chat
 
 import com.google.gson.Gson
 import com.google.gson.JsonObject
-import com.intercom.composer.input.text.SendTextCallback
 import com.mnasat.nashmi.courier.socket.MessageResponse
 
 class MessageFCMModel{

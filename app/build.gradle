@@ -325,7 +325,7 @@ dependencies {
     implementation 'com.jakewharton.timber:timber:4.7.1'
 
     //base
-    def coreModule = "com.github.shgardi:shgardibase:v4.1.2"
+    def coreModule = "com.github.shgardi:shgardibase:v4.1.7"
     implementation "$coreModule"
 
     //multidex
@@ -348,8 +348,8 @@ dependencies {
     testImplementation "androidx.paging:paging-common:$paging_version"
 
    //  add intercom integration
-    implementation 'io.intercom.android:intercom-sdk-base:8.0.0'
-    implementation 'io.intercom.android:intercom-sdk:8.0.0'
+//    implementation 'io.intercom.android:intercom-sdk-base:8.0.0'
+//    implementation 'io.intercom.android:intercom-sdk:8.0.0'
 
 }
 

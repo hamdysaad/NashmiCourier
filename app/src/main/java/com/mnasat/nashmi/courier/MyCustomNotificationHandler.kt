@@ -17,6 +17,7 @@ import androidx.navigation.NavDeepLinkBuilder
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.huawei.push_notification.PushNotificationHandler
 import base.shgardi.basestructure.huawei.push_notification.ShgardiRemoteMessages
+import base.shgardi.basestructure.intercom.handlePush
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.Gson
 import com.google.gson.JsonObject
@@ -30,7 +31,6 @@ import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.supportChat.model.FloatingButtonObserver
 import com.mnasat.nashmi.courier.utilis.*
-import io.intercom.android.sdk.push.IntercomPushClient
 import org.koin.core.inject
 import timber.log.Timber
 
@@ -41,7 +41,6 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
     var notificationBuilder: NotificationCompat.Builder? = null
     private val TAG = "FCM Service"
     val profilePref by inject<ProfilePref>()
-    private val intercomPushClient = IntercomPushClient()
 
 
     val signalRService: SignalRService by inject()
@@ -52,12 +51,19 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
         super.handleNotification(context, remoteMessage)
 
         //intercom notification
-        if (intercomPushClient.isIntercomPush(remoteMessage.data)) {
-            intercomPushClient.handlePush((NashmiApplication.instance) as Application, remoteMessage.data)
-            return
-        }
-
         Timber.e("onMessageReceived ${remoteMessage.data}")
+
+        handlePush(
+            (NashmiApplication.instance) as Application,
+            ShgardiRemoteMessages(
+                data = remoteMessage.data,
+                isHasNotification = remoteMessage.isHasNotification,
+                body = remoteMessage.body,
+                title = remoteMessage.title
+            )
+        )
+
+
 
         if (remoteMessage.data["notificationType"] == NotificationType.COMPENSATION_REQUEST) {
             val compensationId = remoteMessage.data[NOTIFICATION_COMPENSATION_ID_KEY]
@@ -71,15 +77,17 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
         if (remoteMessage.data["notificationType"] == NotificationType.CHAT_MESSAGE) {
             try {
 
-                val messageFCMModel = Gson().fromJson(remoteMessage.data.toString(), MessageFCMModel::class.java)
+                val messageFCMModel =
+                    Gson().fromJson(remoteMessage.data.toString(), MessageFCMModel::class.java)
 
                 SoundUtils.playReceiveChatMessageSound()
                 SignalRService.getInstance()?.receiveMessage?.postValue(messageFCMModel.toMessageResponse())
                 sendNotification(context, remoteMessage)
                 //Send Message broadcast
-                LocalBroadcastManager.getInstance(NashmiApplication.context).sendBroadcast(Intent(NotificationType.CHAT_MESSAGE).apply {
-                    putExtra("argChatMessage", messageFCMModel.toMessageResponse()?.toString())
-                })
+                LocalBroadcastManager.getInstance(NashmiApplication.context)
+                    .sendBroadcast(Intent(NotificationType.CHAT_MESSAGE).apply {
+                        putExtra("argChatMessage", messageFCMModel.toMessageResponse()?.toString())
+                    })
 
 
             } catch (e: Exception) {
@@ -225,26 +233,30 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
             val isActivated = remoteMessage.data["isActivated"]?.toBoolean()
             val title = remoteMessage.data["title"]?.toString()
             val message = remoteMessage.data["message"]
-                    ?: (if (isActivated == true) context.getString(R.string.user_activated) else context.getString(R.string.user_deactived_msg))
+                ?: (if (isActivated == true) context.getString(R.string.user_activated) else context.getString(
+                    R.string.user_deactived_msg
+                ))
 
             profilePref.setUserInfo(profilePref.getUserInfo().apply {
                 this.isActivated = isActivated
                 Timber.e("TestingIsActivated fcm ${remoteMessage.data["isActivated"]?.toBoolean()}")
             })
 
-            LocalBroadcastManager.getInstance(context).sendBroadcast(Intent(NotificationType.USER_ACTIVATED).apply {
-                putExtra("isActivated", isActivated)
-            })
+            LocalBroadcastManager.getInstance(context)
+                .sendBroadcast(Intent(NotificationType.USER_ACTIVATED).apply {
+                    putExtra("isActivated", isActivated)
+                })
 
 
             sendNotification(
-                    context = context,
-                    remoteMessage = ShgardiRemoteMessages(
-                            data = HashMap<String, String>().toMutableMap(),
-                            body = message,
-                            title = null,
-                            isHasNotification = true),
-                    withSoundB = true
+                context = context,
+                remoteMessage = ShgardiRemoteMessages(
+                    data = HashMap<String, String>().toMutableMap(),
+                    body = message,
+                    title = null,
+                    isHasNotification = true
+                ),
+                withSoundB = true
             )
 
         } catch (e: Exception) {
@@ -254,14 +266,24 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
     private fun onUserOrderRecieveConfirmation(orderId: String?) {
 //        val intent = Intent(USER_ORDER_DELIVERED_CONFIRMATION)
-        SignalRService.getInstance()?.userOrderDeliveredConfirmation?.postValue(JsonObject().apply { addProperty("orderId", orderId) })
+        SignalRService.getInstance()?.userOrderDeliveredConfirmation?.postValue(JsonObject().apply {
+            addProperty(
+                "orderId",
+                orderId
+            )
+        })
 //        intent.putExtra(OrderContants.EXTRA_ORDER_ID , orderId)
 //        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(intent)
     }
 
     private fun onUserOrderPaid(orderId: String?) {
 //        val intent = Intent(USER_ORDER__PAID_CONFIRMATION)
-        SignalRService.getInstance()?.userOrderPaidConfirmation?.postValue(JsonObject().apply { addProperty("orderId", orderId) })
+        SignalRService.getInstance()?.userOrderPaidConfirmation?.postValue(JsonObject().apply {
+            addProperty(
+                "orderId",
+                orderId
+            )
+        })
 //        intent.putExtra(OrderContants.EXTRA_ORDER_ID , orderId)
 //        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(intent)
     }
@@ -269,7 +291,8 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
     private fun onWalletUpdated() {
         val mainActivityIntent = Intent(NotificationType.PAYMENT)
-        LocalBroadcastManager.getInstance(NashmiApplication.context).sendBroadcast(mainActivityIntent)
+        LocalBroadcastManager.getInstance(NashmiApplication.context)
+            .sendBroadcast(mainActivityIntent)
     }
 
     private fun orderCancelledBySystem(remoteMessage: ShgardiRemoteMessages) {
@@ -284,7 +307,12 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
     private fun NewOrder(remoteMessage: ShgardiRemoteMessages) {
         Timber.e("NewOrder ${remoteMessage.data}")
         try {
-            signalRService.addToOrderQueue.postValue(Gson().fromJson(remoteMessage.data["order"], OrderModel::class.java))
+            signalRService.addToOrderQueue.postValue(
+                Gson().fromJson(
+                    remoteMessage.data["order"],
+                    OrderModel::class.java
+                )
+            )
         } catch (ex: java.lang.Exception) {
         }
 
@@ -294,7 +322,11 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
     }
 
     @SuppressLint("WrongConstant")
-    private fun sendNotification(context: Context, remoteMessage: ShgardiRemoteMessages, withSoundB: Boolean = false) {
+    private fun sendNotification(
+        context: Context,
+        remoteMessage: ShgardiRemoteMessages,
+        withSoundB: Boolean = false
+    ) {
 
         var withSound = withSoundB
 
@@ -304,19 +336,25 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
         intent.putExtra(ORDER_ID, remoteMessage.data["orderId"])
         intent.putExtra("notificationType", remoteMessage.data["notificationType"])
         if (remoteMessage.data["notificationType"] == NotificationType.CHAT_MESSAGE) {
-            FastSave.getInstance().saveString(NOTIFICATION_TYPE, remoteMessage.data["notificationType"])
+            FastSave.getInstance()
+                .saveString(NOTIFICATION_TYPE, remoteMessage.data["notificationType"])
         }
 
 
         val pendingIntent: PendingIntent
         if (remoteMessage.data["notificationType"] == NotificationType.PAYMENT) {
             pendingIntent = NavDeepLinkBuilder(context)
-                    .setComponentName(MainActivity::class.java)
-                    .setGraph(R.navigation.nav_graph)
-                    .setDestination(R.id.walletFragment)
-                    .createPendingIntent()
+                .setComponentName(MainActivity::class.java)
+                .setGraph(R.navigation.nav_graph)
+                .setDestination(R.id.walletFragment)
+                .createPendingIntent()
         } else {
-            pendingIntent = PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT/*Flag indicating that this PendingIntent can be used only once.*/)
+            pendingIntent = PendingIntent.getActivity(
+                context,
+                0,
+                intent,
+                PendingIntent.FLAG_UPDATE_CURRENT/*Flag indicating that this PendingIntent can be used only once.*/
+            )
         }
 
         if (remoteMessage.data["notificationType"] != NotificationType.NEW_ORDER) {
@@ -334,7 +372,8 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
             try {
                 val notificationSound = Uri.parse(SoundUtils.uriString + R.raw.send_chat_message)
-                val ringTone = RingtoneManager.getRingtone(NashmiApplication.instance, notificationSound)
+                val ringTone =
+                    RingtoneManager.getRingtone(NashmiApplication.instance, notificationSound)
 
                 setNotificationBuilder(context, withSound, remoteMessage, pendingIntent)
                 ringTone.play()
@@ -358,22 +397,28 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
         try {
 
-            val notificationManager: NotificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            val notificationManager: NotificationManager =
+                context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 val attributes = AudioAttributes.Builder()
-                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                        .setUsage(AudioAttributes.USAGE_NOTIFICATION)
-                        .build()
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                    .setUsage(AudioAttributes.USAGE_NOTIFICATION)
+                    .build()
 
                 val importance = NotificationManager.IMPORTANCE_MAX
-                val notificationChannel = NotificationChannel(NOTIFICATION_CHANNEL_ID, context.getString(R.string.app_name2), importance)
+                val notificationChannel = NotificationChannel(
+                    NOTIFICATION_CHANNEL_ID,
+                    context.getString(R.string.app_name2),
+                    importance
+                )
                 notificationChannel.enableLights(true)
                 notificationChannel.lightColor = Color.RED
                 notificationChannel.enableVibration(true)
                 notificationChannel.setSound(notificationSound, attributes)
                 notificationChannel.lockscreenVisibility = Notification.VISIBILITY_PUBLIC
-                notificationChannel.vibrationPattern = longArrayOf(100, 200, 300, 400, 500, 400, 300, 200, 400)
+                notificationChannel.vibrationPattern =
+                    longArrayOf(100, 200, 300, 400, 500, 400, 300, 200, 400)
                 notificationBuilder?.setChannelId(NOTIFICATION_CHANNEL_ID)
                 notificationBuilder?.build()?.flags = NotificationCompat.PRIORITY_HIGH
                 notificationManager.createNotificationChannel(notificationChannel)
@@ -389,39 +434,44 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
         }
     }
 
-    private fun setNotificationBuilder(context: Context, withSound: Boolean, remoteMessage: ShgardiRemoteMessages, pendingIntent: PendingIntent) {
+    private fun setNotificationBuilder(
+        context: Context,
+        withSound: Boolean,
+        remoteMessage: ShgardiRemoteMessages,
+        pendingIntent: PendingIntent
+    ) {
         if (withSound) {
             notificationBuilder = NotificationCompat.Builder(context, CHANNEL_ID2)
-                    .setLargeIcon(BitmapFactory.decodeResource(context.resources, R.mipmap.ic_launcher))
-                    .setSmallIcon(R.drawable.ic_notification)
-                    .setContentTitle(remoteMessage?.title)
-                    .setContentText(remoteMessage?.body)
-                    .setAutoCancel(true)
-                    .setOngoing(false)
-                    .setLights(Color.RED, 1000, 1000)
-                    .setDefaults(Notification.DEFAULT_SOUND and Notification.DEFAULT_VIBRATE and Notification.DEFAULT_LIGHTS)
-                    .setVibrate(longArrayOf(1000, 1000, 1000, 1000, 1000))
-                    .setSound(notificationSound)
-                    .setContentIntent(pendingIntent)
-                    .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-                    .setPriority(NotificationCompat.PRIORITY_MAX)
-                    .setStyle(androidx.media.app.NotificationCompat.MediaStyle())
+                .setLargeIcon(BitmapFactory.decodeResource(context.resources, R.mipmap.ic_launcher))
+                .setSmallIcon(R.drawable.ic_notification)
+                .setContentTitle(remoteMessage?.title)
+                .setContentText(remoteMessage?.body)
+                .setAutoCancel(true)
+                .setOngoing(false)
+                .setLights(Color.RED, 1000, 1000)
+                .setDefaults(Notification.DEFAULT_SOUND and Notification.DEFAULT_VIBRATE and Notification.DEFAULT_LIGHTS)
+                .setVibrate(longArrayOf(1000, 1000, 1000, 1000, 1000))
+                .setSound(notificationSound)
+                .setContentIntent(pendingIntent)
+                .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+                .setPriority(NotificationCompat.PRIORITY_MAX)
+                .setStyle(androidx.media.app.NotificationCompat.MediaStyle())
 
         } else {
             notificationBuilder = NotificationCompat.Builder(context, CHANNEL_ID2)
-                    .setLargeIcon(BitmapFactory.decodeResource(context.resources, R.mipmap.ic_launcher))
-                    .setSmallIcon(R.drawable.ic_notification)
-                    .setContentTitle(remoteMessage?.title)
-                    .setContentText(remoteMessage?.body)
-                    .setAutoCancel(true)
-                    .setOngoing(false)
-                    .setLights(Color.RED, 1000, 1000)
-                    .setDefaults(Notification.DEFAULT_SOUND and Notification.DEFAULT_VIBRATE and Notification.DEFAULT_LIGHTS)
-                    .setVibrate(longArrayOf(1000, 1000, 1000, 1000, 1000))
-                    .setContentIntent(pendingIntent)
-                    .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-                    .setPriority(NotificationCompat.PRIORITY_MAX)
-                    .setStyle(androidx.media.app.NotificationCompat.MediaStyle())
+                .setLargeIcon(BitmapFactory.decodeResource(context.resources, R.mipmap.ic_launcher))
+                .setSmallIcon(R.drawable.ic_notification)
+                .setContentTitle(remoteMessage?.title)
+                .setContentText(remoteMessage?.body)
+                .setAutoCancel(true)
+                .setOngoing(false)
+                .setLights(Color.RED, 1000, 1000)
+                .setDefaults(Notification.DEFAULT_SOUND and Notification.DEFAULT_VIBRATE and Notification.DEFAULT_LIGHTS)
+                .setVibrate(longArrayOf(1000, 1000, 1000, 1000, 1000))
+                .setContentIntent(pendingIntent)
+                .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+                .setPriority(NotificationCompat.PRIORITY_MAX)
+                .setStyle(androidx.media.app.NotificationCompat.MediaStyle())
 
         }
     }

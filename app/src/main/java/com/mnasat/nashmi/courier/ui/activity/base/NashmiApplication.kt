@@ -11,6 +11,7 @@ import android.content.Context
 import android.os.Build
 import androidx.annotation.RequiresApi
 import base.shgardi.basestructure.App_base.data.ApiConstants
+import base.shgardi.basestructure.intercom.initIntercom
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.MapsInitializer
 import com.instabug.library.Instabug
@@ -26,7 +27,6 @@ import com.mnasat.nashmi.courier.utilis.CHANNEL_ID
 import com.mnasat.nashmi.courier.utilis.INSTABUG_ID
 import com.mnasat.nashmi.courier.utilis.INTERCOM_API_KEY
 import com.mnasat.nashmi.courier.utilis.INTERCOM_APP_ID
-import io.intercom.android.sdk.Intercom
 import io.reactivex.plugins.RxJavaPlugins
 import timber.log.Timber
 
@@ -68,7 +68,7 @@ class NashmiApplication : LifecycleApp() {
     }
 
     private fun integrateWithInterCome() {
-      Intercom.initialize(this,INTERCOM_API_KEY, INTERCOM_APP_ID)
+        initIntercom(INTERCOM_API_KEY, INTERCOM_APP_ID,this)
     }
 
     private fun addGeneralizedRxErrorHandler() {
