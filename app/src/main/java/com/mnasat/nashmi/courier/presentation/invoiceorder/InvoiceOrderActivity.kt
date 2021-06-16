@@ -27,14 +27,6 @@ import com.mnasat.nashmi.courier.presentation.models.ItemModel
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_new_invoice.*
-import kotlinx.android.synthetic.main.activity_order_details.*
-import kotlinx.android.synthetic.main.activity_order_details.image_order_status
-import kotlinx.android.synthetic.main.activity_order_details.image_view_billing
-import kotlinx.android.synthetic.main.activity_order_details.ivUserPhoto
-import kotlinx.android.synthetic.main.activity_order_details.layout_invoice_image_container
-import kotlinx.android.synthetic.main.activity_order_details.layout_products
-import kotlinx.android.synthetic.main.activity_order_details.rvExtraStoreItems
-import kotlinx.android.synthetic.main.activity_order_details.rvMainItems
 import kotlinx.android.synthetic.main.close_order_toolbar.*
 import kotlinx.android.synthetic.main.new_invoice_details_card.*
 import kotlinx.coroutines.CoroutineScope
@@ -258,7 +250,7 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                 condition = order?.orderType == OrderType.MERCHANT.type && order?.deliveryPaymentType == DeliveryPaymentType.FEES_ON_STORE /*&& order?.isCash() == true*/,
                 value = CustomDetails(
                     shgardiDebt = calculateShgardiDebt(0.0),
-                    deliveryFee = getDeliveryFee()?.sar(),
+                    deliveryFee = getDeliveryFee().sar(),
                     toStore = ((order?.priceValue() ?: 0.0) - (order?.deliveryFeeR
                         ?: 0.0)).toString().sar(),
                     formCustomer = (order?.priceValue() ?: 0.0).toString().sar()
@@ -275,7 +267,7 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                 ) /*&& order?.isCash() == true*/,
                 value = CustomDetails(
                     shgardiDebt = calculateShgardiDebt(0.0),
-                    deliveryFee = getDeliveryFee()?.sar(),
+                    deliveryFee = getDeliveryFee().sar(),
                     toStore = ((order?.priceValue() ?: 0.0) - (order?.storeDiscountR
                         ?: 0.0)).toString().sar(),
                     formCustomer = ((order?.priceValue()
@@ -391,9 +383,9 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
             return null
         }
 
-        val debt = abs(shgardiDebt ?: 0f)
+        val debt = abs(shgardiDebt)
 
-        return if (shgardiDebt ?: 0f > 0f)
+        return if (shgardiDebt > 0f)
             String.format(
                 Locale.ENGLISH,
                 getString(R.string.fee_added_to_wallet),
@@ -404,7 +396,7 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
     fun getDeliveryFee(
         value: Double? = (order?.deliveryFeeR ?: 0.0) + (order?.extraFeeR
             ?: 0.0) + (order?.extraStoreFeeR ?: 0.0)
-    ): String? {
+    ): String {
         return String.format(
             Locale.ENGLISH,
             getString(R.string.total_delivery_fee),
@@ -412,7 +404,7 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
         )
     }
 
-    fun String.sar(): String? {
+    fun String.sar(): String {
         return "$this ${getString(R.string.sar)}"
     }
 
@@ -458,17 +450,17 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                             val itemsModel: ItemDetailsModel? = item.itemDetailsModel
                             val additions = mutableListOf<ItemModel>()
                             additions.addAll(itemsModel?.additions ?: return@forEach)
-                            additions.addAll(itemsModel?.options ?: return@forEach)
+                            additions.addAll(itemsModel.options ?: return@forEach)
 
                             mainList.add(
                                 CustomItemHandler(
                                     additions = additions,
-                                    removals = itemsModel?.removes,
-                                    note = item?.note,
-                                    itemName = itemsModel?.info?.getName(),
+                                    removals = itemsModel.removes,
+                                    note = item.note,
+                                    itemName = itemsModel.info?.getName(),
                                     quantity = item.quantity,
-                                    sandwichPrice = itemsModel?.skus?.get(0)?.price,
-                                    totalPrice = itemsModel?.price,
+                                    sandwichPrice = itemsModel.skus?.get(0)?.price,
+                                    totalPrice = itemsModel.price,
                                     image = handleImageUrl(item.imageUrl),
                                     sandSize = itemsModel.skus?.get(0)?.localizedName?.getName()
                                 )
@@ -515,7 +507,7 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                 value = CustomDetails(
                     toStore = getString(R.string.paid),
                     formCustomer = order?.finalTotalR?.toString()?.sar(),
-                    deliveryFee = getDeliveryFee()?.sar(),
+                    deliveryFee = getDeliveryFee().sar(),
                     shgardiDebt = calculateShgardiDebt(
                         (order?.deliveryFeeR
                             ?: 0.0) - (order?.finalTotalR ?: 0.0)

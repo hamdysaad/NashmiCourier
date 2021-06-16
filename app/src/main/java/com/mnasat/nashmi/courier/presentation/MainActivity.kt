@@ -29,7 +29,6 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
-import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.NavigationUI
 import base.shgardi.basestructure.base.FusedLocation
 import base.shgardi.basestructure.base.authentication.ProfilePref
@@ -45,17 +44,18 @@ import com.google.android.material.navigation.NavigationView
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.isAppInForeground
+import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.base.socket.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.base.socket.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
-import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
-import com.mnasat.nashmi.courier.domain.models.requests.CheckPhoneNumberWithPasswordModel
-import com.mnasat.nashmi.courier.domain.models.responses.DriverOrderResponse
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
+import com.mnasat.nashmi.courier.domain.models.requests.CheckPhoneNumberWithPasswordModel
 import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
-import com.mnasat.nashmi.courier.presentation.models.RateInfo
 import com.mnasat.nashmi.courier.domain.models.requests.RateUserRequest
+import com.mnasat.nashmi.courier.domain.models.responses.DriverOrderResponse
+import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
+import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.presentation.addbankaccount.CreateBankAccountActivity
 import com.mnasat.nashmi.courier.presentation.authentications.AuthViewModel
@@ -63,6 +63,7 @@ import com.mnasat.nashmi.courier.presentation.balance.BalanceFragment
 import com.mnasat.nashmi.courier.presentation.balance.balanceperday.BalancePerDayFragment
 import com.mnasat.nashmi.courier.presentation.balance.balanceperweek.BalancePerWeekFragment
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
+import com.mnasat.nashmi.courier.presentation.base.EventLiveDataSingle
 import com.mnasat.nashmi.courier.presentation.chat.ChatFragment
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
 import com.mnasat.nashmi.courier.presentation.complainorder.ComplainRunningOrderFragment
@@ -71,6 +72,7 @@ import com.mnasat.nashmi.courier.presentation.dialog.IdentityDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.ReviewSuccessDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.UpdateProfileDialog
 import com.mnasat.nashmi.courier.presentation.home.main.MainFragmentViewModel
+import com.mnasat.nashmi.courier.presentation.home.map.MapHomeFragment
 import com.mnasat.nashmi.courier.presentation.home.map.MapOrderDetailsViewModel
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelFragment
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelViewModel
@@ -78,10 +80,7 @@ import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderVie
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrdersFragment
 import com.mnasat.nashmi.courier.presentation.invoiceorder.NewInvoiceActivity
 import com.mnasat.nashmi.courier.presentation.issueinvoice.IssueInvoiceActivity
-import com.mnasat.nashmi.courier.presentation.models.FloatingButtonObserver
-import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
-import com.mnasat.nashmi.courier.presentation.models.LauncherType
-import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
+import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.orders.myorders.MyOrdersFragment
 import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderProcessFragment
@@ -92,11 +91,6 @@ import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
 import com.mnasat.nashmi.courier.presentation.waitforreview.WaitingForReviewDialog
-import com.mnasat.nashmi.courier.presentation.utiles.ConnectivityLiveData
-import com.mnasat.nashmi.courier.presentation.base.EventLiveDataSingle
-import com.mnasat.nashmi.courier.presentation.models.OrderModel
-import com.mnasat.nashmi.courier.base.signalr.SignalRService
-import com.mnasat.nashmi.courier.presentation.home.map.MapHomeFragment
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.extentions.setSafeOnClickListener
 import kotlinx.android.synthetic.main.courier_activity_main.*
@@ -157,13 +151,11 @@ open class MainActivity : BaseActivity(),
 
     lateinit var mDrawerToggle: ActionBarDrawerToggle
     var language = ""
-    private var lastLocation: Location? = null
     private var callUs: String? = null
     var isConnected: Boolean = false
     var statusLiveDate = MutableLiveData<Boolean>()
     private var remoteConfig: FirebaseRemoteConfig? = null
     private var mListener: MainActivityListener? = null
-    private var orderDetails: DriverOrderResponse? = null
     var ivProfilePicture: ImageView? = null
     var ClPPReviewed: ConstraintLayout? = null
     var ivProfilePictureReviewed: ImageView? = null
@@ -595,7 +587,7 @@ open class MainActivity : BaseActivity(),
 
             orderPanelVM.currentLocaton = it
 
-            val latLng = it.let { it?.latitude?.let { it1 -> LatLng(it1, it?.longitude) } }
+            val latLng = it.let { it?.latitude?.let { it1 -> LatLng(it1, it.longitude) } }
 
             orderPanelVM.getOrderQueue(latLng, filter)
         }
@@ -605,7 +597,6 @@ open class MainActivity : BaseActivity(),
 
         mainFragmentModel.isDriverActiveLiveData.observe(this@MainActivity, Observer {
             if (it == null) return@Observer
-            if (it.isActiveResponse == null) return@Observer
             IdentityDialog().showDialog(this, it.isActiveResponse.isActive)
         })
 
@@ -967,16 +958,16 @@ open class MainActivity : BaseActivity(),
             .build()
     }
 
-    public fun navigateToHome() {
-        navController?.popBackStack()
-        navController?.navigate(R.id.mainFragment, Bundle().apply {
+    fun navigateToHome() {
+        navController.popBackStack()
+        navController.navigate(R.id.mainFragment, Bundle().apply {
             putInt(ARG_SPECIFIC_MAIN_TAB, HomeTabs.RUNNING_ORDER)
         })
     }
 
 
     private fun popUpFragment() {
-        navController?.popBackStack()
+        navController.popBackStack()
     }
 
     fun navigateToComplainCurrentOrder(orderNumber: String?, orderId: String?, orderType: Int?) {
@@ -1061,21 +1052,14 @@ open class MainActivity : BaseActivity(),
         headerView = navigationView.getHeaderView(0)
         navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
         NavigationUI.setupWithNavController(navigationView, navController)
-        navigationView.setNavigationItemSelectedListener(this)//Todo George
-
-        val destination = navController.currentDestination?.id
-        val appBarConfiguration = AppBarConfiguration
-            .Builder(destination!!)
-            .build()
-//        subAppToolbar?.setupWithNavController(findNavController(), appBarConfiguration)
-//        tvCustomToolbarText?.text = subAppToolbar.title
+        navigationView.setNavigationItemSelectedListener(this)
 
     }
 
     private fun parseRemoteConfigStaticUrls() {
         val staticUrlsString = remoteConfig?.getString(STATIC_URLS)
-        val staticUrlsJsonObject = JSONObject(staticUrlsString)
-        callUs = staticUrlsJsonObject.get(CALL_US).toString()
+        val staticUrlsJsonObject = staticUrlsString?.let{JSONObject(it)}
+        callUs = staticUrlsJsonObject?.get(CALL_US).toString()
     }
 
 
