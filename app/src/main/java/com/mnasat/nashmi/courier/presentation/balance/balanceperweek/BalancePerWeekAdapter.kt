@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.presentation.balance.balanveperweek
+package com.mnasat.nashmi.courier.presentation.balance.balanceperweek
 
 import android.content.Context
 import android.view.LayoutInflater

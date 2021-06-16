@@ -61,7 +61,7 @@ import com.mnasat.nashmi.courier.presentation.addbankaccount.CreateBankAccountAc
 import com.mnasat.nashmi.courier.presentation.authentications.AuthViewModel
 import com.mnasat.nashmi.courier.presentation.balance.BalanceFragment
 import com.mnasat.nashmi.courier.presentation.balance.balanceperday.BalancePerDayFragment
-import com.mnasat.nashmi.courier.presentation.balance.balanveperweek.BalancePerWeekFragment
+import com.mnasat.nashmi.courier.presentation.balance.balanceperweek.BalancePerWeekFragment
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.chat.ChatFragment
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
@@ -1034,9 +1034,6 @@ open class MainActivity : BaseActivity(),
         }
 
         val user = profilePref.getUserInfo()
-//        profi.profilePicturePath.observe(this, Observer {
-//            setImage(user.profilePicturePath, ivProfilePicture!!, applicationContext)
-//        })
         setImage(user.profilePictureUrl, ivProfilePicture!!, applicationContext)
         setImage(user.profilePictureUrl, ivProfilePictureReviewed!!, applicationContext)
         tvUserName = headerView.findViewById<TextView>(R.id.tv_menu_header_user_name)
@@ -1149,7 +1146,7 @@ open class MainActivity : BaseActivity(),
     }
 
     override fun onSupportNavigateUp(): Boolean {
-        return NavigationUI.navigateUp(this.navController!!, drawerLayout)
+        return NavigationUI.navigateUp(this.navController, drawerLayout)
     }
 
     private fun setFragmentDestination(@IdRes resId: Int, bundle: Bundle?) {
@@ -1219,14 +1216,6 @@ open class MainActivity : BaseActivity(),
         super.onDestroy()
 
         stopLocationUpdates()
-
-
-        if (ServiceUtils.getStopService(applicationContext)) {
-            //stopService()
-        } else {
-            //        stopWithoutKillingService()
-
-        }
 
         try {
             if (connectivityReceiver.isOrderedBroadcast)
@@ -1316,7 +1305,7 @@ open class MainActivity : BaseActivity(),
 
             R.id.nav_my_orders -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    setFragmentDestination(R.id.myOrdersFragment, null)
+                    setFragmentDestination(R.id.orders_graph, null)
                     isOrderRunning()
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
@@ -1324,7 +1313,7 @@ open class MainActivity : BaseActivity(),
 
             MENU_MY_BALANCE -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    setFragmentDestination(R.id.blanceFragment, null)
+                    setFragmentDestination(R.id.balanceFragment, null)
                     isOrderRunning()
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
@@ -1363,10 +1352,6 @@ open class MainActivity : BaseActivity(),
                 startActivity(Intent(this, CompensationActivity::class.java))
 
             }
-//
-//                    SHGRADI_SERVICE -> {
-//                        askForSystemOverlayPermission(this)
-//                    }
 
             R.id.nav_call_us -> {
                 if (NetworkingUtils.isNetworkConnected) {

@@ -15,7 +15,7 @@ import com.mnasat.nashmi.courier.domain.models.responses.OrdersPerYearResponse
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.getCurrentYear
 import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
-import kotlinx.android.synthetic.main.fragment_blance.*
+import kotlinx.android.synthetic.main.fragment_balance.*
 import java.util.*
 
 private const val ARG_PARAM1 = "param1"
@@ -43,15 +43,15 @@ class BalanceFragment : androidx.fragment.app.Fragment(), BalanceAdapter.OnItemC
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
 
-        return inflater.inflate(R.layout.fragment_blance, container, false)
+        return inflater.inflate(R.layout.fragment_balance, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
-            (activity as MainActivity).navController!!.popBackStack()
-            (activity as MainActivity).navController!!.navigate(R.id.mainFragment)
+            (activity as MainActivity).navController.popBackStack()
+            (activity as MainActivity).navController.navigate(R.id.mainFragment)
         })
 
         initMyBalanceList()
@@ -59,7 +59,7 @@ class BalanceFragment : androidx.fragment.app.Fragment(), BalanceAdapter.OnItemC
 
     private fun initMyBalanceList() {
         layoutManager = androidx.recyclerview.widget.LinearLayoutManager(activity)
-        myBalanceAdapter = BalanceAdapter(activity!!, balanceList, this)
+        myBalanceAdapter = BalanceAdapter(requireActivity(), balanceList, this)
         rvBalance?.layoutManager = layoutManager
         rvBalance?.setHasFixedSize(true)
         rvBalance?.adapter = myBalanceAdapter
@@ -67,7 +67,7 @@ class BalanceFragment : androidx.fragment.app.Fragment(), BalanceAdapter.OnItemC
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
-        viewModel = ViewModelProviders.of(activity!!).get(BalanceViewModel::class.java)
+        viewModel = ViewModelProviders.of(requireActivity()).get(BalanceViewModel::class.java)
         if (NetworkingUtils.isNetworkConnected)
             viewModel.getOrdersPerYear(getCurrentYear().toString())
         else
@@ -125,7 +125,7 @@ class BalanceFragment : androidx.fragment.app.Fragment(), BalanceAdapter.OnItemC
         if (context is OnBalanceInteractionListener) {
             mListener = context
         } else {
-            throw RuntimeException(context.toString() + " must implement OnFragmentInteractionListener")
+            throw RuntimeException("$context must implement OnFragmentInteractionListener")
         }
     }
 

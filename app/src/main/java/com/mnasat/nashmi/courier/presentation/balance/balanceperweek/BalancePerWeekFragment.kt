@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.presentation.balance.balanveperweek
+package com.mnasat.nashmi.courier.presentation.balance.balanceperweek
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -18,9 +18,6 @@ import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
 import com.mnasat.nashmi.courier.presentation.utiles.ORDER_PER_WEEK_DATE_FROM
 import com.mnasat.nashmi.courier.presentation.utiles.ORDER_PER_WEEK_DATE_TO
 import kotlinx.android.synthetic.main.fragment_balance_per_week.*
-import kotlinx.android.synthetic.main.fragment_blance.container
-import kotlinx.android.synthetic.main.fragment_blance.noDataContainer
-import kotlinx.android.synthetic.main.fragment_blance.rvBalance
 import java.util.*
 
 
