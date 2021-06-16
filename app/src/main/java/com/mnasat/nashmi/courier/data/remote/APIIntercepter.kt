@@ -4,6 +4,7 @@ import android.os.CountDownTimer
 import android.os.Handler
 import android.os.Looper
 import okhttp3.*
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import org.koin.core.KoinComponent
 import timber.log.Timber
 
@@ -14,22 +15,22 @@ class LimitApiInterceptor  constructor(val array  : Array<LimitModel>) : Interce
 
 
     @Synchronized
-    override fun intercept(chain: Interceptor.Chain): Response? {
+    override fun intercept(chain: Interceptor.Chain): Response {
 
         val request = chain.request() //original request
 
-        Timber.e(request.url().toString())
-        Timber.e(request.url().url().path)
+        Timber.e(request.url.toString())
+        Timber.e(request.url.toUrl().path)
 
-        val limitModel = containPath(request.url().toString())
+        val limitModel = containPath(request.url.toString())
 
-        if( limitModel != null && isLimmited(request.url().toString() , limitModel) ){
+        if( limitModel != null && isLimmited(request.url.toString() , limitModel) ){
 
             Timber.e("LIMITED ")
 
             return Response.Builder()
                     .request(request)
-                    .body(ResponseBody.create(MediaType.parse("text/json") , "{}"))
+                    .body(ResponseBody.create("text/json".toMediaTypeOrNull(), "{}"))
                     .protocol(Protocol.HTTP_1_1)
                     .code(204)
                     .message("you exceeded the limit requests")

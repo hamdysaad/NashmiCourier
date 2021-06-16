@@ -121,6 +121,7 @@ class SplashActivityViewModel(val authRepo: AuthRepo, val commonRepo: CommonRepo
                 }
 
                 Status.SUCCESS -> {
+
                     if (it.data?.response?.isCompleted == false) {
                         mediatorLiveData.postValue(
                             PrepareAppCompleteProfileAction(authRepo.profilePref.getUserInfo().phoneNumber

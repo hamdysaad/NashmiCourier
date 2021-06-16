@@ -51,7 +51,7 @@ open class NewestCourierCompleteProfileActivity : AbstractCompleteProfileActivit
         super.initUI(savedInstanceState)
 
 
-        model.request.observe(this@NewestCourierCompleteProfileActivity) {
+        getCompleteProfileViewModel()?.request?.observe(this@NewestCourierCompleteProfileActivity) {
             courierRequest = it
         }
         addCompleteProfileFragment()
@@ -74,7 +74,7 @@ open class NewestCourierCompleteProfileActivity : AbstractCompleteProfileActivit
     }
 
     override fun observeResponses() {
-        model.result.observe(this, Observer {
+        getCompleteProfileViewModel()?.result?.observe(this, Observer {
             hideDialogLoading()
             when (it.status) {
                 Status.LOADING -> showDialogLoading()
@@ -83,12 +83,12 @@ open class NewestCourierCompleteProfileActivity : AbstractCompleteProfileActivit
                     try {
                         courierRequest?.profileImage?.delete()
                         courierRequest?.nationalityImage?.delete()
-                        courierRequest?.licenceImage?.delete()
+                        //courierRequest?.licenceImage?.delete()
                         courierRequest?.natilonalityWithProfileImage?.delete()
                     } catch (e: Exception) {
 
                     }
-                    model.updateRequest(CompleteProfileRequest())
+                    getCompleteProfileViewModel()?.updateRequest(CompleteProfileRequest())
 
                     if (profilePref.newUserWaitForReview == true)
                         WaitingForReviewDialog.showDialog(this@NewestCourierCompleteProfileActivity) {
@@ -136,7 +136,7 @@ open class NewestCourierCompleteProfileActivity : AbstractCompleteProfileActivit
         handle()
     }
 
-    fun handle() {
+   open fun handle() {
         when (step) {
             0, 1 -> {
                 step++
@@ -154,7 +154,7 @@ open class NewestCourierCompleteProfileActivity : AbstractCompleteProfileActivit
         }
     }
 
-    private fun finishActivityAndPreventBack() {
+     fun finishActivityAndPreventBack() {
         if (profilePref.getUserInfo().hasPassword == false) {
             CourierCreatePasswordActivity.start(this)
             this.finish()
@@ -202,6 +202,10 @@ open class NewestCourierCompleteProfileActivity : AbstractCompleteProfileActivit
 
     override fun getViewModel(): BaseCompleteProfileViewModel? {
         return  model
+    }
+
+    open fun getCompleteProfileViewModel() : CourierCompleteProfileViewModel?{
+        return model
     }
 
     override fun goToMain() {

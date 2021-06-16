@@ -7,6 +7,7 @@ import android.view.View
 import androidx.lifecycle.observe
 import base.shgardi.basestructure.App_base.GENDER_FEMALE
 import base.shgardi.basestructure.App_base.GENDER_MALE
+import base.shgardi.basestructure.NetworkConstants
 import base.shgardi.basestructure.base.BaseFragment
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.dialog.SelectGenderDialog
@@ -15,40 +16,57 @@ import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.ImageHandlerSelection
 import base.shgardi.basestructure.utils.compressBitmap
 import base.shgardi.basestructure.utils.doToast
-import base.shgardi.basestructure.utils.setImage
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentCompleteProfileBinding
 import com.mnasat.nashmi.courier.presentation.citiesandregions.FinalRegionsDialog
 import org.koin.android.ext.android.inject
-import org.koin.androidx.viewmodel.ext.android.sharedViewModel
-import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class CompleteProfileFragment : BaseFragment<FragmentCompleteProfileBinding>() {
     private var mListener: AuthNavigationListener? = null
     var courierRequest: CompleteProfileRequest? = CompleteProfileRequest()
-    val model: CourierCompleteProfileViewModel by viewModel()
+
+    //val model: CourierCompleteProfileViewModel by viewModel()
     private var imageHandlerSelection: ImageHandlerSelection? = null
     var gender: String? = null
     override val layoutRes: Int
         get() = R.layout.fragment_complete_profile
 
-    companion object {
-        var selectedRegion: String? = null
-        var selectedNationalId: String? = null
-    }
-
     val profilePref by inject<ProfilePref>()
 
-    val viewModel by sharedViewModel<CourierCompleteProfileViewModel>()
+    var selectedRegion: String? = null
+
+    var selectedNationalId: String? = profilePref.getUserInfo().nationalId
+
+
+    fun getMyViewModel(): CourierCompleteProfileViewModel? {
+        val activity = requireActivity()
+        if (activity is NewestCourierCompleteProfileActivity)
+            return activity.getCompleteProfileViewModel()
+
+        return null
+    }
 
     override fun initUI(savedInstanceState: Bundle?) {
-
-        viewModel.request.observe(viewLifecycleOwner) {
+        getMyViewModel()?.request?.observe(viewLifecycleOwner) {
             courierRequest = it
             binding.completeProfileRequest = courierRequest
             gender = it?.gender
             binding.gender = gender
             binding.selectedRegion = selectedRegion
+
+            selectedNationalId = courierRequest?.nationalId
+                    ?: ""
+            setImage(
+                    if (courierRequest?.profileImage != null) {
+                        if (courierRequest?.profileImage?.toString()?.contains("com.mnasat.nashmi.courier") == false)
+                            NetworkConstants.getBaseUrl() + courierRequest?.profileImage.toString()
+                        else courierRequest?.profileImage.toString()
+
+                    } else profilePref.getUserInfo().profilePicturePath,
+                    binding.ivProfilePicture,
+                    requireContext()
+            )
+
         }
 
         binding.completeProfileFragment = this
@@ -56,45 +74,23 @@ class CompleteProfileFragment : BaseFragment<FragmentCompleteProfileBinding>() {
         binding.completeProfileRequest = courierRequest
         binding.selectedRegion = selectedRegion
 
-        selectedNationalId = courierRequest?.nationalId ?: ""
+        selectedNationalId = courierRequest?.nationalId
+                ?: ""
 
-        setImage(
-            if (courierRequest?.profileImage != null) courierRequest?.profileImage.toString() else profilePref.getUserInfo().profilePicturePath,
-            binding.ivProfilePicture,
-            requireContext()
-        )
+
 
         setOnClickHandlers()
 
         imageHandlerSelection = ImageHandlerSelection(
-            this,
-            binding.ivProfilePicture,
-            {
-                courierRequest?.profileImage = compressBitmap(
-                    requireContext(),
-                    imageHandlerSelection?.getSelectedAttachmentModel()?.toBitmap()
-                        ?: return@ImageHandlerSelection
-                )
-//                Timber.e("TestingSize ${courierRequest?.profileImage?.absoluteFile?.length()}")
-
-            })
-
-        /*if (courierRequest?.cityId != null && courierRequest?.areaId != null)
-            model.getDriverAreaCity().observe(viewLifecycleOwner) {
-                hideDialogLoading()
-                when (it.status) {
-                    Status.LOADING -> showDialogLoading()
-                    Status.SUCCESS -> {
-                        hideDialogLoading()
-                        selectedRegion =
-                            "${requireContext().getString(R.string.ksa)}, ${it.data?.response?.city}, ${it.data?.response?.area}"
-                        binding.selectedRegion = selectedRegion
-                    }
-                    else -> {
-                        hideDialogLoading()
-                    }
-                }
-            }*/
+                this,
+                binding.ivProfilePicture,
+                {
+                    courierRequest?.profileImage = compressBitmap(
+                            requireContext(),
+                            imageHandlerSelection?.getSelectedAttachmentModel()?.toBitmap()
+                                    ?: return@ImageHandlerSelection
+                    )
+                })
 
     }
 
@@ -136,7 +132,7 @@ class CompleteProfileFragment : BaseFragment<FragmentCompleteProfileBinding>() {
             return false
         }
         if (binding.etFullName.text?.matches("[A-Za-z ]*".toRegex()) == false
-            && binding.etFullName.text?.matches("[ ء-ي]*".toRegex()) == false
+                && binding.etFullName.text?.matches("[ ء-ي]*".toRegex()) == false
         ) {
             binding.etFullName.error = getString(R.string.only_letters_allowed)
             doToast(requireContext(), getString(R.string.only_letters_allowed))
@@ -146,8 +142,8 @@ class CompleteProfileFragment : BaseFragment<FragmentCompleteProfileBinding>() {
 
         // check email is entered but not valid
         if (binding.etEmail.text?.toString().isNullOrEmpty() || !Patterns.EMAIL_ADDRESS.matcher(
-                binding.etEmail.text.toString()
-            ).matches()
+                        binding.etEmail.text.toString()
+                ).matches()
         ) {
             binding.etEmail.error = getString(R.string.enter_valid_mail)
             binding.etEmail.requestFocus()
@@ -211,32 +207,32 @@ class CompleteProfileFragment : BaseFragment<FragmentCompleteProfileBinding>() {
 
     fun showGenderDialog() {
         SelectGenderDialog.showDialog(
-            requireContext(),
-            object : SelectGenderDialog.GenderSelectionListener {
-                override fun onChooseMale() {
-                    gender = GENDER_MALE
-                    binding.tvGenderType.text = getString(R.string.male)
-                }
+                requireContext(),
+                object : SelectGenderDialog.GenderSelectionListener {
+                    override fun onChooseMale() {
+                        gender = GENDER_MALE
+                        binding.tvGenderType.text = getString(R.string.male)
+                    }
 
-                override fun onChooseFemale() {
-                    gender = GENDER_FEMALE
-                    binding.tvGenderType.text = getString(R.string.female)
+                    override fun onChooseFemale() {
+                        gender = GENDER_FEMALE
+                        binding.tvGenderType.text = getString(R.string.female)
 
-                }
-            },
-            gender
+                    }
+                },
+                gender
         )
     }
 
     fun setGender(): String? =
-        when {
-            courierRequest?.gender.isNullOrEmpty() -> getString(R.string.select)
-            courierRequest?.gender == GENDER_MALE -> getString(R.string.male)
-            else -> getString(R.string.female)
-        }
+            when {
+                courierRequest?.gender.isNullOrEmpty() -> getString(R.string.select)
+                courierRequest?.gender == GENDER_MALE -> getString(R.string.male)
+                else -> getString(R.string.female)
+            }
 
     fun showRegionsDialog() {
-        model.getRegions().observe(viewLifecycleOwner) {
+        getMyViewModel()?.getRegions()?.observe(viewLifecycleOwner) {
             hideDialogLoading()
             when (it.status) {
                 Status.LOADING -> showDialogLoading()
@@ -245,7 +241,7 @@ class CompleteProfileFragment : BaseFragment<FragmentCompleteProfileBinding>() {
                         courierRequest?.areaId = it.first?.id
                         courierRequest?.cityId = it.second?.id
                         selectedRegion =
-                            "${requireContext().getString(R.string.ksa)}, ${it.first?.name}, ${it.second?.name}"
+                                "${requireContext().getString(R.string.ksa)}, ${it.first?.name}, ${it.second?.name}"
                         binding.selectedRegion = selectedRegion
                     }
                 }
@@ -269,31 +265,30 @@ class CompleteProfileFragment : BaseFragment<FragmentCompleteProfileBinding>() {
             return
 
         if (selectedNationalId != binding.etIdNumber.text?.toString() ?: "") {
-            viewModel.validateNationalId(binding.etIdNumber.text?.toString())
-                .observe(viewLifecycleOwner) {
-                    hideDialogLoading()
-                    when (it.status) {
-                        Status.SUCCESS -> {
-                            hideDialogLoading()
-                            if (it.data?.response?.isAvailable == true) {
-                                showNationalIdNotAvailableDialog(
+            getMyViewModel()?.validateNationalId(binding.etIdNumber.text?.toString())?.observe(viewLifecycleOwner) {
+                hideDialogLoading()
+                when (it.status) {
+                    Status.SUCCESS -> {
+                        hideDialogLoading()
+                        if (it.data?.response?.isAvailable == true) {
+                            showNationalIdNotAvailableDialog(
                                     numberEncrypted = it.data?.response?.phoneNumberEncrypted
-                                )
-                                return@observe
-                            }
-                            viewModel.updateRequest(courierRequest)
-                            mListener?.onNavigate()
+                            )
+                            return@observe
                         }
+                        getMyViewModel()?.updateRequest(courierRequest)
+                        mListener?.onNavigate()
+                    }
 
-                        Status.LOADING -> showDialogLoading()
-                        else -> {
-                            hideDialogLoading()
-                            doToast(requireContext(), getString(R.string.anErrorOccured))
-                        }
+                    Status.LOADING -> showDialogLoading()
+                    else -> {
+                        hideDialogLoading()
+                        doToast(requireContext(), getString(R.string.anErrorOccured))
                     }
                 }
+            }
         } else {
-            viewModel.updateRequest(courierRequest)
+            getMyViewModel()?.updateRequest(courierRequest)
             mListener?.onNavigate()
         }
 

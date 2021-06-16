@@ -462,11 +462,11 @@
     <string name="_100_200_sar">100-200 ريال</string>
     <string name="_200_400_sar">200-400 ريال</string>
     <string name="more_than_400_sar">أكثر من 400 ريال</string>
-    <string name="transaction_fee">عمولة التحويل(1.15%)</string>
+    <string name="transaction_fee">عمولة التحويل %s</string>
     <string name="no_transaction_fee">لا يوجد عمولة تحويل</string>
-    <string name="the_transaction_fee_amount_is_1_15">سيتم خصم عمولة السحب 1.15%</string>
+    <string name="the_transaction_fee_amount_is_1_15">سيتم خصم عمولة السحب %s</string>
     <string name="max_transaction_value">حد اقصي %s ريال سعودي</string>
-    <string name="in_addition_to_transaction_fees">بالاضافة الي عمولة التحويل 1.15%</string>
+    <string name="in_addition_to_transaction_fees">بالاضافة الي عمولة التحويل %s</string>
     <string name="final_withdrawal_amount">اجمالي قيمة السحب من المحفظة</string>
     <string name="stc_wallet_no">رقم محفظة stc</string>
     <string name="confirm_withdrawal">تأكيد السحب</string>

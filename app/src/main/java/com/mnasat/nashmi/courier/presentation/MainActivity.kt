@@ -35,6 +35,9 @@ import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.intercom.logoutFromIntercom
+import base.shgardi.basestructure.intercom.sendTokenToServer
+import base.shgardi.basestructure.intercom.startIntercom
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.PolygonUtils
 import base.shgardi.basestructure.wallet.WalletVM
@@ -634,7 +637,7 @@ open class MainActivity : BaseActivity(),
             //Getting the compensationFeature menu item
             val compensationFeatureMenuItem: MenuItem = mainNavMenu.findItem(R.id.nav_compensation)
             //Setting the visibility of the menu item
-            compensationFeatureMenuItem.isVisible = it.response.compensationFeature
+            compensationFeatureMenuItem.isVisible = it.response.compensationFeature ?: false
 
 
         })
@@ -691,6 +694,7 @@ open class MainActivity : BaseActivity(),
     }
 
     fun observeWalletValue() {
+
         walletVM.onWalletValueRes.observe(this, Observer {
             Timber.d("TestingWalletValue main %s", it.data?.response?.balance ?: "0")
             walletValue = it.data?.response?.balance?.toDouble()?.toFloat2DigitString() ?: "0.0"
@@ -1077,16 +1081,36 @@ open class MainActivity : BaseActivity(),
                     applicationContext
                 )
                 tvUserName?.text = it.fullName
-                initIntercom(it)
                 saveLocale(it)
+                initIntercom(it)
+
                 checkPhoneNumberWithPassword(it.phoneNumber)
             } //Todo George
         })
     }
 
     private fun initIntercom(profile: ProfileResponse.ProfileInfo) {
-        registerIntercomUser(profile.email)
-        initIntercomUserData(profile)
+
+        logoutFromIntercom()
+        base.shgardi.basestructure.intercom.registerIntercomUser(
+            "${USER_TYPE}_${profilePref.getUserInfo().phoneNumber}_2" ?: return
+        )
+
+        base.shgardi.basestructure.intercom.initIntercomUserData(
+            userId = profilePref.getUserInfo().id.orEmpty(),
+            name = profilePref.getUserInfo().name,
+            email = profile.email,
+            phoneNumber = profile.phoneNumber,
+            orderId = "",
+            userType = USER_TYPE
+        )
+        FCMManager.prepareFCMToken(this@MainActivity) {
+            sendTokenToServer(application,  if (it.contains("fcmTokenProvider"))
+                it.removeSuffix("/fcmTokenProvider_2")
+            else it)
+        }
+
+
     }
 
 
@@ -1126,6 +1150,11 @@ open class MainActivity : BaseActivity(),
 
         if (requestCode == DRAW_OVER_OTHER_APP_PERMISSION) {
             restartApplication(this)
+        }
+
+        if (requestCode == NOTIFICATION_ACTIVITY_REQUEST_CODE && resultCode == RESULT_OK) {
+            val result: Boolean? = data?.getBooleanExtra("notification_result", false)
+            if (result == true) SettingsFragment.instance?.removeNotificationIcon()
         }
     }
 
@@ -1218,6 +1247,7 @@ open class MainActivity : BaseActivity(),
         profilePref.setUserInfo(profilePref.getUserInfo().apply {
             name = it?.fullName
             email = it?.email
+            id = it?.id
             gender = it?.gender
             profilePictureUrl = identityURL + it?.profilePictureUrl
             nationalId = it?.nationalId
@@ -1316,14 +1346,15 @@ open class MainActivity : BaseActivity(),
                     startActivity(Intent(this, NoInternetConnection::class.java))
 
             }
-            R.id.nav_support -> {
-                if (NetworkingUtils.isNetworkConnected) {
-//                    Intercom.client().displayMessenger()
-                    startSupportChat(this@MainActivity, LauncherType.HOME_MENU)
-                } else
-                    startActivity(Intent(this, NoInternetConnection::class.java))
 
+            //Support
+            R.id.nav_support -> {
+                if (GeneralConfig.instance?.useIntercomeChat == true) {
+                    startIntercom()
+                } else
+                    startSupportChat(this@MainActivity, LauncherType.HOME_MENU)
             }
+
             /* R.id.nav_telegram -> {
                  startSupportTelegram()
              }*/

@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.utiles
 
 import base.shgardi.basestructure.App_base.auth.Auth
 import base.shgardi.basestructure.base.authentication.ProfilePref
+import base.shgardi.basestructure.intercom.logoutFromIntercom
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.auth.FirebaseAuth

@@ -6,6 +6,7 @@ import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
@@ -32,10 +33,15 @@ import kotlinx.coroutines.*
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import timber.log.Timber
 
 class StcFragment : BaseFragment() {
-    var amountAdded: Double? = 0.0
-    var transactionFees: Double? = 0.0
+    var stc: ClaimResponse? = null
+
+    val model by viewModel<WalletViewModel>()
+
+    val commisionViewModel by viewModels<ComisionViewModel>()
+
     val claimResponseDialog = ClaimResponseDialog()
     val mainActivityViewModel by viewModel<MainActivityViewModel>()
     private val walletViewModel by viewModel<WalletViewModel>()
@@ -49,8 +55,8 @@ class StcFragment : BaseFragment() {
     val profilePref by inject<ProfilePref>()
     val walletVM by sharedViewModel<WalletVM>()
 
-    var maxTransactionValue: Double? = 0.0
-    var maxFeesValue: Double? = 0.0
+
+    var commisionModel: CommisionModel? = null
 
     private var walletValue: Double = 0.0
 
@@ -64,9 +70,11 @@ class StcFragment : BaseFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        getStc()
+
         initView()
 
-        rootview.tvTransactionFees.text = String.format(getString(R.string.the_transaction_fee_amount_is_1_15), "1.15%")
+        observeCommission()
 
         observeWalletValueUpdate()
 
@@ -74,8 +82,37 @@ class StcFragment : BaseFragment() {
 
         addEditTextWatcher()
 
-//        rootview.etPhoneNumberStc.setText(PrefsUtils.getUserInfo(requireContext()).phoneNumber)
+        onClicks()
+    }
 
+    private fun observeCommission() {
+        commisionViewModel.commisionFlow.observe(viewLifecycleOwner, Observer {
+            Timber.e("Observing Commission ${it}")
+
+            commisionModel = it
+            rootview.etAmountStc.hint = String.format(getString(R.string.max_transaction_value), it.maxTransactionValue.toString())
+
+            if (it.transactionValue ?: 0.0 == 0.0) {
+                rootview.tvTransactionFees.text = String.format(getString(R.string.the_transaction_fee_amount_is_1_15), it.commision.toString() + " %")
+                return@Observer
+            }
+
+            if (!it.allowTransaction) {
+                rootview.etAmountStc.error = String.format(getString(R.string.max_transaction_value), commisionModel?.maxTransactionValue?.toString().orEmpty())
+                rootview.etAmountStc.setText(commisionModel?.maxTransactionValue?.toString())
+                Handler(Looper.getMainLooper()).postDelayed({
+                    rootview.etAmountStc.error = null
+                }, 1000)
+                rootview.tvTransactionFees.text = String.format(getString(R.string.the_transaction_fee_amount_is_1_15),
+                        commisionModel?.maxFeesValue?.toString() + " ${getString(R.string.sar)}")
+                return@Observer
+            }
+            rootview.tvTransactionFees.text = String.format(getString(R.string.the_transaction_fee_amount_is_1_15), "${it.transactionAmountFees} ${getString(R.string.sar)}")
+        })
+
+    }
+
+    private fun onClicks() {
         btnTransferStc.setOnClickListener {
             ClickUtills.canClick {
                 if (validate()) {
@@ -83,27 +120,13 @@ class StcFragment : BaseFragment() {
                     activity?.let { activity ->
                         btnTransferStc.isEnabled = false
 
-                        NewStcConfirmationDialog(requireActivity()).showDialog(rootview.etConfirmPhoneNumberStc.text.toString(), amountAdded, transactionFees, {
+                        NewStcConfirmationDialog(requireActivity()).showDialog(rootview.etConfirmPhoneNumberStc.text.toString(), commisionModel, {
                             GlobalScope.launch(Dispatchers.Main) {
                                 walletViewModel.claimMoney(request)
                             }
                         }, {
                             btnTransferStc.isEnabled = true
                         })
-
-
-//                    BottomDialogConfirmationDialog.showDialog(
-//                            activity = activity,
-//                            icon = R.drawable.ic_stc,
-//                            title = activity.getString(R.string.withdraw_confirmation_title),
-//                            description = String.format(activity.getString(R.string.withdraw_confirmation_desc), rootview.etAmountStc.text.toString(), rootview.etPhoneNumberStc.text.toString()),
-//                            onYesClickCallback = {
-//
-//                            },
-//                            onNoClickCallback = {
-//                                btnTransferStc.isEnabled = true
-//                            }
-//                    )
                     }
                 }
             }
@@ -112,46 +135,18 @@ class StcFragment : BaseFragment() {
 
     private fun addEditTextWatcher() {
         rootview.etAmountStc.addMyCustomTextChangedListener {
-
-
-            if (it?.toString()?.isEmpty() == true) {
-                rootview.tvTransactionFees.text = String.format(getString(R.string.the_transaction_fee_amount_is_1_15), "1.15%")
-                return@addMyCustomTextChangedListener
-            }
-
-            amountAdded = it?.toString()?.toDoubleOrNull()
-
-            if ((amountAdded ?: 0.0) > (maxTransactionValue ?: 0.0)) {
-                rootview.etAmountStc.error = String.format(getString(R.string.max_transaction_value), maxTransactionValue?.toString().orEmpty())
-                rootview.etAmountStc.setText(maxTransactionValue?.toString())
-                transactionFees = maxFeesValue
-
-                Handler(Looper.getMainLooper()).postDelayed({
-                    rootview.etAmountStc.error = null
-                }, 1000)
-                rootview.tvTransactionFees.text = String.format(getString(R.string.the_transaction_fee_amount_is_1_15),
-                        maxFeesValue?.toString() + " ${getString(R.string.sar)}")
-                return@addMyCustomTextChangedListener
-            }
-
-
-            transactionFees = amountAdded?.times(.115)?.roundDecimal()
-
-
-
-            rootview.tvTransactionFees.text = String.format(getString(R.string.the_transaction_fee_amount_is_1_15),
-                    transactionFees?.toString() + " ${getString(R.string.sar)}")
-
-
+            commisionViewModel.transactionAmount.value = it?.toDoubleOrNull()
         }
     }
 
-    private fun handleTransactionFees() {
-        if (!isAdded) return
-        maxFeesValue = walletValue.times(.115).roundDecimal()
-        maxTransactionValue = (walletValue - (maxFeesValue ?: 0.0)).roundDecimal()
-        rootview.etAmountStc.hint = String.format(getString(R.string.max_transaction_value), maxTransactionValue?.toString().orEmpty())
+    fun getStc() {
+        model.getAvailableClaims().observe(viewLifecycleOwner, Observer {
+            stc = it.response.firstOrNull { it.name == getString(R.string.STC) }
+            commisionViewModel.commisionValue.value = stc?.commission
+            commisionViewModel.commisionVatValue.value = stc?.commissionVat
+        })
     }
+
 
     private fun initView() {
         etPhoneNumberStc?.setText(profilePref.getUserInfo().phoneNumber)
@@ -168,9 +163,11 @@ class StcFragment : BaseFragment() {
                 Status.LOADING -> showDialogLoading()
 
                 Status.SUCCESS -> {
+
                     walletValue = it.data?.response?.balance?.toDouble() ?: 0.0
+                    commisionViewModel.walletValue.value = walletValue
                     tv_wallet_value_wallet_stc?.text = walletValue.toString()
-                    handleTransactionFees()
+
                 }
 
                 else -> showErrorMsgDialog(it.message
@@ -198,8 +195,6 @@ class StcFragment : BaseFragment() {
             } catch (e: Exception) {
 
             }
-
-
 
             navigateToWallet()
         })

@@ -12,6 +12,7 @@ import android.util.Base64
 import android.webkit.URLUtil
 import android.widget.ImageView
 import base.shgardi.basestructure.utils.getRealPathFromURI
+import androidx.exifinterface.media.ExifInterface
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.target.CustomTarget
 import java.io.*

@@ -9,6 +9,7 @@ import android.view.View
 import android.view.Window
 import android.widget.Button
 import android.widget.RadioButton
+import android.widget.TextView
 import androidx.constraintlayout.widget.ConstraintLayout
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.mnasat.nashmi.courier.R
@@ -27,6 +28,8 @@ class AvailableServicesDialog(val activity: Activity) {
     private var radioButtonStc: RadioButton? = null
     var context: Context? = null
 
+    var textVat: TextView? = null
+
     init {
         init()
     }
@@ -44,6 +47,7 @@ class AvailableServicesDialog(val activity: Activity) {
         btnConfirm = dialog?.findViewById(R.id.btnConfirmService)
         radioButtonNcb = dialog?.findViewById(R.id.radioButtonNcb)
         radioButtonStc = dialog?.findViewById(R.id.radioButtonStc)
+        textVat = dialog?.findViewById(R.id.type_tip)
 
 
 
@@ -94,7 +98,10 @@ class AvailableServicesDialog(val activity: Activity) {
         if (stc?.isAvailable == false)
             cl_stc?.visibility = View.GONE
 
+        textVat?.text = String.format(context?.getString(R.string.transaction_fee).orEmpty(), stc?.commission?.toString()?.plus("%"))
+
         if (dialog?.isShowing == true) return
+
 
         if (!activity.isFinishing)
             if (!dialog?.isShowing!!)

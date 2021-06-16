@@ -63,14 +63,14 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
                         getString(R.string.no_internet_connection)
 
                     AlertDialog.Builder(this)
-                        .setMessage(msg)
-                        .setPositiveButton(R.string.retry) { p0, p1 ->
-                            prapareApp()
-                            p0.dismiss()
-                        }
-                        .setNegativeButton(R.string.close) { p0, p1 -> finish() }
-                        .create()
-                        .show()
+                            .setMessage(msg)
+                            .setPositiveButton(R.string.retry) { p0, p1 ->
+                                prapareApp()
+                                p0.dismiss()
+                            }
+                            .setNegativeButton(R.string.close) { p0, p1 -> finish() }
+                            .create()
+                            .show()
                 }
             }
 
@@ -100,7 +100,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     }
 
     private fun openCompleteProfileActivity(it: PrepareAppCompleteProfileAction) {
-        NewestCourierCompleteProfileActivity.start(this, it.mobile)
+        startActivity(Intent(this@SplashActivity, NewestCourierUpdateProfileActivity::class.java))
         finish()
     }
 

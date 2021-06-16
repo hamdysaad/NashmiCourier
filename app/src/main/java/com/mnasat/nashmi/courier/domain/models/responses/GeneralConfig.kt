@@ -35,6 +35,9 @@ class GeneralConfig {
     @SerializedName("showQuquePaymentMethod")
     var showPaymentType: Boolean = false
 
+
+    var useIntercomeChat: Boolean = false
+
     @SerializedName("forceUpdateDriverProfile")
     var forceUpdateDriverProfile: Boolean = false
 
@@ -42,6 +45,6 @@ class GeneralConfig {
     var squareSecrets: List<SquareSecret> = mutableListOf()
 
     companion object {
-        var instance: GeneralConfig = GeneralConfig()
+        var instance: GeneralConfig? = GeneralConfig()
     }
 }

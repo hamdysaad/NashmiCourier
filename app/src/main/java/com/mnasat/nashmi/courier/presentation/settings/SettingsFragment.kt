@@ -32,6 +32,7 @@ import com.mnasat.nashmi.courier.presentation.logout.LogoutDialog
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.fragment_settings.*
+import kotlinx.android.synthetic.main.fragment_settings.view.*
 import org.json.JSONObject
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -43,10 +44,16 @@ class SettingsFragment : BaseFragment() {
 
     private val runningOrderViewModel: RunningOrderViewModel by viewModel()
 
+
+
     private var remoteConfig: FirebaseRemoteConfig? = null
     private lateinit var model: SettingViewModel
     private lateinit var rootView: View
     private var driverAbout: String? = null
+
+   companion object{
+       var instance: SettingsFragment? = null
+   }
 
 
     override fun onCreateView(
@@ -78,6 +85,12 @@ class SettingsFragment : BaseFragment() {
                     Intent(requireActivity(), TutorialActivity::class.java)
                         .putExtra(TUTORIALS_BUNDLE, ARG_SETTING_TUTORIAL)
                 )
+
+            }
+        }
+        RxView.clicks(testNotificationsContainer).subscribe {
+            if (isAdded) {
+                TestNotificationActivity.startForResult(requireActivity())
 
             }
         }
@@ -146,6 +159,14 @@ class SettingsFragment : BaseFragment() {
 
     }
 
+     fun removeNotificationIcon() {
+        try {
+            rootView.iv_notifications_not_active?.isVisible = false
+        } catch (e: Exception) {
+        }
+    }
+
+
     private fun onLogoutClick() {
 
         runningOrderViewModel.getRunningOrdersLd().observe(viewLifecycleOwner) {
@@ -211,10 +232,7 @@ class SettingsFragment : BaseFragment() {
                 }
 
                 else -> activity?.let { it1 ->
-                    ToastUtils.showErrorToast(
-                        it1,
-                        it.message ?: getString(R.string.anErrorOccured)
-                    )
+                    ToastUtils.showErrorToast(it1, it.message ?: getString(R.string.anErrorOccured))
                 }
             }
         }

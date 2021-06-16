@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Bundle
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.observe
+import base.shgardi.basestructure.NetworkConstants
 import base.shgardi.basestructure.base.BaseFragment
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.model.CompleteProfileRequest
@@ -13,15 +14,16 @@ import base.shgardi.basestructure.utils.doToast
 import base.shgardi.basestructure.utils.setImage
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentPhotoWithIdBinding
+import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.AuthNavigationListener
+import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.CourierCompleteProfileViewModel
+import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.NewestCourierCompleteProfileActivity
 import org.koin.android.ext.android.inject
-import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 
 
 class PhotoWithIdFragment : BaseFragment<FragmentPhotoWithIdBinding>() {
     private var mListener: AuthNavigationListener? = null
     var courierRequest: CompleteProfileRequest? = CompleteProfileRequest()
     private var imageHandlerSelection: ImageHandlerSelection? = null
-    val viewModel by sharedViewModel<CourierCompleteProfileViewModel>()
 
     val profilePref by inject<ProfilePref>()
 
@@ -31,27 +33,32 @@ class PhotoWithIdFragment : BaseFragment<FragmentPhotoWithIdBinding>() {
     override fun initUI(savedInstanceState: Bundle?) {
 
 
-        if (courierRequest?.natilonalityWithProfileImage != null || profilePref.getUserInfo().natilonalityWithProfileImage?.isEmpty() == false) {
-            setImage(
-                if (courierRequest?.natilonalityWithProfileImage != null) courierRequest?.natilonalityWithProfileImage.toString() else
-                    profilePref.getUserInfo().natilonalityWithProfileImage,
-                binding.ivPhotoWithId,
-                requireContext()
-            )
-            handleButtonNationalityWithIdSelected()
-        }
-
 
         imageHandlerSelection = ImageHandlerSelection(this, binding.ivPhotoWithId, {
             courierRequest?.natilonalityWithProfileImage = compressBitmap(
-                requireContext(), imageHandlerSelection?.getSelectedAttachmentModel()?.toBitmap()
+                    requireContext(), imageHandlerSelection?.getSelectedAttachmentModel()?.toBitmap()
                     ?: return@ImageHandlerSelection
             )
             handleButtonNationalityWithIdSelected()
         })
 
-        viewModel.request.observe(viewLifecycleOwner) {
+        getMyViewModel()?.request?.observe(viewLifecycleOwner) {
             courierRequest = it
+
+            if (courierRequest?.natilonalityWithProfileImage != null || profilePref.getUserInfo().natilonalityWithProfileImage?.isEmpty() == false) {
+                setImage(
+                        if (courierRequest?.natilonalityWithProfileImage != null) {
+                            if (courierRequest?.natilonalityWithProfileImage?.toString()?.contains("com.mnasat.nashmi.courier") == false)
+                                NetworkConstants.getBaseUrl() + courierRequest?.natilonalityWithProfileImage.toString()
+                            else
+                                courierRequest?.natilonalityWithProfileImage.toString()
+                        } else
+                            profilePref.getUserInfo().natilonalityWithProfileImage,
+                        binding.ivPhotoWithId,
+                        requireContext()
+                )
+                handleButtonNationalityWithIdSelected()
+            }
         }
 
         binding.clUploadPhotoWithId.setOnClickListener {
@@ -61,7 +68,7 @@ class PhotoWithIdFragment : BaseFragment<FragmentPhotoWithIdBinding>() {
         binding.btnNextFrag.setOnClickListener {
             if (!validate()) return@setOnClickListener
 
-            viewModel.updateRequest(courierRequest)
+            getMyViewModel()?.updateRequest(courierRequest)
 
             mListener?.onNavigate()
         }
@@ -73,15 +80,15 @@ class PhotoWithIdFragment : BaseFragment<FragmentPhotoWithIdBinding>() {
 
     private fun handleButtonNationalityWithIdSelected() {
         binding.clUploadPhotoWithId.background = ContextCompat.getDrawable(
-            requireContext(),
-            R.drawable.bg_outrageous_orange_10
+                requireContext(),
+                R.drawable.bg_outrageous_orange_10
         )
         binding.tvUploadPhotoWithId.text = getString(R.string.retake_photo)
         binding.tvUploadPhotoWithId.setTextColor(
-            ContextCompat.getColor(
-                requireContext(),
-                R.color.white
-            )
+                ContextCompat.getColor(
+                        requireContext(),
+                        R.color.white
+                )
         )
         binding.tvUploadPhotoWithId.setCompoundDrawables(null, null, null, null)
     }
@@ -105,4 +112,11 @@ class PhotoWithIdFragment : BaseFragment<FragmentPhotoWithIdBinding>() {
         return true
     }
 
+    fun getMyViewModel(): CourierCompleteProfileViewModel? {
+        val activity = requireActivity()
+        if (activity is NewestCourierCompleteProfileActivity)
+            return activity.getCompleteProfileViewModel()
+
+        return null
+    }
 }

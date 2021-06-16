@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.notifications
 
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -35,7 +36,7 @@ class NotificationsFragment : BaseFragment(),
     override fun onCreateView(
             inflater: LayoutInflater, container: ViewGroup?,
             savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         rootView = inflater.inflate(R.layout.fragment_notifications, container, false)
 
 
@@ -68,9 +69,7 @@ class NotificationsFragment : BaseFragment(),
 
                     },
                     onDisconnected = {
-                        include_no_internet_notifications_fragment.visibility = View.GONE
-                        rv_notifications_fragments.visibility = View.GONE
-                        include_no_internet_notifications_fragment.visibility = View.VISIBLE
+                       startActivity(Intent(requireActivity(),NoInternetConnection::class.java))
                     })
         }
 
@@ -83,13 +82,13 @@ class NotificationsFragment : BaseFragment(),
             hideDialogLoading()
 
             if (it.isEmpty()) {
-                include_no_internet_notifications_fragment.visibility = View.VISIBLE
+                include_no_notifications_fragment.visibility = View.VISIBLE
                 rv_notifications_fragments.visibility = View.GONE
                 return@Observer
             }
             Timber.d( "size %s", it.size)
             mAdapterNotification.setNotifications(it)
-            include_no_internet_notifications_fragment.visibility = View.GONE
+            include_no_notifications_fragment.visibility = View.GONE
             rv_notifications_fragments.visibility = View.VISIBLE
         })
 

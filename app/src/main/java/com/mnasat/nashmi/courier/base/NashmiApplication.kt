@@ -11,6 +11,7 @@ import android.content.Context
 import android.os.Build
 import androidx.annotation.RequiresApi
 import base.shgardi.basestructure.App_base.data.ApiConstants
+import base.shgardi.basestructure.intercom.initIntercom
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.MapsInitializer
 import com.instabug.library.Instabug
@@ -63,12 +64,11 @@ class NashmiApplication : LifecycleApp() {
         subscribeMainTopic()
         scheduleNetworkAlarmJob()
         addGeneralizedRxErrorHandler()
-        initInstaBug()
         integrateWithInterCome()
     }
 
     private fun integrateWithInterCome() {
-        Intercom.initialize(this, INTERCOM_API_KEY, INTERCOM_APP_ID)
+        initIntercom(INTERCOM_API_KEY, INTERCOM_APP_ID,this)
     }
 
     private fun addGeneralizedRxErrorHandler() {
@@ -76,13 +76,7 @@ class NashmiApplication : LifecycleApp() {
         }
     }
 
-    private fun initInstaBug() {
-        Instabug.Builder(this, INSTABUG_ID)
-            .setInvocationEvents(
-                InstabugInvocationEvent.SHAKE
-            )
-            .build()
-    }
+
 
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private fun scheduleNetworkAlarmJob() {

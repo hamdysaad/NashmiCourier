@@ -431,11 +431,11 @@
     <string name="_100_200_sar">100-200 SAR</string>
     <string name="_200_400_sar">200- 400 SAR</string>
     <string name="more_than_400_sar">More than 400 SAR</string>
-    <string name="transaction_fee">Transaction fee(1.15%)</string>
+    <string name="transaction_fee">Transaction fee %s</string>
     <string name="no_transaction_fee">No transaction fees</string>
     <string name="the_transaction_fee_amount_is_1_15">The transaction fee amount is %s </string>
     <string name="max_transaction_value">Maximum transaction value is %s SAR</string>
-    <string name="in_addition_to_transaction_fees">In addition to Transaction Fees 1.5%</string>
+    <string name="in_addition_to_transaction_fees">In addition to Transaction Fees %s</string>
     <string name="final_withdrawal_amount">Final withdrawal amount</string>
     <string name="confirm_withdrawal">Confirm withdrawal</string>
     <string name="stc_wallet_no">Stc Wallet number</string>

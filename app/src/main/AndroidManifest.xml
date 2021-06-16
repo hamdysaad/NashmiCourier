@@ -171,6 +171,7 @@
         <activity android:name=".presentation.authentications.login.CourierLoginWithPasswordActivity"/>
         <activity android:name=".presentation.base.CourierBaseLoginActivity"/>
         <activity android:name=".presentation.authentications.createaccount.CourierCreateAccountVerificationActivity"/>
+        <activity android:name=".enhance_auth.auth.courierCompleteProfile.update_profile.NewestCourierUpdateProfileActivity"/>
 
 
         <receiver android:name=".base.socket.recievers.BatteryReceiver">

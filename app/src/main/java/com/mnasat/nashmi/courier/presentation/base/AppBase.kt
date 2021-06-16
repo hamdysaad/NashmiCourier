@@ -9,6 +9,8 @@ import base.shgardi.basestructure.App_base.data.LogoutCallback
 import base.shgardi.basestructure.base.FlavorType
 import base.shgardi.basestructure.huawei.push_notification.PushNotificationHandler
 import base.shgardi.basestructure.localization.LocaleHelper
+import com.instabug.library.Instabug
+import com.instabug.library.invocation.InstabugInvocationEvent
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.di.coin.appModule
 import com.mnasat.nashmi.courier.di.coin.repoModule
@@ -23,6 +25,10 @@ import timber.log.Timber
 
 open  class AppBase : App() {
 
+    override fun openInstabug() {
+        Instabug.show()
+    }
+
     override fun generateFcmToken(context: Context, callback: (String?) -> Unit ) = FCMManager.prepareFCMToken(callback = callback)
 
     private val logoutUtils by inject<LogoutUtils>()
@@ -30,6 +36,7 @@ open  class AppBase : App() {
 
     override fun onCreate() {
         super.onCreate()
+        initInstaBug()
 
         Timber.e(ApiConstants.getBaseUrl())
 
@@ -76,5 +83,10 @@ open  class AppBase : App() {
     override fun attachBase(base: Context?): Context? {
         return LocaleHelper.onAttach(base, AppCompatDelegate.getDefaultNightMode())
     }
-
+    private fun initInstaBug() {
+        Instabug.Builder(this, INSTABUG_ID)
+                .setInvocationEvents(
+                        InstabugInvocationEvent.SHAKE)
+                .build()
+    }
 }

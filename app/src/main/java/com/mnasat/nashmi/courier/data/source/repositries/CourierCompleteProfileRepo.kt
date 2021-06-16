@@ -46,28 +46,28 @@ class CourierCompleteProfileRepo(
                         .addFormDataPart("gender", request?.gender ?: "")
                         .addFormDataPart("areaId", request?.areaId?.toString() ?: "")
                         .addFormDataPart("cityId", request?.cityId?.toString() ?: "")
-                        .addFormDataPart(
-                            "licenceImage",
-                            request?.licenceImage?.name,
-                            RequestBody.create(MultipartBody.FORM, request?.licenceImage)
-                        )
+//                        .addFormDataPart(
+//                            "licenceImage",
+//                            request?.licenceImage?.name,
+//                            RequestBody.create(MultipartBody.FORM, request?.natilonalityWithProfileImage)
+//                        )
                         .addFormDataPart(
                             "natilonalityWithProfileImage",
                             request?.natilonalityWithProfileImage?.name,
                             RequestBody.create(
                                 MultipartBody.FORM,
-                                request?.natilonalityWithProfileImage
+                                request?.natilonalityWithProfileImage!!
                             )
                         )
                         .addFormDataPart(
                             "nationalityImage",
                             request?.nationalityImage?.name,
-                            RequestBody.create(MultipartBody.FORM, request?.nationalityImage)
+                            RequestBody.create(MultipartBody.FORM, request?.nationalityImage!!)
                         )
                         .addFormDataPart(
                             "profileImage",
                             request?.profileImage?.name,
-                            RequestBody.create(MultipartBody.FORM, request?.profileImage)
+                            RequestBody.create(MultipartBody.FORM, request?.profileImage!!)
                         )
                 } catch (e: Exception) {
 

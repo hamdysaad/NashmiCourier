@@ -163,11 +163,6 @@ class ChatViewModel(val repo: ChatFragmentRepo) : ViewModel() {
 
         messagesResList.add(msgResponse)
 
-
-        if (msgResponse.message == "")
-            return receivedMessage
-
-
         when (msgResponse.type) {
             MessageResponse.TEXT -> {
                 val senderType =
