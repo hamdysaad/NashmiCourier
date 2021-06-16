@@ -13,7 +13,7 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.models.OrderType
-import com.mnasat.nashmi.courier.model.newRunningOrders.Response
+import com.mnasat.nashmi.courier.domain.models.responses.NewRunningOrdersResponse
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
 import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
@@ -24,7 +24,7 @@ import com.shuhart.stepview.StepView
 import kotlinx.android.synthetic.main.item_running_oder.view.*
 import java.util.*
 
-class RunningOrdersAdapter(private var orders: MutableList<Response>?,
+class RunningOrdersAdapter(private var orders: MutableList<NewRunningOrdersResponse>?,
                            private var mContext: Context,
                            private var chatUnreadMessagesEventSingle: ChatUnreadMessagesEventSingle,
                            private var lifecycleOwner: LifecycleOwner,
@@ -160,7 +160,7 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
 
     }
 
-    private fun shouldHideInvoice(item: Response?): Boolean {
+    private fun shouldHideInvoice(item: NewRunningOrdersResponse?): Boolean {
         if (item?.orderType in listOf(OrderType.MERCHANT, OrderType.PACKAGE, OrderType.SERVE, OrderType.FOOD, OrderType.INTEGRATION, OrderType.SYSTEM_INTEGRATION, OrderType.SYSTEM_INTEGRATION_CASH, OrderType.SYSTEM_INTEGRATION_SILENT, OrderType.SYSTEM_INTEGRATION_CASH_SILENT)
                 || item?.isInvoiceIssued == true)
             return true

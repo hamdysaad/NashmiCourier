@@ -9,12 +9,12 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.model.orders_per_day.Response
+import com.mnasat.nashmi.courier.domain.models.responses.OrdersPerDayResponse
 import kotlinx.android.synthetic.main.my_wallet_list_item.view.*
 import java.util.*
 
 
-class BalancePerDayAdapter(var list: ArrayList<Response>, var mContext: Context, internal var onItemClickListener: OnItemClickListener)
+class BalancePerDayAdapter(var list: ArrayList<OrdersPerDayResponse?>, var mContext: Context, internal var onItemClickListener: OnItemClickListener)
          : RecyclerView.Adapter<BalancePerDayAdapter.ViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): BalancePerDayAdapter.ViewHolder {
@@ -27,11 +27,11 @@ class BalancePerDayAdapter(var list: ArrayList<Response>, var mContext: Context,
     @SuppressLint("SetTextI18n")
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         if (list.isNotEmpty()){
-            holder.tvHashName.text = list[position].orderNumber
-            holder.tvOrderStatus.text = list[position].orderStatusValue
-            holder.tvPickupLocation.text = list[position].pickupLocationDetails
-            holder.tvDropOffLocation.text = list[position].dropOffLocationDetails
-            holder.tvPrice.text ="" + list[position].deliveryFee + " " +mContext.getString(R.string.sar)
+            holder.tvHashName.text = list[position]?.orderNumber
+            holder.tvOrderStatus.text = list[position]?.orderStatusValue
+            holder.tvPickupLocation.text = list[position]?.pickupLocationDetails
+            holder.tvDropOffLocation.text = list[position]?.dropOffLocationDetails
+            holder.tvPrice.text ="" + list[position]?.deliveryFee + " " +mContext.getString(R.string.sar)
         }
     }
 

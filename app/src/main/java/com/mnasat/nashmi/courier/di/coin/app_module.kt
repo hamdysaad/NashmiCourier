@@ -15,7 +15,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.LogoutUtils
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.presentation.base.EventLiveDataSingle
-import com.mnasat.nashmi.courier.revamp.order.OrderProcess
+import com.mnasat.nashmi.courier.domain.usecases.orderprocess.OrderProcess
 import org.koin.core.module.Module
 import org.koin.dsl.module
 

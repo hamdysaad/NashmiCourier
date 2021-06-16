@@ -9,8 +9,8 @@ import com.mnasat.nashmi.courier.domain.models.responses.LoginResponse
 import com.mnasat.nashmi.courier.presentation.ResponseListener
 import com.mnasat.nashmi.courier.data.source.repositries.SplashScreenRepository
 import com.mnasat.nashmi.courier.presentation.utiles.TIMEOUT
-import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionRequest
-import com.mnasat.nashmi.repo.remote.retrofit.dto.checkSession.CheckSessionResponse
+import com.mnasat.nashmi.courier.domain.models.requests.CheckSessionRequest
+import com.mnasat.nashmi.courier.domain.models.responses.GetCheckSessionResponse
 import kotlinx.coroutines.withTimeout
 import org.koin.core.KoinComponent
 import org.koin.core.inject
@@ -61,7 +61,7 @@ class PendingActivityViewModel() : ViewModel(), ResponseListener, KoinComponent 
 
 
 
-    suspend fun checkSession(): Response<CheckSessionResponse> {
+    suspend fun checkSession(): Response<GetCheckSessionResponse> {
         val request = CheckSessionRequest()
         request.refreshToken = auth.getRefreshToken() ?: ""
         return withTimeout(TIMEOUT) {

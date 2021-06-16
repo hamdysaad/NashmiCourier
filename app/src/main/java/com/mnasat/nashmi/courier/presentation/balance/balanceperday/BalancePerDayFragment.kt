@@ -10,7 +10,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.model.orders_per_day.Response
+import com.mnasat.nashmi.courier.domain.models.responses.OrdersPerDayResponse
 import com.mnasat.nashmi.courier.presentation.balance.BalanceViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
 import com.mnasat.nashmi.courier.presentation.utiles.ORDER_DATE
@@ -35,7 +35,7 @@ class BalancePerDayFragment : androidx.fragment.app.Fragment(), BalancePerDayAda
     private var layoutManager: androidx.recyclerview.widget.RecyclerView.LayoutManager? = null
     private var balancePerDayAdapter: BalancePerDayAdapter? = null
     private lateinit var viewModel: BalanceViewModel
-    private var balanceList = ArrayList<Response>()
+    private var balanceList = ArrayList<OrdersPerDayResponse?>()
     private var orderDate = ""
 
 
@@ -65,10 +65,10 @@ class BalancePerDayFragment : androidx.fragment.app.Fragment(), BalancePerDayAda
         viewModel.orderPerDayResponseLiveData.observe(viewLifecycleOwner, Observer {
             if (it != null) {
                 balanceList.clear()
-                balanceList.addAll(it.response)
+                balanceList.addAll(it.response!!)
                 balancePerDayAdapter?.notifyDataSetChanged()
                 when {
-                    it.response.isEmpty() -> {
+                    it.response?.isEmpty() == true -> {
                         noDataContainer?.visibility = View.VISIBLE
                         container?.visibility = View.GONE
                     }

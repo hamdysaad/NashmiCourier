@@ -9,7 +9,7 @@ import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.RadioButton
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.model.OrderCancelReason
+import com.mnasat.nashmi.courier.presentation.models.OrderCancelReason
 
 
 class CancellationReasonAdapter(

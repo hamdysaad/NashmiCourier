@@ -18,26 +18,24 @@ import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentOrderPanelBinding
-import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
-import com.mnasat.nashmi.courier.model.queue.QueueItem
-import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
-import com.mnasat.nashmi.courier.presentation.utiles.ListItemsUtils
-import com.mnasat.nashmi.courier.presentation.models.OrderModel
+import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
+import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
+import com.mnasat.nashmi.courier.presentation.models.OrderModel
+import com.mnasat.nashmi.courier.presentation.utiles.ListItemsUtils
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.HIGHEST_PRICE
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.NEARBY
-import com.mnasat.nashmi.courier.ui.multiple.other.setTapsBackground
-import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.VibrationUtils
-import com.mnasat.nashmi.courier.presentation.utiles.checkInternet
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import com.mnasat.nashmi.courier.ui.multiple.other.setTapsBackground
 import kotlinx.android.synthetic.main.fragment_order_panel.*
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import timber.log.Timber
 
 
-class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(), ListQueueAdapter.OnListQueueOrdersItemClickListener {
+class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() {
 
     val profilePref by inject<ProfilePref>()
     private var currentLatLng: Location? = null
@@ -53,7 +51,6 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
 
 
     private lateinit var mAdapter: OrderPanelAdapter
-    private var queue = ArrayList<QueueItem>()
     private var filterType = NEARBY
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -131,7 +128,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
                     Status.LOADING -> {}
 
                     Status.SUCCESS -> {
-                        switchConnect(!it.data?.response.isNullOrEmpty(), isOn)
+                        switchConnect(!it.data?.newRunningOrdersResponse.isNullOrEmpty(), isOn)
                     }
 
                     else -> ToastUtils.showErrorToast(requireActivity(), it.message
@@ -335,28 +332,6 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>(),
                 refresh()
             }
         }
-
-    }
-
-    override fun onListQueueOrdersItemClick(position: Int) {
-
-
-        checkInternetConnection {
-
-        }
-
-        if (!checkInternet(requireContext())) {
-            return
-        }
-
-        if (queue.isEmpty())
-            return
-
-        if (position >= queue.size)
-            return
-
-        navigateToMapOrderDetails(queue[position].id, queue[position].deliveryFee)
-
 
     }
 

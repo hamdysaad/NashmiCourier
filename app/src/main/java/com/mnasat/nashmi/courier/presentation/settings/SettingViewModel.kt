@@ -7,7 +7,7 @@ import base.shgardi.basestructure.data_layer.Resource
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.data.remote.ApiManager
 import com.mnasat.nashmi.courier.domain.models.responses.LoginResponse
-import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
+import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
 import com.mnasat.nashmi.courier.presentation.utiles.REFRESH_TOKEN
 import com.mnasat.nashmi.courier.presentation.utiles.USER_ACCESS_TOKEN
 import io.reactivex.android.schedulers.AndroidSchedulers

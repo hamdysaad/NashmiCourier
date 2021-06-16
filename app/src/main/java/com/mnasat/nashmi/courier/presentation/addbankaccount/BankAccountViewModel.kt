@@ -6,12 +6,13 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.mnasat.nashmi.courier.data.source.repositries.BankAccountRepo
 import com.mnasat.nashmi.courier.presentation.ResponseListener
-import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.BankAccountModel
-import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.CreateBankAccountResponse
-import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.GetBankAccountsResponse
-import com.mnasat.nashmi.courier.model.bank_account.set_bank_acc_primary.SetBankAccAsPrimaryModel
-import com.mnasat.nashmi.courier.model.bank_account.set_bank_acc_primary.SetBankAccAsPrimaryResponse
+import com.mnasat.nashmi.courier.domain.models.requests.CreateBankAccountRequest
+import com.mnasat.nashmi.courier.domain.models.responses.GetCreateBankAccountResponse
+import com.mnasat.nashmi.courier.domain.models.responses.GetBankAccountsResponse
+import com.mnasat.nashmi.courier.domain.models.requests.SetBankAccAsPrimaryModel
+import com.mnasat.nashmi.courier.domain.models.responses.GetMakeBankAsPrimaryResponse
 import com.mnasat.nashmi.courier.domain.models.responses.BanksListResponse
+import com.mnasat.nashmi.courier.domain.models.responses.CreateBankAccountResponse
 import com.mnasat.nashmi.courier.presentation.utiles.OBSERVALABL_INITIAL_VALUE
 import com.mnasat.nashmi.courier.presentation.utiles.default
 import retrofit2.Response
@@ -22,7 +23,7 @@ class BankAccountViewModel : ViewModel() {
     val state = MutableLiveData<String>().default(OBSERVALABL_INITIAL_VALUE)
     val message = MutableLiveData<String>()
     var bankAccountLiveData =
-        MutableLiveData<com.mnasat.nashmi.courier.model.bank_account.create_bank_account.Response>()
+        MutableLiveData<CreateBankAccountResponse>()
     var bankAccountError = MutableLiveData<String>()
     var getBankAccountsLiveData = MutableLiveData<GetBankAccountsResponse>()
 
@@ -30,15 +31,15 @@ class BankAccountViewModel : ViewModel() {
         repository = BankAccountRepo().instance
     }
 
-    fun createBankAccount(request: BankAccountModel): MutableLiveData<com.mnasat.nashmi.courier.model.bank_account.create_bank_account.Response> {
+    fun createBankAccount(request: CreateBankAccountRequest): MutableLiveData<CreateBankAccountResponse> {
         repository!!.createBankAccount(request, object : ResponseListener {
             override fun onFailure() {
 
             }
 
             override fun onSuccess(response: Response<*>) {
-                val bankAccountResponse = response.body() as CreateBankAccountResponse
-                bankAccountLiveData.postValue(bankAccountResponse.response)
+                val bankAccountResponse = response.body() as GetCreateBankAccountResponse
+                bankAccountLiveData.postValue(bankAccountResponse.createBankAccountResponse)
             }
 
             override fun onFailure(response: Response<*>) {
@@ -57,7 +58,7 @@ class BankAccountViewModel : ViewModel() {
         repository!!.deleteBankAccount(request)
     }
 
-    var primaryLiveData: LiveData<SetBankAccAsPrimaryResponse> =
+    var primaryLiveData: LiveData<GetMakeBankAsPrimaryResponse> =
         repository!!.primaryBankAccountLiveData
 
     fun setPrimaryBankAccount(bankId: String) {

@@ -9,7 +9,7 @@ import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.models.GeneralConfig
+import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.models.PaymentType
 import com.mnasat.nashmi.courier.databinding.NewItemQueueOrderBinding

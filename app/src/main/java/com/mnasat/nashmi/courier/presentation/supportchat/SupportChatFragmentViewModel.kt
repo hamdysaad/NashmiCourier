@@ -3,11 +3,11 @@ package com.mnasat.nashmi.courier.presentation.supportchat
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.mnasat.nashmi.courier.presentation.models.ChatTypes
-import com.mnasat.nashmi.courier.model.markAsRead.MarkAsReadRequest
+import com.mnasat.nashmi.courier.domain.models.requests.MarkMessageAsReadRequest
 import com.mnasat.nashmi.courier.data.remote.ApiManager
 import com.mnasat.nashmi.courier.presentation.models.Message
 import com.mnasat.nashmi.courier.presentation.utiles.SUCCESS
-import com.mnasat.nashmi.model.chat_support.chat_sessions.Response
+import com.mnasat.nashmi.courier.domain.models.responses.ChatSessionsResponse
 
 import com.mnasat.nashmi.courier.presentation.models.SenderType
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTime
@@ -28,7 +28,7 @@ class SupportChatFragmentViewModel : ViewModel() {
     val errorMessage = MutableLiveData<String>()
 
 
-    fun getChat(chatSessionId: Response) {
+    fun getChat(chatSessionId: ChatSessionsResponse) {
         if (chatSessionId.id.isEmpty())
             return
 
@@ -99,7 +99,7 @@ class SupportChatFragmentViewModel : ViewModel() {
     fun markAsRead(sessionId: String) {
         try {
             GlobalScope.launch(Dispatchers.Main) {
-                val request = MarkAsReadRequest(sessionId)
+                val request = MarkMessageAsReadRequest(sessionId)
                 val response = withTimeout(TIMEOUT) {
                     ApiManager().networkInterface.markAsReadAsync(request).await()
                 }

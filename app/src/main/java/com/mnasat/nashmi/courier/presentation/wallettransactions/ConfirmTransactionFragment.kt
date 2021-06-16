@@ -9,8 +9,8 @@ import androidx.lifecycle.Observer
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.wallet.WalletVM
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item
-import com.mnasat.nashmi.courier.model.userClaimRequest.UserClaimRequest
+import com.mnasat.nashmi.courier.domain.models.responses.BankItem
+import com.mnasat.nashmi.courier.domain.models.requests.UserClaimRequest
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.dialog.CLAIM_FAILED
@@ -37,7 +37,7 @@ class ConfirmTransactionFragment : BaseFragment() {
     lateinit var request: UserClaimRequest
     private var walletValue: Double = 0.0
     var amount = ""
-    var chosenBank: Item? = null
+    var chosenBank: BankItem? = null
     private val walletViewModel by viewModel<WalletViewModel>()
     var showDialog = false
     lateinit var rootview: View
@@ -177,9 +177,9 @@ class ConfirmTransactionFragment : BaseFragment() {
 
     private fun getPassedArgs() {
         chosenBank = try {
-            arguments?.getParcelable<Item>("chosenBank")
+            arguments?.getParcelable<BankItem>("chosenBank")
         } catch (e: Exception) {
-            Item()
+            BankItem()
         }
     }
 

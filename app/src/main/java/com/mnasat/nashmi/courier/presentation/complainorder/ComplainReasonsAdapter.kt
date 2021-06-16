@@ -1,9 +1,9 @@
 package com.mnasat.nashmi.courier.presentation.complainorder
 
 import android.content.Context
-import com.mnasat.nashmi.courier.model.complain_reasons.Response
+import com.mnasat.nashmi.courier.domain.models.responses.ComplainReasonsResponse
 
-class ComplainReasonsAdapter(context: Context, reasons: List<Response>, mListener: OnRadiobuttonItemClick) : RadioAdapter<Response>(context, reasons, mListener) {
+class ComplainReasonsAdapter(context: Context, reasons: List<ComplainReasonsResponse>, mListener: OnRadiobuttonItemClick) : RadioAdapter<ComplainReasonsResponse>(context, reasons, mListener) {
 
     override fun onBindViewHolder(viewHolder: ViewHolder, position: Int) {
         super.onBindViewHolder(viewHolder, position)

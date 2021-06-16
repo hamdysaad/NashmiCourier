@@ -64,10 +64,10 @@
                         <include
                             android:id="@+id/include_view_tool_bar"
                             layout="@layout/close_order_toolbar"
-                            app:order="@{order}"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent" />
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:order="@{order}" />
 
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/headerContainer"
@@ -179,7 +179,6 @@
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintStart_toEndOf="@+id/linearLayout5"
                                 app:layout_constraintTop_toTopOf="parent">
-
 
 
                                 <androidx.appcompat.widget.AppCompatImageView
@@ -697,8 +696,8 @@
                                 android:layout_marginEnd="@dimen/_30sdp"
                                 android:background="@drawable/snow_border_bg"
                                 android:gravity="center"
-                                android:text="@{activity.setNotes()}"
                                 android:padding="@dimen/_5sdp"
+                                android:text="@{activity.setNotes()}"
                                 android:textColor="@color/outerspace"
                                 android:textSize="@dimen/_13ssp"
                                 android:textStyle="normal"
@@ -897,7 +896,6 @@
 
                                     <androidx.appcompat.widget.AppCompatTextView
                                         android:id="@+id/text_price"
-                                        android:visibility="gone"
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
                                         android:layout_marginEnd="15dp"
@@ -905,6 +903,7 @@
                                         android:textColor="@color/black"
                                         android:textSize="@dimen/_13ssp"
                                         android:textStyle="bold"
+                                        android:visibility="gone"
                                         app:layout_constraintBottom_toBottomOf="parent"
                                         app:layout_constraintEnd_toEndOf="parent"
                                         app:layout_constraintTop_toTopOf="parent" />

@@ -3,9 +3,9 @@ package com.mnasat.nashmi.courier.data.source.repositries
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
-import com.mnasat.nashmi.courier.model.my_orders.Item
 import com.mnasat.nashmi.courier.data.remote.ApiManager
 import com.mnasat.nashmi.courier.domain.AbstractPagingSource
+import com.mnasat.nashmi.courier.domain.models.responses.OrderItem
 import kotlinx.coroutines.flow.Flow
 
 
@@ -22,19 +22,19 @@ class MyOrdersRepo {
         }
 
 
-    fun getOrderList(): Flow<PagingData<Item>> {
+    fun getOrderList(): Flow<PagingData<OrderItem>> {
         return Pager(
             config = PagingConfig(pageSize = 10, enablePlaceholders = false),
             pagingSourceFactory = {
-                object : AbstractPagingSource<Item>() {
+                object : AbstractPagingSource<OrderItem>() {
 
                     override val startPageIndex: Int
                         get() = 1
 
-                    override suspend fun fetchData(PageIndex: Int, PageSize: Int): List<Item> {
+                    override suspend fun fetchData(PageIndex: Int, PageSize: Int): List<OrderItem> {
                         val response =
                             ApiManager().networkInterface.getMyOrders(PageIndex, PageSize).await()
-                        return response.body()?.response?.items!!
+                        return response.body()?.response?.orderItems!!
                     }
 
                 }.getPagingSource()

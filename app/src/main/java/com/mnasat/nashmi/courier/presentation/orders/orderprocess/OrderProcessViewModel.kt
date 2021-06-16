@@ -5,12 +5,12 @@ import androidx.lifecycle.Transformations
 import androidx.lifecycle.ViewModel
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
-import com.mnasat.nashmi.courier.model.ShowUserConfirmedModel
+import com.mnasat.nashmi.courier.presentation.models.ShowUserConfirmedModel
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
-import com.mnasat.nashmi.courier.model.rate.RateUserResponse
+import com.mnasat.nashmi.courier.domain.models.responses.RateUserResponse
 import com.mnasat.nashmi.courier.presentation.models.OrderItemModel
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
-import com.mnasat.nashmi.courier.revamp.order.OrderProcess
+import com.mnasat.nashmi.courier.domain.usecases.orderprocess.OrderProcess
 import com.mnasat.nashmi.courier.data.source.repositries.OrderRepo
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import kotlinx.coroutines.Job

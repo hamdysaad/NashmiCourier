@@ -5,7 +5,7 @@ import base.shgardi.basestructure.data_layer.ApiResponse
 import base.shgardi.basestructure.data_layer.ContextProviders
 import base.shgardi.basestructure.data_layer.NetworkBoundResource
 import base.shgardi.basestructure.data_layer.Resource
-import com.mnasat.nashmi.courier.model.old_order_details.OldOrderDetails
+import com.mnasat.nashmi.courier.domain.models.responses.GetOldOrderDetailsResponse
 import com.mnasat.nashmi.courier.data.remote.BaseRepository
 import com.mnasat.nashmi.courier.data.remote.ApiService
 import com.mnasat.nashmi.courier.presentation.models.*
@@ -38,8 +38,8 @@ class InvoiceOrderRepo(
     }
 
     private fun getOldOrderDetails(orderId: String): LiveData<Resource<FinalOrderDet?>> {
-        return object : NetworkBoundResource<FinalOrderDet?, OldOrderDetails?>(contextProviders) {
-            override fun createCall(): LiveData<ApiResponse<OldOrderDetails?>> {
+        return object : NetworkBoundResource<FinalOrderDet?, GetOldOrderDetailsResponse?>(contextProviders) {
+            override fun createCall(): LiveData<ApiResponse<GetOldOrderDetailsResponse?>> {
                 return apiService.getOldOrdersDetails(orderId)
             }
 
@@ -47,16 +47,16 @@ class InvoiceOrderRepo(
                 return itemsData
             }
 
-            override fun saveCallResult(item: OldOrderDetails?) {
+            override fun saveCallResult(item: GetOldOrderDetailsResponse?) {
                 itemsData = parseOldOrderDetailsResponse(item)
             }
 
         }.asLiveData()
     }
 
-    fun parseOldOrderDetailsResponse(response: OldOrderDetails?): FinalOrderDet {
+    fun parseOldOrderDetailsResponse(response: GetOldOrderDetailsResponse?): FinalOrderDet {
         val new = FinalOrderDet()
-        val old = response?.response
+        val old = response?.oldOrderDetailsResponse
 
         val oldOrder = old?.order
         val oldUser = old?.user

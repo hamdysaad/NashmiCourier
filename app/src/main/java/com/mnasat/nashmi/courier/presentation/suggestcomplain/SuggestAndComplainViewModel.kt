@@ -4,10 +4,10 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.mnasat.nashmi.courier.presentation.ResponseListener
-import com.mnasat.nashmi.courier.model.complain_reasons.ComplainReasonsResponse
+import com.mnasat.nashmi.courier.domain.models.responses.GetComplainReasonsResponse
 import com.mnasat.nashmi.courier.domain.models.requests.ComplainsRequest
 import com.mnasat.nashmi.courier.domain.models.responses.GetComplainsResponse
-import com.mnasat.nashmi.courier.model.orders_id.GetOrdersIdResponse
+import com.mnasat.nashmi.courier.domain.models.responses.GetOrdersIdResponse
 import com.mnasat.nashmi.courier.data.source.repositries.SuggestAndComplainRepo
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -112,7 +112,7 @@ class SuggestAndComplainViewModel : ViewModel() {
     }
 
 
-    var complainReasonsLiveData : LiveData<ComplainReasonsResponse> = helpRepo!!.complainReasonsLiveData
+    var getComplainReasonsLiveData : LiveData<GetComplainReasonsResponse> = helpRepo!!.getComplainReasonsLiveData
     fun getComplainReasonsList(orderType: Int){
         helpRepo!!.getComplainReasonsList(orderType)
     }

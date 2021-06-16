@@ -11,7 +11,7 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.model.orders_per_year.Response
+import com.mnasat.nashmi.courier.domain.models.responses.OrdersPerYearResponse
 import com.mnasat.nashmi.courier.presentation.balance.BalanceViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.extractDate
 import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
@@ -40,7 +40,7 @@ class BalancePerWeekFragment : androidx.fragment.app.Fragment(),
     }
 
     private var layoutManager: RecyclerView.LayoutManager? = null
-    private var balanceList = ArrayList<Response>()
+    private var balanceList = ArrayList<OrdersPerYearResponse>()
     private var myBalanceAdapter: BalancePerWeekAdapter? = null
     private lateinit var viewModel: BalanceViewModel
 
@@ -80,10 +80,10 @@ class BalancePerWeekFragment : androidx.fragment.app.Fragment(),
         viewModel.orderPerWeekResponseLiveData.observe(viewLifecycleOwner, Observer {
             if (it != null) {
                 balanceList.clear()
-                balanceList.addAll(it.response)
+                balanceList.addAll(it.response!!)
                 myBalanceAdapter?.notifyDataSetChanged()
                 when {
-                    it.response.isEmpty() -> {
+                    it.response?.isEmpty() == true -> {
                         noDataContainer?.visibility = View.VISIBLE
                         container?.visibility = View.GONE
                     }

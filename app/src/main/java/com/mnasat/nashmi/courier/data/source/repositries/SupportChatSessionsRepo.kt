@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.data.source.repositries
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.mnasat.nashmi.courier.data.remote.ApiManager
-import com.mnasat.nashmi.courier.model.chat_support.chat_sessions.ChatSessionsResponse
+import com.mnasat.nashmi.courier.domain.models.responses.GetChatSessionsResponse
 import io.reactivex.Observer
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.Disposable
@@ -13,14 +13,14 @@ import retrofit2.Response
 
 class SupportChatSessionsRepo {
 
-    var _chatSessionsListLiveData: MutableLiveData<ChatSessionsResponse> = MutableLiveData()
-    var chatSessionsLiveData: LiveData<ChatSessionsResponse> = _chatSessionsListLiveData
+    var _Get_chatSessionsListLiveData: MutableLiveData<GetChatSessionsResponse> = MutableLiveData()
+    var getChatSessionsLiveData: LiveData<GetChatSessionsResponse> = _Get_chatSessionsListLiveData
 
     fun getChatSessionsList() {
         ApiManager().networkInterface.getChatSessions()
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
-            .subscribe(object : Observer<Response<ChatSessionsResponse>> {
+            .subscribe(object : Observer<Response<GetChatSessionsResponse>> {
                 override fun onComplete() {
 
                 }
@@ -29,9 +29,9 @@ class SupportChatSessionsRepo {
 
                 }
 
-                override fun onNext(response: Response<ChatSessionsResponse>) {
-                    val chatSessionsResponse = response.body()
-                    _chatSessionsListLiveData.postValue(chatSessionsResponse)
+                override fun onNext(responseGet: Response<GetChatSessionsResponse>) {
+                    val chatSessionsResponse = responseGet.body()
+                    _Get_chatSessionsListLiveData.postValue(chatSessionsResponse)
 
                 }
 

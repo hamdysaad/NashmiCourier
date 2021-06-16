@@ -17,7 +17,7 @@ import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.model.newRunningOrders.Response
+import com.mnasat.nashmi.courier.domain.models.responses.NewRunningOrdersResponse
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.MainActivity
@@ -38,7 +38,7 @@ class RunningOrdersFragment : BaseFragment(), RunningOrdersAdapter.OnOrderClickL
 
     private var startForResult: ActivityResultLauncher<Intent>? = null
 
-    private var orders = mutableListOf<Response>()
+    private var orders = mutableListOf<NewRunningOrdersResponse>()
 
     private val runningOrderVM by sharedViewModel<RunningOrderViewModel>()
 
@@ -104,7 +104,7 @@ class RunningOrdersFragment : BaseFragment(), RunningOrdersAdapter.OnOrderClickL
                 Status.LOADING -> swipeRefreshLayout.isRefreshing = false
 
                 Status.SUCCESS -> {
-                    if (it.data?.response?.isEmpty() == true ) {
+                    if (it.data?.newRunningOrdersResponse?.isEmpty() == true ) {
                         displayNoRunningOrders()
                         return@Observer
                     }
@@ -113,7 +113,7 @@ class RunningOrdersFragment : BaseFragment(), RunningOrdersAdapter.OnOrderClickL
 
                     layoutNoRunningOrders.visibility = View.GONE
                     rvRunningOrders.visibility = View.VISIBLE
-                    orders.addAll(it.data?.response?.toMutableList()!!)
+                    orders.addAll(it.data?.newRunningOrdersResponse?.toMutableList()!!)
                     adapter.notifyDataSetChanged()
                 }
 

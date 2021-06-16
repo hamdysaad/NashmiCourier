@@ -3,10 +3,10 @@ package com.mnasat.nashmi.courier.presentation.compensation.addCompensation
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.mnasat.nashmi.courier.model.compensation.create.response.CreateCompensationResponse
-import com.mnasat.nashmi.courier.model.compensation.myOrdersToday.MyOrdersTodayResponse
-import com.mnasat.nashmi.courier.model.compensation.policy.CompensationPoliciesResponse
-import com.mnasat.nashmi.courier.model.compensation.questions.GetCompensationQuestionsResponse
+import com.mnasat.nashmi.courier.domain.models.compensation.create.response.CreateCompensationResponse
+import com.mnasat.nashmi.courier.domain.models.compensation.myOrdersToday.MyOrdersTodayResponse
+import com.mnasat.nashmi.courier.domain.models.compensation.policy.CompensationPoliciesResponse
+import com.mnasat.nashmi.courier.domain.models.compensation.questions.GetCompensationQuestionsResponse
 import com.mnasat.nashmi.courier.data.remote.APICallResult
 import com.mnasat.nashmi.courier.data.remote.toErrorMessage
 import com.mnasat.nashmi.courier.presentation.models.CompensationItem

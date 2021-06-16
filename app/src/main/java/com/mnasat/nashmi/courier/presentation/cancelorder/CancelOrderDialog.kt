@@ -6,7 +6,7 @@ import android.view.ViewGroup
 import android.view.Window
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.model.OrderCancelReason
+import com.mnasat.nashmi.courier.presentation.models.OrderCancelReason
 import com.mnasat.nashmi.courier.domain.models.responses.CancellationReasonResponse
 import com.mnasat.nashmi.courier.data.remote.APICallResult
 import com.mnasat.nashmi.courier.data.remote.toErrorMessage

@@ -6,10 +6,10 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.model.orders_id.Response
+import com.mnasat.nashmi.courier.domain.models.responses.OrdersIdResponse
 import kotlinx.android.synthetic.main.order_list_item.view.*
 
-class OrderNumberAdapter(var orderNumberList: List<Response>) : RecyclerView.Adapter<OrderNumberAdapter.ViewHolder>() {
+class OrderNumberAdapter(var orderNumberList: List<OrdersIdResponse>) : RecyclerView.Adapter<OrderNumberAdapter.ViewHolder>() {
 
 
 

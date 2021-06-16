@@ -18,7 +18,7 @@ import base.shgardi.basestructure.utils.ImageHandlerSelection
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.LayoutPutPriceBinding
-import com.mnasat.nashmi.courier.model.issue_invoice.IssueInvoiceModel
+import com.mnasat.nashmi.courier.domain.models.requests.IssueInvoiceModel
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
@@ -124,7 +124,7 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
 
                     model.orderModelDriverOrderResponse = orderStateResponse.driverOrderResponse
 
-                    if (orderStateResponse.driverOrderResponse?.order?.deliveryFeeAfterDiscount != orderStateResponse.driverOrderResponse?.order?.deliveryFee) {
+                    if (orderStateResponse.driverOrderResponse?.driverStatuesOrder?.deliveryFeeAfterDiscount != orderStateResponse.driverOrderResponse?.driverStatuesOrder?.deliveryFee) {
                         promoCodeContainer.visibility = View.VISIBLE
                     }
                 }

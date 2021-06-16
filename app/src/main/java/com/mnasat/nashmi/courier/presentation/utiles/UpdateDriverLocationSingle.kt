@@ -1,8 +1,8 @@
 package com.mnasat.nashmi.courier.presentation.utiles
 
 import android.location.Location
-import com.mnasat.nashmi.courier.model.send_driver_location.LocationLatLng
-import com.mnasat.nashmi.courier.model.send_driver_location.SendDriverLocationModel
+import com.mnasat.nashmi.courier.domain.models.requests.LocationLatLng
+import com.mnasat.nashmi.courier.domain.models.requests.SendDriverLocationModel
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import timber.log.Timber
 

@@ -6,9 +6,9 @@ import androidx.lifecycle.ViewModel
 import com.mnasat.nashmi.courier.data.source.repositries.MainActivityRepo
 import com.mnasat.nashmi.courier.data.source.repositries.OrderProcessRepo
 import com.mnasat.nashmi.courier.domain.models.responses.BalanceResponse
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.GetDriverOrderStatesResponse
-import com.mnasat.nashmi.courier.model.rate.RateUserModel
-import com.mnasat.nashmi.courier.model.rate.RateUserResponse
+import com.mnasat.nashmi.courier.domain.models.responses.GetDriverOrderStatesResponse
+import com.mnasat.nashmi.courier.domain.models.requests.RateUserRequest
+import com.mnasat.nashmi.courier.domain.models.responses.RateUserResponse
 import com.mnasat.nashmi.courier.data.remote.ApiManager
 import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
@@ -96,9 +96,9 @@ class MainActivityViewModel(
     }
 
 
-    fun rateUser(rateUserModel: RateUserModel) {
+    fun rateUser(rateUserRequest: RateUserRequest) {
         myJob = CoroutineScope(Dispatchers.IO).launch {
-            orderProcessRepo.rateUser(rateUserModel, object : ResponseListener {
+            orderProcessRepo.rateUser(rateUserRequest, object : ResponseListener {
                 override fun onSuccess(response: Response<*>) {
                     rateUserResponse = response.body() as RateUserResponse
                     observerRateResponse.postValue(rateUserResponse)

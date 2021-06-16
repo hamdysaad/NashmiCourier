@@ -7,8 +7,8 @@ import base.shgardi.basestructure.data_layer.NetworkBoundResource
 import base.shgardi.basestructure.data_layer.Resource
 import com.mnasat.nashmi.courier.data.remote.ApiManager
 import com.mnasat.nashmi.courier.data.remote.BaseRepository
-import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
-import com.mnasat.nashmi.courier.model.newRunningOrders.NewRunningOrdersResponse
+import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
+import com.mnasat.nashmi.courier.domain.models.responses.GetNewRunningOrdersResponse
 import org.koin.core.KoinComponent
 import org.koin.core.inject
 
@@ -30,27 +30,23 @@ class MainFragmentRepo : BaseRepository() , KoinComponent{
 
 
 
-     fun getNewRunningOrdersLD(): LiveData<Resource<NewRunningOrdersResponse?>> {
+     fun getNewRunningOrdersLD(): LiveData<Resource<GetNewRunningOrdersResponse?>> {
 
 
-         return  object : NetworkBoundResource<NewRunningOrdersResponse? , NewRunningOrdersResponse?>(contextProviders){
-             override fun createCall(): LiveData<ApiResponse<NewRunningOrdersResponse?>> {
+         return  object : NetworkBoundResource<GetNewRunningOrdersResponse? , GetNewRunningOrdersResponse?>(contextProviders){
+             override fun createCall(): LiveData<ApiResponse<GetNewRunningOrdersResponse?>> {
                  return  ApiManager().networkInterface.getNewRunningOrdersLD()
 
              }
 
-             override fun getResult(): NewRunningOrdersResponse? {
+             override fun getResult(): GetNewRunningOrdersResponse? {
                  return  itemsData
              }
 
-             override fun saveCallResult(item: NewRunningOrdersResponse?) {
+             override fun saveCallResult(item: GetNewRunningOrdersResponse?) {
                 itemsData = item
              }
-
-
          }.asLiveData()
-
-
     }
 
 
@@ -71,9 +67,5 @@ class MainFragmentRepo : BaseRepository() , KoinComponent{
         })
     }
 
-    suspend fun getOrderQueue(latitude: Double? = null, longitude: Double? = null, highestPrice: Boolean = false): Any {
-        return callApi(call = {
-            ApiManager().networkInterface.getOrderQueueAsync(latitude, longitude, highestPrice).await()
-        })
-    }
+
 }

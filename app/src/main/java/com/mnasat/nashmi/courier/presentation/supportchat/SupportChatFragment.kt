@@ -45,7 +45,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTime
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTimer
 import com.mnasat.nashmi.courier.presentation.utiles.PermissionsUtils.hasRecordPermission
 import com.mnasat.nashmi.courier.presentation.utiles.PermissionsUtils.requestRecordPermission
-import com.mnasat.nashmi.model.chat_support.chat_sessions.Response
+import com.mnasat.nashmi.courier.domain.models.responses.ChatSessionsResponse
 import kotlinx.android.synthetic.main.fragment_chat.*
 import kotlinx.android.synthetic.main.fragment_support_chat.*
 import kotlinx.android.synthetic.main.fragment_support_chat.btnChatActions
@@ -63,15 +63,13 @@ import kotlin.coroutines.CoroutineContext
 class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatImageClickListener {
 
 
-    private val TAG = SupportChatFragment::class.java.simpleName
-    private lateinit var sessionInfo: Response
+    private lateinit var sessionInfo: ChatSessionsResponse
     private lateinit var recyclerView: RecyclerView
     private var mAdapter: MessageAdapter? = null
     private lateinit var mMessages: MutableList<Message>
     val model by viewModels<SupportChatFragmentViewModel>()
     lateinit var socketViewModel: SupportSocketViewModel
     lateinit var dialog: com.google.android.material.bottomsheet.BottomSheetDialog
-    private var isNeedRefresh: Boolean = false
     lateinit var rootView: View
     private lateinit var mJob: Job
     private var cTimer: CountDownTimer? = null
@@ -87,8 +85,10 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
     override val coroutineContext: CoroutineContext
         get() = mJob + Dispatchers.Main
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
-                              savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
 //        orderState = OrderStatePrefs.getOrderState()
 
         mMessages = mutableListOf()
@@ -190,7 +190,13 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
                     y2Coordinate = event.y
 
                     //delete recorded
-                    if (isSwipingLeftOrRight(x1Coordinate, x2Coordinate, y1Coordinate, y2Coordinate)) {
+                    if (isSwipingLeftOrRight(
+                            x1Coordinate,
+                            x2Coordinate,
+                            y1Coordinate,
+                            y2Coordinate
+                        )
+                    ) {
                         YoYo.with(Techniques.Wobble).duration(500).onEnd {
                             stopRecorder()
                         }.playOn(iv_delete_basket)
@@ -316,9 +322,9 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
 
 
     override fun onRequestPermissionsResult(
-            requestCode: Int,
-            permissions: Array<out String>,
-            grantResults: IntArray
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         permissionToRecordAccepted = if (requestCode == REQUEST_RECORD_AUDIO_PERMISSION) {
@@ -344,21 +350,25 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
 
     private fun initImageHandler() {
         chatImageHandlerSelection = ImageHandlerSelection(
-                fragment = this@SupportChatFragment,
-                imageView = null,
-                onImageSelectedCallback = {
-                    if (NetworkingUtils.isNetworkConnected) {
-                        val req = SendMessageRequest()
-                        req.chatSessionId = sessionInfo.id
-                        req.imageBase64 = it?.toBase64() ?: ""
-                        req.type = MessageResponse.IMAGE
-                        showDialogLoading()
-                        socketViewModel.sendMessage(req)
+            fragment = this@SupportChatFragment,
+            imageView = null,
+            onImageSelectedCallback = {
+                if (NetworkingUtils.isNetworkConnected) {
+                    val req = SendMessageRequest()
+                    req.chatSessionId = sessionInfo.id
+                    req.imageBase64 = it?.toBase64() ?: ""
+                    req.type = MessageResponse.IMAGE
+                    showDialogLoading()
+                    socketViewModel.sendMessage(req)
 
-                    } else {
-                        Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-                    }
+                } else {
+                    Toast.makeText(
+                        activity,
+                        getString(R.string.no_internet_connection),
+                        Toast.LENGTH_SHORT
+                    ).show()
                 }
+            }
         )
     }
 
@@ -405,24 +415,26 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
 
 
     private fun listenReceiveMessage() {
-        socketViewModel.receivedMessage.observe(viewLifecycleOwner, androidx.lifecycle.Observer { responseObject ->
-            hideDialogLoading()
-            val msgResponse = Parser.getSupportChatMessageFromJson(responseObject!!)
+        socketViewModel.receivedMessage.observe(
+            viewLifecycleOwner,
+            androidx.lifecycle.Observer { responseObject ->
+                hideDialogLoading()
+                val msgResponse = Parser.getSupportChatMessageFromJson(responseObject!!)
 
-            if (sessionInfo.id.isEmpty()) {
-                sessionInfo.id = msgResponse.chatSessionId
-            }
+                if (sessionInfo.id.isEmpty()) {
+                    sessionInfo.id = msgResponse.chatSessionId
+                }
 
-            if (sessionInfo.sessionNumber.isEmpty()) {
-                sessionInfo.sessionNumber = msgResponse.chatSessionNumber
-                tv_session_id_header_support_chat.text = sessionInfo.sessionNumber
-            }
+                if (sessionInfo.sessionNumber.isEmpty()) {
+                    sessionInfo.sessionNumber = msgResponse.chatSessionNumber
+                    tv_session_id_header_support_chat.text = sessionInfo.sessionNumber
+                }
 
-            if (msgResponse.chatSessionId != sessionInfo.id)
-                return@Observer
-            addReceivedMessageToList(msgResponse)
-            refresh()
-        })
+                if (msgResponse.chatSessionId != sessionInfo.id)
+                    return@Observer
+                addReceivedMessageToList(msgResponse)
+                refresh()
+            })
     }
 
     private fun closeSession() {
@@ -444,12 +456,14 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
     }
 
     private fun listenCloseSession() {
-        socketViewModel.closedSession.observe(viewLifecycleOwner, androidx.lifecycle.Observer { sessionId ->
-            if (sessionId == sessionInfo.id) {
-                doToast(requireContext(), "session closed")
-                closeSession()
-            }
-        })
+        socketViewModel.closedSession.observe(
+            viewLifecycleOwner,
+            androidx.lifecycle.Observer { sessionId ->
+                if (sessionId == sessionInfo.id) {
+                    doToast(requireContext(), "session closed")
+                    closeSession()
+                }
+            })
 
 
     }
@@ -457,36 +471,46 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
     private fun addReceivedMessageToList(msgResponse: ReceiveMessageResponse) {
         when (msgResponse.meesageType) {
             MessageResponse.TEXT -> {
-                val senderType = if (msgResponse.senderType == SenderType.DRIVER) Message.TYPE_TEXT_SENT else Message.TYPE_TEXT_RECEIVED
+                val senderType =
+                    if (msgResponse.senderType == SenderType.DRIVER) Message.TYPE_TEXT_SENT else Message.TYPE_TEXT_RECEIVED
                 mMessages.add(
                     Message
                         .Builder(senderType)
                         .message(msgResponse.message)
                         .time(msgResponse.messageDate.toTime())
-                        .build())
+                        .build()
+                )
             }
 
             MessageResponse.IMAGE -> {
-                val senderType = if (msgResponse.senderType == SenderType.DRIVER) Message.TYPE_IMAGE_SEND else Message.TYPE_IMAGE_RECEIVED
+                val senderType =
+                    if (msgResponse.senderType == SenderType.DRIVER) Message.TYPE_IMAGE_SEND else Message.TYPE_IMAGE_RECEIVED
                 mMessages.add(
                     Message.Builder(senderType).message(msgResponse.imageUrl)
-                        .time(msgResponse.messageDate.toTime()).chatType(ChatTypes.SUPPORT_CHAT).build())
+                        .time(msgResponse.messageDate.toTime()).chatType(ChatTypes.SUPPORT_CHAT)
+                        .build()
+                )
 
             }
             MessageResponse.LOCATION -> {
-                val senderType = if (msgResponse.senderType == SenderType.DRIVER) Message.TYPE_LOCATION_SEND else Message.TYPE_LOCATION_RECEIVED
+                val senderType =
+                    if (msgResponse.senderType == SenderType.DRIVER) Message.TYPE_LOCATION_SEND else Message.TYPE_LOCATION_RECEIVED
                 mMessages.add(
                     Message.Builder(senderType).message(msgResponse.locationUrl!!)
                         .chatType(ChatTypes.SUPPORT_CHAT)
-                        .time(msgResponse.messageDate.toTime()).build())
+                        .time(msgResponse.messageDate.toTime()).build()
+                )
             }
 
             MessageResponse.VOICE -> {
-                val senderType = if (msgResponse.senderType == SenderType.DRIVER) Message.TYPE_VOICE_SEND else Message.TYPE_VOICE_RECEIVED
+                val senderType =
+                    if (msgResponse.senderType == SenderType.DRIVER) Message.TYPE_VOICE_SEND else Message.TYPE_VOICE_RECEIVED
                 mMessages.add(
                     Message.Builder(senderType).message(msgResponse.voiceNoteUrl).chatType(
-                    ChatTypes.SUPPORT_CHAT)
-                        .time(msgResponse.messageDate.toTime()).build())
+                        ChatTypes.SUPPORT_CHAT
+                    )
+                        .time(msgResponse.messageDate.toTime()).build()
+                )
             }
 
         }
@@ -514,17 +538,23 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
     }
 
 
-    override fun onImageItemClick(position: Int, imgPath: String, viewHolder: MessageAdapter.ViewHolder) {
-        startActivity(Intent(requireContext(), PhotoViewActivity::class.java)
-                .putExtra(PHOTO_URL, complaintURL.plus(imgPath)))
+    override fun onImageItemClick(
+        position: Int,
+        imgPath: String,
+        viewHolder: MessageAdapter.ViewHolder
+    ) {
+        startActivity(
+            Intent(requireContext(), PhotoViewActivity::class.java)
+                .putExtra(PHOTO_URL, complaintURL.plus(imgPath))
+        )
     }
 
 
-    private fun getSessionInfo(): Response {
+    private fun getSessionInfo(): ChatSessionsResponse {
         return try {
-            requireArguments().getSerializable(CHAT_SESSION_DATA) as Response
+            requireArguments().getSerializable(CHAT_SESSION_DATA) as ChatSessionsResponse
         } catch (e: Exception) {
-            Response()
+            ChatSessionsResponse()
         }
     }
 }

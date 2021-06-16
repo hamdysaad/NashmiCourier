@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.data.source.repositries
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.mnasat.nashmi.courier.presentation.ResponseListener
-import com.mnasat.nashmi.courier.model.complain_reasons.ComplainReasonsResponse
+import com.mnasat.nashmi.courier.domain.models.responses.GetComplainReasonsResponse
 import com.mnasat.nashmi.courier.domain.models.requests.ComplainsRequest
 import com.mnasat.nashmi.courier.data.remote.ApiManager
 import com.mnasat.nashmi.courier.presentation.utiles.TIMEOUT
@@ -120,14 +120,14 @@ class SuggestAndComplainRepo {
     }
 
 
-    var _complainReasonsListLiveData: MutableLiveData<ComplainReasonsResponse> = MutableLiveData()
-    var complainReasonsLiveData: LiveData<ComplainReasonsResponse> = _complainReasonsListLiveData
+    var _Get_complainReasonsListLiveData: MutableLiveData<GetComplainReasonsResponse> = MutableLiveData()
+    var getComplainReasonsLiveData: LiveData<GetComplainReasonsResponse> = _Get_complainReasonsListLiveData
 
     fun getComplainReasonsList(orderType: Int) {
         ApiManager().networkInterface.getComplainReasonsList(orderType)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(object : Observer<Response<ComplainReasonsResponse>> {
+                .subscribe(object : Observer<Response<GetComplainReasonsResponse>> {
                     override fun onComplete() {
 
                     }
@@ -136,9 +136,9 @@ class SuggestAndComplainRepo {
                         //    disposables.add(d)
                     }
 
-                    override fun onNext(response: Response<ComplainReasonsResponse>) {
-                        val banksListResponse = response.body()
-                        _complainReasonsListLiveData.postValue(banksListResponse)
+                    override fun onNext(responseGet: Response<GetComplainReasonsResponse>) {
+                        val banksListResponse = responseGet.body()
+                        _Get_complainReasonsListLiveData.postValue(banksListResponse)
 
                     }
 

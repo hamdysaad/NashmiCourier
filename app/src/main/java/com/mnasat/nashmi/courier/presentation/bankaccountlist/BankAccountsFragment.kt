@@ -15,7 +15,7 @@ import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item
+import com.mnasat.nashmi.courier.domain.models.responses.BankItem
 import com.mnasat.nashmi.courier.presentation.addbankaccount.BankAccountViewModel
 import com.mnasat.nashmi.courier.presentation.addbankaccount.CreateBankAccountActivity
 import com.mnasat.nashmi.courier.presentation.MainActivity
@@ -62,7 +62,7 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
     lateinit var model: BankAccountViewModel
     private var bankAccountsAdapter: BankAccountsAdapter? = null
     private var layoutManager: RecyclerView.LayoutManager? = null
-    private var bankAccountsList: ArrayList<Item> = ArrayList()
+    private var bankAccountsList: ArrayList<BankItem> = ArrayList()
     private var deletedBankItemPosition = -1
     private var dialog: AlertDialog? = null
 
@@ -152,8 +152,8 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
         model.getBankAccountsLiveData.observe(viewLifecycleOwner, Observer {
             Timber.d("observe")
             if (it == null) return@Observer
-            if (it.response == null) return@Observer
-            if (it.response.items.isEmpty()) {
+            if (it.bankAccountsResponse == null) return@Observer
+            if (it.bankAccountsResponse?.bankItems?.isEmpty() == true) {
                 emptyViewContainer.visibility = View.VISIBLE
                 rvBankAccounts.visibility = View.GONE
                 Timber.d("items empty ")
@@ -161,7 +161,7 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
             } else {
                 Timber.d("items not empty ")
                 bankAccountsList.clear()
-                bankAccountsList.addAll(it.response.items)
+                bankAccountsList.addAll(it.bankAccountsResponse?.bankItems!!)
                 bankAccountsAdapter?.notifyDataSetChanged()
             }
 

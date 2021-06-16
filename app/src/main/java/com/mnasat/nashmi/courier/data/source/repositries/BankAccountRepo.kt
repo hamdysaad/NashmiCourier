@@ -4,11 +4,11 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.presentation.ResponseListener
-import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.BankAccountModel
-import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.CreateBankAccountResponse
-import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.GetBankAccountsResponse
-import com.mnasat.nashmi.courier.model.bank_account.set_bank_acc_primary.SetBankAccAsPrimaryModel
-import com.mnasat.nashmi.courier.model.bank_account.set_bank_acc_primary.SetBankAccAsPrimaryResponse
+import com.mnasat.nashmi.courier.domain.models.requests.CreateBankAccountRequest
+import com.mnasat.nashmi.courier.domain.models.responses.GetCreateBankAccountResponse
+import com.mnasat.nashmi.courier.domain.models.responses.GetBankAccountsResponse
+import com.mnasat.nashmi.courier.domain.models.requests.SetBankAccAsPrimaryModel
+import com.mnasat.nashmi.courier.domain.models.responses.GetMakeBankAsPrimaryResponse
 import com.mnasat.nashmi.courier.domain.models.responses.BanksListResponse
 import com.mnasat.nashmi.courier.data.remote.ApiManager
 import com.mnasat.nashmi.courier.presentation.utiles.IS_TOKEN_REFRESHED
@@ -35,11 +35,11 @@ class BankAccountRepo {
         }
 
 
-    fun createBankAccount(request: BankAccountModel, responseListener: ResponseListener) {
+    fun createBankAccount(request: CreateBankAccountRequest, responseListener: ResponseListener) {
         ApiManager().networkInterface.createBankAccount(request)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(object : Observer<Response<CreateBankAccountResponse>> {
+                .subscribe(object : Observer<Response<GetCreateBankAccountResponse>> {
                     override fun onComplete() {
 
                     }
@@ -48,10 +48,10 @@ class BankAccountRepo {
                         disposables.add(d)
                     }
 
-                    override fun onNext(response: Response<CreateBankAccountResponse>) {
-                        val statusCode = response.code()
+                    override fun onNext(responseGet: Response<GetCreateBankAccountResponse>) {
+                        val statusCode = responseGet.code()
                         if (statusCode == 200) {
-                            responseListener.onSuccess(response)
+                            responseListener.onSuccess(responseGet)
                         } else if (statusCode != 500) {
                             if (FastSave.getInstance().getString(IS_TOKEN_REFRESHED, "") == "false") {
                                 return
@@ -169,13 +169,13 @@ class BankAccountRepo {
 
 
 
-    var _primaryBankAccountLiveData : MutableLiveData<SetBankAccAsPrimaryResponse> = MutableLiveData()
-    var primaryBankAccountLiveData :LiveData<SetBankAccAsPrimaryResponse> = _primaryBankAccountLiveData
+    var _primaryBankAccountLiveData : MutableLiveData<GetMakeBankAsPrimaryResponse> = MutableLiveData()
+    var primaryBankAccountLiveData :LiveData<GetMakeBankAsPrimaryResponse> = _primaryBankAccountLiveData
     fun setPrimaryBankAccount(request : SetBankAccAsPrimaryModel) {
         ApiManager().networkInterface.setPrimaryBankAccount(request)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(object : Observer<Response<SetBankAccAsPrimaryResponse>> {
+                .subscribe(object : Observer<Response<GetMakeBankAsPrimaryResponse>> {
                     override fun onComplete() {
 
                     }
@@ -184,7 +184,7 @@ class BankAccountRepo {
                         disposables.add(d)
                     }
 
-                    override fun onNext(response: Response<SetBankAccAsPrimaryResponse>) {
+                    override fun onNext(response: Response<GetMakeBankAsPrimaryResponse>) {
                         val response = response.body()
                         _primaryBankAccountLiveData.postValue(response)
 

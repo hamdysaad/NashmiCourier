@@ -6,7 +6,7 @@ import base.shgardi.basestructure.App_base.WalletValueRes
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import base.shgardi.basestructure.wallet.WalletRepo
-import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
+import com.mnasat.nashmi.courier.domain.models.responses.GetOrdersHitMapResponse
 import com.mnasat.nashmi.courier.data.remote.APICallResult
 import com.mnasat.nashmi.courier.data.remote.toErrorMessage
 import com.mnasat.nashmi.courier.data.source.repositries.MainFragmentRepo
@@ -98,8 +98,8 @@ class MapOrderDetailsViewModel(
 
             when (val response = repo.getHeatPoint(latitude, longitude)) {
                 is APICallResult.Success<*> -> {
-                    val ordersHitMapResponse = response.data as OrdersHitMapResponse
-                    if (ordersHitMapResponse.response == null)
+                    val ordersHitMapResponse = response.data as GetOrdersHitMapResponse
+                    if (ordersHitMapResponse.ordersHitMapResponse == null)
                         return@launch
 
                     val ordersPoints = Parser.getListOfOrdersHitMap(ordersHitMapResponse)

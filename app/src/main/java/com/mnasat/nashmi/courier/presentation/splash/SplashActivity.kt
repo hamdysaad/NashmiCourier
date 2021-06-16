@@ -6,7 +6,7 @@ import android.os.Bundle
 import androidx.lifecycle.observe
 import base.shgardi.basestructure.base.BaseActivity
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.databinding.ActivitySplashNewBinding
+import com.mnasat.nashmi.courier.databinding.ActivitySplashBinding
 import com.mnasat.nashmi.courier.presentation.completeprofile.NewestCourierCompleteProfileActivity
 import com.mnasat.nashmi.courier.presentation.authentications.CourierCreatePasswordActivity
 import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
@@ -16,7 +16,7 @@ import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.utiles.isInternetConnected
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
-class SplashActivity : BaseActivity<ActivitySplashNewBinding>() {
+class SplashActivity : BaseActivity<ActivitySplashBinding>() {
 
     private val viewModel: SplashActivityViewModel by viewModel()
 
@@ -57,9 +57,9 @@ class SplashActivity : BaseActivity<ActivitySplashNewBinding>() {
                 }
                 is PrepareAppErrorAction -> {
 
-                    val msg =  if(isInternetConnected(this)){
+                    val msg = if (isInternetConnected(this)) {
                         it.message ?: getString(R.string.anErrorOccured)
-                    }else
+                    } else
                         getString(R.string.no_internet_connection)
 
                     AlertDialog.Builder(this)
@@ -109,7 +109,7 @@ class SplashActivity : BaseActivity<ActivitySplashNewBinding>() {
     }
 
     override val layoutRes: Int
-        get() = R.layout.activity_splash_new
+        get() = R.layout.activity_splash
 
     override fun initUI(savedInstanceState: Bundle?) {
     }

@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.presentation.home.runningorders
 import androidx.lifecycle.*
 import base.shgardi.basestructure.data_layer.Resource
 import com.google.gson.JsonObject
-import com.mnasat.nashmi.courier.model.newRunningOrders.NewRunningOrdersResponse
+import com.mnasat.nashmi.courier.domain.models.responses.GetNewRunningOrdersResponse
 import com.mnasat.nashmi.courier.data.remote.APICallResult
 import com.mnasat.nashmi.courier.data.remote.toErrorMessage
 import com.mnasat.nashmi.courier.data.source.repositries.MainFragmentRepo
@@ -20,7 +20,7 @@ class RunningOrderViewModel(signalRService: SignalRService, val repo : MainFragm
 
     val messageBadgesCount = MutableLiveData<HashMap<String , ArrayList<MessageResponse>>>()
 
-    val newRunningOrdersLiveData = MediatorLiveData<Resource<NewRunningOrdersResponse?>>()
+    val newRunningOrdersLiveData = MediatorLiveData<Resource<GetNewRunningOrdersResponse?>>()
 
     val errorMessage = MutableLiveData<String>()
 
@@ -40,9 +40,9 @@ class RunningOrderViewModel(signalRService: SignalRService, val repo : MainFragm
         }
     }
 
-    fun getRunningOrdersLd() : LiveData<Resource<NewRunningOrdersResponse?>>{
+    fun getRunningOrdersLd() : LiveData<Resource<GetNewRunningOrdersResponse?>>{
 
-        val newRunningOrdersLiveData = MutableLiveData<Resource<NewRunningOrdersResponse?>>()
+        val newRunningOrdersLiveData = MutableLiveData<Resource<GetNewRunningOrdersResponse?>>()
 
 
         viewModelScope.launch(Dispatchers.IO) {
@@ -51,7 +51,7 @@ class RunningOrderViewModel(signalRService: SignalRService, val repo : MainFragm
                 is APICallResult.Success<*> -> {
 
                     val data = response.data
-                    if( data is  NewRunningOrdersResponse){
+                    if( data is GetNewRunningOrdersResponse){
                         newRunningOrdersLiveData.postValue(Resource.success(data))
                     }
                     else

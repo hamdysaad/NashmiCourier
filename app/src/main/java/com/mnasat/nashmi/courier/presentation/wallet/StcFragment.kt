@@ -12,7 +12,7 @@ import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.wallet.WalletVM
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.addMyCustomTextChangedListener
-import com.mnasat.nashmi.courier.model.userClaimRequest.UserClaimRequest
+import com.mnasat.nashmi.courier.domain.models.requests.UserClaimRequest
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.MainActivityViewModel

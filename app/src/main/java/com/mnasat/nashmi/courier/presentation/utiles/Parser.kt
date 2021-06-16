@@ -7,15 +7,15 @@ import com.google.gson.JsonObject
 import com.google.gson.reflect.TypeToken
 import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
 import com.mnasat.nashmi.courier.domain.models.responses.ReceiveMessageResponse
-import com.mnasat.nashmi.courier.model.MyCustomDropoff
-import com.mnasat.nashmi.courier.model.compensation.create.request.CompensationAttachment
-import com.mnasat.nashmi.courier.model.compensation.create.request.CreateCompensationRequest
-import com.mnasat.nashmi.courier.model.compensation.details.CompensationDetailsResponse
-import com.mnasat.nashmi.courier.model.compensation.list.CompensationListResponse
-import com.mnasat.nashmi.courier.model.compensation.myOrdersToday.MyOrdersTodayResponse
-import com.mnasat.nashmi.courier.model.compensation.policy.CompensationPoliciesResponse
-import com.mnasat.nashmi.courier.model.compensation.questions.GetCompensationQuestionsResponse
-import com.mnasat.nashmi.courier.model.ordersHitMap.OrdersHitMapResponse
+import com.mnasat.nashmi.courier.presentation.models.MyCustomDropoff
+import com.mnasat.nashmi.courier.domain.models.compensation.create.request.CompensationAttachment
+import com.mnasat.nashmi.courier.domain.models.compensation.create.request.CreateCompensationRequest
+import com.mnasat.nashmi.courier.domain.models.compensation.details.CompensationDetailsResponse
+import com.mnasat.nashmi.courier.domain.models.compensation.list.CompensationListResponse
+import com.mnasat.nashmi.courier.domain.models.compensation.myOrdersToday.MyOrdersTodayResponse
+import com.mnasat.nashmi.courier.domain.models.compensation.policy.CompensationPoliciesResponse
+import com.mnasat.nashmi.courier.domain.models.compensation.questions.GetCompensationQuestionsResponse
+import com.mnasat.nashmi.courier.domain.models.responses.GetOrdersHitMapResponse
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTimeDate
 import com.mnasat.nashmi.courier.presentation.models.ItemDetailsModel
@@ -153,11 +153,11 @@ object Parser {
         }
     }
 
-    fun getListOfOrdersHitMap(response: OrdersHitMapResponse): MutableMap<String, ShgardiLatLng> {
+    fun getListOfOrdersHitMap(responseGet: GetOrdersHitMapResponse): MutableMap<String, ShgardiLatLng> {
         val ordersPoints = mutableMapOf<String, ShgardiLatLng>()
 
 
-        response.response?.forEach {
+        responseGet.ordersHitMapResponse?.forEach {
             ordersPoints[it.orderId] = ShgardiLatLng(it.latitude, it.longitude)
         }
 
@@ -181,7 +181,7 @@ object Parser {
 
     fun getCompensationQuestions(response: GetCompensationQuestionsResponse?): ArrayList<Question>? {
         val questions = arrayListOf<Question>()
-        response!!.response.forEach {
+        response!!.compensationQuestionsResponse.forEach {
             val question = Question()
             question.text = it.qTitle
             question.id = it.id
@@ -282,7 +282,7 @@ object Parser {
         }
 
         compensation.questions.forEach { question ->
-            val questionItem = com.mnasat.nashmi.courier.model.compensation.create.request.CompensationItem(
+            val questionItem = com.mnasat.nashmi.courier.domain.models.compensation.create.request.CompensationItem(
                     question.answer, question.id)
             request.compensationItems.add(questionItem)
         }

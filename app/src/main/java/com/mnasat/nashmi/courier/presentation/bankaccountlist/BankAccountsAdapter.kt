@@ -12,13 +12,13 @@ import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.recyclerview.widget.RecyclerView
 import atownsend.swipeopenhelper.SwipeOpenViewHolder
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item
+import com.mnasat.nashmi.courier.domain.models.responses.BankItem
 import com.mnasat.nashmi.courier.presentation.utiles.hideBankAccountNumber
 import kotlinx.android.synthetic.main.item_bank_accounts.view.*
 import timber.log.Timber
 import java.util.*
 
-class BankAccountsAdapter(var showDelete: Boolean, var bankAccountsList: ArrayList<Item>, var mContext: Context, var mListener: OnBankAccountAdapterListener) : RecyclerView.Adapter<BankAccountsAdapter.ViewHolder>() {
+class BankAccountsAdapter(var showDelete: Boolean, var bankAccountsList: ArrayList<BankItem>, var mContext: Context, var mListener: OnBankAccountAdapterListener) : RecyclerView.Adapter<BankAccountsAdapter.ViewHolder>() {
 
 
     interface OnBankAccountAdapterListener {

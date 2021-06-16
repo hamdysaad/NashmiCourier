@@ -12,7 +12,7 @@ import androidx.activity.viewModels
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.model.bank_account.create_bank_account.BankAccountModel
+import com.mnasat.nashmi.courier.domain.models.requests.CreateBankAccountRequest
 import com.mnasat.nashmi.courier.domain.models.responses.BanksList
 import com.mnasat.nashmi.courier.domain.models.responses.CurrenciesResponse
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
@@ -153,7 +153,8 @@ class CreateBankAccountActivity : BaseActivity(), View.OnClickListener,
     }
 
     private fun createBankAccount() {
-        val request = BankAccountModel()
+        val request =
+            CreateBankAccountRequest()
         request.let {
 
             it.name = etFullName.text.toString()

@@ -11,7 +11,7 @@ import androidx.activity.addCallback
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.model.orders_per_year.Response
+import com.mnasat.nashmi.courier.domain.models.responses.OrdersPerYearResponse
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.getCurrentYear
 import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
@@ -27,7 +27,7 @@ class BalanceFragment : androidx.fragment.app.Fragment(), BalanceAdapter.OnItemC
     private var param2: String? = null
 
     private var layoutManager: androidx.recyclerview.widget.RecyclerView.LayoutManager? = null
-    private var balanceList = ArrayList<Response>()
+    private var balanceList = ArrayList<OrdersPerYearResponse>()
     private var myBalanceAdapter: BalanceAdapter? = null
     private lateinit var viewModel: BalanceViewModel
     private var mListener: OnBalanceInteractionListener? = null
@@ -76,10 +76,10 @@ class BalanceFragment : androidx.fragment.app.Fragment(), BalanceAdapter.OnItemC
         viewModel.orderPerYearResponseLiveData.observe(viewLifecycleOwner, Observer {
             if (it != null) {
                 balanceList.clear()
-                balanceList.addAll(it.response)
+                balanceList.addAll(it.response!!)
                 rvBalance?.adapter?.notifyDataSetChanged()
                 when {
-                    it.response.isEmpty() -> {
+                    it.response?.isEmpty() == true -> {
                         noDataContainer?.visibility = View.VISIBLE
                         container?.visibility = View.GONE
                     }
@@ -93,7 +93,7 @@ class BalanceFragment : androidx.fragment.app.Fragment(), BalanceAdapter.OnItemC
     }
 
 
-    override fun onItemClick(orderPerWeek: Response) {
+    override fun onItemClick(orderPerWeek: OrdersPerYearResponse) {
         mListener?.onBalanceFragmentInteraction(orderPerWeek.dateFrom, orderPerWeek.dateTo)
     }
 
@@ -105,7 +105,7 @@ class BalanceFragment : androidx.fragment.app.Fragment(), BalanceAdapter.OnItemC
 
 
     interface OnBalanceInteractionListener {
-        fun onBalanceFragmentInteraction(dateFrom: String, dateTo: String)
+        fun onBalanceFragmentInteraction(dateFrom: String?, dateTo: String?)
     }
 
     companion object {

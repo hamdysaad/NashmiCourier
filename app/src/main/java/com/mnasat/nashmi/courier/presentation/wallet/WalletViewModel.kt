@@ -6,8 +6,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mnasat.nashmi.courier.data.source.repositries.WalletRepo
 import com.mnasat.nashmi.courier.domain.models.responses.AvailableClaimsResponse
-import com.mnasat.nashmi.courier.model.userClaimRequest.UserClaimRequest
-import com.mnasat.nashmi.courier.model.userClaimResponse.UserClaimResponse
+import com.mnasat.nashmi.courier.domain.models.requests.UserClaimRequest
+import com.mnasat.nashmi.courier.domain.models.responses.GetUserClaimResponse
 import com.mnasat.nashmi.courier.data.remote.ApiManager
 import com.mnasat.nashmi.courier.domain.models.responses.TransactionHistoryResponse
 import com.mnasat.nashmi.courier.data.remote.APICallResult
@@ -51,7 +51,7 @@ class WalletViewModel : ViewModel() {
     }
 
 
-    val claimResponse = MutableLiveData<UserClaimResponse>()
+    val claimResponse = MutableLiveData<GetUserClaimResponse>()
     val claimError = MutableLiveData<String>()
 
     suspend fun claimMoney(request: UserClaimRequest) {

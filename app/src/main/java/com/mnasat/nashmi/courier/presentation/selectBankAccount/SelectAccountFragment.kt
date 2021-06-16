@@ -12,7 +12,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import atownsend.swipeopenhelper.SwipeOpenItemTouchHelper
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item
+import com.mnasat.nashmi.courier.domain.models.responses.BankItem
 import com.mnasat.nashmi.courier.presentation.addbankaccount.BankAccountViewModel
 import com.mnasat.nashmi.courier.presentation.addbankaccount.CreateBankAccountActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
@@ -27,7 +27,7 @@ import kotlinx.android.synthetic.main.fragment_bank_accounts.*
 class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountAdapterListener {
     private var bankAccountsAdapter: BankAccountsAdapter? = null
     private var layoutManager: RecyclerView.LayoutManager? = null
-    private var bankAccountsList: ArrayList<Item> = ArrayList()
+    private var bankAccountsList: ArrayList<BankItem> = ArrayList()
     private val model by viewModels<BankAccountViewModel>()
     private var helper: SwipeOpenItemTouchHelper? = null
 
@@ -86,13 +86,13 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
         model.getBankAccounts()
         model.getBankAccountsLiveData.observe(viewLifecycleOwner, Observer {
             if (it == null) return@Observer
-            if (it.response == null) return@Observer
-            if (it.response.items.isEmpty()) {
+            if (it.bankAccountsResponse == null) return@Observer
+            if (it.bankAccountsResponse?.bankItems?.isEmpty() == true) {
                 emptyViewContainer.visibility = View.VISIBLE
                 rvBankAccounts.visibility = View.GONE
             } else {
                 bankAccountsList.clear()
-                bankAccountsList.addAll(it.response.items)
+                it.bankAccountsResponse!!.bankItems?.let { it1 -> bankAccountsList.addAll(it1) }
                 bankAccountsAdapter?.notifyDataSetChanged()
             }
 

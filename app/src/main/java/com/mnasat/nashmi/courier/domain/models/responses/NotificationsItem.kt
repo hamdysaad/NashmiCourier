@@ -1,10 +1,11 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
+import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
 import kotlinx.android.parcel.Parcelize
 
 @Parcelize
-data class NotificationsItem (
+data class NotificationsItem(
 
     @SerializedName("id")
     var id: String = "",
@@ -33,4 +34,4 @@ data class NotificationsItem (
     @SerializedName("createdAt")
     var createdAt: String = ""
 
-)
+) : Parcelable

@@ -12,7 +12,7 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import com.jakewharton.rxbinding.widget.RxTextView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.model.complain_reasons.Response
+import com.mnasat.nashmi.courier.domain.models.responses.ComplainReasonsResponse
 import com.mnasat.nashmi.courier.domain.models.requests.ComplainsRequest
 import com.mnasat.nashmi.courier.presentation.suggestcomplain.SuggestAndComplainViewModel
 import com.mnasat.nashmi.courier.presentation.dialog.ComplainCustomDialog
@@ -79,7 +79,7 @@ class ComplainRunningOrderFragment : Fragment(), RadioAdapter.OnRadiobuttonItemC
     override fun onRadioButtonItemClick(position: Int) {
         try {
             complainReasonId = reasonsList[position].id.toString()
-            complainTitle = reasonsList[position].name
+            complainTitle = reasonsList[position].name!!
             isValidReason = true
             if (isValidDescription) {
                 btnSend.background =
@@ -99,7 +99,7 @@ class ComplainRunningOrderFragment : Fragment(), RadioAdapter.OnRadiobuttonItemC
     private lateinit var viewModel: SuggestAndComplainViewModel
     private var requestRequest: ComplainsRequest? = null
     private var complainReasonsAdapter: ComplainReasonsAdapter? = null
-    private var reasonsList: ArrayList<Response> = ArrayList()
+    private var reasonsList: ArrayList<ComplainReasonsResponse> = ArrayList()
     private var complainTitle = ""
     private var isValidDescription = false
     private var isValidReason = false
@@ -143,11 +143,11 @@ class ComplainRunningOrderFragment : Fragment(), RadioAdapter.OnRadiobuttonItemC
     }
 
     private fun observeComplainReasons() {
-        viewModel.complainReasonsLiveData.observe(viewLifecycleOwner, Observer {
+        viewModel.getComplainReasonsLiveData.observe(viewLifecycleOwner, Observer {
             if (it == null) return@Observer
 
             reasonsList.clear()
-            reasonsList.addAll(it.response)
+            reasonsList.addAll(it.complainReasonsResponse!!)
             complainReasonsAdapter?.notifyDataSetChanged()
         })
     }

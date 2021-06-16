@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
 import com.google.gson.annotations.SerializedName
-import com.mnasat.nashmi.courier.model.OrderCancelReason
+import com.mnasat.nashmi.courier.presentation.models.OrderCancelReason
 
 class CancellationReasonResponse {
 

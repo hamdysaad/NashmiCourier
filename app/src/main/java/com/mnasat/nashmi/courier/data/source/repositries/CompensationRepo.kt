@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.data.source.repositries
 
-import com.mnasat.nashmi.courier.model.compensation.create.request.CreateCompensationRequest
+import com.mnasat.nashmi.courier.domain.models.compensation.create.request.CreateCompensationRequest
 import com.mnasat.nashmi.courier.data.remote.ApiManager
 import com.mnasat.nashmi.courier.data.remote.BaseRepository
 

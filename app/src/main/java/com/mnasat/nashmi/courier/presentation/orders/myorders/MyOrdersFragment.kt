@@ -14,14 +14,14 @@ import androidx.paging.LoadState
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.model.my_orders.Item
+import com.mnasat.nashmi.courier.domain.models.responses.OrderItem
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.listeners.OnOrderListener
-import com.mnasat.nashmi.courier.ui.fragment.myorders.MyOrdersViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.DRIVER_DOESNT_HAVE_ORDER
 import com.mnasat.nashmi.courier.presentation.utiles.DRIVER_HAS_ORDER_ASSIGNED
 import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
 import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID
+import com.mnasat.nashmi.courier.ui.fragment.myorders.MyOrdersViewModel
 import kotlinx.android.synthetic.main.fragment_my_orders.*
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -43,18 +43,18 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), OnOrderListener {
     }
 
 
-    override fun onMyOrderItemClick(orderItem: Item) {
-        if (orderItem.orderStatus != null) {
-            when (orderItem.id) {
+    override fun onMyOrderItemClick(orderOrderItem: OrderItem) {
+        if (orderOrderItem.orderStatus != null) {
+            when (orderOrderItem.id) {
                 FastSave.getInstance()
                     .getString(ORDER_ID, "Driver_has_Order") ->
                     mListener?.onMyOrdersFragmentInteraction(
                         DRIVER_HAS_ORDER_ASSIGNED,
-                        orderItem.id
+                        orderOrderItem.id!!
                     )
                 else -> mListener?.onMyOrdersFragmentInteraction(
                     DRIVER_DOESNT_HAVE_ORDER,
-                    orderItem.id
+                    orderOrderItem.id!!
                 )
             }
         }

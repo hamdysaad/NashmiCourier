@@ -6,10 +6,6 @@
     app:startDestination="@id/mainFragment">
 
 
-    <argument
-        android:name="chosenBank"
-        app:argType="com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item" />
-
     <fragment
         android:id="@+id/faqFragment"
         android:name="com.mnasat.nashmi.courier.presentation.faq.FaqFragment"
@@ -47,11 +43,11 @@
             app:destination="@id/nearbyOrdersFragment" />
     </fragment>
 
-<!--    <fragment-->
-<!--        android:id="@+id/personalProfileFragment"-->
-<!--        android:name="com.mnasat.nashmi.courier.ui.fragment.personalprofile.PersonalProfileFragment"-->
-<!--        android:label="@string/personal_profile"-->
-<!--        tools:layout="@layout/fragment_personal_profile" />-->
+    <!--    <fragment-->
+    <!--        android:id="@+id/personalProfileFragment"-->
+    <!--        android:name="com.mnasat.nashmi.courier.ui.fragment.personalprofile.PersonalProfileFragment"-->
+    <!--        android:label="@string/personal_profile"-->
+    <!--        tools:layout="@layout/fragment_personal_profile" />-->
 
     <fragment
         android:id="@+id/newPersonalProfileFragment"
@@ -123,7 +119,7 @@
         android:id="@+id/legalFragment"
         android:name="com.mnasat.nashmi.courier.presentation.legal.LegalFragment"
         android:label="@string/legal"
-        tools:layout="@layout/fragment_legal"/>
+        tools:layout="@layout/fragment_legal" />
     <fragment
         android:id="@+id/notificationsFragment"
         android:name="com.mnasat.nashmi.courier.presentation.notifications.NotificationsFragment"

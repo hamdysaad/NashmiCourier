@@ -31,7 +31,6 @@ import com.mnasat.nashmi.courier.presentation.changelanguage.ChangeLanguageDialo
 import com.mnasat.nashmi.courier.presentation.logout.LogoutDialog
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_settings.*
 import org.json.JSONObject
 import org.koin.android.ext.android.inject
@@ -159,7 +158,7 @@ class SettingsFragment : BaseFragment() {
                 Status.LOADING -> showDialogLoading()
 
                 Status.SUCCESS -> {
-                    if (it.data?.response?.isEmpty() == true) {
+                    if (it.data?.newRunningOrdersResponse?.isEmpty() == true) {
                         LogoutDialog.showDialog(
                             requireActivity(),
                             object : LogoutDialog.LogoutDialogListener {

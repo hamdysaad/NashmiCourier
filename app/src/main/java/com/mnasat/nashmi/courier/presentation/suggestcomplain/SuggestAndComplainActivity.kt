@@ -13,7 +13,7 @@ import com.appizona.yehiahd.fastsave.FastSave
 import com.jakewharton.rxbinding.widget.RxTextView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.requests.ComplainsRequest
-import com.mnasat.nashmi.courier.model.orders_id.Response
+import com.mnasat.nashmi.courier.domain.models.responses.OrdersIdResponse
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.fragment_help.*
@@ -24,7 +24,7 @@ import rx.android.schedulers.AndroidSchedulers
 class SuggestAndComplainActivity : BaseActivity(), View.OnClickListener {
 
 
-    var ordersNumberList = ArrayList<Response>()
+    var ordersNumberList = ArrayList<OrdersIdResponse>()
     private lateinit var viewModel: SuggestAndComplainViewModel
     private var requestRequest: ComplainsRequest? = null
     private var orderId = ""

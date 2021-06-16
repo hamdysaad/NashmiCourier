@@ -50,12 +50,12 @@ import com.mnasat.nashmi.courier.base.socket.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
 import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
-import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.DriverOrderResponse
-import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
-import com.mnasat.nashmi.courier.model.langauge.LanguageRequest
-import com.mnasat.nashmi.courier.model.rate.RateInfo
-import com.mnasat.nashmi.courier.model.rate.RateUserModel
+import com.mnasat.nashmi.courier.domain.models.requests.CheckPhoneNumberWithPasswordModel
+import com.mnasat.nashmi.courier.domain.models.responses.DriverOrderResponse
+import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
+import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
+import com.mnasat.nashmi.courier.presentation.models.RateInfo
+import com.mnasat.nashmi.courier.domain.models.requests.RateUserRequest
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.presentation.addbankaccount.CreateBankAccountActivity
 import com.mnasat.nashmi.courier.presentation.authentications.AuthViewModel
@@ -71,7 +71,6 @@ import com.mnasat.nashmi.courier.presentation.dialog.IdentityDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.ReviewSuccessDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.UpdateProfileDialog
 import com.mnasat.nashmi.courier.presentation.home.main.MainFragmentViewModel
-import com.mnasat.nashmi.courier.presentation.home.map.MapHomeFragment
 import com.mnasat.nashmi.courier.presentation.home.map.MapOrderDetailsViewModel
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelFragment
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelViewModel
@@ -80,7 +79,7 @@ import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrdersFr
 import com.mnasat.nashmi.courier.presentation.invoiceorder.NewInvoiceActivity
 import com.mnasat.nashmi.courier.presentation.issueinvoice.IssueInvoiceActivity
 import com.mnasat.nashmi.courier.presentation.models.FloatingButtonObserver
-import com.mnasat.nashmi.courier.presentation.models.GeneralConfig
+import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
@@ -97,6 +96,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.ConnectivityLiveData
 import com.mnasat.nashmi.courier.presentation.base.EventLiveDataSingle
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
+import com.mnasat.nashmi.courier.presentation.home.map.MapHomeFragment
 import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.extentions.setSafeOnClickListener
 import kotlinx.android.synthetic.main.courier_activity_main.*
@@ -369,7 +369,7 @@ open class MainActivity : BaseActivity(),
     }
 
 
-    override fun onBalanceFragmentInteraction(dateFrom: String, dateTo: String) {
+    override fun onBalanceFragmentInteraction(dateFrom: String?, dateTo: String?) {
         val args = Bundle()
         args.putString(ORDER_PER_WEEK_DATE_FROM, dateFrom)
         args.putString(ORDER_PER_WEEK_DATE_TO, dateTo)
@@ -605,8 +605,8 @@ open class MainActivity : BaseActivity(),
 
         mainFragmentModel.isDriverActiveLiveData.observe(this@MainActivity, Observer {
             if (it == null) return@Observer
-            if (it.response == null) return@Observer
-            IdentityDialog().showDialog(this, it.response.isActive)
+            if (it.isActiveResponse == null) return@Observer
+            IdentityDialog().showDialog(this, it.isActiveResponse.isActive)
         })
 
         mainFragmentModel.isDriveActiveError.observe(this@MainActivity, Observer {
@@ -840,7 +840,8 @@ open class MainActivity : BaseActivity(),
     }
 
     private fun callRateUser(rateInfo: RateInfo) {
-        val rateUserModel = RateUserModel()
+        val rateUserModel =
+            RateUserRequest()
         rateUserModel.let {
             it.value = rateInfo.rate
             it.comment = rateInfo.notes

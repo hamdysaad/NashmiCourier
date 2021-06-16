@@ -6,12 +6,12 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.model.orders_per_year.Response
+import com.mnasat.nashmi.courier.domain.models.responses.OrdersPerYearResponse
 
 import java.util.ArrayList
 
 
-class BalanceAdapter(private val mContext: Context,var list: ArrayList<Response>,var mListener: OnItemClickListener) : androidx.recyclerview.widget.RecyclerView.Adapter<BalanceAdapter.ViewHolder>() {
+class BalanceAdapter(private val mContext: Context, var list: ArrayList<OrdersPerYearResponse>, var mListener: OnItemClickListener) : androidx.recyclerview.widget.RecyclerView.Adapter<BalanceAdapter.ViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val view = LayoutInflater.from(parent.context)
@@ -35,7 +35,7 @@ class BalanceAdapter(private val mContext: Context,var list: ArrayList<Response>
     }
 
     interface OnItemClickListener {
-        fun onItemClick(orderPerWeek: Response)
+        fun onItemClick(orderPerWeek: OrdersPerYearResponse)
     }
 
     inner class ViewHolder(itemView: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView) {

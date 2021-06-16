@@ -1,0 +1,23 @@
+package com.mnasat.nashmi.courier.domain.models.responses
+
+import com.google.gson.annotations.Expose
+import com.google.gson.annotations.SerializedName
+import java.io.Serializable
+
+class GetChatSessionsResponse : Serializable {
+
+    @SerializedName("status")
+    @Expose
+    var status: String? = null
+    @SerializedName("message")
+    @Expose
+    var message: String? = null
+    @SerializedName("response")
+    @Expose
+    var chatSessionsResponse: List<ChatSessionsResponse>? = null
+
+    companion object {
+        private const val serialVersionUID = -5087633953504682765L
+    }
+
+}

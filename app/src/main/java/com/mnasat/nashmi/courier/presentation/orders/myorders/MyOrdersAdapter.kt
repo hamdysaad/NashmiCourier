@@ -15,7 +15,7 @@ import androidx.paging.PagingDataAdapter
 import androidx.recyclerview.widget.DiffUtil
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.models.OrderType
-import com.mnasat.nashmi.courier.model.my_orders.Item
+import com.mnasat.nashmi.courier.domain.models.responses.OrderItem
 import com.mnasat.nashmi.courier.presentation.listeners.OnOrderListener
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.convertDateToDay
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.convertDateToMonth
@@ -39,7 +39,7 @@ const val ORDER_PACKAGE = 2
 
 
 class MyOrdersRecyclerAdapter(var mContext: Context, var mListener: OnOrderListener) :
-    PagingDataAdapter<Item, MyOrdersRecyclerAdapter.MyOrdersViewHolder>(REPO_COMPARATOR) {
+    PagingDataAdapter<OrderItem, MyOrdersRecyclerAdapter.MyOrdersViewHolder>(REPO_COMPARATOR) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyOrdersViewHolder {
         val v = LayoutInflater.from(parent.context)
@@ -84,12 +84,12 @@ class MyOrdersRecyclerAdapter(var mContext: Context, var mListener: OnOrderListe
     }
 
     companion object {
-        private val REPO_COMPARATOR = object : DiffUtil.ItemCallback<Item>() {
-            override fun areItemsTheSame(oldItem: Item, newItem: Item): Boolean =
-                oldItem.id == newItem.id
+        private val REPO_COMPARATOR = object : DiffUtil.ItemCallback<OrderItem>() {
+            override fun areItemsTheSame(oldOrderItem: OrderItem, newOrderItem: OrderItem): Boolean =
+                oldOrderItem.id == newOrderItem.id
 
-            override fun areContentsTheSame(oldItem: Item, newItem: Item): Boolean =
-                oldItem.equals(newItem)
+            override fun areContentsTheSame(oldOrderItem: OrderItem, newOrderItem: OrderItem): Boolean =
+                oldOrderItem.equals(newOrderItem)
         }
     }
 
@@ -116,9 +116,9 @@ class MyOrdersRecyclerAdapter(var mContext: Context, var mListener: OnOrderListe
         val root: ConstraintLayout = itemView.root
         val dateContainer: ConstraintLayout = itemView.dateContainer
         val context = itemView.context
-        private lateinit var order: Item
+        private lateinit var order: OrderItem
 
-        fun bind(order: Item) {
+        fun bind(order: OrderItem) {
             try {
                 when (order.orderType) {
                     ORDER_PACKAGE -> setRootAndDateBackground(
@@ -185,8 +185,8 @@ class MyOrdersRecyclerAdapter(var mContext: Context, var mListener: OnOrderListe
                     )
 
                 if (order.createdAt != null) {
-                    tvDateDay.text = convertDateToDay(order.createdAt)
-                    tvDateMonth.text = convertDateToMonth(order.createdAt)
+                    tvDateDay.text = convertDateToDay(order.createdAt!!)
+                    tvDateMonth.text = convertDateToMonth(order.createdAt!!)
                 }
 
             } catch (e: Exception) {

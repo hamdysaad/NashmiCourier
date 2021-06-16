@@ -4,15 +4,15 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.ViewModel
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
-import com.mnasat.nashmi.courier.model.auth.change_password.ChangePasswordResponse
-import com.mnasat.nashmi.courier.model.auth.change_password.ChangeUserPasswordModel
-import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
-import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordResponse
-import com.mnasat.nashmi.courier.model.auth.login_with_password.LoginWithPasswordModel
-import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordModel
-import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordResponse
-import com.mnasat.nashmi.courier.model.auth.validate_phone_number.ValidatePhoneNumberModel
-import com.mnasat.nashmi.courier.model.auth.validate_phone_number.ValidatePhoneNumberResponse
+import com.mnasat.nashmi.courier.domain.models.responses.GetChangePasswordResponse
+import com.mnasat.nashmi.courier.domain.models.requests.ChangeUserPasswordModel
+import com.mnasat.nashmi.courier.domain.models.requests.CheckPhoneNumberWithPasswordModel
+import com.mnasat.nashmi.courier.domain.models.responses.GetCheckPhoneNumberWithPasswordResponse
+import com.mnasat.nashmi.courier.domain.models.requests.LoginWithPasswordModel
+import com.mnasat.nashmi.courier.domain.models.requests.SetUserPasswordModel
+import com.mnasat.nashmi.courier.domain.models.responses.GetSetUserPasswordResponse
+import com.mnasat.nashmi.courier.domain.models.requests.ValidatePhoneNumberModel
+import com.mnasat.nashmi.courier.domain.models.responses.GetValidatePhoneNumberResponse
 import com.mnasat.nashmi.courier.domain.models.requests.ChangePhoneRequest
 import com.mnasat.nashmi.courier.domain.models.responses.ChangePhoneResponse
 import com.mnasat.nashmi.courier.data.source.repositries.AuthRepository
@@ -42,19 +42,19 @@ class AuthViewModel() : ViewModel() {
     private var authRepository = AuthRepository()
     var errorMessageLiveData: LiveData<String> = authRepository.errorMessageLiveData
 
-    var userPasswordLiveData: LiveData<SetUserPasswordResponse> = authRepository.userPasswordResponseLiveData
+    var userPasswordLiveDataGet: LiveData<GetSetUserPasswordResponse> = authRepository.userPasswordResponseLiveDataGet
     fun setUserPassword(request: SetUserPasswordModel) {
         authRepository.setUserPassword(request)
     }
 
 
-    var validatePhoneNumberLiveData: LiveData<ValidatePhoneNumberResponse> = authRepository.validatePhoneNumberLiveData
+    var getValidatePhoneNumberLiveData: LiveData<GetValidatePhoneNumberResponse> = authRepository.getValidatePhoneNumberLiveData
     fun validatePhoneNumber(request: ValidatePhoneNumberModel) {
         authRepository.validatePhoneNumber(request)
     }
 
 
-    var changePasswordLiveData: LiveData<ChangePasswordResponse> = authRepository.changePasswordLiveData
+    var getChangePasswordLiveData: LiveData<GetChangePasswordResponse> = authRepository.getChangePasswordLiveData
     fun changePassword(request: ChangeUserPasswordModel) {
         authRepository.changePassword(request)
     }
@@ -68,12 +68,12 @@ class AuthViewModel() : ViewModel() {
         authRepository.newChangePhone(request)
     }
 
-    var forgetPasswordLiveData: LiveData<SetUserPasswordResponse> = authRepository.forgetPasswordLiveData
+    var forgetPasswordLiveDataGet: LiveData<GetSetUserPasswordResponse> = authRepository.forgetPasswordLiveDataGet
     fun forgetPassword(request: CheckPhoneNumberWithPasswordModel) {
         authRepository.forgetPassword(request)
     }
 
-    var loginWithPasswordResponseLiveData: LiveData<ChangePasswordResponse> = authRepository.loginWithPasswordResponseLiveData
+    var loginWithPasswordResponseLiveDataGet: LiveData<GetChangePasswordResponse> = authRepository.loginWithPasswordResponseLiveDataGet
 
 
     fun loginWithPassword(request: LoginWithPasswordModel) {
@@ -81,13 +81,13 @@ class AuthViewModel() : ViewModel() {
     }
 
 
-    var checkPhoneNumberLiveData: LiveData<CheckPhoneNumberWithPasswordResponse> = authRepository.checkPhoneNumberLiveData
+    var getCheckPhoneNumberLiveData: LiveData<GetCheckPhoneNumberWithPasswordResponse> = authRepository.getCheckPhoneNumberLiveData
     fun checkPhoneNumberWithPassword(request: CheckPhoneNumberWithPasswordModel) {
         authRepository.checkPhoneNumberWithPassword(request)
     }
 
 
-    var checkHasPasswordLiveData: LiveData<CheckPhoneNumberWithPasswordResponse> = authRepository.checkHasPasswordLiveData
+    var getCheckHasPasswordLiveData: LiveData<GetCheckPhoneNumberWithPasswordResponse> = authRepository.getCheckHasPasswordLiveData
     fun checkHasPassword() {
         authRepository.checkHasPassword()
     }

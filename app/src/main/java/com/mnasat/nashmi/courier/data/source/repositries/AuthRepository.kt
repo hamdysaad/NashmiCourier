@@ -3,15 +3,15 @@ package com.mnasat.nashmi.courier.data.source.repositries
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.App_base.auth.Auth
-import com.mnasat.nashmi.courier.model.auth.change_password.ChangePasswordResponse
-import com.mnasat.nashmi.courier.model.auth.change_password.ChangeUserPasswordModel
-import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordModel
-import com.mnasat.nashmi.courier.model.auth.check_phone_with_password.CheckPhoneNumberWithPasswordResponse
-import com.mnasat.nashmi.courier.model.auth.login_with_password.LoginWithPasswordModel
-import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordModel
-import com.mnasat.nashmi.courier.model.auth.set_user_password.SetUserPasswordResponse
-import com.mnasat.nashmi.courier.model.auth.validate_phone_number.ValidatePhoneNumberModel
-import com.mnasat.nashmi.courier.model.auth.validate_phone_number.ValidatePhoneNumberResponse
+import com.mnasat.nashmi.courier.domain.models.responses.GetChangePasswordResponse
+import com.mnasat.nashmi.courier.domain.models.requests.ChangeUserPasswordModel
+import com.mnasat.nashmi.courier.domain.models.requests.CheckPhoneNumberWithPasswordModel
+import com.mnasat.nashmi.courier.domain.models.responses.GetCheckPhoneNumberWithPasswordResponse
+import com.mnasat.nashmi.courier.domain.models.requests.LoginWithPasswordModel
+import com.mnasat.nashmi.courier.domain.models.requests.SetUserPasswordModel
+import com.mnasat.nashmi.courier.domain.models.responses.GetSetUserPasswordResponse
+import com.mnasat.nashmi.courier.domain.models.requests.ValidatePhoneNumberModel
+import com.mnasat.nashmi.courier.domain.models.responses.GetValidatePhoneNumberResponse
 import com.mnasat.nashmi.courier.domain.models.requests.ChangePhoneRequest
 import com.mnasat.nashmi.courier.domain.models.responses.ChangePhoneResponse
 import com.mnasat.nashmi.courier.data.remote.ApiManager
@@ -34,14 +34,14 @@ class AuthRepository : KoinComponent {
     var errorMessageLiveData: LiveData<String> = _errorMessageLiveData
 
 
-    var _userPasswordResponseLiveData: MutableLiveData<SetUserPasswordResponse> = MutableLiveData()
-    var userPasswordResponseLiveData: LiveData<SetUserPasswordResponse> = _userPasswordResponseLiveData
+    var _userPasswordResponseLiveDataGet: MutableLiveData<GetSetUserPasswordResponse> = MutableLiveData()
+    var userPasswordResponseLiveDataGet: LiveData<GetSetUserPasswordResponse> = _userPasswordResponseLiveDataGet
 
     fun setUserPassword(request: SetUserPasswordModel) {
         ApiManager().networkInterface.setUserPassword(request)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(object : Observer<Response<SetUserPasswordResponse>> {
+                .subscribe(object : Observer<Response<GetSetUserPasswordResponse>> {
                     override fun onComplete() {
 
                     }
@@ -50,11 +50,11 @@ class AuthRepository : KoinComponent {
                         disposables.add(d)
                     }
 
-                    override fun onNext(response: Response<SetUserPasswordResponse>) {
-                        val userPasswordResponse = response.body()
+                    override fun onNext(responseGet: Response<GetSetUserPasswordResponse>) {
+                        val userPasswordResponse = responseGet.body()
                         when {
-                            response.isSuccessful ->  {
-                                _userPasswordResponseLiveData.postValue(userPasswordResponse)
+                            responseGet.isSuccessful ->  {
+                                _userPasswordResponseLiveDataGet.postValue(userPasswordResponse)
                             }
                             else -> _errorMessageLiveData.postValue(userPasswordResponse?.message)
                         }
@@ -71,14 +71,14 @@ class AuthRepository : KoinComponent {
     }
 
 
-    var _validatePhoneNumberResponseLiveData: MutableLiveData<ValidatePhoneNumberResponse> = MutableLiveData()
-    var validatePhoneNumberLiveData: LiveData<ValidatePhoneNumberResponse> = _validatePhoneNumberResponseLiveData
+    var _Get_validatePhoneNumberResponseLiveData: MutableLiveData<GetValidatePhoneNumberResponse> = MutableLiveData()
+    var getValidatePhoneNumberLiveData: LiveData<GetValidatePhoneNumberResponse> = _Get_validatePhoneNumberResponseLiveData
 
     fun validatePhoneNumber(request: ValidatePhoneNumberModel) {
         ApiManager().networkInterface.validatePhoneNumber(request)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(object : Observer<Response<ValidatePhoneNumberResponse>> {
+                .subscribe(object : Observer<Response<GetValidatePhoneNumberResponse>> {
                     override fun onComplete() {
 
                     }
@@ -87,10 +87,10 @@ class AuthRepository : KoinComponent {
                         disposables.add(d)
                     }
 
-                    override fun onNext(response: Response<ValidatePhoneNumberResponse>) {
-                        val validatePhoneNumberResponse = response.body()
+                    override fun onNext(responseGet: Response<GetValidatePhoneNumberResponse>) {
+                        val validatePhoneNumberResponse = responseGet.body()
                         when {
-                            response.isSuccessful -> _validatePhoneNumberResponseLiveData.postValue(validatePhoneNumberResponse)
+                            responseGet.isSuccessful -> _Get_validatePhoneNumberResponseLiveData.postValue(validatePhoneNumberResponse)
                             else -> _errorMessageLiveData.postValue(validatePhoneNumberResponse?.message)
                         }
 
@@ -106,14 +106,14 @@ class AuthRepository : KoinComponent {
     }
 
 
-    var _checkPhoneWithPasswordResponseLiveData: MutableLiveData<CheckPhoneNumberWithPasswordResponse> = MutableLiveData()
-    var checkPhoneNumberLiveData: LiveData<CheckPhoneNumberWithPasswordResponse> = _checkPhoneWithPasswordResponseLiveData
+    var _Get_checkPhoneWithPasswordResponseLiveData: MutableLiveData<GetCheckPhoneNumberWithPasswordResponse> = MutableLiveData()
+    var getCheckPhoneNumberLiveData: LiveData<GetCheckPhoneNumberWithPasswordResponse> = _Get_checkPhoneWithPasswordResponseLiveData
 
     fun checkPhoneNumberWithPassword(request: CheckPhoneNumberWithPasswordModel) {
         ApiManager().networkInterface.checkPhoneNumberWithPassword(request)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(object : Observer<Response<CheckPhoneNumberWithPasswordResponse>> {
+                .subscribe(object : Observer<Response<GetCheckPhoneNumberWithPasswordResponse>> {
                     override fun onComplete() {
 
                     }
@@ -122,10 +122,10 @@ class AuthRepository : KoinComponent {
                         disposables.add(d)
                     }
 
-                    override fun onNext(response: Response<CheckPhoneNumberWithPasswordResponse>) {
-                        val validatePhoneNumberResponse = response.body()
+                    override fun onNext(responseGet: Response<GetCheckPhoneNumberWithPasswordResponse>) {
+                        val validatePhoneNumberResponse = responseGet.body()
                         when {
-                            response.isSuccessful -> _checkPhoneWithPasswordResponseLiveData.postValue(validatePhoneNumberResponse)
+                            responseGet.isSuccessful -> _Get_checkPhoneWithPasswordResponseLiveData.postValue(validatePhoneNumberResponse)
                             else -> _errorMessageLiveData.postValue(validatePhoneNumberResponse?.message)
                         }
                     }
@@ -140,15 +140,15 @@ class AuthRepository : KoinComponent {
     }
 
 
-    var _changePhoneNumberResponseLiveData: MutableLiveData<SetUserPasswordResponse> = MutableLiveData()
+    var _changePhoneNumberResponseLiveDataGet: MutableLiveData<GetSetUserPasswordResponse> = MutableLiveData()
     var newChangePhoneLiveData: MutableLiveData<ChangePhoneResponse> = MutableLiveData()
-    var changePhoneNumberLiveData: LiveData<SetUserPasswordResponse> = _changePhoneNumberResponseLiveData
+    var changePhoneNumberLiveData: LiveData<GetSetUserPasswordResponse> = _changePhoneNumberResponseLiveDataGet
 
     fun changePhoneNumber(request: CheckPhoneNumberWithPasswordModel) {
         ApiManager().networkInterface.changePhoneNumber(request)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(object : Observer<Response<SetUserPasswordResponse>> {
+                .subscribe(object : Observer<Response<GetSetUserPasswordResponse>> {
                     override fun onComplete() {
 
                     }
@@ -157,11 +157,11 @@ class AuthRepository : KoinComponent {
                         disposables.add(d)
                     }
 
-                    override fun onNext(response: Response<SetUserPasswordResponse>) {
-                        val validatePhoneNumberResponse = response.body()
+                    override fun onNext(responseGet: Response<GetSetUserPasswordResponse>) {
+                        val validatePhoneNumberResponse = responseGet.body()
                         when {
-                            response.isSuccessful -> {
-                                _changePhoneNumberResponseLiveData.postValue(validatePhoneNumberResponse)
+                            responseGet.isSuccessful -> {
+                                _changePhoneNumberResponseLiveDataGet.postValue(validatePhoneNumberResponse)
                             }
                             else -> _errorMessageLiveData.postValue(validatePhoneNumberResponse?.message)
                         }
@@ -216,14 +216,14 @@ class AuthRepository : KoinComponent {
 
 
 
-    var _forgetPasswordResponseLiveData: MutableLiveData<SetUserPasswordResponse> = MutableLiveData()
-    var forgetPasswordLiveData: LiveData<SetUserPasswordResponse> = _forgetPasswordResponseLiveData
+    var _forgetPasswordResponseLiveDataGet: MutableLiveData<GetSetUserPasswordResponse> = MutableLiveData()
+    var forgetPasswordLiveDataGet: LiveData<GetSetUserPasswordResponse> = _forgetPasswordResponseLiveDataGet
 
     fun forgetPassword(request: CheckPhoneNumberWithPasswordModel) {
         ApiManager().networkInterface.forgetPassword(request)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(object : Observer<Response<SetUserPasswordResponse>> {
+                .subscribe(object : Observer<Response<GetSetUserPasswordResponse>> {
                     override fun onComplete() {
 
                     }
@@ -232,11 +232,11 @@ class AuthRepository : KoinComponent {
                         disposables.add(d)
                     }
 
-                    override fun onNext(response: Response<SetUserPasswordResponse>) {
-                        val validatePhoneNumberResponse = response.body()
+                    override fun onNext(responseGet: Response<GetSetUserPasswordResponse>) {
+                        val validatePhoneNumberResponse = responseGet.body()
                         when {
-                            response.isSuccessful -> {
-                                _forgetPasswordResponseLiveData.postValue(validatePhoneNumberResponse)
+                            responseGet.isSuccessful -> {
+                                _forgetPasswordResponseLiveDataGet.postValue(validatePhoneNumberResponse)
                             }
                             else -> _errorMessageLiveData.postValue(validatePhoneNumberResponse?.message)
                         }
@@ -252,14 +252,14 @@ class AuthRepository : KoinComponent {
     }
 
 
-    var _checkHasPasswordResponseLiveData: MutableLiveData<CheckPhoneNumberWithPasswordResponse> = MutableLiveData()
-    var checkHasPasswordLiveData: LiveData<CheckPhoneNumberWithPasswordResponse> = _checkHasPasswordResponseLiveData
+    var _Get_checkHasPasswordResponseLiveData: MutableLiveData<GetCheckPhoneNumberWithPasswordResponse> = MutableLiveData()
+    var getCheckHasPasswordLiveData: LiveData<GetCheckPhoneNumberWithPasswordResponse> = _Get_checkHasPasswordResponseLiveData
 
     fun checkHasPassword() {
         ApiManager().networkInterface.checkHasPassword()
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(object : Observer<Response<CheckPhoneNumberWithPasswordResponse>> {
+                .subscribe(object : Observer<Response<GetCheckPhoneNumberWithPasswordResponse>> {
                     override fun onComplete() {
 
                     }
@@ -268,10 +268,10 @@ class AuthRepository : KoinComponent {
                         disposables.add(d)
                     }
 
-                    override fun onNext(response: Response<CheckPhoneNumberWithPasswordResponse>) {
-                        val checkHasResponse = response.body()
+                    override fun onNext(responseGet: Response<GetCheckPhoneNumberWithPasswordResponse>) {
+                        val checkHasResponse = responseGet.body()
                         when {
-                            response.isSuccessful -> _checkHasPasswordResponseLiveData.postValue(checkHasResponse)
+                            responseGet.isSuccessful -> _Get_checkHasPasswordResponseLiveData.postValue(checkHasResponse)
                             else -> _errorMessageLiveData.postValue(checkHasResponse?.message)
                         }
                     }
@@ -286,14 +286,14 @@ class AuthRepository : KoinComponent {
     }
 
 
-    var _changePasswordResponseLiveData: MutableLiveData<ChangePasswordResponse> = MutableLiveData()
-    var changePasswordLiveData: LiveData<ChangePasswordResponse> = _changePasswordResponseLiveData
+    var _Get_changePasswordResponseLiveData: MutableLiveData<GetChangePasswordResponse> = MutableLiveData()
+    var getChangePasswordLiveData: LiveData<GetChangePasswordResponse> = _Get_changePasswordResponseLiveData
 
     fun changePassword(request: ChangeUserPasswordModel) {
         ApiManager().networkInterface.changePassword(request)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(object : Observer<Response<ChangePasswordResponse>> {
+                .subscribe(object : Observer<Response<GetChangePasswordResponse>> {
                     override fun onComplete() {
 
                     }
@@ -302,11 +302,11 @@ class AuthRepository : KoinComponent {
                         disposables.add(d)
                     }
 
-                    override fun onNext(response: Response<ChangePasswordResponse>) {
-                        val changePasswordResponse = response.body()
+                    override fun onNext(responseGet: Response<GetChangePasswordResponse>) {
+                        val changePasswordResponse = responseGet.body()
                         when {
-                            response.isSuccessful -> {
-                                _changePasswordResponseLiveData.postValue(changePasswordResponse)
+                            responseGet.isSuccessful -> {
+                                _Get_changePasswordResponseLiveData.postValue(changePasswordResponse)
                             }
                             else -> _errorMessageLiveData.postValue(changePasswordResponse?.message)
                         }
@@ -322,14 +322,14 @@ class AuthRepository : KoinComponent {
     }
 
 
-    var _loginWithPasswordResponseLiveData: MutableLiveData<ChangePasswordResponse> = MutableLiveData()
-    var loginWithPasswordResponseLiveData: LiveData<ChangePasswordResponse> = _loginWithPasswordResponseLiveData
+    var _loginWithPasswordResponseLiveDataGet: MutableLiveData<GetChangePasswordResponse> = MutableLiveData()
+    var loginWithPasswordResponseLiveDataGet: LiveData<GetChangePasswordResponse> = _loginWithPasswordResponseLiveDataGet
 
     fun loginWithPassword(request: LoginWithPasswordModel) {
         ApiManager().networkInterface.loginWithPassword(request)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(object : Observer<Response<ChangePasswordResponse>> {
+                .subscribe(object : Observer<Response<GetChangePasswordResponse>> {
                     override fun onComplete() {
 
                     }
@@ -338,11 +338,11 @@ class AuthRepository : KoinComponent {
                         disposables.add(d)
                     }
 
-                    override fun onNext(response: Response<ChangePasswordResponse>) {
-                        val changePasswordResponse = response.body()
+                    override fun onNext(responseGet: Response<GetChangePasswordResponse>) {
+                        val changePasswordResponse = responseGet.body()
                         when {
-                            response.isSuccessful -> {
-                                _loginWithPasswordResponseLiveData.postValue(changePasswordResponse)
+                            responseGet.isSuccessful -> {
+                                _loginWithPasswordResponseLiveDataGet.postValue(changePasswordResponse)
                             }
                             else -> _errorMessageLiveData.postValue(changePasswordResponse?.message)
                         }

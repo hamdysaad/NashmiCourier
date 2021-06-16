@@ -6,7 +6,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
 import com.mnasat.nashmi.courier.data.source.repositries.MyOrdersRepo
-import com.mnasat.nashmi.courier.model.my_orders.Item
+import com.mnasat.nashmi.courier.domain.models.responses.OrderItem
 import kotlinx.coroutines.flow.Flow
 
 class MyOrdersViewModel : ViewModel() {
@@ -15,7 +15,7 @@ class MyOrdersViewModel : ViewModel() {
 
     val pageBaseReq = MutableLiveData<Int>()
 
-    fun getMyOrdersList(): Flow<PagingData<Item>> {
+    fun getMyOrdersList(): Flow<PagingData<OrderItem>> {
         return myOrdersRepo?.getOrderList()!!.cachedIn(viewModelScope)
     }
 

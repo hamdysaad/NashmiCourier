@@ -1,38 +1,35 @@
 package com.mnasat.nashmi.courier.presentation.home.main
 
+
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.gson.JsonObject
 import com.microsoft.signalr.Action1
-import com.mnasat.nashmi.courier.data.source.repositries.MainFragmentRepo
-import com.mnasat.nashmi.courier.model.driver_has_order_or_not_response.DriverOrderResponse
-import com.mnasat.nashmi.courier.model.isActiveResponse.IsActiveResponse
-import com.mnasat.nashmi.courier.model.queue.OrderQueueResponse
-import com.mnasat.nashmi.courier.model.queue.QueueItem
+import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.data.remote.APICallResult
 import com.mnasat.nashmi.courier.data.remote.toErrorMessage
-import com.mnasat.nashmi.courier.revamp.order.OrderProcess
-import com.mnasat.nashmi.courier.base.signalr.SignalRService
-
-
+import com.mnasat.nashmi.courier.data.source.repositries.MainFragmentRepo
+import com.mnasat.nashmi.courier.domain.models.responses.DriverOrderResponse
+import com.mnasat.nashmi.courier.domain.models.responses.GetIsActiveResponse
 import com.mnasat.nashmi.courier.presentation.models.SelectedTabModel
-import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter
 import com.mnasat.nashmi.courier.presentation.utiles.SOCKET_ERROR
-
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
-class MainFragmentViewModel(val signalRService: SignalRService, val repo : MainFragmentRepo, val orderProcess: OrderProcess) : ViewModel() {
+class MainFragmentViewModel(
+    val signalRService: SignalRService,
+    val repo: MainFragmentRepo
+) : ViewModel() {
 
     val selectedTab = MutableLiveData<SelectedTabModel>()
 
-    fun setSelectedTab(pos : Int){
+    fun setSelectedTab(pos: Int) {
         selectedTab.value = SelectedTabModel(pos)
     }
-    val isDriverActiveLiveData = MutableLiveData<IsActiveResponse>()
+
+    val isDriverActiveLiveData = MutableLiveData<GetIsActiveResponse>()
     val isDriveActiveError = MutableLiveData<Int>()
-    val orderQueueLiveData = MutableLiveData<List<QueueItem>?>()
 
 
     val errorMessage = MutableLiveData<String>()
@@ -51,7 +48,7 @@ class MainFragmentViewModel(val signalRService: SignalRService, val repo : MainF
     }
 
     private fun listenSocketError() {
-       signalRService.subscribe<JsonObject>(SOCKET_ERROR, Action1 {
+        signalRService.subscribe<JsonObject>(SOCKET_ERROR, Action1 {
             val errorMessage = it.get("message").asString
             socketErrorLiveData.postValue(errorMessage)
         })
@@ -62,7 +59,7 @@ class MainFragmentViewModel(val signalRService: SignalRService, val repo : MainF
 
             when (val response = repo.isDriverActive()) {
                 is APICallResult.Success<*> -> {
-                    isDriverActiveLiveData.postValue(response.data as IsActiveResponse)
+                    isDriverActiveLiveData.postValue(response.data as GetIsActiveResponse)
                 }
 
                 is APICallResult.Error<*> -> {
@@ -74,32 +71,8 @@ class MainFragmentViewModel(val signalRService: SignalRService, val repo : MainF
     }
 
 
-
-    fun getOrderQueue(latitude: Double?, longitude: Double?, filter: Int = OrdersFilter.NEARBY) {
-        viewModelScope.launch(Dispatchers.Main) {
-
-            val highestPrice = (filter == OrdersFilter.HIGHEST_PRICE)
-            when (val response = repo.getOrderQueue(latitude, longitude, highestPrice)) {
-                is APICallResult.Success<*> -> {
-
-                    val data =response.data
-                    if( data is OrderQueueResponse){
-                        orderQueueLiveData.postValue(data.response)
-                    }else
-                        orderQueueLiveData.postValue(null)
-                }
-
-                is APICallResult.Error<*> -> {
-                    errorMessage.postValue(response.toErrorMessage().toString())
-                }
-            }
-
-        }
-    }
-
-
     fun refresh() {
-        selectedTab.value = SelectedTabModel( selectedTab.value?.tab ?: 0)
+        selectedTab.value = SelectedTabModel(selectedTab.value?.tab ?: 0)
 
     }
 }

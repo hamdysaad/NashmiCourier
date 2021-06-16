@@ -4,8 +4,8 @@ import android.location.Location
 import androidx.lifecycle.*
 import base.shgardi.basestructure.data_layer.Resource
 import com.google.android.gms.maps.model.LatLng
-import com.mnasat.nashmi.courier.model.drivier_status.ChangeDriverStatusModel
-import com.mnasat.nashmi.courier.model.drivier_status.DriverStatusResponse
+import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
+import com.mnasat.nashmi.courier.domain.models.responses.GetDriverStatusResponse
 import com.mnasat.nashmi.courier.data.remote.APICallResult
 import com.mnasat.nashmi.courier.data.remote.toErrorMessage
 import com.mnasat.nashmi.courier.data.source.repositries.MainFragmentRepo
@@ -100,7 +100,7 @@ class OrderPanelViewModel(val orderRepo: OrderRepo, val repo : MainFragmentRepo,
 
             when (val response = repo.changeDriverStatus(request)) {
                 is APICallResult.Success<*> -> {
-                    val driverStatusResponse = response.data as DriverStatusResponse
+                    val driverStatusResponse = response.data as GetDriverStatusResponse
                     if (driverStatusResponse.response == null)
                         return@launch
                     statusLiveDate.postValue(Resource.success(driverStatusResponse.response?.isOnline))
@@ -124,7 +124,7 @@ class OrderPanelViewModel(val orderRepo: OrderRepo, val repo : MainFragmentRepo,
 
             when (val response = repo.getDriverStatus()) {
                 is APICallResult.Success<*> -> {
-                    val driverStatusResponse = response.data as DriverStatusResponse
+                    val driverStatusResponse = response.data as GetDriverStatusResponse
                     statusLiveDate.postValue(Resource.success(driverStatusResponse.response?.isOnline ?: false))
                 }
 

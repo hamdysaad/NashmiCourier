@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.listeners
 
-import com.mnasat.nashmi.courier.model.my_orders.Item
+import com.mnasat.nashmi.courier.domain.models.responses.OrderItem
 
 interface OnOrderListener {
-    fun onMyOrderItemClick(orderItem: Item)
+    fun onMyOrderItemClick(orderOrderItem: OrderItem)
 }

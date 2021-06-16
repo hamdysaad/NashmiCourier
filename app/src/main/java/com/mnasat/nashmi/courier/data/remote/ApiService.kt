@@ -5,17 +5,13 @@ import base.shgardi.basestructure.App_base.LoginResponse
 import base.shgardi.basestructure.base.authentication.completeProfile.model.CompleteProfileResponse
 import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.data_layer.ApiResponse
-import com.mnasat.nashmi.courier.domain.models.responses.FinalRegionsResponse
-import com.mnasat.nashmi.courier.domain.models.responses.NationalIdResponse
-import com.mnasat.nashmi.courier.model.old_order_details.OldOrderDetails
+import com.mnasat.nashmi.courier.domain.models.responses.*
+import com.mnasat.nashmi.courier.domain.models.responses.GetOldOrderDetailsResponse
 import com.mnasat.nashmi.courier.presentation.models.FinalOrderDet
-import com.mnasat.nashmi.courier.domain.models.responses.OrderQueueResponse
-import com.mnasat.nashmi.courier.domain.models.responses.OrderDetailsRes
-import com.mnasat.nashmi.courier.domain.models.responses.DriverAreaCityResponse
 import okhttp3.RequestBody
 import retrofit2.Response
 import retrofit2.http.*
-import java.util.LinkedHashMap
+import java.util.*
 
 
 interface ApiService {
@@ -50,7 +46,7 @@ interface ApiService {
     fun getOrderQueueAsync(@QueryMap map: HashMap<String, Any>): LiveData<ApiResponse<OrderQueueResponse?>>
 
     @GET(ApiUrlsConstants.OLD_ORDER_DETAILS)
-    fun getOldOrdersDetails(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): LiveData<ApiResponse<OldOrderDetails?>>
+    fun getOldOrdersDetails(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): LiveData<ApiResponse<GetOldOrderDetailsResponse?>>
 
     @GET(ApiUrlsConstants.DRIVER_STATE)
     fun getDriverStateAsync(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): LiveData<ApiResponse<FinalOrderDet?>>
@@ -58,32 +54,4 @@ interface ApiService {
 
     @GET("ordering/api/1/Orders/OrderQueue")
     fun getOrderQueueAsyncCall(@QueryMap map: LinkedHashMap<String, Any>): retrofit2.Call<OrderQueueResponse?>
-
-
-//    @POST("npay/api/1/Checkout/ProviderCheckout")
-//    fun fetchCheckoutId(@Body map: HashMap<String, Any>): LiveData<ApiResponse<CheckoutIdRes?>>
-//
-//    @GET("npay/api/1/Checkout/PaymentNotify")
-//    fun checkPaymentResult(@QueryMap map: HashMap<String, Any>): LiveData<ApiResponse<CheckPaymentResultRes?>>
-//
-//
-//    @GET("/nwallet/api/1/NWallet")
-//    fun getWalletValue(): LiveData<ApiResponse<WalletValueRes?>>
-//
-//    @POST("ordering/api/1/orders/order/UserPaymentMethod")
-//    fun postPaymentMethod(@Body map: HashMap<String, Any?>): LiveData<ApiResponse<PaymentMethodRes?>>
-//
-//    @POST("ordering/api/1/orders/order/UserPaid")
-//    fun userPaid(@Body map: HashMap<String, Any?>): LiveData<ApiResponse<UserPaidRes?>>
-//
-//    @GET("payments/api/1/PaymentSetting/PaymentType")
-//    fun getAvailableMethod(): LiveData<ApiResponse<AvailableMethodRes?>>
-//
-//    fun createOrderRequest(@Body request: CreateOrderRequest): LiveData<ApiResponse<CreateOrderResponse?>>
-//
-//    @GET("/ordering/api/1/Orders/User/State")
-//    fun getOrderStateAsync(@Query("orderId") orderId: String = ""):  LiveData<ApiResponse<OrderStateResponse?>>
-//
-//    @GET("ordering/api/1/Orders/DriverLocations")
-//    fun getNearestDriversAsync(@Query("orderId") orderId: String): LiveData<ApiResponse<NearstDriversResponse?>>
 }

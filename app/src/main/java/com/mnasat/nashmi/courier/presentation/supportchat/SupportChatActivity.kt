@@ -20,7 +20,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.ARG_LAUNCH_SUPPORT
 import com.mnasat.nashmi.courier.presentation.utiles.CHAT_SESSION_DATA
 import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
 import com.mnasat.nashmi.courier.presentation.utiles.SnackbarUtils
-import com.mnasat.nashmi.model.chat_support.chat_sessions.Response
+import com.mnasat.nashmi.courier.domain.models.responses.ChatSessionsResponse
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -75,7 +75,7 @@ class SupportChatActivity : BaseActivity() {
                 navController!!.navigate(R.id.supportChatFragment)
             }
             LauncherType.NOTIFICATION -> {
-                val sessionInfo = Response()
+                val sessionInfo = ChatSessionsResponse()
                 sessionInfo.id = SupportChatPrefs.getSessionId()!!
 
                 val args = Bundle()
