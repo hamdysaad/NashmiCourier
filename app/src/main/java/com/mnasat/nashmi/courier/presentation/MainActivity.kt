@@ -1289,7 +1289,7 @@ open class MainActivity : BaseActivity(),
 
             R.id.nav_my_orders -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    setFragmentDestination(R.id.orders_graph, null)
+                    setFragmentDestination(R.id.myOrdersFragment, null)
                     isOrderRunning()
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
@@ -1297,7 +1297,7 @@ open class MainActivity : BaseActivity(),
 
             MENU_MY_BALANCE -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    setFragmentDestination(R.id.balanceFragment, null)
+                    setFragmentDestination(R.id.blanceFragment, null)
                     isOrderRunning()
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
