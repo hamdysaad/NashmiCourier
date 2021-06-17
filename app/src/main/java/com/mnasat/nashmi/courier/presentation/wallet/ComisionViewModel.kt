@@ -20,7 +20,7 @@ class ComisionViewModel : ViewModel() {
             transactionAmount.asFlow(),
             commisionValue.asFlow()
     ) { wallet, transaction, comission ->
-        CommissionModel(walletValue = wallet, transactionValue = transaction, commission = comission)
+        CommisionModel(walletValue = wallet, transactionValue = transaction, commision = comission)
     }.flatMapLatest { comisionModel ->
         flow {
             emit(comisionModel)
