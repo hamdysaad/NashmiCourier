@@ -95,7 +95,7 @@ class StcFragment : BaseFragment() {
             rootview.etAmountStc.hint = String.format(getString(R.string.max_transaction_value), it.maxTransactionValue.toString())
 
             if (it.transactionValue ?: 0.0 == 0.0) {
-                rootview.tvTransactionFees.text = String.format(getString(R.string.the_transaction_fee_amount_is_1_15), it.commission.toString() + " %")
+                rootview.tvTransactionFees.text = String.format(getString(R.string.the_transaction_fee_amount_is_1_15), it.commision.toString() + " %")
                 return@Observer
             }
 
