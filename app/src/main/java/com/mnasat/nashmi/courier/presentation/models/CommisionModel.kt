@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.ui.fragment.wallet
+package com.mnasat.nashmi.courier.presentation.models
 
 import com.mnasat.nashmi.courier.to2DigitDouble
 
