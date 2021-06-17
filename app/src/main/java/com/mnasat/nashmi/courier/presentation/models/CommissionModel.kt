@@ -1,12 +1,13 @@
-package com.mnasat.nashmi.courier.ui.fragment.wallet
+package com.mnasat.nashmi.courier.presentation.models
 
-import com.mnasat.nashmi.courier.presentation.utiles.roundDecimal
+import com.mnasat.nashmi.courier.presentation.utiles.extentions.to2DigitDouble
 
-data class CommisionModel(
-        val walletValue: Double? = 0.0,
-        var transactionValue: Double? = 0.0,
-        var commision: Double? = 0.0,
-        var commissionVat: Double? = 0.0
+
+data class CommissionModel(
+    val walletValue: Double? = 0.0,
+    var transactionValue: Double? = 0.0,
+    var commission: Double? = 0.0,
+    var commissionVat: Double? = 0.0
 ) {
     val maxFeesValue: Double
         get() = calculateFees(walletValue)

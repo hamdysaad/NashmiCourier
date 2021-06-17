@@ -7,7 +7,7 @@ import android.graphics.drawable.ColorDrawable
 import android.view.Window
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.ui.fragment.wallet.CommisionModel
+import com.mnasat.nashmi.courier.presentation.models.CommissionModel
 import kotlinx.android.synthetic.main.new_stc_confirmation_dialog.*
 
 class NewStcConfirmationDialog(val activity: Activity) {
@@ -49,15 +49,15 @@ class NewStcConfirmationDialog(val activity: Activity) {
 
     }
 
-    fun showDialog(phoneNumber:String?, commisionModel: CommisionModel?, yesCallback: (() -> Unit)?, noCallback: (() -> Unit)?) {
+    fun showDialog(phoneNumber:String?, commissionModel: CommissionModel?, yesCallback: (() -> Unit)?, noCallback: (() -> Unit)?) {
         this.yesCallback = yesCallback
         this.noCallback = noCallback
 
         dialog?.descTV?.text = phoneNumber
-        dialog?.tvTransferAmount?.text = "${commisionModel?.transactionValue} ${context?.getString(R.string.sar)}"
-        dialog?.tvTransactionFees?.text = "${commisionModel?.transactionAmountFees} ${context?.getString(R.string.sar)}"
-        dialog?.tvFinalWithdrawalAmount?.text = "${commisionModel?.transactionValue?.plus(commisionModel?.transactionAmountFees ?: 0.0)} ${context?.getString(R.string.sar)}"
-        dialog?.tvTransactionVat?.text  = String.format(context?.getString(R.string.in_addition_to_transaction_fees).orEmpty(),commisionModel?.commision?.toString()?.plus("%") )
+        dialog?.tvTransferAmount?.text = "${commissionModel?.transactionValue} ${context?.getString(R.string.sar)}"
+        dialog?.tvTransactionFees?.text = "${commissionModel?.transactionAmountFees} ${context?.getString(R.string.sar)}"
+        dialog?.tvFinalWithdrawalAmount?.text = "${commissionModel?.transactionValue?.plus(commissionModel?.transactionAmountFees ?: 0.0)} ${context?.getString(R.string.sar)}"
+        dialog?.tvTransactionVat?.text  = String.format(context?.getString(R.string.in_addition_to_transaction_fees).orEmpty(),commissionModel?.commission?.toString()?.plus("%") )
 
         if (!activity.isFinishing)
             if (dialog?.isShowing == false)

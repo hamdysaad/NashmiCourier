@@ -27,7 +27,7 @@ import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.ui.fragment.wallet.ComisionViewModel
-import com.mnasat.nashmi.courier.ui.fragment.wallet.CommisionModel
+import com.mnasat.nashmi.courier.presentation.models.CommissionModel
 import kotlinx.android.synthetic.main.fragment_help.*
 import kotlinx.android.synthetic.main.fragment_stc_transfer.*
 import kotlinx.android.synthetic.main.fragment_stc_transfer.view.*
@@ -58,7 +58,7 @@ class StcFragment : BaseFragment() {
     val walletVM by sharedViewModel<WalletVM>()
 
 
-    var commisionModel: CommisionModel? = null
+    var commissionModel: CommissionModel? = null
 
     private var walletValue: Double = 0.0
 
@@ -91,22 +91,22 @@ class StcFragment : BaseFragment() {
         commisionViewModel.commisionFlow.observe(viewLifecycleOwner, Observer {
             Timber.e("Observing Commission ${it}")
 
-            commisionModel = it
+            commissionModel = it
             rootview.etAmountStc.hint = String.format(getString(R.string.max_transaction_value), it.maxTransactionValue.toString())
 
             if (it.transactionValue ?: 0.0 == 0.0) {
-                rootview.tvTransactionFees.text = String.format(getString(R.string.the_transaction_fee_amount_is_1_15), it.commision.toString() + " %")
+                rootview.tvTransactionFees.text = String.format(getString(R.string.the_transaction_fee_amount_is_1_15), it.commission.toString() + " %")
                 return@Observer
             }
 
             if (!it.allowTransaction) {
-                rootview.etAmountStc.error = String.format(getString(R.string.max_transaction_value), commisionModel?.maxTransactionValue?.toString().orEmpty())
-                rootview.etAmountStc.setText(commisionModel?.maxTransactionValue?.toString())
+                rootview.etAmountStc.error = String.format(getString(R.string.max_transaction_value), commissionModel?.maxTransactionValue?.toString().orEmpty())
+                rootview.etAmountStc.setText(commissionModel?.maxTransactionValue?.toString())
                 Handler(Looper.getMainLooper()).postDelayed({
                     rootview.etAmountStc.error = null
                 }, 1000)
                 rootview.tvTransactionFees.text = String.format(getString(R.string.the_transaction_fee_amount_is_1_15),
-                        commisionModel?.maxFeesValue?.toString() + " ${getString(R.string.sar)}")
+                        commissionModel?.maxFeesValue?.toString() + " ${getString(R.string.sar)}")
                 return@Observer
             }
             rootview.tvTransactionFees.text = String.format(getString(R.string.the_transaction_fee_amount_is_1_15), "${it.transactionAmountFees} ${getString(R.string.sar)}")
@@ -122,7 +122,7 @@ class StcFragment : BaseFragment() {
                     activity?.let { activity ->
                         btnTransferStc.isEnabled = false
 
-                        NewStcConfirmationDialog(requireActivity()).showDialog(rootview.etConfirmPhoneNumberStc.text.toString(), commisionModel, {
+                        NewStcConfirmationDialog(requireActivity()).showDialog(rootview.etConfirmPhoneNumberStc.text.toString(), commissionModel, {
                             GlobalScope.launch(Dispatchers.Main) {
                                 walletViewModel.claimMoney(request)
                             }
