@@ -78,10 +78,10 @@ class AvailableServicesDialog(val activity: Activity) {
                 return@setOnClickListener
             }
 
-            if (radioButtonNcb?.isChecked!!)
+            if (radioButtonNcb?.isChecked == true)
                 (activity as MainActivity).navController?.navigate(R.id.accountDetailsFragment)
 
-            if (radioButtonStc?.isChecked!!)
+            if (radioButtonStc?.isChecked == true)
                 (activity as MainActivity).navController?.navigate(R.id.stcFragment)
 
             dialog?.dismiss()
@@ -98,7 +98,7 @@ class AvailableServicesDialog(val activity: Activity) {
         if (stc?.isAvailable == false)
             cl_stc?.visibility = View.GONE
 
-        textVat?.text = String.format(context?.getString(R.string.transaction_fee).orEmpty(), stc?.commission?.toString()?.plus("%"))
+        textVat?.text = String.format(context?.getString(R.string.transaction_fee).orEmpty(), stc?.getFinalCommission()?.toString()?.plus("%"))
 
         if (dialog?.isShowing == true) return
 

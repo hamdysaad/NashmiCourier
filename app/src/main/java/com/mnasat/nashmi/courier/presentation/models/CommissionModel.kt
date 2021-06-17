@@ -13,7 +13,7 @@ data class CommissionModel(
         get() = calculateFees(walletValue)
 
     val maxTransactionValue: Double
-        get() = (walletValue ?: 0.0) - (maxFeesValue ?: 0.0)
+        get() = ((walletValue ?: 0.0) - (maxFeesValue)).to2DigitDouble()
 
     val transactionAmountFees: Double
         get() = calculateFees(transactionValue)
@@ -23,8 +23,7 @@ data class CommissionModel(
 
 
     fun calculateFees(amount: Double?): Double {
-        val x = amount?.times(commision ?: 0.0)?.div(100) ?: 0.0
-        val y = x.times(commissionVat ?: 0.0).div(100)
-        return  (x + y).roundDecimal()
+        val x = amount?.times(commission ?: 0.0)?.div(100) ?: 0.0
+        return x.to2DigitDouble()
     }
 }
