@@ -100,7 +100,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     }
 
     private fun openCompleteProfileActivity(it: PrepareAppCompleteProfileAction) {
-        startActivity(Intent(this@SplashActivity, NewestCourierUpdateProfileActivity::class.java))
+        NewestCourierCompleteProfileActivity.start(this, it.mobile)
         finish()
     }
 

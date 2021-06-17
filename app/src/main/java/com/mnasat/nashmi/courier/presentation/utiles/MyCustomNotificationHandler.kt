@@ -53,7 +53,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
         Timber.e("onMessageReceived ${remoteMessage.data}")
 
         handlePush(
-            (NashmiApplication.instance) as Application,
+            (NashmiApplication.context) as Application,
             ShgardiRemoteMessages(
                 data = remoteMessage.data,
                 isHasNotification = remoteMessage.isHasNotification,
@@ -373,7 +373,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
             try {
                 val notificationSound = Uri.parse(SoundUtils.uriString + R.raw.send_chat_message)
                 val ringTone =
-                    RingtoneManager.getRingtone(NashmiApplication.instance, notificationSound)
+                    RingtoneManager.getRingtone(NashmiApplication.context, notificationSound)
 
                 setNotificationBuilder(context, withSound, remoteMessage, pendingIntent)
                 ringTone.play()

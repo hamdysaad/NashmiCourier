@@ -16,6 +16,7 @@ import com.mnasat.nashmi.courier.di.coin.appModule
 import com.mnasat.nashmi.courier.di.coin.repoModule
 import com.mnasat.nashmi.courier.di.coin.viewModelModule
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
+import com.mnasat.nashmi.courier.presentation.utiles.INSTABUG_ID
 import com.mnasat.nashmi.courier.presentation.utiles.LogoutUtils
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
 import org.koin.android.ext.android.inject

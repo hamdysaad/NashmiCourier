@@ -232,3 +232,4 @@ else
 val EXTRA_ORDER_ID: String = "extra_order_id"
 
 
+const val NOTIFICATION_ACTIVITY_REQUEST_CODE = 9999

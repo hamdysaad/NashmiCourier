@@ -439,6 +439,7 @@
     <string name="final_withdrawal_amount">Final withdrawal amount</string>
     <string name="confirm_withdrawal">Confirm withdrawal</string>
     <string name="stc_wallet_no">Stc Wallet number</string>
+    <string name="there_are_no_notification">There are no notifications</string>
 
 </resources>
 

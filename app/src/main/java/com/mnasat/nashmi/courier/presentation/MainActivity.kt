@@ -90,6 +90,7 @@ import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderProcessFr
 import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
+import com.mnasat.nashmi.courier.presentation.settings.SettingsFragment
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
@@ -558,7 +559,7 @@ open class MainActivity : BaseActivity(),
         dismissDialogs()
         UpdateProfileDialog.showDialog(
             this@MainActivity,
-            GeneralConfig.instance.forceUpdateDriverProfile
+            GeneralConfig.instance?.forceUpdateDriverProfile
         ) {
             startActivity(
                 Intent(
@@ -1062,7 +1063,7 @@ open class MainActivity : BaseActivity(),
 
     private fun parseRemoteConfigStaticUrls() {
         val staticUrlsString = remoteConfig?.getString(STATIC_URLS)
-        val staticUrlsJsonObject = staticUrlsString?.let{JSONObject(it)}
+        val staticUrlsJsonObject = staticUrlsString?.let { JSONObject(it) }
         callUs = staticUrlsJsonObject?.get(CALL_US).toString()
     }
 
@@ -1105,9 +1106,11 @@ open class MainActivity : BaseActivity(),
             userType = USER_TYPE
         )
         FCMManager.prepareFCMToken(this@MainActivity) {
-            sendTokenToServer(application,  if (it.contains("fcmTokenProvider"))
-                it.removeSuffix("/fcmTokenProvider_2")
-            else it)
+            sendTokenToServer(
+                application, if (it.contains("fcmTokenProvider"))
+                    it.removeSuffix("/fcmTokenProvider_2")
+                else it
+            )
         }
 
 

@@ -6,11 +6,16 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"   tools:node="replace" tools:ignore="ScopedStorage" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage"
+        tools:node="replace" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-    <uses-permission android:name="android.permission.CAMERA" android:maxSdkVersion="21" />
+    <uses-permission
+        android:name="android.permission.CAMERA"
+        android:maxSdkVersion="21" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.DISABLE_KEYGUARD" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
@@ -71,6 +76,7 @@
         <activity android:name=".presentation.photoviewer.PhotoViewActivity" />
         <activity android:name=".presentation.suggestcomplain.SuggestAndComplainActivity" />
         <activity android:name=".presentation.locationpermission.LocationPermissionActivity" />
+        <activity android:name=".presentation.notifications.TestNotificationActivity" />
 
         <uses-library
             android:name="org.apache.http.legacy"
@@ -159,19 +165,19 @@
         <activity android:name=".presentation.wallettransactions.TransactionDetailsActivity" />
         <activity android:name=".presentation.supportchat.SupportChatActivity" />
 
-        <activity android:name=".presentation.issueinvoice.IssueInvoiceActivity"
-            android:theme="@style/Theme_AppCompat_Translucent"
-            /> <!-- android:launchMode="singleInstance" -->
-        <activity android:name="com.mnasat.nashmi.courier.presentation.authentications.ChangePasswordActivity"/>
-        <activity android:name=".presentation.completeprofile.NewestCourierCompleteProfileActivity"/>
-        <activity android:name=".presentation.authentications.login.CourierLoginWithPhoneActivity"/>
-        <activity android:name=".presentation.authentications.CourierCreatePasswordActivity"/>
-        <activity android:name=".presentation.authentications.forgetpassword.CourierForgetPasswordActivity"/>
-        <activity android:name=".presentation.authentications.forgetpassword.CourierVerifyForgetPassword"/>
-        <activity android:name=".presentation.authentications.login.CourierLoginWithPasswordActivity"/>
-        <activity android:name=".presentation.base.CourierBaseLoginActivity"/>
-        <activity android:name=".presentation.authentications.createaccount.CourierCreateAccountVerificationActivity"/>
-        <activity android:name=".enhance_auth.auth.courierCompleteProfile.update_profile.NewestCourierUpdateProfileActivity"/>
+        <activity
+            android:name=".presentation.issueinvoice.IssueInvoiceActivity"
+            android:theme="@style/Theme_AppCompat_Translucent" /> <!-- android:launchMode="singleInstance" -->
+        <activity android:name="com.mnasat.nashmi.courier.presentation.authentications.ChangePasswordActivity" />
+        <activity android:name=".presentation.completeprofile.NewestCourierCompleteProfileActivity" />
+        <activity android:name=".presentation.authentications.login.CourierLoginWithPhoneActivity" />
+        <activity android:name=".presentation.authentications.CourierCreatePasswordActivity" />
+        <activity android:name=".presentation.authentications.forgetpassword.CourierForgetPasswordActivity" />
+        <activity android:name=".presentation.authentications.forgetpassword.CourierVerifyForgetPassword" />
+        <activity android:name=".presentation.authentications.login.CourierLoginWithPasswordActivity" />
+        <activity android:name=".presentation.base.CourierBaseLoginActivity" />
+        <activity android:name=".presentation.authentications.createaccount.CourierCreateAccountVerificationActivity" />
+        <activity android:name=".enhance_auth.auth.courierCompleteProfile.update_profile.NewestCourierUpdateProfileActivity" />
 
 
         <receiver android:name=".base.socket.recievers.BatteryReceiver">

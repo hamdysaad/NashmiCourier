@@ -1,14 +1,14 @@
-package com.mnasat.nashmi.courier.ui
+package com.mnasat.nashmi.courier.presentation.notifications
 
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import base.shgardi.basestructure.notify_func.testNotificationsFragment.TestNotificationsFragment
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.ui.activity.base.BaseActivity
+import com.mnasat.nashmi.courier.presentation.base.BaseActivity
+import com.mnasat.nashmi.courier.presentation.utiles.NOTIFICATION_ACTIVITY_REQUEST_CODE
 import kotlinx.android.synthetic.main.test_notification_activity.*
 
-const val NOTIFICATION_ACTIVITY_REQUEST_CODE = 9999
 
 class TestNotificationActivity : BaseActivity() {
     val notificaitonFragment = TestNotificationsFragment()

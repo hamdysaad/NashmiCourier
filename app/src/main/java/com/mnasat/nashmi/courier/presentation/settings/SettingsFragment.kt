@@ -10,6 +10,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.core.view.isVisible
 import androidx.lifecycle.observe
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.base.authentication.ProfilePref
@@ -22,14 +23,15 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.jakewharton.rxbinding.view.RxView
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
-import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.changelanguage.ChangeLanguageDialog
+import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
+import com.mnasat.nashmi.courier.presentation.logout.LogoutDialog
+import com.mnasat.nashmi.courier.presentation.notifications.TestNotificationActivity
 import com.mnasat.nashmi.courier.presentation.suggestcomplain.SuggestAndComplainActivity
 import com.mnasat.nashmi.courier.presentation.tutorial.TutorialActivity
-import com.mnasat.nashmi.courier.presentation.changelanguage.ChangeLanguageDialog
-import com.mnasat.nashmi.courier.presentation.logout.LogoutDialog
-import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.fragment_settings.*
 import kotlinx.android.synthetic.main.fragment_settings.view.*

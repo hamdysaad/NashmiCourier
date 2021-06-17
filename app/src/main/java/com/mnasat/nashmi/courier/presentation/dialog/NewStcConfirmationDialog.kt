@@ -49,7 +49,7 @@ class NewStcConfirmationDialog(val activity: Activity) {
 
     }
 
-    fun showDialog(phoneNumber:String? ,commisionModel: CommisionModel?, yesCallback: (() -> Unit)?, noCallback: (() -> Unit)?) {
+    fun showDialog(phoneNumber:String?, commisionModel: CommisionModel?, yesCallback: (() -> Unit)?, noCallback: (() -> Unit)?) {
         this.yesCallback = yesCallback
         this.noCallback = noCallback
 

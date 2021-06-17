@@ -14,6 +14,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.NotificationsItem
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import kotlinx.android.synthetic.main.fragment_notifications.*
 import kotlinx.coroutines.Dispatchers
@@ -69,7 +70,7 @@ class NotificationsFragment : BaseFragment(),
 
                     },
                     onDisconnected = {
-                       startActivity(Intent(requireActivity(),NoInternetConnection::class.java))
+                       startActivity(Intent(requireActivity(), NoInternetConnection::class.java))
                     })
         }
 

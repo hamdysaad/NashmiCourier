@@ -11,23 +11,19 @@ import android.content.Context
 import android.os.Build
 import androidx.annotation.RequiresApi
 import base.shgardi.basestructure.App_base.data.ApiConstants
-import base.shgardi.basestructure.intercom.initIntercom
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.MapsInitializer
-import com.instabug.library.Instabug
-import com.instabug.library.invocation.InstabugInvocationEvent
 import com.mnasat.nashmi.courier.R
+import base.shgardi.basestructure.intercom.initIntercom
+import com.mnasat.nashmi.courier.base.signalr.connectivity.NetworkSchedulerService
 import com.mnasat.nashmi.courier.data.local.prefrences.MultipleOrderPrefs
-import com.mnasat.nashmi.courier.notifications.fcm.FCMManager.subscribeMainTopic
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
+import com.mnasat.nashmi.courier.notifications.fcm.FCMManager.subscribeMainTopic
 import com.mnasat.nashmi.courier.presentation.base.LifecycleApp
-import com.mnasat.nashmi.courier.base.signalr.connectivity.NetworkSchedulerService
 import com.mnasat.nashmi.courier.presentation.utiles.CHANNEL_ID
-import com.mnasat.nashmi.courier.presentation.utiles.INSTABUG_ID
 import com.mnasat.nashmi.courier.presentation.utiles.INTERCOM_API_KEY
 import com.mnasat.nashmi.courier.presentation.utiles.INTERCOM_APP_ID
-import io.intercom.android.sdk.Intercom
 import io.reactivex.plugins.RxJavaPlugins
 import timber.log.Timber
 

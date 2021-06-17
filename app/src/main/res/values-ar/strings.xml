@@ -470,4 +470,6 @@
     <string name="final_withdrawal_amount">اجمالي قيمة السحب من المحفظة</string>
     <string name="stc_wallet_no">رقم محفظة stc</string>
     <string name="confirm_withdrawal">تأكيد السحب</string>
+    <string name="there_are_no_notification">لا يوجد اشعارات</string>
+
 </resources>
