@@ -38,7 +38,8 @@ class InvoiceOrderRepo(
     }
 
     private fun getOldOrderDetails(orderId: String): LiveData<Resource<FinalOrderDet?>> {
-        return object : NetworkBoundResource<FinalOrderDet?, GetOldOrderDetailsResponse?>(contextProviders) {
+        return object :
+            NetworkBoundResource<FinalOrderDet?, GetOldOrderDetailsResponse?>(contextProviders) {
             override fun createCall(): LiveData<ApiResponse<GetOldOrderDetailsResponse?>> {
                 return apiService.getOldOrdersDetails(orderId)
             }
@@ -56,7 +57,7 @@ class InvoiceOrderRepo(
 
     fun parseOldOrderDetailsResponse(response: GetOldOrderDetailsResponse?): FinalOrderDet {
         val new = FinalOrderDet()
-        val old = response?.oldOrderDetailsResponse
+        val old = response?.response
 
         val oldOrder = old?.order
         val oldUser = old?.user
@@ -87,7 +88,7 @@ class InvoiceOrderRepo(
             promoCode = oldOrder?.promoCode ?: "",
             dropOffGeoLocation = oldOrder?.dropOffGeoLocation ?: "",
             dropOffLocationDetails = oldOrder?.dropOffLocationDetails ?: "",
-            pickupLocation = PickupLocation(
+            pickupLocation = DropOffLocation(
                 oldOrder?.pickupLocation?.latitude ?: 0.0,
                 oldOrder?.pickupLocation?.longitude ?: 0.0
             ),

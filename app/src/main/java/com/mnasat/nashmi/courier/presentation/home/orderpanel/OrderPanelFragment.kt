@@ -128,7 +128,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
                     Status.LOADING -> {}
 
                     Status.SUCCESS -> {
-                        switchConnect(!it.data?.newRunningOrdersResponse.isNullOrEmpty(), isOn)
+                        switchConnect(!it.data?.response.isNullOrEmpty(), isOn)
                     }
 
                     else -> ToastUtils.showErrorToast(requireActivity(), it.message

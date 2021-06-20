@@ -45,12 +45,15 @@ class RunningOrdersFragment : BaseFragment(), RunningOrdersAdapter.OnOrderClickL
     private lateinit var adapter: RunningOrdersAdapter
 
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
-                              savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
 
-        startForResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()){
-            getRunningOrders()
-        }
+        startForResult =
+            registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+                getRunningOrders()
+            }
 
         return inflater.inflate(R.layout.fragment_running_orders, container, false)
     }
@@ -99,12 +102,12 @@ class RunningOrdersFragment : BaseFragment(), RunningOrdersAdapter.OnOrderClickL
 
         runningOrderVM.newRunningOrdersLiveData.observe(viewLifecycleOwner, Observer {
 
-            when(it.status){
+            when (it.status) {
 
                 Status.LOADING -> swipeRefreshLayout.isRefreshing = false
 
                 Status.SUCCESS -> {
-                    if (it.data?.newRunningOrdersResponse?.isEmpty() == true ) {
+                    if (it.data?.response?.isEmpty() == true) {
                         displayNoRunningOrders()
                         return@Observer
                     }
@@ -113,7 +116,7 @@ class RunningOrdersFragment : BaseFragment(), RunningOrdersAdapter.OnOrderClickL
 
                     layoutNoRunningOrders.visibility = View.GONE
                     rvRunningOrders.visibility = View.VISIBLE
-                    orders.addAll(it.data?.newRunningOrdersResponse?.toMutableList()!!)
+                    orders.addAll(it.data?.response?.toMutableList()!!)
                     adapter.notifyDataSetChanged()
                 }
 
@@ -138,7 +141,13 @@ class RunningOrdersFragment : BaseFragment(), RunningOrdersAdapter.OnOrderClickL
 
     private fun initAdapter() {
         try {
-            adapter = RunningOrdersAdapter(orders, requireContext(), chatUnreadMessagesEventSingle ,  viewLifecycleOwner , this)
+            adapter = RunningOrdersAdapter(
+                orders,
+                requireContext(),
+                chatUnreadMessagesEventSingle,
+                viewLifecycleOwner,
+                this
+            )
             val rvRecent = rvRunningOrders as AnimatedRecyclerView
             rvRecent.adapter = adapter
             adapter.notifyDataSetChanged()
@@ -187,7 +196,7 @@ class RunningOrdersFragment : BaseFragment(), RunningOrdersAdapter.OnOrderClickL
     }
 
     override fun onClickBill(pos: Int) {
-        if (orders[pos].orderType == OrderType.FOOD.type){
+        if (orders[pos].orderType == OrderType.FOOD.type) {
             (activity as MainActivity).navigateToOrderDetailsActivity(orders[pos].id ?: "", true)
             return
         }
@@ -219,13 +228,17 @@ class RunningOrdersFragment : BaseFragment(), RunningOrdersAdapter.OnOrderClickL
     private fun registerMessageBroadcastReceiver(b: Boolean = true) {
 
         if (!b) {
-            LocalBroadcastManager.getInstance(requireContext()).unregisterReceiver(messageRecieveBroadcast)
+            LocalBroadcastManager.getInstance(requireContext())
+                .unregisterReceiver(messageRecieveBroadcast)
             return
         }
 
 
-        LocalBroadcastManager.getInstance(requireContext()).registerReceiver(messageRecieveBroadcast, IntentFilter(
-            NotificationType.CHAT_MESSAGE))
+        LocalBroadcastManager.getInstance(requireContext()).registerReceiver(
+            messageRecieveBroadcast, IntentFilter(
+                NotificationType.CHAT_MESSAGE
+            )
+        )
 
 
     }
@@ -237,11 +250,5 @@ class RunningOrdersFragment : BaseFragment(), RunningOrdersAdapter.OnOrderClickL
             activity.navigateToPutPriceFragment(id, startForResult)
     }
 
-    override fun onAttach(context: Context) {
-        super.onAttach(context)
-
-        if (context is MainActivity)
-            context.runningOrderFragment = this
-    }
 
 }

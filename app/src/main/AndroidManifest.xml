@@ -46,7 +46,7 @@
         tools:ignore="GoogleAppIndexingWarning"
         tools:replace="android:allowBackup,android:label"
         tools:targetApi="n">
-        <activity android:name=".presentation.invoiceorder.NewInvoiceActivity">
+        <activity android:name=".presentation.invoiceorder.OrderDetailsActivity">
 
         </activity>
         <activity

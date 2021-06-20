@@ -7,7 +7,7 @@ apply plugin: 'com.jakewharton.butterknife'
 apply plugin: 'com.google.gms.google-services'
 apply plugin: 'com.huawei.agconnect'
 apply plugin: 'com.google.firebase.crashlytics'
-
+apply plugin: "androidx.navigation.safeargs.kotlin"
 
 def QA = 0
 

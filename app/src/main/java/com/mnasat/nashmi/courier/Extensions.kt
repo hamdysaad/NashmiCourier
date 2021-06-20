@@ -24,7 +24,7 @@ fun Double.to2DigitString(): String {
 
 fun Double.to2DigitDouble(): Double {
     return try {
-        Timber.e("Double.to2DigitDouble()")
+        Timber.e("Double.to2DigitDouble() $this")
 
         if(isHasDecimal(this.toString())){
             String.format(Locale.ENGLISH ,  "%.2f" , this ).toDouble()

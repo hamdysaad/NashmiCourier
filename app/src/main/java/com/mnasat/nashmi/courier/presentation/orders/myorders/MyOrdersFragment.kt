@@ -1,24 +1,20 @@
 package com.mnasat.nashmi.courier.presentation.orders.myorders
 
 
-import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.activity.addCallback
 import androidx.lifecycle.ViewModelProviders
 import androidx.lifecycle.lifecycleScope
 import androidx.paging.LoadState
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.OrderItem
-import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsActivity
 import com.mnasat.nashmi.courier.presentation.listeners.OnOrderListener
-import com.mnasat.nashmi.courier.presentation.utiles.DRIVER_DOESNT_HAVE_ORDER
-import com.mnasat.nashmi.courier.presentation.utiles.DRIVER_HAS_ORDER_ASSIGNED
 import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
 import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID
 import com.mnasat.nashmi.courier.ui.fragment.myorders.MyOrdersViewModel
@@ -32,7 +28,6 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), OnOrderListener {
 
     private var myOrdersAdapter: MyOrdersRecyclerAdapter? = null
     private lateinit var viewModel: MyOrdersViewModel
-    private var mListener: OnMyOrdersFragmentInteractionListener? = null
 
 
     override fun onCreateView(
@@ -45,41 +40,24 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), OnOrderListener {
 
     override fun onMyOrderItemClick(orderOrderItem: OrderItem) {
         if (orderOrderItem.orderStatus != null) {
-            when (orderOrderItem.id) {
-                FastSave.getInstance()
-                    .getString(ORDER_ID, "Driver_has_Order") ->
-                    mListener?.onMyOrdersFragmentInteraction(
-                        DRIVER_HAS_ORDER_ASSIGNED,
-                        orderOrderItem.id!!
-                    )
-                else -> mListener?.onMyOrdersFragmentInteraction(
-                    DRIVER_DOESNT_HAVE_ORDER,
-                    orderOrderItem.id!!
-                )
-            }
+            openOrderDetails(orderOrderItem.id)
         }
+    }
+
+    private fun openOrderDetails(orderId: String?) {
+        startActivity(
+            Intent(requireContext(), OrderDetailsActivity::class.java).putExtra(ORDER_ID, orderId)
+        )
     }
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        (activity as MainActivity).hideNotificationIcon()
-        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
-            (activity as MainActivity).navController.popBackStack()
-            (activity as MainActivity).navController.navigate(R.id.mainFragment)
-        })
-
         initOrdersList()
-    }
-
-
-    override fun onActivityCreated(savedInstanceState: Bundle?) {
-        super.onActivityCreated(savedInstanceState)
         viewModel = ViewModelProviders.of(this).get(MyOrdersViewModel::class.java)
 
         if (NetworkingUtils.isNetworkConnected) {
-            // Make sure we cancel the previous job before creating a new one
             lifecycleScope.launch {
                 viewModel.getMyOrdersList().collectLatest {
                     Timber.d("order response is $it")
@@ -91,6 +69,7 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), OnOrderListener {
                 .show()
 
     }
+
 
     private fun initOrdersList() {
         val layoutManager = LinearLayoutManager(activity)
@@ -131,31 +110,6 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), OnOrderListener {
         }
     }
 
-
-    override fun onResume() {
-        super.onResume()
-        (activity as MainActivity).setToolbarTitle(getString(R.string.my_orders))
-    }
-
-
-    override fun onAttach(context: Context) {
-        super.onAttach(context)
-        if (context is OnMyOrdersFragmentInteractionListener) {
-            mListener = context
-        } else {
-            throw RuntimeException("$context must implement OnFragmentInteractionListener")
-        }
-    }
-
-    override fun onDetach() {
-        super.onDetach()
-        mListener = null
-    }
-
-
-    interface OnMyOrdersFragmentInteractionListener {
-        fun onMyOrdersFragmentInteraction(type: String, orderId: String)
-    }
 
     private fun noOrdersFound() {
         progressBar.visibility = View.GONE

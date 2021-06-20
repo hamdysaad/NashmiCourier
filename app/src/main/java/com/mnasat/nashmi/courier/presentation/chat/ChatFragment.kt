@@ -16,6 +16,7 @@ import android.util.Log
 import android.view.*
 import android.widget.Toast
 import androidx.lifecycle.Observer
+import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.ImageHandlerSelection
@@ -665,7 +666,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
 
             if (!isConnect!!) {
                 if (isNeedRefresh) {
-                    (activity as MainActivity).navController.navigate(R.id.chatFragment)
+                    findNavController().navigate(R.id.chatFragment)
                     SnackbarUtils.dismissNoInternet()
                 }
             }

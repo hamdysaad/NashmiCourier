@@ -1074,14 +1074,14 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             }
         })
 
-        orderProcessViewModel.orderRefreshLivedata.observe(viewLifecycleOwner, Observer {
+        orderProcessViewModel.orderRefreshLivedata.observe(viewLifecycleOwner, {
             Timber.e("orderRefreshLivedata $it")
             orderProcessViewModel.refreshOrder()
         })
 
 
 
-        orderProcessViewModel.orderStateChanged.observe(viewLifecycleOwner, Observer {
+        orderProcessViewModel.orderStateChanged.observe(viewLifecycleOwner, {
 
             hideDialogLoading()
 
@@ -1356,30 +1356,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
 
-    /* private fun showIssueInvoiceBtn(orderModel: OrderModel?) {
-
-         when (orderModel?.orderType) {
-             OrderType.NORMAL.type, OrderType.GROCERY.type, OrderType.PHARMACY.type -> {
-                 ivIssueInvoice.visibility = View.VISIBLE
-                 binding.btnCancelOrderOrderProcess.setOnClickListener(null)
-                 binding.tvCancelOrder.text = getString(R.string.issuing_an_invoice)
-             }
-         }
-     }*/
-
-    interface OnOrderProcessFragmentInteract {
-        fun onOrderProcessFragmentInteract()
-        fun onOrderProcessFragmentInteract(userData: DriverOrderResponse)
-        fun onOrderProcessFragmentInteract(orderNumber: String, orderId: String, orderType: Int)
-        fun onOrderProcessFragmentInteractRate(
-            orderId: String,
-            userId: String,
-            userName: String,
-            userProfileImage: String
-        )
-    }
-
-
     override fun onInfoWindowClick(marker: Marker?) {
         when (marker?.tag) {
             PICKUP_LOCATION_MARKER -> {
@@ -1404,14 +1380,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         }
     }
 
-
-    /*  private fun requestLocationUpdates() {
-          if (isAdded)
-              mRequestLocationUpdates(locationPermision = locationPermision, onDenyCallback = null, onSuccess = {
-                  Timber.e("TestingUpdateLocation ${it?.latitude} ${it?.longitude}")
-                  updateCourierMarker(LatLng(it?.latitude ?: 0.0, it?.longitude ?: 0.0))
-              })
-      }*/
 
     override fun onClick(v: View?) {
         when (v) {
@@ -1675,7 +1643,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             val bundle: Bundle =
                 Bundle().apply { putString(ORDER_ID, orderProcessViewModel.orderModel?.id) }
             Navigation.findNavController(binding.root)
-                .navigate(R.id.chatFragment, bundle, NavOptions.Builder().build())
+                .navigate(R.id.chat_graph, bundle, NavOptions.Builder().build())
         }
 
     }

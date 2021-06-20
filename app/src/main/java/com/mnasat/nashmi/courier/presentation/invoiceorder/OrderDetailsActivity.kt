@@ -3,7 +3,6 @@ package com.mnasat.nashmi.courier.presentation.invoiceorder
 import android.os.Bundle
 import android.view.View
 import androidx.core.view.isVisible
-import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.base.BaseActivity
@@ -14,16 +13,9 @@ import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityNewInvoiceBinding
 import com.mnasat.nashmi.courier.handleImageUrl
-import com.mnasat.nashmi.courier.presentation.models.Case
-import com.mnasat.nashmi.courier.presentation.models.CustomDetails
-import com.mnasat.nashmi.courier.presentation.models.Item
-import com.mnasat.nashmi.courier.presentation.models.Order
-import com.mnasat.nashmi.courier.presentation.models.OrderStatus
+import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import com.mnasat.nashmi.courier.presentation.models.CustomItemHandler
-import com.mnasat.nashmi.courier.presentation.models.ItemDetailsModel
-import com.mnasat.nashmi.courier.presentation.models.ItemModel
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_new_invoice.*
@@ -41,7 +33,7 @@ const val USER_CURRENT_LOCATION_TYPE = 1
 const val PICKUP_LOCATION_MARKER = 2
 const val DROP_OFF_LOCATION_MARKER = 3
 
-class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
+class OrderDetailsActivity : BaseActivity<ActivityNewInvoiceBinding>() {
 
     val orderViewModel: InvoiceOrderViewModel by viewModel()
 
@@ -75,7 +67,7 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
 
         orderViewModel.getOrderDetails.value = Pair(orderId ?: "", isRunning ?: false)
 
-        orderViewModel.orderDetails.observe(this@NewInvoiceActivity, Observer {
+        orderViewModel.orderDetails.observe(this@OrderDetailsActivity, {
             when (it.status) {
                 Status.LOADING -> {
                 }
@@ -84,7 +76,7 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                         order = it?.data?.response?.order ?: Order()
                     val result = handleDifferentScenarios()
                     binding?.customDetails = result
-                    binding?.activity = this@NewInvoiceActivity
+                    binding?.activity = this@OrderDetailsActivity
                     binding?.order = order
                     setUi()
 
@@ -130,7 +122,7 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
 
             val markerOptions = ShgardiMarketOption().position(storeLatLng)
             markerOptions.title(getString(R.string.store))
-            markerOptions.icon(R.drawable.ic_store, this@NewInvoiceActivity)
+            markerOptions.icon(R.drawable.ic_store, this@OrderDetailsActivity)
             map?.addMarker(markerOptions)
             map?.moveCamera(storeLatLng, 15f)
         }
@@ -150,7 +142,7 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
 
             val markerOptions = ShgardiMarketOption().position(userLatLng)
             markerOptions.title(getString(R.string.client))
-            markerOptions.icon(R.drawable.ic_client, this@NewInvoiceActivity)
+            markerOptions.icon(R.drawable.ic_client, this@OrderDetailsActivity)
             map?.addMarker(markerOptions)
             map?.moveCamera(userLatLng, 15f)
         }
@@ -200,7 +192,7 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                 ) && order?.isCash() == true,
                 value = CustomDetails(
                     shgardiDebt = calculateShgardiDebt(),
-                    deliveryFee = getDeliveryFee()?.sar(),
+                    deliveryFee = getDeliveryFee().sar(),
                     toStore = order?.handlePrice(this),
                     formCustomer = order?.finalTotalR?.toString()?.sar()
                 )
@@ -220,7 +212,7 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                 value = CustomDetails(
                     toStore = order?.handlePrice(this),
                     formCustomer = getString(R.string.paid),
-                    deliveryFee = getDeliveryFee()?.sar(),
+                    deliveryFee = getDeliveryFee().sar(),
                     shgardiDebt = calculateShgardiDebt(
                         (order?.deliveryFeeR
                             ?: 0.0) + (order?.priceValue() ?: 0.0) + (order?.extraFeeR
@@ -236,7 +228,7 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                 condition = order?.orderType == OrderType.MERCHANT.type && order?.deliveryPaymentType == DeliveryPaymentType.FEES_ON_CUSTOMER /*&& order?.isCash() == true*/,
                 value = CustomDetails(
                     shgardiDebt = calculateShgardiDebt(0.0),
-                    deliveryFee = getDeliveryFee()?.sar(),
+                    deliveryFee = getDeliveryFee().sar(),
                     toStore = order?.handlePrice(this),
                     formCustomer = ((order?.priceValue() ?: 0.0) + (order?.deliveryFeeR
                         ?: 0.0)).toString().sar()
@@ -283,7 +275,7 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
             value = CustomDetails(
                 toStore = getString(R.string.paid),
                 formCustomer = getString(R.string.paid),
-                deliveryFee = getDeliveryFee()?.sar(),
+                deliveryFee = getDeliveryFee().sar(),
                 shgardiDebt = calculateShgardiDebt(
                     (order?.deliveryFeeR
                         ?: 0.0) + (order?.extraFeeR
@@ -302,7 +294,7 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                     toStore = ((order?.priceValue() ?: 0.0) - (order?.partnerPromoDiscountR
                         ?: 0.0)).toString().sar(),
                     formCustomer = order?.finalTotalR?.toString()?.sar(),
-                    deliveryFee = getDeliveryFee()?.sar(),
+                    deliveryFee = getDeliveryFee().sar(),
                     shgardiDebt = calculateShgardiDebt(
                         (order?.deliveryFeeR ?: 0.0) + (order?.extraFeeR
                             ?: 0.0) + (order?.extraStoreFeeR ?: 0.0)
@@ -318,7 +310,7 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                 value = CustomDetails(
                     toStore = order?.finalTotalR?.toString(),
                     formCustomer = order?.finalTotalR?.toString(),
-                    deliveryFee = getDeliveryFee()?.sar(),
+                    deliveryFee = getDeliveryFee().sar(),
                     shgardiDebt = calculateShgardiDebt(order?.deliveryFeeR)
                 )
             )
@@ -333,7 +325,7 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                 value = CustomDetails(
                     toStore = order?.handlePrice(this),
                     formCustomer = order?.finalTotalR?.toString()?.sar(),
-                    deliveryFee = getDeliveryFee()?.sar(),
+                    deliveryFee = getDeliveryFee().sar(),
                     shgardiDebt = calculateShgardiDebt()
                 )
             )
@@ -411,14 +403,14 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
 
     private fun setPP() {
         if (!order?.buyerInfo?.profilePictureUrl.isNullOrEmpty())
-            Glide.with(this@NewInvoiceActivity)
+            Glide.with(this@OrderDetailsActivity)
                 .load(identityURL.plus(order?.buyerInfo?.profilePictureUrl)).into(ivUserPhoto)
     }
 
     private fun setInvoice() {
         if (!order?.invoiceImageUrl.isNullOrEmpty()) {
             layout_invoice_image_container.visibility = View.VISIBLE
-            Glide.with(this@NewInvoiceActivity).load(orderingURL.plus(order?.invoiceImageUrl))
+            Glide.with(this@OrderDetailsActivity).load(orderingURL.plus(order?.invoiceImageUrl))
                 .into(image_view_billing)
         }
     }
@@ -470,12 +462,12 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                     }
                     withContext(Dispatchers.Main) {
                         rvMainItems?.layoutManager = LinearLayoutManager(
-                            this@NewInvoiceActivity,
+                            this@OrderDetailsActivity,
                             RecyclerView.VERTICAL,
                             false
                         )
                         rvMainItems?.adapter =
-                            FinalOrderDetailsAdapter(finalList, this@NewInvoiceActivity)
+                            FinalOrderDetailsAdapter(finalList, this@OrderDetailsActivity)
                     }
                 }
             } else {
@@ -525,7 +517,7 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                     toStore = getString(R.string.paid),
                     formCustomer = if (order?.finalTotalR ?: 0.0 <= 0.0) getString(R.string.paid) else order?.finalTotalR?.toString()
                         ?.sar(),
-                    deliveryFee = getDeliveryFee()?.sar(),
+                    deliveryFee = getDeliveryFee().sar(),
                     shgardiDebt = calculateShgardiDebt(
                         (order?.deliveryFeeR
                             ?: 0.0) - (order?.finalTotalR ?: 0.0)
@@ -543,7 +535,7 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                                 ?: 0.0) <= 0.0
                         ) "0.0".sar() else order?.priceValue()?.toString()?.sar(),
                         formCustomer = order?.finalTotalR?.toString()?.sar(),
-                        deliveryFee = getDeliveryFee()?.sar(),
+                        deliveryFee = getDeliveryFee().sar(),
                         shgardiDebt = if (order?.isCash() == true) calculateShgardiDebt() else calculateShgardiDebt(
                             (order?.deliveryFeeR
                                 ?: 0.0) - (order?.finalTotalR ?: 0.0)
@@ -562,7 +554,7 @@ class NewInvoiceActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                     value = CustomDetails(
                         toStore = driver?.PayToStoreAmountR?.toString()?.sar(),
                         formCustomer = driver?.TakeFromCustomerAmountR?.toString()?.sar(),
-                        deliveryFee = getDeliveryFee(driver?.FareDueAmountR)?.sar(),
+                        deliveryFee = getDeliveryFee(driver?.FareDueAmountR).sar(),
                         shgardiDebt = calculateShgardiDebt(driver?.WalletDueAmountR)
                     )
                 )

@@ -27,7 +27,7 @@ class MainFragment : BaseFragment() {
     val orderProcessViewModel by viewModel<OrderProcessViewModel>()
 
     var currentLatLng: LatLng? = null
-    lateinit var viewPagerAdapter: MainViewPagerAdapter
+    private lateinit var viewPagerAdapter: MainViewPagerAdapter
 
     companion object {
         var instance: MainFragment? = null

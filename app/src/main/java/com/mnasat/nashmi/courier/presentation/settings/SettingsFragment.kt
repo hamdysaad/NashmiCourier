@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.settings
 
 
-import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
@@ -46,16 +45,14 @@ class SettingsFragment : BaseFragment() {
 
     private val runningOrderViewModel: RunningOrderViewModel by viewModel()
 
-
-
     private var remoteConfig: FirebaseRemoteConfig? = null
     private lateinit var model: SettingViewModel
     private lateinit var rootView: View
     private var driverAbout: String? = null
 
-   companion object{
-       var instance: SettingsFragment? = null
-   }
+    companion object {
+        var instance: SettingsFragment? = null
+    }
 
 
     override fun onCreateView(
@@ -161,7 +158,7 @@ class SettingsFragment : BaseFragment() {
 
     }
 
-     fun removeNotificationIcon() {
+    fun removeNotificationIcon() {
         try {
             rootView.iv_notifications_not_active?.isVisible = false
         } catch (e: Exception) {
@@ -181,7 +178,7 @@ class SettingsFragment : BaseFragment() {
                 Status.LOADING -> showDialogLoading()
 
                 Status.SUCCESS -> {
-                    if (it.data?.newRunningOrdersResponse?.isEmpty() == true) {
+                    if (it.data?.response?.isEmpty() == true) {
                         LogoutDialog.showDialog(
                             requireActivity(),
                             object : LogoutDialog.LogoutDialogListener {
@@ -270,7 +267,7 @@ class SettingsFragment : BaseFragment() {
 
     override fun onResume() {
         super.onResume()
-       // (activity as MainActivity).setToolbarTitle(getString(R.string.settings))
+        // (activity as MainActivity).setToolbarTitle(getString(R.string.settings))
 //        (activity as MainActivity).showOrHideNotificationButton(false)
         (activity as MainActivity).showOrHideToolbar(true)
     }
@@ -295,9 +292,7 @@ class SettingsFragment : BaseFragment() {
         if (requestCode == DRAW_OVER_OTHER_APP_PERMISSION) {
             restartApplication(requireActivity())
         }
-        if (resultCode == Activity.RESULT_OK) {
 
-        }
     }
 
 

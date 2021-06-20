@@ -153,10 +153,10 @@ open class OrderModel(
         currentLocaion ?: return "0.0"
 
         val distance = calcDistanceBetweenTwoLocations(
-                pickupLocation?.latitude,
-                pickupLocation?.longitude,
-                currentLocaion.latitude,
-                currentLocaion.longitude
+            pickupLocation?.latitude,
+            pickupLocation?.longitude,
+            currentLocaion.latitude,
+            currentLocaion.longitude
         )
 
 
@@ -167,38 +167,40 @@ open class OrderModel(
         currentLocaion ?: return "0.0"
 
         val distance = calcDistanceBetweenTwoLocations(
-                dropOffLocation?.latitude,
-                dropOffLocation?.longitude,
-                currentLocaion.latitude,
-                currentLocaion.longitude
+            dropOffLocation?.latitude,
+            dropOffLocation?.longitude,
+            currentLocaion.latitude,
+            currentLocaion.longitude
         )
 
 
         return String.format(Locale.ENGLISH, "%.1f", distance)
     }
 
-    fun getOrderTypeEnum(): com.mnasat.nashmi.courier.presentation.utiles.OrderType = when (orderType) {
+    fun getOrderTypeEnum(): com.mnasat.nashmi.courier.presentation.utiles.OrderType =
+        when (orderType) {
 
-        com.mnasat.nashmi.courier.presentation.utiles.OrderType.NORMAL.type -> com.mnasat.nashmi.courier.presentation.utiles.OrderType.NORMAL
-        com.mnasat.nashmi.courier.presentation.utiles.OrderType.GROCERY.type -> com.mnasat.nashmi.courier.presentation.utiles.OrderType.GROCERY
-        com.mnasat.nashmi.courier.presentation.utiles.OrderType.MERCHANT.type -> com.mnasat.nashmi.courier.presentation.utiles.OrderType.MERCHANT
-        com.mnasat.nashmi.courier.presentation.utiles.OrderType.PACKAGE.type -> com.mnasat.nashmi.courier.presentation.utiles.OrderType.PACKAGE
-        com.mnasat.nashmi.courier.presentation.utiles.OrderType.SEARCH.type -> com.mnasat.nashmi.courier.presentation.utiles.OrderType.SEARCH
-        com.mnasat.nashmi.courier.presentation.utiles.OrderType.PHARMACY.type -> com.mnasat.nashmi.courier.presentation.utiles.OrderType.PHARMACY
-        com.mnasat.nashmi.courier.presentation.utiles.OrderType.SERVE.type -> com.mnasat.nashmi.courier.presentation.utiles.OrderType.SERVE
-        com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION.type -> com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION
-        com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_SILENT.type -> com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_SILENT
-        com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_CASH.type -> com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_CASH
-        com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_CASH_SILENT.type -> com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_CASH_SILENT
-        com.mnasat.nashmi.courier.presentation.utiles.OrderType.FOOD.type -> com.mnasat.nashmi.courier.presentation.utiles.OrderType.FOOD
-        com.mnasat.nashmi.courier.presentation.utiles.OrderType.INTEGRATION.type -> com.mnasat.nashmi.courier.presentation.utiles.OrderType.INTEGRATION
+            com.mnasat.nashmi.courier.presentation.utiles.OrderType.NORMAL.type -> com.mnasat.nashmi.courier.presentation.utiles.OrderType.NORMAL
+            com.mnasat.nashmi.courier.presentation.utiles.OrderType.GROCERY.type -> com.mnasat.nashmi.courier.presentation.utiles.OrderType.GROCERY
+            com.mnasat.nashmi.courier.presentation.utiles.OrderType.MERCHANT.type -> com.mnasat.nashmi.courier.presentation.utiles.OrderType.MERCHANT
+            com.mnasat.nashmi.courier.presentation.utiles.OrderType.PACKAGE.type -> com.mnasat.nashmi.courier.presentation.utiles.OrderType.PACKAGE
+            com.mnasat.nashmi.courier.presentation.utiles.OrderType.SEARCH.type -> com.mnasat.nashmi.courier.presentation.utiles.OrderType.SEARCH
+            com.mnasat.nashmi.courier.presentation.utiles.OrderType.PHARMACY.type -> com.mnasat.nashmi.courier.presentation.utiles.OrderType.PHARMACY
+            com.mnasat.nashmi.courier.presentation.utiles.OrderType.SERVE.type -> com.mnasat.nashmi.courier.presentation.utiles.OrderType.SERVE
+            com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION.type -> com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION
+            com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_SILENT.type -> com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_SILENT
+            com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_CASH.type -> com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_CASH
+            com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_CASH_SILENT.type -> com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_CASH_SILENT
+            com.mnasat.nashmi.courier.presentation.utiles.OrderType.FOOD.type -> com.mnasat.nashmi.courier.presentation.utiles.OrderType.FOOD
+            com.mnasat.nashmi.courier.presentation.utiles.OrderType.INTEGRATION.type -> com.mnasat.nashmi.courier.presentation.utiles.OrderType.INTEGRATION
 
-        else -> com.mnasat.nashmi.courier.presentation.utiles.OrderType.NORMAL
-    }
+            else -> com.mnasat.nashmi.courier.presentation.utiles.OrderType.NORMAL
+        }
 
     fun isOrderCompleted(): Boolean = orderStatus == OrderStateEnum.DELIVERED.status
 
-    fun isOrderFood() = orderType == com.mnasat.nashmi.courier.presentation.utiles.OrderType.FOOD.type
+    fun isOrderFood() =
+        orderType == com.mnasat.nashmi.courier.presentation.utiles.OrderType.FOOD.type
 
     fun shouldUpdateOrderToPickingUp(): Boolean {
         when (orderType) {
@@ -219,7 +221,8 @@ open class OrderModel(
             tvSar?.visibility = View.GONE
         } else {
             tvDeliveryFee?.text = ((deliveryFeeR?.toFloat()
-                    ?: 0f) + (extraFeeR?.toFloat() ?: 0f) + (extraStoreFeeR?.toFloat() ?: 0f)).toString()
+                ?: 0f) + (extraFeeR?.toFloat() ?: 0f) + (extraStoreFeeR?.toFloat()
+                ?: 0f)).toString()
             //tvDeliveryFee?.textSize = 26f
             tvSar?.visibility = View.VISIBLE
         }
@@ -256,9 +259,14 @@ open class OrderModel(
 
     fun getOrderFoodFees(): String? {
 
-        return if ((orderType == com.mnasat.nashmi.courier.presentation.utiles.OrderType.FOOD.type) && (paymentType in listOf(PaymentType.NWallet, PaymentType.Online)))
+        return if ((orderType == com.mnasat.nashmi.courier.presentation.utiles.OrderType.FOOD.type) && (paymentType in listOf(
+                PaymentType.NWallet,
+                PaymentType.Online
+            ))
+        )
             ((deliveryFeeR?.toFloat()
-                    ?: 0f) + (extraFeeR?.toFloat() ?: 0f) + (extraStoreFeeR?.toFloat() ?: 0f)).toString()
+                ?: 0f) + (extraFeeR?.toFloat() ?: 0f) + (extraStoreFeeR?.toFloat()
+                ?: 0f)).toString()
         else finalTotalR?.toString()
 
     }
@@ -270,8 +278,12 @@ open class OrderModel(
                 OrderType.SYSTEM_INTEGRATION_SILENT,
                 OrderType.SYSTEM_INTEGRATION_CASH_SILENT
             )
-                && (finalTotalR == null || finalTotalR == 0.0)
-                || (orderType == com.mnasat.nashmi.courier.presentation.utiles.OrderType.FOOD.type) && (paymentType in listOf(PaymentType.NWallet, PaymentType.Online))) {
+            && (finalTotalR == null || finalTotalR == 0.0)
+            || (orderType == com.mnasat.nashmi.courier.presentation.utiles.OrderType.FOOD.type) && (paymentType in listOf(
+                PaymentType.NWallet,
+                PaymentType.Online
+            ))
+        ) {
 
 //           if(finalTotal == 0.0){
             mContext?.getString(R.string.paid)
@@ -279,25 +291,35 @@ open class OrderModel(
 //               finalTotal?.toString()
         } else
             finalTotalR?.toString()
-                    .plus(" ")
-                    .plus(mContext?.getString(R.string.sar))
+                .plus(" ")
+                .plus(mContext?.getString(R.string.sar))
     }
 
     fun shouldShowPaid(): Boolean {
         return (orderType in listOf(
-            com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION.type, com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_CASH.type,
-                com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_CASH_SILENT.type, com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_SILENT.type))
+            com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION.type,
+            com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_CASH.type,
+            com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_CASH_SILENT.type,
+            com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_SILENT.type
+        ))
                 && (((price
-                ?: 0.0) <= 0.0) && paymentType in listOf(PaymentType.NWallet, PaymentType.Online))
+            ?: 0.0) <= 0.0) && paymentType in listOf(PaymentType.NWallet, PaymentType.Online))
     }
 
     fun isOrderSysInteg(): Boolean {
         return orderType in listOf(
-            com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION.type, com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_CASH.type,
-                com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_CASH_SILENT.type, com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_SILENT.type)
+            com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION.type,
+            com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_CASH.type,
+            com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_CASH_SILENT.type,
+            com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_SILENT.type
+        )
     }
 
-    fun needEstimatePrice(): Boolean? = orderType in listOf(com.mnasat.nashmi.courier.presentation.utiles.OrderType.GROCERY.type, com.mnasat.nashmi.courier.presentation.utiles.OrderType.PHARMACY.type, com.mnasat.nashmi.courier.presentation.utiles.OrderType.NORMAL.type)
+    fun needEstimatePrice(): Boolean? = orderType in listOf(
+        com.mnasat.nashmi.courier.presentation.utiles.OrderType.GROCERY.type,
+        com.mnasat.nashmi.courier.presentation.utiles.OrderType.PHARMACY.type,
+        com.mnasat.nashmi.courier.presentation.utiles.OrderType.NORMAL.type
+    )
 
     fun extractOrderPriceRange(context: Context?): String? {
         return when (estimatingOrderPrice) {

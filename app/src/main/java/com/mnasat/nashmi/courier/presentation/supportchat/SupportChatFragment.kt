@@ -138,7 +138,7 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
 
             SupportChatPrefs.setOpenedSessionId("")
             (activity as SupportChatActivity).navController!!.popBackStack()
-            (activity as SupportChatActivity).navController!!.navigate(R.id.supportChatSessionsFragment)
+            (activity as SupportChatActivity).navController!!.navigate(R.id.support_chat_graph)
         })
 
         tv_session_id_header_support_chat.text = sessionInfo.sessionNumber

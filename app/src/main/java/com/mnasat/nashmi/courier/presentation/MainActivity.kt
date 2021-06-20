@@ -22,6 +22,7 @@ import androidx.annotation.IdRes
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.GravityCompat
+import androidx.drawerlayout.widget.DrawerLayout
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.observe
@@ -80,12 +81,10 @@ import com.mnasat.nashmi.courier.presentation.home.map.MapOrderDetailsViewModel
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelFragment
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelViewModel
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
-import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrdersFragment
-import com.mnasat.nashmi.courier.presentation.invoiceorder.NewInvoiceActivity
+import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsActivity
 import com.mnasat.nashmi.courier.presentation.issueinvoice.IssueInvoiceActivity
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
-import com.mnasat.nashmi.courier.presentation.orders.myorders.MyOrdersFragment
 import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderProcessFragment
 import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
@@ -113,16 +112,13 @@ import kotlin.coroutines.CoroutineContext
 
 open class MainActivity : BaseActivity(),
     ChatFragment.OnChatFragmentInteract,
-    OrderProcessFragment.OnOrderProcessFragmentInteract,
     BalancePerWeekFragment.OnBalancePerWeekInteractionListener,
     BalanceFragment.OnBalanceInteractionListener,
     BalancePerDayFragment.OnBalancePerDayInteractionListener,
-    MyOrdersFragment.OnMyOrdersFragmentInteractionListener,
     ComplainRunningOrderFragment.OnComplainRunningOrderInteractionListener,
     CoroutineScope, View.OnClickListener, NavigationView.OnNavigationItemSelectedListener {
 
 
-    var runningOrderFragment: RunningOrdersFragment? = null
     private var fusedLocation: FusedLocation? = null
     var mapHomeFragment: MapHomeFragment? = null
     var orderPanelFragment: OrderPanelFragment? = null
@@ -149,7 +145,7 @@ open class MainActivity : BaseActivity(),
     private var userId: String? = ""
     private var job: Job? = null
     lateinit var navOptions: NavOptions
-    lateinit var drawerLayout: androidx.drawerlayout.widget.DrawerLayout
+    lateinit var drawerLayout: DrawerLayout
     lateinit var navigationView: NavigationView
     private lateinit var headerView: View
 
@@ -196,6 +192,10 @@ open class MainActivity : BaseActivity(),
             else
                 ibNotification.setImageResource(R.drawable.ic_nav_bell)
 
+            if (destination.id == R.id.myOrdersFragment)
+                ibNotification.visibility = View.GONE
+            else
+                ibNotification.visibility = View.VISIBLE
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -281,16 +281,6 @@ open class MainActivity : BaseActivity(),
     override val coroutineContext: CoroutineContext
         get() = Dispatchers.Main + job!!
 
-    override fun onMyOrdersFragmentInteraction(type: String, orderId: String) {
-        when (type) {
-            DRIVER_HAS_ORDER_ASSIGNED ->
-                Navigation.findNavController(this, R.id.my_nav_host_fragment)
-                    .navigate(R.id.orderProcessFragment, null, navOptions)
-
-            DRIVER_DOESNT_HAVE_ORDER -> navigateToOrderDetailsActivity(orderId, false)
-
-        }
-    }
 
     private fun dismissDialogs() {
         try {
@@ -385,52 +375,6 @@ open class MainActivity : BaseActivity(),
     }
 
 
-    override fun onOrderProcessFragmentInteract() {
-        sharedViewModel.orderCancelledBySystemLiveData.value = false
-        restartOrderCycle()
-    }
-
-    override fun onOrderProcessFragmentInteract(userData: DriverOrderResponse) {
-        val args = Bundle()
-        args.putSerializable(ARG_COURIER, userData)
-        Navigation.findNavController(this, R.id.my_nav_host_fragment)
-            .navigate(R.id.chatFragment, args/*, navOptions*/)
-    }
-
-    override fun onOrderProcessFragmentInteract(
-        orderNumber: String,
-        orderId: String,
-        orderType: Int
-    ) {
-        navigateToComplainCurrentOrder(orderNumber, orderId, orderType)
-    }
-
-
-    override fun onOrderProcessFragmentInteractRate(
-        orderId: String,
-        userId: String,
-        userName: String,
-        userProfileImage: String
-    ) {
-        // to check if has running order or not after finish order
-
-        checkInternetConnection {
-            this.orderId = orderId
-            this.userId = userId
-            rateDialog = RateDialog()
-            counter++
-            if (counter < 2)
-                rateDialog?.showDialog(
-                    this,
-                    userName,
-                    userProfileImage,
-                    object : RateDialog.RateDialogListener {
-                        override fun onSendRate(rateInfo: RateInfo) {
-                            callRateUser(rateInfo)
-                        }
-                    })
-        }
-    }
 
     override fun onNewIntent(intent: Intent?) {
         super.onNewIntent(intent)
@@ -1032,7 +976,7 @@ open class MainActivity : BaseActivity(),
         val user = profilePref.getUserInfo()
         setImage(user.profilePictureUrl, ivProfilePicture!!, applicationContext)
         setImage(user.profilePictureUrl, ivProfilePictureReviewed!!, applicationContext)
-        tvUserName = headerView.findViewById<TextView>(R.id.tv_menu_header_user_name)
+        tvUserName = headerView.findViewById(R.id.tv_menu_header_user_name)
         tvUserName?.text = FastSave.getInstance().getString(USER_NAME, "")
 
         if (user.isActivated == true && user.isComplete == true) ivProfilePicture?.visibility =
@@ -1058,7 +1002,6 @@ open class MainActivity : BaseActivity(),
         navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
         NavigationUI.setupWithNavController(navigationView, navController)
         navigationView.setNavigationItemSelectedListener(this)
-
     }
 
     private fun parseRemoteConfigStaticUrls() {
@@ -1094,7 +1037,7 @@ open class MainActivity : BaseActivity(),
 
         logoutFromIntercom()
         base.shgardi.basestructure.intercom.registerIntercomUser(
-            "${USER_TYPE}_${profilePref.getUserInfo().phoneNumber}_2" ?: return
+            "${USER_TYPE}_${profilePref.getUserInfo().phoneNumber}_2"
         )
 
         base.shgardi.basestructure.intercom.initIntercomUserData(
@@ -1191,11 +1134,11 @@ open class MainActivity : BaseActivity(),
         }
     }
 
-    fun enableOrDisableToolbarMenuButton(isEnabled: Boolean) {
+    private fun enableOrDisableToolbarMenuButton(isEnabled: Boolean) {
         ib_menu_main_fragment.isEnabled = isEnabled
         when {
-            isEnabled -> drawerLayout.setDrawerLockMode(androidx.drawerlayout.widget.DrawerLayout.LOCK_MODE_UNLOCKED)
-            else -> drawerLayout.setDrawerLockMode(androidx.drawerlayout.widget.DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
+            isEnabled -> drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_UNLOCKED)
+            else -> drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
         }
     }
 
@@ -1266,7 +1209,7 @@ open class MainActivity : BaseActivity(),
     }
 
     fun navigateToOrderProcessFragment(orderId: String?) {
-        navController.navigate(R.id.orderProcessFragment, Bundle().apply {
+        navController.navigate(R.id.order_process_graph, Bundle().apply {
 
             putString(EXTRA_ORDER_ID, orderId)
 
@@ -1306,7 +1249,7 @@ open class MainActivity : BaseActivity(),
     }
 
     fun navigateToChat(id: String) {
-        navController.navigate(R.id.chatFragment, Bundle().apply {
+        navController.navigate(R.id.chat_graph, Bundle().apply {
             putString(ORDER_ID, id)
         })
     }
@@ -1381,7 +1324,7 @@ open class MainActivity : BaseActivity(),
             }
             R.id.nav_settings -> {
                 if (NetworkingUtils.isNetworkConnected) {
-                    setFragmentDestination(R.id.settingsFragment, null)
+                    setFragmentDestination(R.id.settings_graph, null)
                     isOrderRunning()
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
@@ -1402,7 +1345,6 @@ open class MainActivity : BaseActivity(),
                 }
             }
 
-
         }
         drawer_layout.closeDrawer(GravityCompat.START)
         return true
@@ -1410,7 +1352,7 @@ open class MainActivity : BaseActivity(),
 
     fun navigateToOrderDetailsActivity(id: String, isRunning: Boolean) {
         startActivity(
-            Intent(this, NewInvoiceActivity::class.java).putExtra(ORDER_ID, id)
+            Intent(this, OrderDetailsActivity::class.java).putExtra(ORDER_ID, id)
                 .putExtra(IS_RUNNING, isRunning)
         )
     }
@@ -1439,6 +1381,16 @@ open class MainActivity : BaseActivity(),
         mapHomeFragment?.onRequestPermissionsResult(requestCode, permissions, grantResults)
 
     }
+
+    fun makeCallUs() {
+        if (NetworkingUtils.isNetworkConnected) {
+            callUs?.let { makeCall(this, it) }
+            cacheExpiration?.let { remoteConfig?.fetch(it) }
+            remoteConfig?.activate()
+        } else
+            startActivity(Intent(this, NoInternetConnection::class.java))
+    }
+
 
     val refreshOrderPanelBroadcast = object : BroadcastReceiver() {
         override fun onReceive(p0: Context?, p1: Intent?) {

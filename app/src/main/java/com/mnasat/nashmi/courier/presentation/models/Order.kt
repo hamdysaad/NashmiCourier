@@ -35,7 +35,7 @@ class Order(
     var orderType: Int? = 0,
     var paymentType: Int? = 0,
     var pickupGeoLocation: String? = "",
-    var pickupLocation: PickupLocation? = PickupLocation(),
+    var pickupLocation: DropOffLocation? = DropOffLocation(),
     var pickupLocationDetails: String? = "",
     var price: Double? = 0.0,
     var promoCode: String? = "",

@@ -118,7 +118,7 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
     private fun observeOrderState() {
         mainActivityViewModel.mLDDriverStateResponse.observe(
             viewLifecycleOwner,
-            Observer { orderStateResponse ->
+            { orderStateResponse ->
 
                 if (orderStateResponse?.driverOrderResponse != null) {
 

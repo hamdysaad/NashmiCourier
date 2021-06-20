@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:layout_marginTop="56dp"
     android:orientation="vertical">
 
 
@@ -15,14 +16,14 @@
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="10dp"
         android:background="@drawable/setting_items_bg"
+        android:drawableStart="@drawable/conditions"
         android:drawablePadding="10dp"
         android:paddingStart="10dp"
         android:paddingTop="10dp"
         android:paddingEnd="10dp"
         android:paddingBottom="20dp"
         android:text="@string/terms_and_conditions"
-        android:textColor="@color/dimgray"
-        android:drawableStart="@drawable/conditions" />
+        android:textColor="@color/dimgray" />
 
 
     <TextView
@@ -33,13 +34,13 @@
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="10dp"
         android:background="@drawable/setting_items_bg"
+        android:drawableStart="@drawable/privicy"
         android:drawablePadding="20dp"
         android:paddingStart="10dp"
         android:paddingEnd="10dp"
         android:paddingBottom="20dp"
         android:text="@string/privacy_policy"
-        android:textColor="@color/dimgray"
-        android:drawableStart="@drawable/privicy" />
+        android:textColor="@color/dimgray" />
 
 
     <TextView
@@ -50,11 +51,11 @@
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="10dp"
         android:background="@drawable/setting_items_bg"
+        android:drawableStart="@drawable/loction_info"
         android:drawablePadding="15dp"
         android:paddingStart="10dp"
         android:paddingEnd="10dp"
         android:paddingBottom="20dp"
         android:text="@string/location_information"
-        android:textColor="@color/dimgray"
-        android:drawableStart="@drawable/loction_info" />
+        android:textColor="@color/dimgray" />
 </LinearLayout>

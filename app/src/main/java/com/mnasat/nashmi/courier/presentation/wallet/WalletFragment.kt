@@ -188,7 +188,7 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(),
                     Status.LOADING -> showDialogLoading()
 
                     Status.SUCCESS -> {
-                        numberOfOrders = it?.data?.newRunningOrdersResponse?.size ?: 0
+                        numberOfOrders = it?.data?.response?.size ?: 0
                         binding.walletFragment = this@WalletFragment
 
                     }
