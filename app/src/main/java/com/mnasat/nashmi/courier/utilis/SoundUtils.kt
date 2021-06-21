@@ -24,7 +24,7 @@ object SoundUtils {
         ringTone.play()
     }
     fun playNewOrder() {
-        val notificationSound = Uri.parse(uriString + R.raw.newest_order_sound)
+        val notificationSound = Uri.parse(uriString + R.raw.order)
 
         val ringTone = RingtoneManager.getRingtone(NashmiApplication.instance, notificationSound)
         ringTone.play()
