@@ -309,6 +309,8 @@
                 android:lines="1"
                 android:maxLength="7"
                 android:maxLines="1"
+                android:paddingEnd="10dp"
+                android:paddingStart="10dp"
                 android:minWidth="@dimen/_250sdp"
                 android:paddingTop="10dp"
                 android:paddingBottom="10dp"

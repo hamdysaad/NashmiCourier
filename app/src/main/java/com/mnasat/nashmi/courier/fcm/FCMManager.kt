@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.fcm
 import android.content.Context
 import android.util.Log
 import base.shgardi.basestructure.huawei.HmsGmsUtil
-import com.google.firebase.iid.FirebaseInstanceId
+import com.google.firebase.FirebaseApp
 import com.huawei.agconnect.config.AGConnectServicesConfig
 import com.huawei.hms.aaid.HmsInstanceId
 import com.mnasat.nashmi.courier.huawei.HsmMessageUtils
@@ -109,7 +109,7 @@ object FCMManager : KoinComponent {
         if (HmsGmsUtil.isGmsAvailable(context)) {
             Thread {
                 try {
-                    FirebaseInstanceId.getInstance().deleteInstanceId()
+                    FirebaseApp.getInstance().delete()
                 } catch (e: IOException) {
                     e.printStackTrace()
                 }

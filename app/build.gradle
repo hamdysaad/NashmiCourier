@@ -7,9 +7,6 @@ apply plugin: 'kotlin-kapt'
 apply plugin: 'com.jakewharton.butterknife'
 apply plugin: 'com.google.gms.google-services'
 apply plugin: 'com.huawei.agconnect'
-
-
-//Apply the Crashlytics Gradle plugin
 apply plugin: 'com.google.firebase.crashlytics'
 
 
@@ -22,8 +19,8 @@ android {
         applicationId "com.mnasat.nashmi.courier"
         minSdkVersion 21
         targetSdkVersion 30
-        versionCode  101 // 100
-        versionName  "3.65" // 3.64
+        versionCode  102 // 1002
+        versionName  "3.66" // 3.66
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
@@ -124,13 +121,11 @@ dependencies {
 //    debugImplementation 'com.squareup.leakcanary:leakcanary-android:2.4'
 
     //firebase
+    // Import the BoM for the Firebase platform
+    implementation platform('com.google.firebase:firebase-bom:28.1.0')
     implementation 'com.google.firebase:firebase-core:17.4.2'
     implementation 'com.google.firebase:firebase-auth:19.3.1'
     implementation 'com.firebaseui:firebase-ui-auth:4.1.0'
-    implementation 'com.google.firebase:firebase-crash:16.2.1'
-//    implementation 'com.crashlytics.sdk.android:crashlytics:17.2.2'
-    implementation 'com.google.firebase:firebase-crashlytics:17.0.1'
-
     implementation 'com.google.firebase:firebase-database:19.3.0'
     implementation 'com.google.firebase:firebase-perf:19.0.7'
     implementation 'com.google.firebase:firebase-messaging:20.2.0'
@@ -138,16 +133,11 @@ dependencies {
     implementation 'com.google.firebase:firebase-dynamic-links:19.1.0'
     implementation 'com.google.firebase:firebase-inappmessaging-display:19.0.7'
     implementation 'com.google.firebase:firebase-analytics:17.4.2'
-
-    // Import the BoM for the Firebase platform
-    implementation platform('com.google.firebase:firebase-bom:26.5.0')
-
     // Declare the dependencies for the Crashlytics and Analytics libraries
     // When using the BoM, you don't specify versions in Firebase library dependencies
-//    implementation 'com.google.firebase:firebase-crashlytics'
-    implementation 'com.google.firebase:firebase-analytics'
-
-
+    implementation 'com.google.firebase:firebase-crashlytics-ktx'
+    implementation 'com.google.firebase:firebase-analytics-ktx'
+    
     //Navigation
     def nav_version = "2.3.0-beta01"
     implementation "androidx.navigation:navigation-fragment-ktx:$nav_version"// use -ktx for Kotlin
@@ -217,9 +207,6 @@ dependencies {
     //signalR
     implementation 'com.microsoft.signalr:signalr:3.0.0'
 //    implementation group: 'org.slf4j', name: 'slf4j-android', version: '1.7.7'
-
-
-    implementation 'com.google.firebase:firebase-crash:16.2.1'
 
     //Simple rating bar
     implementation 'com.github.ome450901:SimpleRatingBar:1.4.3'

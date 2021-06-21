@@ -140,8 +140,7 @@ class StcFragment : BaseFragment() {
     fun getStc() {
         model.getAvailableClaims().observe(viewLifecycleOwner, Observer {
             stc = it.response.firstOrNull { it.name == getString(R.string.STC) }
-            commisionViewModel.commisionValue.value = stc?.commission
-            commisionViewModel.commisionVatValue.value = stc?.commissionVat
+            commisionViewModel.commisionValue.value = stc?.getFinalCommission()
         })
     }
 
