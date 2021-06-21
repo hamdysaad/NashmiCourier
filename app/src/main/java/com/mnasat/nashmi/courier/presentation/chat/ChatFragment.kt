@@ -773,7 +773,6 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
     }
 
     interface OnChatFragmentInteract {
-        fun onChatFragmentInteract()
         fun onChatPinIconClick(orderId: String?, type: Int)
         fun onChatFragmentInteract(type: Int, imgPath: String)
         fun onChatFragmentInteract(orderNumber: String, orderId: String, orderType: Int)

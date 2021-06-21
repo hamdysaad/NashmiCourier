@@ -848,7 +848,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             )
         ) View.GONE else View.VISIBLE
 
-        (activity as MainActivity).setFloatingButtonVisibility(false)
         (activity as MainActivity).showOrHideNotificationButton(false)
         (activity as MainActivity).setToolbarTitle(
             getString(R.string.app_name) + "#" + order.orderNumber,
@@ -1801,14 +1800,13 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     override fun onDetach() {
         super.onDetach()
-      //  mainActivity?.showNotificationIcon()
+        //  mainActivity?.showNotificationIcon()
     }
 
 
     @SuppressLint("MissingSuperCall")
     override fun onResume() {
         super.onResume()
-        (activity as MainActivity).setFloatingButtonVisibility(false)
         (activity as MainActivity).showOrHideNotificationButton(false)
         mainActivity?.hideNotificationIcon()
     }

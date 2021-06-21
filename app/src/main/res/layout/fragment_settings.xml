@@ -254,16 +254,16 @@
             android:orientation="horizontal"
             android:paddingStart="10dp"
             android:paddingEnd="10dp"
-            android:weightSum="10"
-            android:paddingBottom="20dp">
+            android:paddingBottom="20dp"
+            android:weightSum="10">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
+                android:layout_weight="9"
                 android:drawableStart="@drawable/ic_test_notifications"
                 android:drawablePadding="10dp"
-                android:layout_weight="9"
                 android:text="@string/test_notifications_activity"
                 android:textColor="@color/dimgray" />
 

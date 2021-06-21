@@ -30,30 +30,6 @@
         android:label="@string/my_orders"
         tools:layout="@layout/fragment_my_orders" />
 
-
-    <fragment
-        android:id="@+id/balancePerDayFragment"
-        android:name="com.mnasat.nashmi.courier.presentation.balance.balanceperday.BalancePerDayFragment"
-        android:label="@string/my_wallet"
-        tools:layout="@layout/fragment_my_wallet" />
-
-
-    <fragment
-        android:id="@+id/blanceFragment"
-        android:name="com.mnasat.nashmi.courier.presentation.balance.BalanceFragment"
-        android:label="fragment_blance"
-        tools:layout="@layout/fragment_balance">
-        <action
-            android:id="@+id/action_blanceFragment_to_balancePerWeekFragment"
-            app:destination="@id/balancePerWeekFragment" />
-    </fragment>
-    <fragment
-        android:id="@+id/balancePerWeekFragment"
-        android:name="com.mnasat.nashmi.courier.presentation.balance.balanceperweek.BalancePerWeekFragment"
-        android:label="fragment_balance_per_week"
-        tools:layout="@layout/fragment_balance_per_week" />
-
-
     <fragment
         android:id="@+id/notificationsFragment"
         android:name="com.mnasat.nashmi.courier.presentation.notifications.NotificationsFragment"
@@ -109,6 +85,7 @@
         android:name="com.mnasat.nashmi.courier.presentation.wallettransactions.ConfirmTransactionFragment"
         android:label="fragment_confirm_transaction"
         tools:layout="@layout/fragment_confirm_transaction" />
+
 
 
     <include app:graph="@navigation/order_process_graph" />

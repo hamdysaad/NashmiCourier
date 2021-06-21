@@ -8,7 +8,6 @@ const val TRANSFER_DONE = "TRANSFER_DONE"
 const val TRANSFER_FAILED = "TRANSFER_FAILED"
 
 const val VIDEO_TUTORIAL_URL = "https://www.youtube.com/embed/YzusXluClvo?rel=0"
-const val MENU_MY_BALANCE = 4
 const val APPLY_TAWAKKALNA_URL = "https://permit.shgardi.app/"
 
 
@@ -85,9 +84,7 @@ const val PHONE_NUMBER: String = "phone_number"
 const val PHONE_NUMBER_WITHOUT_COUNTRY_CODE: String = "phone_number_without_country_code"
 const val FIREBASE_VERIFICATION_ID: String = "firebase_verification_id"
 
-const val RESEND_TOKEN: String = "resend_token"
 const val RESTART_CYCLE: String = "restart_cycle"
-const val ORDER_PER_WEEK_DATE_FROM: String = "order_per_week_date_from"
 const val ORDER_PER_WEEK_DATE_TO: String = "order_per_week_date_to"
 const val ORDER_DATE: String = "order_date"
 const val CAMERA_PERMISSION: Int = 555
@@ -101,9 +98,7 @@ const val IS_MOBILE_VERIFIED = "is_mobile_verified"
 const val USER_VERIFICATION_ID = "user_verification_id"
 const val USER_CURRENT_LAT = "user_current_lat"
 
-const val USER_CURRENT_LONG = "user_current_long"
 var USER_CACHED_LAT = "user_cached_lat"
-var USER_CACHED_LNG = "user_cached_lng"
 const val CHANNEL_ID = "NOTIFICATION_CHANNEL"
 const val CHANNEL_ID2 = "NOTIFICATION_CHANNEL2"
 const val CHANNEL_CLICK = "NOTIFICATION_CLICK"
@@ -115,7 +110,6 @@ const val PENDING_INTENT_REQUEST_CODE = 5
 const val NOTIFICATION_DATA = "notification_data"
 const val UPDATED_LOCATION_LAT = "updated_location_lat"
 const val UPDATED_LOCATION_LNG = "updated_location_lng"
-const val CLIENT_DATA = "cleint_data"
 const val NOTIFICATION_TYPE = "notification_type"
 
 var REQUESTED_ORDER_DETAILS = "requested_order_details"
@@ -214,7 +208,6 @@ const val SUPPORT_RECEIVE_MESSAGE = "ReceiveMessage"
 const val SUPPORT_CLOSE_MESSAGE = "CloseMessage"
 const val FORGET_PASSWORD = "forget_password"
 const val FROM_CHANGE_PHONE_NUMBER = "from_change_phone_number"
-const val FROM_MAIN_ACTIVITY = "from_main_activity"
 const val ARG_SPECIFIC_MAIN_TAB = "argMainTabs"
 
 //intercom

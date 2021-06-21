@@ -57,20 +57,15 @@ import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.domain.models.requests.CheckPhoneNumberWithPasswordModel
 import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
 import com.mnasat.nashmi.courier.domain.models.requests.RateUserRequest
-import com.mnasat.nashmi.courier.domain.models.responses.DriverOrderResponse
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.presentation.addbankaccount.CreateBankAccountActivity
 import com.mnasat.nashmi.courier.presentation.authentications.AuthViewModel
-import com.mnasat.nashmi.courier.presentation.balance.BalanceFragment
-import com.mnasat.nashmi.courier.presentation.balance.balanceperday.BalancePerDayFragment
-import com.mnasat.nashmi.courier.presentation.balance.balanceperweek.BalancePerWeekFragment
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.base.EventLiveDataSingle
 import com.mnasat.nashmi.courier.presentation.chat.ChatFragment
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
-import com.mnasat.nashmi.courier.presentation.complainorder.ComplainRunningOrderFragment
 import com.mnasat.nashmi.courier.presentation.completeprofile.NewestCourierCompleteProfileActivity
 import com.mnasat.nashmi.courier.presentation.dialog.IdentityDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.ReviewSuccessDialog
@@ -85,7 +80,6 @@ import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsActivity
 import com.mnasat.nashmi.courier.presentation.issueinvoice.IssueInvoiceActivity
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
-import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderProcessFragment
 import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
@@ -112,10 +106,6 @@ import kotlin.coroutines.CoroutineContext
 
 open class MainActivity : BaseActivity(),
     ChatFragment.OnChatFragmentInteract,
-    BalancePerWeekFragment.OnBalancePerWeekInteractionListener,
-    BalanceFragment.OnBalanceInteractionListener,
-    BalancePerDayFragment.OnBalancePerDayInteractionListener,
-    ComplainRunningOrderFragment.OnComplainRunningOrderInteractionListener,
     CoroutineScope, View.OnClickListener, NavigationView.OnNavigationItemSelectedListener {
 
 
@@ -140,7 +130,6 @@ open class MainActivity : BaseActivity(),
 
     var user: User = User()
 
-    private var counter = 0
     private var orderId: String? = ""
     private var userId: String? = ""
     private var job: Job? = null
@@ -155,7 +144,6 @@ open class MainActivity : BaseActivity(),
     var isConnected: Boolean = false
     var statusLiveDate = MutableLiveData<Boolean>()
     private var remoteConfig: FirebaseRemoteConfig? = null
-    private var mListener: MainActivityListener? = null
     var ivProfilePicture: ImageView? = null
     var ClPPReviewed: ConstraintLayout? = null
     var ivProfilePictureReviewed: ImageView? = null
@@ -163,9 +151,6 @@ open class MainActivity : BaseActivity(),
     private lateinit var connectivityReceiver: ConnectivityReceiver
 
 
-    var runningOrders = 0
-    var hasOrder = false
-    var currentLatLng: LatLng? = null
 
     private lateinit var batteryReceiver: BatteryReceiver
 
@@ -229,7 +214,6 @@ open class MainActivity : BaseActivity(),
             mainActivityViewModel.getUser()
             observeProfileInfo()
         }
-        setFloatingButtonVisibility(false)
         runOnUiThread {
             setupNavigation()
             customizeSideMenu() //Todo George
@@ -264,7 +248,6 @@ open class MainActivity : BaseActivity(),
 
         addObserve()
 
-        fbOrderReceived.setOnClickListener(this)
         ib_menu_main_fragment.setOnClickListener(this)
         ibNotification.setOnClickListener(this)
         ibBack.setOnClickListener(this)
@@ -351,47 +334,13 @@ open class MainActivity : BaseActivity(),
             /*  FastSave.getInstance().deleteValue(NOTIFICATION_TYPE)*/
         }
 
-
     }
-
-
-    override fun onBalanceFragmentInteraction(dateFrom: String?, dateTo: String?) {
-        val args = Bundle()
-        args.putString(ORDER_PER_WEEK_DATE_FROM, dateFrom)
-        args.putString(ORDER_PER_WEEK_DATE_TO, dateTo)
-        Navigation.findNavController(this, R.id.my_nav_host_fragment)
-            .navigate(R.id.balancePerWeekFragment, args, navOptions)
-    }
-
-    override fun onBalancePerWeekFragmentInteraction(orderDate: String) {
-        val args = Bundle()
-        args.putString(ORDER_DATE, orderDate)
-        Navigation.findNavController(this, R.id.my_nav_host_fragment)
-            .navigate(R.id.balancePerDayFragment, args, navOptions)
-    }
-
-    override fun onBalancePerDayFragmentInteraction() {
-
-    }
-
-
 
     override fun onNewIntent(intent: Intent?) {
         super.onNewIntent(intent)
         Timber.e("onNewIntent")
     }
 
-
-    override fun onComplainRunningOrderInteraction() {
-
-    }
-
-
-    override fun onChatFragmentInteract() {
-//        launchService()
-        //      launchServiceThroughBroadcast()
-
-    }
 
     override fun onChatPinIconClick(orderId: String?, type: Int) {
 
@@ -582,7 +531,7 @@ open class MainActivity : BaseActivity(),
             //Getting the compensationFeature menu item
             val compensationFeatureMenuItem: MenuItem = mainNavMenu.findItem(R.id.nav_compensation)
             //Setting the visibility of the menu item
-            compensationFeatureMenuItem.isVisible = it.response.compensationFeature ?: false
+            compensationFeatureMenuItem.isVisible = it.response.compensationFeature
 
 
         })
@@ -680,9 +629,6 @@ open class MainActivity : BaseActivity(),
             ex.printStackTrace()
         }
 
-        if (isOrderFinished) {
-            setFloatingButtonVisibility(false)
-        }
     }
 
     override fun onStop() {
@@ -692,7 +638,6 @@ open class MainActivity : BaseActivity(),
 
     private val mSocketLocationUpdated = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
-            counter = 0
             val locationLat = intent.getStringExtra(UPDATED_LOCATION_LAT)
             val locationLng = intent.getStringExtra(UPDATED_LOCATION_LNG)
             locationLat?.let {
@@ -750,34 +695,12 @@ open class MainActivity : BaseActivity(),
     }
     private val mSocketOrderReceived = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
-            counter = 0
-            val orderDetails = intent.getStringExtra(NOTIFICATION_DATA)
             Timber.d("Received Order")
 
             rateDialog?.dismissRateDialog()
-            checkFloatingButtonVisibility(orderDetails)
         }
     }
 
-    private fun checkFloatingButtonVisibility(orderDetails: String?) {
-        val navHost = supportFragmentManager.findFragmentById(R.id.my_nav_host_fragment)
-        navHost?.let { navFragment ->
-            if (navFragment.childFragmentManager.primaryNavigationFragment is MapHomeFragment) {
-                navFragment.childFragmentManager.primaryNavigationFragment?.let { fragment ->
-                    if (!isOrderFinished)
-                        setFloatingButtonVisibility(false)
-                    mListener?.onMainActivityInteract(orderDetails!!)
-                }
-            } else {
-                if (!isOrderFinished) {
-                    setFloatingButtonVisibility(true)
-                } else {
-                    setFloatingButtonVisibility(false)
-                }
-            }
-
-        }
-    }
 
     private fun callRateUser(rateInfo: RateInfo) {
         val rateUserModel =
@@ -790,25 +713,12 @@ open class MainActivity : BaseActivity(),
 
         }.apply {
             mainActivityViewModel.rateUser(rateUserModel)
-            counter = 0
         }
 
     }
 
     override fun onClick(v: View?) {
         when (v) {
-            fbOrderReceived -> {
-                if (NetworkingUtils.isNetworkConnected) {
-                    Navigation.findNavController(this, R.id.my_nav_host_fragment)
-                        .navigate(R.id.mainFragment, null, navOptions)
-                } else {
-                    Toast.makeText(
-                        this,
-                        getString(R.string.no_internet_connection),
-                        Toast.LENGTH_SHORT
-                    ).show()
-                }
-            }
             ib_menu_main_fragment -> {
                 if (drawerLayout.isDrawerOpen(GravityCompat.START))
                     drawerLayout.closeDrawer(GravityCompat.START)
@@ -827,12 +737,6 @@ open class MainActivity : BaseActivity(),
             ibBack -> onBackPressed()
 
         }
-    }
-
-
-    fun setFloatingButtonVisibility(isVisible: Boolean) {
-        if (isVisible) fbOrderReceived.visibility = View.VISIBLE else fbOrderReceived.visibility =
-            View.GONE
     }
 
 
@@ -1069,13 +973,6 @@ open class MainActivity : BaseActivity(),
     }
 
 
-    private fun isOrderRunning() {
-        if (!isOrderFinished) {
-            fbOrderReceived.visibility = View.VISIBLE
-        } else
-            fbOrderReceived.visibility = View.GONE
-    }
-
     override fun onBackPressed() {
         try {
 
@@ -1234,16 +1131,12 @@ open class MainActivity : BaseActivity(),
 
             val userProfileImage = order?.buyerInfo?.profilePictureUrl
 
-            /* username?.let {
-                 userProfileImage?.let { it1 ->*/
             rateDialog.showDialog(this, username ?: "", userProfileImage
                 ?: "", object : RateDialog.RateDialogListener {
                 override fun onSendRate(rateInfo: RateInfo) {
                     callRateUser(rateInfo)
                 }
             })
-            /*  }
-          }*/
 
         }
     }
@@ -1266,15 +1159,6 @@ open class MainActivity : BaseActivity(),
             R.id.nav_my_orders -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     setFragmentDestination(R.id.myOrdersFragment, null)
-                    isOrderRunning()
-                } else
-                    startActivity(Intent(this, NoInternetConnection::class.java))
-            }
-
-            MENU_MY_BALANCE -> {
-                if (NetworkingUtils.isNetworkConnected) {
-                    setFragmentDestination(R.id.blanceFragment, null)
-                    isOrderRunning()
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
             }
@@ -1287,7 +1171,6 @@ open class MainActivity : BaseActivity(),
             R.id.nav_bank -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     setFragmentDestination(R.id.bankAccountsFragment, null)
-                    isOrderRunning()
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
 
@@ -1300,10 +1183,6 @@ open class MainActivity : BaseActivity(),
                 } else
                     startSupportChat(this@MainActivity, LauncherType.HOME_MENU)
             }
-
-            /* R.id.nav_telegram -> {
-                 startSupportTelegram()
-             }*/
 
             R.id.nav_compensation -> {
                 if (!NetworkingUtils.isNetworkConnected) {
@@ -1325,7 +1204,6 @@ open class MainActivity : BaseActivity(),
             R.id.nav_settings -> {
                 if (NetworkingUtils.isNetworkConnected) {
                     setFragmentDestination(R.id.settings_graph, null)
-                    isOrderRunning()
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
             }
@@ -1480,8 +1358,4 @@ interface ResponseListener {
     fun onSuccess(response: retrofit2.Response<*>)
     fun onFailure(response: retrofit2.Response<*>)
     fun onFailure()
-}
-
-interface MainActivityListener {
-    fun onMainActivityInteract(orderDetails: String)
 }
