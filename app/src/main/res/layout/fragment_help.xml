@@ -120,7 +120,9 @@
                     android:id="@+id/complainsContainer"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
                     android:layout_marginTop="5dp"
+                    android:layout_marginEnd="10dp"
                     android:background="@color/whitesmoke"
                     android:paddingBottom="30dp"
                     android:visibility="visible">
@@ -133,10 +135,10 @@
                         android:layout_marginStart="20dp"
                         android:layout_marginTop="30dp"
                         android:layout_marginEnd="20dp"
-                        android:visibility="gone"
                         android:animateLayoutChanges="true"
                         android:background="@drawable/gainsboro_curved_borders"
                         android:orientation="vertical"
+                        android:visibility="gone"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent">
@@ -197,7 +199,7 @@
 
                     <EditText
                         android:id="@+id/etComplainAddress"
-                        android:layout_width="0dp"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="30dp"
                         android:background="@drawable/gainsboro_curved_borders"
@@ -250,9 +252,9 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="15dp"
                         android:layout_marginTop="25dp"
-                        android:text="@string/_0_300"
                         app:layout_constraintStart_toStartOf="@+id/etComment"
-                        app:layout_constraintTop_toBottomOf="@+id/etComment" />
+                        app:layout_constraintTop_toBottomOf="@+id/etComment"
+                        tools:text="@string/_0_300" />
 
                     <View
                         android:id="@+id/dummyView"
