@@ -12,6 +12,7 @@ import androidx.lifecycle.LifecycleOwner
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.data.OrderStatus
 import com.mnasat.nashmi.courier.data.OrderType
 import com.mnasat.nashmi.courier.model.newRunningOrders.Response
 import com.mnasat.nashmi.courier.revamp.order.OrderModel
@@ -24,18 +25,19 @@ import com.shuhart.stepview.StepView
 import kotlinx.android.synthetic.main.item_running_oder.view.*
 import java.util.*
 
-class RunningOrdersAdapter(private var orders: MutableList<Response>?,
-                           private var mContext: Context,
-                           private var chatUnreadMessagesEventSingle: ChatUnreadMessagesEventSingle,
-                           private var lifecycleOwner: LifecycleOwner,
-                           private var mListener: OnOrderClickListener)
-    : androidx.recyclerview.widget.RecyclerView.Adapter<RunningOrdersAdapter.ViewHolder>() {
+class RunningOrdersAdapter(
+    private var orders: MutableList<Response>?,
+    private var mContext: Context,
+    private var chatUnreadMessagesEventSingle: ChatUnreadMessagesEventSingle,
+    private var lifecycleOwner: LifecycleOwner,
+    private var mListener: OnOrderClickListener
+) : androidx.recyclerview.widget.RecyclerView.Adapter<RunningOrdersAdapter.ViewHolder>() {
 
     private var messageChatBadgeMap: HashMap<String, ArrayList<MessageResponse>>? = null
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val v = LayoutInflater.from(parent.context)
-                .inflate(R.layout.item_running_oder, parent, false)
+            .inflate(R.layout.item_running_oder, parent, false)
         return ViewHolder(v)
     }
 
@@ -53,22 +55,28 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
             }
 
 
-            holder.itemView.ibBillRunningOrder.visibility = if (shouldHideInvoice(orders?.get(position))) View.GONE else View.VISIBLE
+            holder.itemView.ibBillRunningOrder.visibility =
+                if (shouldHideInvoice(orders?.get(position))) View.GONE else View.VISIBLE
 
             val statusIndex = orders?.get(position)?.orderStatus!! - 2
             stepView.go(statusIndex, true)
-            tvOrderState.text = mContext.resources.getStringArray(R.array.arr_order_steps)[statusIndex - 1].toString()
+            tvOrderState.text =
+                mContext.resources.getStringArray(R.array.arr_order_steps)[statusIndex - 1].toString()
 
             val options = RequestOptions()
-                    .override(100, 100)
-                    .placeholder(R.drawable.profile_default_image)
+                .override(100, 100)
+                .placeholder(R.drawable.profile_default_image)
             Glide
-                    .with(mContext)
-                    .load(identityURL + orders?.get(position)?.profileImageURL)
-                    .apply(options)
-                    .into(tvClientImage)
+                .with(mContext)
+                .load(identityURL + orders?.get(position)?.profileImageURL)
+                .apply(options)
+                .into(tvClientImage)
 
-            ibChatRunningOrder.visibility = if (orders?.get(position)?.orderType in listOf(OrderType.SYSTEM_INTEGRATION_CASH_SILENT, OrderType.SYSTEM_INTEGRATION_SILENT)) View.GONE else View.VISIBLE
+            ibChatRunningOrder.visibility = if (orders?.get(position)?.orderType in listOf(
+                    OrderType.SYSTEM_INTEGRATION_CASH_SILENT,
+                    OrderType.SYSTEM_INTEGRATION_SILENT
+                )
+            ) View.GONE else View.VISIBLE
 
             if (orders?.get(position)?.orderType == OrderType.INTEGRATION)
                 ibChatRunningOrder.setImageResource(R.drawable.new_iv_whatsapp)
@@ -78,13 +86,19 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
             //customize color
             when (orders?.get(position)?.orderType) {
                 OrderType.PACKAGE -> {
-                    setCustomColor(R.color.international_orange, R.drawable.order_process_international_orange_header)
+                    setCustomColor(
+                        R.color.international_orange,
+                        R.drawable.order_process_international_orange_header
+                    )
                 }
                 OrderType.SERVE -> {
                     setCustomColor(R.color.dark_pink, R.drawable.order_process_dark_pink_header)
                 }
                 OrderType.SEARCH -> {
-                    setCustomColor(R.color.selective_yellow, R.drawable.order_process_selective_yellow_header)
+                    setCustomColor(
+                        R.color.selective_yellow,
+                        R.drawable.order_process_selective_yellow_header
+                    )
                 }
                 OrderType.MERCHANT -> {
                     setCustomColor(R.color.brightMaroon, R.drawable.order_process_merchant_header)
@@ -98,7 +112,10 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
                 OrderType.SYSTEM_INTEGRATION_CASH,
                 OrderType.SYSTEM_INTEGRATION_CASH_SILENT,
                 OrderType.SYSTEM_INTEGRATION_SILENT -> {
-                    setCustomColor(R.color.medium_persian_blue, R.drawable.order_process_blue_header)
+                    setCustomColor(
+                        R.color.medium_persian_blue,
+                        R.drawable.order_process_blue_header
+                    )
 
                 }
 
@@ -107,7 +124,10 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
 
                 }
                 OrderType.PHARMACY -> {
-                    setCustomColor(R.color.mountain_meadow, R.drawable.order_process_pharmacy_header)
+                    setCustomColor(
+                        R.color.mountain_meadow,
+                        R.drawable.order_process_pharmacy_header
+                    )
                 }
 
                 else -> {
@@ -134,8 +154,13 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
 
             }
             ivClientImageRunningOrder.setOnClickListener {
-                context.startActivity(Intent(context!!, PhotoViewActivity::class.java)
-                        .putExtra(PHOTO_URL, identityURL.plus(orders?.get(position)?.profileImageURL)))
+                context.startActivity(
+                    Intent(context!!, PhotoViewActivity::class.java)
+                        .putExtra(
+                            PHOTO_URL,
+                            identityURL.plus(orders?.get(position)?.profileImageURL)
+                        )
+                )
             }
         }
 
@@ -144,7 +169,10 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
         }
 
         //addChatMessage badges
-        chatUnreadMessagesEventSingle.registerUnReadMessages(orders?.get(position)?.id, lifecycleOwner) {
+        chatUnreadMessagesEventSingle.registerUnReadMessages(
+            orders?.get(position)?.id,
+            lifecycleOwner
+        ) {
 
 
             if (it > 0) {
@@ -161,8 +189,19 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
     }
 
     private fun shouldHideInvoice(item: Response?): Boolean {
-        if (item?.orderType in listOf(OrderType.MERCHANT, OrderType.PACKAGE, OrderType.SERVE, OrderType.FOOD, OrderType.INTEGRATION, OrderType.SYSTEM_INTEGRATION, OrderType.SYSTEM_INTEGRATION_CASH, OrderType.SYSTEM_INTEGRATION_SILENT, OrderType.SYSTEM_INTEGRATION_CASH_SILENT)
-                || item?.isInvoiceIssued == true)
+        if (item?.orderType in listOf(
+                OrderType.MERCHANT,
+                OrderType.PACKAGE,
+                OrderType.SERVE,
+                OrderType.FOOD,
+                OrderType.INTEGRATION,
+                OrderType.SYSTEM_INTEGRATION,
+                OrderType.SYSTEM_INTEGRATION_CASH,
+                OrderType.SYSTEM_INTEGRATION_SILENT,
+                OrderType.SYSTEM_INTEGRATION_CASH_SILENT
+            )
+            || ((item?.orderStatus
+                ?: 0) > OrderStatus.DELIVERING)  || item?.isPaid == true/*|| item?.isInvoiceIssued == true*/)
             return true
 
         return false
@@ -174,28 +213,31 @@ class RunningOrdersAdapter(private var orders: MutableList<Response>?,
     }
 
 
-    inner class ViewHolder(itemView: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView) {
+    inner class ViewHolder(itemView: View) :
+        androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView) {
 
         internal var tvStoreName: TextView = itemView.findViewById(R.id.tvStoreNameRunningOrder)
         internal var tvOrderState: TextView = itemView.findViewById(R.id.tvOrderStateRunningOrder)
         internal var tvClientNAme: TextView = itemView.findViewById(R.id.tvClientNameRunningOrder)
         internal var ibChatRunningOrder: ImageView = itemView.findViewById(R.id.ibChatRunningOrder)
-        internal var tvClientImage: ImageView = itemView.findViewById(R.id.ivClientImageRunningOrder)
+        internal var tvClientImage: ImageView =
+            itemView.findViewById(R.id.ivClientImageRunningOrder)
         internal var tvDeliveryFee: TextView = itemView.findViewById(R.id.tvDeliveryFeeRunningItem)
         internal var stepView: StepView = itemView.findViewById(R.id.stepViewRunningOrder)
-        internal var chatBadgeTV: TextView = itemView.findViewById(R.id.tv_number_of_messages_chat_order_process)
+        internal var chatBadgeTV: TextView =
+            itemView.findViewById(R.id.tv_number_of_messages_chat_order_process)
 
         fun setCustomColor(colorId: Int, headerBg: Int) {
             itemView.clFrameRunningOrder.background = ContextCompat.getDrawable(mContext, headerBg)
             itemView.stepViewRunningOrder.state
-                    .selectedStepNumberColor(ContextCompat.getColor(mContext, R.color.white))
-                    .selectedCircleColor(ContextCompat.getColor(mContext, colorId))
-                    .selectedTextColor(ContextCompat.getColor(mContext, R.color.white))
-                    .nextStepLineColor(ContextCompat.getColor(mContext, colorId))
-                    .nextTextColor(ContextCompat.getColor(mContext, R.color.darkgray))
-                    .doneStepLineColor(ContextCompat.getColor(mContext, colorId))
-                    .doneCircleColor(ContextCompat.getColor(mContext, colorId))
-                    .commit()
+                .selectedStepNumberColor(ContextCompat.getColor(mContext, R.color.white))
+                .selectedCircleColor(ContextCompat.getColor(mContext, colorId))
+                .selectedTextColor(ContextCompat.getColor(mContext, R.color.white))
+                .nextStepLineColor(ContextCompat.getColor(mContext, colorId))
+                .nextTextColor(ContextCompat.getColor(mContext, R.color.darkgray))
+                .doneStepLineColor(ContextCompat.getColor(mContext, colorId))
+                .doneCircleColor(ContextCompat.getColor(mContext, colorId))
+                .commit()
         }
     }
 

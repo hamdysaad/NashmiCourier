@@ -102,9 +102,9 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
     private fun observePriceValue() {
         binding.etPrice.addTextChangedListener {
             try {
-                if ((binding.etPrice.text?.toString()?.toFloat() ?: 0.0f) > 5000) {
+                if ((binding.etPrice.text?.toString()?.toFloat() ?: 0.0f) > 2000) {
                     binding.etPrice.error = getString(R.string.order_price_exceed)
-                    binding.etPrice.setText(5000.toString())
+                    binding.etPrice.setText(2000.toString())
                     Handler(Looper.getMainLooper()).postDelayed({
                         binding.etPrice.error = null
                     }, 1000)
@@ -191,7 +191,7 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
                 return
             }
 
-            if (etPrice.text.toString().toFloat() > 5000f) {
+            if (etPrice.text.toString().toFloat() > 2000f) {
                 doToast(requireContext(), getString(R.string.order_price_exceed))
                 return
             }
