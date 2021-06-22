@@ -3,12 +3,10 @@ package com.mnasat.nashmi.courier.di.coin
 import base.shgardi.basestructure.data_layer.ApiServiceFactory
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.data.remote.ApiEndpointInterface
-import com.mnasat.nashmi.courier.data.remote.ApiService
 import com.mnasat.nashmi.courier.data.remote.ApiUrlsConstants.NEW_RUNNING_ORDERS
 import com.mnasat.nashmi.courier.data.remote.ApiUrlsConstants.ORDER_QUEUE
 import com.mnasat.nashmi.courier.data.remote.LimitApiInterceptor
 import com.mnasat.nashmi.courier.data.remote.LimitModel
-import com.mnasat.nashmi.courier.data.remote.configrations.CourierAppAPIConfig
 import com.mnasat.nashmi.courier.data.remote.configrations.EndPointApiConfig
 import com.mnasat.nashmi.courier.presentation.models.ChatUnreadMessagesEventSingle
 import com.mnasat.nashmi.courier.presentation.utiles.LogoutUtils
@@ -48,18 +46,6 @@ val appModule: Module = module {
     //OrderProcess
     single { OrderProcess(get(), get()) }
 
-    single {
-        ApiServiceFactory.getService<ApiService>(
-            CourierAppAPIConfig(
-                get(),
-                get(),
-                get(),
-                get(),
-                get(),
-                get()
-            )
-        )
-    }//ApiService
 
     single {
         ApiServiceFactory.getService<ApiEndpointInterface>(

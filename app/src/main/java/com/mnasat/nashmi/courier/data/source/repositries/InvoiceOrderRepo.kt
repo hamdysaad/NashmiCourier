@@ -5,25 +5,25 @@ import base.shgardi.basestructure.data_layer.ApiResponse
 import base.shgardi.basestructure.data_layer.ContextProviders
 import base.shgardi.basestructure.data_layer.NetworkBoundResource
 import base.shgardi.basestructure.data_layer.Resource
+import com.mnasat.nashmi.courier.data.remote.ApiEndpointInterface
 import com.mnasat.nashmi.courier.domain.models.responses.GetOldOrderDetailsResponse
 import com.mnasat.nashmi.courier.data.remote.BaseRepository
-import com.mnasat.nashmi.courier.data.remote.ApiService
 import com.mnasat.nashmi.courier.presentation.models.*
 
 class InvoiceOrderRepo(
-    val apiService: ApiService,
+    val apiService: ApiEndpointInterface,
     val contextProviders: ContextProviders
 ) : BaseRepository() {
 
     fun getDetails(orderId: String, isRunning: Boolean): LiveData<Resource<FinalOrderDet?>> =
-        if (isRunning) getOrderDetails(orderId) else getOldOrderDetails(orderId)
+        if (isRunning) getRunningOrderDetails(orderId) else getOldOrderDetails(orderId)
 
 
-    fun getOrderDetails(orderId: String): LiveData<Resource<FinalOrderDet?>> {
+    fun getRunningOrderDetails(orderId: String): LiveData<Resource<FinalOrderDet?>> {
 
         return object : NetworkBoundResource<FinalOrderDet?, FinalOrderDet?>(contextProviders) {
             override fun createCall(): LiveData<ApiResponse<FinalOrderDet?>> {
-                return apiService.getDriverStateAsync(orderId)
+                return apiService.getRunningOrderDetailsAsync(orderId)
             }
 
             override fun getResult(): FinalOrderDet? = itemsData

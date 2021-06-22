@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.data.source.repositries
 
+import android.util.Log
 import com.mnasat.nashmi.courier.presentation.ResponseListener
 import com.mnasat.nashmi.courier.data.remote.ApiManager
 import com.mnasat.nashmi.courier.presentation.utiles.TIMEOUT
@@ -42,16 +43,13 @@ class MainActivityRepo {
     }
 
 
-    suspend fun getBalance(responseListener: ResponseListener) {
+    suspend fun getBalance() {
         try {
-            withTimeout(TIMEOUT) {
-                val result = ApiManager().networkInterface.getBalance().await()
-                when {
-                    result.code() == 200 -> responseListener.onSuccess(result)
-                    result.code() == 500 -> responseListener.onFailure()
-                    else -> responseListener.onFailure(result)
-                }
-            }
+            val result = ApiManager().networkInterface.getBalance().await()
+            Log.d("result", result.toString())
+            val balance = result.response
+            val message = result.message
+            val statues = result.status
         } catch (e: RuntimeException) {
             e.printStackTrace()
         } catch (e: Throwable) {

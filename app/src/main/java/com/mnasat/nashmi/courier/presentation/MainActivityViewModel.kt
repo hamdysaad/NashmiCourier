@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.mnasat.nashmi.courier.data.source.repositries.MainActivityRepo
 import com.mnasat.nashmi.courier.data.source.repositries.OrderProcessRepo
 import com.mnasat.nashmi.courier.domain.models.responses.BalanceResponse
@@ -40,6 +41,9 @@ class MainActivityViewModel(
 
     init {
         reconnectSocket()
+        viewModelScope.launch {
+            mainActivityRepo.getBalance()
+        }
     }
 
     private fun reconnectSocket() {

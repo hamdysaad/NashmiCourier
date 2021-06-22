@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.data.remote
 
 import androidx.lifecycle.LiveData
+import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.data_layer.ApiResponse
 import base.shgardi.basestructure.polygons.PolygonsResponse
 import com.mnasat.nashmi.courier.domain.models.requests.ChangePhoneRequest
@@ -47,12 +48,14 @@ import com.mnasat.nashmi.courier.domain.models.responses.GetOrdersPerDayResponse
 import com.mnasat.nashmi.courier.domain.models.responses.GetOrdersPerYearResponse
 import com.mnasat.nashmi.courier.domain.models.requests.CheckSessionRequest
 import com.mnasat.nashmi.courier.domain.models.responses.GetCheckSessionResponse
+import com.mnasat.nashmi.courier.presentation.models.FinalOrderDet
 import io.reactivex.Observable
 import io.reactivex.Single
 import kotlinx.coroutines.Deferred
 import retrofit2.Call
 import retrofit2.Response
 import retrofit2.http.*
+import java.util.LinkedHashMap
 
 interface ApiEndpointInterface {
 
@@ -143,7 +146,7 @@ interface ApiEndpointInterface {
     fun getPolygonsGeometryAsync(): Deferred<Response<PolygonsResponse>>
 
     @GET(ApiUrlsConstants.BALANCE)
-    fun getBalance(): Deferred<Response<BalanceResponse>>
+    fun getBalance(): Deferred<BaseResponse<Balance>>
 
 
     @POST("/identity/api/2.0/Account/CheckSession")
@@ -277,5 +280,27 @@ interface ApiEndpointInterface {
 
     @GET(ApiUrlsConstants.DRIVER_AREA_CITY)
     fun getDriverAreaCity(): LiveData<ApiResponse<DriverAreaCityResponse?>>
+
+    @GET(base.shgardi.basestructure.App_base.data.ApiUrls.REGIONS)
+    fun getFinalRegions(): LiveData<ApiResponse<FinalRegionsResponse?>>
+
+    @GET(base.shgardi.basestructure.App_base.data.ApiUrls.VALIDATE_NATIONAL_ID)
+    fun validateNationalID(@Query("NationalId") NationalId: String? = null,
+                           @Query("UserTypeId") UserTypeId: Int = UserType.DRIVER): LiveData<ApiResponse<NationalIdResponse?>>
+
+    @GET("ordering/api/1/Orders/Driver/State")
+    fun getOrderDetailsCall(@QueryMap map: java.util.HashMap<String, Any>): retrofit2.Call<OrderDetailsRes?>
+
+
+    @GET("ordering/api/1/Orders/OrderQueue")
+    fun getOrderQueueAsyncCall(@QueryMap map: LinkedHashMap<String, Any>): retrofit2.Call<OrderQueueResponse?>
+
+    @GET(ApiUrlsConstants.OLD_ORDER_DETAILS)
+    fun getOldOrdersDetails(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): LiveData<ApiResponse<GetOldOrderDetailsResponse?>>
+
+
+    @GET(ApiUrlsConstants.DRIVER_STATE)
+    fun getRunningOrderDetailsAsync(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): LiveData<ApiResponse<FinalOrderDet?>>
+
 
 }

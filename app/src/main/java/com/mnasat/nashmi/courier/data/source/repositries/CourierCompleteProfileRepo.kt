@@ -13,7 +13,7 @@ import base.shgardi.basestructure.data_layer.ApiResponse
 import base.shgardi.basestructure.data_layer.ContextProviders
 import base.shgardi.basestructure.data_layer.NetworkBoundResource
 import base.shgardi.basestructure.data_layer.Resource
-import com.mnasat.nashmi.courier.data.remote.ApiService
+import com.mnasat.nashmi.courier.data.remote.ApiEndpointInterface
 import com.mnasat.nashmi.courier.domain.models.responses.FinalRegionsResponse
 import com.mnasat.nashmi.courier.domain.models.responses.DriverAreaCityResponse
 import okhttp3.MultipartBody
@@ -21,7 +21,7 @@ import okhttp3.RequestBody
 
 
 class CourierCompleteProfileRepo(
-    val apiService: ApiService,
+    val apiService: ApiEndpointInterface,
     BaseApiService: BaseApiService,
     contextProviders: ContextProviders,
     auth: Auth,

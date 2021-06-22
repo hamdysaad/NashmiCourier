@@ -8,12 +8,12 @@ import com.google.gson.Gson
 import com.jakewharton.retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
-import com.mnasat.nashmi.courier.data.remote.ApiService
+import com.mnasat.nashmi.courier.data.remote.ApiEndpointInterface
 import com.mnasat.nashmi.courier.data.remote.LimitApiInterceptor
 import okhttp3.Dispatcher
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
-import java.util.HashMap
+import java.util.*
 
 open class CourierAppAPIConfig(
     context : Context,
@@ -21,12 +21,12 @@ open class CourierAppAPIConfig(
     gson: Gson,
     val limitApiInterceptor: LimitApiInterceptor,
     val signalRService: SignalRService,
-    unAuthorizeIntercepter : UnAuthorizeIntercepter
-) : AppAPIConfig(context , dispatcher , unAuthorizeIntercepter , gson) {
+    unAuthorizeInterceptor : UnAuthorizeIntercepter
+) : AppAPIConfig(context , dispatcher , unAuthorizeInterceptor , gson) {
 
 
     init {
-        unAuthorizeIntercepter.onRefreshTokenSuccess = {signalRService.reconnect()}
+        unAuthorizeInterceptor.onRefreshTokenSuccess = {signalRService.reconnect()}
     }
 
     override fun addOKHttpConfig(client: OkHttpClient.Builder) {
@@ -46,7 +46,7 @@ open class CourierAppAPIConfig(
     }
 
     override fun <T> getApiService(): Class<T> {
-        return ApiService::class.java as Class<T>
+        return ApiEndpointInterface::class.java as Class<T>
     }
 
     override fun getBaseUrl(): String {

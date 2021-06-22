@@ -192,6 +192,7 @@ open class MainActivity : BaseActivity(),
 
         checkIfUserActivated()
 
+        mainActivityViewModel.balanceResponse
         ConnectivityLiveData(this).observe(this, Observer {
             if (!it.isConnected) {
                 startActivity(Intent(this, NoInternetConnection::class.java))
