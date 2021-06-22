@@ -1,9 +1,10 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
-open class BaseResponse<T>(t: T?) {
+ class BaseResponse<T>{
 
-    var response = t
+    var response : T?=null
     var status: String? = null
     var message: String? = null
+
 
 }

@@ -37,7 +37,4 @@ class DayData : Serializable {
     @Expose
     var transactionNumber: Any? = null
 
-    companion object {
-        private const val serialVersionUID = 8458487235227501216L
-    }
 }

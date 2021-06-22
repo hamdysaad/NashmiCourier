@@ -36,7 +36,7 @@ class FaqViewModel : ViewModel() {
 
                 val faq = responseGet.body()
                 state.value = faq?.status
-                data.value = faq?.faqResponse
+                data.value = faq?.response
             }
         })
     }

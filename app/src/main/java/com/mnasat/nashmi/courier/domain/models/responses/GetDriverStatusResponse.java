@@ -17,7 +17,6 @@ public class GetDriverStatusResponse implements Serializable
     @SerializedName("response")
     @Expose
     private DriverStatusResponse driverStatusResponse;
-    private final static long serialVersionUID = -5988645306658254520L;
 
     public String getStatus() {
         return status;

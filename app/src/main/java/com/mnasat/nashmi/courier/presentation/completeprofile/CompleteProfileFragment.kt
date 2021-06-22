@@ -39,7 +39,7 @@ class CompleteProfileFragment : BaseFragment<FragmentCompleteProfileBinding>() {
     var selectedNationalId: String? = profilePref.getUserInfo().nationalId
 
 
-    fun getMyViewModel(): CourierCompleteProfileViewModel? {
+    private fun getMyViewModel(): CourierCompleteProfileViewModel? {
         val activity = requireActivity()
         if (activity is NewestCourierCompleteProfileActivity)
             return activity.getCompleteProfileViewModel()
@@ -225,7 +225,7 @@ class CompleteProfileFragment : BaseFragment<FragmentCompleteProfileBinding>() {
         )
     }
 
-    fun setGender(): String? =
+    fun setGender(): String =
             when {
                 courierRequest?.gender.isNullOrEmpty() -> getString(R.string.select)
                 courierRequest?.gender == GENDER_MALE -> getString(R.string.male)
@@ -238,7 +238,7 @@ class CompleteProfileFragment : BaseFragment<FragmentCompleteProfileBinding>() {
             when (it.status) {
                 Status.LOADING -> showDialogLoading()
                 Status.SUCCESS -> {
-                    FinalRegionsDialog.showDialog(requireContext(), it.data?.citiesList) {
+                    FinalRegionsDialog.showDialog(requireContext(), it.data?.response) {
                         courierRequest?.areaId = it.first?.id
                         courierRequest?.cityId = it.second?.id
                         selectedRegion =

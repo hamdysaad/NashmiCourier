@@ -20,8 +20,5 @@ class ComplainsRequest : Serializable {
     @Expose
     var ComplaintTypeId : String? = null
 
-    companion object {
-        private const val serialVersionUID = 2418572664846172441L
-    }
 
 }

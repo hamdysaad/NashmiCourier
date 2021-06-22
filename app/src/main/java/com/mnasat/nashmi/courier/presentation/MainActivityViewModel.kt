@@ -4,15 +4,14 @@ import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.mnasat.nashmi.courier.base.signalr.SignalRService
+import com.mnasat.nashmi.courier.data.remote.ApiManager
 import com.mnasat.nashmi.courier.data.source.repositries.MainActivityRepo
 import com.mnasat.nashmi.courier.data.source.repositries.OrderProcessRepo
-import com.mnasat.nashmi.courier.domain.models.responses.BalanceResponse
-import com.mnasat.nashmi.courier.domain.models.responses.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.domain.models.requests.RateUserRequest
-import com.mnasat.nashmi.courier.domain.models.responses.RateUserResponse
-import com.mnasat.nashmi.courier.data.remote.ApiManager
+import com.mnasat.nashmi.courier.domain.models.responses.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
-import com.mnasat.nashmi.courier.base.signalr.SignalRService
+import com.mnasat.nashmi.courier.domain.models.responses.RateUserResponse
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -28,7 +27,6 @@ class MainActivityViewModel(
 
     var mainActivityRepo = MainActivityRepo()
     var driverStateResponse = GetDriverOrderStatesResponse()
-    var balanceResponse = BalanceResponse()
     var mLDDriverStateResponse = MutableLiveData<GetDriverOrderStatesResponse?>()
     var isDriverHasOrderLiveData = MutableLiveData<GetDriverOrderStatesResponse>()
     var rateStatusCode = MutableLiveData<Int>()
@@ -42,7 +40,6 @@ class MainActivityViewModel(
     init {
         reconnectSocket()
         viewModelScope.launch {
-            mainActivityRepo.getBalance()
         }
     }
 

@@ -13,8 +13,5 @@ class CheckPhoneNumberWithPasswordResponse : Serializable {
     @Expose
     var exists: Boolean? = null
 
-    companion object {
-        private const val serialVersionUID = 6495406243571789143L
-    }
 
 }

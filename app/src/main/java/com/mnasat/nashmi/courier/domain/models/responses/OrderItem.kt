@@ -55,7 +55,5 @@ class OrderItem : Serializable {
         )
     }
 
-    companion object {
-        private const val serialVersionUID = 5688208770844133407L
-    }
+
 }

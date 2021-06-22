@@ -13,7 +13,4 @@ class BanksList : Serializable {
     @Expose
     var id: String? = null
 
-    companion object {
-        private const val serialVersionUID = 6936403032767863143L
-    }
 }

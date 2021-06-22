@@ -13,7 +13,4 @@ class MonthData : Serializable {
     @Expose
     var month: Int? = null
 
-    companion object {
-        private const val serialVersionUID = 5243322700430535352L
-    }
 }

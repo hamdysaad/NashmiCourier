@@ -25,7 +25,4 @@ class Store : Serializable {
     @Expose
     var rate: Double? = null
 
-    companion object {
-        private const val serialVersionUID = 8912477373123327983L
-    }
 }

@@ -51,11 +51,6 @@ class NotificationsFragment : BaseFragment(),
 
         initRecyclerView()
 
-        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
-            if (MainActivity.instance!!.navController != null)
-                MainActivity.instance!!.navController?.popBackStack()
-        })
-
 
         GlobalScope.launch(Dispatchers.Main) {
 

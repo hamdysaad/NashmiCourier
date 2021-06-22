@@ -16,8 +16,4 @@ class GetChatSessionsResponse : Serializable {
     @Expose
     var chatSessionsResponse: List<ChatSessionsResponse>? = null
 
-    companion object {
-        private const val serialVersionUID = -5087633953504682765L
-    }
-
 }

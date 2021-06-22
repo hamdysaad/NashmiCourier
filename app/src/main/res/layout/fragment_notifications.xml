@@ -23,6 +23,7 @@
             android:layout_height="match_parent"
             android:layout_marginTop="10dp"
             android:gravity="center"
+            android:visibility="gone"
             android:text="@string/there_are_no_notification"
             android:textAlignment="center"
             android:textColor="@color/yellow_orange"

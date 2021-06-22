@@ -10,8 +10,5 @@ class ValidatePhoneNumberModel : Serializable {
     @Expose
     var phoneNumber: String? = null
 
-    companion object {
-        private const val serialVersionUID = 1135114395760955594L
-    }
 
 }

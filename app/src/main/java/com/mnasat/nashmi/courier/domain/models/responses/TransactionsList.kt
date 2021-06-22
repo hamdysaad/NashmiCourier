@@ -13,7 +13,4 @@ class TransactionsList : Serializable {
     @Expose
     var year: Int? = null
 
-    companion object {
-        private const val serialVersionUID = -7912534075547901031L
-    }
 }

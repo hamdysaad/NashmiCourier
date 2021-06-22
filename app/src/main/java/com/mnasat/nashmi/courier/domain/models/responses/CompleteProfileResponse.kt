@@ -13,7 +13,4 @@ class CompleteProfileResponse : Serializable {
     @Expose
     var refreshToken: String? = null
 
-    companion object {
-        private const val serialVersionUID = 3639125144684640909L
-    }
 }

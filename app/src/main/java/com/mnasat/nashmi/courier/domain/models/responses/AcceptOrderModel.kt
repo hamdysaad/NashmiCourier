@@ -9,7 +9,4 @@ class AcceptOrderModel : Serializable {
     @Expose
     var orderId: String? = null
 
-    companion object {
-        private const val serialVersionUID = 1758724687606079212L
-    }
 }

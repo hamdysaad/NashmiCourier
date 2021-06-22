@@ -8,7 +8,7 @@ class NotificationsRepo : BaseRepository() {
 
     suspend fun getNotifications(pageIndex: Int, pageSize: Int): Any {
         return callApi(call = {
-            ApiManager().networkInterface.getNotifications(pageIndex, pageSize).await()
+            ApiManager().networkInterface.getNotificationsAsync(pageIndex, pageSize).await()
         })
     }
 }

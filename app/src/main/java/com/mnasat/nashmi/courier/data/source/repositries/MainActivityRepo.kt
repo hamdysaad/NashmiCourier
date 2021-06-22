@@ -1,8 +1,7 @@
 package com.mnasat.nashmi.courier.data.source.repositries
 
-import android.util.Log
-import com.mnasat.nashmi.courier.presentation.ResponseListener
 import com.mnasat.nashmi.courier.data.remote.ApiManager
+import com.mnasat.nashmi.courier.presentation.ResponseListener
 import com.mnasat.nashmi.courier.presentation.utiles.TIMEOUT
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.withTimeout
@@ -42,28 +41,4 @@ class MainActivityRepo {
 
     }
 
-
-    suspend fun getBalance() {
-        try {
-            val result = ApiManager().networkInterface.getBalance().await()
-            Log.d("result", result.toString())
-            val balance = result.response
-            val message = result.message
-            val statues = result.status
-        } catch (e: RuntimeException) {
-            e.printStackTrace()
-        } catch (e: Throwable) {
-            e.printStackTrace()
-        } catch (e: TimeoutCancellationException) {
-            e.printStackTrace()
-        } catch (e: SSLHandshakeException) {
-            e.printStackTrace()
-        } catch (e: UnknownHostException) {
-            e.printStackTrace()
-        } catch (e: SSLException) {
-            e.printStackTrace()
-        } catch (e: ConnectException) {
-            e.printStackTrace()
-        }
-    }
 }

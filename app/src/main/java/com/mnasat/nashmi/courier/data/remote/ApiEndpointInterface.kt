@@ -4,26 +4,6 @@ import androidx.lifecycle.LiveData
 import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.data_layer.ApiResponse
 import base.shgardi.basestructure.polygons.PolygonsResponse
-import com.mnasat.nashmi.courier.domain.models.requests.ChangePhoneRequest
-import com.mnasat.nashmi.courier.domain.models.requests.ComplainsRequest
-import com.mnasat.nashmi.courier.domain.models.requests.RateUserRequest
-import com.mnasat.nashmi.courier.domain.models.requests.UserClaimRequest
-import com.mnasat.nashmi.courier.domain.models.responses.*
-import com.mnasat.nashmi.courier.domain.models.responses.GetChangePasswordResponse
-import com.mnasat.nashmi.courier.domain.models.requests.ChangeUserPasswordModel
-import com.mnasat.nashmi.courier.domain.models.requests.CheckPhoneNumberWithPasswordModel
-import com.mnasat.nashmi.courier.domain.models.responses.GetCheckPhoneNumberWithPasswordResponse
-import com.mnasat.nashmi.courier.domain.models.requests.LoginWithPasswordModel
-import com.mnasat.nashmi.courier.domain.models.requests.SetUserPasswordModel
-import com.mnasat.nashmi.courier.domain.models.responses.GetSetUserPasswordResponse
-import com.mnasat.nashmi.courier.domain.models.requests.ValidatePhoneNumberModel
-import com.mnasat.nashmi.courier.domain.models.responses.GetValidatePhoneNumberResponse
-import com.mnasat.nashmi.courier.domain.models.requests.CreateBankAccountRequest
-import com.mnasat.nashmi.courier.domain.models.responses.GetCreateBankAccountResponse
-import com.mnasat.nashmi.courier.domain.models.responses.GetBankAccountsResponse
-import com.mnasat.nashmi.courier.domain.models.requests.SetBankAccAsPrimaryModel
-import com.mnasat.nashmi.courier.domain.models.responses.GetMakeBankAsPrimaryResponse
-import com.mnasat.nashmi.courier.domain.models.responses.GetChatSessionsResponse
 import com.mnasat.nashmi.courier.domain.models.compensation.create.request.CreateCompensationRequest
 import com.mnasat.nashmi.courier.domain.models.compensation.create.response.CreateCompensationResponse
 import com.mnasat.nashmi.courier.domain.models.compensation.details.CompensationDetailsResponse
@@ -31,23 +11,8 @@ import com.mnasat.nashmi.courier.domain.models.compensation.list.CompensationLis
 import com.mnasat.nashmi.courier.domain.models.compensation.myOrdersToday.MyOrdersTodayResponse
 import com.mnasat.nashmi.courier.domain.models.compensation.policy.CompensationPoliciesResponse
 import com.mnasat.nashmi.courier.domain.models.compensation.questions.GetCompensationQuestionsResponse
-import com.mnasat.nashmi.courier.domain.models.responses.GetComplainReasonsResponse
-import com.mnasat.nashmi.courier.domain.models.responses.GetDriverOrderStatesResponse
-import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
-import com.mnasat.nashmi.courier.domain.models.responses.GetDriverStatusResponse
-import com.mnasat.nashmi.courier.domain.models.responses.GetGeneralConfigurationResponse
-import com.mnasat.nashmi.courier.domain.models.responses.GetIsActiveResponse
-import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
-import com.mnasat.nashmi.courier.domain.models.requests.MarkMessageAsReadRequest
-import com.mnasat.nashmi.courier.domain.models.responses.MarkMessageAsReadResponse
-import com.mnasat.nashmi.courier.domain.models.responses.GetMyOrdersResponse
-import com.mnasat.nashmi.courier.domain.models.responses.GetNewRunningOrdersResponse
-import com.mnasat.nashmi.courier.domain.models.responses.GetOrdersHitMapResponse
-import com.mnasat.nashmi.courier.domain.models.responses.GetOrdersIdResponse
-import com.mnasat.nashmi.courier.domain.models.responses.GetOrdersPerDayResponse
-import com.mnasat.nashmi.courier.domain.models.responses.GetOrdersPerYearResponse
-import com.mnasat.nashmi.courier.domain.models.requests.CheckSessionRequest
-import com.mnasat.nashmi.courier.domain.models.responses.GetCheckSessionResponse
+import com.mnasat.nashmi.courier.domain.models.requests.*
+import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.presentation.models.FinalOrderDet
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -55,7 +20,7 @@ import kotlinx.coroutines.Deferred
 import retrofit2.Call
 import retrofit2.Response
 import retrofit2.http.*
-import java.util.LinkedHashMap
+import java.util.*
 
 interface ApiEndpointInterface {
 
@@ -96,10 +61,10 @@ interface ApiEndpointInterface {
     fun getOrdersId(): Deferred<Response<GetOrdersIdResponse>>
 
     @GET(ApiUrlsConstants.MY_ORDERS)
-    fun getMyOrders(
+    fun getMyOrdersAsync(
         @Query("PageIndex") pageIndex: Int,
         @Query("PageSize") pageSize: Int
-    ): Deferred<Response<GetMyOrdersResponse>>
+    ): Deferred<BaseResponse<MyOrdersResponse>>
 
 
     @GET(ApiUrlsConstants.PROFILE)
@@ -118,25 +83,13 @@ interface ApiEndpointInterface {
     @GET(ApiUrlsConstants.CHAT)
     fun getChats(@Query("orderId") orderId: String): Deferred<Response<GetChatResponse>>
 
-    @GET(ApiUrlsConstants.ORDERS_PER_YEAR)
-    fun getOrdersPerYear(@Query("date") currentYear: String): Deferred<Response<GetOrdersPerYearResponse>>
-
-    @GET(ApiUrlsConstants.ORDERS_PER_WEEK)
-    fun getOrdersPerWeek(
-        @Query("datefrom") dateFrom: String,
-        @Query("dateto") dateTo: String
-    ): Deferred<Response<GetOrdersPerYearResponse>>
-
-    @GET(ApiUrlsConstants.ORDERS_PER_DAY)
-    fun getOrdersPerDay(@Query("CreatedDate") createdAt: String): Deferred<Response<GetOrdersPerDayResponse>>
-
 
     @GET(ApiUrlsConstants.DRIVER_STATE)
     fun getDriverStateAsync(@Query("orderId") orderId: String): Deferred<Response<GetDriverOrderStatesResponse>>
 
 
     @GET("/notifications/api/1/Notification/Driver/Notifications")
-    fun getNotifications(
+    fun getNotificationsAsync(
         @Query("PageIndex") PageIndex: Int,
         @Query("PageSize") PageSize: Int
     ): Deferred<Response<NotificationsResponse>>
@@ -144,9 +97,6 @@ interface ApiEndpointInterface {
 
     @GET("/location/api/1.1/SupportedLocation/AllPolygonsGeometry")
     fun getPolygonsGeometryAsync(): Deferred<Response<PolygonsResponse>>
-
-    @GET(ApiUrlsConstants.BALANCE)
-    fun getBalance(): Deferred<BaseResponse<Balance>>
 
 
     @POST("/identity/api/2.0/Account/CheckSession")
@@ -289,11 +239,11 @@ interface ApiEndpointInterface {
                            @Query("UserTypeId") UserTypeId: Int = UserType.DRIVER): LiveData<ApiResponse<NationalIdResponse?>>
 
     @GET("ordering/api/1/Orders/Driver/State")
-    fun getOrderDetailsCall(@QueryMap map: java.util.HashMap<String, Any>): retrofit2.Call<OrderDetailsRes?>
+    fun getOrderDetailsCall(@QueryMap map: java.util.HashMap<String, Any>): Call<OrderDetailsRes?>
 
 
     @GET("ordering/api/1/Orders/OrderQueue")
-    fun getOrderQueueAsyncCall(@QueryMap map: LinkedHashMap<String, Any>): retrofit2.Call<OrderQueueResponse?>
+    fun getOrderQueueAsyncCall(@QueryMap map: LinkedHashMap<String, Any>): Call<OrderQueueResponse?>
 
     @GET(ApiUrlsConstants.OLD_ORDER_DETAILS)
     fun getOldOrdersDetails(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): LiveData<ApiResponse<GetOldOrderDetailsResponse?>>

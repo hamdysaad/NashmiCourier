@@ -157,7 +157,7 @@ object Parser {
         val ordersPoints = mutableMapOf<String, ShgardiLatLng>()
 
 
-        responseGet.ordersHitMapResponse?.forEach {
+        responseGet.response?.forEach {
             ordersPoints[it.orderId] = ShgardiLatLng(it.latitude, it.longitude)
         }
 

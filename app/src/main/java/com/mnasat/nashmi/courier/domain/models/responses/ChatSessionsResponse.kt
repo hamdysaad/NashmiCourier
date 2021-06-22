@@ -49,8 +49,5 @@ class ChatSessionsResponse : Serializable {
     @Expose
     var lastMessage: String? = null
 
-    companion object {
-        private const val serialVersionUID = 9222605971941186538L
-    }
 
 }

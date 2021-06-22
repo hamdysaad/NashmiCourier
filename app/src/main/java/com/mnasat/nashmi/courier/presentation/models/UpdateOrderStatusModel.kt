@@ -13,7 +13,4 @@ class UpdateOrderStatusModel : Serializable {
     @Expose
     var status: Int? = null
 
-    companion object {
-        private const val serialVersionUID = 2515516946624266336L
-    }
 }

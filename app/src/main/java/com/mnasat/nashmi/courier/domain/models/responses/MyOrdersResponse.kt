@@ -29,7 +29,5 @@ class MyOrdersResponse : Serializable {
     @Expose
     var orderItems: List<OrderItem>? = null
 
-    companion object {
-        private const val serialVersionUID = -731527462332311882L
-    }
+
 }

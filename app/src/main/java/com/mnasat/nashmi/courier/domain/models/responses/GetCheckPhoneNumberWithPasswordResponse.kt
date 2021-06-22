@@ -9,8 +9,4 @@ class GetCheckPhoneNumberWithPasswordResponse : AppBaseResponse() ,Serializable 
     @Expose
     var checkPhoneNumberWithPasswordResponse: CheckPhoneNumberWithPasswordResponse? = null
 
-    companion object {
-        private const val serialVersionUID = 2100911391393211168L
-    }
-
 }

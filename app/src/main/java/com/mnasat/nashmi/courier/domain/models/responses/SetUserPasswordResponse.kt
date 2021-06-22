@@ -25,8 +25,5 @@ class SetUserPasswordResponse : Serializable {
     @Expose
     var hasPassword: Boolean? = null
 
-    companion object {
-        private const val serialVersionUID = 9028472233792934711L
-    }
 
 }

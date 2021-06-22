@@ -17,7 +17,4 @@ class GetCompleteProfileResponse : Serializable {
     @Expose
     var completeProfileResponse: CompleteProfileResponse? = null
 
-    companion object {
-        private const val serialVersionUID = -3572925371635945562L
-    }
 }

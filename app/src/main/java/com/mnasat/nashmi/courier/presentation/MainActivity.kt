@@ -192,7 +192,6 @@ open class MainActivity : BaseActivity(),
 
         checkIfUserActivated()
 
-        mainActivityViewModel.balanceResponse
         ConnectivityLiveData(this).observe(this, Observer {
             if (!it.isConnected) {
                 startActivity(Intent(this, NoInternetConnection::class.java))
@@ -495,7 +494,7 @@ open class MainActivity : BaseActivity(),
 
         mainFragmentModel.isDriverActiveLiveData.observe(this@MainActivity, Observer {
             if (it == null) return@Observer
-            IdentityDialog().showDialog(this, it.isActiveResponse.isActive)
+            IdentityDialog().showDialog(this, it.response.isActive)
         })
 
         mainFragmentModel.isDriveActiveError.observe(this@MainActivity, Observer {

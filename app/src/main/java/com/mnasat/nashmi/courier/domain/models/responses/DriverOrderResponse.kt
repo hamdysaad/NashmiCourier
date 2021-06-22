@@ -39,7 +39,4 @@ class DriverOrderResponse : Serializable {
     var stepNumber = 0
     var isDisableCancelOrder = false
 
-    companion object {
-        private const val serialVersionUID = -6406791333799998258L
-    }
 }

@@ -37,7 +37,4 @@ class ComplainsResponse : Serializable {
     @Expose
     var read: Boolean? = null
 
-    companion object {
-        private const val serialVersionUID = -4966143378102563466L
-    }
 }

@@ -14,10 +14,7 @@ class GetValidatePhoneNumberResponse : Serializable {
     var message: String? = null
     @SerializedName("response")
     @Expose
-    var validatePhoneNumberResponse: ValidatePhoneNumberResponse? = null
+    var response: ValidatePhoneNumberResponse? = null
 
-    companion object {
-        private const val serialVersionUID = -6106738912991439103L
-    }
 
 }

@@ -136,7 +136,4 @@ class DriverStatuesOrder : Serializable {
     @Expose
     var paymentType = 0
 
-    companion object {
-        private const val serialVersionUID = -2993482903897103729L
-    }
 }

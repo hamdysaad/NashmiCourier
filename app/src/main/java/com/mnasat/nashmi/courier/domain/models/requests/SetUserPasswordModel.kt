@@ -13,8 +13,4 @@ class SetUserPasswordModel : Serializable {
     @Expose
     var fcmToken: String? = null
 
-    companion object {
-        private const val serialVersionUID = -2928110146118351186L
-    }
-
 }

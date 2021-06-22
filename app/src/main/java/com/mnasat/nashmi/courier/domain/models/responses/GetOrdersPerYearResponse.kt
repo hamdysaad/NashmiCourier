@@ -17,7 +17,4 @@ class GetOrdersPerYearResponse : Serializable {
     @Expose
     var response: List<OrdersPerYearResponse>? = null
 
-    companion object {
-        private const val serialVersionUID = 5795476457951190789L
-    }
 }

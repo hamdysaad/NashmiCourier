@@ -17,7 +17,5 @@ class TransactionHistoryResponse : Serializable {
     @Expose
     var transactionsList: List<TransactionsList>? = null
 
-    companion object {
-        private const val serialVersionUID = -7193830507258559955L
-    }
+
 }

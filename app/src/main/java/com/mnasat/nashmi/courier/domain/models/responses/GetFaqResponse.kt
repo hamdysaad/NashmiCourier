@@ -17,6 +17,6 @@ data class GetFaqResponse(
 
     @SerializedName("response")
     @Expose
-    var faqResponse: List<FaqResponse>? = null
+    var response: List<FaqResponse>? = null
 
 ):Parcelable

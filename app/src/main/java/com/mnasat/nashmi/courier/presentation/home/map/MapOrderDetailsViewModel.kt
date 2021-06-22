@@ -99,7 +99,7 @@ class MapOrderDetailsViewModel(
             when (val response = repo.getHeatPoint(latitude, longitude)) {
                 is APICallResult.Success<*> -> {
                     val ordersHitMapResponse = response.data as GetOrdersHitMapResponse
-                    if (ordersHitMapResponse.ordersHitMapResponse == null)
+                    if (ordersHitMapResponse.response == null)
                         return@launch
 
                     val ordersPoints = Parser.getListOfOrdersHitMap(ordersHitMapResponse)

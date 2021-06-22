@@ -17,7 +17,6 @@ public class DriverStatusResponse implements Serializable
     @SerializedName("longitude")
     @Expose
     private String longitude;
-    private final static long serialVersionUID = 8407556529993334448L;
 
     public Boolean getIsOnline() {
         return isOnline;
