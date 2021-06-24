@@ -360,8 +360,11 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
         if (remoteMessage.data["notificationType"] != NotificationType.NEW_ORDER) {
 
+            val alarmSound = Uri.parse(
+                "android.resource://" + context.packageName.toString() + "/" + R.raw.order
+            )
             withSound = true
-            notificationSound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+            notificationSound = alarmSound
             try {
                 setNotificationBuilder(context, withSound, remoteMessage, pendingIntent)
             } catch (e: KotlinNullPointerException) {
@@ -430,7 +433,8 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
                 ringTone.play()
             notificationManager.notify(mNotificationId, notificationBuilder!!.build())
 
-        } catch (e: Exception) {
+        }
+        catch (e: Exception) {
             e.printStackTrace()
         }
     }
