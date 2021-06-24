@@ -1,23 +1,24 @@
 package com.mnasat.nashmi.courier.presentation.suggestcomplain
 
-import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.mnasat.nashmi.courier.presentation.ResponseListener
-import com.mnasat.nashmi.courier.domain.models.responses.GetComplainReasonsResponse
+import base.shgardi.basestructure.data_layer.Resource
+import base.shgardi.basestructure.data_layer.Status
+import com.mnasat.nashmi.courier.data.source.repositries.SuggestAndComplainRepo
 import com.mnasat.nashmi.courier.domain.models.requests.ComplainsRequest
+import com.mnasat.nashmi.courier.domain.models.responses.ComplainReasonsResponse
 import com.mnasat.nashmi.courier.domain.models.responses.GetComplainsResponse
 import com.mnasat.nashmi.courier.domain.models.responses.GetOrdersIdResponse
-import com.mnasat.nashmi.courier.data.source.repositries.SuggestAndComplainRepo
+import com.mnasat.nashmi.courier.presentation.ResponseListener
+import com.mnasat.nashmi.courier.presentation.utiles.STATUS_SUCCESS
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import retrofit2.Response
 
-class SuggestAndComplainViewModel : ViewModel() {
+class SuggestAndComplainViewModel(private val helpRepo:SuggestAndComplainRepo) : ViewModel() {
     private var myJob: Job? = null
-    private var helpRepo = SuggestAndComplainRepo().instance
     var suggestResponse = MutableLiveData<GetComplainsResponse>()
     var suggestStatusCode = MutableLiveData<Int>()
     var complainResponseGet: GetComplainsResponse? = null
@@ -112,9 +113,17 @@ class SuggestAndComplainViewModel : ViewModel() {
     }
 
 
-    var getComplainReasonsLiveData : LiveData<GetComplainReasonsResponse> = helpRepo!!.getComplainReasonsLiveData
+    var getComplainReasonsLiveData = MutableLiveData<Resource<List<ComplainReasonsResponse>?>> ()
     fun getComplainReasonsList(orderType: Int){
-        helpRepo!!.getComplainReasonsList(orderType)
+        myJob = CoroutineScope(Dispatchers.IO).launch {
+            val complainReasonsResponse = helpRepo!!.getComplainReasonsListAsync(orderType).await()
+
+                if (complainReasonsResponse.status.equals(STATUS_SUCCESS,true))
+                    getComplainReasonsLiveData.postValue(Resource(status = Status.SUCCESS,data = complainReasonsResponse.response))
+                else
+                    getComplainReasonsLiveData.postValue(Resource(status = Status.ERROR,message = complainReasonsResponse.message))
+
+        }
     }
 
     override fun onCleared() {

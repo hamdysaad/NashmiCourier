@@ -10,6 +10,7 @@ import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
+import base.shgardi.basestructure.data_layer.Status
 import com.jakewharton.rxbinding.widget.RxTextView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.ComplainReasonsResponse
@@ -144,11 +145,21 @@ class ComplainRunningOrderFragment : Fragment(), RadioAdapter.OnRadiobuttonItemC
 
     private fun observeComplainReasons() {
         viewModel.getComplainReasonsLiveData.observe(viewLifecycleOwner, Observer {
-            if (it == null) return@Observer
+            when(it.status)
+            {
+                Status.SUCCESS->
+                {
+                    reasonsList.clear()
+                    it.data?.let { it1 -> reasonsList.addAll(it1) }
+                    complainReasonsAdapter?.notifyDataSetChanged()
+                }
 
-            reasonsList.clear()
-            reasonsList.addAll(it.complainReasonsResponse!!)
-            complainReasonsAdapter?.notifyDataSetChanged()
+                Status.ERROR->
+                    it.message?.let { it1 -> doToast(requireContext(), it1,Toast.LENGTH_SHORT) }
+                Status.LOADING -> TODO()
+                Status.EMPTY -> TODO()
+            }
+
         })
     }
 
