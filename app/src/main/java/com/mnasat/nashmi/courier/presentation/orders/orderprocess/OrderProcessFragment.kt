@@ -25,7 +25,6 @@ import com.google.android.gms.maps.model.Marker
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentOrderProcessBinding
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
-import com.mnasat.nashmi.courier.domain.models.responses.DriverOrderResponse
 import com.mnasat.nashmi.courier.domain.usecases.orderprocess.AbstractOrderStep
 import com.mnasat.nashmi.courier.handleImageUrl
 import com.mnasat.nashmi.courier.presentation.MainActivity
@@ -1588,15 +1587,15 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 //            return false
 //        }
 
-        when (order.orderType) {
+        return when (order.orderType) {
             OrderType.NORMAL.type, OrderType.GROCERY.type, OrderType.PHARMACY.type -> {
                 // todo check if invoice is needed and already issued or not and do toast
-                if (order.price != -1.0)
-                    return false
+                /*if (order.price != -1.0)
+                        return false*/
 
-                return true
+                ((order.orderStatus ?: 0) <= OrderStatus.DELIVERING) && !order.isPaid
             }
-            else -> return false
+            else -> false
         }
 
     }

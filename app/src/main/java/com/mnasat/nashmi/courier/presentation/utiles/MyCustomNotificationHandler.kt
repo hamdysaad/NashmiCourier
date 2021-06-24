@@ -130,7 +130,8 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
         //NEW ORDER
         if (remoteMessage.data["notificationType"] == NotificationType.NEW_ORDER) {
             try {
-
+                sendNotification(context, remoteMessage, false)
+                SoundUtils.playNewOrder()
                 NewOrder(remoteMessage)
             } catch (e: Exception) {
                 e.printStackTrace()
