@@ -39,7 +39,7 @@ class SplashActivityViewModel(val authRepo: AuthRepo, val commonRepo: CommonRepo
                 }
 
                 else -> {
-                    mediatorLiveData.postValue(PrepareAppErrorAction(it.message))
+                    checkSession(mediatorLiveData)
 
                 }
             }

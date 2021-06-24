@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.huawei
 
 import android.annotation.SuppressLint
 import base.shgardi.basestructure.huawei.push_notification.toShgardiRemoteMessage
+import com.google.gson.Gson
 import com.huawei.hms.push.HmsMessageService
 import com.huawei.hms.push.RemoteMessage
 import com.mnasat.nashmi.courier.MyCustomNotificationHandler
@@ -20,6 +21,10 @@ class HCMService : HmsMessageService() {
     override fun onMessageReceived(remoteMessage: RemoteMessage) {
 
         Timber.e("onMessageReceived = %s", remoteMessage.data.toString())
+        Timber.e("onMessageReceived = %s", remoteMessage.data.toString())
+        Timber.e("onMessageReceived FCM = %s",remoteMessage.notification)
+        Timber.e("onMessageReceived FCM = %s",remoteMessage.notification.toString())
+        Timber.e("onMessageReceived FCM = %s", Gson().toJson(remoteMessage.notification))
 
         notificationHandler.handleNotification(this, remoteMessage.toShgardiRemoteMessage())
 
