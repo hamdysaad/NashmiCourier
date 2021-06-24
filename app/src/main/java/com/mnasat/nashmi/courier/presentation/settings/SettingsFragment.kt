@@ -16,7 +16,6 @@ import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.ToastUtils
-import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.jakewharton.rxbinding.view.RxView
@@ -46,7 +45,7 @@ class SettingsFragment : BaseFragment() {
     private val runningOrderViewModel: RunningOrderViewModel by viewModel()
 
     private var remoteConfig: FirebaseRemoteConfig? = null
-    private lateinit var model: SettingViewModel
+    private  val settingViewModel  by viewModel<SettingViewModel>()
     private lateinit var rootView: View
     private var driverAbout: String? = null
 
@@ -61,7 +60,6 @@ class SettingsFragment : BaseFragment() {
     ): View {
         rootView = inflater.inflate(R.layout.fragment_settings, container, false)
         remoteConfig = initFireBaseRemoteConfig()
-        model = SettingViewModel()
         return rootView
     }
 
@@ -204,7 +202,7 @@ class SettingsFragment : BaseFragment() {
     }
 
     private fun logout() {
-        model.logout().observe(viewLifecycleOwner) {
+        settingViewModel.logoutLiveData.observe(viewLifecycleOwner) {
 
             hideDialogLoading()
 
@@ -213,13 +211,10 @@ class SettingsFragment : BaseFragment() {
                 Status.LOADING -> showDialogLoading()
 
                 Status.SUCCESS -> {
-
                     val isLoggedOut = it.data ?: false
 
                     if (isLoggedOut) {
-
                         FirebaseAuth.getInstance().signOut()
-                        FastSave.getInstance().saveString(IS_FIRST_LOGIN, FALSE)
                         profilePref.clear()
                         CompleteProfilePrefs.clear()
                         CourierLoginWithPhoneActivity.start(context)
@@ -267,8 +262,6 @@ class SettingsFragment : BaseFragment() {
 
     override fun onResume() {
         super.onResume()
-        // (activity as MainActivity).setToolbarTitle(getString(R.string.settings))
-//        (activity as MainActivity).showOrHideNotificationButton(false)
         (activity as MainActivity).showOrHideToolbar(true)
     }
 

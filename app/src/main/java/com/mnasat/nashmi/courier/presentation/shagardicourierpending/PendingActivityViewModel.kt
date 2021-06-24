@@ -3,74 +3,53 @@ package com.mnasat.nashmi.courier.presentation.shagardicourierpending
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.App_base.auth.Auth
+import base.shgardi.basestructure.data_layer.Resource
+import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.data.remote.ApiManager
-import com.mnasat.nashmi.courier.domain.models.responses.LoginResponse
-import com.mnasat.nashmi.courier.presentation.ResponseListener
 import com.mnasat.nashmi.courier.data.source.repositries.SplashScreenRepository
-import com.mnasat.nashmi.courier.presentation.utiles.TIMEOUT
 import com.mnasat.nashmi.courier.domain.models.requests.CheckSessionRequest
 import com.mnasat.nashmi.courier.domain.models.responses.GetCheckSessionResponse
+import com.mnasat.nashmi.courier.domain.models.responses.LoginResponse
+import com.mnasat.nashmi.courier.presentation.utiles.STATUS_SUCCESS
+import com.mnasat.nashmi.courier.presentation.utiles.TIMEOUT
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
 import org.koin.core.KoinComponent
 import org.koin.core.inject
 import retrofit2.Response
 
-class PendingActivityViewModel() : ViewModel(), ResponseListener, KoinComponent {
+class PendingActivityViewModel(val splashRepo: SplashScreenRepository) : ViewModel(),
+    KoinComponent {
 
     val auth by inject<Auth>()
 
-    var repository: SplashScreenRepository? = null
-    private var driverActivateResponse = MutableLiveData<LoginResponse>()
-    public var statusCode = MutableLiveData<Int>()
+    var driverActivateResponse = MutableLiveData<Resource<LoginResponse>>()
 
 
-    override fun onSuccess(response: Response<*>) {
-        driverActivateResponse.postValue(response.body() as LoginResponse)
-    }
+    fun getDriverActivationState() {
+        driverActivateResponse.postValue(Resource(status = Status.LOADING))
+        viewModelScope.launch {
+            val activateStatuesResponse = splashRepo.getDriverActivationStateAsync().await()
+            if (activateStatuesResponse.status.equals(STATUS_SUCCESS, true))
+                driverActivateResponse.postValue(
+                    Resource(
+                        status = Status.SUCCESS,
+                        data = activateStatuesResponse.response
+                    )
+                )
 
-    override fun onFailure(response: Response<*>) {
-        if (response.body() != null) {
-            if ((response.body() as LoginResponse).status == "Failure") {
-                statusCode.postValue(401)
-                return
-            }
-            driverActivateResponse.postValue(response.body() as LoginResponse)
-            statusCode.postValue(response.code())
-
-        } else {
-
-            statusCode.postValue(500)
         }
-
     }
-
-    override fun onFailure() {
-        statusCode.postValue(500)
-    }
-
-    init {
-        repository = SplashScreenRepository().instance
-    }
-
-    fun getDriverActivationState(): MutableLiveData<LoginResponse> {
-        repository!!.getDriverActivationState(this)
-        return driverActivateResponse
-    }
-
-
 
 
     suspend fun checkSession(): Response<GetCheckSessionResponse> {
         val request = CheckSessionRequest()
         request.refreshToken = auth.getRefreshToken() ?: ""
         return withTimeout(TIMEOUT) {
-            ApiManager().networkInterface.checkSession(request).await()
+            ApiManager().networkInterface.checkSessionAsync(request).await()
         }
     }
-
-
-
-
 
 }

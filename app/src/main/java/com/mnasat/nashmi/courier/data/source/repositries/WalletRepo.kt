@@ -8,7 +8,7 @@ import retrofit2.Response
 
 class WalletRepo: BaseRepository(){
     suspend fun claimMoney(request: UserClaimRequest): Response<GetUserClaimResponse> {
-        return ApiManager().networkInterface.claimMoney(request).await()
+        return ApiManager().networkInterface.claimMoneyAsync(request).await()
 
     }
     suspend fun getAvailableClaims(): Any {

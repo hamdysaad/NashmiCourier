@@ -33,7 +33,7 @@ class WalletViewModel : ViewModel() {
     fun getTransactionHistory() {
         GlobalScope.launch(Dispatchers.Main) {
             val response =
-                    withTimeout(TIMEOUT) { ApiManager().networkInterface.getTransactionHistory().await() }
+                    withTimeout(TIMEOUT) { ApiManager().networkInterface.getTransactionHistoryAsync().await() }
 
 
             if (!response.isSuccessful) {

@@ -1,12 +1,10 @@
 package com.mnasat.nashmi.courier.presentation.shagardicourierpending
 
-/*import io.intercom.android.sdk.Intercom
-import io.intercom.android.sdk.UserAttributes*/
+
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
-import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import base.shgardi.basestructure.App_base.auth.Auth
 import base.shgardi.basestructure.base.authentication.ProfilePref
@@ -16,16 +14,16 @@ import base.shgardi.basestructure.utils.ToastUtils
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.auth.FirebaseAuth
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
-import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
-import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
-import com.mnasat.nashmi.courier.presentation.base.BaseActivity
+import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
-import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
+import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
+import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.logout.LogoutDialog
+import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
+import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.activity_pending.*
@@ -76,21 +74,14 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
 
         observeProfileInfo()
 
-        model.logout().observe(this, androidx.lifecycle.Observer {
-
-
+        model.logoutLiveData.observe(this, {
             hideDialogLoading()
-
             when (it.status) {
-
                 Status.LOADING -> showDialogLoading()
-
                 Status.SUCCESS -> {
-
                     val isLoggedOut = it.data ?: false
                     doLogout(isLoggedOut)
                 }
-
                 else -> ToastUtils.showErrorToast(
                     this,
                     it.message ?: getString(R.string.anErrorOccured)
@@ -139,10 +130,10 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
 
 
     private fun observeDriverActivationStatus() {
-        pendingActivityViewModel.getDriverActivationState().observe(this, Observer { driverStatusResponse ->
+        pendingActivityViewModel.driverActivateResponse.observe(this, { driverStatusResponse ->
             if (driverStatusResponse != null) {
-                val isActivated = driverStatusResponse.response.isActivated
-                val isSuspended = driverStatusResponse.response.isSuspended
+                val isActivated = driverStatusResponse.data?.isActivated ?: false
+                val isSuspended = driverStatusResponse.data?.isSuspended ?: false
                 val userAccessToken = auth.getAccessToken()
 
                 if (!userAccessToken.isNullOrEmpty()) {
@@ -162,30 +153,12 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
     }
 
     private fun observeProfileInfo() {
-        mainActivityViewModel.profileInfo.observe(this, Observer {
+        mainActivityViewModel.profileInfoLiveData.observe(this, {
             if (it != null) {
-                FastSave.getInstance().saveString(USER_NAME, it.fullName)
-                FastSave.getInstance().saveString(USER_EMAIL, it.email)
-                FastSave.getInstance().saveString(DRIVER_PHONE_NUMBER, it.phoneNumber)
-//                initIntercomUserData()
-                saveLocale(it)
+                it.data?.let { it1 -> saveLocale(it1) }
             }
         })
     }
-
-/*
-    private fun initIntercomUserData() {
-        val userAttributes = UserAttributes.Builder()
-                .withName(FastSave.getInstance().getString(USER_NAME, ""))
-                .withEmail(FastSave.getInstance().getString(USER_EMAIL, ""))
-                .withPhone(FastSave.getInstance().getString(USER_PHONE_NUMBER, ""))
-                .withCustomAttribute(INTERCOM_ORDER_ID, FastSave.getInstance().getString(ORDER_ID, ""))
-                .withCustomAttribute(INTERCOM_USER_TYPE, USER_TYPE)
-                .build()
-        Intercom.client().updateUser(userAttributes)
-        Intercom.client().handlePushMessage()
-    }
-*/
 
     private fun doLogout(isLoggedOut: Boolean) {
         if (isLoggedOut) {
@@ -205,13 +178,13 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
         }
     }
 
-    private fun saveLocale(it: ProfileResponse.ProfileInfo?) {
+    private fun saveLocale(it: ProfileResponse) {
         profilePref.setUserInfo(profilePref.getUserInfo().apply {
-            name = it?.fullName
-            email = it?.email
-            gender = it?.gender
-            profilePictureUrl = it?.profilePictureUrl
-            nationalId = it?.nationalId
+            name = it.fullName
+            email = it.email
+            gender = it.gender
+            profilePictureUrl = it.profilePictureUrl
+            nationalId = it.nationalId
         })
     }
 

@@ -1,102 +1,90 @@
 package com.mnasat.nashmi.courier.presentation.addbankaccount
 
-import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import base.shgardi.basestructure.data_layer.Resource
+import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.data.source.repositries.BankAccountRepo
-import com.mnasat.nashmi.courier.presentation.ResponseListener
 import com.mnasat.nashmi.courier.domain.models.requests.CreateBankAccountRequest
-import com.mnasat.nashmi.courier.domain.models.responses.GetCreateBankAccountResponse
-import com.mnasat.nashmi.courier.domain.models.responses.GetBankAccountsResponse
 import com.mnasat.nashmi.courier.domain.models.requests.SetBankAccAsPrimaryModel
-import com.mnasat.nashmi.courier.domain.models.responses.GetMakeBankAsPrimaryResponse
-import com.mnasat.nashmi.courier.domain.models.responses.BanksListResponse
-import com.mnasat.nashmi.courier.domain.models.responses.CreateBankAccountResponse
+import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.presentation.utiles.OBSERVALABL_INITIAL_VALUE
+import com.mnasat.nashmi.courier.presentation.utiles.STATUS_SUCCESS
 import com.mnasat.nashmi.courier.presentation.utiles.default
-import retrofit2.Response
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import timber.log.Timber
 
-class BankAccountViewModel : ViewModel() {
+class BankAccountViewModel(private val bankAccountRepo: BankAccountRepo) : ViewModel() {
 
-    var repository: BankAccountRepo? = null
     val state = MutableLiveData<String>().default(OBSERVALABL_INITIAL_VALUE)
     val message = MutableLiveData<String>()
-    var bankAccountLiveData =
-        MutableLiveData<CreateBankAccountResponse>()
-    var bankAccountError = MutableLiveData<String>()
-    var getBankAccountsLiveData = MutableLiveData<GetBankAccountsResponse>()
+    var createBankAccountLiveData = MutableLiveData< Resource<CreateBankAccountResponse> >()
+    var getBankAccountsLiveData = MutableLiveData<Resource<BankAccountsResponse>>()
+    var getBankListLiveData = MutableLiveData<Resource<List<BanksList>?>>()
 
-    init {
-        repository = BankAccountRepo().instance
+    var deleteBankLiveData: LiveData<BanksListResponse> = bankAccountRepo.deleteBankAccountLiveData
+    var messageLiveData: LiveData<String> = bankAccountRepo.messageLiveData
+    var primaryLiveData: LiveData<GetMakeBankAsPrimaryResponse> = bankAccountRepo.primaryBankAccountLiveData
+    var banksLitsLiveData: LiveData<BanksListResponse> = bankAccountRepo.banksLitsLiveData
+
+
+    fun createBankAccount(request: CreateBankAccountRequest) {
+        CoroutineScope(Dispatchers.IO).launch {
+            val createBankAccountResponse =   bankAccountRepo.createBankAccountAsync(request).await()
+
+            if (createBankAccountResponse.status.equals(STATUS_SUCCESS,true))
+                createBankAccountLiveData.postValue(Resource(status = Status.SUCCESS,data = createBankAccountResponse.response))
+            else
+                createBankAccountLiveData.postValue(Resource(status = Status.ERROR,message = createBankAccountResponse.message))
+        }
+
     }
 
-    fun createBankAccount(request: CreateBankAccountRequest): MutableLiveData<CreateBankAccountResponse> {
-        repository!!.createBankAccount(request, object : ResponseListener {
-            override fun onFailure() {
 
-            }
-
-            override fun onSuccess(response: Response<*>) {
-                val bankAccountResponse = response.body() as GetCreateBankAccountResponse
-                bankAccountLiveData.postValue(bankAccountResponse.createBankAccountResponse)
-            }
-
-            override fun onFailure(response: Response<*>) {
-                bankAccountError.postValue(response.message())
-
-            }
-        })
-        return bankAccountLiveData
-    }
-
-    var deleteBankLiveData: LiveData<BanksListResponse> = repository!!.deleteBankAccountLiveData
-    var messageLiveData: LiveData<String> = repository!!.messageLiveData
     fun deleteBankAccount(bankId: String) {
         val request = SetBankAccAsPrimaryModel()
         request.id = bankId
-        repository!!.deleteBankAccount(request)
+        bankAccountRepo.deleteBankAccount(request)
     }
 
-    var primaryLiveData: LiveData<GetMakeBankAsPrimaryResponse> =
-        repository!!.primaryBankAccountLiveData
 
     fun setPrimaryBankAccount(bankId: String) {
         val request = SetBankAccAsPrimaryModel()
         request.id = bankId
-        repository!!.setPrimaryBankAccount(request)
+        bankAccountRepo.setPrimaryBankAccount(request)
     }
 
-    fun getBankAccounts(): MutableLiveData<GetBankAccountsResponse> {
-        Log.d("TestingBank ", "getting bank accounts")
+        fun getBankAccounts() {
+        Timber.d("getting bank accounts")
+        CoroutineScope(Dispatchers.IO).launch {
+            val getBankAccountsResponse =   bankAccountRepo.getBankAccountsAsync().await()
 
-        repository!!.getBankAccounts(object : ResponseListener {
-            override fun onFailure() {
-
-            }
-
-            override fun onSuccess(response: Response<*>) {
-                val bankAccountResponse = response.body() as GetBankAccountsResponse
-                getBankAccountsLiveData.postValue(bankAccountResponse)
-            }
-
-            override fun onFailure(response: Response<*>) {
-
-            }
-        })
-        return getBankAccountsLiveData
+            if (getBankAccountsResponse.status.equals(STATUS_SUCCESS,true))
+                getBankAccountsLiveData.postValue(Resource(status = Status.SUCCESS,data = getBankAccountsResponse.response))
+            else
+                getBankAccountsLiveData.postValue(Resource(status = Status.ERROR,message = getBankAccountsResponse.message))
+        }
     }
 
 
-    var banksLitsLiveData: LiveData<BanksListResponse> = repository!!.banksLitsLiveData
+
     fun getBanksList() {
-        repository!!.getBanksList()
-    }
+        CoroutineScope(Dispatchers.IO).launch {
+            val getBankListResponse =   bankAccountRepo.getBanksListAsync().await()
 
+            if (getBankListResponse.status.equals(STATUS_SUCCESS,true))
+                getBankListLiveData.postValue(Resource(status = Status.SUCCESS,data = getBankListResponse.response))
+            else
+                getBankListLiveData.postValue(Resource(status = Status.ERROR,message = getBankListResponse.message))
+        }
+    }
 
     override fun onCleared() {
         super.onCleared()
-        repository?.clearDisposables()
+        bankAccountRepo.clearDisposables()
     }
 
 }

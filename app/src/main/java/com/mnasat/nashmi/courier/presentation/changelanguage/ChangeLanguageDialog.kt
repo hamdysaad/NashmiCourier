@@ -11,6 +11,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.Window
 import android.widget.*
+import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
@@ -53,19 +54,29 @@ class ChangeLanguageDialog : View.OnClickListener {
         }
 
 
-        var model: SettingViewModel? = null
+        var settingViewModel: SettingViewModel? = null
         if (fragment is SettingsFragment) {
-            model = ViewModelProviders.of(fragment).get(SettingViewModel::class.java)
+            settingViewModel = ViewModelProviders.of(fragment).get(SettingViewModel::class.java)
         }
 
-        model?.changeLanguageStatus?.observe(fragment, androidx.lifecycle.Observer {
-            if (it == "Success") {
-                dialog?.dismiss()
-                changeAppLang(activity)
-                FCMManager.subscribeMainTopic()
-                restartApp(activity)
+        settingViewModel?.changeLanguageLiveData?.observe(fragment, {
+            when (it.status) {
+                Status.SUCCESS -> {
+                    dialog?.dismiss()
+                    changeAppLang(activity)
+                    FCMManager.subscribeMainTopic()
+                    restartApp(activity)
+                }
+                Status.ERROR -> {
+                    doToast(activity,context?.getText(R.string.anErrorOccured).toString(),Toast.LENGTH_SHORT)
+                }
+                else->{
+                    // TODO: 6/23/2021  add loading
+                }
             }
+
         })
+
 
         ivClose?.setOnClickListener(this)
 
@@ -75,7 +86,7 @@ class ChangeLanguageDialog : View.OnClickListener {
                 if (rbEnglish!!.isChecked) {
                     when {
                         Locale.getDefault().language != "en" -> {
-                            model?.changeServerLanguage(LanguageRequest("en-US"))
+                            settingViewModel?.changeServerLanguage(LanguageRequest("en-US"))
                             textColor(rbEnglish!!, rbArabic!!, activity, R.color.yellow_orange, R.color.trolleygrey)
                         }
                         else -> dialog?.dismiss()
@@ -83,7 +94,7 @@ class ChangeLanguageDialog : View.OnClickListener {
                 } else {
                     when {
                         Locale.getDefault().language != "ar" -> {
-                            model?.changeServerLanguage(LanguageRequest("ar-SA"))
+                            settingViewModel?.changeServerLanguage(LanguageRequest("ar-SA"))
                             textColor(rbArabic!!, rbEnglish!!, activity, R.color.yellow_orange, R.color.trolleygrey)
                         }
                         else -> dialog?.dismiss()

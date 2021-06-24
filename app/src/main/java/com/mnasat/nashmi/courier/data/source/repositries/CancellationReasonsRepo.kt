@@ -18,7 +18,7 @@ class CancellationReasonsRepo : BaseRepository() {
 
     suspend fun getCancellationReason(orderType: Int, orderStatus: Int): Any {
         return callApi(call = {
-            ApiManager().networkInterface.getCancellationReason(orderType,orderStatus).await()
+            ApiManager().networkInterface.getCancellationReasonAsync(orderType,orderStatus).await()
         })
     }
 

@@ -10,6 +10,12 @@ val repoModule = module {
     single { ChatFragmentRepo(get(), get()) }
     single { MainFragmentRepo() }
     single { OrderProcessRepo() }
+    single { FAQRepository() }
+    single { CurrencyRepo() }
+    single { SuggestAndComplainRepo(get())}
+    single { AuthRepository(get()) }
+    single { BankAccountRepo(get()) }
+    single { SplashScreenRepository() }
     single { OrderRepo(get(), get(), get()) }
     single { InvoiceOrderRepo(get(), get()) }
     single { NewPersonalProfileRepo() }

@@ -18,7 +18,7 @@ class ChatFragmentRepo(val signalRService: SignalRService , val contextProviders
 
     suspend fun getChat(orderId: String): Any {
         return callApi(call = {
-            ApiManager().networkInterface.getChats(orderId).await()
+            ApiManager().networkInterface.getChatsAsync(orderId).await()
         })
     }
 

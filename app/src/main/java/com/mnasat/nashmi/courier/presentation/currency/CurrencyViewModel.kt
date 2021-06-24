@@ -3,33 +3,44 @@ package com.mnasat.nashmi.courier.presentation.currency
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.mnasat.nashmi.courier.domain.models.responses.AvailableCurrenciesResponse
+import base.shgardi.basestructure.data_layer.Resource
+import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.data.source.repositries.CurrencyRepo
-import com.mnasat.nashmi.courier.data.remote.APICallResult
-import com.mnasat.nashmi.courier.data.remote.toErrorMessage
+import com.mnasat.nashmi.courier.domain.models.responses.AvailableCurrenciesResponse
+import com.mnasat.nashmi.courier.domain.models.responses.CurrenciesResponse
+import com.mnasat.nashmi.courier.presentation.utiles.STATUS_SUCCESS
 import kotlinx.coroutines.launch
 
-class CurrencyViewModel : ViewModel() {
+class CurrencyViewModel(val currencyRepo: CurrencyRepo) : ViewModel() {
 
 
-    private var repo = CurrencyRepo()
-
-    internal val currenciesLiveData = MutableLiveData<AvailableCurrenciesResponse>()
-    internal val errorSingleLiveEvent = MutableLiveData<Int>()
-
+    val currenciesLiveData = MutableLiveData<Resource<List<CurrenciesResponse>?>>()
 
     fun getAvailableCurrencies() {
         viewModelScope.launch {
-            when (val response = repo.getAvailableCurrencies()) {
-                is APICallResult.Success<*> -> {
-                    currenciesLiveData.postValue(response.data as AvailableCurrenciesResponse?)
-                }
+            try {
+                val response = currencyRepo.getAvailableCurrenciesAsync().await()
 
-                is APICallResult.Error<*> -> {
-                    errorSingleLiveEvent.postValue(response.toErrorMessage())
-                }
+                if (response.status.equals(STATUS_SUCCESS, true))
+                    currenciesLiveData.postValue(
+                        Resource(
+                            status = Status.SUCCESS,
+                            data = response.response
+                        )
+                    )
+                else
+                    currenciesLiveData.postValue(
+                        Resource(
+                            status = Status.ERROR,
+                            message = response.message
+                        )
+                    )
+            } catch (e: Exception) {
+                currenciesLiveData.postValue(Resource(status = Status.ERROR, message = e.message))
             }
+
         }
+
     }
 
 

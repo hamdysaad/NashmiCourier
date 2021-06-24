@@ -1,9 +1,10 @@
 package com.mnasat.nashmi.courier.presentation
 
-import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import base.shgardi.basestructure.data_layer.Resource
+import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.data.remote.ApiManager
 import com.mnasat.nashmi.courier.data.source.repositries.MainActivityRepo
@@ -12,12 +13,11 @@ import com.mnasat.nashmi.courier.domain.models.requests.RateUserRequest
 import com.mnasat.nashmi.courier.domain.models.responses.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.domain.models.responses.RateUserResponse
+import com.mnasat.nashmi.courier.presentation.utiles.STATUS_SUCCESS
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
-import retrofit2.Call
-import retrofit2.Callback
 import retrofit2.Response
 
 class MainActivityViewModel(
@@ -32,8 +32,8 @@ class MainActivityViewModel(
     var rateStatusCode = MutableLiveData<Int>()
     var observerRateResponse = MutableLiveData<RateUserResponse>()
     private var rateUserResponse: RateUserResponse? = null
+    val profileInfoLiveData: MutableLiveData<Resource<ProfileResponse>> = MutableLiveData()
 
-    //    var balanceResponseLiveData = MutableLiveData<BalanceResponse>()
     private var myJob: Job? = null
 
 
@@ -51,12 +51,12 @@ class MainActivityViewModel(
     fun getDriverStates(orderId: String) {
         myJob = CoroutineScope(Dispatchers.IO).launch {
             mainActivityRepo.getDriverStates(orderId, object : ResponseListener {
-                override fun onSuccess(response: retrofit2.Response<*>) {
+                override fun onSuccess(response: Response<*>) {
                     driverStateResponse = response.body() as GetDriverOrderStatesResponse
                     mLDDriverStateResponse.postValue(response.body() as GetDriverOrderStatesResponse?)
                 }
 
-                override fun onFailure(response: retrofit2.Response<*>) {
+                override fun onFailure(response: Response<*>) {
                     if (response.body() != null) {
                         driverStateResponse = response.body() as GetDriverOrderStatesResponse
                         mLDDriverStateResponse.postValue(driverStateResponse)
@@ -70,30 +70,21 @@ class MainActivityViewModel(
         }
     }
 
-    val profileInfo: MutableLiveData<ProfileResponse.ProfileInfo> = MutableLiveData()
-    val TAG = MainActivityViewModel::class.java.simpleName
 
     fun getUser() {
-        //call Retrofit
-        Log.d(TAG, "getProfileInfo is being called")
-        val call: Call<ProfileResponse> =
-            ApiManager().networkInterface.getProfile(/*"Bearer " + token*/)
-        call.enqueue(object : Callback<ProfileResponse> {
-            override fun onFailure(call: Call<ProfileResponse>, t: Throwable) {
-                Log.d(TAG, "getProfileInfo failed")
+        viewModelScope.launch {
+            try {
+           val  profileResponse =  ApiManager().networkInterface.getProfileAsync().await()
+            if (profileResponse.status.equals(STATUS_SUCCESS,true))
+                profileInfoLiveData.postValue(Resource(status = Status.SUCCESS, data = profileResponse.response))
+            else
+                profileInfoLiveData.postValue(Resource(status = Status.ERROR, message = profileResponse.message))
             }
+            catch(e: Exception) {
+                e.printStackTrace()
+            }
+        }
 
-            override fun onResponse(
-                call: Call<ProfileResponse>,
-                response: retrofit2.Response<ProfileResponse>
-            ) {
-                if (response.isSuccessful) {
-                    Log.d(TAG, "getProfileInfo success")
-                    profileInfo.value = response.body()!!.response
-                    Log.d(TAG, "response:" + response.body()!!.response)
-                }
-            }
-        })
     }
 
 

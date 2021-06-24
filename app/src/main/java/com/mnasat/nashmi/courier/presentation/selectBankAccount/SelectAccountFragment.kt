@@ -5,13 +5,16 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.core.os.bundleOf
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import atownsend.swipeopenhelper.SwipeOpenItemTouchHelper
+import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.domain.models.responses.BankAccountsResponse
 import com.mnasat.nashmi.courier.domain.models.responses.BankItem
 import com.mnasat.nashmi.courier.presentation.addbankaccount.BankAccountViewModel
 import com.mnasat.nashmi.courier.presentation.addbankaccount.CreateBankAccountActivity
@@ -28,7 +31,7 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
     private var bankAccountsAdapter: BankAccountsAdapter? = null
     private var layoutManager: RecyclerView.LayoutManager? = null
     private var bankAccountsList: ArrayList<BankItem> = ArrayList()
-    private val model by viewModels<BankAccountViewModel>()
+    private val bankAccountViewModel by viewModels<BankAccountViewModel>()
     private var helper: SwipeOpenItemTouchHelper? = null
 
     private var oldPrimaryAccountPosition = -1
@@ -64,7 +67,7 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
     }
 
     private fun observeSetPrimaryBankAccount() {
-        model.primaryLiveData.observe(viewLifecycleOwner, Observer {
+        bankAccountViewModel.primaryLiveData.observe(viewLifecycleOwner, Observer {
             if (it == null) return@Observer
             if (oldPrimaryAccountPosition == bankAccountsList.size) return@Observer
 
@@ -83,20 +86,30 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
     }
 
     private fun observeGetBankAccountsLiveData() {
-        model.getBankAccounts()
-        model.getBankAccountsLiveData.observe(viewLifecycleOwner, Observer {
-            if (it == null) return@Observer
-            if (it.bankAccountsResponse == null) return@Observer
-            if (it.bankAccountsResponse?.bankItems?.isEmpty() == true) {
-                emptyViewContainer.visibility = View.VISIBLE
-                rvBankAccounts.visibility = View.GONE
-            } else {
-                bankAccountsList.clear()
-                it.bankAccountsResponse!!.bankItems?.let { it1 -> bankAccountsList.addAll(it1) }
-                bankAccountsAdapter?.notifyDataSetChanged()
+        bankAccountViewModel.getBankAccounts()
+        bankAccountViewModel.getBankAccountsLiveData.observe(viewLifecycleOwner, Observer {
+            when(it.status)
+            {
+                Status.SUCCESS->
+                    handleBankAccountsResponse(it.data)
+                Status.ERROR ->
+                    it.message?.let { it1 -> doToast(requireContext(), it1, Toast.LENGTH_SHORT) }
+                Status.LOADING -> TODO()
+                Status.EMPTY -> TODO()
             }
 
         })
+    }
+
+    private fun handleBankAccountsResponse(bankAccounts: BankAccountsResponse?) {
+        if (bankAccounts?.bankItems?.isEmpty() == true) {
+            emptyViewContainer.visibility = View.VISIBLE
+            rvBankAccounts.visibility = View.GONE
+        } else {
+            bankAccountsList.clear()
+            bankAccounts!!.bankItems?.let { it1 -> bankAccountsList.addAll(it1) }
+            bankAccountsAdapter?.notifyDataSetChanged()
+        }
     }
 
     override fun onItemRemoved(position: Int, bankId: String?, isPrimary: Boolean?) {
@@ -106,7 +119,7 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
     override fun onSetPrimary(position: Int, oldPosition: Int?, accountId: String?) {
         oldPrimaryAccountPosition = oldPosition!!
         newPrimaryAccountPosition = position
-        model.setPrimaryBankAccount(accountId!!)
+        bankAccountViewModel.setPrimaryBankAccount(accountId!!)
     }
 
 
@@ -130,7 +143,7 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
 
     override fun onResume() {
         super.onResume()
-        model.getBankAccounts()
+        bankAccountViewModel.getBankAccounts()
     }
 
 }

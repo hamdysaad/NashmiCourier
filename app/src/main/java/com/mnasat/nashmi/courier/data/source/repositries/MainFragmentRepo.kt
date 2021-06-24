@@ -23,7 +23,7 @@ class MainFragmentRepo : BaseRepository() , KoinComponent{
     }
     suspend fun isDriverActive(): Any {
         return callApi(call = {
-            ApiManager().networkInterface.isDriverActive().await()
+            ApiManager().networkInterface.isDriverActiveAsync().await()
         })
     }
 
@@ -52,7 +52,7 @@ class MainFragmentRepo : BaseRepository() , KoinComponent{
 
     suspend fun getNewRunningOrders(): Any {
         return callApi(call = {
-            ApiManager().networkInterface.getNewRunningOrders().await()
+            ApiManager().networkInterface.getNewRunningOrdersAsync().await()
         })
     }
     suspend fun changeDriverStatus(request: ChangeDriverStatusModel): Any {

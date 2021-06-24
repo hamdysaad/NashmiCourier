@@ -30,6 +30,7 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProviders
+import base.shgardi.basestructure.data_layer.Status
 import com.appizona.yehiahd.fastsave.FastSave
 import com.firebase.ui.auth.AuthUI
 import com.google.android.material.bottomsheet.BottomSheetDialog
@@ -47,6 +48,7 @@ import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.settings.SettingsFragment
 import com.mnasat.nashmi.courier.presentation.utiles.PermissionsUtils.checkCallPermissionInFragment
 import com.mnasat.nashmi.courier.presentation.utiles.PermissionsUtils.hasCallPermission
+import com.mnasat.nashmi.courier.presentation.utiles.state.ResourceState
 import java.io.ByteArrayOutputStream
 import java.util.*
 import java.util.concurrent.TimeUnit
@@ -288,18 +290,24 @@ fun openChangeLangDialog(
     val dialog = BottomSheetDialog(activity)
     dialog.setContentView(view)
 
-    var model: SettingViewModel? = null
+    var settingViewModel: SettingViewModel? = null
     if (fragment is SettingsFragment) {
-        model = ViewModelProviders.of(fragment).get(SettingViewModel::class.java)
+        settingViewModel = ViewModelProviders.of(fragment).get(SettingViewModel::class.java)
     }
 
 
-
-    model?.changeLanguageStatus?.observe(fragment, androidx.lifecycle.Observer {
-        if (it == "Success") {
-            changeAppLang(context)
-            FCMManager.subscribeMainTopic()
-            restartApp(activity)
+    settingViewModel?.changeLanguageLiveData?.observe(fragment, {
+        when (it.status) {
+            Status.SUCCESS -> {
+                changeAppLang(context)
+                FCMManager.subscribeMainTopic()
+                restartApp(activity)
+            }
+            Status.ERROR -> {
+            }
+            else -> {
+                // TODO: 6/23/2021  add loading
+            }
         }
     })
     //init views using dialog.findViewById()
@@ -318,7 +326,7 @@ fun openChangeLangDialog(
     //actions
     englishView!!.setOnClickListener {
         if (Locale.getDefault().language != "en") {
-            model?.changeServerLanguage(LanguageRequest("en-US"))
+            settingViewModel?.changeServerLanguage(LanguageRequest("en-US"))
             textColor(tvEnglish, tvArabic, activity, R.color.yellow_orange, R.color.trolleygrey)
             dialog.dismiss()
         } else {
@@ -327,7 +335,7 @@ fun openChangeLangDialog(
     }
     arabicView!!.setOnClickListener {
         if (Locale.getDefault().language != "ar") {
-            model?.changeServerLanguage(LanguageRequest("ar-SA"))
+            settingViewModel?.changeServerLanguage(LanguageRequest("ar-SA"))
             textColor(tvArabic, tvEnglish, activity, R.color.yellow_orange, R.color.trolleygrey)
             dialog.dismiss()
         } else {

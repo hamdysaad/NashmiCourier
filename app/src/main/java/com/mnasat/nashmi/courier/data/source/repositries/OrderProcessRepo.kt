@@ -17,7 +17,7 @@ class OrderProcessRepo() {
     suspend fun rateUser(rateUserRequest: RateUserRequest, responseListener: ResponseListener) {
         try {
             withTimeout(TIMEOUT) {
-                val result = ApiManager().networkInterface.rateUser(rateUserRequest).await()
+                val result = ApiManager().networkInterface.rateUserAsync(rateUserRequest).await()
                 when {
                     result.code() == 200 -> responseListener.onSuccess(result)
                     result.code() == 500 || result.code() == 400 -> responseListener.onFailure()

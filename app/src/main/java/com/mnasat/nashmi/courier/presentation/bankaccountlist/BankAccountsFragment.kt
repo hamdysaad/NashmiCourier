@@ -11,18 +11,20 @@ import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.domain.models.responses.BankAccountsResponse
 import com.mnasat.nashmi.courier.domain.models.responses.BankItem
+import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.addbankaccount.BankAccountViewModel
 import com.mnasat.nashmi.courier.presentation.addbankaccount.CreateBankAccountActivity
-import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.utilis.*
 import dmax.dialog.SpotsDialog
 import kotlinx.android.synthetic.main.fragment_bank_accounts.*
+import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 
 
@@ -52,14 +54,14 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
                     override fun onDialogConfirmed() {
                         dialog?.show()
                         deletedBankItemPosition = position
-                        model.deleteBankAccount(bankId!!)
+                        bankAccountViewModel.deleteBankAccount(bankId!!)
                     }
                 })
         }
 
     }
 
-    lateinit var model: BankAccountViewModel
+    val bankAccountViewModel by viewModel<BankAccountViewModel>()
     private var bankAccountsAdapter: BankAccountsAdapter? = null
     private var layoutManager: RecyclerView.LayoutManager? = null
     private var bankAccountsList: ArrayList<BankItem> = ArrayList()
@@ -104,9 +106,8 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
-        model = ViewModelProviders.of(this).get(BankAccountViewModel::class.java)
         if (NetworkingUtils.isNetworkConnected) {
-            model.getBankAccounts()
+            bankAccountViewModel.getBankAccounts()
         }
         observeGetBankAccountsLiveData()
         observeDeleteBankAccount()
@@ -114,14 +115,14 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
 
 
     private fun observeDeleteBankAccount() {
-        model.message.observe(viewLifecycleOwner, Observer {
+        bankAccountViewModel.message.observe(viewLifecycleOwner, Observer {
             if (it == STATUS_Failure) {
                 dialog?.dismiss()
                 Toast.makeText(activity, it, Toast.LENGTH_SHORT).show()
             }
 
         })
-        model.deleteBankLiveData.observe(viewLifecycleOwner, Observer {
+        bankAccountViewModel.deleteBankLiveData.observe(viewLifecycleOwner, Observer {
             if (it == null) return@Observer
             dialog?.dismiss()
             if (it.status == STATUS_SUCCESS) {
@@ -149,23 +150,32 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
     }
 
     private fun observeGetBankAccountsLiveData() {
-        model.getBankAccountsLiveData.observe(viewLifecycleOwner, Observer {
-            Timber.d("observe")
-            if (it == null) return@Observer
-            if (it.bankAccountsResponse == null) return@Observer
-            if (it.bankAccountsResponse?.bankItems?.isEmpty() == true) {
-                emptyViewContainer.visibility = View.VISIBLE
-                rvBankAccounts.visibility = View.GONE
-                Timber.d("items empty ")
-
-            } else {
-                Timber.d("items not empty ")
-                bankAccountsList.clear()
-                bankAccountsList.addAll(it.bankAccountsResponse?.bankItems!!)
-                bankAccountsAdapter?.notifyDataSetChanged()
+        bankAccountViewModel.getBankAccountsLiveData.observe(viewLifecycleOwner, {
+            when(it.status)
+            {
+                Status.SUCCESS->
+                    handleBankAccountsResponse(it.data)
+                Status.ERROR ->
+                    it.message?.let { it1 -> doToast(requireContext(), it1,Toast.LENGTH_SHORT) }
+                Status.LOADING -> TODO()
+                Status.EMPTY -> TODO()
             }
-
         })
+    }
+
+    private fun handleBankAccountsResponse(bankAccountsResponse: BankAccountsResponse?) {
+        if (bankAccountsResponse?.bankItems?.isEmpty() == true) {
+            emptyViewContainer.visibility = View.VISIBLE
+            rvBankAccounts.visibility = View.GONE
+            Timber.d("items empty ")
+
+        } else {
+            Timber.d("items not empty ")
+            bankAccountsList.clear()
+            bankAccountsList.addAll(bankAccountsResponse?.bankItems!!)
+            bankAccountsAdapter?.notifyDataSetChanged()
+        }
+
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -175,7 +185,7 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
                 Timber.d("onResult")
                 Timber.d("OnActivityResult")
                 if (NetworkingUtils.isNetworkConnected) {
-                    model.getBankAccounts()
+                    bankAccountViewModel.getBankAccounts()
                 }
             } catch (e: Exception) {
 

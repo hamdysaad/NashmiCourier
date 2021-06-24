@@ -36,6 +36,7 @@ import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.data_layer.Status.*
 import base.shgardi.basestructure.intercom.logoutFromIntercom
 import base.shgardi.basestructure.intercom.sendTokenToServer
 import base.shgardi.basestructure.intercom.startIntercom
@@ -118,11 +119,13 @@ open class MainActivity : BaseActivity(),
     val mainActivityViewModel: MainActivityViewModel by viewModel()
     val mainFragmentModel by viewModel<MainFragmentViewModel>()
     val walletVM by viewModel<WalletVM>()
+    val homeViewModel by viewModel<HomeViewModel>()
 
-    val runningOrderVM by viewModel<RunningOrderViewModel>()
+    private val runningOrderVM by viewModel<RunningOrderViewModel>()
     private val orderPanelVM by viewModel<OrderPanelViewModel>()
     val mapOrderDetailsViewModel by viewModel<MapOrderDetailsViewModel>()
     val eventLiveDataSingle by inject<EventLiveDataSingle>()
+    private val settingViewModel by viewModel<SettingViewModel>()
 
     lateinit var navController: NavController
 
@@ -149,7 +152,6 @@ open class MainActivity : BaseActivity(),
     var ivProfilePictureReviewed: ImageView? = null
     var rateDialog: RateDialog? = null
     private lateinit var connectivityReceiver: ConnectivityReceiver
-
 
 
     private lateinit var batteryReceiver: BatteryReceiver
@@ -390,7 +392,6 @@ open class MainActivity : BaseActivity(),
 
     private fun checkIfUserActivated() {
 
-
         getCurrentLocation { currentLatLng ->
 
             Timber.e("getCurrentLocation : ${currentLatLng.toString()}")
@@ -408,7 +409,7 @@ open class MainActivity : BaseActivity(),
 
                 orderPanelVM.statusLiveDate.postValue(it)
 
-                if (it.status != Status.LOADING && it.data == false && profilePref.getUserInfo().isActivated == true && profilePref.newUserWaitForReview == false) {
+                if (it.status != LOADING && it.data == false && profilePref.getUserInfo().isActivated == true && profilePref.newUserWaitForReview == false) {
 
                     orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
                         isOnline = true
@@ -513,9 +514,8 @@ open class MainActivity : BaseActivity(),
     private fun loadInitialAPI() {
 
         //general config
-        val model = HomeViewModel()
-        model.getGeneralConfiguration()
-        model.getGeneralConfigLiveData.observe(this, Observer {
+        homeViewModel.getGeneralConfiguration()
+        homeViewModel.getGeneralConfigLiveData.observe(this, Observer {
             GeneralConfig.instance = it.response!!
 
             Timber.e("loadInitialAPI: ${it.response.compensationFeature}")
@@ -537,9 +537,9 @@ open class MainActivity : BaseActivity(),
         })
 
         //polygon points
-        model.getPolygonsGeometry()
+        homeViewModel.getPolygonsGeometry()
 
-        model.getPolygonsLiveData.observe(this, Observer { it ->
+        homeViewModel.getPolygonsLiveData.observe(this, Observer { it ->
             PolygonUtils.saveGeometries(it)
         })
 
@@ -554,13 +554,21 @@ open class MainActivity : BaseActivity(),
                 return@setOnClickListener
             }
 
-            val model = SettingViewModel()
-            model.changeServerLanguage(LanguageRequest(getAppLanguage()))
-            model.changeLanguageStatus.observe(this, androidx.lifecycle.Observer {
-                if (it == "Success") {
-                    FCMManager.subscribeMainTopic()
-                    restartApp(this)
+            settingViewModel.changeServerLanguage(LanguageRequest(getAppLanguage()))
+            settingViewModel.changeLanguageLiveData.observe(this, androidx.lifecycle.Observer {
+                when (it.status) {
+                    Status.SUCCESS -> {
+                        FCMManager.subscribeMainTopic()
+                        restartApp(this)
+                    }
+                    ERROR -> {
+                        doToast(baseContext,getText(R.string.server_error).toString(),Toast.LENGTH_SHORT)
+                    }
+                    else->{
+                        // TODO: 6/23/2021  add loading
+                    }
                 }
+
             })
 
         }
@@ -784,8 +792,6 @@ open class MainActivity : BaseActivity(),
 //                    SocketService.instance!!.fn_update()
                 } catch (e: Exception) {
                 }
-
-
             }
 
             override fun onDrawerSlide(drawerView: View, slideOffset: Float) {
@@ -848,24 +854,21 @@ open class MainActivity : BaseActivity(),
 
 
     private fun customizeSideMenu() {
-        ivProfilePicture = headerView.findViewById<ImageView>(R.id.iv_profile_picture_menu)
-        ClPPReviewed = headerView.findViewById<ConstraintLayout>(R.id.cl_pp_reviewd)
-        ivProfilePictureReviewed = headerView.findViewById<ImageView>(R.id.iv_courier_image)
-        btnOpenIdentity = headerView.findViewById<Button>(R.id.btnOpenIdentity)
-        clChangeLang =
-            headerView.findViewById<ConstraintLayout>(R.id.cl_change_language_menu_header)
-        clNameHeader = headerView.findViewById<ConstraintLayout>(R.id.clNameHeader) //Todo() George
-        badge_update = headerView.findViewById<ImageBadgeView>(R.id.badge_update) //Todo() George
-
-        badge_update?.visibility =
-            if (profilePref.oldUserNeedUpdate == true) View.VISIBLE else View.GONE
+        ivProfilePicture = headerView.findViewById(R.id.iv_profile_picture_menu)
+        ClPPReviewed = headerView.findViewById(R.id.cl_pp_reviewd)
+        ivProfilePictureReviewed = headerView.findViewById(R.id.iv_courier_image)
+        btnOpenIdentity = headerView.findViewById(R.id.btnOpenIdentity)
+        clChangeLang = headerView.findViewById(R.id.cl_change_language_menu_header)
+        clNameHeader = headerView.findViewById(R.id.clNameHeader) //Todo() George
+        badge_update = headerView.findViewById(R.id.badge_update) //Todo() George
+        badge_update?.visibility = if (profilePref.oldUserNeedUpdate == true) View.VISIBLE else View.GONE
 
         btnOpenIdentity?.setOnClickListener {
             if (drawerLayout.isDrawerOpen(GravityCompat.START))
                 drawerLayout.closeDrawer(GravityCompat.START)
             mainFragmentModel.isDriverActive()
-
         }
+
         ivProfilePicture?.setOnClickListener {
             navigateToEitherUpdateOrProfileFragment()
         }
@@ -881,7 +884,6 @@ open class MainActivity : BaseActivity(),
         setImage(user.profilePictureUrl, ivProfilePicture!!, applicationContext)
         setImage(user.profilePictureUrl, ivProfilePictureReviewed!!, applicationContext)
         tvUserName = headerView.findViewById(R.id.tv_menu_header_user_name)
-        tvUserName?.text = FastSave.getInstance().getString(USER_NAME, "")
 
         if (user.isActivated == true && user.isComplete == true) ivProfilePicture?.visibility =
             View.INVISIBLE else ClPPReviewed?.visibility = View.INVISIBLE
@@ -916,28 +918,37 @@ open class MainActivity : BaseActivity(),
 
 
     private fun observeProfileInfo() {
-        mainActivityViewModel.profileInfo.observe(this, Observer {
-            if (it != null) {
-                FastSave.getInstance().saveString(USER_NAME, it.fullName)
-                FastSave.getInstance().saveString(USER_EMAIL, it.email)
-                FastSave.getInstance().saveString(DRIVER_PHONE_NUMBER, it.phoneNumber)
-                FastSave.getInstance().saveString(USER_IMAGE, it.profilePictureUrl)
-                setImage(identityURL + it.profilePictureUrl, ivProfilePicture!!, applicationContext)
-                setImage(
-                    identityURL + it.profilePictureUrl,
-                    ivProfilePictureReviewed!!,
-                    applicationContext
-                )
-                tvUserName?.text = it.fullName
-                saveLocale(it)
-                initIntercom(it)
+        mainActivityViewModel.profileInfoLiveData.observe(this, Observer {
+            when (it.status)
+            {
+               Status.SUCCESS->{
+                   it.data?.let { it1 -> updateUi(it1) }
+                   it.data?.let { it1 -> saveLocale(it1) }
+                   it.data?.let { it1 -> initIntercom(it1) }
+                   it.data?.phoneNumber?.let { it1 -> checkPhoneNumberWithPassword(it1) }
+               }
+                ERROR ->{
+                    doToast(this,getText(R.string.anErrorOccured).toString(),Toast.LENGTH_SHORT)
+                }
+                LOADING ->{
 
-                checkPhoneNumberWithPassword(it.phoneNumber)
-            } //Todo George
+                }
+                EMPTY -> TODO()
+            }
         })
     }
 
-    private fun initIntercom(profile: ProfileResponse.ProfileInfo) {
+    private fun updateUi(data: ProfileResponse) {
+        setImage(identityURL + data?.profilePictureUrl, ivProfilePicture!!, applicationContext)
+        setImage(
+            identityURL + data?.profilePictureUrl,
+            ivProfilePictureReviewed!!,
+            applicationContext
+        )
+        tvUserName?.text = data?.fullName
+    }
+
+    private fun initIntercom(profile: ProfileResponse) {
 
         logoutFromIntercom()
         base.shgardi.basestructure.intercom.registerIntercomUser(
@@ -959,7 +970,6 @@ open class MainActivity : BaseActivity(),
                 else it
             )
         }
-
 
     }
 
@@ -1086,19 +1096,19 @@ open class MainActivity : BaseActivity(),
         job?.cancel()
     }
 
-    private fun saveLocale(it: ProfileResponse.ProfileInfo?) {
+    private fun saveLocale(it: ProfileResponse) {
         profilePref.setUserInfo(profilePref.getUserInfo().apply {
-            name = it?.fullName
-            email = it?.email
-            id = it?.id
-            gender = it?.gender
-            profilePictureUrl = identityURL + it?.profilePictureUrl
-            nationalId = it?.nationalId
+            name = it.fullName
+            email = it.email
+            id = it.id
+            gender = it.gender
+            profilePictureUrl = identityURL + it.profilePictureUrl
+            nationalId = it.nationalId
 
 
-            natilonalityWithProfileImage = identityURL + it?.photoWithIdImageURL
-            licenseNumber = identityURL + it?.licenseNumber
-            nationalIdImageUrl = identityURL + it?.nationalIdImageUrl
+            natilonalityWithProfileImage = identityURL + it.photoWithIdImageURL
+            licenseNumber = identityURL + it.licenseNumber
+            nationalIdImageUrl = identityURL + it.nationalIdImageUrl
             id = it?.id
             licenseNumberPicture = identityURL + it?.licenseNumberPicture
             profilePicturePath = identityURL + it?.profilePictureUrl

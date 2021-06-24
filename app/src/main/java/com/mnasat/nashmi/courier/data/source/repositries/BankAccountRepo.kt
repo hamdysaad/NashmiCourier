@@ -2,133 +2,61 @@ package com.mnasat.nashmi.courier.data.source.repositries
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import com.appizona.yehiahd.fastsave.FastSave
-import com.mnasat.nashmi.courier.presentation.ResponseListener
+import com.mnasat.nashmi.courier.data.remote.ApiEndpointInterface
 import com.mnasat.nashmi.courier.domain.models.requests.CreateBankAccountRequest
-import com.mnasat.nashmi.courier.domain.models.responses.GetCreateBankAccountResponse
-import com.mnasat.nashmi.courier.domain.models.responses.GetBankAccountsResponse
 import com.mnasat.nashmi.courier.domain.models.requests.SetBankAccAsPrimaryModel
-import com.mnasat.nashmi.courier.domain.models.responses.GetMakeBankAsPrimaryResponse
-import com.mnasat.nashmi.courier.domain.models.responses.BanksListResponse
 import com.mnasat.nashmi.courier.data.remote.ApiManager
-import com.mnasat.nashmi.courier.presentation.utiles.IS_TOKEN_REFRESHED
+import com.mnasat.nashmi.courier.domain.models.responses.*
 import io.reactivex.Observer
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
+import kotlinx.coroutines.Deferred
 import retrofit2.Response
 
 const val PAGE_INDEX = 1
 const val PAGE_SIZE = 10
-class BankAccountRepo {
+class BankAccountRepo(val apiServices: ApiEndpointInterface) {
     private val disposables = CompositeDisposable()
-    private var repository: BankAccountRepo? = null
 
-
-    val instance: BankAccountRepo?
-        get() {
-            if (repository == null) {
-                repository = BankAccountRepo()
-            }
-            return repository
-        }
-
-
-    fun createBankAccount(request: CreateBankAccountRequest, responseListener: ResponseListener) {
-        ApiManager().networkInterface.createBankAccount(request)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(object : Observer<Response<GetCreateBankAccountResponse>> {
-                    override fun onComplete() {
-
-                    }
-
-                    override fun onSubscribe(d: Disposable) {
-                        disposables.add(d)
-                    }
-
-                    override fun onNext(responseGet: Response<GetCreateBankAccountResponse>) {
-                        val statusCode = responseGet.code()
-                        if (statusCode == 200) {
-                            responseListener.onSuccess(responseGet)
-                        } else if (statusCode != 500) {
-                            if (FastSave.getInstance().getString(IS_TOKEN_REFRESHED, "") == "false") {
-                                return
-                            }
-                        } else {
-                            responseListener.onFailure()
-                        }
-                    }
-
-                    override fun onError(e: Throwable) {
-                        e.printStackTrace()
-                    }
-                })
+    fun createBankAccountAsync(request: CreateBankAccountRequest): Deferred<BaseResponse<CreateBankAccountResponse>> {
+        return  apiServices.createBankAccountAsync(request)
     }
 
 
-
-
-    fun getBankAccounts(responseListener: ResponseListener) {
-        ApiManager().networkInterface.getBankAccount(PAGE_INDEX, PAGE_SIZE)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(object : Observer<Response<GetBankAccountsResponse>> {
-                    override fun onComplete() {
-
-                    }
-
-                    override fun onSubscribe(d: Disposable) {
-                        disposables.add(d)
-                    }
-
-                    override fun onNext(response: Response<GetBankAccountsResponse>) {
-                        val statusCode = response.code()
-                        if (statusCode == 200) {
-                            responseListener.onSuccess(response)
-                        } else if (statusCode != 500) {
-                            if (FastSave.getInstance().getString(IS_TOKEN_REFRESHED, "") == "false") {
-                                return
-                            }
-                        } else {
-                            responseListener.onFailure()
-                        }
-                    }
-
-                    override fun onError(e: Throwable) {
-                        e.printStackTrace()
-                    }
-                })
+    fun getBankAccountsAsync(): Deferred<BaseResponse<BankAccountsResponse>> {
+      return  apiServices.getBankAccountAsync(PAGE_INDEX, PAGE_SIZE)
     }
 
 
     var _banksListLiveData : MutableLiveData<BanksListResponse> = MutableLiveData()
     var banksLitsLiveData :LiveData<BanksListResponse> = _banksListLiveData
 
-    fun getBanksList(){
-        ApiManager().networkInterface.getBanksList(HashMap<String , Any>().apply { put("isActive" , true) })
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(object : Observer<Response<BanksListResponse>> {
-                    override fun onComplete() {
+    fun getBanksListAsync(): Deferred<BaseResponse<List<BanksList>?>> {
+       return apiServices.getBanksListAsync(HashMap<String , Any>().apply { put("isActive" , true) })
 
-                    }
-
-                    override fun onSubscribe(d: Disposable) {
-                        disposables.add(d)
-                    }
-
-                    override fun onNext(response: Response<BanksListResponse>) {
-                        val banksListResponse = response.body()
-                        _banksListLiveData.postValue(banksListResponse)
-
-                    }
-
-                    override fun onError(e: Throwable) {
-                        e.printStackTrace()
-                    }
-                })
+//                .subscribeOn(Schedulers.io())
+//                .observeOn(AndroidSchedulers.mainThread())
+//                .subscribe(object : Observer<Response<BanksListResponse>> {
+//                    override fun onComplete() {
+//
+//                    }
+//
+//                    override fun onSubscribe(d: Disposable) {
+//                        disposables.add(d)
+//                    }
+//
+//                    override fun onNext(response: Response<BanksListResponse>) {
+//                        val banksListResponse = response.body()
+//                        _banksListLiveData.postValue(banksListResponse)
+//
+//                    }
+//
+//                    override fun onError(e: Throwable) {
+//                        e.printStackTrace()
+//                    }
+//                })
     }
 
 
@@ -195,10 +123,6 @@ class BankAccountRepo {
                     }
                 })
     }
-
-
-
-
 
 
     fun clearDisposables() {

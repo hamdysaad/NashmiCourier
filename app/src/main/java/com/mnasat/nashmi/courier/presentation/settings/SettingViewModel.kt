@@ -2,93 +2,72 @@ package com.mnasat.nashmi.courier.presentation.settings
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.App_base.auth.Auth
 import base.shgardi.basestructure.data_layer.Resource
-import com.appizona.yehiahd.fastsave.FastSave
-import com.mnasat.nashmi.courier.data.remote.ApiManager
-import com.mnasat.nashmi.courier.domain.models.responses.LoginResponse
+import base.shgardi.basestructure.data_layer.Status
+import com.mnasat.nashmi.courier.data.remote.ApiEndpointInterface
 import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
-import com.mnasat.nashmi.courier.presentation.utiles.REFRESH_TOKEN
-import com.mnasat.nashmi.courier.presentation.utiles.USER_ACCESS_TOKEN
-import io.reactivex.android.schedulers.AndroidSchedulers
+import com.mnasat.nashmi.courier.domain.models.responses.LoginResponse
+import com.mnasat.nashmi.courier.presentation.utiles.STATUS_SUCCESS
 import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.observers.DisposableSingleObserver
-import io.reactivex.schedulers.Schedulers
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import org.koin.core.KoinComponent
 import org.koin.core.inject
-import retrofit2.Response
 
-class SettingViewModel : ViewModel() ,KoinComponent {
+class SettingViewModel(val apiService: ApiEndpointInterface) : ViewModel(), KoinComponent {
 
     val auth by inject<Auth>()
 
 
-    var changeLanguageStatus = MutableLiveData<String>()
-    var loginResponse = LoginResponse()
+    var changeLanguageLiveData = MutableLiveData<Resource<LoginResponse>>()
+    var logoutLiveData = MutableLiveData<Resource<Boolean>>()
     private val mDisposable = CompositeDisposable()
 
 
-    fun logout(): MutableLiveData<Resource<Boolean>> {
-        val isLoggedOut = MutableLiveData<Resource<Boolean>>()
-        isLoggedOut.postValue(Resource.loading(false))
-        mDisposable.add(
-            ApiManager().networkInterface.logout()
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribeWith(object : DisposableSingleObserver<Response<Void>>() {
-                    override fun onSuccess(response: Response<Void>) {
-                        val statusCode = response.code()
-                         if (statusCode == 200) {
-                            isLoggedOut.postValue(Resource.success(true))
-                        } else {
-                            isLoggedOut.postValue(Resource.success(false))
-                        }
-                    }
+    fun logout() {
+        logoutLiveData.postValue(Resource(Status.LOADING))
 
-                    override fun onError(e: Throwable) {
-                        e.printStackTrace()
-                        isLoggedOut.postValue(Resource.error(e.message))
-                    }
-
-                }))
-
-        return isLoggedOut
+        viewModelScope.launch {
+            val logoutResponse = apiService.logoutAsync().await()
+            if (logoutResponse.status.equals(STATUS_SUCCESS, true))
+                logoutLiveData.postValue(Resource(Status.LOADING))
+            else
+                logoutLiveData.postValue(Resource(Status.LOADING, message = logoutResponse.message))
+        }
     }
 
 
-    var count = 0
     fun changeServerLanguage(request: LanguageRequest) {
-        mDisposable.add(
-            ApiManager().networkInterface.changeLanguage(request)
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribeWith(object : DisposableSingleObserver<Response<LoginResponse>>() {
-                    override fun onSuccess(response: Response<LoginResponse>) {
-                        val statusCode = response.code()
-                        if (statusCode != 400 && statusCode != 401 && response.body()!= null) {
-                            loginResponse = response.body() as LoginResponse
-                            changeLanguageStatus.postValue(loginResponse.status)
-                            FastSave.getInstance().saveString(USER_ACCESS_TOKEN, loginResponse.response.access_token)
-                            FastSave.getInstance().saveString(REFRESH_TOKEN, loginResponse.response.refreshToken)
-                            //Save Access token
-                            auth.saveAuthData(auth.getAuthData()?.also {
-                                it.accessToken  = loginResponse.response.access_token
-                                it.refreshToken  = loginResponse.response.refreshToken
-                            })
+        viewModelScope.launch(Dispatchers.Main) {
+            val changeLangResponse = apiService.changeLanguageAsync(request).await()
+            if (changeLangResponse.status.equals(STATUS_SUCCESS, true)) {
+                changeLanguageLiveData.postValue(
+                    Resource(
+                        status = Status.SUCCESS,
+                        data = changeLangResponse.response
+                    )
+                )
+                changeLangResponse.response?.let { saveToken(it) }
 
-
-                        } else {
-                            changeLanguageStatus.postValue(loginResponse.status)
-                        }
-
-                    }
-
-                    override fun onError(e: Throwable) {
-                        e.printStackTrace()
-                    }
-
-                }))
+            } else
+                changeLanguageLiveData.postValue(
+                    Resource(
+                        status = Status.ERROR,
+                        message = changeLangResponse.message
+                    )
+                )
+        }
     }
+
+    private fun saveToken(response: LoginResponse) {
+        auth.saveAuthData(auth.getAuthData()?.also {
+            it.accessToken = response.access_token
+            it.refreshToken = response.refreshToken
+        })
+    }
+
 
     override fun onCleared() {
         super.onCleared()
