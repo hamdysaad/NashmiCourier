@@ -122,6 +122,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     val orderPickupViewHandler = object : StepViewHandler {
         override fun update(order: OrderModel?) {
 
+            if (!isAdded || isDetached) return
+
             Timber.e("orderstatus ${order?.orderStatus}")
 
 //            showIssueInvoiceBtn(order)
@@ -214,7 +216,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
 
                                         getCurrentLocation {
-                                            if(!isAdded || isDetached) return@getCurrentLocation
+                                            if (!isAdded || isDetached) return@getCurrentLocation
                                             it ?: return@getCurrentLocation
 
                                             if (isLatLngEmptyOrNull(
@@ -713,23 +715,23 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
     private fun showIssueInvoice() {
-        CLIssueIncoice.visibility = View.VISIBLE
+        CLIssueIncoice?.visibility = View.VISIBLE
     }
 
     private fun hideCancelOrder() {
-        CLcancelOrder.visibility = View.GONE
+        CLcancelOrder?.visibility = View.GONE
     }
 
     private fun hideFloatButton() {
-        ivFloatingButton.visibility = View.GONE
+        ivFloatingButton?.visibility = View.GONE
     }
 
     private fun showCancelOrder() {
-        CLcancelOrder.visibility = View.VISIBLE
+        CLcancelOrder?.visibility = View.VISIBLE
     }
 
     private fun hideIssueInvoice() {
-        CLIssueIncoice.visibility = View.GONE
+        CLIssueIncoice?.visibility = View.GONE
     }
 
     private fun initOrderOnMap(orderModel: OrderModel?) {
@@ -805,7 +807,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         getCurrentLocation {
 
             try {
-                if(!isAdded || isDetached) return@getCurrentLocation
+                if (!isAdded || isDetached) return@getCurrentLocation
                 it ?: return@getCurrentLocation
 
                 val myLatLng = ShgardiLatLng(it.latitude, it.longitude)
@@ -1538,7 +1540,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             linearStoreGoogleMap -> {
                 val order = orderProcessViewModel.orderModel
                 getCurrentLocation {
-                    if(!isAdded || isDetached) return@getCurrentLocation
+                    if (!isAdded || isDetached) return@getCurrentLocation
                     it ?: return@getCurrentLocation
 
                     loadNavigation(
