@@ -763,14 +763,15 @@ open class MainActivity : BaseActivity(),
     override fun onResume() {
         super.onResume()
 
-        registerRefreshOrderPanelBroadcast(true)
-        registerCurrentOrdersBroadcast(true)
-
-        registerBroadcastUpdateWallet()
-
-        isAppInForeground = true
-
         try {
+
+            registerRefreshOrderPanelBroadcast(true)
+            registerCurrentOrdersBroadcast(true)
+
+            registerBroadcastUpdateWallet()
+
+            isAppInForeground = true
+
             LocalBroadcastManager
                 .getInstance(this)
                 .registerReceiver(
@@ -1253,9 +1254,11 @@ open class MainActivity : BaseActivity(),
             userType = USER_TYPE
         )
         FCMManager.prepareFCMToken(this@MainActivity) {
-            sendTokenToServer(application,  if (it.contains("fcmTokenProvider"))
-                it.removeSuffix("/fcmTokenProvider_2")
-            else it)
+            sendTokenToServer(
+                application, if (it.contains("fcmTokenProvider"))
+                    it.removeSuffix("/fcmTokenProvider_2")
+                else it
+            )
         }
 
 
