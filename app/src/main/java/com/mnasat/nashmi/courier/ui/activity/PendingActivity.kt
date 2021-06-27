@@ -12,9 +12,9 @@ import base.shgardi.basestructure.App_base.auth.Auth
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
 import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.ToastUtils
 import com.appizona.yehiahd.fastsave.FastSave
+import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierLogin.CourierLoginActivity
@@ -94,7 +94,10 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
                     doLogout(isLoggedOut)
                 }
 
-                else -> ToastUtils.showErrorToast(this, it.message ?: getString(R.string.anErrorOccured))
+                else -> ToastUtils.showErrorToast(
+                    this,
+                    it.message ?: getString(R.string.anErrorOccured)
+                )
             }
         })
 
@@ -122,8 +125,16 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
             }
             btnTwokolna -> {
                 when {
-                    NetworkingUtils.isNetworkConnected -> openWebViewActivity(APPLY_TAWAKKALNA_URL, getString(R.string.apply_tawakkalna), this)
-                    else -> Toast.makeText(this, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
+                    NetworkingUtils.isNetworkConnected -> openWebViewActivity(
+                        APPLY_TAWAKKALNA_URL,
+                        getString(R.string.apply_tawakkalna),
+                        this
+                    )
+                    else -> Toast.makeText(
+                        this,
+                        getString(R.string.no_internet),
+                        Toast.LENGTH_SHORT
+                    ).show()
                 }
             }
         }
@@ -181,17 +192,23 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
 
     private fun doLogout(isLoggedOut: Boolean) {
         if (isLoggedOut) {
+            try {
+                FastSave.getInstance().clearSession()
+                if (FirebaseAuth.getInstance().currentUser != null) {
+                    FirebaseAuth.getInstance().signOut()
+                    FirebaseApp.getInstance().delete()
+                }
+                FastSave.getInstance().saveString(IS_FIRST_LOGIN, FALSE)
+                FCMManager.deleteFCMToken()
+                val restartApp = Intent(this, CourierLoginActivity::class.java)
+                restartApp.flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+                restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
+                finish()
+                startActivity(restartApp)
+            } catch (e: Exception) {
 
-            FCMManager.deleteFCMToken()
-            FastSave.getInstance().clearSession()
-            FirebaseAuth.getInstance().signOut()
-            FastSave.getInstance().saveString(IS_FIRST_LOGIN, FALSE)
-            val restartApp = Intent(this, CourierLoginActivity::class.java)
-            restartApp.flags = Intent.FLAG_ACTIVITY_NEW_TASK
-            restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-            restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
-            finish()
-            startActivity(restartApp)
+            }
         } else {
             doToast(this, getString(R.string.failed_to_logout))
         }

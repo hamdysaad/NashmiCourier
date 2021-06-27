@@ -109,7 +109,7 @@ object FCMManager : KoinComponent {
         if (HmsGmsUtil.isGmsAvailable(context)) {
             Thread {
                 try {
-                    FirebaseApp.getInstance().delete()
+                    MyFirebaseMessagingInstance.getInstance()?.deleteToken()
                 } catch (e: IOException) {
                     e.printStackTrace()
                 }
