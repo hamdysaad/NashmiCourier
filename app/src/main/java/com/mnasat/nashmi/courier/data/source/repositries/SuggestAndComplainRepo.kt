@@ -2,7 +2,7 @@ package com.mnasat.nashmi.courier.data.source.repositries
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import com.mnasat.nashmi.courier.data.remote.ApiEndpointInterface
+import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.presentation.ResponseListener
 import com.mnasat.nashmi.courier.domain.models.responses.GetComplainReasonsResponse
 import com.mnasat.nashmi.courier.domain.models.requests.ComplainsRequest
@@ -10,13 +10,8 @@ import com.mnasat.nashmi.courier.data.remote.ApiManager
 import com.mnasat.nashmi.courier.domain.models.responses.BaseResponse
 import com.mnasat.nashmi.courier.domain.models.responses.ComplainReasonsResponse
 import com.mnasat.nashmi.courier.presentation.utiles.TIMEOUT
-import io.reactivex.Observer
-import io.reactivex.android.schedulers.AndroidSchedulers
-import io.reactivex.disposables.Disposable
-import io.reactivex.schedulers.Schedulers
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.withTimeout
-import retrofit2.Response
 import java.lang.RuntimeException
 import java.net.ConnectException
 import java.net.UnknownHostException
@@ -24,7 +19,7 @@ import javax.net.ssl.SSLException
 import javax.net.ssl.SSLHandshakeException
 
 
-class SuggestAndComplainRepo(private val apiService : ApiEndpointInterface) {
+class SuggestAndComplainRepo(private val apiService : ApiServices) {
 
 
 

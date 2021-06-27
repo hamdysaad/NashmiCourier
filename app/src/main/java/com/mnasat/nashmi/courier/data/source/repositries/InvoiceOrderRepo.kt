@@ -5,13 +5,13 @@ import base.shgardi.basestructure.data_layer.ApiResponse
 import base.shgardi.basestructure.data_layer.ContextProviders
 import base.shgardi.basestructure.data_layer.NetworkBoundResource
 import base.shgardi.basestructure.data_layer.Resource
-import com.mnasat.nashmi.courier.data.remote.ApiEndpointInterface
+import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.domain.models.responses.GetOldOrderDetailsResponse
 import com.mnasat.nashmi.courier.data.remote.BaseRepository
 import com.mnasat.nashmi.courier.presentation.models.*
 
 class InvoiceOrderRepo(
-    val apiService: ApiEndpointInterface,
+    val apiService: ApiServices,
     val contextProviders: ContextProviders
 ) : BaseRepository() {
 

@@ -17,7 +17,7 @@ import com.mnasat.nashmi.courier.domain.models.responses.OrderQueueResponse
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.base.signalr.SocketBoundResource
-import com.mnasat.nashmi.courier.data.remote.ApiEndpointInterface
+import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.domain.models.responses.OrderDetailsRes
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.UpdateOrderStatusModel
@@ -25,7 +25,7 @@ import retrofit2.Call
 import timber.log.Timber
 
 class OrderRepo(
-    val apiService: ApiEndpointInterface,
+    val apiService: ApiServices,
     val contextProviders: ContextProviders,
     val signalRService: SignalRService) : BaseRepository() {
 

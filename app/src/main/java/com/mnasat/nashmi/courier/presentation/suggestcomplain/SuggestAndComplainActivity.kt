@@ -18,6 +18,7 @@ import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.fragment_help.*
 import kotlinx.android.synthetic.main.suggest_complain_toolbar.*
+import org.koin.androidx.viewmodel.ext.android.viewModel
 import rx.android.schedulers.AndroidSchedulers
 
 
@@ -25,10 +26,9 @@ class SuggestAndComplainActivity : BaseActivity(), View.OnClickListener {
 
 
     var ordersNumberList = ArrayList<OrdersIdResponse>()
-    private lateinit var viewModel: SuggestAndComplainViewModel
+    private  val viewModel :SuggestAndComplainViewModel by viewModel()
     private var requestRequest: ComplainsRequest? = null
     private var orderId = ""
-    private var adapter: OrderNumberAdapter? = null
     private var isValied = false
     private var chatActionsIntent: Intent? = null
 
@@ -54,7 +54,6 @@ class SuggestAndComplainActivity : BaseActivity(), View.OnClickListener {
         checkTextChanges(etComplainAddress)
         checkTextChanges(etComment)
 
-        viewModel = ViewModelProviders.of(this).get(SuggestAndComplainViewModel::class.java)
         //observer for both suggest and complain
         viewModel.suggestResponse.observe(this, Observer {
             if (it != null) {

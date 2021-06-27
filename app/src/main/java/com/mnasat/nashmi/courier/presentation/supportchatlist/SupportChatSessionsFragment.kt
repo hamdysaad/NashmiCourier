@@ -7,11 +7,13 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.activity.addCallback
-import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.navigation.Navigation
 import androidx.recyclerview.widget.LinearLayoutManager
+import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.models.ChatMessageType
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
@@ -20,11 +22,11 @@ import com.mnasat.nashmi.courier.presentation.supportchat.SupportSocketViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.CHAT_SESSION_DATA
 import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
-import com.mnasat.nashmi.courier.domain.models.responses.GetChatSessionsResponse
 import com.mnasat.nashmi.courier.domain.models.responses.ChatSessionsResponse
 import com.xwray.groupie.GroupAdapter
 import com.xwray.groupie.ViewHolder
 import kotlinx.android.synthetic.main.fragment_support_chat_sessions.*
+import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.util.*
 import kotlin.collections.ArrayList
 
@@ -34,16 +36,16 @@ class SupportChatSessionsFragment : BaseFragment(),
 
     private lateinit var rootView: View
     private var chatSessionAdapter = GroupAdapter<ViewHolder>()
-    private lateinit var viewModel: SupportChatSessionsViewModel
+    private val viewModel by viewModel<SupportChatSessionsViewModel>()
+
     lateinit var socketViewModel: SupportSocketViewModel
     private var chatSessionList = ArrayList<ChatSessionsResponse>()
 
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
-                              savedInstanceState: Bundle?): View? {
+                              savedInstanceState: Bundle?): View {
         rootView = inflater.inflate(R.layout.fragment_support_chat_sessions, container, false)
         socketViewModel = ViewModelProviders.of(this).get(SupportSocketViewModel::class.java)
-        viewModel = ViewModelProviders.of(this).get(SupportChatSessionsViewModel::class.java)
         return rootView
     }
 
@@ -118,17 +120,30 @@ class SupportChatSessionsFragment : BaseFragment(),
     }
 
     private fun observeChatSessionLiveData() {
-        viewModel.getChatSessionsLiveData.observe(viewLifecycleOwner, Observer {
-            if (it?.chatSessionsResponse == null) return@Observer
-
-            when {
-                it.chatSessionsResponse!!.isEmpty() -> {
-                    rvChatSession.visibility = View.GONE
-                    emptyViewContainer.visibility = View.VISIBLE
-                }
-                else -> setChatSessionsData(it)
+        viewModel.chatSessionsLiveData.observe(viewLifecycleOwner,{
+            when(it.status)
+            {
+               Status.LOADING->
+                   loading.visibility = View.VISIBLE
+               Status.SUCCESS->
+                   handleChatSessionsList(it.data)
+               else->
+               {
+                   loading.visibility = View.GONE
+                    ToastUtils.showErrorToast(requireActivity(),it.message?: getText(R.string.anErrorOccured).toString())
+               }
             }
+
         })
+    }
+
+    private fun handleChatSessionsList(chatSessionsResponse: List<ChatSessionsResponse>?) {
+        loading.visibility = View.GONE
+        if (chatSessionsResponse!!.isEmpty() ) {
+            rvChatSession.visibility = View.GONE
+            emptyViewContainer.visibility = View.VISIBLE
+        }
+        else  setChatSessionsData(chatSessionsResponse)
     }
 
     private fun initChatSessionList() {
@@ -138,14 +153,13 @@ class SupportChatSessionsFragment : BaseFragment(),
         }
     }
 
-    private fun setChatSessionsData(getChatSessionsResponse: GetChatSessionsResponse) {
+    private fun setChatSessionsData(getChatSessionsResponse: List<ChatSessionsResponse>?) {
         chatSessionList.clear()
         chatSessionAdapter.clear()
-        chatSessionList.addAll(getChatSessionsResponse.chatSessionsResponse as ArrayList)
+        getChatSessionsResponse?.let { chatSessionList.addAll(it) }
         chatSessionList.map {
             chatSessionAdapter.add(ChatSessionsAdapter(it, this))
         }
-        viewModel.getChatSessionsLiveData.removeObservers(viewLifecycleOwner)
     }
 
     private fun navigateToSupportChatFragment() {

@@ -6,7 +6,7 @@ import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.App_base.auth.Auth
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
-import com.mnasat.nashmi.courier.data.remote.ApiEndpointInterface
+import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
 import com.mnasat.nashmi.courier.domain.models.responses.LoginResponse
 import com.mnasat.nashmi.courier.presentation.utiles.STATUS_SUCCESS
@@ -15,14 +15,15 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.koin.core.KoinComponent
 import org.koin.core.inject
+import java.lang.Exception
 
-class SettingViewModel(val apiService: ApiEndpointInterface) : ViewModel(), KoinComponent {
+class SettingViewModel(val apiService: ApiServices) : ViewModel(), KoinComponent {
 
     val auth by inject<Auth>()
 
 
-    var changeLanguageLiveData = MutableLiveData<Resource<LoginResponse>>()
-    var logoutLiveData = MutableLiveData<Resource<Boolean>>()
+    val changeLanguageLiveData = MutableLiveData<Resource<LoginResponse>>()
+    val logoutLiveData = MutableLiveData<Resource<Boolean>>()
     private val mDisposable = CompositeDisposable()
 
 
@@ -30,11 +31,18 @@ class SettingViewModel(val apiService: ApiEndpointInterface) : ViewModel(), Koin
         logoutLiveData.postValue(Resource(Status.LOADING))
 
         viewModelScope.launch {
-            val logoutResponse = apiService.logoutAsync().await()
-            if (logoutResponse.status.equals(STATUS_SUCCESS, true))
-                logoutLiveData.postValue(Resource(Status.LOADING))
-            else
-                logoutLiveData.postValue(Resource(Status.LOADING, message = logoutResponse.message))
+            try {
+                val logoutResponse = apiService.logoutAsync().await()
+                if (logoutResponse.status.equals(STATUS_SUCCESS, true))
+                    logoutLiveData.postValue(Resource(Status.SUCCESS,data = true))
+                else
+                    logoutLiveData.postValue(Resource(Status.ERROR, message = logoutResponse.message))
+            }
+            catch (e:Exception)
+            {
+                logoutLiveData.postValue(Resource(Status.ERROR))
+            }
+
         }
     }
 

@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.selectBankAccount
 
+import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -8,21 +9,19 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.core.os.bundleOf
 import androidx.fragment.app.viewModels
-import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import atownsend.swipeopenhelper.SwipeOpenItemTouchHelper
-import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.data_layer.Status.*
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.BankAccountsResponse
 import com.mnasat.nashmi.courier.domain.models.responses.BankItem
+import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.addbankaccount.BankAccountViewModel
 import com.mnasat.nashmi.courier.presentation.addbankaccount.CreateBankAccountActivity
-import com.mnasat.nashmi.courier.presentation.base.BaseFragment
-import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.bankaccountlist.BankAccountsAdapter
+import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.utiles.BANK_ALAHLI_ID
-import com.mnasat.nashmi.courier.presentation.utiles.STATUS_SUCCESS
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import kotlinx.android.synthetic.main.fragment_bank_accounts.*
 
@@ -37,8 +36,10 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
     private var oldPrimaryAccountPosition = -1
     private var newPrimaryAccountPosition = -1
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
-                              savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         return inflater.inflate(R.layout.fragment_select_account, container, false)
     }
 
@@ -48,7 +49,12 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
         observeGetBankAccountsLiveData()
         observeSetPrimaryBankAccount()
         btnAddAccount.setOnClickListener {
-            requireActivity().startActivity(Intent(requireContext(), CreateBankAccountActivity::class.java))
+            requireActivity().startActivity(
+                Intent(
+                    requireContext(),
+                    CreateBankAccountActivity::class.java
+                )
+            )
         }
 
     }
@@ -59,43 +65,56 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
         rvBankAccounts.layoutManager = layoutManager
         rvBankAccounts.setHasFixedSize(true)
         rvBankAccounts.adapter = bankAccountsAdapter
-        helper = SwipeOpenItemTouchHelper(SwipeOpenItemTouchHelper.SimpleCallback(
-                SwipeOpenItemTouchHelper.END or SwipeOpenItemTouchHelper.START))
+        helper = SwipeOpenItemTouchHelper(
+            SwipeOpenItemTouchHelper.SimpleCallback(
+                SwipeOpenItemTouchHelper.END or SwipeOpenItemTouchHelper.START
+            )
+        )
         helper?.attachToRecyclerView(rvBankAccounts)
         helper?.setCloseOnAction(false)
 
     }
 
     private fun observeSetPrimaryBankAccount() {
-        bankAccountViewModel.primaryLiveData.observe(viewLifecycleOwner, Observer {
-            if (it == null) return@Observer
-            if (oldPrimaryAccountPosition == bankAccountsList.size) return@Observer
-
-            if (it.status == STATUS_SUCCESS) {
-                if (oldPrimaryAccountPosition != -1) {
-                    bankAccountsList[oldPrimaryAccountPosition].isPrimary = false
-                    bankAccountsAdapter!!.notifyItemChanged(oldPrimaryAccountPosition)
-                    bankAccountsAdapter!!.notifyDataSetChanged()
+        bankAccountViewModel.setBankAccountAsPrimaryLiveData.observe(viewLifecycleOwner, {
+            when (it.status) {
+                SUCCESS ->
+                    changeAddressAsPrimary()
+                ERROR -> {
+                    hideDialogLoading()
+                    it.message?.let { it1 -> doToast(requireContext(), it1, Toast.LENGTH_SHORT) }
                 }
-                bankAccountsList[newPrimaryAccountPosition].isPrimary = true
-                bankAccountsAdapter!!.notifyItemChanged(newPrimaryAccountPosition)
-                bankAccountsAdapter!!.notifyDataSetChanged()
-
+                LOADING ->
+                    showDialogLoading()
+                EMPTY -> TODO()
             }
         })
     }
 
+    private fun changeAddressAsPrimary() {
+        hideDialogLoading()
+        if (oldPrimaryAccountPosition == bankAccountsList.size) return
+        if (oldPrimaryAccountPosition != -1) {
+            bankAccountsList[oldPrimaryAccountPosition].isPrimary = false
+            bankAccountsAdapter!!.notifyItemChanged(oldPrimaryAccountPosition)
+            bankAccountsAdapter!!.notifyDataSetChanged()
+        }
+        bankAccountsList[newPrimaryAccountPosition].isPrimary = true
+        bankAccountsAdapter!!.notifyItemChanged(newPrimaryAccountPosition)
+        bankAccountsAdapter!!.notifyDataSetChanged()
+
+    }
+
     private fun observeGetBankAccountsLiveData() {
         bankAccountViewModel.getBankAccounts()
-        bankAccountViewModel.getBankAccountsLiveData.observe(viewLifecycleOwner, Observer {
-            when(it.status)
-            {
-                Status.SUCCESS->
+        bankAccountViewModel.getBankAccountsLiveData.observe(viewLifecycleOwner, {
+            when (it.status) {
+                SUCCESS ->
                     handleBankAccountsResponse(it.data)
-                Status.ERROR ->
+                ERROR ->
                     it.message?.let { it1 -> doToast(requireContext(), it1, Toast.LENGTH_SHORT) }
-                Status.LOADING -> TODO()
-                Status.EMPTY -> TODO()
+                LOADING -> TODO()
+                EMPTY -> TODO()
             }
 
         })
@@ -131,16 +150,20 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
                     return
                 }
                 val bundle = bundleOf("chosenBank" to bankAccountsList[position])
-                (activity as MainActivity).navController!!.navigate(R.id.confirmTransactionFragment, bundle)
+                (activity as MainActivity).navController.navigate(
+                    R.id.confirmTransactionFragment,
+                    bundle
+                )
             }
         } catch (e: Exception) {
             e.printStackTrace()
-        }catch (e: IndexOutOfBoundsException){
+        } catch (e: IndexOutOfBoundsException) {
             e.printStackTrace()
         }
 
     }
 
+    @SuppressLint("MissingSuperCall")
     override fun onResume() {
         super.onResume()
         bankAccountViewModel.getBankAccounts()

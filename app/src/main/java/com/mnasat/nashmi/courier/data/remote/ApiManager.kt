@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.data.remote
 
-import com.mnasat.nashmi.courier.data.remote.ApiEndpointInterface
 import org.koin.core.KoinComponent
 import org.koin.core.inject
 
@@ -8,7 +7,7 @@ import org.koin.core.inject
 class ApiManager() : KoinComponent {
 
 
-    val networkInterface: ApiEndpointInterface by inject()
+    val networkInterface: ApiServices by inject()
 
 //    init {
 //        init()

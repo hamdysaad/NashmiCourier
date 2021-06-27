@@ -21,7 +21,7 @@ import retrofit2.Response
 import retrofit2.http.*
 import java.util.*
 
-interface ApiEndpointInterface {
+interface ApiServices {
 
 
     @GET(ApiUrlsConstants.FAQ)
@@ -122,10 +122,10 @@ interface ApiEndpointInterface {
 
 
     @POST(ApiUrlsConstants.SET_BANK_ACCOUNT_PRIMARY)
-    fun setPrimaryBankAccount(@Body request: SetBankAccAsPrimaryModel): Observable<Response<GetMakeBankAsPrimaryResponse>>
+    fun setPrimaryBankAccountAsync(@Body request: SetBankAccAsPrimaryModel): Deferred<BaseResponse<MakeBankAsPrimaryResponse>>
 
     @HTTP(method = "DELETE", path = ApiUrlsConstants.DELETE_BANK_ACCOUNT, hasBody = true)
-    fun deleteBankAccount(@Body request: SetBankAccAsPrimaryModel): Observable<Response<BanksListResponse>>
+    fun deleteBankAccountAsync(@Body request: SetBankAccAsPrimaryModel): Deferred<BaseResponse<List<BanksList>?>>
 
 
     @GET(ApiUrlsConstants.GET_BANKS_LIST)
@@ -141,7 +141,7 @@ interface ApiEndpointInterface {
 
 
     @GET("/complaint/api/1/ChatSupport/newsessions")
-    fun getChatSessions(): Observable<Response<GetChatSessionsResponse>>
+    fun getChatSessionsAsync(): Deferred<BaseResponse<List<ChatSessionsResponse>?>>
 
     @POST("/complaint/api/1/ChatSupport/markasreaded")
     fun markAsReadAsync(@Body requestMessage: MarkMessageAsReadRequest): Deferred<Response<MarkMessageAsReadResponse>>

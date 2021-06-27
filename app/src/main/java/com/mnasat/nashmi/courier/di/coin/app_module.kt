@@ -2,7 +2,7 @@ package com.mnasat.nashmi.courier.di.coin
 
 import base.shgardi.basestructure.data_layer.ApiServiceFactory
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
-import com.mnasat.nashmi.courier.data.remote.ApiEndpointInterface
+import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.data.remote.ApiUrlsConstants.NEW_RUNNING_ORDERS
 import com.mnasat.nashmi.courier.data.remote.ApiUrlsConstants.ORDER_QUEUE
 import com.mnasat.nashmi.courier.data.remote.LimitApiInterceptor
@@ -48,7 +48,7 @@ val appModule: Module = module {
 
 
     single {
-        ApiServiceFactory.getService<ApiEndpointInterface>(
+        ApiServiceFactory.getService<ApiServices>(
             EndPointApiConfig(
                 get(),
                 get(),

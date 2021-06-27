@@ -10,10 +10,10 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.data_layer.Status.*
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.BankAccountsResponse
 import com.mnasat.nashmi.courier.domain.models.responses.BankItem
@@ -21,7 +21,6 @@ import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.addbankaccount.BankAccountViewModel
 import com.mnasat.nashmi.courier.presentation.addbankaccount.CreateBankAccountActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import com.mnasat.nashmi.courier.utilis.*
 import dmax.dialog.SpotsDialog
 import kotlinx.android.synthetic.main.fragment_bank_accounts.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -52,9 +51,7 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
                 it,
                 object : DeleteBankAccountDialog.DeleteBankAccountDialogListener {
                     override fun onDialogConfirmed() {
-                        dialog?.show()
-                        deletedBankItemPosition = position
-                        bankAccountViewModel.deleteBankAccount(bankId!!)
+                        bankAccountViewModel.deleteBankAccount(bankId!!,position)
                     }
                 })
         }
@@ -115,28 +112,32 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
 
 
     private fun observeDeleteBankAccount() {
-        bankAccountViewModel.message.observe(viewLifecycleOwner, Observer {
-            if (it == STATUS_Failure) {
-                dialog?.dismiss()
-                Toast.makeText(activity, it, Toast.LENGTH_SHORT).show()
-            }
 
-        })
-        bankAccountViewModel.deleteBankLiveData.observe(viewLifecycleOwner, Observer {
-            if (it == null) return@Observer
-            dialog?.dismiss()
-            if (it.status == STATUS_SUCCESS) {
-                try {
-                    if (bankAccountsList.isNotEmpty()) {
-                        bankAccountsList.removeAt(deletedBankItemPosition)
-                        bankAccountsAdapter!!.notifyItemRemoved(deletedBankItemPosition)
-                    }
-                } catch (e: IndexOutOfBoundsException) {
-                    e.printStackTrace()
+        bankAccountViewModel.deleteBankLiveData.observe(viewLifecycleOwner, {
+            when(it.status)
+            {
+                Status.SUCCESS->
+                    deleteAccountFromAdapter(it.data!!)
+                ERROR ->
+                {
+                    progress.visibility = View.GONE
+                    if (it.message!=null)
+                        doToast(requireContext(),it.message!!,Toast.LENGTH_SHORT)
+                    else
+                        doToast(requireContext(),getText(R.string.anErrorOccured).toString(),Toast.LENGTH_SHORT)
+
                 }
-
+                LOADING -> progress.visibility = View.VISIBLE
             }
         })
+    }
+
+    private fun deleteAccountFromAdapter(position: Int) {
+        progress.visibility = View.GONE
+        if (bankAccountsList.isNotEmpty()) {
+            bankAccountsList.removeAt(position)
+            bankAccountsAdapter!!.notifyItemRemoved(position)
+        }
     }
 
 
@@ -155,15 +156,18 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
             {
                 Status.SUCCESS->
                     handleBankAccountsResponse(it.data)
-                Status.ERROR ->
+                ERROR ->{
+                      progress.visibility = View.GONE
                     it.message?.let { it1 -> doToast(requireContext(), it1,Toast.LENGTH_SHORT) }
-                Status.LOADING -> TODO()
-                Status.EMPTY -> TODO()
+                }
+                LOADING -> progress.visibility = View.VISIBLE
+
             }
         })
     }
 
     private fun handleBankAccountsResponse(bankAccountsResponse: BankAccountsResponse?) {
+        progress.visibility = View.GONE
         if (bankAccountsResponse?.bankItems?.isEmpty() == true) {
             emptyViewContainer.visibility = View.VISIBLE
             rvBankAccounts.visibility = View.GONE

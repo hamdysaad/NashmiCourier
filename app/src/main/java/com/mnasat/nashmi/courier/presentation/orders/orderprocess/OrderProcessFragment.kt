@@ -43,14 +43,12 @@ import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
 import com.mnasat.nashmi.courier.utilis.*
-import kotlinx.android.synthetic.main.activity_new_invoice.*
 import kotlinx.android.synthetic.main.fragment_order_process.*
 import kotlinx.android.synthetic.main.layout_order_is_ready.*
 import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.*
 import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.view.*
 import kotlinx.android.synthetic.main.layout_recycler_order_details.*
 import kotlinx.android.synthetic.main.layout_recycler_order_details.rvExtraStoreItems
-import kotlinx.android.synthetic.main.layout_recycler_order_details.tvProductsDummy
 import kotlinx.android.synthetic.main.normal_order_proccess_layout.*
 import kotlinx.android.synthetic.main.system_integration_order_proccess_layout.*
 import kotlinx.coroutines.CoroutineScope
@@ -1626,12 +1624,12 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         if (isVisible) {
             extraStoreContainer.visibility = View.VISIBLE
             rvExtraStoreItems.visibility = View.VISIBLE
-            tvProductsDummy.visibility = View.VISIBLE
+           tvProductsDummy.visibility = View.VISIBLE
         } else {
             include2.visibility = View.GONE
             extraStoreContainer.visibility = View.GONE
             rvExtraStoreItems.visibility = View.GONE
-            tvProductsDummy.visibility = View.GONE
+           tvProductsDummy.visibility = View.GONE
         }
     }
 

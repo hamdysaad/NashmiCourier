@@ -8,7 +8,7 @@ import com.google.gson.GsonBuilder
 import com.jakewharton.retrofit2.adapter.kotlin.coroutines.CoroutineCallAdapterFactory
 import com.jakewharton.retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.data.remote.ApiEndpointInterface
+import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.data.remote.NetworkConstants
 import okhttp3.Dispatcher
 import okhttp3.OkHttpClient
@@ -25,8 +25,8 @@ object NetworkModule {
         return remoteConfig
     }
 
-    fun networkInterface(retrofit: Retrofit): ApiEndpointInterface {
-        return retrofit.create(ApiEndpointInterface::class.java)
+    fun networkInterface(retrofit: Retrofit): ApiServices {
+        return retrofit.create(ApiServices::class.java)
     }
 
     fun retrofit(

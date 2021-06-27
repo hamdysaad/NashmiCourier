@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.settings
 
 
+import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
@@ -21,6 +22,7 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.jakewharton.rxbinding.view.RxView
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
@@ -43,9 +45,10 @@ class SettingsFragment : BaseFragment() {
     val profilePref by inject<ProfilePref>()
 
     private val runningOrderViewModel: RunningOrderViewModel by viewModel()
+    val changeLanguageDialog = ChangeLanguageDialog()
 
     private var remoteConfig: FirebaseRemoteConfig? = null
-    private  val settingViewModel  by viewModel<SettingViewModel>()
+    private  val settingViewModel : SettingViewModel  by viewModel()
     private lateinit var rootView: View
     private var driverAbout: String? = null
 
@@ -134,7 +137,6 @@ class SettingsFragment : BaseFragment() {
         RxView.clicks(appLangContainer).subscribe {
             if (activity != null) {
                 if (NetworkingUtils.isNetworkConnected) {
-                    val changeLanguageDialog = ChangeLanguageDialog()
                     changeLanguageDialog.showDialog(requireActivity(), this)
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT)
@@ -153,6 +155,25 @@ class SettingsFragment : BaseFragment() {
                 onLogoutClick()
             }
         }
+
+        settingViewModel.changeLanguageLiveData?.observe(viewLifecycleOwner, {
+            when (it.status) {
+                Status.SUCCESS -> {
+                    changeLanguageDialog.dialog?.dismiss()
+                    changeAppLang(requireActivity())
+                    FCMManager.subscribeMainTopic()
+                    restartApp(requireActivity())
+                }
+                Status.ERROR -> {
+                    doToast(requireContext(),context?.getText(R.string.anErrorOccured).toString(),Toast.LENGTH_SHORT)
+                }
+                else->{
+                    // TODO: 6/23/2021  add loading
+                }
+            }
+
+        })
+
 
     }
 
@@ -181,7 +202,6 @@ class SettingsFragment : BaseFragment() {
                             requireActivity(),
                             object : LogoutDialog.LogoutDialogListener {
                                 override fun onLogout() {
-
                                     logout()
                                 }
                             })
@@ -202,9 +222,8 @@ class SettingsFragment : BaseFragment() {
     }
 
     private fun logout() {
+        settingViewModel.logout()
         settingViewModel.logoutLiveData.observe(viewLifecycleOwner) {
-
-            hideDialogLoading()
 
             when (it.status) {
 
@@ -214,6 +233,7 @@ class SettingsFragment : BaseFragment() {
                     val isLoggedOut = it.data ?: false
 
                     if (isLoggedOut) {
+                        hideDialogLoading()
                         FirebaseAuth.getInstance().signOut()
                         profilePref.clear()
                         CompleteProfilePrefs.clear()
@@ -221,6 +241,7 @@ class SettingsFragment : BaseFragment() {
                         activity?.finish()
 
                     } else {
+                        hideDialogLoading()
                         doToast(requireContext(), getString(R.string.failed_to_logout))
                     }
                 }
@@ -260,6 +281,7 @@ class SettingsFragment : BaseFragment() {
         }
     }
 
+    @SuppressLint("MissingSuperCall")
     override fun onResume() {
         super.onResume()
         (activity as MainActivity).showOrHideToolbar(true)

@@ -8,7 +8,7 @@ import com.google.gson.Gson
 import com.jakewharton.retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
-import com.mnasat.nashmi.courier.data.remote.ApiEndpointInterface
+import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.data.remote.LimitApiInterceptor
 import okhttp3.Dispatcher
 import okhttp3.OkHttpClient
@@ -46,7 +46,7 @@ open class CourierAppAPIConfig(
     }
 
     override fun <T> getApiService(): Class<T> {
-        return ApiEndpointInterface::class.java as Class<T>
+        return ApiServices::class.java as Class<T>
     }
 
     override fun getBaseUrl(): String {

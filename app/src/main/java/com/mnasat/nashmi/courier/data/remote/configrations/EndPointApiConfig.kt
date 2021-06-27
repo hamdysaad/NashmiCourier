@@ -4,7 +4,7 @@ import android.content.Context
 import base.shgardi.basestructure.App_base.data.UnAuthorizeIntercepter
 import com.google.gson.Gson
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
-import com.mnasat.nashmi.courier.data.remote.ApiEndpointInterface
+import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.data.remote.LimitApiInterceptor
 import okhttp3.Dispatcher
 
@@ -18,6 +18,6 @@ class EndPointApiConfig(
 ) : CourierAppAPIConfig(context , dispatcher, gson, remoteConfig, signalRService , unAuthorizeInterceptor) {
 
     override fun <T> getApiService(): Class<T> {
-        return ApiEndpointInterface::class.java as Class<T>
+        return ApiServices::class.java as Class<T>
     }
 }

@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.di.coin
 
 
+import com.mnasat.nashmi.courier.data.source.repositries.SupportChatSessionsRepo
 import com.mnasat.nashmi.courier.presentation.HomeViewModel
 import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
 import com.mnasat.nashmi.courier.presentation.addbankaccount.BankAccountViewModel
@@ -24,6 +25,7 @@ import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivityViewModel
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivityViewModel
 import com.mnasat.nashmi.courier.presentation.suggestcomplain.SuggestAndComplainViewModel
+import com.mnasat.nashmi.courier.presentation.supportchatlist.SupportChatSessionsViewModel
 import com.mnasat.nashmi.courier.presentation.wallet.WalletViewModel
 import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.dsl.module
@@ -42,6 +44,7 @@ val viewModelModule = module {
     viewModel { OrderDetailsViewModel(get()) }
     viewModel { HomeViewModel() }
     viewModel { FaqViewModel(get()) }
+    viewModel { SupportChatSessionsViewModel(get()) }
     viewModel { CurrencyViewModel(get()) }
     viewModel { SuggestAndComplainViewModel(get()) }
     viewModel { AuthViewModel(get()) }

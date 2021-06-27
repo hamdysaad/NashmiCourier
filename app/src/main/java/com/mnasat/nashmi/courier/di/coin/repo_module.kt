@@ -12,6 +12,7 @@ val repoModule = module {
     single { OrderProcessRepo() }
     single { FAQRepository() }
     single { CurrencyRepo() }
+    single { SupportChatSessionsRepo(get()) }
     single { SuggestAndComplainRepo(get())}
     single { AuthRepository(get()) }
     single { BankAccountRepo(get()) }

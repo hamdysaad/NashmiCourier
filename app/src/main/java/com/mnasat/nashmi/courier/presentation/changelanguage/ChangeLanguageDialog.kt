@@ -59,23 +59,6 @@ class ChangeLanguageDialog : View.OnClickListener {
             settingViewModel = ViewModelProviders.of(fragment).get(SettingViewModel::class.java)
         }
 
-        settingViewModel?.changeLanguageLiveData?.observe(fragment, {
-            when (it.status) {
-                Status.SUCCESS -> {
-                    dialog?.dismiss()
-                    changeAppLang(activity)
-                    FCMManager.subscribeMainTopic()
-                    restartApp(activity)
-                }
-                Status.ERROR -> {
-                    doToast(activity,context?.getText(R.string.anErrorOccured).toString(),Toast.LENGTH_SHORT)
-                }
-                else->{
-                    // TODO: 6/23/2021  add loading
-                }
-            }
-
-        })
 
 
         ivClose?.setOnClickListener(this)
