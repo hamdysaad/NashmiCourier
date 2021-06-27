@@ -408,6 +408,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
         val mapFragment = childFragmentManager.findFragmentById(R.id.fragmentMapHomeFragment) as? ShgardiMapFragment
         mapFragment?.getMapAsync(object : ShgardiOnMapReadyCallback {
             override fun onMapReady(iMyMap: IShgardiMap) {
+                if(!isAdded || isDetached) return
                 map = iMyMap
                 map?.uiSettingsIsRotateGesturesEnabled = false
                 map?.uiSettingsIsCompassEnabled(false)
@@ -725,7 +726,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
                     return
                 }
 
-                model.getOrderDetails(model.orderModel?.id!!)
+                model.getOrderDetails(model.orderModel?.id.orEmpty())
             }
         }
     }
@@ -803,7 +804,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>(), Fra
 
         Timber.e("checkOnlineStatus $isOnline")
 
-        if (!isOnline!!)
+        if (isOnline == false)
             dismissOrderView()
     }
 
