@@ -214,6 +214,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
 
                                         getCurrentLocation {
+                                            if(!isAdded || isDetached) return@getCurrentLocation
                                             it ?: return@getCurrentLocation
 
                                             if (isLatLngEmptyOrNull(
@@ -804,7 +805,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         getCurrentLocation {
 
             try {
-
+                if(!isAdded || isDetached) return@getCurrentLocation
                 it ?: return@getCurrentLocation
 
                 val myLatLng = ShgardiLatLng(it.latitude, it.longitude)
@@ -1537,7 +1538,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             linearStoreGoogleMap -> {
                 val order = orderProcessViewModel.orderModel
                 getCurrentLocation {
-
+                    if(!isAdded || isDetached) return@getCurrentLocation
                     it ?: return@getCurrentLocation
 
                     loadNavigation(
