@@ -14,7 +14,9 @@ import com.mnasat.nashmi.courier.revamp.order.OrderModel
 import com.mnasat.nashmi.courier.service.signalr.extenstions.initialListener
 import com.mnasat.nashmi.courier.socket.MessageResponse
 import com.mnasat.nashmi.courier.socket.SOCKET_TAG
+import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
 import com.mnasat.nashmi.courier.utilis.SingleLiveEvent
+import com.mnasat.nashmi.courier.utilis.isInternetConnected
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
 import kotlinx.coroutines.Dispatchers
@@ -109,6 +111,7 @@ open class SignalRService : KoinComponent {
 
     @Synchronized
     fun openSocket(count: Int = 0) {
+        if(!isInternetConnected(context = NashmiApplication.context)) return
 
         if (count > 20) return
 
