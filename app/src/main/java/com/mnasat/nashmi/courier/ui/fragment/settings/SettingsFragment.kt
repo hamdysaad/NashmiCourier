@@ -13,19 +13,14 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.core.view.isVisible
-import androidx.fragment.app.setFragmentResultListener
 import androidx.lifecycle.observe
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.ToastUtils
-import com.appizona.yehiahd.fastsave.FastSave
-import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.jakewharton.rxbinding.view.RxView
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.enhance_auth.auth.courierLogin.CourierLoginActivity
 import com.mnasat.nashmi.courier.ui.TestNotificationActivity
 import com.mnasat.nashmi.courier.ui.activity.base.BaseFragment
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
@@ -46,11 +41,11 @@ class SettingsFragment : BaseFragment() {
     val profilePref by inject<ProfilePref>()
 
     val runningOrderVM: RunningOrderVM by viewModel()
+    private val logoutUtils by inject<LogoutUtils>()
 
     interface OnSettingsFragmentInteract {
         fun onSettingsFragmentInteract(type: String)
     }
-
 
 
     private var remoteConfig: FirebaseRemoteConfig? = null
@@ -59,13 +54,15 @@ class SettingsFragment : BaseFragment() {
     private var driverAbout: String? = null
     private var mListener: OnSettingsFragmentInteract? = null
 
-   companion object{
-       var instance: SettingsFragment? = null
-   }
+    companion object {
+        var instance: SettingsFragment? = null
+    }
 
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
-                              savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         rootView = inflater.inflate(R.layout.fragment_settings, container, false)
         remoteConfig = initFireBaseRemoteConfig()
         model = SettingViewModel()
@@ -112,8 +109,10 @@ class SettingsFragment : BaseFragment() {
 
         RxView.clicks(tutorialContainer).subscribe {
             if (isAdded) {
-                requireActivity().startActivity(Intent(requireActivity(), TutorialActivity::class.java)
-                        .putExtra(TUTORIALS_BUNDLE, ARG_SETTING_TUTORIAL))
+                requireActivity().startActivity(
+                    Intent(requireActivity(), TutorialActivity::class.java)
+                        .putExtra(TUTORIALS_BUNDLE, ARG_SETTING_TUTORIAL)
+                )
 
             }
         }
@@ -147,7 +146,13 @@ class SettingsFragment : BaseFragment() {
         }
 
         RxView.clicks(aboutUsContainer).subscribe {
-            driverAbout?.let { it1 -> openWebViewActivity(it1, getString(R.string.about_us), requireActivity()) }
+            driverAbout?.let { it1 ->
+                openWebViewActivity(
+                    it1,
+                    getString(R.string.about_us),
+                    requireActivity()
+                )
+            }
             cacheExpiration?.let { it1 -> remoteConfig?.fetch(it1) }
             remoteConfig?.activate()
         }
@@ -162,7 +167,8 @@ class SettingsFragment : BaseFragment() {
                     val changeLanguageDialog = ChangeLanguageDialog()
                     changeLanguageDialog.showDialog(requireActivity(), this)
                 } else {
-                    Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT)
+                        .show()
                 }
             }
         }
@@ -180,7 +186,7 @@ class SettingsFragment : BaseFragment() {
 
     }
 
-     fun removeNotificationIcon() {
+    fun removeNotificationIcon() {
         try {
             rootView.iv_notifications_not_active?.isVisible = false
         } catch (e: Exception) {
@@ -201,18 +207,26 @@ class SettingsFragment : BaseFragment() {
 
                 Status.SUCCESS -> {
                     if (it.data?.response?.isEmpty() == true) {
-                        LogoutDialog.showDialog(requireActivity(), object : LogoutDialog.LogoutDialogListener {
-                            override fun onLogout() {
+                        LogoutDialog.showDialog(
+                            requireActivity(),
+                            object : LogoutDialog.LogoutDialogListener {
+                                override fun onLogout() {
 
-                                logout()
-                            }
-                        })
+                                    logout()
+                                }
+                            })
                     } else
-                        Toast.makeText(activity, getString(R.string.you_must_complete_order), Toast.LENGTH_SHORT).show()
+                        Toast.makeText(
+                            activity,
+                            getString(R.string.you_must_complete_order),
+                            Toast.LENGTH_SHORT
+                        ).show()
                 }
 
-                else -> ToastUtils.showErrorToast(requireActivity(), it.message
-                        ?: getString(R.string.anErrorOccured))
+                else -> ToastUtils.showErrorToast(
+                    requireActivity(), it.message
+                        ?: getString(R.string.anErrorOccured)
+                )
             }
         }
     }
@@ -231,15 +245,7 @@ class SettingsFragment : BaseFragment() {
                     val isLoggedOut = it.data ?: false
 
                     if (isLoggedOut) {
-
-                        FirebaseAuth.getInstance().signOut()
-                        FastSave.getInstance().saveString(IS_FIRST_LOGIN, FALSE)
-                        profilePref.clear()
-                        CompleteProfilePrefs.clear()
-                        CourierLoginActivity.start(context)
-                        activity?.finish()
-
-
+                        logoutUtils.logOut()
                     } else {
                         doToast(requireContext(), getString(R.string.failed_to_logout))
                     }
@@ -258,7 +264,8 @@ class SettingsFragment : BaseFragment() {
             val goMarket = Intent(Intent.ACTION_VIEW, uri)
             startActivity(goMarket)
         } catch (e: ActivityNotFoundException) {
-            val uri = Uri.parse("https://play.google.com/store/apps/details?id=" + activity?.packageName + "")
+            val uri =
+                Uri.parse("https://play.google.com/store/apps/details?id=" + activity?.packageName + "")
             val goMarket = Intent(Intent.ACTION_VIEW, uri)
             startActivity(goMarket)
         }
@@ -270,7 +277,8 @@ class SettingsFragment : BaseFragment() {
             shareIntent.type = "text/plain"
             shareIntent.putExtra(Intent.EXTRA_SUBJECT, "My application name")
             var shareMessage = "\nLet me recommend you this application\n\n"
-            shareMessage = shareMessage + "https://play.google.com/store/apps/details?id=" + BuildConfig.APPLICATION_ID + "\n\n"
+            shareMessage =
+                shareMessage + "https://play.google.com/store/apps/details?id=" + BuildConfig.APPLICATION_ID + "\n\n"
             shareIntent.putExtra(Intent.EXTRA_TEXT, shareMessage)
             startActivity(Intent.createChooser(shareIntent, "choose one"))
         } catch (e: Exception) {

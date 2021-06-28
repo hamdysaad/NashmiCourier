@@ -13,12 +13,15 @@ import com.mnasat.nashmi.courier.enhance_auth.auth.create_password.CourierCreate
 import com.mnasat.nashmi.courier.ui.activity.PendingActivity
 import com.mnasat.nashmi.courier.ui.activity.forceUpdate.ForceUpdateActivity
 import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
+import com.mnasat.nashmi.courier.utilis.LogoutUtils
 import com.mnasat.nashmi.courier.utilis.isInternetConnected
+import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class SplashActivity : BaseActivity<ActivitySplashNewBinding>() {
 
     private val viewModel: SplashActivityViewModel by viewModel()
+    private val logoutUtils by inject<LogoutUtils>()
 
 
     override fun onPostCreate(savedInstanceState: Bundle?) {
@@ -84,6 +87,7 @@ class SplashActivity : BaseActivity<ActivitySplashNewBinding>() {
 
     private fun logout(it: PrepareAppLogoutAction) {
 //        showSuccessMsgDialog("logout")
+        logoutUtils.logOut()
         CourierLoginActivity.start(this)
         finish()
     }

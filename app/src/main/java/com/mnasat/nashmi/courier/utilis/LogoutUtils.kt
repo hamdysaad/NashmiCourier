@@ -7,6 +7,7 @@ import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
+import com.mnasat.nashmi.courier.enhance_auth.auth.courierLogin.CourierLoginActivity
 import com.mnasat.nashmi.courier.fcm.FCMManager
 import com.mnasat.nashmi.courier.service.signalr.SignalRService
 import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
@@ -22,16 +23,16 @@ class LogoutUtils(val auth: Auth) : KoinComponent {
     fun logOut() {
 
         try {
-
+            FastSave.getInstance().saveString(IS_FIRST_LOGIN, FALSE)
             auth.logout()
             logoutFromIntercom()
             FastSave.getInstance().saveString(IS_TOKEN_REFRESHED, "false")
             FastSave.getInstance().clearSession()
 
-            if (FirebaseAuth.getInstance().currentUser != null) {
-                FirebaseAuth.getInstance().signOut()
-                FirebaseApp.getInstance().delete()
-            }
+//            if (FirebaseAuth.getInstance().currentUser != null) {
+//                FirebaseAuth.getInstance().signOut()
+//                FirebaseApp.getInstance().delete()
+//            }
             FCMManager.deleteFCMToken()
 
             SignalRService.getInstance()?.stopSocket()

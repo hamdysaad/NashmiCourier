@@ -37,6 +37,7 @@ import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class PendingActivity : BaseActivity(), View.OnClickListener {
+    private val logoutUtils by inject<LogoutUtils>()
 
     val auth by inject<Auth>()
     val profilePref by inject<ProfilePref>()
@@ -193,19 +194,7 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
     private fun doLogout(isLoggedOut: Boolean) {
         if (isLoggedOut) {
             try {
-                FastSave.getInstance().clearSession()
-                if (FirebaseAuth.getInstance().currentUser != null) {
-                    FirebaseAuth.getInstance().signOut()
-                    FirebaseApp.getInstance().delete()
-                }
-                FastSave.getInstance().saveString(IS_FIRST_LOGIN, FALSE)
-                FCMManager.deleteFCMToken()
-                val restartApp = Intent(this, CourierLoginActivity::class.java)
-                restartApp.flags = Intent.FLAG_ACTIVITY_NEW_TASK
-                restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-                restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
-                finish()
-                startActivity(restartApp)
+                logoutUtils.logOut()
             } catch (e: Exception) {
 
             }
