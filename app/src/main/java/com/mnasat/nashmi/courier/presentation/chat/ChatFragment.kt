@@ -58,6 +58,7 @@ import kotlinx.android.synthetic.main.layout_chat_actions.*
 import kotlinx.android.synthetic.main.layout_chat_voice_record.*
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import timber.log.Timber
 import java.io.File
 
 
@@ -264,9 +265,9 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
             if (refreshList)
                 refreshList = false
 
-            Log.d("TestingMessage ", "size " + messages.size.toString())
+            Timber.d("size %s", messages.size.toString())
             for (message in messages!!) {
-                Log.d("TestingMessage", "message senderType " + message.senderType.toString())
+                Timber.d("message senderType %s", message.senderType.toString())
 
                 mMessages.add(message)
                 mAdapter!!.notifyItemInserted(mMessages.size - 1)

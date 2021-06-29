@@ -8,7 +8,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.core.os.bundleOf
-import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import atownsend.swipeopenhelper.SwipeOpenItemTouchHelper
@@ -24,13 +23,14 @@ import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.utiles.BANK_ALAHLI_ID
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import kotlinx.android.synthetic.main.fragment_bank_accounts.*
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 
 class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountAdapterListener {
     private var bankAccountsAdapter: BankAccountsAdapter? = null
     private var layoutManager: RecyclerView.LayoutManager? = null
     private var bankAccountsList: ArrayList<BankItem> = ArrayList()
-    private val bankAccountViewModel by viewModels<BankAccountViewModel>()
+    private val bankAccountViewModel: BankAccountViewModel by viewModel()
     private var helper: SwipeOpenItemTouchHelper? = null
 
     private var oldPrimaryAccountPosition = -1

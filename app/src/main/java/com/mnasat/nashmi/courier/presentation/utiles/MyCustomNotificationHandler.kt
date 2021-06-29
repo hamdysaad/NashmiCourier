@@ -328,6 +328,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
         remoteMessage: ShgardiRemoteMessages,
         withSoundB: Boolean = false
     ) {
+        notificationSound  = null
 
         var withSound = withSoundB
 

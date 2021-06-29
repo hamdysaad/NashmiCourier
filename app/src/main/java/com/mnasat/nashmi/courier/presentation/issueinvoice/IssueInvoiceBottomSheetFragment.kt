@@ -103,10 +103,6 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
             try {
                 if ((binding.etPrice.text?.toString()?.toFloat() ?: 0.0f) > 2000) {
                     binding.etPrice.error = getString(R.string.order_price_exceed)
-                    binding.etPrice.setText(2000.toString())
-                    Handler(Looper.getMainLooper()).postDelayed({
-                        binding.etPrice.error = null
-                    }, 1000)
                 }
             } catch (e: Exception) {
 

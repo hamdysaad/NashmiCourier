@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.bankaccountlist
 
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
@@ -9,6 +10,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.addCallback
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -32,6 +35,17 @@ const val CREATE_BANK_ACCOUNT_REQUEST_CODE = 1
 class BankAccountsFragment : Fragment(), View.OnClickListener,
     BankAccountsAdapter.OnBankAccountAdapterListener {
 
+    val resultLauncher: ActivityResultLauncher<Intent> =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+
+            if (result.resultCode == Activity.RESULT_OK) {
+                // There are no request codes
+                if (NetworkingUtils.isNetworkConnected) {
+                    bankAccountViewModel.getBankAccounts()
+                }
+            }
+        }
+
     override fun onSetPrimary(position: Int, oldPosition: Int?, accountId: String?) {
 
     }
@@ -51,7 +65,7 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
                 it,
                 object : DeleteBankAccountDialog.DeleteBankAccountDialogListener {
                     override fun onDialogConfirmed() {
-                        bankAccountViewModel.deleteBankAccount(bankId!!,position)
+                        bankAccountViewModel.deleteBankAccount(bankId!!, position)
                     }
                 })
         }
@@ -62,7 +76,6 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
     private var bankAccountsAdapter: BankAccountsAdapter? = null
     private var layoutManager: RecyclerView.LayoutManager? = null
     private var bankAccountsList: ArrayList<BankItem> = ArrayList()
-    private var deletedBankItemPosition = -1
     private var dialog: AlertDialog? = null
 
 
@@ -75,6 +88,13 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
         return rootView
     }
 
+
+    override fun onResume() {
+        super.onResume()
+        if (NetworkingUtils.isNetworkConnected) {
+            bankAccountViewModel.getBankAccounts()
+        }
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -95,8 +115,10 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
     override fun onClick(v: View?) {
         when (v) {
             btnAddAccount -> {
-                val intent = Intent(activity, CreateBankAccountActivity::class.java)
-                this.startActivityForResult(intent, CREATE_BANK_ACCOUNT_REQUEST_CODE)
+                CreateBankAccountActivity.startActivityForResult(
+                    this.requireActivity(),
+                    resultLauncher
+                )
             }
         }
     }
@@ -114,17 +136,19 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
     private fun observeDeleteBankAccount() {
 
         bankAccountViewModel.deleteBankLiveData.observe(viewLifecycleOwner, {
-            when(it.status)
-            {
-                Status.SUCCESS->
+            when (it.status) {
+                Status.SUCCESS ->
                     deleteAccountFromAdapter(it.data!!)
-                ERROR ->
-                {
+                ERROR -> {
                     progress.visibility = View.GONE
-                    if (it.message!=null)
-                        doToast(requireContext(),it.message!!,Toast.LENGTH_SHORT)
+                    if (it.message != null)
+                        doToast(requireContext(), it.message!!, Toast.LENGTH_SHORT)
                     else
-                        doToast(requireContext(),getText(R.string.anErrorOccured).toString(),Toast.LENGTH_SHORT)
+                        doToast(
+                            requireContext(),
+                            getText(R.string.anErrorOccured).toString(),
+                            Toast.LENGTH_SHORT
+                        )
 
                 }
                 LOADING -> progress.visibility = View.VISIBLE
@@ -152,13 +176,12 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
 
     private fun observeGetBankAccountsLiveData() {
         bankAccountViewModel.getBankAccountsLiveData.observe(viewLifecycleOwner, {
-            when(it.status)
-            {
-                Status.SUCCESS->
+            when (it.status) {
+                Status.SUCCESS ->
                     handleBankAccountsResponse(it.data)
-                ERROR ->{
-                      progress.visibility = View.GONE
-                    it.message?.let { it1 -> doToast(requireContext(), it1,Toast.LENGTH_SHORT) }
+                ERROR -> {
+                    progress.visibility = View.GONE
+                    it.message?.let { it1 -> doToast(requireContext(), it1, Toast.LENGTH_SHORT) }
                 }
                 LOADING -> progress.visibility = View.VISIBLE
 
@@ -175,27 +198,13 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
 
         } else {
             Timber.d("items not empty ")
+            emptyViewContainer.visibility = View.GONE
+            rvBankAccounts.visibility = View.VISIBLE
             bankAccountsList.clear()
             bankAccountsList.addAll(bankAccountsResponse?.bankItems!!)
             bankAccountsAdapter?.notifyDataSetChanged()
         }
 
-    }
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == CREATE_BANK_ACCOUNT_REQUEST_CODE) {
-            try {
-                Timber.d("onResult")
-                Timber.d("OnActivityResult")
-                if (NetworkingUtils.isNetworkConnected) {
-                    bankAccountViewModel.getBankAccounts()
-                }
-            } catch (e: Exception) {
-
-            }
-
-        }
     }
 
 

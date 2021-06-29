@@ -1188,9 +1188,9 @@ open class MainActivity : BaseActivity(),
 
             //Support
             R.id.nav_support -> {
-//                if (GeneralConfig.instance?.useIntercomeChat == true) {
-//                    startIntercom()
-//                } else
+                if (GeneralConfig.instance?.useIntercomeChat == true) {
+                    startIntercom()
+                } else
                     startSupportChat(this@MainActivity, LauncherType.HOME_MENU)
             }
 

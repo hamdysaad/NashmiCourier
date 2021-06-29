@@ -39,7 +39,7 @@ object NationalIdAvailabilityDialog {
             ViewGroup.LayoutParams.WRAP_CONTENT
         )
         window?.setGravity(Gravity.BOTTOM)
-        dialog?.setCancelable(false)
+        dialog?.setCancelable(true)
         // window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         window?.setWindowAnimations(R.style.DialogAnimationSlideUp)
 

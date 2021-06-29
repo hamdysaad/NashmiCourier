@@ -1,12 +1,14 @@
 package com.mnasat.nashmi.courier.presentation.addbankaccount
 
 import android.app.AlertDialog
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
 import android.text.InputType
 import android.view.View
 import android.widget.Toast
+import androidx.activity.result.ActivityResultLauncher
 import androidx.lifecycle.Observer
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.data_layer.Status.*
@@ -48,6 +50,7 @@ class CreateBankAccountActivity : BaseActivity(), View.OnClickListener,
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_create_bank_account)
+
         mainContainerBank.layoutDirection = setAppViewDirection()
         dialog = SpotsDialog.Builder().setCancelable(false).setTheme(R.style.CustomSpotDialog)
             .setContext(this).build()
@@ -162,7 +165,7 @@ class CreateBankAccountActivity : BaseActivity(), View.OnClickListener,
     private fun handleCreateBankAccountSuccessfully() {
         dialog?.dismiss()
         hideDialogLoading()
-        setResult(CREATE_BANK_ACCOUNT_REQUEST_CODE)
+        setResult(RESULT_OK,intent)
         finish()
     }
 
@@ -247,6 +250,13 @@ class CreateBankAccountActivity : BaseActivity(), View.OnClickListener,
             }
         }
         return true
+    }
+
+    companion object{
+
+        fun startActivityForResult(context: Context, startForResult: ActivityResultLauncher<Intent>?) {
+            startForResult?.launch(Intent(context, CreateBankAccountActivity::class.java))
+        }
     }
 
 

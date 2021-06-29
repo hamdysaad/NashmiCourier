@@ -14,7 +14,6 @@ import com.mnasat.nashmi.courier.domain.models.compensation.questions.GetCompens
 import com.mnasat.nashmi.courier.domain.models.requests.*
 import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.presentation.models.FinalOrderDet
-import io.reactivex.Observable
 import kotlinx.coroutines.Deferred
 import retrofit2.Call
 import retrofit2.Response
@@ -147,18 +146,9 @@ interface ApiServices {
     fun markAsReadAsync(@Body requestMessage: MarkMessageAsReadRequest): Deferred<Response<MarkMessageAsReadResponse>>
 
 
-    @POST(ApiUrlsConstants.LOGIN_WITH_PASSWORD)
-    fun loginWithPassword(@Body request: LoginWithPasswordModel): Observable<Response<GetChangePasswordResponse>>
-
     @POST(ApiUrlsConstants.CHECK_PHONE_NUMBER_WITH_PASSWORD)
     fun checkPhoneNumberWithPasswordAsync(@Body request: CheckPhoneNumberWithPasswordModel): Deferred<BaseResponse<CheckPhoneNumberWithPasswordResponse>>
 
-    @POST(ApiUrlsConstants.CHANGE_PHONE_NUMBER)
-    fun changePhoneNumber(@Body request: CheckPhoneNumberWithPasswordModel): Observable<Response<GetSetUserPasswordResponse>>
-
-
-    @POST(ApiUrlsConstants.CHANGE_PHONE_NUMBER)
-    fun newChangePhoneNumber(@Body request: ChangePhoneRequest): Observable<Response<ChangePhoneResponse>>
 
 
     @GET(ApiUrlsConstants.ORDERS_HIT_MAP)

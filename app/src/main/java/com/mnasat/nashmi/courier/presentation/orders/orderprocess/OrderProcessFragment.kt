@@ -48,8 +48,10 @@ import kotlinx.android.synthetic.main.layout_order_is_ready.*
 import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.*
 import kotlinx.android.synthetic.main.layout_order_paid_wallet_process_status.view.*
 import kotlinx.android.synthetic.main.layout_recycler_order_details.*
-import kotlinx.android.synthetic.main.layout_recycler_order_details.rvExtraStoreItems
 import kotlinx.android.synthetic.main.normal_order_proccess_layout.*
+import kotlinx.android.synthetic.main.order_process_courier_actions.*
+import kotlinx.android.synthetic.main.order_process_details.*
+import kotlinx.android.synthetic.main.order_process_direction.*
 import kotlinx.android.synthetic.main.system_integration_order_proccess_layout.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -257,17 +259,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                                                 )
                                                 return@getCurrentLocation
                                             }
-
-                                            /*    if (isDriverInRange(it.latitude, it.longitude, order?.dropOffLocation?.latitude,
-                                                                order?.dropOffLocation?.longitude)
-                                                        && order?.orderType == OrderType.SYSTEM_INTEGRATION.type) {
-                                                  /*  if (order.paymentType != PaymentType.Cash) {
-                                                        // todo call api
-                                                    } else*/
-                                                        defaultChangeStatusBtnBahavoir?.onClick()
-
-                                                    return@getCurrentLocation
-                                                }*/
                                             defaultChangeStatusBtnBehavior?.onClick()
                                         }
 
@@ -858,12 +849,13 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             ?: 0.0) + (order.deliveryFeeR ?: 0.0) + (order.extraFeeR
             ?: 0.0) + (order.extraStoreFeeR ?: 0.0)
 
-        binding.tvLocationName.text = when (order.orderType) {
+        tvLocationName.text = when (order.orderType) {
             OrderType.PHARMACY.type -> getString(R.string.order_from_nearest_pharmacy)
             OrderType.GROCERY.type -> getString(R.string.order_from_nearest_gorcery)
             else -> order.pickupLocationDetails
         }
-        binding.tvOrderNumberOrderProcess.text =
+
+        tv_order_number_order_process.text =
             "${getString(R.string.order_number)} ${order?.orderNumber}"
         binding.includeNormal.tvDriverNameProcessOrder.text = order.buyerInfo?.fullName
 
@@ -1208,7 +1200,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             }
         })
 
-        orderProcessViewModel.showUserConfirmedModelRes.observe(viewLifecycleOwner, Observer {
+        orderProcessViewModel.showUserConfirmedModelRes.observe(viewLifecycleOwner, {
 
             hideDialogLoading()
 
@@ -1330,8 +1322,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         btnOrderDetails.setOnClickListener(this)
         ibIssueInvoice.setOnClickListener(this)
         ib_chat_driver_order_process.setOnClickListener(this)
-        cancelOrderContainer.setOnClickListener(this)
-        tvGoogleMap.setOnClickListener(this)
+        order_process_courier_actions.setOnClickListener(this)
         btnChangeStatus.setOnClickListener(this)
         iv_search_driver_loading.setOnClickListener(this)
         btn_detect_location.setOnClickListener(this)
@@ -1479,37 +1470,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 }
             }
 
-
-            tvGoogleMap -> {
-
-                val order = orderProcessViewModel.orderModel
-
-                when (order?.orderStatus) {
-                    OrderStateEnum.SUBMITTED.status -> {
-
-                        getCurrentLocation {
-
-                            it ?: return@getCurrentLocation
-
-                            loadNavigation(
-                                it.latitude,
-                                it.longitude,
-                                order.pickupLocation?.latitude,
-                                order.pickupLocation?.longitude
-                            )
-                        }
-                    }
-                    else -> {
-                        loadNavigation(
-                            order?.pickupLocation?.latitude,
-                            order?.pickupLocation?.longitude,
-                            order?.dropOffLocation?.latitude,
-                            order?.dropOffLocation?.longitude
-                        )
-                    }
-                }
-            }
-
         }
     }
 
@@ -1562,14 +1522,14 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             }
             isExpanded = true
 
-            slideViewUpWithAlpha(cancelOrderContainer)//collapse floating btn
+            slideViewUpWithAlpha(order_process_courier_actions)//collapse floating btn
         }
     }
 
     private fun handleSlider() {
-        when (cancelOrderContainer.visibility) {
-            View.GONE -> slideViewDownWithAlpha(cancelOrderContainer)
-            else -> slideViewUpWithAlpha(cancelOrderContainer)
+        when (order_process_courier_actions.visibility) {
+            View.GONE -> slideViewDownWithAlpha(order_process_courier_actions)
+            else -> slideViewUpWithAlpha(order_process_courier_actions)
         }
     }
 
