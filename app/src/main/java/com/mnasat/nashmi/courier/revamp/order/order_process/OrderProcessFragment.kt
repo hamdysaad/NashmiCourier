@@ -1168,6 +1168,15 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 }
             }
         })
+        orderProcessViewModel.isDriverChanged.observe(viewLifecycleOwner, Observer {
+            if (it != null) {
+                orderProcessViewModel.orderModel?.let { order ->
+                    if (order.id == it) {
+                        orderCenceled()
+                    }
+                }
+            }
+        })
 
         orderProcessViewModel.isStoreCanceled.observe(viewLifecycleOwner, Observer {
             if (it != null) {

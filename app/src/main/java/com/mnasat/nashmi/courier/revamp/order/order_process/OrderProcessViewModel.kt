@@ -96,6 +96,7 @@ class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderPro
     val TAG = OrderProcessViewModel::class.java.simpleName
 
     var isOrderCanceled = signalRService.orderedCanceled
+    var isDriverChanged = signalRService.driverChanged
     var isStoreCanceled = signalRService.storeOrderCanceled
     var closeOrderBySystem = signalRService.closeOrderBySystem
 

@@ -11,6 +11,7 @@ enum class SocketMethodListener(var method: String) {
     ORDERS_HIT_MAP("OrdersHitMap"),
     ORDER_DECLINED("OrderDeclined"),
     ORDERED_DISMISSED("DismissOrder"),
+    DRIVER_CHANGED("OrderDriverChanged"),
     ORDERED_CANCELED("OrderCanceled"),
     STORE_ORDER_CANCELED("StoreOrderCanceled"),
     INVOICE_ISSUED("InvoiceIssued"),
