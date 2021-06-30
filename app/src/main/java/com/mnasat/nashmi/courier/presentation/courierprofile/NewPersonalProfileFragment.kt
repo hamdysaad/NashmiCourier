@@ -1,8 +1,10 @@
 package com.mnasat.nashmi.courier.presentation.courierprofile
 
 
+import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.Observer
 import base.shgardi.basestructure.base.BaseFragment
 import base.shgardi.basestructure.base.authentication.ProfilePref
@@ -12,6 +14,8 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentPersonalProfileNewBinding
 import com.mnasat.nashmi.courier.presentation.authentications.ChangePasswordActivity
 import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.authentications.ChangeCourierPhoneActivity
+import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 import com.mnasat.nashmi.courier.presentation.utiles.setAppViewDirection
 import com.mnasat.nashmi.courier.presentation.utiles.setImage
 import org.koin.android.ext.android.inject
@@ -31,19 +35,10 @@ class NewPersonalProfileFragment : BaseFragment<FragmentPersonalProfileNewBindin
         binding.root.layoutDirection = setAppViewDirection()
 
         binding.newPersonalProfileFragment = this@NewPersonalProfileFragment
-        val user = profilePref.getUserInfo()
-        binding.user = user
-
-        binding.etFullName.text = user.name
-        binding.etEmail.text = user.email
-        binding.tvIdNumber.text = user.nationalId
-        binding.tvLicenceNo.text = user.licenseNumber
-        binding.tvGenderType.text = user.gender
-
-        binding.tvPhoneNumberChange.text = user.phoneNumber
+        bindViews()
 
         binding.containerPhoneProfile.setOnClickListener {
-            startActivity(Intent(requireActivity(), ChangePhoneActivity::class.java))
+            startforResult.launch(Intent(requireActivity(), ChangeCourierPhoneActivity::class.java))
         }
         binding.containerPasswordProfile.setOnClickListener {
             startActivity(Intent(requireActivity(), ChangePasswordActivity::class.java))
@@ -56,7 +51,8 @@ class NewPersonalProfileFragment : BaseFragment<FragmentPersonalProfileNewBindin
             hideDialogLoading()
             when (it.status) {
                 Status.SUCCESS -> {
-                    binding.tvAddress.text = "${getString(R.string.ksa)}, ${it.data?.driverAreaCity?.city}, ${it.data?.driverAreaCity?.area}"
+                    binding.tvAddress.text =
+                        "${getString(R.string.ksa)}, ${it.data?.driverAreaCity?.city}, ${it.data?.driverAreaCity?.area}"
                 }
                 Status.LOADING -> {
                     showDialogLoading()
@@ -66,13 +62,44 @@ class NewPersonalProfileFragment : BaseFragment<FragmentPersonalProfileNewBindin
             }
         })
 
-        setImage(user.profilePictureUrl, binding.ivProfilePicture, requireContext())
 
         binding.cardImagesValid.setOnClickListener {
             MainActivity.instance?.navController?.navigate(R.id.newCardsFragment)
         }
 
 
+    }
+
+    private fun bindViews() {
+        val user = profilePref.getUserInfo()
+        binding.user = user
+
+        binding.etFullName.text = user.name
+        binding.etEmail.text = user.email
+        binding.tvIdNumber.text = user.nationalId
+        binding.tvLicenceNo.text = user.licenseNumber
+        binding.tvGenderType.text = user.gender?.let { getTranslatedGender(it) }
+        setImage(user.profilePictureUrl, binding.ivProfilePicture, requireContext())
+
+        binding.tvPhoneNumberChange.text = user.phoneNumber
+    }
+
+    val startforResult =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+            if (it.resultCode == Activity.RESULT_OK) {
+                bindViews()
+            }
+        }
+
+    private fun getTranslatedGender(gender: String): String {
+        return if (getAppLanguage().contains("ar")) {
+            if (gender.equals("male", true))
+                "ذكر"
+            else
+                "أنثي"
+
+        } else
+            gender
     }
 
     override fun onResume() {

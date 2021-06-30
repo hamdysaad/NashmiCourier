@@ -25,6 +25,14 @@
 		"api_key":"CgB6e3x9Sqeq6Gc77vR0UpcF2xPY19RGGbJvTeno2T5gTg6onfwTKJkDrW0+6ux1t9QcQX8H7CC1hb9knv2tFKzX",
 		"package_name":"com.mnasat.nashmi.courier"
 	},
+	"oauth_client":{
+		"client_id":"104175219",
+		"client_type":1
+	},
+	"app_info":{
+		"app_id":"104175219",
+		"package_name":"com.mnasat.nashmi.courier"
+	},
 	"service":{
 		"analytics":{
 			"collector_url":"datacollector-dre.dt.hicloud.com,datacollector-dre.dt.dbankcloud.cn",
@@ -42,23 +50,63 @@
 		}
 	},
 	"region":"DE",
-	"configuration_version":"2.0",
+	"configuration_version":"3.0",
 	"appInfos":[
 		{
-			"package_name":"com.mnasat.nashmi.courier",
-			"app_id":"104175219"
-		},
-		{
 			"package_name":"com.shgardi.partner",
-			"app_id":"103845081"
+			"client":{
+				"app_id":"103845081"
+			},
+			"app_info":{
+				"package_name":"com.shgardi.partner",
+				"app_id":"103845081"
+			},
+			"oauth_client":{
+				"client_type":1,
+				"client_id":"103845081"
+			}
 		},
 		{
 			"package_name":"com.mnasat.nashmi",
-			"app_id":"103750871"
+			"client":{
+				"app_id":"103750871"
+			},
+			"app_info":{
+				"package_name":"com.mnasat.nashmi",
+				"app_id":"103750871"
+			},
+			"oauth_client":{
+				"client_type":1,
+				"client_id":"103750871"
+			}
+		},
+		{
+			"package_name":"com.mnasat.nashmi.courier",
+			"client":{
+				"app_id":"104175219"
+			},
+			"app_info":{
+				"package_name":"com.mnasat.nashmi.courier",
+				"app_id":"104175219"
+			},
+			"oauth_client":{
+				"client_type":1,
+				"client_id":"104175219"
+			}
 		},
 		{
 			"package_name":"com.example.shgardibase",
-			"app_id":"103858093"
+			"client":{
+				"app_id":"103858093"
+			},
+			"app_info":{
+				"package_name":"com.example.shgardibase",
+				"app_id":"103858093"
+			},
+			"oauth_client":{
+				"client_type":1,
+				"client_id":"103858093"
+			}
 		}
 	]
 }
