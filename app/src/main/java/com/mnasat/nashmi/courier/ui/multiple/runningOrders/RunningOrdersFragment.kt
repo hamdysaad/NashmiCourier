@@ -32,7 +32,8 @@ import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import timber.log.Timber
 
 
-class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAdapter.OnOrderClickListener {
+class RunningOrdersFragment : BaseFragment(), FragmentLifecycle,
+    RunningOrdersAdapter.OnOrderClickListener {
 
 
     val chatUnreadMessagesEventSingle by inject<ChatUnreadMessagesEventSingle>()
@@ -46,12 +47,15 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     private lateinit var adapter: RunningOrdersAdapter
 
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
-                              savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
 
-        startForResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()){
-            getRunningOrders()
-        }
+        startForResult =
+            registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+                getRunningOrders()
+            }
 
         return inflater.inflate(R.layout.fragment_running_orders, container, false)
     }
@@ -92,6 +96,9 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
         runningOrderVM.orderCanceled.observe(viewLifecycleOwner, Observer {
             getRunningOrders()
         })
+        runningOrderVM.driverChanged.observe(viewLifecycleOwner, Observer {
+            getRunningOrders()
+        })
 
         runningOrderVM.errorMessage.observe(viewLifecycleOwner, Observer {
             swipeRefreshLayout.isRefreshing = false
@@ -100,12 +107,12 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
 
         runningOrderVM.newRunningOrdersLiveData.observe(viewLifecycleOwner, Observer {
 
-            when(it.status){
+            when (it.status) {
 
                 Status.LOADING -> swipeRefreshLayout.isRefreshing = false
 
                 Status.SUCCESS -> {
-                    if (it.data?.response?.isEmpty() == true ) {
+                    if (it.data?.response?.isEmpty() == true) {
                         displayNoRunningOrders()
                         return@Observer
                     }
@@ -139,7 +146,13 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
 
     private fun initAdapter() {
         try {
-            adapter = RunningOrdersAdapter(orders, requireContext(), chatUnreadMessagesEventSingle ,  viewLifecycleOwner , this)
+            adapter = RunningOrdersAdapter(
+                orders,
+                requireContext(),
+                chatUnreadMessagesEventSingle,
+                viewLifecycleOwner,
+                this
+            )
             val rvRecent = rvRunningOrders as AnimatedRecyclerView
             rvRecent.adapter = adapter
             adapter.notifyDataSetChanged()
@@ -196,7 +209,7 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     }
 
     override fun onClickBill(pos: Int) {
-        if (orders[pos].orderType == OrderType.FOOD.type){
+        if (orders[pos].orderType == OrderType.FOOD.type) {
             (activity as MainActivity).navigateToOrderDetailsActivity(orders[pos].id ?: "", true)
             return
         }
@@ -228,12 +241,14 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle, RunningOrdersAd
     private fun registerMessageBroadcastReceiver(b: Boolean = true) {
 
         if (!b) {
-            LocalBroadcastManager.getInstance(requireContext()).unregisterReceiver(messageRecieveBroadcast)
+            LocalBroadcastManager.getInstance(requireContext())
+                .unregisterReceiver(messageRecieveBroadcast)
             return
         }
 
 
-        LocalBroadcastManager.getInstance(requireContext()).registerReceiver(messageRecieveBroadcast, IntentFilter(NotificationType.CHAT_MESSAGE))
+        LocalBroadcastManager.getInstance(requireContext())
+            .registerReceiver(messageRecieveBroadcast, IntentFilter(NotificationType.CHAT_MESSAGE))
 
 
     }

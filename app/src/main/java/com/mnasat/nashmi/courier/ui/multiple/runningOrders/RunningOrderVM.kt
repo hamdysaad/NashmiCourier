@@ -32,6 +32,7 @@ class RunningOrderVM(signalRService: SignalRService ,  val repo : MainFragmentRe
     val receiveMessage = signalRService.receiveMessage
 
     val orderCanceled = signalRService.orderedCanceled
+    val driverChanged = signalRService.driverChanged
 
     fun getNewRunningOrders() {
 
