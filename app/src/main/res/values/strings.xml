@@ -678,6 +678,7 @@
     <string name="final_withdrawal_amount">Final withdrawal amount</string>
     <string name="confirm_withdrawal">Confirm withdrawal</string>
     <string name="stc_wallet_no">Stc Wallet number</string>
+    <string name="driver_changed">The order details are changed, and you can’t proceed with it now.</string>
 
 </resources>
 

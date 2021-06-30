@@ -24,6 +24,7 @@ import com.mnasat.nashmi.courier.ui.activity.main.MainActivity
 import com.mnasat.nashmi.courier.ui.fragment.chat.ChatUnreadMessagesEventSingle
 import com.mnasat.nashmi.courier.ui.multiple.other.FragmentLifecycle
 import com.mnasat.nashmi.courier.utilis.NotificationType
+import com.mnasat.nashmi.courier.utilis.doToast
 import com.mnasat.nashmi.courier.utilis.goToWhatsappIfNotInContacts
 import com.mnasat.nashmi.courier.utilis.makeCall
 import kotlinx.android.synthetic.main.fragment_running_orders.*
@@ -94,9 +95,11 @@ class RunningOrdersFragment : BaseFragment(), FragmentLifecycle,
         })
 
         runningOrderVM.orderCanceled.observe(viewLifecycleOwner, Observer {
+            doToast(requireContext(), getString(R.string.order_cancelled))
             getRunningOrders()
         })
         runningOrderVM.driverChanged.observe(viewLifecycleOwner, Observer {
+            doToast(requireContext(), getString(R.string.driver_changed))
             getRunningOrders()
         })
 

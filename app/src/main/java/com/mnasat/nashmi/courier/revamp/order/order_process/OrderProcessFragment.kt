@@ -1172,6 +1172,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             if (it != null) {
                 orderProcessViewModel.orderModel?.let { order ->
                     if (order.id == it) {
+                        doToast(requireContext(), getString(R.string.order_cancelled))
                         orderCenceled()
                     }
                 }
