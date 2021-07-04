@@ -440,6 +440,9 @@
     <string name="confirm_withdrawal">Confirm withdrawal</string>
     <string name="stc_wallet_no">Stc Wallet number</string>
     <string name="there_are_no_notification">There are no notifications</string>
+    <string name="how_open_bank_account"> How to open a bank Ahli account </string>
+    <string name="open_bank_account">Open a bank Ahli account </string>
+
 
 </resources>
 

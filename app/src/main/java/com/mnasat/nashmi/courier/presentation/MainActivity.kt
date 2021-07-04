@@ -562,9 +562,13 @@ open class MainActivity : BaseActivity(),
                         restartApp(this)
                     }
                     ERROR -> {
-                        doToast(baseContext,getText(R.string.server_error).toString(),Toast.LENGTH_SHORT)
+                        doToast(
+                            baseContext,
+                            getText(R.string.server_error).toString(),
+                            Toast.LENGTH_SHORT
+                        )
                     }
-                    else->{
+                    else -> {
                         // TODO: 6/23/2021  add loading
                     }
                 }
@@ -861,7 +865,8 @@ open class MainActivity : BaseActivity(),
         clChangeLang = headerView.findViewById(R.id.cl_change_language_menu_header)
         clNameHeader = headerView.findViewById(R.id.clNameHeader) //Todo() George
         badge_update = headerView.findViewById(R.id.badge_update) //Todo() George
-        badge_update?.visibility = if (profilePref.oldUserNeedUpdate == true) View.VISIBLE else View.GONE
+        badge_update?.visibility =
+            if (profilePref.oldUserNeedUpdate == true) View.VISIBLE else View.GONE
 
         btnOpenIdentity?.setOnClickListener {
             if (drawerLayout.isDrawerOpen(GravityCompat.START))
@@ -919,18 +924,17 @@ open class MainActivity : BaseActivity(),
 
     private fun observeProfileInfo() {
         mainActivityViewModel.profileInfoLiveData.observe(this, Observer {
-            when (it.status)
-            {
-               Status.SUCCESS->{
-                   it.data?.let { it1 -> updateUi(it1) }
-                   it.data?.let { it1 -> saveLocale(it1) }
-                   it.data?.let { it1 -> initIntercom(it1) }
-                   it.data?.phoneNumber?.let { it1 -> checkPhoneNumberWithPassword(it1) }
-               }
-                ERROR ->{
-                    doToast(this,getText(R.string.anErrorOccured).toString(),Toast.LENGTH_SHORT)
+            when (it.status) {
+                Status.SUCCESS -> {
+                    it.data?.let { it1 -> updateUi(it1) }
+                    it.data?.let { it1 -> saveLocale(it1) }
+                    it.data?.let { it1 -> initIntercom(it1) }
+                    it.data?.phoneNumber?.let { it1 -> checkPhoneNumberWithPassword(it1) }
                 }
-                LOADING ->{
+                ERROR -> {
+                    doToast(this, getText(R.string.anErrorOccured).toString(), Toast.LENGTH_SHORT)
+                }
+                LOADING -> {
 
                 }
                 EMPTY -> TODO()
@@ -1217,6 +1221,37 @@ open class MainActivity : BaseActivity(),
                 } else
                     startActivity(Intent(this, NoInternetConnection::class.java))
             }
+
+            R.id.nav_how_open_bank_account -> {
+                when {
+                    NetworkingUtils.isNetworkConnected -> openWebViewActivity(
+                        VIDEO_OPEN_AHLY_BANK_ACCOUNT_TUTORIAL,
+                        getString(R.string.how_open_bank_account),
+                        this
+                    )
+                    else -> Toast.makeText(
+                        this,
+                        getString(R.string.no_internet),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+
+            R.id.nav_open_bank_account_online -> {
+                when {
+                    NetworkingUtils.isNetworkConnected -> openWebViewActivity(
+                        VIDEO_OPEN_AHLY_BANK_ACCOUNT_online,
+                        getString(R.string.how_open_bank_account),
+                        this
+                    )
+                    else -> Toast.makeText(
+                        this,
+                        getString(R.string.no_internet),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+
 
             R.id.nav_use_application -> {
                 when {

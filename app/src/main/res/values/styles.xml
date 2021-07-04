@@ -24,6 +24,7 @@
     <style name="AppTheme.Drawer">
         <item name="textSize">@dimen/_14ssp</item>
         <item name="android:textStyle">bold</item>
+        <item name="android:ellipsize">end</item>
     </style>
 
     <style name="AppTheme.NoActionBar">

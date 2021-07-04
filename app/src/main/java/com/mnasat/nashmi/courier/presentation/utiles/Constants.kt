@@ -8,6 +8,9 @@ const val TRANSFER_DONE = "TRANSFER_DONE"
 const val TRANSFER_FAILED = "TRANSFER_FAILED"
 
 const val VIDEO_TUTORIAL_URL = "https://www.youtube.com/embed/YzusXluClvo?rel=0"
+const val VIDEO_OPEN_AHLY_BANK_ACCOUNT_TUTORIAL = "https://www.youtube.com/embed/Kk5BpF3n5H0"
+const val VIDEO_OPEN_AHLY_BANK_ACCOUNT_online = "https://new.alahlionline.com/account-opening/#/registration/onlineAccountOpening-personal"
+
 const val APPLY_TAWAKKALNA_URL = "https://permit.shgardi.app/"
 
 

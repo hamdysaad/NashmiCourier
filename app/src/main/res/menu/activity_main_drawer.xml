@@ -22,6 +22,16 @@
             android:title="@string/wallet" />
 
         <item
+            android:id="@+id/nav_how_open_bank_account"
+            android:icon="@drawable/open_bank_account_tutorial"
+            android:title="@string/how_open_bank_account" />
+
+        <item
+            android:id="@+id/nav_open_bank_account_online"
+            android:icon="@drawable/open_bank_account_online"
+            android:title="@string/open_bank_account" />
+
+        <item
             android:id="@+id/nav_bank"
             android:icon="@drawable/menu_bank"
             android:title="@string/bank_account" />

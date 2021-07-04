@@ -471,5 +471,8 @@
     <string name="stc_wallet_no">رقم محفظة stc</string>
     <string name="confirm_withdrawal">تأكيد السحب</string>
     <string name="there_are_no_notification">لا يوجد اشعارات</string>
+    <string name="how_open_bank_account"> طريقة فتح حساب في البنك الأهلي  </string>
+    <string name="open_bank_account"> فتح حساب في البنك الأهلي</string>
+
 
 </resources>
