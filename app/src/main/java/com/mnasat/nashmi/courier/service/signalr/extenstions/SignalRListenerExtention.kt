@@ -33,7 +33,7 @@ fun SignalRService.initialListener() {
     orderReassignedBySupport()
     receiveListQueue()
     removeOrderFromListQueue()
-   // itemAddedToListQueue()
+    // itemAddedToListQueue()
     addToOrderQueue()
     addToHitMap()
     userOrderDeliveredConfirmation()
@@ -70,7 +70,6 @@ private fun SignalRService.orderReceived() {
         }
 
 
-
     })
 }
 
@@ -78,9 +77,11 @@ private fun SignalRService.receiveMessage() {
     subscribe<JsonObject>(SocketMethodListener.RECEIVE_MESSAGE.method, Action1 {
         try {
             Timber.e("$SOCKET_TAG RECEIVE_MESSAGE listener=$it")
-            val messageResponse = Gson().fromJson(it.toString() , MessageResponse::class.java)
+            val messageResponse = Gson().fromJson(it.toString(), MessageResponse::class.java)
             receiveMessage.postValue(messageResponse)
-        }catch (ex : Exception){ex.printStackTrace()}
+        } catch (ex: Exception) {
+            ex.printStackTrace()
+        }
 
 
     })
@@ -90,11 +91,11 @@ private fun SignalRService.driverAcceptedOrder() {
 
     subscribe<Boolean?>(SocketMethodListener.DRIVER_ACCEPTED_ORDER.method, Action1 {
 
-        Timber.e( "DRIVER_ACCEPTED_ORDER listener=$it")
+        Timber.e("DRIVER_ACCEPTED_ORDER listener=$it")
 
         try {
-            driverAcceptedOrder.postValue( Resource.success(it))
-        }catch (ex : Exception){
+            driverAcceptedOrder.postValue(Resource.success(it))
+        } catch (ex: Exception) {
             ex.printStackTrace()
             driverAcceptedOrder.postValue(Resource.error(ex.message))
         }
@@ -108,10 +109,10 @@ private fun SignalRService.orderStatusUpdated() {
 
         try {
             Gson().fromJson<OrderModel>(it, OrderModel::class.java)?.let { orderModel ->
-                orderStatusUpdated.postValue( Resource.success(orderModel))
+                orderStatusUpdated.postValue(Resource.success(orderModel))
             }
 
-        }catch (ex : Exception){
+        } catch (ex: Exception) {
             ex.printStackTrace()
             orderStatusUpdated.postValue(Resource.error(ex.message))
         }
@@ -127,24 +128,39 @@ private fun SignalRService.orderHitMap() {
 
 private fun SignalRService.orderDecline() {
     subscribe<JsonObject>(SocketMethodListener.ORDER_DECLINED.method, Action1 {
-        Timber.e( "ORDER_DECLINED listener = $it")
+        Timber.e("ORDER_DECLINED listener = $it")
         orderDecline.onNext(it)
     })
 }
 
 private fun SignalRService.orderDismissed() {
     subscribe<Any>(SocketMethodListener.ORDERED_DISMISSED.method, Action1 {
-        Timber.e("$SOCKET_TAG ${SocketMethodListener.ORDERED_DISMISSED.method} listener = ${Gson().toJson(it)}")
-        if(it is String)
+        Timber.e(
+            "$SOCKET_TAG ${SocketMethodListener.ORDERED_DISMISSED.method} listener = ${
+                Gson().toJson(
+                    it
+                )
+            }"
+        )
+        if (it is String)
             orderDismissed.postValue(it)
 
     })
 }
+
 private fun SignalRService.driverChanged() {
-    subscribe<Any>(SocketMethodListener.DRIVER_CHANGED.method, Action1 {
-        Timber.e("$SOCKET_TAG ${SocketMethodListener.DRIVER_CHANGED.method} listener = ${Gson().toJson(it)}")
-        if(it is String)
-            driverChanged.postValue(it)
+    subscribe<JsonObject>(SocketMethodListener.DRIVER_CHANGED.method, Action1 {
+        Timber.e(
+            "$SOCKET_TAG ${SocketMethodListener.DRIVER_CHANGED.method} listener = ${
+                Gson().toJson(
+                    it
+                )
+            }"
+        )
+
+        it ?: return@Action1
+
+        driverChanged.postValue(it.get("orderId")?.asString)
 
     })
 }
@@ -153,7 +169,7 @@ private fun SignalRService.orderedCanceled() {
     subscribe<Any>(SocketMethodListener.ORDERED_CANCELED.method, Action1 {
         Timber.e("$SOCKET_TAG ORDERED_CANCELED listener=$it")
 
-        if(it is String){
+        if (it is String) {
             orderedCanceled.postValue(it)
         }
 
@@ -167,26 +183,27 @@ private fun SignalRService.storeOrderCanceled() {
 
         try {
 
-            if(it is String){
+            if (it is String) {
                 storeOrderCanceled.postValue(it)
             }
 
-        }catch (ex: Exception){
+        } catch (ex: Exception) {
             ex.printStackTrace()
         }
 
     })
 }
+
 private fun SignalRService.orderDropOffUpdated() {
     subscribe<Any>(SocketMethodListener.ORDER_DROP_OFF_UPDATED.method, Action1 {
 
         Timber.e("$SOCKET_TAG ${SocketMethodListener.ORDER_DROP_OFF_UPDATED.method} listener=$it")
 
         try {
-            if(it is LinkedTreeMap<* , *>)
+            if (it is LinkedTreeMap<*, *>)
                 orderDropOffUpdated.postValue(it["orderId"]?.toString())
 
-        }catch (ex: Exception){
+        } catch (ex: Exception) {
             ex.printStackTrace()
         }
 
@@ -199,9 +216,9 @@ private fun SignalRService.invoiceIssued() {
         Timber.e("$SOCKET_TAG ${SocketMethodListener.INVOICE_ISSUED.method} listener=$it")
 
         try {
-            invoiceIssued.postValue( Resource.success(it))
+            invoiceIssued.postValue(Resource.success(it))
 
-        }catch (ex : Exception){
+        } catch (ex: Exception) {
             ex.printStackTrace()
             invoiceIssued.postValue(Resource.error(ex.message))
         }
@@ -210,7 +227,7 @@ private fun SignalRService.invoiceIssued() {
 
 private fun SignalRService.invoiceIssuedUpdated() {
     subscribe<JsonObject>(SocketMethodListener.INVOICE_ISSUED_UPDATED.method, Action1 {
-        Timber.e( "INVOICE_ISSUED_UPDATED listener = $it")
+        Timber.e("INVOICE_ISSUED_UPDATED listener = $it")
         invoiceIssuedUpdated.onNext(it)
     })
 }
@@ -221,11 +238,11 @@ private fun SignalRService.closeOrderBySystem() {
         Timber.e("$SOCKET_TAG ${SocketMethodListener.CLOSE_ORDER_BY_SYSTEM.method} listener=$it")
 
         try {
-            if(it is String){
+            if (it is String) {
                 closeOrderBySystem.postValue(it)
             }
 
-        }catch (ex : Exception){
+        } catch (ex: Exception) {
             ex.printStackTrace()
         }
 
@@ -250,12 +267,18 @@ private fun SignalRService.removeOrderFromListQueue() {
     subscribe<Any>(SocketMethodListener.REMOVE_ORDER_FROM_LIST_QUEUE.method, Action1 {
 
         try {
-            Timber.e("$SOCKET_TAG ${SocketMethodListener.REMOVE_ORDER_FROM_LIST_QUEUE.method} listener = ${Gson().toJson(it)}")
-            if(it is LinkedTreeMap<* , *>) {
+            Timber.e(
+                "$SOCKET_TAG ${SocketMethodListener.REMOVE_ORDER_FROM_LIST_QUEUE.method} listener = ${
+                    Gson().toJson(
+                        it
+                    )
+                }"
+            )
+            if (it is LinkedTreeMap<*, *>) {
                 removeOrderFromListQueue.postValue(it["orderId"]?.toString())
                 return@Action1
             }
-        }catch (ex : Exception){
+        } catch (ex: Exception) {
             ex.printStackTrace()
         }
 
@@ -302,7 +325,7 @@ private fun SignalRService.addToHitMap() {
             val longitude = it.get("longitude").asDouble
 
             addToHitMap.postValue(mutableMapOf(orderId to LatLng(latitude, longitude)))
-        }catch (ex: Exception) {
+        } catch (ex: Exception) {
             ex.printStackTrace()
         }
 
@@ -313,13 +336,19 @@ fun SignalRService.subscribeConnectionInfo() {
 
     subscribe(SocketMethodListener.CONNECTION_INFO.method, Action1 { infoObject: JsonObject? ->
 
-        Timber.e("$SOCKET_TAG ${SocketMethodListener.CONNECTION_INFO.method} ${Gson().toJson(infoObject)}")
+        Timber.e(
+            "$SOCKET_TAG ${SocketMethodListener.CONNECTION_INFO.method} ${
+                Gson().toJson(
+                    infoObject
+                )
+            }"
+        )
 
         try {
             SignalRService.connectionId = infoObject?.get("connectionId")!!.asString
-            Log.d("TestingConnectionId ", "signal r listeners id = "+ SignalRService.connectionId)
+            Log.d("TestingConnectionId ", "signal r listeners id = " + SignalRService.connectionId)
 
-        }catch (ex : Exception){
+        } catch (ex: Exception) {
             ex.printStackTrace()
 //            openSocket()
         }
@@ -362,38 +391,39 @@ fun SignalRService.subscribeSocketError() {
 
 //        val errorType = infoObject.get("errorType").asInt
 //        if (errorType == INVALID_TOKEN) {
-           /* GlobalScope.launch(Dispatchers.Main) {
-                refreshAccessToken()
-                openSocket()
+        /* GlobalScope.launch(Dispatchers.Main) {
+             refreshAccessToken()
+             openSocket()
 
-            }*/
+         }*/
 //        }
     })
 }
- fun SignalRService.removeAllMethod() {
 
-     remove(SocketMethodListener.RECEIVED_ORDER.method)
-     remove(SocketMethodListener.RECEIVE_MESSAGE.method)
-     remove(SocketMethodListener.DRIVER_ACCEPTED_ORDER.method)
-     remove(SocketMethodListener.CONNECTION_INFO.method)
-     remove(SocketMethodListener.ORDER_STATUS_UPDATED.method)
-     remove(SocketMethodListener.ORDERS_HIT_MAP.method)
-     remove(SocketMethodListener.ORDER_DECLINED.method)
-     remove(SocketMethodListener.ORDERED_DISMISSED.method)
-     remove(SocketMethodListener.ORDERED_CANCELED.method)
-     remove(SocketMethodListener.STORE_ORDER_CANCELED.method)
-     remove(SocketMethodListener.INVOICE_ISSUED.method)
-     remove(SocketMethodListener.INVOICE_ISSUED_UPDATED.method)
-     remove(SocketMethodListener.CLOSE_ORDER_BY_SYSTEM.method)
-     remove(SocketMethodListener.ORDER_REASSIGNED_BY_SUPPORT.method)
-     remove(SocketMethodListener.RECEIVE_LIST_QUEUE.method)
-     remove(SocketMethodListener.REMOVE_ORDER_FROM_LIST_QUEUE.method)
-     //remove(SocketMethodListener.ITEM_ADDED_TO_LIST_QUEUE.method)
-     remove(SocketMethodListener.ADD_TO_ORDER_QUEUE.method)
-     remove(SocketMethodListener.ADD_TO_HIT_MAP.method)
-     remove(SocketMethodListener.SOCKET_ERROR.method)
-     remove(SocketMethodListener.USER_ORDER_DELIVERED_CONFIRMATION.method)
-     remove(SocketMethodListener.USER_ORDER_PAYMENT_TYPE_UPDATED.method)
-     remove(SocketMethodListener.USER_ORDER__PAID_CONFIRMATION.method)
+fun SignalRService.removeAllMethod() {
+
+    remove(SocketMethodListener.RECEIVED_ORDER.method)
+    remove(SocketMethodListener.RECEIVE_MESSAGE.method)
+    remove(SocketMethodListener.DRIVER_ACCEPTED_ORDER.method)
+    remove(SocketMethodListener.CONNECTION_INFO.method)
+    remove(SocketMethodListener.ORDER_STATUS_UPDATED.method)
+    remove(SocketMethodListener.ORDERS_HIT_MAP.method)
+    remove(SocketMethodListener.ORDER_DECLINED.method)
+    remove(SocketMethodListener.ORDERED_DISMISSED.method)
+    remove(SocketMethodListener.ORDERED_CANCELED.method)
+    remove(SocketMethodListener.STORE_ORDER_CANCELED.method)
+    remove(SocketMethodListener.INVOICE_ISSUED.method)
+    remove(SocketMethodListener.INVOICE_ISSUED_UPDATED.method)
+    remove(SocketMethodListener.CLOSE_ORDER_BY_SYSTEM.method)
+    remove(SocketMethodListener.ORDER_REASSIGNED_BY_SUPPORT.method)
+    remove(SocketMethodListener.RECEIVE_LIST_QUEUE.method)
+    remove(SocketMethodListener.REMOVE_ORDER_FROM_LIST_QUEUE.method)
+    //remove(SocketMethodListener.ITEM_ADDED_TO_LIST_QUEUE.method)
+    remove(SocketMethodListener.ADD_TO_ORDER_QUEUE.method)
+    remove(SocketMethodListener.ADD_TO_HIT_MAP.method)
+    remove(SocketMethodListener.SOCKET_ERROR.method)
+    remove(SocketMethodListener.USER_ORDER_DELIVERED_CONFIRMATION.method)
+    remove(SocketMethodListener.USER_ORDER_PAYMENT_TYPE_UPDATED.method)
+    remove(SocketMethodListener.USER_ORDER__PAID_CONFIRMATION.method)
 
 }

@@ -1171,7 +1171,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         orderProcessViewModel.isDriverChanged.observe(viewLifecycleOwner, Observer {
             if (it != null) {
                 orderProcessViewModel.orderModel?.let { order ->
-                    if (order.id == it) {
+                    if (order.id == it.orEmpty()) {
                         doToast(requireContext(), getString(R.string.driver_changed))
                         orderCenceled()
                     }
