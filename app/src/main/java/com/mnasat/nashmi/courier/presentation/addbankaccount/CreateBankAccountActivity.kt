@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.presentation.addbankaccount
 
-import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -16,15 +15,13 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.requests.CreateBankAccountRequest
 import com.mnasat.nashmi.courier.domain.models.responses.BanksList
 import com.mnasat.nashmi.courier.domain.models.responses.CurrenciesResponse
-import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.banklist.BanksListDialog
-import com.mnasat.nashmi.courier.presentation.bankaccountlist.CREATE_BANK_ACCOUNT_REQUEST_CODE
-import com.mnasat.nashmi.courier.presentation.currency.SelectCurrencyDialog
-import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.currency.CurrencyViewModel
+import com.mnasat.nashmi.courier.presentation.currency.SelectCurrencyDialog
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import dmax.dialog.SpotsDialog
+import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_create_bank_account.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
@@ -44,19 +41,13 @@ class CreateBankAccountActivity : BaseActivity(), View.OnClickListener,
     private var banksList: ArrayList<BanksList> = ArrayList()
     private var bankId = ""
     var selectedItemInAdapter = ""
-    private var dialog: AlertDialog? = null
     private var selectedCurrencyItem = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_create_bank_account)
-
         mainContainerBank.layoutDirection = setAppViewDirection()
-        dialog = SpotsDialog.Builder().setCancelable(false).setTheme(R.style.CustomSpotDialog)
-            .setContext(this).build()
-
         etBankName.inputType = InputType.TYPE_NULL
-
         getCurrencies()
         if (NetworkingUtils.isNetworkConnected) {
             bankAccountViewModel.getBanksList()
@@ -163,7 +154,6 @@ class CreateBankAccountActivity : BaseActivity(), View.OnClickListener,
     }
 
     private fun handleCreateBankAccountSuccessfully() {
-        dialog?.dismiss()
         hideDialogLoading()
         setResult(RESULT_OK,intent)
         finish()
@@ -182,7 +172,7 @@ class CreateBankAccountActivity : BaseActivity(), View.OnClickListener,
 
         }.apply {
             if (NetworkingUtils.isNetworkConnected) {
-                dialog?.show()
+               // dialog?.show()
                 bankAccountViewModel.createBankAccount(request)
             } else
                 startActivity(Intent(baseContext, NoInternetConnection::class.java))

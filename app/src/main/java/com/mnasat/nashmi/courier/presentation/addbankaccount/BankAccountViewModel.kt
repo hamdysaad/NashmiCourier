@@ -28,6 +28,11 @@ class BankAccountViewModel(private val bankAccountRepo: BankAccountRepo) : ViewM
 
 
     fun createBankAccount(request: CreateBankAccountRequest) {
+        createBankAccountLiveData.postValue(
+            Resource(
+                status = Status.LOADING
+            )
+        )
         CoroutineScope(Dispatchers.IO).launch {
             val createBankAccountResponse = bankAccountRepo.createBankAccountAsync(request).await()
 
@@ -78,30 +83,28 @@ class BankAccountViewModel(private val bankAccountRepo: BankAccountRepo) : ViewM
     }
 
 
-
-
-fun setPrimaryBankAccount(bankId: String) {
-    val request = SetBankAccAsPrimaryModel(bankId)
-    CoroutineScope(Dispatchers.IO).launch {
-        val setBankAccountAsPrimaryResponse =
-            bankAccountRepo.setPrimaryBankAccountAsync(request).await()
-        if (setBankAccountAsPrimaryResponse.status.equals(STATUS_SUCCESS, true))
-            setBankAccountAsPrimaryLiveData.postValue(
-                Resource(
-                    status = Status.SUCCESS,
-                    data = setBankAccountAsPrimaryResponse.response
+    fun setPrimaryBankAccount(bankId: String) {
+        val request = SetBankAccAsPrimaryModel(bankId)
+        CoroutineScope(Dispatchers.IO).launch {
+            val setBankAccountAsPrimaryResponse =
+                bankAccountRepo.setPrimaryBankAccountAsync(request).await()
+            if (setBankAccountAsPrimaryResponse.status.equals(STATUS_SUCCESS, true))
+                setBankAccountAsPrimaryLiveData.postValue(
+                    Resource(
+                        status = Status.SUCCESS,
+                        data = setBankAccountAsPrimaryResponse.response
+                    )
                 )
-            )
-        else
-            setBankAccountAsPrimaryLiveData.postValue(
-                Resource(
-                    status = Status.SUCCESS,
-                    message = setBankAccountAsPrimaryResponse.message
+            else
+                setBankAccountAsPrimaryLiveData.postValue(
+                    Resource(
+                        status = Status.SUCCESS,
+                        message = setBankAccountAsPrimaryResponse.message
+                    )
                 )
-            )
 
+        }
     }
-}
 
     fun getBankAccounts() {
         Timber.d("getting bank accounts")

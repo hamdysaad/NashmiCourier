@@ -83,7 +83,7 @@
     <fragment
         android:id="@+id/confirmTransactionFragment"
         android:name="com.mnasat.nashmi.courier.presentation.wallettransactions.ConfirmTransactionFragment"
-        android:label="fragment_confirm_transaction"
+        android:label="@string/confirm_withdrawal"
         tools:layout="@layout/fragment_confirm_transaction" />
 
 

@@ -35,7 +35,7 @@ class ChatViewModel(val repo: ChatFragmentRepo) : ViewModel() {
 
         it ?: return@switchMap MutableLiveData<Message>(null)
 
-        Timber.e("receiveMessage ${it}")
+        Timber.e("receiveMessage $it")
 
         val msgResponse = it
 
@@ -67,28 +67,10 @@ class ChatViewModel(val repo: ChatFragmentRepo) : ViewModel() {
 
         request.connectionId = SignalRService().getConnId()
         request.isDriver = true
-
         sendChatMessageReq.value = request
 
-
-//        SoundUtils.playSendChatMessageSound()
-//        SignalRService.getInstance()!!.sendMessage(SEND_MESSAGE_GROUP, request)
     }
 
-    fun listenReceiveMessage() {
-        /* SignalRService.getInstance()?.receiveMessage!!.subscribeOn(Schedulers.io())
-                 .observeOn(AndroidSchedulers.mainThread())
-                 .subscribe({
-
-                     Timber.e("receiveMessage ${it}")
-                     val msgResponse = Parser.getChatMessageFromJson(it)
-                     if (orderId == msgResponse.orderId) {
-                         handleReceivedMessage(msgResponse)
-                         messageResponse.postValue(it)
-                     }
-                 })*/
-
-    }
 
     private fun handleGetAllMessages(data: GetChatResponse) {
         val messageItems = data.response
@@ -168,8 +150,7 @@ class ChatViewModel(val repo: ChatFragmentRepo) : ViewModel() {
                 val senderType =
                     if (msgResponse.senderType == ShgardiUserType.DRIVER) Message.TYPE_TEXT_SENT else Message.TYPE_TEXT_RECEIVED
 
-
-                Log.d("TestingMessage ", "viewModel " + msgResponse.senderType)
+                Timber.d("viewModel " + msgResponse.senderType)
                 receivedMessage.postValue(
                     msgResponse.senderName?.let {
                         msgResponse.senderType?.let { it1 ->

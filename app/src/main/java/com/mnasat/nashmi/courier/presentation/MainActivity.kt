@@ -179,7 +179,7 @@ open class MainActivity : BaseActivity(),
             else
                 ibNotification.setImageResource(R.drawable.ic_nav_bell)
 
-            if (destination.id == R.id.myOrdersFragment)
+            if (destination.id in listOf(R.id.myOrdersFragment,R.id.walletFragment))
                 ibNotification.visibility = View.GONE
             else
                 ibNotification.visibility = View.VISIBLE
@@ -318,8 +318,7 @@ open class MainActivity : BaseActivity(),
                                 NOTIFICATION_TYPE,
                                 FastSave.getInstance().getString(NOTIFICATION_TYPE, "")
                             )
-                            Navigation.findNavController(this, R.id.my_nav_host_fragment)
-                                .navigate(R.id.chatFragment, args, null)
+                            navController.navigate(R.id.chat_graph, args, null)
                         }
                     }
 

@@ -45,7 +45,7 @@ class ConfirmTransactionFragment : BaseFragment() {
     val walletVM by sharedViewModel<WalletVM>()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
-                              savedInstanceState: Bundle?): View? {
+                              savedInstanceState: Bundle?): View {
         getPassedArgs()
         observeClaimResponse()
         rootview = inflater.inflate(R.layout.fragment_confirm_transaction, container, false)

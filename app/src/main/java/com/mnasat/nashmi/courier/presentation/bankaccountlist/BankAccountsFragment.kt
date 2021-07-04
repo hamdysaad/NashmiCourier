@@ -2,7 +2,6 @@ package com.mnasat.nashmi.courier.presentation.bankaccountlist
 
 import android.annotation.SuppressLint
 import android.app.Activity
-import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -16,15 +15,17 @@ import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.data_layer.Status.*
+import base.shgardi.basestructure.data_layer.Status.ERROR
+import base.shgardi.basestructure.data_layer.Status.LOADING
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.BankAccountsResponse
 import com.mnasat.nashmi.courier.domain.models.responses.BankItem
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.addbankaccount.BankAccountViewModel
 import com.mnasat.nashmi.courier.presentation.addbankaccount.CreateBankAccountActivity
-import com.mnasat.nashmi.courier.presentation.utiles.*
-import dmax.dialog.SpotsDialog
+import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
+import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import com.mnasat.nashmi.courier.presentation.utiles.setAppViewDirection
 import kotlinx.android.synthetic.main.fragment_bank_accounts.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
@@ -76,7 +77,6 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
     private var bankAccountsAdapter: BankAccountsAdapter? = null
     private var layoutManager: RecyclerView.LayoutManager? = null
     private var bankAccountsList: ArrayList<BankItem> = ArrayList()
-    private var dialog: AlertDialog? = null
 
 
     override fun onCreateView(
@@ -98,9 +98,6 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        dialog = SpotsDialog.Builder().setCancelable(false).setTheme(R.style.CustomSpotDialog)
-            .setContext(activity).build()
-
         activity?.onBackPressedDispatcher?.addCallback(this, onBackPressed = {
             (activity as MainActivity).navController.popBackStack()
             (activity as MainActivity).navController.navigate(R.id.mainFragment)

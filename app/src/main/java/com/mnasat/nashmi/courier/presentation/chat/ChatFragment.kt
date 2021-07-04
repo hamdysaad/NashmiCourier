@@ -12,11 +12,12 @@ import android.os.CountDownTimer
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Base64
-import android.util.Log
 import android.view.*
 import android.widget.Toast
 import androidx.lifecycle.Observer
 import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.ImageHandlerSelection
@@ -26,30 +27,28 @@ import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.socket.recievers.ConnectivityReceiver
-import com.mnasat.nashmi.courier.presentation.models.OrderCancelReason
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
+import com.mnasat.nashmi.courier.domain.models.requests.MessageRequest
+import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.cancelorder.CancelOrderDialog
 import com.mnasat.nashmi.courier.presentation.home.main.MainFragmentViewModel
-import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
-import com.mnasat.nashmi.courier.presentation.utiles.RecordHelper.REQUEST_RECORD_AUDIO_PERMISSION
-import com.mnasat.nashmi.courier.presentation.models.OrderModel
-import com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum
-import com.mnasat.nashmi.courier.presentation.orderdetails.OrderDetailsViewModel
-import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderProcessViewModel
-import com.mnasat.nashmi.courier.base.signalr.SignalRService
-import com.mnasat.nashmi.courier.domain.models.requests.MessageRequest
-import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
 import com.mnasat.nashmi.courier.presentation.models.ChatUnreadMessagesEventSingle
 import com.mnasat.nashmi.courier.presentation.models.Message
+import com.mnasat.nashmi.courier.presentation.models.OrderCancelReason
+import com.mnasat.nashmi.courier.presentation.models.OrderModel
+import com.mnasat.nashmi.courier.presentation.orderdetails.OrderDetailsViewModel
+import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderProcessViewModel
+import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import com.mnasat.nashmi.courier.ui.supportChat.ui.chatFragment.isSwipingLeftOrRight
-import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.presentation.utiles.Config.MAX_VOICE_NOTE
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTimer
 import com.mnasat.nashmi.courier.presentation.utiles.PermissionsUtils.hasRecordPermission
 import com.mnasat.nashmi.courier.presentation.utiles.PermissionsUtils.requestRecordPermission
+import com.mnasat.nashmi.courier.presentation.utiles.RecordHelper.REQUEST_RECORD_AUDIO_PERMISSION
+import com.mnasat.nashmi.courier.ui.supportChat.ui.chatFragment.isSwipingLeftOrRight
+import com.mnasat.nashmi.courier.utilis.*
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
 import kotlinx.android.synthetic.main.fragment_chat.*
@@ -70,11 +69,11 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
     private var chatImageHandlerSelection: ImageHandlerSelection? = null
 
     private var orderDetails: OrderModel? = null
-    private lateinit var recyclerView: androidx.recyclerview.widget.RecyclerView
-    private var mAdapter: androidx.recyclerview.widget.RecyclerView.Adapter<*>? = null
-    private lateinit var mMessages: MutableList<Message>
+    private lateinit var recyclerView: RecyclerView
+    private var chatMessagesAdapter: RecyclerView.Adapter<*>? = null
+    private lateinit var chatMessagesList: MutableList<Message>
 
-    val model by viewModel<ChatViewModel>()
+    val chatViewModel by viewModel<ChatViewModel>()
     val orderProcessViewModel by viewModel<OrderProcessViewModel>()
 
     private val mainFragmentViewModel by viewModel<MainFragmentViewModel>()
@@ -86,31 +85,31 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
     lateinit var rootView: View
     private var cTimer: CountDownTimer? = null
     private var voiceDuration: Int = 0
-    var x1Coordinate: Float = 0.0f
-    var x2Coordinate: Float = 0.0f
-    var y1Coordinate: Float = 0.0f
-    var y2Coordinate: Float = 0.0f
+    private var x1Coordinate: Float = 0.0f
+    private var x2Coordinate: Float = 0.0f
+    private var y1Coordinate: Float = 0.0f
+    private var y2Coordinate: Float = 0.0f
     private var mListener: OnChatFragmentInteract? = null
     val orderDetailsViewModel by viewModel<OrderDetailsViewModel>()
 
-    var alreadyShown: Boolean? = null
-    var refreshList = false
+    //var alreadyShown: Boolean? = null
+    // var refreshList = false
     val profilePref by inject<ProfilePref>()
 
 
     override fun onCreateView(
-            inflater: LayoutInflater, container: ViewGroup?,
-            savedInstanceState: Bundle?
-    ): View? {
-        Log.d("TestingCycle ", "onCreateView")
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        Timber.d("onCreateView")
         //init
-        mMessages = mutableListOf()
+        chatMessagesList = mutableListOf()
         rootView = inflater.inflate(R.layout.fragment_chat, container, false)
         recyclerView =
-                rootView.findViewById(R.id.recyclerChat) as androidx.recyclerview.widget.RecyclerView
-        recyclerView.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(activity)
-        mAdapter = MessageAdapter(this, requireContext(), mMessages)
-        recyclerView.adapter = mAdapter
+            rootView.findViewById(R.id.recyclerChat) as RecyclerView
+        recyclerView.layoutManager = LinearLayoutManager(activity)
+        chatMessagesAdapter = MessageAdapter(this, requireContext(), chatMessagesList)
+        recyclerView.adapter = chatMessagesAdapter
         enableChatNotification = false
         (activity as MainActivity).showOrHideToolbar(false)
         (activity as MainActivity).showOrHideNotificationButton(false)
@@ -120,29 +119,21 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        alreadyShown = false
-
-
+        //   alreadyShown = false
         val orderID = arguments?.getString(ORDER_ID)
-
         if (orderID.isNullOrEmpty()) {
             showOrderNotFoundError()
             activity?.onBackPressed()
             return
         }
-
-        model.orderId = orderID
-
+        chatViewModel.orderId = orderID
         orderDetailsViewModel.fetchOrder(orderID)
-
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
         initImageHandler()
-
         getOrderDetails()
         assignOnClicks()
         registerBroadcastReceiver()
@@ -150,12 +141,12 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
 
         initVoiceFooter()
         RecordHelper.init(requireActivity())
-
-
         observeResponses()
-
         listenChatActions()
 
+        ib_back_haeder_chat.setOnClickListener {
+            findNavController().popBackStack()
+        }
 
 
         et_write_message_chat_screen.addTextChangedListener(object : TextWatcher {
@@ -178,10 +169,6 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
                 }
             }
         })
-
-
-
-
 
         keyBoardDisposable = KeyboardDetector(requireActivity()).observe().subscribe { status ->
             when (status) {
@@ -211,90 +198,79 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
             return
         }
 
-
     }
 
     private fun initImageHandler() {
         chatImageHandlerSelection = ImageHandlerSelection(
-                fragment = this@ChatFragment,
-                imageView = null,
-                onImageSelectedCallback = {
-                    if (NetworkingUtils.isNetworkConnected) {
-                        val req = MessageRequest()
-                        if (orderDetails != null)
-                            req.orderId = orderDetails?.id
-                        req.imageBase64 = it?.toBase64()
-                        req.type = MessageResponse.IMAGE
-                        model.sendMessage(req)
+            fragment = this@ChatFragment,
+            imageView = null,
+            onImageSelectedCallback = {
+                if (NetworkingUtils.isNetworkConnected) {
+                    val req = MessageRequest()
+                    if (orderDetails != null)
+                        req.orderId = orderDetails?.id
+                    req.imageBase64 = it?.toBase64()
+                    req.type = MessageResponse.IMAGE
+                    chatViewModel.sendMessage(req)
 
-                    } else {
-                        Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
-                    }
+                } else {
+                    Toast.makeText(
+                        activity,
+                        getString(R.string.no_internet_connection),
+                        Toast.LENGTH_SHORT
+                    ).show()
                 }
+            }
         )
     }
 
     private fun observeResponses() {
-        SignalRService.connected.observe(
-                viewLifecycleOwner,
-                androidx.lifecycle.Observer { connected ->
-                    if (connected) {
-                        model.listenReceiveMessage()
-                        mainFragmentViewModel.listenSocketMethods()
-                    }
-                })
-
-        model.receivedMessage.observe(
-                viewLifecycleOwner,
-                androidx.lifecycle.Observer { receivedMessage ->
-
+        chatViewModel.receivedMessage.observe(
+            viewLifecycleOwner,
+            androidx.lifecycle.Observer { receivedMessage ->
+                try {
                     receivedMessage ?: return@Observer
-
-                    mMessages.add(receivedMessage)
-                    mAdapter?.notifyItemInserted(mMessages.size - 1)
-
+                    chatMessagesList.add(receivedMessage)
+                    chatMessagesAdapter?.notifyItemInserted(chatMessagesList.size - 1)
                     recyclerView.smoothScrollToPosition(recyclerView.adapter!!.itemCount - 1)
+                } catch (e: Exception) {
+                    Timber.d(e.toString())
+                }
+            })
 
-                })
 
-
-        model.getAllMesseges.observe(viewLifecycleOwner, androidx.lifecycle.Observer { messages ->
-            //            mMessages = messages
-            //          mAdapter!!.notifyDataSetChanged()
-
-            if (refreshList)
-                refreshList = false
-
+        chatViewModel.getAllMesseges.observe(viewLifecycleOwner, { messages ->
             Timber.d("size %s", messages.size.toString())
-            for (message in messages!!) {
-                Timber.d("message senderType %s", message.senderType.toString())
-
-                mMessages.add(message)
-                mAdapter!!.notifyItemInserted(mMessages.size - 1)
+            try {
+                chatMessagesList.addAll(messages)
+                chatMessagesAdapter?.notifyDataSetChanged()
                 recyclerView.smoothScrollToPosition(recyclerView.adapter!!.itemCount - 1)
-                alreadyShown = true
-
+            } catch (e: Exception) {
+                Timber.d(e.toString())
             }
-
-
+//            for (message in messages!!) {
+//                Timber.d("message senderType %s", message.senderType.toString())
+//                mMessages.add(message)
+//                mAdapter!!.notifyItemInserted(mMessages.size - 1)
+//                recyclerView.smoothScrollToPosition(recyclerView.adapter!!.itemCount - 1)
+//                //    alreadyShown = true
+//            }
         })
 
-
-
-        model.getChatErrorMessage.observe(viewLifecycleOwner, androidx.lifecycle.Observer {
+        chatViewModel.getChatErrorMessage.observe(viewLifecycleOwner, {
             doToast(requireContext(), it!!)
         })
 
-        mainFragmentViewModel.orderStatusResponse.observe(viewLifecycleOwner, Observer {
+        mainFragmentViewModel.orderStatusResponse.observe(viewLifecycleOwner, {
             requireActivity().onBackPressed()
         })
 
-        mainFragmentViewModel.isOrderCanceled.observe(viewLifecycleOwner, Observer {
+        mainFragmentViewModel.isOrderCanceled.observe(viewLifecycleOwner, {
 
             if (it == true) OrderCanceled()
         })
 
-        orderProcessViewModel.cancelOrderBySocket.observe(viewLifecycleOwner, Observer {
+        orderProcessViewModel.cancelOrderBySocket.observe(viewLifecycleOwner, {
 
             hideDialogLoading()
 
@@ -306,13 +282,15 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
                     OrderCanceled()
                 }
 
-                else -> showErrorMsgDialog(it.message
-                        ?: getString(R.string.poorConnectionPleaseTryAgain))
+                else -> showErrorMsgDialog(
+                    it.message
+                        ?: getString(R.string.poorConnectionPleaseTryAgain)
+                )
             }
         })
 
 
-        model.sendChatMessageSocketResult.observe(viewLifecycleOwner, Observer {
+        chatViewModel.sendChatMessageSocketResult.observe(viewLifecycleOwner, {
 
             hideDialogLoading()
 
@@ -338,7 +316,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
 
         val activity = activity
         if (activity is MainActivity)
-            activity.mainFragmentModel?.refresh()
+            activity.mainFragmentModel.refresh()
 
         requireActivity().onBackPressed()
     }
@@ -353,7 +331,13 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
             }
 
 
-            orderDetails?.buyerInfo?.phoneNumber?.let { it1 -> makeCallInFragment(requireActivity(), it1, this@ChatFragment) }
+            orderDetails?.buyerInfo?.phoneNumber?.let { it1 ->
+                makeCallInFragment(
+                    requireActivity(),
+                    it1,
+                    this@ChatFragment
+                )
+            }
 
         }
 
@@ -361,7 +345,12 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
             try {
                 val activity = activity
                 if (activity is MainActivity) {
-                    orderDetails?.id?.let { it1 -> activity.navigateToOrderDetailsActivity(it1, true) }
+                    orderDetails?.id?.let { it1 ->
+                        activity.navigateToOrderDetailsActivity(
+                            it1,
+                            true
+                        )
+                    }
                 }
 
             } catch (e: Exception) {
@@ -371,9 +360,9 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
 
         btnLocation.setOnClickListener {
             if (arguments?.getSerializable(NOTIFICATION_TYPE) != null) {
-                mListener?.onChatPinIconClick(model.orderId, PUSH_NOTIFICATION_BACK)
+                mListener?.onChatPinIconClick(chatViewModel.orderId, PUSH_NOTIFICATION_BACK)
             } else {
-                mListener?.onChatPinIconClick(model.orderId, BACK)
+                mListener?.onChatPinIconClick(chatViewModel.orderId, BACK)
             }
         }
 
@@ -425,11 +414,11 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
 
                     //delete recorded
                     if (isSwipingLeftOrRight(
-                                    x1Coordinate,
-                                    x2Coordinate,
-                                    y1Coordinate,
-                                    y2Coordinate
-                            )
+                            x1Coordinate,
+                            x2Coordinate,
+                            y1Coordinate,
+                            y2Coordinate
+                        )
                     ) {
                         YoYo.with(Techniques.Wobble).duration(500).onEnd {
                             stopRecorder()
@@ -454,7 +443,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
                     request.type = MessageResponse.VOICE
                     val bytes = File(RecordHelper.fileName).readBytes()
                     request.voiceNoteBase64 = Base64.encodeToString(bytes, Base64.DEFAULT)
-                    model.sendMessage(request)
+                    chatViewModel.sendMessage(request)
 
                 }
             }
@@ -471,7 +460,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
             messageRequest.orderId = orderDetails?.id!!
             messageRequest.type = MessageResponse.TEXT
             messageRequest.message = rootView.et_write_message_chat_screen.text.toString().trim()
-            model.sendMessage(messageRequest)
+            chatViewModel.sendMessage(messageRequest)
             rootView.et_write_message_chat_screen.setText("")
         }
 
@@ -479,7 +468,8 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
     }
 
     private fun showOrHideCancelOrder(order: OrderModel) {
-        view__cancel_order_chat.visibility = if (shouldHideCancel(order)) View.GONE else View.VISIBLE
+        view__cancel_order_chat.visibility =
+            if (shouldHideCancel(order)) View.GONE else View.VISIBLE
 
     }
 
@@ -499,7 +489,9 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
         tv_order_id_header_chat.text = orderDetails?.orderNumber
         tvRate.text = round(orderDetails?.buyerInfo?.rate ?: 0f, 1).toString()
         if (!orderDetails?.buyerInfo?.profilePictureUrl.isNullOrEmpty())
-            Glide.with(requireContext()).load(identityURL.plus(orderDetails?.buyerInfo?.profilePictureUrl)).into(iv_search_driver_loading)
+            Glide.with(requireContext())
+                .load(identityURL.plus(orderDetails?.buyerInfo?.profilePictureUrl))
+                .into(iv_search_driver_loading)
 
         tvCost.text = orderDetails?.finalTotalR?.toString() + " " + getString(R.string.SAR)
     }
@@ -527,25 +519,25 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
         view__cancel_order_chat?.setOnClickListener {
             val cancelOrderDialog = CancelOrderDialog()
             cancelOrderDialog.showDialog(
-                    requireActivity(),
-                    object : CancelOrderDialog.ConfirmOrderCanclationListener {
-                        override fun onConfirm(reason: OrderCancelReason, extra: String?) {
-                            val cancelOrder = CancelOrderModel()
-                            cancelOrder.orderId = orderDetails?.id
-                            cancelOrder.cancellationReasonId = "" + reason.id
-                            if (!extra.isNullOrEmpty()) {
-                                cancelOrder.cancellationReasonDesc = extra
-                            }
-                            orderProcessViewModel.sendCancelReason(cancelOrder)
-
-                            FastSave.getInstance().deleteValue(ORDER_ID)
-                            include_order_chat_actions.visibility = View.GONE
-                            mListener?.onChatPinIconClick(model.orderId, CANCEL_ORDER)
-//                        (activity as MainActivity).navigateTo(R.id.mainFragment, null)
+                requireActivity(),
+                object : CancelOrderDialog.ConfirmOrderCanclationListener {
+                    override fun onConfirm(reason: OrderCancelReason, extra: String?) {
+                        val cancelOrder = CancelOrderModel()
+                        cancelOrder.orderId = orderDetails?.id
+                        cancelOrder.cancellationReasonId = "" + reason.id
+                        if (!extra.isNullOrEmpty()) {
+                            cancelOrder.cancellationReasonDesc = extra
                         }
-                    },
-                    orderDetails?.orderType!!.toInt(),
-                    orderDetails?.orderStatus!!
+                        orderProcessViewModel.sendCancelReason(cancelOrder)
+
+                        FastSave.getInstance().deleteValue(ORDER_ID)
+                        include_order_chat_actions.visibility = View.GONE
+                        mListener?.onChatPinIconClick(chatViewModel.orderId, CANCEL_ORDER)
+//                        (activity as MainActivity).navigateTo(R.id.mainFragment, null)
+                    }
+                },
+                orderDetails?.orderType!!.toInt(),
+                orderDetails?.orderStatus!!
             )
         }
 
@@ -561,7 +553,11 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
     private fun navigateToComplain() {
         val activity = activity
         if (activity is MainActivity)
-            activity.navigateToComplainCurrentOrder(orderDetails?.orderNumber, orderDetails?.id, orderDetails?.orderType)
+            activity.navigateToComplainCurrentOrder(
+                orderDetails?.orderNumber,
+                orderDetails?.id,
+                orderDetails?.orderType
+            )
     }
 
     private fun sendLocation() {
@@ -573,31 +569,30 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
                 messageRequest.type = MessageResponse.LOCATION
                 messageRequest.location?.latitude = it.latitude
                 messageRequest.location?.longitude = it.longitude
-                model.sendMessage(messageRequest)
+                chatViewModel.sendMessage(messageRequest)
                 include_order_chat_actions.visibility = View.GONE
             }
 
         } catch (e: Exception) {
         }
 
-
     }
 
 
+    @SuppressLint("MissingSuperCall")
     override fun onResume() {
         super.onResume()
         (activity as MainActivity).showOrHideToolbar(false)
         (activity as MainActivity).showOrHideNotificationButton(false)
         compositeDisposable.add(keyBoardDisposable)
-        if (refreshList) {
-            mMessages.clear()
-            mAdapter!!.notifyDataSetChanged()
-            model.getChat(orderDetails?.id)
-        }
+//        if (refreshList) {
+//            mMessages.clear()
+//            mAdapter!!.notifyDataSetChanged()
+//            model.getChat(orderDetails?.id)
+//        }
 
-        Log.d("TestingCycle ", "onResume")
+        Timber.d("onResume")
     }
-
 
 
     override fun onAttach(activity: Context) {
@@ -610,10 +605,10 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
 
     override fun onDestroy() {
         super.onDestroy()
-        Log.d("TestingCycle ", "onDestroy")
+        Timber.d("onDestroy")
 
         try {
-            requireActivity().window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN);
+            requireActivity().window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN)
 
             enableChatNotification = true
             compositeDisposable.dispose()
@@ -624,9 +619,10 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
         }
     }
 
+    @SuppressLint("MissingSuperCall")
     override fun onPause() {
         super.onPause()
-        Log.d("TestingCycle ", "onPause")
+        Timber.d("onPause")
 
     }
 
@@ -657,7 +653,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
         connectivityReceiver = ConnectivityReceiver()
         val filter = IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION)
         requireActivity().registerReceiver(connectivityReceiver, filter)
-        connectivityReceiver.isConnect.observe(viewLifecycleOwner, Observer { isConnect ->
+        connectivityReceiver.isConnect.observe(viewLifecycleOwner, { isConnect ->
 
             if (isConnect) {
                 isNeedRefresh = isConnect
@@ -681,19 +677,19 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
     }
 
     private fun getOrderId(): String {
-        return model.orderId
+        return chatViewModel.orderId
     }
 
     override fun onDetach() {
         super.onDetach()
-        Log.d("TestingCycle ", "onDetach")
+        Timber.d("onDetach")
 
     }
 
     override fun onStop() {
         super.onStop()
-        Log.d("TestingCycle ", "onStop")
-        refreshList = true
+        Timber.d("onStop")
+        //  refreshList = true
         (activity as MainActivity).showOrHideToolbar(true)
         (activity as MainActivity).showOrHideNotificationButton(true)
     }
@@ -707,14 +703,14 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
     }
 
     override fun onImageItemClick(
-            position: Int,
-            imgPath: String,
-            viewHolder: MessageAdapter.ViewHolder
+        position: Int,
+        imgPath: String,
+        viewHolder: MessageAdapter.ViewHolder
     ) {
 
         startActivity(
-                Intent(requireContext(), PhotoViewActivity::class.java)
-                        .putExtra(PHOTO_URL, orderingURL + imgPath)
+            Intent(requireContext(), PhotoViewActivity::class.java)
+                .putExtra(PHOTO_URL, orderingURL + imgPath)
         )
     }
 
@@ -741,9 +737,10 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
 
                     orderDetails = it.data
                     assignViews()
+                    chatViewModel.getChat(it.data?.id)
 
-                    if (alreadyShown != null && alreadyShown == false)
-                        model.getChat(it.data?.id)
+                    //  if (alreadyShown != null && alreadyShown == false)
+
                 }
 
                 else -> {
@@ -759,16 +756,26 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
     }
 
 
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
 
         orderDetailsViewModel.getOrderModel()
 
         when (requestCode) {
-            REQUEST_CALL_PERMISSIONS -> orderDetailsViewModel.getOrderModel()?.buyerInfo?.phoneNumber?.let { call(requireActivity(), it) }
+            REQUEST_CALL_PERMISSIONS -> orderDetailsViewModel.getOrderModel()?.buyerInfo?.phoneNumber?.let {
+                call(
+                    requireActivity(),
+                    it
+                )
+            }
 //            REQUEST_EXTERNAL_STORE -> askForCameraPermissionInFragment(requireActivity(), this@ChatFragment)
 //            REQUEST_CAMERA_PERMISSION -> EasyImage.openCameraForImage(this@ChatFragment, 0)
-            REQUEST_RECORD_AUDIO_PERMISSION -> RecordHelper.permissionToRecordAccepted = grantResults[0] == PackageManager.PERMISSION_GRANTED
+            REQUEST_RECORD_AUDIO_PERMISSION -> RecordHelper.permissionToRecordAccepted =
+                grantResults[0] == PackageManager.PERMISSION_GRANTED
         }
 
     }
