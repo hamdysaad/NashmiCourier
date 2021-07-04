@@ -18,13 +18,10 @@ import com.google.gson.JsonObject
 import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.NewRunningOrdersResponse
-import com.mnasat.nashmi.courier.presentation.utiles.OrderType
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.ChatUnreadMessagesEventSingle
-import com.mnasat.nashmi.courier.presentation.utiles.NotificationType
-import com.mnasat.nashmi.courier.presentation.utiles.goToWhatsappIfNotInContacts
-import com.mnasat.nashmi.courier.presentation.utiles.makeCall
+import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.fragment_running_orders.*
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel

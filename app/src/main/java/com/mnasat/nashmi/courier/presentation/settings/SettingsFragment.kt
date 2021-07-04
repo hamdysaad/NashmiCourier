@@ -15,6 +15,7 @@ import androidx.lifecycle.observe
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.ToastUtils
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig

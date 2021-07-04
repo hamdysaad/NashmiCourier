@@ -5,14 +5,9 @@ import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.intercom.logoutFromIntercom
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import com.appizona.yehiahd.fastsave.FastSave
-import com.google.firebase.FirebaseApp
-import com.google.firebase.auth.FirebaseAuth
-import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.base.NashmiApplication
-import com.mnasat.nashmi.courier.enhance_auth.auth.courierLogin.CourierLoginActivity
-import com.mnasat.nashmi.courier.fcm.FCMManager
-import com.mnasat.nashmi.courier.service.signalr.SignalRService
-import com.mnasat.nashmi.courier.ui.activity.base.NashmiApplication
+import com.mnasat.nashmi.courier.base.signalr.SignalRService
+import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import org.koin.core.KoinComponent
 import org.koin.core.inject
 

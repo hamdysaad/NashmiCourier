@@ -12,7 +12,6 @@ import base.shgardi.basestructure.base.authentication.completeProfile.User
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.ToastUtils
 import com.appizona.yehiahd.fastsave.FastSave
-import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
@@ -168,19 +167,20 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
                 logoutUtils.logOut()
             } catch (e: Exception) {
 
-            FCMManager.deleteFCMToken()
-            FastSave.getInstance().clearSession()
-            FirebaseAuth.getInstance().signOut()
-            FastSave.getInstance().saveString(IS_FIRST_LOGIN, FALSE)
-            val restartApp = Intent(this, CourierLoginWithPhoneActivity::class.java)
-            restartApp.flags = Intent.FLAG_ACTIVITY_NEW_TASK
-            restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-            restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
-            finish()
-            startActivity(restartApp)
-        } else {
-            doToast(this, getString(R.string.failed_to_logout))
-        }
+                FCMManager.deleteFCMToken()
+                FastSave.getInstance().clearSession()
+                FirebaseAuth.getInstance().signOut()
+                FastSave.getInstance().saveString(IS_FIRST_LOGIN, FALSE)
+                val restartApp = Intent(this, CourierLoginWithPhoneActivity::class.java)
+                restartApp.flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+                restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
+                finish()
+                startActivity(restartApp)
+            }
+            } else {
+                doToast(this, getString(R.string.failed_to_logout))
+            }
     }
 
     private fun saveLocale(it: ProfileResponse) {

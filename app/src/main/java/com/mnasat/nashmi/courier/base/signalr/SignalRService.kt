@@ -9,12 +9,14 @@ import com.google.gson.JsonObject
 import com.microsoft.signalr.Action1
 import com.microsoft.signalr.HubConnectionBuilder
 import com.microsoft.signalr.HubConnectionState
+import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.data.remote.ApiUrlsConstants.SOCKET_URL
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.base.signalr.extenstions.initialListener
 import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
 import com.mnasat.nashmi.courier.presentation.utiles.SOCKET_TAG
 import com.mnasat.nashmi.courier.presentation.utiles.SingleLiveEvent
+import com.mnasat.nashmi.courier.presentation.utiles.isInternetConnected
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
 import kotlinx.coroutines.Dispatchers
