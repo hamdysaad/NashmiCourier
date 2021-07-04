@@ -74,20 +74,20 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), OnOrderListener {
     private fun initOrdersList() {
         val layoutManager = LinearLayoutManager(activity)
         myOrdersAdapter = activity?.let { MyOrdersRecyclerAdapter(it, this) }
-        rvMyOrders.layoutManager = layoutManager
-        rvMyOrders.setHasFixedSize(true)
-        rvMyOrders.adapter = myOrdersAdapter
+        rvMyOrders?.layoutManager = layoutManager
+        rvMyOrders?.setHasFixedSize(true)
+        rvMyOrders?.adapter = myOrdersAdapter
 
         myOrdersAdapter?.addLoadStateListener { loadState ->
 
-            if (loadState.refresh is LoadState.Loading) {
-                progressBar.visibility = View.VISIBLE
+            if (loadState.refresh is LoadState.Loading && !isDetached) {
+                progressBar?.visibility = View.VISIBLE
             } else {
-                progressBar.visibility = View.GONE
+                progressBar?.visibility = View.GONE
             }
 
             if (loadState.source.refresh is LoadState.NotLoading &&
-                loadState.append.endOfPaginationReached && myOrdersAdapter?.itemCount!! < 1
+                loadState.append.endOfPaginationReached && (myOrdersAdapter?.itemCount ?: 0) < 1
             ) {
                 noOrdersFound()
 
@@ -101,7 +101,7 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), OnOrderListener {
 
                 error?.let {
                     if (it.error.message != null)
-                        if (it.error.message!!.isNotEmpty())
+                        if (it.error.message?.isNotEmpty() == true)
                             Toast.makeText(requireContext(), it.error.message, Toast.LENGTH_LONG)
                                 .show()
                 }
@@ -112,9 +112,9 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), OnOrderListener {
 
 
     private fun noOrdersFound() {
-        progressBar.visibility = View.GONE
-        rvMyOrders.visibility = View.GONE
-        noData.visibility = View.VISIBLE
+        progressBar?.visibility = View.GONE
+        rvMyOrders?.visibility = View.GONE
+        noData?.visibility = View.VISIBLE
     }
 
 }

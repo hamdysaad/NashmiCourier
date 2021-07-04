@@ -25,6 +25,7 @@ fun SignalRService.initialListener() {
     orderDecline()
     orderDismissed()
     orderedCanceled()
+    driverChanged()
     storeOrderCanceled()
     invoiceIssued()
     invoiceIssuedUpdated()
@@ -143,6 +144,23 @@ private fun SignalRService.orderDismissed() {
         )
         if (it is String)
             orderDismissed.postValue(it)
+
+    })
+}
+
+private fun SignalRService.driverChanged() {
+    subscribe<JsonObject>(SocketMethodListener.DRIVER_CHANGED.method, Action1 {
+        Timber.e(
+            "$SOCKET_TAG ${SocketMethodListener.DRIVER_CHANGED.method} listener = ${
+                Gson().toJson(
+                    it
+                )
+            }"
+        )
+
+        it ?: return@Action1
+
+        driverChanged.postValue(it.get("orderId")?.asString)
 
     })
 }

@@ -475,4 +475,5 @@
     <string name="open_bank_account"> فتح حساب في البنك الأهلي</string>
 
 
+    <string name="driver_changed">تم تغيير تفاصيل الطلب، ولا يمكنك متابعته حاليا</string>
 </resources>

@@ -12,6 +12,7 @@ import base.shgardi.basestructure.base.authentication.completeProfile.User
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.ToastUtils
 import com.appizona.yehiahd.fastsave.FastSave
+import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
@@ -32,6 +33,7 @@ import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class PendingActivity : BaseActivity(), View.OnClickListener {
+    private val logoutUtils by inject<LogoutUtils>()
 
     val auth by inject<Auth>()
     val profilePref by inject<ProfilePref>()
@@ -162,6 +164,9 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
 
     private fun doLogout(isLoggedOut: Boolean) {
         if (isLoggedOut) {
+            try {
+                logoutUtils.logOut()
+            } catch (e: Exception) {
 
             FCMManager.deleteFCMToken()
             FastSave.getInstance().clearSession()

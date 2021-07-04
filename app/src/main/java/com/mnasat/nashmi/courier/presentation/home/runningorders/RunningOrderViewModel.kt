@@ -30,6 +30,7 @@ class RunningOrderViewModel(signalRService: SignalRService, val repo : MainFragm
     val receiveMessage = signalRService.receiveMessage
 
     val orderCanceled = signalRService.orderedCanceled
+    val driverChanged = signalRService.driverChanged
 
     fun getNewRunningOrders() {
 

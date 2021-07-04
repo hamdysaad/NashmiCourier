@@ -443,6 +443,7 @@
     <string name="how_open_bank_account"> How to open a bank Ahli account </string>
     <string name="open_bank_account">Open a bank Ahli account </string>
 
+    <string name="driver_changed">The order details are changed, and you can’t proceed with it now.</string>
 
 </resources>
 

@@ -19,6 +19,7 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 class SplashActivity : BaseActivity<ActivitySplashBinding>() {
 
     private val viewModel: SplashActivityViewModel by viewModel()
+    private val logoutUtils by inject<LogoutUtils>()
 
 
     override fun onPostCreate(savedInstanceState: Bundle?) {

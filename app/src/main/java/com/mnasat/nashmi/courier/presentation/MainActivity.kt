@@ -615,15 +615,16 @@ open class MainActivity : BaseActivity(),
     override fun onResume() {
         super.onResume()
 
-        registerRefreshOrderPanelBroadcast(true)
-        registerCurrentOrdersBroadcast(true)
+        try {
+
+            registerRefreshOrderPanelBroadcast(true)
+            registerCurrentOrdersBroadcast(true)
 
         registerBroadcastUpdateWallet()
         navController.addOnDestinationChangedListener(navigationListener)
 
-        isAppInForeground = true
+            isAppInForeground = true
 
-        try {
             LocalBroadcastManager
                 .getInstance(this)
                 .registerReceiver(

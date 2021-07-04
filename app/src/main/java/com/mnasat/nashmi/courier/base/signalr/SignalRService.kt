@@ -49,6 +49,7 @@ open class SignalRService : KoinComponent {
     val orderDecline by lazy { PublishSubject.create<JsonObject?>() }
     val orderDismissed by lazy { SingleLiveEvent<String?>() }
     val orderedCanceled by lazy { SingleLiveEvent<String?>() }
+    val driverChanged by lazy { SingleLiveEvent<String?>() }
     val storeOrderCanceled by lazy { SingleLiveEvent<String?>() }
     val orderDropOffUpdated by lazy { SingleLiveEvent<String?>() }
     val invoiceIssued by lazy { SingleLiveEvent<Resource<JsonObject?>>() }
@@ -109,6 +110,7 @@ open class SignalRService : KoinComponent {
 
     @Synchronized
     fun openSocket(count: Int = 0) {
+        if(!isInternetConnected(context = NashmiApplication.context)) return
 
         if (count > 20) return
 

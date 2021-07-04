@@ -92,6 +92,11 @@ class RunningOrdersFragment : BaseFragment(), RunningOrdersAdapter.OnOrderClickL
         })
 
         runningOrderVM.orderCanceled.observe(viewLifecycleOwner, Observer {
+            doToast(requireContext(), getString(R.string.order_cancelled))
+            getRunningOrders()
+        })
+        runningOrderVM.driverChanged.observe(viewLifecycleOwner, Observer {
+            doToast(requireContext(), getString(R.string.driver_changed))
             getRunningOrders()
         })
 

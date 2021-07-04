@@ -116,7 +116,7 @@ dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlin_version"
 
     // instabug
-    implementation 'com.instabug.library:instabug:9.1.7'
+    implementation 'com.instabug.library:instabug:10.7.1'
     //leak canary
 //    debugImplementation 'com.squareup.leakcanary:leakcanary-android:2.4'
 
