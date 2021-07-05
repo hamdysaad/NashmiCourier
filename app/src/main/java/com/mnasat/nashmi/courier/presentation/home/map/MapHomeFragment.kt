@@ -13,6 +13,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.observe
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
@@ -497,6 +498,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
 
     private fun rejectOrder() {
         dismissOrderView()
+        findNavController().popBackStack()
     }
 
     open fun navigateToOrderPanel() {

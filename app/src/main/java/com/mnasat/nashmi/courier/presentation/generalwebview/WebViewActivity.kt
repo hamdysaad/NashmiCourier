@@ -5,12 +5,15 @@ import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.View
+import android.webkit.WebResourceError
+import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import kotlinx.android.synthetic.main.main_toolbar.*
 import kotlinx.android.synthetic.main.webview_policy.*
+import timber.log.Timber
 
 /**
  * Desc : Activity represent custom WebView Open in the app
@@ -47,8 +50,10 @@ class WebViewActivity : BaseActivity(), View.OnClickListener {
 
         wv_policy.settings.javaScriptEnabled = true
         wv_policy.settings.allowFileAccess = false
-        wv_policy.settings.setAppCacheEnabled(false)
+        wv_policy.settings.domStorageEnabled = true
+
         //load url
+        wv_policy.loadUrl("about:blank");// Avoid the default error interface
         url?.let { wv_policy!!.loadUrl(it) }
 
         wv_policy.webViewClient = object : WebViewClient() {
@@ -57,6 +62,14 @@ class WebViewActivity : BaseActivity(), View.OnClickListener {
                 hideDialogLoading()
             }
 
+            override fun onReceivedError(
+                view: WebView?,
+                request: WebResourceRequest?,
+                error: WebResourceError?
+            ) {
+                super.onReceivedError(view, request, error)
+                Timber.d(error.toString())
+            }
         }
 
     }

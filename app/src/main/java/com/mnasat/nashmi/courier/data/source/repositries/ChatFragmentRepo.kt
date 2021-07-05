@@ -40,7 +40,7 @@ class ChatFragmentRepo(val signalRService: SignalRService , val contextProviders
             override fun getEvent(): String = SEND_MESSAGE_GROUP
 
 
-            override fun getSuccessData(): String? = ""
+            override fun getSuccessData(): String = ""
 
         }.asLiveData()
     }

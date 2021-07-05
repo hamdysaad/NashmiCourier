@@ -292,6 +292,7 @@
                         android:background="@color/transparent"
                         android:contentDescription="@null"
                         android:padding="5dp"
+                        android:rotation="@integer/rotate_angle"
                         android:visibility="gone"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"

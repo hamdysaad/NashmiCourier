@@ -239,7 +239,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
             })
 
 
-        chatViewModel.getAllMesseges.observe(viewLifecycleOwner, { messages ->
+        chatViewModel.getAllMessages.observe(viewLifecycleOwner, { messages ->
             Timber.d("size %s", messages.size.toString())
             try {
                 chatMessagesList.addAll(messages)

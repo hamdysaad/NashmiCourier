@@ -62,14 +62,12 @@ private fun SignalRService.orderReceived() {
     subscribe<JsonObject>(SocketMethodListener.RECEIVED_ORDER.method, Action1 {
         Timber.e("$SOCKET_TAG RECEIVED_ORDER listener=$it")
         try {
-            Gson().fromJson<OrderModel>(it, OrderModel::class.java)?.let { orderModel ->
+            Gson().fromJson(it, OrderModel::class.java)?.let { orderModel ->
                 receivedOrder.postValue(orderModel)
             }
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
-
-
     })
 }
 

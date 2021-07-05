@@ -1,23 +1,22 @@
 package com.mnasat.nashmi.courier.presentation.chat
 
-import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Transformations
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.mnasat.nashmi.courier.domain.models.responses.GetChatResponse
-import com.mnasat.nashmi.courier.presentation.models.ChatTypes
-import com.mnasat.nashmi.courier.presentation.models.ShgardiUserType
+import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.data.remote.APICallResult
 import com.mnasat.nashmi.courier.data.remote.toErrorMessage
-import com.mnasat.nashmi.courier.base.signalr.SignalRService
-import com.mnasat.nashmi.courier.domain.models.requests.MessageRequest
-import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
 import com.mnasat.nashmi.courier.data.source.repositries.ChatFragmentRepo
+import com.mnasat.nashmi.courier.domain.models.requests.MessageRequest
+import com.mnasat.nashmi.courier.domain.models.responses.GetChatResponse
+import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
+import com.mnasat.nashmi.courier.presentation.models.ChatTypes
 import com.mnasat.nashmi.courier.presentation.models.Message
-import com.mnasat.nashmi.courier.utilis.*
+import com.mnasat.nashmi.courier.presentation.models.ShgardiUserType
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTimeOnly
 import com.mnasat.nashmi.courier.presentation.utiles.SoundUtils
+import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import timber.log.Timber
@@ -34,9 +33,7 @@ class ChatViewModel(val repo: ChatFragmentRepo) : ViewModel() {
 
 
         it ?: return@switchMap MutableLiveData<Message>(null)
-
         Timber.e("receiveMessage $it")
-
         val msgResponse = it
 
         if (orderId == msgResponse.orderId) {
@@ -47,20 +44,15 @@ class ChatViewModel(val repo: ChatFragmentRepo) : ViewModel() {
     }
 
     //    val receivedMessage = MutableLiveData<Message>()
-    val getAllMesseges = MutableLiveData<MutableList<Message>>()
+    val getAllMessages = MutableLiveData<MutableList<Message>>()
     val getChatErrorMessage = MutableLiveData<String>()
     var orderId: String = ""
 
 
-    val sendChatMessageReq = MutableLiveData<MessageRequest>()
+    private val sendChatMessageReq = MutableLiveData<MessageRequest>()
 
     val sendChatMessageSocketResult = Transformations.switchMap(sendChatMessageReq) {
         repo.sendChatMessageBySocket(it)
-    }
-
-
-    init {
-        clearReceiveMessage()
     }
 
     fun sendMessage(request: MessageRequest) {
@@ -114,7 +106,7 @@ class ChatViewModel(val repo: ChatFragmentRepo) : ViewModel() {
             }
 
         }
-        getAllMesseges.postValue(messages)
+        getAllMessages.postValue(messages)
     }
 
 
@@ -150,7 +142,7 @@ class ChatViewModel(val repo: ChatFragmentRepo) : ViewModel() {
                 val senderType =
                     if (msgResponse.senderType == ShgardiUserType.DRIVER) Message.TYPE_TEXT_SENT else Message.TYPE_TEXT_RECEIVED
 
-                Timber.d("viewModel " + msgResponse.senderType)
+                Timber.d("viewModel %s", msgResponse.senderType)
                 receivedMessage.postValue(
                     msgResponse.senderName?.let {
                         msgResponse.senderType?.let { it1 ->
@@ -228,8 +220,5 @@ class ChatViewModel(val repo: ChatFragmentRepo) : ViewModel() {
         }
     }
 
-    fun clearReceiveMessage() {
-        repo.signalRService.receiveMessage.value = null
-    }
 
 }

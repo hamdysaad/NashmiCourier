@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.location.Location
+import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -1238,10 +1239,13 @@ open class MainActivity : BaseActivity(),
             }
 
             R.id.nav_open_bank_account_online -> {
+//                val intent = Intent(Intent.ACTION_VIEW)
+//                intent.data = Uri.parse(CREATE_AHLY_BANK_ACCOUNT_ONLINE)
+//                startActivity(intent)
                 when {
                     NetworkingUtils.isNetworkConnected -> openWebViewActivity(
-                        VIDEO_OPEN_AHLY_BANK_ACCOUNT_online,
-                        getString(R.string.how_open_bank_account),
+                        CREATE_AHLY_BANK_ACCOUNT_ONLINE,
+                        getString(R.string.open_bank_account),
                         this
                     )
                     else -> Toast.makeText(
