@@ -35,6 +35,7 @@ import com.mnasat.nashmi.courier.presentation.dialog.ClientWalletInfoDialog
 import com.mnasat.nashmi.courier.presentation.dialog.InfoDialog
 import com.mnasat.nashmi.courier.presentation.dialog.OrderAlertConfirmOrderDialog
 import com.mnasat.nashmi.courier.presentation.home.map.LocationDeterminedLaterDialog
+import com.mnasat.nashmi.courier.presentation.issueinvoice.IssueInvoiceActivity
 import com.mnasat.nashmi.courier.presentation.listeners.ChangeStatusBtnBehavior
 import com.mnasat.nashmi.courier.presentation.listeners.OrderStepViewHandler
 import com.mnasat.nashmi.courier.presentation.listeners.OrderTypeView
@@ -1241,6 +1242,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             MainActivity.sendRefreshCurrentOrdersBoradCast(context)
             orderProcessViewModel.finishOrder()
             isCanceld = true
+            IssueInvoiceActivity.instance?.finish()
             mainActivity?.onBackPressed()
 
         }
