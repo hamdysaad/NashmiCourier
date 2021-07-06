@@ -137,7 +137,7 @@ class SettingsFragment : BaseFragment() {
         RxView.clicks(appLangContainer).subscribe {
             if (activity != null) {
                 if (NetworkingUtils.isNetworkConnected) {
-                    changeLanguageDialog.showDialog(requireActivity(), this)
+                    changeLanguageDialog.showDialog(requireActivity(), settingViewModel)
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT)
                         .show()

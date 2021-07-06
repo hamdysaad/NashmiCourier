@@ -126,7 +126,7 @@ open class MainActivity : BaseActivity(),
     private val orderPanelVM by viewModel<OrderPanelViewModel>()
     val mapOrderDetailsViewModel by viewModel<MapOrderDetailsViewModel>()
     val eventLiveDataSingle by inject<EventLiveDataSingle>()
-    private val settingViewModel by viewModel<SettingViewModel>()
+    private val settingViewModel : SettingViewModel by viewModel()
 
     lateinit var navController: NavController
 
@@ -180,7 +180,14 @@ open class MainActivity : BaseActivity(),
             else
                 ibNotification.setImageResource(R.drawable.ic_nav_bell)
 
-            if (destination.id in listOf(R.id.myOrdersFragment,R.id.walletFragment))
+            if (destination.id in listOf(
+                    R.id.myOrdersFragment,
+                    R.id.walletFragment,
+                    R.id.settingsFragment,
+                    R.id.faqFragment,
+                    R.id.legalFragment
+                )
+            )
                 ibNotification.visibility = View.GONE
             else
                 ibNotification.visibility = View.VISIBLE
@@ -621,8 +628,8 @@ open class MainActivity : BaseActivity(),
             registerRefreshOrderPanelBroadcast(true)
             registerCurrentOrdersBroadcast(true)
 
-        registerBroadcastUpdateWallet()
-        navController.addOnDestinationChangedListener(navigationListener)
+            registerBroadcastUpdateWallet()
+            navController.addOnDestinationChangedListener(navigationListener)
 
             isAppInForeground = true
 

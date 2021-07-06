@@ -18,6 +18,7 @@ import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.settings.SettingsFragment
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.util.*
 
 /**
@@ -34,7 +35,7 @@ class ChangeLanguageDialog : View.OnClickListener {
     var rbArabic: RadioButton? = null
 
 
-    fun showDialog(activity: Activity, fragment: androidx.fragment.app.Fragment) {
+    fun showDialog(activity: Activity, settingViewModel: SettingViewModel) {
         dialog = Dialog(activity)
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog?.setCancelable(false);
@@ -53,14 +54,6 @@ class ChangeLanguageDialog : View.OnClickListener {
             textColor(rbArabic!!, rbEnglish!!, activity, R.color.yellow_orange, R.color.trolleygrey)
         }
 
-
-        var settingViewModel: SettingViewModel? = null
-        if (fragment is SettingsFragment) {
-            settingViewModel = ViewModelProviders.of(fragment).get(SettingViewModel::class.java)
-        }
-
-
-
         ivClose?.setOnClickListener(this)
 
         radioGroup?.setOnCheckedChangeListener { group, checkedId ->
@@ -69,28 +62,44 @@ class ChangeLanguageDialog : View.OnClickListener {
                 if (rbEnglish!!.isChecked) {
                     when {
                         Locale.getDefault().language != "en" -> {
-                            settingViewModel?.changeServerLanguage(LanguageRequest("en-US"))
-                            textColor(rbEnglish!!, rbArabic!!, activity, R.color.yellow_orange, R.color.trolleygrey)
+                            settingViewModel.changeServerLanguage(LanguageRequest("en-US"))
+                            textColor(
+                                rbEnglish!!,
+                                rbArabic!!,
+                                activity,
+                                R.color.yellow_orange,
+                                R.color.trolleygrey
+                            )
                         }
                         else -> dialog?.dismiss()
                     }
                 } else {
                     when {
                         Locale.getDefault().language != "ar" -> {
-                            settingViewModel?.changeServerLanguage(LanguageRequest("ar-SA"))
-                            textColor(rbArabic!!, rbEnglish!!, activity, R.color.yellow_orange, R.color.trolleygrey)
+                            settingViewModel.changeServerLanguage(LanguageRequest("ar-SA"))
+                            textColor(
+                                rbArabic!!,
+                                rbEnglish!!,
+                                activity,
+                                R.color.yellow_orange,
+                                R.color.trolleygrey
+                            )
                         }
                         else -> dialog?.dismiss()
                     }
                 }
-            }else
-                Toast.makeText(activity, activity.getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
+            } else
+                Toast.makeText(
+                    activity,
+                    activity.getString(R.string.no_internet_connection),
+                    Toast.LENGTH_SHORT
+                ).show()
         }
 
         val window = dialog?.window
         window?.setLayout(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT
         )
         window?.setGravity(Gravity.BOTTOM)
         window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))

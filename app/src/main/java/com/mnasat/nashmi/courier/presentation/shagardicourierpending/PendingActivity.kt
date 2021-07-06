@@ -5,7 +5,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
-import androidx.lifecycle.ViewModelProviders
 import base.shgardi.basestructure.App_base.auth.Auth
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
@@ -38,16 +37,15 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
     val profilePref by inject<ProfilePref>()
 
     var isSuspended: String? = ""
-    private lateinit var model: SettingViewModel
+    private val settingViewModel: SettingViewModel by viewModel()
+
     val mainActivityViewModel: MainActivityViewModel by viewModel()
-    private val pendingActivityViewModel : PendingActivityViewModel by viewModel()
+    private val pendingActivityViewModel: PendingActivityViewModel by viewModel()
     var user: User = User()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pending)
-        model = ViewModelProviders.of(this).get(SettingViewModel::class.java)
-       // viewModel = ViewModelProviders.of(this).get(SplashActivityViewModel::class.java)
 
         val intent = intent
         if (intent?.getStringExtra(IS_SUSPENDED) != null) {
@@ -75,7 +73,7 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
 
         observeProfileInfo()
 
-        model.logoutLiveData.observe(this, {
+        this.settingViewModel.logoutLiveData.observe(this, {
             hideDialogLoading()
             when (it.status) {
                 Status.LOADING -> showDialogLoading()
@@ -100,7 +98,7 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
             btnLogout -> {
                 LogoutDialog.showDialog(this, object : LogoutDialog.LogoutDialogListener {
                     override fun onLogout() {
-                        model.logout()
+                        this@PendingActivity.settingViewModel.logout()
                     }
                 })
             }
@@ -178,9 +176,9 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
                 finish()
                 startActivity(restartApp)
             }
-            } else {
-                doToast(this, getString(R.string.failed_to_logout))
-            }
+        } else {
+            doToast(this, getString(R.string.failed_to_logout))
+        }
     }
 
     private fun saveLocale(it: ProfileResponse) {
