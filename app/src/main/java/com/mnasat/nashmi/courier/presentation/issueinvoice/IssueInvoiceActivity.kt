@@ -16,19 +16,29 @@ class IssueInvoiceActivity : CourierAppBaseActivity<ActivituIssueInvoiceBinding>
 
     override fun initUI(savedInstanceState: Bundle?) {
 
+        instance = this@IssueInvoiceActivity
         val orderId = intent.getStringExtra(ORDER_ID)
 
         IssueInvoiceBottomSheetFragment.openIssueInvoiceBottomSheet(supportFragmentManager, orderId)
 
     }
 
+    override fun onDestroy() {
+        super.onDestroy()
+        instance = null
+    }
 
-    companion object{
+    companion object {
 
+        var instance: IssueInvoiceActivity? = null
 
-        fun navigateToPutPriceFragment(startForResult: ActivityResultLauncher<Intent>?, context: Context?, orderId: String?) {
+        fun navigateToPutPriceFragment(
+            startForResult: ActivityResultLauncher<Intent>?,
+            context: Context?,
+            orderId: String?
+        ) {
 
-            startForResult?.launch(Intent(context , IssueInvoiceActivity::class.java).apply {
+            startForResult?.launch(Intent(context, IssueInvoiceActivity::class.java).apply {
 
                 putExtra(ORDER_ID, orderId)
             })
