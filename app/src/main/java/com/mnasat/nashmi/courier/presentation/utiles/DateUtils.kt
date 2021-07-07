@@ -15,11 +15,25 @@ object DateUtils {
     fun convertDateToDay(currentDate: String): String {
         var date = currentDate
         var spf = SimpleDateFormat("yyyy-MM-DD'T'hh:mm:ss")
+        spf.timeZone  = TimeZone.getTimeZone("GMT")
         val newDate = spf.parse(date)
         spf = SimpleDateFormat("DD")
         date = spf.format(newDate)
         return date
     }
+
+
+    @SuppressLint("SimpleDateFormat")
+    fun convertDateToMonth(currentDate: String): String {
+        val validDate = extractDate(currentDate)
+        val format1 = SimpleDateFormat("yyyy-MM-dd")
+        format1.timeZone  = TimeZone.getTimeZone("GMT")
+        val date = format1.parse(validDate)
+        val formated = SimpleDateFormat("MMM").format(date)
+        val month = formated
+        return month
+    }
+
 
     fun Int.getMonthName(): String {
         return DateFormatSymbols().months[this - 1]
@@ -62,15 +76,6 @@ object DateUtils {
         return todayString
     }
 
-    @SuppressLint("SimpleDateFormat")
-    fun convertDateToMonth(currentDate: String): String {
-        val validDate = extractDate(currentDate)
-        val format1 = SimpleDateFormat("yyyy-MM-dd")
-        val date = format1.parse(validDate)
-        val formated = SimpleDateFormat("MMM").format(date)
-        val month = formated
-        return month
-    }
 
     fun getCurrentYear(): Int {
         return Calendar.getInstance().get(Calendar.YEAR)

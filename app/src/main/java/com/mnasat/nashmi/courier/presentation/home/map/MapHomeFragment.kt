@@ -2,10 +2,8 @@ package com.mnasat.nashmi.courier.presentation.home.map
 
 import android.annotation.SuppressLint
 import android.graphics.PorterDuff
-import android.graphics.drawable.Drawable
 import android.location.Location
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import android.widget.ImageView
 import android.widget.Toast
@@ -23,14 +21,14 @@ import com.mnasat.nashmi.courier.databinding.FragmentHomeBinding
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.handleImageUrl
 import com.mnasat.nashmi.courier.presentation.MainActivity
-import com.mnasat.nashmi.courier.presentation.wallet.chargewallet.CourierChargeWalletActivity
-import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
-import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.disableacceptorder.DisallowedToAcceptOrderDialog
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.models.OrderType
+import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
+import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.mnasat.nashmi.courier.presentation.wallet.chargewallet.CourierChargeWalletActivity
 import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.driver_new_order_cell.*
 import kotlinx.android.synthetic.main.fragment_home.*
@@ -361,9 +359,15 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
 
             OrderType.GROCERY -> {
 
-                Log.e("GROCERY", " GROCERY GROCERYGROCERY")
-                orderItemsContainer.background = ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_grocery_header)
-                tvLocationName.background = ContextCompat.getDrawable(requireActivity(), R.drawable.top_cornered_grocery_view)
+                Timber.e(" GROCERY GROCERYGROCERY")
+                orderItemsContainer.background = ContextCompat.getDrawable(
+                    requireActivity(),
+                    R.drawable.order_process_grocery_header
+                )
+                tvLocationName.background = ContextCompat.getDrawable(
+                    requireActivity(),
+                    R.drawable.top_cornered_grocery_view
+                )
                 //here will hiding
 
 
@@ -723,6 +727,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
                 it.message?.let {
                     activity?.let { it1 -> doToast(it1, it, Toast.LENGTH_LONG) }
                     dismissOrderView()
+                   // findNavController().popBackStack()
                     return
                 }
 
@@ -887,14 +892,6 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
             PaymentType.NWallet -> context?.getString(R.string.paid_with_wallet2)
             PaymentType.Online -> context?.getString(R.string.paid_with_bank2)
             else -> context?.getString(R.string.paid_with_cash2)
-        }
-    }
-
-    private fun setPaymentImage(paymentType: Int): Drawable? {
-        return when (paymentType) {
-            PaymentType.Cash -> context?.getDrawable(R.drawable.ic_cash_queue)
-            PaymentType.NWallet, PaymentType.Online -> context?.getDrawable(R.drawable.ic_electronic_queue)
-            else -> context?.getDrawable(R.drawable.ic_cash_queue)
         }
     }
 
