@@ -34,8 +34,10 @@ class CompensationListFragment : BaseFragment(), CompensationListAdapter.OnItemC
     private var isLoading: Boolean = false
     val model by viewModels<CompensationListViewModel>()
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
-                              savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         return inflater.inflate(R.layout.fragment_compensation_list, container, false)
     }
 
@@ -102,14 +104,14 @@ class CompensationListFragment : BaseFragment(), CompensationListAdapter.OnItemC
 
 
     private fun navigateToAddCompensation() {
-        if (!checkInternet(context!!))
+        if (!checkInternet(requireContext()))
             return
 
         val model = AddCompensationViewModel()
         model.getMyOrdersToday()
-        model.ordersLiveData.observe(this, androidx.lifecycle.Observer {
+        model.ordersLiveData.observe(viewLifecycleOwner, androidx.lifecycle.Observer {
             if (it.isEmpty()) {
-                CantCompensateDialog().showDialog(activity!!)
+                CantCompensateDialog().showDialog(requireActivity())
                 return@Observer
             }
 
@@ -123,7 +125,7 @@ class CompensationListFragment : BaseFragment(), CompensationListAdapter.OnItemC
 
         model.getCompensationList(PageIndex = pageIndex)
         isLoading = true
-        model.listLiveData.observe(this, androidx.lifecycle.Observer {
+        model.listLiveData.observe(viewLifecycleOwner, androidx.lifecycle.Observer {
             if (it.isEmpty()) {
                 rvCompensationList.visibility = View.GONE
                 include_no_compensation.visibility = View.VISIBLE
@@ -135,9 +137,9 @@ class CompensationListFragment : BaseFragment(), CompensationListAdapter.OnItemC
             compensationAdapter!!.notifyDataSetChanged()
         })
 
-        model.errorSingleLiveEvent.observe(this, androidx.lifecycle.Observer {
+        model.errorSingleLiveEvent.observe(viewLifecycleOwner, androidx.lifecycle.Observer {
             isLoading = false
-            doToast(context!!, getString(it))
+            doToast(requireContext(), getString(it))
 
         })
 
@@ -162,7 +164,10 @@ class CompensationListFragment : BaseFragment(), CompensationListAdapter.OnItemC
 
         val bundle = Bundle()
         bundle.putString(ARG_COMPENSATION_ID, compensationList[pos].id)
-        (activity as CompensationActivity).navController!!.navigate(R.id.compensationDetailsFragment, bundle)
+        (activity as CompensationActivity).navController!!.navigate(
+            R.id.compensationDetailsFragment,
+            bundle
+        )
 
     }
 

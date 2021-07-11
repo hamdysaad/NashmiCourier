@@ -248,13 +248,6 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
             } catch (e: Exception) {
                 Timber.d(e.toString())
             }
-//            for (message in messages!!) {
-//                Timber.d("message senderType %s", message.senderType.toString())
-//                mMessages.add(message)
-//                mAdapter!!.notifyItemInserted(mMessages.size - 1)
-//                recyclerView.smoothScrollToPosition(recyclerView.adapter!!.itemCount - 1)
-//                //    alreadyShown = true
-//            }
         })
 
         chatViewModel.getChatErrorMessage.observe(viewLifecycleOwner, {
@@ -444,7 +437,6 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
                     val bytes = File(RecordHelper.fileName).readBytes()
                     request.voiceNoteBase64 = Base64.encodeToString(bytes, Base64.DEFAULT)
                     chatViewModel.sendMessage(request)
-
                 }
             }
             return@setOnTouchListener false

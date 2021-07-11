@@ -54,7 +54,6 @@
             android:id="@+id/nav_compensation"
             android:icon="@drawable/menu_compensation"
             android:title="@string/request_compensation"
-            android:visible="false"
 
             />
     </group>

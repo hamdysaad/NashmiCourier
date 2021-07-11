@@ -15,6 +15,7 @@ import com.mnasat.nashmi.courier.presentation.models.Policy
 import com.mnasat.nashmi.courier.presentation.models.Question
 import com.mnasat.nashmi.courier.data.source.repositries.CompensationRepo
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import java.util.*
 
@@ -32,7 +33,7 @@ class AddCompensationViewModel : ViewModel() {
 
 
     fun getQuestions(type: Int) {
-        viewModelScope.launch {
+        viewModelScope.launch(Dispatchers.IO) {
 
             when (val response = repo.getQuestions(type)) {
                 is APICallResult.Success<*> -> {
@@ -48,7 +49,7 @@ class AddCompensationViewModel : ViewModel() {
     }
 
     fun getMyOrdersToday() {
-        viewModelScope.launch {
+        viewModelScope.launch(Dispatchers.IO) {
             when (val response = repo.getMyOrdersToday()) {
                 is APICallResult.Success<*> -> {
                     val orders = Parser.getMyOrdersToday(response.data as MyOrdersTodayResponse?)
@@ -63,7 +64,7 @@ class AddCompensationViewModel : ViewModel() {
     }
 
     fun getCompensationPolicies() {
-        viewModelScope.launch {
+        viewModelScope.launch(Dispatchers.IO) {
 
             when (val response = repo.getCompensationPolicies()) {
                 is APICallResult.Success<*> -> {
@@ -79,7 +80,7 @@ class AddCompensationViewModel : ViewModel() {
     }
 
     fun createCompensation(compensation: CompensationItem) {
-        viewModelScope.launch {
+        viewModelScope.launch(Dispatchers.IO) {
 
             val request= Parser.createCompensationRequest(compensation)
 

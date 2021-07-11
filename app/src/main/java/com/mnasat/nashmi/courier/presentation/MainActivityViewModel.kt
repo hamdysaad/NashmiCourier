@@ -39,8 +39,6 @@ class MainActivityViewModel(
 
     init {
         reconnectSocket()
-        viewModelScope.launch {
-        }
     }
 
     private fun reconnectSocket() {
@@ -72,15 +70,24 @@ class MainActivityViewModel(
 
 
     fun getUser() {
-        viewModelScope.launch {
+        viewModelScope.launch(Dispatchers.IO) {
             try {
-           val  profileResponse =  ApiManager().networkInterface.getProfileAsync().await()
-            if (profileResponse.status.equals(STATUS_SUCCESS,true))
-                profileInfoLiveData.postValue(Resource(status = Status.SUCCESS, data = profileResponse.response))
-            else
-                profileInfoLiveData.postValue(Resource(status = Status.ERROR, message = profileResponse.message))
-            }
-            catch(e: Exception) {
+                val profileResponse = ApiManager().networkInterface.getProfileAsync().await()
+                if (profileResponse.status.equals(STATUS_SUCCESS, true))
+                    profileInfoLiveData.postValue(
+                        Resource(
+                            status = Status.SUCCESS,
+                            data = profileResponse.response
+                        )
+                    )
+                else
+                    profileInfoLiveData.postValue(
+                        Resource(
+                            status = Status.ERROR,
+                            message = profileResponse.message
+                        )
+                    )
+            } catch (e: Exception) {
                 e.printStackTrace()
             }
         }

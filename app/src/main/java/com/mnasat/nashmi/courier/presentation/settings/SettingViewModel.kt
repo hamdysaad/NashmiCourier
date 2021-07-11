@@ -30,7 +30,7 @@ class SettingViewModel(val apiService: ApiServices) : ViewModel(), KoinComponent
     fun logout() {
         logoutLiveData.postValue(Resource(Status.LOADING))
 
-        viewModelScope.launch {
+        viewModelScope.launch(Dispatchers.IO) {
             try {
                 val logoutResponse = apiService.logoutAsync().await()
                 if (logoutResponse.status.equals(STATUS_SUCCESS, true))

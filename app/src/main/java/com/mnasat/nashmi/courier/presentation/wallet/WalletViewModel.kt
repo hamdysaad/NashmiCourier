@@ -55,7 +55,7 @@ class WalletViewModel : ViewModel() {
     val claimError = MutableLiveData<String>()
 
     suspend fun claimMoney(request: UserClaimRequest) {
-        viewModelScope.launch {
+        viewModelScope.launch(Dispatchers.IO) {
             val response = repo.claimMoney(request)
             if (response.isSuccessful)
                 claimResponse.postValue(response.body())
@@ -74,7 +74,7 @@ class WalletViewModel : ViewModel() {
 
         val banksResponse = MutableLiveData<AvailableClaimsResponse>()
 
-        viewModelScope.launch {
+        viewModelScope.launch(Dispatchers.IO) {
             when (val response = repo.getAvailableClaims()) {
                 is APICallResult.Success<*> -> {
                     banksResponse.postValue(response.data as AvailableClaimsResponse)

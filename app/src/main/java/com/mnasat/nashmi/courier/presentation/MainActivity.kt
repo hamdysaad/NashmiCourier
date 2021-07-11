@@ -7,7 +7,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.location.Location
-import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -126,7 +125,7 @@ open class MainActivity : BaseActivity(),
     private val orderPanelVM by viewModel<OrderPanelViewModel>()
     val mapOrderDetailsViewModel by viewModel<MapOrderDetailsViewModel>()
     val eventLiveDataSingle by inject<EventLiveDataSingle>()
-    private val settingViewModel : SettingViewModel by viewModel()
+    private val settingViewModel: SettingViewModel by viewModel()
 
     lateinit var navController: NavController
 
@@ -1403,8 +1402,9 @@ open class MainActivity : BaseActivity(),
         }
 
         fun start(context: Context?) {
-
-            context?.startActivity(Intent(context, MainActivity::class.java))
+            val intent = Intent(context, MainActivity::class.java)
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
+            context?.startActivity(intent)
         }
     }
 }

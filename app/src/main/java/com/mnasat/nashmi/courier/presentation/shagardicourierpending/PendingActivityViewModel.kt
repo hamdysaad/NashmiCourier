@@ -14,6 +14,7 @@ import com.mnasat.nashmi.courier.domain.models.responses.GetCheckSessionResponse
 import com.mnasat.nashmi.courier.domain.models.responses.LoginResponse
 import com.mnasat.nashmi.courier.presentation.utiles.STATUS_SUCCESS
 import com.mnasat.nashmi.courier.presentation.utiles.TIMEOUT
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
 import org.koin.core.KoinComponent
@@ -30,7 +31,7 @@ class PendingActivityViewModel(val splashRepo: SplashScreenRepository) : ViewMod
 
     fun getDriverActivationState() {
         driverActivateResponse.postValue(Resource(status = Status.LOADING))
-        viewModelScope.launch {
+        viewModelScope.launch(Dispatchers.IO) {
             val activateStatuesResponse = splashRepo.getDriverActivationStateAsync().await()
             if (activateStatuesResponse.status.equals(STATUS_SUCCESS, true))
                 driverActivateResponse.postValue(

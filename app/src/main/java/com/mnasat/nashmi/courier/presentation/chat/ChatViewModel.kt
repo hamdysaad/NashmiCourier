@@ -17,6 +17,7 @@ import com.mnasat.nashmi.courier.presentation.models.ShgardiUserType
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTimeOnly
 import com.mnasat.nashmi.courier.presentation.utiles.SoundUtils
 import com.mnasat.nashmi.courier.utilis.*
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import timber.log.Timber
@@ -114,7 +115,7 @@ class ChatViewModel(val repo: ChatFragmentRepo) : ViewModel() {
 
         orderId ?: return
 
-        viewModelScope.launch {
+        viewModelScope.launch(Dispatchers.IO) {
             when (val response = repo.getChat(orderId)) {
                 is APICallResult.Success<*> -> {
                     handleGetAllMessages(response.data as GetChatResponse)

@@ -9,6 +9,7 @@ import com.mnasat.nashmi.courier.data.remote.toErrorMessage
 import com.mnasat.nashmi.courier.presentation.models.CompensationItem
 import com.mnasat.nashmi.courier.data.source.repositries.CompensationRepo
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
+import kotlinx.coroutines.Dispatchers
 
 import kotlinx.coroutines.launch
 
@@ -22,7 +23,7 @@ class CompensationDetailsViewModel : ViewModel() {
 
 
     fun getCompensationDetails(id: String) {
-        viewModelScope.launch {
+        viewModelScope.launch(Dispatchers.IO) {
 
             when (val response = repo.getCompensationDetails(id)) {
                 is APICallResult.Success<*> -> {

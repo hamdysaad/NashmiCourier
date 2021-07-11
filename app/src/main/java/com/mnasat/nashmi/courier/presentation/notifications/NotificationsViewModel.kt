@@ -9,6 +9,7 @@ import com.mnasat.nashmi.courier.data.remote.toErrorMessage
 import com.mnasat.nashmi.courier.data.source.repositries.NotificationsRepo
 import com.mnasat.nashmi.courier.presentation.utiles.groupNotificationsByDate
 import com.mnasat.nashmi.courier.domain.models.responses.NotificationsResponse
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
@@ -37,9 +38,7 @@ class NotificationsViewModel : ViewModel() {
                     isRequesting.postValue(false)
                     extractedItems.postValue(
                             groupNotificationsByDate(
-                                    (response.data as NotificationsResponse?)?.response?.items,
-                                    page
-                            )
+                                    (response.data as NotificationsResponse?)?.response?.items,page)
                     )
                     hasNextPage.value =
                             (response.data as NotificationsResponse?)?.response?.hasNextPage

@@ -9,6 +9,7 @@ import com.mnasat.nashmi.courier.data.source.repositries.CurrencyRepo
 import com.mnasat.nashmi.courier.domain.models.responses.AvailableCurrenciesResponse
 import com.mnasat.nashmi.courier.domain.models.responses.CurrenciesResponse
 import com.mnasat.nashmi.courier.presentation.utiles.STATUS_SUCCESS
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 class CurrencyViewModel(val currencyRepo: CurrencyRepo) : ViewModel() {
@@ -17,7 +18,7 @@ class CurrencyViewModel(val currencyRepo: CurrencyRepo) : ViewModel() {
     val currenciesLiveData = MutableLiveData<Resource<List<CurrenciesResponse>?>>()
 
     fun getAvailableCurrencies() {
-        viewModelScope.launch {
+        viewModelScope.launch(Dispatchers.IO) {
             try {
                 val response = currencyRepo.getAvailableCurrenciesAsync().await()
 
