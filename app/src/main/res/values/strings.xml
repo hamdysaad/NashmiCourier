@@ -336,6 +336,7 @@
     <string name="confirm_call_user">Call</string>
     <string name="cancel_call">Cancel</string>
     <string name="please_add_extra_reason">Please add Reason</string>
+    <string name="confirm_partner_order">before leaving, ask the store to confirm the order through the application so that you can complete the order.</string>
     <string name="why_do_you_want_to_cancel_this_order">Why do you want to cancel this order?</string>
     <string name="confirm_client_message">Before departure, ask the customer to confirm receipt of the request through the phone application until the order is completed</string>
     <string name="location_determined_later">Location will be determined later by the user, after you accept the order, via a call or sending the location</string>

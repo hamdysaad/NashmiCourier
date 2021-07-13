@@ -123,6 +123,9 @@ open class OrderModel(
     @SerializedName(alternate = arrayOf("BySupport"), value = "bySupport")
         var orderUpdateBySupport: Boolean = false,
 
+    @SerializedName(alternate = arrayOf("IsStoreConfirmedPickup"), value = "isStoreConfirmedPickup")
+        var isStoreConfirmedPickup: Boolean? = false,
+
     @SerializedName(alternate = arrayOf("EstimatingOrderPrice"), value = "estimatingOrderPrice")
         var estimatingOrderPrice: Int? = null
 

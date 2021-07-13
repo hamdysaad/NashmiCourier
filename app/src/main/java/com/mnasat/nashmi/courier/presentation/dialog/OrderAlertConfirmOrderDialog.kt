@@ -8,6 +8,7 @@ import android.view.Gravity
 import android.view.ViewGroup
 import android.view.Window
 import android.widget.Button
+import android.widget.TextView
 import com.mnasat.nashmi.courier.R
 
 /**
@@ -15,11 +16,12 @@ import com.mnasat.nashmi.courier.R
  */
 
 
-class OrderAlertConfirmOrderDialog (var context: Context){
+open class OrderAlertConfirmOrderDialog(var context: Context) {
     var dialog: Dialog? = null
 
 
     var btnConfirm: Button? = null
+    var tvMessage: TextView? = null
 
     var mListener: OrderAlertDialogInterface? = null
 
@@ -31,18 +33,27 @@ class OrderAlertConfirmOrderDialog (var context: Context){
         dialog?.setContentView(R.layout.dialog_confirm_client_finish_order)
         dialog?.setCancelable(true)
         btnConfirm = dialog?.findViewById(R.id.btnConfirmClaim)
+        tvMessage = dialog?.findViewById(R.id.tvDesc)
+        setMessage(context)
         btnConfirm?.setOnClickListener {
             mListener?.onDialogConfirmed()
             dialog?.dismiss()
         }
 
         dialog?.window!!.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        dialog?.window!!.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+        dialog?.window!!.setLayout(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        )
         dialog?.show()
 
     }
 
-    interface OrderAlertDialogInterface{
+    open fun setMessage(context: Context) {
+        tvMessage?.text = context.getString(R.string.confirm_client_message)
+    }
+
+    interface OrderAlertDialogInterface {
         fun onDialogConfirmed()
     }
 

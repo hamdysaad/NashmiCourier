@@ -32,6 +32,7 @@ import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.cancelorder.CancelOrderDialog
 import com.mnasat.nashmi.courier.presentation.changedriverstatus.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.presentation.dialog.ClientWalletInfoDialog
+import com.mnasat.nashmi.courier.presentation.dialog.ConfirmOrderFromPartnerDialog
 import com.mnasat.nashmi.courier.presentation.dialog.InfoDialog
 import com.mnasat.nashmi.courier.presentation.dialog.OrderAlertConfirmOrderDialog
 import com.mnasat.nashmi.courier.presentation.home.map.LocationDeterminedLaterDialog
@@ -143,9 +144,21 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                                 defaultChangeStatusBtnBehavior?.onClick()
                             else
                                 navigatToPutPriceFragment(order)
+
                         }
 
                         else -> {
+                            if (order?.isStoreConfirmedPickup == false) {
+                                ConfirmOrderFromPartnerDialog(requireContext()).showDialog(
+                                    object :
+                                        OrderAlertConfirmOrderDialog.OrderAlertDialogInterface {
+                                        override fun onDialogConfirmed() {
+                                            orderProcessViewModel.invokePartnerUserConfirmed(order)
+                                        }
+                                    })
+                                return
+                            }
+
                             defaultChangeStatusBtnBehavior?.onClick()
                         }
                     }
@@ -185,6 +198,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                                     Status.SUCCESS -> {
 
                                         val order = it.data
+
 
                                         if (order?.isPaid == false && order.paymentType != PaymentType.Cash) {
                                             doToast(
@@ -1600,12 +1614,12 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         if (isVisible) {
             extraStoreContainer.visibility = View.VISIBLE
             rvExtraStoreItems.visibility = View.VISIBLE
-           tvProductsDummy.visibility = View.VISIBLE
+            tvProductsDummy.visibility = View.VISIBLE
         } else {
             include2.visibility = View.GONE
             extraStoreContainer.visibility = View.GONE
             rvExtraStoreItems.visibility = View.GONE
-           tvProductsDummy.visibility = View.GONE
+            tvProductsDummy.visibility = View.GONE
         }
     }
 
