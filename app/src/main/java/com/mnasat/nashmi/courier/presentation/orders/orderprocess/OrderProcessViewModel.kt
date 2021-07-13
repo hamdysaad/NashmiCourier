@@ -26,6 +26,8 @@ class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderPro
 
     val orderStatusUpdateListener = signalRService.orderStatusUpdated
 
+    val storePickupConfirmationListener = signalRService.storePickupConfirmation
+
     var orderModel: OrderModel? = null
 
     val invoiceIssued = signalRService.invoiceIssued
