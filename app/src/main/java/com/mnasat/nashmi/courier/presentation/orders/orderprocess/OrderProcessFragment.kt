@@ -146,9 +146,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                                 navigatToPutPriceFragment(order)
 
                         }
-
-                        else -> {
-                            if (order?.isStoreConfirmedPickup == false) {
+                        OrderType.FOOD.type ->{
+                            if (order.isStoreConfirmedPickup == false) {
                                 ConfirmOrderFromPartnerDialog(requireContext()).showDialog(
                                     object :
                                         OrderAlertConfirmOrderDialog.OrderAlertDialogInterface {
@@ -158,8 +157,12 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                                     })
                                 return
                             }
-
                             defaultChangeStatusBtnBehavior?.onClick()
+                        }
+
+                        else -> {
+                            defaultChangeStatusBtnBehavior?.onClick()
+
                         }
                     }
                 }
