@@ -418,7 +418,7 @@ open class MainActivity : BaseActivity(),
                 if (it.status != LOADING && it.data == false && profilePref.getUserInfo().isActivated == true && profilePref.newUserWaitForReview == false) {
 
                     orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
-                        isOnline = true
+                        isOnline = it.data
                         latitude = currentLatLng?.latitude
                         longitude = currentLatLng?.longitude
                     })
