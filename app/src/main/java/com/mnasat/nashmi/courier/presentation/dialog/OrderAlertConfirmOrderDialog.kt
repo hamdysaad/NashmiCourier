@@ -25,9 +25,16 @@ open class OrderAlertConfirmOrderDialog(var context: Context) {
 
     var mListener: OrderAlertDialogInterface? = null
 
+
+
     fun showDialog(listener: OrderAlertDialogInterface? = null) {
+        if (dialog?.isShowing == true)
+            return
+
         mListener = listener
+
         dialog = Dialog(context)
+
         dialog?.window?.setGravity(Gravity.CENTER)
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog?.setContentView(R.layout.dialog_confirm_client_finish_order)

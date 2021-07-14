@@ -20,6 +20,7 @@ fun SignalRService.initialListener() {
     orderReceived()
     receiveMessage()
     storePickupConfirmation()
+    storeNotConfirmedPickup()
     driverAcceptedOrder()
     orderStatusUpdated()
     orderHitMap()
@@ -89,8 +90,22 @@ private fun SignalRService.receiveMessage() {
 private fun SignalRService.storePickupConfirmation() {
     subscribe<JsonObject>(SocketMethodListener.STORE_PICKUP_CONFIRMATION.method, Action1 {
         try {
+            Timber.e("$SOCKET_TAG storePickupConfirmation=$it")
             val orderId = it.get("orderId").asString
             storePickupConfirmation.postValue(orderId)
+        } catch (ex: Exception) {
+            ex.printStackTrace()
+        }
+
+
+    })
+}
+
+private fun SignalRService.storeNotConfirmedPickup() {
+    subscribe<JsonObject>(SocketMethodListener.StoreNotConfirmedPickup.method, Action1 {
+        try {
+            Timber.e("$SOCKET_TAG StoreNotConfirmedPickup=$it")
+            StoreNotConfirmedPickup.postValue(it)
         } catch (ex: Exception) {
             ex.printStackTrace()
         }

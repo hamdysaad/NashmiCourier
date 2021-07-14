@@ -89,6 +89,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     private var userMarker: IShgardiMarker? = null
     private var nashmiMarker: IShgardiMarker? = null
     private var mainActivity: MainActivity? = null
+    private var confirmOrderFromPartnerDialog: ConfirmOrderFromPartnerDialog? = null
 
     private var shownUponFirstLaunch = false
 
@@ -146,17 +147,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                                 navigatToPutPriceFragment(order)
 
                         }
-                        OrderType.FOOD.type ->{
-                            if (order.isStoreConfirmedPickup == false) {
-                                ConfirmOrderFromPartnerDialog(requireContext()).showDialog(
-                                    object :
-                                        OrderAlertConfirmOrderDialog.OrderAlertDialogInterface {
-                                        override fun onDialogConfirmed() {
-                                            orderProcessViewModel.invokePartnerUserConfirmed(order)
-                                        }
-                                    })
-                                return
-                            }
+                        OrderType.FOOD.type -> {
                             defaultChangeStatusBtnBehavior?.onClick()
                         }
 
@@ -1024,9 +1015,22 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             }
         })
 
-        orderProcessViewModel.storePickupConfirmationListener.observe(viewLifecycleOwner, Observer {
+        orderProcessViewModel.storePickupConfirmationListener.observe(viewLifecycleOwner, {
             orderProcessViewModel.refreshOrder()
+        })
 
+        orderProcessViewModel.storeNotConfirmedPickupListener.observe(viewLifecycleOwner, {
+            confirmOrderFromPartnerDialog?.showDialog(
+                object :
+                    OrderAlertConfirmOrderDialog.OrderAlertDialogInterface {
+                    override fun onDialogConfirmed() {
+                        orderProcessViewModel.orderModel?.let { it1 ->
+                            orderProcessViewModel.invokePartnerUserConfirmed(
+                                it1
+                            )
+                        }
+                    }
+                })
         })
 
         orderProcessViewModel.initializeOrderRes.observe(viewLifecycleOwner, Observer {
@@ -1283,6 +1287,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
 
     override fun initUI(savedInstanceState: Bundle?) {
+        confirmOrderFromPartnerDialog = ConfirmOrderFromPartnerDialog(requireContext())
 
         startForResult =
             registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
