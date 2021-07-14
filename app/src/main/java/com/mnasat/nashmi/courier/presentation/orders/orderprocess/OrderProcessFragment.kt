@@ -1025,9 +1025,11 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                     OrderAlertConfirmOrderDialog.OrderAlertDialogInterface {
                     override fun onDialogConfirmed() {
                         orderProcessViewModel.orderModel?.let { it1 ->
+
                             orderProcessViewModel.invokePartnerUserConfirmed(
                                 it1
                             )
+                            orderProcessViewModel.refreshOrder()
                         }
                     }
                 })
