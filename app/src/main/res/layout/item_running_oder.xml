@@ -151,7 +151,7 @@
                     android:maxLines="1"
                     android:text="@string/aziz_mohamed"
                     android:textColor="@color/outer_space"
-                    android:textDirection="ltr"
+                    android:textDirection="locale"
                     android:textSize="13sp"
                     app:layout_constraintEnd_toStartOf="@+id/ibCallRunningOrder"
                     app:layout_constraintHorizontal_bias="0.0"

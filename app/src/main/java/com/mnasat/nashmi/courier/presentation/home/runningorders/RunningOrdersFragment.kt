@@ -18,8 +18,8 @@ import com.google.gson.JsonObject
 import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.NewRunningOrdersResponse
-import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.models.ChatUnreadMessagesEventSingle
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.fragment_running_orders.*
@@ -85,6 +85,10 @@ class RunningOrdersFragment : BaseFragment(), RunningOrdersAdapter.OnOrderClickL
         })
 
         runningOrderVM.dropOffUpdated.observe(viewLifecycleOwner, Observer {
+            getRunningOrders()
+        })
+
+        runningOrderVM.orderPaid.observe(viewLifecycleOwner, Observer {
             getRunningOrders()
         })
 
