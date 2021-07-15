@@ -1,0 +1,121 @@
+package com.mnasat.nashmi.courier.presentation.splash
+
+import android.app.AlertDialog
+import android.content.Intent
+import android.os.Bundle
+import androidx.lifecycle.observe
+import base.shgardi.basestructure.base.BaseActivity
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.databinding.ActivitySplashBinding
+import com.mnasat.nashmi.courier.presentation.completeprofile.NewestCourierCompleteProfileActivity
+import com.mnasat.nashmi.courier.presentation.authentications.CourierCreatePasswordActivity
+import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
+import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
+import com.mnasat.nashmi.courier.presentation.forceupdate.ForceUpdateActivity
+import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.utiles.LogoutUtils
+import com.mnasat.nashmi.courier.presentation.utiles.isInternetConnected
+import org.koin.android.ext.android.inject
+import org.koin.androidx.viewmodel.ext.android.viewModel
+
+class SplashActivity : BaseActivity<ActivitySplashBinding>() {
+
+    private val viewModel: SplashActivityViewModel by viewModel()
+    private val logoutUtils by inject<LogoutUtils>()
+
+
+    override fun onPostCreate(savedInstanceState: Bundle?) {
+        super.onPostCreate(savedInstanceState)
+
+        prapareApp()
+
+
+    }
+
+    private fun prapareApp() {
+        viewModel.prepareApp(this).observe(this) {
+
+            when (it) {
+
+                is PrepareAppForceUpdate -> {
+                    openForceUpdateActivity(it)
+                }
+                is PrepareAppCompleteProfileAction -> {
+                    openCompleteProfileActivity(it)
+                }
+                is PrepareAppCreateOpenHomeAction -> {
+                    openHomeActivity(it)
+                }
+                is PrepareAppCreatePasswordAction -> {
+                    openCreatePasswordActivity(it)
+                }
+                is PrepareAppLogoutAction -> {
+                    logout(it)
+                }
+                is PrepareAppLoadingAction -> {
+
+                }
+                is PrepareAppSuspendAction -> {
+                    openSuspendActivity()
+                }
+                is PrepareAppErrorAction -> {
+
+                    val msg = if (isInternetConnected(this)) {
+                        it.message ?: getString(R.string.anErrorOccured)
+                    } else
+                        getString(R.string.no_internet_connection)
+
+                    AlertDialog.Builder(this)
+                            .setMessage(msg)
+                            .setPositiveButton(R.string.retry) { p0, p1 ->
+                                prapareApp()
+                                p0.dismiss()
+                            }
+                            .setNegativeButton(R.string.close) { p0, p1 -> finish() }
+                            .create()
+                            .show()
+                }
+            }
+
+        }
+    }
+
+    private fun openSuspendActivity() {
+        startActivity(Intent(this, PendingActivity::class.java))
+        finish()
+    }
+
+    private fun logout(it: PrepareAppLogoutAction) {
+//        showSuccessMsgDialog("logout")
+        CourierLoginWithPhoneActivity.start(this)
+        finish()
+    }
+
+    private fun openCreatePasswordActivity(it: PrepareAppCreatePasswordAction) {
+
+        startActivity(Intent(this@SplashActivity, CourierCreatePasswordActivity::class.java))
+        finish()
+    }
+
+    private fun openHomeActivity(it: PrepareAppCreateOpenHomeAction) {
+        startActivity(Intent(this@SplashActivity, MainActivity::class.java))
+        finish()
+    }
+
+    private fun openCompleteProfileActivity(it: PrepareAppCompleteProfileAction) {
+        NewestCourierCompleteProfileActivity.start(this, it.mobile)
+        finish()
+    }
+
+    private fun openForceUpdateActivity(it: PrepareAppForceUpdate) {
+        startActivity(Intent(this@SplashActivity, ForceUpdateActivity::class.java))
+    }
+
+    override val layoutRes: Int
+        get() = R.layout.activity_splash
+
+    override fun initUI(savedInstanceState: Bundle?) {
+    }
+
+
+}

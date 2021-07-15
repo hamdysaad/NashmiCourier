@@ -6,185 +6,90 @@
     app:startDestination="@id/mainFragment">
 
 
-    <argument
-        android:name="chosenBank"
-        app:argType="com.mnasat.nashmi.courier.model.bank_account.get_bank_account.Item" />
-
-    <fragment
-        android:id="@+id/faqFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.faq.FaqFragment"
-        android:label="@string/questions_and_answers"
-        tools:layout="@layout/fragment_faq">
-
-    </fragment>
-
     <fragment
         android:id="@+id/complainRunningOrderFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.complain_current_order.ComplainRunningOrder"
+        android:name="com.mnasat.nashmi.courier.presentation.complainorder.ComplainRunningOrderFragment"
         android:label="@string/complains"
-        tools:layout="@layout/fragment_complain_running_order">
+        tools:layout="@layout/fragment_complain_running_order" />
 
-
-    </fragment>
-
-    <fragment
-        android:id="@+id/orderProcessFragment"
-        android:name="com.mnasat.nashmi.courier.revamp.order.order_process.OrderProcessFragment"
-        android:label="@string/app_name"
-        tools:layout="@layout/fragment_order_process">
-        <action
-            android:id="@+id/action_orderProcessFragment_to_chatFragment"
-            app:destination="@id/chatFragment" />
-
-    </fragment>
-    <fragment
-        android:id="@+id/pickupLocationFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.pickuplocation.PickupLocationFragment"
-        android:label="@string/app_name">
-
-        <action
-            android:id="@+id/action_pickupLocationFragment_to_nearbyOrdersFragment"
-            app:destination="@id/nearbyOrdersFragment" />
-    </fragment>
-
-<!--    <fragment-->
-<!--        android:id="@+id/personalProfileFragment"-->
-<!--        android:name="com.mnasat.nashmi.courier.ui.fragment.personalprofile.PersonalProfileFragment"-->
-<!--        android:label="@string/personal_profile"-->
-<!--        tools:layout="@layout/fragment_personal_profile" />-->
 
     <fragment
         android:id="@+id/newPersonalProfileFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.personalprofile.NewPersonalProfileFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.courierprofile.NewPersonalProfileFragment"
         android:label="@string/personal_profile"
         tools:layout="@layout/fragment_personal_profile_new" />
 
     <fragment
         android:id="@+id/newCardsFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.personalprofile.NewCardsFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.courierprofile.NewCardsFragment"
         android:label="@string/documents_info"
         tools:layout="@layout/fragment_new_cards" />
     <fragment
         android:id="@+id/myOrdersFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.myorders.MyOrdersFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.orders.myorders.MyOrdersFragment"
         android:label="@string/my_orders"
         tools:layout="@layout/fragment_my_orders" />
 
-
-    <fragment
-        android:id="@+id/settingsFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.settings.SettingsFragment"
-        android:label="@string/settings"
-        tools:layout="@layout/fragment_settings">
-
-        <action
-            android:id="@+id/action_settingsFragment_to_faqFragment"
-            app:destination="@id/faqFragment"
-            app:enterAnim="@anim/anim_slide_in_from_right"
-            app:exitAnim="@anim/anim_slide_out_from_right"
-            app:popEnterAnim="@anim/anim_slide_in_from_left"
-            app:popExitAnim="@anim/anim_slide_out_from_left" />
-        <action
-            android:id="@+id/action_settingsFragment_to_legalFragment"
-            app:destination="@id/legalFragment" />
-
-    </fragment>
-    <fragment
-        android:id="@+id/balancePerDayFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.balance.BalancePerDayFragment"
-        android:label="@string/my_wallet"
-        tools:layout="@layout/fragment_my_wallet" />
-
-    <fragment
-        android:id="@+id/chatFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.chat.ChatFragment"
-        android:label="@string/app_name"
-        tools:layout="@layout/fragment_chat">
-
-
-    </fragment>
-
-    <fragment
-        android:id="@+id/blanceFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.balance.BalanceFragment"
-        android:label="fragment_blance"
-        tools:layout="@layout/fragment_blance">
-        <action
-            android:id="@+id/action_blanceFragment_to_balancePerWeekFragment"
-            app:destination="@id/balancePerWeekFragment" />
-    </fragment>
-    <fragment
-        android:id="@+id/balancePerWeekFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.balance.BalancePerWeekFragment"
-        android:label="fragment_balance_per_week"
-        tools:layout="@layout/fragment_balance_per_week" />
-
-    <fragment
-        android:id="@+id/legalFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.legal.LegalFragment"
-        android:label="LegalFragment"
-        tools:layout="@layout/activity_legal"/>
     <fragment
         android:id="@+id/notificationsFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.notifications.NotificationsFragment"
-        android:label="fragment_notifications"
+        android:name="com.mnasat.nashmi.courier.presentation.notifications.NotificationsFragment"
+        android:label="@string/notifications"
         tools:layout="@layout/fragment_notifications" />
 
     <fragment
         android:id="@+id/walletFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.WalletFragment"
-        android:label="fragment_wallet"
+        android:name="com.mnasat.nashmi.courier.presentation.wallet.WalletFragment"
+        android:label="@string/wallet"
         tools:layout="@layout/fragment_wallet" />
     <fragment
         android:id="@+id/bankAccountsFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.bank_accounts.BankAccountsFragment"
-        android:label="fragment_bank_accounts"
+        android:name="com.mnasat.nashmi.courier.presentation.bankaccountlist.BankAccountsFragment"
+        android:label="@string/bank_account"
         tools:layout="@layout/fragment_bank_accounts" />
-    <fragment
-        android:id="@+id/nearbyOrdersFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.nearby_orders.NearbyOrdersFragment"
-        android:label="fragment_nearby_orders"
-        tools:layout="@layout/fragment_nearby_orders" />
+
     <fragment
         android:id="@+id/homeFragment"
-        android:name="com.mnasat.nashmi.courier.revamp.home.order_details.MapOrderDetailsFragment"
-        android:label="fragment_home"
+        android:name="com.mnasat.nashmi.courier.presentation.home.map.MapOrderDetailsFragment"
+        android:label="@string/app_name"
         tools:layout="@layout/fragment_home" />
-    <fragment
-        android:id="@+id/identityFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.identity.IdentityFragment"
-        android:label="fragment_identity"
-        tools:layout="@layout/fragment_identity" />
+
     <fragment
         android:id="@+id/mainFragment"
-        android:name="com.mnasat.nashmi.courier.revamp.home.main.MainFragment"
-        android:label="fragment_main"
+        android:name="com.mnasat.nashmi.courier.presentation.home.main.MainFragment"
+        android:label="@string/app_name"
         tools:layout="@layout/fragment_main" />
+
     <fragment
         android:id="@+id/runningOrdersFragment"
-        android:name="com.mnasat.nashmi.courier.ui.multiple.runningOrders.RunningOrdersFragment"
-        android:label="fragment_running_orders"
+        android:name="com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrdersFragment"
+        android:label="@string/running_order"
         tools:layout="@layout/fragment_running_orders" />
     <fragment
         android:id="@+id/orderPanelFragment"
-        android:name="com.mnasat.nashmi.courier.revamp.home.order_panel.OrderPanelFragment"
-        android:label="fragment_order_panel"
+        android:name="com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelFragment"
+        android:label="@string/orders_panel"
         tools:layout="@layout/fragment_order_panel" />
     <fragment
         android:id="@+id/accountDetailsFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.wallet.selectAccount.SelectAccountFragment"
-        android:label="fragment_account_details"
+        android:name="com.mnasat.nashmi.courier.presentation.selectBankAccount.SelectAccountFragment"
+        android:label="@string/bank_account"
         tools:layout="@layout/fragment_select_account" />
 
     <fragment
         android:id="@+id/stcFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.wallet.StcFragment"
-        android:label="fragment_stc_transfer"
+        android:name="com.mnasat.nashmi.courier.presentation.wallet.StcFragment"
+        android:label="@string/STC"
         tools:layout="@layout/fragment_stc_transfer" />
     <fragment
         android:id="@+id/confirmTransactionFragment"
-        android:name="com.mnasat.nashmi.courier.ui.fragment.wallet.confirmTransaction.ConfirmTransactionFragment"
-        android:label="fragment_confirm_transaction"
+        android:name="com.mnasat.nashmi.courier.presentation.wallettransactions.ConfirmTransactionFragment"
+        android:label="@string/confirm_withdrawal"
         tools:layout="@layout/fragment_confirm_transaction" />
+
+
+
+    <include app:graph="@navigation/order_process_graph" />
+    <include app:graph="@navigation/settings_graph" />
+    <include app:graph="@navigation/chat_graph" />
 
 </navigation>

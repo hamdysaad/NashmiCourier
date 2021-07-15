@@ -20,7 +20,7 @@
 
         <variable
             name="completeProfileFragment"
-            type="com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.fragments.CompleteProfileFragment" />
+            type="com.mnasat.nashmi.courier.presentation.completeprofile.CompleteProfileFragment" />
 
         <variable
             name="completeProfileRequest"

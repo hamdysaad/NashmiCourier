@@ -47,11 +47,13 @@
             android:layout_marginStart="25dp"
             android:text="@string/driving_liscence"
             android:textSize="18sp"
+            android:visibility="gone"
             android:textStyle="bold" />
         <LinearLayout
             android:background="@drawable/white_cornered_bg_10dp"
             android:orientation="vertical"
             android:layout_margin="25dp"
+            android:visibility="gone"
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 

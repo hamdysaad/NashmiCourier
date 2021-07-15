@@ -11,7 +11,7 @@
 
         <variable
             name="newPersonalProfileFragment"
-            type="com.mnasat.nashmi.courier.ui.fragment.personalprofile.NewPersonalProfileFragment" />
+            type="com.mnasat.nashmi.courier.presentation.courierprofile.NewPersonalProfileFragment" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -540,7 +540,6 @@
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="15dp"
                             android:paddingStart="10dp"
-                            android:text="@{user.gender}"
                             android:textAlignment="viewStart"
                             android:textColor="@color/taupe"
                             android:textSize="14sp"

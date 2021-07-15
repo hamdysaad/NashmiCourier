@@ -6,7 +6,7 @@
 
         <variable
             name="walletFragment"
-            type="com.mnasat.nashmi.courier.ui.fragment.wallet.walletHistory.WalletFragment" />
+            type="com.mnasat.nashmi.courier.presentation.wallet.WalletFragment" />
 
         <variable
             name="balanceValue"
@@ -20,7 +20,7 @@
         android:layout_height="match_parent"
         android:background="@color/transparent"
         android:gravity="bottom"
-        android:paddingTop="56dp"
+        android:paddingTop="@dimen/toolbare_margin_top"
         sothree:umanoPanelHeight="@dimen/wallet_transcation_history_panel_height"
         sothree:umanoShadowHeight="0dp">
 

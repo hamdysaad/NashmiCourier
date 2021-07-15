@@ -4,12 +4,12 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.activity.LocationPermissionActivity">
+    tools:context=".presentation.locationpermission.LocationPermissionActivity">
 
 
     <include
         android:id="@+id/appToolbar"
-        layout="@layout/custom_toolbar"
+        layout="@layout/main_toolbar"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"

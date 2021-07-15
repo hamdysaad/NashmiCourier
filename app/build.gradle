@@ -1,4 +1,3 @@
-
 apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-android-extensions'
@@ -8,7 +7,7 @@ apply plugin: 'com.jakewharton.butterknife'
 apply plugin: 'com.google.gms.google-services'
 apply plugin: 'com.huawei.agconnect'
 apply plugin: 'com.google.firebase.crashlytics'
-
+apply plugin: "androidx.navigation.safeargs.kotlin"
 
 def QA = 0
 
@@ -19,8 +18,8 @@ android {
         applicationId "com.mnasat.nashmi.courier"
         minSdkVersion 21
         targetSdkVersion 30
-        versionCode  102 // 1002
-        versionName  "3.66" // 3.66
+        versionCode  10 // 1002
+        versionName  "1.66" // 3.66
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
@@ -96,10 +95,11 @@ android {
 
     }
 
-    buildFeatures{
+    buildFeatures {
         dataBinding = true
         viewBinding = true
     }
+    ndkVersion ndkVersion
 }
 
 dependencies {
@@ -116,7 +116,7 @@ dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlin_version"
 
     // instabug
-    implementation 'com.instabug.library:instabug:9.1.7'
+    implementation 'com.instabug.library:instabug:10.7.1'
     //leak canary
 //    debugImplementation 'com.squareup.leakcanary:leakcanary-android:2.4'
 
@@ -137,7 +137,7 @@ dependencies {
     // When using the BoM, you don't specify versions in Firebase library dependencies
     implementation 'com.google.firebase:firebase-crashlytics-ktx'
     implementation 'com.google.firebase:firebase-analytics-ktx'
-    
+
     //Navigation
     def nav_version = "2.3.0-beta01"
     implementation "androidx.navigation:navigation-fragment-ktx:$nav_version"// use -ktx for Kotlin
@@ -312,7 +312,7 @@ dependencies {
     implementation 'com.jakewharton.timber:timber:4.7.1'
 
     //base
-    def coreModule = "com.github.shgardi:shgardibase:v4.1.7"
+    def coreModule = "com.github.shgardi:shgardibase:v4.3.0"
     implementation "$coreModule"
 
     //multidex

@@ -1,0 +1,28 @@
+package com.mnasat.nashmi.courier.domain.models.responses
+
+import com.google.gson.annotations.Expose
+import com.google.gson.annotations.SerializedName
+import java.io.Serializable
+
+class Store : Serializable {
+    @SerializedName("id")
+    @Expose
+    var id: String? = null
+
+    @SerializedName("fullName")
+    @Expose
+    var fullName: String? = null
+
+    @SerializedName("phoneNumber")
+    @Expose
+    var phoneNumber: String? = null
+
+    @SerializedName("profilePictureUrl")
+    @Expose
+    var profilePictureUrl: String? = null
+
+    @SerializedName("rate")
+    @Expose
+    var rate: Double? = null
+
+}

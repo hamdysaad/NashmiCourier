@@ -1,20 +1,10 @@
 <resources>
 
-    <dimen name="popup_width">250dp</dimen>
-    <dimen name="popup_height">350dp</dimen>
-
     <!-- Default screen margins, per the Android Design guidelines. -->
-    <dimen name="activity_horizontal_margin">16dp</dimen>
-    <dimen name="activity_vertical_margin">16dp</dimen>
-    <dimen name="nav_header_vertical_spacing">8dp</dimen>
-    <dimen name="nav_header_height">176dp</dimen>
-    <dimen name="new_order_side_margin">50dp</dimen>
     <dimen name="nashmi_tool_bar">60dp</dimen>
     <dimen name="spacing">8dp</dimen>
+    <dimen name="toolbare_margin_top">56dp</dimen>
 
-
-    <dimen name="speed_text_size">50sp</dimen>
-    <dimen name="mph_text_size">10sp</dimen>
 
     <dimen name="wallet_transcation_history_panel_height">68dp</dimen>
 </resources>
