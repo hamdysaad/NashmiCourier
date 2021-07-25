@@ -10,6 +10,7 @@ import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPasswordActivity
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.data.local.prefrences.UserSettingPrefs
 
 class CourierForgetPasswordActivity : AbstractCreatePasswordActivity() {
 
@@ -25,6 +26,7 @@ class CourierForgetPasswordActivity : AbstractCreatePasswordActivity() {
                 Status.LOADING -> showDialogLoading()
 
                 Status.SUCCESS -> {
+                    UserSettingPrefs.setOpenChangePassword(false)
                     CourierLoginWithPasswordActivity.start(this , phoneNumber)
                     finish()
                 }
@@ -45,7 +47,9 @@ class CourierForgetPasswordActivity : AbstractCreatePasswordActivity() {
     companion object{
 
         fun start(context: Context?){
+            UserSettingPrefs.setOpenChangePassword(true)
             context?.startActivity(Intent(context , CourierForgetPasswordActivity::class.java))
+
         }
     }
 

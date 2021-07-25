@@ -14,4 +14,5 @@ object PrepareAppSuspendAction : PrepareAppResultAction()
 object PrepareAppCreatePasswordAction : PrepareAppResultAction()
 object PrepareAppCreateOpenHomeAction : PrepareAppResultAction()
 object PrepareAppLoadingAction : PrepareAppResultAction()
+object PrepareAppChangePassword : PrepareAppResultAction()
 
