@@ -1,7 +1,6 @@
-package com.mnasat.nashmi.courier.ui.activity.auth.create_password
+package com.mnasat.nashmi.courier.presentation.utiles
 
 import android.app.Activity
-import android.content.Context
 import android.content.Intent
 import android.widget.Button
 import android.widget.EditText

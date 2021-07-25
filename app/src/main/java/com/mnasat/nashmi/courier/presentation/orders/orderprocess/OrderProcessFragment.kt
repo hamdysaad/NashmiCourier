@@ -717,7 +717,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
     private fun hideFloatButton() {
-        ivFloatingButton?.visibility = View.GONE
+        ivFloatingButton?.visibility = View.INVISIBLE
     }
 
     private fun showCancelOrder() {

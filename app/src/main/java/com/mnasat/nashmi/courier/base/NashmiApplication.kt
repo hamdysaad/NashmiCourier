@@ -19,6 +19,7 @@ import com.mnasat.nashmi.courier.base.signalr.connectivity.NetworkSchedulerServi
 import com.mnasat.nashmi.courier.data.local.prefrences.MultipleOrderPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
+import com.mnasat.nashmi.courier.data.local.prefrences.UserSettingPrefs
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager.subscribeMainTopic
 import com.mnasat.nashmi.courier.presentation.base.LifecycleApp
 import com.mnasat.nashmi.courier.presentation.utiles.CHANNEL_ID
@@ -50,6 +51,7 @@ class NashmiApplication : LifecycleApp() {
         FastSave.init(applicationContext)
         NotificationPrefs.init(applicationContext)
         SupportChatPrefs.init(applicationContext)
+        UserSettingPrefs.init(applicationContext)
         MultipleOrderPrefs.init(applicationContext)
         //  instance = this
         context = applicationContext

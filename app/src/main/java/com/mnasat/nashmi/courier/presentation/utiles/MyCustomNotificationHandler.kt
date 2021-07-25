@@ -75,10 +75,9 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
         if (remoteMessage.data["notificationType"] == NotificationType.CHAT_MESSAGE) {
             try {
-
                 val messageFCMModel =
                     Gson().fromJson(remoteMessage.data.toString(), MessageFCMModel::class.java)
-
+                NotificationPrefs.setNotificationType(NotificationType.CHAT_MESSAGE)
                 SoundUtils.playReceiveChatMessageSound()
                 SignalRService.getInstance()?.receiveMessage?.postValue(messageFCMModel.toMessageResponse())
                 sendNotification(context, remoteMessage)
@@ -132,6 +131,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
             try {
                 sendNotification(context, remoteMessage, false)
                 SoundUtils.playNewOrder()
+                NotificationPrefs.setNotificationType(NotificationType.NEW_ORDER)
                 NewOrder(remoteMessage)
             } catch (e: Exception) {
                 e.printStackTrace()
