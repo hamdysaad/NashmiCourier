@@ -287,7 +287,6 @@ open class MainActivity : BaseActivity(),
     }
 
     private fun checkNotification() {
-
         Timber.e("checkNotification ${intent?.getStringExtra(ORDER_ID)}")
 
         if (FastSave.getInstance().getString(NOTIFICATION_TYPE, "") == "")
@@ -307,41 +306,23 @@ open class MainActivity : BaseActivity(),
             return
         }
 
-        try {
-            val notificationType = FastSave.getInstance().getString(NOTIFICATION_TYPE, "")
+        if (NotificationPrefs.getNotificationType() == NotificationType.CHAT_MESSAGE) {
+            val orderId = intent?.getStringExtra(ORDER_ID)
 
-            Handler(Looper.getMainLooper()).postDelayed({
-                when (notificationType) {
-                    NotificationType.CHAT_MESSAGE -> {
-
-                        val orderId = intent?.getStringExtra(ORDER_ID)
-
-                        if (!orderId.isNullOrEmpty()) {
-                            isNotificationChat = true
-                            val args = Bundle().apply {
-                                putString(ORDER_ID, orderId)
-                            }
-                            args.putSerializable(
-                                NOTIFICATION_TYPE,
-                                FastSave.getInstance().getString(NOTIFICATION_TYPE, "")
-                            )
-                            navController.navigate(R.id.chat_graph, args, null)
-                        }
-                    }
-
-                    /*NotificationType.INTERCOM_NOTIFICATION -> {
-                        Intercom.client().displayMessenger()
-                        FastSave.getInstance().deleteValue(NOTIFICATION_TYPE)
-                    }*/
+            if (!orderId.isNullOrEmpty()) {
+                isNotificationChat = true
+                val args = Bundle().apply {
+                    putString(ORDER_ID, orderId)
                 }
-            }, 200)
-
-        } catch (e: Exception) {
-
-        } finally {
-            /*  FastSave.getInstance().deleteValue(NOTIFICATION_TYPE)*/
+                args.putSerializable(
+                    NOTIFICATION_TYPE,
+                    FastSave.getInstance().getString(NOTIFICATION_TYPE, "")
+                )
+                Navigation.findNavController(this, R.id.my_nav_host_fragment)
+                    .navigate(R.id.chat_graph, args, null)
+            }
+            return
         }
-
     }
 
     override fun onNewIntent(intent: Intent?) {

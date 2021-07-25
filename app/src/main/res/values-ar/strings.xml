@@ -346,7 +346,7 @@
     <string name="support">الدعم المباشر</string>
     <string name="string_ok">تم</string>
     <string name="i_ban_must_be_letters_or_numbers">الاي بان لابد ان يحتوي علي ارقام و حروف فقط.</string>
-    <string name="wrong_invoice_value">قيمة الفاتوؤة خاطئة</string>
+    <string name="wrong_invoice_value">قيمة الفاتورة خاطئة</string>
 
     <string-array name="arr_order_steps">
         <item>في الطريق الى المتجر</item>

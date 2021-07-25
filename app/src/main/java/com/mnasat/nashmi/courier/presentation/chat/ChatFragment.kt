@@ -655,7 +655,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
 
             if (!isConnect!!) {
                 if (isNeedRefresh) {
-                    findNavController().navigate(R.id.chatFragment)
+                    findNavController().navigate(R.id.chat_graph)
                     SnackbarUtils.dismissNoInternet()
                 }
             }

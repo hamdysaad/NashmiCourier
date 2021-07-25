@@ -10,30 +10,37 @@ import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPasswordActivity
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.data.local.prefrences.UserSettingPrefs
 
 class CourierForgetPasswordActivity : AbstractCreatePasswordActivity() {
 
     override fun onCreatePasswordSuccess(phoneNumber: String?) {
 
-        getCreatePasswordViewModel().getProfile().observe(this){
+        getCreatePasswordViewModel().getProfile().observe(this) {
 
             hideDialogLoading()
 
-            when(it.status ){
-
+            when (it.status) {
 
                 Status.LOADING -> showDialogLoading()
 
                 Status.SUCCESS -> {
-                    CourierLoginWithPasswordActivity.start(this , phoneNumber)
-                    finish()
+                    reOpenLoginWithFinish(phoneNumber)
                 }
-
-                else -> toast(it.message ?: getString(R.string.anErrorOccured))
+                else -> {
+                    toast(it.message ?: getString(R.string.anErrorOccured))
+                    reOpenLoginWithFinish(phoneNumber)
+                }
             }
 
         }
 
+    }
+
+    private fun reOpenLoginWithFinish(phoneNumber: String?) {
+        UserSettingPrefs.setOpenChangePassword(false)
+        CourierLoginWithPasswordActivity.start(this, phoneNumber)
+        finish()
     }
 
 
@@ -42,10 +49,11 @@ class CourierForgetPasswordActivity : AbstractCreatePasswordActivity() {
     }
 
 
-    companion object{
+    companion object {
 
-        fun start(context: Context?){
-            context?.startActivity(Intent(context , CourierForgetPasswordActivity::class.java))
+        fun start(context: Context?) {
+            UserSettingPrefs.setOpenChangePassword(true)
+            context?.startActivity(Intent(context, CourierForgetPasswordActivity::class.java))
         }
     }
 

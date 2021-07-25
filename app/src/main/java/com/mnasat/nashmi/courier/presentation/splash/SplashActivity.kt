@@ -52,8 +52,8 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
                 is PrepareAppLogoutAction -> {
                     logout(it)
                 }
-                is PrepareAppLoadingAction -> {
-
+                is PrepareAppChangePassword -> {
+                    openChangePasswrod()
                 }
                 is PrepareAppSuspendAction -> {
                     openSuspendActivity()
@@ -66,18 +66,23 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
                         getString(R.string.no_internet_connection)
 
                     AlertDialog.Builder(this)
-                            .setMessage(msg)
-                            .setPositiveButton(R.string.retry) { p0, p1 ->
-                                prapareApp()
-                                p0.dismiss()
-                            }
-                            .setNegativeButton(R.string.close) { p0, p1 -> finish() }
-                            .create()
-                            .show()
+                        .setMessage(msg)
+                        .setPositiveButton(R.string.retry) { p0, p1 ->
+                            prapareApp()
+                            p0.dismiss()
+                        }
+                        .setNegativeButton(R.string.close) { p0, p1 -> finish() }
+                        .create()
+                        .show()
                 }
             }
 
         }
+    }
+
+    private fun openChangePasswrod() {
+        CourierCreatePasswordActivity.start(this)
+        finish()
     }
 
     private fun openSuspendActivity() {

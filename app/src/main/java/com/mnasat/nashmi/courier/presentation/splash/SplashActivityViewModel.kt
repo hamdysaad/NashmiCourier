@@ -8,6 +8,7 @@ import base.shgardi.basestructure.App_base.common.appVersion.CommonRepo
 import base.shgardi.basestructure.base.authentication.AuthRepo
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.getVersionName
+import com.mnasat.nashmi.courier.data.local.prefrences.UserSettingPrefs
 import com.mnasat.nashmi.courier.model.appVersion.AppVersionResponse
 import com.mnasat.nashmi.courier.presentation.splash.*
 import java.net.ConnectException
@@ -22,6 +23,11 @@ class SplashActivityViewModel(val authRepo: AuthRepo, val commonRepo: CommonRepo
     fun prepareApp(context: Context): MediatorLiveData<PrepareAppResultAction> {
 
         val mediatorLiveData = MediatorLiveData<PrepareAppResultAction>()
+
+        if (UserSettingPrefs.isOpenChangePassword()) {
+            mediatorLiveData.postValue(PrepareAppChangePassword)
+            return mediatorLiveData
+        }
 
         mediatorLiveData.addSource(commonRepo.checkAppVersion()) {
 
