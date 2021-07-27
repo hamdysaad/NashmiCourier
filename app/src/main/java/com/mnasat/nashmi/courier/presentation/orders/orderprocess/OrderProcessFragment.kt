@@ -26,7 +26,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentOrderProcessBinding
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.domain.usecases.orderprocess.AbstractOrderStep
-import com.mnasat.nashmi.courier.handleImageUrl
+import com.mnasat.nashmi.courier.presentation.utiles.handleImageUrl
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.cancelorder.CancelOrderDialog

@@ -8,9 +8,10 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.models.OrderType
-import com.mnasat.nashmi.courier.handleImageUrl
+import com.mnasat.nashmi.courier.presentation.utiles.handleImageUrl
 import com.mnasat.nashmi.courier.data.remote.NetworkConstants
 import com.mnasat.nashmi.courier.presentation.models.OrderItemModel
 import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
@@ -45,24 +46,9 @@ class OrderDetailsAdapter(var items: ArrayList<OrderItemModel>,
         val imageUrl = handleImageUrl(items[position].imageUrl)
 
         if (!imageUrl.isNullOrEmpty()) {
-            Picasso.get().load(imageUrl).into(holder.ivOrderImage)
+            Glide.with(mContext).load(imageUrl).into(holder.ivOrderImage)
         }
 
-        /*
-          //determine base url to concatenate on it
-          val baseURL = when {
-              orderType == OrderType.MERCHANT -> {
-                  identityURL
-              }
-              (orderType in OrderType.GROCERY..OrderType.PHARMACY && items[position].isFromCatalog == true) -> {
-                  catalogURL
-              }
-              else -> orderingURL
-          }
-
-          val photoURL = baseURL + items[position].imageUrl
-          Glide.with(mContext).load(photoURL).into(holder.ivOrderImage)
-  */
 
 
         if (!items[position].itemDetail.isNullOrEmpty() && orderType == OrderType.FOOD) {
