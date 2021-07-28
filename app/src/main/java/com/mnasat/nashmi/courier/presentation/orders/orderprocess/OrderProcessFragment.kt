@@ -1242,7 +1242,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             MainActivity.sendRefreshCurrentOrdersBoradCast(context)
             orderProcessViewModel.finishOrder()
             isCanceld = true
-            IssueInvoiceActivity.instance?.finish()
             mainActivity?.onBackPressed()
 
         }
