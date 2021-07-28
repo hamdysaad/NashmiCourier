@@ -5,7 +5,7 @@
 
     <data>
 
-        <import type="base.shgardi.basestructure.localization.LocaleHelper"/>
+        <import type="base.shgardi.basestructure.localization.LocaleHelper" />
 
     </data>
 
@@ -21,8 +21,8 @@
             android:id="@+id/include_no_internet_chat_fragment"
             layout="@layout/layout_no_internet_connection"
             android:layout_width="match_parent"
-            android:visibility="gone"
             android:layout_height="wrap_content"
+            android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -50,29 +50,29 @@
                 app:layout_constraintBottom_toBottomOf="@id/iv_bill_headr_chat"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="@id/iv_bill_headr_chat"
-
-
                 />
 
             <TextView
                 android:id="@+id/tv_store_name_header_chat"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:text="@string/app_name"
                 android:textColor="@color/outer_space"
                 android:textSize="18sp"
-                app:layout_constraintEnd_toStartOf="@id/ib_back_haeder_chat"
-                app:layout_constraintStart_toEndOf="@id/iv_bill_headr_chat"
+                android:gravity="center"
+                app:layout_constraintEnd_toStartOf="@+id/iv_bill_headr_chat"
+                app:layout_constraintStart_toEndOf="@+id/ib_back_haeder_chat"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <TextView
                 android:id="@+id/tv_order_id_header_chat"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:textColor="@color/manatee"
                 android:textSize="14sp"
-                app:layout_constraintEnd_toEndOf="@id/tv_store_name_header_chat"
-                app:layout_constraintStart_toStartOf="@id/tv_store_name_header_chat"
+                android:gravity="center"
+                app:layout_constraintEnd_toStartOf="@+id/iv_bill_headr_chat"
+                app:layout_constraintStart_toEndOf="@+id/ib_back_haeder_chat"
                 app:layout_constraintTop_toBottomOf="@id/tv_store_name_header_chat"
                 tools:text="Order number" />
 
@@ -83,7 +83,7 @@
                 android:background="@color/transparent"
                 android:padding="15dp"
                 android:src="@drawable/ic_back"
-                android:visibility="gone"
+                android:visibility="visible"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 tools:ignore="ContentDescription" />
@@ -104,9 +104,10 @@
             android:id="@+id/info_constraintLayout_chat_screen"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@drawable/curved_bottom_background"
             android:elevation="5dp"
             android:padding="10dp"
-            android:background="@drawable/curved_bottom_background"
+            android:layout_marginTop="10dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/cl_header_chat">
@@ -116,8 +117,8 @@
                 android:layout_width="50dp"
                 android:layout_height="50dp"
                 android:background="@drawable/phone_oval"
-                android:src="@drawable/ic_phone"
                 android:paddingBottom="7dp"
+                android:src="@drawable/ic_phone"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
@@ -171,12 +172,12 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
-                tools:text="@string/delivery_cost_35"
                 android:textColor="@color/ashgrey"
                 android:textSize="14sp"
                 app:layout_constraintEnd_toStartOf="@+id/btnLocation"
                 app:layout_constraintStart_toStartOf="@id/tvOwnerName"
-                app:layout_constraintTop_toBottomOf="@id/tvOwnerName" />
+                app:layout_constraintTop_toBottomOf="@id/tvOwnerName"
+                tools:text="@string/delivery_cost_35" />
 
             <ImageView
                 android:id="@+id/iv_star_icon"
@@ -208,9 +209,9 @@
             android:id="@+id/view_chat_screen_seperator"
             android:layout_width="match_parent"
             android:layout_height="1.5dp"
-            app:layout_constraintTop_toBottomOf="@id/info_constraintLayout_chat_screen"
             android:background="@android:color/transparent"
-            android:visibility="visible" />
+            android:visibility="visible"
+            app:layout_constraintTop_toBottomOf="@id/info_constraintLayout_chat_screen" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerChat"
@@ -264,8 +265,8 @@
                     android:drawablePadding="20dp"
                     android:hint="@string/write_message"
                     android:inputType="textMultiLine"
-                    android:padding="8dp"
                     android:maxLines="3"
+                    android:padding="8dp"
                     android:paddingLeft="7dp"
                     android:paddingRight="7dp"
                     android:textColorHint="#aeafaf"
@@ -291,12 +292,13 @@
                         android:background="@color/transparent"
                         android:contentDescription="@null"
                         android:padding="5dp"
+                        android:rotation="@integer/rotate_angle"
                         android:visibility="gone"
-                        tools:visibility="visible"
-                        tools:rotation="0"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
-                        app:srcCompat="@drawable/icon_ionic_md_send" />
+                        app:srcCompat="@drawable/icon_ionic_md_send"
+                        tools:rotation="0"
+                        tools:visibility="visible" />
 
                     <LinearLayout
                         android:id="@+id/cl_chat_buttons_footer"

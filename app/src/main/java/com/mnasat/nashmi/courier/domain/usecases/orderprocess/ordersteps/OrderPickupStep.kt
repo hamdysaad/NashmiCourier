@@ -1,0 +1,20 @@
+package com.mnasat.nashmi.courier.domain.usecases.orderprocess.ordersteps
+
+import com.mnasat.nashmi.courier.data.source.repositries.OrderRepo
+import com.mnasat.nashmi.courier.domain.usecases.orderprocess.AbstractOrderStep
+import com.mnasat.nashmi.courier.presentation.models.OrderModel
+import com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum
+
+
+class OrderPickupStep(orderModel: OrderModel?, orderPref: OrderRepo) : AbstractOrderStep(orderModel,  orderPref){
+
+
+    override fun getOrder(): OrderModel?  = orderModel
+
+    override fun getOrderStateEnum(): OrderStateEnum = OrderStateEnum.PICKUP
+
+
+    override fun getNextStep(orderModel: OrderModel?): AbstractOrderStep = OrderDeliveringStep(orderModel , orderRepo)
+
+
+}

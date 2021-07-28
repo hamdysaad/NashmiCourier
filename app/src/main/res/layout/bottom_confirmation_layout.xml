@@ -19,7 +19,7 @@
 
         <variable
             name="bottomDialogConfirm"
-            type="com.mnasat.nashmi.courier.ui.dialogs.BottomDialogConfirmCallback" />
+            type="com.mnasat.nashmi.courier.presentation.dialog.BottomDialogConfirmCallback" />
 
         <variable
             name="icon"

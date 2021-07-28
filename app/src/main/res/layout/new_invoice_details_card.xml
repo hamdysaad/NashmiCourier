@@ -9,7 +9,7 @@
 
         <variable
             name="customDetails"
-            type="com.mnasat.nashmi.courier.newInvoice.model.CustomDetails" />
+            type="com.mnasat.nashmi.courier.presentation.models.CustomDetails" />
 
     </data>
 
@@ -38,8 +38,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:paddingEnd="@dimen/_10sdp"
                 android:layout_marginBottom="5dp"
+                android:paddingEnd="@dimen/_10sdp"
                 app:layout_constraintBottom_toTopOf="@+id/layout_shgardi_debt"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHorizontal_bias="0.0"

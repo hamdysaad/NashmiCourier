@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:layoutDirection="locale"
     android:textDirection="locale"
-    tools:context=".ui.supportChat.ui.activity.SupportChatActivity">
+    tools:context=".presentation.supportchat.SupportChatActivity">
 
     <fragment
         android:id="@+id/fragment_support_chat_host_fragment"

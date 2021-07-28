@@ -1,0 +1,31 @@
+package com.mnasat.nashmi.courier.presentation.wallet
+
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.asFlow
+import androidx.lifecycle.asLiveData
+import com.mnasat.nashmi.courier.presentation.models.CommisionModel
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
+
+class ComisionViewModel : ViewModel() {
+
+    val transactionAmount = MutableLiveData<Double>(0.0)
+    val walletValue = MutableLiveData<Double>(0.0)
+    val commisionValue = MutableLiveData<Double>(0.0)
+
+    val commisionFlow = combine(
+            walletValue.asFlow(),
+            transactionAmount.asFlow(),
+            commisionValue.asFlow()
+    ) { wallet, transaction, comission ->
+        CommisionModel(walletValue = wallet, transactionValue = transaction, commision = comission)
+    }.flatMapLatest { comisionModel ->
+        flow {
+            emit(comisionModel)
+        }
+    }.asLiveData()
+
+
+}

@@ -1,0 +1,231 @@
+package com.mnasat.nashmi.courier.data.remote
+
+import androidx.lifecycle.LiveData
+import base.shgardi.basestructure.base.authentication.login.UserType
+import base.shgardi.basestructure.data_layer.ApiResponse
+import base.shgardi.basestructure.polygons.PolygonsResponse
+import com.mnasat.nashmi.courier.domain.models.compensation.create.request.CreateCompensationRequest
+import com.mnasat.nashmi.courier.domain.models.compensation.create.response.CreateCompensationResponse
+import com.mnasat.nashmi.courier.domain.models.compensation.details.CompensationDetailsResponse
+import com.mnasat.nashmi.courier.domain.models.compensation.list.CompensationListResponse
+import com.mnasat.nashmi.courier.domain.models.compensation.myOrdersToday.MyOrdersTodayResponse
+import com.mnasat.nashmi.courier.domain.models.compensation.policy.CompensationPoliciesResponse
+import com.mnasat.nashmi.courier.domain.models.compensation.questions.GetCompensationQuestionsResponse
+import com.mnasat.nashmi.courier.domain.models.requests.*
+import com.mnasat.nashmi.courier.domain.models.responses.*
+import com.mnasat.nashmi.courier.presentation.models.FinalOrderDet
+import kotlinx.coroutines.Deferred
+import retrofit2.Call
+import retrofit2.Response
+import retrofit2.http.*
+import java.util.*
+
+interface ApiServices {
+
+
+    @GET(ApiUrlsConstants.FAQ)
+    fun faqAsync(): Deferred<BaseResponse<List<FaqResponse>>>
+
+
+    @GET(ApiUrlsConstants.DRIVER_STATUS)
+    fun getDriverStatusAsync(): Deferred<Response<GetDriverStatusResponse>>
+
+    @GET(ApiUrlsConstants.IS_DRIVER_ACTIVE)
+    fun isDriverActiveAsync(): Deferred<Response<GetIsActiveResponse>>
+
+
+    @POST(ApiUrlsConstants.DRIVER_STATUS)
+    fun postDriverStatusAsync(@Body driverStatusModel: ChangeDriverStatusModel): Deferred<Response<GetDriverStatusResponse>>
+
+
+    @POST(ApiUrlsConstants.CHANGE_LANGUAGE)
+    fun changeLanguageAsync(@Body request: LanguageRequest): Deferred<BaseResponse<LoginResponse>>
+
+
+    @POST(ApiUrlsConstants.LOGOUT)
+    fun logoutAsync(): Deferred<BaseResponse<Void>>
+
+    @GET(ApiUrlsConstants.USER_ACTIVATION_STATUS)
+    fun getDriverActivationStateAsync(): Deferred<BaseResponse<LoginResponse>>
+
+
+    @POST(ApiUrlsConstants.COMPLAINS)
+    fun complainsAsync(@Body complainsRequest: ComplainsRequest): Deferred<Response<GetComplainsResponse>>
+
+    @POST(ApiUrlsConstants.SUGGEST)
+    fun suggestAsync(@Body complainsRequest: ComplainsRequest): Deferred<Response<GetComplainsResponse>>
+
+    @GET(ApiUrlsConstants.ORDERS_IDS)
+    fun getOrdersIdAsync(): Deferred<Response<GetOrdersIdResponse>>
+
+    @GET(ApiUrlsConstants.MY_ORDERS)
+    fun getMyOrdersAsync(
+        @Query("PageIndex") pageIndex: Int,
+        @Query("PageSize") pageSize: Int
+    ): Deferred<BaseResponse<MyOrdersResponse>>
+
+
+    @GET(ApiUrlsConstants.PROFILE)
+    fun getProfileAsync(): Deferred<BaseResponse<ProfileResponse>>
+
+    @GET(ApiUrlsConstants.CANCELLATION_REASONS)
+    fun getCancellationReasonAsync(
+        @Query("orderType") orderType: Int = 1,
+        @Query("orderStatus") orderStatus: Int
+    ): Deferred<Response<CancellationReasonResponse>>
+
+    @POST(ApiUrlsConstants.RATE)
+    fun rateUserAsync(@Body rateUserRequest: RateUserRequest): Deferred<Response<RateUserResponse>>
+
+
+    @GET(ApiUrlsConstants.CHAT)
+    fun getChatsAsync(@Query("orderId") orderId: String): Deferred<Response<GetChatResponse>>
+
+
+    @GET(ApiUrlsConstants.DRIVER_STATE)
+    fun getDriverStateAsync(@Query("orderId") orderId: String): Deferred<Response<GetDriverOrderStatesResponse>>
+
+
+    @GET("/notifications/api/1/Notification/Driver/Notifications")
+    fun getNotificationsAsync(
+        @Query("PageIndex") PageIndex: Int,
+        @Query("PageSize") PageSize: Int
+    ): Deferred<Response<NotificationsResponse>>
+
+
+    @GET("/location/api/1.1/SupportedLocation/AllPolygonsGeometry")
+    fun getPolygonsGeometryAsync(): Deferred<Response<PolygonsResponse>>
+
+
+    @POST("/identity/api/2.0/Account/CheckSession")
+    fun checkSessionAsync(@Body request: CheckSessionRequest): Deferred<Response<GetCheckSessionResponse>>
+
+
+    @GET("/nwallet/api/1/NWallet/TransactionsByYearMonth")
+    fun getTransactionHistoryAsync(
+        @Query("PageIndex") PageIndex: Int = 1,
+        @Query("PageSize") PageSize: Int = 100000
+    ): Deferred<Response<TransactionHistoryResponse>>
+
+    @POST("payments/api/1/BalanceClaim/UserClaimRequest")
+    fun claimMoneyAsync(@Body request: UserClaimRequest): Deferred<Response<GetUserClaimResponse>>
+
+    @POST(ApiUrlsConstants.BANK_ACCOUNT)
+    fun createBankAccountAsync(@Body request: CreateBankAccountRequest): Deferred<BaseResponse<CreateBankAccountResponse>>
+
+    @GET(ApiUrlsConstants.GET_BANK_ACCOUNT)
+    fun getBankAccountAsync(
+        @Query("PageIndex") PageIndex: Int = 1,
+        @Query("PageSize") PageSize: Int = 10
+    ): Deferred<BaseResponse<BankAccountsResponse>>
+
+
+    @POST(ApiUrlsConstants.SET_BANK_ACCOUNT_PRIMARY)
+    fun setPrimaryBankAccountAsync(@Body request: SetBankAccAsPrimaryModel): Deferred<BaseResponse<MakeBankAsPrimaryResponse>>
+
+    @HTTP(method = "DELETE", path = ApiUrlsConstants.DELETE_BANK_ACCOUNT, hasBody = true)
+    fun deleteBankAccountAsync(@Body request: SetBankAccAsPrimaryModel): Deferred<BaseResponse<List<BanksList>?>>
+
+
+    @GET(ApiUrlsConstants.GET_BANKS_LIST)
+    fun getBanksListAsync(@QueryMap map: HashMap<String, Any>): Deferred<BaseResponse<List<BanksList>?>>
+
+
+    @GET(ApiUrlsConstants.GET_COMPLAIN_REASONS)
+    fun getComplainReasonsListAsync(@Query("orderType") orderType: Int): Deferred<BaseResponse<List<ComplainReasonsResponse>?>>
+
+
+    @GET("/complaint/api/1/ChatSupport/sessionMessages")
+    fun getSupportChatAsync(@Query("ChatSessionId") ChatSessionId: String): Deferred<Response<SupportChatResponse>>
+
+
+    @GET("/complaint/api/1/ChatSupport/newsessions")
+    fun getChatSessionsAsync(): Deferred<BaseResponse<List<ChatSessionsResponse>?>>
+
+    @POST("/complaint/api/1/ChatSupport/markasreaded")
+    fun markAsReadAsync(@Body requestMessage: MarkMessageAsReadRequest): Deferred<Response<MarkMessageAsReadResponse>>
+
+
+    @POST(ApiUrlsConstants.CHECK_PHONE_NUMBER_WITH_PASSWORD)
+    fun checkPhoneNumberWithPasswordAsync(@Body request: CheckPhoneNumberWithPasswordModel): Deferred<BaseResponse<CheckPhoneNumberWithPasswordResponse>>
+
+
+
+    @GET(ApiUrlsConstants.ORDERS_HIT_MAP)
+    fun getOrdersHitMapAsync(
+        @Query("latitude") latitude: Double,
+        @Query("longitude") longitude: Double
+    ): Deferred<Response<GetOrdersHitMapResponse>>
+
+    @GET(ApiUrlsConstants.GET_COMPENSATION_QUESTIONS)
+    fun getCompensationQuestionsAsync(@Query("compensationType") type: Int = 1): Deferred<Response<GetCompensationQuestionsResponse>>
+
+    @GET(ApiUrlsConstants.GET_MY_ORDERS_TODAY)
+    fun getMyOrdersTodayAsync(): Deferred<Response<MyOrdersTodayResponse>>
+
+    @GET(ApiUrlsConstants.GET_AVAILABLE_CURRENCIES)
+    fun getAvailableCurrenciesAsync():
+            Deferred<BaseResponse<List<CurrenciesResponse>?>>
+
+    @GET(ApiUrlsConstants.CLAIM_REQUEST_TYPE)
+    fun getAvailableClaimsAsync():
+            Deferred<Response<AvailableClaimsResponse>>
+
+    @GET(ApiUrlsConstants.GET_COMPENSATION_POLICIES)
+    fun getCompensationsPoliciesAsync(): Deferred<Response<CompensationPoliciesResponse>>
+
+    @GET(ApiUrlsConstants.GET_COMPENSATION_LIST)
+    fun getCompensationsListAsync(
+        @Query("PageIndex") PageIndex: Int = 1,
+        @Query("PageSize") PageSize: Int = 10
+    ): Deferred<Response<CompensationListResponse>>
+
+    @GET(ApiUrlsConstants.GET_COMPENSATION_DETAILS)
+    fun getCompensationDetailsAsync(@Path("id") id: String)
+            : Deferred<Response<CompensationDetailsResponse>>
+
+
+    @POST(ApiUrlsConstants.CREATE_COMPENSATION)
+    fun createCompensationAsync(@Body request: CreateCompensationRequest)
+            : Deferred<Response<CreateCompensationResponse>>
+
+    @GET(ApiUrlsConstants.GENERAL_CONFIGURATION)
+    fun getGeneralConfigurationAsync()
+            : Deferred<Response<GetGeneralConfigurationResponse>>
+
+
+    @GET(ApiUrlsConstants.NEW_RUNNING_ORDERS)
+    fun getNewRunningOrdersAsync()
+            : Deferred<Response<GetNewRunningOrdersResponse>>
+
+    @GET(ApiUrlsConstants.NEW_RUNNING_ORDERS)
+    fun getNewRunningOrdersLD(): LiveData<ApiResponse<GetNewRunningOrdersResponse?>>
+
+    @GET(ApiUrlsConstants.DRIVER_AREA_CITY)
+    fun getDriverAreaCity(): LiveData<ApiResponse<DriverAreaCityResponse?>>
+
+    @GET(base.shgardi.basestructure.App_base.data.ApiUrls.REGIONS)
+    fun getFinalRegions(): LiveData<ApiResponse<FinalRegionsResponse?>>
+
+    @GET(base.shgardi.basestructure.App_base.data.ApiUrls.VALIDATE_NATIONAL_ID)
+    fun validateNationalID(
+        @Query("NationalId") NationalId: String? = null,
+        @Query("UserTypeId") UserTypeId: Int = UserType.DRIVER
+    ): LiveData<ApiResponse<NationalIdResponse?>>
+
+    @GET("ordering/api/1/Orders/Driver/State")
+    fun getOrderDetailsCall(@QueryMap map: HashMap<String, Any>): Call<OrderDetailsRes?>
+
+
+    @GET("ordering/api/1/Orders/OrderQueue")
+    fun getOrderQueueAsyncCall(@QueryMap map: LinkedHashMap<String, Any>): Call<OrderQueueResponse?>
+
+    @GET(ApiUrlsConstants.OLD_ORDER_DETAILS)
+    fun getOldOrdersDetails(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): LiveData<ApiResponse<GetOldOrderDetailsResponse?>>
+
+
+    @GET(ApiUrlsConstants.DRIVER_STATE)
+    fun getRunningOrderDetailsAsync(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): LiveData<ApiResponse<FinalOrderDet?>>
+
+
+}

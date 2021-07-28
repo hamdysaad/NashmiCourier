@@ -25,18 +25,10 @@
             app:layout_constraintTop_toTopOf="parent">
 
 
-            <View
-                android:id="@+id/emptyView"
-                android:layout_width="match_parent"
-                android:visibility="gone"
-                tools:visibility="gone"
-                android:layout_height="56dp" />
-
             <FrameLayout
                 android:id="@+id/container"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layoutDirection="ltr">
+                android:layout_height="match_parent">
 
 
                 <fragment
@@ -47,73 +39,16 @@
                     app:defaultNavHost="true"
                     app:navGraph="@navigation/nav_graph" />
 
-                <FrameLayout
-                    android:id="@+id/normalFragContainer"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:background="@color/transparent_black_"
-                    android:visibility="gone">
 
-                </FrameLayout>
-
-                <FrameLayout
-                    android:id="@+id/fragContainer"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_marginTop="56dp"
-                    android:background="@color/transparent_black_"
-                    android:visibility="gone">
-
-                </FrameLayout>
             </FrameLayout>
         </LinearLayout>
 
-
         <include
             android:id="@+id/appToolbar"
-            layout="@layout/custom_toolbar"
+            layout="@layout/main_toolbar"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
-
-        <androidx.cardview.widget.CardView
-            android:id="@+id/fbOrderReceived"
-            android:layout_width="70dp"
-            android:layout_height="70dp"
-            android:layout_centerInParent="true"
-            android:layout_margin="12dp"
-            android:background="@color/transparent"
-            android:innerRadius="0dp"
-            android:shape="ring"
-            app:cardCornerRadius="35dp"
-            app:cardElevation="5dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent">
-
-            <pl.droidsonroids.gif.GifImageView
-                android:id="@+id/iv_floating_button_main"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:background="@color/yellow_orange"
-                android:contentDescription="@null"
-                android:src="@drawable/gif_running_order" />
-
-        </androidx.cardview.widget.CardView>
-
-
-        <!-- <com.google.android.material.floatingactionbutton.FloatingActionButton
-             android:id="@+id/fbOrderReceived"
-             android:layout_width="wrap_content"
-             android:layout_height="wrap_content"
-             android:layout_marginStart="30dp"
-             android:layout_marginBottom="30dp"
-             android:elevation="5dp"
-             android:scaleType="centerCrop"
-             android:src="@drawable/ic_logo"
-             app:backgroundTint="@color/yellow_orange"
-             app:layout_constraintBottom_toBottomOf="parent"
-             app:layout_constraintStart_toStartOf="parent" />-->
 
 
         <include
@@ -133,14 +68,13 @@
         android:layout_width="@dimen/_220sdp"
         android:layout_height="match_parent"
         android:layout_gravity="start"
-        app:itemHorizontalPadding="@dimen/_20sdp"
-        android:theme="@style/AppTheme.Drawer"
         android:background="@drawable/ic_side_menu_right_bg"
         android:fitsSystemWindows="true"
-        app:itemTextColor="@color/liver"
+        android:theme="@style/AppTheme.Drawer"
         app:headerLayout="@layout/nav_header_main"
+        app:itemHorizontalPadding="@dimen/_20sdp"
+        app:itemTextColor="@color/liver"
         app:menu="@menu/activity_main_drawer">
-
 
 
     </com.google.android.material.navigation.NavigationView>
