@@ -320,7 +320,7 @@ open class MainActivity : BaseActivity(),
                 )
 
                 Navigation.findNavController(this, R.id.my_nav_host_fragment)
-                    .navigate(R.id.chatFragment, args, null)
+                    .navigate(R.id.chat_graph, args, null)
             }
             NotificationPrefs.clear()
             return
