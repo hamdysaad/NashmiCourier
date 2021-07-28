@@ -25,11 +25,12 @@ class CourierForgetPasswordActivity : AbstractCreatePasswordActivity() {
                 Status.LOADING -> showDialogLoading()
 
                 Status.SUCCESS -> {
-                    reOpenLoginWithFinish(phoneNumber)
+                   // UserSettingPrefs.setOpenChangePassword(false)
+                    CourierLoginWithPasswordActivity.start(this, phoneNumber)
+                    finish()
                 }
                 else -> {
                     toast(it.message ?: getString(R.string.anErrorOccured))
-                    reOpenLoginWithFinish(phoneNumber)
                 }
             }
 
@@ -37,11 +38,6 @@ class CourierForgetPasswordActivity : AbstractCreatePasswordActivity() {
 
     }
 
-    private fun reOpenLoginWithFinish(phoneNumber: String?) {
-        UserSettingPrefs.setOpenChangePassword(false)
-        CourierLoginWithPasswordActivity.start(this, phoneNumber)
-        finish()
-    }
 
 
     override fun createPassword(pass: String): LiveData<Resource<SetUserPasswordResponse?>> {
