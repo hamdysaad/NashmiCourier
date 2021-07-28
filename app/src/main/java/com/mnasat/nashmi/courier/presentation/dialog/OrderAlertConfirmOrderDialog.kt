@@ -27,18 +27,16 @@ open class OrderAlertConfirmOrderDialog(var context: Context) {
 
 
 
-    fun showDialog(listener: OrderAlertDialogInterface? = null) {
+    open fun showDialog(listener: OrderAlertDialogInterface? = null) {
         if (dialog?.isShowing == true)
             return
-
         mListener = listener
-
         dialog = Dialog(context)
 
         dialog?.window?.setGravity(Gravity.CENTER)
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog?.setContentView(R.layout.dialog_confirm_client_finish_order)
-        dialog?.setCancelable(true)
+        dialog?.setCancelable(false)
         btnConfirm = dialog?.findViewById(R.id.btnConfirmClaim)
         tvMessage = dialog?.findViewById(R.id.tvDesc)
         setMessage(context)
