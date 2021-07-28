@@ -26,12 +26,13 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentOrderProcessBinding
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.domain.usecases.orderprocess.AbstractOrderStep
-import com.mnasat.nashmi.courier.handleImageUrl
+import com.mnasat.nashmi.courier.presentation.utiles.handleImageUrl
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.cancelorder.CancelOrderDialog
 import com.mnasat.nashmi.courier.presentation.changedriverstatus.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.presentation.dialog.ClientWalletInfoDialog
+import com.mnasat.nashmi.courier.presentation.dialog.ConfirmOrderFromPartnerDialog
 import com.mnasat.nashmi.courier.presentation.dialog.InfoDialog
 import com.mnasat.nashmi.courier.presentation.dialog.OrderAlertConfirmOrderDialog
 import com.mnasat.nashmi.courier.presentation.home.map.LocationDeterminedLaterDialog
@@ -88,6 +89,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     private var userMarker: IShgardiMarker? = null
     private var nashmiMarker: IShgardiMarker? = null
     private var mainActivity: MainActivity? = null
+    private var confirmOrderFromPartnerDialog: ConfirmOrderFromPartnerDialog? = null
 
     private var shownUponFirstLaunch = false
 
@@ -143,10 +145,15 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                                 defaultChangeStatusBtnBehavior?.onClick()
                             else
                                 navigatToPutPriceFragment(order)
+
+                        }
+                        OrderType.FOOD.type -> {
+                            defaultChangeStatusBtnBehavior?.onClick()
                         }
 
                         else -> {
                             defaultChangeStatusBtnBehavior?.onClick()
+
                         }
                     }
                 }
@@ -185,6 +192,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                                     Status.SUCCESS -> {
 
                                         val order = it.data
+
 
                                         if (order?.isPaid == false && order.paymentType != PaymentType.Cash) {
                                             doToast(
@@ -1007,6 +1015,26 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             }
         })
 
+        orderProcessViewModel.storePickupConfirmationListener.observe(viewLifecycleOwner, {
+            orderProcessViewModel.refreshOrder()
+        })
+
+        orderProcessViewModel.storeNotConfirmedPickupListener.observe(viewLifecycleOwner, {
+            confirmOrderFromPartnerDialog?.showDialog(
+                object :
+                    OrderAlertConfirmOrderDialog.OrderAlertDialogInterface {
+                    override fun onDialogConfirmed() {
+                        orderProcessViewModel.orderModel?.let { it1 ->
+
+                            orderProcessViewModel.invokePartnerUserConfirmed(
+                                it1
+                            )
+                            orderProcessViewModel.refreshOrder()
+                        }
+                    }
+                })
+        })
+
         orderProcessViewModel.initializeOrderRes.observe(viewLifecycleOwner, Observer {
 
             hideDialogLoading()
@@ -1261,6 +1289,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
 
     override fun initUI(savedInstanceState: Bundle?) {
+        confirmOrderFromPartnerDialog = ConfirmOrderFromPartnerDialog(requireContext())
 
         startForResult =
             registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
@@ -1600,12 +1629,12 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         if (isVisible) {
             extraStoreContainer.visibility = View.VISIBLE
             rvExtraStoreItems.visibility = View.VISIBLE
-           tvProductsDummy.visibility = View.VISIBLE
+            tvProductsDummy.visibility = View.VISIBLE
         } else {
             include2.visibility = View.GONE
             extraStoreContainer.visibility = View.GONE
             rvExtraStoreItems.visibility = View.GONE
-           tvProductsDummy.visibility = View.GONE
+            tvProductsDummy.visibility = View.GONE
         }
     }
 

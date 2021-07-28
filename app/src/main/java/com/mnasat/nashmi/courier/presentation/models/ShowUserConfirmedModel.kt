@@ -5,3 +5,9 @@ data class ShowUserConfirmedModel(
         var orderId: String? = "",
         var buyerId: String? = ""
 )
+
+data class ShowPartnerConfirmedModel(
+        var orderId: String? = "",
+        var orderNumber: String? = "",
+        var storeId: String? = ""
+)

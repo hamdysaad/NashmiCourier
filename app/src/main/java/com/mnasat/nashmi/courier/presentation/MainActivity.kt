@@ -319,7 +319,7 @@ open class MainActivity : BaseActivity(),
                     FastSave.getInstance().getString(NOTIFICATION_TYPE, "")
                 )
                 Navigation.findNavController(this, R.id.my_nav_host_fragment)
-                    .navigate(R.id.chatFragment, args, null)
+                    .navigate(R.id.chat_graph, args, null)
             }
             return
         }

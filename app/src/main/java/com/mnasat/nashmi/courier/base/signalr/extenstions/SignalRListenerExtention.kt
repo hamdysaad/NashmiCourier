@@ -19,6 +19,8 @@ fun SignalRService.initialListener() {
     subscribeSocketError()
     orderReceived()
     receiveMessage()
+    storePickupConfirmation()
+    storeNotConfirmedPickup()
     driverAcceptedOrder()
     orderStatusUpdated()
     orderHitMap()
@@ -77,6 +79,33 @@ private fun SignalRService.receiveMessage() {
             Timber.e("$SOCKET_TAG RECEIVE_MESSAGE listener=$it")
             val messageResponse = Gson().fromJson(it.toString(), MessageResponse::class.java)
             receiveMessage.postValue(messageResponse)
+        } catch (ex: Exception) {
+            ex.printStackTrace()
+        }
+
+
+    })
+}
+
+private fun SignalRService.storePickupConfirmation() {
+    subscribe<JsonObject>(SocketMethodListener.STORE_PICKUP_CONFIRMATION.method, Action1 {
+        try {
+            Timber.e("$SOCKET_TAG storePickupConfirmation=$it")
+            val orderId = it.get("orderId").asString
+            storePickupConfirmation.postValue(orderId)
+        } catch (ex: Exception) {
+            ex.printStackTrace()
+        }
+
+
+    })
+}
+
+private fun SignalRService.storeNotConfirmedPickup() {
+    subscribe<JsonObject>(SocketMethodListener.StoreNotConfirmedPickup.method, Action1 {
+        try {
+            Timber.e("$SOCKET_TAG StoreNotConfirmedPickup=$it")
+            StoreNotConfirmedPickup.postValue(it)
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
@@ -402,6 +431,7 @@ fun SignalRService.removeAllMethod() {
 
     remove(SocketMethodListener.RECEIVED_ORDER.method)
     remove(SocketMethodListener.RECEIVE_MESSAGE.method)
+    remove(SocketMethodListener.STORE_PICKUP_CONFIRMATION.method)
     remove(SocketMethodListener.DRIVER_ACCEPTED_ORDER.method)
     remove(SocketMethodListener.CONNECTION_INFO.method)
     remove(SocketMethodListener.ORDER_STATUS_UPDATED.method)

@@ -12,17 +12,23 @@ import com.mnasat.nashmi.courier.presentation.models.OrderItemModel
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.domain.usecases.orderprocess.OrderProcess
 import com.mnasat.nashmi.courier.data.source.repositries.OrderRepo
+import com.mnasat.nashmi.courier.presentation.models.ShowPartnerConfirmedModel
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import kotlinx.coroutines.Job
 import timber.log.Timber
 
 
-class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderProcess) : ViewModel() {
+class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderProcess) :
+    ViewModel() {
 
 
     val signalRService = orderProcess.signalRService
 
     val orderStatusUpdateListener = signalRService.orderStatusUpdated
+
+    val storePickupConfirmationListener = signalRService.storePickupConfirmation
+
+    val storeNotConfirmedPickupListener = signalRService.StoreNotConfirmedPickup
 
     var orderModel: OrderModel? = null
 
@@ -43,11 +49,9 @@ class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderPro
 
     // Start invoke ShowU ser Confirmed
     val ShowUserConfirmedModelLD = MutableLiveData<ShowUserConfirmedModel>()
-
     val showUserConfirmedModelRes = Transformations.switchMap(ShowUserConfirmedModelLD) {
         orderRepo.showUserConfirmedMode(it)
     }
-    //Start invoke ShowU ser Confirmed
 
     val orderProcessLivedata = MutableLiveData<OrderModel>()
 
@@ -65,13 +69,14 @@ class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderPro
     val initializeOrderRes = Transformations.map(orderDetailsRes) {
         Timber.e("status ${it.status}")
 
-        if(it.status == Status.EMPTY){
+        if (it.status == Status.EMPTY) {
             return@map orderProcess.initializeOrderProcess(Resource.Companion.error<OrderModel>(null))
         }
 
         orderModel = it.data
         it.data?.items?.forEach { orderItemModel: OrderItemModel ->
-           orderItemModel.itemDetailsModel =  Parser.parseItemDetails(orderItemModel.itemDetail ?: "")
+            orderItemModel.itemDetailsModel =
+                Parser.parseItemDetails(orderItemModel.itemDetail ?: "")
         }
 
         orderProcess.initializeOrderProcess(it)
@@ -105,7 +110,6 @@ class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderPro
     }
 
 
-
     override fun onCleared() {
         super.onCleared()
         myJob?.cancel()
@@ -118,7 +122,7 @@ class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderPro
     fun initializeOrder(orderId: String) {
         Timber.e("orderid $orderId")
 
-        if(initializwOrderLivedata.value != orderId){
+        if (initializwOrderLivedata.value != orderId) {
             initializwOrderLivedata.value = orderId
         }
     }
@@ -142,7 +146,7 @@ class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderPro
 
     fun refreshOrder() {
         Timber.e("TestingUpdate")
-        orderModel?.id?.let { initializwOrderLivedata.value = it}
+        orderModel?.id?.let { initializwOrderLivedata.value = it }
     }
 
     fun invokeShowUserConfirmed(order: OrderModel) {
@@ -153,6 +157,14 @@ class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderPro
             orderId = order.id
         }
 
+    }
+
+    fun invokePartnerUserConfirmed(order: OrderModel) {
+        orderRepo.showPartnerConfirmedMode(ShowPartnerConfirmedModel().apply {
+            orderNumber = order.orderNumber
+            storeId = order.store?.id
+            orderId = order.id
+        })
     }
 
     fun resubmitCancelOrder() {

@@ -46,6 +46,8 @@ open class SignalRService : KoinComponent {
 
     val receivedOrder by lazy { SingleLiveEvent<OrderModel?>() }
     val receiveMessage by lazy { SingleLiveEvent<MessageResponse?>() }
+    val storePickupConfirmation by lazy { SingleLiveEvent<String?>() }
+    val StoreNotConfirmedPickup by lazy { SingleLiveEvent<JsonObject?>() }
     val orderStatusUpdated by lazy { SingleLiveEvent<Resource<OrderModel?>>() }
     val orderHitMap by lazy { PublishSubject.create<JsonObject?>() }
     val orderDecline by lazy { PublishSubject.create<JsonObject?>() }

@@ -5,6 +5,8 @@ enum class SocketMethodListener(var method: String) {
     OrderRequested("OrderRequested"),
     RECEIVED_ORDER("RecievedOrder"),
     RECEIVE_MESSAGE("ReceiveMessage"),
+    STORE_PICKUP_CONFIRMATION("StorePickupConfirmation"),
+    StoreNotConfirmedPickup("StoreNotConfirmedPickup"),
     DRIVER_ACCEPTED_ORDER("DriverAcceptedOrder"),
     CONNECTION_INFO("ConnectionInfo"),
     ORDER_STATUS_UPDATED("OrderStatusUpdated"),
