@@ -98,7 +98,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     val orderAcceptanceViewHandler = object : OrderStepViewHandler {
         override fun update(order: OrderModel?) {
             Timber.e("orderstatus ${order?.orderStatus}")
-
+            if (!isAdded || isDetached) return
             //Set Step Number to 1
             setStepNember(1)
 
@@ -173,7 +173,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     val orderDeliveringViewHandler = object : OrderStepViewHandler {
         override fun update(order: OrderModel?) {
             Timber.e("orderstatus ${order?.orderStatus}")
-
+            if (!isAdded || isDetached) return
             //Set Step Number to 3
             setStepNember(3)
 
@@ -294,7 +294,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     /*Order Delivering*/
     val orderDeliveredViewHandler = object : OrderStepViewHandler {
         override fun update(order: OrderModel?) {
-
+            if (!isAdded || isDetached) return
             Timber.e("orderstatus ${order?.orderStatus}")
 
             //Set Step Number to 4
