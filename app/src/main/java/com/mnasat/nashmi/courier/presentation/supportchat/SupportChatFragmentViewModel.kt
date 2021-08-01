@@ -2,19 +2,16 @@ package com.mnasat.nashmi.courier.presentation.supportchat
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.mnasat.nashmi.courier.presentation.models.ChatTypes
-import com.mnasat.nashmi.courier.domain.models.requests.MarkMessageAsReadRequest
 import com.mnasat.nashmi.courier.data.remote.ApiManager
-import com.mnasat.nashmi.courier.presentation.models.Message
-import com.mnasat.nashmi.courier.presentation.utiles.SUCCESS
+import com.mnasat.nashmi.courier.domain.models.requests.MarkMessageAsReadRequest
 import com.mnasat.nashmi.courier.domain.models.responses.ChatSessionsResponse
-
+import com.mnasat.nashmi.courier.presentation.models.ChatTypes
+import com.mnasat.nashmi.courier.presentation.models.Message
 import com.mnasat.nashmi.courier.presentation.models.SenderType
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTime
+import com.mnasat.nashmi.courier.presentation.utiles.SUCCESS
 import com.mnasat.nashmi.courier.presentation.utiles.TIMEOUT
 import kotlinx.coroutines.*
-
-import java.lang.RuntimeException
 import java.net.ConnectException
 import java.net.UnknownHostException
 import javax.net.ssl.SSLException
@@ -34,7 +31,9 @@ class SupportChatFragmentViewModel : ViewModel() {
 
         try {
             GlobalScope.launch(Dispatchers.Main) {
-                val response = withTimeout(TIMEOUT) { ApiManager().networkInterface.getSupportChatAsync(chatSessionId.id).await() }
+                val response = withTimeout(TIMEOUT) {
+                    ApiManager().networkInterface.getSupportChatAsync(chatSessionId.id).await()
+                }
 
 
                 if (response.code() != SUCCESS) {
@@ -42,9 +41,9 @@ class SupportChatFragmentViewModel : ViewModel() {
                     return@launch
                 }
 
-                val messageItems = response.body()!!.supportMessageList
+                val messageItems = response.body()?.supportMessageList
                 val messages = mutableListOf<Message>()
-                for (item in messageItems) {
+                for (item in messageItems ?: return@launch) {
                     try {
                         var messageType = item.meesageType
                         var messageBody: Any? = null
@@ -66,9 +65,9 @@ class SupportChatFragmentViewModel : ViewModel() {
 
 
                         val message = Message.Builder(messageType)
-                                .message(messageBody!!)
-                                .time(item.messageDate.toTime())
-                                .chatType(ChatTypes.SUPPORT_CHAT).build()
+                            .message(messageBody ?: return@launch)
+                            .time(item.messageDate.toTime())
+                            .chatType(ChatTypes.SUPPORT_CHAT).build()
 
                         messages.add(message)
                     } catch (e: Exception) {
