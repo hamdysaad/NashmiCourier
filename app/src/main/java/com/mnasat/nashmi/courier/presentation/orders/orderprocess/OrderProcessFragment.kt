@@ -1212,7 +1212,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         })
 
         orderProcessViewModel.cancelOrderBySocket.observe(viewLifecycleOwner, Observer {
-
+            if (!isAdded || isDetached) return@Observer
             hideDialogLoading()
 
             when (it.status) {
