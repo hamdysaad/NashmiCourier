@@ -318,9 +318,11 @@ open class MainActivity : BaseActivity(),
                     NOTIFICATION_TYPE,
                     FastSave.getInstance().getString(NOTIFICATION_TYPE, "")
                 )
+
                 Navigation.findNavController(this, R.id.my_nav_host_fragment)
                     .navigate(R.id.chat_graph, args, null)
             }
+            NotificationPrefs.clear()
             return
         }
     }
