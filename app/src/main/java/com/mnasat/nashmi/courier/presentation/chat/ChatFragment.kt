@@ -229,6 +229,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
             viewLifecycleOwner,
             androidx.lifecycle.Observer { receivedMessage ->
                 try {
+                    Timber.e("receivedMessage fired ${receivedMessage.message}")
                     receivedMessage ?: return@Observer
                     chatMessagesList.add(receivedMessage)
                     chatMessagesAdapter?.notifyItemInserted(chatMessagesList.size - 1)
@@ -242,6 +243,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
         chatViewModel.getAllMessages.observe(viewLifecycleOwner, { messages ->
             Timber.d("size %s", messages.size.toString())
             try {
+                chatMessagesList.clear()
                 chatMessagesList.addAll(messages)
                 chatMessagesAdapter?.notifyDataSetChanged()
                 recyclerView.smoothScrollToPosition(recyclerView.adapter!!.itemCount - 1)

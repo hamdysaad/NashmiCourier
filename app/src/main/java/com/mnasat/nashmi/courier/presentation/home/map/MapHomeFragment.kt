@@ -418,10 +418,15 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
                 //setMapStyle(map, requireActivity())
 
                 model.currentLocation.observe(viewLifecycleOwner) { location ->
-                    location?.let {
-                        currentLatLng = ShgardiLatLng(it.latitude, it.longitude)
-                        updateMap()
-                        getHeatMapAPI(location)
+                    try{
+                        if(!isAdded || isDetached) return@observe
+                        location?.let {
+                            currentLatLng = ShgardiLatLng(it.latitude, it.longitude)
+                            updateMap()
+                            getHeatMapAPI(location)
+                        }
+                    }catch (e : Exception){
+                        e.printStackTrace()
                     }
                 }
 
