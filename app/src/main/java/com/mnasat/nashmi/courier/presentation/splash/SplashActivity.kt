@@ -7,13 +7,13 @@ import androidx.lifecycle.observe
 import base.shgardi.basestructure.base.BaseActivity
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivitySplashBinding
-import com.mnasat.nashmi.courier.presentation.completeprofile.NewestCourierCompleteProfileActivity
-import com.mnasat.nashmi.courier.presentation.authentications.CourierCreatePasswordActivity
-import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
-import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
-import com.mnasat.nashmi.courier.presentation.forceupdate.ForceUpdateActivity
 import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.authentications.CourierCreatePasswordActivity
 import com.mnasat.nashmi.courier.presentation.authentications.forgetpassword.CourierForgetPasswordActivity
+import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
+import com.mnasat.nashmi.courier.presentation.completeprofile.NewestCourierCompleteProfileActivity
+import com.mnasat.nashmi.courier.presentation.forceupdate.ForceUpdateActivity
+import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
 import com.mnasat.nashmi.courier.presentation.utiles.LogoutUtils
 import com.mnasat.nashmi.courier.presentation.utiles.isInternetConnected
 import org.koin.android.ext.android.inject
@@ -30,11 +30,11 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
 
         prapareApp()
 
-
     }
 
     private fun prapareApp() {
         viewModel.prepareApp(this).observe(this) {
+
 
             when (it) {
 

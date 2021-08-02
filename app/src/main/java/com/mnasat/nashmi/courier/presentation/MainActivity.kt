@@ -668,31 +668,35 @@ open class MainActivity : BaseActivity(),
     private val userActivatedReceived = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
 
-            val isActivie = intent.getBooleanExtra("isActivated", false)
+            try {
+                val isActivated = intent.getBooleanExtra("isActivated", false)
 
-            if (isActivie) {
-                WaitingForReviewDialog.dialog?.dismiss()
-                if (ReviewSuccessDialog.dialog?.isShowing != true)
-                    ReviewSuccessDialog.showDialog(
-                        this@MainActivity, name = profilePref.getUserInfo().name,
-                        image = profilePref.getUserInfo().profilePictureUrl
-                    )
-            } else
-                showWaitingForReviewDialog()
+                if (isActivated) {
+                    WaitingForReviewDialog.isShowingDismiss()
+                    if (ReviewSuccessDialog.dialog?.isShowing != true)
+                        ReviewSuccessDialog.showDialog(
+                            this@MainActivity, name = profilePref.getUserInfo().name,
+                            image = profilePref.getUserInfo().profilePictureUrl
+                        )
+                } else
+                    showWaitingForReviewDialog()
 
-            getCurrentLocation { currentLatLng ->
-                orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
-                    isOnline = isActivie
-                    latitude = currentLatLng?.latitude
-                    longitude = currentLatLng?.longitude
-                })
+                getCurrentLocation { currentLatLng ->
+                    orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
+                        isOnline = isActivated
+                        latitude = currentLatLng?.latitude
+                        longitude = currentLatLng?.longitude
+                    })
+                }
+
+                if (user.isActivated == true && user.isComplete == true)
+                    ivProfilePicture?.visibility = View.INVISIBLE
+                else
+                    ClPPReviewed?.visibility = View.INVISIBLE
+
+            } catch (e: java.lang.Exception) {
+                Timber.d("isActivated $e")
             }
-
-            if (user.isActivated == true && user.isComplete == true)
-                ivProfilePicture?.visibility = View.INVISIBLE
-            else
-                ClPPReviewed?.visibility = View.INVISIBLE
-
         }
     }
     private val mSocketOrderReceived = object : BroadcastReceiver() {
