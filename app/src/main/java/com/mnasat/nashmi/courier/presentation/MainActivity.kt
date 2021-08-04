@@ -37,6 +37,7 @@ import base.shgardi.basestructure.base.authentication.completeProfile.User
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.data_layer.Status.*
+import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.intercom.logoutFromIntercom
 import base.shgardi.basestructure.intercom.sendTokenToServer
 import base.shgardi.basestructure.intercom.startIntercom
@@ -937,9 +938,9 @@ open class MainActivity : BaseActivity(),
     }
 
     private fun updateUi(data: ProfileResponse) {
-        setImage(identityURL + data?.profilePictureUrl, ivProfilePicture!!, applicationContext)
+        setImage(imageIdentityURL + data?.profilePictureUrl, ivProfilePicture!!, applicationContext)
         setImage(
-            identityURL + data?.profilePictureUrl,
+            imageIdentityURL + data?.profilePictureUrl,
             ivProfilePictureReviewed!!,
             applicationContext
         )
@@ -1100,16 +1101,16 @@ open class MainActivity : BaseActivity(),
             email = it.email
             id = it.id
             gender = it.gender
-            profilePictureUrl = identityURL + it.profilePictureUrl
+            profilePictureUrl = imageIdentityURL + it.profilePictureUrl
             nationalId = it.nationalId
 
 
-            natilonalityWithProfileImage = identityURL + it.photoWithIdImageURL
-            licenseNumber = identityURL + it.licenseNumber
-            nationalIdImageUrl = identityURL + it.nationalIdImageUrl
+            natilonalityWithProfileImage = imageIdentityURL + it.photoWithIdImageURL
+            licenseNumber = imageIdentityURL + it.licenseNumber
+            nationalIdImageUrl = imageIdentityURL + it.nationalIdImageUrl
             id = it?.id
-            licenseNumberPicture = identityURL + it?.licenseNumberPicture
-            profilePicturePath = identityURL + it?.profilePictureUrl
+            licenseNumberPicture = imageIdentityURL + it?.licenseNumberPicture
+            profilePicturePath = imageIdentityURL + it?.profilePictureUrl
         })
     }
 
