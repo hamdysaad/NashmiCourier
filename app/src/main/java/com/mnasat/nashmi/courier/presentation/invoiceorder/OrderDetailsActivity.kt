@@ -9,6 +9,7 @@ import base.shgardi.basestructure.base.BaseActivity
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.huawei.map_handler.*
 import base.shgardi.basestructure.image_url.imageIdentityURL
+import base.shgardi.basestructure.image_url.imageOrderingURL
 import com.bumptech.glide.Glide
 import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
@@ -410,7 +411,8 @@ class OrderDetailsActivity : BaseActivity<ActivityNewInvoiceBinding>() {
     private fun setInvoice() {
         if (!order?.invoiceImageUrl.isNullOrEmpty()) {
             layout_invoice_image_container.visibility = View.VISIBLE
-            Glide.with(this@OrderDetailsActivity).load(orderingURL.plus(order?.invoiceImageUrl))
+            Glide.with(this@OrderDetailsActivity)
+                .load(imageOrderingURL.plus(order?.invoiceImageUrl))
                 .into(image_view_billing)
         }
     }

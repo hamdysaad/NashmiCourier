@@ -21,6 +21,7 @@ import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.image_url.imageIdentityURL
+import base.shgardi.basestructure.image_url.imageOrderingURL
 import base.shgardi.basestructure.utils.ImageHandlerSelection
 import com.appizona.yehiahd.fastsave.FastSave
 import com.bumptech.glide.Glide
@@ -705,7 +706,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
 
         startActivity(
             Intent(requireContext(), PhotoViewActivity::class.java)
-                .putExtra(PHOTO_URL, orderingURL + imgPath)
+                .putExtra(PHOTO_URL, imageOrderingURL + imgPath)
         )
     }
 

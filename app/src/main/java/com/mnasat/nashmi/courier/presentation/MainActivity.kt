@@ -38,6 +38,7 @@ import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.data_layer.Status.*
 import base.shgardi.basestructure.image_url.imageIdentityURL
+import base.shgardi.basestructure.image_url.imageOrderingURL
 import base.shgardi.basestructure.intercom.logoutFromIntercom
 import base.shgardi.basestructure.intercom.sendTokenToServer
 import base.shgardi.basestructure.intercom.startIntercom
@@ -367,7 +368,7 @@ open class MainActivity : BaseActivity(),
             PHOTO_VIEW -> {
                 startActivity(
                     Intent(this@MainActivity, PhotoViewActivity::class.java)
-                        .putExtra(PHOTO_URL, orderingURL.plus(imgPath))
+                        .putExtra(PHOTO_URL, imageOrderingURL.plus(imgPath))
                 )
             }
         }
