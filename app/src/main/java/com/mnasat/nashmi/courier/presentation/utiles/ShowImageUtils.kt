@@ -1,12 +1,12 @@
 package com.mnasat.nashmi.courier.presentation.utiles
 
-import com.mnasat.nashmi.courier.presentation.utiles.catalogURL
-import com.mnasat.nashmi.courier.presentation.utiles.orderingURL
+import base.shgardi.basestructure.image_url.imageCatalogUrl
+import base.shgardi.basestructure.image_url.imageOrderingURL
 
 fun handleImageUrl(imageUrl: String?): String? {
     return if (imageUrl?.contains("OrderItemsImages") == true)
-        orderingURL + imageUrl
+        imageOrderingURL + imageUrl
     else if (imageUrl?.contains("ProductImages") == true || imageUrl?.contains("ItemImages") == true)
-        catalogURL + imageUrl
+        imageCatalogUrl + imageUrl
     else imageUrl
 }
