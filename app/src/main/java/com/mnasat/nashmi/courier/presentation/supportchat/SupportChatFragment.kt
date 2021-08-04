@@ -19,33 +19,34 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.RecyclerView
+import base.shgardi.basestructure.image_url.imageComplaintUrl
 import base.shgardi.basestructure.utils.ImageHandlerSelection
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.models.ChatTypes
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
-import com.mnasat.nashmi.courier.presentation.base.BaseFragment
-import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
-import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
-import com.mnasat.nashmi.courier.presentation.models.Message
-import com.mnasat.nashmi.courier.presentation.chat.MessageAdapter
-import com.mnasat.nashmi.courier.domain.models.responses.ReceiveMessageResponse
 import com.mnasat.nashmi.courier.domain.models.requests.SendMessageRequest
+import com.mnasat.nashmi.courier.domain.models.responses.ChatSessionsResponse
+import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
+import com.mnasat.nashmi.courier.domain.models.responses.ReceiveMessageResponse
+import com.mnasat.nashmi.courier.presentation.base.BaseFragment
+import com.mnasat.nashmi.courier.presentation.chat.MessageAdapter
+import com.mnasat.nashmi.courier.presentation.models.ChatTypes
+import com.mnasat.nashmi.courier.presentation.models.Message
 import com.mnasat.nashmi.courier.presentation.models.SenderType
 import com.mnasat.nashmi.courier.presentation.models.SessionStatus
+import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import com.mnasat.nashmi.courier.ui.supportChat.ui.chatFragment.isSwipingLeftOrRight
-import com.mnasat.nashmi.courier.presentation.utiles.RecordHelper.REQUEST_RECORD_AUDIO_PERMISSION
-import com.mnasat.nashmi.courier.presentation.utiles.RecordHelper.permissionToRecordAccepted
-import com.mnasat.nashmi.courier.presentation.utiles.RecordHelper.player
-import com.mnasat.nashmi.courier.presentation.utiles.RecordHelper.recorder
-import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTime
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTimer
 import com.mnasat.nashmi.courier.presentation.utiles.PermissionsUtils.hasRecordPermission
 import com.mnasat.nashmi.courier.presentation.utiles.PermissionsUtils.requestRecordPermission
-import com.mnasat.nashmi.courier.domain.models.responses.ChatSessionsResponse
+import com.mnasat.nashmi.courier.presentation.utiles.RecordHelper.REQUEST_RECORD_AUDIO_PERMISSION
+import com.mnasat.nashmi.courier.presentation.utiles.RecordHelper.permissionToRecordAccepted
+import com.mnasat.nashmi.courier.presentation.utiles.RecordHelper.player
+import com.mnasat.nashmi.courier.presentation.utiles.RecordHelper.recorder
+import com.mnasat.nashmi.courier.ui.supportChat.ui.chatFragment.isSwipingLeftOrRight
+import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_chat.*
 import kotlinx.android.synthetic.main.fragment_support_chat.*
 import kotlinx.android.synthetic.main.fragment_support_chat.btnChatActions
@@ -545,7 +546,7 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
     ) {
         startActivity(
             Intent(requireContext(), PhotoViewActivity::class.java)
-                .putExtra(PHOTO_URL, complaintURL.plus(imgPath))
+                .putExtra(PHOTO_URL, imageComplaintUrl.plus(imgPath))
         )
     }
 
