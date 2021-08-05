@@ -15,6 +15,7 @@ import com.mnasat.nashmi.courier.domain.models.requests.*
 import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.presentation.models.FinalOrderDet
 import kotlinx.coroutines.Deferred
+import okhttp3.RequestBody
 import retrofit2.Call
 import retrofit2.Response
 import retrofit2.http.*
@@ -22,6 +23,11 @@ import java.util.*
 
 interface ApiServices {
 
+    @Headers("Accept: multipart/form-data")
+    @PUT("/identity/api/2.1/Account/Driver/Profile")
+    fun updateProfileDriver(
+        @Body files: RequestBody?
+    ): LiveData<ApiResponse<String?>>
 
     @GET(ApiUrlsConstants.FAQ)
     fun faqAsync(): Deferred<BaseResponse<List<FaqResponse>>>
@@ -148,7 +154,6 @@ interface ApiServices {
 
     @POST(ApiUrlsConstants.CHECK_PHONE_NUMBER_WITH_PASSWORD)
     fun checkPhoneNumberWithPasswordAsync(@Body request: CheckPhoneNumberWithPasswordModel): Deferred<BaseResponse<CheckPhoneNumberWithPasswordResponse>>
-
 
 
     @GET(ApiUrlsConstants.ORDERS_HIT_MAP)

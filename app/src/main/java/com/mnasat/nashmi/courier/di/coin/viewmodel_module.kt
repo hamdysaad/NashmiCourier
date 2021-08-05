@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.di.coin
 
 
 import com.mnasat.nashmi.courier.data.source.repositries.SupportChatSessionsRepo
+import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.UpdateProfileViewModel
 import com.mnasat.nashmi.courier.presentation.HomeViewModel
 import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
 import com.mnasat.nashmi.courier.presentation.addbankaccount.BankAccountViewModel
@@ -58,4 +59,6 @@ val viewModelModule = module {
     viewModel { SettingViewModel(get()) }
     viewModel { PendingActivityViewModel(get()) }
     viewModel { SplashActivityViewModel(get(), get()) }
+    viewModel { UpdateProfileViewModel(get()) }
+
 }
