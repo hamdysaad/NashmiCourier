@@ -18,6 +18,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.huawei.map_handler.*
+import base.shgardi.basestructure.image_url.imageIdentityURL
 import com.bumptech.glide.Glide
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.model.LatLng
@@ -26,7 +27,6 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentOrderProcessBinding
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.domain.usecases.orderprocess.AbstractOrderStep
-import com.mnasat.nashmi.courier.presentation.utiles.handleImageUrl
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.cancelorder.CancelOrderDialog
@@ -36,7 +36,6 @@ import com.mnasat.nashmi.courier.presentation.dialog.ConfirmOrderFromPartnerDial
 import com.mnasat.nashmi.courier.presentation.dialog.InfoDialog
 import com.mnasat.nashmi.courier.presentation.dialog.OrderAlertConfirmOrderDialog
 import com.mnasat.nashmi.courier.presentation.home.map.LocationDeterminedLaterDialog
-import com.mnasat.nashmi.courier.presentation.issueinvoice.IssueInvoiceActivity
 import com.mnasat.nashmi.courier.presentation.listeners.ChangeStatusBtnBehavior
 import com.mnasat.nashmi.courier.presentation.listeners.OrderStepViewHandler
 import com.mnasat.nashmi.courier.presentation.listeners.OrderTypeView
@@ -98,7 +97,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     val orderAcceptanceViewHandler = object : OrderStepViewHandler {
         override fun update(order: OrderModel?) {
             Timber.e("orderstatus ${order?.orderStatus}")
-
+            if (!isAdded || isDetached) return
             //Set Step Number to 1
             setStepNember(1)
 
@@ -173,7 +172,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     val orderDeliveringViewHandler = object : OrderStepViewHandler {
         override fun update(order: OrderModel?) {
             Timber.e("orderstatus ${order?.orderStatus}")
-
+            if (!isAdded || isDetached) return
             //Set Step Number to 3
             setStepNember(3)
 
@@ -294,7 +293,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     /*Order Delivering*/
     val orderDeliveredViewHandler = object : OrderStepViewHandler {
         override fun update(order: OrderModel?) {
-
+            if (!isAdded || isDetached) return
             Timber.e("orderstatus ${order?.orderStatus}")
 
             //Set Step Number to 4
@@ -873,7 +872,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         binding.includeNormal.tvDriverNameProcessOrder.text = order.buyerInfo?.fullName
 
         if (!order.buyerInfo?.profilePictureUrl.isNullOrEmpty())
-            Glide.with(requireContext()).load(identityURL.plus(order.buyerInfo?.profilePictureUrl))
+            Glide.with(requireContext())
+                .load(imageIdentityURL.plus(order.buyerInfo?.profilePictureUrl))
                 .into(binding.includeNormal.ivSearchDriverLoading)
 
 
@@ -894,7 +894,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             binding.includeSystem.ivChatUser.visibility = View.GONE
         // user image
         if (!order?.buyerInfo?.profilePictureUrl.isNullOrEmpty())
-            Glide.with(requireContext()).load(identityURL.plus(order?.buyerInfo?.profilePictureUrl))
+            Glide.with(requireContext())
+                .load(imageIdentityURL.plus(order?.buyerInfo?.profilePictureUrl))
                 .into(binding.includeSystem.ivUserPhotoProcess)
 
 
@@ -908,7 +909,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         // store image
         if (!order?.store?.profilePictureUrl.isNullOrEmpty())
-            Glide.with(requireContext()).load(identityURL.plus(order?.store?.profilePictureUrl))
+            Glide.with(requireContext())
+                .load(imageIdentityURL.plus(order?.store?.profilePictureUrl))
                 .into(binding.includeSystem.ivStorePhotoProcess)
 
     }
@@ -1212,7 +1214,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         })
 
         orderProcessViewModel.cancelOrderBySocket.observe(viewLifecycleOwner, Observer {
-
+            if (!isAdded || isDetached) return@Observer
             hideDialogLoading()
 
             when (it.status) {

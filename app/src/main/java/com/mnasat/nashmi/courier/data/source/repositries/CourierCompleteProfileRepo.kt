@@ -20,7 +20,7 @@ import okhttp3.MultipartBody
 import okhttp3.RequestBody
 
 
-class CourierCompleteProfileRepo(
+open class CourierCompleteProfileRepo(
     val apiService: ApiServices,
     BaseApiService: BaseApiService,
     contextProviders: ContextProviders,
@@ -46,11 +46,11 @@ class CourierCompleteProfileRepo(
                         .addFormDataPart("gender", request?.gender ?: "")
                         .addFormDataPart("areaId", request?.areaId?.toString() ?: "")
                         .addFormDataPart("cityId", request?.cityId?.toString() ?: "")
-//                        .addFormDataPart(
-//                            "licenceImage",
-//                            request?.licenceImage?.name,
-//                            RequestBody.create(MultipartBody.FORM, request?.natilonalityWithProfileImage)
-//                        )
+                        .addFormDataPart(
+                            "licenceImage",
+                            request?.licenceImage?.name,
+                            RequestBody.create(MultipartBody.FORM, request?.licenceImage!!)
+                        )
                         .addFormDataPart(
                             "natilonalityWithProfileImage",
                             request?.natilonalityWithProfileImage?.name,

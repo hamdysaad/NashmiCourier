@@ -21,7 +21,7 @@ class IdentitiyCardsFragment : BaseFragment<FragmentIdentityCardsBinding>() {
         get() = R.layout.fragment_identity_cards
 
     private var imageHandlerSelection: ImageHandlerSelection? = null
-    //  private var drivingLicenceHandlerSelection: ImageHandlerSelection? = null
+    private var drivingLicenceHandlerSelection: ImageHandlerSelection? = null
 
     private var mListener: AuthNavigationListener? = null
 
@@ -51,6 +51,24 @@ class IdentitiyCardsFragment : BaseFragment<FragmentIdentityCardsBinding>() {
             }
         )
 
+
+        drivingLicenceHandlerSelection = ImageHandlerSelection(
+            fragment = this@IdentitiyCardsFragment,
+            imageView = binding.ivDriverLiscence,
+            onImageSelectedCallback = {
+                /*setImage(
+                    imageHandlerSelection?.getSelectedImagePath(),
+                    binding.ivIdCard,
+                    requireContext()
+                )*/
+                handleButtonLicenceSelected()
+                courierRequest?.licenceImage = compressBitmap(
+                    requireContext(),
+                    imageHandlerSelection?.getSelectedAttachmentModel()?.toBitmap()
+                        ?: return@ImageHandlerSelection
+                )
+            }
+        )
 
         getMyViewModel()?.request?.observe(viewLifecycleOwner) {
             courierRequest = it
@@ -106,7 +124,7 @@ class IdentitiyCardsFragment : BaseFragment<FragmentIdentityCardsBinding>() {
             imageHandlerSelection?.openPickupImageDialog()
         }
         binding.clUploadLiscenece.setOnClickListener {
-            //  drivingLicenceHandlerSelection?.openPickupImageDialog()
+             drivingLicenceHandlerSelection?.openPickupImageDialog()
         }
         binding.btnBackFrag.setOnClickListener {
             mListener?.onBack()
@@ -159,13 +177,13 @@ class IdentitiyCardsFragment : BaseFragment<FragmentIdentityCardsBinding>() {
             )
             return false
         }
-//        if (courierRequest?.licenceImage == null) {
-//            doToast(
-//                requireContext(),
-//                getString(R.string.please_take_a_clear_photo_of_the_id_card_back)
-//            )
-//            return false
-//        }
+        if (courierRequest?.licenceImage == null) {
+            doToast(
+                requireContext(),
+                getString(R.string.please_take_a_clear_photo_of_the_id_card_back)
+            )
+            return false
+        }
         return true
     }
 

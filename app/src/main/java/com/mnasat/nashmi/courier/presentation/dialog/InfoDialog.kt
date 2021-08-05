@@ -11,12 +11,12 @@ import android.view.Window
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.fragment.app.Fragment
+import base.shgardi.basestructure.image_url.imageIdentityURL
 import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.models.BuyerInfoModel
 import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.presentation.utiles.PHOTO_URL
-import com.mnasat.nashmi.courier.presentation.utiles.identityURL
 import kotlinx.android.synthetic.main.user_info_dialog_layout.*
 import kotlinx.android.synthetic.main.user_profile_image.*
 
@@ -27,7 +27,7 @@ class InfoDialog(fragment: Fragment) {
     var context: Context? = null
     var fragment: Fragment? = null
 
-     var user: BuyerInfoModel?= null
+    var user: BuyerInfoModel? = null
     lateinit var btnConfirm: LinearLayout
     lateinit var btnCancel: TextView
 
@@ -55,8 +55,10 @@ class InfoDialog(fragment: Fragment) {
 
         dialog?.user_profile_image?.setOnClickListener {
             if (!user!!.profilePictureUrl.isNullOrEmpty()) {
-                context.startActivity(Intent(context, PhotoViewActivity::class.java)
-                        .putExtra(PHOTO_URL, identityURL.plus(user!!.profilePictureUrl)))
+                context.startActivity(
+                    Intent(context, PhotoViewActivity::class.java)
+                        .putExtra(PHOTO_URL, imageIdentityURL.plus(user!!.profilePictureUrl))
+                )
             }
         }
 
@@ -72,7 +74,10 @@ class InfoDialog(fragment: Fragment) {
 
 
         dialog?.window!!.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        dialog!!.window!!.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+        dialog!!.window!!.setLayout(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        )
 
         dialog?.show()
 
@@ -93,7 +98,8 @@ class InfoDialog(fragment: Fragment) {
         dialog?.tv_user_name?.text = user?.fullName
         dialog?.tv_user_phone?.text = user?.phoneNumber
         if (!user?.profilePictureUrl.isNullOrEmpty()) {
-            Glide.with(context!!).load(identityURL.plus(user?.profilePictureUrl)).into(dialog?.user_profile_image!!)
+            Glide.with(context!!).load(imageIdentityURL.plus(user?.profilePictureUrl))
+                .into(dialog?.user_profile_image!!)
         }
     }
 }

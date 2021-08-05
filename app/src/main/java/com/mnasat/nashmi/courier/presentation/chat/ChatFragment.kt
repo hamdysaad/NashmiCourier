@@ -20,6 +20,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.image_url.imageIdentityURL
+import base.shgardi.basestructure.image_url.imageOrderingURL
 import base.shgardi.basestructure.utils.ImageHandlerSelection
 import com.appizona.yehiahd.fastsave.FastSave
 import com.bumptech.glide.Glide
@@ -229,6 +231,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
             viewLifecycleOwner,
             androidx.lifecycle.Observer { receivedMessage ->
                 try {
+                    Timber.e("receivedMessage fired ${receivedMessage.message}")
                     receivedMessage ?: return@Observer
                     chatMessagesList.add(receivedMessage)
                     chatMessagesAdapter?.notifyItemInserted(chatMessagesList.size - 1)
@@ -242,6 +245,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
         chatViewModel.getAllMessages.observe(viewLifecycleOwner, { messages ->
             Timber.d("size %s", messages.size.toString())
             try {
+                chatMessagesList.clear()
                 chatMessagesList.addAll(messages)
                 chatMessagesAdapter?.notifyDataSetChanged()
                 recyclerView.smoothScrollToPosition(recyclerView.adapter!!.itemCount - 1)
@@ -482,7 +486,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
         tvRate.text = round(orderDetails?.buyerInfo?.rate ?: 0f, 1).toString()
         if (!orderDetails?.buyerInfo?.profilePictureUrl.isNullOrEmpty())
             Glide.with(requireContext())
-                .load(identityURL.plus(orderDetails?.buyerInfo?.profilePictureUrl))
+                .load(imageIdentityURL.plus(orderDetails?.buyerInfo?.profilePictureUrl))
                 .into(iv_search_driver_loading)
 
         tvCost.text = orderDetails?.finalTotalR?.toString() + " " + getString(R.string.SAR)
@@ -702,7 +706,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
 
         startActivity(
             Intent(requireContext(), PhotoViewActivity::class.java)
-                .putExtra(PHOTO_URL, orderingURL + imgPath)
+                .putExtra(PHOTO_URL, imageOrderingURL + imgPath)
         )
     }
 

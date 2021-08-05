@@ -9,28 +9,29 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.LifecycleOwner
+import base.shgardi.basestructure.image_url.imageIdentityURL
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.models.OrderType
-import com.mnasat.nashmi.courier.domain.models.responses.NewRunningOrdersResponse
-import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
-import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
+import com.mnasat.nashmi.courier.domain.models.responses.NewRunningOrdersResponse
 import com.mnasat.nashmi.courier.presentation.models.ChatUnreadMessagesEventSingle
+import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
+import com.mnasat.nashmi.courier.presentation.models.OrderType
+import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.presentation.utiles.PHOTO_URL
-import com.mnasat.nashmi.courier.presentation.utiles.identityURL
 import com.shuhart.stepview.StepView
 import kotlinx.android.synthetic.main.item_running_oder.view.*
 import java.util.*
 
-class RunningOrdersAdapter(private var orders: MutableList<NewRunningOrdersResponse>?,
-                           private var mContext: Context,
-                           private var chatUnreadMessagesEventSingle: ChatUnreadMessagesEventSingle,
-                           private var lifecycleOwner: LifecycleOwner,
-                           private var mListener: OnOrderClickListener)
-    : androidx.recyclerview.widget.RecyclerView.Adapter<RunningOrdersAdapter.ViewHolder>() {
+class RunningOrdersAdapter(
+    private var orders: MutableList<NewRunningOrdersResponse>?,
+    private var mContext: Context,
+    private var chatUnreadMessagesEventSingle: ChatUnreadMessagesEventSingle,
+    private var lifecycleOwner: LifecycleOwner,
+    private var mListener: OnOrderClickListener
+) : androidx.recyclerview.widget.RecyclerView.Adapter<RunningOrdersAdapter.ViewHolder>() {
 
     private var messageChatBadgeMap: HashMap<String, ArrayList<MessageResponse>>? = null
 
@@ -67,7 +68,7 @@ class RunningOrdersAdapter(private var orders: MutableList<NewRunningOrdersRespo
                 .placeholder(R.drawable.profile_default_image)
             Glide
                 .with(mContext)
-                .load(identityURL + orders?.get(position)?.profileImageURL)
+                .load(imageIdentityURL + orders?.get(position)?.profileImageURL)
                 .apply(options)
                 .into(tvClientImage)
 
@@ -157,7 +158,7 @@ class RunningOrdersAdapter(private var orders: MutableList<NewRunningOrdersRespo
                     Intent(context!!, PhotoViewActivity::class.java)
                         .putExtra(
                             PHOTO_URL,
-                            identityURL.plus(orders?.get(position)?.profileImageURL)
+                            imageIdentityURL.plus(orders?.get(position)?.profileImageURL)
                         )
                 )
             }
@@ -200,7 +201,7 @@ class RunningOrdersAdapter(private var orders: MutableList<NewRunningOrdersRespo
                 OrderType.SYSTEM_INTEGRATION_CASH_SILENT
             )
             || ((item?.orderStatus
-                ?: 0) > OrderStatus.DELIVERING)  || item?.isPaid == true/*|| item?.isInvoiceIssued == true*/)
+                ?: 0) > OrderStatus.DELIVERING) || item?.isPaid == true/*|| item?.isInvoiceIssued == true*/)
             return true
 
         return false

@@ -8,14 +8,14 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import base.shgardi.basestructure.image_url.imageCatalogUrl
+import base.shgardi.basestructure.image_url.imageOrderingURL
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.data.remote.NetworkConstants
 import com.mnasat.nashmi.courier.presentation.models.Item
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
-import com.mnasat.nashmi.courier.data.remote.NetworkConstants
 import com.mnasat.nashmi.courier.presentation.utiles.PHOTO_URL
-import com.mnasat.nashmi.courier.presentation.utiles.catalogURL
-import com.mnasat.nashmi.courier.presentation.utiles.orderingURL
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.order_list_item.view.*
 import java.util.*
@@ -101,9 +101,9 @@ class InvoiceOrderProductsAdapter(
 
         holder.tvQuantity.text = items[position].quantity.toString()
         val imageUrl = if (items[position].imageUrl?.contains("OrderItemsImages") == true)
-            orderingURL + items[position].imageUrl
+            imageOrderingURL + items[position].imageUrl
         else if (items[position].imageUrl?.contains("ProductImages") == true)
-            catalogURL + items[position].imageUrl
+            imageCatalogUrl + items[position].imageUrl
         else
             items[position].imageUrl
 

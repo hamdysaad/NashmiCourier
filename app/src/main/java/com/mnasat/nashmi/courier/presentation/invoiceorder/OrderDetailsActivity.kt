@@ -8,11 +8,12 @@ import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.base.BaseActivity
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.huawei.map_handler.*
+import base.shgardi.basestructure.image_url.imageIdentityURL
+import base.shgardi.basestructure.image_url.imageOrderingURL
 import com.bumptech.glide.Glide
 import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityNewInvoiceBinding
-import com.mnasat.nashmi.courier.presentation.utiles.handleImageUrl
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.utiles.*
@@ -404,13 +405,14 @@ class OrderDetailsActivity : BaseActivity<ActivityNewInvoiceBinding>() {
     private fun setPP() {
         if (!order?.buyerInfo?.profilePictureUrl.isNullOrEmpty())
             Glide.with(this@OrderDetailsActivity)
-                .load(identityURL.plus(order?.buyerInfo?.profilePictureUrl)).into(ivUserPhoto)
+                .load(imageIdentityURL.plus(order?.buyerInfo?.profilePictureUrl)).into(ivUserPhoto)
     }
 
     private fun setInvoice() {
         if (!order?.invoiceImageUrl.isNullOrEmpty()) {
             layout_invoice_image_container.visibility = View.VISIBLE
-            Glide.with(this@OrderDetailsActivity).load(orderingURL.plus(order?.invoiceImageUrl))
+            Glide.with(this@OrderDetailsActivity)
+                .load(imageOrderingURL.plus(order?.invoiceImageUrl))
                 .into(image_view_billing)
         }
     }
@@ -472,7 +474,8 @@ class OrderDetailsActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                 }
             } else {
                 rvMainItems?.layoutManager = LinearLayoutManager(this, RecyclerView.VERTICAL, false)
-                invoiceOrderProductsAdapter = InvoiceOrderProductsAdapter(items, this, order?.orderType ?: 0)
+                invoiceOrderProductsAdapter =
+                    InvoiceOrderProductsAdapter(items, this, order?.orderType ?: 0)
                 rvMainItems?.adapter = invoiceOrderProductsAdapter
             }
         }

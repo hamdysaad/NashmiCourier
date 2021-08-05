@@ -11,8 +11,14 @@ import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPasswordActivity
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.local.prefrences.UserSettingPrefs
+import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.utiles.LogoutUtils
+import org.koin.android.ext.android.inject
 
 class CourierForgetPasswordActivity : AbstractCreatePasswordActivity() {
+
+
+    private val logoutUtils by inject<LogoutUtils>()
 
     override fun onCreatePasswordSuccess(phoneNumber: String?) {
 
@@ -25,11 +31,16 @@ class CourierForgetPasswordActivity : AbstractCreatePasswordActivity() {
                 Status.LOADING -> showDialogLoading()
 
                 Status.SUCCESS -> {
-                   // UserSettingPrefs.setOpenChangePassword(false)
-                    CourierLoginWithPasswordActivity.start(this, phoneNumber)
+                    UserSettingPrefs.setOpenChangePassword(false)
+                    MainActivity.start(this)
+                    toast(it.message ?: getString(R.string.password_changed_successfully))
                     finish()
                 }
                 else -> {
+                    logoutUtils.logOut()
+                    UserSettingPrefs.setOpenChangePassword(false)
+                    CourierLoginWithPasswordActivity.start(this, phoneNumber)
+                    finish()
                     toast(it.message ?: getString(R.string.anErrorOccured))
                 }
             }
@@ -37,7 +48,6 @@ class CourierForgetPasswordActivity : AbstractCreatePasswordActivity() {
         }
 
     }
-
 
 
     override fun createPassword(pass: String): LiveData<Resource<SetUserPasswordResponse?>> {

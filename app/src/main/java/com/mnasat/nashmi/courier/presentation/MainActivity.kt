@@ -37,6 +37,8 @@ import base.shgardi.basestructure.base.authentication.completeProfile.User
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.data_layer.Status.*
+import base.shgardi.basestructure.image_url.imageIdentityURL
+import base.shgardi.basestructure.image_url.imageOrderingURL
 import base.shgardi.basestructure.intercom.logoutFromIntercom
 import base.shgardi.basestructure.intercom.sendTokenToServer
 import base.shgardi.basestructure.intercom.startIntercom
@@ -366,7 +368,7 @@ open class MainActivity : BaseActivity(),
             PHOTO_VIEW -> {
                 startActivity(
                     Intent(this@MainActivity, PhotoViewActivity::class.java)
-                        .putExtra(PHOTO_URL, orderingURL.plus(imgPath))
+                        .putExtra(PHOTO_URL, imageOrderingURL.plus(imgPath))
                 )
             }
         }
@@ -668,31 +670,35 @@ open class MainActivity : BaseActivity(),
     private val userActivatedReceived = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
 
-            val isActivie = intent.getBooleanExtra("isActivated", false)
+            try {
+                val isActivated = intent.getBooleanExtra("isActivated", false)
 
-            if (isActivie) {
-                WaitingForReviewDialog.dialog?.dismiss()
-                if (ReviewSuccessDialog.dialog?.isShowing != true)
-                    ReviewSuccessDialog.showDialog(
-                        this@MainActivity, name = profilePref.getUserInfo().name,
-                        image = profilePref.getUserInfo().profilePictureUrl
-                    )
-            } else
-                showWaitingForReviewDialog()
+                if (isActivated) {
+                    WaitingForReviewDialog.isShowingDismiss()
+                    if (ReviewSuccessDialog.dialog?.isShowing != true)
+                        ReviewSuccessDialog.showDialog(
+                            this@MainActivity, name = profilePref.getUserInfo().name,
+                            image = profilePref.getUserInfo().profilePictureUrl
+                        )
+                } else
+                    showWaitingForReviewDialog()
 
-            getCurrentLocation { currentLatLng ->
-                orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
-                    isOnline = isActivie
-                    latitude = currentLatLng?.latitude
-                    longitude = currentLatLng?.longitude
-                })
+                getCurrentLocation { currentLatLng ->
+                    orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
+                        isOnline = isActivated
+                        latitude = currentLatLng?.latitude
+                        longitude = currentLatLng?.longitude
+                    })
+                }
+
+                if (user.isActivated == true && user.isComplete == true)
+                    ivProfilePicture?.visibility = View.INVISIBLE
+                else
+                    ClPPReviewed?.visibility = View.INVISIBLE
+
+            } catch (e: java.lang.Exception) {
+                Timber.d("isActivated $e")
             }
-
-            if (user.isActivated == true && user.isComplete == true)
-                ivProfilePicture?.visibility = View.INVISIBLE
-            else
-                ClPPReviewed?.visibility = View.INVISIBLE
-
         }
     }
     private val mSocketOrderReceived = object : BroadcastReceiver() {
@@ -933,9 +939,9 @@ open class MainActivity : BaseActivity(),
     }
 
     private fun updateUi(data: ProfileResponse) {
-        setImage(identityURL + data?.profilePictureUrl, ivProfilePicture!!, applicationContext)
+        setImage(imageIdentityURL + data?.profilePictureUrl, ivProfilePicture!!, applicationContext)
         setImage(
-            identityURL + data?.profilePictureUrl,
+            imageIdentityURL + data?.profilePictureUrl,
             ivProfilePictureReviewed!!,
             applicationContext
         )
@@ -1096,16 +1102,16 @@ open class MainActivity : BaseActivity(),
             email = it.email
             id = it.id
             gender = it.gender
-            profilePictureUrl = identityURL + it.profilePictureUrl
+            profilePictureUrl = imageIdentityURL + it.profilePictureUrl
             nationalId = it.nationalId
 
 
-            natilonalityWithProfileImage = identityURL + it.photoWithIdImageURL
-            licenseNumber = identityURL + it.licenseNumber
-            nationalIdImageUrl = identityURL + it.nationalIdImageUrl
+            natilonalityWithProfileImage = imageIdentityURL + it.photoWithIdImageURL
+            licenseNumber = imageIdentityURL + it.licenseNumber
+            nationalIdImageUrl = imageIdentityURL + it.nationalIdImageUrl
             id = it?.id
-            licenseNumberPicture = identityURL + it?.licenseNumberPicture
-            profilePicturePath = identityURL + it?.profilePictureUrl
+            licenseNumberPicture = imageIdentityURL + it?.licenseNumberPicture
+            profilePicturePath = imageIdentityURL + it?.profilePictureUrl
         })
     }
 

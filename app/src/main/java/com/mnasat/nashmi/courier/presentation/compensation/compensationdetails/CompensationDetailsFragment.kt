@@ -10,6 +10,7 @@ import androidx.activity.addCallback
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
+import base.shgardi.basestructure.image_url.imageComplaintUrl
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
@@ -20,7 +21,6 @@ import com.mnasat.nashmi.courier.presentation.models.CompensationType
 import com.mnasat.nashmi.courier.presentation.models.ImageType
 import com.mnasat.nashmi.courier.presentation.utiles.ARG_COMPENSATION_ID
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTimeDate
-import com.mnasat.nashmi.courier.presentation.utiles.complaintURL
 import com.mnasat.nashmi.courier.presentation.utiles.setImage
 import kotlinx.android.synthetic.main.fragment_compensation_details.*
 import kotlinx.android.synthetic.main.layout_compensation_attached_images.*
@@ -31,13 +31,16 @@ import kotlinx.android.synthetic.main.layout_header_compensation.*
 import java.util.*
 
 
-class CompensationDetailsFragment : BaseFragment(), CompensationQuestionAdapter.OnAnswerChangedListener {
+class CompensationDetailsFragment : BaseFragment(),
+    CompensationQuestionAdapter.OnAnswerChangedListener {
     val model by viewModels<CompensationDetailsViewModel>()
 
     private var compensation = CompensationItem()
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
-                              savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         return inflater.inflate(R.layout.fragment_compensation_details, container, false)
     }
 
@@ -85,10 +88,10 @@ class CompensationDetailsFragment : BaseFragment(), CompensationQuestionAdapter.
     private fun updateUI(compensation: CompensationItem) {
 
         tvNumberCompensationDetails.text = getString(R.string.compensation_no)
-                .plus(" ").plus(compensation.compensationNumber)
+            .plus(" ").plus(compensation.compensationNumber)
 
         tvOrderNumberCompensationDetails.text = getString(R.string.order_number)
-                .plus(" ").plus(compensation.orderNumber)
+            .plus(" ").plus(compensation.orderNumber)
 
         if (compensation.notes.isNotEmpty()) {
             include_compensation_attached_notes.visibility = View.VISIBLE
@@ -102,8 +105,14 @@ class CompensationDetailsFragment : BaseFragment(), CompensationQuestionAdapter.
                 tvStatusCompensationDetails.text = getString(R.string.accepted)
                 tvStatusCompensationDetails.setBackgroundResource(R.drawable.curved_green_bg)
                 tvCompensationStatusNoteDetails.visibility = View.VISIBLE
-                tvCompensationStatusNoteDetails.setTextColor(ContextCompat.getColor(activity!!, R.color.kelly_green))
-                tvCompensationStatusNoteDetails.text = getString(R.string.the_compensation_amount_is).plus(" ")
+                tvCompensationStatusNoteDetails.setTextColor(
+                    ContextCompat.getColor(
+                        activity!!,
+                        R.color.kelly_green
+                    )
+                )
+                tvCompensationStatusNoteDetails.text =
+                    getString(R.string.the_compensation_amount_is).plus(" ")
                         .plus(compensation.amount).plus(" ").plus(getString(R.string.sar))
             }
 
@@ -111,7 +120,12 @@ class CompensationDetailsFragment : BaseFragment(), CompensationQuestionAdapter.
                 tvStatusCompensationDetails.text = getString(R.string.rejected)
                 tvStatusCompensationDetails.setBackgroundResource(R.drawable.curved_red_bg)
                 tvCompensationStatusNoteDetails.visibility = View.VISIBLE
-                tvCompensationStatusNoteDetails.setTextColor(ContextCompat.getColor(activity!!, R.color.battleship_grey))
+                tvCompensationStatusNoteDetails.setTextColor(
+                    ContextCompat.getColor(
+                        activity!!,
+                        R.color.battleship_grey
+                    )
+                )
                 tvCompensationStatusNoteDetails.text = compensation.rejectedNotes
             }
 
@@ -149,17 +163,29 @@ class CompensationDetailsFragment : BaseFragment(), CompensationQuestionAdapter.
 
         compensation.images.forEachIndexed { index, compensationImage ->
             if (index == 0) {
-                setImage(complaintURL + compensationImage.imageUrl,uploadOtherImage1, context!! )
+                setImage(
+                    imageComplaintUrl + compensationImage.imageUrl,
+                    uploadOtherImage1,
+                    context!!
+                )
 //                Glide.with(this).load(complaintURL + compensationImage.imageUrl).into(uploadOtherImage1)
             }
             if (index == 1) {
 //                Glide.with(this).load(complaintURL + compensationImage.imageUrl).into(uploadOtherImage2)
-                setImage(complaintURL + compensationImage.imageUrl,uploadOtherImage2, context!! )
+                setImage(
+                    imageComplaintUrl + compensationImage.imageUrl,
+                    uploadOtherImage2,
+                    context!!
+                )
 
             }
             if (index == 2) {
 //                Glide.with(this).load(complaintURL + compensationImage.imageUrl).into(uploadOtherImage3)
-                setImage(complaintURL + compensationImage.imageUrl,uploadOtherImage3, context!! )
+                setImage(
+                    imageComplaintUrl + compensationImage.imageUrl,
+                    uploadOtherImage3,
+                    context!!
+                )
 
             }
         }
@@ -172,7 +198,11 @@ class CompensationDetailsFragment : BaseFragment(), CompensationQuestionAdapter.
 
         includeSelectedImagesDetails.visibility = View.VISIBLE
         compensation.images.forEach { image ->
-            setImage(complaintURL + image.imageUrl,getImageViewFromImageType(image.id), context!! )
+            setImage(
+                imageComplaintUrl + image.imageUrl,
+                getImageViewFromImageType(image.id),
+                context!!
+            )
 //            Glide.with(this).load(complaintURL + image.imageUrl)
 //                    .into(getImageViewFromImageType(image.id))
         }
@@ -191,7 +221,8 @@ class CompensationDetailsFragment : BaseFragment(), CompensationQuestionAdapter.
     private fun initQuestionsAdapter() {
         includeQuestionsDetails.visibility = View.VISIBLE
         val layoutManager = LinearLayoutManager(activity)
-        val questionsAdapter = CompensationQuestionAdapter(compensation.questions, context!!, this, false)
+        val questionsAdapter =
+            CompensationQuestionAdapter(compensation.questions, context!!, this, false)
         rvCompensationQuestionsList.layoutManager = layoutManager
         rvCompensationQuestionsList.setHasFixedSize(true)
         rvCompensationQuestionsList.adapter = questionsAdapter
