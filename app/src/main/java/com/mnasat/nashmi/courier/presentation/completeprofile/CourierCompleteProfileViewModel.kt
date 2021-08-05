@@ -26,7 +26,7 @@ open class CourierCompleteProfileViewModel(val mRepo: CourierCompleteProfileRepo
             this.fullName = profilePref.getUserInfo().name
             this.gender = profilePref.getUserInfo().gender
             this.nationalId = profilePref.getUserInfo().nationalId
-            //this.licenseNumber = profilePref.getUserInfo().licenseNumber
+            this.licenseNumber = profilePref.getUserInfo().licenseNumber
             this.cityId = profilePref.getUserInfo().cityId
             this.areaId = profilePref.getUserInfo().areaId
             handleImages(this)
@@ -36,6 +36,8 @@ open class CourierCompleteProfileViewModel(val mRepo: CourierCompleteProfileRepo
     open fun handleImages(completeProfileRequest: CompleteProfileRequest) {
         if (!profilePref.getUserInfo().profilePicturePath.isNullOrEmpty())
             completeProfileRequest.profileImage = File(URI(profilePref.getUserInfo().profilePicturePath).path)
+        if (!profilePref.getUserInfo().licenseNumberPicture.isNullOrEmpty())
+            completeProfileRequest.licenceImage = File(URI(profilePref.getUserInfo().licenseNumberPicture).path)
         if (!profilePref.getUserInfo().nationalIdImageUrl.isNullOrEmpty())
             completeProfileRequest.nationalityImage = File(URI(profilePref.getUserInfo().nationalIdImageUrl).path)
         if (!profilePref.getUserInfo().natilonalityWithProfileImage.isNullOrEmpty())
