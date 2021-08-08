@@ -47,13 +47,13 @@
             android:layout_marginStart="25dp"
             android:text="@string/driving_liscence"
             android:textSize="18sp"
-            android:visibility="gone"
+            android:visibility="visible"
             android:textStyle="bold" />
         <LinearLayout
             android:background="@drawable/white_cornered_bg_10dp"
             android:orientation="vertical"
             android:layout_margin="25dp"
-            android:visibility="gone"
+            android:visibility="visible"
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
@@ -62,7 +62,6 @@
                 android:id="@+id/ivDriverLiscence"
                 android:layout_width="150dp"
                 android:layout_height="75dp"
-
                 android:layout_marginBottom="10dp"
                 android:layout_marginTop="10dp"
                 android:layout_gravity="center_horizontal"
