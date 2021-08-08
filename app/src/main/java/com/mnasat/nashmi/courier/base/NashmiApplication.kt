@@ -10,7 +10,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.os.Build
 import androidx.annotation.RequiresApi
-import base.shgardi.basestructure.App_base.data.ApiConstants
+import base.shgardi.basestructure.NetworkConstants
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.MapsInitializer
 import com.mnasat.nashmi.courier.R
@@ -46,7 +46,7 @@ class NashmiApplication : LifecycleApp() {
     override fun onCreate() {
         super.onCreate()
 
-        Timber.e(ApiConstants.getBaseUrl())
+        Timber.e(NetworkConstants.getBaseUrl())
 
         FastSave.init(applicationContext)
         NotificationPrefs.init(applicationContext)
