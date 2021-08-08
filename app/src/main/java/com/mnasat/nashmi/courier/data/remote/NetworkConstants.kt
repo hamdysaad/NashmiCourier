@@ -1,5 +1,7 @@
 package com.mnasat.nashmi.courier.data.remote
 
+import base.shgardi.basestructure.NetworkConstants
+
 object NetworkConstants {
 
     //Success
@@ -40,7 +42,7 @@ object NetworkConstants {
     private const val BASE_URL_STAGING = "http://stage.nashmi.co/"*/
 
     fun getBaseUrl(): String {
-        return base.shgardi.basestructure.App_base.data.ApiConstants.getBaseUrl()
+        return NetworkConstants.getBaseUrl()
 
        /* return when (QA){
             FlavorType.DEVELOPING.value-> BASE_URL_DEVELOPMENT
