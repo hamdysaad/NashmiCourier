@@ -108,13 +108,13 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
     private fun observeGetBankAccountsLiveData() {
         bankAccountViewModel.getBankAccounts()
         bankAccountViewModel.getBankAccountsLiveData.observe(viewLifecycleOwner, {
+            hideDialogLoading()
             when (it.status) {
-                SUCCESS ->
-                    handleBankAccountsResponse(it.data)
-                ERROR ->
+                LOADING -> showDialogLoading()
+                SUCCESS -> handleBankAccountsResponse(it.data)
+                else -> {
                     it.message?.let { it1 -> doToast(requireContext(), it1, Toast.LENGTH_SHORT) }
-                LOADING -> TODO()
-                EMPTY -> TODO()
+                }
             }
 
         })
