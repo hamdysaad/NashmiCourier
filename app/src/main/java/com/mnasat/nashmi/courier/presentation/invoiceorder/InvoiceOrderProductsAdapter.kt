@@ -11,7 +11,7 @@ import android.widget.TextView
 import base.shgardi.basestructure.image_url.imageCatalogUrl
 import base.shgardi.basestructure.image_url.imageOrderingURL
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.data.remote.NetworkConstants
+import base.shgardi.basestructure.NetworkConstants
 import com.mnasat.nashmi.courier.presentation.models.Item
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity

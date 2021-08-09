@@ -16,7 +16,7 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.models.RateInfo
-import com.mnasat.nashmi.courier.data.remote.NetworkConstants
+import base.shgardi.basestructure.NetworkConstants
 
 
 class RateDialog {

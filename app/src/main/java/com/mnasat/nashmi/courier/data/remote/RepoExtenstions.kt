@@ -2,6 +2,9 @@ package com.mnasat.nashmi.courier.data.remote
 
 import com.mnasat.nashmi.courier.R
 
+import base.shgardi.basestructure.NetworkConstants
+
+
 
 fun APICallResult.Error<*>.toErrorMessage(): Int {
     return when (this.error) {

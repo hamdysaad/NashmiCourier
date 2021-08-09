@@ -16,7 +16,7 @@ import base.shgardi.basestructure.utils.ImageHandlerSelection
 import base.shgardi.basestructure.utils.compressBitmap
 import base.shgardi.basestructure.utils.doToast
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.data.remote.NetworkConstants
+import base.shgardi.basestructure.NetworkConstants
 import com.mnasat.nashmi.courier.databinding.FragmentCompleteProfileBinding
 import com.mnasat.nashmi.courier.presentation.citiesandregions.FinalRegionsDialog
 import com.mnasat.nashmi.courier.presentation.utiles.setImage

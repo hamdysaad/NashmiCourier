@@ -12,7 +12,7 @@ import base.shgardi.basestructure.utils.compressBitmap
 import base.shgardi.basestructure.utils.doToast
 import base.shgardi.basestructure.utils.setImage
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.data.remote.NetworkConstants
+import base.shgardi.basestructure.NetworkConstants
 import com.mnasat.nashmi.courier.databinding.FragmentPhotoWithIdBinding
 import org.koin.android.ext.android.inject
 
