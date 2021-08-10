@@ -92,6 +92,11 @@ android {
             QA = 3
             buildConfigField "int", 'QA', "" + QA
         }
+        dev_new {
+            dimension "developer"
+            QA = 4
+            buildConfigField "int", 'QA', "" + QA
+        }
 
     }
 
@@ -312,7 +317,7 @@ dependencies {
     implementation 'com.jakewharton.timber:timber:4.7.1'
 
     //base
-    def coreModule = "com.github.shgardi:shgardibase:v4.4.3"
+    def coreModule = "com.github.shgardi:shgardibase:v4.4.5"
     implementation "$coreModule"
 
     //multidex
