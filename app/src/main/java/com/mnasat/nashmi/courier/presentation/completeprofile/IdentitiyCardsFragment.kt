@@ -64,7 +64,7 @@ class IdentitiyCardsFragment : BaseFragment<FragmentIdentityCardsBinding>() {
                 handleButtonLicenceSelected()
                 courierRequest?.licenceImage = compressBitmap(
                     requireContext(),
-                    imageHandlerSelection?.getSelectedAttachmentModel()?.toBitmap()
+                    drivingLicenceHandlerSelection?.getSelectedAttachmentModel()?.toBitmap()
                         ?: return@ImageHandlerSelection
                 )
             }
