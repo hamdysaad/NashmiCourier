@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.data.remote
 /**
  * Created by shehab on 11/2/2019.
  */
+import base.shgardi.basestructure.NetworkConstants
 
 object ApiUrlsConstants {
 

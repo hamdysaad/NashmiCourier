@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.presentation.base
 
 import androidx.lifecycle.ViewModel
 import com.mnasat.nashmi.courier.data.remote.APICallResult
-import com.mnasat.nashmi.courier.data.remote.NetworkConstants
+import base.shgardi.basestructure.NetworkConstants
 import com.mnasat.nashmi.courier.domain.models.responses.BaseResponse
 import com.mnasat.nashmi.courier.domain.models.responses.MakeBankAsPrimaryResponse
 import com.mnasat.nashmi.courier.domain.models.responses.Response

@@ -4,8 +4,8 @@ package com.mnasat.nashmi.courier.presentation.base
 import android.content.Context
 import androidx.appcompat.app.AppCompatDelegate
 import base.shgardi.basestructure.App
-import base.shgardi.basestructure.App_base.data.ApiConstants
 import base.shgardi.basestructure.App_base.data.LogoutCallback
+import base.shgardi.basestructure.NetworkConstants
 import base.shgardi.basestructure.base.FlavorType
 import base.shgardi.basestructure.huawei.push_notification.PushNotificationHandler
 import base.shgardi.basestructure.localization.LocaleHelper
@@ -39,7 +39,7 @@ open  class AppBase : App() {
         super.onCreate()
         initInstaBug()
 
-        Timber.e(ApiConstants.getBaseUrl())
+        Timber.e(NetworkConstants.getBaseUrl())
 
         if (BuildConfig.DEBUG) {
             Timber.plant(Timber.DebugTree())
@@ -61,6 +61,7 @@ open  class AppBase : App() {
     override fun getBuildType(): FlavorType {
         return when(BuildConfig.QA){
             FlavorType.DEV.value -> FlavorType.DEV
+            FlavorType.DEV_NEW.value -> FlavorType.DEV_NEW
             FlavorType.STAGING.value -> FlavorType.STAGING
             FlavorType.PROD.value -> FlavorType.PROD
             FlavorType.AWS.value -> FlavorType.AWS

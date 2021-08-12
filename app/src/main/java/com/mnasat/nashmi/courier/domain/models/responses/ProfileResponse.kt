@@ -40,4 +40,8 @@ class ProfileResponse {
         @SerializedName("photoWithIdImageURL")
         var photoWithIdImageURL: String = ""
 
+        @SerializedName("vehicleRegistrationImageURL")
+        var vehicleRegistrationImageURL: String? = ""
+
+
 }

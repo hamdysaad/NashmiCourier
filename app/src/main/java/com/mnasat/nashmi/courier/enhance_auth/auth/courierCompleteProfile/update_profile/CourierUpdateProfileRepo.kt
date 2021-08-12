@@ -5,7 +5,6 @@ import base.shgardi.basestructure.App
 import base.shgardi.basestructure.App_base.auth.Auth
 import base.shgardi.basestructure.App_base.data.BaseApiService
 import base.shgardi.basestructure.base.authentication.ProfilePref
-import base.shgardi.basestructure.base.authentication.completeProfile.model.CompleteProfileRequest
 import base.shgardi.basestructure.base.authentication.completeProfile.model.CompleteProfileResponse
 import base.shgardi.basestructure.data_layer.ApiResponse
 import base.shgardi.basestructure.data_layer.ContextProviders
@@ -13,6 +12,7 @@ import base.shgardi.basestructure.data_layer.NetworkBoundResource
 import base.shgardi.basestructure.data_layer.Resource
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.data.source.repositries.CourierCompleteProfileRepo
+import com.mnasat.nashmi.courier.domain.models.requests.CourierCompleteProfileRequest
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
 
@@ -38,7 +38,7 @@ class CourierUpdateProfileRepo(
             contextProviders
         ) {
             override fun createCall(): LiveData<ApiResponse<CompleteProfileResponse?>> {
-                val request = user as? CompleteProfileRequest
+                val request = user as? CourierCompleteProfileRequest
 
                 val builder =
                     MultipartBody.Builder().setType(MultipartBody.FORM)
@@ -74,6 +74,11 @@ class CourierUpdateProfileRepo(
                             request?.profileImage?.name,
                             RequestBody.create(MultipartBody.FORM, request?.profileImage!!)
                         )
+                        .addFormDataPart(
+                            "VehicleRegistration",
+                            request?.VehicleRegistration?.name,
+                            RequestBody.create(MultipartBody.FORM, request?.VehicleRegistration!!)
+                        )
                 } catch (e: Exception) {
 
                 }
@@ -108,7 +113,7 @@ class CourierUpdateProfileRepo(
                 })
 
                 val mUser = profilePref.getUserInfo().apply {
-                    email = (user as CompleteProfileRequest).email
+                    email = (user as CourierCompleteProfileRequest).email
                     name = user.fullName?.trim()
                     //profilePicturePath = user.profileImage
                     isComplete = true

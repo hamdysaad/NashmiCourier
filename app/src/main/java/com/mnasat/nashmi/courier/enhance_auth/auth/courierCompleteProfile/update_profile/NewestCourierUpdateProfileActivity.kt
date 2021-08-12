@@ -4,11 +4,11 @@ import android.content.Context
 import android.content.Intent
 import androidx.lifecycle.Observer
 import base.shgardi.basestructure.base.authentication.completeProfile.base.BaseCompleteProfileViewModel
-import base.shgardi.basestructure.base.authentication.completeProfile.model.CompleteProfileRequest
 import base.shgardi.basestructure.base.authentication.loginWithPassword.AbstractLoginWithPasswordActivity
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.doToast
+import com.mnasat.nashmi.courier.domain.models.requests.CourierCompleteProfileRequest
 import com.mnasat.nashmi.courier.presentation.completeprofile.CourierCompleteProfileViewModel
 import com.mnasat.nashmi.courier.presentation.completeprofile.NewestCourierCompleteProfileActivity
 import com.mnasat.nashmi.courier.presentation.dialogs.ReviewSuccessDialog
@@ -48,10 +48,11 @@ class NewestCourierUpdateProfileActivity : NewestCourierCompleteProfileActivity(
                         courierRequest?.nationalityImage?.delete()
                         courierRequest?.licenceImage?.delete()
                         courierRequest?.natilonalityWithProfileImage?.delete()
+                        courierRequest?.VehicleRegistration?.delete()
                     } catch (e: Exception) {
 
                     }
-                    getCompleteProfileViewModel()?.updateRequest(CompleteProfileRequest())
+                    getCompleteProfileViewModel()?.updateRequest(CourierCompleteProfileRequest())
 
                     if (profilePref.newUserWaitForReview == true) {
                         WaitingForReviewDialog.showDialog(this@NewestCourierUpdateProfileActivity) {

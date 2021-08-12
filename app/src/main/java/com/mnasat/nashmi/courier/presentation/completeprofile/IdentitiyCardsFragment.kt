@@ -4,23 +4,23 @@ import android.content.Context
 import android.os.Bundle
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.observe
+import base.shgardi.basestructure.NetworkConstants
 import base.shgardi.basestructure.base.BaseFragment
 import base.shgardi.basestructure.base.authentication.ProfilePref
-import base.shgardi.basestructure.base.authentication.completeProfile.model.CompleteProfileRequest
 import base.shgardi.basestructure.utils.ImageHandlerSelection
 import base.shgardi.basestructure.utils.compressBitmap
 import base.shgardi.basestructure.utils.doToast
 import base.shgardi.basestructure.utils.setImage
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.data.remote.NetworkConstants
 import com.mnasat.nashmi.courier.databinding.FragmentIdentityCardsBinding
+import com.mnasat.nashmi.courier.domain.models.requests.CourierCompleteProfileRequest
 import org.koin.android.ext.android.inject
 
 class IdentitiyCardsFragment : BaseFragment<FragmentIdentityCardsBinding>() {
     override val layoutRes: Int
         get() = R.layout.fragment_identity_cards
 
-    private var imageHandlerSelection: ImageHandlerSelection? = null
+    private var ivVehicleHandlerSelection: ImageHandlerSelection? = null
     private var drivingLicenceHandlerSelection: ImageHandlerSelection? = null
 
     private var mListener: AuthNavigationListener? = null
@@ -28,88 +28,71 @@ class IdentitiyCardsFragment : BaseFragment<FragmentIdentityCardsBinding>() {
     val profilePref by inject<ProfilePref>()
 
 
-    var courierRequest: CompleteProfileRequest? = CompleteProfileRequest()
+    var courierRequest: CourierCompleteProfileRequest? = CourierCompleteProfileRequest()
 
     override fun initUI(savedInstanceState: Bundle?) {
 
 
-        imageHandlerSelection = ImageHandlerSelection(
-            fragment = this@IdentitiyCardsFragment,
-            imageView = binding.ivIdCard,
-            onImageSelectedCallback = {
-                /*setImage(
-                    imageHandlerSelection?.getSelectedImagePath(),
-                    binding.ivIdCard,
+        getMyViewModel()?.request?.observe(viewLifecycleOwner) {
+            courierRequest = it
+
+            if (courierRequest?.licenceImage != null || profilePref.getUserInfo().licenseNumberPicture?.isEmpty() == false) {
+                setImage(
+                    if (courierRequest?.licenceImage != null) {
+                        if (courierRequest?.licenceImage?.toString()
+                                ?.contains("com.mnasat.nashmi.courier") == false
+                        )
+                            NetworkConstants.getBaseUrl() + courierRequest?.licenceImage.toString()
+                        else courierRequest?.licenceImage.toString()
+                    } else
+                        profilePref.getUserInfo().licenseNumberPicture,
+                    binding.ivDriverLiscence,
                     requireContext()
-                )*/
-                handleButtonIdSelected()
-                courierRequest?.nationalityImage = compressBitmap(
-                    requireContext(),
-                    imageHandlerSelection?.getSelectedAttachmentModel()?.toBitmap()
-                        ?: return@ImageHandlerSelection
                 )
             }
-        )
+
+            if (courierRequest?.VehicleRegistration != null || profilePref.getUserInfo().VehicleRegistrationImageURL?.isEmpty() == false) {
+                setImage(
+                    if (courierRequest?.VehicleRegistration != null) {
+                        if (courierRequest?.VehicleRegistration?.toString()
+                                ?.contains("com.mnasat.nashmi.courier") == false
+                        )
+                            NetworkConstants.getBaseUrl() + courierRequest?.VehicleRegistration.toString()
+                        else courierRequest?.VehicleRegistration.toString()
+                    } else
+                        profilePref.getUserInfo().VehicleRegistrationImageURL,
+                    binding.ivVehicle,
+                    requireContext()
+                )
+            }
+        }
 
 
         drivingLicenceHandlerSelection = ImageHandlerSelection(
             fragment = this@IdentitiyCardsFragment,
             imageView = binding.ivDriverLiscence,
             onImageSelectedCallback = {
-                /*setImage(
-                    imageHandlerSelection?.getSelectedImagePath(),
-                    binding.ivIdCard,
-                    requireContext()
-                )*/
                 handleButtonLicenceSelected()
                 courierRequest?.licenceImage = compressBitmap(
                     requireContext(),
-                    imageHandlerSelection?.getSelectedAttachmentModel()?.toBitmap()
+                    drivingLicenceHandlerSelection?.getSelectedAttachmentModel()?.toBitmap()
                         ?: return@ImageHandlerSelection
                 )
             }
         )
 
-        getMyViewModel()?.request?.observe(viewLifecycleOwner) {
-            courierRequest = it
-
-            if (courierRequest?.nationalityImage != null || profilePref.getUserInfo().nationalityImage?.isEmpty() == false) {
-                setImage(
-                    if (courierRequest?.nationalityImage != null) {
-                        if (courierRequest?.nationalityImage?.toString()
-                                ?.contains("com.mnasat.nashmi.courier") == false
-                        )
-                            NetworkConstants.getBaseUrl() + courierRequest?.nationalityImage.toString()
-                        else
-                            courierRequest?.nationalityImage.toString()
-                    } else
-                        profilePref.getUserInfo().nationalityImage,
-                    binding.ivIdCard,
-                    requireContext()
+        ivVehicleHandlerSelection = ImageHandlerSelection(
+            fragment = this@IdentitiyCardsFragment,
+            imageView = binding.ivVehicle,
+            onImageSelectedCallback = {
+                handleButtonVehicleSelected()
+                courierRequest?.VehicleRegistration = compressBitmap(
+                    requireContext(),
+                    ivVehicleHandlerSelection?.getSelectedAttachmentModel()?.toBitmap()
+                        ?: return@ImageHandlerSelection
                 )
-                handleButtonIdSelected()
             }
-        }
-
-
-
-        if (courierRequest?.licenceImage != null || profilePref.getUserInfo().licenseNumberPicture?.isEmpty() == false) {
-            setImage(
-                if (courierRequest?.licenceImage != null) {
-                    if (courierRequest?.licenceImage?.toString()
-                            ?.contains("com.mnasat.nashmi.courier") == false
-                    )
-                        NetworkConstants.getBaseUrl() + courierRequest?.licenceImage.toString()
-                    else courierRequest?.licenceImage.toString()
-                } else
-                    profilePref.getUserInfo().licenseNumberPicture,
-                binding.ivDriverLiscence,
-                requireContext()
-            )
-            handleButtonLicenceSelected()
-        }
-
-
+        )
 
 
         binding.btnNextFrag.setOnClickListener {
@@ -120,8 +103,8 @@ class IdentitiyCardsFragment : BaseFragment<FragmentIdentityCardsBinding>() {
             mListener?.onNavigate()
         }
 
-        binding.clUploadId.setOnClickListener {
-            imageHandlerSelection?.openPickupImageDialog()
+        binding.clUploadVehicle.setOnClickListener {
+            ivVehicleHandlerSelection?.openPickupImageDialog()
         }
         binding.clUploadLiscenece.setOnClickListener {
              drivingLicenceHandlerSelection?.openPickupImageDialog()
@@ -131,19 +114,19 @@ class IdentitiyCardsFragment : BaseFragment<FragmentIdentityCardsBinding>() {
         }
     }
 
-    private fun handleButtonIdSelected() {
-        binding.clUploadId.background = ContextCompat.getDrawable(
+    private fun handleButtonVehicleSelected() {
+        binding.clUploadVehicle.background = ContextCompat.getDrawable(
             requireContext(),
             R.drawable.bg_outrageous_orange_10
         )
-        binding.tvUploadId.text = getString(R.string.retake_photo)
-        binding.tvUploadId.setTextColor(
+        binding.tvUploadvehicle.text = getString(R.string.retake_photo)
+        binding.tvUploadvehicle.setTextColor(
             ContextCompat.getColor(
                 requireContext(),
                 R.color.white
             )
         )
-        binding.tvUploadId.setCompoundDrawables(null, null, null, null)
+        binding.tvUploadvehicle.setCompoundDrawables(null, null, null, null)
     }
 
     private fun handleButtonLicenceSelected() {
@@ -170,21 +153,23 @@ class IdentitiyCardsFragment : BaseFragment<FragmentIdentityCardsBinding>() {
     }
 
     private fun validate(): Boolean {
-        if (courierRequest?.nationalityImage == null) {
-            doToast(
-                requireContext(),
-                getString(R.string.please_take_a_clear_photo_of_the_id_card_face)
-            )
-            return false
-        }
         if (courierRequest?.licenceImage == null) {
             doToast(
                 requireContext(),
-                getString(R.string.please_take_a_clear_photo_of_the_id_card_back)
+                getString(R.string.please_take_a_clear_photo_driving_licience)
             )
             return false
         }
+        if (courierRequest?.VehicleRegistration == null) {
+            doToast(
+                requireContext(),
+                getString(R.string.please_take_a_clear_photo_of_your_vehicle_registeration)
+            )
+            return false
+        }
+
         return true
+
     }
 
     fun getMyViewModel(): CourierCompleteProfileViewModel? {

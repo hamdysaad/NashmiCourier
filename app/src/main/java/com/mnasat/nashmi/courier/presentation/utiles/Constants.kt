@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.utiles
 
 import com.mnasat.nashmi.courier.BuildConfig.QA
-import com.mnasat.nashmi.courier.data.remote.NetworkConstants
+import base.shgardi.basestructure.NetworkConstants
 
 const val TRANSFER_STATUS = "TRANSFER_STATUS"
 const val TRANSFER_DONE = "TRANSFER_DONE"

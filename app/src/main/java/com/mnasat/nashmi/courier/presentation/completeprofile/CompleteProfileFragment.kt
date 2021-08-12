@@ -7,24 +7,24 @@ import android.view.View
 import androidx.lifecycle.observe
 import base.shgardi.basestructure.App_base.GENDER_FEMALE
 import base.shgardi.basestructure.App_base.GENDER_MALE
+import base.shgardi.basestructure.NetworkConstants
 import base.shgardi.basestructure.base.BaseFragment
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.dialog.SelectGenderDialog
-import base.shgardi.basestructure.base.authentication.completeProfile.model.CompleteProfileRequest
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.ImageHandlerSelection
 import base.shgardi.basestructure.utils.compressBitmap
 import base.shgardi.basestructure.utils.doToast
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.data.remote.NetworkConstants
 import com.mnasat.nashmi.courier.databinding.FragmentCompleteProfileBinding
+import com.mnasat.nashmi.courier.domain.models.requests.CourierCompleteProfileRequest
 import com.mnasat.nashmi.courier.presentation.citiesandregions.FinalRegionsDialog
 import com.mnasat.nashmi.courier.presentation.utiles.setImage
 import org.koin.android.ext.android.inject
 
 class CompleteProfileFragment : BaseFragment<FragmentCompleteProfileBinding>() {
     private var mListener: AuthNavigationListener? = null
-    var courierRequest: CompleteProfileRequest? = CompleteProfileRequest()
+    var courierRequest: CourierCompleteProfileRequest? = CourierCompleteProfileRequest()
 
     //val model: CourierCompleteProfileViewModel by viewModel()
     private var imageHandlerSelection: ImageHandlerSelection? = null
@@ -48,6 +48,7 @@ class CompleteProfileFragment : BaseFragment<FragmentCompleteProfileBinding>() {
     }
 
     override fun initUI(savedInstanceState: Bundle?) {
+
         getMyViewModel()?.request?.observe(viewLifecycleOwner) {
             courierRequest = it
             binding.completeProfileRequest = courierRequest

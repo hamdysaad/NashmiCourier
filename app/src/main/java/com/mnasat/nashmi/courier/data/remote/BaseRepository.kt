@@ -1,14 +1,14 @@
 package com.mnasat.nashmi.courier.data.remote
 
-import com.mnasat.nashmi.courier.data.remote.NetworkConstants.clientSideError
-import com.mnasat.nashmi.courier.data.remote.NetworkConstants.forbidden
-import com.mnasat.nashmi.courier.data.remote.NetworkConstants.genericError
-import com.mnasat.nashmi.courier.data.remote.NetworkConstants.genericException
-import com.mnasat.nashmi.courier.data.remote.NetworkConstants.serverSideError
-import com.mnasat.nashmi.courier.data.remote.NetworkConstants.socketTimeoutException
-import com.mnasat.nashmi.courier.data.remote.NetworkConstants.sslHandshakeException
-import com.mnasat.nashmi.courier.data.remote.NetworkConstants.successWithoutBody
-import com.mnasat.nashmi.courier.data.remote.NetworkConstants.unknownHostException
+import base.shgardi.basestructure.NetworkConstants.clientSideError
+import base.shgardi.basestructure.NetworkConstants.forbidden
+import base.shgardi.basestructure.NetworkConstants.genericError
+import base.shgardi.basestructure.NetworkConstants.genericException
+import base.shgardi.basestructure.NetworkConstants.serverSideError
+import base.shgardi.basestructure.NetworkConstants.socketTimeoutException
+import base.shgardi.basestructure.NetworkConstants.sslHandshakeException
+import base.shgardi.basestructure.NetworkConstants.successWithoutBody
+import base.shgardi.basestructure.NetworkConstants.unknownHostException
 import retrofit2.Response
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException

@@ -24,7 +24,7 @@
 
         <variable
             name="completeProfileRequest"
-            type="base.shgardi.basestructure.base.authentication.completeProfile.model.CompleteProfileRequest" />
+            type="com.mnasat.nashmi.courier.domain.models.requests.CourierCompleteProfileRequest" />
 
 
         <import type="android.text.TextUtils" />
