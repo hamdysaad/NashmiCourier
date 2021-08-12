@@ -8,19 +8,19 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.observe
 import base.shgardi.basestructure.base.authentication.completeProfile.base.AbstractCompleteProfileActivity
 import base.shgardi.basestructure.base.authentication.completeProfile.base.BaseCompleteProfileViewModel
-import com.mnasat.nashmi.courier.presentation.authentications.createaccount.ProfileCreateSuccessfullyFragment
-import com.mnasat.nashmi.courier.presentation.dialogs.ReviewSuccessDialog
-import base.shgardi.basestructure.base.authentication.completeProfile.model.CompleteProfileRequest
 import base.shgardi.basestructure.base.authentication.loginWithPassword.AbstractLoginWithPasswordActivity.Companion.EXTRA_PHONE
-import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.doToast
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityMainAuthBinding
-import com.mnasat.nashmi.courier.presentation.waitforreview.WaitingForReviewDialog
-import com.mnasat.nashmi.courier.presentation.authentications.CourierCreatePasswordActivity
+import com.mnasat.nashmi.courier.domain.models.requests.CourierCompleteProfileRequest
 import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.authentications.CourierCreatePasswordActivity
+import com.mnasat.nashmi.courier.presentation.authentications.createaccount.ProfileCreateSuccessfullyFragment
+import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
+import com.mnasat.nashmi.courier.presentation.dialogs.ReviewSuccessDialog
+import com.mnasat.nashmi.courier.presentation.waitforreview.WaitingForReviewDialog
 import kotlinx.android.synthetic.main.activity_main_auth.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
@@ -28,9 +28,9 @@ open class NewestCourierCompleteProfileActivity : AbstractCompleteProfileActivit
     AuthNavigationListener {
 
 
-    val model: CourierCompleteProfileViewModel by viewModel()
+    val courierCompleteProfileViewModel: CourierCompleteProfileViewModel by viewModel()
 
-    var courierRequest: CompleteProfileRequest? = CompleteProfileRequest()
+    var courierRequest: CourierCompleteProfileRequest? = CourierCompleteProfileRequest()
 
     override var request: Any
         get() = courierRequest!!
@@ -88,7 +88,7 @@ open class NewestCourierCompleteProfileActivity : AbstractCompleteProfileActivit
                     } catch (e: Exception) {
 
                     }
-                    getCompleteProfileViewModel()?.updateRequest(CompleteProfileRequest())
+                    getCompleteProfileViewModel()?.updateRequest(CourierCompleteProfileRequest())
 
                     if (profilePref.newUserWaitForReview == true)
                         WaitingForReviewDialog.showDialog(this@NewestCourierCompleteProfileActivity) {
@@ -201,11 +201,11 @@ open class NewestCourierCompleteProfileActivity : AbstractCompleteProfileActivit
     }
 
     override fun getViewModel(): BaseCompleteProfileViewModel? {
-        return  model
+        return  courierCompleteProfileViewModel
     }
 
     open fun getCompleteProfileViewModel() : CourierCompleteProfileViewModel?{
-        return model
+        return courierCompleteProfileViewModel
     }
 
     override fun goToMain() {

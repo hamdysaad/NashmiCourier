@@ -477,4 +477,7 @@
 
 
     <string name="driver_changed">تم تغيير تفاصيل الطلب، ولا يمكنك متابعته حاليا</string>
+    <string name="vehicle_registration">رخصة سير المركبة (الإستمارة)</string>
+    <string name="please_take_a_clear_photo_of_your_vehicle_registeration">التقط صورة واضحة لرخصة سير المركبة (الإستمارة) </string>
+
 </resources>

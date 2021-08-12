@@ -1,10 +1,10 @@
 package com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile
 
 import androidx.lifecycle.LiveData
-import base.shgardi.basestructure.base.authentication.completeProfile.model.CompleteProfileRequest
 import base.shgardi.basestructure.base.authentication.completeProfile.model.CompleteProfileResponse
 import base.shgardi.basestructure.data_layer.Resource
 import com.mnasat.nashmi.courier.base.NashmiApplication
+import com.mnasat.nashmi.courier.domain.models.requests.CourierCompleteProfileRequest
 import com.mnasat.nashmi.courier.presentation.completeprofile.CourierCompleteProfileViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.getFileFromImageView
 
@@ -16,7 +16,7 @@ class UpdateProfileViewModel(val updateRepo: CourierUpdateProfileRepo) :
         return updateRepo.updateProfile(user)
     }
 
-    override fun handleImages(completeProfileRequest: CompleteProfileRequest) {
+    override fun handleImages(completeProfileRequest: CourierCompleteProfileRequest) {
         if (!profilePref.getUserInfo().profilePicturePath.isNullOrEmpty())
             getFileFromImageView(
                 profilePref.getUserInfo().profilePicturePath,
@@ -46,6 +46,15 @@ class UpdateProfileViewModel(val updateRepo: CourierUpdateProfileRepo) :
             ) {
                 completeProfileRequest.licenceImage = it
             }
+
+        if (!profilePref.getUserInfo().VehicleRegistrationImageURL.isNullOrEmpty())
+            getFileFromImageView(
+                profilePref.getUserInfo().VehicleRegistrationImageURL,
+                NashmiApplication.context
+            ) {
+                completeProfileRequest.VehicleRegistration = it
+            }
+
     }
 
 }

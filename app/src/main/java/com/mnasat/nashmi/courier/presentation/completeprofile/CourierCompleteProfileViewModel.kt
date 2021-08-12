@@ -4,16 +4,17 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.base.BaseCompleteProfileViewModel
-import base.shgardi.basestructure.base.authentication.completeProfile.model.CompleteProfileRequest
 import base.shgardi.basestructure.data_layer.Resource
-import com.mnasat.nashmi.courier.domain.models.responses.FinalRegionsResponse
 import com.mnasat.nashmi.courier.data.source.repositries.CourierCompleteProfileRepo
+import com.mnasat.nashmi.courier.domain.models.requests.CourierCompleteProfileRequest
+import com.mnasat.nashmi.courier.domain.models.responses.FinalRegionsResponse
 import java.io.File
 import java.net.URI
+
 open class CourierCompleteProfileViewModel(val mRepo: CourierCompleteProfileRepo) :
     BaseCompleteProfileViewModel(mRepo) {
 
-    val request = MutableLiveData<CompleteProfileRequest?>()
+    val request = MutableLiveData<CourierCompleteProfileRequest?>()
     val profilePref: ProfilePref = mRepo.profilePref
 
     init {
@@ -21,7 +22,7 @@ open class CourierCompleteProfileViewModel(val mRepo: CourierCompleteProfileRepo
     }
 
      fun initRequest() {
-        request.value = CompleteProfileRequest().apply {
+        request.value = CourierCompleteProfileRequest().apply {
             this.email = profilePref.getUserInfo().email
             this.fullName = profilePref.getUserInfo().name
             this.gender = profilePref.getUserInfo().gender
@@ -33,7 +34,7 @@ open class CourierCompleteProfileViewModel(val mRepo: CourierCompleteProfileRepo
         }
     }
 
-    open fun handleImages(completeProfileRequest: CompleteProfileRequest) {
+    open fun handleImages(completeProfileRequest: CourierCompleteProfileRequest) {
         if (!profilePref.getUserInfo().profilePicturePath.isNullOrEmpty())
             completeProfileRequest.profileImage = File(URI(profilePref.getUserInfo().profilePicturePath).path)
         if (!profilePref.getUserInfo().licenseNumberPicture.isNullOrEmpty())
@@ -52,7 +53,7 @@ open class CourierCompleteProfileViewModel(val mRepo: CourierCompleteProfileRepo
     fun validateNationalId(nationalId: String?) = mRepo.validateNationalId(nationalId)
     fun getDriverAreaCity() = mRepo.getDriverAreaCity()
 
-    fun updateRequest(mRequest: CompleteProfileRequest?) {
+    fun updateRequest(mRequest: CourierCompleteProfileRequest?) {
         request.value = mRequest
     }
 
