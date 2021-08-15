@@ -9,14 +9,11 @@ import base.shgardi.basestructure.NetworkConstants
 import base.shgardi.basestructure.base.FlavorType
 import base.shgardi.basestructure.huawei.push_notification.PushNotificationHandler
 import base.shgardi.basestructure.localization.LocaleHelper
-import com.instabug.library.Instabug
-import com.instabug.library.invocation.InstabugInvocationEvent
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.di.coin.appModule
 import com.mnasat.nashmi.courier.di.coin.repoModule
 import com.mnasat.nashmi.courier.di.coin.viewModelModule
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
-import com.mnasat.nashmi.courier.presentation.utiles.INSTABUG_ID
 import com.mnasat.nashmi.courier.presentation.utiles.LogoutUtils
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
 import org.koin.android.ext.android.inject
@@ -26,9 +23,6 @@ import timber.log.Timber
 
 open  class AppBase : App() {
 
-    override fun openInstabug() {
-        Instabug.show()
-    }
 
     override fun generateFcmToken(context: Context, callback: (String?) -> Unit ) = FCMManager.prepareFCMToken(callback = callback)
 
@@ -37,7 +31,7 @@ open  class AppBase : App() {
 
     override fun onCreate() {
         super.onCreate()
-        initInstaBug()
+    //    initInstaBug()
 
         Timber.e(NetworkConstants.getBaseUrl())
 
@@ -86,9 +80,9 @@ open  class AppBase : App() {
         return LocaleHelper.onAttach(base, AppCompatDelegate.getDefaultNightMode())
     }
     private fun initInstaBug() {
-        Instabug.Builder(this, INSTABUG_ID)
-                .setInvocationEvents(
-                        InstabugInvocationEvent.SHAKE)
-                .build()
+//        Instabug.Builder(this, INSTABUG_ID)
+//                .setInvocationEvents(
+//                        InstabugInvocationEvent.SHAKE)
+//                .build()
     }
 }
