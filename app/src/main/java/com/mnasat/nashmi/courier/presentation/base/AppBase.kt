@@ -23,9 +23,6 @@ import timber.log.Timber
 
 open  class AppBase : App() {
 
-    override fun openInstabug() {
-        //Instabug.show()
-    }
 
     override fun generateFcmToken(context: Context, callback: (String?) -> Unit ) = FCMManager.prepareFCMToken(callback = callback)
 
