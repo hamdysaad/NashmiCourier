@@ -48,7 +48,7 @@ class CourierLoginWithPhoneActivity : CourierBaseLoginActivity() {
 
 
     override val buttonBackground: Drawable
-        get() = ContextCompat.getDrawable(this, R.drawable.button_selector_confirm_yellow)!!
+        get() = ContextCompat.getDrawable(this,R.drawable.button_selector_confirm_yellow)!!
 
     override val textColor: Int
         get() = super.textColor
