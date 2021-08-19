@@ -9,6 +9,7 @@ import base.shgardi.basestructure.base.authentication.verificationActivity.sms_v
 import base.shgardi.basestructure.v3_login_sms.model.SmsType
 import com.mnasat.nashmi.courier.presentation.authentications.forgetpassword.CourierForgetPasswordActivity
 import com.mnasat.nashmi.courier.presentation.authentications.forgetpassword.CourierVerifyForgetPassword
+import com.mnasat.nashmi.courier.presentation.utiles.PHONE_NUMBER
 
 class StcForgetPasswordActivity : AbstractStcVerifyActivity() {
     override val smsType: Int?
@@ -30,7 +31,7 @@ class StcForgetPasswordActivity : AbstractStcVerifyActivity() {
 
         fun start(context: Context?, mobile: String?) {
             context?.startActivity(Intent(context, StcForgetPasswordActivity::class.java).apply {
-                putExtra(EXTRA_PHONE, mobile)
+                putExtra(PHONE_NUMBER, mobile)
 
             })
         }
