@@ -1112,7 +1112,7 @@ open class MainActivity : BaseActivity(),
             id = it?.id
             licenseNumberPicture = imageIdentityURL + it?.licenseNumberPicture
             profilePicturePath = imageIdentityURL + it?.profilePictureUrl
-            VehicleRegistrationImageURL = imageIdentityURL+ it.vehicleRegistrationImageURL
+            vehicleRegistrationImageURL = imageIdentityURL+ it.vehicleRegistrationImageURL
         })
     }
 

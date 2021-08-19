@@ -448,6 +448,7 @@
     <string name="vehicle_registration">Vehicle Registration</string>
     <string name="please_take_a_clear_photo_of_your_vehicle_registeration">Please take a clear photo of your Vehicle Registration</string>
     <string name="please_take_a_clear_photo_driving_licience">please take a clear photo to driving licience</string>
+    <string name="phone_not_verified">Phone not verified</string>
 
 </resources>
 
