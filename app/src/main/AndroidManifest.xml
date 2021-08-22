@@ -179,7 +179,6 @@
         <activity android:name=".presentation.base.CourierBaseLoginActivity" />
         <activity android:name=".presentation.authentications.createaccount.CourierCreateAccountVerificationActivity" />
         <activity android:name=".enhance_auth.auth.courierCompleteProfile.update_profile.NewestCourierUpdateProfileActivity" />
-        <activity android:name=".presentation.authentications.ChangeCourierPhoneActivity" />
         <activity android:name=".sms_login.StcChangePhoneActivity" />
         <activity android:name=".sms_login.StcForgetPasswordActivity" />
         <activity android:name=".sms_login.StcVerifyAccountActivity" />

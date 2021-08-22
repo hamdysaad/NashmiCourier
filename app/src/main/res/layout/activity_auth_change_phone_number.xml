@@ -15,6 +15,11 @@
             name="currentNumber"
             type="String" />
 
+
+        <variable
+            name="profilePref"
+            type="base.shgardi.basestructure.base.authentication.ProfilePref" />
+
     </data>
 
 
@@ -121,7 +126,7 @@
                     android:paddingStart="3dp"
                     android:paddingTop="15dp"
                     android:paddingBottom="15dp"
-                    android:text="@{currentNumber}"
+                    android:text="@{profilePref.profileDataLD.phoneNumber}"
                     tools:text="+966566484848"
                     android:textColor="@color/black"
                     android:textDirection="anyRtl"

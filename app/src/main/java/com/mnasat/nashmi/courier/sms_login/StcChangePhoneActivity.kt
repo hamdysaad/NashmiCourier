@@ -3,61 +3,85 @@ package com.mnasat.nashmi.courier.sms_login
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import androidx.activity.result.ActivityResultLauncher
-import androidx.activity.result.contract.ActivityResultContracts
 import base.shgardi.basestructure.App_base.PHONE_NUMBER
+import base.shgardi.basestructure.base.authentication.changePhone.ChangePhoneViewModel
 import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.base.authentication.login.model.LoginResult
 import base.shgardi.basestructure.base.authentication.verificationActivity.sms_verify.AbstractStcVerifyActivity
+import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.utils.ToastUtils
 import base.shgardi.basestructure.v3_login_sms.model.SmsType
+import base.shgardi.basestructure.v3_login_sms.model.change_phone_number.request.ChangePhoneNumberRequest
+import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
+import org.koin.android.ext.android.inject
 
 class StcChangePhoneActivity : AbstractStcVerifyActivity() {
-    private var startVerificationForResult: ActivityResultLauncher<Intent>? = null
+
+
+    private val viewModel: ChangePhoneViewModel by inject()
+
 
     override val smsType: Int?
         get() = SmsType.ValidatePhoneNumber.type
     override val userType: Int
         get() = UserType.DRIVER
 
-    override fun goToFirebaseVerifyActivity() {
-        VerifyChangePhoneActivity.start(
-            startVerificationForResult,
-            this@StcChangePhoneActivity,
-            phoneNumber
-        )
+
+    override fun onVerificationSuccess(mobileNumber: String?) {
+
+        FCMManager.prepareFCMToken { token ->
+            viewModel.changePhoneNumber(
+                ChangePhoneNumberRequest(
+                    newPhoneNumber = phoneNumber, userType = UserType.USER, fcmToken = token
+                )
+            ).observe(this@StcChangePhoneActivity) {
+                hideDialogLoading()
+
+                when (it.status) {
+
+                    Status.LOADING -> showDialogLoading()
+
+                    Status.SUCCESS -> {
+                        profilePref.setUserInfo(profilePref.getUserInfo().apply {
+                            phoneNumber = mobileNumber /*getUserPhoneNumber()*/
+                        })
+
+                        finish()
+                    }
+
+                    else -> ToastUtils.showErrorToast(this, it.message ?: "Error Changing Phone")
+
+                }
+            }
+        }
     }
 
-    override fun onLoginSuccess(data: LoginResult?) {
-        setResult(Activity.RESULT_OK, intent)
-        onBackPressed()
+    override fun goToFirebaseVerifyActivity() {
+        VerifyChangePhoneActivity.start(this@StcChangePhoneActivity, phoneNumber)
+        finish()
     }
 
     override fun initUI(savedInstanceState: Bundle?) {
         super.initUI(savedInstanceState)
         hideDialogLoading()
+    }
 
-        startVerificationForResult =
-            registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+    override fun onLoginSuccess(data: LoginResult?) {
 
-                if (it.resultCode == Activity.RESULT_OK) {
-                    setResult(Activity.RESULT_OK, intent)
-                    onBackPressed()
-                }
-            }
     }
 
 
     companion object {
 
         fun start(
-            startForResult: ActivityResultLauncher<Intent>?,
+
             context: Activity?,
             phoneNumber: String?
         ) {
-            startForResult?.launch(
+            context?.startActivity(
                 Intent(
                     context,
-                    StcChangePhoneActivity::class.java
+                    VerifyChangePhoneActivity::class.java
                 ).apply {
                     putExtra(PHONE_NUMBER, phoneNumber)
                 }

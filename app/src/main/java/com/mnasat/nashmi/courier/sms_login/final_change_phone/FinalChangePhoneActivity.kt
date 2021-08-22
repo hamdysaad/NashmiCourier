@@ -1,15 +1,13 @@
 package com.mnasat.nashmi.courier.sms_login.final_change_phone
 
-import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import androidx.activity.result.ActivityResultLauncher
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.databinding.ObservableField
 import base.shgardi.basestructure.base.BaseActivity
+import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.dialog.AuthCustomDialog
 import base.shgardi.basestructure.base.authentication.completeProfile.dialog.AuthCustomDialogType
 import base.shgardi.basestructure.base.authentication.login.UserType
@@ -33,7 +31,6 @@ import org.koin.android.ext.android.inject
 
 class FinalChangePhoneActivity : BaseActivity<ActivityAuthChangePhoneNumberBinding>() {
 
-    private var startVerificationForResult: ActivityResultLauncher<Intent>? = null
 
     val maxlengthPhoneNumber = ObservableField<Int>(9)
     private var currentCountryCode: String? = ""
@@ -41,6 +38,7 @@ class FinalChangePhoneActivity : BaseActivity<ActivityAuthChangePhoneNumberBindi
     private var currentPhoneNumber = ""
     private var newPhoneNumber = ""
     private var selectedCountryCode = COUNTRY_CODE_SAUDI
+    val profilePref by inject<ProfilePref>()
 
     private val viewModel: FinalChangePhoneViewModel by inject()
 
@@ -51,25 +49,12 @@ class FinalChangePhoneActivity : BaseActivity<ActivityAuthChangePhoneNumberBindi
 
         binding?.currentNumber = viewModel.getCurrentNumber()
         binding?.changePhoneActivity = this@FinalChangePhoneActivity
-
+        binding?.lifecycleOwner = this@FinalChangePhoneActivity
+        binding?.profilePref = this@FinalChangePhoneActivity.profilePref
         currentPhoneNumber = viewModel.getCurrentNumber() ?: ""
 
         if (!currentPhoneNumber.isNullOrEmpty())
             binding?.tvCountryCodeNumber?.setCountryForNameCode(setCountryCode(currentPhoneNumber))
-
-        startVerificationForResult =
-            registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-
-                if (it.resultCode == Activity.RESULT_OK) {
-                    val phoneNumber = it.data?.getStringExtra(PHONE_NUMBER)
-
-                    if (phoneNumber.isNullOrEmpty()) {
-                        ToastUtils.showErrorToast(this, getString(R.string.phone_not_verified))
-                    } else
-                        changePhone(phoneNumber)
-                }
-            }
-
 
     }
 
@@ -132,16 +117,12 @@ class FinalChangePhoneActivity : BaseActivity<ActivityAuthChangePhoneNumberBindi
                         return@observe
                     }
                     if (it?.data?.isSMSSent == true) {
-                        startVerificationForResult?.launch(
-                            Intent(
-                                this@FinalChangePhoneActivity,
-                                StcChangePhoneActivity::class.java
-                            ).apply {
-                                putExtra(
-                                    base.shgardi.basestructure.App_base.PHONE_NUMBER,
-                                    phoneNumber
-                                )
-                            })
+
+                        StcChangePhoneActivity.start(
+                            this@FinalChangePhoneActivity,
+                            "$newCountryCode$newPhoneNumber"
+                        )
+
                         /* ChangePhoneStcVerifyActivity.start(
                              this@FinalChangePhoneActivity,
                              "$newCountryCode$newPhoneNumber"
@@ -150,7 +131,6 @@ class FinalChangePhoneActivity : BaseActivity<ActivityAuthChangePhoneNumberBindi
                     }
 
                     VerifyChangePhoneActivity.start(
-                        startVerificationForResult,
                         this@FinalChangePhoneActivity,
                         "$newCountryCode$newPhoneNumber"
                     )
