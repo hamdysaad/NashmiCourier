@@ -72,6 +72,11 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
             return
         }
 
+        if (remoteMessage.data["notificationType"] == NotificationType.USER_CHANGE_COURIER) {
+            sendNotification(context, remoteMessage)
+            userChangeCourier(remoteMessage)
+            return
+        }
 
         if (remoteMessage.data["notificationType"] == NotificationType.CHAT_MESSAGE) {
             try {
@@ -322,13 +327,21 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 //        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
     }
 
+    private fun userChangeCourier(remoteMessage: ShgardiRemoteMessages) {
+        Timber.e("userChangeCourier ${remoteMessage.data}")
+        try {
+                signalRService.driverChanged.postValue(remoteMessage.data["orderId"])
+        } catch (ex: java.lang.Exception) {
+        }
+    }
+
     @SuppressLint("WrongConstant")
     private fun sendNotification(
         context: Context,
         remoteMessage: ShgardiRemoteMessages,
         withSoundB: Boolean = false
     ) {
-        notificationSound  = null
+        notificationSound = null
 
         var withSound = withSoundB
 
@@ -434,8 +447,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
                 ringTone.play()
             notificationManager.notify(mNotificationId, notificationBuilder!!.build())
 
-        }
-        catch (e: Exception) {
+        } catch (e: Exception) {
             e.printStackTrace()
         }
     }

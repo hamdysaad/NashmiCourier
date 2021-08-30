@@ -19,6 +19,7 @@ object NotificationType {
     const val INTERCOM_NOTIFICATION = "intercomNotification"
     const val AMOUNT_ADDED_TO_WALLET = "10"
     const val CLOSED_BY_SUPPORT = "11"
+    const val USER_CHANGE_COURIER = "25"
 
 
     // store
