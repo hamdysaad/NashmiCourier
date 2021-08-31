@@ -850,7 +850,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         (activity as MainActivity).showOrHideNotificationButton(false)
         (activity as MainActivity).setToolbarTitle(
-            getString(R.string.app_name) + "#" + order.orderNumber,
+            order.orderNumber ?: "",
             18f
         )
         binding.includeNormal.tvOrderCostDriverProcess.text =
@@ -1179,6 +1179,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 }
             }
         })
+
         orderProcessViewModel.isDriverChanged.observe(viewLifecycleOwner, Observer {
             if (it != null) {
                 orderProcessViewModel.orderModel?.let { order ->
@@ -1810,6 +1811,10 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     @SuppressLint("MissingSuperCall")
     override fun onResume() {
         super.onResume()
+        (activity as MainActivity).setToolbarTitle(
+            orderProcessViewModel.orderModel?.orderNumber ?: "",
+            18f
+        )
         (activity as MainActivity).showOrHideNotificationButton(false)
         mainActivity?.hideNotificationIcon()
     }

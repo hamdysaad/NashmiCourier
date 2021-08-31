@@ -6,6 +6,10 @@
     <data>
 
         <variable
+            name="profilePref"
+            type="base.shgardi.basestructure.base.authentication.ProfilePref" />
+
+        <variable
             name="user"
             type="base.shgardi.basestructure.base.authentication.completeProfile.User" />
 
@@ -114,7 +118,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="-6dp"
                                 android:background="@null"
-                                android:text="@{user.phoneNumber}"
+                                android:text="@{profilePref.profileDataLD.phoneNumber}"
                                 android:textAlignment="viewStart"
                                 android:textColor="@color/darkgray_3"
                                 android:textSize="15sp"

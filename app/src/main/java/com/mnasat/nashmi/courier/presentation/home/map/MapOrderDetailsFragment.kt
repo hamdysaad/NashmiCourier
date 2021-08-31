@@ -32,6 +32,14 @@ class MapOrderDetailsFragment : MapHomeFragment() {
         checkOrderFromQueue()
     }
 
+    override fun onResume() {
+        super.onResume()
+        (activity as MainActivity).setToolbarTitle(
+            model.orderModel?.orderNumber ?: "",
+            18f
+        )
+    }
+
     private fun checkOrderFromQueue() {
 
         val orderId = arguments?.getString(ORDER_ID_LIST_QUEUE)
@@ -51,6 +59,7 @@ class MapOrderDetailsFragment : MapHomeFragment() {
 
     fun addObservers() {
 
+
         orderDetailsViewModel.orderDetailsRes.observe(viewLifecycleOwner, Observer {
 
             it ?: return@Observer
@@ -65,9 +74,15 @@ class MapOrderDetailsFragment : MapHomeFragment() {
 
                 Status.SUCCESS -> {
                     model.orderModel = it.data
+                    (activity as MainActivity).setToolbarTitle(
+                        orderDetailsViewModel.getOrderModel()?.orderNumber ?: "",
+                        18f
+                    )
                     model.orderModel?.items?.forEach {
-                        it.itemDetailsModel = Parser.parseItemDetails(it.itemDetail
-                                ?: "")
+                        it.itemDetailsModel = Parser.parseItemDetails(
+                            it.itemDetail
+                                ?: ""
+                        )
                     }
                     if (it.data?.orderType == OrderType.INTEGRATION.type) {
                         model.orderModel?.deliveryFee = deliveryFeeFromOrderQueue

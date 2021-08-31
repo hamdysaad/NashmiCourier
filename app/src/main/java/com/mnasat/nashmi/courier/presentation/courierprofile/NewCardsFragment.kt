@@ -20,7 +20,7 @@ class NewCardsFragment : BaseFragment<FragmentNewCardsBinding>() {
 
         setImage(profilePref.getUserInfo().natilonalityWithProfileImage, binding.ivPhotoWithId, requireContext())
 
-        setImage(profilePref.getUserInfo().VehicleRegistrationImageURL, binding.ivVehicleRegisteration, requireContext())
+        setImage(profilePref.getUserInfo().vehicleRegistrationImageURL, binding.ivVehicleRegisteration, requireContext())
     }
 
     override val layoutRes: Int
