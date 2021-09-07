@@ -24,9 +24,8 @@ class MainFragment : BaseFragment() {
 
     val model by sharedViewModel<MainFragmentViewModel>()
 
-    val orderProcessViewModel by viewModel<OrderProcessViewModel>()
-
     var currentLatLng: LatLng? = null
+
     private lateinit var viewPagerAdapter: MainViewPagerAdapter
 
     companion object {
@@ -93,19 +92,16 @@ class MainFragment : BaseFragment() {
 
     private fun initViewPager() {
 
-        model.selectedTab.observe(viewLifecycleOwner, Observer {
+
+        model.selectedTab.observe(viewLifecycleOwner, {
             Log.d("TestingPutPrice ", "selectedTab observe")
 
             segmented_control.setSelectedSegment(it.tab)
         })
-
         viewPagerMain.offscreenPageLimit = 3
 
-        if (getAppLanguage() == "en-US") {
-            model.setSelectedTab(0)
-        } else {
-            model.setSelectedTab(2)
-        }
+        model.initViewPagerSelection()
+
         segmented_control.setOnSegmentSelectRequestListener {
             if (getAppLanguage() == "en-US") {
                 viewPagerMain.currentItem = it.sectionPosition

@@ -5,8 +5,10 @@ import base.shgardi.basestructure.data_layer.ApiResponse
 import base.shgardi.basestructure.data_layer.ContextProviders
 import base.shgardi.basestructure.data_layer.NetworkBoundResource
 import base.shgardi.basestructure.data_layer.Resource
+import com.mnasat.nashmi.courier.data.remote.APICallResult
 import com.mnasat.nashmi.courier.data.remote.ApiManager
 import com.mnasat.nashmi.courier.data.remote.BaseRepository
+import com.mnasat.nashmi.courier.data.remote.toErrorMessage
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.domain.models.responses.GetNewRunningOrdersResponse
 import org.koin.core.KoinComponent
@@ -54,6 +56,24 @@ class MainFragmentRepo : BaseRepository() , KoinComponent{
         return callApi(call = {
             ApiManager().networkInterface.getNewRunningOrdersAsync().await()
         })
+    }
+
+    suspend fun getNewRunningOrdersCount(): Int {
+
+        return when (val response = callApi(call = { ApiManager().networkInterface.getNewRunningOrdersAsync().await() })) {
+
+           is APICallResult.Success<*> -> {
+
+                val data = response.data
+                if( data is GetNewRunningOrdersResponse){
+                    data.response?.size ?: 0
+                }
+                else
+                    0
+            }
+
+            else -> 0
+        }
     }
     suspend fun changeDriverStatus(request: ChangeDriverStatusModel): Any {
         return callApi(call = {
