@@ -12,6 +12,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.ColorRes
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
+import androidx.lifecycle.distinctUntilChanged
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -1169,7 +1170,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         })
 
 
-        orderProcessViewModel.isOrderCanceled.observe(viewLifecycleOwner, Observer {
+        orderProcessViewModel.isOrderCanceled.distinctUntilChanged().observe(viewLifecycleOwner, Observer {
             if (it != null) {
                 orderProcessViewModel.orderModel?.let { order ->
                     if (order.id == it) {

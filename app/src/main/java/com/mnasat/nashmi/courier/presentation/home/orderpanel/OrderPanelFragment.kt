@@ -10,6 +10,7 @@ import android.view.View
 import androidx.activity.addCallback
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
+import androidx.lifecycle.distinctUntilChanged
 import androidx.lifecycle.observe
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.base.authentication.ProfilePref
@@ -272,7 +273,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
             orderQueuelistItemsUtils?.updateData(Resource.success(it))
         })
 
-        orderPanelVM.orderedCanceledSocket.observe(viewLifecycleOwner, Observer {
+        orderPanelVM.orderedCanceledSocket.distinctUntilChanged().observe(viewLifecycleOwner, Observer {
             orderPanelVM.refresh()
         })
 

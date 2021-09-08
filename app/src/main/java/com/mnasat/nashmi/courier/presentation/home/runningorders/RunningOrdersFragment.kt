@@ -11,6 +11,7 @@ import android.view.ViewGroup
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.Observer
+import androidx.lifecycle.distinctUntilChanged
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import base.shgardi.basestructure.data_layer.Status
 import com.google.gson.Gson
@@ -92,7 +93,7 @@ class RunningOrdersFragment : BaseFragment(), RunningOrdersAdapter.OnOrderClickL
             getRunningOrders()
         })
 
-        runningOrderVM.orderCanceled.observe(viewLifecycleOwner, Observer {
+        runningOrderVM.orderCanceled.distinctUntilChanged().observe(viewLifecycleOwner, Observer {
             doToast(requireContext(), getString(R.string.order_cancelled))
             getRunningOrders()
         })

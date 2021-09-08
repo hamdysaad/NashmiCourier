@@ -1,5 +1,7 @@
 package com.mnasat.nashmi.courier.base.signalr
 
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.distinctUntilChanged
 import base.shgardi.basestructure.App_base.auth.Auth
 import base.shgardi.basestructure.App_base.data.UnAuthorizeIntercepter
 import base.shgardi.basestructure.data_layer.Resource
@@ -52,7 +54,7 @@ open class SignalRService : KoinComponent {
     val orderHitMap by lazy { PublishSubject.create<JsonObject?>() }
     val orderDecline by lazy { PublishSubject.create<JsonObject?>() }
     val orderDismissed by lazy { SingleLiveEvent<String?>() }
-    val orderedCanceled by lazy { SingleLiveEvent<String?>() }
+    val orderedCanceled by lazy { MutableLiveData<String?>() }
     val driverChanged by lazy { SingleLiveEvent<String?>() }
     val storeOrderCanceled by lazy { SingleLiveEvent<String?>() }
     val orderDropOffUpdated by lazy { SingleLiveEvent<String?>() }
