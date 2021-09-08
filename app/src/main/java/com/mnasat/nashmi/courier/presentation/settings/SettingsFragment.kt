@@ -20,6 +20,7 @@ import base.shgardi.basestructure.utils.ToastUtils
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.jakewharton.rxbinding.view.RxView
+import com.mnasat.nashmi.courier.AppStoreUtils
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
@@ -96,9 +97,11 @@ class SettingsFragment : BaseFragment() {
         }
 
         RxView.clicks(rateContainer).subscribe {
-            if (isAdded) {
-                goToMarket()
-            }
+            if (!checkInternet(requireContext()))
+                return@subscribe
+            if (isAdded)
+                AppStoreUtils.handleRateApp(requireActivity())
+
         }
 
         RxView.clicks(tvSuggestAndComplain).subscribe {
@@ -111,7 +114,10 @@ class SettingsFragment : BaseFragment() {
         }
 
         RxView.clicks(shareContainer).subscribe {
-            shareApp()
+            if (!checkInternet(requireContext()))
+                return@subscribe
+            if(isAdded)
+            AppStoreUtils.handleShareApp(requireActivity())
         }
 
         RxView.clicks(questionsAndAnswersContainer).subscribe {
@@ -253,7 +259,7 @@ class SettingsFragment : BaseFragment() {
         }
     }
 
-    private fun goToMarket() {
+  /*  private fun goToMarket() {
         try {
             val uri = Uri.parse("market://details?id=" + activity?.packageName + "")
             val goMarket = Intent(Intent.ACTION_VIEW, uri)
@@ -279,7 +285,7 @@ class SettingsFragment : BaseFragment() {
         } catch (e: Exception) {
             e.printStackTrace()
         }
-    }
+    }*/
 
     @SuppressLint("MissingSuperCall")
     override fun onResume() {
