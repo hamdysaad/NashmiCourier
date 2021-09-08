@@ -176,7 +176,7 @@ class CompleteProfileFragment : BaseFragment<FragmentCompleteProfileBinding>() {
             return false
         }
 
-        if (gender == null) {
+        if (gender.isNullOrEmpty()) {
             doToast(requireContext(), getString(R.string.choose_your_gender))
             return false
         }
