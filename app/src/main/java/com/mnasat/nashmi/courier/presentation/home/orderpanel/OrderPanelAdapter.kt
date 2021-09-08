@@ -9,14 +9,14 @@ import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
-import com.mnasat.nashmi.courier.presentation.models.OrderType
-import com.mnasat.nashmi.courier.presentation.models.PaymentType
 import com.mnasat.nashmi.courier.databinding.NewItemQueueOrderBinding
+import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.base.AppBaseRVAdapter
 import com.mnasat.nashmi.courier.presentation.base.BaseRVAdapter
-import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.home.map.LocationDeterminedLaterDialog
+import com.mnasat.nashmi.courier.presentation.models.OrderModel
+import com.mnasat.nashmi.courier.presentation.models.OrderType
+import com.mnasat.nashmi.courier.presentation.models.PaymentType
 import kotlinx.android.synthetic.main.layout_order_price_range.view.*
 import kotlinx.android.synthetic.main.new_item_queue_order.view.*
 
@@ -64,6 +64,13 @@ class OrderPanelAdapter(
                 ll_dropoff_distance.visibility = View.GONE
                 ll_integration_determined_later.visibility = View.VISIBLE
             }
+
+            if (item?.orderType == OrderType.FOOD) {
+                delimiter1.visibility = View.VISIBLE
+                store_paid_required.visibility = View.VISIBLE
+                store_paid_required.text = item.getCourierPayToStore(mContext)
+            }
+
             tvNameQueueItem.text = item?.pickupLocationDetails
             tvUserName.text = mContext.getString(R.string.client)
 //            tvDeliveryFee.text = (item?.deliveryFee + item?.extraFee).toString()

@@ -480,5 +480,8 @@
     <string name="vehicle_registration">رخصة سير المركبة (الإستمارة)</string>
     <string name="please_take_a_clear_photo_of_your_vehicle_registeration">التقط صورة واضحة لرخصة سير المركبة (الإستمارة) </string>
     <string name="phone_not_verified">لم يتم التحقق من رقم الجوال</string>
+    <string name="you_have_to_pay">"يتطلب دفع مبلغ \u0020  "</string>
+    <string name="paid_cash_to_store"> نقدا الى المتجر</string>
+    <string name="you_not_pay_to_store">"لا يتطلب دفع اى مبلغ الى المتجر "</string>
 
 </resources>
