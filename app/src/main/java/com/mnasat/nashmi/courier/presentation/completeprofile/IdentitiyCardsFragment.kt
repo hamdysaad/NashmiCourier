@@ -51,7 +51,7 @@ class IdentitiyCardsFragment : BaseFragment<FragmentIdentityCardsBinding>() {
                 )
             }
 
-            if (courierRequest?.VehicleRegistration != null || profilePref.getUserInfo().VehicleRegistrationImageURL?.isEmpty() == false) {
+            if (courierRequest?.VehicleRegistration != null || profilePref.getUserInfo().vehicleRegistrationImageURL?.isEmpty() == false) {
                 setImage(
                     if (courierRequest?.VehicleRegistration != null) {
                         if (courierRequest?.VehicleRegistration?.toString()
@@ -60,7 +60,7 @@ class IdentitiyCardsFragment : BaseFragment<FragmentIdentityCardsBinding>() {
                             NetworkConstants.getBaseUrl() + courierRequest?.VehicleRegistration.toString()
                         else courierRequest?.VehicleRegistration.toString()
                     } else
-                        profilePref.getUserInfo().VehicleRegistrationImageURL,
+                        profilePref.getUserInfo().vehicleRegistrationImageURL,
                     binding.ivVehicle,
                     requireContext()
                 )

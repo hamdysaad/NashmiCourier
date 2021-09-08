@@ -47,9 +47,9 @@ class UpdateProfileViewModel(val updateRepo: CourierUpdateProfileRepo) :
                 completeProfileRequest.licenceImage = it
             }
 
-        if (!profilePref.getUserInfo().VehicleRegistrationImageURL.isNullOrEmpty())
+        if (!profilePref.getUserInfo().vehicleRegistrationImageURL.isNullOrEmpty())
             getFileFromImageView(
-                profilePref.getUserInfo().VehicleRegistrationImageURL,
+                profilePref.getUserInfo().vehicleRegistrationImageURL,
                 NashmiApplication.context
             ) {
                 completeProfileRequest.VehicleRegistration = it

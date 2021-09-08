@@ -8,16 +8,15 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.Observer
 import base.shgardi.basestructure.base.BaseFragment
 import base.shgardi.basestructure.base.authentication.ProfilePref
-import base.shgardi.basestructure.base.authentication.changePhone.ChangePhoneActivity
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentPersonalProfileNewBinding
-import com.mnasat.nashmi.courier.presentation.authentications.ChangePasswordActivity
 import com.mnasat.nashmi.courier.presentation.MainActivity
-import com.mnasat.nashmi.courier.presentation.authentications.ChangeCourierPhoneActivity
+import com.mnasat.nashmi.courier.presentation.authentications.ChangePasswordActivity
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 import com.mnasat.nashmi.courier.presentation.utiles.setAppViewDirection
 import com.mnasat.nashmi.courier.presentation.utiles.setImage
+import com.mnasat.nashmi.courier.sms_login.final_change_phone.FinalChangePhoneActivity
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
@@ -35,10 +34,12 @@ class NewPersonalProfileFragment : BaseFragment<FragmentPersonalProfileNewBindin
         binding.root.layoutDirection = setAppViewDirection()
 
         binding.newPersonalProfileFragment = this@NewPersonalProfileFragment
+        binding.profilePref = this@NewPersonalProfileFragment.profilePref
+        binding.lifecycleOwner = this@NewPersonalProfileFragment.viewLifecycleOwner
         bindViews()
 
         binding.containerPhoneProfile.setOnClickListener {
-            startforResult.launch(Intent(requireActivity(), ChangeCourierPhoneActivity::class.java))
+            startActivity(Intent(requireActivity(), FinalChangePhoneActivity::class.java))
         }
         binding.containerPasswordProfile.setOnClickListener {
             startActivity(Intent(requireActivity(), ChangePasswordActivity::class.java))
@@ -81,7 +82,7 @@ class NewPersonalProfileFragment : BaseFragment<FragmentPersonalProfileNewBindin
         binding.tvGenderType.text = user.gender?.let { getTranslatedGender(it) }
         setImage(user.profilePictureUrl, binding.ivProfilePicture, requireContext())
 
-        binding.tvPhoneNumberChange.text = user.phoneNumber
+      //  binding.tvPhoneNumberChange.text = user.phoneNumber
     }
 
     val startforResult =

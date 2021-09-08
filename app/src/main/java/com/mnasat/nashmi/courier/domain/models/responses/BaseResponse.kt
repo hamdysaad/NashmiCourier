@@ -6,5 +6,4 @@ package com.mnasat.nashmi.courier.domain.models.responses
     var status: String? = null
     var message: String? = null
 
-
 }

@@ -110,9 +110,10 @@ class RunningOrdersFragment : BaseFragment(), RunningOrdersAdapter.OnOrderClickL
 
             when (it.status) {
 
-                Status.LOADING -> swipeRefreshLayout.isRefreshing = false
+                Status.LOADING -> swipeRefreshLayout.isRefreshing = true
 
                 Status.SUCCESS -> {
+                    swipeRefreshLayout.isRefreshing = false
                     if (it.data?.response?.isEmpty() == true) {
                         displayNoRunningOrders()
                         return@Observer
@@ -127,8 +128,7 @@ class RunningOrdersFragment : BaseFragment(), RunningOrdersAdapter.OnOrderClickL
                 }
 
                 else -> {
-
-
+                    swipeRefreshLayout.isRefreshing = false
                 }
             }
 

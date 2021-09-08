@@ -564,7 +564,35 @@
 
         <!--footer-->
 
+        <View
+            android:id="@+id/delimiter1"
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:layout_marginTop="5dp"
+            android:background="@color/grey_200"
+            android:visibility="gone" />
 
+
+        <TextView
+            android:id="@+id/store_paid_required"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:paddingStart="3dp"
+            android:paddingEnd="3dp"
+            android:padding="6dp"
+            android:layout_gravity="center"
+            android:text="@string/paid_with_cash2"
+            tools:text="required paid to store "
+            android:textColor="@color/dark_jungle_green"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@+id/textView71"
+            app:layout_constraintStart_toStartOf="@+id/textView71"
+            app:layout_constraintTop_toBottomOf="@+id/textView71"
+            tools:ignore="HardcodedText" />
     </LinearLayout>
 </layout>
 

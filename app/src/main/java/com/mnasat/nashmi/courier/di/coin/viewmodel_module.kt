@@ -28,6 +28,7 @@ import com.mnasat.nashmi.courier.presentation.splash.SplashActivityViewModel
 import com.mnasat.nashmi.courier.presentation.suggestcomplain.SuggestAndComplainViewModel
 import com.mnasat.nashmi.courier.presentation.supportchatlist.SupportChatSessionsViewModel
 import com.mnasat.nashmi.courier.presentation.wallet.WalletViewModel
+import com.mnasat.nashmi.courier.sms_login.final_change_phone.FinalChangePhoneViewModel
 import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.dsl.module
 
@@ -55,10 +56,11 @@ val viewModelModule = module {
     viewModel { InvoiceOrderViewModel(get()) }
     viewModel { NewPersonalProfileViewModel(get()) }
     viewModel { CourierCompleteProfileViewModel(get()) }
-    viewModel { CourierLoginViewModel(get()) }
+    viewModel { CourierLoginViewModel(get(), get()) }
     viewModel { SettingViewModel(get()) }
     viewModel { PendingActivityViewModel(get()) }
     viewModel { SplashActivityViewModel(get(), get()) }
     viewModel { UpdateProfileViewModel(get()) }
+    viewModel { FinalChangePhoneViewModel(get(), get()) }
 
 }

@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.home.main
 
 
+import android.content.Context
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -14,6 +15,7 @@ import com.mnasat.nashmi.courier.domain.models.responses.DriverOrderResponse
 import com.mnasat.nashmi.courier.domain.models.responses.GetIsActiveResponse
 import com.mnasat.nashmi.courier.presentation.models.SelectedTabModel
 import com.mnasat.nashmi.courier.presentation.utiles.SOCKET_ERROR
+import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -73,6 +75,27 @@ class MainFragmentViewModel(
 
     fun refresh() {
         selectedTab.value = SelectedTabModel(selectedTab.value?.tab ?: 0)
+
+    }
+
+    fun initViewPagerSelection() {
+
+        viewModelScope.launch{
+
+            val count = repo.getNewRunningOrdersCount()
+
+            if(count > 0){
+                setSelectedTab(1)
+                return@launch
+            }
+
+            if (getAppLanguage() == "en-US") {
+                setSelectedTab(0)
+            } else {
+                setSelectedTab(2)
+            }
+        }
+
 
     }
 }

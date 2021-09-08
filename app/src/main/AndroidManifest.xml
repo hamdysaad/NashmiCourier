@@ -179,7 +179,11 @@
         <activity android:name=".presentation.base.CourierBaseLoginActivity" />
         <activity android:name=".presentation.authentications.createaccount.CourierCreateAccountVerificationActivity" />
         <activity android:name=".enhance_auth.auth.courierCompleteProfile.update_profile.NewestCourierUpdateProfileActivity" />
-        <activity android:name=".presentation.authentications.ChangeCourierPhoneActivity" />
+        <activity android:name=".sms_login.StcChangePhoneActivity" />
+        <activity android:name=".sms_login.StcForgetPasswordActivity" />
+        <activity android:name=".sms_login.StcVerifyAccountActivity" />
+        <activity android:name=".sms_login.VerifyChangePhoneActivity" />
+        <activity android:name=".sms_login.final_change_phone.FinalChangePhoneActivity" />
 
 
         <receiver android:name=".base.socket.recievers.BatteryReceiver">
