@@ -54,7 +54,7 @@ open class SignalRService : KoinComponent {
     val orderHitMap by lazy { PublishSubject.create<JsonObject?>() }
     val orderDecline by lazy { PublishSubject.create<JsonObject?>() }
     val orderDismissed by lazy { SingleLiveEvent<String?>() }
-    val orderedCanceled by lazy { MutableLiveData<String?>() }
+    val orderedCanceled by lazy { SingleLiveEvent<String?>() }
     val driverChanged by lazy { SingleLiveEvent<String?>() }
     val storeOrderCanceled by lazy { SingleLiveEvent<String?>() }
     val orderDropOffUpdated by lazy { SingleLiveEvent<String?>() }

@@ -273,7 +273,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
             orderQueuelistItemsUtils?.updateData(Resource.success(it))
         })
 
-        orderPanelVM.orderedCanceledSocket.distinctUntilChanged().observe(viewLifecycleOwner, Observer {
+        orderPanelVM.orderedCanceledSocket.observe(viewLifecycleOwner, Observer {
             orderPanelVM.refresh()
         })
 

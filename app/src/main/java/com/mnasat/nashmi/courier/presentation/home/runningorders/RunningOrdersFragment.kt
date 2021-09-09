@@ -93,7 +93,7 @@ class RunningOrdersFragment : BaseFragment(), RunningOrdersAdapter.OnOrderClickL
             getRunningOrders()
         })
 
-        runningOrderVM.orderCanceled.distinctUntilChanged().observe(viewLifecycleOwner, Observer {
+        runningOrderVM.orderCanceled.observe(viewLifecycleOwner, Observer {
             doToast(requireContext(), getString(R.string.order_cancelled))
             getRunningOrders()
         })

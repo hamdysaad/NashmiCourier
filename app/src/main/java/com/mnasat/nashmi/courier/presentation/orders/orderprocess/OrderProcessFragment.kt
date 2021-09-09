@@ -1170,7 +1170,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         })
 
 
-        orderProcessViewModel.isOrderCanceled.distinctUntilChanged().observe(viewLifecycleOwner, Observer {
+        orderProcessViewModel.isOrderCanceled.observe(viewLifecycleOwner, Observer {
             if (it != null) {
                 orderProcessViewModel.orderModel?.let { order ->
                     if (order.id == it) {
