@@ -11,7 +11,6 @@ import android.view.ViewGroup
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.Observer
-import androidx.lifecycle.distinctUntilChanged
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import base.shgardi.basestructure.data_layer.Status
 import com.google.gson.Gson
@@ -91,6 +90,9 @@ class RunningOrdersFragment : BaseFragment(), RunningOrdersAdapter.OnOrderClickL
 
         runningOrderVM.orderPaid.observe(viewLifecycleOwner, Observer {
             getRunningOrders()
+        })
+        runningOrderVM.orderStatusUpdated.observe(viewLifecycleOwner, Observer {
+           runningOrderVM.getNewRunningOrders()
         })
 
         runningOrderVM.orderCanceled.observe(viewLifecycleOwner, Observer {
