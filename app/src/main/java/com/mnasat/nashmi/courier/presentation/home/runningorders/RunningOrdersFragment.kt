@@ -91,6 +91,9 @@ class RunningOrdersFragment : BaseFragment(), RunningOrdersAdapter.OnOrderClickL
         runningOrderVM.orderPaid.observe(viewLifecycleOwner, Observer {
             getRunningOrders()
         })
+        runningOrderVM.orderStatusUpdated.observe(viewLifecycleOwner, Observer {
+           runningOrderVM.getNewRunningOrders()
+        })
 
         runningOrderVM.orderCanceled.observe(viewLifecycleOwner, Observer {
             doToast(requireContext(), getString(R.string.order_cancelled))
@@ -110,9 +113,10 @@ class RunningOrdersFragment : BaseFragment(), RunningOrdersAdapter.OnOrderClickL
 
             when (it.status) {
 
-                Status.LOADING -> swipeRefreshLayout.isRefreshing = false
+                Status.LOADING -> swipeRefreshLayout.isRefreshing = true
 
                 Status.SUCCESS -> {
+                    swipeRefreshLayout.isRefreshing = false
                     if (it.data?.response?.isEmpty() == true) {
                         displayNoRunningOrders()
                         return@Observer
@@ -127,8 +131,7 @@ class RunningOrdersFragment : BaseFragment(), RunningOrdersAdapter.OnOrderClickL
                 }
 
                 else -> {
-
-
+                    swipeRefreshLayout.isRefreshing = false
                 }
             }
 

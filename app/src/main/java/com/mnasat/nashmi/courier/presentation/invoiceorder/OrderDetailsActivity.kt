@@ -292,12 +292,11 @@ class OrderDetailsActivity : BaseActivity<ActivityNewInvoiceBinding>() {
             Case(
                 condition = (order?.orderType == OrderType.FOOD.type) && order?.isOnline() == false,
                 value = CustomDetails(
-                    toStore = ((order?.priceValue() ?: 0.0) - (order?.partnerPromoDiscountR
-                        ?: 0.0)).toString().sar(),
+                    toStore = getToStoreInFood(),
                     formCustomer = order?.finalTotalR?.toString()?.sar(),
                     deliveryFee = getDeliveryFee().sar(),
                     shgardiDebt = calculateShgardiDebt(
-                        (order?.deliveryFeeR ?: 0.0) + (order?.extraFeeR
+                        ((order?.deliveryFeeR ?: 0.0) - (order?.deliveryFeeAfterDiscountR ?: 0.0))  + (order?.extraFeeR
                             ?: 0.0) + (order?.extraStoreFeeR ?: 0.0)
                     )
                 )
@@ -333,8 +332,19 @@ class OrderDetailsActivity : BaseActivity<ActivityNewInvoiceBinding>() {
         )
 
         val caseHandler = InvoiceOrderScenarioHandler(listOfCases)
-
         return caseHandler.getValue() as? CustomDetails?
+    }
+
+    private fun getToStoreInFood(): String? {
+
+        if (order?.partnerPromoDiscountR != null && order?.cashbackVoucherValueR != null)
+        {
+            val disounts  = order?.partnerPromoDiscountR!! + order?.cashbackVoucherValueR!!
+            return ((order?.priceValue() ?: 0.0) - (disounts)).toString().sar()
+        }
+        return  ((order?.priceValue() ?: 0.0)).toString().sar()
+        // if (order?.cashbackVoucherValueR!=null)
+
     }
 
 

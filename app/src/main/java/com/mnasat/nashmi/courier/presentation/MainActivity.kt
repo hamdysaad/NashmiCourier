@@ -1267,7 +1267,6 @@ open class MainActivity : BaseActivity(),
                     ).show()
                 }
             }
-
         }
         drawer_layout.closeDrawer(GravityCompat.START)
         return true

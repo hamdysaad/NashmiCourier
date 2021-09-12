@@ -134,6 +134,13 @@ class RunningOrdersAdapter(
                     setCustomColor(R.color.yellow_orange, R.drawable.order_process_orange_header)
                 }
             }
+
+            if (orders?.get(position)?.orderType == OrderType.FOOD) {
+                holder.itemView.delimiter1.visibility = View.VISIBLE
+                holder.itemView.store_paid_required.visibility = View.VISIBLE
+                holder.itemView.store_paid_required.text = orders?.get(position)?.getCourierPayToStore(mContext)
+            }
+
         }
 
         //add listeners

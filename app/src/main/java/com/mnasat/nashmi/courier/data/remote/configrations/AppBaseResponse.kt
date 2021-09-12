@@ -5,11 +5,15 @@ import base.shgardi.basestructure.data_layer.BaseResponseModel
 abstract class AppBaseResponse : BaseResponseModel() {
 
 
-    var status : String ? = null
-    var message : String ? = null
+    var status: String? = null
+    var message: String? = null
 
     override fun getError(): String? {
-       return if(status?.equals("Failure") == true) message  else null
+        return if (status?.equals("Failure") == true) message else null
+    }
+
+    override fun getMessageError(): String? {
+        return message
     }
 
     override fun getSuccess(): Any? {
@@ -20,6 +24,9 @@ abstract class AppBaseResponse : BaseResponseModel() {
         return false
     }
 
+    override fun isError(): Boolean {
+        return status?.equals("Failure") == true
+    }
 
 
 }

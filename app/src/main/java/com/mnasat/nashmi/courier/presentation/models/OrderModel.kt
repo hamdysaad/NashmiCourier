@@ -333,6 +333,13 @@ open class OrderModel(
         }
     }
 
+    fun getCourierPayToStore(context: Context?):String?{
+        return if (paymentType == PaymentType.Cash)
+            context?.getText(R.string.you_have_to_pay).toString()+
+                    finalTotal.toString()+" "+context?.getText(R.string.SAR)+" "+context?.getText(R.string.paid_cash_to_store)?.toString()
+        else
+            context?.getText(R.string.you_not_pay_to_store).toString()
+    }
 }
 
 

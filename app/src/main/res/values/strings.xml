@@ -449,6 +449,9 @@
     <string name="please_take_a_clear_photo_of_your_vehicle_registeration">Please take a clear photo of your Vehicle Registration</string>
     <string name="please_take_a_clear_photo_driving_licience">please take a clear photo to driving licience</string>
     <string name="phone_not_verified">Phone not verified</string>
+    <string name="paid_cash_to_store">cash to the store </string>
+    <string name="you_have_to_pay">You have to pay \u0020 </string>
+    <string name="you_not_pay_to_store">\u0020 You don\'t  need to pay anything to the store </string>
 
 </resources>
 
