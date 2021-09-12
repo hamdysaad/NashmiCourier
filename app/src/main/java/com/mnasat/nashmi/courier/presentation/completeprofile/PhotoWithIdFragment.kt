@@ -62,7 +62,7 @@ class PhotoWithIdFragment : BaseFragment<FragmentPhotoWithIdBinding>() {
                     binding.ivIdCard,
                     requireContext()
                 )
-                handleButtonNationalityWithIdSelected()
+                handleButtonIdSelected()
             }
 
         }
