@@ -2,8 +2,6 @@ package com.mnasat.nashmi.courier.presentation.issueinvoice
 
 import android.content.Context
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -21,6 +19,7 @@ import com.mnasat.nashmi.courier.databinding.LayoutPutPriceBinding
 import com.mnasat.nashmi.courier.domain.models.requests.IssueInvoiceModel
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
+import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
@@ -146,7 +145,7 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
             when (v) {
                 btnSend -> {
 
-                    if (base64Image.isEmpty()) {
+                    if (base64Image.isEmpty() && !isOrderPackage()) {
                         Toast.makeText(
                             activity,
                             getString(R.string.please_upload_invoice_image),
@@ -171,6 +170,9 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
 
     }
 
+    private fun isOrderPackage() =
+        model.orderModelDriverOrderResponse?.driverStatuesOrder?.orderType == OrderType.PACKAGE.toString()
+
     private fun goBack() {
         activity?.onBackPressed()
     }
@@ -192,7 +194,10 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
             }
             issueInvoiceModel.invoicePrice =
                 if (etPrice.text.isNotEmpty()) etPrice.text.toString().toFloat() else 0.0f
-            issueInvoiceModel.invoicePicture = base64Image
+
+            if (!isOrderPackage())
+                issueInvoiceModel.invoicePicture = base64Image
+
             issueInvoiceModel.orderId = orderId
 
             model.sendIssueInvoice(issueInvoiceModel).observe(viewLifecycleOwner, Observer {
