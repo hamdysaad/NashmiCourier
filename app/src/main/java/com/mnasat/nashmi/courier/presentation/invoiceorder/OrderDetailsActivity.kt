@@ -296,7 +296,7 @@ class OrderDetailsActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                     formCustomer = order?.finalTotalR?.toString()?.sar(),
                     deliveryFee = getDeliveryFee().sar(),
                     shgardiDebt = calculateShgardiDebt(
-                        ((order?.deliveryFeeR ?: 0.0) - (order?.deliveryFeeAfterDiscountR ?: 0.0))  + (order?.extraFeeR
+                        ((order?.deliveryFeeR ?: 0.0) - (order?.deliveryFeeAfterDiscountR ?: 0.0)) + (order?.cashbackVoucherValueR ?: 0.0 ) + (order?.extraFeeR
                             ?: 0.0) + (order?.extraStoreFeeR ?: 0.0)
                     )
                 )
