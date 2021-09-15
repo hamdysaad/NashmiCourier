@@ -339,7 +339,7 @@ class OrderDetailsActivity : BaseActivity<ActivityNewInvoiceBinding>() {
 
         if (order?.partnerPromoDiscountR != null && order?.cashbackVoucherValueR != null)
         {
-            val disounts  = order?.partnerPromoDiscountR!! + order?.cashbackVoucherValueR!!
+            val disounts  = order?.partnerPromoDiscountR!!
             return ((order?.priceValue() ?: 0.0) - (disounts)).toString().sar()
         }
         return  ((order?.priceValue() ?: 0.0)).toString().sar()
