@@ -49,6 +49,7 @@ class IdentitiyCardsFragment : BaseFragment<FragmentIdentityCardsBinding>() {
                     binding.ivDriverLiscence,
                     requireContext()
                 )
+                handleButtonLicenceSelected()
             }
 
             if (courierRequest?.VehicleRegistration != null || profilePref.getUserInfo().vehicleRegistrationImageURL?.isEmpty() == false) {
@@ -64,6 +65,8 @@ class IdentitiyCardsFragment : BaseFragment<FragmentIdentityCardsBinding>() {
                     binding.ivVehicle,
                     requireContext()
                 )
+                handleButtonVehicleSelected()
+
             }
         }
 

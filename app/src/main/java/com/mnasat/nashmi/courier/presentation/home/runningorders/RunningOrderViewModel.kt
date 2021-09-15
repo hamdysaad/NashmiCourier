@@ -30,6 +30,7 @@ class RunningOrderViewModel(signalRService: SignalRService, val repo : MainFragm
     val receiveMessage = signalRService.receiveMessage
 
     val orderCanceled = signalRService.orderedCanceled
+    val orderStatusUpdated = signalRService.orderStatusUpdated
     val driverChanged = signalRService.driverChanged
     val orderPaid = signalRService.userOrderPaidConfirmation
 
