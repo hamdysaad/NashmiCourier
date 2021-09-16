@@ -936,7 +936,7 @@ open class MainActivity : BaseActivity(),
                     it.data?.let { it1 -> updateUi(it1) }
                     it.data?.let { it1 -> saveLocale(it1) }
                     it.data?.let { it1 -> initIntercom(it1) }
-                    it.data?.phoneNumber?.let { it1 -> checkPhoneNumberWithPassword(it1) }
+                    //it.data?.phoneNumber?.let { it1 -> checkPhoneNumberWithPassword(it1) }
                 }
                 ERROR -> {
                     doToast(this, getText(R.string.anErrorOccured).toString(), Toast.LENGTH_SHORT)
