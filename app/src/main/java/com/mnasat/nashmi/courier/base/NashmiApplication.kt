@@ -15,6 +15,7 @@ import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.MapsInitializer
 import com.mnasat.nashmi.courier.R
 import base.shgardi.basestructure.intercom.initIntercom
+import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.base.signalr.connectivity.NetworkSchedulerService
 import com.mnasat.nashmi.courier.data.local.prefrences.MultipleOrderPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
@@ -53,6 +54,7 @@ class NashmiApplication : LifecycleApp() {
         SupportChatPrefs.init(applicationContext)
         UserSettingPrefs.init(applicationContext)
         MultipleOrderPrefs.init(applicationContext)
+        CommonPrefs.init(applicationContext)
         //  instance = this
         context = applicationContext
 //        Intercom.initialize(this, "android_sdk-8fcf45fb92073d0a54f28892ec2899b43fa94360", "t7nc7v52")

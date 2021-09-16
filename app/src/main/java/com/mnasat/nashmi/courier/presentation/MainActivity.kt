@@ -505,11 +505,11 @@ open class MainActivity : BaseActivity(),
     private fun loadInitialAPI() {
 
         //general config
-        homeViewModel.getGeneralConfiguration()
+       /* homeViewModel.getGeneralConfiguration()
         homeViewModel.getGeneralConfigLiveData.observe(this, Observer {
             GeneralConfig.instance = it.response!!
 
-            Timber.e("loadInitialAPI: ${it.response.compensationFeature}")
+            Timber.e("loadInitialAPI: ${it.response.compensationFeature}")*/
             if (profilePref.oldUserNeedUpdate == true) {
                 showUpdateProfileDialog()
             }
@@ -522,10 +522,10 @@ open class MainActivity : BaseActivity(),
             //Getting the compensationFeature menu item
             val compensationFeatureMenuItem: MenuItem = mainNavMenu.findItem(R.id.nav_compensation)
             //Setting the visibility of the menu item
-            compensationFeatureMenuItem.isVisible = it.response.compensationFeature
+            compensationFeatureMenuItem.isVisible = GeneralConfig.instance?.compensationFeature ?: false
 
 
-        })
+        //})
 
         //polygon points
         homeViewModel.getPolygonsGeometry()
