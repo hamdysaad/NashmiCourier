@@ -2,22 +2,33 @@ package com.mnasat.nashmi.courier.presentation.splash
 
 
 import android.content.Context
+import androidx.lifecycle.LiveData
 import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.ViewModel
 import base.shgardi.basestructure.App_base.common.appVersion.CommonRepo
 import base.shgardi.basestructure.base.authentication.AuthRepo
-import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.data_layer.*
 import base.shgardi.basestructure.utils.getVersionName
+import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.UserSettingPrefs
+import com.mnasat.nashmi.courier.data.remote.ApiServices
+import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
+import com.mnasat.nashmi.courier.domain.models.responses.GetGeneralConfigurationResponse
 import com.mnasat.nashmi.courier.model.appVersion.AppVersionResponse
 import com.mnasat.nashmi.courier.presentation.splash.*
+import timber.log.Timber
 import java.net.ConnectException
 import java.net.UnknownHostException
 import javax.net.ssl.SSLException
 import javax.net.ssl.SSLHandshakeException
 
 
-class SplashActivityViewModel(val authRepo: AuthRepo, val commonRepo: CommonRepo) : ViewModel() {
+class SplashActivityViewModel(
+    val authRepo: AuthRepo,
+    val commonRepo: CommonRepo,
+    val apiService: ApiServices,
+    val contextProviders: ContextProviders
+) : ViewModel() {
 
 
     fun prepareApp(context: Context): MediatorLiveData<PrepareAppResultAction> {
@@ -130,8 +141,10 @@ class SplashActivityViewModel(val authRepo: AuthRepo, val commonRepo: CommonRepo
 
                     if (it.data?.response?.isCompleted == false) {
                         mediatorLiveData.postValue(
-                            PrepareAppCompleteProfileAction(authRepo.profilePref.getUserInfo().phoneNumber
-                                ?: "")
+                            PrepareAppCompleteProfileAction(
+                                authRepo.profilePref.getUserInfo().phoneNumber
+                                    ?: ""
+                            )
                         )
                         return@addSource
                     }
@@ -184,5 +197,24 @@ class SplashActivityViewModel(val authRepo: AuthRepo, val commonRepo: CommonRepo
 
     }
 
+
+    fun getGeneralConfig(): LiveData<Resource<GeneralConfig?>> =
+        object :
+            NetworkBoundResource<GeneralConfig?, GetGeneralConfigurationResponse>(contextProviders) {
+            override fun createCall(): LiveData<ApiResponse<GetGeneralConfigurationResponse>> =
+                apiService.getGeneralConfigLD()
+
+            override fun getResult(): GeneralConfig? = itemsData
+
+            override fun saveCallResult(item: GetGeneralConfigurationResponse) {
+                val slogan = item.response?.slogan
+                Timber.e("TestingSlogan $slogan")
+                CommonPrefs.setSlogan(slogan)
+                GeneralConfig.instance = item.response
+                itemsData = item.response
+            }
+
+
+        }.asLiveData()
 
 }

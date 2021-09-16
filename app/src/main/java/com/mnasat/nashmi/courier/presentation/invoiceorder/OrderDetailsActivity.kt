@@ -296,7 +296,7 @@ class OrderDetailsActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                     formCustomer = order?.finalTotalR?.toString()?.sar(),
                     deliveryFee = getDeliveryFee().sar(),
                     shgardiDebt = calculateShgardiDebt(
-                        ((order?.deliveryFeeR ?: 0.0) - (order?.deliveryFeeAfterDiscountR ?: 0.0))  + (order?.extraFeeR
+                        ((order?.deliveryFeeR ?: 0.0) - (order?.deliveryFeeAfterDiscountR ?: 0.0)) + (order?.cashbackVoucherValueR ?: 0.0 ) + (order?.extraFeeR
                             ?: 0.0) + (order?.extraStoreFeeR ?: 0.0)
                     )
                 )
@@ -339,7 +339,7 @@ class OrderDetailsActivity : BaseActivity<ActivityNewInvoiceBinding>() {
 
         if (order?.partnerPromoDiscountR != null && order?.cashbackVoucherValueR != null)
         {
-            val disounts  = order?.partnerPromoDiscountR!! + order?.cashbackVoucherValueR!!
+            val disounts  = order?.partnerPromoDiscountR!!
             return ((order?.priceValue() ?: 0.0) - (disounts)).toString().sar()
         }
         return  ((order?.priceValue() ?: 0.0)).toString().sar()

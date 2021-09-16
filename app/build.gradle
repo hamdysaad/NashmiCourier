@@ -19,7 +19,7 @@ android {
         minSdkVersion 21
         targetSdkVersion 30
         versionCode  10 // 1002
-        versionName  "1.68" // 3.66
+        versionName  "1.71" // 3.66
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
@@ -315,7 +315,7 @@ dependencies {
     implementation 'com.jakewharton.timber:timber:4.7.1'
 
     //base
-    def coreModule = "com.github.shgardi:shgardibase:v4.6.1"
+    def coreModule = "com.github.shgardi:shgardibase:v4.6.6"
     implementation "$coreModule"
 
     //multidex

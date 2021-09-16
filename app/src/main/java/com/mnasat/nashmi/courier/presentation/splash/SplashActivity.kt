@@ -5,6 +5,8 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.lifecycle.observe
 import base.shgardi.basestructure.base.BaseActivity
+import base.shgardi.basestructure.data_layer.Status
+import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivitySplashBinding
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.NewestCourierUpdateProfileActivity
@@ -28,11 +30,22 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     override fun onPostCreate(savedInstanceState: Bundle?) {
         super.onPostCreate(savedInstanceState)
 
-        prapareApp()
+        binding?.slogan = CommonPrefs.getSlogan()
 
+        getConfigThenPrepareApp()
     }
 
-    private fun prapareApp() {
+    private fun getConfigThenPrepareApp() {
+        viewModel.getGeneralConfig().observe(this@SplashActivity) {
+            when (it.status) {
+                Status.LOADING -> {
+                }
+                else -> prepareApp()
+            }
+        }
+    }
+
+    private fun prepareApp() {
         viewModel.prepareApp(this).observe(this) {
 
 
@@ -69,7 +82,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
                     AlertDialog.Builder(this)
                         .setMessage(msg)
                         .setPositiveButton(R.string.retry) { p0, p1 ->
-                            prapareApp()
+                            getConfigThenPrepareApp()
                             p0.dismiss()
                         }
                         .setNegativeButton(R.string.close) { p0, p1 -> finish() }
