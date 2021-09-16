@@ -505,24 +505,35 @@ open class MainActivity : BaseActivity(),
     private fun loadInitialAPI() {
 
         //general config
-       /* homeViewModel.getGeneralConfiguration()
-        homeViewModel.getGeneralConfigLiveData.observe(this, Observer {
-            GeneralConfig.instance = it.response!!
+        /* homeViewModel.getGeneralConfiguration()
+         homeViewModel.getGeneralConfigLiveData.observe(this, Observer {
+             GeneralConfig.instance = it.response!!
 
-            Timber.e("loadInitialAPI: ${it.response.compensationFeature}")*/
-            if (profilePref.oldUserNeedUpdate == true) {
-                showUpdateProfileDialog()
-            }
-            //For testing if it true
+             Timber.e("loadInitialAPI: ${it.response.compensationFeature}")*/
+        if (profilePref.oldUserNeedUpdate == true) {
+            showUpdateProfileDialog()
+        }
+        //For testing if it true
 //            it.response.compensationFeature = true
 
 
-            //Getting the main nav header menu
-            val mainNavMenu: Menu = nav_view.menu
-            //Getting the compensationFeature menu item
-            val compensationFeatureMenuItem: MenuItem = mainNavMenu.findItem(R.id.nav_compensation)
-            //Setting the visibility of the menu item
-            compensationFeatureMenuItem.isVisible = GeneralConfig.instance?.compensationFeature ?: false
+        try {
+            Handler(Looper.getMainLooper()).postDelayed({
+                //Getting the main nav header menu
+                val mainNavMenu: Menu = nav_view.menu
+                //Getting the compensationFeature menu item
+                val compensationFeatureMenuItem: MenuItem =
+                    mainNavMenu.findItem(R.id.nav_compensation)
+                //Setting the visibility of the menu item
+                compensationFeatureMenuItem.isVisible =
+                    GeneralConfig.instance?.compensationFeature ?: false
+
+                Timber.e("menuFired ${GeneralConfig.instance?.compensationFeature}")
+
+            }, 2000)
+        } catch (e: Exception) {
+
+        }
 
 
         //})
@@ -1112,7 +1123,7 @@ open class MainActivity : BaseActivity(),
             id = it?.id
             licenseNumberPicture = imageIdentityURL + it?.licenseNumberPicture
             profilePicturePath = imageIdentityURL + it?.profilePictureUrl
-            vehicleRegistrationImageURL = imageIdentityURL+ it.vehicleRegistrationImageURL
+            vehicleRegistrationImageURL = imageIdentityURL + it.vehicleRegistrationImageURL
         })
     }
 
