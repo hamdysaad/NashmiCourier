@@ -35,7 +35,7 @@ class LogoutUtils(val auth: Auth) : KoinComponent {
 
             SignalRService.getInstance()?.stopSocket()
             profilePref.clear()
-            CommonPrefs.clear()
+            //CommonPrefs.clear()
             CompleteProfilePrefs.clear()
         } catch (e: Exception) {
 
