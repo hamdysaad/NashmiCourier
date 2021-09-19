@@ -8,9 +8,8 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.Toast
 import androidx.core.content.ContextCompat
-import androidx.lifecycle.LiveData
+import androidx.lifecycle.*
 import androidx.lifecycle.Observer
-import androidx.lifecycle.observe
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.data_layer.Resource
@@ -35,6 +34,7 @@ import kotlinx.android.synthetic.main.fragment_home.*
 import kotlinx.android.synthetic.main.layout_order_price_range.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.koin.android.ext.android.inject
@@ -204,6 +204,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
     }
 
     private fun setOrderItemsAdapters(orderModel: OrderModel?) {
+        if (!isAdded || isDetached) return
 
         orderModel ?: return
 
@@ -500,6 +501,28 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
                 map?.uiSettingsIsRotateGesturesEnabled = false
                 map?.uiSettingsIsCompassEnabled(false)
                 //setMapStyle(map, requireActivity())
+
+
+                viewLifecycleOwner.let {
+                    it.lifecycleScope.launchWhenStarted {
+
+                        model.currentLocation.asFlow().collectLatest { location ->
+                            try {
+                                Timber.e("CollectingLocation ${location.toString()}")
+                                if (!isAdded || isDetached) return@collectLatest
+                                location?.let {
+                                    currentLatLng = ShgardiLatLng(it.latitude, it.longitude)
+                                    updateMap()
+                                    getHeatMapAPI(location)
+                                }
+                            } catch (e: Exception) {
+                                e.printStackTrace()
+                            }
+                        }
+
+
+                    }
+                }
 
                 model.currentLocation.observe(viewLifecycleOwner) { location ->
                     try {

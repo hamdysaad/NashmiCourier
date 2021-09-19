@@ -1893,7 +1893,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         map?.uiSettingsIsRotateGesturesEnabled = false
         map?.uiSettingsIsCompassEnabled(false)
 
-        observeLiveData()
+        viewLifecycleOwner.let {
+            observeLiveData()
+        }
 
         //todo add map style
         // setMapStyle(map, requireActivity(), TAG)
