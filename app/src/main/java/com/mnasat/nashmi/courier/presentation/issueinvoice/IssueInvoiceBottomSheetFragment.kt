@@ -44,7 +44,8 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
     var base64Image: String = ""
     val mainActivityViewModel: MainActivityViewModel by viewModel()
     var v: View? = null
-
+    var isInvoiceIssued = false
+    var invoiceValue = 0.0f
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -170,6 +171,21 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
 
     }
 
+    override fun onStop() {
+        invoiceValue = if (etPrice.text.isNotEmpty()) etPrice.text.toString().toFloat() else 0.0f
+        super.onStop()
+    }
+
+    override fun onDestroy() {
+        if(isOrderPackage() && !isInvoiceIssued) {
+            issueInvoiceModel.invoicePrice  = invoiceValue
+            issueInvoiceModel.invoicePicture = base64Image
+            issueInvoiceModel.orderId = orderId
+            invokeIssueInvoice()
+        }
+        super.onDestroy()
+    }
+
     private fun isOrderPackage() =
         model.orderModelDriverOrderResponse?.driverStatuesOrder?.orderType == OrderType.PACKAGE.toString()
 
@@ -179,52 +195,58 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
 
     private fun sendIssueInvoice() {
         try {
-            if (etPrice.text.isNullOrEmpty() || !etPrice.text.toString().isFloat()) {
-                doToast(requireContext(), getString(R.string.wrong_invoice_value))
-                return
-            }
-            if (etPrice.text.toString().toFloat() < 0.0) {
-                doToast(requireContext(), getString(R.string.wrong_invoice_value))
-                return
-            }
-
-            if (etPrice.text.toString().toFloat() > 2000f) {
-                doToast(requireContext(), getString(R.string.order_price_exceed))
-                return
-            }
-            issueInvoiceModel.invoicePrice =
-                if (etPrice.text.isNotEmpty()) etPrice.text.toString().toFloat() else 0.0f
-
-            if (!isOrderPackage())
-                issueInvoiceModel.invoicePicture = base64Image
-
-            issueInvoiceModel.orderId = orderId
-
-            model.sendIssueInvoice(issueInvoiceModel).observe(viewLifecycleOwner, Observer {
-
-                hideDialogLoading()
-
-                when (it.status) {
-
-                    Status.LOADING -> showDialogLoading()
-
-                    Status.SUCCESS -> {
-                        refreshRunningOrders()
-                        goBack()
-                    }
-
-                    else -> requireActivity().let { it1 ->
-                        doToast(it1, it.message ?: getString(R.string.anErrorOccured))
-                        goBack()
-                    }
+            if (!isOrderPackage()) {
+                if (etPrice.text.isNullOrEmpty() || !etPrice.text.toString().isFloat()) {
+                    doToast(requireContext(), getString(R.string.wrong_invoice_value))
+                    return
+                }
+                if (etPrice.text.toString().toFloat() < 0.0) {
+                    doToast(requireContext(), getString(R.string.wrong_invoice_value))
+                    return
                 }
 
-            })
+                if (etPrice.text.toString().toFloat() > 2000f) {
+                    doToast(requireContext(), getString(R.string.order_price_exceed))
+                    return
+                }
+                issueInvoiceModel.invoicePrice =
+                    if (etPrice.text.isNotEmpty()) etPrice.text.toString().toFloat() else 0.0f
+
+
+            }
+            issueInvoiceModel.invoicePicture = base64Image
+            issueInvoiceModel.orderId = orderId
+
+            invokeIssueInvoice()
 
         } catch (ex: NumberFormatException) {
             ex.printStackTrace()
             doToast(requireContext(), getString(R.string.wrong_invoice_value))
         }
+    }
+
+    private fun invokeIssueInvoice() {
+        model.sendIssueInvoice(issueInvoiceModel).observe(requireActivity(), Observer {
+
+            hideDialogLoading()
+
+            when (it.status) {
+
+                Status.LOADING -> showDialogLoading()
+
+                Status.SUCCESS -> {
+                    isInvoiceIssued = true
+                    refreshRunningOrders()
+                    goBack()
+                }
+
+                else -> requireActivity().let { it1 ->
+                    doToast(it1, it.message ?: getString(R.string.anErrorOccured))
+                    goBack()
+                }
+            }
+
+        })
     }
 
 

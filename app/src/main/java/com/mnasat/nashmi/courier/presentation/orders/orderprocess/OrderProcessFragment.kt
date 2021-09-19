@@ -1594,7 +1594,10 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 //        }
 
         return when (order.orderType) {
-            OrderType.NORMAL.type, OrderType.GROCERY.type, OrderType.PHARMACY.type, OrderType.PACKAGE.type -> {
+            OrderType.PACKAGE.type ->{
+                ((order.orderStatus ?: 0) == OrderStatus.PICKING_UP) && !order.isPaid
+            }
+            OrderType.NORMAL.type, OrderType.GROCERY.type, OrderType.PHARMACY.type-> {
                 // todo check if invoice is needed and already issued or not and do toast
                 /*if (order.price != -1.0)
                         return false*/

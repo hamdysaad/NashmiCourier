@@ -40,7 +40,6 @@
                 android:background="@drawable/gray_border_bg"
                 android:ems="10"
                 android:maxLength="6"
-                android:text="0"
                 android:gravity="start|center"
                 android:hint="@string/sar"
                 android:inputType="numberDecimal"
