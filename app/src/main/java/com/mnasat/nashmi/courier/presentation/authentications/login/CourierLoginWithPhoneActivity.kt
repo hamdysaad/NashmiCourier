@@ -4,9 +4,9 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.drawable.Drawable
 import androidx.core.content.ContextCompat
-import base.shgardi.basestructure.R
 import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
+import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.authentications.CourierCreatePasswordActivity
 import com.mnasat.nashmi.courier.presentation.authentications.createaccount.CourierCreateAccountVerificationActivity
@@ -53,7 +53,7 @@ class CourierLoginWithPhoneActivity : CourierBaseLoginActivity() {
     }
 
     override val buttonBackground: Drawable
-        get() = ContextCompat.getDrawable(this, R.drawable.button_selector_confirm_yellow)!!
+        get() = ContextCompat.getDrawable(this, R.drawable.custom_selector_button_yellow)!!
 
     override val textColor: Int
         get() = super.textColor
