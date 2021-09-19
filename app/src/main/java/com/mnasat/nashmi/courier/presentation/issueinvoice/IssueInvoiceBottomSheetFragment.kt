@@ -26,6 +26,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import kotlinx.android.synthetic.main.layout_put_price.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import org.koin.ext.isFloat
+import timber.log.Timber
 
 //import pl.tajchert.nammu.Nammu
 
@@ -44,7 +45,6 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
     var base64Image: String = ""
     val mainActivityViewModel: MainActivityViewModel by viewModel()
     var v: View? = null
-    var isInvoiceIssued = false
     var invoiceValue = 0.0f
 
     override fun onCreateView(
@@ -177,11 +177,12 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
     }
 
     override fun onDestroy() {
-        if(isOrderPackage() && !isInvoiceIssued) {
-            issueInvoiceModel.invoicePrice  = invoiceValue
+        Timber.e("TestingPrice ${ model.orderModelDriverOrderResponse?.driverStatuesOrder?.price}")
+        if (isOrderPackage() && model.orderModelDriverOrderResponse?.driverStatuesOrder?.price == -1.0) {
+            issueInvoiceModel.invoicePrice = invoiceValue
             issueInvoiceModel.invoicePicture = base64Image
             issueInvoiceModel.orderId = orderId
-            invokeIssueInvoice()
+            invokeIssueInvoice(false)
         }
         super.onDestroy()
     }
@@ -217,7 +218,7 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
             issueInvoiceModel.invoicePicture = base64Image
             issueInvoiceModel.orderId = orderId
 
-            invokeIssueInvoice()
+            invokeIssueInvoice(true)
 
         } catch (ex: NumberFormatException) {
             ex.printStackTrace()
@@ -225,7 +226,7 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
         }
     }
 
-    private fun invokeIssueInvoice() {
+    private fun invokeIssueInvoice(shouldBackAfter: Boolean) {
         model.sendIssueInvoice(issueInvoiceModel).observe(requireActivity(), Observer {
 
             hideDialogLoading()
@@ -235,9 +236,11 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
                 Status.LOADING -> showDialogLoading()
 
                 Status.SUCCESS -> {
-                    isInvoiceIssued = true
+                    model.orderModelDriverOrderResponse?.driverStatuesOrder?.price =
+                        invoiceValue.toDouble()
                     refreshRunningOrders()
-                    goBack()
+                    if (shouldBackAfter)
+                        goBack()
                 }
 
                 else -> requireActivity().let { it1 ->
