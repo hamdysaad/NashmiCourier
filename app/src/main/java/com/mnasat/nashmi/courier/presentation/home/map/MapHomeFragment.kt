@@ -204,6 +204,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
     }
 
     private fun setOrderItemsAdapters(orderModel: OrderModel?) {
+        if (!isAdded || isDetached) return
 
         orderModel ?: return
 
