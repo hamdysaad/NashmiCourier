@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.di.coin
 
 
-import com.mnasat.nashmi.courier.data.source.repositries.SupportChatSessionsRepo
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.UpdateProfileViewModel
 import com.mnasat.nashmi.courier.presentation.HomeViewModel
 import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
@@ -59,7 +58,7 @@ val viewModelModule = module {
     viewModel { CourierLoginViewModel(get(), get()) }
     viewModel { SettingViewModel(get()) }
     viewModel { PendingActivityViewModel(get()) }
-    viewModel { SplashActivityViewModel(get(), get()) }
+    viewModel { SplashActivityViewModel(get(), get(), get(), get()) }
     viewModel { UpdateProfileViewModel(get()) }
     viewModel { FinalChangePhoneViewModel(get(), get()) }
 

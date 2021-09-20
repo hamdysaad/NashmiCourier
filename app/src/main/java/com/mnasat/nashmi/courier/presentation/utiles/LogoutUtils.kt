@@ -5,6 +5,7 @@ import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.intercom.logoutFromIntercom
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import com.appizona.yehiahd.fastsave.FastSave
+import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
@@ -34,6 +35,7 @@ class LogoutUtils(val auth: Auth) : KoinComponent {
 
             SignalRService.getInstance()?.stopSocket()
             profilePref.clear()
+            //CommonPrefs.clear()
             CompleteProfilePrefs.clear()
         } catch (e: Exception) {
 

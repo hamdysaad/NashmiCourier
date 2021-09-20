@@ -1,6 +1,8 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
+import com.google.gson.Gson
 import com.google.gson.annotations.SerializedName
+import com.google.gson.reflect.TypeToken
 import com.mnasat.nashmi.courier.presentation.models.SquareSecret
 
 class GeneralConfig {
@@ -41,10 +43,26 @@ class GeneralConfig {
     @SerializedName("forceUpdateDriverProfile")
     var forceUpdateDriverProfile: Boolean = false
 
+    @SerializedName("courierAppSlogan")
+    var courierAppSlogan: String? = ""
+
+    val slogan: String?
+        get() = (Gson().fromJson(
+            courierAppSlogan,
+            object : TypeToken<LocalizedName>() {}.type
+        ) as? LocalizedName)?.getConcatenatedString()
+
     @SerializedName("squareSecrets")
     var squareSecrets: List<SquareSecret> = mutableListOf()
 
     companion object {
         var instance: GeneralConfig? = GeneralConfig()
+    }
+
+    data class LocalizedName(
+        val ar: String? = "",
+        val en: String? = ""
+    ) {
+        fun getConcatenatedString(): String = "$ar \n $en"
     }
 }
