@@ -210,11 +210,12 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
                     doToast(requireContext(), getString(R.string.order_price_exceed))
                     return
                 }
-                issueInvoiceModel.invoicePrice =
-                    if (etPrice.text.isNotEmpty()) etPrice.text.toString().toFloat() else 0.0f
 
 
             }
+            issueInvoiceModel.invoicePrice =
+                if (etPrice.text.isNotEmpty()) etPrice.text.toString().toFloat() else 0.0f
+
             issueInvoiceModel.invoicePicture = base64Image
             issueInvoiceModel.orderId = orderId
 
