@@ -142,6 +142,7 @@ class StcFragment : BaseFragment() {
                             commisionModel,
                             {
                                 GlobalScope.launch(Dispatchers.Main) {
+                                    showDialogLoading()
                                     walletViewModel.claimMoney(request)
                                 }
                             },
@@ -203,6 +204,7 @@ class StcFragment : BaseFragment() {
 
     private fun observeClaimResponse() {
         walletViewModel.claimResponse.observe(viewLifecycleOwner, Observer {
+            hideDialogLoading()
             if (it == null) return@Observer
             showDialog = true
             btnTransferStc.isEnabled = true
@@ -229,6 +231,7 @@ class StcFragment : BaseFragment() {
 
 
         walletViewModel.claimError.observe(viewLifecycleOwner, Observer {
+            hideDialogLoading()
             claimResponseDialog.showDialog(
                 activity = activity,
                 amount = null,
