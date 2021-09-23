@@ -18,6 +18,8 @@ import androidx.navigation.Navigation
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
+import base.shgardi.basestructure.domain.entities.OtherSideLocation
 import base.shgardi.basestructure.huawei.map_handler.*
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import com.bumptech.glide.Glide
@@ -1644,10 +1646,16 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     private fun navigateToChat() {
 
         checkInternetConnection {
-            val bundle: Bundle =
-                Bundle().apply { putString(ORDER_ID, orderProcessViewModel.orderModel?.id) }
-            Navigation.findNavController(binding.root)
-                .navigate(R.id.chat_graph, bundle, NavOptions.Builder().build())
+//            val bundle: Bundle =
+//                Bundle().apply { putString(ORDER_ID, orderProcessViewModel.orderModel?.id) }
+//            Navigation.findNavController(binding.root)
+//                .navigate(R.id.chat_graph, bundle, NavOptions.Builder().build())
+
+            val order = orderProcessViewModel.orderModel
+            val chatOtherSideInfo = ChatOtherSideInfo(order?.buyerInfo?.fullName?:"",order?.buyerInfo?.phoneNumber?:"",
+                OtherSideLocation(order?.dropOffLocation?.latitude?:0.0,order?.dropOffLocation?.longitude)
+            )
+            base.shgardi.basestructure.presentation.chat.ChatActivity.start(requireActivity(),order?.id?:"",chatOtherSideInfo)
         }
 
     }
