@@ -65,8 +65,6 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
             )
         )
 
-
-
         if (remoteMessage.data["notificationType"] == NotificationType.COMPENSATION_REQUEST) {
             val compensationId = remoteMessage.data[NOTIFICATION_COMPENSATION_ID_KEY]
             NotificationPrefs.setNotificationType(NotificationType.COMPENSATION_REQUEST)
@@ -83,29 +81,20 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
         if (remoteMessage.data["notificationType"] == NotificationType.CHAT_MESSAGE) {
             try {
-                val messageFCMModel =
-                    Gson().fromJson(remoteMessage.data.toString(), MessageFCMModel::class.java)
                 NotificationPrefs.setNotificationType(NotificationType.CHAT_MESSAGE)
                 SoundUtils.playReceiveChatMessageSound()
-                SignalRService.getInstance()?.receiveMessage?.postValue(messageFCMModel.toMessageResponse())
-                sendNotification(context, remoteMessage)
-                //Send Message broadcast
-                LocalBroadcastManager.getInstance(NashmiApplication.context).sendBroadcast(Intent(
-                    NotificationType.CHAT_MESSAGE
-                ).apply {
-                    putExtra("argChatMessage", messageFCMModel.toMessageResponse()?.toString())
-                })
-
-
+                Timber.d("notification message ${remoteMessage.data}")
+                Timber.d("message body ${remoteMessage.data["message"].toString()}")
+                base.shgardi.basestructure.presentation.chat.ChatActivity.sendNewMessageFromNotification(context,remoteMessage.data["message"].toString())
+              //  sendNotification(context, remoteMessage)
             } catch (e: Exception) {
                 e.printStackTrace()
             }
-
             return
         }
 
         //chat support
-        if (remoteMessage!!.data[FCM_NOTIFICATION_TYPE] == NotificationType.CHAT_SUPPORT_MESSAGE) {
+        if (remoteMessage.data[FCM_NOTIFICATION_TYPE] == NotificationType.CHAT_SUPPORT_MESSAGE) {
             SupportChatPrefs.setSessionId(remoteMessage.data["chatSessionId"]!!)
             SoundUtils.playReceiveSupportMessageSound()
             FloatingButtonObserver.isVisible.postValue(true)

@@ -56,7 +56,7 @@ import io.reactivex.disposables.Disposable
 import kotlinx.android.synthetic.main.fragment_chat.*
 import kotlinx.android.synthetic.main.fragment_chat.view.*
 import kotlinx.android.synthetic.main.layout_chat_actions.*
-import kotlinx.android.synthetic.main.layout_chat_voice_record.*
+import kotlinx.android.synthetic.main.layout_chat_record_voice_note.*
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
@@ -75,7 +75,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
     private var chatMessagesAdapter: RecyclerView.Adapter<*>? = null
     private lateinit var chatMessagesList: MutableList<Message>
 
-    val chatViewModel by viewModel<ChatViewModel>()
+    val chatViewModel by viewModel<ChatFragmentViewModel>()
     val orderProcessViewModel by viewModel<OrderProcessViewModel>()
 
     private val mainFragmentViewModel by viewModel<MainFragmentViewModel>()

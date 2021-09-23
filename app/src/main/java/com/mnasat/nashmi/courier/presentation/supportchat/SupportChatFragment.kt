@@ -52,7 +52,7 @@ import kotlinx.android.synthetic.main.fragment_support_chat.*
 import kotlinx.android.synthetic.main.fragment_support_chat.btnChatActions
 import kotlinx.android.synthetic.main.fragment_support_chat.btn_send_message
 import kotlinx.android.synthetic.main.fragment_support_chat.view.*
-import kotlinx.android.synthetic.main.layout_chat_voice_record.*
+import kotlinx.android.synthetic.main.layout_chat_record_voice_note.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

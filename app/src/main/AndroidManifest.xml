@@ -50,6 +50,9 @@
         <activity android:name=".presentation.invoiceorder.OrderDetailsActivity">
 
         </activity>
+
+        <activity android:name="base.shgardi.basestructure.presentation.chat.ChatActivity" />
+
         <activity
             android:name=".presentation.wallet.chargewallet.CourierChargeWalletActivity"
             android:launchMode="singleTask"

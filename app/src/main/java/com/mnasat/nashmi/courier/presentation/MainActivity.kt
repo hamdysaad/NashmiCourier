@@ -34,14 +34,17 @@ import androidx.navigation.ui.NavigationUI
 import base.shgardi.basestructure.base.FusedLocation
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
+import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.data_layer.Status.*
+import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.image_url.imageOrderingURL
 import base.shgardi.basestructure.intercom.logoutFromIntercom
 import base.shgardi.basestructure.intercom.sendTokenToServer
 import base.shgardi.basestructure.intercom.startIntercom
+import base.shgardi.basestructure.presentation.chat.ChatActivity
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.PolygonUtils
 import base.shgardi.basestructure.wallet.WalletVM
@@ -313,16 +316,15 @@ open class MainActivity : BaseActivity(),
 
             if (!orderId.isNullOrEmpty()) {
                 isNotificationChat = true
-                val args = Bundle().apply {
-                    putString(ORDER_ID, orderId)
-                }
-                args.putSerializable(
-                    NOTIFICATION_TYPE,
-                    FastSave.getInstance().getString(NOTIFICATION_TYPE, "")
-                )
+//                val args = Bundle().apply {
+//                    putString(ORDER_ID, orderId)
+//                }
+//                args.putSerializable(
+//                    NOTIFICATION_TYPE,
+//                    FastSave.getInstance().getString(NOTIFICATION_TYPE, "")
+//                )
+                ChatActivity.start(this,orderId ,ChatOtherSideInfo())
 
-                Navigation.findNavController(this, R.id.my_nav_host_fragment)
-                    .navigate(R.id.chat_graph, args, null)
             }
             NotificationPrefs.clear()
             return
@@ -1163,10 +1165,14 @@ open class MainActivity : BaseActivity(),
         }
     }
 
-    fun navigateToChat(id: String) {
-        navController.navigate(R.id.chat_graph, Bundle().apply {
-            putString(ORDER_ID, id)
-        })
+    fun navigateToChat(orderId: String) {
+
+        val chatOtherSideInfo =ChatOtherSideInfo(name = profilePref.getUserInfo().name?:"",phone =  profilePref.getUserInfo().phoneNumber?:"",userType = UserType.DRIVER)
+        ChatActivity.start(this,orderId,chatOtherSideInfo)
+
+//        navController.navigate(R.id.chat_graph, Bundle().apply {
+//            putString(ORDER_ID, id)
+//        })
     }
 
     override fun onNavigationItemSelected(item: MenuItem): Boolean {

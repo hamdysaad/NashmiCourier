@@ -7,7 +7,7 @@ import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
 import com.mnasat.nashmi.courier.presentation.addbankaccount.BankAccountViewModel
 import com.mnasat.nashmi.courier.presentation.authentications.AuthViewModel
 import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginViewModel
-import com.mnasat.nashmi.courier.presentation.chat.ChatViewModel
+import com.mnasat.nashmi.courier.presentation.chat.ChatFragmentViewModel
 import com.mnasat.nashmi.courier.presentation.completeprofile.CourierCompleteProfileViewModel
 import com.mnasat.nashmi.courier.presentation.courierprofile.NewPersonalProfileViewModel
 import com.mnasat.nashmi.courier.presentation.currency.CurrencyViewModel
@@ -36,7 +36,7 @@ val viewModelModule = module {
 
     viewModel { WalletViewModel() }
     viewModel { RunningOrderViewModel(get(), get()) }
-    viewModel { ChatViewModel(get()) }
+    viewModel { ChatFragmentViewModel(get()) }
     viewModel { SharedViewModel(get()) }
     viewModel { IssueInvoiceViewModel(get()) }
     viewModel { OrderPanelViewModel(get(), get(), get()) }
