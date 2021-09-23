@@ -52,13 +52,6 @@ class CourierLoginWithPhoneActivity : CourierBaseLoginActivity() {
         StcVerifyAccountActivity.start(this@CourierLoginWithPhoneActivity, mobile)
     }
 
-    override val buttonBackground: Drawable
-        get() = ContextCompat.getDrawable(this, R.drawable.custom_selector_button_yellow)!!
-
-    override val textColor: Int
-        get() = super.textColor
-
-
     override fun openLoginWithPassword(mobile: String) {
         CourierLoginWithPasswordActivity.start(this, mobile)
         //finish()
