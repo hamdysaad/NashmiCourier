@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.invoiceorder
 
 import android.os.Bundle
 import android.view.View
+import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -296,7 +297,8 @@ class OrderDetailsActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                     formCustomer = order?.finalTotalR?.toString()?.sar(),
                     deliveryFee = getDeliveryFee().sar(),
                     shgardiDebt = calculateShgardiDebt(
-                        ((order?.deliveryFeeR ?: 0.0) - (order?.deliveryFeeAfterDiscountR ?: 0.0)) + (order?.cashbackVoucherValueR ?: 0.0 ) + (order?.extraFeeR
+                        ((order?.deliveryFeeR ?: 0.0) - (order?.deliveryFeeAfterDiscountR
+                            ?: 0.0)) + (order?.cashbackVoucherValueR ?: 0.0) + (order?.extraFeeR
                             ?: 0.0) + (order?.extraStoreFeeR ?: 0.0)
                     )
                 )
@@ -337,12 +339,11 @@ class OrderDetailsActivity : BaseActivity<ActivityNewInvoiceBinding>() {
 
     private fun getToStoreInFood(): String? {
 
-        if (order?.partnerPromoDiscountR != null && order?.cashbackVoucherValueR != null)
-        {
-            val disounts  = order?.partnerPromoDiscountR!!
+        if (order?.partnerPromoDiscountR != null && order?.cashbackVoucherValueR != null) {
+            val disounts = order?.partnerPromoDiscountR!!
             return ((order?.priceValue() ?: 0.0) - (disounts)).toString().sar()
         }
-        return  ((order?.priceValue() ?: 0.0)).toString().sar()
+        return ((order?.priceValue() ?: 0.0)).toString().sar()
         // if (order?.cashbackVoucherValueR!=null)
 
     }
@@ -437,9 +438,9 @@ class OrderDetailsActivity : BaseActivity<ActivityNewInvoiceBinding>() {
 
     private fun Order.setStatusIcon() {
         image_order_status.setImageDrawable(
-            if (this.orderStatus in (OrderStatus.ASSIGNING_DRIVER..OrderStatus.DELIVERED)) getDrawable(
-                R.drawable.vector_delivered
-            ) else getDrawable(R.drawable.ic_error_red)
+            if (this.orderStatus in (OrderStatus.ASSIGNING_DRIVER..OrderStatus.DELIVERED)) ContextCompat.getDrawable(
+                this@OrderDetailsActivity, R.drawable.vector_delivered
+            ) else ContextCompat.getDrawable(this@OrderDetailsActivity, R.drawable.ic_error_red)
         )
     }
 
