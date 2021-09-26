@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import base.shgardi.basestructure.App_base.AppBaseActivity
+import com.mnasat.nashmi.courier.presentation.MainActivity
 import org.koin.android.ext.android.inject
 import timber.log.Timber
 import java.util.concurrent.atomic.AtomicBoolean
@@ -56,21 +57,13 @@ open class LifecycleApp : AppBase(), Application.ActivityLifecycleCallbacks {
     override fun onActivityResumed(activity: Activity) {
         mCurrentActivity = activity
         determineForegroundStatus()
-
-        if(activity is AppBaseActivity<*>)
-            activity.requestUpdateLocation {
-                Timber.e("onUpdateLocation ${it.toString()}")
-                eventLiveDataSingle.updateLocation(it)
-            }
     }
 
     override fun onActivityPaused(activity: Activity) {
-        mCurrentActivity = null
-        determineBackgroundStatus()
 
         try {
-            if(activity is AppBaseActivity<*>)
-                activity.stopLocationUpdates()
+            mCurrentActivity = null
+            determineBackgroundStatus()
         }catch (ex : Exception){}
 
     }

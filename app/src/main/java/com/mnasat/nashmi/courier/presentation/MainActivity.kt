@@ -410,13 +410,6 @@ open class MainActivity : BaseActivity(),
                 }
             }
 
-//            Handler(Looper.getMainLooper()).postDelayed({
-//                requestUpdateLocation {
-//                    Timber.e("TestingUpdateUpdate ${it?.latitude} ${it?.longitude}")
-//                    onUpdateLocation(it)
-//                }
-//            }, 2000)
-
             fetchOrderQueue()
         }
 
@@ -436,7 +429,6 @@ open class MainActivity : BaseActivity(),
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
-
     }
 
     private fun showUpdateProfileDialog() {
@@ -639,10 +631,20 @@ open class MainActivity : BaseActivity(),
                     mSocketLocationUpdated, IntentFilter(UPDATE_LOCATION)
                 )
 
+            requestLocationUpdate()
+
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
+    }
 
+    private fun requestLocationUpdate() {
+        Handler(Looper.getMainLooper()).postDelayed({
+            requestUpdateLocation {
+                Timber.e("TestingUpdateUpdate ${it?.latitude} ${it?.longitude}")
+                onUpdateLocation(it)
+            }
+        }, 2000)
     }
 
     override fun onStop() {
@@ -776,6 +778,8 @@ open class MainActivity : BaseActivity(),
                 unregisterReceiver(mFCMWalletUpdated)
             if (BatteryUtils.mBatInfoReceiver.isOrderedBroadcast)
                 unregisterReceiver(BatteryUtils.mBatInfoReceiver)
+
+            stopLocationUpdates()
         } catch (e: RuntimeException) {
             e.printStackTrace()
         }
