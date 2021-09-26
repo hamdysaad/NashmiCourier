@@ -5,6 +5,7 @@ import android.app.Application
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import base.shgardi.basestructure.App_base.AppBaseActivity
 import org.koin.android.ext.android.inject
 import timber.log.Timber
 import java.util.concurrent.atomic.AtomicBoolean
@@ -18,16 +19,13 @@ open class LifecycleApp : AppBase(), Application.ActivityLifecycleCallbacks {
 
 
     fun onEnterForeground() {
-
         Timber.e("onEnterForeground")
-
         eventLiveDataSingle.registerObservers()
     }
 
     fun onEnterBackground() {
 
         Timber.e("onEnterBackground")
-
 
         eventLiveDataSingle.unRegisterObservers()
     }
@@ -51,17 +49,27 @@ open class LifecycleApp : AppBase(), Application.ActivityLifecycleCallbacks {
         if (applicationBackgrounded.get()) {
             onEnterForeground()
             applicationBackgrounded.set(false)
+
         }
     }
 
     override fun onActivityResumed(activity: Activity) {
         mCurrentActivity = activity
         determineForegroundStatus()
+
+        if(activity is AppBaseActivity<*>)
+            activity.requestUpdateLocation {
+                Timber.e("onUpdateLocation ${it.toString()}")
+                eventLiveDataSingle.updateLocation(it)
+            }
     }
 
     override fun onActivityPaused(activity: Activity) {
         mCurrentActivity = null
         determineBackgroundStatus()
+
+        if(activity is AppBaseActivity<*>)
+            activity.stopLocationUpdates()
     }
 
     override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {

@@ -407,16 +407,15 @@ open class MainActivity : BaseActivity(),
                         latitude = currentLatLng?.latitude
                         longitude = currentLatLng?.longitude
                     })
-
                 }
             }
 
-            Handler(Looper.getMainLooper()).postDelayed({
-                requestUpdateLocation {
-                    Timber.e("TestingUpdateUpdate ${it?.latitude} ${it?.longitude}")
-                    onUpdateLocation(it)
-                }
-            }, 2000)
+//            Handler(Looper.getMainLooper()).postDelayed({
+//                requestUpdateLocation {
+//                    Timber.e("TestingUpdateUpdate ${it?.latitude} ${it?.longitude}")
+//                    onUpdateLocation(it)
+//                }
+//            }, 2000)
 
             fetchOrderQueue()
         }
