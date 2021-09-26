@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.domain
 
 import androidx.paging.PagingSource
+import androidx.paging.PagingState
 
 
 abstract class AbstractPagingSource<U : Any> {
@@ -22,6 +23,10 @@ abstract class AbstractPagingSource<U : Any> {
                 } catch (exception: Throwable) {
                     LoadResult.Error<Int, U>(exception)
                 }
+            }
+
+            override fun getRefreshKey(state: PagingState<Int, U>): Int? {
+                TODO("Not yet implemented")
             }
 
         }
