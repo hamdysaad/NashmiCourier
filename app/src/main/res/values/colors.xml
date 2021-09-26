@@ -41,7 +41,6 @@
     <color name="jasper">#d64145</color>
     <color name="munsell_2">#f0f0f0</color>
     <color name="platinum_3">#e2e2e2</color>
-    <color name="yellowgreen">#7ed321</color>
     <color name="platinum_4">#e0e0e0</color>
     <color name="darkgray_1">#aaaaaa</color>
     <color name="onyx">#001722</color>
@@ -51,7 +50,6 @@
     <color name="colorCardView">#f7f7f7</color>
     <color name="grey_200">#EEEEEE</color>
     <color name="light_yellow">#f5cb5e</color>
-    <color name="grey_100">#F5F5F5</color>
     <color name="yellow_orange">#FFFAAF3B</color>
     <color name="merchantColor">#c62550</color>
     <color name="brightMaroon">#c62550</color>
@@ -59,9 +57,7 @@
     <color name="boston_university">#B3C00000</color>
     <color name="kelly_green">#B364C000</color>
     <color name="ucla_gold">#ffb400</color>
-    <color name="transparent_black">#FFF8F8F8</color>
     <color name="transparent_black_">#D9000000</color>
-    <color name="pastelorange">#fab74e</color>
     <color name="snow">#fcfcfc</color>
     <color name="dimgray_3">#707070</color>
     <color name="lightgray">#cccccc</color>
@@ -69,7 +65,6 @@
     <color name="battleship_grey">#838383</color>
     <color name="dimgray_opcity">#546c6c6c</color>
     <color name="darkjunglegreen_3">#1f1f1f</color>
-    <color name="dark_green">#1f1f1f</color>
     <color name="snow_1">#fcfcfc</color>
     <color name="snow_2">#fdfdfd</color>
     <color name="snow_3">#f0f0f0</color>

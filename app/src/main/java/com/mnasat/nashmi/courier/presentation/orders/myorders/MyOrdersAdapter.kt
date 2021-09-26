@@ -2,8 +2,6 @@ package com.mnasat.nashmi.courier.presentation.orders.myorders
 
 import android.content.Context
 import android.util.Log
-import androidx.core.content.ContextCompat
-import androidx.recyclerview.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -11,16 +9,17 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.annotation.DrawableRes
 import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.content.ContextCompat
 import androidx.paging.PagingDataAdapter
 import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.domain.models.responses.OrderItem
 import com.mnasat.nashmi.courier.presentation.listeners.OnOrderListener
+import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.convertDateToDay
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.convertDateToMonth
 import kotlinx.android.synthetic.main.my_orders_list_item.view.*
-import kotlinx.android.synthetic.main.my_wallet_list_item.view.tvPrice
 
 /**
  * Created by shehab on 1/29/2018.
