@@ -68,8 +68,11 @@ open class LifecycleApp : AppBase(), Application.ActivityLifecycleCallbacks {
         mCurrentActivity = null
         determineBackgroundStatus()
 
-        if(activity is AppBaseActivity<*>)
-            activity.stopLocationUpdates()
+        try {
+            if(activity is AppBaseActivity<*>)
+                activity.stopLocationUpdates()
+        }catch (ex : Exception){}
+
     }
 
     override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {
