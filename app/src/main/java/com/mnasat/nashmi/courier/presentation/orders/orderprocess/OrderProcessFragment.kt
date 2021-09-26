@@ -12,7 +12,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.ColorRes
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
-import androidx.lifecycle.distinctUntilChanged
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -1596,7 +1595,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 //        }
 
         return when (order.orderType) {
-            OrderType.NORMAL.type, OrderType.GROCERY.type, OrderType.PHARMACY.type -> {
+
+            OrderType.NORMAL.type, OrderType.GROCERY.type, OrderType.PHARMACY.type,OrderType.PACKAGE.type-> {
                 // todo check if invoice is needed and already issued or not and do toast
                 /*if (order.price != -1.0)
                         return false*/
@@ -1898,9 +1898,13 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         map?.uiSettingsIsRotateGesturesEnabled = false
         map?.uiSettingsIsCompassEnabled(false)
 
-        viewLifecycleOwner.let {
-            observeLiveData()
+        try {
+            viewLifecycleOwner.let {
+                observeLiveData()
+            }
+        } catch (e: Exception) {
         }
+
 
         //todo add map style
         // setMapStyle(map, requireActivity(), TAG)

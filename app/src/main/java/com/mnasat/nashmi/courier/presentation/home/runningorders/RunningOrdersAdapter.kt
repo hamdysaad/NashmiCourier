@@ -196,9 +196,9 @@ class RunningOrdersAdapter(
     }
 
     private fun shouldHideInvoice(item: NewRunningOrdersResponse?): Boolean {
+
         if (item?.orderType in listOf(
                 OrderType.MERCHANT,
-                OrderType.PACKAGE,
                 OrderType.SERVE,
                 OrderType.FOOD,
                 OrderType.INTEGRATION,

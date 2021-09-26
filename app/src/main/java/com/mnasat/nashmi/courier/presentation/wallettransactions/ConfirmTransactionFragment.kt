@@ -18,6 +18,7 @@ import com.mnasat.nashmi.courier.presentation.dialog.CLAIM_SUCCESS
 import com.mnasat.nashmi.courier.presentation.dialog.ClaimResponseDialog
 import com.mnasat.nashmi.courier.presentation.wallet.WalletViewModel
 import com.mnasat.nashmi.courier.presentation.models.ClaimType
+import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.presentation.utiles.hideBankAccountNumber
 import kotlinx.android.synthetic.main.fragment_confirm_transaction.*
@@ -55,6 +56,7 @@ class ConfirmTransactionFragment : BaseFragment() {
     @SuppressLint("NewApi")
     private fun observeClaimResponse() {
         walletViewModel.claimResponse.observe(viewLifecycleOwner, Observer {
+            hideDialogLoading()
             if (it == null) return@Observer
             btnTransfer.isEnabled = true
 
@@ -74,6 +76,7 @@ class ConfirmTransactionFragment : BaseFragment() {
             navigateToWallet()
         })
         walletViewModel.claimError.observe(viewLifecycleOwner, Observer {
+            hideDialogLoading()
             btnTransfer.isEnabled = true
             activity?.let { it1 -> ClaimResponseDialog().showDialog(activity = it1, amount = null, remaining = null, type = CLAIM_FAILED, errorString = it) }
 
@@ -93,12 +96,15 @@ class ConfirmTransactionFragment : BaseFragment() {
             rootview.tvAccountNumber.text = hideBankAccountNumber(chosenBank?.number.toString())
         }
         rootview.btnTransfer.setOnClickListener {
-            if (validate()) {
-                btnTransfer.isEnabled = false
-                GlobalScope.launch(Dispatchers.Main) {
-                    walletViewModel.claimMoney(request)
-                }
-            }
+          ClickUtills.canClick {
+              if (validate()) {
+                  btnTransfer.isEnabled = false
+                  GlobalScope.launch(Dispatchers.Main) {
+                      showDialogLoading()
+                      walletViewModel.claimMoney(request)
+                  }
+              }
+          }
         }
 
         ivShowBank.setOnClickListener {

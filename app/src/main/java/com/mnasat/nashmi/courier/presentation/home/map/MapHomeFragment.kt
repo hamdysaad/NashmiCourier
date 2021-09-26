@@ -503,7 +503,8 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
                 //setMapStyle(map, requireActivity())
 
 
-                viewLifecycleOwner.let {
+                try{
+                    viewLifecycleOwner.let {
                     it.lifecycleScope.launchWhenStarted {
 
                         model.currentLocation.asFlow().collectLatest { location ->
@@ -542,6 +543,8 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
                     map ?: return,
                     base.shgardi.basestructure.utils.PolygonUtils.geometries
                 )
+                }catch(e: Exception){}
+
             }
 
         })
