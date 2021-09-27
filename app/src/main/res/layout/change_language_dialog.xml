@@ -73,7 +73,7 @@
             android:checked="true"
             android:paddingStart="15dp"
             android:paddingEnd="15dp"
-            android:text="@string/english" />
+            android:text="English" />
 
     </RadioGroup>
 
