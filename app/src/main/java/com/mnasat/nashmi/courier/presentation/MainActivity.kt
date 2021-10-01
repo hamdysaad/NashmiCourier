@@ -90,6 +90,7 @@ import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.settings.SettingsFragment
+import com.mnasat.nashmi.courier.presentation.splash.SplashActivityViewModel
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
@@ -108,6 +109,7 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 import ru.nikartm.support.ImageBadgeView
 import timber.log.Timber
 import kotlin.coroutines.CoroutineContext
+
 
 
 open class MainActivity : BaseActivity(),
@@ -131,6 +133,7 @@ open class MainActivity : BaseActivity(),
     val mapOrderDetailsViewModel by viewModel<MapOrderDetailsViewModel>()
     val eventLiveDataSingle by inject<EventLiveDataSingle>()
     private val settingViewModel: SettingViewModel by viewModel()
+    private val viewModel: SplashActivityViewModel by viewModel()
 
     lateinit var navController: NavController
 
@@ -504,42 +507,31 @@ open class MainActivity : BaseActivity(),
         })
     }
 
+
     private fun loadInitialAPI() {
 
         //general config
-        /* homeViewModel.getGeneralConfiguration()
-         homeViewModel.getGeneralConfigLiveData.observe(this, Observer {
-             GeneralConfig.instance = it.response!!
+        homeViewModel.getGeneralConfiguration()
+        homeViewModel.getGeneralConfigLiveData.observe(this, Observer {
+            GeneralConfig.instance = it.response
 
-             Timber.e("loadInitialAPI: ${it.response.compensationFeature}")*/
-        if (profilePref.oldUserNeedUpdate == true) {
-            showUpdateProfileDialog()
-        }
-        //For testing if it true
+            Timber.e("loadInitialAPI: ${it.response?.compensationFeature}")
+            if (profilePref.oldUserNeedUpdate == true) {
+                showUpdateProfileDialog()
+            }
+            //For testing if it true
 //            it.response.compensationFeature = true
 
 
-        try {
-            Handler(Looper.getMainLooper()).postDelayed({
-                //Getting the main nav header menu
-                val mainNavMenu: Menu = nav_view.menu
-                //Getting the compensationFeature menu item
-                val compensationFeatureMenuItem: MenuItem =
-                    mainNavMenu.findItem(R.id.nav_compensation)
-                //Setting the visibility of the menu item
-                compensationFeatureMenuItem.isVisible =
-                    GeneralConfig.instance?.compensationFeature ?: false
-
-                Timber.e("menuFired ${GeneralConfig.instance?.compensationFeature}")
-
-            }, 2000)
-        } catch (e: Exception) {
-
-        }
+            //Getting the main nav header menu
+            val mainNavMenu: Menu = nav_view.menu
+            //Getting the compensationFeature menu item
+            val compensationFeatureMenuItem: MenuItem = mainNavMenu.findItem(R.id.nav_compensation)
+            //Setting the visibility of the menu item
+            compensationFeatureMenuItem.isVisible = it.response?.compensationFeature ?: false
 
 
-        //})
-
+        })
         //polygon points
         homeViewModel.getPolygonsGeometry()
 

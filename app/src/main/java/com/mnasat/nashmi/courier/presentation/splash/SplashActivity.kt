@@ -27,14 +27,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     private val logoutUtils by inject<LogoutUtils>()
 
 
-    override fun onPostCreate(savedInstanceState: Bundle?) {
-        super.onPostCreate(savedInstanceState)
-
-        binding?.slogan = CommonPrefs.getSlogan()
-
-        getConfigThenPrepareApp()
-    }
-
     private fun getConfigThenPrepareApp() {
         viewModel.getGeneralConfig().observe(this@SplashActivity) {
             when (it.status) {
@@ -134,6 +126,9 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
         get() = R.layout.activity_splash
 
     override fun initUI(savedInstanceState: Bundle?) {
+        binding?.slogan = CommonPrefs.getSlogan()
+
+        getConfigThenPrepareApp()
     }
 
 
