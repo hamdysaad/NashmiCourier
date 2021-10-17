@@ -83,6 +83,7 @@ import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelFragment
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelViewModel
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsActivity
+import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsRunningActivity
 import com.mnasat.nashmi.courier.presentation.issueinvoice.IssueInvoiceActivity
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
@@ -1283,7 +1284,7 @@ open class MainActivity : BaseActivity(),
 
     fun navigateToOrderDetailsActivity(id: String, isRunning: Boolean) {
         startActivity(
-            Intent(this, OrderDetailsActivity::class.java).putExtra(ORDER_ID, id)
+            Intent(this, OrderDetailsRunningActivity::class.java).putExtra(ORDER_ID, id)
                 .putExtra(IS_RUNNING, isRunning)
         )
     }
