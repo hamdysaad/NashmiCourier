@@ -4,6 +4,7 @@
     <option name="filePathToZoomLevelMap">
       <map>
         <entry key="app/src/main/res/layout/activity_new_order_process.xml" value="0.19882246376811594" />
+        <entry key="app/src/main/res/layout/fragment_order_process.xml" value="0.25" />
       </map>
     </option>
   </component>
