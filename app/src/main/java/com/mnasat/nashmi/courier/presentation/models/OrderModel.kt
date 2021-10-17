@@ -1,6 +1,8 @@
 package com.mnasat.nashmi.courier.presentation.models
 
+import android.app.Activity
 import android.content.Context
+import android.location.Location
 import android.os.Parcelable
 import android.view.View
 import android.widget.TextView
@@ -13,6 +15,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.utiles.calcDistanceBetweenTwoLocations
 import com.mnasat.nashmi.courier.presentation.utiles.roundDecimal
 import com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum
+import com.mnasat.nashmi.courier.presentation.utiles.loadNavigationView
 import kotlinx.android.parcel.Parcelize
 import java.io.Serializable
 import java.util.*
@@ -22,112 +25,115 @@ import java.util.*
 open class OrderModel(
 
     @SerializedName(alternate = arrayOf("DistanceToPickup"), value = "distanceToPickup")
-        var distanceToPickup: Float = 0f,
+    var distanceToPickup: Float = 0f,
 
     @SerializedName(alternate = arrayOf("BuyerInfo"), value = "buyerInfo")
-        var buyerInfo: BuyerInfoModel? = null,
+    var buyerInfo: BuyerInfoModel? = null,
 
     @SerializedName(alternate = arrayOf("PickupLocation"), value = "pickupLocation")
-        var pickupLocation: PickupLocation? = null,
+    var pickupLocation: PickupLocation? = null,
 
     @SerializedName(alternate = arrayOf("PickupLocationDetails"), value = "pickupLocationDetails")
-        var pickupLocationDetails: String? = null,
+    var pickupLocationDetails: String? = null,
 
     @SerializedName(alternate = arrayOf("PickupGeoLocation"), value = "pickupGeoLocation")
-        var pickupGeoLocation: String? = null,
+    var pickupGeoLocation: String? = null,
 
     @SerializedName(alternate = arrayOf("OrderId", "Id"), value = "id")
-        var id: String? = null,
+    var id: String? = null,
 
     @SerializedName(alternate = arrayOf("Details"), value = "details")
-        var details: String? = null,
+    var details: String? = null,
 
     @SerializedName(alternate = arrayOf("OrderNumber"), value = "orderNumber")
-        var orderNumber: String? = null,
+    var orderNumber: String? = null,
 
     @SerializedName(alternate = arrayOf("DropOffLocation"), value = "dropOffLocation")
-        var dropOffLocation: DropOffLocation? = null,
+    var dropOffLocation: DropOffLocation? = null,
 
     @SerializedName(alternate = arrayOf("DropOffLocationDetails"), value = "dropOffLocationDetails")
-        var dropOffLocationDetails: String? = null,
+    var dropOffLocationDetails: String? = null,
 
     @SerializedName(alternate = arrayOf("DropOffGeoLocation"), value = "dropOffGeoLocation")
-        var dropOffGeoLocation: String? = null,
+    var dropOffGeoLocation: String? = null,
 
     @SerializedName(alternate = arrayOf("ImageBase64String"), value = "imageBase64String")
-        var imageBase64String: String? = null,
+    var imageBase64String: String? = null,
 
     @SerializedName(alternate = arrayOf("ImageUrl"), value = "imageUrl")
-        var imageUrl: String? = null,
+    var imageUrl: String? = null,
 
     @SerializedName(alternate = arrayOf("BuyerId"), value = "buyerId")
-        var buyerId: String? = null,
+    var buyerId: String? = null,
 
     @SerializedName(alternate = arrayOf("InvoiceImageUrl"), value = "invoiceImageUrl")
-        var invoiceImageUrl: String? = null,
+    var invoiceImageUrl: String? = null,
 
     @SerializedName(alternate = arrayOf("PromoCode"), value = "promoCode")
-        var promoCode: String? = null,
+    var promoCode: String? = null,
 
     @SerializedName(alternate = arrayOf("OrderStatus", "status"), value = "orderStatus")
-        var orderStatus: Int? = null,
+    var orderStatus: Int? = null,
 
     @SerializedName(alternate = arrayOf("Distance"), value = "distance")
-        var distance: Double? = null,
+    var distance: Double? = null,
 
     @SerializedName(alternate = arrayOf("Price"), value = "price")
-        var price: Double? = null,
+    var price: Double? = null,
 
     @SerializedName(alternate = arrayOf("DeliveryFee"), value = "deliveryFee")
-        var deliveryFee: Double? = null,
+    var deliveryFee: Double? = null,
 
     @SerializedName(alternate = arrayOf("StoreInfo"), value = "storeInfo")
-        var store: StoreModel? = null,
+    var store: StoreModel? = null,
 
-    @SerializedName(alternate = arrayOf("DeliveryFeeAfterDiscount"), value = "deliveryFeeAfterDiscount")
-        var deliveryFeeAfterDiscount: Double? = null,
+    @SerializedName(
+        alternate = arrayOf("DeliveryFeeAfterDiscount"),
+        value = "deliveryFeeAfterDiscount"
+    )
+    var deliveryFeeAfterDiscount: Double? = null,
 
     @SerializedName(alternate = arrayOf("Notes"), value = "notes")
-        var notes: String? = null,
+    var notes: String? = null,
 
     @SerializedName(alternate = arrayOf("OrderType"), value = "orderType")
-        var orderType: Int? = null,
+    var orderType: Int? = null,
 
     @SerializedName(alternate = arrayOf("ExtraFee"), value = "extraFee")
-        var extraFee: Double = 0.0,
+    var extraFee: Double = 0.0,
 
     @SerializedName(alternate = arrayOf("StoreDiscount"), value = "storeDiscount")
-        var storeDiscount: Double? = null,
+    var storeDiscount: Double? = null,
 
     @SerializedName(alternate = arrayOf("FinalTotal"), value = "finalTotal")
-        var finalTotal: Double? = null,
+    var finalTotal: Double? = null,
 
     @SerializedName(alternate = arrayOf("StoreReceivables"), value = "storeReceivables")
-        var storeReceivables: Double = 0.0,
+    var storeReceivables: Double = 0.0,
 
     @SerializedName(alternate = arrayOf("ExtraStoreFee"), value = "extraStoreFee")
-        var extraStoreFee: Double? = 0.0,
+    var extraStoreFee: Double? = 0.0,
 
     @SerializedName(alternate = arrayOf("Items"), value = "items")
-        var items: List<OrderItemModel>? = null,
+    var items: List<OrderItemModel>? = null,
 
     @SerializedName(alternate = arrayOf("IsDelivered"), value = "isDelivered")
-        var isDelivered: Boolean = false,
+    var isDelivered: Boolean = false,
 
     @SerializedName(alternate = arrayOf("IsPaid"), value = "isPaid")
-        var isPaid: Boolean = false,
+    var isPaid: Boolean = false,
 
     @SerializedName(alternate = arrayOf("PaymentType"), value = "paymentType")
-        var paymentType: Int = 0,
+    var paymentType: Int = 0,
 
     @SerializedName(alternate = arrayOf("BySupport"), value = "bySupport")
-        var orderUpdateBySupport: Boolean = false,
+    var orderUpdateBySupport: Boolean = false,
 
     @SerializedName(alternate = arrayOf("IsStoreConfirmedPickup"), value = "isStoreConfirmedPickup")
-        var isStoreConfirmedPickup: Boolean? = false,
+    var isStoreConfirmedPickup: Boolean? = false,
 
     @SerializedName(alternate = arrayOf("EstimatingOrderPrice"), value = "estimatingOrderPrice")
-        var estimatingOrderPrice: Int? = null
+    var estimatingOrderPrice: Int? = null
 
 ) : Serializable, Parcelable {
 
@@ -207,7 +213,7 @@ open class OrderModel(
 
     fun shouldUpdateOrderToPickingUp(): Boolean {
         when (orderType) {
-            com.mnasat.nashmi.courier.presentation.utiles.OrderType.NORMAL.type, com.mnasat.nashmi.courier.presentation.utiles.OrderType.GROCERY.type, com.mnasat.nashmi.courier.presentation.utiles.OrderType.PHARMACY.type,com.mnasat.nashmi.courier.presentation.utiles.OrderType.PACKAGE.type, -> {
+            com.mnasat.nashmi.courier.presentation.utiles.OrderType.NORMAL.type, com.mnasat.nashmi.courier.presentation.utiles.OrderType.GROCERY.type, com.mnasat.nashmi.courier.presentation.utiles.OrderType.PHARMACY.type, com.mnasat.nashmi.courier.presentation.utiles.OrderType.PACKAGE.type -> {
                 if (price != -1.0 && orderStatus ?: 0 < OrderStateEnum.PICKUP.status) {
                     return true
                 }
@@ -333,12 +339,42 @@ open class OrderModel(
         }
     }
 
-    fun getCourierPayToStore(context: Context?):String?{
+    fun getCourierPayToStore(context: Context?): String? {
         return if (paymentType == PaymentType.Cash)
-            context?.getText(R.string.you_have_to_pay).toString()+
-                    finalTotal.toString()+" "+context?.getText(R.string.SAR)+" "+context?.getText(R.string.paid_cash_to_store)?.toString()
+            context?.getText(R.string.you_have_to_pay).toString() +
+                    finalTotal.toString() + " " + context?.getText(R.string.SAR) + " " + context?.getText(
+                R.string.paid_cash_to_store
+            )?.toString()
         else
             context?.getText(R.string.you_not_pay_to_store).toString()
+    }
+
+    fun showGoogleMapPickupToDropOff(activity: Activity) {
+
+        try {
+            loadNavigationView(
+                "" + pickupLocation?.latitude,
+                "" + pickupLocation?.longitude,
+                "" + dropOffLocation?.latitude,
+                "" + dropOffLocation?.longitude, activity
+            )
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
+    fun showCurrentToPickup(activity: Activity, currentLocation: Location?) {
+
+        try {
+            loadNavigationView(
+                "" + currentLocation?.latitude,
+                "" + currentLocation?.longitude,
+                "" +"" + pickupLocation?.latitude,
+                "" + pickupLocation?.longitude, activity
+            )
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
     }
 }
 

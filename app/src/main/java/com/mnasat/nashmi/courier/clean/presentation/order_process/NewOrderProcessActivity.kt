@@ -7,15 +7,21 @@ import androidx.databinding.ObservableField
 import base.shgardi.basestructure.base.BaseActivity
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityNewOrderProcessBinding
+import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
+import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderProcessViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.EXTRA_ORDER_ID
+import com.mnasat.nashmi.courier.presentation.utiles.checkInternet
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
-class NewOrderProcessActivity : BaseActivity<ActivityNewOrderProcessBinding>() {
+class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBinding>() {
 
     private val orderProcessViewModel by viewModel<NewOrderProcessViewModel>()
 
-        // observable fields
+    val orderModel: OrderModel?
+    get() = orderProcessViewModel.orderModelLD.value
+
+    // observable fields
     val showCancelButtonObs = ObservableField<Boolean>()
     val orderStatusObs = ObservableField<String>()
     val showInvoiceBtnObs = ObservableField<Boolean>()
@@ -39,5 +45,22 @@ class NewOrderProcessActivity : BaseActivity<ActivityNewOrderProcessBinding>() {
                 )
             )
         }
+    }
+
+    fun showPickupToDropOff() {
+        checkInternetConnection {
+            orderModel?.showGoogleMapPickupToDropOff(this@NewOrderProcessActivity)
+        }
+
+    }
+
+    fun showCurrentToPickup() {
+        getCurrentLocation { location ->
+            location ?: return@getCurrentLocation
+            checkInternetConnection {
+                orderModel?.showCurrentToPickup(this@NewOrderProcessActivity,location)
+            }
+        }
+
     }
 }
