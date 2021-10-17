@@ -74,6 +74,7 @@ import com.mnasat.nashmi.courier.presentation.chat.ChatFragment
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
 import com.mnasat.nashmi.courier.presentation.completeprofile.NewestCourierCompleteProfileActivity
 import com.mnasat.nashmi.courier.presentation.dialog.IdentityDialog
+import com.mnasat.nashmi.courier.presentation.dialog.confirm.ConfirmReceiveOrderDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.ReviewSuccessDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.UpdateProfileDialog
 import com.mnasat.nashmi.courier.presentation.home.main.MainFragmentViewModel
@@ -110,7 +111,6 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 import ru.nikartm.support.ImageBadgeView
 import timber.log.Timber
 import kotlin.coroutines.CoroutineContext
-
 
 
 open class MainActivity : BaseActivity(),
@@ -327,7 +327,7 @@ open class MainActivity : BaseActivity(),
 //                    NOTIFICATION_TYPE,
 //                    FastSave.getInstance().getString(NOTIFICATION_TYPE, "")
 //                )
-                ChatActivity.start(this,orderId ,ChatOtherSideInfo())
+                ChatActivity.start(this, orderId, ChatOtherSideInfo())
 
             }
             NotificationPrefs.clear()
@@ -744,8 +744,9 @@ open class MainActivity : BaseActivity(),
                 if (navController.currentDestination?.id == R.id.bankAccountsFragment) {
                     startActivity(Intent(this, CreateBankAccountActivity::class.java))
                 } else {
-                    Navigation.findNavController(this, R.id.my_nav_host_fragment)
-                        .navigate(R.id.notificationsFragment, null, navOptions)
+                    ConfirmReceiveOrderDialog(this).showDialog()
+//                    Navigation.findNavController(this, R.id.my_nav_host_fragment)
+//                        .navigate(R.id.notificationsFragment, null, navOptions)
                 }
 
             ibBack -> onBackPressed()
@@ -1160,8 +1161,12 @@ open class MainActivity : BaseActivity(),
 
     fun navigateToChat(orderId: String) {
 
-        val chatOtherSideInfo =ChatOtherSideInfo(name = profilePref.getUserInfo().name?:"",phone =  profilePref.getUserInfo().phoneNumber?:"",userType = UserType.DRIVER)
-        ChatActivity.start(this,orderId,chatOtherSideInfo)
+        val chatOtherSideInfo = ChatOtherSideInfo(
+            name = profilePref.getUserInfo().name ?: "",
+            phone = profilePref.getUserInfo().phoneNumber ?: "",
+            userType = UserType.DRIVER
+        )
+        ChatActivity.start(this, orderId, chatOtherSideInfo)
 
 //        navController.navigate(R.id.chat_graph, Bundle().apply {
 //            putString(ORDER_ID, id)
