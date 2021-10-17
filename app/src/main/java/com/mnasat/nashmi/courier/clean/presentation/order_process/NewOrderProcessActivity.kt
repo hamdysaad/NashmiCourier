@@ -25,6 +25,7 @@ class NewOrderProcessActivity : BaseActivity<ActivityNewOrderProcessBinding>() {
         val orderId: String? = intent?.getStringExtra(EXTRA_ORDER_ID)
 
         orderProcessViewModel.getOrderDetails(orderId)
+        binding?.activity = this@NewOrderProcessActivity
     }
 
     override val layoutRes: Int

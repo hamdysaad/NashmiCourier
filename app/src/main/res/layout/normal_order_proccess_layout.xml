@@ -5,6 +5,11 @@
 
     <data>
 
+        <variable
+            name="activity"
+            type="com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity" />
+
+        <import type="android.view.View" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -109,7 +114,7 @@
             android:background="@android:color/transparent"
             android:paddingBottom="5dp"
             android:src="@drawable/new_iv_issue_invoice"
-            android:visibility="gone"
+            android:visibility="@{activity.showInvoiceBtnObs ? View.VISIBLE : View.GONE}"
             app:layout_constraintBottom_toBottomOf="@+id/ib_chat_driver_order_process"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@+id/ib_chat_driver_order_process"
