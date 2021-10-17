@@ -9,6 +9,7 @@ import com.mnasat.nashmi.courier.data.remote.toErrorMessage
 import com.mnasat.nashmi.courier.data.source.repositries.MainFragmentRepo
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
+import com.mnasat.nashmi.courier.domain.models.responses.OrderPaymentInfo
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -46,15 +47,13 @@ class RunningOrderViewModel(signalRService: SignalRService, val repo : MainFragm
     fun getRunningOrdersLd() : LiveData<Resource<GetNewRunningOrdersResponse?>>{
 
         val newRunningOrdersLiveData = MutableLiveData<Resource<GetNewRunningOrdersResponse?>>()
-
-
         viewModelScope.launch(Dispatchers.IO) {
-
             when (val response = repo.getNewRunningOrders()) {
                 is APICallResult.Success<*> -> {
 
                     val data = response.data
                     if( data is GetNewRunningOrdersResponse){
+                        checkOrdersData(data)
                         newRunningOrdersLiveData.postValue(Resource.success(data))
                     }
                     else
@@ -81,14 +80,9 @@ class RunningOrderViewModel(signalRService: SignalRService, val repo : MainFragm
     }
 
     fun onRecieveMessage(messageJson: JsonObject) {
-
-
         val message = Parser.getChatMessageFromJson(messageJson)
-
         message?.orderId?.let { orderId ->
-
             val list =  messagesChatMap[orderId] ?: ArrayList()
-
             //if messageFound
             list.forEach {
                 if(it.messageDate == message.messageDate)   {
@@ -97,7 +91,6 @@ class RunningOrderViewModel(signalRService: SignalRService, val repo : MainFragm
                     return
                 }
             }
-
             list.add(message)
             messagesChatMap[orderId] = list
 //            messageBadgesCount.value = MessageChatBadge(orderId , list.size.toString())
@@ -105,5 +98,16 @@ class RunningOrderViewModel(signalRService: SignalRService, val repo : MainFragm
 
         }
     }
+
+    fun checkOrdersData(data: GetNewRunningOrdersResponse)
+    {
+        data.response?.map {
+           // it.orderPaymentInfo = OrderPaymentInfo(it.paymentType)
+        }
+
+    }
+
+
+
 
 }

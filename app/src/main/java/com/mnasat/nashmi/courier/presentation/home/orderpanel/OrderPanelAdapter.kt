@@ -98,65 +98,66 @@ class OrderPanelAdapter(
                 llDistanceTo.visibility = View.GONE
             }
 
-            if (item?.needEstimatePrice() == true) {
-                include_layout_order_range.visibility = View.VISIBLE
-                view1w1.visibility = View.VISIBLE
-                tv_order_price_range.text = item.extractOrderPriceRange(mContext)
-            } else {
-                include_layout_order_range.visibility = View.GONE
-                view1w1.visibility = View.GONE
-            }
+//            if (item?.needEstimatePrice() == true) {
+//                include_layout_order_range.visibility = View.VISIBLE
+//                view1w1.visibility = View.VISIBLE
+//                tv_order_price_range.text = item.extractOrderPriceRange(mContext)
+//            } else {
+//                include_layout_order_range.visibility = View.GONE
+//                view1w1.visibility = View.GONE
+//            }
 
-            //customize color
-            when (item?.orderType) {
-                OrderType.PACKAGE -> {
-                    tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_orange)
-                }
-                OrderType.SERVE -> {
-                    tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_pink)
-                }
-                OrderType.SEARCH -> {
-                    tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_selective_yellow_view)
-                }
 
-                OrderType.FOOD -> {
-                    tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_jasper)
-
-                }
-                OrderType.INTEGRATION,
-                OrderType.SYSTEM_INTEGRATION,
-                OrderType.SYSTEM_INTEGRATION_CASH,
-                OrderType.SYSTEM_INTEGRATION_CASH_SILENT,
-                OrderType.SYSTEM_INTEGRATION_SILENT -> {
-                    tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_blue)
-
-                }
-
-                OrderType.MERCHANT -> {
-                    tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_merchant_view)
-                }
-                OrderType.PHARMACY -> {
-                    tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_pharmacy_view)
-                    tvOrderNearest.text = mContext.getString(R.string.order_from_nearest_pharmacy)
-                    tvOrderNearest.setTextColor(ContextCompat.getColor(mContext, R.color.mountain_meadow))
-                    ivOrderSeparator.setImageResource(R.drawable.ic_pharmacy_item)
-                }
-                OrderType.GROCERY -> {
-                    tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_grocery_view)
-                    tvOrderNearest.text = mContext.getString(R.string.order_from_nearest_gorcery)
-                    tvOrderNearest.setTextColor(ContextCompat.getColor(mContext, R.color.dark_slate_blue))
-                    ivOrderSeparator.setImageResource(R.drawable.ic_garcey_item)
-                }
-                OrderType.NORMAL -> {
-                    tvNameQueueItem.setBackgroundResource(R.drawable.top_yellow_cornered_bg)
-                    tvOrderNearest.setTextColor(ContextCompat.getColor(mContext, R.color.black))
-                }
-
-                else -> {
-                    tvNameQueueItem.setBackgroundResource(R.drawable.top_yellow_cornered_bg)
-                    tvOrderNearest.setTextColor(ContextCompat.getColor(mContext, R.color.white))
-                }
-            }
+//            //customize color
+//            when (item?.orderType) {
+//                OrderType.PACKAGE -> {
+//                    tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_orange)
+//                }
+//                OrderType.SERVE -> {
+//                    tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_pink)
+//                }
+//                OrderType.SEARCH -> {
+//                    tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_selective_yellow_view)
+//                }
+//
+//                OrderType.FOOD -> {
+//                    tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_jasper)
+//
+//                }
+//                OrderType.INTEGRATION,
+//                OrderType.SYSTEM_INTEGRATION,
+//                OrderType.SYSTEM_INTEGRATION_CASH,
+//                OrderType.SYSTEM_INTEGRATION_CASH_SILENT,
+//                OrderType.SYSTEM_INTEGRATION_SILENT -> {
+//                    tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_blue)
+//
+//                }
+//
+//                OrderType.MERCHANT -> {
+//                    tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_merchant_view)
+//                }
+//                OrderType.PHARMACY -> {
+//                    tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_pharmacy_view)
+//                    tvOrderNearest.text = mContext.getString(R.string.order_from_nearest_pharmacy)
+//                    tvOrderNearest.setTextColor(ContextCompat.getColor(mContext, R.color.mountain_meadow))
+//                    ivOrderSeparator.setImageResource(R.drawable.ic_pharmacy_item)
+//                }
+//                OrderType.GROCERY -> {
+//                    tvNameQueueItem.setBackgroundResource(R.drawable.top_cornered_grocery_view)
+//                    tvOrderNearest.text = mContext.getString(R.string.order_from_nearest_gorcery)
+//                    tvOrderNearest.setTextColor(ContextCompat.getColor(mContext, R.color.dark_slate_blue))
+//                    ivOrderSeparator.setImageResource(R.drawable.ic_garcey_item)
+//                }
+//                OrderType.NORMAL -> {
+//                    tvNameQueueItem.setBackgroundResource(R.drawable.top_yellow_cornered_bg)
+//                    tvOrderNearest.setTextColor(ContextCompat.getColor(mContext, R.color.black))
+//                }
+//
+//                else -> {
+//                    tvNameQueueItem.setBackgroundResource(R.drawable.top_yellow_cornered_bg)
+//                    tvOrderNearest.setTextColor(ContextCompat.getColor(mContext, R.color.white))
+//                }
+//            }
 
             setOnClickListener {
                 onItemClick?.invoke(item)

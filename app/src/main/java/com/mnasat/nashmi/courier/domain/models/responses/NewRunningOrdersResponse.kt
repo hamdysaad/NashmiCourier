@@ -22,7 +22,8 @@ class NewRunningOrdersResponse(
     var phoneNumber: String? = "",
     var pickupLocation: PickupLocation? = PickupLocation(),
     var pickup_Details: String? = "",
-    var profileImageURL: String? = ""
+    var profileImageURL: String? = "",
+    var orderPaymentInfo: OrderPaymentInfo
 )
 {
 fun getCourierPayToStore(context: Context?):String?{

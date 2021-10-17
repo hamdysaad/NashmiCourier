@@ -55,8 +55,8 @@ class RunningOrdersAdapter(
             }
 
 
-            holder.itemView.ibBillRunningOrder.visibility =
-                if (shouldHideInvoice(orders?.get(position))) View.GONE else View.VISIBLE
+//            holder.itemView.ibBillRunningOrder.visibility =
+//                if (shouldHideInvoice(orders?.get(position))) View.GONE else View.VISIBLE
 
             val statusIndex = orders?.get(position)?.orderStatus!! - 2
             stepView.go(statusIndex, true)
@@ -84,56 +84,56 @@ class RunningOrdersAdapter(
                 ibChatRunningOrder.setImageResource(R.drawable.new_iv_chat)
 
             //customize color
-            when (orders?.get(position)?.orderType) {
-                OrderType.PACKAGE -> {
-                    setCustomColor(
-                        R.color.international_orange,
-                        R.drawable.order_process_international_orange_header
-                    )
-                }
-                OrderType.SERVE -> {
-                    setCustomColor(R.color.dark_pink, R.drawable.order_process_dark_pink_header)
-                }
-                OrderType.SEARCH -> {
-                    setCustomColor(
-                        R.color.selective_yellow,
-                        R.drawable.order_process_selective_yellow_header
-                    )
-                }
-                OrderType.MERCHANT -> {
-                    setCustomColor(R.color.brightMaroon, R.drawable.order_process_merchant_header)
-//                    tvStoreName.text = orders[position].pickup_Details
-                }
-                OrderType.FOOD -> {
-                    setCustomColor(R.color.jasper_2, R.drawable.order_process_jasper_header)
-                }
-                OrderType.INTEGRATION,
-                OrderType.SYSTEM_INTEGRATION,
-                OrderType.SYSTEM_INTEGRATION_CASH,
-                OrderType.SYSTEM_INTEGRATION_CASH_SILENT,
-                OrderType.SYSTEM_INTEGRATION_SILENT -> {
-                    setCustomColor(
-                        R.color.medium_persian_blue,
-                        R.drawable.order_process_blue_header
-                    )
-
-                }
-
-                OrderType.GROCERY -> {
-                    setCustomColor(R.color.dark_slate_blue, R.drawable.order_process_grocery_header)
-
-                }
-                OrderType.PHARMACY -> {
-                    setCustomColor(
-                        R.color.mountain_meadow,
-                        R.drawable.order_process_pharmacy_header
-                    )
-                }
-
-                else -> {
-                    setCustomColor(R.color.yellow_orange, R.drawable.order_process_orange_header)
-                }
-            }
+//            when (orders?.get(position)?.orderType) {
+//                OrderType.PACKAGE -> {
+//                    setCustomColor(
+//                        R.color.international_orange,
+//                        R.drawable.order_process_international_orange_header
+//                    )
+//                }
+//                OrderType.SERVE -> {
+//                    setCustomColor(R.color.dark_pink, R.drawable.order_process_dark_pink_header)
+//                }
+//                OrderType.SEARCH -> {
+//                    setCustomColor(
+//                        R.color.selective_yellow,
+//                        R.drawable.order_process_selective_yellow_header
+//                    )
+//                }
+//                OrderType.MERCHANT -> {
+//                    setCustomColor(R.color.brightMaroon, R.drawable.order_process_merchant_header)
+////                    tvStoreName.text = orders[position].pickup_Details
+//                }
+//                OrderType.FOOD -> {
+//                    setCustomColor(R.color.jasper_2, R.drawable.order_process_jasper_header)
+//                }
+//                OrderType.INTEGRATION,
+//                OrderType.SYSTEM_INTEGRATION,
+//                OrderType.SYSTEM_INTEGRATION_CASH,
+//                OrderType.SYSTEM_INTEGRATION_CASH_SILENT,
+//                OrderType.SYSTEM_INTEGRATION_SILENT -> {
+//                    setCustomColor(
+//                        R.color.medium_persian_blue,
+//                        R.drawable.order_process_blue_header
+//                    )
+//
+//                }
+//
+//                OrderType.GROCERY -> {
+//                    setCustomColor(R.color.dark_slate_blue, R.drawable.order_process_grocery_header)
+//
+//                }
+//                OrderType.PHARMACY -> {
+//                    setCustomColor(
+//                        R.color.mountain_meadow,
+//                        R.drawable.order_process_pharmacy_header
+//                    )
+//                }
+//
+//                else -> {
+//                    setCustomColor(R.color.yellow_orange, R.drawable.order_process_orange_header)
+//                }
+//            }
 
             if (orders?.get(position)?.orderType == OrderType.FOOD) {
                 holder.itemView.delimiter1.visibility = View.VISIBLE
@@ -145,30 +145,30 @@ class RunningOrdersAdapter(
 
         //add listeners
         holder.itemView.apply {
-            ibBillRunningOrder.setOnClickListener {
-                mListener.onClickBill(position)
-            }
-
-            ibCallRunningOrder.setOnClickListener {
-                mListener.onClickCall(position)
-
-            }
-            ibChatRunningOrder.setOnClickListener {
-                if (orders?.get(position)?.orderType == OrderType.INTEGRATION)
-                    mListener.onClickWhatsApp(position)
-                else
-                    mListener.onClickChat(position)
-
-            }
-            ivClientImageRunningOrder.setOnClickListener {
-                context.startActivity(
-                    Intent(context!!, PhotoViewActivity::class.java)
-                        .putExtra(
-                            PHOTO_URL,
-                            imageIdentityURL.plus(orders?.get(position)?.profileImageURL)
-                        )
-                )
-            }
+//            ibBillRunningOrder.setOnClickListener {
+//                mListener.onClickBill(position)
+//            }
+//
+//            ibCallRunningOrder.setOnClickListener {
+//                mListener.onClickCall(position)
+//
+//            }
+//            ibChatRunningOrder.setOnClickListener {
+//                if (orders?.get(position)?.orderType == OrderType.INTEGRATION)
+//                    mListener.onClickWhatsApp(position)
+//                else
+//                    mListener.onClickChat(position)
+//
+//            }
+//            ivClientImageRunningOrder.setOnClickListener {
+//                context.startActivity(
+//                    Intent(context!!, PhotoViewActivity::class.java)
+//                        .putExtra(
+//                            PHOTO_URL,
+//                            imageIdentityURL.plus(orders?.get(position)?.profileImageURL)
+//                        )
+//                )
+//            }
         }
 
         holder.itemView.setOnClickListener {
@@ -226,6 +226,10 @@ class RunningOrdersAdapter(
         internal var tvStoreName: TextView = itemView.findViewById(R.id.tvStoreNameRunningOrder)
         internal var tvOrderState: TextView = itemView.findViewById(R.id.tvOrderStateRunningOrder)
         internal var tvClientNAme: TextView = itemView.findViewById(R.id.tvClientNameRunningOrder)
+        internal var paymentMethod: TextView = itemView.findViewById(R.id.payment_type_value)
+        internal var cashFromUser: TextView = itemView.findViewById(R.id.cash_from_user_value)
+        internal var cashToStore: TextView = itemView.findViewById(R.id.cash_to_store_value)
+        internal var deliverFee: TextView = itemView.findViewById(R.id.order_deliver_value)
         internal var ibChatRunningOrder: ImageView = itemView.findViewById(R.id.ibChatRunningOrder)
         internal var tvClientImage: ImageView =
             itemView.findViewById(R.id.ivClientImageRunningOrder)

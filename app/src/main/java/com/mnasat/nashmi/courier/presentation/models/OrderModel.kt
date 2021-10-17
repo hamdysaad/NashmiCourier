@@ -229,35 +229,6 @@ open class OrderModel(
             //tvDeliveryFee?.textSize = 26f
             tvSar?.visibility = View.VISIBLE
         }
-
-
-        /*when (orderType) {
-            com.mnasat.nashmi.courier.presentation.models.OrderType.FOOD,
-            com.mnasat.nashmi.courier.presentation.models.OrderType.INTEGRATION,
-            com.mnasat.nashmi.courier.presentation.models.OrderType.SYSTEM_INTEGRATION,
-            com.mnasat.nashmi.courier.presentation.models.OrderType.SYSTEM_INTEGRATION_CASH -> {
-                tvDeliveryFee?.text = (deliveryFee ?: 0f).toString()
-                tvDeliveryFee?.textSize = 26f
-                tvSar?.visibility = View.VISIBLE
-            }
-            com.mnasat.nashmi.courier.presentation.models.OrderType.MERCHANT -> {
-                if (deliveryFee == 0.0 && distance == 0.0) {
-                    tvDeliveryFee?.text = context?.getString(R.string.to_be_determined)
-                    tvDeliveryFee?.textSize = 16f
-                    tvSar?.visibility = View.GONE
-                } else {
-                    tvDeliveryFee?.text = (deliveryFee
-                            ?: 0f).toString()*//* if (item.deliveryFeeAfterDiscount == null) (0.0).toString() else item.deliveryFeeAfterDiscount?.toString()*//*
-                    tvDeliveryFee?.textSize = 26f
-                    tvSar?.visibility = View.VISIBLE
-                }
-            }
-            else -> {
-                tvDeliveryFee?.text = (finalTotal ?: 0f).toString()
-                tvDeliveryFee?.textSize = 26f
-                tvSar?.visibility = View.VISIBLE
-            }
-        }*/
     }
 
     fun getOrderFoodFees(): String? {

@@ -472,5 +472,11 @@
     <string name="you_have_to_pay">"يتطلب دفع مبلغ \u0020"</string>
     <string name="paid_cash_to_store">  نقدا الى المتجر</string>
     <string name="you_not_pay_to_store">"لا يتطلب دفع اى مبلغ الى المتجر "</string>
+    <string name="user_profile">الملف الشخصي للعميل </string>
+    <string name="payment_method">طريقة الدفع</string>
+    <string name="delivery_fee">قيمة التوصيل</string>
+    <string name="paid_cash_from_user">نقدا من العميل </string>
+    <string name="paid_cash_to_restaurant">نقدا للمتجر</string>
+    <string name="order_delivery">قيمة التوصيل</string>
 
 </resources>
