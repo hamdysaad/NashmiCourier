@@ -2,19 +2,14 @@ package com.mnasat.nashmi.courier.presentation.invoiceorder
 
 import android.os.Bundle
 import android.view.View
-import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.base.BaseActivity
 import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.huawei.map_handler.*
-import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.image_url.imageOrderingURL
 import com.bumptech.glide.Glide
-import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.databinding.ActivityNewInvoiceBinding
 import com.mnasat.nashmi.courier.databinding.ActivityOrderDetailsRunningBinding
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
@@ -37,8 +32,6 @@ class OrderDetailsRunningActivity : BaseActivity<ActivityOrderDetailsRunningBind
 
     val orderViewModel: InvoiceOrderViewModel by viewModel()
 
-    var map: IShgardiMap? = null
-
     var order: Order? = Order()
 
     private var invoiceOrderProductsAdapter: InvoiceOrderProductsAdapter? = null
@@ -50,16 +43,6 @@ class OrderDetailsRunningActivity : BaseActivity<ActivityOrderDetailsRunningBind
     override fun initUI(savedInstanceState: Bundle?) {
 
 
-        val mapFragment = this.supportFragmentManager
-            .findFragmentById(R.id.fragment_map_pickup_location) as? ShgardiMapFragment
-        mapFragment?.getMapAsync(object : ShgardiOnMapReadyCallback {
-            override fun onMapReady(iMyMap: IShgardiMap) {
-                map = iMyMap
-                initMap()
-                setMarkers()
-            }
-
-        })
 
 
         val orderId = intent?.getStringExtra(ORDER_ID)
@@ -97,63 +80,11 @@ class OrderDetailsRunningActivity : BaseActivity<ActivityOrderDetailsRunningBind
     }
 
 
-    private fun initMap() {
-        map?.uiSettingsIsRotateGesturesEnabled = false
-        map?.uiSettingsIsCompassEnabled(false)
-        //setMapStyle(map, this, TAG)
-    }
 
-    private fun setMarkers() {
 
-        map ?: return
-
-        if (!isLatLngEmptyOrNull(
-                LatLng(
-                    order?.pickupLocation?.latitude
-                        ?: 0.0, order?.pickupLocation?.longitude ?: 0.0
-                )
-            )
-        ) {
-
-            val storeLatLng = ShgardiLatLng(
-                order?.pickupLocation?.latitude
-                    ?: 0.0, order?.pickupLocation?.longitude ?: 0.0
-            )
-
-            val markerOptions = ShgardiMarketOption().position(storeLatLng)
-            markerOptions.title(getString(R.string.store))
-            markerOptions.icon(R.drawable.ic_store, this@OrderDetailsRunningActivity)
-            map?.addMarker(markerOptions)
-            map?.moveCamera(storeLatLng, 15f)
-        }
-
-        if (!isLatLngEmptyOrNull(
-                LatLng(
-                    order?.dropOffLocation?.latitude
-                        ?: 0.0, order?.dropOffLocation?.longitude ?: 0.0
-                )
-            )
-        ) {
-
-            val userLatLng = ShgardiLatLng(
-                order?.dropOffLocation?.latitude
-                    ?: 0.0, order?.dropOffLocation?.longitude ?: 0.0
-            )
-
-            val markerOptions = ShgardiMarketOption().position(userLatLng)
-            markerOptions.title(getString(R.string.client))
-            markerOptions.icon(R.drawable.ic_client, this@OrderDetailsRunningActivity)
-            map?.addMarker(markerOptions)
-            map?.moveCamera(userLatLng, 15f)
-        }
-
-    }
 
     private fun setUi() {
-        setMarkers()
-        setPP()
         setInvoice()
-        order?.setStatusIcon()
         inflateOrderItems()
     }
 
@@ -411,12 +342,6 @@ class OrderDetailsRunningActivity : BaseActivity<ActivityOrderDetailsRunningBind
     }
 
 
-    private fun setPP() {
-        if (!order?.buyerInfo?.profilePictureUrl.isNullOrEmpty())
-            Glide.with(this@OrderDetailsRunningActivity)
-                .load(imageIdentityURL.plus(order?.buyerInfo?.profilePictureUrl)).into(ivUserPhoto)
-    }
-
     private fun setInvoice() {
         if (!order?.invoiceImageUrl.isNullOrEmpty()) {
             layout_invoice_image_container.visibility = View.VISIBLE
@@ -432,14 +357,6 @@ class OrderDetailsRunningActivity : BaseActivity<ActivityOrderDetailsRunningBind
 
     fun setNotes(): String? {
         return if (order?.notes.isNullOrBlank()) getString(R.string.no_notes) else order?.notes
-    }
-
-    private fun Order.setStatusIcon() {
-        image_order_status.setImageDrawable(
-            if (this.orderStatus in (OrderStatus.ASSIGNING_DRIVER..OrderStatus.DELIVERED)) ContextCompat.getDrawable(
-                this@OrderDetailsRunningActivity, R.drawable.vector_delivered
-            ) else ContextCompat.getDrawable(this@OrderDetailsRunningActivity, R.drawable.ic_error_red)
-        )
     }
 
     private fun initListItems(items: ArrayList<Item>, extraItems: ArrayList<Item>) {
