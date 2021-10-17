@@ -327,7 +327,7 @@
     <string name="cancel_call">الغاء</string>
     <string name="please_add_extra_reason">الرجاء كتابة السبب الاخر</string>
     <string name="why_do_you_want_to_cancel_this_order">لماذا تريد الغاء الطلب؟</string>
-    <string name="confirm_client_message">قبل المغادرة اطلب من العميل تاكيد استلام الطلب من خلال تطبيق هاتفة حتي يتم انهاء الطلب</string>
+    <string name="confirm_client_message">اطلب من العميل تأكيد استلام الطلب</string>
     <string name="client_pay_online">قام العميل بالدفع الكترونيا</string>
     <string name="pay_online_message">سيتم اضافة كامل مبلغ الطلب  الى المحفظة عندك بعد تاكيد الاستلام</string>
     <string name="client_pay_online_with_wallet">دفع العميل من خلال المحفظة الالكترونية</string>
@@ -472,5 +472,6 @@
     <string name="you_have_to_pay">"يتطلب دفع مبلغ \u0020"</string>
     <string name="paid_cash_to_store">  نقدا الى المتجر</string>
     <string name="you_not_pay_to_store">"لا يتطلب دفع اى مبلغ الى المتجر "</string>
+    <string name="wating_client_confirm_order">بانتظار تاكيد الاستلام من العميل</string>
 
 </resources>

@@ -328,7 +328,8 @@
     <string name="please_add_extra_reason">Please add Reason</string>
     <string name="confirm_partner_order">before leaving, ask the store to confirm the order through the application so that you can complete the order.</string>
     <string name="why_do_you_want_to_cancel_this_order">Why do you want to cancel this order?</string>
-    <string name="confirm_client_message">Before departure, ask the customer to confirm receipt of the request through the phone application until the order is completed</string>
+    <string name="confirm_client_message">
+Ask the customer to confirm receiving the order</string>
     <string name="location_determined_later">Location will be determined later by the user, after you accept the order, via a call or sending the location</string>
     <string name="location_determined_later_merchant">The customer data and the delivery price will be updated upon arrival at the store</string>
     <string name="client_pay_online">The customer paid for our electronics</string>
@@ -441,6 +442,7 @@
     <string name="paid_cash_to_store">cash to the store </string>
     <string name="you_have_to_pay">You have to pay \u0020 </string>
     <string name="you_not_pay_to_store">\u0020 You don\'t  need to pay anything to the store </string>
+    <string name="wating_client_confirm_order">waiting client confirm Order</string>
 
 </resources>
 
