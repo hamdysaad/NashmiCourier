@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.di.coin
 
 import base.shgardi.basestructure.data_layer.ApiServiceFactory
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
+import com.mnasat.nashmi.courier.clean.data.mapper.OrderModelMapper
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.data.remote.ApiUrlsConstants.NEW_RUNNING_ORDERS
 import com.mnasat.nashmi.courier.data.remote.ApiUrlsConstants.ORDER_QUEUE
@@ -83,6 +84,8 @@ val appModule: Module = module {
     single { NetworkModule.cheExpiration(get()) }//cheExpiration
 
     single { LogoutUtils(get()) }//LogoutUtils
+
+    single{ OrderModelMapper()}
 
 
 }
