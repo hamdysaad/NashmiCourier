@@ -36,6 +36,11 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBi
         val orderId: String? = intent?.getStringExtra(EXTRA_ORDER_ID)
 
         orderProcessViewModel.getOrderDetails(orderId)
+        orderProcessViewModel.orderModelLD.observe(this@NewOrderProcessActivity){
+            it ?: onBackPressed()
+            // todo handle different order types
+            showInvoiceBtnObs.set(it?.needInvoice())
+        }
         binding?.activity = this@NewOrderProcessActivity
     }
 

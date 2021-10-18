@@ -8,7 +8,7 @@
         <entry key="app/src/main/res/layout/layout_recycler_order_details.xml" value="0.2595108695652174" />
         <entry key="app/src/main/res/layout/normal_order_proccess_layout.xml" value="0.34270833333333334" />
         <entry key="app/src/main/res/layout/order_process_courier_actions.xml" value="0.5" />
-        <entry key="app/src/main/res/layout/order_process_details.xml" value="0.25" />
+        <entry key="app/src/main/res/layout/order_process_details.xml" value="0.33" />
         <entry key="app/src/main/res/layout/order_process_direction.xml" value="0.33" />
       </map>
     </option>

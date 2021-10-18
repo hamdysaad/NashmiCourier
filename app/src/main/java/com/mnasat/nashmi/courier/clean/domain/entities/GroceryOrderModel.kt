@@ -4,11 +4,20 @@ import android.content.Context
 import android.os.Parcelable
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
+import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import kotlinx.android.parcel.Parcelize
 import java.io.Serializable
 
 @Parcelize
-class GroceryOrderModel: OrderModel(), Serializable, Parcelable {
+class GroceryOrderModel : OrderModel(), Serializable, Parcelable {
 
-    override fun getOrderTitle(context: Context): String  = context.getString(R.string.order_from_nearest_gorcery)
+    override fun getOrderTitle(context: Context): String =
+        context.getString(R.string.order_from_nearest_gorcery)
+
+    override fun needInvoice(): Boolean {
+        if (((orderStatus ?: 0) <= OrderStatus.DELIVERING) && !isPaid)
+            return true
+
+        return false
+    }
 }

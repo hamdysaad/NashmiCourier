@@ -378,6 +378,8 @@ open class OrderModel(
     }
 
     open fun getOrderTitle(context: Context) = pickupLocationDetails
+
+    open fun needInvoice() = false
 }
 
 
