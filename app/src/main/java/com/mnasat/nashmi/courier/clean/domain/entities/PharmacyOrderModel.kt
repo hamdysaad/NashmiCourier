@@ -1,0 +1,14 @@
+package com.mnasat.nashmi.courier.clean.domain.entities
+
+import android.content.Context
+import android.os.Parcelable
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.presentation.models.OrderModel
+import kotlinx.android.parcel.Parcelize
+import java.io.Serializable
+
+@Parcelize
+class PharmacyOrderModel: OrderModel(), Serializable, Parcelable {
+
+    override fun getOrderTitle(context: Context): String  = context.getString(R.string.order_from_nearest_pharmacy)
+}

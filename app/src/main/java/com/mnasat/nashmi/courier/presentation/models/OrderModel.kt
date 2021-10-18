@@ -369,13 +369,15 @@ open class OrderModel(
             loadNavigationView(
                 "" + currentLocation?.latitude,
                 "" + currentLocation?.longitude,
-                "" +"" + pickupLocation?.latitude,
+                "" + "" + pickupLocation?.latitude,
                 "" + pickupLocation?.longitude, activity
             )
         } catch (e: Exception) {
             e.printStackTrace()
         }
     }
+
+    open fun getOrderTitle(context: Context) = pickupLocationDetails
 }
 
 
