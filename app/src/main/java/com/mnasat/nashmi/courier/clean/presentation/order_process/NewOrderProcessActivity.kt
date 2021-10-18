@@ -84,6 +84,13 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBi
                                 }
                             })
                     }
+                    NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled -> {
+                        MainActivity.sendRefreshCurrentOrdersBoradCast(this@NewOrderProcessActivity)
+                        doToast(this@NewOrderProcessActivity, getString(R.string.order_cancelled))
+                        onBackPressed()
+
+
+                    }
                 }
             }
         }

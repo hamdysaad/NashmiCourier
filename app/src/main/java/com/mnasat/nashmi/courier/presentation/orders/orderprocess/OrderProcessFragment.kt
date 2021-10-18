@@ -1023,7 +1023,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             orderProcessViewModel.refreshOrder()
         })*/
 
-        orderProcessViewModel.storeNotConfirmedPickupListener.observe(viewLifecycleOwner, {
+        /*orderProcessViewModel.storeNotConfirmedPickupListener.observe(viewLifecycleOwner, {
             confirmOrderFromPartnerDialog?.showDialog(
                 object :
                     OrderAlertConfirmOrderDialog.OrderAlertDialogInterface {
@@ -1037,7 +1037,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                         }
                     }
                 })
-        })
+        })*/
 
         orderProcessViewModel.initializeOrderRes.observe(viewLifecycleOwner, Observer {
 
@@ -1142,14 +1142,14 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         })
 
-        orderProcessViewModel.orderDropOffUpdated.observe(viewLifecycleOwner, Observer {
+      /*  orderProcessViewModel.orderDropOffUpdated.observe(viewLifecycleOwner, Observer {
 
             MainActivity.sendRefreshCurrentOrdersBoradCast(context)
 
             if (it == orderProcessViewModel.orderModel?.id) {
                 orderProcessViewModel.refreshOrder()
             }
-        })
+        })*/
 
         orderProcessViewModel.userOrderPaidConfirmation.observe(viewLifecycleOwner, Observer {
             try {
@@ -1171,7 +1171,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         })
 
 
-        orderProcessViewModel.isOrderCanceled.observe(viewLifecycleOwner, Observer {
+        /*orderProcessViewModel.isOrderCanceled.observe(viewLifecycleOwner, Observer {
             if (it != null) {
                 orderProcessViewModel.orderModel?.let { order ->
                     if (order.id == it) {
@@ -1180,7 +1180,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                     }
                 }
             }
-        })
+        })*/
 
         orderProcessViewModel.isDriverChanged.observe(viewLifecycleOwner, Observer {
             if (it != null) {

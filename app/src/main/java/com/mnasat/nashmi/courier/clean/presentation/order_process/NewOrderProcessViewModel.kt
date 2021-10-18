@@ -4,6 +4,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.asFlow
 import androidx.lifecycle.viewModelScope
+import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.context
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.clean.domain.useCases.CancelOrderUseCase
@@ -13,6 +14,7 @@ import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.ShowPartnerConfirmedModel
+import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.collectLatest
@@ -31,7 +33,9 @@ class NewOrderProcessViewModel(
 
     private val storePickupConfirmationListener = signalRService.storePickupConfirmation
     private val orderStatusUpdateListener = signalRService.orderStatusUpdated
-    val storeNotConfirmedPickupListener = signalRService.StoreNotConfirmedPickup
+    private val storeNotConfirmedPickupListener = signalRService.StoreNotConfirmedPickup
+    private val orderDropOffUpdated = signalRService.orderDropOffUpdated
+    private val isDriverChanged = signalRService.driverChanged
 
 
     private val channel = Channel<OrderProcessEvent>()
@@ -45,7 +49,8 @@ class NewOrderProcessViewModel(
                 getOrderDetails(orderModelLD.value?.id.orEmpty())
             }
             orderStatusUpdateListener.asFlow().distinctUntilChanged().collectLatest {
-                MainActivity.sendRefreshCurrentOrdersBoradCast(context)
+                channel.send(OrderProcessEvent.RefreshOrder)
+
                 if (it.data?.orderUpdateBySupport == true) {
                     it?.data?.orderUpdateBySupport = false
                     if (it.data?.isOrderCompleted() == true) {
@@ -59,6 +64,20 @@ class NewOrderProcessViewModel(
             storeNotConfirmedPickupListener.asFlow().collectLatest {
                 it ?: return@collectLatest
                 channel.send(OrderProcessEvent.StoreNotConfirmedPickup)
+            }
+
+            orderDropOffUpdated.asFlow().collectLatest {
+                it ?: return@collectLatest
+                channel.send(OrderProcessEvent.RefreshOrder)
+                if (it == orderModelLD.value?.id)
+                    getOrderDetails(orderModelLD.value?.id)
+            }
+
+            isDriverChanged.asFlow().collectLatest {
+                it ?: return@collectLatest
+                if (orderModelLD.value?.id == it.orEmpty()) {
+                    channel.send(OrderProcessEvent.OrderCanceled)
+                }
             }
         }
 
@@ -86,9 +105,10 @@ class NewOrderProcessViewModel(
         super.onCleared()
     }
 
-    sealed class OrderProcessEvent{
-        object OrderFinished: OrderProcessEvent()
-        object RefreshOrder: OrderProcessEvent()
-        object StoreNotConfirmedPickup: OrderProcessEvent()
+    sealed class OrderProcessEvent {
+        object OrderFinished : OrderProcessEvent()
+        object RefreshOrder : OrderProcessEvent()
+        object StoreNotConfirmedPickup : OrderProcessEvent()
+        object OrderCanceled: OrderProcessEvent()
     }
 }
