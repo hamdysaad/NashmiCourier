@@ -2,6 +2,13 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
+    <data>
+        <variable
+            name="activity"
+            type="com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity" />
+
+
+    </data>
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -42,6 +49,7 @@
 
         <ImageView
             android:id="@+id/ivInfo"
+            android:onClick="@{()->activity.showClientWalletInfo()}"
             android:layout_width="25dp"
             android:layout_height="25dp"
             android:layout_marginEnd="10dp"

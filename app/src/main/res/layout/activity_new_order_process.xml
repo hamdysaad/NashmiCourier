@@ -58,24 +58,23 @@
 
             <include
                 android:id="@+id/order_process_courier_actions"
+                layout="@layout/order_process_courier_actions"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:visibility="gone"
                 app:activity="@{activity}"
                 app:layout_constraintStart_toStartOf="@+id/ivFloatingButton"
-                app:layout_constraintTop_toBottomOf="@+id/ivFloatingButton"
-                layout="@layout/order_process_courier_actions"
-                />
+                app:layout_constraintTop_toBottomOf="@+id/ivFloatingButton" />
 
             <include
-                app:activity="@{activity}"
+                layout="@layout/order_process_direction"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                layout="@layout/order_process_direction"
                 android:layout_marginEnd="15dp"
                 android:visibility="visible"
+                app:activity="@{activity}"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/ivFloatingButton"/>
+                app:layout_constraintTop_toBottomOf="@+id/ivFloatingButton" />
 
 
             <include
@@ -102,6 +101,7 @@
                 android:layout_marginBottom="10dp"
                 android:maxHeight="250dp"
                 android:visibility="gone"
+                app:activity="@{activity}"
                 app:layout_constraintBottom_toTopOf="@+id/constraintLayout9"
                 app:layout_constraintEnd_toEndOf="@+id/constraintLayout9"
                 app:layout_constraintStart_toStartOf="@id/constraintLayout9"
@@ -154,8 +154,6 @@
             </androidx.cardview.widget.CardView>
 
 
-
-
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/constraintLayout9"
                 android:layout_width="match_parent"
@@ -170,11 +168,11 @@
                 app:layout_constraintStart_toStartOf="parent">
 
                 <include
-                    app:activity="@{activity}"
                     android:id="@+id/include_normal"
                     layout="@layout/normal_order_proccess_layout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    app:activity="@{activity}"
                     app:layout_constraintBottom_toTopOf="@+id/btnChangeStatus"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
@@ -225,14 +223,14 @@
                     app:layout_constraintHorizontal_weight="2"
                     app:layout_constraintStart_toStartOf="parent" />
 
-                <include android:layout_width="0dp"
-                    app:activity="@{activity}"
+                <include
+                    layout="@layout/order_process_details"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    app:activity="@{activity}"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    layout="@layout/order_process_details"
-                    />
+                    app:layout_constraintTop_toTopOf="parent" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 

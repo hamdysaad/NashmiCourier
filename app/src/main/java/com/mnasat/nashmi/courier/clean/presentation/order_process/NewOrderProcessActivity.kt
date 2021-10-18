@@ -17,6 +17,7 @@ import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.cancelorder.CancelOrderDialog
+import com.mnasat.nashmi.courier.presentation.dialog.ClientWalletInfoDialog
 import com.mnasat.nashmi.courier.presentation.dialog.ConfirmOrderFromPartnerDialog
 import com.mnasat.nashmi.courier.presentation.dialog.OrderAlertConfirmOrderDialog
 import com.mnasat.nashmi.courier.presentation.models.OrderCancelReason
@@ -211,6 +212,12 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBi
             return true
         }
         return false
+    }
+
+    fun showClientWalletInfo(){
+        ClickUtills.canClick {
+            ClientWalletInfoDialog(this@NewOrderProcessActivity).showDialog()
+        }
     }
 
 }
