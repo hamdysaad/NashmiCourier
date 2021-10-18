@@ -17,6 +17,8 @@ import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.cancelorder.CancelOrderDialog
+import com.mnasat.nashmi.courier.presentation.dialog.ConfirmOrderFromPartnerDialog
+import com.mnasat.nashmi.courier.presentation.dialog.OrderAlertConfirmOrderDialog
 import com.mnasat.nashmi.courier.presentation.models.OrderCancelReason
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderType
@@ -60,11 +62,28 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBi
 
         lifecycleScope.launchWhenStarted {
             orderProcessViewModel.channelFlow.collectLatest { event ->
-                when(event){
+                when (event) {
                     NewOrderProcessViewModel.OrderProcessEvent.OrderFinished -> {
                         finishOrder()
                     }
-                    NewOrderProcessViewModel.OrderProcessEvent.RefreshOrder -> MainActivity.sendRefreshCurrentOrdersBoradCast(this@NewOrderProcessActivity)
+                    NewOrderProcessViewModel.OrderProcessEvent.RefreshOrder -> MainActivity.sendRefreshCurrentOrdersBoradCast(
+                        this@NewOrderProcessActivity
+                    )
+                    NewOrderProcessViewModel.OrderProcessEvent.StoreNotConfirmedPickup -> {
+                        ConfirmOrderFromPartnerDialog(this@NewOrderProcessActivity).showDialog(
+                            object :
+                                OrderAlertConfirmOrderDialog.OrderAlertDialogInterface {
+                                override fun onDialogConfirmed() {
+                                    orderModel?.let { it1 ->
+
+                                        orderProcessViewModel.invokePartnerUserConfirmed(
+                                            it1
+                                        )
+                                        orderProcessViewModel.getOrderDetails(orderModel?.id)
+                                    }
+                                }
+                            })
+                    }
                 }
             }
         }
@@ -93,7 +112,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBi
 
                     // todo observe liveData
 
-                   // observeLiveData()
+                    // observeLiveData()
 
                 } catch (e: Exception) {
                 }
