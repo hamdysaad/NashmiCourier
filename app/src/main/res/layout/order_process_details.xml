@@ -7,6 +7,10 @@
     <data>
 
         <variable
+            name="viewModel"
+            type="com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessViewModel" />
+
+        <variable
             name="activity"
             type="com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity" />
 
@@ -82,7 +86,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="5dp"
-                    android:text="@{activity.orderStatusTextObs, default=`@string/order_accepted`}"
+                    android:text="@{viewModel.orderModelLD.getOrderStepTvText() , default=`@string/order_accepted`}"
                     android:textSize="15sp"
                     app:layout_constraintBottom_toTopOf="@+id/step_view_order_process"
                     app:layout_constraintEnd_toEndOf="parent"

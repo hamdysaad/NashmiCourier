@@ -6,6 +6,10 @@
     <data>
 
         <variable
+            name="viewModel"
+            type="com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessViewModel" />
+
+        <variable
             name="activity"
             type="com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity" />
 
@@ -79,9 +83,9 @@
             android:id="@+id/ib_chat_driver_order_process"
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:onClick="@{()-> activity.navigateToEitherWhatsappOrChat()}"
             android:layout_marginEnd="5dp"
             android:background="@android:color/transparent"
+            android:onClick="@{()-> activity.navigateToEitherWhatsappOrChat()}"
             android:paddingBottom="5dp"
             android:src="@drawable/new_iv_chat"
             app:layout_constraintBottom_toBottomOf="@+id/ib_call_driver_order_process"
@@ -116,7 +120,7 @@
             android:onClick="@{()-> activity.navigateToOrderDetails()}"
             android:paddingBottom="5dp"
             android:src="@drawable/new_iv_issue_invoice"
-            android:visibility="@{activity.showInvoiceBtnObs ? View.VISIBLE : View.GONE}"
+            android:visibility="@{viewModel.orderModelLD.needInvoice()? View.VISIBLE : View.GONE}"
             app:layout_constraintBottom_toBottomOf="@+id/ib_chat_driver_order_process"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@+id/ib_chat_driver_order_process"

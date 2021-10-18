@@ -44,12 +44,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBi
     val orderModel: OrderModel?
         get() = orderProcessViewModel.orderModelLD.value
 
-    // observable fields
-    val showCancelButtonObs = ObservableField<Boolean>()
-    val orderStatusBtnObs = ObservableField<String>()
-    val orderStatusTextObs = ObservableField<String>()
-    val showInvoiceBtnObs = ObservableField<Boolean>()
-
     override fun initUI(savedInstanceState: Bundle?) {
 
         initMap()
@@ -69,9 +63,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBi
                 return@observe
 
             // todo handle different order types
-            showInvoiceBtnObs.set(it?.needInvoice())
-            orderStatusBtnObs.set(it?.getOrderStepBtnText(this@NewOrderProcessActivity))
-            orderStatusTextObs.set(it?.getOrderStepTvText(this@NewOrderProcessActivity))
 
             if(it?.updateOrderStatusIfInvoiceIssued() == true)
                 //todo update order status
