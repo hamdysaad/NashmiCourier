@@ -280,5 +280,10 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBi
         }
 
     }
+    fun checkNeedInvoiceThenNavigate(){
+        if (orderModel?.needInvoice() == false)
+            navigateToOrderDetails()
+        else navigateToPutPriceFragment()
+    }
 
 }

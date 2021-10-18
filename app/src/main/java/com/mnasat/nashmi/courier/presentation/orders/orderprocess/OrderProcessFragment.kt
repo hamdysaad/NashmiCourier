@@ -1432,13 +1432,13 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                     handleVisibilityRelatedToSlider()
             }
 
-            CLIssueIncoice -> {
-
-                if (!needInvoice())
-                    navigateToOrderDetailsActivity(orderProcessViewModel.orderModel?.id)
-
-
-            }
+//            CLIssueIncoice -> {
+//
+//                if (!needInvoice())
+//                    navigateToOrderDetailsActivity(orderProcessViewModel.orderModel?.id)
+//
+//
+//            }
 
            /* CLcancelOrder -> {
                 val order = orderProcessViewModel.orderModel
@@ -1483,7 +1483,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                     )
             }
 
-            ib_chat_driver_order_process, ivChatUser -> navigateToEitherWhatsappOrChat()
+           // ib_chat_driver_order_process, ivChatUser -> navigateToEitherWhatsappOrChat()
 
             ib_call_driver_order_process -> {
 
@@ -1522,7 +1522,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         }
     }
 
-    private fun navigateToEitherWhatsappOrChat() {
+   /* private fun navigateToEitherWhatsappOrChat() {
         val order = orderProcessViewModel.orderModel
         if (order?.orderType == OrderType.INTEGRATION.type) {
 //            val number: String? = if (order.buyerInfo?.phoneNumber?.first() == '+')
@@ -1530,19 +1530,19 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             goToWhatsappIfNotInContacts(requireContext(), order.buyerInfo?.phoneNumber)
         } else
             navigateToChat()
-    }
+    }*/
 
-    private fun navigateToOrderDetailsActivity(id: String?) {
-//        if (orderProcessViewModel.orderModel?.orderType == OrderType.MERCHANT.type &&
-//                orderProcessViewModel.orderModel?.deliveryFee == 0.0 &&
-//                orderProcessViewModel.orderModel?.distance == 0.0) {
-//            doToast(requireContext(), getString(R.string.invoice_available_after_adding_location))
-//            return
-//        }
-        val activity = activity
-        if (activity is MainActivity)
-            id?.let { activity.navigateToOrderDetailsActivity(it, true) }
-    }
+//    private fun navigateToOrderDetailsActivity(id: String?) {
+////        if (orderProcessViewModel.orderModel?.orderType == OrderType.MERCHANT.type &&
+////                orderProcessViewModel.orderModel?.deliveryFee == 0.0 &&
+////                orderProcessViewModel.orderModel?.distance == 0.0) {
+////            doToast(requireContext(), getString(R.string.invoice_available_after_adding_location))
+////            return
+////        }
+//        val activity = activity
+//        if (activity is MainActivity)
+//            id?.let { activity.navigateToOrderDetailsActivity(it, true) }
+//    }
 
     private fun onChangeBtnClick() {
         checkInternetConnection {
@@ -1643,7 +1643,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         }
     }
 
-    private fun navigateToChat() {
+   /* private fun navigateToChat() {
 
         checkInternetConnection {
 //            val bundle: Bundle =
@@ -1658,9 +1658,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             base.shgardi.basestructure.presentation.chat.ChatActivity.start(requireActivity(),order?.id?:"",chatOtherSideInfo)
         }
 
-    }
+    }*/
 
-    private fun loadNavigation(
+  /*  private fun loadNavigation(
         pickupLat: Double?,
         pickupLong: Double?,
         dropOffLat: Double?,
@@ -1724,7 +1724,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         }
 
     }
-
+*/
 
     private fun setStepsColors(@ColorRes colorId: Int) {
         step_view_order_process.state
