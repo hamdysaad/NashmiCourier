@@ -2,10 +2,12 @@ package com.mnasat.nashmi.courier.presentation.models
 
 import android.app.Activity
 import android.content.Context
+import android.graphics.drawable.Drawable
 import android.location.Location
 import android.os.Parcelable
 import android.view.View
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.google.gson.annotations.SerializedName
 import com.mnasat.nashmi.courier.presentation.utiles.PriceRanges.RangeA
@@ -380,6 +382,16 @@ open class OrderModel(
     open fun getOrderTitle(context: Context) = pickupLocationDetails
 
     open fun needInvoice() = false
+
+    open fun getOrderStepBtnText(context: Context?) =
+        context?.resources?.getStringArray(R.array.btn_arr_order_steps)
+            ?.get((orderStatus ?: OrderStatus.ASSIGNING_DRIVER) - 3)
+            ?.toString()
+
+    open fun getOrderStepTvText(context: Context?) =
+        context?.resources?.getStringArray(R.array.arr_order_steps)
+            ?.get(orderStatus ?: OrderStatus.ASSIGNING_DRIVER)
+            ?.toString()
 }
 
 

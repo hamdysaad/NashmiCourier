@@ -314,10 +314,10 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             Timber.e("ordersType ${order?.orderType}")
 
             //Set change btn text
-            setButtonAndContainerSteps(
-                (order?.orderStatus
-                    ?: OrderStateEnum.DriverAssigned.status) - 3
-            )
+//            setButtonAndContainerSteps(
+//                (order?.orderStatus
+//                    ?: OrderStateEnum.DriverAssigned.status) - 3
+//            )
         }
 
     }
@@ -328,10 +328,10 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             Timber.e("ordersType ${order?.orderType}")
 
             //Set change btn text
-            setButtonAndContainerSteps(
-                (order?.orderStatus
-                    ?: OrderStateEnum.DriverAssigned.status) - 3
-            )
+//            setButtonAndContainerSteps(
+//                (order?.orderStatus
+//                    ?: OrderStateEnum.DriverAssigned.status) - 3
+//            )
 
             selectColorsBasedOnOrderType(
                 R.drawable.order_process_international_orange_header,
@@ -347,10 +347,10 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     val orderSystemIntegrationViewHandler = object : OrderTypeView {
         override fun update(order: OrderModel?) {
             Timber.e("ordersType ${order?.orderType}")
-            setButtonAndContainerSteps(
-                (order?.orderStatus
-                    ?: OrderStateEnum.DriverAssigned.status) - 3
-            )
+//            setButtonAndContainerSteps(
+//                (order?.orderStatus
+//                    ?: OrderStateEnum.DriverAssigned.status) - 3
+//            )
             setIntegrationColors()
         }
 
@@ -360,10 +360,10 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     val orderSystemIntegrationSilent = object : OrderTypeView {
         override fun update(order: OrderModel?) {
             Timber.e("ordersType ${order?.orderType}")
-            setButtonAndContainerSteps(
-                (order?.orderStatus
-                    ?: OrderStateEnum.DriverAssigned.status) - 3
-            )
+//            setButtonAndContainerSteps(
+//                (order?.orderStatus
+//                    ?: OrderStateEnum.DriverAssigned.status) - 3
+//            )
             setIntegrationColors()
             ib_chat_driver_order_process.visibility = View.GONE
 
@@ -375,10 +375,10 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     val orderSystemIntegrationCashSilent = object : OrderTypeView {
         override fun update(order: OrderModel?) {
             Timber.e("ordersType ${order?.orderType}")
-            setButtonAndContainerSteps(
-                (order?.orderStatus
-                    ?: OrderStateEnum.DriverAssigned.status) - 3
-            )
+//            setButtonAndContainerSteps(
+//                (order?.orderStatus
+//                    ?: OrderStateEnum.DriverAssigned.status) - 3
+//            )
             setIntegrationColors()
             ib_chat_driver_order_process.visibility = View.GONE
 
@@ -411,12 +411,12 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             setStepsColors(R.color.dark_pink)
 
             /*Change order status text*/
-            setButtonAndContainerSteps(
-                (order?.orderStatus
-                    ?: OrderStateEnum.DriverAssigned.status) - 2,
-                R.array.arr_order_service_steps,
-                R.array.btn_arr_order_service_steps
-            )
+//            setButtonAndContainerSteps(
+//                (order?.orderStatus
+//                    ?: OrderStateEnum.DriverAssigned.status) - 2,
+//                R.array.arr_order_service_steps,
+//                R.array.btn_arr_order_service_steps
+//            )
 
         }
     }
@@ -436,10 +436,10 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
 
             //change btn text
-            setButtonAndContainerSteps(
-                (order?.orderStatus
-                    ?: OrderStateEnum.DriverAssigned.status) - 2
-            )
+//            setButtonAndContainerSteps(
+//                (order?.orderStatus
+//                    ?: OrderStateEnum.DriverAssigned.status) - 2
+//            )
         }
 
     }
@@ -460,10 +460,10 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             ) order?.storeReceivablesR?.toString() else "0"
 
             //Set change btn text
-            setButtonAndContainerSteps(
-                (order?.orderStatus
-                    ?: OrderStateEnum.DriverAssigned.status) - 3
-            )
+//            setButtonAndContainerSteps(
+//                (order?.orderStatus
+//                    ?: OrderStateEnum.DriverAssigned.status) - 3
+//            )
 
         }
 
@@ -485,10 +485,10 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             setStepsColors(R.color.dark_slate_blue)
 
             //Set change btn text
-            setButtonAndContainerSteps(
-                (order?.orderStatus
-                    ?: OrderStateEnum.DriverAssigned.status) - 3
-            )
+//            setButtonAndContainerSteps(
+//                (order?.orderStatus
+//                    ?: OrderStateEnum.DriverAssigned.status) - 3
+//            )
 
             hideStoreMapIcon()
         }
@@ -513,10 +513,10 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             setStepsColors(R.color.mountain_meadow)
 
             //Set change btn text
-            setButtonAndContainerSteps(
-                (order?.orderStatus
-                    ?: OrderStateEnum.DriverAssigned.status) - 3
-            )
+//            setButtonAndContainerSteps(
+//                (order?.orderStatus
+//                    ?: OrderStateEnum.DriverAssigned.status) - 3
+//            )
 
             hideStoreMapIcon()
         }
@@ -536,10 +536,10 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             setStepsColors(R.color.yellow_orange)
 
             //Set change btn text
-            setButtonAndContainerSteps(
+            /*setButtonAndContainerSteps(
                 (order?.orderStatus
                     ?: OrderStateEnum.DriverAssigned.status) - 3
-            )
+            )*/
 
 
         }
@@ -557,10 +557,10 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             binding.btnChangeStatus.background =
                 ContextCompat.getDrawable(requireContext(), R.drawable.process_order_bg_btn_orange)
             setStepsColors(R.color.jasper_2)
-            setButtonAndContainerSteps(
-                (order?.orderStatus
-                    ?: OrderStateEnum.DriverAssigned.status) - 3
-            )
+//            setButtonAndContainerSteps(
+//                (order?.orderStatus
+//                    ?: OrderStateEnum.DriverAssigned.status) - 3
+//            )
         }
 
     }
