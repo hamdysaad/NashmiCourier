@@ -447,6 +447,18 @@ Ask the customer to confirm receiving the order</string>
     <string name="you_cant_do_that">You can\'t do this, You have running orders</string>
     <string name="ready_for_receive_orders">Ready for receiving orders</string>
     <string name="you_cant_receive_orders">You can\'t receive orders</string>
-
+    <string name="your_rate_sent">Your rate sent successfully</string>
+    <string name="order_number_">Order No.#</string>
+    <string name="rate_your_order_from">Rate Your Order From</string>
+    <string name="enjoyed_your_order_please_let_us_know_how_your_experience_was_by_sharing_your_feedback">Enjoyed your Order! please let us know how your experience was by sharing your feedback.</string>
+    <string name="rate_shgardi_user">Rate Shgardi Driver</string>
+    <string name="share_your_experience">Share your experience</string>
+    <string name="order_no">Order No.</string>
+    <string name="share_exprience_details">Share details about your experience</string>
+    <string name="share_exprience_details_last_order">Share your experience on your last order from Shgardi</string>
+    <string name="add_review">Add Review</string>
+    <string name="tell_us_what_you_dislike">Tell us, What Do You Dislike?</string>
+    <string name="what_is_wrong_with_your_exprience">Tell Us, What is Wrong With Your Experience?</string>
+    <string name="required">required</string>
 </resources>
 

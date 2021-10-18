@@ -89,6 +89,7 @@ import com.mnasat.nashmi.courier.presentation.issueinvoice.IssueInvoiceActivity
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
+import com.mnasat.nashmi.courier.presentation.rate.RateActivity
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.settings.SettingsFragment
@@ -740,14 +741,18 @@ open class MainActivity : BaseActivity(),
                     drawerLayout.openDrawer(GravityCompat.START)
                 }
             }
-            ibNotification ->
+            ibNotification -> {
+
+                RateActivity.start(this)
+                return
+
                 if (navController.currentDestination?.id == R.id.bankAccountsFragment) {
                     startActivity(Intent(this, CreateBankAccountActivity::class.java))
                 } else {
                     Navigation.findNavController(this, R.id.my_nav_host_fragment)
                         .navigate(R.id.notificationsFragment, null, navOptions)
                 }
-
+            }
             ibBack -> onBackPressed()
 
         }

@@ -4,21 +4,27 @@
     <option name="filePathToZoomLevelMap">
       <map>
         <entry key="../../../../../../layout/custom_preview.xml" value="0.21944444444444444" />
+        <entry key="app/src/main/res/drawable/bg_btn_confirm.xml" value="0.240625" />
         <entry key="app/src/main/res/drawable/group_3338.xml" value="0.15648148148148147" />
         <entry key="app/src/main/res/drawable/ic_confirm_pay.xml" value="0.15648148148148147" />
         <entry key="app/src/main/res/drawable/ic_confirm_receive.xml" value="0.15648148148148147" />
         <entry key="app/src/main/res/drawable/ic_online_state.xml" value="0.240625" />
         <entry key="app/src/main/res/drawable/rounded_corner1.xml" value="0.23020833333333332" />
+        <entry key="app/src/main/res/drawable/star_empty.xml" value="0.23125" />
+        <entry key="app/src/main/res/drawable/star_rate_unselected.xml" value="0.23125" />
         <entry key="app/src/main/res/layout/activity_new_invoice.xml" value="0.25" />
         <entry key="app/src/main/res/layout/activity_order_details_running.xml" value="0.25" />
+        <entry key="app/src/main/res/layout/activity_rate.xml" value="0.2439516129032258" />
         <entry key="app/src/main/res/layout/close_order_toolbar.xml" value="0.22" />
         <entry key="app/src/main/res/layout/dialog_confirm_client_finish_order.xml" value="0.2171875" />
         <entry key="app/src/main/res/layout/dialog_payment_alert.xml" value="0.22" />
+        <entry key="app/src/main/res/layout/dialog_rate.xml" value="0.12407407407407407" />
         <entry key="app/src/main/res/layout/fragment_order_panel.xml" value="0.246875" />
         <entry key="app/src/main/res/layout/fragment_order_process.xml" value="0.2171875" />
         <entry key="app/src/main/res/layout/item_queue_order.xml" value="0.22447916666666667" />
         <entry key="app/src/main/res/layout/layout_no_orders_queue.xml" value="0.22447916666666667" />
         <entry key="app/src/main/res/layout/layout_not_connected.xml" value="0.21145833333333333" />
+        <entry key="app/src/main/res/layout/layout_rate_card.xml" value="0.5" />
         <entry key="app/src/main/res/layout/main_toolbar.xml" value="0.21145833333333333" />
         <entry key="app/src/main/res/layout/user_info_dialog_layout.xml" value="0.2171875" />
       </map>
@@ -70,7 +76,7 @@
       </value>
     </option>
   </component>
-  <component name="ProjectRootManager" version="2" languageLevel="JDK_11" project-jdk-name="11" project-jdk-type="JavaSDK">
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_11" default="true" project-jdk-name="11" project-jdk-type="JavaSDK">
     <output url="file://$PROJECT_DIR$/build/classes" />
   </component>
   <component name="ProjectType">
