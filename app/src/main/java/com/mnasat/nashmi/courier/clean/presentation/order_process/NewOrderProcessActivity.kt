@@ -206,7 +206,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBi
 
     private fun checkOrderIsNull(): Boolean {
         if (orderModel == null) {
-            doToast(this@NewOrderProcessActivity, getString(R.string.cant_cancel_order))
+            doToast(this@NewOrderProcessActivity, getString(R.string.something_went_wrong))
             onBackPressed()
             return true
         }

@@ -1367,7 +1367,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
 
     private fun assignOnClicks() {
-        ib_call_driver_order_process.setOnClickListener(this)
+        /*ib_call_driver_order_process.setOnClickListener(this)
         btnOrderDetails.setOnClickListener(this)
         ibIssueInvoice.setOnClickListener(this)
         ib_chat_driver_order_process.setOnClickListener(this)
@@ -1387,7 +1387,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         ivInfo.setOnClickListener(this)
         ivChatUser.setOnClickListener(this)
         ivCallUser.setOnClickListener(this)
-        ivCallStore.setOnClickListener(this)
+        ivCallStore.setOnClickListener(this)*/
 
     }
 
@@ -1424,7 +1424,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             btnChangeStatus -> {
                 onChangeBtnClick()
             }
-            btnOrderDetails -> navigateToOrderDetailsActivity(orderProcessViewModel.orderModel?.id)
+            //btnOrderDetails -> navigateToOrderDetailsActivity(orderProcessViewModel.orderModel?.id)
             tvLocationName -> handleVisibilityRelatedToSlider()
             ivFloatingButton -> {
                 handleSlider()
@@ -1440,10 +1440,10 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
             }
 
-            CLcancelOrder -> {
+           /* CLcancelOrder -> {
                 val order = orderProcessViewModel.orderModel
                 cancelOrder(order)
-            }
+            }*/
 
             ibIssueInvoice -> {
                 val order = orderProcessViewModel.orderModel
@@ -1491,7 +1491,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 makeCallInFragment(this.requireActivity(), "" + order?.buyerInfo?.phoneNumber, this)
             }
 
-            linearClientGoogleMap -> {
+            /*linearClientGoogleMap -> {
 
                 val order = orderProcessViewModel.orderModel
 
@@ -1502,9 +1502,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                     order?.dropOffLocation?.latitude,
                     order?.dropOffLocation?.longitude
                 )
-            }
+            }*/
 
-            linearStoreGoogleMap -> {
+            /*linearStoreGoogleMap -> {
                 val order = orderProcessViewModel.orderModel
                 getCurrentLocation {
                     if (!isAdded || isDetached) return@getCurrentLocation
@@ -1517,7 +1517,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                         order?.pickupLocation?.longitude
                     )
                 }
-            }
+            }*/
 
         }
     }
