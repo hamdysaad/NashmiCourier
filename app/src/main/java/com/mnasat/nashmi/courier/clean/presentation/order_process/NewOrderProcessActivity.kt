@@ -7,6 +7,8 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.databinding.ObservableField
 import androidx.lifecycle.lifecycleScope
+import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
+import base.shgardi.basestructure.domain.entities.OtherSideLocation
 import base.shgardi.basestructure.huawei.map_handler.IShgardiMap
 import base.shgardi.basestructure.huawei.map_handler.ShgardiMapFragment
 import base.shgardi.basestructure.huawei.map_handler.ShgardiOnMapReadyCallback
@@ -243,6 +245,40 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBi
         ClickUtills.canClick {
             IssueInvoiceActivity.navigateToPutPriceFragment(startForResult, this, orderModel?.id)
         }
+    }
+
+     fun navigateToEitherWhatsappOrChat() {
+
+        ClickUtills.canClick {
+            if (orderModel?.orderType == com.mnasat.nashmi.courier.presentation.utiles.OrderType.INTEGRATION.type) {
+                goToWhatsappIfNotInContacts(
+                    this@NewOrderProcessActivity,
+                    orderModel?.buyerInfo?.phoneNumber
+                )
+            } else
+                navigateToChat()
+        }
+    }
+
+    private fun navigateToChat() {
+
+        checkInternetConnection {
+
+            val order = orderModel
+            val chatOtherSideInfo = ChatOtherSideInfo(
+                order?.buyerInfo?.fullName ?: "", order?.buyerInfo?.phoneNumber ?: "",
+                OtherSideLocation(
+                    order?.dropOffLocation?.latitude ?: 0.0,
+                    order?.dropOffLocation?.longitude
+                )
+            )
+            base.shgardi.basestructure.presentation.chat.ChatActivity.start(
+                this,
+                order?.id ?: "",
+                chatOtherSideInfo
+            )
+        }
+
     }
 
 }

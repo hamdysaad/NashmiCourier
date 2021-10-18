@@ -1445,11 +1445,11 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 cancelOrder(order)
             }*/
 
-            ibIssueInvoice -> {
+           /* ibIssueInvoice -> {
                 val order = orderProcessViewModel.orderModel
                 navigatToPutPriceFragment(order ?: return)
             }
-
+**/
             btn_detect_location -> animateToAvailableMarkers()
 
             CLComplain -> {
