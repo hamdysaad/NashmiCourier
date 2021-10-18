@@ -743,7 +743,9 @@ open class MainActivity : BaseActivity(),
             }
             ibNotification -> {
 
-                RateActivity.start(this)
+                RateActivity.start(this, OrderModel().apply {
+
+                })
                 return
 
                 if (navController.currentDestination?.id == R.id.bankAccountsFragment) {
@@ -1145,22 +1147,7 @@ open class MainActivity : BaseActivity(),
     }
 
     fun showDialogRating(order: OrderModel?) {
-        checkInternetConnection {
-
-            val rateDialog = RateDialog()
-
-            val username = order?.buyerInfo?.fullName
-
-            val userProfileImage = order?.buyerInfo?.profilePictureUrl
-
-            rateDialog.showDialog(this, username ?: "", userProfileImage
-                ?: "", object : RateDialog.RateDialogListener {
-                override fun onSendRate(rateInfo: RateInfo) {
-                    callRateUser(rateInfo)
-                }
-            })
-
-        }
+        RateActivity.start(this, order)
     }
 
     fun navigateToChat(orderId: String) {
