@@ -1019,9 +1019,9 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             }
         })
 
-        orderProcessViewModel.storePickupConfirmationListener.observe(viewLifecycleOwner, {
+        /*orderProcessViewModel.storePickupConfirmationListener.observe(viewLifecycleOwner, {
             orderProcessViewModel.refreshOrder()
-        })
+        })*/
 
         orderProcessViewModel.storeNotConfirmedPickupListener.observe(viewLifecycleOwner, {
             confirmOrderFromPartnerDialog?.showDialog(

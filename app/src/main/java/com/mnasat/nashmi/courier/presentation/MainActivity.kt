@@ -21,6 +21,7 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.annotation.IdRes
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.os.bundleOf
 import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.lifecycle.MutableLiveData
@@ -109,7 +110,6 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 import ru.nikartm.support.ImageBadgeView
 import timber.log.Timber
 import kotlin.coroutines.CoroutineContext
-
 
 
 open class MainActivity : BaseActivity(),
@@ -326,7 +326,7 @@ open class MainActivity : BaseActivity(),
 //                    NOTIFICATION_TYPE,
 //                    FastSave.getInstance().getString(NOTIFICATION_TYPE, "")
 //                )
-                ChatActivity.start(this,orderId ,ChatOtherSideInfo())
+                ChatActivity.start(this, orderId, ChatOtherSideInfo())
 
             }
             NotificationPrefs.clear()
@@ -615,6 +615,7 @@ open class MainActivity : BaseActivity(),
         try {
 
             registerRefreshOrderPanelBroadcast(true)
+            registerShowDialogRating(true)
             registerCurrentOrdersBroadcast(true)
 
             registerBroadcastUpdateWallet()
@@ -633,6 +634,21 @@ open class MainActivity : BaseActivity(),
                 .registerReceiver(
                     mSocketLocationUpdated, IntentFilter(UPDATE_LOCATION)
                 )
+
+        } catch (ex: Exception) {
+            ex.printStackTrace()
+        }
+
+    }
+
+    private fun registerShowDialogRating(b: Boolean) {
+
+        try {
+
+            if (b)
+                registerReceiver(showDialogRatingBroadcast, IntentFilter(showDialogRatingAction))
+            else
+                unregisterReceiver(showDialogRatingBroadcast)
 
         } catch (ex: Exception) {
             ex.printStackTrace()
@@ -1159,8 +1175,12 @@ open class MainActivity : BaseActivity(),
 
     fun navigateToChat(orderId: String) {
 
-        val chatOtherSideInfo =ChatOtherSideInfo(name = profilePref.getUserInfo().name?:"",phone =  profilePref.getUserInfo().phoneNumber?:"",userType = UserType.DRIVER)
-        ChatActivity.start(this,orderId,chatOtherSideInfo)
+        val chatOtherSideInfo = ChatOtherSideInfo(
+            name = profilePref.getUserInfo().name ?: "",
+            phone = profilePref.getUserInfo().phoneNumber ?: "",
+            userType = UserType.DRIVER
+        )
+        ChatActivity.start(this, orderId, chatOtherSideInfo)
 
 //        navController.navigate(R.id.chat_graph, Bundle().apply {
 //            putString(ORDER_ID, id)
@@ -1331,7 +1351,13 @@ open class MainActivity : BaseActivity(),
             fetchOrderQueue(filter)
         }
     }
-
+    val showDialogRatingBroadcast = object : BroadcastReceiver() {
+        override fun onReceive(p0: Context?, p1: Intent?) {
+            Timber.e("onReceive ${p1?.getIntExtra(EXTRA_ORDER_FILTER, OrdersFilter.NEARBY)}")
+            val order: OrderModel? = p1?.extras?.get(orderModel) as OrderModel?
+            showDialogRating(order)
+        }
+    }
     val refreshCurrentOrdersBroadcast = object : BroadcastReceiver() {
         override fun onReceive(p0: Context?, p1: Intent?) {
             refreshCurrentOrders()
@@ -1384,6 +1410,8 @@ open class MainActivity : BaseActivity(),
 
         const val refreshCurrentOrdersAction = "refresh_current_orders__action"
         const val refreshOrderPanelAction = "refresh_order_panel_action"
+        const val showDialogRatingAction = "show_dialog_rating_action"
+        const val orderModel = "order_model"
         const val EXTRA_ORDER_FILTER = "extra_order_filter"
 
         fun sendRefreshOrderPanelBoradCast(
@@ -1392,6 +1420,14 @@ open class MainActivity : BaseActivity(),
         ) {
             context?.sendBroadcast(Intent(refreshOrderPanelAction).apply {
                 putExtra(EXTRA_ORDER_FILTER, orderFilter)
+            })
+        }
+        fun sendShowDialogRatingAction(
+            context: Context?,
+            order:OrderModel?
+        ) {
+            context?.sendBroadcast(Intent(showDialogRatingAction).apply {
+                putExtras(bundleOf(orderModel to order))
             })
         }
 

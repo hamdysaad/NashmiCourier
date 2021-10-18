@@ -62,6 +62,6 @@ val viewModelModule = module {
     viewModel { SplashActivityViewModel(get(), get(), get(), get()) }
     viewModel { UpdateProfileViewModel(get()) }
     viewModel { FinalChangePhoneViewModel(get(), get()) }
-    viewModel{NewOrderProcessViewModel(get(), get())}
+    viewModel{NewOrderProcessViewModel(get(), get(), get())}
 
 }

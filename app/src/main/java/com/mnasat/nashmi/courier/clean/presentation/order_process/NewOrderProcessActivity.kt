@@ -4,9 +4,17 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import androidx.databinding.ObservableField
+import androidx.lifecycle.lifecycleScope
+import base.shgardi.basestructure.huawei.map_handler.IShgardiMap
+import base.shgardi.basestructure.huawei.map_handler.ShgardiMapFragment
+import base.shgardi.basestructure.huawei.map_handler.ShgardiOnMapReadyCallback
+import com.google.android.gms.maps.GoogleMap
+import com.google.android.gms.maps.OnMapReadyCallback
+import com.google.android.gms.maps.SupportMapFragment
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityNewOrderProcessBinding
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
+import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.cancelorder.CancelOrderDialog
 import com.mnasat.nashmi.courier.presentation.models.OrderCancelReason
@@ -15,9 +23,12 @@ import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 import com.mnasat.nashmi.courier.presentation.utiles.EXTRA_ORDER_ID
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import kotlinx.coroutines.flow.collectLatest
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBinding>() {
+
+    private var map: IShgardiMap? = null
 
     private val orderProcessViewModel by viewModel<NewOrderProcessViewModel>()
 
@@ -32,6 +43,8 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBi
 
     override fun initUI(savedInstanceState: Bundle?) {
 
+        initMap()
+
         val orderId: String? = intent?.getStringExtra(EXTRA_ORDER_ID)
 
         orderProcessViewModel.getOrderDetails(orderId)
@@ -44,7 +57,48 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBi
             orderStatusBtnObs.set(it?.getOrderStepBtnText(this@NewOrderProcessActivity))
             orderStatusTextObs.set(it?.getOrderStepTvText(this@NewOrderProcessActivity))
         }
+
+        lifecycleScope.launchWhenStarted {
+            orderProcessViewModel.channelFlow.collectLatest { event ->
+                when(event){
+                    NewOrderProcessViewModel.OrderProcessEvent.OrderFinished -> {
+                        finishOrder()
+                    }
+                }
+            }
+        }
+
+
         binding?.activity = this@NewOrderProcessActivity
+    }
+
+    private fun finishOrder() {
+        MainActivity.sendShowDialogRatingAction(this@NewOrderProcessActivity, orderModel)
+        onBackPressed()
+    }
+
+    private fun initMap() {
+        val mapFragment =
+            supportFragmentManager.findFragmentById(R.id.fragment_map_order_process) as? ShgardiMapFragment
+        mapFragment?.getMapAsync(object : ShgardiOnMapReadyCallback {
+            override fun onMapReady(iMyMap: IShgardiMap) {
+
+                map = iMyMap
+
+                map?.uiSettingsIsRotateGesturesEnabled = false
+                map?.uiSettingsIsCompassEnabled(false)
+
+                try {
+
+                    // todo observe liveData
+
+                   // observeLiveData()
+
+                } catch (e: Exception) {
+                }
+            }
+
+        })
     }
 
     override val layoutRes: Int
@@ -70,53 +124,53 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBi
     }
 
     fun showCurrentToPickup() {
-       ClickUtills.canClick {
-           getCurrentLocation { location ->
-               location ?: return@getCurrentLocation
-               checkInternetConnection {
-                   orderModel?.showCurrentToPickup(this@NewOrderProcessActivity, location)
-               }
-           }
-       }
+        ClickUtills.canClick {
+            getCurrentLocation { location ->
+                location ?: return@getCurrentLocation
+                checkInternetConnection {
+                    orderModel?.showCurrentToPickup(this@NewOrderProcessActivity, location)
+                }
+            }
+        }
     }
 
     fun cancelOrder() {
 
-       ClickUtills.canClick {
-           try {
+        ClickUtills.canClick {
+            try {
 
-               if (checkOrderIsNull())
-                   return@canClick
+                if (checkOrderIsNull())
+                    return@canClick
 
 
-               checkInternetConnection {
-                   val cancelOrderDialog = CancelOrderDialog()
-                   cancelOrderDialog.showDialog(
-                       this@NewOrderProcessActivity,
-                       object : CancelOrderDialog.ConfirmOrderCanclationListener {
+                checkInternetConnection {
+                    val cancelOrderDialog = CancelOrderDialog()
+                    cancelOrderDialog.showDialog(
+                        this@NewOrderProcessActivity,
+                        object : CancelOrderDialog.ConfirmOrderCanclationListener {
 
-                           override fun onConfirm(reason: OrderCancelReason, extra: String?) {
+                            override fun onConfirm(reason: OrderCancelReason, extra: String?) {
 
-                               orderProcessViewModel.cancelOrderBySocket(CancelOrderModel().apply {
-                                   orderId = orderModel?.id
-                                   if (!extra.isNullOrEmpty()) cancellationReasonDesc = extra
-                                   cancellationReasonId = "" + reason.id
+                                orderProcessViewModel.cancelOrderBySocket(CancelOrderModel().apply {
+                                    orderId = orderModel?.id
+                                    if (!extra.isNullOrEmpty()) cancellationReasonDesc = extra
+                                    cancellationReasonId = "" + reason.id
 
-                               })
+                                })
 
-                           }
-                       },
-                       orderModel?.getOrderTypeEnum()?.type ?: OrderType.FOOD,
-                       orderModel?.orderStatus
-                   )
+                            }
+                        },
+                        orderModel?.getOrderTypeEnum()?.type ?: OrderType.FOOD,
+                        orderModel?.orderStatus
+                    )
 
-               }
+                }
 
-           } catch (ex: java.lang.Exception) {
-               ex.printStackTrace()
-               onBackPressed()
-           }
-       }
+            } catch (ex: java.lang.Exception) {
+                ex.printStackTrace()
+                onBackPressed()
+            }
+        }
 
     }
 
