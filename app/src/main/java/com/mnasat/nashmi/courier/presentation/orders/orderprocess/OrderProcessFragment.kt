@@ -1798,23 +1798,23 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         tv_number_of_messages_chat_order_process.text = "0"
     }
 
-    override fun onAttach(activity: Context) {
-        super.onAttach(activity)
-        try {
-
-            if (activity is MainActivity)
-                mainActivity = activity
-            mainActivity?.hideNotificationIcon()
-
-        } catch (e: ClassCastException) {
-//            throw ClassCastException(activity.toString() + " must implement OnOrderProcessFragmentInteract")
-        }
-    }
-
-    override fun onDetach() {
-        super.onDetach()
-        //  mainActivity?.showNotificationIcon()
-    }
+//    override fun onAttach(activity: Context) {
+//        super.onAttach(activity)
+//        try {
+//
+//            if (activity is MainActivity)
+//                mainActivity = activity
+//            mainActivity?.hideNotificationIcon()
+//
+//        } catch (e: ClassCastException) {
+////            throw ClassCastException(activity.toString() + " must implement OnOrderProcessFragmentInteract")
+//        }
+//    }
+//
+//    override fun onDetach() {
+//        super.onDetach()
+//        //  mainActivity?.showNotificationIcon()
+//    }
 
 
     @SuppressLint("MissingSuperCall")
@@ -1864,15 +1864,15 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
 
-    override fun onStop() {
-        super.onStop()
-        stopLocationUpdates()
-    }
-
-    override fun onDestroy() {
-        super.onDestroy()
-        stopLocationUpdates()
-    }
+//    override fun onStop() {
+//        super.onStop()
+//        stopLocationUpdates()
+//    }
+//
+//    override fun onDestroy() {
+//        super.onDestroy()
+//        stopLocationUpdates()
+//    }
 
     override fun changeStatus(id: Int) {
 

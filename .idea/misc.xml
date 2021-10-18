@@ -11,6 +11,7 @@
         <entry key="app/src/main/res/layout/order_process_courier_actions.xml" value="0.5" />
         <entry key="app/src/main/res/layout/order_process_details.xml" value="0.33" />
         <entry key="app/src/main/res/layout/order_process_direction.xml" value="0.33" />
+        <entry key="app/src/main/res/layout/system_integration_order_proccess_layout.xml" value="0.27309782608695654" />
       </map>
     </option>
   </component>
