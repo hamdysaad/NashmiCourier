@@ -50,6 +50,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBi
         val orderId: String? = intent?.getStringExtra(EXTRA_ORDER_ID)
 
         orderProcessViewModel.getOrderDetails(orderId)
+
         orderProcessViewModel.orderModelLD.observe(this@NewOrderProcessActivity) {
             if (checkOrderIsNull())
                 return@observe
@@ -58,6 +59,9 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBi
             showInvoiceBtnObs.set(it?.needInvoice())
             orderStatusBtnObs.set(it?.getOrderStepBtnText(this@NewOrderProcessActivity))
             orderStatusTextObs.set(it?.getOrderStepTvText(this@NewOrderProcessActivity))
+
+            binding?.activity = this@NewOrderProcessActivity
+
         }
 
         lifecycleScope.launchWhenStarted {
@@ -96,7 +100,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBi
         }
 
 
-        binding?.activity = this@NewOrderProcessActivity
     }
 
     private fun finishOrder() {

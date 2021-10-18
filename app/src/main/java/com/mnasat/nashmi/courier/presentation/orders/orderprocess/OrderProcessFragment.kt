@@ -1193,28 +1193,28 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             }
         })
 
-        orderProcessViewModel.isStoreCanceled.observe(viewLifecycleOwner, Observer {
-            if (it != null) {
-                orderProcessViewModel.orderModel?.let { order ->
-                    if (order.id == it) {
-                        doToast(requireContext(), getString(R.string.order_canceled_from_store))
-                        orderCenceled()
-                    }
-                }
-            }
-        })
-
-
-        orderProcessViewModel.closeOrderBySystem.observe(viewLifecycleOwner, Observer {
-            if (it != null) {
-                orderProcessViewModel.orderModel?.let { order ->
-                    if (order.id == it) {
-                        doToast(requireContext(), getString(R.string.order_cancelled_by_system))
-                        finishOrder(order)
-                    }
-                }
-            }
-        })
+//        orderProcessViewModel.isStoreCanceled.observe(viewLifecycleOwner, Observer {
+//            if (it != null) {
+//                orderProcessViewModel.orderModel?.let { order ->
+//                    if (order.id == it) {
+//                        doToast(requireContext(), getString(R.string.order_canceled_from_store))
+//                        orderCenceled()
+//                    }
+//                }
+//            }
+//        })
+//
+//
+//        orderProcessViewModel.closeOrderBySystem.observe(viewLifecycleOwner, Observer {
+//            if (it != null) {
+//                orderProcessViewModel.orderModel?.let { order ->
+//                    if (order.id == it) {
+//                        doToast(requireContext(), getString(R.string.order_cancelled_by_system))
+//                        finishOrder(order)
+//                    }
+//                }
+//            }
+//        })
 
         orderProcessViewModel.cancelOrderBySocket.observe(viewLifecycleOwner, Observer {
             if (!isAdded || isDetached) return@Observer
@@ -1321,17 +1321,17 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             onChangeDriverLocation(it)
         }
 
-        if (orderId != null) {
+       /* if (orderId != null) {
             orderProcessViewModel.initializeOrder(orderId)
         } else {
             showOrderNotFoundError()
             activity?.onBackPressed()
-        }
+        }*/
 
 
-        val mapFragment =
+        /*val mapFragment =
             childFragmentManager.findFragmentById(R.id.fragment_map_order_process) as? ShgardiMapFragment
-        mapFragment?.getMapAsync(this)
+        mapFragment?.getMapAsync(this)*/
 
         //observeLiveData()
 

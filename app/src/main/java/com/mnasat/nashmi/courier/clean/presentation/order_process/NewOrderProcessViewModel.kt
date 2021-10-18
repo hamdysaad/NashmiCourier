@@ -37,6 +37,9 @@ class NewOrderProcessViewModel(
     private val orderDropOffUpdated = signalRService.orderDropOffUpdated
     private val isDriverChanged = signalRService.driverChanged
 
+    var isOrderCanceled = signalRService.orderedCanceled
+    var isStoreCanceled = signalRService.storeOrderCanceled
+    var closeOrderBySystem = signalRService.closeOrderBySystem
 
     private val channel = Channel<OrderProcessEvent>()
     val channelFlow = channel.receiveAsFlow()
@@ -63,7 +66,8 @@ class NewOrderProcessViewModel(
 
             storeNotConfirmedPickupListener.asFlow().collectLatest {
                 it ?: return@collectLatest
-                channel.send(OrderProcessEvent.StoreNotConfirmedPickup)
+                if (it["orderId"].asString == orderModelLD.value?.id)
+                    channel.send(OrderProcessEvent.StoreNotConfirmedPickup)
             }
 
             orderDropOffUpdated.asFlow().collectLatest {
@@ -74,6 +78,18 @@ class NewOrderProcessViewModel(
             }
 
             isDriverChanged.asFlow().collectLatest {
+                it ?: return@collectLatest
+                if (orderModelLD.value?.id == it.orEmpty()) {
+                    channel.send(OrderProcessEvent.OrderCanceled)
+                }
+            }
+            isStoreCanceled . asFlow ().collectLatest {
+                it ?: return@collectLatest
+                if (orderModelLD.value?.id == it.orEmpty()) {
+                    channel.send(OrderProcessEvent.OrderCanceled)
+                }
+            }
+            closeOrderBySystem . asFlow ().collectLatest {
                 it ?: return@collectLatest
                 if (orderModelLD.value?.id == it.orEmpty()) {
                     channel.send(OrderProcessEvent.OrderCanceled)
@@ -109,6 +125,6 @@ class NewOrderProcessViewModel(
         object OrderFinished : OrderProcessEvent()
         object RefreshOrder : OrderProcessEvent()
         object StoreNotConfirmedPickup : OrderProcessEvent()
-        object OrderCanceled: OrderProcessEvent()
+        object OrderCanceled : OrderProcessEvent()
     }
 }
