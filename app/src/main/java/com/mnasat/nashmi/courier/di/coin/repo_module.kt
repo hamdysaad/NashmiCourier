@@ -28,6 +28,8 @@ val repoModule = module {
     single<com.mnasat.nashmi.courier.clean.domain.repositories.OrderProcessRepo> {
         OrderProcessRepoImpl(
             get(),
+            get(),
+            get(),
             get()
         )
     }
