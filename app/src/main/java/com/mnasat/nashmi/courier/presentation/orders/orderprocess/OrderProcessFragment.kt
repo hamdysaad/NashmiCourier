@@ -1419,7 +1419,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     override fun onClick(v: View?) {
         when (v) {
-            ivInfo -> ClientWalletInfoDialog(requireContext()).showDialog()
+           // ivInfo -> ClientWalletInfoDialog(requireContext()).showDialog()
 
             btnChangeStatus -> {
                 onChangeBtnClick()

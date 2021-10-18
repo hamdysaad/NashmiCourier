@@ -20,12 +20,11 @@ import com.mnasat.nashmi.courier.presentation.cancelorder.CancelOrderDialog
 import com.mnasat.nashmi.courier.presentation.dialog.ClientWalletInfoDialog
 import com.mnasat.nashmi.courier.presentation.dialog.ConfirmOrderFromPartnerDialog
 import com.mnasat.nashmi.courier.presentation.dialog.OrderAlertConfirmOrderDialog
+import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsActivity
 import com.mnasat.nashmi.courier.presentation.models.OrderCancelReason
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderType
-import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
-import com.mnasat.nashmi.courier.presentation.utiles.EXTRA_ORDER_ID
-import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.coroutines.flow.collectLatest
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
@@ -217,6 +216,15 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBi
     fun showClientWalletInfo(){
         ClickUtills.canClick {
             ClientWalletInfoDialog(this@NewOrderProcessActivity).showDialog()
+        }
+    }
+
+    fun navigateToOrderDetails(){
+        ClickUtills.canClick {
+            startActivity(
+                Intent(this, OrderDetailsActivity::class.java).putExtra(ORDER_ID, orderModel?.id)
+                    .putExtra(IS_RUNNING, true)
+            )
         }
     }
 
