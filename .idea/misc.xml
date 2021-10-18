@@ -7,6 +7,7 @@
         <entry key="app/src/main/res/drawable/group_3338.xml" value="0.15648148148148147" />
         <entry key="app/src/main/res/drawable/ic_confirm_pay.xml" value="0.15648148148148147" />
         <entry key="app/src/main/res/drawable/ic_confirm_receive.xml" value="0.15648148148148147" />
+        <entry key="app/src/main/res/drawable/ic_online_state.xml" value="0.240625" />
         <entry key="app/src/main/res/drawable/rounded_corner1.xml" value="0.23020833333333332" />
         <entry key="app/src/main/res/layout/activity_new_invoice.xml" value="0.25" />
         <entry key="app/src/main/res/layout/activity_order_details_running.xml" value="0.25" />
@@ -15,6 +16,10 @@
         <entry key="app/src/main/res/layout/dialog_payment_alert.xml" value="0.22" />
         <entry key="app/src/main/res/layout/fragment_order_panel.xml" value="0.246875" />
         <entry key="app/src/main/res/layout/fragment_order_process.xml" value="0.2171875" />
+        <entry key="app/src/main/res/layout/item_queue_order.xml" value="0.22447916666666667" />
+        <entry key="app/src/main/res/layout/layout_no_orders_queue.xml" value="0.22447916666666667" />
+        <entry key="app/src/main/res/layout/layout_not_connected.xml" value="0.21145833333333333" />
+        <entry key="app/src/main/res/layout/main_toolbar.xml" value="0.21145833333333333" />
         <entry key="app/src/main/res/layout/user_info_dialog_layout.xml" value="0.2171875" />
       </map>
     </option>
