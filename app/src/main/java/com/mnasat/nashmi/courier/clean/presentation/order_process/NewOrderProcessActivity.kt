@@ -36,7 +36,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBi
         val orderId: String? = intent?.getStringExtra(EXTRA_ORDER_ID)
 
         orderProcessViewModel.getOrderDetails(orderId)
-        orderProcessViewModel.orderModelLD.observe(this@NewOrderProcessActivity){
+        orderProcessViewModel.orderModelLD.observe(this@NewOrderProcessActivity) {
             it ?: onBackPressed()
             // todo handle different order types
             showInvoiceBtnObs.set(it?.needInvoice())
@@ -74,15 +74,13 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBi
 
     }
 
-     fun cancelOrder() {
+    fun cancelOrder() {
 
         try {
 
-            if (orderModel == null) {
-                doToast(this@NewOrderProcessActivity, getString(R.string.cant_cancel_order))
-                onBackPressed()
+            if (checkOrderNotNull())
                 return
-            }
+
 
             checkInternetConnection {
                 val cancelOrderDialog = CancelOrderDialog()
@@ -112,6 +110,15 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBi
             onBackPressed()
         }
 
+    }
+
+    fun checkOrderNotNull(): Boolean {
+        if (orderModel == null) {
+            doToast(this@NewOrderProcessActivity, getString(R.string.cant_cancel_order))
+            onBackPressed()
+            return true
+        }
+        return false
     }
 
 }
