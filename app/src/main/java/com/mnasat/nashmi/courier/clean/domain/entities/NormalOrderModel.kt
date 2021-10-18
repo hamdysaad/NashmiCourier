@@ -17,4 +17,10 @@ class NormalOrderModel: OrderModel(), Serializable, Parcelable {
         return false
     }
 
+    override fun hideCancelOrder(): Boolean {
+        if((price ?: 0 )!= -1)
+            return true
+        return super.hideCancelOrder()
+    }
+
 }

@@ -5,10 +5,15 @@
     <data>
 
         <variable
+            name="viewModel"
+            type="com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessViewModel" />
+
+        <variable
             name="activity"
             type="com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity" />
 
         <import type="android.view.View" />
+        <import type="android.content.Context"/>
 
     </data>
 
@@ -25,7 +30,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:onClick="@{()-> activity.cancelOrder()}"
-            android:visibility="@{activity.showCancelButtonObs ? View.VISIBLE : View.GONE}">
+            android:visibility="@{viewModel.orderModelLD.hideCancelOrder()? View.GONE : View.VISIBLE}">
 
             <TextView
                 android:id="@+id/tvCancelOrder"

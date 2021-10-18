@@ -108,7 +108,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         }
     }
 
-    private fun checkIfInvoiceIssuedUpdateToPickUp(order: OrderModel?) {
+   /* private fun checkIfInvoiceIssuedUpdateToPickUp(order: OrderModel?) {
         when (order?.orderType) {
             OrderType.NORMAL.type, OrderType.GROCERY.type, OrderType.PHARMACY.type -> {
                 if (order.priceR != -1.0) {
@@ -118,7 +118,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 }
             }
         }
-    }
+    }*/
 
 
     /*Order Pickup 4*/
@@ -1053,7 +1053,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                         return@Observer
                     }
 
-                    checkIfInvoiceIssuedUpdateToPickUp(it?.data?.orderModel)
+                 //   checkIfInvoiceIssuedUpdateToPickUp(it?.data?.orderModel)
 
                     updateOrderStateView(it.data)
 

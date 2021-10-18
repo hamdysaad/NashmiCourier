@@ -28,6 +28,8 @@ class NewOrderProcessViewModel(
     private val showPartnerConfirmedModeUseCase: ShowPartnerConfirmedModeUseCase,
     private val signalRService: SignalRService
 ) : ViewModel() {
+
+
     val orderModelLD = MutableLiveData<OrderModel?>()
 
 

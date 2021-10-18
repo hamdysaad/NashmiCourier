@@ -394,6 +394,8 @@ open class OrderModel(
             ?.toString()
 
     open fun updateOrderStatusIfInvoiceIssued() = false
+
+    open fun hideCancelOrder() = orderStatus ?: 0 >= OrderStateEnum.PICKUP.status
 }
 
 
