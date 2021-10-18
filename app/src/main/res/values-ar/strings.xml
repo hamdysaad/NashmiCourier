@@ -45,7 +45,7 @@
     <string name="apply_tawakkalna">قدم على توكلنا</string>
     <string name="id_number">رقم الهوية</string>
     <string name="incorrect_phone_number">رقم الهاتف غير صحيح</string>
-    <string name="connected">متصل الان</string>
+    <string name="connected">انت الان متصل</string>
     <string name="not_connected">غير متصل</string>
     <!--    <string name="km">Km</string>-->
 
@@ -474,5 +474,8 @@
     <string name="you_not_pay_to_store">"لا يتطلب دفع اى مبلغ الى المتجر "</string>
     <string name="wating_client_confirm_order">بانتظار تاكيد الاستلام من العميل</string>
     <string name="ask_user_pay_order">اطلب من العميل تاكيد الدفع</string>
+    <string name="you_cant_do_that">لا يمكنك القيام بذلك ، لديك طلب جارى</string>
+    <string name="ready_for_receive_orders">جاهز لاستقبال الطلبات</string>
+    <string name="you_cant_receive_orders">لا يمكنك استقبال الطلبات</string>
 
 </resources>

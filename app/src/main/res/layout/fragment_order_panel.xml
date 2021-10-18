@@ -11,16 +11,16 @@
             android:id="@+id/orderPanelCotainer"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toTopOf="@+id/frameLayout">
+            app:layout_constraintBottom_toTopOf="@+id/frameLayout"
+            app:layout_constraintTop_toTopOf="parent">
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/orderPanelContent"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_marginTop="0dp"
-                android:layoutDirection="ltr"
-                android:background="@color/white">
+                android:background="@color/white"
+                android:layoutDirection="ltr">
 
                 <TextView
                     android:id="@+id/tvNearby"
@@ -81,11 +81,11 @@
                             android:layout_gravity="center"
                             android:background="@drawable/snow_top_cornered_bg"
                             android:padding="0dp"
-                            tools:listitem="@layout/item_queue_order"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent">
+                            app:layout_constraintTop_toTopOf="parent"
+                            tools:listitem="@layout/item_queue_order">
 
                         </androidx.recyclerview.widget.RecyclerView>
 
@@ -101,25 +101,26 @@
         <!--Connected Switch btn layout-->
         <FrameLayout
             android:id="@+id/frameLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toStartOf="parent"
 
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toStartOf="parent">
+
             <androidx.cardview.widget.CardView
-                android:layout_marginTop="4dp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="-30dp"
                 app:cardCornerRadius="30dp"
                 app:cardElevation="16dp"
-                android:layout_marginBottom="-30dp"
 
 
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                >
+                app:layout_constraintStart_toStartOf="parent">
+
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/driverOnOrOffContainer"
                     android:layout_width="match_parent"
@@ -134,16 +135,15 @@
 
 
                     <TextView
-                        android:paddingStart="8dp"
-                        android:paddingEnd="8dp"
-                        android:paddingTop="4dp"
-                        android:paddingBottom="4dp"
-                        android:id="@+id/textView5"
+                        android:id="@+id/tvConnected"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:paddingStart="8dp"
+                        android:paddingTop="4dp"
+                        android:paddingEnd="8dp"
+                        android:paddingBottom="4dp"
                         android:text="@string/connected"
                         android:textColor="@color/paynegrey"
-                        android:background="@drawable/rounded_bg_white_smoke"
                         android:textSize="18sp"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
@@ -152,17 +152,17 @@
                         app:layout_constraintTop_toTopOf="parent" />
 
                     <TextView
-                        android:paddingStart="8dp"
-                        android:paddingEnd="8dp"
-                        android:paddingTop="4dp"
-                        android:paddingBottom="4dp"
-                        android:background="@drawable/rounded_bg_white_smoke"
-                        android:id="@+id/textView6"
+                        android:id="@+id/tvNotConnected"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:paddingStart="8dp"
+                        android:paddingTop="4dp"
+                        android:maxWidth="130dp"
+                        android:paddingEnd="8dp"
+                        android:paddingBottom="4dp"
                         android:text="@string/not_connected"
                         android:textColor="@color/paynegrey"
-                        android:textSize="18sp"
+                        android:textSize="14sp"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toStartOf="@+id/toggleSwitch"
                         app:layout_constraintHorizontal_bias="0.5"
@@ -192,9 +192,6 @@
         </FrameLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-
 
 
 </layout>

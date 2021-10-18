@@ -65,12 +65,35 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
         initSwitchBtn()
 
+        initSwitchState()
+
         addListeners()
 
         addObservers()
 
         initQueueAdapter()
 
+    }
+
+    private fun initSwitchState() {
+        runningOrderVM.getRunningOrdersLd().observe(viewLifecycleOwner) {
+
+            when (it.status) {
+
+                Status.LOADING -> {
+                }
+
+                Status.SUCCESS -> {
+                    val canChangeState = it.data?.response.isNullOrEmpty()
+                    binding.toggleSwitch.isEnabled = canChangeState
+                }
+
+                else -> ToastUtils.showErrorToast(
+                    requireActivity(), it.message
+                        ?: getString(R.string.anErrorOccured)
+                )
+            }
+        }
     }
 
     override fun initUI(savedInstanceState: Bundle?) {
@@ -93,7 +116,8 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
                     onToggleSwitchChecked(it.data ?: false)
                 }
 
-                else -> {}
+                else -> {
+                }
             }
         })
 
@@ -108,7 +132,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
         toggleSwitch?.setOnToggledListener { _, isOn ->
             Timber.e(" toggleSwitch?.setOnToggledListener  %s", isOn)
-            onToggleSwitchChecked(isOn )
+            onToggleSwitchChecked(isOn)
         }
 
     }
@@ -126,27 +150,28 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
                 when (it.status) {
 
 
-                    Status.LOADING -> {}
+                    Status.LOADING -> {
+                    }
 
                     Status.SUCCESS -> {
                         switchConnect(!it.data?.response.isNullOrEmpty(), isOn)
                     }
 
-                    else -> ToastUtils.showErrorToast(requireActivity(), it.message
-                            ?: getString(R.string.anErrorOccured))
+                    else -> ToastUtils.showErrorToast(
+                        requireActivity(), it.message
+                            ?: getString(R.string.anErrorOccured)
+                    )
                 }
             }
-        }
-
-        else if (profilePref.getUserInfo().isActivated == false || profilePref.newUserWaitForReview == true) {
+        } else if (profilePref.getUserInfo().isActivated == false || profilePref.newUserWaitForReview == true) {
 
             val activity = activity
 
-            if(activity is MainActivity){
+            if (activity is MainActivity) {
                 activity.showWaitingForReviewDialog()
             }
 
-            Handler(Looper.getMainLooper()).postDelayed({ onToggleSwitchChecked(false)}, 1000)
+            Handler(Looper.getMainLooper()).postDelayed({ onToggleSwitchChecked(false) }, 1000)
 
         } else
             switchConnect(false, isOn)
@@ -168,8 +193,17 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
     private fun checkOnlineStatus(isOnline: Boolean) {
         when (isOnline) {
-            false -> showNotConnected()
-            else -> visibleOrderList()
+            false -> {
+                showNotConnected()
+                binding.tvNotConnected.text = getString(R.string.you_cant_receive_orders)
+            }
+
+            else -> {
+                visibleOrderList()
+                binding.tvNotConnected.text = if (binding.toggleSwitch.isEnabled)
+                    getString(R.string.ready_for_receive_orders) else
+                    getString(R.string.you_cant_do_that)
+            }
         }
 
     }
@@ -186,12 +220,11 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
         if (hasOrder) {
             doToast(requireContext(), getString(R.string.you_have_running_order))
-            Handler(Looper.getMainLooper()).postDelayed({ onToggleSwitchChecked(true)}, 400)
+            Handler(Looper.getMainLooper()).postDelayed({ onToggleSwitchChecked(true) }, 400)
             if (currentLatLng == null) {
                 doToast(requireContext(), getString(R.string.open_gps))
                 return
             }
-
 
 
         } else {
@@ -201,12 +234,13 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
     private fun initQueueAdapter() {
 
-        orderQueuelistItemsUtils = ListItemsUtils(context, binding.rvListQueue, binding.swiperefreshOrderPanel)
+        orderQueuelistItemsUtils =
+            ListItemsUtils(context, binding.rvListQueue, binding.swiperefreshOrderPanel)
 
         mAdapter = OrderPanelAdapter(
-                mContext = requireContext(),
-                currentLatLng = orderPanelVM.currentLocaton,
-                refresh = { refresh() }) { onOrderItemClick(it) }
+            mContext = requireContext(),
+            currentLatLng = orderPanelVM.currentLocaton,
+            refresh = { refresh() }) { onOrderItemClick(it) }
 
 
         binding.rvListQueue.apply {
@@ -338,7 +372,10 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
     private fun navigateToMapOrderDetails(orderId: String, integrationDeliveryFee: Double?) {
         if (activity is MainActivity) {
-            (activity as MainActivity).navigateToMapOrderDetailsFragment(orderId, integrationDeliveryFee)
+            (activity as MainActivity).navigateToMapOrderDetailsFragment(
+                orderId,
+                integrationDeliveryFee
+            )
         }
     }
 

@@ -38,7 +38,7 @@
     <string name="phone_number">Phone number</string>
     <string name="id_number">ID number</string>
     <string name="incorrect_phone_number">Incorrect phone number</string>
-    <string name="connected">Connected</string>
+    <string name="connected">You connected now</string>
     <string name="not_connected">Not connected</string>
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="menu_my_orders">My Orders</string>
@@ -444,6 +444,9 @@ Ask the customer to confirm receiving the order</string>
     <string name="you_not_pay_to_store">\u0020 You don\'t  need to pay anything to the store </string>
     <string name="wating_client_confirm_order">waiting client confirm Order</string>
     <string name="ask_user_pay_order">Ask user pay order</string>
+    <string name="you_cant_do_that">You can\'t do this, You have running orders</string>
+    <string name="ready_for_receive_orders">Ready for receiving orders</string>
+    <string name="you_cant_receive_orders">You can\'t receive orders</string>
 
 </resources>
 
