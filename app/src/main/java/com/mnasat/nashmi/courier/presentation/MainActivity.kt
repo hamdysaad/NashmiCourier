@@ -74,7 +74,8 @@ import com.mnasat.nashmi.courier.presentation.chat.ChatFragment
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
 import com.mnasat.nashmi.courier.presentation.completeprofile.NewestCourierCompleteProfileActivity
 import com.mnasat.nashmi.courier.presentation.dialog.IdentityDialog
-import com.mnasat.nashmi.courier.presentation.dialog.confirm.ConfirmReceiveOrderDialog
+import com.mnasat.nashmi.courier.presentation.dialog.confirm.ConfirmOrderPaidDialog
+import com.mnasat.nashmi.courier.presentation.dialog.confirm.ConfirmReceiveClientDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.ReviewSuccessDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.UpdateProfileDialog
 import com.mnasat.nashmi.courier.presentation.home.main.MainFragmentViewModel
@@ -83,7 +84,6 @@ import com.mnasat.nashmi.courier.presentation.home.map.MapOrderDetailsViewModel
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelFragment
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelViewModel
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
-import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsActivity
 import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsRunningActivity
 import com.mnasat.nashmi.courier.presentation.issueinvoice.IssueInvoiceActivity
 import com.mnasat.nashmi.courier.presentation.models.*
@@ -744,9 +744,8 @@ open class MainActivity : BaseActivity(),
                 if (navController.currentDestination?.id == R.id.bankAccountsFragment) {
                     startActivity(Intent(this, CreateBankAccountActivity::class.java))
                 } else {
-                    ConfirmReceiveOrderDialog(this).showDialog()
-//                    Navigation.findNavController(this, R.id.my_nav_host_fragment)
-//                        .navigate(R.id.notificationsFragment, null, navOptions)
+                    Navigation.findNavController(this, R.id.my_nav_host_fragment)
+                        .navigate(R.id.notificationsFragment, null, navOptions)
                 }
 
             ibBack -> onBackPressed()

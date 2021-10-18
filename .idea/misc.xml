@@ -3,6 +3,9 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
+        <entry key="app/src/main/res/drawable/group_3338.xml" value="0.15648148148148147" />
+        <entry key="app/src/main/res/drawable/ic_confirm_pay.xml" value="0.15648148148148147" />
+        <entry key="app/src/main/res/drawable/ic_confirm_receive.xml" value="0.15648148148148147" />
         <entry key="app/src/main/res/drawable/rounded_corner1.xml" value="0.23020833333333332" />
         <entry key="app/src/main/res/layout/activity_new_invoice.xml" value="0.25" />
         <entry key="app/src/main/res/layout/activity_order_details_running.xml" value="0.25" />

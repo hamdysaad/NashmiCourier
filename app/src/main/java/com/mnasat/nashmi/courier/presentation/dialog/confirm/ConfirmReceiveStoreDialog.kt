@@ -4,7 +4,7 @@ import android.content.Context
 import com.mnasat.nashmi.courier.R
 
 
-class ConfirmReceiveOrderDialog(context: Context) : ConfirmDialogBase(context) {
+class ConfirmReceiveStoreDialog(context: Context) : ConfirmDialogBase(context) {
 
 
     override fun setDesc() {
@@ -16,7 +16,7 @@ class ConfirmReceiveOrderDialog(context: Context) : ConfirmDialogBase(context) {
     }
 
     override fun setIcon() {
-        binding?.ivIcon?.setImageResource(R.drawable.group_3338)
+        binding?.ivIcon?.setImageResource(R.drawable.ic_confirm_receive)
     }
 
 }

@@ -473,5 +473,6 @@
     <string name="paid_cash_to_store">  نقدا الى المتجر</string>
     <string name="you_not_pay_to_store">"لا يتطلب دفع اى مبلغ الى المتجر "</string>
     <string name="wating_client_confirm_order">بانتظار تاكيد الاستلام من العميل</string>
+    <string name="ask_user_pay_order">اطلب من العميل تاكيد الدفع</string>
 
 </resources>
