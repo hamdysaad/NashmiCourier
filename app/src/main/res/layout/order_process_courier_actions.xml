@@ -23,6 +23,7 @@
             android:id="@+id/CLcancelOrder"
             android:visibility="@{activity.showCancelButtonObs ? View.VISIBLE : View.GONE}"
             android:layout_width="wrap_content"
+            android:onClick="@{()-> activity.cancelOrder()}"
             android:layout_height="wrap_content">
 
             <TextView

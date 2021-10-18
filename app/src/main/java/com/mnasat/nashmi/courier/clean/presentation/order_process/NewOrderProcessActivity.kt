@@ -7,11 +7,16 @@ import androidx.databinding.ObservableField
 import base.shgardi.basestructure.base.BaseActivity
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityNewOrderProcessBinding
+import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
+import com.mnasat.nashmi.courier.presentation.cancelorder.CancelOrderDialog
+import com.mnasat.nashmi.courier.presentation.models.OrderCancelReason
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
+import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderProcessViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.EXTRA_ORDER_ID
 import com.mnasat.nashmi.courier.presentation.utiles.checkInternet
+import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBinding>() {
@@ -19,7 +24,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBi
     private val orderProcessViewModel by viewModel<NewOrderProcessViewModel>()
 
     val orderModel: OrderModel?
-    get() = orderProcessViewModel.orderModelLD.value
+        get() = orderProcessViewModel.orderModelLD.value
 
     // observable fields
     val showCancelButtonObs = ObservableField<Boolean>()
@@ -58,9 +63,50 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBi
         getCurrentLocation { location ->
             location ?: return@getCurrentLocation
             checkInternetConnection {
-                orderModel?.showCurrentToPickup(this@NewOrderProcessActivity,location)
+                orderModel?.showCurrentToPickup(this@NewOrderProcessActivity, location)
             }
         }
 
     }
+
+     fun cancelOrder() {
+
+        try {
+
+            if (orderModel == null) {
+                doToast(this@NewOrderProcessActivity, getString(R.string.cant_cancel_order))
+                onBackPressed()
+                return
+            }
+
+            checkInternetConnection {
+                val cancelOrderDialog = CancelOrderDialog()
+                cancelOrderDialog.showDialog(
+                    this@NewOrderProcessActivity,
+                    object : CancelOrderDialog.ConfirmOrderCanclationListener {
+
+                        override fun onConfirm(reason: OrderCancelReason, extra: String?) {
+
+                            orderProcessViewModel.cancelOrderBySocket(CancelOrderModel().apply {
+                                orderId = orderModel?.id
+                                if (!extra.isNullOrEmpty()) cancellationReasonDesc = extra
+                                cancellationReasonId = "" + reason.id
+
+                            })
+
+                        }
+                    },
+                    orderModel?.getOrderTypeEnum()?.type ?: OrderType.FOOD,
+                    orderModel?.orderStatus
+                )
+
+            }
+
+        } catch (ex: java.lang.Exception) {
+            ex.printStackTrace()
+            onBackPressed()
+        }
+
+    }
+
 }
