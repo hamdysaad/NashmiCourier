@@ -64,6 +64,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBi
                     NewOrderProcessViewModel.OrderProcessEvent.OrderFinished -> {
                         finishOrder()
                     }
+                    NewOrderProcessViewModel.OrderProcessEvent.RefreshOrder -> MainActivity.sendRefreshCurrentOrdersBoradCast(this@NewOrderProcessActivity)
                 }
             }
         }

@@ -70,5 +70,6 @@ class NewOrderProcessViewModel(
 
     sealed class OrderProcessEvent{
         object OrderFinished: OrderProcessEvent()
+        object RefreshOrder: OrderProcessEvent()
     }
 }
