@@ -3,6 +3,8 @@ package com.mnasat.nashmi.courier.clean.presentation.order_process
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.databinding.ObservableField
 import androidx.lifecycle.lifecycleScope
 import base.shgardi.basestructure.huawei.map_handler.IShgardiMap
@@ -21,6 +23,7 @@ import com.mnasat.nashmi.courier.presentation.dialog.ClientWalletInfoDialog
 import com.mnasat.nashmi.courier.presentation.dialog.ConfirmOrderFromPartnerDialog
 import com.mnasat.nashmi.courier.presentation.dialog.OrderAlertConfirmOrderDialog
 import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsActivity
+import com.mnasat.nashmi.courier.presentation.issueinvoice.IssueInvoiceActivity
 import com.mnasat.nashmi.courier.presentation.models.OrderCancelReason
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderType
@@ -34,6 +37,8 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBi
 
     private val orderProcessViewModel by viewModel<NewOrderProcessViewModel>()
 
+    private var startForResult: ActivityResultLauncher<Intent>? = null
+
     val orderModel: OrderModel?
         get() = orderProcessViewModel.orderModelLD.value
 
@@ -46,6 +51,12 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBi
     override fun initUI(savedInstanceState: Bundle?) {
 
         initMap()
+
+        startForResult =
+            registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+
+                orderProcessViewModel.getOrderDetails(orderModel?.id)
+            }
 
         val orderId: String? = intent?.getStringExtra(EXTRA_ORDER_ID)
 
@@ -213,18 +224,24 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBi
         return false
     }
 
-    fun showClientWalletInfo(){
+    fun showClientWalletInfo() {
         ClickUtills.canClick {
             ClientWalletInfoDialog(this@NewOrderProcessActivity).showDialog()
         }
     }
 
-    fun navigateToOrderDetails(){
+    fun navigateToOrderDetails() {
         ClickUtills.canClick {
             startActivity(
                 Intent(this, OrderDetailsActivity::class.java).putExtra(ORDER_ID, orderModel?.id)
                     .putExtra(IS_RUNNING, true)
             )
+        }
+    }
+
+    fun navigateToPutPriceFragment() {
+        ClickUtills.canClick {
+            IssueInvoiceActivity.navigateToPutPriceFragment(startForResult, this, orderModel?.id)
         }
     }
 

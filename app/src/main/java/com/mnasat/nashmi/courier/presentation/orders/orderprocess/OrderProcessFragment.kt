@@ -624,7 +624,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
 
-    private fun setButtonAndContainerSteps(
+    /*private fun setButtonAndContainerSteps(
         status: Int,
         arrStepRes: Int = R.array.arr_order_steps,
         arrBtnRes: Int = R.array.btn_arr_order_steps
@@ -639,7 +639,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         } catch (ex: java.lang.Exception) {
         }
 
-    }
+    }*/
 
     var defaultChangeStatusBtnBehavior: ChangeStatusBtnBehavior? =
         object : ChangeStatusBtnBehavior {

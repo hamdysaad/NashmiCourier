@@ -112,6 +112,7 @@
             android:layout_height="40dp"
             android:layout_marginEnd="15dp"
             android:background="@android:color/transparent"
+            android:onClick="@{()-> activity.navigateToOrderDetails()}"
             android:paddingBottom="5dp"
             android:src="@drawable/new_iv_issue_invoice"
             android:visibility="@{activity.showInvoiceBtnObs ? View.VISIBLE : View.GONE}"
