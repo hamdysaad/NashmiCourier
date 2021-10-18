@@ -392,6 +392,8 @@ open class OrderModel(
         context?.resources?.getStringArray(R.array.arr_order_steps)
             ?.get(orderStatus ?: OrderStatus.ASSIGNING_DRIVER)
             ?.toString()
+
+    open fun updateOrderStatusIfInvoiceIssued() = false
 }
 
 

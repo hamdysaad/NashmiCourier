@@ -2,10 +2,19 @@ package com.mnasat.nashmi.courier.clean.domain.entities
 
 import android.os.Parcelable
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
+import com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum
 import kotlinx.android.parcel.Parcelize
 import java.io.Serializable
 
 @Parcelize
 class NormalOrderModel: OrderModel(), Serializable, Parcelable {
+    override fun updateOrderStatusIfInvoiceIssued(): Boolean {
+        if (priceR != -1.0) {
+            if (orderStatus ?: 0 < OrderStateEnum.PICKUP.status) {
+                return true
+            }
+        }
+        return false
+    }
 
 }

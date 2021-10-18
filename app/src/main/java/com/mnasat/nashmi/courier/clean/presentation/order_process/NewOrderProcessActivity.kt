@@ -73,6 +73,9 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBi
             orderStatusBtnObs.set(it?.getOrderStepBtnText(this@NewOrderProcessActivity))
             orderStatusTextObs.set(it?.getOrderStepTvText(this@NewOrderProcessActivity))
 
+            if(it?.updateOrderStatusIfInvoiceIssued() == true)
+                //todo update order status
+
             binding?.activity = this@NewOrderProcessActivity
 
         }

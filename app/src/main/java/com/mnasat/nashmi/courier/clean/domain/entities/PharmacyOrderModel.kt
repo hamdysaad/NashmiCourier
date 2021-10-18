@@ -5,6 +5,7 @@ import android.os.Parcelable
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
+import com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum
 import kotlinx.android.parcel.Parcelize
 import java.io.Serializable
 
@@ -19,5 +20,14 @@ class PharmacyOrderModel: OrderModel(), Serializable, Parcelable {
 
         return false
     }
+    override fun updateOrderStatusIfInvoiceIssued(): Boolean {
+        if (priceR != -1.0) {
+            if (orderStatus ?: 0 < OrderStateEnum.PICKUP.status) {
+                return true
+            }
+        }
+        return false
+    }
+
 
 }
