@@ -10,7 +10,6 @@ import android.view.View
 import androidx.activity.addCallback
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
-import androidx.lifecycle.distinctUntilChanged
 import androidx.lifecycle.observe
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.base.authentication.ProfilePref
@@ -155,6 +154,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
                     Status.SUCCESS -> {
                         switchConnect(!it.data?.response.isNullOrEmpty(), isOn)
+                        updateNotConnectedText(isOn)
                     }
 
                     else -> ToastUtils.showErrorToast(
@@ -177,6 +177,17 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
             switchConnect(false, isOn)
     }
 
+    private fun updateNotConnectedText(isOnline: Boolean) {
+        if (!isOnline) {
+            binding.tvNotConnected.text = getString(R.string.you_cant_receive_orders)
+            return
+        }
+
+        binding.tvNotConnected.text = if (binding.toggleSwitch.isEnabled)
+            getString(R.string.ready_for_receive_orders) else
+            getString(R.string.you_cant_do_that)
+    }
+
     private fun onToggleSwitchChecked(isOn: Boolean) {
         checkOnlineStatus(isOn)
         VibrationUtils.playVibrationTick(requireContext(), 75)
@@ -192,17 +203,14 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
     }
 
     private fun checkOnlineStatus(isOnline: Boolean) {
+        updateNotConnectedText(isOnline)
         when (isOnline) {
             false -> {
                 showNotConnected()
-                binding.tvNotConnected.text = getString(R.string.you_cant_receive_orders)
             }
 
             else -> {
                 visibleOrderList()
-                binding.tvNotConnected.text = if (binding.toggleSwitch.isEnabled)
-                    getString(R.string.ready_for_receive_orders) else
-                    getString(R.string.you_cant_do_that)
             }
         }
 
