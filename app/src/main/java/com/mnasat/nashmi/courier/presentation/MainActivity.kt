@@ -1147,6 +1147,7 @@ open class MainActivity : BaseActivity(),
     }
 
     fun showDialogRating(order: OrderModel?) {
+
         RateActivity.start(this, order)
     }
 
