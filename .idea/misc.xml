@@ -19,6 +19,7 @@
         <entry key="app/src/main/res/layout/activity_order_details_running.xml" value="0.25" />
         <entry key="app/src/main/res/layout/activity_rate.xml" value="0.33" />
         <entry key="app/src/main/res/layout/close_order_toolbar.xml" value="0.22" />
+        <entry key="app/src/main/res/layout/dialog_confirm_base.xml" value="0.21822916666666667" />
         <entry key="app/src/main/res/layout/dialog_confirm_client_finish_order.xml" value="0.2171875" />
         <entry key="app/src/main/res/layout/dialog_payment_alert.xml" value="0.22" />
         <entry key="app/src/main/res/layout/dialog_rate.xml" value="0.12407407407407407" />

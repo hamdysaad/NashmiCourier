@@ -8,11 +8,11 @@ class ConfirmOrderPaidDialog(context: Context) : ConfirmDialogBase(context) {
 
 
     override fun setDesc() {
-        binding?.tvDesc?.text = context.getString(R.string.confirm_client_message)
+        binding?.tvDesc?.text = context.getString(R.string.paid_electronic)
     }
 
     override fun setTitle() {
-        binding?.tvTitle?.text = context.getString(R.string.confirm_client_message)
+        binding?.tvTitle?.text = context.getString(R.string.paid_electronic)
     }
 
     override fun setIcon() {

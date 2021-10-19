@@ -12,7 +12,7 @@ class AskUserPayOrderDialog(context: Context) : ConfirmDialogBase(context) {
     }
 
     override fun setTitle() {
-        binding?.tvTitle?.text = context.getString(R.string.confirm_client_message)
+        binding?.tvTitle?.text = context.getString(R.string.ask_user_pay_order)
     }
 
     override fun setIcon() {

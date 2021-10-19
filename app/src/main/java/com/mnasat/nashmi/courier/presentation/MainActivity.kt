@@ -76,6 +76,7 @@ import com.mnasat.nashmi.courier.presentation.completeprofile.NewestCourierCompl
 import com.mnasat.nashmi.courier.presentation.dialog.IdentityDialog
 import com.mnasat.nashmi.courier.presentation.dialog.confirm.ConfirmOrderPaidDialog
 import com.mnasat.nashmi.courier.presentation.dialog.confirm.ConfirmReceiveClientDialog
+import com.mnasat.nashmi.courier.presentation.dialog.confirm.ConfirmReceiveStoreDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.ReviewSuccessDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.UpdateProfileDialog
 import com.mnasat.nashmi.courier.presentation.home.main.MainFragmentViewModel
@@ -743,9 +744,8 @@ open class MainActivity : BaseActivity(),
             }
             ibNotification -> {
 
-                RateActivity.start(this, OrderModel().apply {
-
-                })
+                //test
+                ConfirmReceiveStoreDialog(this).showDialog()
                 return
 
                 if (navController.currentDestination?.id == R.id.bankAccountsFragment) {

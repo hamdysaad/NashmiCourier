@@ -460,5 +460,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="tell_us_what_you_dislike">Tell us, What Do You Dislike?</string>
     <string name="what_is_wrong_with_your_exprience">Tell Us, What is Wrong With Your Experience?</string>
     <string name="required">required</string>
+    <string name="paid_electronic">Paid electronic</string>
+    <string name="ask_store_confirm_order">Ask the store to confirm receiving the order</string>
 </resources>
 
