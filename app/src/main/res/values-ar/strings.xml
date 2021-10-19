@@ -485,5 +485,8 @@
     <string name="order_detais">تفاصيل الطلب</string>
     <string name="issue_invoice">اصدار الفاتورة</string>
     <string name="the_way_to_the_store">الطريق للمتجر</string>
+    <string name="customer_service">خدمة العملاء</string>
+    <string name="make_a_complaint">تقديم شكوى</string>
+    <string name="have_a_problem">لديك مشكلة؟</string>
 
 </resources>
