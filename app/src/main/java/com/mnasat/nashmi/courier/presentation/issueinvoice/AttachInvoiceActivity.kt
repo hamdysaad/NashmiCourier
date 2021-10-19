@@ -10,15 +10,14 @@ import com.mnasat.nashmi.courier.databinding.ActivityAttachInvoiceBinding
 import com.mnasat.nashmi.courier.domain.models.requests.IssueInvoiceModel
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
+import com.mnasat.nashmi.courier.presentation.utiles.ARG_ISSUE_INVOICE
 import com.mnasat.nashmi.courier.presentation.utiles.ORDER_DETAILS
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBinding>() {
 
-    var orderModel: OrderModel? = null
-
-    var issueInvoiceModel = IssueInvoiceModel()
+    var issueInvoiceModel: AttachInvoiceModel? = null
 
     val viewModel by viewModel<IssueInvoiceViewModel>()
 
@@ -57,30 +56,32 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
     }
 
     private fun getPassedArgs() {
-        orderModel = OrderModel.toOrderModel(intent.getStringExtra(ORDER_DETAILS))
+        issueInvoiceModel = AttachInvoiceModel.toModel(intent.getStringExtra(ORDER_DETAILS))
     }
 
     private fun invokeIssueInvoice() {
+        issueInvoiceModel?.let {
 
-        viewModel.sendIssueInvoice(issueInvoiceModel).observe(this, {
+            viewModel.sendIssueInvoice(it).observe(this, {
 
-            hideDialogLoading()
+                hideDialogLoading()
 
-            when (it.status) {
+                when (it.status) {
 
-                Status.LOADING -> showDialogLoading()
+                    Status.LOADING -> showDialogLoading()
 
-                Status.SUCCESS -> {
-                    confirmAndBack()
+                    Status.SUCCESS -> {
+                        confirmAndBack()
+                    }
+
+                    else -> {
+                        doToast(this, it.message ?: getString(R.string.anErrorOccured))
+                        finish()
+                    }
                 }
 
-                else -> {
-                    doToast(this, it.message ?: getString(R.string.anErrorOccured))
-                    finish()
-                }
-            }
-
-        })
+            })
+        }
     }
 
     private fun confirmAndBack() {
@@ -94,16 +95,14 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
         fun startForResult(
             startForResult: ActivityResultLauncher<Intent>?,
             context: Context?,
-            orderModel: OrderModel?
+            model: AttachInvoiceModel?
         ) {
             startForResult?.launch(Intent(context, AttachInvoiceActivity::class.java).apply {
-                putExtra(ORDER_DETAILS, orderModel.toString())
+                putExtra(ARG_ISSUE_INVOICE, model.toString())
             })
         }
 
-        fun startTest(
-            context: Context?,
-        ) {
+        fun startTest(context: Context?) {
             context?.startActivity(Intent(context, AttachInvoiceActivity::class.java))
         }
     }

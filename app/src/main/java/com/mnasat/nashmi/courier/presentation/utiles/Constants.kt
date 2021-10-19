@@ -212,6 +212,7 @@ const val SUPPORT_CLOSE_MESSAGE = "CloseMessage"
 const val FORGET_PASSWORD = "forget_password"
 const val FROM_CHANGE_PHONE_NUMBER = "from_change_phone_number"
 const val ARG_SPECIFIC_MAIN_TAB = "argMainTabs"
+const val ARG_ISSUE_INVOICE = "argIssueInvoice"
 
 //intercom
 val INTERCOM_API_KEY = if (QA in listOf(0, 1))
