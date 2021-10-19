@@ -12,8 +12,10 @@ import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.ShowPartnerConfirmedModel
+import com.mnasat.nashmi.courier.presentation.models.UpdateOrderStatusModel
 import com.mnasat.nashmi.courier.presentation.utiles.DRIVER_CANCEL_ORDER
 import com.mnasat.nashmi.courier.presentation.utiles.ShowStorePickupConfirmed
+import com.mnasat.nashmi.courier.presentation.utiles.UPDATE_ORDER_STATE
 import timber.log.Timber
 
 class OrderProcessRepoImpl(
@@ -77,6 +79,25 @@ class OrderProcessRepoImpl(
 
         }.asLiveData()
 
+    }
+
+    override fun invokeOrderUpdateStatus(updateOrderStatusModel: UpdateOrderStatusModel): LiveData<Resource<OrderModel?>> {
+        return object : SocketBoundResource<OrderModel?>(contextProviders, signalRService) {
+
+            override fun onInvokeSuccess(data: OrderModel?) {
+                Timber.e("onInvokeSuccess ${getEvent()}")
+            }
+
+            override fun onInvokeError(it: String?) {
+                Timber.e("it")
+            }
+
+            override fun getParameter(): Any = updateOrderStatusModel
+
+            override fun getEvent(): String = UPDATE_ORDER_STATE
+
+
+        }.asLiveData()
     }
 
 }

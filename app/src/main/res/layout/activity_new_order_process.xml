@@ -221,6 +221,7 @@
                     android:layout_marginBottom="20dp"
                     android:background="@drawable/process_order_bg_btn"
                     android:elevation="5dp"
+                    android:onClick="@{()-> activity.updateOrderStatus()}"
                     android:text="@{viewModel.orderModelLD.getOrderStepBtnText(), default=`@string/change_status`}"
                     android:textAllCaps="false"
                     android:textColor="@color/white"

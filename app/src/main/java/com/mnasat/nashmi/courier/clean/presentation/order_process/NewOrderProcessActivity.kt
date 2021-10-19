@@ -7,6 +7,7 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.databinding.ObservableField
 import androidx.lifecycle.lifecycleScope
+import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.domain.entities.OtherSideLocation
 import base.shgardi.basestructure.huawei.map_handler.IShgardiMap
@@ -50,8 +51,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBi
 
         startForResult =
             registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-
-                orderProcessViewModel.getOrderDetails(orderModel?.id)
+                refreshApi()
             }
 
         val orderId: String? = intent?.getStringExtra(EXTRA_ORDER_ID)
@@ -64,10 +64,12 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBi
 
             // todo handle different order types
 
-            if(it?.updateOrderStatusIfInvoiceIssued() == true)
-                //todo update order status
+            if (it?.updateOrderStatusIfInvoiceIssued() == true)
+            //todo update order status
 
-            binding?.activity = this@NewOrderProcessActivity
+
+                binding?.activity = this@NewOrderProcessActivity
+            binding?.viewModel = orderProcessViewModel
 
         }
 
@@ -90,7 +92,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBi
                                         orderProcessViewModel.invokePartnerUserConfirmed(
                                             it1
                                         )
-                                        orderProcessViewModel.getOrderDetails(orderModel?.id)
+                                        refreshApi()
                                     }
                                 }
                             })
@@ -241,7 +243,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBi
         }
     }
 
-     fun navigateToEitherWhatsappOrChat() {
+    fun navigateToEitherWhatsappOrChat() {
 
         ClickUtills.canClick {
             if (orderModel?.orderType == com.mnasat.nashmi.courier.presentation.utiles.OrderType.INTEGRATION.type) {
@@ -274,7 +276,8 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBi
         }
 
     }
-    fun checkNeedInvoiceThenNavigate(){
+
+    fun checkNeedInvoiceThenNavigate() {
         if (orderModel?.needInvoice() == false)
             navigateToOrderDetails()
         else navigateToPutPriceFragment()
@@ -283,6 +286,22 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBi
     override fun onDestroy() {
         super.onDestroy()
         stopLocationUpdates()
+    }
+
+    fun updateOrderStatus(){
+        orderProcessViewModel.invokeOrderUpdateStatus().observe(this@NewOrderProcessActivity){
+            hideDialogLoading()
+            when(it.status){
+                Status.LOADING -> showDialogLoading()
+                Status.SUCCESS -> {
+                    refreshApi()
+                }
+            }
+        }
+    }
+
+    fun refreshApi(){
+        orderProcessViewModel.getOrderDetails(orderModel?.id)
     }
 
 }

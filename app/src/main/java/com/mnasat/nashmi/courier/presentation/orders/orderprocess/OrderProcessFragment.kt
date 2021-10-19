@@ -108,17 +108,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         }
     }
 
-   /* private fun checkIfInvoiceIssuedUpdateToPickUp(order: OrderModel?) {
-        when (order?.orderType) {
-            OrderType.NORMAL.type, OrderType.GROCERY.type, OrderType.PHARMACY.type -> {
-                if (order.priceR != -1.0) {
-                    if (order.orderStatus ?: 0 < OrderStateEnum.PICKUP.status) {
-                        orderProcessViewModel.changeState()
-                    }
-                }
-            }
-        }
-    }*/
 
 
     /*Order Pickup 4*/
@@ -129,10 +118,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
             Timber.e("orderstatus ${order?.orderStatus}")
 
-//            showIssueInvoiceBtn(order)
-            hideCancelOrder()
-
-            hideFloatButton()
             //Set Step Number to 2
             setStepNember(2)
 
@@ -311,13 +296,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     /*NORMAL*/
     val orderNormalViewHandler = object : OrderTypeView {
         override fun update(order: OrderModel?) {
-            Timber.e("ordersType ${order?.orderType}")
 
-            //Set change btn text
-//            setButtonAndContainerSteps(
-//                (order?.orderStatus
-//                    ?: OrderStateEnum.DriverAssigned.status) - 3
-//            )
         }
 
     }
@@ -326,19 +305,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     val orderPackageViewHandler = object : OrderTypeView {
         override fun update(order: OrderModel?) {
             Timber.e("ordersType ${order?.orderType}")
-
-            //Set change btn text
-//            setButtonAndContainerSteps(
-//                (order?.orderStatus
-//                    ?: OrderStateEnum.DriverAssigned.status) - 3
-//            )
-
-            selectColorsBasedOnOrderType(
-                R.drawable.order_process_international_orange_header,
-                R.drawable.cornered__international_yellow
-            )
-            setStepsColors(R.color.international_orange)
-
         }
 
     }
@@ -347,11 +313,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     val orderSystemIntegrationViewHandler = object : OrderTypeView {
         override fun update(order: OrderModel?) {
             Timber.e("ordersType ${order?.orderType}")
-//            setButtonAndContainerSteps(
-//                (order?.orderStatus
-//                    ?: OrderStateEnum.DriverAssigned.status) - 3
-//            )
-            setIntegrationColors()
         }
 
     }
@@ -360,11 +321,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     val orderSystemIntegrationSilent = object : OrderTypeView {
         override fun update(order: OrderModel?) {
             Timber.e("ordersType ${order?.orderType}")
-//            setButtonAndContainerSteps(
-//                (order?.orderStatus
-//                    ?: OrderStateEnum.DriverAssigned.status) - 3
-//            )
-            setIntegrationColors()
             ib_chat_driver_order_process.visibility = View.GONE
 
         }
@@ -375,11 +331,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     val orderSystemIntegrationCashSilent = object : OrderTypeView {
         override fun update(order: OrderModel?) {
             Timber.e("ordersType ${order?.orderType}")
-//            setButtonAndContainerSteps(
-//                (order?.orderStatus
-//                    ?: OrderStateEnum.DriverAssigned.status) - 3
-//            )
-            setIntegrationColors()
             ib_chat_driver_order_process.visibility = View.GONE
 
 
@@ -392,32 +343,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         override fun update(order: OrderModel?) {
             Timber.e("ordersType ${order?.orderType}")
 
-
-            /*Init Orrder*/
-            setStepsColors(R.color.dark_pink)
-            selectColorsBasedOnOrderType(
-                R.drawable.order_process_dark_pink_header,
-                R.drawable.cornered_darkpink
-            )
-
-
-            /*Change colors*/
-            orderItemsContainer.background = ContextCompat.getDrawable(
-                requireActivity(),
-                R.drawable.order_process_dark_pink_header
-            )
-            btnOrderDetails.background =
-                ContextCompat.getDrawable(requireActivity(), R.drawable.cornered_darkpink)
-            setStepsColors(R.color.dark_pink)
-
-            /*Change order status text*/
-//            setButtonAndContainerSteps(
-//                (order?.orderStatus
-//                    ?: OrderStateEnum.DriverAssigned.status) - 2,
-//                R.array.arr_order_service_steps,
-//                R.array.btn_arr_order_service_steps
-//            )
-
         }
     }
 
@@ -426,20 +351,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         override fun update(order: OrderModel?) {
             Timber.e("ordersType ${order?.orderType}")
 
-            selectColorsBasedOnOrderType(
-                R.drawable.order_process_selective_yellow_header,
-                R.drawable.cornered_selective_yellow
-            )
-            setStepsColors(R.color.selective_yellow)
-            step_view_order_process.state.stepsNumber(2).commit()
-            ibIssueInvoice.visibility = View.INVISIBLE
-
-
-            //change btn text
-//            setButtonAndContainerSteps(
-//                (order?.orderStatus
-//                    ?: OrderStateEnum.DriverAssigned.status) - 2
-//            )
         }
 
     }
@@ -450,20 +361,11 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         override fun update(order: OrderModel?) {
             Timber.e("ordersType ${order?.orderType}")
             includeOrderReady.visibility = View.VISIBLE
-            setStepsColors(R.color.brightMaroon)
-            selectColorsBasedOnOrderType(
-                R.drawable.order_process_merchant_header,
-                R.drawable.cornered_merchant
-            )
+
             tvStoreReceivableOrderReady.text = if ((order?.storeReceivablesR
                     ?: 0.0) > 0.0
             ) order?.storeReceivablesR?.toString() else "0"
 
-            //Set change btn text
-//            setButtonAndContainerSteps(
-//                (order?.orderStatus
-//                    ?: OrderStateEnum.DriverAssigned.status) - 3
-//            )
 
         }
 
@@ -478,17 +380,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             cv_info_process_order.visibility =
                 if (order?.isPaid == true || order?.isDelivered == true) View.GONE else View.VISIBLE
             tv_info_process_order.text = getString(R.string.order_from_nearest_gorcery)
-            selectColorsBasedOnOrderType(
-                R.drawable.order_process_grocery_header,
-                R.drawable.cornered_gorcery
-            )
-            setStepsColors(R.color.dark_slate_blue)
-
-            //Set change btn text
-//            setButtonAndContainerSteps(
-//                (order?.orderStatus
-//                    ?: OrderStateEnum.DriverAssigned.status) - 3
-//            )
 
             hideStoreMapIcon()
         }
@@ -506,18 +397,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
             tv_info_process_order.text = getString(R.string.order_from_nearest_pharmacy)
 
-            selectColorsBasedOnOrderType(
-                R.drawable.order_process_pharmacy_header,
-                R.drawable.cornered_pharmacy
-            )
-            setStepsColors(R.color.mountain_meadow)
-
-            //Set change btn text
-//            setButtonAndContainerSteps(
-//                (order?.orderStatus
-//                    ?: OrderStateEnum.DriverAssigned.status) - 3
-//            )
-
             hideStoreMapIcon()
         }
 
@@ -529,17 +408,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             Timber.e("ordersType ${order?.orderType}")
             cv_info_process_order.visibility = View.GONE
             ib_chat_driver_order_process.setImageResource(R.drawable.new_iv_whatsapp)
-            // tv_info_process_order.text = getString(R.string.order_from_nearest_pharmacy)
-
-            // selectColorsBasedOnOrderType(R.drawable.order_process_selective_yellow_header, R.drawable.cornered_yellow_bg)
-            setIntegrationColors()
-            setStepsColors(R.color.yellow_orange)
-
-            //Set change btn text
-            /*setButtonAndContainerSteps(
-                (order?.orderStatus
-                    ?: OrderStateEnum.DriverAssigned.status) - 3
-            )*/
 
 
         }
@@ -556,11 +424,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             )
             binding.btnChangeStatus.background =
                 ContextCompat.getDrawable(requireContext(), R.drawable.process_order_bg_btn_orange)
-            setStepsColors(R.color.jasper_2)
-//            setButtonAndContainerSteps(
-//                (order?.orderStatus
-//                    ?: OrderStateEnum.DriverAssigned.status) - 3
-//            )
         }
 
     }
@@ -568,7 +431,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     val orderSysIntegCash = object : OrderTypeView {
         override fun update(order: OrderModel?) {
             Timber.e("ordersType ${order?.orderType}")
-            setIntegrationColors()
+           // setIntegrationColors()
         }
 
     }
@@ -624,23 +487,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
 
-    /*private fun setButtonAndContainerSteps(
-        status: Int,
-        arrStepRes: Int = R.array.arr_order_steps,
-        arrBtnRes: Int = R.array.btn_arr_order_steps
-    ) {
-
-        try {
-            Timber.e("setChangeBtnTextBasedOnStatus $status")
-            tv_on_way_to_client.text =
-                requireContext().resources.getStringArray(arrStepRes)[status].toString()
-            btnChangeStatus.text =
-                requireContext().resources.getStringArray(arrBtnRes)[status].toString()
-        } catch (ex: java.lang.Exception) {
-        }
-
-    }*/
-
     var defaultChangeStatusBtnBehavior: ChangeStatusBtnBehavior? =
         object : ChangeStatusBtnBehavior {
             override fun onClick() {
@@ -680,9 +526,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     private fun initFloatingLayout(model: OrderModel) {
 
 
-        hideIssueInvoice()
-        showCancelOrder()
-
         if (isLatLngEmptyOrNull(
                 LatLng(
                     model.dropOffLocation?.latitude
@@ -694,39 +537,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         else
             showClientMapIcon()
 
-        if (model.orderStatus ?: 0 >= OrderStateEnum.PICKUP.status || hideCancelBasedOnOrderType(
-                model
-            )
-        ) {
-            hideCancelOrder()
-//            if(needInvoice()) showIssueInvoice()
-        }
-    }
-
-    private fun hideCancelBasedOnOrderType(order: OrderModel): Boolean {
-        return when (order.orderType) {
-            OrderType.NORMAL.type, OrderType.GROCERY.type, OrderType.PHARMACY.type -> {
-                order.price != -1.0
-            }
-            else -> false
-        }
-    }
-
-
-    private fun hideCancelOrder() {
-        CLcancelOrder?.visibility = View.GONE
-    }
-
-    private fun hideFloatButton() {
-        ivFloatingButton?.visibility = View.INVISIBLE
-    }
-
-    private fun showCancelOrder() {
-        CLcancelOrder?.visibility = View.VISIBLE
-    }
-
-    private fun hideIssueInvoice() {
-        CLIssueIncoice?.visibility = View.GONE
     }
 
     private fun initOrderOnMap(orderModel: OrderModel?) {
@@ -1019,26 +829,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             }
         })
 
-        /*orderProcessViewModel.storePickupConfirmationListener.observe(viewLifecycleOwner, {
-            orderProcessViewModel.refreshOrder()
-        })*/
-
-        /*orderProcessViewModel.storeNotConfirmedPickupListener.observe(viewLifecycleOwner, {
-            confirmOrderFromPartnerDialog?.showDialog(
-                object :
-                    OrderAlertConfirmOrderDialog.OrderAlertDialogInterface {
-                    override fun onDialogConfirmed() {
-                        orderProcessViewModel.orderModel?.let { it1 ->
-
-                            orderProcessViewModel.invokePartnerUserConfirmed(
-                                it1
-                            )
-                            orderProcessViewModel.refreshOrder()
-                        }
-                    }
-                })
-        })*/
-
         orderProcessViewModel.initializeOrderRes.observe(viewLifecycleOwner, Observer {
 
             hideDialogLoading()
@@ -1142,15 +932,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         })
 
-      /*  orderProcessViewModel.orderDropOffUpdated.observe(viewLifecycleOwner, Observer {
-
-            MainActivity.sendRefreshCurrentOrdersBoradCast(context)
-
-            if (it == orderProcessViewModel.orderModel?.id) {
-                orderProcessViewModel.refreshOrder()
-            }
-        })*/
-
         orderProcessViewModel.userOrderPaidConfirmation.observe(viewLifecycleOwner, Observer {
             try {
 
@@ -1170,18 +951,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             }
         })
 
-
-        /*orderProcessViewModel.isOrderCanceled.observe(viewLifecycleOwner, Observer {
-            if (it != null) {
-                orderProcessViewModel.orderModel?.let { order ->
-                    if (order.id == it) {
-                        doToast(requireContext(), getString(R.string.order_cancelled))
-                        orderCenceled()
-                    }
-                }
-            }
-        })*/
-
         orderProcessViewModel.isDriverChanged.observe(viewLifecycleOwner, Observer {
             if (it != null) {
                 orderProcessViewModel.orderModel?.let { order ->
@@ -1193,28 +962,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             }
         })
 
-//        orderProcessViewModel.isStoreCanceled.observe(viewLifecycleOwner, Observer {
-//            if (it != null) {
-//                orderProcessViewModel.orderModel?.let { order ->
-//                    if (order.id == it) {
-//                        doToast(requireContext(), getString(R.string.order_canceled_from_store))
-//                        orderCenceled()
-//                    }
-//                }
-//            }
-//        })
-//
-//
-//        orderProcessViewModel.closeOrderBySystem.observe(viewLifecycleOwner, Observer {
-//            if (it != null) {
-//                orderProcessViewModel.orderModel?.let { order ->
-//                    if (order.id == it) {
-//                        doToast(requireContext(), getString(R.string.order_cancelled_by_system))
-//                        finishOrder(order)
-//                    }
-//                }
-//            }
-//        })
 
         orderProcessViewModel.cancelOrderBySocket.observe(viewLifecycleOwner, Observer {
             if (!isAdded || isDetached) return@Observer
@@ -1307,9 +1054,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        assignOnClicks()
-
-
         //Ger Order ID
         arguments ?: showOrderNotFoundError()
 
@@ -1320,20 +1064,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         updateDriverLocationSingle.setOnUpdateLocationCallback {
             onChangeDriverLocation(it)
         }
-
-       /* if (orderId != null) {
-            orderProcessViewModel.initializeOrder(orderId)
-        } else {
-            showOrderNotFoundError()
-            activity?.onBackPressed()
-        }*/
-
-
-        /*val mapFragment =
-            childFragmentManager.findFragmentById(R.id.fragment_map_order_process) as? ShgardiMapFragment
-        mapFragment?.getMapAsync(this)*/
-
-        //observeLiveData()
 
         orderProcessViewModel.reset()
         orderProcessViewModel.reset()
@@ -1366,32 +1096,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
 
-    private fun assignOnClicks() {
-        /*ib_call_driver_order_process.setOnClickListener(this)
-        btnOrderDetails.setOnClickListener(this)
-        ibIssueInvoice.setOnClickListener(this)
-        ib_chat_driver_order_process.setOnClickListener(this)
-        order_process_courier_actions.setOnClickListener(this)
-        btnChangeStatus.setOnClickListener(this)
-        iv_search_driver_loading.setOnClickListener(this)
-        btn_detect_location.setOnClickListener(this)
-        tvLocationName.setOnClickListener(this)
-        ivFloatingButton.setOnClickListener(this)
-        btn_cancel_order_order_process.setOnClickListener(this)
-        linearStoreGoogleMap.setOnClickListener(this)
-        linearClientGoogleMap.setOnClickListener(this)
-        CLcancelOrder.setOnClickListener(this)
-        CLIssueIncoice.setOnClickListener(this)
-        CLComplain.setOnClickListener(this)
-        btn_complain.setOnClickListener(this)
-        ivInfo.setOnClickListener(this)
-        ivChatUser.setOnClickListener(this)
-        ivCallUser.setOnClickListener(this)
-        ivCallStore.setOnClickListener(this)*/
-
-    }
-
-
     override fun onInfoWindowClick(marker: Marker?) {
         when (marker?.tag) {
             PICKUP_LOCATION_MARKER -> {
@@ -1419,7 +1123,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
     override fun onClick(v: View?) {
         when (v) {
-           // ivInfo -> ClientWalletInfoDialog(requireContext()).showDialog()
 
             btnChangeStatus -> {
                 onChangeBtnClick()
@@ -1432,24 +1135,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                     handleVisibilityRelatedToSlider()
             }
 
-//            CLIssueIncoice -> {
-//
-//                if (!needInvoice())
-//                    navigateToOrderDetailsActivity(orderProcessViewModel.orderModel?.id)
-//
-//
-//            }
 
-           /* CLcancelOrder -> {
-                val order = orderProcessViewModel.orderModel
-                cancelOrder(order)
-            }*/
-
-           /* ibIssueInvoice -> {
-                val order = orderProcessViewModel.orderModel
-                navigatToPutPriceFragment(order ?: return)
-            }
-**/
             btn_detect_location -> animateToAvailableMarkers()
 
             CLComplain -> {
@@ -1491,58 +1177,10 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                 makeCallInFragment(this.requireActivity(), "" + order?.buyerInfo?.phoneNumber, this)
             }
 
-            /*linearClientGoogleMap -> {
-
-                val order = orderProcessViewModel.orderModel
-
-                loadNavigation(
-                    order?.pickupLocation?.latitude,
-                    order?.pickupLocation?.longitude,
-
-                    order?.dropOffLocation?.latitude,
-                    order?.dropOffLocation?.longitude
-                )
-            }*/
-
-            /*linearStoreGoogleMap -> {
-                val order = orderProcessViewModel.orderModel
-                getCurrentLocation {
-                    if (!isAdded || isDetached) return@getCurrentLocation
-                    it ?: return@getCurrentLocation
-
-                    loadNavigation(
-                        it.latitude,
-                        it.longitude,
-                        order?.pickupLocation?.latitude,
-                        order?.pickupLocation?.longitude
-                    )
-                }
-            }*/
 
         }
     }
 
-   /* private fun navigateToEitherWhatsappOrChat() {
-        val order = orderProcessViewModel.orderModel
-        if (order?.orderType == OrderType.INTEGRATION.type) {
-//            val number: String? = if (order.buyerInfo?.phoneNumber?.first() == '+')
-//                order.buyerInfo?.phoneNumber?.substring(1) else order.buyerInfo?.phoneNumber
-            goToWhatsappIfNotInContacts(requireContext(), order.buyerInfo?.phoneNumber)
-        } else
-            navigateToChat()
-    }*/
-
-//    private fun navigateToOrderDetailsActivity(id: String?) {
-////        if (orderProcessViewModel.orderModel?.orderType == OrderType.MERCHANT.type &&
-////                orderProcessViewModel.orderModel?.deliveryFee == 0.0 &&
-////                orderProcessViewModel.orderModel?.distance == 0.0) {
-////            doToast(requireContext(), getString(R.string.invoice_available_after_adding_location))
-////            return
-////        }
-//        val activity = activity
-//        if (activity is MainActivity)
-//            id?.let { activity.navigateToOrderDetailsActivity(it, true) }
-//    }
 
     private fun onChangeBtnClick() {
         checkInternetConnection {
@@ -1643,100 +1281,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         }
     }
 
-   /* private fun navigateToChat() {
-
-        checkInternetConnection {
-//            val bundle: Bundle =
-//                Bundle().apply { putString(ORDER_ID, orderProcessViewModel.orderModel?.id) }
-//            Navigation.findNavController(binding.root)
-//                .navigate(R.id.chat_graph, bundle, NavOptions.Builder().build())
-
-            val order = orderProcessViewModel.orderModel
-            val chatOtherSideInfo = ChatOtherSideInfo(order?.buyerInfo?.fullName?:"",order?.buyerInfo?.phoneNumber?:"",
-                OtherSideLocation(order?.dropOffLocation?.latitude?:0.0,order?.dropOffLocation?.longitude)
-            )
-            base.shgardi.basestructure.presentation.chat.ChatActivity.start(requireActivity(),order?.id?:"",chatOtherSideInfo)
-        }
-
-    }*/
-
-  /*  private fun loadNavigation(
-        pickupLat: Double?,
-        pickupLong: Double?,
-        dropOffLat: Double?,
-        dropOffLng: Double?
-    ) {
-
-        checkInternetConnection {
-            try {
-                loadNavigationView(
-                    "" + pickupLat,
-                    "" + pickupLong,
-                    "" + dropOffLat,
-                    "" + dropOffLng, requireActivity()
-                )
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-        }
-    }
-
-    private fun cancelOrder(order: OrderModel?) {
-
-        try {
-
-            if (order == null) {
-                doToast(requireContext(), getString(R.string.cant_cancel_order))
-                activity?.onBackPressed()
-                return
-            }
-
-            checkInternetConnection {
-                val cancelOrderDialog = CancelOrderDialog()
-                cancelOrderDialog.showDialog(
-                    requireActivity(),
-                    object : CancelOrderDialog.ConfirmOrderCanclationListener {
-
-                        override fun onConfirm(reason: OrderCancelReason, extra: String?) {
-
-                            if (isAdded) {
-                                val cancelOrder = CancelOrderModel()
-                                cancelOrder.orderId = order.id
-                                if (!extra.isNullOrEmpty()) {
-                                    cancelOrder.cancellationReasonDesc = extra
-                                }
-                                cancelOrder.cancellationReasonId = "" + reason.id
-
-                                orderProcessViewModel.sendCancelReason(cancelOrder)
-
-                            }
-                        }
-                    },
-                    order.getOrderTypeEnum().type,
-                    order.orderStatus
-                )
-
-            }
-
-        } catch (ex: java.lang.Exception) {
-            ex.printStackTrace()
-            activity?.onBackPressed()
-        }
-
-    }
-*/
-
-    private fun setStepsColors(@ColorRes colorId: Int) {
-        step_view_order_process.state
-            .selectedStepNumberColor(ContextCompat.getColor(requireActivity(), R.color.white))
-            .selectedCircleColor(ContextCompat.getColor(requireActivity(), colorId))
-            .selectedTextColor(ContextCompat.getColor(requireActivity(), R.color.white))
-            .nextStepLineColor(ContextCompat.getColor(requireActivity(), colorId))
-            .nextTextColor(ContextCompat.getColor(requireActivity(), R.color.darkgray))
-            .doneStepLineColor(ContextCompat.getColor(requireActivity(), colorId))
-            .doneCircleColor(ContextCompat.getColor(requireActivity(), colorId))
-            .commit()
-    }
 
     private fun initOrderDetailsList(orderItems: ArrayList<OrderItemModel>, orderType: Int) {
 
@@ -1798,24 +1342,6 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         tv_number_of_messages_chat_order_process.text = "0"
     }
 
-//    override fun onAttach(activity: Context) {
-//        super.onAttach(activity)
-//        try {
-//
-//            if (activity is MainActivity)
-//                mainActivity = activity
-//            mainActivity?.hideNotificationIcon()
-//
-//        } catch (e: ClassCastException) {
-////            throw ClassCastException(activity.toString() + " must implement OnOrderProcessFragmentInteract")
-//        }
-//    }
-//
-//    override fun onDetach() {
-//        super.onDetach()
-//        //  mainActivity?.showNotificationIcon()
-//    }
-
 
     @SuppressLint("MissingSuperCall")
     override fun onResume() {
@@ -1864,29 +1390,11 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     }
 
 
-//    override fun onStop() {
-//        super.onStop()
-//        stopLocationUpdates()
-//    }
-//
-//    override fun onDestroy() {
-//        super.onDestroy()
-//        stopLocationUpdates()
-//    }
-
     override fun changeStatus(id: Int) {
 
     }
 
     override fun onUpdateOrderCanceled() {
-    }
-
-    fun setIntegrationColors() {
-        orderItemsContainer.background =
-            ContextCompat.getDrawable(requireActivity(), R.drawable.order_process_blue_header)
-        binding.btnChangeStatus.background =
-            ContextCompat.getDrawable(requireContext(), R.drawable.process_order_bg_btn_orange)
-        setStepsColors(R.color.medium_persian_blue)
     }
 
     override fun onMapReady(iMyMap: IShgardiMap) {
