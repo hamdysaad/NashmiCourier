@@ -86,6 +86,7 @@ import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelFragment
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelViewModel
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsRunningActivity
+import com.mnasat.nashmi.courier.presentation.issueinvoice.AttachInvoiceActivity
 import com.mnasat.nashmi.courier.presentation.issueinvoice.IssueInvoiceActivity
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
@@ -745,7 +746,7 @@ open class MainActivity : BaseActivity(),
             ibNotification -> {
 
                 //test
-                ConfirmReceiveStoreDialog(this).showDialog()
+                AttachInvoiceActivity.startTest(this)
                 return
 
                 if (navController.currentDestination?.id == R.id.bankAccountsFragment) {
