@@ -10,6 +10,7 @@
         <entry key="app/src/main/res/layout/activity_new_order_process.xml" value="0.22" />
         <entry key="app/src/main/res/layout/final_activity_new_order_process.xml" value="0.5" />
         <entry key="app/src/main/res/layout/fragment_order_process.xml" value="0.25" />
+        <entry key="app/src/main/res/layout/layout_order_controllers.xml" value="0.34270833333333334" />
         <entry key="app/src/main/res/layout/layout_order_paid_wallet_process_status.xml" value="0.18958333333333333" />
         <entry key="app/src/main/res/layout/layout_recycler_order_details.xml" value="0.2595108695652174" />
         <entry key="app/src/main/res/layout/normal_order_proccess_layout.xml" value="0.34270833333333334" />
