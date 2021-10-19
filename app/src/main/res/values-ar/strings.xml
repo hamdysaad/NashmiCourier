@@ -480,5 +480,10 @@
     <string name="order_delivery">قيمة التوصيل</string>
     <string name="nothing">لا شيء</string>
     <string name="product_list">قائمة الطلبات</string>
+    <string name="order_controllers">التحكم بالطلب</string>
+    <string name="the_way_to_the_customer">الطريق للعميل</string>
+    <string name="order_detais">تفاصيل الطلب</string>
+    <string name="issue_invoice">اصدار الفاتورة</string>
+    <string name="the_way_to_the_store">الطريق للمتجر</string>
 
 </resources>

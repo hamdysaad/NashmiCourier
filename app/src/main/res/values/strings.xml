@@ -451,6 +451,11 @@
     <string name="nothing">"nothing "</string>
     <string name="product_list">Product List</string>
     <string name="not_paid">not paid</string>
+    <string name="order_controllers">Order Controllers</string>
+    <string name="the_way_to_the_customer">The way to the customer</string>
+    <string name="order_detais">Order Details</string>
+    <string name="issue_invoice">Issue Invoice</string>
+    <string name="the_way_to_the_store">The way to the store</string>
 
 </resources>
 
