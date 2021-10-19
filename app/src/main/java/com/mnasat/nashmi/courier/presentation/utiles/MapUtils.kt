@@ -241,6 +241,16 @@ fun isDriverInRange(pickupLocationLat: Double?, pickupLocationLng: Double?,
     return distance[0] <= 500 //* 100
 }
 
+fun isDriverInRange(pickupLocationLat: Double?, pickupLocationLng: Double?,
+                    dropoffLocationLat: Double?, dropoffLocationLng: Double?, distanceRestriction:Int): Boolean {
+
+    val distance = FloatArray(2)
+    Location.distanceBetween(pickupLocationLat ?: 0.0, pickupLocationLng ?: 0.0,
+        dropoffLocationLat ?: 0.0, dropoffLocationLng ?: 0.0, distance)
+
+    return distance[0] <= distanceRestriction //* 100
+}
+
 
 fun loadNavigationView(sourceLat: String?, sourceLng: String?, destinationLat: String, destinationLng: String, activity: Activity) {
     try {
