@@ -447,6 +447,9 @@
     <string name="delivery_fee">Delivery fee</string>
     <string name="payment_method">payment method</string>
     <string name="user_profile"> User Profile </string>
+    <string name="nothing">"nothing "</string>
+    <string name="product_list">Product List</string>
+    <string name="not_paid">not paid</string>
 
 </resources>
 

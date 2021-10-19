@@ -478,5 +478,7 @@
     <string name="paid_cash_from_user">نقدا من العميل </string>
     <string name="paid_cash_to_restaurant">نقدا للمتجر</string>
     <string name="order_delivery">قيمة التوصيل</string>
+    <string name="nothing">لا شيء</string>
+    <string name="product_list">قائمة الطلبات</string>
 
 </resources>

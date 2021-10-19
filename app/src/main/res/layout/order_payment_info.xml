@@ -3,6 +3,13 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <data>
+        <import type="android.view.View" />
+
+        <variable
+            name="orderPaymentInfo"
+            type="com.mnasat.nashmi.courier.domain.models.responses.OrderPaymentInfo" />
+    </data>
 <androidx.constraintlayout.widget.ConstraintLayout
     android:layout_width="match_parent"
     android:paddingTop="5dp"
@@ -66,6 +73,7 @@
 
 
     <View
+        android:id="@+id/delimiter2"
         android:layout_width="1dp"
         android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="@+id/payment_type_value"
@@ -100,8 +108,8 @@
         app:layout_constraintTop_toBottomOf="@+id/payment_type_title"
         tools:text="Cash" />
 
-
     <View
+        android:id="@+id/delimiter3"
         android:layout_width="1dp"
         android:layout_height="0dp"
         android:background="@color/dim_gray"
@@ -137,6 +145,34 @@
         tools:text="50 Rial" />
 
 
+
+    <TextView
+        android:id="@+id/estimate_order_price_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="2dp"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:lines="1"
+        android:text="@string/order_price_range"
+        android:textSize="12dp"
+        app:layout_constraintEnd_toStartOf="@+id/guid3"
+        app:layout_constraintStart_toEndOf="@+id/guid2"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/estimate_order_price_value"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textColor="@color/black"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="@+id/cash_to_store_title"
+        app:layout_constraintEnd_toStartOf="@+id/cash_to_store_title"
+        app:layout_constraintStart_toStartOf="@+id/cash_to_store_title"
+        app:layout_constraintTop_toBottomOf="@+id/cash_to_store_title"
+        tools:text="50 Rial" />
+
     <TextView
         android:id="@+id/cash_from_user_title"
         android:layout_width="0dp"
@@ -162,6 +198,34 @@
         app:layout_constraintStart_toStartOf="@+id/cash_from_user_title"
         app:layout_constraintTop_toBottomOf="@+id/cash_from_user_title"
         tools:text="50 Rial" />
+
+
+    <androidx.constraintlayout.widget.Group
+        android:id="@+id/price_range_group"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        tools:visibility="gone"
+        android:visibility="@{orderPaymentInfo.orderPriceRangeVisible}"
+        app:constraint_referenced_ids="estimate_order_price_title,estimate_order_price_value"
+        />
+
+    <androidx.constraintlayout.widget.Group
+        android:id="@+id/paid_from_user_group"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        tools:visibility="visible"
+        android:visibility="@{orderPaymentInfo.paidToStoreAndFromClientVisible}"
+        app:constraint_referenced_ids="cash_from_user_title,cash_from_user_value"
+        />
+
+    <androidx.constraintlayout.widget.Group
+        android:id="@+id/paid_to_store_group"
+        android:layout_width="wrap_content"
+        tools:visibility="visible"
+        android:visibility="@{orderPaymentInfo.paidToStoreAndFromClientVisible}"
+        android:layout_height="wrap_content"
+        app:constraint_referenced_ids="guid3,cash_to_store_title,cash_to_store_value"
+        />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>
