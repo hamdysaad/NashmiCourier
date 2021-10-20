@@ -63,7 +63,7 @@
         android:paddingBottom="5dp"
         app:layout_constraintStart_toEndOf="@+id/ibCallRunningOrder"
         app:layout_constraintEnd_toEndOf="parent"
-        android:src="@drawable/user_chat"
+        android:src="@drawable/ic_order_store"
         app:layout_constraintBottom_toBottomOf="@id/cardViewClientImageRunningOrder"
         app:layout_constraintTop_toTopOf="@id/cardViewClientImageRunningOrder" />
 
@@ -74,7 +74,7 @@
         android:layout_marginEnd="5dp"
         android:contentDescription="@null"
         android:paddingBottom="5dp"
-        android:src="@drawable/user_call"
+        android:src="@drawable/ic_order_play"
         app:layout_constraintStart_toEndOf="@+id/tvClientNameRunningOrder"
         app:layout_constraintBottom_toBottomOf="@id/cardViewClientImageRunningOrder"
         app:layout_constraintEnd_toStartOf="@+id/ibChatRunningOrder"

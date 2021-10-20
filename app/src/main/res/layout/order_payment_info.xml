@@ -64,7 +64,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:text="@{orderPaymentInfo.getDeliveryFee()}"
+        android:text="@{orderPaymentInfo.getDeliveryFee(context)}"
         android:textColor="@color/black"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="@+id/order_deliver_title"
@@ -100,7 +100,7 @@
     <TextView
         android:id="@+id/payment_type_value"
         android:layout_width="0dp"
-        android:text="@{orderPaymentInfo.getPaymentType()}"
+        android:text="@{orderPaymentInfo.getPaymentType(context)}"
         android:layout_height="wrap_content"
         android:gravity="center"
         android:textColor="@color/black"
