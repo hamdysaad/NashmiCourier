@@ -68,6 +68,7 @@
             app:orderPaymentInfo="@{viewModel.getOrderPaymentInfo()}" />
 
         <include
+            app:model="@{viewModel.getOrderUserInfo()}"
             layout="@layout/order_user_info"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

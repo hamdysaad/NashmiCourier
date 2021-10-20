@@ -7,6 +7,7 @@ import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.context
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.base.signalr.SocketBoundResource
 import com.mnasat.nashmi.courier.clean.data.mapper.OrderPaymentInfoMapper
+import com.mnasat.nashmi.courier.clean.data.mapper.OrderUserInfoMapper
 import com.mnasat.nashmi.courier.clean.domain.useCases.CancelOrderUseCase
 import com.mnasat.nashmi.courier.clean.domain.useCases.GetOrderDetailsUseCase
 import com.mnasat.nashmi.courier.clean.domain.useCases.ShowPartnerConfirmedModeUseCase
@@ -154,4 +155,6 @@ class NewOrderProcessViewModel(
 
     fun getOrderPaymentInfo() =
         OrderPaymentInfoMapper.transform(orderModelLD.value)
+
+    fun getOrderUserInfo() = OrderUserInfoMapper.transform(orderModelLD.value)
 }
