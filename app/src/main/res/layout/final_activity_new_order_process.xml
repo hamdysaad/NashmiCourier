@@ -4,6 +4,7 @@
 
 
     <data>
+        <import type="android.content.Context"/>
 
         <variable
             name="viewModel"
@@ -52,7 +53,7 @@
             android:onClick="@{() -> activity.updateOrderStatus()}"
             android:background="@drawable/bg_outrageous_orange_10"
             android:padding="7dp"
-            android:text="@string/change_status"
+            android:text="@{viewModel.orderModelLD.getOrderStepBtnText(context), default=`@string/change_status`}"
             android:textAlignment="center"
             android:textAllCaps="false"
             android:textColor="@color/white"
