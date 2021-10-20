@@ -91,7 +91,7 @@ class RateActivity : CourierAppBaseActivity<ActivityRateBinding>() {
         val rateUserModel =
             RateUserRequest()
         rateUserModel.let {
-            it.value = binding?.includeRateDriver?.driverRateBar?.stars ?: 5.0f
+            it.value = binding?.includeRateDriver?.driverRateBar?.stars?.toDouble()?.div(2) ?: 5.0
             it.comment = binding?.includeRateDriver?.editTextSahre?.text.toString()
             it.orderId = orderModel?.id
             it.userId = orderModel?.buyerInfo?.id
@@ -123,21 +123,6 @@ class RateActivity : CourierAppBaseActivity<ActivityRateBinding>() {
     private fun finishRate() {
         hideKeyboard()
         finish()
-
-    }
-
-    private fun callRateUser(rateInfo: RateInfo) {
-        val rateUserModel =
-            RateUserRequest()
-        rateUserModel.let {
-            it.value = rateInfo.rate
-            it.comment = rateInfo.notes
-            //      it.orderId = orderId
-            //    it.userId = userId
-
-        }.apply {
-            mainActivityViewModel.rateUser(rateUserModel)
-        }
 
     }
 

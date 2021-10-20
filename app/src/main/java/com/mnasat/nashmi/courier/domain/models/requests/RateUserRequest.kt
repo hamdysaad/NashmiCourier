@@ -13,7 +13,7 @@ class RateUserRequest(
 
     @SerializedName("value")
     @Expose
-    var value: Float? = null,
+    var value: Double? = null,
 
     @SerializedName("comment")
     @Expose

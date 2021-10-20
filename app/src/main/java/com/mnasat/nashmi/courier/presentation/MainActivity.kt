@@ -719,20 +719,6 @@ open class MainActivity : BaseActivity(),
     }
 
 
-    private fun callRateUser(rateInfo: RateInfo) {
-        val rateUserModel =
-            RateUserRequest()
-        rateUserModel.let {
-            it.value = rateInfo.rate
-            it.comment = rateInfo.notes
-            it.orderId = orderId
-            it.userId = userId
-
-        }.apply {
-            mainActivityViewModel.rateUser(rateUserModel)
-        }
-
-    }
 
     override fun onClick(v: View?) {
         when (v) {
