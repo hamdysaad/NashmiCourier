@@ -5,11 +5,10 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.result.ActivityResultLauncher
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.utils.ImageHandlerSelection
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityAttachInvoiceBinding
-import com.mnasat.nashmi.courier.domain.models.requests.IssueInvoiceModel
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
-import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.ARG_ISSUE_INVOICE
 import com.mnasat.nashmi.courier.presentation.utiles.ORDER_DETAILS
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
@@ -21,6 +20,8 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
 
     val viewModel by viewModel<IssueInvoiceViewModel>()
 
+    private var imageHandler: ImageHandlerSelection? = null
+
     override val layoutRes: Int
         get() = R.layout.activity_attach_invoice
 
@@ -28,9 +29,28 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
 
         getPassedArgs()
 
+        initImageHandler()
+
         addListeners()
 
         addObservers()
+
+        updateUI()
+    }
+
+    private fun initImageHandler() {
+        imageHandler =
+            ImageHandlerSelection(this, binding?.body?.ivInvoicePhoto, onImageSelectedCallback = {
+                issueInvoiceModel?.hasUploadedPhoto = true
+                issueInvoiceModel?.invoicePicture = imageHandler?.getSelectedImageBase64()
+                    ?: ""
+                updateUI()
+            })
+
+    }
+
+    private fun updateUI() {
+        binding?.model = issueInvoiceModel
     }
 
     private fun addObservers() {
@@ -49,6 +69,10 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
         binding?.cancel?.setOnClickListener {
             finish()
         }
+
+        binding?.body?.ibUpload?.setOnClickListener {
+            imageHandler?.openPickupImageDialog()
+        }
     }
 
     private fun prepareInvoiceModel() {
@@ -56,7 +80,8 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
     }
 
     private fun getPassedArgs() {
-        issueInvoiceModel = AttachInvoiceModel.toModel(intent.getStringExtra(ORDER_DETAILS))
+        issueInvoiceModel =
+            AttachInvoiceModel.toModel(intent.getStringExtra(ORDER_DETAILS)) ?: AttachInvoiceModel()
     }
 
     private fun invokeIssueInvoice() {
