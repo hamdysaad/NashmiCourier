@@ -1,20 +1,26 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
 import android.content.Context
+import android.os.Parcelable
 import android.view.View
+import androidx.constraintlayout.widget.ConstraintLayout
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.models.PaymentType
+import com.mnasat.nashmi.courier.presentation.utiles.OrderType
+import com.mnasat.nashmi.courier.presentation.utiles.PriceRanges
+import kotlinx.android.parcel.Parcelize
 
+
+@Parcelize
 class OrderPaymentInfo(
     var paymentMethod: Int?,
     var orderType: Int?,
-    var paidCashToStore: Float?,
-    var paidCashFromUser: Float?,
+    var estimatingOrderPrice: Int?,
     var deliverFee: Float?,
     var isPaid: Boolean,
     var orderTotal: Float?,
     var orderVouture: Float?
-) {
+) : Parcelable {
 
     fun getDeliveryFee(context: Context): String {
         return if (deliverFee != null)
@@ -31,7 +37,7 @@ class OrderPaymentInfo(
         return when (paymentMethod) {
             PaymentType.Cash -> context.getString(R.string.paid_with_cash2)
             PaymentType.NWallet -> context.getString(R.string.paid_with_wallet2)
-            PaymentType.Online -> context.getString(R.string.paid_with_bank2).plus(" ")
+            PaymentType.Online -> context.getString(R.string.electronic).plus(" ")
                 .plus(concatPaidStatues(context))
             else -> context.getString(R.string.paid_with_cash2)
         }
@@ -45,15 +51,38 @@ class OrderPaymentInfo(
     }
 
     fun getToStoreValue(context: Context): String {
-        return orderTotal.toString().plus(" ").plus(context.getString(R.string.sar))
+        return if (orderType == OrderType.FOOD.type) {
+            if (paymentMethod==PaymentType.Cash )
+                orderTotal.toString().plus(" ").plus(context.getString(R.string.sar))
+            else
+                context.getString(R.string.nothing)
+        } else ""
+    }
+
+    fun getFromUserValue(context: Context): String {
+        return if (orderType == OrderType.FOOD.type) {
+            if (paymentMethod==PaymentType.Cash )
+                return orderTotal.toString().plus(" ").plus(context.getString(R.string.sar))
+            else
+                context.getString(R.string.nothing)
+        } else ""
+    }
+
+    fun getOrderPriceRange(context: Context): String {
+            return when (estimatingOrderPrice) {
+                PriceRanges.RangeA -> context.getString(R.string.less_than_100_sar)
+                PriceRanges.RangeB -> context.getString(R.string._100_200_sar)
+                PriceRanges.RangeC -> context.getString(R.string._200_400_sar)
+                else -> context.getString(R.string.more_than_400_sar)
+            }
     }
 
 
     fun isOrderPriceRangeVisible(): Int {
         return if (orderType in listOf(
-                com.mnasat.nashmi.courier.presentation.utiles.OrderType.NORMAL.type,
-                com.mnasat.nashmi.courier.presentation.utiles.OrderType.GROCERY.type,
-                com.mnasat.nashmi.courier.presentation.utiles.OrderType.PHARMACY.type
+                OrderType.NORMAL.type,
+                OrderType.GROCERY.type,
+                OrderType.PHARMACY.type
             )
         ) View.VISIBLE
         else
@@ -62,12 +91,43 @@ class OrderPaymentInfo(
 
     fun isPaidToStoreAndFromClientVisible(): Int {
         return if (orderType in listOf(
-                com.mnasat.nashmi.courier.presentation.utiles.OrderType.FOOD.type,
-                com.mnasat.nashmi.courier.presentation.utiles.OrderType.MERCHANT.type
+                OrderType.FOOD.type,
+                OrderType.MERCHANT.type
             )
         ) View.VISIBLE
         else
             View.GONE
+    }
+
+    fun controlVisibilityContainers(
+        cashFromUserContainer: ConstraintLayout,
+        cashToStoreContainer: ConstraintLayout,
+        estimatedCostContainer: ConstraintLayout,
+        lastDelimiter : View
+    ) {
+        when (orderType) {
+            OrderType.FOOD.type -> {
+                cashFromUserContainer.visibility = View.VISIBLE
+                cashToStoreContainer.visibility = View.VISIBLE
+                estimatedCostContainer.visibility = View.INVISIBLE
+                lastDelimiter.visibility = View.VISIBLE
+            }
+
+            OrderType.NORMAL.type, OrderType.GROCERY.type, OrderType.PHARMACY.type -> {
+                cashFromUserContainer.visibility = View.INVISIBLE
+                cashToStoreContainer.visibility = View.GONE
+                estimatedCostContainer.visibility = View.VISIBLE
+                lastDelimiter.visibility = View.VISIBLE
+            }
+            else -> {  /// other orders
+                cashFromUserContainer.visibility = View.GONE
+                cashToStoreContainer.visibility = View.GONE
+                estimatedCostContainer.visibility = View.GONE
+                lastDelimiter.visibility = View.GONE
+            }
+
+        }
+
     }
 
 

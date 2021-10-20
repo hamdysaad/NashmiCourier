@@ -480,5 +480,7 @@
     <string name="order_delivery">قيمة التوصيل</string>
     <string name="nothing">لا شيء</string>
     <string name="product_list">قائمة الطلبات</string>
+    <string name="not_paid">"غير مدفوع "</string>
+    <string name="electronic">الكتروني</string>
 
 </resources>
