@@ -21,7 +21,9 @@ import com.mnasat.nashmi.courier.domain.models.responses.ClaimResponse
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import android.content.DialogInterface
+import android.content.res.Resources
 import android.view.KeyEvent
+import com.google.android.material.bottomsheet.BottomSheetBehavior
 
 
 class NewOrderProcessBottomSheet(
@@ -56,6 +58,10 @@ class NewOrderProcessBottomSheet(
         dialog?.setContentView(binding.root)
         dialog?.setCancelable(false)
 
+        dialog?.behavior?.state = BottomSheetBehavior.STATE_EXPANDED
+
+        dialog?.behavior?.peekHeight = (getScreenHeight() * 0.37).toInt()
+
 
         dialog?.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
 
@@ -81,5 +87,9 @@ class NewOrderProcessBottomSheet(
         if (dialog?.isShowing == true)
             dialog?.dismissWithAnimation
     }
+
+    private fun getScreenHeight(): Int = Resources.getSystem().displayMetrics.heightPixels
+
+
 
 }
