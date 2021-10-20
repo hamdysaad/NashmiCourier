@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.di.coin
 
 
+import com.mnasat.nashmi.courier.data.remote.repositries.OrdersDataRepository
 import com.mnasat.nashmi.courier.data.source.repositries.*
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.CourierUpdateProfileRepo
 import org.koin.dsl.module
@@ -23,6 +24,7 @@ val repoModule = module {
     single { NewPersonalProfileRepo() }
     single { CourierCompleteProfileRepo(get(), get(), get(), get(), get(), get()) }
     single { CourierLoginRepo(get(), get(), get(), get(), get()) }
-    single { CourierUpdateProfileRepo(get(), get(), get(), get(), get(),  get()) }
+    single { CourierUpdateProfileRepo(get(), get(), get(), get(), get(), get()) }
+    single { OrdersDataRepository(get()) }
 
 }

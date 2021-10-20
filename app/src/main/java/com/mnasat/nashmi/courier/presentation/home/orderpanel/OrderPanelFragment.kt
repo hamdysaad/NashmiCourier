@@ -238,22 +238,20 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
     private fun addObservers() {
 
         orderPanelVM.orderQueueRes.observe(viewLifecycleOwner, Observer {
-
             hideSwipeToRefresh()
-
-            when (it.status) {
+            when (it?.status) {
 
                 Status.LOADING -> showSwipeToRefresh()
 
                 Status.EMPTY, Status.SUCCESS -> {
-
                     if (it.data != null) {
                         mAdapter.currentLatLng = orderPanelVM.currentLocaton
+                        it.data?.map { order->
+                            order?.orderPaymentInfo = order?.getOrderPaymentInfo(order)
+                        }
                         orderQueuelistItemsUtils?.updateData(it)
                     }
-
                 }
-
                 else -> {
                 }
             }
@@ -264,12 +262,18 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         orderPanelVM.addOrderToQueueFromSocket.observe(viewLifecycleOwner, Observer {
             Timber.e("$it")
             it ?: return@Observer
+            it.map { order->
+                order?.orderPaymentInfo = order?.getOrderPaymentInfo(order)
+            }
             orderQueuelistItemsUtils?.updateData(Resource.success(it))
         })
 
         orderPanelVM.removeOrderFromListQueueSocket.observe(viewLifecycleOwner, Observer {
             Timber.e("$it")
             it ?: return@Observer
+            it.map { order->
+                order?.orderPaymentInfo = order?.getOrderPaymentInfo(order)
+            }
             orderQueuelistItemsUtils?.updateData(Resource.success(it))
         })
 

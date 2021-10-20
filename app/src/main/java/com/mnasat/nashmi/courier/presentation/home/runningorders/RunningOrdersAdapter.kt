@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.home.runningorders
 
 import android.content.Context
-import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -13,17 +12,11 @@ import base.shgardi.basestructure.image_url.imageIdentityURL
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
 import com.mnasat.nashmi.courier.domain.models.responses.NewRunningOrdersResponse
-import com.mnasat.nashmi.courier.presentation.models.ChatUnreadMessagesEventSingle
-import com.mnasat.nashmi.courier.presentation.models.OrderModel
-import com.mnasat.nashmi.courier.presentation.models.OrderStatus
-import com.mnasat.nashmi.courier.presentation.models.OrderType
-import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
-import com.mnasat.nashmi.courier.presentation.utiles.PHOTO_URL
+import com.mnasat.nashmi.courier.presentation.models.*
 import com.shuhart.stepview.StepView
 import kotlinx.android.synthetic.main.item_running_oder.view.*
-import java.util.*
+import kotlinx.android.synthetic.main.order_payment_info.view.*
 
 class RunningOrdersAdapter(
     private var orders: MutableList<NewRunningOrdersResponse>?,
@@ -33,8 +26,6 @@ class RunningOrdersAdapter(
     private var mListener: OnOrderClickListener
 ) : androidx.recyclerview.widget.RecyclerView.Adapter<RunningOrdersAdapter.ViewHolder>() {
 
-    private var messageChatBadgeMap: HashMap<String, ArrayList<MessageResponse>>? = null
-
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val v = LayoutInflater.from(parent.context)
             .inflate(R.layout.item_running_oder, parent, false)
@@ -42,21 +33,15 @@ class RunningOrdersAdapter(
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-
         //update data
         holder.apply {
+            orders?.get(position)?.orderPaymentInfo?.controlVisibilityContainers(
+                holder.itemView.cash_from_user_container, holder.itemView.cash_to_store_container,
+                holder.itemView.estimated_cost_container, holder.itemView.delimiter2
+            )
+
             tvStoreName.text = orders?.get(position)?.pickup_Details
             tvClientNAme.text = orders?.get(position)?.name
-            tvDeliveryFee.text = OrderModel().let {
-                it.orderType = orders?.get(position)?.orderType
-                it.finalTotal = orders?.get(position)?.finalTotal
-                it.paymentType = orders?.get(position)?.paymentType ?: 0
-                it.getFinalTotal(mContext)
-            }
-
-
-//            holder.itemView.ibBillRunningOrder.visibility =
-//                if (shouldHideInvoice(orders?.get(position))) View.GONE else View.VISIBLE
 
             val statusIndex = orders?.get(position)?.orderStatus!! - 2
             stepView.go(statusIndex, true)
@@ -83,63 +68,17 @@ class RunningOrdersAdapter(
             else
                 ibChatRunningOrder.setImageResource(R.drawable.new_iv_chat)
 
-            //customize color
-//            when (orders?.get(position)?.orderType) {
-//                OrderType.PACKAGE -> {
-//                    setCustomColor(
-//                        R.color.international_orange,
-//                        R.drawable.order_process_international_orange_header
-//                    )
-//                }
-//                OrderType.SERVE -> {
-//                    setCustomColor(R.color.dark_pink, R.drawable.order_process_dark_pink_header)
-//                }
-//                OrderType.SEARCH -> {
-//                    setCustomColor(
-//                        R.color.selective_yellow,
-//                        R.drawable.order_process_selective_yellow_header
-//                    )
-//                }
-//                OrderType.MERCHANT -> {
-//                    setCustomColor(R.color.brightMaroon, R.drawable.order_process_merchant_header)
-////                    tvStoreName.text = orders[position].pickup_Details
-//                }
-//                OrderType.FOOD -> {
-//                    setCustomColor(R.color.jasper_2, R.drawable.order_process_jasper_header)
-//                }
-//                OrderType.INTEGRATION,
-//                OrderType.SYSTEM_INTEGRATION,
-//                OrderType.SYSTEM_INTEGRATION_CASH,
-//                OrderType.SYSTEM_INTEGRATION_CASH_SILENT,
-//                OrderType.SYSTEM_INTEGRATION_SILENT -> {
-//                    setCustomColor(
-//                        R.color.medium_persian_blue,
-//                        R.drawable.order_process_blue_header
-//                    )
-//
-//                }
-//
-//                OrderType.GROCERY -> {
-//                    setCustomColor(R.color.dark_slate_blue, R.drawable.order_process_grocery_header)
-//
-//                }
-//                OrderType.PHARMACY -> {
-//                    setCustomColor(
-//                        R.color.mountain_meadow,
-//                        R.drawable.order_process_pharmacy_header
-//                    )
-//                }
-//
-//                else -> {
-//                    setCustomColor(R.color.yellow_orange, R.drawable.order_process_orange_header)
-//                }
-//            }
-
-            if (orders?.get(position)?.orderType == OrderType.FOOD) {
-                holder.itemView.delimiter1.visibility = View.VISIBLE
-                holder.itemView.store_paid_required.visibility = View.VISIBLE
-                holder.itemView.store_paid_required.text = orders?.get(position)?.getCourierPayToStore(mContext)
-            }
+            holder.itemView.cash_to_store_value.text =
+                orders?.get(position)?.orderPaymentInfo?.getToStoreValue(mContext)
+            holder.itemView.cash_from_user_value.text =
+                orders?.get(position)?.orderPaymentInfo?.getFromUserValue(mContext)
+            holder.paymentMethod.text =
+                orders?.get(position)?.orderPaymentInfo?.getPaymentType(mContext)
+            holder.deliverFee.text =
+                orders?.get(position)?.orderPaymentInfo?.deliverFee.toString().plus(" ")
+                    .plus(mContext.getText(R.string.sar))
+            holder.itemView.estimate_order_price_value.text =
+                orders?.get(position)?.orderPaymentInfo?.getOrderPriceRange(mContext)
 
         }
 
@@ -180,8 +119,6 @@ class RunningOrdersAdapter(
             orders?.get(position)?.id,
             lifecycleOwner
         ) {
-
-
             if (it > 0) {
                 holder.chatBadgeTV.visibility = View.VISIBLE
                 holder.chatBadgeTV.text = it.toString()
@@ -189,36 +126,12 @@ class RunningOrdersAdapter(
                 holder.chatBadgeTV.visibility = View.GONE
                 holder.chatBadgeTV.text = null
             }
-
-
         }
-
     }
-
-    private fun shouldHideInvoice(item: NewRunningOrdersResponse?): Boolean {
-
-        if (item?.orderType in listOf(
-                OrderType.MERCHANT,
-                OrderType.SERVE,
-                OrderType.FOOD,
-                OrderType.INTEGRATION,
-                OrderType.SYSTEM_INTEGRATION,
-                OrderType.SYSTEM_INTEGRATION_CASH,
-                OrderType.SYSTEM_INTEGRATION_SILENT,
-                OrderType.SYSTEM_INTEGRATION_CASH_SILENT
-            )
-            || ((item?.orderStatus
-                ?: 0) > OrderStatus.DELIVERING) || item?.isPaid == true/*|| item?.isInvoiceIssued == true*/)
-            return true
-
-        return false
-    }
-
 
     override fun getItemCount(): Int {
         return orders?.size ?: 0
     }
-
 
     inner class ViewHolder(itemView: View) :
         androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView) {
@@ -231,9 +144,10 @@ class RunningOrdersAdapter(
         internal var cashToStore: TextView = itemView.findViewById(R.id.cash_to_store_value)
         internal var deliverFee: TextView = itemView.findViewById(R.id.order_deliver_value)
         internal var ibChatRunningOrder: ImageView = itemView.findViewById(R.id.ibChatRunningOrder)
-        internal var tvClientImage: ImageView =
-            itemView.findViewById(R.id.ivClientImageRunningOrder)
-        internal var tvDeliveryFee: TextView = itemView.findViewById(R.id.tvDeliveryFeeRunningItem)
+        internal var tvClientImage: ImageView =itemView.findViewById(R.id.ivClientImageRunningOrder)
+        internal var tvUserProfile: TextView = itemView.findViewById(R.id.tvUserProfile)
+        internal var tvUserCall : ImageView = itemView.findViewById(R.id.ibCallRunningOrder)
+        internal var iVChatWithUser : ImageView = itemView.findViewById(R.id.ibChatRunningOrder)
         internal var stepView: StepView = itemView.findViewById(R.id.stepViewRunningOrder)
         internal var chatBadgeTV: TextView =
             itemView.findViewById(R.id.tv_number_of_messages_chat_order_process)

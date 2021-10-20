@@ -53,6 +53,11 @@
         tools:layout="@layout/fragment_home" />
 
     <fragment
+        android:id="@+id/acceptOrder"
+        android:name="com.mnasat.nashmi.courier.presentation.orders.orderacceptence.AcceptOrderFragment"
+        tools:layout="@layout/fragment_home" />
+
+    <fragment
         android:id="@+id/mainFragment"
         android:name="com.mnasat.nashmi.courier.presentation.home.main.MainFragment"
         android:label="@string/app_name"
