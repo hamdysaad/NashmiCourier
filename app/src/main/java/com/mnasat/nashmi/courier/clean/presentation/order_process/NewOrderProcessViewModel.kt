@@ -6,11 +6,13 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.context
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.base.signalr.SocketBoundResource
+import com.mnasat.nashmi.courier.clean.data.mapper.OrderPaymentInfoMapper
 import com.mnasat.nashmi.courier.clean.domain.useCases.CancelOrderUseCase
 import com.mnasat.nashmi.courier.clean.domain.useCases.GetOrderDetailsUseCase
 import com.mnasat.nashmi.courier.clean.domain.useCases.ShowPartnerConfirmedModeUseCase
 import com.mnasat.nashmi.courier.clean.domain.useCases.UpdateOrderStatusUseCase
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
+import com.mnasat.nashmi.courier.domain.models.responses.OrderPaymentInfo
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
@@ -36,7 +38,6 @@ class NewOrderProcessViewModel(
 
 
     val orderModelLD = MutableLiveData<OrderModel?>()
-
 
     private val storePickupConfirmationListener = signalRService.storePickupConfirmation
     private val orderStatusUpdateListener = signalRService.orderStatusUpdated
@@ -145,8 +146,12 @@ class NewOrderProcessViewModel(
         return null
     }
 
-    fun invokeOrderUpdateStatus(): LiveData<Resource<OrderModel?>> = updateOrderStatusUseCase(UpdateOrderStatusModel().apply {
-        orderId = orderModelLD.value?.id
-        status = getOrderStatus()
-    })
+    fun invokeOrderUpdateStatus(): LiveData<Resource<OrderModel?>> =
+        updateOrderStatusUseCase(UpdateOrderStatusModel().apply {
+            orderId = orderModelLD.value?.id
+            status = getOrderStatus()
+        })
+
+    fun getOrderPaymentInfo() =
+        OrderPaymentInfoMapper.transform(orderModelLD.value)
 }
