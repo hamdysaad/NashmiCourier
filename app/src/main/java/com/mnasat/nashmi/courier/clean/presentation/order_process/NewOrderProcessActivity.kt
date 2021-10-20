@@ -8,6 +8,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.databinding.ObservableField
 import androidx.lifecycle.lifecycleScope
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.databinding.ActivityContainerBinding
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.domain.entities.OtherSideLocation
 import base.shgardi.basestructure.huawei.map_handler.IShgardiMap
@@ -36,7 +37,8 @@ import kotlinx.android.synthetic.main.order_process_details.*
 import kotlinx.coroutines.flow.collectLatest
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
-class NewOrderProcessActivity : CourierAppBaseActivity<FinalActivityNewOrderProcessBinding>() {
+class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>() {
+    var dialog: NewOrderProcessBottomSheet? = null
 
     private var map: IShgardiMap? = null
 
@@ -66,19 +68,26 @@ class NewOrderProcessActivity : CourierAppBaseActivity<FinalActivityNewOrderProc
 
             // todo handle different order types
 
-            if (it?.updateOrderStatusIfInvoiceIssued() == true)
-            //todo update order status
+            /* if (it?.updateOrderStatusIfInvoiceIssued() == true)
+             //todo update order status*/
 
 
-                binding?.activity = this@NewOrderProcessActivity
-            binding?.viewModel = orderProcessViewModel
+            /*  binding?.activity = this@NewOrderProcessActivity
+          binding?.viewModel = orderProcessViewModel
 
-            step_view_order_process.go((it?.orderStatus ?: 0) - 3, true)
+          step_view_order_process.go((it?.orderStatus ?: 0) - 3, true)*/
+
+            if (dialog == null)
+                dialog =
+                    NewOrderProcessBottomSheet(this@NewOrderProcessActivity, orderProcessViewModel)
+
+            dialog?.show()
+
 
         }
-        tvUpdateOrderStatus.setOnClickListener {
-            updateOrderStatus()
-        }
+        /*  tvUpdateOrderStatus.setOnClickListener {
+              updateOrderStatus()
+          }*/
 
         lifecycleScope.launchWhenStarted {
             orderProcessViewModel.channelFlow.collectLatest { event ->
@@ -148,7 +157,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<FinalActivityNewOrderProc
     }
 
     override val layoutRes: Int
-        get() = R.layout.final_activity_new_order_process
+        get() = R.layout.activity_container
 
     companion object {
         fun start(activity: Activity, orderId: String?) {
@@ -310,5 +319,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<FinalActivityNewOrderProc
     fun refreshApi() {
         orderProcessViewModel.getOrderDetails(orderModel?.id)
     }
+
 
 }
