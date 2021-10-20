@@ -4,12 +4,16 @@
 
     <data>
 
+        <variable
+            name="activity"
+            type="com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity" />
+
     </data>
 
     <LinearLayout
-        android:background="@color/white"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="@color/white"
         android:orientation="vertical">
 
         <TextView
@@ -34,8 +38,8 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:layout_weight="5"
                 android:layout_margin="10dp"
+                android:layout_weight="5"
                 android:background="@drawable/white_cornered_bg_10dp"
                 android:elevation="5dp"
                 android:gravity="center"
@@ -65,9 +69,9 @@
 
             <LinearLayout
                 android:layout_width="0dp"
-                android:layout_margin="10dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
+                android:layout_margin="10dp"
                 android:layout_weight="5"
                 android:background="@drawable/white_cornered_bg_10dp"
                 android:elevation="5dp"
@@ -106,14 +110,15 @@
 
 
             <LinearLayout
-                android:layout_margin="10dp"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
+                android:layout_margin="10dp"
                 android:layout_weight="5"
                 android:background="@drawable/white_cornered_bg_10dp"
                 android:elevation="5dp"
                 android:gravity="center"
+                android:onClick="@{() ->activity.cancelOrder() }"
                 android:orientation="horizontal"
                 android:padding="7dp">
 
@@ -139,10 +144,10 @@
             </LinearLayout>
 
             <LinearLayout
-                android:layout_margin="10dp"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
+                android:layout_margin="10dp"
                 android:layout_weight="5"
                 android:background="@drawable/white_cornered_bg_10dp"
                 android:elevation="5dp"
