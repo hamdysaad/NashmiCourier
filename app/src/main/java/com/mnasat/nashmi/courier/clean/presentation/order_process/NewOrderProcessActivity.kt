@@ -18,6 +18,7 @@ import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityNewOrderProcessBinding
+import com.mnasat.nashmi.courier.databinding.FinalActivityNewOrderProcessBinding
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
@@ -34,7 +35,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.coroutines.flow.collectLatest
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
-class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBinding>() {
+class NewOrderProcessActivity : CourierAppBaseActivity<FinalActivityNewOrderProcessBinding>() {
 
     private var map: IShgardiMap? = null
 
@@ -141,7 +142,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityNewOrderProcessBi
     }
 
     override val layoutRes: Int
-        get() = R.layout.activity_new_order_process
+        get() = R.layout.final_activity_new_order_process
 
     companion object {
         fun start(activity: Activity, orderId: String?) {
