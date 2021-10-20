@@ -44,10 +44,12 @@
             android:visibility="gone" />
 
         <TextView
+            android:id="@+id/tvUpdateOrderStatus"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="20dp"
             android:layout_marginEnd="20dp"
+            android:onClick="@{() -> activity.updateOrderStatus()}"
             android:background="@drawable/bg_outrageous_orange_10"
             android:padding="7dp"
             android:text="@string/change_status"

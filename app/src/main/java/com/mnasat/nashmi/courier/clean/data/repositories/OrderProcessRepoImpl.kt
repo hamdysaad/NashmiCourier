@@ -31,7 +31,7 @@ class OrderProcessRepoImpl(
             map["orderId"] = orderId.orEmpty()
             apiServices.getOrderDetailsCall(map)
         }.addOnSuccess {
-            callback?.invoke(orderModelMapper.transform(it))
+            callback?.invoke(it?.response?.order)
         }.addOnError {
             callback?.invoke(null)
         }.run()

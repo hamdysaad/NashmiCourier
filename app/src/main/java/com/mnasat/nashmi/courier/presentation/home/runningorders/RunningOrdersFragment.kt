@@ -17,6 +17,7 @@ import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity
 import com.mnasat.nashmi.courier.domain.models.responses.NewRunningOrdersResponse
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
@@ -188,11 +189,13 @@ class RunningOrdersFragment : BaseFragment(), RunningOrdersAdapter.OnOrderClickL
     }
 
     private fun navigateToOrderProcess(id: String) {
-        val activity = activity
 
+        NewOrderProcessActivity.start(requireActivity(), id)
+
+       /* val activity = activity
         if (activity is MainActivity) {
             activity.navigateToOrderProcessFragment(id)
-        }
+        }*/
     }
 
     override fun onClickCall(pos: Int) {

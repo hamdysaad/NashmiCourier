@@ -17,7 +17,6 @@ import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.databinding.ActivityNewOrderProcessBinding
 import com.mnasat.nashmi.courier.databinding.FinalActivityNewOrderProcessBinding
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.presentation.MainActivity
@@ -32,6 +31,7 @@ import com.mnasat.nashmi.courier.presentation.models.OrderCancelReason
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import kotlinx.android.synthetic.main.final_activity_new_order_process.*
 import kotlinx.coroutines.flow.collectLatest
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
@@ -72,6 +72,9 @@ class NewOrderProcessActivity : CourierAppBaseActivity<FinalActivityNewOrderProc
                 binding?.activity = this@NewOrderProcessActivity
             binding?.viewModel = orderProcessViewModel
 
+        }
+        tvUpdateOrderStatus.setOnClickListener{
+            updateOrderStatus()
         }
 
         lifecycleScope.launchWhenStarted {
@@ -289,10 +292,10 @@ class NewOrderProcessActivity : CourierAppBaseActivity<FinalActivityNewOrderProc
         stopLocationUpdates()
     }
 
-    fun updateOrderStatus(){
-        orderProcessViewModel.invokeOrderUpdateStatus().observe(this@NewOrderProcessActivity){
+    fun updateOrderStatus() {
+        orderProcessViewModel.invokeOrderUpdateStatus().observe(this@NewOrderProcessActivity) {
             hideDialogLoading()
-            when(it.status){
+            when (it.status) {
                 Status.LOADING -> showDialogLoading()
                 Status.SUCCESS -> {
                     refreshApi()
@@ -301,7 +304,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<FinalActivityNewOrderProc
         }
     }
 
-    fun refreshApi(){
+    fun refreshApi() {
         orderProcessViewModel.getOrderDetails(orderModel?.id)
     }
 
