@@ -390,7 +390,7 @@ open class OrderModel(
 
     open fun getOrderStepTvText(context: Context?) =
         context?.resources?.getStringArray(R.array.arr_order_steps)
-            ?.get(orderStatus ?: OrderStatus.ASSIGNING_DRIVER)
+            ?.get((orderStatus ?: OrderStatus.ASSIGNING_DRIVER) - 3)
             ?.toString()
 
     open fun updateOrderStatusIfInvoiceIssued() = false

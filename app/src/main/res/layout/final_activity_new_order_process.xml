@@ -4,7 +4,8 @@
 
 
     <data>
-        <import type="android.content.Context"/>
+
+        <import type="android.content.Context" />
 
         <variable
             name="viewModel"
@@ -27,7 +28,8 @@
             layout="@layout/order_process_details"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="10dp" />
+            android:layout_margin="10dp"
+            app:viewModel="@{viewModel}" />
 
         <TextView
             android:layout_width="match_parent"
@@ -50,8 +52,8 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="20dp"
             android:layout_marginEnd="20dp"
-            android:onClick="@{() -> activity.updateOrderStatus()}"
             android:background="@drawable/bg_outrageous_orange_10"
+            android:onClick="@{() -> activity.updateOrderStatus()}"
             android:padding="7dp"
             android:text="@{viewModel.orderModelLD.getOrderStepBtnText(context), default=`@string/change_status`}"
             android:textAlignment="center"
@@ -68,12 +70,12 @@
             app:orderPaymentInfo="@{viewModel.getOrderPaymentInfo()}" />
 
         <include
-            app:model="@{viewModel.getOrderUserInfo()}"
             layout="@layout/order_user_info"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="15dp"
-            android:layout_marginEnd="15dp" />
+            android:layout_marginEnd="15dp"
+            app:model="@{viewModel.getOrderUserInfo()}" />
 
         <include
             layout="@layout/layout_order_controllers"

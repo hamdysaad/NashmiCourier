@@ -55,7 +55,7 @@
                 android:gravity="center"
                 android:maxLines="1"
                 android:padding="5dp"
-                android:text="@{activity.orderModel.getOrderTitle(context)}"
+                android:text="@{activity.orderModel.getOrderTitle(context), default=`@String/order_accepted`}"
                 android:textColor="@color/white"
                 android:textSize="13sp"
                 android:textStyle="normal"
