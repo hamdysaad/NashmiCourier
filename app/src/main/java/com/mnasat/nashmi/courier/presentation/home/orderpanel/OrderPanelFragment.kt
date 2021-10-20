@@ -32,6 +32,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.VibrationUtils
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.ui.multiple.other.setTapsBackground
 import kotlinx.android.synthetic.main.fragment_order_panel.*
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
@@ -41,6 +42,7 @@ import timber.log.Timber
 
 class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() {
 
+    private var switchToOnlineJob: Job? = null
     val profilePref by inject<ProfilePref>()
     private var currentLatLng: Location? = null
 
@@ -327,14 +329,16 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
     }
 
     private fun visibleOrderList() {
+        if (switchToOnlineJob?.isActive == true)
+            return
 
-        lifecycleScope.launch {
+        switchToOnlineJob = lifecycleScope.launch {
             binding.orderPanelCotainer.let {
                 it.removeAllViews()
                 it.addView(inflateLayout(R.layout.layout_online_to_offline))
             }
 
-            delay(1500)
+            delay(1300)
 
             binding.orderPanelCotainer.let {
                 it.removeAllViews()
