@@ -32,6 +32,7 @@ import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.final_activity_new_order_process.*
+import kotlinx.android.synthetic.main.order_process_details.*
 import kotlinx.coroutines.flow.collectLatest
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
@@ -72,8 +73,10 @@ class NewOrderProcessActivity : CourierAppBaseActivity<FinalActivityNewOrderProc
                 binding?.activity = this@NewOrderProcessActivity
             binding?.viewModel = orderProcessViewModel
 
+            step_view_order_process.go((it?.orderStatus ?: 0) - 3, true)
+
         }
-        tvUpdateOrderStatus.setOnClickListener{
+        tvUpdateOrderStatus.setOnClickListener {
             updateOrderStatus()
         }
 
