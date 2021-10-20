@@ -11,55 +11,88 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <ImageView
-            android:id="@+id/cancel"
-            android:layout_width="wrap_content"
+        <!-- header -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@id/header"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:src="@drawable/ic_close_black"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:orientation="vertical"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
+            android:padding="5dp"
             app:layout_constraintTop_toTopOf="parent">
 
+            <ImageView
+                android:id="@+id/cancel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="15dp"
+                android:src="@drawable/ic_close_black"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:ignore="ContentDescription" />
+
             <TextView
+                android:id="@+id/title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/issuing_an_invoice"
                 android:textColor="@color/black"
-                android:textSize="24sp"
-                android:textStyle="bold" />
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toTopOf="@+id/orderNumber"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
 
-            <ImageView
-                android:layout_width="200dp"
-                android:layout_height="300dp"
-                android:src="@drawable/image_placeholder" />
+            <TextView
+                android:id="@+id/orderNumber"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="2348957dfh2233439579"
+                android:textColor="@color/black"
+                android:textSize="11sp"
+                android:includeFontPadding="false"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/title"
+                tools:ignore="HardcodedText" />
 
 
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
-        </LinearLayout>
 
+        <!--body-->
+        <include
+            android:id="@+id/body"
+            layout="@layout/layout_attach_invoice_body"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toTopOf="@+id/footer"
+            app:layout_constraintTop_toBottomOf="@id/header" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="10dp"
+            android:background="@drawable/chat_header_gradient_background"
+            app:layout_constraintTop_toTopOf="@id/body" />
+
+        <!-- footer -->
         <LinearLayout
-            android:id="@+id/bottomLL"
+            android:id="@+id/footer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:layout_constraintBottom_toBottomOf="parent"
-            android:orientation="vertical">
+            android:background="@color/whitesmoke"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent">
 
             <View
                 android:id="@+id/seperator"
                 android:layout_width="match_parent"
                 android:layout_height="80dp"
-                android:visibility="gone"
                 android:background="@drawable/chat_header_gradient_background"
+                android:visibility="gone"
                 app:layout_constraintTop_toTopOf="parent" />
+
             <Button
                 android:id="@+id/btnSend"
                 android:layout_width="match_parent"
