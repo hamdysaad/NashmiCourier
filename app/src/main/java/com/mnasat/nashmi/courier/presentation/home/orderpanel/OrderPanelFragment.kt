@@ -10,12 +10,14 @@ import android.view.View
 import androidx.activity.addCallback
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.observe
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.ToastUtils
+import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentOrderPanelBinding
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
@@ -30,6 +32,8 @@ import com.mnasat.nashmi.courier.presentation.utiles.VibrationUtils
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.ui.multiple.other.setTapsBackground
 import kotlinx.android.synthetic.main.fragment_order_panel.*
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import timber.log.Timber
@@ -194,13 +198,6 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         toggleSwitch?.isOn = isOn
     }
 
-    private fun updateViewBasedConnected(isOnline: Boolean) {
-        Timber.e("isOnline $isOnline")
-        checkOnlineStatus(isOnline)
-
-        if (toggleSwitch?.isOn != isOnline)
-            toggleSwitch?.isOn = isOnline
-    }
 
     private fun checkOnlineStatus(isOnline: Boolean) {
         updateNotConnectedText(isOnline)
@@ -330,15 +327,22 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
     }
 
     private fun visibleOrderList() {
-        try {
+
+        lifecycleScope.launch {
+            binding.orderPanelCotainer.let {
+                it.removeAllViews()
+                it.addView(inflateLayout(R.layout.layout_online_to_offline))
+            }
+
+            delay(1500)
 
             binding.orderPanelCotainer.let {
                 it.removeAllViews()
                 it.addView(binding.orderPanelContent)
             }
-        } catch (e: Exception) {
-
         }
+
+
     }
 
     private fun showNotConnected() {

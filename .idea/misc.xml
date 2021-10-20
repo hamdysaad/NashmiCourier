@@ -4,10 +4,13 @@
     <option name="filePathToZoomLevelMap">
       <map>
         <entry key="../../../../../../layout/custom_preview.xml" value="0.21944444444444444" />
+        <entry key="../../../../.gradle/caches/transforms-2/files-2.1/71800ad9bab84f20cb9d85cdb3e0a66a/jetified-shgardibase-v4.7.13/res/layout/default_empty_data_layout.xml" value="0.2421875" />
         <entry key="../../../../.gradle/caches/transforms-2/files-2.1/9d9871bd329696d44d04cf42d7dda13d/jetified-shgardibase-v4.7.13/res/drawable/edit_text_rounded_corner.xml" value="0.3527777777777778" />
         <entry key="../../../../.gradle/caches/transforms-2/files-2.1/9d9871bd329696d44d04cf42d7dda13d/jetified-shgardibase-v4.7.13/res/drawable/rounded_edit_text_full_white.xml" value="0.3527777777777778" />
         <entry key="app/src/main/res/drawable/bg_btn_confirm.xml" value="0.240625" />
         <entry key="app/src/main/res/drawable/chat_header_gradient_background.xml" value="0.3490740740740741" />
+        <entry key="app/src/main/res/drawable/courier_conected_and_disconected3_01.xml" value="0.21296296296296297" />
+        <entry key="app/src/main/res/drawable/courier_conected_and_disconected_01.xml" value="0.21296296296296297" />
         <entry key="app/src/main/res/drawable/curved_snow_bg_15.xml" value="0.23125" />
         <entry key="app/src/main/res/drawable/curved_white_bg.xml" value="0.3490740740740741" />
         <entry key="app/src/main/res/drawable/curved_white_bg_10.xml" value="0.3490740740740741" />
@@ -17,12 +20,14 @@
         <entry key="app/src/main/res/drawable/ic_camera_photo_uploaded.xml" value="0.25435897435897437" />
         <entry key="app/src/main/res/drawable/ic_confirm_pay.xml" value="0.15648148148148147" />
         <entry key="app/src/main/res/drawable/ic_confirm_receive.xml" value="0.15648148148148147" />
+        <entry key="app/src/main/res/drawable/ic_offline_state.xml" value="0.21296296296296297" />
         <entry key="app/src/main/res/drawable/ic_online_state.xml" value="0.240625" />
         <entry key="app/src/main/res/drawable/rounded_corner1.xml" value="0.23020833333333332" />
         <entry key="app/src/main/res/drawable/star_empty.xml" value="0.23125" />
         <entry key="app/src/main/res/drawable/star_rate_unselected.xml" value="0.23125" />
         <entry key="app/src/main/res/layout/activitu_issue_invoice.xml" value="0.20260416666666667" />
         <entry key="app/src/main/res/layout/activity_attach_invoice.xml" value="0.25" />
+        <entry key="app/src/main/res/layout/activity_location_permission.xml" value="0.2421875" />
         <entry key="app/src/main/res/layout/activity_new_invoice.xml" value="0.25" />
         <entry key="app/src/main/res/layout/activity_order_details_running.xml" value="0.25" />
         <entry key="app/src/main/res/layout/activity_rate.xml" value="0.22" />
@@ -34,12 +39,13 @@
         <entry key="app/src/main/res/layout/dialog_payment_alert.xml" value="0.22" />
         <entry key="app/src/main/res/layout/dialog_rate.xml" value="0.12407407407407407" />
         <entry key="app/src/main/res/layout/driver_new_order_cell.xml" value="0.2421875" />
-        <entry key="app/src/main/res/layout/fragment_order_panel.xml" value="0.246875" />
+        <entry key="app/src/main/res/layout/fragment_order_panel.xml" value="0.19" />
         <entry key="app/src/main/res/layout/fragment_order_process.xml" value="0.2171875" />
         <entry key="app/src/main/res/layout/item_queue_order.xml" value="0.22447916666666667" />
         <entry key="app/src/main/res/layout/layout_attach_invoice_body.xml" value="0.25" />
         <entry key="app/src/main/res/layout/layout_no_orders_queue.xml" value="0.22447916666666667" />
-        <entry key="app/src/main/res/layout/layout_not_connected.xml" value="0.21145833333333333" />
+        <entry key="app/src/main/res/layout/layout_not_connected.xml" value="0.18" />
+        <entry key="app/src/main/res/layout/layout_online_to_offline.xml" value="0.2421875" />
         <entry key="app/src/main/res/layout/layout_put_price.xml" value="0.20260416666666667" />
         <entry key="app/src/main/res/layout/layout_rate_card.xml" value="0.33" />
         <entry key="app/src/main/res/layout/main_toolbar.xml" value="0.21145833333333333" />
