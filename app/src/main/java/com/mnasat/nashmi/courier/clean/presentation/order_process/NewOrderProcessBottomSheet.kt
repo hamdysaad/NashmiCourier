@@ -53,6 +53,7 @@ class NewOrderProcessBottomSheet(
         binding.apply {
             activity = this@NewOrderProcessBottomSheet.activity
             viewModel = this@NewOrderProcessBottomSheet.viewModel
+            lifecycleOwner  = this@NewOrderProcessBottomSheet.activity
         }
 
         dialog?.setContentView(binding.root)
