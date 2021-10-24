@@ -43,6 +43,7 @@
                 android:background="@drawable/white_cornered_bg_10dp"
                 android:elevation="5dp"
                 android:gravity="center"
+                android:onClick="@{()->activity.navigateToVideoTutorial()}"
                 android:orientation="horizontal"
                 android:padding="7dp">
 
@@ -73,6 +74,7 @@
                 android:layout_gravity="center"
                 android:layout_margin="10dp"
                 android:layout_weight="5"
+                android:onClick="@{()->activity.navigateToCustomerSupport()}"
                 android:background="@drawable/white_cornered_bg_10dp"
                 android:elevation="5dp"
                 android:gravity="center"
@@ -151,6 +153,7 @@
                 android:layout_weight="5"
                 android:background="@drawable/white_cornered_bg_10dp"
                 android:elevation="5dp"
+                android:onClick="@{() ->activity.navigateToComplaint() }"
                 android:gravity="center"
                 android:orientation="horizontal"
                 android:padding="7dp">

@@ -14,6 +14,7 @@ import base.shgardi.basestructure.huawei.map_handler.IShgardiMap
 import base.shgardi.basestructure.huawei.map_handler.ShgardiMapFragment
 import base.shgardi.basestructure.huawei.map_handler.ShgardiOnMapReadyCallback
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.MainActivity
@@ -23,8 +24,6 @@ import com.mnasat.nashmi.courier.presentation.changedriverstatus.ChangeDriverSta
 import com.mnasat.nashmi.courier.presentation.dialog.ClientWalletInfoDialog
 import com.mnasat.nashmi.courier.presentation.dialog.ConfirmOrderFromPartnerDialog
 import com.mnasat.nashmi.courier.presentation.dialog.OrderAlertConfirmOrderDialog
-import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsActivity
-import com.mnasat.nashmi.courier.presentation.issueinvoice.IssueInvoiceActivity
 import com.mnasat.nashmi.courier.presentation.models.OrderCancelReason
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderType
@@ -226,16 +225,17 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
 
     fun navigateToOrderDetails() {
         ClickUtills.canClick {
-            startActivity(
-                Intent(this, OrderDetailsActivity::class.java).putExtra(ORDER_ID, orderModel?.id)
-                    .putExtra(IS_RUNNING, true)
-            )
+            NavigationHandler.navigateToOrderDetails(this@NewOrderProcessActivity, orderModel?.id)
         }
     }
 
     fun navigateToPutPriceFragment() {
         ClickUtills.canClick {
-            IssueInvoiceActivity.navigateToPutPriceFragment(startForResult, this, orderModel?.id)
+            NavigationHandler.navigateToPutPriceFragment(
+                startForResult,
+                this@NewOrderProcessActivity,
+                orderModel?.id
+            )
         }
     }
 
@@ -264,7 +264,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
                     order?.dropOffLocation?.longitude
                 )
             )
-            base.shgardi.basestructure.presentation.chat.ChatActivity.start(
+            NavigationHandler.navigateToChat(
                 this,
                 order?.id ?: "",
                 chatOtherSideInfo
@@ -282,7 +282,11 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
 
     fun updateOrderStatus() {
         if (orderModel?.shouldUploadInvoice() == true) {
-            IssueInvoiceActivity.navigateToPutPriceFragment(startForResult, this, orderModel?.id)
+            NavigationHandler.navigateToPutPriceFragment(
+                startForResult,
+                this@NewOrderProcessActivity,
+                orderModel?.id
+            )
             return
         }
         if (GeneralConfig.instance?.foodRestriction == true && orderModel?.orderStatus
@@ -307,8 +311,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
                             hideDialogLoading()
                             when (it.status) {
                                 Status.LOADING -> showDialogLoading()
-                                Status.SUCCESS -> {
-                                    //refreshApi()
+                                else -> {
                                 }
                             }
                         }
@@ -340,6 +343,22 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
             callback()
 
         }
+    }
+
+    fun navigateToVideoTutorial() {
+        ClickUtills.canClick {
+            NavigationHandler.navigateToVideTutorial(this@NewOrderProcessActivity)
+        }
+    }
+
+    fun navigateToCustomerSupport(){
+        ClickUtills.canClick {
+            NavigationHandler.navigateToCustomerSupport(this@NewOrderProcessActivity)
+        }
+    }
+
+    fun navigateToComplaint(){
+        //todo
     }
 
 }
