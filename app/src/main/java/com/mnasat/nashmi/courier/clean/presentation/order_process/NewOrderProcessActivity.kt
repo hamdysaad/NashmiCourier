@@ -63,10 +63,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
             if (checkOrderIsNull())
                 return@observe
 
-            // todo handle different order types
 
-            /* if (it?.updateOrderStatusIfInvoiceIssued() == true)
-             //todo update order status*/
 
 
 

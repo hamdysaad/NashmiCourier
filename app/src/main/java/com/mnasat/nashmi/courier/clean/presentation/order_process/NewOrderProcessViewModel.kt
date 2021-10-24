@@ -114,7 +114,16 @@ class NewOrderProcessViewModel(
 
     fun getOrderDetails(orderId: String?) {
         getOrderDetailsUseCase.invoke(orderId = orderId) {
+            if (it?.updateOrderStatusIfInvoiceIssued() == true) {
+                viewModelScope.launch {
+                    invokeOrderUpdateStatus().asFlow().collectLatest { orderRes ->
+                        orderModelLD.value = mapOrderType(orderRes.data)
+                    }
+                }
+                return@invoke
+            }
             orderModelLD.value = mapOrderType(it)
+
         }
     }
 
@@ -181,7 +190,7 @@ class NewOrderProcessViewModel(
     }
 
 
-    fun getOrderStatus(): Int? {
+    fun getNextOrderStep(): Int? {
         if ((orderModelLD.value?.orderStatus
                 ?: 0) in OrderStatus.ASSIGNING_DRIVER..OrderStatus.DELIVERING
         ) {
@@ -193,7 +202,7 @@ class NewOrderProcessViewModel(
     fun invokeOrderUpdateStatus(): LiveData<Resource<OrderModel?>> =
         updateOrderStatusUseCase(UpdateOrderStatusModel().apply {
             orderId = orderModelLD.value?.id
-            status = getOrderStatus()
+            status = getNextOrderStep()
         })
 
     fun getOrderPaymentInfo() =
