@@ -5,14 +5,12 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.databinding.ActivityContainerBinding
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.domain.entities.OtherSideLocation
-import base.shgardi.basestructure.huawei.map_handler.IShgardiMap
-import base.shgardi.basestructure.huawei.map_handler.ShgardiMapFragment
-import base.shgardi.basestructure.huawei.map_handler.ShgardiOnMapReadyCallback
+import base.shgardi.basestructure.huawei.map_handler.*
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.DialogHandler
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
@@ -66,7 +64,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                 dialog =
                     NewOrderProcessBottomSheet(this@NewOrderProcessActivity, orderProcessViewModel)
 
-            dialog?.show()
+            //dialog?.show()
 
 
         }
@@ -127,6 +125,89 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
                 map?.uiSettingsIsRotateGesturesEnabled = false
                 map?.uiSettingsIsCompassEnabled(false)
+
+                val observer = Observer<OrderModel?> { orderModel ->
+                    orderModel ?: return@Observer
+
+                    getCurrentLocation { location ->
+
+                        location ?: return@getCurrentLocation
+
+                        val myLatLng = ShgardiLatLng(
+                            location.latitude ?: 0.0, location.longitude ?: 0.0
+                        )
+                        val markerOptions = ShgardiMarketOption().position(
+                            myLatLng
+                        )
+                        markerOptions.title(getString(R.string.you))
+                        markerOptions.icon(
+                            R.drawable.ic_shgardi_current_location,
+                            this@NewOrderProcessActivity
+                        )
+                        map?.addMarker(markerOptions)
+                        map?.animateCamera(myLatLng, 13f)
+
+
+                        if (!isShgardiLatLngEmpty(
+                                ShgardiLatLng(
+                                    orderModel.pickupLocation?.latitude ?: 0.0,
+                                    orderModel.pickupLocation?.longitude ?: 0.0
+                                )
+                            )
+                        ) {
+                            val markerOptions2 = ShgardiMarketOption().position(
+                                ShgardiLatLng(
+                                    orderModel.pickupLocation?.latitude ?: 0.0,
+                                    orderModel.pickupLocation?.longitude ?: 0.0
+                                )
+                            )
+                            markerOptions2.title(getString(R.string.pick_up))
+                            markerOptions2.icon(
+                                if (orderModel.orderType == OrderType.INTEGRATION)
+                                    R.drawable.bask
+                                else
+                                    R.drawable.bitmap_store_new,
+                                this@NewOrderProcessActivity
+                            )
+                            map?.addMarker(markerOptions2)
+
+                        }
+
+                        if (!isShgardiLatLngEmpty(
+                                ShgardiLatLng(
+                                    orderModel.dropOffLocation?.latitude ?: 0.0,
+                                    orderModel.dropOffLocation?.longitude ?: 0.0
+                                )
+                            )
+                        ) {
+                            val markerOptions3 = ShgardiMarketOption().position(
+                                ShgardiLatLng(
+                                    orderModel.dropOffLocation?.latitude ?: 0.0,
+                                    orderModel.dropOffLocation?.longitude ?: 0.0
+                                )
+                            )
+                            markerOptions3.title(getString(R.string.drop_off))
+                            markerOptions3.icon(
+                                R.drawable.bitmap_user,
+                                this@NewOrderProcessActivity
+                            )
+
+                            try {
+                                map?.addMarker(markerOptions3)
+                            } catch (e: Exception) {
+                                e.printStackTrace()
+                            }
+                        }
+
+                    }
+
+
+                }
+
+                orderProcessViewModel.orderModelLD.observe(this@NewOrderProcessActivity, observer)
+
+               // orderProcessViewModel.orderModelLD.removeObserver(observer)
+
             }
 
         })
