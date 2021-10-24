@@ -26,10 +26,10 @@
 
         <include
             android:id="@+id/include_layout_order_details"
-            layout="@layout/order_process_details"
+            layout="@layout/layout_final_order_details"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="10dp"
+            android:layout_marginBottom="10dp"
             app:viewModel="@{viewModel}" />
 
         <TextView
