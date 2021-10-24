@@ -10,9 +10,9 @@ import android.view.Window
 import androidx.databinding.DataBindingUtil
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
-import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FinalActivityNewOrderProcessBinding
 import kotlinx.android.synthetic.main.order_process_details.*
+import com.mnasat.nashmi.courier.R
 
 
 class NewOrderProcessBottomSheet(
@@ -32,6 +32,8 @@ class NewOrderProcessBottomSheet(
         dialog = BottomSheetDialog(activity)
         context = activity
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
+
+        dialog?.window?.setDimAmount(0f)
 
         val binding = DataBindingUtil.inflate<FinalActivityNewOrderProcessBinding>(
             LayoutInflater.from(activity),

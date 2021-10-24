@@ -16,6 +16,7 @@ import base.shgardi.basestructure.huawei.map_handler.ShgardiOnMapReadyCallback
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.DialogHandler
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
+import com.mnasat.nashmi.courier.databinding.ActivityFinalOrderProcessBinding
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
@@ -31,7 +32,7 @@ import kotlinx.android.synthetic.main.order_process_details.*
 import kotlinx.coroutines.flow.collectLatest
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
-class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>() {
+class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcessBinding>() {
     var dialog: NewOrderProcessBottomSheet? = null
     private val changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
 
@@ -71,6 +72,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
         }
 
         lifecycleScope.launchWhenStarted {
+
             orderProcessViewModel.channelFlow.collectLatest { event ->
                 when (event) {
                     NewOrderProcessViewModel.OrderProcessEvent.OrderFinished -> {
@@ -102,8 +104,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
                         MainActivity.sendRefreshCurrentOrdersBoradCast(this@NewOrderProcessActivity)
                         doToast(this@NewOrderProcessActivity, getString(R.string.order_cancelled))
                         onBackPressed()
-
-
                     }
                 }
             }
@@ -119,7 +119,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
 
     private fun initMap() {
         val mapFragment =
-            supportFragmentManager.findFragmentById(R.id.fragment_map_order_process) as? ShgardiMapFragment
+            supportFragmentManager.findFragmentById(R.id.map) as? ShgardiMapFragment
         mapFragment?.getMapAsync(object : ShgardiOnMapReadyCallback {
             override fun onMapReady(iMyMap: IShgardiMap) {
 
@@ -133,7 +133,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
     }
 
     override val layoutRes: Int
-        get() = R.layout.activity_container
+        get() = R.layout.activity_final_order_process
 
     companion object {
         fun start(
@@ -313,12 +313,11 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
         }
 
 
-
         if (orderModel?.orderType in listOf(
-                com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION.type,
-                com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_CASH.type,
-                com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_CASH_SILENT.type,
-                com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_SILENT.type
+                OrderType.SYSTEM_INTEGRATION,
+                OrderType.SYSTEM_INTEGRATION_CASH,
+                OrderType.SYSTEM_INTEGRATION_CASH_SILENT,
+                OrderType.SYSTEM_INTEGRATION_SILENT
             )
         ) {
             getCurrentLocation {
