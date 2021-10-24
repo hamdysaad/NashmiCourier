@@ -5,7 +5,6 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.databinding.ObservableField
 import androidx.lifecycle.lifecycleScope
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.databinding.ActivityContainerBinding
@@ -14,11 +13,7 @@ import base.shgardi.basestructure.domain.entities.OtherSideLocation
 import base.shgardi.basestructure.huawei.map_handler.IShgardiMap
 import base.shgardi.basestructure.huawei.map_handler.ShgardiMapFragment
 import base.shgardi.basestructure.huawei.map_handler.ShgardiOnMapReadyCallback
-import com.google.android.gms.maps.GoogleMap
-import com.google.android.gms.maps.OnMapReadyCallback
-import com.google.android.gms.maps.SupportMapFragment
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.databinding.FinalActivityNewOrderProcessBinding
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
@@ -299,10 +294,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
         else navigateToPutPriceFragment()
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
-        stopLocationUpdates()
-    }
 
     fun updateOrderStatus() {
         orderProcessViewModel.invokeOrderUpdateStatus().observe(this@NewOrderProcessActivity) {
