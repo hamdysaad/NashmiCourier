@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.models
 
 import android.os.Parcelable
+import base.shgardi.basestructure.image_url.imageIdentityURL
 import com.google.gson.annotations.SerializedName
 import com.mnasat.nashmi.courier.presentation.utiles.identityURL
 import kotlinx.android.parcel.Parcelize
@@ -26,7 +27,6 @@ class BuyerInfoModel(
 
 
 ) : Parcelable {
-    fun getProfilePictureUrlPath() {
-        identityURL.plus(profilePictureUrl)
-    }
+    fun getProfilePictureUrlPath() = imageIdentityURL.plus(profilePictureUrl)
+
 }

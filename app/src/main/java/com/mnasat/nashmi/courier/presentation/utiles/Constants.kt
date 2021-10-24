@@ -173,6 +173,7 @@ var NOTIFICATION_COMPENSATION_ID_KEY: String = "compensationId"
 
 
 var ARG_LAUNCH_SUPPORT: String = "SupportLauncherType"
+var ARG_BUYER_INFO: String = "argBuyerInfo"
 const val ARG_SET_PICKUP: String = "arg_set_pickup"
 const val ARG_SET_DROPOFF: String = "arg_set_dropoff"
 const val ARG_COMPENSATION_ID: String = "arg_compensation_id"

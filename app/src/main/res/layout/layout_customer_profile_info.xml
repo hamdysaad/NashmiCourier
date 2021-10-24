@@ -5,6 +5,9 @@
 
     <data>
 
+        <variable
+            name="model"
+            type="com.mnasat.nashmi.courier.presentation.models.BuyerInfoModel" />
     </data>
 
     <LinearLayout
@@ -38,17 +41,21 @@
                         android:id="@+id/ivPhoto"
                         android:layout_width="50dp"
                         android:layout_height="50dp"
-                        android:src="@drawable/ic_avatar_person"
+                        app:error="@{@drawable/ic_avatar_person}"
+                        app:imageUrl="@{model.getProfilePictureUrlPath()}"
+                        app:isProgress="@{false}"
                         app:layout_constraintEnd_toStartOf="@id/tvName"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:placeholder="@{@drawable/ic_avatar_person}"
+                        tools:src="@drawable/ic_avatar_person" />
 
                     <TextView
                         android:id="@+id/tvName"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="15dp"
-                        android:text="Mohamed Ahmed"
+                        android:text="@{model.fullName}"
                         android:textColor="@color/black"
                         android:textSize="18sp"
                         android:textStyle="bold"

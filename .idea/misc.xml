@@ -29,7 +29,9 @@
         <entry key="app/src/main/res/drawable/star_rate_unselected.xml" value="0.23125" />
         <entry key="app/src/main/res/layout/activitu_issue_invoice.xml" value="0.20260416666666667" />
         <entry key="app/src/main/res/layout/activity_attach_invoice.xml" value="0.25" />
+        <entry key="app/src/main/res/layout/activity_create_bank_account.xml" value="0.240625" />
         <entry key="app/src/main/res/layout/activity_customer_profile.xml" value="0.23958333333333334" />
+        <entry key="app/src/main/res/layout/activity_force_update.xml" value="0.240625" />
         <entry key="app/src/main/res/layout/activity_location_permission.xml" value="0.2421875" />
         <entry key="app/src/main/res/layout/activity_new_invoice.xml" value="0.25" />
         <entry key="app/src/main/res/layout/activity_order_details_running.xml" value="0.25" />
