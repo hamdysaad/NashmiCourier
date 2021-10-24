@@ -134,13 +134,13 @@ class NewOrderProcessViewModel(
 
     }
 
-    fun invokePartnerUserConfirmed(order: OrderModel) {
+    fun invokePartnerUserConfirmed(order: OrderModel) =
         showPartnerConfirmedModeUseCase(ShowPartnerConfirmedModel().apply {
             orderNumber = order.orderNumber
             storeId = order.store?.id
             orderId = order.id
         })
-    }
+
 
 
     fun getOrderDetails(orderId: String?) {

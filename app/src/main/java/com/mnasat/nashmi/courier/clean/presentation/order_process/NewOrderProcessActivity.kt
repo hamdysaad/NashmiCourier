@@ -36,7 +36,7 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>() {
     var dialog: NewOrderProcessBottomSheet? = null
-    val changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
+    private val changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
 
     private var map: IShgardiMap? = null
 
@@ -51,7 +51,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
     override fun initUI(savedInstanceState: Bundle?) {
 
         initMap()
-
 
         startForResult =
             registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
@@ -88,11 +87,17 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
                                 OrderAlertConfirmOrderDialog.OrderAlertDialogInterface {
                                 override fun onDialogConfirmed() {
                                     orderModel?.let { it1 ->
+                                        orderProcessViewModel.invokePartnerUserConfirmed(it1)
+                                            .observe(this@NewOrderProcessActivity) {
+                                                hideDialogLoading()
+                                                when (it.status) {
+                                                    Status.LOADING -> showDialogLoading()
+                                                    else -> {
+                                                        refreshApi()
+                                                    }
+                                                }
+                                            }
 
-                                        orderProcessViewModel.invokePartnerUserConfirmed(
-                                            it1
-                                        )
-                                        refreshApi()
                                     }
                                 }
                             })
@@ -216,12 +221,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
             return true
         }
         return false
-    }
-
-    fun showClientWalletInfo() {
-        ClickUtills.canClick {
-            ClientWalletInfoDialog(this@NewOrderProcessActivity).showDialog()
-        }
     }
 
     fun navigateToOrderDetails() {
