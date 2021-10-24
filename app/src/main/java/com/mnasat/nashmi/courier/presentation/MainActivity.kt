@@ -1152,11 +1152,13 @@ open class MainActivity : BaseActivity(),
     }
 
     fun navigateToOrderProcessFragment(orderId: String?) {
-        navController.navigate(R.id.order_process_graph, Bundle().apply {
+        NewOrderProcessActivity.start(this@MainActivity, startForResult,orderId)
+
+        /*navController.navigate(R.id.order_process_graph, Bundle().apply {
 
             putString(EXTRA_ORDER_ID, orderId)
 
-        })
+        })*/
     }
 
     fun navigateToMapOrderDetailsFragment(orderId: String, integrationDeliveryFee: Double?) {
