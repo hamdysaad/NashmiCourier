@@ -287,6 +287,14 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
 
 
     fun updateOrderStatus() {
+        if (orderModel?.shouldUploadInvoice() == true) {
+            startActivity(
+                Intent(this, OrderDetailsActivity::class.java).putExtra(ORDER_ID, orderModel?.id)
+                    .putExtra(IS_RUNNING, true))
+                return
+
+        }
+
         changeDriverStatusCustomDialog.showDialog(
             this@NewOrderProcessActivity,
             object : ChangeDriverStatusCustomDialog.ChangeStatusListener {
