@@ -40,6 +40,8 @@ class MapOrderDetailsViewModel(
     //storeOrderCanceled
     val isStoreCanceled = signalRService.storeOrderCanceled
 
+
+
     //itemAddedToListQueue
    // val orderDeclinedLiveData = signalRService.itemAddedToListQueue
 
@@ -68,7 +70,6 @@ class MapOrderDetailsViewModel(
     /*ON DRIVER ACCEPT ORDER*/
     fun onAcceptOrder(orderModel: OrderModel, isFromQueue: Boolean): LiveData<Resource<String?>> {
        return orderRepo.acceptOrderSocket(AcceptOrderSocketReq(orderModel , isFromQueue))
-
     }
 
     fun reset() {

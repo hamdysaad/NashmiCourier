@@ -1,52 +1,54 @@
 package com.mnasat.nashmi.courier.presentation.orders.orderacceptence
 
 import android.annotation.SuppressLint
+import android.location.Location
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
 import android.widget.Toast
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.databinding.DataBindingUtil
 import androidx.lifecycle.Observer
 import androidx.lifecycle.asFlow
 import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
+import androidx.navigation.fragment.findNavController
+import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.huawei.map_handler.*
 import base.shgardi.basestructure.image_url.imageIdentityURL
+import com.bumptech.glide.Glide
+import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.databinding.AcceptOrderDetailsBinding
 import com.mnasat.nashmi.courier.databinding.ActivityAcceptOrderBinding
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
+import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
+import com.mnasat.nashmi.courier.presentation.disableacceptorder.DisallowedToAcceptOrderDialog
 import com.mnasat.nashmi.courier.presentation.home.map.MapOrderDetailsViewModel
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.orderdetails.OrderDetailsViewModel
 import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderDetailsAdapter
+import com.mnasat.nashmi.courier.presentation.utiles.EXTRA_ORDER_ID
 import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID_LIST_QUEUE
+import com.mnasat.nashmi.courier.presentation.utiles.checkInternet
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
-import com.mnasat.nashmi.courier.presentation.utiles.setImage
-import com.mnasat.nashmi.courier.presentation.utiles.showViewWithSlideUp
+import com.mnasat.nashmi.courier.presentation.wallet.chargewallet.CourierChargeWalletActivity
 import kotlinx.android.synthetic.main.accept_order_details.*
 import kotlinx.android.synthetic.main.activity_accept_order.*
-import kotlinx.android.synthetic.main.activity_accept_order.nested_scroll_view
+import kotlinx.android.synthetic.main.activity_accept_order.extraStoreContainerHome
 import kotlinx.android.synthetic.main.activity_accept_order.orderItemsContainer
 import kotlinx.android.synthetic.main.activity_accept_order.rvOrderItems
 import kotlinx.android.synthetic.main.activity_accept_order.tvLocationName
-import kotlinx.android.synthetic.main.activity_accept_order.tvProductsDummy
-import kotlinx.android.synthetic.main.fragment_home.*
+import kotlinx.android.synthetic.main.faq_parent.*
 import kotlinx.android.synthetic.main.layout_order_price_range.*
-import kotlinx.android.synthetic.main.layout_recycler_order_details.*
 import kotlinx.android.synthetic.main.order_payment_info.*
+import kotlinx.android.synthetic.main.order_payment_info.view.*
 import kotlinx.coroutines.flow.collectLatest
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 import java.util.*
+
 
 class AcceptOrderFragment : BaseFragment() {
 
@@ -54,21 +56,8 @@ class AcceptOrderFragment : BaseFragment() {
     val mapOrderDetailsViewModel by sharedViewModel<MapOrderDetailsViewModel>()
     private var currentLatLng: ShgardiLatLng? = null
     val orderDetailsViewModel: OrderDetailsViewModel by viewModel()
-    lateinit var acceptBinding : AcceptOrderDetailsBinding
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-    }
-
-
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        acceptBinding = AcceptOrderDetailsBinding.inflate(inflater, container, false)
-
-        return inflater.inflate(R.layout.activity_accept_order, container, false)
-    }
+    lateinit var acceptBinding: ActivityAcceptOrderBinding
+    private var sheetBehavior: BottomSheetBehavior<*>? = null
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -77,9 +66,31 @@ class AcceptOrderFragment : BaseFragment() {
         orderId?.let { orderDetailsViewModel.getOrderDetails(it) }
         initMap()
         listenObserver()
+        listenClicksListeners()
+    }
+
+    private fun listenClicksListeners() {
+        btnAccept.setOnClickListener{
+            orderDetailsViewModel.onAcceptOrder()?.observe(viewLifecycleOwner,{
+                onOrderAccepted(it)
+            })
+        }
+
+//        btnReject.setOnClickListener{
+//            orderDetailsViewModel.onAcceptOrder()?.observe(viewLifecycleOwner,{
+//                onOrderAccepted(it)
+//            })
+//        }
+    }
 
 
-
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        acceptBinding = ActivityAcceptOrderBinding.inflate(layoutInflater)
+        return acceptBinding.root
     }
 
     private fun listenObserver() {
@@ -92,30 +103,55 @@ class AcceptOrderFragment : BaseFragment() {
 
         orderDetailsViewModel.orderDetailsResult.observeForever { result ->
             when (result.status) {
-                Status.SUCCESS ->
+                Status.SUCCESS -> {
+                    hideDialogLoading()
                     displayReceivedOrder(result.data)
-                Status.ERROR
-                -> {
-                    result.message?.let { doToast(requireContext(), it,Toast.LENGTH_SHORT) }
+                }
+                Status.ERROR -> {
+                    hideDialogLoading()
+                    result.message?.let { doToast(requireContext(), it, Toast.LENGTH_SHORT) }
                 }
                 Status.LOADING -> {
-
+                    showDialogLoading()
                 }
             }
         }
 
+        orderDetailsViewModel.orderedCanceled.observe(viewLifecycleOwner,{
+            if (it == orderDetailsViewModel.orderDetails?.id) {
+                dismissOrderView()
+                doToast(requireContext(),getText(R.string.order_cancelled).toString(),Toast.LENGTH_SHORT)
+            }
+        })
+
+        orderDetailsViewModel.isStoreCanceled.observe(viewLifecycleOwner,{
+            if (it == orderDetailsViewModel.orderDetails?.id) {
+                dismissOrderView()
+                doToast(requireContext(),getText(R.string.order_canceled_from_store).toString(),Toast.LENGTH_SHORT)
+            }
+        })
+
+        orderDetailsViewModel.closeOrderBySystem.observe(viewLifecycleOwner,{
+            if (it == orderDetailsViewModel.orderDetails?.id) {
+                dismissOrderView()
+                doToast(requireContext(),getText(R.string.order_cancelled_by_system).toString(),Toast.LENGTH_SHORT)
+            }
+        })
+
+        orderDetailsViewModel.canAcceptOrder.observe(viewLifecycleOwner, {
+            if (it.data == false)
+                DisallowedToAcceptOrderDialog().showDialog(requireActivity()) {
+                    CourierChargeWalletActivity.startChargeWallet(context)
+                }
+        })
 
     }
 
 
     private fun displayReceivedOrder(orderModel: OrderModel?) {
-        nested_scroll_view.visibility = View.VISIBLE
-        tvProductsDummy.visibility = View.VISIBLE
-        //showViewWithSlideUp(driver_new_order_footer)
-        orderItemsContainer.visibility = View.VISIBLE
-        showViewWithSlideUp(orderItemsContainer)
-        //btn_detect_location?.visibility = View.GONE
+        sheetBehavior = BottomSheetBehavior.from(orderItemsContainer)
         setUIData(orderModel)
+        updateMap()
     }
 
 
@@ -131,23 +167,27 @@ class AcceptOrderFragment : BaseFragment() {
 
         acceptBinding.orderPaymentInfo = orderModel.orderPaymentInfo
 
-        var clientProfilePic = ""
-        if (orderModel.buyerInfo != null) {
-            if (orderModel.orderType !in listOf(
-                    OrderType.SYSTEM_INTEGRATION,
-                    OrderType.SYSTEM_INTEGRATION_CASH,
-                    OrderType.SYSTEM_INTEGRATION_CASH_SILENT,
-                    OrderType.SYSTEM_INTEGRATION_SILENT
-                )
-            ) {
-                tvUserName.text = orderModel.buyerInfo?.fullName
-                clientProfilePic = imageIdentityURL + orderModel.buyerInfo?.profilePictureUrl
-            }
-        }
 
-        if (GeneralConfig.instance?.showPaymentType == true) {
-            payment_type_value.text = getPaymentTypeText(orderModel.paymentType)
-        }
+        (activity as MainActivity).setToolbarTitle(
+            orderModel.orderNumber ?: getText(R.string.app_name).toString()
+        )
+        orderModel.orderPaymentInfo?.controlVisibilityContainers(
+            cash_from_user_container, cash_to_store_container,
+            estimated_cost_container, delimiter2
+        )
+
+
+        //// bind user ifo
+        tvUserName.text = orderModel.buyerInfo?.fullName ?: getText(R.string.user_name)
+        val clientProfilePic = imageIdentityURL + orderModel.buyerInfo?.profilePictureUrl
+        Glide.with(requireContext()).load(clientProfilePic).error(R.drawable.user_default)
+            .into(iv_user)
+
+        //// bind store ifo
+        tvStoreName.text = orderModel.store?.fullName ?: getText(R.string.store)
+        val storeProfilePic = imageIdentityURL + orderModel.store?.profilePictureUrl
+        Glide.with(requireContext()).load(storeProfilePic).error(R.drawable.user_default)
+            .into(civStoreImage)
 
         // todo handle for order merchant
         if (orderModel.orderType == OrderType.MERCHANT) {
@@ -163,56 +203,36 @@ class AcceptOrderFragment : BaseFragment() {
         }
 
         tvAddressDistance?.text = orderModel.getFromCourierToStoreDistanceFormat(currentLatLng)
-
-        //user info
-        if (clientProfilePic.isNotEmpty()) setImage(
-            clientProfilePic,
-            iv_user as ImageView,
-            requireContext()
-        )
-        val pickupGeoLocation = orderModel.pickupLocationDetails
-        tvLocationName.text = pickupGeoLocation
-
-
-
-//        if (orderModel.needEstimatePrice() == true) {
-//            include_layout_order_range.visibility = View.VISIBLE
-//            view112.visibility = View.VISIBLE
-//            tv_order_price_range.text = orderModel.extractOrderPriceRange(requireContext())
-//            cl_order_price.visibility = View.GONE
-//            view11.visibility = View.GONE
-//        } else {
-//            include_layout_order_range.visibility = View.GONE
-//            view112.visibility = View.GONE
-//            cl_order_price.visibility = View.VISIBLE
-//            view11.visibility = View.VISIBLE
-//        }
-
-
+        tvProductsCount?.text = (orderModel.items?.size?:0.plus(orderModel.extraItems?.size?:0)).toString().plus(" ").plus(getText(R.string.items).toString())
     }
 
     private fun setOrderItemsAdapters(orderModel: OrderModel?) {
-
         if (orderModel?.isOrderFood() == true) {
-            rvDetails?.layoutManager =
-                LinearLayoutManager(requireContext(), RecyclerView.VERTICAL, false)
-            rvDetails?.adapter =
-                orderModel.itemWithAdditionsList?.let { FinalOrderDetailsAdapter(it as MutableList<CustomItemHandler>, requireContext()) }
+            rvOrderItems?.adapter =
+                orderModel.orderItemWithAdditionsList?.let {
+                    FinalOrderDetailsAdapter(
+                        it as MutableList<CustomOrderItemHandler>,
+                        requireContext()
+                    )
+                }
         } else {
-            rvOrderItems?.layoutManager = LinearLayoutManager(context)
-
             val orderDetailsAdapter = OrderDetailsAdapter(
                 orderModel?.items as ArrayList<OrderItemModel>,
                 requireContext(),
-                orderType = orderModel.orderType?.toInt()
+                orderType = orderModel.orderType
                     ?: OrderType.NORMAL
             )
             rvOrderItems?.adapter = orderDetailsAdapter
-            rvOrderItems?.visibility = View.VISIBLE
-            nested_scroll_view.visibility = View.VISIBLE
-            tvProductsDummy?.visibility = View.VISIBLE
         }
 
+        if (!orderModel.extraItems.isNullOrEmpty()) {
+            val extraStoreOrderDetailsAdapter = OrderDetailsAdapter(
+                orderModel.extraItems as ArrayList<OrderItemModel>, requireContext(),
+                orderType = orderModel.orderType ?: OrderType.NORMAL
+            )
+            rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter
+            extraStoreContainerHome.visibility = View.VISIBLE
+        }
     }
 
 
@@ -226,9 +246,19 @@ class AcceptOrderFragment : BaseFragment() {
                     base.shgardi.basestructure.utils.PolygonUtils.geometries
                 )
                 val currentLocation = ShgardiLatLng(currentLatLng.latitude, currentLatLng.longitude)
-                addMarker(currentLocation, getString(R.string.you), R.drawable.courier_default)
-                addMarkers(mapOrderDetailsViewModel.orderModel)
-                updateDistances(mapOrderDetailsViewModel.orderModel)
+                addMarker(
+                    currentLocation,
+                    getString(R.string.you),
+                    R.drawable.ic_shgardi_current_location
+                )
+                map?.animateCamera(
+                    ShgardiLatLng(
+                        currentLocation.latitude,
+                        currentLocation.longitude
+                    ), 13f
+                )
+                addMarkers(orderDetailsViewModel.orderDetails)
+                updateDistances(orderDetailsViewModel.orderDetails)
             }
         } catch (ex: Exception) {
             ex.printStackTrace()
@@ -261,43 +291,43 @@ class AcceptOrderFragment : BaseFragment() {
 
     private fun acceptOrder() {
 
-        val orderModel = mapOrderDetailsViewModel.orderModel
-        if (orderModel == null) {
-            showOrderNotFoundError()
-            return
-        }
-        if (orderModel.id == null) {
-            showOrderNotFoundError()
-            return
-        }
-//        orderDetailsViewModel.callGetWallet().observe(viewLifecycleOwner, Observer {
-//            hideDialogLoading()
-//            when (it.status) {
-//                Status.LOADING -> showDialogLoading()
-//                Status.SUCCESS -> {
-//                    val walletValue = it.data?.response?.balance?.toDouble() ?: 0.0
-//                    if (walletValue <= -100.0) {
-//                        DisallowedToAcceptOrderDialog().showDialog(requireActivity()) {
-//                            CourierChargeWalletActivity.startChargeWallet(context)
-//                        }
-//                        return@Observer
-//                    }
-//                    orderDetailsViewModel.onAcceptOrder(orderModel, isFromQueue)
-//                        .observe(viewLifecycleOwner, Observer {
-//                            //Observe accept order socket
-//                            onOrderAccepted(it)
-//                        })
-//                }
-//                else -> activity?.let { it1 ->
-//                    showErrorToast(
-//                        it1,
-//                        getString(R.string.anErrorOccured)
-//                    )
-//                }
-//            }
-//        })
+
+    }
 
 
+    private fun onOrderAccepted(it: Resource<String?>) {
+        hideDialogLoading()
+        it ?: return
+        when (it.status) {
+            Status.LOADING -> showDialogLoading()
+            Status.SUCCESS -> {
+                navigateToOrderProcess(it.data)
+                MainActivity.sendRefreshOrderPanelBoradCast(context)
+            }
+            else -> {
+                if (!checkInternet(requireContext())) {
+                    showConfirmMessagDialog(getString(R.string.poorConnectionPleaseTryAgain)) {
+                        acceptOrder()
+                    }
+                    return
+                }
+                if (orderDetailsViewModel.orderDetails?.id.isNullOrEmpty()) {
+                    showOrderNotFoundError()
+                    dismissOrderView()
+                    return
+                }
+                it.message?.let {
+                    activity?.let { it1 -> doToast(it1, it, Toast.LENGTH_LONG) }
+                    dismissOrderView()
+                    return
+                }
+                orderDetailsViewModel.getOrderDetails(orderDetailsViewModel.orderDetails?.id.orEmpty())
+            }
+        }
+    }
+
+    private fun dismissOrderView() {
+        findNavController().popBackStack()
     }
 
 
@@ -333,12 +363,14 @@ class AcceptOrderFragment : BaseFragment() {
         }
     }
 
-    private fun getPaymentTypeText(paymentType: Int): CharSequence? {
-        return when (paymentType) {
-            PaymentType.Cash -> context?.getString(R.string.paid_with_cash2)
-            PaymentType.NWallet -> context?.getString(R.string.paid_with_wallet2)
-            PaymentType.Online -> context?.getString(R.string.paid_with_bank2)
-            else -> context?.getString(R.string.paid_with_cash2)
+
+    private fun navigateToOrderProcess(orderId: String?) {
+        val activity = activity
+        findNavController().popBackStack()
+        if (activity is MainActivity) {
+            findNavController().navigate(R.id.order_process_graph, Bundle().apply {
+                putString(EXTRA_ORDER_ID, orderId)
+            })
         }
     }
 
@@ -380,6 +412,9 @@ class AcceptOrderFragment : BaseFragment() {
             }
         })
     }
+
+    override val layoutRes: Int
+        get() = R.layout.activity_accept_order
 
 
 }

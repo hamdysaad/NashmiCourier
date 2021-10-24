@@ -1,22 +1,27 @@
 package com.mnasat.nashmi.courier.presentation.home.runningorders
 
 import android.content.Context
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import androidx.databinding.DataBindingUtil
 import androidx.lifecycle.LifecycleOwner
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.databinding.ErrorLayoutBinding
+import com.mnasat.nashmi.courier.databinding.ItemRunningOderBinding
 import com.mnasat.nashmi.courier.domain.models.responses.NewRunningOrdersResponse
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.shuhart.stepview.StepView
 import kotlinx.android.synthetic.main.item_running_oder.view.*
 import kotlinx.android.synthetic.main.order_payment_info.view.*
+import kotlinx.android.synthetic.main.order_user_info.view.*
 
 class RunningOrdersAdapter(
     private var orders: MutableList<NewRunningOrdersResponse>?,
@@ -68,46 +73,27 @@ class RunningOrdersAdapter(
             else
                 ibChatRunningOrder.setImageResource(R.drawable.new_iv_chat)
 
-            holder.itemView.cash_to_store_value.text =
-                orders?.get(position)?.orderPaymentInfo?.getToStoreValue(mContext)
-            holder.itemView.cash_from_user_value.text =
-                orders?.get(position)?.orderPaymentInfo?.getFromUserValue(mContext)
-            holder.paymentMethod.text =
-                orders?.get(position)?.orderPaymentInfo?.getPaymentType(mContext)
-            holder.deliverFee.text =
-                orders?.get(position)?.orderPaymentInfo?.deliverFee.toString().plus(" ")
-                    .plus(mContext.getText(R.string.sar))
-            holder.itemView.estimate_order_price_value.text =
-                orders?.get(position)?.orderPaymentInfo?.getOrderPriceRange(mContext)
+            val binding = DataBindingUtil.bind<ItemRunningOderBinding>(holder.itemView)
+            binding?.orderPaymentInfo = orders?.get(position)?.orderPaymentInfo
 
         }
 
         //add listeners
         holder.itemView.apply {
-//            ibBillRunningOrder.setOnClickListener {
-//                mListener.onClickBill(position)
-//            }
-//
-//            ibCallRunningOrder.setOnClickListener {
-//                mListener.onClickCall(position)
-//
-//            }
-//            ibChatRunningOrder.setOnClickListener {
-//                if (orders?.get(position)?.orderType == OrderType.INTEGRATION)
-//                    mListener.onClickWhatsApp(position)
-//                else
-//                    mListener.onClickChat(position)
-//
-//            }
-//            ivClientImageRunningOrder.setOnClickListener {
-//                context.startActivity(
-//                    Intent(context!!, PhotoViewActivity::class.java)
-//                        .putExtra(
-//                            PHOTO_URL,
-//                            imageIdentityURL.plus(orders?.get(position)?.profileImageURL)
-//                        )
-//                )
-//            }
+
+            ibCallRunningOrder.setOnClickListener {
+                mListener.onClickCall(position)
+            }
+            ibChatRunningOrder.setOnClickListener {
+                if (orders?.get(position)?.orderType == OrderType.INTEGRATION)
+                    mListener.onClickWhatsApp(position)
+                else
+                    mListener.onClickChat(position)
+            }
+
+            ivClientImageRunningOrder.setOnClickListener {
+                // TODO: 10/24/2021  add this action by Taha
+            }
         }
 
         holder.itemView.setOnClickListener {
@@ -149,8 +135,7 @@ class RunningOrdersAdapter(
         internal var tvUserCall : ImageView = itemView.findViewById(R.id.ibCallRunningOrder)
         internal var iVChatWithUser : ImageView = itemView.findViewById(R.id.ibChatRunningOrder)
         internal var stepView: StepView = itemView.findViewById(R.id.stepViewRunningOrder)
-        internal var chatBadgeTV: TextView =
-            itemView.findViewById(R.id.tv_number_of_messages_chat_order_process)
+        internal var chatBadgeTV: TextView = itemView.findViewById(R.id.tv_number_of_messages_chat_order_process)
 
         fun setCustomColor(colorId: Int, headerBg: Int) {
             itemView.clFrameRunningOrder.background = ContextCompat.getDrawable(mContext, headerBg)

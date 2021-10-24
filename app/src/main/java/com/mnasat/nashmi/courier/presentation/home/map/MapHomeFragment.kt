@@ -213,7 +213,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
 
                 CoroutineScope(Dispatchers.IO).launch {
                     val finalList = withContext(Dispatchers.IO) {
-                        val mainList = mutableListOf<CustomItemHandler>()
+                        val mainList = mutableListOf<CustomOrderItemHandler>()
                         orderItems.forEach { item ->
                             val itemsModel: ItemDetailsModel? = item.itemDetailsModel
                             val additions = mutableListOf<ItemModel>()
@@ -221,7 +221,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
                             additions.addAll(itemsModel.options ?: return@forEach)
 
                             mainList.add(
-                                CustomItemHandler(
+                                CustomOrderItemHandler(
                                     additions = additions,
                                     removals = itemsModel.removes,
                                     note = item.note,

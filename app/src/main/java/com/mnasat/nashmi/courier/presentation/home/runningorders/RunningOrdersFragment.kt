@@ -209,13 +209,12 @@ class RunningOrdersFragment : BaseFragment(), RunningOrdersAdapter.OnOrderClickL
             (activity as MainActivity).navigateToOrderDetailsActivity(orders[pos].id ?: "", true)
             return
         }
-
         navigateToPutPriceFragment(orders.get(pos).id ?: "")
 
     }
 
     override fun onClickChat(pos: Int) {
-        (activity as MainActivity).navigateToChat(orders.get(pos).id ?: "")
+        (activity as MainActivity).navigateToChat(orders[pos].id ?: "")
     }
 
     override fun onClickWhatsApp(pos: Int) {

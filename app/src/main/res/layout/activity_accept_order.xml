@@ -4,197 +4,205 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
+
         <variable
             name="orderPaymentInfo"
             type="com.mnasat.nashmi.courier.domain.models.responses.OrderPaymentInfo" />
     </data>
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        tools:context=".presentation.orders.orderacceptence.AcceptOrderFragment">
-
-
-        <fragment
-            android:id="@+id/fragmentMapHomeFragment"
-            android:name="base.shgardi.basestructure.huawei.map_handler.ShgardiMapFragment"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />
-
+        android:layout_height="match_parent">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:visibility="visible"
-            app:behavior_hideable="true"
-            app:behavior_peekHeight="56dp"
-            app:layout_behavior="android.support.design.widget.BottomSheetBehavior"
-            app:layout_constraintBottom_toTopOf="@+id/order_details_container">
+            android:layout_height="match_parent"
+            tools:context=".presentation.orders.orderacceptence.AcceptOrderFragment">
 
-            <LinearLayout
-                android:id="@+id/orderItemsContainer"
+
+            <fragment
+                android:id="@+id/fragmentMapHomeFragment"
+                android:name="base.shgardi.basestructure.huawei.map_handler.ShgardiMapFragment"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+
+            <androidx.coordinatorlayout.widget.CoordinatorLayout
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:background="@drawable/order_process_orange_header"
-                android:elevation="5dp"
-                android:orientation="vertical"
-                android:visibility="gone"
+                android:layout_height="0dp"
+                android:layout_marginTop="@dimen/_50sdp"
+                app:layout_constraintBottom_toTopOf="@+id/order_details_container"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.5"
-                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                tools:visibility="visible">
+                app:layout_constraintStart_toStartOf="parent">
 
-                <View
-                    android:layout_width="50dp"
-                    android:layout_height="4dp"
-                    android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="5dp"
-                    android:background="@drawable/gray_cornered_bg" />
-
-                <TextView
-                    android:id="@+id/tvLocationName"
+                <LinearLayout
+                    android:id="@+id/orderItemsContainer"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:background="@drawable/top_cornered_yellow_view"
-                    android:gravity="center"
-                    android:maxLines="1"
-                    android:padding="5dp"
-                    android:textColor="@color/white"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    app:layout_constraintBottom_toTopOf="@+id/rvOrderItems"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    tools:text="Mac" />
+                    android:background="@drawable/order_process_white_header"
+                    android:elevation="5dp"
+                    android:orientation="vertical"
+                    android:visibility="visible"
+                    app:behavior_hideable="false"
+                    app:behavior_peekHeight="50dp"
+                    app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior"
+                    tools:visibility="visible">
 
-                <androidx.core.widget.NestedScrollView
-                    android:id="@+id/nested_scroll_view"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/_140sdp"
-                    android:background="@drawable/driver_new_order_bg"
-                    android:clickable="true"
-                    android:fillViewport="true"
-                    android:focusable="true">
+                    <View
+                        android:layout_width="100dp"
+                        android:layout_height="4dp"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/black_cornered_bg" />
 
-                    <LinearLayout
+                    <TextView
+                        android:id="@+id/tvLocationName"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:minHeight="100dp"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/tvProductsDummy"
-                            android:layout_width="match_parent"
-                            android:layout_height="54dp"
-                            android:background="@drawable/cornered_pickup_location_products_bg"
-                            android:gravity="center"
-                            android:text="@string/product_list"
-                            android:textColor="@color/black"
-                            android:textStyle="bold"
-                            android:visibility="gone"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent"
-                            tools:visibility="visible" />
+                        android:layout_marginTop="2dp"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:padding="5dp"
+                        android:paddingTop="5dp"
+                        android:paddingBottom="5dp"
+                        android:textColor="@color/black"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:text="@string/order_details"
+                        app:layout_constraintBottom_toTopOf="@+id/rvOrderItems"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                         />
 
 
-                        <androidx.recyclerview.widget.RecyclerView
-                            android:id="@+id/rvOrderItems"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginBottom="10dp"
-                            android:padding="15dp"
-                            android:visibility="visible"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toBottomOf="@+id/tvProductsDummy"
-                            app:layout_constraintVertical_bias="0.0"
-                            tools:itemCount="1">
+                    <androidx.core.widget.NestedScrollView
+                        android:id="@+id/nested_scroll_view"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/driver_new_order_bg"
+                        android:clickable="true"
+                        android:fillViewport="true"
+                        android:focusable="true">
 
-                        </androidx.recyclerview.widget.RecyclerView>
-
-
-                        <androidx.constraintlayout.widget.ConstraintLayout
-                            android:id="@+id/extraStoreContainerHome"
+                        <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="25dp"
-                            android:layout_marginTop="10dp"
-                            android:layout_marginEnd="25dp"
-                            android:layout_marginBottom="10dp"
-                            android:background="@drawable/unactive_btn_rounded_bg"
-                            android:visibility="gone"
-                            app:layout_constraintBottom_toTopOf="@+id/rvOrderItems"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toBottomOf="@+id/rvExtraStoreItems">
+                            android:minHeight="100dp"
+                            android:orientation="vertical">
 
                             <TextView
-                                android:id="@+id/textView12"
-                                android:layout_width="wrap_content"
+                                android:id="@+id/tvProductsCount"
+                                android:layout_width="match_parent"
+                                android:layout_height="54dp"
+                                android:background="@color/whitesmoke"
+                                android:gravity="center"
+                                android:textColor="@color/red_new"
+                                android:textStyle="bold"
+                                android:visibility="visible"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                tools:visibility="visible" />
+
+
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@+id/rvOrderItems"
+                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginBottom="5dp"
-                                android:text="@string/extra_store"
-                                android:textColor="@color/white"
+                                android:layout_marginBottom="10dp"
+                                android:padding="15dp"
+                                android:visibility="visible"
+                                android:orientation="vertical"
+                                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@+id/tvProductsDummy"
+                                app:layout_constraintVertical_bias="0.0"
+                                tools:itemCount="1">
+
+                            </androidx.recyclerview.widget.RecyclerView>
+
+
+                            <androidx.constraintlayout.widget.ConstraintLayout
+                                android:id="@+id/extraStoreContainerHome"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="25dp"
+                                android:layout_marginTop="10dp"
+                                android:layout_marginEnd="25dp"
+                                android:layout_marginBottom="10dp"
+                                android:background="@drawable/unactive_btn_rounded_bg"
+                                android:visibility="gone"
+                                app:layout_constraintBottom_toTopOf="@+id/rvOrderItems"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@+id/rvExtraStoreItems">
+
+                                <TextView
+                                    android:id="@+id/textView12"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginBottom="5dp"
+                                    android:text="@string/extra_store"
+                                    android:textColor="@color/white"
+                                    app:layout_constraintBottom_toBottomOf="parent"
+                                    app:layout_constraintEnd_toEndOf="parent"
+                                    app:layout_constraintHorizontal_bias="0.5"
+                                    app:layout_constraintStart_toStartOf="parent"
+                                    app:layout_constraintTop_toTopOf="parent" />
+
+                                <ImageView
+                                    android:layout_width="30dp"
+                                    android:layout_height="30dp"
+                                    android:layout_marginEnd="15dp"
+                                    android:src="@drawable/ic_extra_store"
+                                    app:layout_constraintBottom_toBottomOf="@+id/textView12"
+                                    app:layout_constraintEnd_toStartOf="@+id/textView12"
+                                    app:layout_constraintTop_toTopOf="@+id/textView12"
+                                    tools:ignore="ContentDescription" />
+
+                            </androidx.constraintlayout.widget.ConstraintLayout>
+
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@+id/rvExtraStoreItems"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="10dp"
+                                android:padding="15dp"
+                                android:orientation="vertical"
+                                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintHorizontal_bias="0.5"
                                 app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toTopOf="parent" />
-
-                            <ImageView
-                                android:layout_width="30dp"
-                                android:layout_height="30dp"
-                                android:layout_marginEnd="15dp"
-                                android:src="@drawable/ic_extra_store"
-                                app:layout_constraintBottom_toBottomOf="@+id/textView12"
-                                app:layout_constraintEnd_toStartOf="@+id/textView12"
-                                app:layout_constraintTop_toTopOf="@+id/textView12"
-                                tools:ignore="ContentDescription" />
-
-                        </androidx.constraintlayout.widget.ConstraintLayout>
-
-                        <androidx.recyclerview.widget.RecyclerView
-                            android:id="@+id/rvExtraStoreItems"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginBottom="10dp"
-                            android:padding="15dp"
-                            app:layout_constraintBottom_toBottomOf="parent"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toBottomOf="@+id/extraStoreContainerHome"
-                            tools:itemCount="1" />
+                                app:layout_constraintTop_toBottomOf="@+id/extraStoreContainerHome"
+                                tools:itemCount="1" />
 
 
-                    </LinearLayout>
+                        </LinearLayout>
 
-                </androidx.core.widget.NestedScrollView>
+                    </androidx.core.widget.NestedScrollView>
 
-            </LinearLayout>
+                </LinearLayout>
 
+            </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+
+            <include
+                android:id="@+id/order_details_container"
+                layout="@layout/accept_order_details"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="true"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.0"
+                app:layout_constraintStart_toStartOf="parent"
+                app:orderPaymentInfo="@{orderPaymentInfo}"
+                tools:visibility="visible" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-        <include
-            android:id="@+id/order_details_container"
-            layout="@layout/accept_order_details"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:clickable="true"
-            android:focusable="true"
-            app:orderPaymentInfo="@{orderPaymentInfo}"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.0"
-            app:layout_constraintStart_toStartOf="parent"
-            tools:visibility="visible" />
-
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>

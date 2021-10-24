@@ -1,197 +1,204 @@
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layout_marginStart="8dp"
-    android:layout_marginEnd="8dp"
-    android:id="@+id/clFrameRunningOrder"
-    android:layout_marginBottom="8dp"
-    android:background="@drawable/order_process_orange_header"
-    android:elevation="5dp">
-    
+    xmlns:tools="http://schemas.android.com/tools">
 
-    <TextView
-        android:id="@+id/tvStoreNameRunningOrder"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:paddingStart="20dp"
-        android:paddingEnd="20dp"
-        android:paddingBottom="3dp"
-        android:text="mac"
-        android:textColor="@color/white"
-        android:textSize="14sp"
-        android:maxLines="1"
-        app:layout_constraintBottom_toTopOf="@id/cl_container_items_slider_order_process"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        tools:ignore="HardcodedText" />
+    <data>
+
+        <variable
+            name="orderPaymentInfo"
+            type="com.mnasat.nashmi.courier.domain.models.responses.OrderPaymentInfo" />
+    </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/cl_container_items_slider_order_process"
-        android:layout_width="0dp"
+        android:id="@+id/clFrameRunningOrder"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:animateLayoutChanges="true"
-        android:background="@drawable/order_rounded_corner"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/order_process_orange_header"
+        android:elevation="5dp">
 
+
+        <TextView
+            android:id="@+id/tvStoreNameRunningOrder"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:maxLines="1"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="3dp"
+            android:text="mac"
+            android:textColor="@color/white"
+            android:textSize="14sp"
+            app:layout_constraintBottom_toTopOf="@id/cl_container_items_slider_order_process"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:ignore="HardcodedText" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/card_search_driver_order_process"
-            android:layout_width="match_parent"
+            android:id="@+id/cl_container_items_slider_order_process"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:padding="5dp"
-            app:layout_constraintBottom_toBottomOf="parent">
+            android:animateLayoutChanges="true"
+            android:background="@drawable/order_rounded_corner"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
 
-            <androidx.cardview.widget.CardView
-                android:id="@+id/card_steps_order_process"
-                android:layout_width="0dp"
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/card_search_driver_order_process"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="0dp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintWidth_percent="0.9"
-                app:cardUseCompatPadding="false"
-                app:layout_constraintTop_toTopOf="parent">
+                android:padding="5dp"
+                app:layout_constraintBottom_toBottomOf="parent">
 
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="match_parent"
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/card_steps_order_process"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp"
+                    app:cardUseCompatPadding="false"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.9">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:paddingStart="20dp"
+                        android:paddingTop="0dp"
+                        android:paddingEnd="20dp"
+                        android:paddingBottom="5dp">
+
+                        <TextView
+                            android:id="@+id/tvOrderStateRunningOrder"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/on_way_to_client"
+                            android:textSize="15sp"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <com.shuhart.stepview.StepView
+                            android:id="@+id/stepViewRunningOrder"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="20dp"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginEnd="20dp"
+                            android:layoutDirection="locale"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/tvOrderStateRunningOrder"
+                            app:sv_animationDuration="1000"
+                            app:sv_animationType="All"
+                            app:sv_doneCircleColor="@color/colorAccent"
+                            app:sv_doneCircleRadius="12dp"
+                            app:sv_doneStepLineColor="@color/colorAccent"
+                            app:sv_doneStepMarkColor="@color/white"
+                            app:sv_nextStepLineColor="@color/darkgray"
+                            app:sv_nextTextColor="@color/darkgray"
+                            app:sv_selectedCircleColor="@color/colorAccent"
+                            app:sv_selectedCircleRadius="12dp"
+                            app:sv_selectedStepNumberColor="@color/white"
+                            app:sv_selectedTextColor="@color/colorAccent"
+                            app:sv_stepLineWidth="3dp"
+                            app:sv_stepNumberTextSize="12sp"
+                            app:sv_stepPadding="0dp"
+                            app:sv_stepViewStyle="@style/StepView"
+                            app:sv_steps="@array/arr_order_steps"
+                            app:sv_stepsNumber="5"
+                            app:sv_textSize="0sp"
+                            app:sv_typeface="@font/din_next_lt_arabic_regular" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                </androidx.cardview.widget.CardView>
+
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@color/grey_200"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/card_steps_order_process"
+                    app:layout_constraintWidth_percent="0.90" />
+
+                <include
+                    android:id="@+id/frame_driver_info_order_process"
+                    layout="@layout/order_user_info"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:paddingStart="20dp"
-                    android:paddingTop="0dp"
-                    android:paddingEnd="20dp"
-                    android:paddingBottom="5dp">
-
-                    <TextView
-                        android:id="@+id/tvOrderStateRunningOrder"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/on_way_to_client"
-                        android:textSize="15sp"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
-
-                    <com.shuhart.stepview.StepView
-                        android:id="@+id/stepViewRunningOrder"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="20dp"
-                        android:layout_marginEnd="20dp"
-                        android:layout_marginTop="10dp"
-                        android:layoutDirection="locale"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@id/tvOrderStateRunningOrder"
-                        app:sv_animationDuration="1000"
-                        app:sv_animationType="All"
-                        app:sv_doneCircleColor="@color/colorAccent"
-                        app:sv_doneCircleRadius="12dp"
-                        app:sv_doneStepLineColor="@color/colorAccent"
-                        app:sv_doneStepMarkColor="@color/white"
-                        app:sv_nextStepLineColor="@color/darkgray"
-                        app:sv_nextTextColor="@color/darkgray"
-                        app:sv_selectedCircleColor="@color/colorAccent"
-                        app:sv_selectedCircleRadius="12dp"
-                        app:sv_selectedStepNumberColor="@color/white"
-                        app:sv_selectedTextColor="@color/colorAccent"
-                        app:sv_stepLineWidth="3dp"
-                        app:sv_stepNumberTextSize="12sp"
-                        app:sv_stepPadding="0dp"
-                        app:sv_stepViewStyle="@style/StepView"
-                        app:sv_steps="@array/arr_order_steps"
-                        app:sv_stepsNumber="5"
-                        app:sv_textSize="0sp"
-                        app:sv_typeface="@font/din_next_lt_arabic_regular" />
-
-                </androidx.constraintlayout.widget.ConstraintLayout>
-            </androidx.cardview.widget.CardView>
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/card_steps_order_process"
+                    app:layout_constraintWidth_percent="0.9" />
 
 
-            <View
-                android:layout_width="0dp"
-                android:layout_height="1dp"
-                android:layout_marginTop="10dp"
-                android:background="@color/grey_200"
-                app:layout_constraintTop_toBottomOf="@+id/card_steps_order_process"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintWidth_percent="0.90"
-                />
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="3dp"
+                    android:background="@color/grey_200"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/frame_driver_info_order_process"
+                    app:layout_constraintWidth_percent="0.90" />
 
-            <include
-                android:id="@+id/frame_driver_info_order_process"
-                layout="@layout/order_user_info"
-                app:layout_constraintTop_toBottomOf="@+id/card_steps_order_process"
-                android:layout_width="0dp"
-                android:layout_marginTop="10dp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintWidth_percent="0.9"
-                android:layout_height="wrap_content"
-                />
+                <include
+                    layout="@layout/order_payment_info"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    app:layout_constraintTop_toBottomOf="@+id/frame_driver_info_order_process"
+                    app:orderPaymentInfo="@{orderPaymentInfo}" />
 
-
-            <View
-                android:layout_width="0dp"
-                android:layout_height="1dp"
-                android:layout_marginTop="3dp"
-                android:background="@color/grey_200"
-                app:layout_constraintTop_toBottomOf="@+id/frame_driver_info_order_process"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintWidth_percent="0.90"
-                />
-
-            <include layout="@layout/order_payment_info"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                app:layout_constraintTop_toBottomOf="@+id/frame_driver_info_order_process"
-                />
-
-            <View
-                android:id="@+id/delimiter1"
-                android:layout_width="match_parent"
-                android:layout_height="2dp"
-                android:layout_marginTop="5dp"
-                app:layout_constraintTop_toBottomOf="@+id/frame_driver_info_order_process"
-                android:background="@color/grey_200"
-                android:visibility="gone" />
+                <View
+                    android:id="@+id/delimiter1"
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:layout_marginTop="5dp"
+                    android:background="@color/grey_200"
+                    android:visibility="gone"
+                    app:layout_constraintTop_toBottomOf="@+id/frame_driver_info_order_process" />
 
 
-            <TextView
-                android:id="@+id/store_paid_required"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:paddingStart="3dp"
-                android:paddingEnd="3dp"
-                android:padding="6dp"
-                android:visibility="gone"
-                android:layout_gravity="center"
-                android:text="@string/paid_with_cash2"
-                tools:text="required paid to store "
-                android:textColor="@color/dark_jungle_green"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="@+id/delimiter1"
-                app:layout_constraintStart_toStartOf="@+id/delimiter1"
-                app:layout_constraintTop_toBottomOf="@+id/delimiter1"
-                tools:ignore="HardcodedText" />
+                <TextView
+                    android:id="@+id/store_paid_required"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:padding="6dp"
+                    android:paddingStart="3dp"
+                    android:paddingEnd="3dp"
+                    android:text="@string/paid_with_cash2"
+                    android:textColor="@color/dark_jungle_green"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="@+id/delimiter1"
+                    app:layout_constraintStart_toStartOf="@+id/delimiter1"
+                    app:layout_constraintTop_toBottomOf="@+id/delimiter1"
+                    tools:ignore="HardcodedText"
+                    tools:text="required paid to store " />
 
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
+
     </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-</androidx.constraintlayout.widget.ConstraintLayout>
-
+</layout>
 

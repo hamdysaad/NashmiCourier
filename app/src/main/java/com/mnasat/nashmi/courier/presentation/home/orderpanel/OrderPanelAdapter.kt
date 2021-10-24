@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.home.orderpanel
 
 import android.content.Context
-import android.graphics.drawable.Drawable
 import android.location.Location
 import android.view.View
 import base.shgardi.basestructure.data_layer.Resource
@@ -9,13 +8,11 @@ import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.NewItemQueueOrderBinding
-import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.base.AppBaseRVAdapter
 import com.mnasat.nashmi.courier.presentation.base.BaseRVAdapter
 import com.mnasat.nashmi.courier.presentation.home.map.LocationDeterminedLaterDialog
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderType
-import com.mnasat.nashmi.courier.presentation.models.PaymentType
 import kotlinx.android.synthetic.main.new_item_queue_order.view.*
 import kotlinx.android.synthetic.main.order_payment_info.view.*
 
@@ -39,17 +36,13 @@ class OrderPanelAdapter(
         position: Int
     ) {
         binding?.root?.apply {
-            payment_method_container.visibility =
-                if (GeneralConfig.instance?.showPaymentType == true) View.VISIBLE else View.GONE
-            item?.orderPaymentInfo?.controlVisibilityContainers(
+            val paymentInfo = item?.getOrderPaymentInfo()
+            paymentInfo?.controlVisibilityContainers(
                 cash_from_user_container, cash_to_store_container,
                 estimated_cost_container, delimiter2
             )
-            cash_to_store_value.text = item?.orderPaymentInfo?.getToStoreValue(mContext)
-            cash_from_user_value.text = item?.orderPaymentInfo?.getFromUserValue(mContext)
-            order_deliver_value.text = item?.orderPaymentInfo?.getDeliveryFee(mContext)
-            payment_type_value.text = item?.orderPaymentInfo?.getPaymentType(mContext)
-            estimate_order_price_value.text = item?.orderPaymentInfo?.getOrderPriceRange(mContext)
+
+            binding.orderPaymentInfo = paymentInfo
 
             if (item?.orderType == OrderType.MERCHANT) {
                 if (item.deliveryFee == 0.0 && item.distanceTimesR == 0.0) {

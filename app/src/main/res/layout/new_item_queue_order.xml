@@ -4,6 +4,11 @@
     xmlns:tools="http://schemas.android.com/tools">
 
 
+    <data >
+        <variable
+            name="orderPaymentInfo"
+            type="com.mnasat.nashmi.courier.domain.models.responses.OrderPaymentInfo" />
+    </data>
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -392,7 +397,9 @@
             android:background="@color/grey_200"
             android:visibility="visible" />
 
-        <include layout="@layout/order_payment_info" />
+        <include
+            app:orderPaymentInfo= "@{orderPaymentInfo}"
+            layout="@layout/order_payment_info" />
 
 <!--        &lt;!&ndash;body&ndash;&gt;-->
 <!--        <androidx.constraintlayout.widget.ConstraintLayout-->

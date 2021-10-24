@@ -67,8 +67,8 @@
                             tools:ignore="UseCompoundDrawables">
 
                             <ImageView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
+                                android:layout_width="45dp"
+                                android:layout_height="45dp"
                                 android:minWidth="@dimen/_30sdp"
                                 android:minHeight="@dimen/_30sdp"
                                 android:src="@drawable/ic_shagardi_map_icon"
@@ -135,7 +135,7 @@
                                             android:layout_height="wrap_content"
                                             android:layout_marginTop="-6dp"
                                             android:lines="1"
-                                            android:text="2.5"
+                                            tools:text="2.5"
                                             android:textColor="@color/outer_space"
                                             android:textSize="20sp"
                                             tools:ignore="HardcodedText" />
@@ -225,7 +225,7 @@
                                             android:layout_marginTop="-6dp"
                                             android:gravity="center"
                                             android:maxLines="1"
-                                            android:text="2.5"
+                                            tools:text="2.5"
                                             android:textColor="@color/outer_space"
                                             android:textSize="20sp"
                                             tools:ignore="HardcodedText" />
@@ -405,8 +405,8 @@
 
                             <ImageView
                                 android:id="@+id/iv_user"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
+                                android:layout_width="45dp"
+                                android:layout_height="45dp"
                                 android:minWidth="@dimen/_35sdp"
                                 android:minHeight="@dimen/_35sdp"
                                 android:src="@drawable/ic_man_marker"

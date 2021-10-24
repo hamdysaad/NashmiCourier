@@ -113,7 +113,7 @@ open class OrderModel(
         var items: List<OrderItemModel>? = null,
 
     var extraItems: List<OrderItemModel>? = null,
-    var itemWithAdditionsList: List<CustomItemHandler>? = null,
+    var orderItemWithAdditionsList: List<CustomOrderItemHandler>? = null,
 
     @SerializedName(alternate = arrayOf("IsDelivered"), value = "isDelivered")
         var isDelivered: Boolean = false,
@@ -319,9 +319,9 @@ open class OrderModel(
             context?.getText(R.string.you_not_pay_to_store).toString()
     }
 
-    fun getOrderPaymentInfo (order : OrderModel) : OrderPaymentInfo
+    @JvmName("getOrderPaymentInfo1")
+    fun getOrderPaymentInfo() : OrderPaymentInfo
     {
-        return  OrderPaymentInfo(order.paymentType,order.orderType,order.estimatingOrderPrice,order.deliveryFee?.toFloat(),order.isPaid,
-            order.finalTotal?.toFloat(),0f)
+        return  OrderPaymentInfo(paymentType,orderType,estimatingOrderPrice,deliveryFee?.toFloat(),isPaid,finalTotal?.toFloat(),0f)
     }
 }

@@ -451,6 +451,8 @@
     <string name="product_list">Product List</string>
     <string name="not_paid">not paid</string>
     <string name="electronic">electronic</string>
+    <string name="order_details">Order Details</string>
+    <string name="items">"items "</string>
 
 </resources>
 
