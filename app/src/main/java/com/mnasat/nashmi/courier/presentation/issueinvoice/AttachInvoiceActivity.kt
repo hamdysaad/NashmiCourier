@@ -4,14 +4,19 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.result.ActivityResultLauncher
+import androidx.core.widget.doOnTextChanged
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.ImageHandlerSelection
+import com.daimajia.androidanimations.library.Techniques
+import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityAttachInvoiceBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.utiles.ARG_ISSUE_INVOICE
 import com.mnasat.nashmi.courier.presentation.utiles.ORDER_DETAILS
+import com.mnasat.nashmi.courier.presentation.utiles.OrderType
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import kotlinx.android.synthetic.main.activity_auth_change_phone_number.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBinding>() {
@@ -54,16 +59,39 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
     }
 
     private fun addObservers() {
-
     }
 
     private fun addListeners() {
 
         binding?.btnSend?.setOnClickListener {
 
+            if (!validateData())
+                return@setOnClickListener
+
             prepareInvoiceModel()
 
             invokeIssueInvoice()
+        }
+
+
+        binding?.body?.etPrice?.apply {
+            binding?.btnSend?.apply {
+                isEnabled = false
+                alpha = 0.5f
+            }
+
+            this.doOnTextChanged { text, start, before, count ->
+                binding?.btnSend?.apply {
+                    if (text.isNullOrEmpty()) {
+                        isEnabled = false
+                        alpha = 0.5f
+                    } else {
+                        isEnabled = true
+                        alpha = 1f
+                    }
+                }
+            }
+
         }
 
         binding?.cancel?.setOnClickListener {
@@ -75,13 +103,43 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
         }
     }
 
-    private fun prepareInvoiceModel() {
+    private fun validateData(): Boolean {
+        issueInvoiceModel?.let {
 
+            if (binding?.body?.etPrice?.text.isNullOrEmpty()) {
+                YoYo.with(Techniques.Shake).duration(500).playOn(binding?.body?.linearPrice)
+                doToast(this, getString(R.string.enter_invoice_price))
+                return false
+            }
+
+            if (binding?.body?.etPrice?.text.toString().toFloatOrNull() ?: 0f > 2000f) {
+                YoYo.with(Techniques.Shake).duration(500).playOn(binding?.body?.linearPrice)
+                doToast(this, getString(R.string.order_price_exceed))
+                return false
+            }
+
+
+            if (!it.hasUploadedPhoto && it.orderType != OrderType.PACKAGE.type) {
+                YoYo.with(Techniques.Shake).duration(500).playOn(binding?.body?.cardPhoto)
+                doToast(this, getString(R.string.please_upload_invoice_image))
+                return false
+            }
+        }
+
+        return true
+    }
+
+    private fun prepareInvoiceModel() {
+        issueInvoiceModel?.apply {
+            binding?.apply {
+                invoicePrice = body.etPrice.text.toString().toFloatOrNull() ?: 0f
+            }
+        }
     }
 
     private fun getPassedArgs() {
-        issueInvoiceModel =
-            AttachInvoiceModel.toModel(intent.getStringExtra(ORDER_DETAILS)) ?: AttachInvoiceModel()
+        issueInvoiceModel = AttachInvoiceModel.toModel(intent.getStringExtra(ARG_ISSUE_INVOICE))
+        issueInvoiceModel
     }
 
     private fun invokeIssueInvoice() {
@@ -101,7 +159,6 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
 
                     else -> {
                         doToast(this, it.message ?: getString(R.string.anErrorOccured))
-                        finish()
                     }
                 }
 
@@ -123,7 +180,7 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
             model: AttachInvoiceModel?
         ) {
             startForResult?.launch(Intent(context, AttachInvoiceActivity::class.java).apply {
-                putExtra(ARG_ISSUE_INVOICE, model.toString())
+                putExtra(ARG_ISSUE_INVOICE, model?.toString())
             })
         }
 

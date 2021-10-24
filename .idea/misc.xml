@@ -24,6 +24,7 @@
         <entry key="app/src/main/res/drawable/ic_confirm_receive.xml" value="0.15648148148148147" />
         <entry key="app/src/main/res/drawable/ic_offline_state.xml" value="0.21296296296296297" />
         <entry key="app/src/main/res/drawable/ic_online_state.xml" value="0.240625" />
+        <entry key="app/src/main/res/drawable/inactive_bg_gray.xml" value="0.24259259259259258" />
         <entry key="app/src/main/res/drawable/rounded_corner1.xml" value="0.23020833333333332" />
         <entry key="app/src/main/res/drawable/star_empty.xml" value="0.23125" />
         <entry key="app/src/main/res/drawable/star_rate_unselected.xml" value="0.23125" />
@@ -49,7 +50,7 @@
         <entry key="app/src/main/res/layout/item_message_sent.xml" value="0.240625" />
         <entry key="app/src/main/res/layout/item_queue_order.xml" value="0.22447916666666667" />
         <entry key="app/src/main/res/layout/layout_attach_invoice_body.xml" value="0.25" />
-        <entry key="app/src/main/res/layout/layout_customer_profile_info.xml" value="0.33" />
+        <entry key="app/src/main/res/layout/layout_customer_profile_info.xml" value="0.25" />
         <entry key="app/src/main/res/layout/layout_no_orders_queue.xml" value="0.22447916666666667" />
         <entry key="app/src/main/res/layout/layout_not_connected.xml" value="0.18" />
         <entry key="app/src/main/res/layout/layout_online_to_offline.xml" value="0.2421875" />

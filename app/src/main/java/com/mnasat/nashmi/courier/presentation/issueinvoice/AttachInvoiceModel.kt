@@ -18,6 +18,8 @@ class AttachInvoiceModel : IssueInvoiceModel() {
 
     var invoicePictureUrl: String? = null
 
+    var orderType: Int? = null
+
     var orderNumber: String? = null
 
     fun getOrderNumberStr(context: Context): String {

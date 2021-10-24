@@ -94,7 +94,7 @@
                     android:layout_height="0.3dp"
                     android:layout_marginTop="5dp"
                     android:layout_marginBottom="5dp"
-                    android:background="@color/davy_gray" />
+                    android:background="@color/cool_gray" />
 
                 <!--        <RatingBar-->
                 <com.mnasat.nashmi.courier.presentation.rate.CustomRatingBar
