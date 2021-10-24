@@ -11,9 +11,11 @@
         <entry key="app/src/main/res/drawable/chat_header_gradient_background.xml" value="0.3490740740740741" />
         <entry key="app/src/main/res/drawable/courier_conected_and_disconected3_01.xml" value="0.21296296296296297" />
         <entry key="app/src/main/res/drawable/courier_conected_and_disconected_01.xml" value="0.21296296296296297" />
+        <entry key="app/src/main/res/drawable/curved_orange_yellow_bottom.xml" value="0.25677083333333334" />
         <entry key="app/src/main/res/drawable/curved_snow_bg_15.xml" value="0.23125" />
         <entry key="app/src/main/res/drawable/curved_white_bg.xml" value="0.3490740740740741" />
         <entry key="app/src/main/res/drawable/curved_white_bg_10.xml" value="0.3490740740740741" />
+        <entry key="app/src/main/res/drawable/curved_white_bg_left.xml" value="0.25677083333333334" />
         <entry key="app/src/main/res/drawable/group_3338.xml" value="0.15648148148148147" />
         <entry key="app/src/main/res/drawable/ic_avatar_person.xml" value="0.234375" />
         <entry key="app/src/main/res/drawable/ic_camera_photo.xml" value="0.25435897435897437" />
@@ -42,8 +44,10 @@
         <entry key="app/src/main/res/layout/driver_new_order_cell.xml" value="0.2421875" />
         <entry key="app/src/main/res/layout/fragment_order_panel.xml" value="0.19" />
         <entry key="app/src/main/res/layout/fragment_order_process.xml" value="0.2171875" />
+        <entry key="app/src/main/res/layout/item_message_sent.xml" value="0.240625" />
         <entry key="app/src/main/res/layout/item_queue_order.xml" value="0.22447916666666667" />
         <entry key="app/src/main/res/layout/layout_attach_invoice_body.xml" value="0.25" />
+        <entry key="app/src/main/res/layout/layout_customer_profile_info.xml" value="0.33" />
         <entry key="app/src/main/res/layout/layout_no_orders_queue.xml" value="0.22447916666666667" />
         <entry key="app/src/main/res/layout/layout_not_connected.xml" value="0.18" />
         <entry key="app/src/main/res/layout/layout_online_to_offline.xml" value="0.2421875" />

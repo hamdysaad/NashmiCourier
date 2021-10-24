@@ -494,4 +494,7 @@
     <string name="ask_store_confirm_order">اطلب من المتجر تأكيد استلام الطلب</string>
     <string name="attach_invoice_photo">ارفاق صورة الفاتوة</string>
     <string name="enter_invoice_price">ادخل قيمة الفاتورة</string>
+    <string name="customer_profile">ملف العميل</string>
+    <string name="there_re_no_comments_yet">لا توجد تعليقات حتى الآن!</string>
+    <string name="reviews_will_be_appear_here">Reviews will be appear here</string>
 </resources>

@@ -464,5 +464,8 @@ Ask the customer to confirm receiving the order</string>
     <string name="ask_store_confirm_order">Ask the store to confirm receiving the order</string>
     <string name="attach_invoice_photo">attach invoice photo</string>
     <string name="enter_invoice_price">Enter invoice price</string>
+    <string name="customer_profile">Customer Profile</string>
+    <string name="there_re_no_comments_yet">There\'re no comments yet!</string>
+    <string name="reviews_will_be_appear_here">Reviews will be appear here</string>
 </resources>
 
