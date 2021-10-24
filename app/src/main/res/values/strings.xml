@@ -90,6 +90,8 @@
     <string name="yes">Yes</string>
     <string name="no">No</string>
     <string name="issuing_an_invoice">Issuing an invoice</string>
+    <string name="issue_invoice">Issue invoice</string>
+    <string name="reissue_invoice">Reissue invoice</string>
     <string name="call_us">Call us</string>
     <string name="complains">Complains</string>
     <string name="suggestions">Suggestions</string>

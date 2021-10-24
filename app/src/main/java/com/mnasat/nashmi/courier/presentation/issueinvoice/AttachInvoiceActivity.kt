@@ -7,16 +7,15 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.core.widget.doOnTextChanged
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.ImageHandlerSelection
+import com.bumptech.glide.Glide
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityAttachInvoiceBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
-import com.mnasat.nashmi.courier.presentation.utiles.ARG_ISSUE_INVOICE
-import com.mnasat.nashmi.courier.presentation.utiles.ORDER_DETAILS
-import com.mnasat.nashmi.courier.presentation.utiles.OrderType
-import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.activity_auth_change_phone_number.*
+import kotlinx.android.synthetic.main.user_profile_image.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBinding>() {
@@ -41,12 +40,14 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
         addObservers()
 
         updateUI()
+
+        setIssuedInvoicePhoto()
     }
 
     private fun initImageHandler() {
         imageHandler =
             ImageHandlerSelection(this, binding?.body?.ivInvoicePhoto, onImageSelectedCallback = {
-                issueInvoiceModel?.hasUploadedPhoto = true
+                issueInvoiceModel?.invoicePictureUrl = null
                 issueInvoiceModel?.invoicePicture = imageHandler?.getSelectedImageBase64()
                     ?: ""
                 updateUI()
@@ -56,6 +57,21 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
 
     private fun updateUI() {
         binding?.model = issueInvoiceModel
+    }
+
+    private fun setIssuedInvoicePhoto() {
+        issueInvoiceModel?.apply {
+            if (!isInvoiceIssued)
+                return
+
+            invoicePictureUrl?.let { url ->
+                binding?.body?.ivInvoicePhoto?.let { iv ->
+                    Glide.with(this@AttachInvoiceActivity)
+                        .load(getInvoicePictureFullUrl())
+                        .into(iv)
+                }
+            }
+        }
     }
 
     private fun addObservers() {
@@ -119,7 +135,7 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
             }
 
 
-            if (!it.hasUploadedPhoto && it.orderType != OrderType.PACKAGE.type) {
+            if (!it.hasUploadedPhoto() && it.orderType != OrderType.PACKAGE.type) {
                 YoYo.with(Techniques.Shake).duration(500).playOn(binding?.body?.cardPhoto)
                 doToast(this, getString(R.string.please_upload_invoice_image))
                 return false

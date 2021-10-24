@@ -59,7 +59,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:scaleType="fitXY"
-                        android:src="@drawable/ic_cancel_complain"
+                       android:src="@drawable/icon_payment_invoice_sign_alt_o"
                         android:visibility="@{model.getInvoicePhotoVisibility()}"
                         tools:ignore="ContentDescription"
                         tools:visibility="gone" />
@@ -144,6 +144,7 @@
                     android:elevation="0dp"
                     android:ems="10"
                     android:hint="0000"
+                    android:text="@{model.getPriceValue()}"
                     android:inputType="number"
                     android:maxLength="4"
                     android:paddingStart="10dp"

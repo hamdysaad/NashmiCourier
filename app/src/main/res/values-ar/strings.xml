@@ -104,6 +104,8 @@
     <string name="yes">نعم</string>
     <string name="no">لا</string>
     <string name="issuing_an_invoice">اصدار فاتورة</string>
+    <string name="issue_invoice">اصدار فاتورة</string>
+    <string name="reissue_invoice">إعادة إصدار الفاتورة</string>
     <string name="call_us">اتصل بنا</string>
     <string name="complains">الشكاوى</string>
     <string name="suggestions">الاقتراحات</string>

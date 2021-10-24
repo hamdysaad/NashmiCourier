@@ -1,43 +1,67 @@
 package com.mnasat.nashmi.courier.presentation.issueinvoice
 
-import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.drawable.Drawable
 import android.view.View
 import androidx.appcompat.content.res.AppCompatResources
+import base.shgardi.basestructure.image_url.imageIdentityURL
 import com.google.gson.Gson
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.requests.IssueInvoiceModel
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
+import com.mnasat.nashmi.courier.presentation.models.OrderType
 
 class AttachInvoiceModel : IssueInvoiceModel() {
 
-    var isIssued: Boolean = false
-
-    var hasUploadedPhoto: Boolean = false
+    var isInvoiceIssued: Boolean = false
 
     var invoicePictureUrl: String? = null
 
-    var orderType: Int? = null
+    var orderType: Int = OrderType.NORMAL
 
     var orderNumber: String? = null
+
 
     fun getOrderNumberStr(context: Context): String {
         return context.getString(R.string.order_number_).plus(orderNumber)
     }
 
+    fun getBtnTxt(context: Context): String {
+        return context.getString(if (isInvoiceIssued) R.string.reissue_invoice else R.string.issue_invoice)
+    }
+
+    fun getInvoicePictureFullUrl(): String {
+        return imageIdentityURL.plus(invoicePictureUrl)
+    }
+
     fun getPlaceHolderVisibility(): Int {
-        return if (!hasUploadedPhoto) View.VISIBLE else View.GONE
+        return if (!hasUploadedPhoto()) View.VISIBLE else View.GONE
+    }
+
+    fun hasUploadedPhoto(): Boolean {
+        if (!invoicePictureUrl.isNullOrEmpty() && isInvoiceIssued)
+            return true
+
+        if (!invoicePicture.isNullOrEmpty())
+            return true
+
+        return false
+    }
+
+    fun getPriceValue(): String {
+        val price = if (isInvoiceIssued) invoicePrice else null
+
+        return price?.toString() ?: ""
     }
 
     fun getInvoicePhotoVisibility(): Int {
-        return if (hasUploadedPhoto) View.VISIBLE else View.GONE
+        return if (hasUploadedPhoto()) View.VISIBLE else View.GONE
     }
 
     fun getBtnUploadIcon(context: Context): Drawable? {
         return AppCompatResources.getDrawable(
             context,
-            if (hasUploadedPhoto) R.drawable.ic_camera_photo_uploaded else R.drawable.ic_camera_photo
+            if (hasUploadedPhoto()) R.drawable.ic_camera_photo_uploaded else R.drawable.ic_camera_photo
         )
     }
 
