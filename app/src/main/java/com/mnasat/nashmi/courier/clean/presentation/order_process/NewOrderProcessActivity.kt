@@ -18,6 +18,7 @@ import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.cancelorder.CancelOrderDialog
+import com.mnasat.nashmi.courier.presentation.changedriverstatus.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.presentation.dialog.ClientWalletInfoDialog
 import com.mnasat.nashmi.courier.presentation.dialog.ConfirmOrderFromPartnerDialog
 import com.mnasat.nashmi.courier.presentation.dialog.OrderAlertConfirmOrderDialog
@@ -34,6 +35,7 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>() {
     var dialog: NewOrderProcessBottomSheet? = null
+    val changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
 
     private var map: IShgardiMap? = null
 
@@ -293,15 +295,24 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
 
 
     fun updateOrderStatus() {
-        orderProcessViewModel.invokeOrderUpdateStatus().observe(this@NewOrderProcessActivity) {
-            hideDialogLoading()
-            when (it.status) {
-                Status.LOADING -> showDialogLoading()
-                Status.SUCCESS -> {
-                    refreshApi()
+        changeDriverStatusCustomDialog.showDialog(
+            this@NewOrderProcessActivity,
+            object : ChangeDriverStatusCustomDialog.ChangeStatusListener {
+                override fun changeStatus(id: Int) {
+                    orderProcessViewModel.invokeOrderUpdateStatus()
+                        .observe(this@NewOrderProcessActivity) {
+                            hideDialogLoading()
+                            when (it.status) {
+                                Status.LOADING -> showDialogLoading()
+                                Status.SUCCESS -> {
+                                    refreshApi()
+                                }
+                            }
+                        }
                 }
-            }
-        }
+
+                override fun onUpdateOrderCanceled() {}
+            })
     }
 
     fun refreshApi() {
