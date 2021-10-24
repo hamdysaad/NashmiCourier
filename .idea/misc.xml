@@ -4,7 +4,10 @@
     <option name="filePathToZoomLevelMap">
       <map>
         <entry key="../../.gradle/caches/transforms-2/files-2.1/71800ad9bab84f20cb9d85cdb3e0a66a/jetified-shgardibase-v4.7.13/res/layout/activity_container.xml" value="0.34270833333333334" />
+        <entry key="app/src/main/res/drawable/bg_outrageous_orange_10.xml" value="1.23125" />
+        <entry key="app/src/main/res/drawable/corened_white_bg.xml" value="0.35333333333333333" />
         <entry key="app/src/main/res/drawable/placeholder_order_image.xml" value="0.35333333333333333" />
+        <entry key="app/src/main/res/drawable/stroke_orange_10.xml" value="0.35333333333333333" />
         <entry key="app/src/main/res/layout/activity_new_order_process.xml" value="0.2595108695652174" />
         <entry key="app/src/main/res/layout/bottom_confirmation_layout.xml" value="0.34270833333333334" />
         <entry key="app/src/main/res/layout/final_activity_new_order_process.xml" value="0.25" />

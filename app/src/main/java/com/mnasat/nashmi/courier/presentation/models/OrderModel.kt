@@ -2,22 +2,20 @@ package com.mnasat.nashmi.courier.presentation.models
 
 import android.app.Activity
 import android.content.Context
-import android.graphics.drawable.Drawable
 import android.location.Location
 import android.os.Parcelable
 import android.view.View
 import android.widget.TextView
-import androidx.core.content.ContextCompat
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.google.gson.annotations.SerializedName
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum
 import com.mnasat.nashmi.courier.presentation.utiles.PriceRanges.RangeA
 import com.mnasat.nashmi.courier.presentation.utiles.PriceRanges.RangeB
 import com.mnasat.nashmi.courier.presentation.utiles.PriceRanges.RangeC
-import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.utiles.calcDistanceBetweenTwoLocations
-import com.mnasat.nashmi.courier.presentation.utiles.roundDecimal
-import com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum
 import com.mnasat.nashmi.courier.presentation.utiles.loadNavigationView
+import com.mnasat.nashmi.courier.presentation.utiles.roundDecimal
 import kotlinx.android.parcel.Parcelize
 import java.io.Serializable
 import java.util.*
@@ -383,10 +381,16 @@ open class OrderModel(
 
     open fun needInvoice() = false
 
-    open fun getOrderStepBtnText(context: Context?) =
-        context?.resources?.getStringArray(R.array.btn_arr_order_steps)
+    open fun shouldUploadInvoice() = needInvoice() && orderStatus == OrderStatus.PICKING_UP
+
+    open fun getOrderStepBtnText(context: Context?): String? {
+        if (shouldUploadInvoice()) {
+            return context?.getString(R.string.issue_invoice)
+        }
+        return context?.resources?.getStringArray(R.array.btn_arr_order_steps)
             ?.get((orderStatus ?: OrderStatus.ASSIGNING_DRIVER) - 3)
             ?.toString()
+    }
 
     open fun getOrderStepTvText(context: Context?) =
         context?.resources?.getStringArray(R.array.arr_order_steps)

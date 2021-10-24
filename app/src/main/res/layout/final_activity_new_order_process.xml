@@ -53,13 +53,13 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="20dp"
             android:layout_marginEnd="20dp"
-            android:background="@drawable/bg_outrageous_orange_10"
+            android:background="@{viewModel.orderModelLD.shouldUploadInvoice() ?@drawable/stroke_orange_10 :@drawable/bg_outrageous_orange_10, default=`@drawable/bg_outrageous_orange_10`}"
             android:onClick="@{() -> activity.updateOrderStatus()}"
             android:padding="7dp"
             android:text="@{viewModel.orderModelLD.getOrderStepBtnText(context), default=`@string/change_status`}"
             android:textAlignment="center"
             android:textAllCaps="false"
-            android:textColor="@color/white"
+            android:textColor="@{viewModel.orderModelLD.shouldUploadInvoice() ? @color/color_orange1 :@color/white, default=`@color/white`}"
             android:textSize="15sp"
             android:textStyle="bold" />
 
