@@ -289,10 +289,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
 
     fun updateOrderStatus() {
         if (orderModel?.shouldUploadInvoice() == true) {
-            startActivity(
-                Intent(this, OrderDetailsActivity::class.java).putExtra(ORDER_ID, orderModel?.id)
-                    .putExtra(IS_RUNNING, true)
-            )
+            IssueInvoiceActivity.navigateToPutPriceFragment(startForResult, this, orderModel?.id)
             return
         }
         if (GeneralConfig.instance?.foodRestriction == true && orderModel?.orderStatus
@@ -323,8 +320,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
                             }
                         }
                 }
-
-                override fun onUpdateOrderCanceled() {}
             })
     }
 
@@ -332,7 +327,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
         orderProcessViewModel.getOrderDetails(orderModel?.id)
     }
 
-    fun checkIfCourierInRangeInFood(callback: () -> Unit) {
+    private fun checkIfCourierInRangeInFood(callback: () -> Unit) {
         getCurrentLocation {
             it ?: return@getCurrentLocation
             if (!isDriverInRange(
