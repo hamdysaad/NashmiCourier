@@ -464,8 +464,11 @@
     <string name="there_are_no_notification">لا يوجد اشعارات</string>
     <string name="how_open_bank_account"> طريقة فتح حساب في البنك الأهلي  </string>
     <string name="open_bank_account"> فتح حساب في البنك الأهلي</string>
-
-
+    <string name="excellent">ممتاز</string>
+    <string name="good">جيد</string>
+    <string name="very_good">جيدا جدا</string>
+    <string name="bad">سيئ</string>
+    <string name="fair">ضعيف</string>
     <string name="driver_changed">تم تغيير تفاصيل الطلب، ولا يمكنك متابعته حاليا</string>
     <string name="vehicle_registration">رخصة سير المركبة (الإستمارة)</string>
     <string name="please_take_a_clear_photo_of_your_vehicle_registeration">التقط صورة واضحة لرخصة سير المركبة (الإستمارة) </string>

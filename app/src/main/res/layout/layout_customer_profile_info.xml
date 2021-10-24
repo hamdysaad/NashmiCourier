@@ -27,7 +27,7 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:padding="15dp">
+                android:padding="12dp">
 
 
                 <LinearLayout
@@ -90,8 +90,8 @@
 
                     <ImageView
                         android:id="@+id/ivEmoj"
-                        android:layout_width="50dp"
-                        android:layout_height="50dp"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
                         android:src="@drawable/ic_avatar_person"
                         app:layout_constraintEnd_toStartOf="@id/tvName"
                         app:layout_constraintStart_toStartOf="parent"
@@ -107,7 +107,7 @@
 
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Excellent rating"
+                            android:text="@{model.getRateTxt(context)}"
                             android:textColor="@color/taupe"
                             android:textSize="14sp"
                             app:layout_constraintBottom_toBottomOf="@id/ivPhoto"
@@ -125,9 +125,9 @@
                             android:isIndicator="true"
                             android:max="5"
                             android:numStars="5"
+                            android:rating="@{model.rate}"
                             android:scaleX="1"
                             android:scaleY="1"
-
                             app:padding="3dp" />
                     </LinearLayout>
 

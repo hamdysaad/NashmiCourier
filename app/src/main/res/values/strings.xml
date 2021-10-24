@@ -414,6 +414,11 @@ Ask the customer to confirm receiving the order</string>
     <string name="all_data_is_valid">All data is valid</string>
     <string name="address">Address</string>
     <string name="courier">Courier</string>
+    <string name="excellent">Excellent</string>
+    <string name="good">Good</string>
+    <string name="bad">Bad</string>
+    <string name="fair">Fair</string>
+    <string name="very_good">Very good</string>
     <string name="order_price_exceed">You have exceeded the order price limit. </string>
     <string name="welcome_message_review_success">Welcome, %s,You are a verified courier now, Congrats!\nEnjoy using Shgardi app\nStart Shgardi Button.</string>
     <string name="user_activated">Congratulation, You are activated</string>

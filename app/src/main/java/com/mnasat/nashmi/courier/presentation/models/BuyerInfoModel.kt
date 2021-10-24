@@ -1,8 +1,10 @@
 package com.mnasat.nashmi.courier.presentation.models
 
+import android.content.Context
 import android.os.Parcelable
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import com.google.gson.annotations.SerializedName
+import com.mnasat.nashmi.courier.presentation.utiles.RateUtils
 import com.mnasat.nashmi.courier.presentation.utiles.identityURL
 import kotlinx.android.parcel.Parcelize
 
@@ -28,5 +30,7 @@ class BuyerInfoModel(
 
 ) : Parcelable {
     fun getProfilePictureUrlPath() = imageIdentityURL.plus(profilePictureUrl)
+
+    fun getRateTxt(context: Context) = rate?.let { RateUtils.getRateString(it, context) }
 
 }
