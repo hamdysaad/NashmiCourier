@@ -14,17 +14,14 @@ import base.shgardi.basestructure.huawei.map_handler.IShgardiMap
 import base.shgardi.basestructure.huawei.map_handler.ShgardiMapFragment
 import base.shgardi.basestructure.huawei.map_handler.ShgardiOnMapReadyCallback
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.DialogHandler
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
-import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
-import com.mnasat.nashmi.courier.presentation.cancelorder.CancelOrderDialog
 import com.mnasat.nashmi.courier.presentation.changedriverstatus.ChangeDriverStatusCustomDialog
-import com.mnasat.nashmi.courier.presentation.dialog.ClientWalletInfoDialog
 import com.mnasat.nashmi.courier.presentation.dialog.ConfirmOrderFromPartnerDialog
 import com.mnasat.nashmi.courier.presentation.dialog.OrderAlertConfirmOrderDialog
-import com.mnasat.nashmi.courier.presentation.models.OrderCancelReason
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.models.PaymentType
@@ -46,7 +43,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
 
     val orderModel: OrderModel?
         get() = orderProcessViewModel.orderModelLD.value
-
 
     override fun initUI(savedInstanceState: Bundle?) {
 
@@ -182,28 +178,22 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
                 if (checkOrderIsNull())
                     return@canClick
 
-
                 checkInternetConnection {
-                    val cancelOrderDialog = CancelOrderDialog()
-                    cancelOrderDialog.showDialog(
+
+                    DialogHandler.showCancelOrderDialog(
                         this@NewOrderProcessActivity,
-                        object : CancelOrderDialog.ConfirmOrderCanclationListener {
-
-                            override fun onConfirm(reason: OrderCancelReason, extra: String?) {
-
-                                orderProcessViewModel.cancelOrderBySocket(CancelOrderModel().apply {
-                                    orderId = orderModel?.id
-                                    if (!extra.isNullOrEmpty()) cancellationReasonDesc = extra
-                                    cancellationReasonId = "" + reason.id
-
-                                })
-
-                            }
-                        },
                         orderModel?.getOrderTypeEnum()?.type ?: OrderType.FOOD,
                         orderModel?.orderStatus
-                    )
-
+                    ) { reason, extra ->
+                        orderProcessViewModel.cancelOrderBySocket(extra, reason)
+                            .observe(this@NewOrderProcessActivity) {
+                                hideDialogLoading()
+                                when (it.status) {
+                                    Status.LOADING -> showDialogLoading()
+                                    else -> refreshApi()
+                                }
+                            }
+                    }
                 }
 
             } catch (ex: java.lang.Exception) {
@@ -308,23 +298,21 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
         }
 
         if (orderModel?.isDelivered == false && orderModel?.paymentType != PaymentType.Cash) {
-            OrderAlertConfirmOrderDialog(this@NewOrderProcessActivity).showDialog(
-                object :
-                    OrderAlertConfirmOrderDialog.OrderAlertDialogInterface {
-                    override fun onDialogConfirmed() {
-                        orderProcessViewModel.showUserConfirmedMode()
-                            .observe(this@NewOrderProcessActivity) {
-                                hideDialogLoading()
-                                when (it.status) {
-                                    Status.LOADING -> showDialogLoading()
-                                    else -> {
-                                    }
-                                }
+            DialogHandler.showOrderAlertConfirmDialog(this@NewOrderProcessActivity) {
+                orderProcessViewModel.showUserConfirmedMode()
+                    .observe(this@NewOrderProcessActivity) {
+                        hideDialogLoading()
+                        when (it.status) {
+                            Status.LOADING -> showDialogLoading()
+                            else -> {
                             }
+                        }
                     }
-                })
+            }
             return
         }
+
+
 
         if (orderModel?.orderType in listOf(
                 com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION.type,

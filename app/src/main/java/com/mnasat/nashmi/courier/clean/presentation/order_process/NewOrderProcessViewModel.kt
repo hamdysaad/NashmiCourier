@@ -142,7 +142,6 @@ class NewOrderProcessViewModel(
         })
 
 
-
     fun getOrderDetails(orderId: String?) {
         getOrderDetailsUseCase.invoke(orderId = orderId) {
             if (it?.updateOrderStatusIfInvoiceIssued() == true) {
@@ -206,7 +205,13 @@ class NewOrderProcessViewModel(
         }
     }
 
-    fun cancelOrderBySocket(model: CancelOrderModel) = cancelOrderUseCase(model)
+    fun cancelOrderBySocket(extra: String?, reason: OrderCancelReason) =
+        cancelOrderUseCase(CancelOrderModel().apply {
+            orderId = orderModelLD.value?.id
+            if (!extra.isNullOrEmpty()) cancellationReasonDesc = extra
+            cancellationReasonId = "" + reason.id
+
+        })
 
     override fun onCleared() {
         orderStatusUpdateListener.removeObserver(orderStatusUpdateObserver)
