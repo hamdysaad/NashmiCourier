@@ -50,7 +50,7 @@ class NewOrderProcessBottomSheet(
 
         dialog?.behavior?.state = BottomSheetBehavior.STATE_EXPANDED
 
-        dialog?.behavior?.peekHeight = (getScreenHeight() * 0.37).toInt()
+        dialog?.behavior?.peekHeight = (getScreenHeight() * 0.3).toInt()
 
 
         dialog?.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
@@ -59,10 +59,14 @@ class NewOrderProcessBottomSheet(
 
         dialog?.setOnKeyListener { _, keyCode, _ ->
             if (keyCode == KeyEvent.KEYCODE_BACK) {
+                dialog?.dismissWithAnimation = true
                 dialog?.dismiss()
-                activity.finish()
             }
             true
+        }
+
+        dialog?.setOnDismissListener {
+            activity.finish()
         }
 
 
