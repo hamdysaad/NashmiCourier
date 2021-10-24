@@ -73,6 +73,7 @@ import com.mnasat.nashmi.courier.presentation.base.EventLiveDataSingle
 import com.mnasat.nashmi.courier.presentation.chat.ChatFragment
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
 import com.mnasat.nashmi.courier.presentation.completeprofile.NewestCourierCompleteProfileActivity
+import com.mnasat.nashmi.courier.presentation.customerProfile.CustomerProfileActivity
 import com.mnasat.nashmi.courier.presentation.dialog.IdentityDialog
 import com.mnasat.nashmi.courier.presentation.dialog.confirm.ConfirmOrderPaidDialog
 import com.mnasat.nashmi.courier.presentation.dialog.confirm.ConfirmReceiveClientDialog
@@ -732,7 +733,7 @@ open class MainActivity : BaseActivity(),
             ibNotification -> {
 
                 //test
-                AttachInvoiceActivity.startTest(this)
+                CustomerProfileActivity.start(this)
                 return
 
                 if (navController.currentDestination?.id == R.id.bankAccountsFragment) {

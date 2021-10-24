@@ -47,10 +47,13 @@
         tools:replace="android:allowBackup,android:label"
         tools:targetApi="n">
         <activity
+            android:name=".presentation.customerProfile.CustomerProfileActivity"
+            android:exported="true" />
+        <activity
             android:name=".presentation.issueinvoice.AttachInvoiceActivity"
             android:exported="true"
             android:launchMode="singleTop"
-            android:windowSoftInputMode="adjustPan"/>
+            android:windowSoftInputMode="adjustPan" />
         <activity
             android:name=".presentation.rate.RateActivity"
             android:exported="true" />
