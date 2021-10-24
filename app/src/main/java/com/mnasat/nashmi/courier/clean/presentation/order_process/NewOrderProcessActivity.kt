@@ -327,6 +327,34 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
             return
         }
 
+        if (orderModel?.orderType in listOf(
+                com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION.type,
+                com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_CASH.type,
+                com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_CASH_SILENT.type,
+                com.mnasat.nashmi.courier.presentation.utiles.OrderType.SYSTEM_INTEGRATION_SILENT.type
+            )
+        ) {
+            getCurrentLocation {
+                it ?: return@getCurrentLocation
+
+                if (!isDriverInRange(
+                        it.latitude,
+                        it.longitude,
+                        orderModel?.dropOffLocation?.latitude,
+                        orderModel?.dropOffLocation?.longitude
+                    )
+                ) {
+                    doToast(
+                        this@NewOrderProcessActivity,
+                        getString(R.string.change_status_customer)
+                    )
+                    return@getCurrentLocation
+                }
+                showConfirmDialogAndInvokeUpdateOrderStatus()
+            }
+            return
+        }
+
         showConfirmDialogAndInvokeUpdateOrderStatus()
     }
 
