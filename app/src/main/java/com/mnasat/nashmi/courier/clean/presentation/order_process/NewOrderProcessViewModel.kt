@@ -2,32 +2,27 @@ package com.mnasat.nashmi.courier.clean.presentation.order_process
 
 import androidx.lifecycle.*
 import base.shgardi.basestructure.data_layer.Resource
-import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.context
+import com.google.gson.Gson
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
-import com.mnasat.nashmi.courier.base.signalr.SocketBoundResource
 import com.mnasat.nashmi.courier.clean.data.mapper.OrderPaymentInfoMapper
 import com.mnasat.nashmi.courier.clean.data.mapper.OrderUserInfoMapper
+import com.mnasat.nashmi.courier.clean.domain.entities.*
 import com.mnasat.nashmi.courier.clean.domain.useCases.CancelOrderUseCase
 import com.mnasat.nashmi.courier.clean.domain.useCases.GetOrderDetailsUseCase
 import com.mnasat.nashmi.courier.clean.domain.useCases.ShowPartnerConfirmedModeUseCase
 import com.mnasat.nashmi.courier.clean.domain.useCases.UpdateOrderStatusUseCase
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
-import com.mnasat.nashmi.courier.domain.models.responses.OrderPaymentInfo
-import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.models.ShowPartnerConfirmedModel
 import com.mnasat.nashmi.courier.presentation.models.UpdateOrderStatusModel
-import com.mnasat.nashmi.courier.presentation.utiles.UPDATE_ORDER_STATE
-import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import com.mnasat.nashmi.courier.presentation.utiles.OrderType
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
-import timber.log.Timber
 
 class NewOrderProcessViewModel(
     private val getOrderDetailsUseCase: GetOrderDetailsUseCase,
@@ -119,7 +114,55 @@ class NewOrderProcessViewModel(
 
     fun getOrderDetails(orderId: String?) {
         getOrderDetailsUseCase.invoke(orderId = orderId) {
-            orderModelLD.value = it
+            orderModelLD.value = mapOrderType(it)
+        }
+    }
+
+    fun mapOrderType(order: OrderModel?): OrderModel? {
+        val gson = Gson()
+
+        return when (order?.orderType) {
+            OrderType.NORMAL.type -> gson.fromJson(gson.toJson(order), NormalOrderModel::class.java)
+            OrderType.FOOD.type -> gson.fromJson(gson.toJson(order), FoodOrderModel::class.java)
+            OrderType.GROCERY.type -> gson.fromJson(
+                gson.toJson(order),
+                GroceryOrderModel::class.java
+            )
+            OrderType.PHARMACY.type -> gson.fromJson(
+                gson.toJson(order),
+                PharmacyOrderModel::class.java
+            )
+            OrderType.PACKAGE.type -> gson.fromJson(
+                gson.toJson(order),
+                PackageOrderModel::class.java
+            )
+            OrderType.SEARCH.type -> gson.fromJson(gson.toJson(order), SearchOrderModel::class.java)
+            OrderType.SERVE.type -> gson.fromJson(gson.toJson(order), ServeOrderModel::class.java)
+            OrderType.MERCHANT.type -> gson.fromJson(
+                gson.toJson(order),
+                MerchantOrderModel::class.java
+            )
+            OrderType.SYSTEM_INTEGRATION.type -> gson.fromJson(
+                gson.toJson(order),
+                SystemIntegrationCashOrderModel::class.java
+            )
+            OrderType.SYSTEM_INTEGRATION_CASH.type -> gson.fromJson(
+                gson.toJson(order),
+                SystemIntegrationCashOrderModel::class.java
+            )
+            OrderType.SYSTEM_INTEGRATION_CASH_SILENT.type -> gson.fromJson(
+                gson.toJson(order),
+                SystemIntegrationCashSilentOrderModel::class.java
+            )
+            OrderType.INTEGRATION.type -> gson.fromJson(
+                gson.toJson(order),
+                IntegrationOrderModel::class.java
+            )
+            OrderType.SYSTEM_INTEGRATION_SILENT.type -> gson.fromJson(
+                gson.toJson(order),
+                SystemIntegrationSilentOrderModel::class.java
+            )
+            else -> order
         }
     }
 

@@ -7,10 +7,16 @@ import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum
 import kotlinx.android.parcel.Parcelize
+import timber.log.Timber
 import java.io.Serializable
 
 @Parcelize
 class PharmacyOrderModel: OrderModel(), Serializable, Parcelable {
+
+    init {
+        Timber.e("OrderModel ${PharmacyOrderModel::class.java}")
+    }
+
 
     override fun getOrderTitle(context: Context): String  = context.getString(R.string.order_from_nearest_pharmacy)
 
