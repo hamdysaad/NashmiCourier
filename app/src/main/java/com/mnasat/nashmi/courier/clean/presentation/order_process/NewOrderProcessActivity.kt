@@ -47,9 +47,11 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
     val orderModel: OrderModel?
         get() = orderProcessViewModel.orderModelLD.value
 
+
     override fun initUI(savedInstanceState: Bundle?) {
 
         initMap()
+
 
         startForResult =
             registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
@@ -124,15 +126,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
 
                 map?.uiSettingsIsRotateGesturesEnabled = false
                 map?.uiSettingsIsCompassEnabled(false)
-
-                try {
-
-                    // todo observe liveData
-
-                    // observeLiveData()
-
-                } catch (e: Exception) {
-                }
             }
 
         })
@@ -301,7 +294,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
             return
         }
 
-       showConfirmDialogAndInvokeUpdateOrderStatus()
+        showConfirmDialogAndInvokeUpdateOrderStatus()
     }
 
     private fun showConfirmDialogAndInvokeUpdateOrderStatus() {
@@ -315,7 +308,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
                             when (it.status) {
                                 Status.LOADING -> showDialogLoading()
                                 Status.SUCCESS -> {
-                                    refreshApi()
+                                    //refreshApi()
                                 }
                             }
                         }

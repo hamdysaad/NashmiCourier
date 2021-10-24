@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.clean.presentation.order_process
 import androidx.lifecycle.*
 import base.shgardi.basestructure.data_layer.Resource
 import com.google.gson.Gson
+import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.clean.data.mapper.OrderPaymentInfoMapper
 import com.mnasat.nashmi.courier.clean.data.mapper.OrderUserInfoMapper
@@ -19,10 +20,9 @@ import com.mnasat.nashmi.courier.presentation.models.UpdateOrderStatusModel
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
+import timber.log.Timber
 
 class NewOrderProcessViewModel(
     private val getOrderDetailsUseCase: GetOrderDetailsUseCase,
@@ -33,71 +33,109 @@ class NewOrderProcessViewModel(
 ) : ViewModel() {
 
 
+    private val storePickupConfirmationListener =
+        signalRService.storePickupConfirmation.distinctUntilChanged()
+    private val orderStatusUpdateListener = signalRService.orderStatusUpdated.distinctUntilChanged()
+    private val storeNotConfirmedPickupListener =
+        signalRService.StoreNotConfirmedPickup.distinctUntilChanged()
+    private val orderDropOffUpdated = signalRService.orderDropOffUpdated.distinctUntilChanged()
+    private val isDriverChanged = signalRService.driverChanged.distinctUntilChanged()
+    private var isOrderCanceled = signalRService.orderedCanceled.distinctUntilChanged()
+    private var isStoreCanceled = signalRService.storeOrderCanceled.distinctUntilChanged()
+    private var closeOrderBySystem = signalRService.closeOrderBySystem.distinctUntilChanged()
+
+
     val orderModelLD = MutableLiveData<OrderModel?>()
-
-    private val storePickupConfirmationListener = signalRService.storePickupConfirmation
-    private val orderStatusUpdateListener = signalRService.orderStatusUpdated
-    private val storeNotConfirmedPickupListener = signalRService.StoreNotConfirmedPickup
-    private val orderDropOffUpdated = signalRService.orderDropOffUpdated
-    private val isDriverChanged = signalRService.driverChanged
-
-    var isOrderCanceled = signalRService.orderedCanceled
-    var isStoreCanceled = signalRService.storeOrderCanceled
-    var closeOrderBySystem = signalRService.closeOrderBySystem
 
     private val channel = Channel<OrderProcessEvent>()
     val channelFlow = channel.receiveAsFlow()
 
     var job: Job? = null
 
-    init {
-        job = viewModelScope.launch {
-            storePickupConfirmationListener.asFlow().distinctUntilChanged().collectLatest {
-                getOrderDetails(orderModelLD.value?.id.orEmpty())
-            }
-            orderStatusUpdateListener.asFlow().distinctUntilChanged().collectLatest {
+    val storePickupConfirmationObserver = Observer<String?> {
+        it ?: return@Observer
+        Timber.e("NewOrderProcessViewModel fired storePickupConfirmationListener")
+        getOrderDetails(orderModelLD.value?.id.orEmpty())
 
-                if (it.data?.orderUpdateBySupport == true) {
-                    it?.data?.orderUpdateBySupport = false
-                    if (it.data?.isOrderCompleted() == true) {
-                        channel.send(OrderProcessEvent.OrderFinished)
-                        return@collectLatest
-                    }
-                    getOrderDetails(orderModelLD.value?.id.orEmpty())
-                }
+        signalRService.storePickupConfirmation.value = null
+    }
+
+    val orderStatusUpdateObserver = Observer<Resource<OrderModel?>> {
+        it ?: return@Observer
+        Timber.e("NewOrderProcessViewModel fired orderStatusUpdated")
+
+        if (it.data?.orderUpdateBySupport == true)
+            it?.data?.orderUpdateBySupport = false
+
+        if (it.data?.isOrderCompleted() == true) {
+            viewModelScope.launch {
+                channel.send(OrderProcessEvent.OrderFinished)
+            }
+            return@Observer
+        }
+        getOrderDetails(orderModelLD.value?.id.orEmpty())
+
+        signalRService.orderStatusUpdated.value = null
+
+    }
+
+    val storeNotConfirmedObserver = Observer<JsonObject?> {
+        it ?: return@Observer
+        Timber.e("NewOrderProcessViewModel fired storeNotConfirmedPickupListener")
+        if (it["orderId"].asString == orderModelLD.value?.id)
+            viewModelScope.launch {
+                channel.send(OrderProcessEvent.StoreNotConfirmedPickup)
             }
 
-            storeNotConfirmedPickupListener.asFlow().collectLatest {
-                it ?: return@collectLatest
-                if (it["orderId"].asString == orderModelLD.value?.id)
-                    channel.send(OrderProcessEvent.StoreNotConfirmedPickup)
-            }
+        signalRService.StoreNotConfirmedPickup.value = null
+    }
 
-            orderDropOffUpdated.asFlow().collectLatest {
-                it ?: return@collectLatest
-                if (it == orderModelLD.value?.id)
-                    getOrderDetails(orderModelLD.value?.id)
-            }
+    val orderDropOffChangedObserver = Observer<String?> {
+        it ?: return@Observer
+        Timber.e("NewOrderProcessViewModel fired orderDropOffUpdated")
+        if (it == orderModelLD.value?.id)
+            getOrderDetails(orderModelLD.value?.id)
 
-            isDriverChanged.asFlow().collectLatest {
-                it ?: return@collectLatest
-                if (orderModelLD.value?.id == it.orEmpty()) {
-                    channel.send(OrderProcessEvent.OrderCanceled)
-                }
-            }
-            isStoreCanceled.asFlow().collectLatest {
-                it ?: return@collectLatest
-                if (orderModelLD.value?.id == it.orEmpty()) {
-                    channel.send(OrderProcessEvent.OrderCanceled)
-                }
-            }
-            closeOrderBySystem.asFlow().collectLatest {
-                it ?: return@collectLatest
-                if (orderModelLD.value?.id == it.orEmpty()) {
-                    channel.send(OrderProcessEvent.OrderCanceled)
-                }
+        signalRService.orderDropOffUpdated.value = null
+    }
+
+
+    val driverChangedObserver = Observer<String?> {
+        it ?: return@Observer
+        Timber.e("NewOrderProcessViewModel fired isDriverChanged")
+        if (orderModelLD.value?.id == it.orEmpty()) {
+            viewModelScope.launch {
+                channel.send(OrderProcessEvent.OrderCanceled)
             }
         }
+        signalRService.driverChanged.value = null
+    }
+
+    val orderCanceledObserver = Observer<String?> {
+        it ?: return@Observer
+        Timber.e("NewOrderProcessViewModel fired isStoreCanceled")
+        if (orderModelLD.value?.id == it.orEmpty()) {
+            viewModelScope.launch {
+                channel.send(OrderProcessEvent.OrderCanceled)
+            }
+        }
+        signalRService.orderedCanceled.value = null
+        signalRService.closeOrderBySystem.value = null
+        signalRService.storeOrderCanceled.value = null
+    }
+
+    init {
+
+
+        storePickupConfirmationListener.observeForever(storePickupConfirmationObserver)
+        orderStatusUpdateListener.observeForever(orderStatusUpdateObserver)
+        storeNotConfirmedPickupListener.observeForever(storeNotConfirmedObserver)
+        orderDropOffUpdated.observeForever(orderDropOffChangedObserver)
+        isDriverChanged.observeForever(driverChangedObserver)
+        isOrderCanceled.observeForever(orderCanceledObserver)
+        isStoreCanceled.observeForever(orderCanceledObserver)
+        closeOrderBySystem.observeForever(orderCanceledObserver)
+
 
     }
 
@@ -176,7 +214,14 @@ class NewOrderProcessViewModel(
     fun cancelOrderBySocket(model: CancelOrderModel) = cancelOrderUseCase(model)
 
     override fun onCleared() {
-        job?.cancel()
+        orderStatusUpdateListener.removeObserver(orderStatusUpdateObserver)
+        storePickupConfirmationListener.removeObserver(storePickupConfirmationObserver)
+        storeNotConfirmedPickupListener.removeObserver(storeNotConfirmedObserver)
+        orderDropOffUpdated.removeObserver(orderDropOffChangedObserver)
+        isDriverChanged.removeObserver(driverChangedObserver)
+        isOrderCanceled.removeObserver(orderCanceledObserver)
+        isStoreCanceled.removeObserver(orderCanceledObserver)
+        closeOrderBySystem.removeObserver(orderCanceledObserver)
         super.onCleared()
     }
 
