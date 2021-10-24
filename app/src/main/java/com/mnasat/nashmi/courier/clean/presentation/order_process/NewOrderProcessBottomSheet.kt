@@ -1,29 +1,18 @@
 package com.mnasat.nashmi.courier.clean.presentation.order_process
 
-import android.app.Activity
-import android.app.Dialog
 import android.content.Context
+import android.content.res.Resources
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
+import android.view.KeyEvent
 import android.view.LayoutInflater
-import android.view.View
 import android.view.Window
-import android.widget.Button
-import android.widget.RadioButton
-import android.widget.TextView
-import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.databinding.DataBindingUtil
+import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.databinding.BottomConfirmationLayoutBinding
 import com.mnasat.nashmi.courier.databinding.FinalActivityNewOrderProcessBinding
-import com.mnasat.nashmi.courier.domain.models.responses.ClaimResponse
-import com.mnasat.nashmi.courier.presentation.MainActivity
-import com.mnasat.nashmi.courier.presentation.utiles.doToast
-import android.content.DialogInterface
-import android.content.res.Resources
-import android.view.KeyEvent
-import com.google.android.material.bottomsheet.BottomSheetBehavior
+import kotlinx.android.synthetic.main.order_process_details.*
 
 
 class NewOrderProcessBottomSheet(
@@ -53,7 +42,7 @@ class NewOrderProcessBottomSheet(
         binding.apply {
             activity = this@NewOrderProcessBottomSheet.activity
             viewModel = this@NewOrderProcessBottomSheet.viewModel
-            lifecycleOwner  = this@NewOrderProcessBottomSheet.activity
+            lifecycleOwner = this@NewOrderProcessBottomSheet.activity
         }
 
         dialog?.setContentView(binding.root)
@@ -90,7 +79,6 @@ class NewOrderProcessBottomSheet(
     }
 
     private fun getScreenHeight(): Int = Resources.getSystem().displayMetrics.heightPixels
-
 
 
 }

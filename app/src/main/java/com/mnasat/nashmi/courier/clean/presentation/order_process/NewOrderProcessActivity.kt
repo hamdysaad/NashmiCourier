@@ -67,10 +67,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
              //todo update order status*/
 
 
-            /*  binding?.activity = this@NewOrderProcessActivity
-          binding?.viewModel = orderProcessViewModel
 
-          step_view_order_process.go((it?.orderStatus ?: 0) - 3, true)*/
 
             if (dialog == null)
                 dialog =

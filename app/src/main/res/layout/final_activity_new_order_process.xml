@@ -25,6 +25,7 @@
         android:orientation="vertical">
 
         <include
+            android:id="@+id/include_layout_order_details"
             layout="@layout/order_process_details"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

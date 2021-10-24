@@ -6,6 +6,7 @@ import androidx.core.content.ContextCompat
 import androidx.databinding.BindingAdapter
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.context
+import com.shuhart.stepview.StepView
 
 @BindingAdapter("app:yAxis")
 fun setRotationY(view: View, dummy: Any?) {
@@ -24,4 +25,11 @@ fun loadImage(view: ImageView, url: String?) {
             )
         )
     }
+}
+
+@BindingAdapter("handleOrderStep")
+fun handleOrderSteps(view: StepView, step: Int?) {
+    view.go(
+        (step ?: 0) - 3, true
+    )
 }
