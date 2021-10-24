@@ -56,7 +56,6 @@ class NewOrderProcessViewModel(
                 getOrderDetails(orderModelLD.value?.id.orEmpty())
             }
             orderStatusUpdateListener.asFlow().distinctUntilChanged().collectLatest {
-                channel.send(OrderProcessEvent.RefreshOrder)
 
                 if (it.data?.orderUpdateBySupport == true) {
                     it?.data?.orderUpdateBySupport = false
@@ -76,7 +75,6 @@ class NewOrderProcessViewModel(
 
             orderDropOffUpdated.asFlow().collectLatest {
                 it ?: return@collectLatest
-                channel.send(OrderProcessEvent.RefreshOrder)
                 if (it == orderModelLD.value?.id)
                     getOrderDetails(orderModelLD.value?.id)
             }
@@ -184,7 +182,6 @@ class NewOrderProcessViewModel(
 
     sealed class OrderProcessEvent {
         object OrderFinished : OrderProcessEvent()
-        object RefreshOrder : OrderProcessEvent()
         object StoreNotConfirmedPickup : OrderProcessEvent()
         object OrderCanceled : OrderProcessEvent()
     }

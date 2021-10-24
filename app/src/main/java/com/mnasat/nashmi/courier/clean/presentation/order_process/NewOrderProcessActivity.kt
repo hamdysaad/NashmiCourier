@@ -63,11 +63,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
             if (checkOrderIsNull())
                 return@observe
 
-
-
-
-
-
             if (dialog == null)
                 dialog =
                     NewOrderProcessBottomSheet(this@NewOrderProcessActivity, orderProcessViewModel)
@@ -76,9 +71,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
 
 
         }
-        /*  tvUpdateOrderStatus.setOnClickListener {
-              updateOrderStatus()
-          }*/
 
         lifecycleScope.launchWhenStarted {
             orderProcessViewModel.channelFlow.collectLatest { event ->
@@ -86,9 +78,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
                     NewOrderProcessViewModel.OrderProcessEvent.OrderFinished -> {
                         finishOrder()
                     }
-                    NewOrderProcessViewModel.OrderProcessEvent.RefreshOrder -> MainActivity.sendRefreshCurrentOrdersBoradCast(
-                        this@NewOrderProcessActivity
-                    )
+
                     NewOrderProcessViewModel.OrderProcessEvent.StoreNotConfirmedPickup -> {
                         ConfirmOrderFromPartnerDialog(this@NewOrderProcessActivity).showDialog(
                             object :
@@ -151,8 +141,13 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
         get() = R.layout.activity_container
 
     companion object {
-        fun start(activity: Activity, orderId: String?) {
-            activity.startActivity(
+        fun start(
+            activity: Activity,
+            startForResult: ActivityResultLauncher<Intent>?,
+            orderId: String?
+        ) {
+
+            startForResult?.launch(
                 Intent(activity, NewOrderProcessActivity::class.java).putExtra(
                     EXTRA_ORDER_ID, orderId
                 )

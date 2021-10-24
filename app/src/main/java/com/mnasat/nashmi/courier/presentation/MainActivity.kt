@@ -18,6 +18,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.IdRes
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.constraintlayout.widget.ConstraintLayout
@@ -58,6 +59,7 @@ import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.isAppInForegro
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.base.socket.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.base.socket.recievers.ConnectivityReceiver
+import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
@@ -170,6 +172,10 @@ open class MainActivity : BaseActivity(),
     var clNameHeader: ConstraintLayout? = null
     var badge_update: ImageBadgeView? = null
 
+
+    private var startForResult: ActivityResultLauncher<Intent>? = null
+
+
     private val navigationListener =
         NavController.OnDestinationChangedListener { controller, destination, arguments ->
             tvCustomToolbarText.text = destination.label.toString()
@@ -274,7 +280,15 @@ open class MainActivity : BaseActivity(),
         ib_menu_back.setSafeOnClickListener {
             navController.popBackStack()
         }
+        startForResult =
+            registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+                refreshCurrentOrders()
+            }
 
+    }
+
+    fun navigateToOrderProcess(id:String?){
+        NewOrderProcessActivity.start(this@MainActivity, startForResult,id)
     }
 
     private var walletValue: String = "0.0"
