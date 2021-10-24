@@ -27,6 +27,7 @@ import com.mnasat.nashmi.courier.presentation.dialog.OrderAlertConfirmOrderDialo
 import com.mnasat.nashmi.courier.presentation.models.OrderCancelReason
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderType
+import com.mnasat.nashmi.courier.presentation.models.PaymentType
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.final_activity_new_order_process.*
 import kotlinx.android.synthetic.main.order_process_details.*
@@ -298,6 +299,34 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
             return
         }
 
+
+        if (orderModel?.isPaid == false && orderModel?.paymentType != PaymentType.Cash) {
+            doToast(
+                this@NewOrderProcessActivity,
+                getString(R.string.ask_customer_to_pay)
+            )
+            return
+        }
+
+        if (orderModel?.isDelivered == false && orderModel?.paymentType != PaymentType.Cash) {
+            OrderAlertConfirmOrderDialog(this@NewOrderProcessActivity).showDialog(
+                object :
+                    OrderAlertConfirmOrderDialog.OrderAlertDialogInterface {
+                    override fun onDialogConfirmed() {
+                        orderProcessViewModel.showUserConfirmedMode()
+                            .observe(this@NewOrderProcessActivity) {
+                                hideDialogLoading()
+                                when (it.status) {
+                                    Status.LOADING -> showDialogLoading()
+                                    else -> {
+                                    }
+                                }
+                            }
+                    }
+                })
+            return
+        }
+
         showConfirmDialogAndInvokeUpdateOrderStatus()
     }
 
@@ -351,13 +380,13 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
         }
     }
 
-    fun navigateToCustomerSupport(){
+    fun navigateToCustomerSupport() {
         ClickUtills.canClick {
             NavigationHandler.navigateToCustomerSupport(this@NewOrderProcessActivity)
         }
     }
 
-    fun navigateToComplaint(){
+    fun navigateToComplaint() {
         //todo
     }
 

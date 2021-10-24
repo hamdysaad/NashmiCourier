@@ -12,9 +12,11 @@ import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.ShowPartnerConfirmedModel
+import com.mnasat.nashmi.courier.presentation.models.ShowUserConfirmedModel
 import com.mnasat.nashmi.courier.presentation.models.UpdateOrderStatusModel
 import com.mnasat.nashmi.courier.presentation.utiles.DRIVER_CANCEL_ORDER
 import com.mnasat.nashmi.courier.presentation.utiles.ShowStorePickupConfirmed
+import com.mnasat.nashmi.courier.presentation.utiles.ShowUserConfirmed
 import com.mnasat.nashmi.courier.presentation.utiles.UPDATE_ORDER_STATE
 import timber.log.Timber
 
@@ -98,6 +100,27 @@ class OrderProcessRepoImpl(
 
 
         }.asLiveData()
+    }
+
+    override fun showUserConfirmedMode(it: ShowUserConfirmedModel): LiveData<Resource<Boolean?>> {
+        return object : SocketBoundResource<Boolean?>(contextProviders, signalRService) {
+
+            override fun onInvokeSuccess(data: Boolean?) {
+                Timber.e("onInvokeSuccess ${getEvent()}")
+            }
+
+            override fun onInvokeError(it: String?) {
+                Timber.e("it")
+            }
+
+            override fun getParameter(): Any = it
+
+            override fun getEvent(): String = ShowUserConfirmed
+
+            override fun getSuccessData(): Boolean = true
+
+        }.asLiveData()
+
     }
 
 }

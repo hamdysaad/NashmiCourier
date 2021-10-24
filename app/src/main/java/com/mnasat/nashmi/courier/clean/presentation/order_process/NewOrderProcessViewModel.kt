@@ -8,15 +8,9 @@ import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.clean.data.mapper.OrderPaymentInfoMapper
 import com.mnasat.nashmi.courier.clean.data.mapper.OrderUserInfoMapper
 import com.mnasat.nashmi.courier.clean.domain.entities.*
-import com.mnasat.nashmi.courier.clean.domain.useCases.CancelOrderUseCase
-import com.mnasat.nashmi.courier.clean.domain.useCases.GetOrderDetailsUseCase
-import com.mnasat.nashmi.courier.clean.domain.useCases.ShowPartnerConfirmedModeUseCase
-import com.mnasat.nashmi.courier.clean.domain.useCases.UpdateOrderStatusUseCase
+import com.mnasat.nashmi.courier.clean.domain.useCases.*
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
-import com.mnasat.nashmi.courier.presentation.models.OrderModel
-import com.mnasat.nashmi.courier.presentation.models.OrderStatus
-import com.mnasat.nashmi.courier.presentation.models.ShowPartnerConfirmedModel
-import com.mnasat.nashmi.courier.presentation.models.UpdateOrderStatusModel
+import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
@@ -29,6 +23,7 @@ class NewOrderProcessViewModel(
     private val cancelOrderUseCase: CancelOrderUseCase,
     private val showPartnerConfirmedModeUseCase: ShowPartnerConfirmedModeUseCase,
     private val updateOrderStatusUseCase: UpdateOrderStatusUseCase,
+    private val showUserConfirmedModeUseCase: ShowUserConfirmedModeUseCase,
     private val signalRService: SignalRService
 ) : ViewModel() {
 
@@ -251,4 +246,10 @@ class NewOrderProcessViewModel(
         OrderPaymentInfoMapper.transform(orderModelLD.value)
 
     fun getOrderUserInfo() = OrderUserInfoMapper.transform(orderModelLD.value)
+
+    fun showUserConfirmedMode(): LiveData<Resource<Boolean?>> =
+        showUserConfirmedModeUseCase(ShowUserConfirmedModel().apply {
+            buyerId = orderModelLD.value?.buyerId
+            orderId = orderModelLD.value?.id
+        })
 }

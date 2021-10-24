@@ -5,6 +5,7 @@ import base.shgardi.basestructure.data_layer.Resource
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.ShowPartnerConfirmedModel
+import com.mnasat.nashmi.courier.presentation.models.ShowUserConfirmedModel
 import com.mnasat.nashmi.courier.presentation.models.UpdateOrderStatusModel
 
 interface OrderProcessRepo {
@@ -16,4 +17,6 @@ interface OrderProcessRepo {
     fun showPartnerConfirmedMode(it: ShowPartnerConfirmedModel): LiveData<Resource<Boolean?>>
 
     fun invokeOrderUpdateStatus(updateOrderStatusModel: UpdateOrderStatusModel): LiveData<Resource<OrderModel?>>
+
+    fun showUserConfirmedMode(it: ShowUserConfirmedModel): LiveData<Resource<Boolean?>>
 }
