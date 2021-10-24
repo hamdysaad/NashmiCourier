@@ -15,6 +15,7 @@ import base.shgardi.basestructure.huawei.map_handler.ShgardiMapFragment
 import base.shgardi.basestructure.huawei.map_handler.ShgardiOnMapReadyCallback
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
+import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.cancelorder.CancelOrderDialog
@@ -290,11 +291,23 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
         if (orderModel?.shouldUploadInvoice() == true) {
             startActivity(
                 Intent(this, OrderDetailsActivity::class.java).putExtra(ORDER_ID, orderModel?.id)
-                    .putExtra(IS_RUNNING, true))
-                return
-
+                    .putExtra(IS_RUNNING, true)
+            )
+            return
+        }
+        if (GeneralConfig.instance?.foodRestriction == true && orderModel?.orderStatus
+            == OrderStateEnum.DriverAssigned.status
+        ) {
+            checkIfCourierInRangeInFood {
+                showConfirmDialogAndInvokeUpdateOrderStatus()
+            }
+            return
         }
 
+       showConfirmDialogAndInvokeUpdateOrderStatus()
+    }
+
+    private fun showConfirmDialogAndInvokeUpdateOrderStatus() {
         changeDriverStatusCustomDialog.showDialog(
             this@NewOrderProcessActivity,
             object : ChangeDriverStatusCustomDialog.ChangeStatusListener {
@@ -319,5 +332,26 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityContainerBinding>
         orderProcessViewModel.getOrderDetails(orderModel?.id)
     }
 
+    fun checkIfCourierInRangeInFood(callback: () -> Unit) {
+        getCurrentLocation {
+            it ?: return@getCurrentLocation
+            if (!isDriverInRange(
+                    it.latitude,
+                    it.longitude,
+                    orderModel?.pickupLocation?.latitude,
+                    orderModel?.pickupLocation?.longitude,
+                    GeneralConfig.instance?.distanceRange ?: 0
+                )
+            ) {
+                doToast(
+                    this@NewOrderProcessActivity,
+                    getString(R.string.you_re_still_out_of_range)
+                )
+                return@getCurrentLocation
+            }
+            callback()
+
+        }
+    }
 
 }

@@ -488,5 +488,6 @@
     <string name="customer_service">خدمة العملاء</string>
     <string name="make_a_complaint">تقديم شكوى</string>
     <string name="have_a_problem">لديك مشكلة؟</string>
+    <string name="you_re_still_out_of_range">أنت لا تزال بيعد عن نطاق المتجر</string>
 
 </resources>

@@ -459,6 +459,7 @@
     <string name="customer_service">Customer Service</string>
     <string name="make_a_complaint">Make a complaint</string>
     <string name="have_a_problem">Have a problem?</string>
+    <string name="you_re_still_out_of_range">You\'re still out of store range</string>
 
 </resources>
 

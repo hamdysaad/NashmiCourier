@@ -46,6 +46,13 @@ class GeneralConfig {
     @SerializedName("courierAppSlogan")
     var courierAppSlogan: String? = ""
 
+    @SerializedName("DistanceRaneg")
+    var distanceRange: Int? =  1000
+
+    @SerializedName("FoodRestriction")
+    var foodRestriction: Boolean? =  false
+
+
     val slogan: String?
         get() = (Gson().fromJson(
             courierAppSlogan,
