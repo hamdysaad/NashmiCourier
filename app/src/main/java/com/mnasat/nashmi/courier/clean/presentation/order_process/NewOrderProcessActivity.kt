@@ -324,7 +324,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         }
     }
 
-    private fun navigateToChat() {
+     fun navigateToChat() {
 
         checkInternetConnection {
 
