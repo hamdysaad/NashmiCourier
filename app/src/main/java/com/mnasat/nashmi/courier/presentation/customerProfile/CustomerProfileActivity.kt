@@ -2,21 +2,21 @@ package com.mnasat.nashmi.courier.presentation.customerProfile
 
 import android.content.Context
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import base.shgardi.basestructure.base.authentication.loginWithPassword.AbstractLoginWithPasswordActivity
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.databinding.ActivityAttachInvoiceBinding
 import com.mnasat.nashmi.courier.databinding.ActivityCustomerProfileBinding
+import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.models.BuyerInfoModel
-import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.ARG_BUYER_INFO
-import com.mnasat.nashmi.courier.presentation.utiles.ORDER_DETAILS
+import com.mnasat.nashmi.courier.presentation.utiles.ARG_ORDER_ID
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class CustomerProfileActivity : CourierAppBaseActivity<ActivityCustomerProfileBinding>() {
 
     private var buyerInfoModel: BuyerInfoModel? = null
+
+    private val mainActivityVM: MainActivityViewModel by viewModel()
 
     override val layoutRes: Int
         get() = R.layout.activity_customer_profile
@@ -27,17 +27,40 @@ class CustomerProfileActivity : CourierAppBaseActivity<ActivityCustomerProfileBi
 
         addListeners()
 
-        setInfo()
+        addObservers()
+
+        updateUI()
 
     }
 
-    private fun setInfo() {
-        binding?.model = buyerInfoModel
+    private fun addObservers() {
+        mainActivityVM.mLDDriverStateResponse.observe(this, { response ->
+            hideDialogLoading()
+            response?.driverOrderResponse?.driverStatuesOrder?.buyerInfo?.let { user ->
+                buyerInfoModel = BuyerInfoModel.copy(user)
+                updateUI()
+            }
+        })
+    }
+
+    private fun updateUI() {
+        buyerInfoModel?.let {
+            binding?.model = it
+        }
     }
 
 
     private fun getPassedArgs() {
-        buyerInfoModel = intent.getParcelableExtra(ARG_BUYER_INFO)
+        intent.getParcelableExtra<BuyerInfoModel>(ARG_BUYER_INFO)?.let {
+            buyerInfoModel = it
+            return
+        }
+
+        intent.getStringExtra(ARG_ORDER_ID)?.let { orderId ->
+            mainActivityVM.getDriverStates(orderId)
+            showDialogLoading()
+        }
+
     }
 
     private fun addListeners() {
@@ -52,7 +75,12 @@ class CustomerProfileActivity : CourierAppBaseActivity<ActivityCustomerProfileBi
         fun start(context: Context?, buyerInfoModel: BuyerInfoModel) {
             context?.startActivity(Intent(context, CustomerProfileActivity::class.java).apply {
                 putExtra(ARG_BUYER_INFO, buyerInfoModel)
+            })
+        }
 
+        fun start(context: Context?, orderId: String) {
+            context?.startActivity(Intent(context, CustomerProfileActivity::class.java).apply {
+                putExtra(ARG_ORDER_ID, orderId)
             })
         }
     }

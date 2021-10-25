@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Parcelable
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import com.google.gson.annotations.SerializedName
+import com.mnasat.nashmi.courier.domain.models.responses.User
 import com.mnasat.nashmi.courier.presentation.utiles.RateUtils
 import com.mnasat.nashmi.courier.presentation.utiles.identityURL
 import kotlinx.android.parcel.Parcelize
@@ -33,4 +34,15 @@ class BuyerInfoModel(
 
     fun getRateTxt(context: Context) = rate?.let { RateUtils.getRateString(it, context) }
 
+    companion object {
+        fun copy(user: User): BuyerInfoModel {
+            return BuyerInfoModel().apply {
+                id = user.id
+                fullName = user.fullName
+                phoneNumber = user.phoneNumber
+                profilePictureUrl = user.profilePictureUrl
+                rate = user.rate.toFloat()
+            }
+        }
+    }
 }
