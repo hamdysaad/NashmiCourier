@@ -20,12 +20,8 @@ class PharmacyOrderModel: OrderModel(), Serializable, Parcelable {
 
     override fun getOrderTitle(context: Context): String  = context.getString(R.string.order_from_nearest_pharmacy)
 
-    override fun needInvoice(): Boolean {
-        if (((orderStatus ?: 0) <= OrderStatus.DELIVERING) && !isPaid)
-            return true
+    override fun needInvoice() = priceR == -1.0
 
-        return false
-    }
     override fun updateOrderStatusIfInvoiceIssued(): Boolean {
         if (priceR != -1.0) {
             if (orderStatus ?: 0 < OrderStateEnum.PICKUP.status) {

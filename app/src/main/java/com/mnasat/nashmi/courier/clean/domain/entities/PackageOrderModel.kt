@@ -11,13 +11,8 @@ import java.io.Serializable
 
 @Parcelize
 class PackageOrderModel : OrderModel(), Serializable, Parcelable {
+    override fun needInvoice() = priceR == -1.0
 
-    override fun needInvoice(): Boolean {
-        if (((orderStatus ?: 0) <= OrderStatus.DELIVERING) && !isPaid)
-            return true
-
-        return false
-    }
     override fun updateOrderStatusIfInvoiceIssued(): Boolean {
         if (priceR != -1.0) {
             if (orderStatus ?: 0 < OrderStateEnum.PICKUP.status) {
