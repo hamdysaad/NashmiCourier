@@ -1,0 +1,207 @@
+package com.mnasat.nashmi.courier.presentation.issueinvoice
+
+import android.content.Context
+import android.content.Intent
+import android.os.Bundle
+import androidx.activity.result.ActivityResultLauncher
+import androidx.core.widget.doOnTextChanged
+import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.utils.ImageHandlerSelection
+import com.bumptech.glide.Glide
+import com.daimajia.androidanimations.library.Techniques
+import com.daimajia.androidanimations.library.YoYo
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.databinding.ActivityAttachInvoiceBinding
+import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
+import com.mnasat.nashmi.courier.presentation.utiles.*
+import kotlinx.android.synthetic.main.activity_auth_change_phone_number.*
+import kotlinx.android.synthetic.main.user_profile_image.*
+import org.koin.androidx.viewmodel.ext.android.viewModel
+
+class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBinding>() {
+
+    var issueInvoiceModel: AttachInvoiceModel? = null
+
+    val viewModel by viewModel<IssueInvoiceViewModel>()
+
+    private var imageHandler: ImageHandlerSelection? = null
+
+    override val layoutRes: Int
+        get() = R.layout.activity_attach_invoice
+
+    override fun initUI(savedInstanceState: Bundle?) {
+
+        getPassedArgs()
+
+        initImageHandler()
+
+        addListeners()
+
+        addObservers()
+
+        updateUI()
+
+        setIssuedInvoicePhoto()
+    }
+
+    private fun initImageHandler() {
+        imageHandler =
+            ImageHandlerSelection(this, binding?.body?.ivInvoicePhoto, onImageSelectedCallback = {
+                issueInvoiceModel?.invoicePictureUrl = null
+                issueInvoiceModel?.invoicePicture = imageHandler?.getSelectedImageBase64()
+                    ?: ""
+                updateUI()
+            })
+
+    }
+
+    private fun updateUI() {
+        binding?.model = issueInvoiceModel
+    }
+
+    private fun setIssuedInvoicePhoto() {
+        issueInvoiceModel?.apply {
+            if (!isInvoiceIssued)
+                return
+
+            invoicePictureUrl?.let { url ->
+                binding?.body?.ivInvoicePhoto?.let { iv ->
+                    Glide.with(this@AttachInvoiceActivity)
+                        .load(getInvoicePictureFullUrl())
+                        .into(iv)
+                }
+            }
+        }
+    }
+
+    private fun addObservers() {
+    }
+
+    private fun addListeners() {
+
+        binding?.btnSend?.setOnClickListener {
+
+            if (!validateData())
+                return@setOnClickListener
+
+            prepareInvoiceModel()
+
+            invokeIssueInvoice()
+        }
+
+
+        binding?.body?.etPrice?.apply {
+            binding?.btnSend?.apply {
+                isEnabled = false
+                alpha = 0.5f
+            }
+
+            this.doOnTextChanged { text, start, before, count ->
+                binding?.btnSend?.apply {
+                    if (text.isNullOrEmpty()) {
+                        isEnabled = false
+                        alpha = 0.5f
+                    } else {
+                        isEnabled = true
+                        alpha = 1f
+                    }
+                }
+            }
+
+        }
+
+        binding?.cancel?.setOnClickListener {
+            finish()
+        }
+
+        binding?.body?.ibUpload?.setOnClickListener {
+            imageHandler?.openPickupImageDialog()
+        }
+    }
+
+    private fun validateData(): Boolean {
+        issueInvoiceModel?.let {
+
+            if (binding?.body?.etPrice?.text.isNullOrEmpty()) {
+                YoYo.with(Techniques.Shake).duration(500).playOn(binding?.body?.linearPrice)
+                doToast(this, getString(R.string.enter_invoice_price))
+                return false
+            }
+
+            if (binding?.body?.etPrice?.text.toString().toFloatOrNull() ?: 0f > 2000f) {
+                YoYo.with(Techniques.Shake).duration(500).playOn(binding?.body?.linearPrice)
+                doToast(this, getString(R.string.order_price_exceed))
+                return false
+            }
+
+
+            if (!it.hasUploadedPhoto() && it.orderType != OrderType.PACKAGE.type) {
+                YoYo.with(Techniques.Shake).duration(500).playOn(binding?.body?.cardPhoto)
+                doToast(this, getString(R.string.please_upload_invoice_image))
+                return false
+            }
+        }
+
+        return true
+    }
+
+    private fun prepareInvoiceModel() {
+        issueInvoiceModel?.apply {
+            binding?.apply {
+                invoicePrice = body.etPrice.text.toString().toFloatOrNull() ?: 0f
+            }
+        }
+    }
+
+    private fun getPassedArgs() {
+        issueInvoiceModel = AttachInvoiceModel.toModel(intent.getStringExtra(ARG_ISSUE_INVOICE))
+        issueInvoiceModel
+    }
+
+    private fun invokeIssueInvoice() {
+        issueInvoiceModel?.let {
+
+            viewModel.sendIssueInvoice(it).observe(this, {
+
+                hideDialogLoading()
+
+                when (it.status) {
+
+                    Status.LOADING -> showDialogLoading()
+
+                    Status.SUCCESS -> {
+                        confirmAndBack()
+                    }
+
+                    else -> {
+                        doToast(this, it.message ?: getString(R.string.anErrorOccured))
+                    }
+                }
+
+            })
+        }
+    }
+
+    private fun confirmAndBack() {
+        setResult(RESULT_OK, intent)
+        finish()
+    }
+
+    companion object {
+
+
+        fun startForResult(
+            startForResult: ActivityResultLauncher<Intent>?,
+            context: Context?,
+            model: AttachInvoiceModel?
+        ) {
+            startForResult?.launch(Intent(context, AttachInvoiceActivity::class.java).apply {
+                putExtra(ARG_ISSUE_INVOICE, model?.toString())
+            })
+        }
+
+        fun startTest(context: Context?) {
+            context?.startActivity(Intent(context, AttachInvoiceActivity::class.java))
+        }
+    }
+}

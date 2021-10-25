@@ -5,6 +5,7 @@ import android.os.Parcelable
 import android.view.View
 import android.widget.TextView
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
+import com.google.gson.Gson
 import com.google.gson.annotations.SerializedName
 import com.mnasat.nashmi.courier.presentation.utiles.PriceRanges.RangeA
 import com.mnasat.nashmi.courier.presentation.utiles.PriceRanges.RangeB
@@ -318,6 +319,25 @@ open class OrderModel(
         else
             context?.getText(R.string.you_not_pay_to_store).toString()
     }
+
+    override fun toString(): String {
+        return Gson().toJson(this)
+    }
+
+    companion object{
+
+        fun toOrderModel(string: String?): OrderModel? {
+
+            return try {
+                Gson().fromJson(string, OrderModel::class.java)
+            } catch (ex: Exception) {
+                ex.printStackTrace()
+                null
+            }
+        }
+    }
+}
+
 
     @JvmName("getOrderPaymentInfo1")
     fun getOrderPaymentInfo() : OrderPaymentInfo

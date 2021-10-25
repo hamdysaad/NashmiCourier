@@ -74,7 +74,11 @@ import com.mnasat.nashmi.courier.presentation.base.EventLiveDataSingle
 import com.mnasat.nashmi.courier.presentation.chat.ChatFragment
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
 import com.mnasat.nashmi.courier.presentation.completeprofile.NewestCourierCompleteProfileActivity
+import com.mnasat.nashmi.courier.presentation.customerProfile.CustomerProfileActivity
 import com.mnasat.nashmi.courier.presentation.dialog.IdentityDialog
+import com.mnasat.nashmi.courier.presentation.dialog.confirm.ConfirmOrderPaidDialog
+import com.mnasat.nashmi.courier.presentation.dialog.confirm.ConfirmReceiveClientDialog
+import com.mnasat.nashmi.courier.presentation.dialog.confirm.ConfirmReceiveStoreDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.ReviewSuccessDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.UpdateProfileDialog
 import com.mnasat.nashmi.courier.presentation.home.main.MainFragmentViewModel
@@ -83,11 +87,13 @@ import com.mnasat.nashmi.courier.presentation.home.map.MapOrderDetailsViewModel
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelFragment
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelViewModel
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
-import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsActivity
+import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsRunningActivity
+import com.mnasat.nashmi.courier.presentation.issueinvoice.AttachInvoiceActivity
 import com.mnasat.nashmi.courier.presentation.issueinvoice.IssueInvoiceActivity
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
+import com.mnasat.nashmi.courier.presentation.rate.RateActivity
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.settings.SettingsFragment
@@ -110,7 +116,6 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 import ru.nikartm.support.ImageBadgeView
 import timber.log.Timber
 import kotlin.coroutines.CoroutineContext
-
 
 
 open class MainActivity : BaseActivity(),
@@ -327,7 +332,7 @@ open class MainActivity : BaseActivity(),
 //                    NOTIFICATION_TYPE,
 //                    FastSave.getInstance().getString(NOTIFICATION_TYPE, "")
 //                )
-                ChatActivity.start(this,orderId ,ChatOtherSideInfo())
+                ChatActivity.start(this, orderId, ChatOtherSideInfo())
 
             }
             NotificationPrefs.clear()
@@ -716,21 +721,6 @@ open class MainActivity : BaseActivity(),
     }
 
 
-    private fun callRateUser(rateInfo: RateInfo) {
-        val rateUserModel =
-            RateUserRequest()
-        rateUserModel.let {
-            it.value = rateInfo.rate
-            it.comment = rateInfo.notes
-            it.orderId = orderId
-            it.userId = userId
-
-        }.apply {
-            mainActivityViewModel.rateUser(rateUserModel)
-        }
-
-    }
-
     override fun onClick(v: View?) {
         when (v) {
             ib_menu_main_fragment -> {
@@ -740,14 +730,15 @@ open class MainActivity : BaseActivity(),
                     drawerLayout.openDrawer(GravityCompat.START)
                 }
             }
-            ibNotification ->
+            ibNotification -> {
+
                 if (navController.currentDestination?.id == R.id.bankAccountsFragment) {
                     startActivity(Intent(this, CreateBankAccountActivity::class.java))
                 } else {
                     Navigation.findNavController(this, R.id.my_nav_host_fragment)
                         .navigate(R.id.notificationsFragment, null, navOptions)
                 }
-
+            }
             ibBack -> onBackPressed()
 
         }
@@ -1136,28 +1127,18 @@ open class MainActivity : BaseActivity(),
     }
 
     fun showDialogRating(order: OrderModel?) {
-        checkInternetConnection {
 
-            val rateDialog = RateDialog()
-
-            val username = order?.buyerInfo?.fullName
-
-            val userProfileImage = order?.buyerInfo?.profilePictureUrl
-
-            rateDialog.showDialog(this, username ?: "", userProfileImage
-                ?: "", object : RateDialog.RateDialogListener {
-                override fun onSendRate(rateInfo: RateInfo) {
-                    callRateUser(rateInfo)
-                }
-            })
-
-        }
+        RateActivity.start(this, order)
     }
 
     fun navigateToChat(orderId: String) {
 
-        val chatOtherSideInfo =ChatOtherSideInfo(name = profilePref.getUserInfo().name?:"",phone =  profilePref.getUserInfo().phoneNumber?:"",userType = UserType.DRIVER)
-        ChatActivity.start(this,orderId,chatOtherSideInfo)
+        val chatOtherSideInfo = ChatOtherSideInfo(
+            name = profilePref.getUserInfo().name ?: "",
+            phone = profilePref.getUserInfo().phoneNumber ?: "",
+            userType = UserType.DRIVER
+        )
+        ChatActivity.start(this, orderId, chatOtherSideInfo)
 
     }
 
@@ -1276,10 +1257,7 @@ open class MainActivity : BaseActivity(),
     }
 
     fun navigateToOrderDetailsActivity(id: String, isRunning: Boolean) {
-        startActivity(
-            Intent(this, OrderDetailsActivity::class.java).putExtra(ORDER_ID, id)
-                .putExtra(IS_RUNNING, isRunning)
-        )
+        OrderDetailsRunningActivity.start(this, id, isRunning)
     }
 
     fun navigateToPutPriceFragment(id: String?, startForResult: ActivityResultLauncher<Intent>?) {
