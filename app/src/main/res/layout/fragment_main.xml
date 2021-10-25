@@ -32,7 +32,7 @@
                 app:distributeEvenly="true"
                 app:radius="15dp"
                 app:segments="@array/home_tab_item"
-                app:selectedBackgroundColor="@color/colorAccent"
+                app:selectedBackgroundColor="@color/light_yellow"
                 app:selectedTextColor="@color/white"
                 app:textHorizontalPadding="6dp"
                 app:textSize="14sp"

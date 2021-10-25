@@ -1163,7 +1163,7 @@ open class MainActivity : BaseActivity(),
 
     fun navigateToMapOrderDetailsFragment(orderId: String, integrationDeliveryFee: Double?) {
 //        navController?.popBackStack()
-        navController.navigate(R.id.homeFragment, Bundle().apply {
+        navController.navigate(R.id.acceptOrder, Bundle().apply {
             putString(ORDER_ID_LIST_QUEUE, orderId)
             putDouble(DELIVERY_FEE_ORDER_INTEGRATION, integrationDeliveryFee ?: 0.0)
             putBoolean(ORDER_IS_FROM_QUEUE, true)
@@ -1198,9 +1198,6 @@ open class MainActivity : BaseActivity(),
         )
         ChatActivity.start(this, orderId, chatOtherSideInfo)
 
-//        navController.navigate(R.id.chat_graph, Bundle().apply {
-//            putString(ORDER_ID, id)
-//        })
     }
 
     override fun onNavigationItemSelected(item: MenuItem): Boolean {

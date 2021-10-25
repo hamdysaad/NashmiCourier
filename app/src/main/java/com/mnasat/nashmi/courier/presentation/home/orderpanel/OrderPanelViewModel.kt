@@ -4,62 +4,56 @@ import android.location.Location
 import androidx.lifecycle.*
 import base.shgardi.basestructure.data_layer.Resource
 import com.google.android.gms.maps.model.LatLng
-import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
-import com.mnasat.nashmi.courier.domain.models.responses.GetDriverStatusResponse
+import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.data.remote.APICallResult
 import com.mnasat.nashmi.courier.data.remote.toErrorMessage
 import com.mnasat.nashmi.courier.data.source.repositries.MainFragmentRepo
-import com.mnasat.nashmi.courier.domain.models.requests.OrderQueueRequest
-import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.data.source.repositries.OrderRepo
-import com.mnasat.nashmi.courier.base.signalr.SignalRService
+import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
+import com.mnasat.nashmi.courier.domain.models.requests.OrderQueueRequest
+import com.mnasat.nashmi.courier.domain.models.responses.GetDriverStatusResponse
+import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
+class OrderPanelViewModel(
+    val orderRepo: OrderRepo,
+    val repo: MainFragmentRepo,
+    val signalRService: SignalRService
+) : ViewModel() {
 
-/*
-* 2020-07-16 23:50:57.604 15361-15702/com.mnasat.nashmi.courier E/testSocket: ORDERED_DISMISSED listener=9ffc7f25-78d6-47c3-8651-12aead382fda
-2020-07-16 23:50:57.614 15361-15702/com.mnasat.nashmi.courier E/testSocket: REMOVE_ORDER_FROM_LIST_QUEUE listener={"orderId":"9ffc7f25-78d6-47c3-8651-12aead382fda","cancelReason":null,"inQueue":false}*/
-
-class OrderPanelViewModel(val orderRepo: OrderRepo, val repo : MainFragmentRepo, val signalRService: SignalRService) : ViewModel() {
-
-
-    val currentLocation =  MutableLiveData<Location?>()
-
+    val currentLocation = MutableLiveData<Location?>()
     val errorMessage = MutableLiveData<String>()
-
     var statusLiveDate = MutableLiveData<Resource<Boolean?>>()
-
     var currentLocaton: Location? = null
-
     val orderedCanceledSocket = signalRService.orderedCanceled
 
-    val removeOrderFromListQueueSocket = Transformations.map(signalRService.removeOrderFromListQueue){orderId ->
 
-        Timber.e("removeOrderFromListQueueSocket ${orderId}")
-        orderId ?: return@map  null
 
-        orderQueueRes.value?.data?.forEach{
-            if(it?.id == orderId)  {
-                orderQueueRes.value?.data?.remove(it)
-                return@map  orderQueueRes.value?.data
+    val removeOrderFromListQueueSocket =
+        Transformations.map(signalRService.removeOrderFromListQueue) { orderId ->
+
+            Timber.e("removeOrderFromListQueueSocket ${orderId}")
+            orderId ?: return@map null
+
+            orderQueueRes.value?.data?.forEach {
+                if (it?.id == orderId) {
+                    orderQueueRes.value?.data?.remove(it)
+                    return@map orderQueueRes.value?.data
+                }
             }
-        }
 
-       null
-    }
+            null
+        }
 
 
     val addOrderToQueueFromSocket = Transformations.map(signalRService.addToOrderQueue) {
 
         try {
-
             Timber.e("recievedOrder $it")
-
             it?.let { orderModel ->
-
                 if (!isOrderExist(orderModel)) {
                     orderQueueRes.value?.data?.add(orderModel)
                     return@map orderQueueRes.value?.data
@@ -80,11 +74,8 @@ class OrderPanelViewModel(val orderRepo: OrderRepo, val repo : MainFragmentRepo,
     }
 
     private fun isOrderExist(orderModel: OrderModel): Boolean {
-
-        orderQueueRes.value?.data?.let { list ->
-
-            list.forEach {
-
+        orderQueueRes.value?.let { list ->
+            list.data?.forEach {
                 if (it?.id == orderModel.id)
                     return true
             }
@@ -107,7 +98,11 @@ class OrderPanelViewModel(val orderRepo: OrderRepo, val repo : MainFragmentRepo,
                 }
 
                 is APICallResult.Error<*> -> {
-                    statusLiveDate.postValue(Resource.Companion.error(response.toErrorMessage().toString()))
+                    statusLiveDate.postValue(
+                        Resource.Companion.error(
+                            response.toErrorMessage().toString()
+                        )
+                    )
                 }
             }
         }
@@ -125,7 +120,11 @@ class OrderPanelViewModel(val orderRepo: OrderRepo, val repo : MainFragmentRepo,
             when (val response = repo.getDriverStatus()) {
                 is APICallResult.Success<*> -> {
                     val driverStatusResponse = response.data as GetDriverStatusResponse
-                    statusLiveDate.postValue(Resource.success(driverStatusResponse.response?.isOnline ?: false))
+                    statusLiveDate.postValue(
+                        Resource.success(
+                            driverStatusResponse.response?.isOnline ?: false
+                        )
+                    )
                 }
 
                 is APICallResult.Error<*> -> {
@@ -136,7 +135,6 @@ class OrderPanelViewModel(val orderRepo: OrderRepo, val repo : MainFragmentRepo,
 
         return statusLiveDate
     }
-
 
 
     fun getOrderQueue(latLng: LatLng?, filter: Int = OrdersFilter.NEARBY) {

@@ -13,9 +13,11 @@ import com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum
 import com.mnasat.nashmi.courier.presentation.utiles.PriceRanges.RangeA
 import com.mnasat.nashmi.courier.presentation.utiles.PriceRanges.RangeB
 import com.mnasat.nashmi.courier.presentation.utiles.PriceRanges.RangeC
+import com.mnasat.nashmi.courier.domain.models.responses.OrderPaymentInfo
 import com.mnasat.nashmi.courier.presentation.utiles.calcDistanceBetweenTwoLocations
 import com.mnasat.nashmi.courier.presentation.utiles.loadNavigationView
 import com.mnasat.nashmi.courier.presentation.utiles.roundDecimal
+import com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum
 import kotlinx.android.parcel.Parcelize
 import java.io.Serializable
 import java.util.*
@@ -25,115 +27,117 @@ import java.util.*
 open class OrderModel(
 
     @SerializedName(alternate = arrayOf("DistanceToPickup"), value = "distanceToPickup")
-    var distanceToPickup: Float = 0f,
+        var distanceToPickup: Float = 0f,
 
     @SerializedName(alternate = arrayOf("BuyerInfo"), value = "buyerInfo")
-    var buyerInfo: BuyerInfoModel? = null,
+        var buyerInfo: BuyerInfoModel? = null,
 
     @SerializedName(alternate = arrayOf("PickupLocation"), value = "pickupLocation")
-    var pickupLocation: PickupLocation? = null,
+        var pickupLocation: PickupLocation? = null,
 
     @SerializedName(alternate = arrayOf("PickupLocationDetails"), value = "pickupLocationDetails")
-    var pickupLocationDetails: String? = null,
+        var pickupLocationDetails: String? = null,
 
     @SerializedName(alternate = arrayOf("PickupGeoLocation"), value = "pickupGeoLocation")
-    var pickupGeoLocation: String? = null,
+        var pickupGeoLocation: String? = null,
 
     @SerializedName(alternate = arrayOf("OrderId", "Id"), value = "id")
-    var id: String? = null,
+        var id: String? = null,
 
     @SerializedName(alternate = arrayOf("Details"), value = "details")
-    var details: String? = null,
+        var details: String? = null,
 
     @SerializedName(alternate = arrayOf("OrderNumber"), value = "orderNumber")
-    var orderNumber: String? = null,
+        var orderNumber: String? = null,
 
     @SerializedName(alternate = arrayOf("DropOffLocation"), value = "dropOffLocation")
-    var dropOffLocation: DropOffLocation? = null,
+        var dropOffLocation: DropOffLocation? = null,
 
     @SerializedName(alternate = arrayOf("DropOffLocationDetails"), value = "dropOffLocationDetails")
-    var dropOffLocationDetails: String? = null,
+        var dropOffLocationDetails: String? = null,
 
     @SerializedName(alternate = arrayOf("DropOffGeoLocation"), value = "dropOffGeoLocation")
-    var dropOffGeoLocation: String? = null,
+        var dropOffGeoLocation: String? = null,
 
     @SerializedName(alternate = arrayOf("ImageBase64String"), value = "imageBase64String")
-    var imageBase64String: String? = null,
+        var imageBase64String: String? = null,
 
     @SerializedName(alternate = arrayOf("ImageUrl"), value = "imageUrl")
-    var imageUrl: String? = null,
+        var imageUrl: String? = null,
 
     @SerializedName(alternate = arrayOf("BuyerId"), value = "buyerId")
-    var buyerId: String? = null,
+        var buyerId: String? = null,
 
     @SerializedName(alternate = arrayOf("InvoiceImageUrl"), value = "invoiceImageUrl")
-    var invoiceImageUrl: String? = null,
+        var invoiceImageUrl: String? = null,
 
     @SerializedName(alternate = arrayOf("PromoCode"), value = "promoCode")
-    var promoCode: String? = null,
+        var promoCode: String? = null,
 
     @SerializedName(alternate = arrayOf("OrderStatus", "status"), value = "orderStatus")
-    var orderStatus: Int? = null,
+        var orderStatus: Int? = null,
 
     @SerializedName(alternate = arrayOf("Distance"), value = "distance")
-    var distance: Double? = null,
+        var distance: Double? = null,
 
     @SerializedName(alternate = arrayOf("Price"), value = "price")
-    var price: Double? = null,
+        var price: Double? = null,
 
     @SerializedName(alternate = arrayOf("DeliveryFee"), value = "deliveryFee")
-    var deliveryFee: Double? = null,
+        var deliveryFee: Double? = null,
 
     @SerializedName(alternate = arrayOf("StoreInfo"), value = "storeInfo")
-    var store: StoreModel? = null,
+        var store: StoreModel? = null,
 
-    @SerializedName(
-        alternate = arrayOf("DeliveryFeeAfterDiscount"),
-        value = "deliveryFeeAfterDiscount"
-    )
-    var deliveryFeeAfterDiscount: Double? = null,
+    @SerializedName(alternate = arrayOf("DeliveryFeeAfterDiscount"), value = "deliveryFeeAfterDiscount")
+        var deliveryFeeAfterDiscount: Double? = null,
 
     @SerializedName(alternate = arrayOf("Notes"), value = "notes")
-    var notes: String? = null,
+        var notes: String? = null,
 
     @SerializedName(alternate = arrayOf("OrderType"), value = "orderType")
-    var orderType: Int? = null,
+        var orderType: Int? = null,
 
     @SerializedName(alternate = arrayOf("ExtraFee"), value = "extraFee")
-    var extraFee: Double = 0.0,
+        var extraFee: Double = 0.0,
 
     @SerializedName(alternate = arrayOf("StoreDiscount"), value = "storeDiscount")
-    var storeDiscount: Double? = null,
+        var storeDiscount: Double? = null,
 
     @SerializedName(alternate = arrayOf("FinalTotal"), value = "finalTotal")
-    var finalTotal: Double? = null,
+        var finalTotal: Double? = null,
 
     @SerializedName(alternate = arrayOf("StoreReceivables"), value = "storeReceivables")
-    var storeReceivables: Double = 0.0,
+        var storeReceivables: Double = 0.0,
 
     @SerializedName(alternate = arrayOf("ExtraStoreFee"), value = "extraStoreFee")
-    var extraStoreFee: Double? = 0.0,
+        var extraStoreFee: Double? = 0.0,
 
     @SerializedName(alternate = arrayOf("Items"), value = "items")
-    var items: List<OrderItemModel>? = null,
+        var items: List<OrderItemModel>? = null,
+
+    var extraItems: List<OrderItemModel>? = null,
+    var orderItemWithAdditionsList: List<CustomOrderItemHandler>? = null,
 
     @SerializedName(alternate = arrayOf("IsDelivered"), value = "isDelivered")
-    var isDelivered: Boolean = false,
+        var isDelivered: Boolean = false,
 
     @SerializedName(alternate = arrayOf("IsPaid"), value = "isPaid")
-    var isPaid: Boolean = false,
+        var isPaid: Boolean = false,
 
     @SerializedName(alternate = arrayOf("PaymentType"), value = "paymentType")
-    var paymentType: Int = 0,
+        var paymentType: Int = 0,
 
     @SerializedName(alternate = arrayOf("BySupport"), value = "bySupport")
-    var orderUpdateBySupport: Boolean = false,
+        var orderUpdateBySupport: Boolean = false,
 
     @SerializedName(alternate = arrayOf("IsStoreConfirmedPickup"), value = "isStoreConfirmedPickup")
-    var isStoreConfirmedPickup: Boolean? = false,
+        var isStoreConfirmedPickup: Boolean? = false,
 
     @SerializedName(alternate = arrayOf("EstimatingOrderPrice"), value = "estimatingOrderPrice")
-    var estimatingOrderPrice: Int? = null
+        var estimatingOrderPrice: Int? = null,
+
+    var orderPaymentInfo: OrderPaymentInfo? = null
 
 ) : Serializable, Parcelable {
 
@@ -152,6 +156,7 @@ open class OrderModel(
     fun calculateDeliveryFee(): CharSequence? {
         return ((deliveryFeeR ?: 0.0) + (extraFeeR ?: 0.0)).toString()
     }
+
 
     fun getFromStoreToClientDistanceFormat(): CharSequence? {
         return String.format(Locale.ENGLISH, "%.1f", distanceTimesR)
@@ -213,7 +218,7 @@ open class OrderModel(
 
     fun shouldUpdateOrderToPickingUp(): Boolean {
         when (orderType) {
-            com.mnasat.nashmi.courier.presentation.utiles.OrderType.NORMAL.type, com.mnasat.nashmi.courier.presentation.utiles.OrderType.GROCERY.type, com.mnasat.nashmi.courier.presentation.utiles.OrderType.PHARMACY.type, com.mnasat.nashmi.courier.presentation.utiles.OrderType.PACKAGE.type -> {
+            com.mnasat.nashmi.courier.presentation.utiles.OrderType.NORMAL.type, com.mnasat.nashmi.courier.presentation.utiles.OrderType.GROCERY.type, com.mnasat.nashmi.courier.presentation.utiles.OrderType.PHARMACY.type,com.mnasat.nashmi.courier.presentation.utiles.OrderType.PACKAGE.type, -> {
                 if (price != -1.0 && orderStatus ?: 0 < OrderStateEnum.PICKUP.status) {
                     return true
                 }
@@ -235,35 +240,6 @@ open class OrderModel(
             //tvDeliveryFee?.textSize = 26f
             tvSar?.visibility = View.VISIBLE
         }
-
-
-        /*when (orderType) {
-            com.mnasat.nashmi.courier.presentation.models.OrderType.FOOD,
-            com.mnasat.nashmi.courier.presentation.models.OrderType.INTEGRATION,
-            com.mnasat.nashmi.courier.presentation.models.OrderType.SYSTEM_INTEGRATION,
-            com.mnasat.nashmi.courier.presentation.models.OrderType.SYSTEM_INTEGRATION_CASH -> {
-                tvDeliveryFee?.text = (deliveryFee ?: 0f).toString()
-                tvDeliveryFee?.textSize = 26f
-                tvSar?.visibility = View.VISIBLE
-            }
-            com.mnasat.nashmi.courier.presentation.models.OrderType.MERCHANT -> {
-                if (deliveryFee == 0.0 && distance == 0.0) {
-                    tvDeliveryFee?.text = context?.getString(R.string.to_be_determined)
-                    tvDeliveryFee?.textSize = 16f
-                    tvSar?.visibility = View.GONE
-                } else {
-                    tvDeliveryFee?.text = (deliveryFee
-                            ?: 0f).toString()*//* if (item.deliveryFeeAfterDiscount == null) (0.0).toString() else item.deliveryFeeAfterDiscount?.toString()*//*
-                    tvDeliveryFee?.textSize = 26f
-                    tvSar?.visibility = View.VISIBLE
-                }
-            }
-            else -> {
-                tvDeliveryFee?.text = (finalTotal ?: 0f).toString()
-                tvDeliveryFee?.textSize = 26f
-                tvSar?.visibility = View.VISIBLE
-            }
-        }*/
     }
 
     fun getOrderFoodFees(): String? {
@@ -339,12 +315,10 @@ open class OrderModel(
         }
     }
 
-    fun getCourierPayToStore(context: Context?): String? {
+    fun getCourierPayToStore(context: Context?):String?{
         return if (paymentType == PaymentType.Cash)
-            context?.getText(R.string.you_have_to_pay).toString() +
-                    finalTotal.toString() + " " + context?.getText(R.string.SAR) + " " + context?.getText(
-                R.string.paid_cash_to_store
-            )?.toString()
+            context?.getText(R.string.you_have_to_pay).toString()+
+                    finalTotal.toString()+" "+context?.getText(R.string.SAR)+" "+context?.getText(R.string.paid_cash_to_store)?.toString()
         else
             context?.getText(R.string.you_not_pay_to_store).toString()
     }
@@ -406,63 +380,9 @@ open class OrderModel(
 }
 
 
-/*"order": {
-      "buyerInfo": {
-        "id": "8691a521-9102-4ced-b1f9-28150a8d3f0f",
-        "fullName": "Hamza",
-        "phoneNumber": "+201012341234",
-        "profilePictureUrl": "UsersProfileImages/5506c860-32ad-4f11-982c-512d9269e244.jpg",
-        "rate": 0.0
-      },
-      "id": "3b675dd1-db98-4d80-a2d8-62242f5383d0",
-      "pickupLocation": {
-        "latitude": 29.961462020874023,
-        "longitude": 31.2498722076416
-      },
-      "pickupLocationDetails": "Creperie des Arts",
-      "pickupGeoLocation": "30طريق مصر حلوان الزراعي خلف فندق سوفتيل المعادي \"عماره وزاره البيئه, معادي الخبيري الوسطي، حي المعادي، محافظة القاهرة‬، Egypt",
-      "dropOffLocation": {
-        "latitude": 29.961483001708984,
-        "longitude": 31.249904632568359
-      },
-      "dropOffLocationDetails": "مصر حلوان الزراعي، معادي الخبيري الوسطي، حي المعادي،، Maadi Al Khabiri Al Wasti, Maadi, Cairo Governorate, Egypt",
-      "dropOffGeoLocation": "مصر حلوان الزراعي، معادي الخبيري الوسطي، حي المعادي،، Maadi Al Khabiri Al Wasti, Maadi, Cairo Governorate, Egypt",
-      "invoiceImageUrl": null,
-      "promoCode": null,
-      "storeInfo": null,
-      "items": [
-        {
-          "orderId": "3b675dd1-db98-4d80-a2d8-62242f5383d0",
-          "name": "bhfc",
-          "quantity": 1,
-          "imageUrl": "",
-          "note": null,
-          "isExtra": false,
-          "extraPrice": 0.0,
-          "isFromCatalog": false
-        }
-      ],
-      "distance": 0.26499998569488525,
-      "orderNumber": "2007151359ERWV",
-      "price": -1.0,
-      "finalTotal": 14.0,
-      "deliveryFee": 14.0,
-      "deliveryFeeAfterDiscount": 14.0,
-      "notes": "",
-      "extraFee": 0.0,
-      "extraStoreFee": 0.0,
-      "femaleFee": 0.0,
-      "orderType": 1,
-      "paymentType": 1,
-      "deliveryPaymentType": 0,
-      "areaId": 0,
-      "areaOfWorkId": 0,
-      "buyerId": "8691a521-9102-4ced-b1f9-28150a8d3f0f",
-      "storeId": null,
-      "driverId": "bc84081d-e9fa-471f-8bb9-a89a2db91dec",
-      "orderStatus": 3,
-      "isPaid": false,
-      "isDelivered": false,
-      "createdAt": "2020-07-15T10:59:02.28973",
-      "storeReceivables": 0.0
-    }*/
+    @JvmName("getOrderPaymentInfo1")
+    fun getOrderPaymentInfo() : OrderPaymentInfo
+    {
+        return  OrderPaymentInfo(paymentType,orderType,estimatingOrderPrice,deliveryFee?.toFloat(),isPaid,finalTotal?.toFloat(),0f)
+    }
+}

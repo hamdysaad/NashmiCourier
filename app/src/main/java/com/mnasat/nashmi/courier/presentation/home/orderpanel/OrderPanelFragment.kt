@@ -20,6 +20,7 @@ import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentOrderPanelBinding
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
+import com.mnasat.nashmi.courier.domain.models.responses.OrderPaymentInfo
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
@@ -74,8 +75,6 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
     }
 
     override fun initUI(savedInstanceState: Bundle?) {
-
-
     }
 
     private fun initSwitchBtn() {
@@ -85,7 +84,6 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         orderPanelVM.statusLiveDate.observe(viewLifecycleOwner, Observer {
 
             it ?: return@Observer
-
 
             when (it.status) {
 
@@ -124,11 +122,12 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
                 //hideDialogLoading()
 
                 when (it.status) {
-
-
                     Status.LOADING -> {}
-
                     Status.SUCCESS -> {
+                        it.data?.response?.map {
+                            it.orderPaymentInfo = OrderPaymentInfo(it.paymentType,it.orderType,1,10f,it.isPaid!!,
+                                it.finalTotal?.toFloat(),0f)
+                        }
                         switchConnect(!it.data?.response.isNullOrEmpty(), isOn)
                     }
 
@@ -191,9 +190,6 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
                 doToast(requireContext(), getString(R.string.open_gps))
                 return
             }
-
-
-
         } else {
             changeDriverState(isOn)
         }
@@ -238,22 +234,20 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
     private fun addObservers() {
 
         orderPanelVM.orderQueueRes.observe(viewLifecycleOwner, Observer {
-
             hideSwipeToRefresh()
-
-            when (it.status) {
+            when (it?.status) {
 
                 Status.LOADING -> showSwipeToRefresh()
 
                 Status.EMPTY, Status.SUCCESS -> {
-
                     if (it.data != null) {
                         mAdapter.currentLatLng = orderPanelVM.currentLocaton
+//                        it.data?.map { order->
+//                            order?.orderPaymentInfo = order?.getOrderPaymentInfo()
+//                        }
                         orderQueuelistItemsUtils?.updateData(it)
                     }
-
                 }
-
                 else -> {
                 }
             }
@@ -264,6 +258,9 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         orderPanelVM.addOrderToQueueFromSocket.observe(viewLifecycleOwner, Observer {
             Timber.e("$it")
             it ?: return@Observer
+//            it.map { order->
+//                order?.orderPaymentInfo = order?.getOrderPaymentInfo()
+//            }
             orderQueuelistItemsUtils?.updateData(Resource.success(it))
         })
 

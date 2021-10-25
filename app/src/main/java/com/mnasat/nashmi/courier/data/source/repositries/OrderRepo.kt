@@ -78,7 +78,6 @@ class OrderRepo(
 
         val liveData = MutableLiveData<Resource<MutableList<OrderModel?>?>>()
 
-
         val map = LinkedHashMap<String, Any>()
 
         map["Location.Latitude"] = request.latLng?.latitude ?: 0.0
@@ -105,39 +104,10 @@ class OrderRepo(
             override fun createCall(): Call<OrderQueueResponse?> {
                return  apiService.getOrderQueueAsyncCall(map)
             }
-
         }
-
-        /*return object : NetworkBoundResource<MutableList<OrderModel?>?, OrderQueueResponse?>(contextProviders) {
-            override fun createCall(): LiveData<ApiResponse<OrderQueueResponse?>> {
-                return MediatorLiveData<ApiResponse<OrderQueueResponse?>>().apply {
-
-                    addSource(apiService.getOrderQueueAsync(map)){
-
-                        var apiResponse : ApiResponse<OrderQueueResponse?> = it
-
-                        if(it is ApiErrorResponse<*>)
-                            apiResponse = ApiSuccessResponse<OrderQueueResponse?>(OrderQueueResponse().apply { response = ArrayList() } , null)
-
-                        postValue(apiResponse)
-                    }
-
-                }
-            }
-
-            override fun getResult(): MutableList<OrderModel?>? = itemsData
-
-            override fun saveCallResult(item: OrderQueueResponse?) {
-                itemsData = item?.response
-            }
-        }.asLiveData()*/
-
         return  liveData
 
     }
-
-
-
 
 
     fun acceptOrderSocket(req: AcceptOrderSocketReq): LiveData<Resource<String?>> {

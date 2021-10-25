@@ -227,6 +227,10 @@ interface ApiServices {
     fun getOrderDetailsCall(@QueryMap map: HashMap<String, Any>): Call<OrderDetailsRes?>
 
 
+    @GET("ordering/api/1/Orders/Driver/State")
+    fun getOrderDetailsCallAsync(@QueryMap map: HashMap<String, Any>): Deferred<Response<OrderDetailsResponse?>>
+
+
     @GET("ordering/api/1/Orders/OrderQueue")
     fun getOrderQueueAsyncCall(@QueryMap map: LinkedHashMap<String, Any>): Call<OrderQueueResponse?>
 

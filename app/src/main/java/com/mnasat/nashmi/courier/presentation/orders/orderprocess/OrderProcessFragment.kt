@@ -12,8 +12,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.ColorRes
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
-import androidx.navigation.NavOptions
-import androidx.navigation.Navigation
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.data_layer.Status
@@ -1781,7 +1779,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             if (orderType == OrderType.FOOD.type) {
                 CoroutineScope(Dispatchers.IO).launch {
                     val finalList = withContext(Dispatchers.IO) {
-                        val mainList = mutableListOf<CustomItemHandler>()
+                        val mainList = mutableListOf<CustomOrderItemHandler>()
                         orderItems.forEach { item ->
                             val itemsModel: ItemDetailsModel? = item.itemDetailsModel
                             val additions = mutableListOf<ItemModel>()
@@ -1789,7 +1787,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                             additions.addAll(itemsModel.options ?: return@forEach)
 
                             mainList.add(
-                                CustomItemHandler(
+                                CustomOrderItemHandler(
                                     additions = additions,
                                     removals = itemsModel.removes,
                                     note = item.note,

@@ -109,11 +109,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
 
     @SuppressLint("SetTextI18n")
     private fun setOrderInfo(orderModel: OrderModel?) {
-
-
         orderModel ?: return
-
-
         var clientProfilePic = ""
         if (orderModel.buyerInfo != null) {
             if (orderModel.orderType !in listOf(
@@ -190,17 +186,13 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
     private fun updateDistances(orderModel: OrderModel?) {
 
         currentLatLng ?: return
-
         try {
             tvPlaceDistance.text =
                 orderModel?.getFromStoreToClientDistanceFormat()//round(distanceToPickup, 1).toString()
             tvDistanceFromCourierToClient.text =
                 orderModel?.getFromCourierToClientDistanceFormat(currentLatLng)//round(distanceToPickup, 1).toString()
         } catch (e: Exception) {
-
         }
-
-
     }
 
     private fun setOrderItemsAdapters(orderModel: OrderModel?) {
@@ -221,7 +213,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
 
                 CoroutineScope(Dispatchers.IO).launch {
                     val finalList = withContext(Dispatchers.IO) {
-                        val mainList = mutableListOf<CustomItemHandler>()
+                        val mainList = mutableListOf<CustomOrderItemHandler>()
                         orderItems.forEach { item ->
                             val itemsModel: ItemDetailsModel? = item.itemDetailsModel
                             val additions = mutableListOf<ItemModel>()
@@ -229,7 +221,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
                             additions.addAll(itemsModel.options ?: return@forEach)
 
                             mainList.add(
-                                CustomItemHandler(
+                                CustomOrderItemHandler(
                                     additions = additions,
                                     removals = itemsModel.removes,
                                     note = item.note,
@@ -501,12 +493,9 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
                 map?.uiSettingsIsRotateGesturesEnabled = false
                 map?.uiSettingsIsCompassEnabled(false)
                 //setMapStyle(map, requireActivity())
-
-
                 try{
                     viewLifecycleOwner.let {
                     it.lifecycleScope.launchWhenStarted {
-
                         model.currentLocation.asFlow().collectLatest { location ->
                             try {
                                 Timber.e("CollectingLocation ${location.toString()}")
@@ -553,15 +542,11 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
     private fun drawHeatMap() {
         if (ordersPoints.isEmpty())
             return
-
         try {
-
             map?.drawHitmap((ordersPoints.values as? ArrayList<ShgardiLatLng>) ?: return)
 
         } catch (e: Exception) {
-
         }
-
     }
 
 
@@ -870,17 +855,11 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
             return activity.orderPanelFragment?.getDriverState()
 
         return null
-
-
     }
 
     private fun updateMap() {
-
-
         try {
-
             currentLatLng?.let { currentLatLng ->
-
                 map?.clear()
                 base.shgardi.basestructure.utils.PolygonUtils.drawPolygonsGeometryMap(
                     requireContext(),
@@ -934,9 +913,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
 
 
     protected fun checkOnlineStatus(isOnline: Boolean?) {
-
         Timber.e("checkOnlineStatus $isOnline")
-
         if (isOnline == false)
             dismissOrderView()
     }
@@ -999,21 +976,17 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
 
         try {
             map ?: return
-
             map?.addMarker(ShgardiMarketOption().apply {
                 position(ShgardiLatLng(location.latitude, location.longitude))
                 icon(
                     R.drawable.ic_shgardi_current_location, requireActivity()
                 )
             })
-
             map?.animateCamera(ShgardiLatLng(location.latitude, location.longitude), 13f)
 
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
-
-
     }
 
     private fun getHeatMapAPI(location: Location) {

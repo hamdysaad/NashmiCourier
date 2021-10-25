@@ -46,7 +46,7 @@ data class LocalizedName(
 }
 
 @Parcelize
-data class CustomItemHandler(
+data class CustomOrderItemHandler(
         var additions: MutableList<ItemModel>? = null,
         var removals: MutableList<ItemModel>? = null,
         var note: String? = "",
