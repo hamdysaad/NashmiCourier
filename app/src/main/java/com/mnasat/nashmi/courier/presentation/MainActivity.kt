@@ -731,15 +731,6 @@ open class MainActivity : BaseActivity(),
             }
             ibNotification -> {
 
-                //test
-                CustomerProfileActivity.start(this, BuyerInfoModel().apply {
-                    fullName = "taha"
-                    rate = 3f
-                    profilePictureUrl =
-                        "StoreLogoImages/37e982ca-51f2-44fa-9396-a6b0b954d63a_2021-10-14_08-01-10-AM.jpg"
-                })
-                return
-
                 if (navController.currentDestination?.id == R.id.bankAccountsFragment) {
                     startActivity(Intent(this, CreateBankAccountActivity::class.java))
                 } else {
