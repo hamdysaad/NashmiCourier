@@ -34,7 +34,6 @@ val repoModule = module {
             get()
         )
     }
-    single { CourierUpdateProfileRepo(get(), get(), get(), get(), get(), get()) }
     single { OrdersDataRepository(get()) }
 
 }

@@ -14,7 +14,7 @@ object OrderPaymentInfoMapper {
             isPaid = type?.isPaid ?: false,
             orderTotal = type?.priceR?.toFloat(),
             orderVouture = null,
-            paidCashFromUser = null, paidCashToStore = null
+            estimatingOrderPrice = type?.estimatingOrderPrice
         )
     }
 }
