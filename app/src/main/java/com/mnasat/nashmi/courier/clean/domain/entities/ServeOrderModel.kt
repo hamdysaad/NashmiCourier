@@ -13,14 +13,14 @@ import java.io.Serializable
 @Parcelize
 class ServeOrderModel : OrderModel(), Serializable, Parcelable {
     override fun getOrderStepBtnText(context: Context?): String? {
-        return context?.resources?.getStringArray(R.array.arr_order_service_steps)
+        return context?.resources?.getStringArray(R.array.btn_arr_order_service_steps)
             ?.get((orderStatus ?: OrderStatus.ASSIGNING_DRIVER) - 2)
             ?.toString()
     }
 
     override fun getOrderStepTvText(context: Context?): String? {
         return context?.resources?.getStringArray(R.array.arr_order_service_steps)
-            ?.get(orderStatus ?: OrderStatus.ASSIGNING_DRIVER - 2)
+            ?.get((orderStatus ?: OrderStatus.ASSIGNING_DRIVER) - 2)
             ?.toString()
     }
 
