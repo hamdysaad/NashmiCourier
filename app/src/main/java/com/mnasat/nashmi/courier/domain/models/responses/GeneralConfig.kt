@@ -46,7 +46,7 @@ class GeneralConfig {
     @SerializedName("courierAppSlogan")
     var courierAppSlogan: String? = ""
 
-    @SerializedName("hotlineAppearance")
+    @SerializedName("HotlineAppearance")
     var hotlineAppearance: Boolean? = true
 
     val slogan: String?
