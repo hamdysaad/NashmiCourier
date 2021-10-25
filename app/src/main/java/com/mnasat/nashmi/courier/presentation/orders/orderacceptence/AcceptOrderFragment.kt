@@ -53,12 +53,20 @@ class AcceptOrderFragment : BaseFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         (activity as MainActivity).showOrHideToolbar(false)
+        getCourierCurrentLocation()
         val orderId = arguments?.getString(ORDER_ID_LIST_QUEUE)
         orderId?.let { orderDetailsViewModel.getOrderDetails(it) }
         detectCurrentLocation()
         initMap()
         listenObserver()
         listenClicksListeners()
+    }
+
+    private fun getCourierCurrentLocation() {
+        getCurrentLocation { location ->
+            val currentLocation = ShgardiLatLng(location?.latitude!!, location.longitude)
+            currentLatLng = currentLocation
+        }
     }
 
     private fun listenClicksListeners() {
@@ -245,23 +253,7 @@ class AcceptOrderFragment : BaseFragment() {
         try {
             currentLatLng?.let { currentLatLng ->
                 map?.clear()
-                base.shgardi.basestructure.utils.PolygonUtils.drawPolygonsGeometryMap(
-                    requireContext(),
-                    map ?: return,
-                    base.shgardi.basestructure.utils.PolygonUtils.geometries
-                )
-                val currentLocation = ShgardiLatLng(currentLatLng.latitude, currentLatLng.longitude)
-                addMarker(
-                    currentLocation,
-                    getString(R.string.you),
-                    R.drawable.ic_shgardi_current_location
-                )
-                map?.animateCamera(
-                    ShgardiLatLng(
-                        currentLocation.latitude,
-                        currentLocation.longitude
-                    ), 13f
-                )
+
                 addMarkers(orderDetailsViewModel.orderDetails)
                 updateDistances(orderDetailsViewModel.orderDetails)
             }
@@ -337,6 +329,20 @@ class AcceptOrderFragment : BaseFragment() {
 
     private fun addMarkers(orderModel: OrderModel?) {
         orderModel ?: return
+
+        // courier marker
+            addMarker(
+                currentLatLng!!,
+                getString(R.string.you),
+                R.drawable.ic_shgardi_current_location
+            )
+            map?.animateCamera(
+                ShgardiLatLng(
+                    currentLatLng?.latitude!!,
+                    currentLatLng?.longitude!!
+                ), 13f
+            )
+
         //store marker
         val storeLocation = ShgardiLatLng(
             orderModel.pickupLocation?.latitude ?: 0.0,
@@ -349,6 +355,7 @@ class AcceptOrderFragment : BaseFragment() {
             orderModel.dropOffLocation?.latitude ?: 0.0,
             orderModel.dropOffLocation?.longitude ?: 0.0
         )
+
         addMarker(clientLocation, getString(R.string.client), R.drawable.bitmap_user)
     }
 
