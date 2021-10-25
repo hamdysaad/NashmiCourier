@@ -53,6 +53,9 @@ class GeneralConfig {
     var foodRestriction: Boolean? =  false
 
 
+    @SerializedName("HotlineAppearance")
+    var hotlineAppearance: Boolean? = true
+
     val slogan: String?
         get() = (Gson().fromJson(
             courierAppSlogan,
