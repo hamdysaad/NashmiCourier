@@ -5,6 +5,7 @@
 
     <data>
 
+        <import type="android.text.TextUtils"/>
         <variable
             name="model"
             type="com.mnasat.nashmi.courier.clean.domain.entities.OrderUserInfo" />
@@ -33,6 +34,7 @@
                 android:id="@+id/ivClientImageRunningOrder"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                app:loadImage="@{model.profilePic}"
                 android:contentDescription="@null"
                 android:scaleType="fitXY"
                 android:src="@drawable/profile_default_image" />
@@ -44,7 +46,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="10dp"
             android:maxLines="1"
-            android:text="@string/aziz_mohamed"
+            android:text="@{TextUtils.isEmpty(model.name) ? @string/full_name : model.name, default=`@string/full_name`}"
             android:textColor="@color/outer_space"
             android:textDirection="locale"
             android:textSize="13sp"
