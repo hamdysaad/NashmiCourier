@@ -1263,10 +1263,7 @@ open class MainActivity : BaseActivity(),
     }
 
     fun navigateToOrderDetailsActivity(id: String, isRunning: Boolean) {
-        startActivity(
-            Intent(this, OrderDetailsRunningActivity::class.java).putExtra(ORDER_ID, id)
-                .putExtra(IS_RUNNING, isRunning)
-        )
+        OrderDetailsRunningActivity.start(this, id, isRunning)
     }
 
     fun navigateToPutPriceFragment(id: String?, startForResult: ActivityResultLauncher<Intent>?) {

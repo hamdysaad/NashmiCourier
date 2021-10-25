@@ -1,16 +1,21 @@
 package com.mnasat.nashmi.courier.presentation.invoiceorder
 
+import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import androidx.core.content.ContextCompat.startActivity
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.base.BaseActivity
+import base.shgardi.basestructure.base.authentication.loginWithPassword.AbstractLoginWithPasswordActivity
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.image_url.imageOrderingURL
 import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityOrderDetailsRunningBinding
+import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.NewestCourierUpdateProfileActivity
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.utiles.*
@@ -41,8 +46,6 @@ class OrderDetailsRunningActivity : BaseActivity<ActivityOrderDetailsRunningBind
         get() = R.layout.activity_order_details_running
 
     override fun initUI(savedInstanceState: Bundle?) {
-
-
 
 
         val orderId = intent?.getStringExtra(ORDER_ID)
@@ -78,9 +81,6 @@ class OrderDetailsRunningActivity : BaseActivity<ActivityOrderDetailsRunningBind
         ivBack?.setOnClickListener { onBackPressed() }
 
     }
-
-
-
 
 
     private fun setUi() {
@@ -362,7 +362,6 @@ class OrderDetailsRunningActivity : BaseActivity<ActivityOrderDetailsRunningBind
     private fun initListItems(items: ArrayList<Item>, extraItems: ArrayList<Item>) {
         if (!items.isNullOrEmpty()) {
             if (order?.isFood() == true) {
-                text_price.isVisible = true
                 CoroutineScope(Dispatchers.IO).launch {
                     val finalList = withContext(Dispatchers.IO) {
                         val mainList = mutableListOf<CustomItemHandler>()
@@ -490,6 +489,16 @@ class OrderDetailsRunningActivity : BaseActivity<ActivityOrderDetailsRunningBind
             )
         }
 
+    }
+
+    companion object {
+        fun start(context: Context, id: String, isRunning: Boolean) {
+            context.startActivity(Intent(context, OrderDetailsRunningActivity::class.java).apply {
+                putExtra(ORDER_ID, id)
+                putExtra(IS_RUNNING, isRunning)
+
+            })
+        }
     }
 
 

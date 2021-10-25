@@ -27,6 +27,7 @@
         <entry key="app/src/main/res/drawable/ic_online_state.xml" value="0.240625" />
         <entry key="app/src/main/res/drawable/inactive_bg_gray.xml" value="0.24259259259259258" />
         <entry key="app/src/main/res/drawable/rounded_corner1.xml" value="0.23020833333333332" />
+        <entry key="app/src/main/res/drawable/snow_border_bg.xml" value="0.2212962962962963" />
         <entry key="app/src/main/res/drawable/star_empty.xml" value="0.23125" />
         <entry key="app/src/main/res/drawable/star_rate_unselected.xml" value="0.23125" />
         <entry key="app/src/main/res/layout/activitu_issue_invoice.xml" value="0.20260416666666667" />
@@ -39,7 +40,7 @@
         <entry key="app/src/main/res/layout/activity_order_details_running.xml" value="0.25" />
         <entry key="app/src/main/res/layout/activity_rate.xml" value="0.22" />
         <entry key="app/src/main/res/layout/bottom_confirmation_layout.xml" value="0.2421875" />
-        <entry key="app/src/main/res/layout/close_order_toolbar.xml" value="0.22" />
+        <entry key="app/src/main/res/layout/close_order_toolbar.xml" value="0.67" />
         <entry key="app/src/main/res/layout/courier_activity_main.xml" value="0.20260416666666667" />
         <entry key="app/src/main/res/layout/dialog_confirm_base.xml" value="0.21822916666666667" />
         <entry key="app/src/main/res/layout/dialog_confirm_client_finish_order.xml" value="0.2171875" />
@@ -58,9 +59,12 @@
         <entry key="app/src/main/res/layout/layout_put_price.xml" value="0.20260416666666667" />
         <entry key="app/src/main/res/layout/layout_rate_card.xml" value="0.33" />
         <entry key="app/src/main/res/layout/main_toolbar.xml" value="0.21145833333333333" />
+        <entry key="app/src/main/res/layout/order_details_item.xml" value="0.33" />
+        <entry key="app/src/main/res/layout/order_list_item.xml" value="0.33" />
         <entry key="app/src/main/res/layout/order_payment_info.xml" value="0.15677083333333333" />
         <entry key="app/src/main/res/layout/order_payment_info_test.xml" value="0.33" />
         <entry key="app/src/main/res/layout/order_process_details.xml" value="0.35572916666666665" />
+        <entry key="app/src/main/res/layout/rb_view_item.xml" value="0.2171875" />
         <entry key="app/src/main/res/layout/user_info_dialog_layout.xml" value="0.2171875" />
       </map>
     </option>

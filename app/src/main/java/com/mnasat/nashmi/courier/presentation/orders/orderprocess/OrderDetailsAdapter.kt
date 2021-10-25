@@ -25,14 +25,16 @@ import java.util.*
  */
 val orderItemsImageBaseUrl = NetworkConstants.getBaseUrl() + "ordering/"
 
-class OrderDetailsAdapter(var items: ArrayList<OrderItemModel>,
-                          var mContext: Context,
-                          internal var mListener: OnItemClickListener? = null,
-                          val orderType: Int = OrderType.NORMAL) : androidx.recyclerview.widget.RecyclerView.Adapter<OrderDetailsAdapter.ViewHolder>() {
+class OrderDetailsAdapter(
+    var items: ArrayList<OrderItemModel>,
+    var mContext: Context,
+    internal var mListener: OnItemClickListener? = null,
+    val orderType: Int = OrderType.NORMAL
+) : androidx.recyclerview.widget.RecyclerView.Adapter<OrderDetailsAdapter.ViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val v = LayoutInflater.from(parent.context)
-                .inflate(R.layout.order_details_item, parent, false)
+            .inflate(R.layout.order_details_item, parent, false)
         return ViewHolder(v)
     }
 
@@ -40,7 +42,9 @@ class OrderDetailsAdapter(var items: ArrayList<OrderItemModel>,
         holder.tvQuantity.text = items[position].quantity.toString()
 
 
-        holder.tvDetails.text = if ((!items[position].itemDetailsModel?.getName().isNullOrEmpty()) && orderType == OrderType.FOOD)
+        holder.tvDetails.text = if ((!items[position].itemDetailsModel?.getName()
+                .isNullOrEmpty()) && orderType == OrderType.FOOD
+        )
             items[position].itemDetailsModel?.getName() else items[position].name
 
         val imageUrl = handleImageUrl(items[position].imageUrl)
@@ -55,11 +59,11 @@ class OrderDetailsAdapter(var items: ArrayList<OrderItemModel>,
             if (!items[position].itemDetailsModel?.itemDetails.isNullOrEmpty()) {
 
                 val note =
-                        if (!items[position].note.isNullOrEmpty()) "\n ${mContext.getString(R.string.notes)}: ${items[position].note}" else ""
+                    if (!items[position].note.isNullOrEmpty()) "\n ${mContext.getString(R.string.notes)}: ${items[position].note}" else ""
 
                 holder.tvOptions.visibility = View.VISIBLE
                 holder.tvOptions.text =
-                        items[position].itemDetailsModel?.itemDetails?.plus(note)
+                    items[position].itemDetailsModel?.itemDetails?.plus(note)
             } else {
                 var textOptions = ""
 
@@ -69,8 +73,10 @@ class OrderDetailsAdapter(var items: ArrayList<OrderItemModel>,
                         if (i == 0) {
                             textOptions = "${mContext.getString(R.string.add)} "
                         }
-                        textOptions += "${items[position].itemDetailsModel?.additions?.get(i)?.localizedName
-                                ?.getName()}${if (i != (items[position].itemDetailsModel?.additions?.size ?: 1) - 1) ", " else ""}"
+                        textOptions += "${
+                            items[position].itemDetailsModel?.additions?.get(i)?.localizedName
+                                ?.getName()
+                        }${if (i != (items[position].itemDetailsModel?.additions?.size ?: 1) - 1) ", " else ""}"
 
                     }
                 }
@@ -83,14 +89,16 @@ class OrderDetailsAdapter(var items: ArrayList<OrderItemModel>,
                         if (i == 0) {
                             textOptions += "${mContext.getString(R.string.without)} "
                         }
-                        textOptions += "${items[position].itemDetailsModel?.removes?.get(i)?.localizedName
-                                ?.getName()}${if (i != (items[position].itemDetailsModel?.removes?.size ?: 1) - 1) ", " else ""}"
+                        textOptions += "${
+                            items[position].itemDetailsModel?.removes?.get(i)?.localizedName
+                                ?.getName()
+                        }${if (i != (items[position].itemDetailsModel?.removes?.size ?: 1) - 1) ", " else ""}"
 
                     }
 
                 }
                 val note =
-                        if (!items[position].note.isNullOrEmpty()) "\n ${mContext.getString(R.string.notes)}: ${items[position].note}" else ""
+                    if (!items[position].note.isNullOrEmpty()) "\n ${mContext.getString(R.string.notes)}: ${items[position].note}" else ""
                 if (note.isNotEmpty()) holder.tvOptions.visibility = View.VISIBLE
                 holder.tvOptions.text = textOptions.plus(note)
             }
@@ -102,8 +110,10 @@ class OrderDetailsAdapter(var items: ArrayList<OrderItemModel>,
         }
 
         holder.ivOrderImage.setOnClickListener {
-            mContext.startActivity(Intent(mContext, PhotoViewActivity::class.java)
-                    .putExtra(PHOTO_URL, imageUrl))
+            mContext.startActivity(
+                Intent(mContext, PhotoViewActivity::class.java)
+                    .putExtra(PHOTO_URL, imageUrl)
+            )
         }
 
         holder.itemView.setOnClickListener {
@@ -112,6 +122,10 @@ class OrderDetailsAdapter(var items: ArrayList<OrderItemModel>,
 
             mListener!!.onOrderDetailsItemClick(position)
         }
+
+        if (position == items.size - 1) {
+            holder.seperator.visibility = View.GONE
+        }
     }
 
 
@@ -119,11 +133,13 @@ class OrderDetailsAdapter(var items: ArrayList<OrderItemModel>,
         return items.size
     }
 
-    inner class ViewHolder(itemView: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView) {
+    inner class ViewHolder(itemView: View) :
+        androidx.recyclerview.widget.RecyclerView.ViewHolder(itemView) {
         val tvQuantity: TextView = itemView.tvQuantity
         val tvOptions: TextView = itemView.tvOptions
         val tvDetails: TextView = itemView.tvDetails
         val ivOrderImage: ImageView = itemView.ivOrderImage
+        val seperator: View = itemView.seperator
     }
 
     interface OnItemClickListener {
