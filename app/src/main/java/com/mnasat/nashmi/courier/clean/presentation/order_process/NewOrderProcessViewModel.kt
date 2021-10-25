@@ -65,6 +65,7 @@ class NewOrderProcessViewModel(
         if (it.data?.isOrderCompleted() == true) {
             viewModelScope.launch {
                 channel.send(OrderProcessEvent.OrderFinished)
+                signalRService.orderStatusUpdated.value = null
             }
             return@Observer
         }
