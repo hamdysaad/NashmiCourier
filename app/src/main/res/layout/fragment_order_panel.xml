@@ -81,6 +81,7 @@
                             android:layout_gravity="center"
                             android:background="@drawable/snow_top_cornered_bg"
                             android:padding="0dp"
+                            android:layout_marginTop="10dp"
                             tools:listitem="@layout/item_queue_order"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"

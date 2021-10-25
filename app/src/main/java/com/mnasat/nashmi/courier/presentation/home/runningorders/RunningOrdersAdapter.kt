@@ -71,7 +71,7 @@ class RunningOrdersAdapter(
             if (orders?.get(position)?.orderType == OrderType.INTEGRATION)
                 ibChatRunningOrder.setImageResource(R.drawable.new_iv_whatsapp)
             else
-                ibChatRunningOrder.setImageResource(R.drawable.new_iv_chat)
+                ibChatRunningOrder.setImageResource(R.drawable.user_chat)
 
             val binding = DataBindingUtil.bind<ItemRunningOderBinding>(holder.itemView)
             binding?.orderPaymentInfo = orders?.get(position)?.orderPaymentInfo

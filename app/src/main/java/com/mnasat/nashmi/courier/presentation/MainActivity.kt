@@ -22,6 +22,7 @@ import androidx.annotation.IdRes
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.GravityCompat
+import androidx.core.view.isVisible
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
@@ -1062,11 +1063,7 @@ open class MainActivity : BaseActivity(),
 
 
     fun showOrHideToolbar(show: Boolean) {
-        if (show)
-            appToolbar?.visibility = View.VISIBLE
-        else
-            appToolbar?.visibility = View.GONE
-
+            appToolbar?.isVisible = show
     }
 
     fun showOrHideNotificationButton(isShow: Boolean) {

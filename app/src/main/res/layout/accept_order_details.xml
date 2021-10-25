@@ -179,8 +179,8 @@
 
                                     <ImageView
                                         android:id="@+id/civStoreImage"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
+                                        android:layout_width="45dp"
+                                        android:layout_height="45dp"
                                         android:minWidth="@dimen/_30sdp"
                                         android:minHeight="@dimen/_30sdp"
                                         android:src="@drawable/bitmap_store_new"
@@ -327,7 +327,6 @@
                                 <LinearLayout
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-
                                     android:background="@drawable/ic_rectangle_cost"
                                     android:gravity="center"
                                     android:orientation="vertical"
@@ -340,7 +339,6 @@
                                         android:layout_height="wrap_content"
                                         android:layout_marginTop="-6dp"
                                         android:padding="0dp"
-
                                         android:text="2.5"
                                         android:textColor="@color/outer_space"
                                         android:textSize="24sp"
@@ -348,7 +346,6 @@
 
                                     <TextView
                                         android:layout_width="wrap_content"
-
                                         android:layout_height="wrap_content"
                                         android:layout_marginTop="-6dp"
                                         android:layout_marginBottom="6dp"

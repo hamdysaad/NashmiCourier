@@ -1,15 +1,11 @@
 package com.mnasat.nashmi.courier.presentation.orders.orderacceptence
 
 import android.annotation.SuppressLint
-import android.location.Location
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.lifecycle.Observer
-import androidx.lifecycle.asFlow
-import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
@@ -19,12 +15,14 @@ import com.bumptech.glide.Glide
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityAcceptOrderBinding
-import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.disableacceptorder.DisallowedToAcceptOrderDialog
 import com.mnasat.nashmi.courier.presentation.home.map.MapOrderDetailsViewModel
-import com.mnasat.nashmi.courier.presentation.models.*
+import com.mnasat.nashmi.courier.presentation.models.CustomOrderItemHandler
+import com.mnasat.nashmi.courier.presentation.models.OrderItemModel
+import com.mnasat.nashmi.courier.presentation.models.OrderModel
+import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.orderdetails.OrderDetailsViewModel
 import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderDetailsAdapter
@@ -35,18 +33,10 @@ import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.presentation.wallet.chargewallet.CourierChargeWalletActivity
 import kotlinx.android.synthetic.main.accept_order_details.*
 import kotlinx.android.synthetic.main.activity_accept_order.*
-import kotlinx.android.synthetic.main.activity_accept_order.extraStoreContainerHome
-import kotlinx.android.synthetic.main.activity_accept_order.orderItemsContainer
-import kotlinx.android.synthetic.main.activity_accept_order.rvOrderItems
-import kotlinx.android.synthetic.main.activity_accept_order.tvLocationName
 import kotlinx.android.synthetic.main.faq_parent.*
-import kotlinx.android.synthetic.main.layout_order_price_range.*
 import kotlinx.android.synthetic.main.order_payment_info.*
-import kotlinx.android.synthetic.main.order_payment_info.view.*
-import kotlinx.coroutines.flow.collectLatest
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
-import timber.log.Timber
 import java.util.*
 
 
@@ -62,27 +52,29 @@ class AcceptOrderFragment : BaseFragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        (activity as MainActivity).showOrHideToolbar(false)
         val orderId = arguments?.getString(ORDER_ID_LIST_QUEUE)
         orderId?.let { orderDetailsViewModel.getOrderDetails(it) }
+        detectCurrentLocation()
         initMap()
         listenObserver()
         listenClicksListeners()
     }
 
     private fun listenClicksListeners() {
-        btnAccept.setOnClickListener{
-            orderDetailsViewModel.onAcceptOrder()?.observe(viewLifecycleOwner,{
-                onOrderAccepted(it)
-            })
+        btnAccept.setOnClickListener {
+            acceptOrder()
         }
 
-//        btnReject.setOnClickListener{
-//            orderDetailsViewModel.onAcceptOrder()?.observe(viewLifecycleOwner,{
-//                onOrderAccepted(it)
-//            })
-//        }
-    }
+        btnReject.setOnClickListener {
+            dismissOrderView()
+        }
 
+        back.setOnClickListener {
+            dismissOrderView()
+        }
+
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -94,14 +86,8 @@ class AcceptOrderFragment : BaseFragment() {
     }
 
     private fun listenObserver() {
-        mapOrderDetailsViewModel.removedFromQueueLiveData.observe(
-            viewLifecycleOwner,
-            Observer { removedOrderId ->
-                removedOrderId ?: return@Observer
-                detectCurrentLocation()
-            })
 
-        orderDetailsViewModel.orderDetailsResult.observeForever { result ->
+        orderDetailsViewModel.orderDetailsResult.observe(viewLifecycleOwner, { result ->
             when (result.status) {
                 Status.SUCCESS -> {
                     hideDialogLoading()
@@ -109,32 +95,49 @@ class AcceptOrderFragment : BaseFragment() {
                 }
                 Status.ERROR -> {
                     hideDialogLoading()
-                    result.message?.let { doToast(requireContext(), it, Toast.LENGTH_SHORT) }
+                    dismissOrderView()
+                    doToast(
+                        requireContext(),
+                        getText(R.string.orderNotFound).toString(),
+                        Toast.LENGTH_SHORT
+                    )
                 }
                 Status.LOADING -> {
                     showDialogLoading()
                 }
             }
-        }
+        })
 
-        orderDetailsViewModel.orderedCanceled.observe(viewLifecycleOwner,{
+        orderDetailsViewModel.orderedCanceled.observe(viewLifecycleOwner, {
             if (it == orderDetailsViewModel.orderDetails?.id) {
                 dismissOrderView()
-                doToast(requireContext(),getText(R.string.order_cancelled).toString(),Toast.LENGTH_SHORT)
+                doToast(
+                    requireContext(),
+                    getText(R.string.order_cancelled).toString(),
+                    Toast.LENGTH_SHORT
+                )
             }
         })
 
-        orderDetailsViewModel.isStoreCanceled.observe(viewLifecycleOwner,{
+        orderDetailsViewModel.isStoreCanceled.observe(viewLifecycleOwner, {
             if (it == orderDetailsViewModel.orderDetails?.id) {
                 dismissOrderView()
-                doToast(requireContext(),getText(R.string.order_canceled_from_store).toString(),Toast.LENGTH_SHORT)
+                doToast(
+                    requireContext(),
+                    getText(R.string.order_canceled_from_store).toString(),
+                    Toast.LENGTH_SHORT
+                )
             }
         })
 
-        orderDetailsViewModel.closeOrderBySystem.observe(viewLifecycleOwner,{
+        orderDetailsViewModel.closeOrderBySystem.observe(viewLifecycleOwner, {
             if (it == orderDetailsViewModel.orderDetails?.id) {
                 dismissOrderView()
-                doToast(requireContext(),getText(R.string.order_cancelled_by_system).toString(),Toast.LENGTH_SHORT)
+                doToast(
+                    requireContext(),
+                    getText(R.string.order_cancelled_by_system).toString(),
+                    Toast.LENGTH_SHORT
+                )
             }
         })
 
@@ -164,13 +167,7 @@ class AcceptOrderFragment : BaseFragment() {
     private fun setOrderInfo(orderModel: OrderModel?) {
 
         orderModel ?: return
-
         acceptBinding.orderPaymentInfo = orderModel.orderPaymentInfo
-
-
-        (activity as MainActivity).setToolbarTitle(
-            orderModel.orderNumber ?: getText(R.string.app_name).toString()
-        )
         orderModel.orderPaymentInfo?.controlVisibilityContainers(
             cash_from_user_container, cash_to_store_container,
             estimated_cost_container, delimiter2
@@ -189,21 +186,29 @@ class AcceptOrderFragment : BaseFragment() {
         Glide.with(requireContext()).load(storeProfilePic).error(R.drawable.user_default)
             .into(civStoreImage)
 
+        shgardi_partner.text = orderModel.pickupGeoLocation ?: getText(R.string.app_name)
+        order_number.text = orderModel.orderNumber
+
         // todo handle for order merchant
         if (orderModel.orderType == OrderType.MERCHANT) {
             if (orderModel.deliveryFeeR == 0.0 && orderModel.distanceTimesR == 0.0) {
-                ll_pickup_distance.visibility = View.GONE
-                ll_integration_determined_later.visibility = View.VISIBLE
+                hidePickUpDistance()
             }
         }
 
         if (orderModel.orderType == OrderType.INTEGRATION) {
-            ll_pickup_distance.visibility = View.GONE
-            ll_integration_determined_later.visibility = View.VISIBLE
+            hidePickUpDistance()
         }
 
         tvAddressDistance?.text = orderModel.getFromCourierToStoreDistanceFormat(currentLatLng)
-        tvProductsCount?.text = (orderModel.items?.size?:0.plus(orderModel.extraItems?.size?:0)).toString().plus(" ").plus(getText(R.string.items).toString())
+        tvProductsCount?.text =
+            (orderModel.items?.size ?: 0.plus(orderModel.extraItems?.size ?: 0)).toString()
+                .plus(" ").plus(getText(R.string.items).toString())
+    }
+
+    private fun hidePickUpDistance() {
+        ll_pickup_distance.visibility = View.GONE
+        ll_integration_determined_later.visibility = View.VISIBLE
     }
 
     private fun setOrderItemsAdapters(orderModel: OrderModel?) {
@@ -283,15 +288,14 @@ class AcceptOrderFragment : BaseFragment() {
         getCurrentLocation { location ->
             location?.let {
                 currentLatLng = ShgardiLatLng(it.latitude, it.longitude)
-                updateMap()
             }
         }
     }
 
-
     private fun acceptOrder() {
-
-
+        orderDetailsViewModel.onAcceptOrder()?.observe(viewLifecycleOwner, {
+            onOrderAccepted(it)
+        })
     }
 
 
@@ -332,9 +336,7 @@ class AcceptOrderFragment : BaseFragment() {
 
 
     private fun addMarkers(orderModel: OrderModel?) {
-
         orderModel ?: return
-
         //store marker
         val storeLocation = ShgardiLatLng(
             orderModel.pickupLocation?.latitude ?: 0.0,
@@ -383,32 +385,6 @@ class AcceptOrderFragment : BaseFragment() {
                 map = iMyMap
                 map?.uiSettingsIsRotateGesturesEnabled = false
                 map?.uiSettingsIsCompassEnabled(false)
-                //setMapStyle(map, requireActivity())
-                try {
-                    viewLifecycleOwner.let {
-                        it.lifecycleScope.launchWhenStarted {
-                            mapOrderDetailsViewModel.currentLocation.asFlow()
-                                .collectLatest { location ->
-                                    try {
-                                        Timber.e("CollectingLocation ${location.toString()}")
-                                        if (!isAdded || isDetached) return@collectLatest
-                                        location?.let { location ->
-                                            currentLatLng =
-                                                ShgardiLatLng(location.latitude, location.longitude)
-                                            addMarker(
-                                                currentLatLng!!,
-                                                getText(R.string.you).toString(),
-                                                R.drawable.courier_default
-                                            )
-                                        }
-                                    } catch (e: Exception) {
-                                        e.printStackTrace()
-                                    }
-                                }
-                        }
-                    }
-                } catch (e: Exception) {
-                }
             }
         })
     }
@@ -417,4 +393,8 @@ class AcceptOrderFragment : BaseFragment() {
         get() = R.layout.activity_accept_order
 
 
+    override fun onDestroy() {
+        super.onDestroy()
+        (activity as MainActivity).showOrHideToolbar(true)
+    }
 }

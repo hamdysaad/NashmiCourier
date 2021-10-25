@@ -7,13 +7,13 @@ import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.databinding.NewItemQueueOrderBinding
+import com.mnasat.nashmi.courier.databinding.ItemQueueOrderBinding
 import com.mnasat.nashmi.courier.presentation.base.AppBaseRVAdapter
 import com.mnasat.nashmi.courier.presentation.base.BaseRVAdapter
 import com.mnasat.nashmi.courier.presentation.home.map.LocationDeterminedLaterDialog
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderType
-import kotlinx.android.synthetic.main.new_item_queue_order.view.*
+import kotlinx.android.synthetic.main.item_queue_order.view.*
 import kotlinx.android.synthetic.main.order_payment_info.view.*
 
 class OrderPanelAdapter(
@@ -21,17 +21,17 @@ class OrderPanelAdapter(
     var currentLatLng: Location?,
     val refresh: () -> Unit,
     val onItemClick: ((OrderModel?) -> Unit)? = null
-) : AppBaseRVAdapter<OrderModel?, NewItemQueueOrderBinding>(mContext) {
+) : AppBaseRVAdapter<OrderModel?, ItemQueueOrderBinding>(mContext) {
 
 
     override val emptylayout: Int
         get() = R.layout.layout_no_orders_queue
 
     override val itemLayoutRes: Int
-        get() = R.layout.new_item_queue_order
+        get() = R.layout.item_queue_order
 
     override fun bindDataViewHolder(
-        binding: NewItemQueueOrderBinding?,
+        binding: ItemQueueOrderBinding?,
         item: OrderModel?,
         position: Int
     ) {
