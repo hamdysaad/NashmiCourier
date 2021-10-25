@@ -5,7 +5,6 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
@@ -30,7 +29,6 @@ import kotlinx.android.synthetic.main.final_activity_new_order_process.*
 import kotlinx.android.synthetic.main.order_process_details.*
 import kotlinx.coroutines.flow.collectLatest
 import org.koin.androidx.viewmodel.ext.android.viewModel
-import timber.log.Timber
 
 class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcessBinding>() {
     var dialog: NewOrderProcessBottomSheet? = null
@@ -62,7 +60,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
             if (checkOrderIsNull())
                 return@observe
 
-            if(map == null)
+            if (map == null)
                 initMap()
 
             if (dialog == null)
@@ -139,76 +137,73 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     }
 
     private fun addMarkersAndAnimate() {
-        getCurrentLocation { location ->
+        try{
+            getCurrentLocation { location ->
 
-            location ?: return@getCurrentLocation
+                location ?: return@getCurrentLocation
 
-            val myLatLng = ShgardiLatLng(
-                location.latitude ?: 0.0, location.longitude ?: 0.0
-            )
-            val markerOptions = ShgardiMarketOption().position(
-                myLatLng
-            )
-            markerOptions.title(getString(R.string.you))
-            markerOptions.icon(
-                R.drawable.ic_shgardi_current_location,
-                this@NewOrderProcessActivity
-            )
-            map?.addMarker(markerOptions)
-            map?.animateCamera(myLatLng, 13f)
-
-
-            if (!isShgardiLatLngEmpty(
-                    ShgardiLatLng(
-                        orderModel?.pickupLocation?.latitude ?: 0.0,
-                        orderModel?.pickupLocation?.longitude ?: 0.0
-                    )
+                val myLatLng = ShgardiLatLng(
+                    location.latitude ?: 0.0, location.longitude ?: 0.0
                 )
-            ) {
-                val markerOptions2 = ShgardiMarketOption().position(
-                    ShgardiLatLng(
-                        orderModel?.pickupLocation?.latitude ?: 0.0,
-                        orderModel?.pickupLocation?.longitude ?: 0.0
-                    )
+                val markerOptions = ShgardiMarketOption().position(
+                    myLatLng
                 )
-                markerOptions2.title(getString(R.string.pick_up))
-                markerOptions2.icon(
-                    if (orderModel?.orderType == OrderType.INTEGRATION)
-                        R.drawable.bask
-                    else
-                        R.drawable.bitmap_store_new,
+                markerOptions.title(getString(R.string.you))
+                markerOptions.icon(
+                    R.drawable.ic_shgardi_current_location,
                     this@NewOrderProcessActivity
                 )
-                map?.addMarker(markerOptions2)
+                map?.addMarker(markerOptions)
+                map?.animateCamera(myLatLng, 13f)
 
-            }
 
-            if (!isShgardiLatLngEmpty(
-                    ShgardiLatLng(
-                        orderModel?.dropOffLocation?.latitude ?: 0.0,
-                        orderModel?.dropOffLocation?.longitude ?: 0.0
+                val pickupLatLng = ShgardiLatLng(
+                    orderModel?.pickupLocation?.latitude ?: 0.0,
+                    orderModel?.pickupLocation?.longitude ?: 0.0
+                )
+
+                if (!isShgardiLatLngEmpty(pickupLatLng)) {
+                    val markerOptions2 = ShgardiMarketOption().position(pickupLatLng)
+                    markerOptions2.title(getString(R.string.pick_up))
+                    markerOptions2.icon(
+                        if (orderModel?.orderType == OrderType.INTEGRATION)
+                            R.drawable.bask
+                        else
+                            R.drawable.bitmap_store_new,
+                        this@NewOrderProcessActivity
                     )
-                )
-            ) {
-                val markerOptions3 = ShgardiMarketOption().position(
-                    ShgardiLatLng(
-                        orderModel?.dropOffLocation?.latitude ?: 0.0,
-                        orderModel?.dropOffLocation?.longitude ?: 0.0
-                    )
-                )
-                markerOptions3.title(getString(R.string.drop_off))
-                markerOptions3.icon(
-                    R.drawable.bitmap_user,
-                    this@NewOrderProcessActivity
-                )
+                    map?.addMarker(markerOptions2)
 
-                try {
-                    map?.addMarker(markerOptions3)
-                } catch (e: Exception) {
-                    e.printStackTrace()
                 }
-            }
 
+                val dropOffLatLng = ShgardiLatLng(
+                    orderModel?.dropOffLocation?.latitude ?: 0.0,
+                    orderModel?.dropOffLocation?.longitude ?: 0.0
+                )
+
+                if (!isShgardiLatLngEmpty(dropOffLatLng)) {
+                    val markerOptions3 = ShgardiMarketOption().position(
+                        dropOffLatLng
+                    )
+                    markerOptions3.title(getString(R.string.drop_off))
+                    markerOptions3.icon(
+                        R.drawable.bitmap_user,
+                        this@NewOrderProcessActivity
+                    )
+
+                    try {
+                        map?.addMarker(markerOptions3)
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
+                }
+
+                map?.setCameraPosition(arrayListOf(myLatLng, pickupLatLng, dropOffLatLng), true)
+
+
+            }
+        }catch (e : Exception){
+            e.printStackTrace()
         }
     }
 
@@ -322,7 +317,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         }
     }
 
-     fun navigateToChat() {
+    fun navigateToChat() {
 
         checkInternetConnection {
 
@@ -496,7 +491,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         //todo
     }
 
-    fun callUser(){
+    fun callUser() {
         DialogHandler.showCallUserDialog(orderModel?.buyerInfo, this@NewOrderProcessActivity)
     }
 
