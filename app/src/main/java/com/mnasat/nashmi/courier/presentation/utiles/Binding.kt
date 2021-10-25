@@ -30,6 +30,6 @@ fun loadImage(view: ImageView, url: String?) {
 @BindingAdapter("handleOrderStep")
 fun handleOrderSteps(view: StepView, step: Int?) {
     view.go(
-        (step ?: 0) - 3, true
+        (step ?: 0) - 2, true
     )
 }
