@@ -886,6 +886,10 @@ open class MainActivity : BaseActivity(),
             View.INVISIBLE else ClPPReviewed?.visibility = View.INVISIBLE
 
 
+        GeneralConfig.instance?.hotlineAppearance?.let {
+            navigationView.menu.findItem(R.id.nav_call_us).setVisible(it)
+        }
+
     }
 
     private fun navigateToEitherUpdateOrProfileFragment() {
