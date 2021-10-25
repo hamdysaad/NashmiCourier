@@ -498,4 +498,8 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         //todo
     }
 
+    fun callUser(){
+        DialogHandler.showCallUserDialog(orderModel?.buyerInfo, this@NewOrderProcessActivity)
+    }
+
 }

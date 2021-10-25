@@ -1646,7 +1646,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     private fun showDialogCall(user: BuyerInfoModel?) {
 
         try {
-            val callDialog = InfoDialog(this)
+            val callDialog = InfoDialog()
             callDialog.user = user
             callDialog.showDialog(requireContext(), object : InfoDialog.UserDialogListener {
                 override fun onDialogDismissed() {

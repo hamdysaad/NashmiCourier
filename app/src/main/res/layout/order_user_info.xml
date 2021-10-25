@@ -85,6 +85,7 @@
             android:id="@+id/ibCallRunningOrder"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:onClick="@{()-> activity.callUser()}"
             android:layout_marginEnd="5dp"
             android:contentDescription="@null"
             android:paddingBottom="5dp"

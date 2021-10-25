@@ -1,10 +1,14 @@
 package com.mnasat.nashmi.courier.clean.presentation.order_process.handlers
 
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.content.Context
 import com.mnasat.nashmi.courier.presentation.cancelorder.CancelOrderDialog
+import com.mnasat.nashmi.courier.presentation.dialog.InfoDialog
 import com.mnasat.nashmi.courier.presentation.dialog.OrderAlertConfirmOrderDialog
+import com.mnasat.nashmi.courier.presentation.models.BuyerInfoModel
 import com.mnasat.nashmi.courier.presentation.models.OrderCancelReason
+import com.mnasat.nashmi.courier.presentation.utiles.makeCall
 
 @SuppressLint("StaticFieldLeak")
 object DialogHandler {
@@ -42,5 +46,25 @@ object DialogHandler {
                 }
             }, orderType, orderStatus
         )
+    }
+
+    fun showCallUserDialog(user: BuyerInfoModel?, activity: Activity) {
+
+        try {
+            val callDialog = InfoDialog()
+            callDialog.user = user
+            callDialog.showDialog(activity, object : InfoDialog.UserDialogListener {
+                override fun onDialogDismissed() {
+                }
+
+                override fun onDialogConfirmed(phoneNumber: String) {
+                    makeCall(activity, phoneNumber)
+                }
+            })
+        } catch (ex: Exception) {
+            ex.printStackTrace()
+        }
+
+
     }
 }
