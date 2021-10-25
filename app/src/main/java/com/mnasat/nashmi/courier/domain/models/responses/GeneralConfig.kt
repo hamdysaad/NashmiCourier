@@ -52,6 +52,9 @@ class GeneralConfig {
     @SerializedName("FoodRestriction")
     var foodRestriction: Boolean? =  false
 
+    @SerializedName("EnableOrderCancelationForUser")
+    var enableCancel: Boolean? =  false
+
 
     val slogan: String?
         get() = (Gson().fromJson(

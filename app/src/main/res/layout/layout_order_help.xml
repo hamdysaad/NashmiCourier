@@ -4,6 +4,8 @@
 
     <data>
 
+        <import type="android.view.View" />
+
         <variable
             name="activity"
             type="com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity" />
@@ -74,10 +76,10 @@
                 android:layout_gravity="center"
                 android:layout_margin="10dp"
                 android:layout_weight="5"
-                android:onClick="@{()->activity.navigateToCustomerSupport()}"
                 android:background="@drawable/white_cornered_bg_10dp"
                 android:elevation="5dp"
                 android:gravity="center"
+                android:onClick="@{()->activity.navigateToCustomerSupport()}"
                 android:orientation="horizontal"
                 android:padding="7dp">
 
@@ -108,7 +110,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="10dp"
+
             android:orientation="horizontal"
+            android:visibility="@{!activity.orderModel.enableCancelFromGeneralConfig() &amp;&amp; !activity.orderModel.enableComplaintFromGeneralConfig()  ? View.GONE : View.VISIBLE}"
             android:weightSum="10">
 
 
@@ -123,7 +127,8 @@
                 android:gravity="center"
                 android:onClick="@{() ->activity.cancelOrder() }"
                 android:orientation="horizontal"
-                android:padding="7dp">
+                android:padding="7dp"
+                android:visibility="@{activity.orderModel.enableCancelFromGeneralConfig() ? View.VISIBLE : View.GONE  }">
 
                 <androidx.appcompat.widget.AppCompatImageView
                     android:layout_width="wrap_content"
@@ -154,10 +159,12 @@
                 android:layout_weight="5"
                 android:background="@drawable/white_cornered_bg_10dp"
                 android:elevation="5dp"
-                android:onClick="@{() ->activity.navigateToComplaint() }"
                 android:gravity="center"
+
+                android:onClick="@{() ->activity.navigateToComplaint() }"
                 android:orientation="horizontal"
-                android:padding="7dp">
+                android:padding="7dp"
+                android:visibility="@{activity.orderModel.enableComplaintFromGeneralConfig() ? View.VISIBLE:  View.GONE }">
 
                 <androidx.appcompat.widget.AppCompatImageView
                     android:layout_width="wrap_content"

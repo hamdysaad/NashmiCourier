@@ -9,6 +9,7 @@ import android.widget.TextView
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.google.gson.annotations.SerializedName
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.models.responses.OrderPaymentInfo
 import com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum
 import com.mnasat.nashmi.courier.presentation.utiles.PriceRanges.RangeA
@@ -358,6 +359,11 @@ open class OrderModel(
     open fun getOrderTitle(context: Context) = pickupLocationDetails
 
     open fun needInvoice() = false
+
+    open fun enableCancelFromGeneralConfig() = GeneralConfig.instance?.enableCancel
+
+
+    open fun enableComplaintFromGeneralConfig() = GeneralConfig.instance?.compensationFeature
 
     open fun shouldUploadInvoice() = needInvoice() && orderStatus == OrderStatus.PICKING_UP
 
