@@ -52,7 +52,7 @@ class NewOrderProcessBottomSheet(
 
         dialog?.behavior?.state = BottomSheetBehavior.STATE_EXPANDED
 
-        dialog?.behavior?.peekHeight = (getScreenHeight() * 0.3).toInt()
+        dialog?.behavior?.peekHeight = (getScreenHeight() * 0.35).toInt()
 
 
         dialog?.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
