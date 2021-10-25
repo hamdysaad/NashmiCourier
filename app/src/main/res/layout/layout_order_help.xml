@@ -125,6 +125,8 @@
                 android:background="@drawable/white_cornered_bg_10dp"
                 android:elevation="5dp"
                 android:gravity="center"
+                android:clickable="@{!activity.orderModel.hideCancelOrder()}"
+                android:focusable="@{!activity.orderModel.hideCancelOrder()}"
                 android:onClick="@{() ->activity.cancelOrder() }"
                 android:orientation="horizontal"
                 android:padding="7dp"
