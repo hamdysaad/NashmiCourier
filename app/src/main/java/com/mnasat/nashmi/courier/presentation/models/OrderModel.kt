@@ -336,8 +336,6 @@ open class OrderModel(
             }
         }
     }
-}
-
 
     @JvmName("getOrderPaymentInfo1")
     fun getOrderPaymentInfo() : OrderPaymentInfo
