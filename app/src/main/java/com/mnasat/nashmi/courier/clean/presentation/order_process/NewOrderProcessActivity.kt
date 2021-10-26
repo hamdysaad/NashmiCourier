@@ -191,7 +191,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                     }
                 }
 
-                map?.setCameraPosition(arrayListOf(myLatLng, pickupLatLng, dropOffLatLng), true)
+                //map?.setCameraPosition(arrayListOf(myLatLng, pickupLatLng, dropOffLatLng), true)
 
 
             }
