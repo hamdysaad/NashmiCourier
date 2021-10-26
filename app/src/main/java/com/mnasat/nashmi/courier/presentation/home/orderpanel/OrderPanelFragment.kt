@@ -4,8 +4,7 @@ package com.mnasat.nashmi.courier.presentation.home.orderpanel
 import android.content.Context
 import android.location.Location
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
+import android.util.Log
 import android.view.View
 import androidx.activity.addCallback
 import androidx.lifecycle.LiveData
@@ -17,7 +16,6 @@ import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.ToastUtils
-import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentOrderPanelBinding
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
@@ -28,7 +26,6 @@ import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.ListItemsUtils
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.HIGHEST_PRICE
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.NEARBY
-import com.mnasat.nashmi.courier.presentation.utiles.VibrationUtils
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.ui.multiple.other.setTapsBackground
 import kotlinx.android.synthetic.main.fragment_order_panel.*
@@ -82,6 +79,8 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
     private fun initSwitchState() {
         runningOrderVM.getRunningOrdersLd().observe(viewLifecycleOwner) {
+            Log.e("orderPanel", "getRunningOrdersLd")
+
 
             when (it.status) {
 
@@ -91,6 +90,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
                 Status.SUCCESS -> {
                     val canChangeState = it.data?.response.isNullOrEmpty()
                     binding.toggleSwitch.isEnabled = canChangeState
+                    updateNotConnectedText()
                 }
 
                 else -> ToastUtils.showErrorToast(
@@ -118,7 +118,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
             when (it.status) {
 
                 Status.SUCCESS -> {
-                    onToggleSwitchChecked(it.data ?: false)
+                    onToggleSwitchChanged(it.data ?: false)
                 }
 
                 else -> {
@@ -126,55 +126,14 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
             }
         })
 
-        toggleSwitch?.setOnClickListener {
-            val isOn = !(toggleSwitch?.isOn ?: false)
-            onChangeDriverState(isOn)
-        }
-
         toggleSwitch?.setOnToggledListener { _, isOn ->
-            onToggleSwitchChecked(isOn)
+            changeDriverStatus(isOn)
         }
 
     }
 
-    private fun onChangeDriverState(isOn: Boolean) {
-
-        if (!isOn) {
-
-            runningOrderVM.getRunningOrdersLd().observe(viewLifecycleOwner) {
-
-                when (it.status) {
-
-
-                    Status.LOADING -> {
-                    }
-
-                    Status.SUCCESS -> {
-                        switchConnect(!it.data?.response.isNullOrEmpty(), isOn)
-                        updateNotConnectedText(isOn)
-                    }
-
-                    else -> ToastUtils.showErrorToast(
-                        requireActivity(), it.message
-                            ?: getString(R.string.anErrorOccured)
-                    )
-                }
-            }
-        } else if (profilePref.getUserInfo().isActivated == false || profilePref.newUserWaitForReview == true) {
-
-            val activity = activity
-
-            if (activity is MainActivity) {
-                activity.showWaitingForReviewDialog()
-            }
-
-            Handler(Looper.getMainLooper()).postDelayed({ onToggleSwitchChecked(false) }, 1000)
-
-        } else
-            switchConnect(false, isOn)
-    }
-
-    private fun updateNotConnectedText(isOnline: Boolean) {
+    private fun updateNotConnectedText(isOnline: Boolean = true) {
+        Log.e("orderPanel", "updateNotConnectedText")
         if (!isOnline) {
             binding.tvNotConnected.text = getString(R.string.you_cant_receive_orders)
             return
@@ -185,16 +144,10 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
             getString(R.string.you_cant_do_that)
     }
 
-    private fun onToggleSwitchChecked(isOn: Boolean) {
-        checkOnlineStatus(isOn)
-        VibrationUtils.playVibrationTick(requireContext(), 75)
-        toggleSwitch?.isOn = isOn
-    }
-
-
-    private fun checkOnlineStatus(isOnline: Boolean) {
-        updateNotConnectedText(isOnline)
-        when (isOnline) {
+    private fun onToggleSwitchChanged(isOn: Boolean) {
+        Log.e("orderPanel", "onToggleSwitchChecked")
+        updateNotConnectedText(isOn)
+        when (isOn) {
             false -> {
                 showNotConnected()
             }
@@ -203,31 +156,17 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
                 visibleOrderList()
             }
         }
-
     }
 
-    private fun changeDriverState(isOn: Boolean) {
+
+    private fun changeDriverStatus(isOn: Boolean) {
+        Log.e("orderPanel", "changeDriverState")
+
         orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
             isOnline = isOn
             latitude = currentLatLng?.latitude
             longitude = currentLatLng?.longitude
         })
-    }
-
-    private fun switchConnect(hasOrder: Boolean, isOn: Boolean) {
-
-        if (hasOrder) {
-            doToast(requireContext(), getString(R.string.you_have_running_order))
-            Handler(Looper.getMainLooper()).postDelayed({ onToggleSwitchChecked(true) }, 400)
-            if (currentLatLng == null) {
-                doToast(requireContext(), getString(R.string.open_gps))
-                return
-            }
-
-
-        } else {
-            changeDriverState(isOn)
-        }
     }
 
     private fun initQueueAdapter() {
@@ -323,6 +262,9 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         if (switchToOnlineJob?.isActive == true)
             return
 
+        if (!isResumed)
+            return
+
         switchToOnlineJob = lifecycleScope.launch {
             binding.orderPanelCotainer.let {
                 it.removeAllViews()
@@ -351,7 +293,6 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
         }
     }
-
 
     private fun addListeners() {
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
@@ -385,7 +326,6 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
             )
         }
     }
-
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
