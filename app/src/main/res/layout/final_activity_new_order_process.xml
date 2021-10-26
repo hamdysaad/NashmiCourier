@@ -64,26 +64,42 @@
             android:textSize="15sp"
             android:textStyle="bold" />
 
+        <View
+            android:layout_marginTop="15dp"
+            android:background="@color/grey"
+            android:layout_width="match_parent"
+            android:layout_height="0.35dp"/>
         <include
             layout="@layout/order_payment_info"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
             app:orderPaymentInfo="@{viewModel.getOrderPaymentInfo()}" />
-
+        <View
+            android:layout_marginTop="5dp"
+            android:background="@color/grey"
+            android:layout_width="match_parent"
+            android:layout_height="0.35dp"/>
         <include
             layout="@layout/order_user_info"
             app:activity="@{activity}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:model="@{viewModel.getOrderUserInfo()}" />
-
+        <View
+            android:layout_marginTop="5dp"
+            android:background="@color/grey"
+            android:layout_width="match_parent"
+            android:layout_height="0.35dp"/>
         <include
             layout="@layout/layout_order_controllers"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:activity="@{activity}" />
-
+        <View
+            android:layout_marginTop="5dp"
+            android:background="@color/grey"
+            android:layout_width="match_parent"
+            android:layout_height="0.35dp"/>
         <include
             layout="@layout/layout_order_help"
             android:layout_width="match_parent"
