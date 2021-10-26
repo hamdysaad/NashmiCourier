@@ -6,8 +6,13 @@
         <entry key="../../.gradle/caches/transforms-2/files-2.1/71800ad9bab84f20cb9d85cdb3e0a66a/jetified-shgardibase-v4.7.13/res/drawable/white_cornered_bg_10dp.xml" value="0.35185185185185186" />
         <entry key="../../.gradle/caches/transforms-2/files-2.1/71800ad9bab84f20cb9d85cdb3e0a66a/jetified-shgardibase-v4.7.13/res/layout/activity_container.xml" value="0.34270833333333334" />
         <entry key="app/src/main/res/drawable/bg_outrageous_orange_10.xml" value="1.23125" />
+        <entry key="app/src/main/res/drawable/btn_cancel_disabled_bg_10_grey.xml" value="0.35185185185185186" />
+        <entry key="app/src/main/res/drawable/btn_cancel_selector.xml" value="0.35185185185185186" />
+        <entry key="app/src/main/res/drawable/button_disabled_rounded_corner.xml" value="0.35185185185185186" />
         <entry key="app/src/main/res/drawable/button_selector_confirm_location.xml" value="0.35185185185185186" />
+        <entry key="app/src/main/res/drawable/button_selector_confirm_location_extra_rounded.xml" value="0.35185185185185186" />
         <entry key="app/src/main/res/drawable/corened_white_bg.xml" value="0.35333333333333333" />
+        <entry key="app/src/main/res/drawable/custom_selector_button_yellow.xml" value="0.35185185185185186" />
         <entry key="app/src/main/res/drawable/order_process_orange_header.xml" value="0.35333333333333333" />
         <entry key="app/src/main/res/drawable/order_process_yellow_10.xml" value="0.35333333333333333" />
         <entry key="app/src/main/res/drawable/placeholder_order_image.xml" value="0.35333333333333333" />
