@@ -261,9 +261,7 @@ private fun SignalRService.invoiceIssuedUpdated() {
 
 private fun SignalRService.closeOrderBySystem() {
     subscribe<Any>(SocketMethodListener.CLOSE_ORDER_BY_SYSTEM.method, Action1 {
-
         Timber.e("$SOCKET_TAG ${SocketMethodListener.CLOSE_ORDER_BY_SYSTEM.method} listener=$it")
-
         try {
             if (it is String) {
                 closeOrderBySystem.postValue(it)

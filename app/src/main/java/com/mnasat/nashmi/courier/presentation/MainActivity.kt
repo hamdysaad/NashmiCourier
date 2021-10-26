@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.location.Location
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -19,6 +20,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.annotation.IdRes
+import androidx.annotation.RequiresApi
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.GravityCompat
@@ -176,6 +178,7 @@ open class MainActivity : BaseActivity(),
     var clNameHeader: ConstraintLayout? = null
     var badge_update: ImageBadgeView? = null
 
+
     private val navigationListener =
         NavController.OnDestinationChangedListener { controller, destination, arguments ->
             tvCustomToolbarText.text = destination.label.toString()
@@ -206,11 +209,14 @@ open class MainActivity : BaseActivity(),
                 ibNotification.visibility = View.VISIBLE
         }
 
+    @RequiresApi(Build.VERSION_CODES.M)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         user = profilePref.getUserInfo()
 
+        val window = this.window
+        window.statusBarColor = getColor(R.color.white)
         loadInitialAPI()
 
         checkIfUserActivated()

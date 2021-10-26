@@ -14,7 +14,7 @@ import base.shgardi.basestructure.image_url.imageIdentityURL
 import com.bumptech.glide.Glide
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.databinding.ActivityAcceptOrderBinding
+import com.mnasat.nashmi.courier.databinding.FragmentAcceptOrderBinding
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.disableacceptorder.DisallowedToAcceptOrderDialog
@@ -32,8 +32,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.checkInternet
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.presentation.wallet.chargewallet.CourierChargeWalletActivity
 import kotlinx.android.synthetic.main.accept_order_details.*
-import kotlinx.android.synthetic.main.activity_accept_order.*
-import kotlinx.android.synthetic.main.faq_parent.*
+import kotlinx.android.synthetic.main.fragment_accept_order.*
 import kotlinx.android.synthetic.main.order_payment_info.*
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -46,7 +45,7 @@ class AcceptOrderFragment : BaseFragment() {
     val mapOrderDetailsViewModel by sharedViewModel<MapOrderDetailsViewModel>()
     private var currentLatLng: ShgardiLatLng? = null
     val orderDetailsViewModel: OrderDetailsViewModel by viewModel()
-    lateinit var acceptBinding: ActivityAcceptOrderBinding
+    lateinit var acceptBinding: FragmentAcceptOrderBinding
     private var sheetBehavior: BottomSheetBehavior<*>? = null
 
 
@@ -89,7 +88,7 @@ class AcceptOrderFragment : BaseFragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        acceptBinding = ActivityAcceptOrderBinding.inflate(layoutInflater)
+        acceptBinding = FragmentAcceptOrderBinding.inflate(layoutInflater)
         return acceptBinding.root
     }
 
@@ -263,6 +262,7 @@ class AcceptOrderFragment : BaseFragment() {
 
     }
 
+
     @SuppressLint("SetTextI18n")
     private fun updateDistances(orderModel: OrderModel?) {
         currentLatLng ?: return
@@ -331,17 +331,17 @@ class AcceptOrderFragment : BaseFragment() {
         orderModel ?: return
 
         // courier marker
-            addMarker(
-                currentLatLng!!,
-                getString(R.string.you),
-                R.drawable.ic_shgardi_current_location
-            )
-            map?.animateCamera(
-                ShgardiLatLng(
-                    currentLatLng?.latitude!!,
-                    currentLatLng?.longitude!!
-                ), 13f
-            )
+        addMarker(
+            currentLatLng!!,
+            getString(R.string.you),
+            R.drawable.ic_shgardi_current_location
+        )
+        map?.animateCamera(
+            ShgardiLatLng(
+                currentLatLng?.latitude!!,
+                currentLatLng?.longitude!!
+            ), 13f
+        )
 
         //store marker
         val storeLocation = ShgardiLatLng(
@@ -397,7 +397,7 @@ class AcceptOrderFragment : BaseFragment() {
     }
 
     override val layoutRes: Int
-        get() = R.layout.activity_accept_order
+        get() = R.layout.fragment_accept_order
 
 
     override fun onDestroy() {

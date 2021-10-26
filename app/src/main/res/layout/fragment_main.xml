@@ -38,7 +38,8 @@
                 app:textSize="14sp"
                 app:strokeWidth="1dp"
                 app:textVerticalPadding="6dp"
-                app:unSelectedStrokeColor="@color/white_smok3"
+                app:unSelectedBackgroundColor="@color/white_smoke2"
+                app:unSelectedStrokeColor="@color/white"
                 app:unSelectedTextColor="@color/black" />
 
             <androidx.viewpager.widget.ViewPager
