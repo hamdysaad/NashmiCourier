@@ -39,7 +39,8 @@ class NewOrderProcessViewModel(
     private val isStoreCanceled = signalRService.storeOrderCanceled.distinctUntilChanged()
     private val closeOrderBySystem = signalRService.closeOrderBySystem.distinctUntilChanged()
     private val isPaidConfirmation = signalRService.userOrderPaidConfirmation.distinctUntilChanged()
-   private val paymentMethodUpdated =  signalRService.userOrderPaymentTypeUpdated.distinctUntilChanged()
+    private val paymentMethodUpdated =
+        signalRService.userOrderPaymentTypeUpdated.distinctUntilChanged()
 
     val orderModelLD = MutableLiveData<OrderModel?>()
 
@@ -48,10 +49,10 @@ class NewOrderProcessViewModel(
 
     var job: Job? = null
 
-    val userPaidConfirmationObserver = Observer<JsonObject?> {
+    private val userPaidConfirmationObserver = Observer<JsonObject?> {
         it ?: return@Observer
 
-        val isSameOrder = it?.getAsJsonPrimitive("orderId")?.asString?.toString()
+        val isSameOrder = it.getAsJsonPrimitive("orderId")?.asString?.toString()
             .equals(orderModelLD.value?.id)
 
         if (isSameOrder) {
@@ -62,7 +63,7 @@ class NewOrderProcessViewModel(
 
     }
 
-    val storePickupConfirmationObserver = Observer<String?> {
+    private val storePickupConfirmationObserver = Observer<String?> {
         it ?: return@Observer
         Timber.e("NewOrderProcessViewModel fired storePickupConfirmationListener")
         getOrderDetails(orderModelLD.value?.id.orEmpty())
@@ -70,12 +71,12 @@ class NewOrderProcessViewModel(
         signalRService.storePickupConfirmation.value = null
     }
 
-    val orderStatusUpdateObserver = Observer<Resource<OrderModel?>> {
+    private val orderStatusUpdateObserver = Observer<Resource<OrderModel?>> {
         it ?: return@Observer
         Timber.e("NewOrderProcessViewModel fired orderStatusUpdated")
 
         if (it.data?.orderUpdateBySupport == true)
-            it?.data?.orderUpdateBySupport = false
+            it.data?.orderUpdateBySupport = false
 
         if (it.data?.isOrderCompleted() == true) {
             viewModelScope.launch {
@@ -90,7 +91,7 @@ class NewOrderProcessViewModel(
 
     }
 
-    val storeNotConfirmedObserver = Observer<JsonObject?> {
+    private val storeNotConfirmedObserver = Observer<JsonObject?> {
         it ?: return@Observer
         Timber.e("NewOrderProcessViewModel fired storeNotConfirmedPickupListener")
         if (it["orderId"].asString == orderModelLD.value?.id)
@@ -101,7 +102,7 @@ class NewOrderProcessViewModel(
         signalRService.StoreNotConfirmedPickup.value = null
     }
 
-    val orderDropOffChangedObserver = Observer<String?> {
+    private val orderDropOffChangedObserver = Observer<String?> {
         it ?: return@Observer
         Timber.e("NewOrderProcessViewModel fired orderDropOffUpdated")
         if (it == orderModelLD.value?.id)
@@ -111,7 +112,7 @@ class NewOrderProcessViewModel(
     }
 
 
-    val driverChangedObserver = Observer<String?> {
+    private val driverChangedObserver = Observer<String?> {
         it ?: return@Observer
         Timber.e("NewOrderProcessViewModel fired isDriverChanged")
         if (orderModelLD.value?.id == it.orEmpty()) {
@@ -122,7 +123,7 @@ class NewOrderProcessViewModel(
         signalRService.driverChanged.value = null
     }
 
-    val orderCanceledObserver = Observer<String?> {
+    private val orderCanceledObserver = Observer<String?> {
         it ?: return@Observer
         Timber.e("NewOrderProcessViewModel fired isStoreCanceled")
         if (orderModelLD.value?.id == it.orEmpty()) {
@@ -161,17 +162,26 @@ class NewOrderProcessViewModel(
 
 
     fun getOrderDetails(orderId: String?) {
+        handleLoading(true)
         getOrderDetailsUseCase.invoke(orderId = orderId) {
             if (it?.updateOrderStatusIfInvoiceIssued() == true) {
                 viewModelScope.launch {
                     invokeOrderUpdateStatus().asFlow().collectLatest { orderRes ->
                         orderModelLD.value = mapOrderType(orderRes.data)
+                        handleLoading(false)
                     }
                 }
                 return@invoke
             }
+            handleLoading(false)
             orderModelLD.value = mapOrderType(it)
 
+        }
+    }
+
+    private fun handleLoading(isLoading: Boolean) {
+        viewModelScope.launch {
+            channel.send(OrderProcessEvent.HandleLoading(isLoading))
         }
     }
 
@@ -249,10 +259,11 @@ class NewOrderProcessViewModel(
         object OrderFinished : OrderProcessEvent()
         object StoreNotConfirmedPickup : OrderProcessEvent()
         object OrderCanceled : OrderProcessEvent()
+        class HandleLoading(val isLoading: Boolean) : OrderProcessEvent()
     }
 
 
-    fun getNextOrderStep(): Int? {
+    private fun getNextOrderStep(): Int? {
         if ((orderModelLD.value?.orderStatus
                 ?: 0) in OrderStatus.ASSIGNING_DRIVER..OrderStatus.DELIVERING
         ) {

@@ -106,6 +106,9 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                         doToast(this@NewOrderProcessActivity, getString(R.string.order_cancelled))
                         onBackPressed()
                     }
+                    is NewOrderProcessViewModel.OrderProcessEvent.HandleLoading -> {
+                        if(event.isLoading) showDialogLoading() else hideDialogLoading()
+                    }
                 }
             }
         }
