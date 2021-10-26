@@ -13,6 +13,7 @@ import com.mnasat.nashmi.courier.clean.domain.useCases.*
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
+import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import timber.log.Timber
 
@@ -25,16 +26,22 @@ class NewOrderProcessViewModel(
     private val signalRService: SignalRService
 ) : ViewModel() {
 
-    private val storePickupConfirmationListener = signalRService.storePickupConfirmation.distinctUntilChanged()
+
+    val timerJob = CoroutineScope(Dispatchers.IO)
+
+    private val storePickupConfirmationListener =
+        signalRService.storePickupConfirmation.distinctUntilChanged()
     private val orderStatusUpdateListener = signalRService.orderStatusUpdated.distinctUntilChanged()
-    private val storeNotConfirmedPickupListener = signalRService.StoreNotConfirmedPickup.distinctUntilChanged()
+    private val storeNotConfirmedPickupListener =
+        signalRService.StoreNotConfirmedPickup.distinctUntilChanged()
     private val orderDropOffUpdated = signalRService.orderDropOffUpdated.distinctUntilChanged()
     private val isDriverChanged = signalRService.driverChanged.distinctUntilChanged()
     private val isOrderCanceled = signalRService.orderedCanceled.distinctUntilChanged()
     private val isStoreCanceled = signalRService.storeOrderCanceled.distinctUntilChanged()
     private val closeOrderBySystem = signalRService.closeOrderBySystem.distinctUntilChanged()
     private val isPaidConfirmation = signalRService.userOrderPaidConfirmation.distinctUntilChanged()
-    private val paymentMethodUpdated = signalRService.userOrderPaymentTypeUpdated.distinctUntilChanged()
+    private val paymentMethodUpdated =
+        signalRService.userOrderPaymentTypeUpdated.distinctUntilChanged()
 
     val orderModelLD = MutableLiveData<OrderModel?>()
 
@@ -66,13 +73,17 @@ class NewOrderProcessViewModel(
         it ?: return@Observer
         Timber.e("NewOrderProcessViewModel fired orderStatusUpdated")
 
-        if (it.data?.orderUpdateBySupport == true)
-            it.data?.orderUpdateBySupport = false
-
 
         val isSameOrder = it.data?.id.equals(orderModelLD.value?.id)
 
         if (!isSameOrder) return@Observer
+
+        timerJob.cancel()
+
+        handleLoading(false)
+
+        if (it.data?.orderUpdateBySupport == true)
+            it.data?.orderUpdateBySupport = false
 
         if (it.data?.isOrderCompleted() == true) {
             channel.value = OrderProcessEvent.OrderFinished
@@ -80,6 +91,7 @@ class NewOrderProcessViewModel(
             return@Observer
         }
 
+        handleOrderStatusUpdateSuccess()
         signalRService.orderStatusUpdated.value = null
 
     }
@@ -269,17 +281,24 @@ class NewOrderProcessViewModel(
             when (it.status) {
                 Status.LOADING -> handleLoading(true)
                 else -> {
-                    handleLoading(false)
+                    timerJob.launch {
+                        delay(3000)
+                        handleLoading(false)
+                        handleOrderStatusUpdateSuccess()
 
-                    if (getNextOrderStep() == OrderStatus.DELIVERED) {
-                        channel.value = OrderProcessEvent.OrderFinished
-                        return@updateOrderStatusUseCase
                     }
-                    getOrderDetails(orderModelLD.value?.id)
-
                 }
             }
         }
+
+    private fun handleOrderStatusUpdateSuccess() {
+
+        if (getNextOrderStep() == OrderStatus.DELIVERED) {
+            channel.value = OrderProcessEvent.OrderFinished
+            return
+        }
+        getOrderDetails(orderModelLD.value?.id)
+    }
 
     fun getOrderPaymentInfo() =
         OrderPaymentInfoMapper.transform(orderModelLD.value)
