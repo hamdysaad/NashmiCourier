@@ -106,6 +106,36 @@ open class SignalRService : KoinComponent {
 
     }
 
+    @Synchronized
+    fun invokeMethod(
+        event: String,
+        parameters: Any,
+        onSuccess: () -> Unit,
+        onError: (String?) -> Unit
+    ) {
+
+        Timber.e("invokeing... Method $event parameter : ${Gson().toJson(parameters)}")
+        isSoketError = false
+        soketError = null
+
+        runBlocking(Dispatchers.IO) {
+            GlobalScope.launch(Dispatchers.IO) {
+
+                //     try {
+                hubConnection?.invoke(event, parameters)?.doOnComplete {
+                    onSuccess.invoke()
+                }?.doOnError {
+                    onError.invoke(
+                        Gson().fromJson(
+                            soketError,
+                            base.shgardi.basestructure.base.utiles.signalR.SocketErrorHandler::class.java
+                        )?.message
+                    )
+                }?.subscribe()
+            }
+        }
+
+    }
 
     internal fun subscribeAction1Object(event: String, callback: Action1<Any>) {
         hubConnection?.on(event, callback, Any::class.java)

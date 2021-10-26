@@ -7,8 +7,8 @@ import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 
 class CancelOrderUseCase(private val orderProcessRepo: OrderProcessRepo) {
 
-    operator fun invoke(it: CancelOrderModel): LiveData<Resource<Boolean?>> =
-        orderProcessRepo.cancelOrderBySocket(it)
+    operator fun invoke(it: CancelOrderModel, callback: ((Resource<Boolean?>) -> Unit)? = null) =
+        orderProcessRepo.cancelOrderBySocket(it,callback)
 
 
 }

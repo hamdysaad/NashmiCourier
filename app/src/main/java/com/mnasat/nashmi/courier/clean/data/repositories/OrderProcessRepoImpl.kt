@@ -1,11 +1,9 @@
 package com.mnasat.nashmi.courier.clean.data.repositories
 
-import androidx.lifecycle.LiveData
 import base.shgardi.basestructure.data_layer.ContextProviders
 import base.shgardi.basestructure.data_layer.DataLayerFactory
 import base.shgardi.basestructure.data_layer.Resource
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
-import com.mnasat.nashmi.courier.base.signalr.SocketBoundResource
 import com.mnasat.nashmi.courier.clean.data.mapper.OrderModelMapper
 import com.mnasat.nashmi.courier.clean.domain.repositories.OrderProcessRepo
 import com.mnasat.nashmi.courier.data.remote.ApiServices
@@ -39,87 +37,72 @@ class OrderProcessRepoImpl(
         }.run()
     }
 
-    override fun cancelOrderBySocket(it: CancelOrderModel): LiveData<Resource<Boolean?>> {
-        return object : SocketBoundResource<Boolean?>(contextProviders, signalRService) {
+    override fun cancelOrderBySocket(
+        it: CancelOrderModel,
+        callback: ((Resource<Boolean?>) -> Unit)?
+    ) {
 
-            override fun onInvokeSuccess(data: Boolean?) {
-                Timber.e("onInvokeSuccess ${getEvent()}")
-            }
-
-            override fun onInvokeError(it: String?) {
-                Timber.e("it")
-            }
-
-            override fun getParameter(): Any = it
-
-            override fun getEvent(): String = DRIVER_CANCEL_ORDER
-
-            override fun getSuccessData(): Boolean = true
-
-        }.asLiveData()
+        callback?.invoke(Resource.loading(null))
+        signalRService.invokeMethod(
+            event = DRIVER_CANCEL_ORDER,
+            parameters = it,
+            onSuccess = {
+                callback?.invoke(Resource.success(null))
+            },
+            onError = {
+                Resource.error(it, null)
+            })
     }
 
-    override fun showPartnerConfirmedMode(it: ShowPartnerConfirmedModel): LiveData<Resource<Boolean?>> {
+    override fun showPartnerConfirmedMode(
+        it: ShowPartnerConfirmedModel,
+        callback: ((Resource<Boolean?>) -> Unit)?
+    ) {
         Timber.e("showPartnerConfirmedMode()")
 
-
-        return object : SocketBoundResource<Boolean?>(contextProviders, signalRService) {
-
-            override fun onInvokeSuccess(data: Boolean?) {
-                Timber.e("onInvokeSuccess ${getEvent()}")
-            }
-
-            override fun onInvokeError(it: String?) {
-                Timber.e("it")
-            }
-
-            override fun getParameter(): Any = it
-
-            override fun getEvent(): String = ShowStorePickupConfirmed
-
-            override fun getSuccessData(): Boolean = true
-
-        }.asLiveData()
-
+        callback?.invoke(Resource.loading(null))
+        signalRService.invokeMethod(
+            event = ShowStorePickupConfirmed,
+            parameters = it,
+            onSuccess = {
+                callback?.invoke(Resource.success(null))
+            },
+            onError = {
+                Resource.error(it, null)
+            })
     }
 
-    override fun invokeOrderUpdateStatus(updateOrderStatusModel: UpdateOrderStatusModel): LiveData<Resource<OrderModel?>> {
-        return object : SocketBoundResource<OrderModel?>(contextProviders, signalRService) {
-
-            override fun onInvokeSuccess(data: OrderModel?) {
-                Timber.e("onInvokeSuccess ${getEvent()}")
-            }
-
-            override fun onInvokeError(it: String?) {
-                Timber.e("it")
-            }
-
-            override fun getParameter(): Any = updateOrderStatusModel
-
-            override fun getEvent(): String = UPDATE_ORDER_STATE
-
-
-        }.asLiveData()
+    override fun invokeOrderUpdateStatus(
+        updateOrderStatusModel: UpdateOrderStatusModel,
+        callback: ((Resource<OrderModel?>) -> Unit)?
+    ) {
+        callback?.invoke(Resource.loading(null))
+        signalRService.invokeMethod(
+            event = UPDATE_ORDER_STATE,
+            parameters = updateOrderStatusModel,
+            onSuccess = {
+                callback?.invoke(Resource.success(null))
+            },
+            onError = {
+                Resource.error(it, null)
+            })
     }
 
-    override fun showUserConfirmedMode(it: ShowUserConfirmedModel): LiveData<Resource<Boolean?>> {
-        return object : SocketBoundResource<Boolean?>(contextProviders, signalRService) {
+    override fun showUserConfirmedMode(
+        it: ShowUserConfirmedModel,
+        callback: ((Resource<Boolean?>) -> Unit)?
+    ) {
 
-            override fun onInvokeSuccess(data: Boolean?) {
-                Timber.e("onInvokeSuccess ${getEvent()}")
-            }
-
-            override fun onInvokeError(it: String?) {
-                Timber.e("it")
-            }
-
-            override fun getParameter(): Any = it
-
-            override fun getEvent(): String = ShowUserConfirmed
-
-            override fun getSuccessData(): Boolean = true
-
-        }.asLiveData()
+        callback?.invoke(Resource.loading(null))
+        signalRService.invokeMethod(
+            event = ShowUserConfirmed,
+            parameters = it,
+            onSuccess = {
+                callback?.invoke(Resource.success(null))
+            },
+            onError = {
+                Resource.error(it, null)
+            })
 
     }
 

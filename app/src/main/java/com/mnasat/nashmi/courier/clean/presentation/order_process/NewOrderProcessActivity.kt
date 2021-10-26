@@ -74,7 +74,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
         lifecycleScope.launchWhenStarted {
 
-            orderProcessViewModel.channelFlow.collectLatest { event ->
+            orderProcessViewModel.channel.collectLatest { event ->
                 when (event) {
                     NewOrderProcessViewModel.OrderProcessEvent.OrderFinished -> {
                         finishOrder()
@@ -87,16 +87,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                                 override fun onDialogConfirmed() {
                                     orderModel?.let { it1 ->
                                         orderProcessViewModel.invokePartnerUserConfirmed(it1)
-                                            .observe(this@NewOrderProcessActivity) {
-                                                hideDialogLoading()
-                                                when (it.status) {
-                                                    Status.LOADING -> showDialogLoading()
-                                                    else -> {
-                                                        refreshApi()
-                                                    }
-                                                }
-                                            }
-
                                     }
                                 }
                             })
@@ -264,13 +254,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                         orderModel?.orderStatus
                     ) { reason, extra ->
                         orderProcessViewModel.cancelOrderBySocket(extra, reason)
-                            .observe(this@NewOrderProcessActivity) {
-                                hideDialogLoading()
-                                when (it.status) {
-                                    Status.LOADING -> showDialogLoading()
-                                    else -> refreshApi()
-                                }
-                            }
                     }
                 }
 
@@ -352,12 +335,12 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
         when (orderModel?.orderStatus) {
             OrderStatus.DRIVER_ASSIGNED -> {
-                if (orderModel?.orderType == OrderType.FOOD && GeneralConfig.instance?.foodRestriction == true) {
+               /* if (orderModel?.orderType == OrderType.FOOD && GeneralConfig.instance?.foodRestriction == true) {
                     checkIfCourierInRangeInFood {
                         showConfirmDialogAndInvokeUpdateOrderStatus()
                     }
                     return
-                }
+                }*/
                 showConfirmDialogAndInvokeUpdateOrderStatus()
 
             }
@@ -385,14 +368,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                 if (orderModel?.isDelivered == false && orderModel?.paymentType != PaymentType.Cash) {
                     DialogHandler.showOrderAlertConfirmDialog(this@NewOrderProcessActivity) {
                         orderProcessViewModel.showUserConfirmedMode()
-                            .observe(this@NewOrderProcessActivity) {
-                                hideDialogLoading()
-                                when (it.status) {
-                                    Status.LOADING -> showDialogLoading()
-                                    else -> {
-                                    }
-                                }
-                            }
                     }
                     return
                 }
@@ -440,14 +415,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
             object : ChangeDriverStatusCustomDialog.ChangeStatusListener {
                 override fun changeStatus(id: Int) {
                     orderProcessViewModel.invokeOrderUpdateStatus()
-                        .observe(this@NewOrderProcessActivity) {
-                            hideDialogLoading()
-                            when (it.status) {
-                                Status.LOADING -> showDialogLoading()
-                                else -> {
-                                }
-                            }
-                        }
                 }
             })
     }

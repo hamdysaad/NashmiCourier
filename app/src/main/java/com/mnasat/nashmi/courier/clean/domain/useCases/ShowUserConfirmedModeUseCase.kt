@@ -10,5 +10,5 @@ import org.koin.core.KoinComponent
 class ShowUserConfirmedModeUseCase(private val orderProcessRepo: OrderProcessRepo) :
     KoinComponent {
 
-    operator fun invoke(it: ShowUserConfirmedModel) = orderProcessRepo.showUserConfirmedMode(it)
+    operator fun invoke(it: ShowUserConfirmedModel, callback: ((Resource<Boolean?>) -> Unit)? = null) = orderProcessRepo.showUserConfirmedMode(it,callback)
 }
