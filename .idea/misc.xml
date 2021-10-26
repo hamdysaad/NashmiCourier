@@ -22,8 +22,10 @@
         <entry key="app/src/main/res/layout/activity_maps.xml" value="0.18958333333333333" />
         <entry key="app/src/main/res/layout/activity_new_order_process.xml" value="0.2595108695652174" />
         <entry key="app/src/main/res/layout/bottom_confirmation_layout.xml" value="0.34270833333333334" />
+        <entry key="app/src/main/res/layout/custom_order_details_item.xml" value="0.34270833333333334" />
+        <entry key="app/src/main/res/layout/custom_order_payment_info.xml" value="0.34270833333333334" />
         <entry key="app/src/main/res/layout/custom_order_user_info.xml" value="0.6445366528354081" />
-        <entry key="app/src/main/res/layout/final_activity_new_order_process.xml" value="0.5" />
+        <entry key="app/src/main/res/layout/final_activity_new_order_process.xml" value="0.25" />
         <entry key="app/src/main/res/layout/fragment_order_process.xml" value="0.16666666666666666" />
         <entry key="app/src/main/res/layout/layout_final_order_details.xml" value="0.34270833333333334" />
         <entry key="app/src/main/res/layout/layout_order_controllers.xml" value="0.33" />
