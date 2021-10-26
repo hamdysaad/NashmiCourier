@@ -456,9 +456,9 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         }
     }
 
-    fun navigateToComplaint() {
-        //todo
-    }
+    fun navigateToComplaint() = NavigationHandler.navigateToComplaintRunningOrder(
+        this@NewOrderProcessActivity, orderModel?.id, orderModel?.orderType, orderModel?.orderNumber
+    )
 
     fun callUser() {
         DialogHandler.showCallUserDialog(orderModel?.buyerInfo, this@NewOrderProcessActivity)

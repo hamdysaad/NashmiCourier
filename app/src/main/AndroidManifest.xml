@@ -181,6 +181,7 @@
         <activity android:name=".sms_login.VerifyChangePhoneActivity" />
         <activity android:name=".sms_login.final_change_phone.FinalChangePhoneActivity" />
         <activity android:name=".clean.presentation.order_process.NewOrderProcessActivity" />
+        <activity android:name=".clean.presentation.complaint.ComplaintActivity" />
 
         <receiver android:name=".base.socket.recievers.BatteryReceiver">
             <intent-filter>

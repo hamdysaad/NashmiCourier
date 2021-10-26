@@ -7,6 +7,7 @@ import androidx.activity.result.ActivityResultLauncher
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.intercom.startIntercom
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.clean.presentation.complaint.ComplaintActivity
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsActivity
 import com.mnasat.nashmi.courier.presentation.issueinvoice.IssueInvoiceActivity
@@ -57,5 +58,19 @@ object NavigationHandler {
             startIntercom()
         } else
             startSupportChat(activity, LauncherType.HOME_MENU)
+    }
+
+    fun navigateToComplaintRunningOrder(
+        activity: Activity,
+        orderId: String?,
+        orderType: Int?,
+        orderNumber: String?
+    ) {
+        ComplaintActivity.start(
+            activity = activity,
+            orderId = orderId,
+            orderType = orderType,
+            orderNumber = orderNumber
+        )
     }
 }
