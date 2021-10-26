@@ -10,9 +10,9 @@ import android.view.Window
 import androidx.databinding.DataBindingUtil
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FinalActivityNewOrderProcessBinding
 import kotlinx.android.synthetic.main.order_process_details.*
-import com.mnasat.nashmi.courier.R
 
 
 class NewOrderProcessBottomSheet(
@@ -75,13 +75,16 @@ class NewOrderProcessBottomSheet(
     }
 
     fun show() {
+        if (activity.isFinishing) return
         if (dialog?.isShowing == true) return
         dialog?.show()
     }
 
     fun dismiss() {
-        if (dialog?.isShowing == true)
-            dialog?.dismissWithAnimation
+        if (dialog?.isShowing == true) {
+            dialog?.dismissWithAnimation = true
+            dialog?.dismiss()
+        }
     }
 
     private fun getScreenHeight(): Int = Resources.getSystem().displayMetrics.heightPixels

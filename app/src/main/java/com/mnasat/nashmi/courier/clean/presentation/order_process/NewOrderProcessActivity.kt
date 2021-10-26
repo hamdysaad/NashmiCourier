@@ -28,6 +28,7 @@ import kotlinx.android.synthetic.main.final_activity_new_order_process.*
 import kotlinx.android.synthetic.main.order_process_details.*
 import kotlinx.coroutines.flow.collectLatest
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import timber.log.Timber
 
 class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcessBinding>() {
     var dialog: NewOrderProcessBottomSheet? = null
@@ -56,6 +57,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         orderProcessViewModel.getOrderDetails(orderId)
 
         orderProcessViewModel.orderModelLD.observe(this@NewOrderProcessActivity) {
+            Timber.e("orderModelLD fired ${it.toString()}")
             if (checkOrderIsNull())
                 return@observe
 
@@ -106,8 +108,10 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     }
 
     private fun finishOrder() {
+        dialog?.dismiss()
+        hideDialogLoading()
+
         MainActivity.sendShowDialogRatingAction(this@NewOrderProcessActivity, orderModel)
-        onBackPressed()
     }
 
     private fun initMap() {
@@ -334,12 +338,12 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
         when (orderModel?.orderStatus) {
             OrderStatus.DRIVER_ASSIGNED -> {
-                if (orderModel?.orderType == OrderType.FOOD && GeneralConfig.instance?.foodRestriction == true) {
+                /*if (orderModel?.orderType == OrderType.FOOD && GeneralConfig.instance?.foodRestriction == true) {
                     checkIfCourierInRangeInFood {
                         showConfirmDialogAndInvokeUpdateOrderStatus()
                     }
                     return
-                }
+                }*/
                 showConfirmDialogAndInvokeUpdateOrderStatus()
 
             }
