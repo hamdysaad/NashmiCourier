@@ -127,16 +127,11 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         })
 
         toggleSwitch?.setOnClickListener {
-
-            Timber.e(" toggleSwitch?.setOnClickListener  %s", toggleSwitch?.isOn)
-
             val isOn = !(toggleSwitch?.isOn ?: false)
-
             onChangeDriverState(isOn)
         }
 
         toggleSwitch?.setOnToggledListener { _, isOn ->
-            Timber.e(" toggleSwitch?.setOnToggledListener  %s", isOn)
             onToggleSwitchChecked(isOn)
         }
 
@@ -144,13 +139,9 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
     private fun onChangeDriverState(isOn: Boolean) {
 
-        //toggleSwitch?.isOn = isOn
-
         if (!isOn) {
 
             runningOrderVM.getRunningOrdersLd().observe(viewLifecycleOwner) {
-
-                //hideDialogLoading()
 
                 when (it.status) {
 
