@@ -6,7 +6,6 @@ import android.os.Bundle
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.lifecycleScope
-import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.domain.entities.OtherSideLocation
 import base.shgardi.basestructure.huawei.map_handler.*
@@ -97,7 +96,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                         onBackPressed()
                     }
                     is NewOrderProcessViewModel.OrderProcessEvent.HandleLoading -> {
-                        if(event.isLoading) showDialogLoading() else hideDialogLoading()
+                        if (event.isLoading) showDialogLoading() else hideDialogLoading()
                     }
                 }
             }
@@ -130,13 +129,13 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     }
 
     private fun addMarkersAndAnimate() {
-        try{
+        try {
             getCurrentLocation { location ->
 
                 location ?: return@getCurrentLocation
 
                 val myLatLng = ShgardiLatLng(
-                    location.latitude ?: 0.0, location.longitude ?: 0.0
+                    location.latitude, location.longitude
                 )
                 val markerOptions = ShgardiMarketOption().position(
                     myLatLng
@@ -195,7 +194,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
 
             }
-        }catch (e : Exception){
+        } catch (e: Exception) {
             e.printStackTrace()
         }
     }
@@ -335,12 +334,12 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
         when (orderModel?.orderStatus) {
             OrderStatus.DRIVER_ASSIGNED -> {
-               /* if (orderModel?.orderType == OrderType.FOOD && GeneralConfig.instance?.foodRestriction == true) {
+                if (orderModel?.orderType == OrderType.FOOD && GeneralConfig.instance?.foodRestriction == true) {
                     checkIfCourierInRangeInFood {
                         showConfirmDialogAndInvokeUpdateOrderStatus()
                     }
                     return
-                }*/
+                }
                 showConfirmDialogAndInvokeUpdateOrderStatus()
 
             }
@@ -419,7 +418,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
             })
     }
 
-    fun refreshApi() {
+    private fun refreshApi() {
         orderProcessViewModel.getOrderDetails(orderModel?.id)
     }
 
