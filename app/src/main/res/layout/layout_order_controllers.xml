@@ -42,8 +42,8 @@
                 android:orientation="vertical">
 
                 <androidx.appcompat.widget.AppCompatImageView
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
+                    android:layout_width="47dp"
+                    android:layout_height="47dp"
                     android:layout_gravity="center"
                     android:layout_marginTop="5dp"
                     android:layout_marginStart="10dp"
@@ -58,14 +58,14 @@
                     app:srcCompat="@drawable/ic_order_home" />
 
                 <TextView
-                    android:layout_width="75dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:textStyle="bold"
                     android:layout_gravity="center"
                     android:text="@string/the_way_to_the_customer"
                     android:textAlignment="center"
                     android:textColor="@color/davy_grey"
-                    android:textSize="10sp"
+                    android:textSize="12sp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="@+id/appCompatImageView"
                     app:layout_constraintStart_toStartOf="@+id/appCompatImageView"
@@ -82,8 +82,8 @@
                 android:orientation="vertical">
 
                 <androidx.appcompat.widget.AppCompatImageView
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
+                    android:layout_width="47dp"
+                    android:layout_height="47dp"
                     android:layout_gravity="center"
                     android:layout_marginTop="5dp"
                     android:layout_marginStart="10dp"
@@ -98,14 +98,14 @@
                     app:srcCompat="@drawable/ic_order_details" />
 
                 <TextView
-                    android:layout_width="75dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:textStyle="bold"
                     android:text="@string/order_detais"
                     android:textAlignment="center"
                     android:textColor="@color/davy_grey"
-                    android:textSize="10sp"
+                    android:textSize="12sp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="@+id/appCompatImageView"
                     app:layout_constraintStart_toStartOf="@+id/appCompatImageView"
@@ -121,8 +121,8 @@
                 android:orientation="vertical">
 
                 <androidx.appcompat.widget.AppCompatImageView
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
+                    android:layout_width="47dp"
+                    android:layout_height="47dp"
                     android:layout_gravity="center"
                     android:layout_marginTop="5dp"
                     android:layout_marginStart="10dp"
@@ -137,14 +137,14 @@
                     app:srcCompat="@drawable/ic_order_invoice" />
 
                 <TextView
-                    android:layout_width="75dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:text="@string/issue_invoice"
                     android:textStyle="bold"
                     android:textAlignment="center"
                     android:textColor="@color/davy_grey"
-                    android:textSize="10sp"
+                    android:textSize="12sp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="@+id/appCompatImageView"
                     app:layout_constraintStart_toStartOf="@+id/appCompatImageView"
@@ -161,8 +161,8 @@
                 android:orientation="vertical">
 
                 <androidx.appcompat.widget.AppCompatImageView
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
+                    android:layout_width="47dp"
+                    android:layout_height="47dp"
                     android:layout_gravity="center"
                     android:layout_marginTop="5dp"
                     android:layout_marginStart="10dp"
@@ -177,14 +177,14 @@
                     app:srcCompat="@drawable/ic_order_store" />
 
                 <TextView
-                    android:layout_width="75dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:text="@string/the_way_to_the_store"
                     android:textAlignment="center"
                     android:textColor="@color/davy_grey"
                     android:textStyle="bold"
-                    android:textSize="10sp"
+                    android:textSize="12sp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="@+id/appCompatImageView"
                     app:layout_constraintStart_toStartOf="@+id/appCompatImageView"
