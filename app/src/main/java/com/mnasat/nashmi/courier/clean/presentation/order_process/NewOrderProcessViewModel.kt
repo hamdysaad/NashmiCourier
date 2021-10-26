@@ -27,7 +27,9 @@ class NewOrderProcessViewModel(
 ) : ViewModel() {
 
 
-    val timerJob = CoroutineScope(Dispatchers.IO)
+    private val updateOrderStatusTimerJob = CoroutineScope(Dispatchers.IO)
+    private val cancelOrderTimerJob = CoroutineScope(Dispatchers.IO)
+
 
     private val storePickupConfirmationListener =
         signalRService.storePickupConfirmation.distinctUntilChanged()
@@ -78,7 +80,7 @@ class NewOrderProcessViewModel(
 
         if (!isSameOrder) return@Observer
 
-        timerJob.cancel()
+        updateOrderStatusTimerJob.cancel()
 
         handleLoading(false)
 
@@ -136,6 +138,8 @@ class NewOrderProcessViewModel(
         it ?: return@Observer
         Timber.e("NewOrderProcessViewModel fired isStoreCanceled")
         if (orderModelLD.value?.id == it.orEmpty()) {
+            handleLoading(false)
+            cancelOrderTimerJob.cancel()
             channel.value = OrderProcessEvent.OrderCanceled
         }
         signalRService.orderedCanceled.value = null
@@ -240,7 +244,18 @@ class NewOrderProcessViewModel(
             if (!extra.isNullOrEmpty()) cancellationReasonDesc = extra
             cancellationReasonId = "" + reason.id
 
-        })
+        }) {
+            when (it.status) {
+                Status.LOADING -> handleLoading(true)
+                else -> {
+                    cancelOrderTimerJob.launch {
+                        delay(3000)
+                        handleLoading(false)
+                        channel.value = OrderProcessEvent.OrderCanceled
+                    }
+                }
+            }
+        }
 
     override fun onCleared() {
         orderStatusUpdateListener.removeObserver(orderStatusUpdateObserver)
@@ -281,7 +296,7 @@ class NewOrderProcessViewModel(
             when (it.status) {
                 Status.LOADING -> handleLoading(true)
                 else -> {
-                    timerJob.launch {
+                    updateOrderStatusTimerJob.launch {
                         delay(3000)
                         handleLoading(false)
                         handleOrderStatusUpdateSuccess()

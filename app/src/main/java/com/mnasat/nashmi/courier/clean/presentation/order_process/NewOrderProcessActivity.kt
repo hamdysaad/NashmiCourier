@@ -338,12 +338,12 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
         when (orderModel?.orderStatus) {
             OrderStatus.DRIVER_ASSIGNED -> {
-                /*if (orderModel?.orderType == OrderType.FOOD && GeneralConfig.instance?.foodRestriction == true) {
+                if (orderModel?.orderType == OrderType.FOOD && GeneralConfig.instance?.foodRestriction == true) {
                     checkIfCourierInRangeInFood {
                         showConfirmDialogAndInvokeUpdateOrderStatus()
                     }
                     return
-                }*/
+                }
                 showConfirmDialogAndInvokeUpdateOrderStatus()
 
             }
