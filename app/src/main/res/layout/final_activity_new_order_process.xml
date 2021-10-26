@@ -73,6 +73,7 @@
 
         <include
             layout="@layout/order_user_info"
+            app:activity="@{activity}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:model="@{viewModel.getOrderUserInfo()}" />

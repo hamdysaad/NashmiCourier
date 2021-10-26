@@ -122,7 +122,7 @@
                 android:layout_gravity="center"
                 android:layout_margin="10dp"
                 android:layout_weight="5"
-                android:background="@{activity.orderModel.hideCancelOrder() ? @drawable/btn_cancel_disabled_bg_10_grey:@drawable/white_cornered_bg_10dp}"
+                android:background="@{activity.orderModel.hideCancelOrder() ? @drawable/btn_cancel_disabled_bg_10_grey:@drawable/white_cornered_bg_10dp, default=`@drawable/white_cornered_bg_10dp`}"
                 android:clickable="@{!activity.orderModel.hideCancelOrder()}"
                 android:elevation="5dp"
                 android:focusable="@{!activity.orderModel.hideCancelOrder()}"
