@@ -338,8 +338,8 @@ open class OrderModel(
     }
 
     @JvmName("getOrderPaymentInfo1")
-    fun getOrderPaymentInfo() : OrderPaymentInfo
+    fun getOrderPaymentInfo(showPaymentStatues :Boolean = true) : OrderPaymentInfo
     {
-        return  OrderPaymentInfo(paymentType,orderType,estimatingOrderPrice,deliveryFee?.toFloat(),isPaid,finalTotal?.toFloat(),0f)
+        return  OrderPaymentInfo(paymentType,orderType,estimatingOrderPrice,deliveryFee?.toFloat(),isPaid,finalTotal?.toFloat(),0f,showPaymentStatues)
     }
 }

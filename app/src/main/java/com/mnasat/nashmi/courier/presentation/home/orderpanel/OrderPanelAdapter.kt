@@ -36,7 +36,7 @@ class OrderPanelAdapter(
         position: Int
     ) {
         binding?.root?.apply {
-            val paymentInfo = item?.getOrderPaymentInfo()
+            val paymentInfo = item?.getOrderPaymentInfo(false)
             paymentInfo?.controlVisibilityContainers(
                 cash_from_user_container, cash_to_store_container,
                 estimated_cost_container, delimiter2

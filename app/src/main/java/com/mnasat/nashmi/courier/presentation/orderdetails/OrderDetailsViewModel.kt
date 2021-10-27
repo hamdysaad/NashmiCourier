@@ -82,7 +82,7 @@ class OrderDetailsViewModel(
             override fun onFetchSuccess(response: OrderDetailsResponse?) {
                 val order = response?.response?.order
                 orderDetails = order
-                order?.orderPaymentInfo = order?.getOrderPaymentInfo()
+                order?.orderPaymentInfo = order?.getOrderPaymentInfo(false)
                 order?.let { initOrderItems(it) }
                 orderDetailsResult.postValue(Resource.success(data = order))
             }
