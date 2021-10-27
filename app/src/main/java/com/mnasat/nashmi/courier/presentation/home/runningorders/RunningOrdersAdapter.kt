@@ -17,6 +17,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ErrorLayoutBinding
 import com.mnasat.nashmi.courier.databinding.ItemRunningOderBinding
 import com.mnasat.nashmi.courier.domain.models.responses.NewRunningOrdersResponse
+import com.mnasat.nashmi.courier.presentation.customerProfile.CustomerProfileActivity
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.shuhart.stepview.StepView
 import kotlinx.android.synthetic.main.item_running_oder.view.*
@@ -92,7 +93,14 @@ class RunningOrdersAdapter(
             }
 
             ivClientImageRunningOrder.setOnClickListener {
-                // TODO: 10/24/2021  add this action by Taha
+                CustomerProfileActivity.start(context,orders?.get(position)?.id?: "0")
+            }
+
+            tvUserProfile.setOnClickListener {
+                CustomerProfileActivity.start(context,orders?.get(position)?.id?: "0")
+            }
+            tvUserProfile.setOnClickListener {
+                CustomerProfileActivity.start(context,orders?.get(position)?.id?: "0")
             }
         }
 

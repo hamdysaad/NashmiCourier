@@ -34,6 +34,7 @@ import com.mnasat.nashmi.courier.presentation.wallet.chargewallet.CourierChargeW
 import kotlinx.android.synthetic.main.accept_order_details.*
 import kotlinx.android.synthetic.main.fragment_accept_order.*
 import kotlinx.android.synthetic.main.order_payment_info.*
+import kotlinx.android.synthetic.main.order_payment_info.view.*
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.util.*
@@ -180,6 +181,7 @@ class AcceptOrderFragment : BaseFragment() {
             estimated_cost_container, delimiter2
         )
 
+        payment_statues.visibility = View.GONE
 
         //// bind user ifo
         tvUserName.text = orderModel.buyerInfo?.fullName ?: getText(R.string.user_name)

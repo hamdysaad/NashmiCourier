@@ -1,8 +1,10 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
 import android.content.Context
+import android.os.Build
 import android.os.Parcelable
 import android.view.View
+import androidx.annotation.RequiresApi
 import androidx.constraintlayout.widget.ConstraintLayout
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.models.PaymentType
@@ -19,7 +21,8 @@ class OrderPaymentInfo(
     var deliverFee: Float?,
     var isPaid: Boolean,
     var orderTotal: Float?,
-    var orderVouture: Float?
+    var orderVouture: Float?,
+    var showPaymentStatues : Boolean = true
 ) : Parcelable {
 
     fun getDeliveryFee(context: Context): String {
@@ -37,17 +40,30 @@ class OrderPaymentInfo(
         return when (paymentMethod) {
             PaymentType.Cash -> context.getString(R.string.paid_with_cash2)
             PaymentType.NWallet -> context.getString(R.string.paid_with_wallet2)
-            PaymentType.Online -> context.getString(R.string.electronic).plus(" ")
-                .plus(concatPaidStatues(context))
+            PaymentType.Online -> context.getString(R.string.electronic)
             else -> context.getString(R.string.paid_with_cash2)
         }
     }
 
-    private fun concatPaidStatues(context: Context): String {
+     fun getPaymentStatues(context: Context): String {
         return if (isPaid)
             context.getText(R.string.paid).toString()
         else
             context.getText(R.string.not_paid).toString()
+    }
+
+     fun getPaymentStatuesColor(): Int {
+        return if (isPaid)
+            R.color.green
+        else
+            R.color.red_new
+    }
+
+     fun showPaymentStatues(): Int {
+        return if (paymentMethod ==  PaymentType.Online && showPaymentStatues)
+            View.VISIBLE
+        else
+            View.GONE
     }
 
     fun getToStoreValue(context: Context): String {
