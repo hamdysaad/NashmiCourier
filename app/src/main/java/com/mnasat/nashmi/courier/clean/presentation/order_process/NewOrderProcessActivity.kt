@@ -74,13 +74,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                         finishOrder()
                     }
 
-                    NewOrderProcessViewModel.OrderProcessEvent.StoreNotConfirmedPickup -> {
-                        DialogHandler.showStoreReceiveDialog(this@NewOrderProcessActivity) {
-                            orderModel?.let { it1 ->
-                                orderProcessViewModel.invokePartnerUserConfirmed(it1)
-                            }
-                        }
-                    }
                     NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled -> {
                         MainActivity.sendRefreshCurrentOrdersBoradCast(this@NewOrderProcessActivity)
                         doToast(this@NewOrderProcessActivity, getString(R.string.order_cancelled))
@@ -399,10 +392,20 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                     )
                     return
                 }
+
+                if(orderModel?.orderType == OrderType.FOOD && orderModel?.isStoreConfirmedPickup == false){
+                    DialogHandler.showStoreReceiveDialog(this@NewOrderProcessActivity) {
+                        orderModel?.let { it1 ->
+                            orderProcessViewModel.invokePartnerUserConfirmed(it1)
+                        }
+                    }
+                    return
+                }
                 showConfirmDialogAndInvokeUpdateOrderStatus()
 
             }
             OrderStatus.DELIVERING -> {
+
                 if (orderModel?.isPaid == false && orderModel?.paymentType != PaymentType.Cash) {
                     DialogHandler.showClientPayDialog(this@NewOrderProcessActivity)
                     return
@@ -414,6 +417,8 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                     }
                     return
                 }
+
+
 
                 if (orderModel?.orderType in listOf(
                         OrderType.SYSTEM_INTEGRATION,

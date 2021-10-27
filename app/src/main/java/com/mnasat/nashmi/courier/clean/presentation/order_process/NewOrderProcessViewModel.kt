@@ -110,7 +110,7 @@ class NewOrderProcessViewModel(
         val isSameOrder = it["orderId"].asString == orderModelLD.value?.id
         if (!isSameOrder) return@Observer
 
-        channel.value = OrderProcessEvent.StoreNotConfirmedPickup
+        getOrderDetails(orderModelLD?.value?.id)
 
         signalRService.StoreNotConfirmedPickup.value = null
     }
