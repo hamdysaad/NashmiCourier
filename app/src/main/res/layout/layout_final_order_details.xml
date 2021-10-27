@@ -112,6 +112,7 @@
                     app:sv_nextStepCircleColor="@color/pastal_grey"
                     app:sv_selectedCircleColor="@color/outrageous_orange"
                     app:sv_selectedCircleRadius="12dp"
+                    app:sv_nextStepCircleEnabled="true"
                     app:sv_selectedStepNumberColor="@color/white"
                     app:sv_selectedTextColor="@color/white"
                     app:sv_stepLineWidth="5dp"
