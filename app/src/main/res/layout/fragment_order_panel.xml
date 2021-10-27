@@ -19,57 +19,86 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_marginTop="0dp"
-                android:background="@color/white"
-                android:layoutDirection="ltr">
+                android:background="@color/white">
 
                 <TextView
-                    android:id="@+id/tvNearby"
-                    android:layout_width="120dp"
+                    android:id="@+id/tvSortBy"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
                     android:layout_marginTop="16dp"
-                    android:background="@drawable/left_cornered_orange"
                     android:elevation="5dp"
                     android:gravity="center"
                     android:paddingStart="10dp"
                     android:paddingEnd="10dp"
                     android:paddingBottom="5dp"
-                    android:text="@string/nearby"
-                    android:textColor="@color/white"
-                    app:layout_constraintEnd_toStartOf="@+id/tvHighestPrice"
+                    android:text="@string/sortby"
+                    android:textColor="@color/title_grey"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
                     app:layout_constraintHorizontal_bias="0.5"
                     app:layout_constraintHorizontal_chainStyle="packed"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
-                <TextView
-                    android:id="@+id/tvHighestPrice"
-                    android:layout_width="120dp"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/right_cornered_gray"
-                    android:elevation="5dp"
-                    android:gravity="center"
-                    android:paddingStart="10dp"
-                    android:paddingEnd="10dp"
-                    android:paddingBottom="5dp"
-                    android:text="@string/highest_price"
-                    android:textColor="@color/outer_space"
-                    app:layout_constraintBottom_toBottomOf="@+id/tvNearby"
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layoutDirection="locale"
+                    android:orientation="horizontal"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintHorizontal_bias="0.5"
-                    app:layout_constraintStart_toEndOf="@+id/tvNearby"
-                    app:layout_constraintTop_toTopOf="@+id/tvNearby" />
+                    app:layout_constraintBottom_toBottomOf="@+id/tvSortBy"
+                    app:layout_constraintStart_toEndOf="@+id/tvSortBy"
+                    app:layout_constraintTop_toTopOf="@+id/tvSortBy">
+
+                    <TextView
+                        android:id="@+id/tvNearby"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/selected_tab_cornered"
+                        android:elevation="5dp"
+                        android:gravity="center"
+                        android:paddingStart="20dp"
+                        android:paddingEnd="20dp"
+                        android:paddingBottom="5dp"
+                        android:text="@string/nearby"
+                        android:textColor="@color/black"
+                        app:layout_constraintBottom_toBottomOf="@+id/tvSortBy"
+                        app:layout_constraintHorizontal_chainStyle="packed"
+                        app:layout_constraintStart_toEndOf="@+id/tvSortBy"
+                        app:layout_constraintTop_toTopOf="@+id/tvSortBy" />
+
+                    <TextView
+                        android:id="@+id/tvHighestPrice"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/unselected_tap_cornered"
+                        android:elevation="5dp"
+                        android:gravity="center"
+                        android:layout_marginStart="20dp"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp"
+                        android:paddingBottom="5dp"
+                        android:text="@string/highest_price"
+                        android:textColor="@color/black"
+                        app:layout_constraintBottom_toBottomOf="@+id/tvNearby"
+                        app:layout_constraintHorizontal_bias="0.5"
+                        app:layout_constraintStart_toEndOf="@+id/tvNearby"
+                        app:layout_constraintTop_toTopOf="@+id/tvNearby" />
+                </LinearLayout>
 
                 <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
                     android:id="@+id/swiperefreshOrderPanel"
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
+                    android:layout_marginTop="15dp"
+                    android:background="@color/white_smoke2"
+                    android:paddingTop="10dp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    android:layout_marginTop="15dp"
-                    android:paddingTop="10dp"
-                    android:background="@color/white_smoke2"
-                    app:layout_constraintTop_toBottomOf="@+id/tvHighestPrice">
+                    app:layout_constraintTop_toBottomOf="@+id/tvSortBy">
 
                     <FrameLayout
                         android:layout_width="match_parent"
@@ -152,9 +181,9 @@
                         android:id="@+id/tvNotConnected"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:maxWidth="130dp"
                         android:paddingStart="8dp"
                         android:paddingTop="4dp"
-                        android:maxWidth="130dp"
                         android:paddingEnd="8dp"
                         android:paddingBottom="4dp"
                         android:text="@string/not_connected"

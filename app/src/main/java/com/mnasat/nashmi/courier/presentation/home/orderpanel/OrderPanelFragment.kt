@@ -27,6 +27,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.ListItemsUtils
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.HIGHEST_PRICE
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.NEARBY
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import com.mnasat.nashmi.courier.ui.multiple.other.setActiveAndDimmedViewBackgroundDrawable
 import com.mnasat.nashmi.courier.ui.multiple.other.setTapsBackground
 import kotlinx.android.synthetic.main.fragment_order_panel.*
 import kotlinx.coroutines.Job
@@ -298,7 +299,8 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         binding.tvNearby.setOnClickListener {
             if (filterType != NEARBY) {
                 filterType = NEARBY
-                setTapsBackground(tvNearby, tvHighestPrice, NEARBY, requireActivity())
+                setActiveAndDimmedViewBackgroundDrawable(tvNearby, tvHighestPrice, NEARBY, requireActivity())
+             //   setTapsBackground(tvNearby, tvHighestPrice, NEARBY, requireActivity())
                 refresh()
             }
         }
@@ -306,7 +308,8 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         binding.tvHighestPrice.setOnClickListener {
             if (filterType != HIGHEST_PRICE) {
                 filterType = HIGHEST_PRICE
-                setTapsBackground(tvHighestPrice, tvNearby, HIGHEST_PRICE, requireActivity())
+                setActiveAndDimmedViewBackgroundDrawable(tvHighestPrice,tvNearby, NEARBY, requireActivity())
+             //   setTapsBackground(tvHighestPrice, tvNearby, HIGHEST_PRICE, requireActivity())
                 refresh()
             }
         }
