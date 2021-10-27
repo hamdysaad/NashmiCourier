@@ -122,6 +122,8 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
             handleChatUnreadMessages()
 
+            binding?.activity = this@NewOrderProcessActivity
+
 
         }
     }

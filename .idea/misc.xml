@@ -22,6 +22,7 @@
         <entry key="app/src/main/res/layout/activity_maps.xml" value="0.18958333333333333" />
         <entry key="app/src/main/res/layout/activity_new_order_process.xml" value="0.2595108695652174" />
         <entry key="app/src/main/res/layout/bottom_confirmation_layout.xml" value="0.34270833333333334" />
+        <entry key="app/src/main/res/layout/courier_activity_main.xml" value="0.20878623188405798" />
         <entry key="app/src/main/res/layout/custom_order_details_item.xml" value="0.34270833333333334" />
         <entry key="app/src/main/res/layout/custom_order_payment_info.xml" value="0.34270833333333334" />
         <entry key="app/src/main/res/layout/custom_order_user_info.xml" value="0.5482014388489208" />
@@ -32,6 +33,8 @@
         <entry key="app/src/main/res/layout/layout_order_controllers.xml" value="0.33" />
         <entry key="app/src/main/res/layout/layout_order_help.xml" value="0.25" />
         <entry key="app/src/main/res/layout/layout_order_paid_wallet_process_status.xml" value="0.16666666666666666" />
+        <entry key="app/src/main/res/layout/layout_toolbar.xml" value="0.2" />
+        <entry key="app/src/main/res/layout/main_toolbar.xml" value="0.3392210144927536" />
         <entry key="app/src/main/res/layout/normal_order_proccess_layout.xml" value="0.25226449275362317" />
         <entry key="app/src/main/res/layout/order_payment_info.xml" value="0.33" />
         <entry key="app/src/main/res/layout/order_process_courier_actions.xml" value="0.16666666666666666" />
