@@ -7,6 +7,7 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.core.widget.doOnTextChanged
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.ImageHandlerSelection
+import base.shgardi.basestructure.utils.ToastUtils
 import com.bumptech.glide.Glide
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
@@ -83,9 +84,10 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
             hideDialogLoading()
             response?.driverOrderResponse?.driverStatuesOrder?.let { order ->
                 issueInvoiceModel = AttachInvoiceModel().apply {
+                  //  orderType = order.orderType?.toIntOrNull() ?: OrderType.PACKAGE.type
                     orderType = OrderType.PACKAGE.type
                     orderId = order.id
-                    isInvoiceIssued = false
+                    isInvoiceIssued = order.isInvoiceIssued ?: false
                     orderNumber = order.orderNumber
                 }
                 updateUI()
@@ -194,10 +196,11 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
 
                     Status.SUCCESS -> {
                         confirmAndBack()
+                        ToastUtils.showSuccessToast(this,getString(R.string.invoice_issued_successfully))
                     }
 
                     else -> {
-                        doToast(this, it.message ?: getString(R.string.anErrorOccured))
+                        ToastUtils.showErrorToast(this, it.message ?: getString(R.string.anErrorOccured))
                     }
                 }
 

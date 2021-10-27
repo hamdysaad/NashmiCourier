@@ -139,6 +139,7 @@ open class OrderModel(
 
     var orderPaymentInfo: OrderPaymentInfo? = null,
 
+    @SerializedName(alternate = arrayOf("isInvoiceIssued"), value = "IsInvoiceIssued")
     var isInvoiceIssued: Boolean? = false
 
 ) : Serializable, Parcelable {

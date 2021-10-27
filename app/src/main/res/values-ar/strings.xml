@@ -524,5 +524,6 @@
     <string name="reviews_will_be_appear_here">Reviews will be appear here</string>
     <string name="order_controllers">التحكم بالطلب</string>
     <string name="please_take_a_clear_photo_driving_licience">التقط صورة واضحة لرخصة سير المركبة</string>
+    <string name="invoice_issued_successfully">تم ارفاق الفاتورة بنجاح</string>
 
 </resources>
