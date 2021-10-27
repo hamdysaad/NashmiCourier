@@ -52,31 +52,22 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
         initMap()
 
+        initVars()
+
+        observeOrderDetails()
+
+        collectChannelEvents()
+
+    }
+
+    private fun initVars() {
         startForResult =
             registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
                 refreshApi()
             }
+    }
 
-        val orderId: String? = intent?.getStringExtra(EXTRA_ORDER_ID)
-
-        orderProcessViewModel.getOrderDetails(orderId)
-
-        orderProcessViewModel.orderModelLD.observe(this@NewOrderProcessActivity) {
-            Timber.e("orderModelLD fired ${it.toString()}")
-            if (checkOrderIsNull())
-                return@observe
-
-            if (map == null)
-                initMap()
-
-            if (dialog == null)
-                dialog =
-                    NewOrderProcessBottomSheet(this@NewOrderProcessActivity, orderProcessViewModel)
-
-            dialog?.show()
-
-
-        }
+    private fun collectChannelEvents() {
 
         lifecycleScope.launchWhenStarted {
 
@@ -108,10 +99,31 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                 }
             }
         }
+    }
 
-        handleChatUnreadMessages()
+    private fun observeOrderDetails() {
+        val orderId: String? = intent?.getStringExtra(EXTRA_ORDER_ID)
+
+        orderProcessViewModel.getOrderDetails(orderId)
+
+        orderProcessViewModel.orderModelLD.observe(this@NewOrderProcessActivity) {
+            Timber.e("orderModelLD fired ${it.toString()}")
+            if (checkOrderIsNull())
+                return@observe
+
+            if (map == null)
+                initMap()
+
+            if (dialog == null)
+                dialog =
+                    NewOrderProcessBottomSheet(this@NewOrderProcessActivity, orderProcessViewModel)
+
+            dialog?.show()
+
+            handleChatUnreadMessages()
 
 
+        }
     }
 
     private fun handleChatUnreadMessages() {
@@ -470,24 +482,23 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         }
     }
 
-    fun navigateToVideoTutorial() {
+    fun navigateToVideoTutorial() =
         ClickUtills.canClick {
             NavigationHandler.navigateToVideTutorial(this@NewOrderProcessActivity)
         }
-    }
 
-    fun navigateToCustomerSupport() {
+    fun navigateToCustomerSupport() =
         ClickUtills.canClick {
             NavigationHandler.navigateToCustomerSupport(this@NewOrderProcessActivity)
         }
-    }
+
 
     fun navigateToComplaint() = NavigationHandler.navigateToComplaintRunningOrder(
         this@NewOrderProcessActivity, orderModel?.id, orderModel?.orderType, orderModel?.orderNumber
     )
 
-    fun callUser() {
+    fun callUser() =
         DialogHandler.showCallUserDialog(orderModel?.buyerInfo, this@NewOrderProcessActivity)
-    }
+
 
 }
