@@ -46,6 +46,9 @@ class GeneralConfig {
     @SerializedName("courierAppSlogan")
     var courierAppSlogan: String? = ""
 
+    @SerializedName("HotlineAppearance")
+    var hotlineAppearance: Boolean? = true
+
     val slogan: String?
         get() = (Gson().fromJson(
             courierAppSlogan,

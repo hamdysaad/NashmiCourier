@@ -38,7 +38,7 @@
     <string name="phone_number">Phone number</string>
     <string name="id_number">ID number</string>
     <string name="incorrect_phone_number">Incorrect phone number</string>
-    <string name="connected">You connected now</string>
+    <string name="connected">connected</string>
     <string name="not_connected">Not connected</string>
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="menu_my_orders">My Orders</string>
