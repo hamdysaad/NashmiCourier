@@ -12,7 +12,9 @@ import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityAttachInvoiceBinding
+import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
+import com.mnasat.nashmi.courier.presentation.models.BuyerInfoModel
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.activity_auth_change_phone_number.*
 import kotlinx.android.synthetic.main.user_profile_image.*
@@ -21,6 +23,8 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBinding>() {
 
     var issueInvoiceModel: AttachInvoiceModel? = null
+
+    private val mainActivityVM: MainActivityViewModel by viewModel()
 
     val viewModel by viewModel<IssueInvoiceViewModel>()
 
@@ -75,6 +79,18 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
     }
 
     private fun addObservers() {
+        mainActivityVM.mLDDriverStateResponse.observe(this, { response ->
+            hideDialogLoading()
+            response?.driverOrderResponse?.driverStatuesOrder?.let { order ->
+                issueInvoiceModel = AttachInvoiceModel().apply {
+                    orderType = OrderType.PACKAGE.type
+                    orderId = order.id
+                    isInvoiceIssued = false
+                    orderNumber = order.orderNumber
+                }
+                updateUI()
+            }
+        })
     }
 
     private fun addListeners() {
@@ -154,8 +170,15 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
     }
 
     private fun getPassedArgs() {
-        issueInvoiceModel = AttachInvoiceModel.toModel(intent.getStringExtra(ARG_ISSUE_INVOICE))
-        issueInvoiceModel
+        intent.getStringExtra(ARG_ISSUE_INVOICE)?.let {
+            issueInvoiceModel = AttachInvoiceModel.toModel(it)
+            return
+        }
+
+        intent.getStringExtra(ARG_ORDER_ID)?.let { orderId ->
+            mainActivityVM.getDriverStates(orderId)
+            showDialogLoading()
+        }
     }
 
     private fun invokeIssueInvoice() {
@@ -197,6 +220,16 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
         ) {
             startForResult?.launch(Intent(context, AttachInvoiceActivity::class.java).apply {
                 putExtra(ARG_ISSUE_INVOICE, model?.toString())
+            })
+        }
+
+        fun startForResult(
+            startForResult: ActivityResultLauncher<Intent>?,
+            context: Context?,
+            orderId: String?
+        ) {
+            startForResult?.launch(Intent(context, AttachInvoiceActivity::class.java).apply {
+                putExtra(ARG_ORDER_ID, orderId)
             })
         }
 

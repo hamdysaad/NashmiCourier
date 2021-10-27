@@ -79,8 +79,6 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
     private fun initSwitchState() {
         runningOrderVM.getRunningOrdersLd().observe(viewLifecycleOwner) {
-            Log.e("orderPanel", "getRunningOrdersLd")
-
 
             when (it.status) {
 
@@ -133,7 +131,6 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
     }
 
     private fun updateNotConnectedText(isOnline: Boolean = true) {
-        Log.e("orderPanel", "updateNotConnectedText")
         if (!isOnline) {
             binding.tvNotConnected.text = getString(R.string.you_cant_receive_orders)
             return
@@ -145,7 +142,6 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
     }
 
     private fun onToggleSwitchChanged(isOn: Boolean) {
-        Log.e("orderPanel", "onToggleSwitchChecked")
         updateNotConnectedText(isOn)
         when (isOn) {
             false -> {
@@ -160,7 +156,6 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
 
     private fun changeDriverStatus(isOn: Boolean) {
-        Log.e("orderPanel", "changeDriverState")
 
         orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
             isOnline = isOn
