@@ -58,7 +58,7 @@
     <color name="kelly_green">#B364C000</color>
     <color name="ucla_gold">#ffb400</color>
     <color name="transparent_black_">#D9000000</color>
-    <color name="snow">#fcfcfc</color>
+    <color name="snow">#fafafa</color>
     <color name="dimgray_3">#707070</color>
     <color name="lightgray">#cccccc</color>
     <color name="cool_gray">#FF8890A9</color>
@@ -83,7 +83,7 @@
     <color name="mountain_meadow">#25BF96</color>
     <color name="old_lavender">#747474</color>
     <color name="white_smoke">#f8f8f8</color>
-    <color name="white_smoke2">#fafafa</color>
+    <color name="white_smoke2">#EFEFEF</color>
     <color name="toolbar_divider">#EAEAEA</color>
     <color name="isabelline">#efefef</color>
     <color name="international_orange2">#ff4f01</color>
@@ -117,6 +117,7 @@
     <color name="order_anything_tips">#9b9b9b</color>
     <color name="color_card_food_item">#ffffff</color>
     <color name="color_orange1">#FF6A46</color>
+    <color name="white_smok3">#B9F5F5F5</color>
     <color name="pastal_grey">#cbcbcb</color>
 
 

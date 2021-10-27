@@ -12,6 +12,7 @@ import base.shgardi.basestructure.image_url.imageCatalogUrl
 import base.shgardi.basestructure.image_url.imageOrderingURL
 import com.mnasat.nashmi.courier.R
 import base.shgardi.basestructure.NetworkConstants
+import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.presentation.models.Item
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
@@ -108,7 +109,7 @@ class InvoiceOrderProductsAdapter(
             items[position].imageUrl
 
         if (!imageUrl.isNullOrBlank())
-            Picasso.get().load(imageUrl).into(holder.ivOrderImage)
+            Glide.with(mContext).load(imageUrl).into(holder.ivOrderImage)
 
         if (orderType == OrderType.MERCHANT) {
             holder.tvQuantity.visibility = View.GONE

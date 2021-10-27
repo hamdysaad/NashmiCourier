@@ -173,6 +173,8 @@ var NOTIFICATION_COMPENSATION_ID_KEY: String = "compensationId"
 
 
 var ARG_LAUNCH_SUPPORT: String = "SupportLauncherType"
+var ARG_BUYER_INFO: String = "argBuyerInfo"
+var ARG_ORDER_ID: String = "argOrderId"
 const val ARG_SET_PICKUP: String = "arg_set_pickup"
 const val ARG_SET_DROPOFF: String = "arg_set_dropoff"
 const val ARG_COMPENSATION_ID: String = "arg_compensation_id"
@@ -212,6 +214,7 @@ const val SUPPORT_CLOSE_MESSAGE = "CloseMessage"
 const val FORGET_PASSWORD = "forget_password"
 const val FROM_CHANGE_PHONE_NUMBER = "from_change_phone_number"
 const val ARG_SPECIFIC_MAIN_TAB = "argMainTabs"
+const val ARG_ISSUE_INVOICE = "argIssueInvoice"
 
 //intercom
 val INTERCOM_API_KEY = if (QA in listOf(0, 1))

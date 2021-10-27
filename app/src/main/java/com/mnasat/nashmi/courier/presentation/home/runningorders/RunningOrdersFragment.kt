@@ -196,11 +196,9 @@ class RunningOrdersFragment : BaseFragment(), RunningOrdersAdapter.OnOrderClickL
     }
 
     override fun onClickCall(pos: Int) {
-        val phone = orders.get(pos).phoneNumber
-
+        val phone = orders[pos].phoneNumber
         if (phone.isNullOrEmpty())
             return
-
         makeCall(requireActivity(), phone)
     }
 
@@ -240,7 +238,6 @@ class RunningOrdersFragment : BaseFragment(), RunningOrdersAdapter.OnOrderClickL
                 .unregisterReceiver(messageRecieveBroadcast)
             return
         }
-
 
         LocalBroadcastManager.getInstance(requireContext()).registerReceiver(
             messageRecieveBroadcast, IntentFilter(

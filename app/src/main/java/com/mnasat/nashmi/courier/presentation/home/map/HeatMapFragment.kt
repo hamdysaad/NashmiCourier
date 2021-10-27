@@ -1,0 +1,181 @@
+package com.mnasat.nashmi.courier.presentation.home.map
+
+import android.annotation.SuppressLint
+import android.location.Location
+import android.os.Bundle
+import android.view.View
+import base.shgardi.basestructure.data_layer.Status.*
+import base.shgardi.basestructure.huawei.map_handler.*
+import com.google.android.gms.maps.model.LatLng
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.databinding.FragmentHeatMapBinding
+import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
+import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
+import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import kotlinx.android.synthetic.main.fragment_heat_map.*
+import org.koin.android.ext.android.inject
+import org.koin.androidx.viewmodel.ext.android.sharedViewModel
+import timber.log.Timber
+import java.util.*
+
+
+open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
+
+    val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
+
+    private var ordersPoints = mutableMapOf<String, ShgardiLatLng>()
+    private var map: IShgardiMap? = null
+    private var currentLatLng: ShgardiLatLng? = null
+
+    val orderDetailsViewModel by sharedViewModel<MapOrderDetailsViewModel>()
+
+    override val layoutRes: Int
+        get() = R.layout.fragment_heat_map
+
+    override fun initUI(savedInstanceState: Bundle?) {}
+
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        initMap()
+        addListeners()
+        addObservers()
+    }
+
+    private fun initMap() {
+        val mapFragment =
+            childFragmentManager.findFragmentById(R.id.fragmentMapHomeFragment) as? ShgardiMapFragment
+        mapFragment?.getMapAsync(object : ShgardiOnMapReadyCallback {
+            override fun onMapReady(iMyMap: IShgardiMap) {
+                map = iMyMap
+                map?.uiSettingsIsRotateGesturesEnabled = false
+                map?.uiSettingsIsCompassEnabled(false)
+                getCurrentLocation {
+                    currentLatLng = it?.latitude?.let { it1 -> ShgardiLatLng(it1, it.longitude) }
+                    animateCameraToMyLocation()
+                    addMarker(
+                        currentLatLng,
+                        getText(R.string.you).toString(),
+                        R.drawable.ic_shgardi_current_location
+                    )
+                    it?.let { it1 -> getHeatMapAPI(it1) }
+                }
+            }
+        })
+    }
+
+    private fun animateCameraToMyLocation() {
+        try {
+            map?.animateCamera(
+                ShgardiLatLng(
+                    currentLatLng?.latitude!!,
+                    currentLatLng?.longitude!!
+                ), 13f
+            )
+        }
+        catch (e:Exception){
+
+        }
+
+    }
+
+    private fun addMarker(location: ShgardiLatLng?, title: String, icon: Int) {
+        location ?: return
+        val marker = ShgardiMarketOption().position(
+            ShgardiLatLng(location.latitude, location.longitude)
+        )
+        marker.title(title)
+        marker.icon(icon, requireActivity())
+        try {
+            map?.addMarker(marker)
+        } catch (e: Exception) {
+        }
+    }
+
+    @SuppressLint("TimberArgCount")
+    private fun drawHeatMap(ordersPoints: MutableMap<String, ShgardiLatLng>) {
+        if (ordersPoints.isEmpty())
+            return
+        try {
+               map?.drawHitmap(this.ordersPoints.values.toList()  as? ArrayList<ShgardiLatLng>?: return)
+        } catch (e: Exception) {
+            Timber.d("xc",e.toString())
+        }
+    }
+
+
+    @SuppressLint("ClickableViewAccessibility")
+    private fun addListeners() {
+        btn_detect_location.setOnClickListener { detectCurrentLocation() }
+    }
+
+    private fun addObservers() {
+        orderDetailsViewModel.getHeatMapLiveData.observe(viewLifecycleOwner, { nearestHeatPoints ->
+            when(nearestHeatPoints.status)
+            {
+                LOADING ->{}
+                    //showDialogLoading()
+                SUCCESS ->
+                {
+                    hideDialogLoading()
+                    ordersPoints = nearestHeatPoints.data!!
+                    drawHeatMap(ordersPoints)
+                }
+                ERROR ->
+                {
+                    hideDialogLoading()
+                    nearestHeatPoints.dataLayerError?.getMessage(context)?.let {
+                        doToast(requireContext(),
+                            it
+                        )
+                    }
+                }
+                EMPTY -> TODO()
+            }
+        })
+
+        orderDetailsViewModel.addedToHeatMapLiveData.observe(viewLifecycleOwner,{ heatMapPoint->
+            addPointToHeatMap(heatMapPoint)
+        })
+
+    }
+
+    private fun addPointToHeatMap(heatMapPoint: MutableMap<String, LatLng>?) {
+        heatMapPoint?.map {
+            ordersPoints.put(it.key,ShgardiLatLng(it.value.latitude,it.value.longitude))
+        }
+        drawHeatMap(ordersPoints)
+    }
+
+
+    private fun updateMap() {
+        try {
+                map?.clear()
+                base.shgardi.basestructure.utils.PolygonUtils.drawPolygonsGeometryMap(
+                    requireContext(),
+                    map ?: return,
+                    base.shgardi.basestructure.utils.PolygonUtils.geometries
+                )
+                drawHeatMap(ordersPoints)
+        } catch (ex: Exception) {
+            ex.printStackTrace()
+        }
+    }
+
+    private fun detectCurrentLocation() {
+        getCurrentLocation { location ->
+            location?.let {
+                currentLatLng = ShgardiLatLng(it.latitude, it.longitude)
+                updateMap()
+                getHeatMapAPI(location)
+                animateCameraToMyLocation()
+            }
+        }
+    }
+
+    private fun getHeatMapAPI(location: Location) {
+        orderDetailsViewModel.getHeatPoint(location.latitude, location.longitude)
+    }
+
+
+}

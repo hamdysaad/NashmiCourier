@@ -723,7 +723,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
 
         model.getHeatMapLiveData.observe(viewLifecycleOwner, Observer { nearstHeatPoints ->
 
-            ordersPoints = nearstHeatPoints
+            //ordersPoints = nearstHeatPoints
 
 //            drawHeatMap()
 //            updateHeatMap()

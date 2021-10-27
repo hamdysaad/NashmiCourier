@@ -45,7 +45,7 @@
     <string name="apply_tawakkalna">قدم على توكلنا</string>
     <string name="id_number">رقم الهوية</string>
     <string name="incorrect_phone_number">رقم الهاتف غير صحيح</string>
-    <string name="connected">متصل الان</string>
+    <string name="connected">انت الان متصل</string>
     <string name="not_connected">غير متصل</string>
     <!--    <string name="km">Km</string>-->
 
@@ -104,6 +104,8 @@
     <string name="yes">نعم</string>
     <string name="no">لا</string>
     <string name="issuing_an_invoice">اصدار فاتورة</string>
+    <string name="issue_invoice">اصدار فاتورة</string>
+    <string name="reissue_invoice">إعادة إصدار الفاتورة</string>
     <string name="call_us">اتصل بنا</string>
     <string name="complains">الشكاوى</string>
     <string name="suggestions">الاقتراحات</string>
@@ -170,7 +172,7 @@
     <string name="change_status_customer">يمكنك تغيير الحالة فقط عند الوصول إلى العميل</string>
     <string name="signed_in_from_another_device">تم تسجيل الدخول من جهاز اخر</string>
     <string name="order_assigned_to_another_driver">تم اسناد هذا الطلب الى شقردى اخر</string>
-    <string name="please_upload_invoice_image">يرجي رفع صورة الفاتورة</string>
+    <string name="please_upload_invoice_image">يلزم ادخال صورة الفاتورة</string>
     <string name="cash_requirements">النقدية المستلمة من العميل</string>
     <string name="the_customer_have_promo_code">العميل حصل علي خصم من رمز ترويجي</string>
     <string name="will_be_added_through_the_wallet_and_deducted_from_the_cash">سيتم اضافة مبلغ خصم الرمز الترويجي للمحفظة</string>
@@ -327,7 +329,7 @@
     <string name="cancel_call">الغاء</string>
     <string name="please_add_extra_reason">الرجاء كتابة السبب الاخر</string>
     <string name="why_do_you_want_to_cancel_this_order">لماذا تريد الغاء الطلب؟</string>
-    <string name="confirm_client_message">قبل المغادرة اطلب من العميل تاكيد استلام الطلب من خلال تطبيق هاتفة حتي يتم انهاء الطلب</string>
+    <string name="confirm_client_message">اطلب من العميل تأكيد استلام الطلب</string>
     <string name="client_pay_online">قام العميل بالدفع الكترونيا</string>
     <string name="pay_online_message">سيتم اضافة كامل مبلغ الطلب  الى المحفظة عندك بعد تاكيد الاستلام</string>
     <string name="client_pay_online_with_wallet">دفع العميل من خلال المحفظة الالكترونية</string>
@@ -464,8 +466,11 @@
     <string name="there_are_no_notification">لا يوجد اشعارات</string>
     <string name="how_open_bank_account"> طريقة فتح حساب في البنك الأهلي  </string>
     <string name="open_bank_account"> فتح حساب في البنك الأهلي</string>
-
-
+    <string name="excellent">ممتاز</string>
+    <string name="good">جيد</string>
+    <string name="very_good">جيدا جدا</string>
+    <string name="bad">سيئ</string>
+    <string name="fair">ضعيف</string>
     <string name="driver_changed">تم تغيير تفاصيل الطلب، ولا يمكنك متابعته حاليا</string>
     <string name="vehicle_registration">رخصة سير المركبة (الإستمارة)</string>
     <string name="please_take_a_clear_photo_of_your_vehicle_registeration">التقط صورة واضحة لرخصة سير المركبة (الإستمارة) </string>
@@ -482,6 +487,8 @@
     <string name="product_list">قائمة الطلبات</string>
     <string name="not_paid">"غير مدفوع "</string>
     <string name="electronic">الكتروني</string>
+    <string name="order_details">"تفاصيل الطلب "</string>
+    <string name="items">"عناصر "</string>
     <string name="the_way_to_the_customer">الطريق للعميل</string>
     <string name="order_detais">تفاصيل الطلب</string>
     <string name="issue_invoice">اصدار الفاتورة</string>
@@ -491,4 +498,29 @@
     <string name="have_a_problem">لديك مشكلة؟</string>
     <string name="you_re_still_out_of_range">أنت لا تزال بيعد عن نطاق المتجر</string>
 
+    <string name="wating_client_confirm_order">بانتظار تاكيد الاستلام من العميل</string>
+    <string name="ask_user_pay_order">اطلب من العميل تاكيد الدفع</string>
+    <string name="you_cant_do_that">لا يمكنك القيام بذلك ، لديك طلب جارى</string>
+    <string name="ready_for_receive_orders">جاهز لاستقبال الطلبات</string>
+    <string name="you_cant_receive_orders">لا يمكنك استقبال الطلبات</string>
+    <string name="your_rate_sent">تم ارسال تقييمك بنجاح</string>
+    <string name="order_number_">رقم الطلب.#</string>
+    <string name="rate_your_order_from">قيم طلبك من</string>
+    <string name="enjoyed_your_order_please_let_us_know_how_your_experience_was_by_sharing_your_feedback">أستمتع بطلبك من فضلك أنقل لنا خبرتك بمشاركتنا رأيك .</string>
+    <string name="rate_shgardi_user">قيم المندوب (الشقردى)</string>
+    <string name="share_your_experience">شاركنا تجربتك</string>
+    <string name="order_no">طلب رقم </string>
+    <string name="share_exprience_details">شاركنا تفاصيل تجربتك</string>
+    <string name="share_exprience_details_last_order">شارك تجربتك على طلبك الأخير من شقردي</string>
+    <string name="add_review">أرسل مشاركتك</string>
+    <string name="tell_us_what_you_dislike">أخبرنا، ما الذي لم يعجبك؟</string>
+    <string name="what_is_wrong_with_your_exprience">أخبرنا عن الخطأ الذي يجب تجنبه في المرة القادمة؟</string>
+    <string name="required">(مطلوب)</string>
+    <string name="paid_electronic">قام العميل بالدفع اليكترونينا</string>
+    <string name="ask_store_confirm_order">اطلب من المتجر تأكيد استلام الطلب</string>
+    <string name="attach_invoice_photo">ارفاق صورة الفاتوة</string>
+    <string name="enter_invoice_price">ادخل قيمة الفاتورة</string>
+    <string name="customer_profile">ملف العميل</string>
+    <string name="there_re_no_comments_yet">لا توجد تعليقات حتى الآن!</string>
+    <string name="reviews_will_be_appear_here">Reviews will be appear here</string>
 </resources>

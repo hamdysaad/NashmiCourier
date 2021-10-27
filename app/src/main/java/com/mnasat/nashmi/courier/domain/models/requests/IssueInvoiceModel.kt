@@ -4,7 +4,7 @@ import com.google.gson.annotations.Expose
 import com.google.gson.annotations.SerializedName
 import java.io.Serializable
 
-data class IssueInvoiceModel(
+open class IssueInvoiceModel(
     @SerializedName("orderId")
     @Expose
     var orderId: String? = null,

@@ -4,7 +4,7 @@
         android:width=".5dp"
         android:color="@color/gainsboro" />
 
-    <solid android:color="@color/white" />
+    <solid android:color="@color/white_smoke2" />
 
     <corners android:bottomLeftRadius="10dp" android:bottomRightRadius="10dp"/>
 

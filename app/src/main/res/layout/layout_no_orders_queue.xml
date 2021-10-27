@@ -23,11 +23,12 @@
             app:layout_constraintTop_toTopOf="parent">
 
             <ImageView
-                android:layout_margin="16dp"
                 android:id="@+id/imageView4"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:src="@drawable/ic_no_recieve_order"
+                android:layout_width="200dp"
+                android:layout_height="200dp"
+                android:layout_marginTop="32dp"
+                android:layout_marginStart="5dp"
+                android:src="@drawable/ic_online_state"
                 app:layout_constraintBottom_toTopOf="@+id/linearLayout3"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
