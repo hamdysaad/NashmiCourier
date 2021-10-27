@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
+
         <variable
             name="activity"
             type="com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity" />
@@ -18,8 +19,8 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="15dp"
             android:layout_marginStart="15dp"
+            android:layout_marginTop="15dp"
             android:layout_marginBottom="5dp"
             android:text="@string/order_controllers"
             android:textColor="@color/black"
@@ -30,23 +31,23 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingBottom="15dp"
             android:orientation="horizontal"
+            android:paddingBottom="15dp"
             android:weightSum="12">
 
             <LinearLayout
                 android:layout_width="0dp"
-                android:onClick="@{()-> activity.showPickupToDropOff()}"
                 android:layout_height="wrap_content"
                 android:layout_weight="3"
+                android:onClick="@{()-> activity.showPickupToDropOff()}"
                 android:orientation="vertical">
 
                 <androidx.appcompat.widget.AppCompatImageView
                     android:layout_width="47dp"
                     android:layout_height="47dp"
                     android:layout_gravity="center"
-                    android:layout_marginTop="5dp"
                     android:layout_marginStart="10dp"
+                    android:layout_marginTop="5dp"
                     android:layout_marginEnd="10dp"
                     android:layout_marginBottom="5dp"
                     android:background="@drawable/rounded_bg_outrageo_orange"
@@ -60,12 +61,12 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textStyle="bold"
                     android:layout_gravity="center"
                     android:text="@string/the_way_to_the_customer"
                     android:textAlignment="center"
                     android:textColor="@color/davy_grey"
                     android:textSize="12sp"
+                    android:textStyle="bold"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="@+id/appCompatImageView"
                     app:layout_constraintStart_toStartOf="@+id/appCompatImageView"
@@ -76,17 +77,17 @@
 
             <LinearLayout
                 android:layout_width="0dp"
-                android:onClick="@{()-> activity.navigateToOrderDetails()}"
                 android:layout_height="match_parent"
                 android:layout_weight="3"
+                android:onClick="@{()-> activity.navigateToOrderDetails()}"
                 android:orientation="vertical">
 
                 <androidx.appcompat.widget.AppCompatImageView
                     android:layout_width="47dp"
                     android:layout_height="47dp"
                     android:layout_gravity="center"
-                    android:layout_marginTop="5dp"
                     android:layout_marginStart="10dp"
+                    android:layout_marginTop="5dp"
                     android:layout_marginEnd="10dp"
                     android:layout_marginBottom="5dp"
                     android:background="@drawable/rounded_bg_outrageo_orange"
@@ -101,11 +102,11 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:textStyle="bold"
                     android:text="@string/order_detais"
                     android:textAlignment="center"
                     android:textColor="@color/davy_grey"
                     android:textSize="12sp"
+                    android:textStyle="bold"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="@+id/appCompatImageView"
                     app:layout_constraintStart_toStartOf="@+id/appCompatImageView"
@@ -119,7 +120,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="3"
                 android:clickable="@{activity.orderModel.canUploadInvoice()}"
-
+                android:focusable="@{activity.orderModel.canUploadInvoice()}"
                 android:onClick="@{()-> activity.navigateToIssueInvoice()}"
                 android:orientation="vertical">
 
@@ -127,8 +128,8 @@
                     android:layout_width="47dp"
                     android:layout_height="47dp"
                     android:layout_gravity="center"
-                    android:layout_marginTop="5dp"
                     android:layout_marginStart="10dp"
+                    android:layout_marginTop="5dp"
                     android:layout_marginEnd="10dp"
                     android:layout_marginBottom="5dp"
                     android:background="@{activity.orderModel.canUploadInvoice() ? @drawable/rounded_bg_outrageo_orange: @drawable/btn_cancel_disabled_bg_25_grey, default=`@drawable/btn_cancel_disabled_bg_25_grey`}"
@@ -143,11 +144,11 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:text="@string/issue_invoice"
-                    android:textStyle="bold"
+                    android:text="@{activity.orderModel.isInvoiceIssued() ? @string/reissue_invoice : @string/issue_invoice, default=`@string/issue_invoice`}"
                     android:textAlignment="center"
                     android:textColor="@color/davy_grey"
                     android:textSize="12sp"
+                    android:textStyle="bold"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="@+id/appCompatImageView"
                     app:layout_constraintStart_toStartOf="@+id/appCompatImageView"
@@ -167,8 +168,8 @@
                     android:layout_width="47dp"
                     android:layout_height="47dp"
                     android:layout_gravity="center"
-                    android:layout_marginTop="5dp"
                     android:layout_marginStart="10dp"
+                    android:layout_marginTop="5dp"
                     android:layout_marginEnd="10dp"
                     android:layout_marginBottom="5dp"
                     android:background="@drawable/rounded_bg_outrageo_orange"
@@ -186,8 +187,8 @@
                     android:text="@string/the_way_to_the_store"
                     android:textAlignment="center"
                     android:textColor="@color/davy_grey"
-                    android:textStyle="bold"
                     android:textSize="12sp"
+                    android:textStyle="bold"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="@+id/appCompatImageView"
                     app:layout_constraintStart_toStartOf="@+id/appCompatImageView"

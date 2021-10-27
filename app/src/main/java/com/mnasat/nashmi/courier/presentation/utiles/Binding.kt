@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.utiles
 
 import android.view.View
 import android.widget.ImageView
+import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.databinding.BindingAdapter
 import com.mnasat.nashmi.courier.R
@@ -25,6 +26,11 @@ fun loadImage(view: ImageView, url: String?) {
             )
         )
     }
+}
+
+@BindingAdapter("setTextColor")
+fun setTextColor(textView: TextView, color: Int) {
+    textView.setTextColor(color)
 }
 
 @BindingAdapter("handleOrderStep")
