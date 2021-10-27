@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.result.ActivityResultLauncher
 import androidx.core.widget.doOnTextChanged
+import androidx.lifecycle.lifecycleScope
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.ImageHandlerSelection
 import base.shgardi.basestructure.utils.ToastUtils
@@ -19,6 +20,8 @@ import com.mnasat.nashmi.courier.presentation.models.BuyerInfoModel
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.activity_auth_change_phone_number.*
 import kotlinx.android.synthetic.main.user_profile_image.*
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBinding>() {
@@ -84,14 +87,25 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
             hideDialogLoading()
             response?.driverOrderResponse?.driverStatuesOrder?.let { order ->
                 issueInvoiceModel = AttachInvoiceModel().apply {
-                  //  orderType = order.orderType?.toIntOrNull() ?: OrderType.PACKAGE.type
+                    //  orderType = order.orderType?.toIntOrNull() ?: OrderType.PACKAGE.type
                     orderType = OrderType.PACKAGE.type
                     orderId = order.id
-                    isInvoiceIssued = order.isInvoiceIssued ?: false
                     orderNumber = order.orderNumber
+
+                    isInvoiceIssued = order.price != -1.0
+
+                    if (isInvoiceIssued) {
+                        invoicePrice = order.price?.toFloat()
+                    }
+
                 }
                 updateUI()
             }
+        })
+
+        mainActivityVM.error.observe(this, {
+            ToastUtils.showErrorToast(this, it)
+            finish()
         })
     }
 
@@ -195,12 +209,22 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
                     Status.LOADING -> showDialogLoading()
 
                     Status.SUCCESS -> {
-                        confirmAndBack()
-                        ToastUtils.showSuccessToast(this,getString(R.string.invoice_issued_successfully))
+                        lifecycleScope.launch {
+                            ToastUtils.showSuccessToast(
+                                this@AttachInvoiceActivity,
+                                getString(R.string.invoice_issued_successfully)
+                            )
+                            delay(1000)
+                            confirmAndBack()
+                        }
+
                     }
 
                     else -> {
-                        ToastUtils.showErrorToast(this, it.message ?: getString(R.string.anErrorOccured))
+                        ToastUtils.showErrorToast(
+                            this,
+                            it.message ?: getString(R.string.anErrorOccured)
+                        )
                     }
                 }
 
