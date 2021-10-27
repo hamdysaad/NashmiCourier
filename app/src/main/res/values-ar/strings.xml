@@ -104,7 +104,6 @@
     <string name="yes">نعم</string>
     <string name="no">لا</string>
     <string name="issuing_an_invoice">اصدار فاتورة</string>
-    <string name="issue_invoice">اصدار فاتورة</string>
     <string name="reissue_invoice">إعادة إصدار الفاتورة</string>
     <string name="call_us">اتصل بنا</string>
     <string name="complains">الشكاوى</string>
@@ -523,4 +522,7 @@
     <string name="customer_profile">ملف العميل</string>
     <string name="there_re_no_comments_yet">لا توجد تعليقات حتى الآن!</string>
     <string name="reviews_will_be_appear_here">Reviews will be appear here</string>
+    <string name="order_controllers">التحكم بالطلب</string>
+    <string name="please_take_a_clear_photo_driving_licience">التقط صورة واضحة لرخصة سير المركبة</string>
+
 </resources>
