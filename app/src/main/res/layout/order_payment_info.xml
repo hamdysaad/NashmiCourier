@@ -107,7 +107,7 @@
                 app:layout_constraintEnd_toStartOf="@+id/delimiter2"
                 app:layout_constraintStart_toStartOf="@+id/payment_type_title"
                 app:layout_constraintTop_toBottomOf="@+id/payment_type_title"
-                tools:text="@string/electronic" />
+                tools:text="electronic" />
 
             <TextView
                 android:id="@+id/payment_statues"
@@ -115,7 +115,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:visibility="@{orderPaymentInfo.showPaymentStatues()}"
-                android:textColor="@{orderPaymentInfo.getPaymentStatuesColor()}"
+                app:setTextColor="@{orderPaymentInfo.getPaymentStatuesColor(context)}"
                 tools:textColor="@color/green"
                 android:textStyle="bold"
                 android:textSize="12sp"

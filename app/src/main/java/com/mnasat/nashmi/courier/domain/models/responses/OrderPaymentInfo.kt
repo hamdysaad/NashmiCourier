@@ -6,6 +6,7 @@ import android.os.Parcelable
 import android.view.View
 import androidx.annotation.RequiresApi
 import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.content.ContextCompat
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.models.PaymentType
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
@@ -52,11 +53,11 @@ class OrderPaymentInfo(
             context.getText(R.string.not_paid).toString()
     }
 
-     fun getPaymentStatuesColor(): Int {
+     fun getPaymentStatuesColor(context: Context): Int {
         return if (isPaid)
-            R.color.green
+            ContextCompat.getColor(context, R.color.green)
         else
-            R.color.red_new
+            ContextCompat.getColor(context, R.color.red_new)
     }
 
      fun showPaymentStatues(): Int {
