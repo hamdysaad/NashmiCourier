@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.domain.entities.OtherSideLocation
@@ -19,16 +20,17 @@ import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.changedriverstatus.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.presentation.dialog.ConfirmOrderFromPartnerDialog
 import com.mnasat.nashmi.courier.presentation.dialog.OrderAlertConfirmOrderDialog
-import com.mnasat.nashmi.courier.presentation.models.OrderModel
-import com.mnasat.nashmi.courier.presentation.models.OrderStatus
+import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.models.OrderType
-import com.mnasat.nashmi.courier.presentation.models.PaymentType
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.final_activity_new_order_process.*
+import kotlinx.android.synthetic.main.normal_order_proccess_layout.*
 import kotlinx.android.synthetic.main.order_process_details.*
 import kotlinx.coroutines.flow.collectLatest
+import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
+import java.util.*
 
 class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcessBinding>() {
     var dialog: NewOrderProcessBottomSheet? = null
@@ -39,6 +41,9 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     private val orderProcessViewModel by viewModel<NewOrderProcessViewModel>()
 
     private var startForResult: ActivityResultLauncher<Intent>? = null
+
+    val chatUnreadMessagesEventSingle by inject<ChatUnreadMessagesEventSingle>()
+
 
     val orderModel: OrderModel?
         get() = orderProcessViewModel.orderModelLD.value
@@ -104,8 +109,25 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
             }
         }
 
+        handleChatUnreadMessages()
+
 
     }
+
+    private fun handleChatUnreadMessages() {
+        chatUnreadMessagesEventSingle.registerUnReadMessages(
+            orderModel?.id,
+            this@NewOrderProcessActivity
+        ) {
+
+            dialog?.binding?.includeOrderUserInfo?.tvNumberOfMessagesChatOrderProcess?.apply {
+                isVisible = it != 0
+                text = if (it == 0) null else it.toString()
+            }
+        }
+
+    }
+
 
     private fun finishOrder() {
         dialog?.dismiss()

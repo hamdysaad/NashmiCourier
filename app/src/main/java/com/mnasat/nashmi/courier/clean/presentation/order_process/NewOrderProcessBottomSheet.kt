@@ -24,6 +24,8 @@ class NewOrderProcessBottomSheet(
 
     var context: Context? = null
 
+    var binding : FinalActivityNewOrderProcessBinding? = null
+
     init {
         init()
     }
@@ -35,19 +37,19 @@ class NewOrderProcessBottomSheet(
 
         dialog?.window?.setDimAmount(0f)
 
-        val binding = DataBindingUtil.inflate<FinalActivityNewOrderProcessBinding>(
+        binding =  DataBindingUtil.inflate<FinalActivityNewOrderProcessBinding>(
             LayoutInflater.from(activity),
             R.layout.final_activity_new_order_process,
             null,
             false
         )
-        binding.apply {
+        binding?.apply {
             activity = this@NewOrderProcessBottomSheet.activity
             viewModel = this@NewOrderProcessBottomSheet.viewModel
             lifecycleOwner = this@NewOrderProcessBottomSheet.activity
         }
 
-        dialog?.setContentView(binding.root)
+        dialog?.setContentView(binding?.root ?: return)
         dialog?.setCancelable(false)
 
         dialog?.behavior?.state = BottomSheetBehavior.STATE_EXPANDED
