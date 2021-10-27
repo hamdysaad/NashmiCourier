@@ -18,8 +18,6 @@ import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.changedriverstatus.ChangeDriverStatusCustomDialog
-import com.mnasat.nashmi.courier.presentation.dialog.ConfirmOrderFromPartnerDialog
-import com.mnasat.nashmi.courier.presentation.dialog.OrderAlertConfirmOrderDialog
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.rate.RateActivity
@@ -77,15 +75,11 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                     }
 
                     NewOrderProcessViewModel.OrderProcessEvent.StoreNotConfirmedPickup -> {
-                        ConfirmOrderFromPartnerDialog(this@NewOrderProcessActivity).showDialog(
-                            object :
-                                OrderAlertConfirmOrderDialog.OrderAlertDialogInterface {
-                                override fun onDialogConfirmed() {
-                                    orderModel?.let { it1 ->
-                                        orderProcessViewModel.invokePartnerUserConfirmed(it1)
-                                    }
-                                }
-                            })
+                        DialogHandler.showStoreReceiveDialog(this@NewOrderProcessActivity) {
+                            orderModel?.let { it1 ->
+                                orderProcessViewModel.invokePartnerUserConfirmed(it1)
+                            }
+                        }
                     }
                     NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled -> {
                         MainActivity.sendRefreshCurrentOrdersBoradCast(this@NewOrderProcessActivity)
@@ -410,15 +404,12 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
             }
             OrderStatus.DELIVERING -> {
                 if (orderModel?.isPaid == false && orderModel?.paymentType != PaymentType.Cash) {
-                    doToast(
-                        this@NewOrderProcessActivity,
-                        getString(R.string.ask_customer_to_pay)
-                    )
+                    DialogHandler.showClientPayDialog(this@NewOrderProcessActivity)
                     return
                 }
 
                 if (orderModel?.isDelivered == false && orderModel?.paymentType != PaymentType.Cash) {
-                    DialogHandler.showOrderAlertConfirmDialog(this@NewOrderProcessActivity) {
+                    DialogHandler.showConfirmReceivedOrderDialog(this@NewOrderProcessActivity) {
                         orderProcessViewModel.showUserConfirmedMode()
                     }
                     return

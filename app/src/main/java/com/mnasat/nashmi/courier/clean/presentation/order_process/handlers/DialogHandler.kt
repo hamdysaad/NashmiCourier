@@ -5,7 +5,10 @@ import android.app.Activity
 import android.content.Context
 import com.mnasat.nashmi.courier.presentation.cancelorder.CancelOrderDialog
 import com.mnasat.nashmi.courier.presentation.dialog.InfoDialog
-import com.mnasat.nashmi.courier.presentation.dialog.OrderAlertConfirmOrderDialog
+import com.mnasat.nashmi.courier.presentation.dialog.confirm.AskUserPayOrderDialog
+import com.mnasat.nashmi.courier.presentation.dialog.confirm.ConfirmOrderPaidDialog
+import com.mnasat.nashmi.courier.presentation.dialog.confirm.ConfirmReceiveClientDialog
+import com.mnasat.nashmi.courier.presentation.dialog.confirm.ConfirmReceiveStoreDialog
 import com.mnasat.nashmi.courier.presentation.models.BuyerInfoModel
 import com.mnasat.nashmi.courier.presentation.models.OrderCancelReason
 import com.mnasat.nashmi.courier.presentation.utiles.makeCall
@@ -13,21 +16,41 @@ import com.mnasat.nashmi.courier.presentation.utiles.makeCall
 @SuppressLint("StaticFieldLeak")
 object DialogHandler {
 
-    private var orderAlertConfirmOrderDialog: OrderAlertConfirmOrderDialog? = null
+    private var confirmReceiveOrderDialog: ConfirmReceiveClientDialog? = null
+    private var clientPaidDialog: AskUserPayOrderDialog? = null
+    private var storeConfirmReceiveDialog: ConfirmReceiveStoreDialog? = null
+
+
     private var cancelOrderDialog: CancelOrderDialog? = null
 
 
-    fun showOrderAlertConfirmDialog(context: Context, callback: (() -> Unit)? = null) {
-        if (orderAlertConfirmOrderDialog == null) orderAlertConfirmOrderDialog =
-            OrderAlertConfirmOrderDialog(context)
+    fun showConfirmReceivedOrderDialog(context: Context, callback: (() -> Unit)? = null) {
+        if (confirmReceiveOrderDialog == null) confirmReceiveOrderDialog =
+            ConfirmReceiveClientDialog(context)
 
-        orderAlertConfirmOrderDialog?.showDialog(object :
-            OrderAlertConfirmOrderDialog.OrderAlertDialogInterface {
-            override fun onDialogConfirmed() {
-                callback?.invoke()
-            }
-        })
+        confirmReceiveOrderDialog?.showDialog {
+            callback?.invoke()
+        }
     }
+
+    fun showClientPayDialog(context: Context, callback: (() -> Unit)? = null) {
+        if (clientPaidDialog == null) clientPaidDialog =
+            AskUserPayOrderDialog(context)
+
+        clientPaidDialog?.showDialog {
+            callback?.invoke()
+        }
+    }
+
+    fun showStoreReceiveDialog(context: Context, callback: (() -> Unit)? = null) {
+        if (storeConfirmReceiveDialog == null) storeConfirmReceiveDialog =
+            ConfirmReceiveStoreDialog(context)
+
+        storeConfirmReceiveDialog?.showDialog {
+            callback?.invoke()
+        }
+    }
+
 
     fun showCancelOrderDialog(
         context: Context,

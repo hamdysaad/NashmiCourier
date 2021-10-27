@@ -50,6 +50,8 @@ abstract class ConfirmDialogBase(protected val context: Context) {
         dialog?.show()
 
         setDesc()
+        setTitle()
+        setIcon()
     }
 
     abstract fun setDesc()

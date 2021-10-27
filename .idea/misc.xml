@@ -15,6 +15,8 @@
         <entry key="app/src/main/res/drawable/button_selector_confirm_location_extra_rounded.xml" value="0.35185185185185186" />
         <entry key="app/src/main/res/drawable/corened_white_bg.xml" value="0.35333333333333333" />
         <entry key="app/src/main/res/drawable/custom_selector_button_yellow.xml" value="0.35185185185185186" />
+        <entry key="app/src/main/res/drawable/ic_confirm_pay.xml" value="0.35885416666666664" />
+        <entry key="app/src/main/res/drawable/ic_paid_electronic.xml" value="0.33" />
         <entry key="app/src/main/res/drawable/order_process_orange_header.xml" value="0.35333333333333333" />
         <entry key="app/src/main/res/drawable/order_process_yellow_10.xml" value="0.35333333333333333" />
         <entry key="app/src/main/res/drawable/placeholder_order_image.xml" value="0.35333333333333333" />
@@ -28,6 +30,7 @@
         <entry key="app/src/main/res/layout/custom_order_details_item.xml" value="0.34270833333333334" />
         <entry key="app/src/main/res/layout/custom_order_payment_info.xml" value="0.34270833333333334" />
         <entry key="app/src/main/res/layout/custom_order_user_info.xml" value="0.5482014388489208" />
+        <entry key="app/src/main/res/layout/dialog_confirm_base.xml" value="0.1890625" />
         <entry key="app/src/main/res/layout/final_activity_new_order_process.xml" value="0.25" />
         <entry key="app/src/main/res/layout/fragment_order_process.xml" value="0.16666666666666666" />
         <entry key="app/src/main/res/layout/layout_complain_order.xml" value="0.21105072463768115" />

@@ -42,8 +42,8 @@ class NewOrderProcessViewModel(
     private val isStoreCanceled = signalRService.storeOrderCanceled.distinctUntilChanged()
     private val closeOrderBySystem = signalRService.closeOrderBySystem.distinctUntilChanged()
     private val isPaidConfirmation = signalRService.userOrderPaidConfirmation.distinctUntilChanged()
-    private val paymentMethodUpdated =
-        signalRService.userOrderPaymentTypeUpdated.distinctUntilChanged()
+    private val paymentMethodUpdated = signalRService.userOrderPaymentTypeUpdated.distinctUntilChanged()
+    private val userOrderDelivered = signalRService.userOrderDeliveredConfirmation.distinctUntilChanged()
 
     val orderModelLD = MutableLiveData<OrderModel?>()
 
@@ -57,7 +57,11 @@ class NewOrderProcessViewModel(
 
         if (!isSameOrder) return@Observer
 
+        getOrderDetails(orderModelLD.value?.id)
+
         signalRService.userOrderPaidConfirmation.value = null
+        signalRService.userOrderDeliveredConfirmation.value = null
+        signalRService.userOrderPaymentTypeUpdated.value = null
 
     }
 
@@ -67,6 +71,8 @@ class NewOrderProcessViewModel(
         val isSameOrder = it.equals(orderModelLD.value?.id)
 
         if (!isSameOrder) return@Observer
+
+        getOrderDetails(orderModelLD.value?.id)
 
         signalRService.storePickupConfirmation.value = null
     }
@@ -117,6 +123,8 @@ class NewOrderProcessViewModel(
 
         if (!isSameOrder) return@Observer
 
+        getOrderDetails(orderModelLD?.value?.id)
+
         signalRService.orderDropOffUpdated.value = null
     }
 
@@ -153,6 +161,7 @@ class NewOrderProcessViewModel(
         storePickupConfirmationListener.observeForever(storePickupConfirmationObserver)
         isPaidConfirmation.observeForever(userPaidConfirmationObserver)
         paymentMethodUpdated.observeForever(userPaidConfirmationObserver)
+        userOrderDelivered.observeForever(userPaidConfirmationObserver)
         orderStatusUpdateListener.observeForever(orderStatusUpdateObserver)
         storeNotConfirmedPickupListener.observeForever(storeNotConfirmedObserver)
         orderDropOffUpdated.observeForever(orderDropOffChangedObserver)
@@ -262,6 +271,7 @@ class NewOrderProcessViewModel(
         storePickupConfirmationListener.removeObserver(storePickupConfirmationObserver)
         isPaidConfirmation.removeObserver(userPaidConfirmationObserver)
         paymentMethodUpdated.removeObserver(userPaidConfirmationObserver)
+        userOrderDelivered.removeObserver(userPaidConfirmationObserver)
         storeNotConfirmedPickupListener.removeObserver(storeNotConfirmedObserver)
         orderDropOffUpdated.removeObserver(orderDropOffChangedObserver)
         isDriverChanged.removeObserver(driverChangedObserver)
