@@ -106,7 +106,7 @@
 
         </LinearLayout>
 
-        <LinearLayout
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="10dp"
@@ -117,6 +117,7 @@
 
 
             <LinearLayout
+                android:id="@+id/linearLayout12"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
@@ -130,7 +131,11 @@
                 android:onClick="@{() ->activity.cancelOrder() }"
                 android:orientation="horizontal"
                 android:padding="7dp"
-                android:visibility="@{activity.orderModel.enableCancelFromGeneralConfig() ? View.VISIBLE : View.INVISIBLE  }">
+                android:visibility="@{activity.orderModel.enableCancelFromGeneralConfig() ? View.VISIBLE : View.GONE  }"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/linearLayout7"
+                app:layout_constraintTop_toTopOf="parent">
 
                 <androidx.appcompat.widget.AppCompatImageView
                     android:layout_width="wrap_content"
@@ -154,19 +159,24 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/linearLayout7"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:layout_margin="10dp"
                 android:layout_weight="5"
+
                 android:background="@drawable/white_cornered_bg_10dp"
                 android:elevation="5dp"
                 android:gravity="center"
-
                 android:onClick="@{() ->activity.navigateToComplaint() }"
                 android:orientation="horizontal"
                 android:padding="7dp"
-                android:visibility="@{activity.orderModel.enableComplaintFromGeneralConfig() ? View.VISIBLE:  View.INVISIBLE }">
+                android:visibility="@{activity.orderModel.enableComplaintFromGeneralConfig() ? View.VISIBLE:  View.GONE }"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/linearLayout12"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
 
                 <androidx.appcompat.widget.AppCompatImageView
                     android:layout_width="wrap_content"
@@ -189,7 +199,7 @@
 
             </LinearLayout>
 
-        </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
     </LinearLayout>
 </layout>

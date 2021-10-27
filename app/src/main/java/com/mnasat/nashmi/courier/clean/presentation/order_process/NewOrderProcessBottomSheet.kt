@@ -37,7 +37,7 @@ class NewOrderProcessBottomSheet(
 
         dialog?.window?.setDimAmount(0f)
 
-        binding =  DataBindingUtil.inflate<FinalActivityNewOrderProcessBinding>(
+        binding =  DataBindingUtil.inflate(
             LayoutInflater.from(activity),
             R.layout.final_activity_new_order_process,
             null,
