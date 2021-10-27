@@ -11,6 +11,8 @@ import com.mnasat.nashmi.courier.clean.presentation.complaint.ComplaintActivity
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.customerProfile.CustomerProfileActivity
 import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsActivity
+import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsRunningActivity
+import com.mnasat.nashmi.courier.presentation.issueinvoice.AttachInvoiceActivity
 import com.mnasat.nashmi.courier.presentation.issueinvoice.IssueInvoiceActivity
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
@@ -27,15 +29,12 @@ object NavigationHandler {
         orderId: String?
     ) {
 
-        IssueInvoiceActivity.navigateToPutPriceFragment(startForResult, context, orderId)
+        AttachInvoiceActivity.startForResult(startForResult, context, orderId)
 
     }
 
     fun navigateToOrderDetails(activity: Activity?, orderId: String?) {
-        activity?.startActivity(
-            Intent(activity, OrderDetailsActivity::class.java).putExtra(ORDER_ID, orderId)
-                .putExtra(IS_RUNNING, true)
-        )
+        OrderDetailsRunningActivity.start(activity ?: return, orderId.orEmpty(), true)
     }
 
     fun navigateToChat(activity: Activity, orderId: String, chatOtherSideInfo: ChatOtherSideInfo) {

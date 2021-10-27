@@ -363,10 +363,8 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
     }
 
-    fun checkNeedInvoiceThenNavigate() {
-        if (orderModel?.needInvoice() == false)
-            navigateToOrderDetails()
-        else navigateToPutPriceFragment()
+    fun navigateToIssueInvoice() {
+       navigateToPutPriceFragment()
     }
 
 

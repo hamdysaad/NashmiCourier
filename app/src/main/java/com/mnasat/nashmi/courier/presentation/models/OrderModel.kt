@@ -140,7 +140,9 @@ open class OrderModel(
     @SerializedName(alternate = arrayOf("EstimatingOrderPrice"), value = "estimatingOrderPrice")
     var estimatingOrderPrice: Int? = null,
 
-    var orderPaymentInfo: OrderPaymentInfo? = null
+    var orderPaymentInfo: OrderPaymentInfo? = null,
+
+    var isInvoiceIssued: Boolean? = false
 
 ) : Serializable, Parcelable {
 
@@ -359,6 +361,16 @@ open class OrderModel(
     open fun getOrderTitle(context: Context) = pickupLocationDetails
 
     open fun needInvoice() = false
+
+    open fun canUploadInvoice() : Boolean{
+        if(orderType !in listOf(OrderType.GROCERY, OrderType.PHARMACY, OrderType.NORMAL, OrderType.PACKAGE))
+            return false
+
+        if(isPaid)
+            return false
+
+        return true
+    }
 
     open fun enableCancelFromGeneralConfig() = GeneralConfig.instance?.enableCancel
 

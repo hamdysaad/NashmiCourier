@@ -120,7 +120,6 @@
             android:onClick="@{()-> activity.navigateToOrderDetails()}"
             android:paddingBottom="5dp"
             android:src="@drawable/new_iv_issue_invoice"
-            android:visibility="@{viewModel.orderModelLD.needInvoice()? View.VISIBLE : View.GONE}"
             app:layout_constraintBottom_toBottomOf="@+id/ib_chat_driver_order_process"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@+id/ib_chat_driver_order_process"
