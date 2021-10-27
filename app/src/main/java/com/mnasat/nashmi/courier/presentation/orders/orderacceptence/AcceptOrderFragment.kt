@@ -14,6 +14,7 @@ import base.shgardi.basestructure.image_url.imageIdentityURL
 import com.bumptech.glide.Glide
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity
 import com.mnasat.nashmi.courier.databinding.FragmentAcceptOrderBinding
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
@@ -376,13 +377,8 @@ class AcceptOrderFragment : BaseFragment() {
 
 
     private fun navigateToOrderProcess(orderId: String?) {
-        val activity = activity
         findNavController().popBackStack()
-        if (activity is MainActivity) {
-            findNavController().navigate(R.id.order_process_graph, Bundle().apply {
-                putString(EXTRA_ORDER_ID, orderId)
-            })
-        }
+        NewOrderProcessActivity.start(requireActivity(),null,orderId)
     }
 
     private fun initMap() {
