@@ -23,7 +23,6 @@
         <androidx.appcompat.widget.AppCompatImageButton
             android:id="@+id/ibBack"
             android:layout_width="wrap_content"
-            app:yAxis="@{null}"
             android:layout_height="wrap_content"
             android:background="@color/transparent"
             android:contentDescription="@null"
@@ -33,12 +32,14 @@
             android:src="@drawable/new_ic_back"
             app:chainUseRtl="true"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
+            app:yAxis="@{null}"
             tools:ignore="MissingPrefix,RtlSymmetry" />
 
 
         <LinearLayout
+            android:id="@+id/linearLayout6"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:orientation="vertical"
@@ -54,8 +55,8 @@
                 android:ellipsize="end"
                 android:gravity="center"
                 android:text="@{activity.orderModel.getOrderTitle(context), default=`@string/app_name`}"
-                android:textColor="@color/outer_space"
-                android:textSize="20sp"
+                android:textColor="@color/taupe"
+                android:textSize="14sp"
                 android:textStyle="bold" />
 
             <androidx.appcompat.widget.AppCompatTextView
@@ -67,8 +68,8 @@
                 android:ellipsize="end"
                 android:gravity="center"
                 android:text="@{activity.orderModel.orderNumber, default=`@string/order_number`}"
-                android:textColor="@color/outer_space"
-                android:textSize="20sp"
+                android:textColor="@color/taupe"
+                android:textSize="14sp"
                 android:textStyle="bold"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
