@@ -2,28 +2,29 @@ package com.mnasat.nashmi.courier.presentation.complainorder
 
 import android.content.Context
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.core.content.ContextCompat
+import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.utils.callUs
 import com.jakewharton.rxbinding.widget.RxTextView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.domain.models.responses.ComplainReasonsResponse
 import com.mnasat.nashmi.courier.domain.models.requests.ComplainsRequest
-import com.mnasat.nashmi.courier.presentation.suggestcomplain.SuggestAndComplainViewModel
+import com.mnasat.nashmi.courier.domain.models.responses.ComplainReasonsResponse
 import com.mnasat.nashmi.courier.presentation.dialog.ComplainCustomDialog
-import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
-import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
+import com.mnasat.nashmi.courier.presentation.suggestcomplain.SuggestAndComplainViewModel
+import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.layout_complain_order.*
+import org.koin.android.ext.android.inject
 import rx.android.schedulers.AndroidSchedulers
-import java.lang.Exception
 import java.util.concurrent.TimeUnit
 
 class ComplainRunningOrderFragment : Fragment(), RadioAdapter.OnRadiobuttonItemClick,
@@ -97,7 +98,7 @@ class ComplainRunningOrderFragment : Fragment(), RadioAdapter.OnRadiobuttonItemC
     private var complainReasonId: String? = null
     private var supportCallNumber: String? = null
     private var orderType: Int? = null
-    private lateinit var viewModel: SuggestAndComplainViewModel
+    private val viewModel: SuggestAndComplainViewModel by inject()
     private var requestRequest: ComplainsRequest? = null
     private var complainReasonsAdapter: ComplainReasonsAdapter? = null
     private var reasonsList: ArrayList<ComplainReasonsResponse> = ArrayList()
@@ -112,7 +113,6 @@ class ComplainRunningOrderFragment : Fragment(), RadioAdapter.OnRadiobuttonItemC
     ): View? {
         rootView = inflater.inflate(R.layout.layout_complain_order, container, false)
 
-        viewModel = ViewModelProviders.of(this).get(SuggestAndComplainViewModel::class.java)
 
         orderNumber = arguments?.getString(ORDER_NUMBER)
         orderId = arguments?.getString(ORDER_ID)
@@ -145,17 +145,15 @@ class ComplainRunningOrderFragment : Fragment(), RadioAdapter.OnRadiobuttonItemC
 
     private fun observeComplainReasons() {
         viewModel.getComplainReasonsLiveData.observe(viewLifecycleOwner, Observer {
-            when(it.status)
-            {
-                Status.SUCCESS->
-                {
+            when (it.status) {
+                Status.SUCCESS -> {
                     reasonsList.clear()
                     it.data?.let { it1 -> reasonsList.addAll(it1) }
                     complainReasonsAdapter?.notifyDataSetChanged()
                 }
 
-                Status.ERROR->
-                    it.message?.let { it1 -> doToast(requireContext(), it1,Toast.LENGTH_SHORT) }
+                Status.ERROR ->
+                    it.message?.let { it1 -> doToast(requireContext(), it1, Toast.LENGTH_SHORT) }
                 Status.LOADING -> TODO()
                 Status.EMPTY -> TODO()
             }
@@ -242,6 +240,26 @@ class ComplainRunningOrderFragment : Fragment(), RadioAdapter.OnRadiobuttonItemC
             }
         }
 
+    }
+
+    companion object {
+        fun newInstance(orderNumber: String?,  orderId: String?, orderType: Int?) =
+            ComplainRunningOrderFragment().apply {
+                arguments = Bundle().apply {
+                    putString(
+                        ORDER_NUMBER, orderNumber
+                    )
+                    putString(
+                        ORDER_ID, orderId
+                    )
+                    putInt(
+                        ORDER_TYPE, orderType ?: OrderType.FOOD.type
+                    )
+                    putString(
+                        PHONE_NUMBER, callUs
+                    )
+                }
+            }
     }
 
 }

@@ -1,9 +1,35 @@
 package com.mnasat.nashmi.courier.presentation.utiles
 
 import android.view.View
+import android.widget.ImageView
+import androidx.core.content.ContextCompat
 import androidx.databinding.BindingAdapter
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.context
+import com.shuhart.stepview.StepView
 
 @BindingAdapter("app:yAxis")
 fun setRotationY(view: View, dummy: Any?) {
     view.rotationY = if (getAppLanguage() == ARABIC_SAUDIA) -180f else 0f
+}
+
+@BindingAdapter("loadImage")
+fun loadImage(view: ImageView, url: String?) {
+    if (!url.isNullOrEmpty()) {
+        setImage(handleImageUrl(url), view, context)
+    } else {
+        view.setImageDrawable(
+            ContextCompat.getDrawable(
+                context,
+                R.drawable.profile_default_image
+            )
+        )
+    }
+}
+
+@BindingAdapter("handleOrderStep")
+fun handleOrderSteps(view: StepView, step: Int?) {
+    view.go(
+        (step ?: 0) - 2, true
+    )
 }

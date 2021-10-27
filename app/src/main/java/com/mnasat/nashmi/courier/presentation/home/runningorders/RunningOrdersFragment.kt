@@ -92,7 +92,7 @@ class RunningOrdersFragment : BaseFragment(), RunningOrdersAdapter.OnOrderClickL
             getRunningOrders()
         })
         runningOrderVM.orderStatusUpdated.observe(viewLifecycleOwner, Observer {
-           runningOrderVM.getNewRunningOrders()
+            runningOrderVM.getNewRunningOrders()
         })
 
         runningOrderVM.orderCanceled.observe(viewLifecycleOwner, Observer {
@@ -188,10 +188,10 @@ class RunningOrdersFragment : BaseFragment(), RunningOrdersAdapter.OnOrderClickL
     }
 
     private fun navigateToOrderProcess(id: String) {
-        val activity = activity
 
+        val activity = activity
         if (activity is MainActivity) {
-            activity.navigateToOrderProcessFragment(id)
+            activity.navigateToOrderProcess(id)
         }
     }
 

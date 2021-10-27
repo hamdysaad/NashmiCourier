@@ -23,7 +23,7 @@ class ChangeDriverStatusCustomDialog {
 
     interface ChangeStatusListener {
         fun changeStatus(id: Int)
-        fun onUpdateOrderCanceled()
+        fun onUpdateOrderCanceled(){}
     }
 
     var dialog: Dialog? = null

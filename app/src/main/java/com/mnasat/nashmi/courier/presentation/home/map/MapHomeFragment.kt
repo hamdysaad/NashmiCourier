@@ -895,7 +895,7 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
 
         val activity = activity
         if (activity is MainActivity) {
-            activity.navigateToOrderProcessFragment(orderId)
+            activity.navigateToOrderProcess(orderId)
         }
 
         navigateToRunningOrder()

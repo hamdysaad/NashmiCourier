@@ -5,7 +5,13 @@
 
     <data>
 
+        <variable
+            name="activity"
+            type="com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity" />
+
+        <import type="android.view.View" />
     </data>
+
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -165,6 +171,7 @@
 
             <ImageView
                 android:id="@+id/ivChatUser"
+                android:onClick="@{()-> activity.navigateToEitherWhatsappOrChat()}"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:elevation="5dp"

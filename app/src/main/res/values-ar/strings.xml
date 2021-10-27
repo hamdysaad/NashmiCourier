@@ -104,7 +104,6 @@
     <string name="yes">نعم</string>
     <string name="no">لا</string>
     <string name="issuing_an_invoice">اصدار فاتورة</string>
-    <string name="issue_invoice">اصدار فاتورة</string>
     <string name="reissue_invoice">إعادة إصدار الفاتورة</string>
     <string name="call_us">اتصل بنا</string>
     <string name="complains">الشكاوى</string>
@@ -489,6 +488,14 @@
     <string name="electronic">الكتروني</string>
     <string name="order_details">"تفاصيل الطلب "</string>
     <string name="items">"عناصر "</string>
+    <string name="the_way_to_the_customer">الطريق للعميل</string>
+    <string name="order_detais">تفاصيل الطلب</string>
+    <string name="issue_invoice">اصدار الفاتورة</string>
+    <string name="the_way_to_the_store">الطريق للمتجر</string>
+    <string name="customer_service">خدمة العملاء</string>
+    <string name="make_a_complaint">تقديم شكوى</string>
+    <string name="have_a_problem">لديك مشكلة؟</string>
+    <string name="you_re_still_out_of_range">أنت لا تزال بيعد عن نطاق المتجر</string>
 
     <string name="wating_client_confirm_order">بانتظار تاكيد الاستلام من العميل</string>
     <string name="ask_user_pay_order">اطلب من العميل تاكيد الدفع</string>
@@ -499,7 +506,7 @@
     <string name="order_number_">رقم الطلب.#</string>
     <string name="rate_your_order_from">قيم طلبك من</string>
     <string name="enjoyed_your_order_please_let_us_know_how_your_experience_was_by_sharing_your_feedback">أستمتع بطلبك من فضلك أنقل لنا خبرتك بمشاركتنا رأيك .</string>
-    <string name="rate_shgardi_user">قيم المندوب (الشقردى)</string>
+    <string name="rate_shgardi_user">قيم العميل</string>
     <string name="share_your_experience">شاركنا تجربتك</string>
     <string name="order_no">طلب رقم </string>
     <string name="share_exprience_details">شاركنا تفاصيل تجربتك</string>
@@ -515,4 +522,7 @@
     <string name="customer_profile">ملف العميل</string>
     <string name="there_re_no_comments_yet">لا توجد تعليقات حتى الآن!</string>
     <string name="reviews_will_be_appear_here">Reviews will be appear here</string>
+    <string name="order_controllers">التحكم بالطلب</string>
+    <string name="please_take_a_clear_photo_driving_licience">التقط صورة واضحة لرخصة سير المركبة</string>
+
 </resources>

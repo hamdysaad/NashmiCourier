@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessViewModel" />
+
+        <variable
+            name="activity"
+            type="com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity" />
+
+        <import type="android.view.View" />
+
+        <import type="android.content.Context" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/constraintLayout10"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:animateLayoutChanges="true"
+        android:background="@drawable/order_process_header_bg"
+        app:layout_behavior="@string/bottom_sheet_behavior">
+
+
+        <LinearLayout
+            android:id="@+id/orderItemsContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/order_process_yellow_10"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <View
+                android:layout_width="150dp"
+                android:layout_height="4dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="5dp"
+                android:background="@drawable/white_cornered_bg_10dp" />
+
+            <TextView
+                android:id="@+id/tvLocationName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="5dp"
+                android:gravity="center"
+                android:maxLines="1"
+                android:visibility="gone"
+                android:padding="5dp"
+                android:text="@{activity.orderModel.getOrderTitle(context), default=`@String/order_accepted`}"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                android:textStyle="normal"
+                tools:text="Mac" />
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/card_search_driver"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@color/white"
+                app:layout_constraintBottom_toBottomOf="parent">
+
+
+                <TextView
+                    android:id="@+id/tv_on_way_to_client"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginBottom="5dp"
+                    android:textColor="@color/taupe"
+                    android:textStyle="bold"
+                    android:textAlignment="center"
+                    android:text="@{viewModel.orderModelLD.getOrderStepTvText(context) , default=`@string/order_accepted`}"
+                    android:textSize="15sp"
+                    app:layout_constraintBottom_toTopOf="@+id/step_view_order_process"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <com.shuhart.stepview.StepView
+                    android:id="@+id/step_view_order_process"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="30dp"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginEnd="30dp"
+                    android:layout_marginBottom="10dp"
+                    android:layoutDirection="locale"
+                    app:handleOrderStep="@{viewModel.orderModelLD.orderStatus}"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tv_on_way_to_client"
+                    app:sv_animationDuration="1000"
+                    app:sv_animationType="All"
+                    app:sv_doneCircleColor="@color/outrageous_orange"
+                    app:sv_doneCircleRadius="12dp"
+                    app:sv_doneStepLineColor="@color/outrageous_orange"
+                    app:sv_doneStepMarkColor="@color/white"
+                    app:sv_nextStepLineColor="@color/pastal_grey"
+                    app:sv_nextTextColor="@color/davy_gray"
+                    app:sv_nextStepCircleColor="@color/pastal_grey"
+                    app:sv_selectedCircleColor="@color/outrageous_orange"
+                    app:sv_selectedCircleRadius="12dp"
+                    app:sv_selectedStepNumberColor="@color/white"
+                    app:sv_selectedTextColor="@color/white"
+                    app:sv_stepLineWidth="5dp"
+                    app:sv_stepNumberTextSize="12sp"
+                    app:sv_stepPadding="5dp"
+                    app:sv_stepViewStyle="@style/StepView"
+                    app:sv_steps="@array/arr_order_steps"
+                    app:sv_stepsNumber="4"
+                    app:sv_textSize="0sp"
+                    app:sv_typeface="@font/din_next_lt_arabic_regular" />
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

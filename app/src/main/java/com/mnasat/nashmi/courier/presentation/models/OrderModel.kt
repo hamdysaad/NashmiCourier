@@ -1,20 +1,23 @@
 package com.mnasat.nashmi.courier.presentation.models
 
+import android.app.Activity
 import android.content.Context
+import android.location.Location
 import android.os.Parcelable
 import android.view.View
 import android.widget.TextView
+import base.shgardi.basestructure.App_base.AppBaseActivity
+import base.shgardi.basestructure.base.BaseActivity
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.google.gson.Gson
 import com.google.gson.annotations.SerializedName
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
+import com.mnasat.nashmi.courier.domain.models.responses.OrderPaymentInfo
+import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.PriceRanges.RangeA
 import com.mnasat.nashmi.courier.presentation.utiles.PriceRanges.RangeB
 import com.mnasat.nashmi.courier.presentation.utiles.PriceRanges.RangeC
-import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.domain.models.responses.OrderPaymentInfo
-import com.mnasat.nashmi.courier.presentation.utiles.calcDistanceBetweenTwoLocations
-import com.mnasat.nashmi.courier.presentation.utiles.roundDecimal
-import com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum
 import kotlinx.android.parcel.Parcelize
 import java.io.Serializable
 import java.util.*
@@ -320,6 +323,64 @@ open class OrderModel(
             context?.getText(R.string.you_not_pay_to_store).toString()
     }
 
+    fun showGoogleMapPickupToDropOff(activity: Activity) {
+
+        try {
+            loadNavigationView(
+                "" + pickupLocation?.latitude,
+                "" + pickupLocation?.longitude,
+                "" + dropOffLocation?.latitude,
+                "" + dropOffLocation?.longitude, activity
+            )
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
+    fun showCurrentToPickup(activity: Activity, currentLocation: Location?) {
+
+        try {
+            loadNavigationView(
+                "" + currentLocation?.latitude,
+                "" + currentLocation?.longitude,
+                "" + "" + pickupLocation?.latitude,
+                "" + pickupLocation?.longitude, activity
+            )
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
+    open fun getOrderTitle(context: Context) = pickupLocationDetails
+
+    open fun needInvoice() = false
+
+    open fun enableCancelFromGeneralConfig() = GeneralConfig.instance?.enableCancel
+
+
+    open fun enableComplaintFromGeneralConfig() = GeneralConfig.instance?.compensationFeature
+
+    open fun shouldUploadInvoice() = needInvoice() && orderStatus == OrderStatus.PICKING_UP
+
+    open fun getOrderStepBtnText(context: Context?): String? {
+        if (shouldUploadInvoice()) {
+            return context?.getString(R.string.issue_invoice)
+        }
+        return context?.resources?.getStringArray(R.array.btn_arr_order_steps)
+            ?.get((orderStatus ?: OrderStatus.ASSIGNING_DRIVER) - 3)
+            ?.toString()
+    }
+
+    open fun getOrderStepTvText(context: Context?) =
+        context?.resources?.getStringArray(R.array.arr_order_steps)
+            ?.get((orderStatus ?: OrderStatus.ASSIGNING_DRIVER) - 3)
+            ?.toString()
+
+    open fun updateOrderStatusIfInvoiceIssued() = false
+
+    open fun hideCancelOrder() = orderStatus ?: 0 >= OrderStateEnum.PICKUP.status
+
+
     override fun toString(): String {
         return Gson().toJson(this)
     }
@@ -342,4 +403,25 @@ open class OrderModel(
     {
         return  OrderPaymentInfo(paymentType,orderType,estimatingOrderPrice,deliveryFee?.toFloat(),isPaid,finalTotal?.toFloat(),0f,showPaymentStatues)
     }
-}
+
+    fun checkIfCourierInRangeInFood(activity: AppBaseActivity<*>, callback: (Boolean) -> Unit){
+        activity.getCurrentLocation {
+            it ?: return@getCurrentLocation
+            if (!isDriverInRange(
+                    it.latitude,
+                    it.longitude,
+                    pickupLocation?.latitude,
+                    pickupLocation?.longitude,
+                    GeneralConfig.instance?.distanceRange ?: 0
+                )
+            ) {
+                callback(false)
+                return@getCurrentLocation
+            }
+            callback(true)
+
+        }
+        }
+    }
+
+

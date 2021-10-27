@@ -19,10 +19,12 @@ import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.IdRes
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.os.bundleOf
 import androidx.core.view.GravityCompat
 import androidx.core.view.isVisible
 import androidx.drawerlayout.widget.DrawerLayout
@@ -60,6 +62,7 @@ import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.isAppInForegro
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.base.socket.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.base.socket.recievers.ConnectivityReceiver
+import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
@@ -179,6 +182,9 @@ open class MainActivity : BaseActivity(),
     var badge_update: ImageBadgeView? = null
 
 
+    private var startForResult: ActivityResultLauncher<Intent>? = null
+
+
     private val navigationListener =
         NavController.OnDestinationChangedListener { controller, destination, arguments ->
             tvCustomToolbarText.text = destination.label.toString()
@@ -287,7 +293,15 @@ open class MainActivity : BaseActivity(),
         ib_menu_back.setSafeOnClickListener {
             navController.popBackStack()
         }
+        startForResult =
+            registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+                refreshCurrentOrders()
+            }
 
+    }
+
+    fun navigateToOrderProcess(id:String?){
+        NewOrderProcessActivity.start(this@MainActivity, startForResult,id)
     }
 
     private var walletValue: String = "0.0"
@@ -628,6 +642,7 @@ open class MainActivity : BaseActivity(),
         try {
 
             registerRefreshOrderPanelBroadcast(true)
+            registerShowDialogRating(true)
             registerCurrentOrdersBroadcast(true)
 
             registerBroadcastUpdateWallet()
@@ -646,6 +661,21 @@ open class MainActivity : BaseActivity(),
                 .registerReceiver(
                     mSocketLocationUpdated, IntentFilter(UPDATE_LOCATION)
                 )
+
+        } catch (ex: Exception) {
+            ex.printStackTrace()
+        }
+
+    }
+
+    private fun registerShowDialogRating(b: Boolean) {
+
+        try {
+
+            if (b)
+                registerReceiver(showDialogRatingBroadcast, IntentFilter(showDialogRatingAction))
+            else
+                unregisterReceiver(showDialogRatingBroadcast)
 
         } catch (ex: Exception) {
             ex.printStackTrace()
@@ -1121,11 +1151,13 @@ open class MainActivity : BaseActivity(),
     }
 
     fun navigateToOrderProcessFragment(orderId: String?) {
-        navController.navigate(R.id.order_process_graph, Bundle().apply {
+        NewOrderProcessActivity.start(this@MainActivity, startForResult,orderId)
+
+        /*navController.navigate(R.id.order_process_graph, Bundle().apply {
 
             putString(EXTRA_ORDER_ID, orderId)
 
-        })
+        })*/
     }
 
     fun navigateToMapOrderDetailsFragment(orderId: String, integrationDeliveryFee: Double?) {
@@ -1314,7 +1346,13 @@ open class MainActivity : BaseActivity(),
             fetchOrderQueue(filter)
         }
     }
-
+    val showDialogRatingBroadcast = object : BroadcastReceiver() {
+        override fun onReceive(p0: Context?, p1: Intent?) {
+            Timber.e("onReceive ${p1?.getIntExtra(EXTRA_ORDER_FILTER, OrdersFilter.NEARBY)}")
+            val order: OrderModel? = p1?.extras?.get(orderModel) as OrderModel?
+            showDialogRating(order)
+        }
+    }
     val refreshCurrentOrdersBroadcast = object : BroadcastReceiver() {
         override fun onReceive(p0: Context?, p1: Intent?) {
             refreshCurrentOrders()
@@ -1367,6 +1405,8 @@ open class MainActivity : BaseActivity(),
 
         const val refreshCurrentOrdersAction = "refresh_current_orders__action"
         const val refreshOrderPanelAction = "refresh_order_panel_action"
+        const val showDialogRatingAction = "show_dialog_rating_action"
+        const val orderModel = "order_model"
         const val EXTRA_ORDER_FILTER = "extra_order_filter"
 
         fun sendRefreshOrderPanelBoradCast(
@@ -1375,6 +1415,14 @@ open class MainActivity : BaseActivity(),
         ) {
             context?.sendBroadcast(Intent(refreshOrderPanelAction).apply {
                 putExtra(EXTRA_ORDER_FILTER, orderFilter)
+            })
+        }
+        fun sendShowDialogRatingAction(
+            context: Context?,
+            order:OrderModel?
+        ) {
+            context?.sendBroadcast(Intent(showDialogRatingAction).apply {
+                putExtras(bundleOf(orderModel to order))
             })
         }
 

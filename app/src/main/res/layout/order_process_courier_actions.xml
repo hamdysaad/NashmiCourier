@@ -1,9 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="wrap_content"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:orientation="vertical"
-    android:layout_height="wrap_content">
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessViewModel" />
+
+        <variable
+            name="activity"
+            type="com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity" />
+
+        <import type="android.view.View" />
+        <import type="android.content.Context"/>
+
+    </data>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
         <!--android:id="@+id/btn_cancel_order_order_process"-->
 
@@ -11,7 +28,9 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/CLcancelOrder"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:onClick="@{()-> activity.cancelOrder()}"
+            android:visibility="@{viewModel.orderModelLD.hideCancelOrder()? View.GONE : View.VISIBLE}">
 
             <TextView
                 android:id="@+id/tvCancelOrder"
@@ -46,9 +65,9 @@
         <!--Complain -->
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/CLComplain"
-            android:visibility="gone"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:visibility="gone"
             app:layout_constraintStart_toStartOf="@+id/CLcancelOrder"
             app:layout_constraintTop_toBottomOf="@+id/CLcancelOrder">
 
@@ -88,6 +107,7 @@
             android:id="@+id/CLIssueIncoice"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:onClick="@{() -> activity.checkNeedInvoiceThenNavigate()}"
             app:layout_constraintStart_toStartOf="@+id/CLcancelOrder"
             app:layout_constraintTop_toBottomOf="@+id/CLcancelOrder">
 
@@ -122,7 +142,5 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-
-
-
-</LinearLayout>
+    </LinearLayout>
+</layout>

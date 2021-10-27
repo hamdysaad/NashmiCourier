@@ -26,6 +26,7 @@ import com.google.android.gms.maps.model.Marker
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentOrderProcessBinding
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
+import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.usecases.orderprocess.AbstractOrderStep
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
@@ -118,6 +119,35 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         }
     }
 
+    fun checkIfCourierInRangeInFood(order: OrderModel?){
+
+        if (GeneralConfig.instance?.foodRestriction == true && order?.orderStatus
+            == OrderStateEnum.DriverAssigned.status
+        ) {
+            getCurrentLocation {
+                it ?: return@getCurrentLocation
+                if (!isDriverInRange(
+                        it.latitude,
+                        it.longitude,
+                        order.pickupLocation?.latitude,
+                        order.pickupLocation?.longitude,
+                        GeneralConfig.instance?.distanceRange ?: 0
+                    )
+                ) {
+                    doToast(
+                        requireContext(),
+                        getString(R.string.you_re_still_out_of_range)
+                    )
+                    return@getCurrentLocation
+                }
+                orderProcessViewModel.changeState()
+
+            }
+            return
+        }
+        orderProcessViewModel.changeState()
+
+    }
 
     /*Order Pickup 4*/
     val orderPickupViewHandler = object : OrderStepViewHandler {
@@ -649,6 +679,13 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                     requireActivity(),
                     object : ChangeDriverStatusCustomDialog.ChangeStatusListener {
                         override fun changeStatus(id: Int) {
+                            val order = orderProcessViewModel.orderModel
+
+                            if(order?.orderType == OrderType.FOOD.type && order?.orderStatus == OrderStatus.DRIVER_ASSIGNED){
+                                checkIfCourierInRangeInFood(order = order)
+                                return
+                            }
+
                             orderProcessViewModel.changeState()
                         }
 
@@ -1609,7 +1646,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     private fun showDialogCall(user: BuyerInfoModel?) {
 
         try {
-            val callDialog = InfoDialog(this)
+            val callDialog = InfoDialog()
             callDialog.user = user
             callDialog.showDialog(requireContext(), object : InfoDialog.UserDialogListener {
                 override fun onDialogDismissed() {
