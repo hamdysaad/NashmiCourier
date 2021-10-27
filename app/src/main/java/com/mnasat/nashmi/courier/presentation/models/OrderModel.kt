@@ -6,18 +6,17 @@ import android.location.Location
 import android.os.Parcelable
 import android.view.View
 import android.widget.TextView
+import base.shgardi.basestructure.App_base.AppBaseActivity
+import base.shgardi.basestructure.base.BaseActivity
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.google.gson.annotations.SerializedName
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.models.responses.OrderPaymentInfo
-import com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum
+import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.PriceRanges.RangeA
 import com.mnasat.nashmi.courier.presentation.utiles.PriceRanges.RangeB
 import com.mnasat.nashmi.courier.presentation.utiles.PriceRanges.RangeC
-import com.mnasat.nashmi.courier.presentation.utiles.calcDistanceBetweenTwoLocations
-import com.mnasat.nashmi.courier.presentation.utiles.loadNavigationView
-import com.mnasat.nashmi.courier.presentation.utiles.roundDecimal
 import kotlinx.android.parcel.Parcelize
 import java.io.Serializable
 import java.util.*
@@ -399,5 +398,24 @@ open class OrderModel(
         )
     }
 
+    fun checkIfCourierInRangeInFood(activity: AppBaseActivity<*>, callback: (Boolean) -> Unit){
+        activity.getCurrentLocation {
+            it ?: return@getCurrentLocation
+            if (!isDriverInRange(
+                    it.latitude,
+                    it.longitude,
+                    pickupLocation?.latitude,
+                    pickupLocation?.longitude,
+                    GeneralConfig.instance?.distanceRange ?: 0
+                )
+            ) {
+                callback(false)
+                return@getCurrentLocation
+            }
+            callback(true)
 
-}
+        }
+        }
+    }
+
+

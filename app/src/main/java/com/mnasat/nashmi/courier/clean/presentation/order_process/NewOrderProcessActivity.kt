@@ -373,10 +373,17 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         when (orderModel?.orderStatus) {
             OrderStatus.DRIVER_ASSIGNED -> {
                 if (orderModel?.orderType == OrderType.FOOD && GeneralConfig.instance?.foodRestriction == true) {
-                    checkIfCourierInRangeInFood {
+                    orderModel?.checkIfCourierInRangeInFood(this@NewOrderProcessActivity) {
+                        if (!it) {
+                            doToast(
+                                this@NewOrderProcessActivity,
+                                getString(R.string.you_re_still_out_of_range)
+                            )
+                            return@checkIfCourierInRangeInFood
+                        }
                         showConfirmDialogAndInvokeUpdateOrderStatus()
+                        return@checkIfCourierInRangeInFood
                     }
-                    return
                 }
                 showConfirmDialogAndInvokeUpdateOrderStatus()
 
@@ -456,42 +463,15 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
             })
     }
 
-    private fun refreshApi() {
-        orderProcessViewModel.getOrderDetails(orderModel?.id)
-    }
+    private fun refreshApi() = orderProcessViewModel.getOrderDetails(orderModel?.id)
 
-    private fun checkIfCourierInRangeInFood(callback: () -> Unit) {
-        getCurrentLocation {
-            it ?: return@getCurrentLocation
-            if (!isDriverInRange(
-                    it.latitude,
-                    it.longitude,
-                    orderModel?.pickupLocation?.latitude,
-                    orderModel?.pickupLocation?.longitude,
-                    GeneralConfig.instance?.distanceRange ?: 0
-                )
-            ) {
-                doToast(
-                    this@NewOrderProcessActivity,
-                    getString(R.string.you_re_still_out_of_range)
-                )
-                return@getCurrentLocation
-            }
-            callback()
-
-        }
-    }
-
-    fun navigateToVideoTutorial() =
-        ClickUtills.canClick {
+    fun navigateToVideoTutorial() = ClickUtills.canClick {
             NavigationHandler.navigateToVideTutorial(this@NewOrderProcessActivity)
         }
 
-    fun navigateToCustomerSupport() =
-        ClickUtills.canClick {
+    fun navigateToCustomerSupport() = ClickUtills.canClick {
             NavigationHandler.navigateToCustomerSupport(this@NewOrderProcessActivity)
         }
-
 
     fun navigateToComplaint() = NavigationHandler.navigateToComplaintRunningOrder(
         this@NewOrderProcessActivity, orderModel?.id, orderModel?.orderType, orderModel?.orderNumber
