@@ -406,12 +406,12 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
             }
             OrderStatus.DELIVERING -> {
 
-                if (orderModel?.isPaid == false && orderModel?.paymentType != PaymentType.Cash) {
+                if (orderModel?.clientShouldPay() == true) {
                     DialogHandler.showClientPayDialog(this@NewOrderProcessActivity)
                     return
                 }
 
-                if (orderModel?.isDelivered == false && orderModel?.paymentType != PaymentType.Cash) {
+                if (orderModel?.clientShouldConfirmPickup() == true) {
                     DialogHandler.showConfirmReceivedOrderDialog(this@NewOrderProcessActivity) {
                         orderProcessViewModel.showUserConfirmedMode()
                     }

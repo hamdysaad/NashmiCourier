@@ -351,6 +351,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="drop_off">DropOff Location</string>
     <string name="location">Location</string>
     <string name="ask_customer_to_pay">Please ask customer to pay the invoice</string>
+    <string name="ask_customer_to_confirm_received">Please ask customer to pay the invoice</string>
     <string name="anErrorOccured">An error occurred</string>
     <string name="poorConnectionPleaseTryAgain">Poor connection, Do you want resend?</string>
     <string name="cant_cancel_order">Can\'t cancel order</string>
