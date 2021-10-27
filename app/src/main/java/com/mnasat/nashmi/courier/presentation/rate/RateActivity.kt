@@ -42,13 +42,13 @@ class RateActivity : CourierAppBaseActivity<ActivityRateBinding>() {
     }
 
     private fun addObservers() {
-        mainActivityViewModel.rateStatusCode.observe(this, Observer {
+        mainActivityViewModel.rateStatusCode.observe(this, {
             finishRate()
         })
     }
 
     private fun setInfo() {
-        binding?.orderNumber?.append(orderModel?.orderNumber ?: "")
+        binding?.orderNumber?.append(" " + orderModel?.orderNumber)
         binding?.includeRateDriver?.apply {
             name.text = orderModel?.buyerInfo?.fullName
             commentLabel.text = getString(R.string.tell_us_what_you_dislike)
