@@ -22,6 +22,7 @@ import com.mnasat.nashmi.courier.presentation.dialog.ConfirmOrderFromPartnerDial
 import com.mnasat.nashmi.courier.presentation.dialog.OrderAlertConfirmOrderDialog
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.models.OrderType
+import com.mnasat.nashmi.courier.presentation.rate.RateActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.final_activity_new_order_process.*
 import kotlinx.coroutines.flow.collectLatest
@@ -152,7 +153,8 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         dialog?.dismiss()
         hideDialogLoading()
 
-        MainActivity.sendShowDialogRatingAction(this@NewOrderProcessActivity, orderModel)
+        RateActivity.start(this, orderModel)
+
     }
 
     private fun initMap() {
@@ -191,7 +193,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                     this@NewOrderProcessActivity
                 )
                 map?.addMarker(markerOptions)
-                map?.animateCamera(myLatLng, 13f)
+                map?.moveCamera(myLatLng, 13f)
 
 
                 val pickupLatLng = ShgardiLatLng(

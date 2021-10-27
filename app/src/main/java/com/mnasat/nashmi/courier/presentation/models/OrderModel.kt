@@ -139,9 +139,6 @@ open class OrderModel(
 
     var orderPaymentInfo: OrderPaymentInfo? = null,
 
-    @SerializedName(alternate = arrayOf("isInvoiceIssued"), value = "IsInvoiceIssued")
-    var isInvoiceIssued: Boolean? = false
-
 ) : Serializable, Parcelable {
 
     val deliveryFeeR: Double? get() = deliveryFee?.roundDecimal()
@@ -222,7 +219,7 @@ open class OrderModel(
     fun shouldUpdateOrderToPickingUp(): Boolean {
         when (orderType) {
             com.mnasat.nashmi.courier.presentation.utiles.OrderType.NORMAL.type, com.mnasat.nashmi.courier.presentation.utiles.OrderType.GROCERY.type, com.mnasat.nashmi.courier.presentation.utiles.OrderType.PHARMACY.type,com.mnasat.nashmi.courier.presentation.utiles.OrderType.PACKAGE.type, -> {
-                if (price != -1.0 && orderStatus ?: 0 < OrderStateEnum.PICKUP.status) {
+                if (isInvoiceIssued() && orderStatus ?: 0 < OrderStateEnum.PICKUP.status) {
                     return true
                 }
                 return false
@@ -358,8 +355,12 @@ open class OrderModel(
 
     open fun needInvoice() = false
 
+    open fun isOrderWithInvoice() =  (orderType in listOf(OrderType.GROCERY, OrderType.PHARMACY, OrderType.NORMAL, OrderType.PACKAGE))
+
+    open fun isInvoiceIssued() = isOrderWithInvoice() && priceR != -1.0
+
     open fun canUploadInvoice() : Boolean{
-        if(orderType !in listOf(OrderType.GROCERY, OrderType.PHARMACY, OrderType.NORMAL, OrderType.PACKAGE))
+        if(!isOrderWithInvoice())
             return false
 
         if(isPaid)
@@ -370,13 +371,10 @@ open class OrderModel(
 
     open fun enableCancelFromGeneralConfig() = GeneralConfig.instance?.enableCancel
 
-
     open fun enableComplaintFromGeneralConfig() = GeneralConfig.instance?.compensationFeature
 
-    open fun shouldUploadInvoice() = needInvoice() && orderStatus == OrderStatus.PICKING_UP
-
     open fun getOrderStepBtnText(context: Context?): String? {
-        if (shouldUploadInvoice()) {
+        if (needInvoice()) {
             return context?.getString(R.string.issue_invoice)
         }
         return context?.resources?.getStringArray(R.array.btn_arr_order_steps)
