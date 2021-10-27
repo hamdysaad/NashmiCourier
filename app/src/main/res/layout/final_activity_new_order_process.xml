@@ -54,6 +54,7 @@
             android:layout_width="match_parent"
             android:layout_height="0.35dp"/>
         <include
+            android:id="@+id/include_order_payment_info"
             layout="@layout/order_payment_info"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
