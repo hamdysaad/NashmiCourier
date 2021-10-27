@@ -4,11 +4,13 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
+
         <variable
             name="activity"
             type="com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity" />
 
-        <import type="android.text.TextUtils"/>
+        <import type="android.text.TextUtils" />
+
         <variable
             name="model"
             type="com.mnasat.nashmi.courier.clean.domain.entities.OrderUserInfo" />
@@ -61,6 +63,7 @@
             android:id="@+id/tvUserProfile"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:onClick="@{()->activity.navigateToCustomerProfileActivity()}"
             android:text="@string/user_profile"
             android:textColor="@color/color_orange1"
             android:textSize="13sp"
@@ -72,34 +75,32 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="15dp"
-            android:onClick="@{() -> activity.navigateToChat()}"
             android:contentDescription="@null"
+            android:onClick="@{() -> activity.navigateToChat()}"
             android:paddingBottom="5dp"
-            app:layout_constraintStart_toEndOf="@+id/ibCallRunningOrder"
-            app:layout_constraintEnd_toEndOf="parent"
             android:src="@drawable/user_chat"
             app:layout_constraintBottom_toBottomOf="@id/cardViewClientImageRunningOrder"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/ibCallRunningOrder"
             app:layout_constraintTop_toTopOf="@id/cardViewClientImageRunningOrder" />
 
         <ImageView
             android:id="@+id/ibCallRunningOrder"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:onClick="@{()-> activity.callUser()}"
             android:layout_marginEnd="5dp"
             android:contentDescription="@null"
+            android:onClick="@{()-> activity.callUser()}"
             android:paddingBottom="5dp"
             android:src="@drawable/user_call"
-            app:layout_constraintStart_toEndOf="@+id/tvClientNameRunningOrder"
             app:layout_constraintBottom_toBottomOf="@id/cardViewClientImageRunningOrder"
             app:layout_constraintEnd_toStartOf="@+id/ibChatRunningOrder"
+            app:layout_constraintStart_toEndOf="@+id/tvClientNameRunningOrder"
             app:layout_constraintTop_toTopOf="@id/cardViewClientImageRunningOrder" />
 
 
         <TextView
             android:id="@+id/tv_number_of_messages_chat_order_process"
-            tools:ignore="HardcodedText,SmallSp"
-            tools:visibility="visible"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_margin="3dp"
@@ -111,7 +112,9 @@
             android:textStyle="bold"
             android:visibility="gone"
             app:layout_constraintEnd_toEndOf="@+id/ibChatRunningOrder"
-            app:layout_constraintTop_toTopOf="@+id/ibChatRunningOrder" />
+            app:layout_constraintTop_toTopOf="@+id/ibChatRunningOrder"
+            tools:ignore="HardcodedText,SmallSp"
+            tools:visibility="visible" />
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>

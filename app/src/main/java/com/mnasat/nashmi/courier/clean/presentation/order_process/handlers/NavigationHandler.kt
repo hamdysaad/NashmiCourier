@@ -9,6 +9,7 @@ import base.shgardi.basestructure.intercom.startIntercom
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.presentation.complaint.ComplaintActivity
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
+import com.mnasat.nashmi.courier.presentation.customerProfile.CustomerProfileActivity
 import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsActivity
 import com.mnasat.nashmi.courier.presentation.issueinvoice.IssueInvoiceActivity
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
@@ -72,5 +73,9 @@ object NavigationHandler {
             orderType = orderType,
             orderNumber = orderNumber
         )
+    }
+
+    fun navigateToCustomerProfileActivity(activity: Activity, orderId: String?) {
+        CustomerProfileActivity.start(activity, orderId.orEmpty())
     }
 }

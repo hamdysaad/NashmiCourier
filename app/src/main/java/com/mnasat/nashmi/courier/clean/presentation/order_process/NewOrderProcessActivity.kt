@@ -466,12 +466,12 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     private fun refreshApi() = orderProcessViewModel.getOrderDetails(orderModel?.id)
 
     fun navigateToVideoTutorial() = ClickUtills.canClick {
-            NavigationHandler.navigateToVideTutorial(this@NewOrderProcessActivity)
-        }
+        NavigationHandler.navigateToVideTutorial(this@NewOrderProcessActivity)
+    }
 
     fun navigateToCustomerSupport() = ClickUtills.canClick {
-            NavigationHandler.navigateToCustomerSupport(this@NewOrderProcessActivity)
-        }
+        NavigationHandler.navigateToCustomerSupport(this@NewOrderProcessActivity)
+    }
 
     fun navigateToComplaint() = NavigationHandler.navigateToComplaintRunningOrder(
         this@NewOrderProcessActivity, orderModel?.id, orderModel?.orderType, orderModel?.orderNumber
@@ -481,4 +481,8 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         DialogHandler.showCallUserDialog(orderModel?.buyerInfo, this@NewOrderProcessActivity)
 
 
+    fun navigateToCustomerProfileActivity() = NavigationHandler.navigateToCustomerProfileActivity(
+        this@NewOrderProcessActivity,
+        orderModel?.id
+    )
 }
