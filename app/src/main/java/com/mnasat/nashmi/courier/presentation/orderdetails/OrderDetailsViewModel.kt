@@ -71,7 +71,7 @@ class OrderDetailsViewModel(
     var orderDetails: OrderModel? = null
 
     fun getOrderDetails(orderId: String) {
-
+        orderDetailsResult.postValue(Resource.loading(null))
         object : CallDeferedDataLayer<OrderDetailsResponse?>() {
             override fun fetchData(): Deferred<Response<OrderDetailsResponse?>> {
                 val map = HashMap<String, Any>()
