@@ -1,23 +1,21 @@
 package com.mnasat.nashmi.courier.presentation.home.map
 
 import android.annotation.SuppressLint
-import android.graphics.Color
 import android.location.Location
 import android.os.Bundle
-import android.util.Log
 import android.view.View
+import base.shgardi.basestructure.data_layer.Status.*
 import base.shgardi.basestructure.huawei.map_handler.*
-import com.google.android.gms.maps.GoogleMap
-import com.google.android.gms.maps.model.TileOverlayOptions
-import com.google.maps.android.heatmaps.Gradient
-import com.google.maps.android.heatmaps.HeatmapTileProvider
+import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentHeatMapBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
+import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import kotlinx.android.synthetic.main.fragment_heat_map.*
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
+import timber.log.Timber
 import java.util.*
 
 
@@ -29,7 +27,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
     private var map: IShgardiMap? = null
     private var currentLatLng: ShgardiLatLng? = null
 
-    val model by sharedViewModel<MapOrderDetailsViewModel>()
+    val orderDetailsViewModel by sharedViewModel<MapOrderDetailsViewModel>()
 
     override val layoutRes: Int
         get() = R.layout.fragment_heat_map
@@ -54,12 +52,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
                 map?.uiSettingsIsCompassEnabled(false)
                 getCurrentLocation {
                     currentLatLng = it?.latitude?.let { it1 -> ShgardiLatLng(it1, it.longitude) }
-                    map?.animateCamera(
-                        ShgardiLatLng(
-                            currentLatLng?.latitude!!,
-                            currentLatLng?.longitude!!
-                        ), 20f
-                    )
+                    animateCameraToMyLocation()
                     addMarker(
                         currentLatLng,
                         getText(R.string.you).toString(),
@@ -69,6 +62,21 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
                 }
             }
         })
+    }
+
+    private fun animateCameraToMyLocation() {
+        try {
+            map?.animateCamera(
+                ShgardiLatLng(
+                    currentLatLng?.latitude!!,
+                    currentLatLng?.longitude!!
+                ), 13f
+            )
+        }
+        catch (e:Exception){
+
+        }
+
     }
 
     private fun addMarker(location: ShgardiLatLng?, title: String, icon: Int) {
@@ -84,13 +92,14 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
         }
     }
 
-    private fun drawHeatMap() {
+    @SuppressLint("TimberArgCount")
+    private fun drawHeatMap(ordersPoints: MutableMap<String, ShgardiLatLng>) {
         if (ordersPoints.isEmpty())
             return
         try {
-               map?.drawHitmap(ordersPoints.values.toList()  as? ArrayList<ShgardiLatLng>?: return)
+               map?.drawHitmap(this.ordersPoints.values.toList()  as? ArrayList<ShgardiLatLng>?: return)
         } catch (e: Exception) {
-            Log.d("xc",e.toString())
+            Timber.d("xc",e.toString())
         }
     }
 
@@ -100,26 +109,54 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
         btn_detect_location.setOnClickListener { detectCurrentLocation() }
     }
 
-
     private fun addObservers() {
-        model.getHeatMapLiveData.observe(viewLifecycleOwner, { nearestHeatPoints ->
-            ordersPoints = nearestHeatPoints
-            drawHeatMap()
+        orderDetailsViewModel.getHeatMapLiveData.observe(viewLifecycleOwner, { nearestHeatPoints ->
+            when(nearestHeatPoints.status)
+            {
+                LOADING ->{}
+                    //showDialogLoading()
+                SUCCESS ->
+                {
+                    hideDialogLoading()
+                    ordersPoints = nearestHeatPoints.data!!
+                    drawHeatMap(ordersPoints)
+                }
+                ERROR ->
+                {
+                    hideDialogLoading()
+                    nearestHeatPoints.dataLayerError?.getMessage(context)?.let {
+                        doToast(requireContext(),
+                            it
+                        )
+                    }
+                }
+                EMPTY -> TODO()
+            }
         })
+
+        orderDetailsViewModel.addedToHeatMapLiveData.observe(viewLifecycleOwner,{ heatMapPoint->
+            addPointToHeatMap(heatMapPoint)
+        })
+
+    }
+
+    private fun addPointToHeatMap(heatMapPoint: MutableMap<String, LatLng>?) {
+        heatMapPoint?.map {
+            ordersPoints.put(it.key,ShgardiLatLng(it.value.latitude,it.value.longitude))
+        }
+        drawHeatMap(ordersPoints)
     }
 
 
     private fun updateMap() {
         try {
-            currentLatLng?.let { currentLatLng ->
                 map?.clear()
                 base.shgardi.basestructure.utils.PolygonUtils.drawPolygonsGeometryMap(
                     requireContext(),
                     map ?: return,
                     base.shgardi.basestructure.utils.PolygonUtils.geometries
                 )
-                drawHeatMap()
-            }
+                drawHeatMap(ordersPoints)
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
@@ -131,12 +168,13 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
                 currentLatLng = ShgardiLatLng(it.latitude, it.longitude)
                 updateMap()
                 getHeatMapAPI(location)
+                animateCameraToMyLocation()
             }
         }
     }
 
     private fun getHeatMapAPI(location: Location) {
-        model.getHeatPoint(location.latitude, location.longitude)
+        orderDetailsViewModel.getHeatPoint(location.latitude, location.longitude)
     }
 
 

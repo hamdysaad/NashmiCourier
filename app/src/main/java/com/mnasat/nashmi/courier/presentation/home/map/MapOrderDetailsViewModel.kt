@@ -29,7 +29,7 @@ class MapOrderDetailsViewModel(
 
     var orderModel: OrderModel? = null
 
-    val getHeatMapLiveData = MutableLiveData<MutableMap<String, ShgardiLatLng>>()
+    val getHeatMapLiveData = MutableLiveData<Resource<MutableMap<String, ShgardiLatLng>>>()
 
     val errorMessage = MutableLiveData<String>()
 
@@ -95,8 +95,9 @@ class MapOrderDetailsViewModel(
     }
 
     fun getHeatPoint(latitude: Double, longitude: Double) {
-        viewModelScope.launch(Dispatchers.Main) {
 
+        getHeatMapLiveData.value = Resource.loading(null)
+        viewModelScope.launch(Dispatchers.Main) {
             when (val response = repo.getHeatPoint(latitude, longitude)) {
                 is APICallResult.Success<*> -> {
                     val ordersHitMapResponse = response.data as GetOrdersHitMapResponse
@@ -107,14 +108,13 @@ class MapOrderDetailsViewModel(
                     if (ordersPoints.isEmpty())
                         return@launch
 
-                    getHeatMapLiveData.postValue(ordersPoints)
+                    getHeatMapLiveData.postValue(Resource.success(ordersPoints))
                 }
 
                 is APICallResult.Error<*> -> {
-                    errorMessage.postValue(response.toErrorMessage().toString())
+                    getHeatMapLiveData.postValue(Resource.error(response.toErrorMessage().toString()))
                 }
             }
-
         }
     }
 
