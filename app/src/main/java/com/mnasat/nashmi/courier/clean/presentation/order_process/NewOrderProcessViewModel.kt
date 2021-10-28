@@ -186,11 +186,13 @@ class NewOrderProcessViewModel(
         getOrderDetailsUseCase.invoke(orderId = orderId) {
             handleLoading(false)
 
-            if (it?.updateOrderStatusIfInvoiceIssued() == true) {
+            val order = mapOrderType(it)
+
+            if (order?.updateOrderStatusIfInvoiceIssued() == true) {
                 invokeOrderUpdateStatus()
                 return@invoke
             }
-            orderModelLD.value = mapOrderType(it)
+            orderModelLD.value = order
 
         }
     }

@@ -7,8 +7,8 @@ import base.shgardi.basestructure.NetworkConstants
 
 object ApiUrlsConstants {
 
-    final val SOCKET_URL = NetworkConstants.getBaseUrl() + "socket"
-    final val SUPPORT_SOCKET_URL = NetworkConstants.getBaseUrl() + "chat"
+    val SOCKET_URL = NetworkConstants.getBaseUrl() + "socket"
+    val SUPPORT_SOCKET_URL = NetworkConstants.getBaseUrl() + "chat"
     const val COMPLETE_PROFILE = "identity/api/2.0/Account/Driver/Profile"
     const val FAQ = "common/api/1.0/Faq/driver/faqs"
     const val DRIVER_STATUS = "ordering/api/1.0/Drivers/status"

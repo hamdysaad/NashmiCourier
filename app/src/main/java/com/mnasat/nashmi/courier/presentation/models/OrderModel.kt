@@ -18,6 +18,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.PriceRanges.RangeA
 import com.mnasat.nashmi.courier.presentation.utiles.PriceRanges.RangeB
 import com.mnasat.nashmi.courier.presentation.utiles.PriceRanges.RangeC
 import kotlinx.android.parcel.Parcelize
+import timber.log.Timber
 import java.io.Serializable
 import java.util.*
 
@@ -413,7 +414,10 @@ open class OrderModel(
             ?.get((orderStatus ?: OrderStatus.ASSIGNING_DRIVER) - 3)
             ?.toString()
 
-    open fun updateOrderStatusIfInvoiceIssued() = false
+    open fun updateOrderStatusIfInvoiceIssued(): Boolean {
+        Timber.e("checkStatus fired in base")
+        return false
+    }
 
     open fun hideCancelOrder() = orderStatus ?: 0 >= OrderStateEnum.PICKUP.status
 
