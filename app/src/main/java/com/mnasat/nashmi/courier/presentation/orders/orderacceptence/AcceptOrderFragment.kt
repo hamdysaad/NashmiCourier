@@ -34,6 +34,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.presentation.wallet.chargewallet.CourierChargeWalletActivity
 import kotlinx.android.synthetic.main.accept_order_details.*
 import kotlinx.android.synthetic.main.fragment_accept_order.*
+import kotlinx.android.synthetic.main.item_queue_order.view.*
 import kotlinx.android.synthetic.main.order_payment_info.*
 import kotlinx.android.synthetic.main.order_payment_info.view.*
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
@@ -196,8 +197,10 @@ class AcceptOrderFragment : BaseFragment() {
         Glide.with(requireContext()).load(storeProfilePic).error(R.drawable.user_default)
             .into(civStoreImage)
 
-        shgardi_partner.text = orderModel.pickupGeoLocation ?: getText(R.string.app_name)
+        shgardi_partner.text = orderModel.getOrderTitle(orderModel.orderType ?: 0, requireContext())
+            ?: orderModel.pickupGeoLocation
         order_number.text = orderModel.orderNumber
+
 
         // todo handle for order merchant
         if (orderModel.orderType == OrderType.MERCHANT) {
@@ -212,7 +215,7 @@ class AcceptOrderFragment : BaseFragment() {
 
         tvAddressDistance?.text = orderModel.getFromCourierToStoreDistanceFormat(currentLatLng)
         tvProductsCount?.text =
-            (orderModel.items?.size ?: 0.plus(orderModel.extraItems?.size ?: 0)).toString()
+            (orderModel.items?.size!! + orderModel.extraItems?.size!!).toString()
                 .plus(" ").plus(getText(R.string.items).toString())
     }
 

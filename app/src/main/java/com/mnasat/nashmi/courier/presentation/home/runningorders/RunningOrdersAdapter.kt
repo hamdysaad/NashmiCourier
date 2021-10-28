@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.home.runningorders
 
 import android.content.Context
-import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -14,7 +13,6 @@ import base.shgardi.basestructure.image_url.imageIdentityURL
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.databinding.ErrorLayoutBinding
 import com.mnasat.nashmi.courier.databinding.ItemRunningOderBinding
 import com.mnasat.nashmi.courier.domain.models.responses.NewRunningOrdersResponse
 import com.mnasat.nashmi.courier.presentation.customerProfile.CustomerProfileActivity
@@ -46,7 +44,10 @@ class RunningOrdersAdapter(
                 holder.itemView.estimated_cost_container, holder.itemView.delimiter2
             )
 
-            tvStoreName.text = orders?.get(position)?.pickup_Details
+            tvStoreName.text = getOrderTitle(
+                orders?.get(position)?.pickup_Details,
+                orders?.get(position)?.orderType ?: 0
+            ) ?: orders?.get(position)?.pickup_Details
 
             val statusIndex = orders?.get(position)?.orderStatus!! - 2
             stepView.go(statusIndex, true)
@@ -92,14 +93,14 @@ class RunningOrdersAdapter(
             }
 
             ivClientImageRunningOrder.setOnClickListener {
-                CustomerProfileActivity.start(context,orders?.get(position)?.id?: "0")
+                CustomerProfileActivity.start(context, orders?.get(position)?.id ?: "0")
             }
 
             tvUserProfile.setOnClickListener {
-                CustomerProfileActivity.start(context,orders?.get(position)?.id?: "0")
+                CustomerProfileActivity.start(context, orders?.get(position)?.id ?: "0")
             }
             tvUserProfile.setOnClickListener {
-                CustomerProfileActivity.start(context,orders?.get(position)?.id?: "0")
+                CustomerProfileActivity.start(context, orders?.get(position)?.id ?: "0")
             }
         }
 
@@ -137,12 +138,14 @@ class RunningOrdersAdapter(
         internal var cashToStore: TextView = itemView.findViewById(R.id.cash_to_store_value)
         internal var deliverFee: TextView = itemView.findViewById(R.id.order_deliver_value)
         internal var ibChatRunningOrder: ImageView = itemView.findViewById(R.id.ibChatRunningOrder)
-        internal var tvClientImage: ImageView =itemView.findViewById(R.id.ivClientImageRunningOrder)
+        internal var tvClientImage: ImageView =
+            itemView.findViewById(R.id.ivClientImageRunningOrder)
         internal var tvUserProfile: TextView = itemView.findViewById(R.id.tvUserProfile)
-        internal var tvUserCall : ImageView = itemView.findViewById(R.id.ibCallRunningOrder)
-        internal var iVChatWithUser : ImageView = itemView.findViewById(R.id.ibChatRunningOrder)
+        internal var tvUserCall: ImageView = itemView.findViewById(R.id.ibCallRunningOrder)
+        internal var iVChatWithUser: ImageView = itemView.findViewById(R.id.ibChatRunningOrder)
         internal var stepView: StepView = itemView.findViewById(R.id.stepViewRunningOrder)
-        internal var chatBadgeTV: TextView = itemView.findViewById(R.id.tv_number_of_messages_chat_order_process)
+        internal var chatBadgeTV: TextView =
+            itemView.findViewById(R.id.tv_number_of_messages_chat_order_process)
 
         fun setCustomColor(colorId: Int, headerBg: Int) {
             itemView.clFrameRunningOrder.background = ContextCompat.getDrawable(mContext, headerBg)
@@ -155,6 +158,19 @@ class RunningOrdersAdapter(
                 .doneStepLineColor(ContextCompat.getColor(mContext, colorId))
                 .doneCircleColor(ContextCompat.getColor(mContext, colorId))
                 .commit()
+        }
+    }
+
+
+    fun getOrderTitle(pickupName: String?, orderType: Int): String? {
+        return when (orderType) {
+            OrderType.FOOD -> mContext.getText(R.string.shgardi_partner).toString().plus("-").plus(pickupName)
+            OrderType.PHARMACY -> mContext.getText(R.string.nearest_pharmacy).toString()
+            OrderType.GROCERY -> mContext.getText(R.string.nearest_supermarket).toString()
+            OrderType.SERVE -> mContext.getText(R.string.serve_you).toString()
+            OrderType.PACKAGE -> mContext.getText(R.string.send_package).toString()
+            OrderType.NORMAL -> mContext.getText(R.string.anything).toString()
+            else -> null
         }
     }
 

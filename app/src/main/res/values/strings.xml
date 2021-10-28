@@ -497,6 +497,10 @@ Ask the customer to confirm receiving the order</string>
     <string name="you_re_still_out_of_range">You\'re still out of store range</string>
     <string name="invoice_issued_successfully">Invoice issued successfully</string>
     <string name="sortby"> Sort By : </string>
+    <string name="nearest_supermarket"> Nearest Supermarket </string>
+    <string name="serve_you"> Serve you</string>
+    <string name="send_package">Send package</string>
+    <string name="anything">Anything</string>
 
 </resources>
 

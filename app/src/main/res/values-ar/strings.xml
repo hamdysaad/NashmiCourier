@@ -527,5 +527,9 @@
     <string name="please_take_a_clear_photo_driving_licience">التقط صورة واضحة لرخصة سير المركبة</string>
     <string name="invoice_issued_successfully">تم ارفاق الفاتورة بنجاح</string>
     <string name="sortby">"ترتيب حسب : "</string>
+    <string name="nearest_supermarket">أقرب سوبر ماركت</string>
+    <string name="serve_you">" خدمة"</string>
+    <string name="send_package">أرسل غرض</string>
+    <string name="anything">أى غرض</string>
 
 </resources>

@@ -44,6 +44,9 @@ class OrderPanelAdapter(
 
             binding.orderPaymentInfo = paymentInfo
 
+            tvNameQueueItem.text = item?.getOrderTitle(item.orderType ?:0,mContext) ?: item?.pickupLocationDetails
+
+
             if (item?.orderType == OrderType.MERCHANT) {
                 if (item.deliveryFee == 0.0 && item.distanceTimesR == 0.0) {
                     ll_dropoff_distance.visibility = View.GONE
@@ -64,7 +67,6 @@ class OrderPanelAdapter(
                 ll_integration_determined_later.visibility = View.VISIBLE
             }
 
-            tvNameQueueItem.text = item?.pickupLocationDetails
             tvUserName.text = mContext.getString(R.string.client)
 
             tvDistanceFromStoreToClient.text = item?.getFromStoreToClientDistanceFormat()
