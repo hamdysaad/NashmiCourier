@@ -6,6 +6,12 @@
         <variable
             name="orderPaymentInfo"
             type="com.mnasat.nashmi.courier.domain.models.responses.OrderPaymentInfo" />
+
+
+        <variable
+            name="orderUserInfo"
+            type="com.mnasat.nashmi.courier.clean.domain.entities.OrderUserInfo" />
+
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -151,6 +157,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
+                    app:model="@{orderUserInfo}"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/card_steps_order_process"

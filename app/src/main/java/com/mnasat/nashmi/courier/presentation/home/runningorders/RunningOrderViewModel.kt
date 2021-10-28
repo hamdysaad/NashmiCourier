@@ -112,11 +112,10 @@ class RunningOrderViewModel(signalRService: SignalRService, val repo: MainFragme
     private fun checkOrdersData(data: GetNewRunningOrdersResponse): GetNewRunningOrdersResponse {
         data.response?.map {
             it.orderPaymentInfo =
-                OrderPaymentInfo(it.paymentType,it.orderType,1,10f,it.isPaid!!,
-                    it.finalTotal?.toFloat(),0f)
+                OrderPaymentInfo(it.paymentType,it.orderType,1,it.deliveryFee,it.isPaid!!,
+                   it.finalTotal?.toFloat(), it.cashFromCustomer,it.cashToStore)
         }
         return data
-
     }
 
 

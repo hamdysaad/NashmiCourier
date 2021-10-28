@@ -13,7 +13,6 @@ object OrderPaymentInfoMapper {
             deliverFee = type?.deliveryFeeR?.toFloat(),
             isPaid = type?.isPaid ?: false,
             orderTotal = type?.priceR?.toFloat(),
-            orderVouture = 0f,
             estimatingOrderPrice = type?.estimatingOrderPrice
         )
     }

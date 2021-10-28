@@ -47,7 +47,6 @@ class RunningOrdersAdapter(
             )
 
             tvStoreName.text = orders?.get(position)?.pickup_Details
-            tvClientNAme.text = orders?.get(position)?.name
 
             val statusIndex = orders?.get(position)?.orderStatus!! - 2
             stepView.go(statusIndex, true)
