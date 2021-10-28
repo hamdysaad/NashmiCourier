@@ -78,7 +78,8 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                     NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled -> {
                         MainActivity.sendRefreshCurrentOrdersBoradCast(this@NewOrderProcessActivity)
                         doToast(this@NewOrderProcessActivity, getString(R.string.order_cancelled))
-                        onBackPressed()
+                        dialog?.dismiss()
+                        hideDialogLoading()
                     }
                     is NewOrderProcessViewModel.OrderProcessEvent.HandleLoading -> {
                         if (event.isLoading) showDialogLoading() else hideDialogLoading()
@@ -224,7 +225,8 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
             } catch (ex: java.lang.Exception) {
                 ex.printStackTrace()
-                onBackPressed()
+                dialog?.dismiss()
+                hideDialogLoading()
             }
         }
 
@@ -233,7 +235,8 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     private fun checkOrderIsNull(): Boolean {
         if (orderModel == null) {
             doToast(this@NewOrderProcessActivity, getString(R.string.something_went_wrong))
-            onBackPressed()
+            dialog?.dismiss()
+            hideDialogLoading()
             return true
         }
         return false

@@ -110,7 +110,7 @@ class NewOrderProcessViewModel(
         val isSameOrder = it["orderId"].asString == orderModelLD.value?.id
         if (!isSameOrder) return@Observer
 
-        getOrderDetails(orderModelLD?.value?.id)
+        getOrderDetails(orderModelLD.value?.id)
 
         signalRService.StoreNotConfirmedPickup.value = null
     }
@@ -146,8 +146,8 @@ class NewOrderProcessViewModel(
         it ?: return@Observer
         Timber.e("NewOrderProcessViewModel fired isStoreCanceled")
         if (orderModelLD.value?.id == it.orEmpty()) {
-            handleLoading(false)
             cancelOrderTimerJob.cancel()
+            handleLoading(false)
             channel.value = OrderProcessEvent.OrderCanceled
         }
         signalRService.orderedCanceled.value = null
@@ -260,7 +260,7 @@ class NewOrderProcessViewModel(
                 Status.LOADING -> handleLoading(true)
                 else -> {
                     cancelOrderTimerJob.launch {
-                        delay(10000)
+                        delay(2000)
                         handleLoading(false)
                         channel.value = OrderProcessEvent.OrderCanceled
                     }
@@ -309,7 +309,7 @@ class NewOrderProcessViewModel(
                 Status.LOADING -> handleLoading(true)
                 else -> {
                     updateOrderStatusTimerJob.launch {
-                        delay(3000)
+                        delay(2000)
                         handleLoading(false)
                         handleOrderStatusUpdateSuccess()
 

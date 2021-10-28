@@ -366,6 +366,8 @@ open class OrderModel(
 
     open fun needInvoice() = false
 
+    open fun needCustomBg() = needInvoice() || (clientShouldPay() && orderStatus == OrderStatus.DELIVERING) || (clientShouldConfirmPickup() && orderStatus == OrderStatus.DELIVERING)
+
     open fun isOrderWithInvoice() = (orderType in listOf(
         OrderType.GROCERY,
         OrderType.PHARMACY,
@@ -378,7 +380,7 @@ open class OrderModel(
 
     open fun isInvoiceIssued(): Boolean {
         Timber.e("isInvoiceIssued fired ${isOrderWithInvoice()} ${priceR}")
-       return isOrderWithInvoice() && priceR != -1.0
+        return isOrderWithInvoice() && priceR != -1.0
     }
 
     open fun canUploadInvoice(): Boolean {
@@ -403,10 +405,10 @@ open class OrderModel(
         if (needInvoice()) {
             return context?.getString(R.string.issue_invoice)
         }
-        if (clientShouldPay()) {
+        if (clientShouldPay() && orderStatus == OrderStatus.DELIVERING) {
             return context?.getString(R.string.ask_customer_to_pay)
         }
-        if (clientShouldConfirmPickup()) {
+        if (clientShouldConfirmPickup() && orderStatus == OrderStatus.DELIVERING) {
             return context?.getString(R.string.ask_customer_to_confirm_received)
         }
 
@@ -425,7 +427,7 @@ open class OrderModel(
         return false
     }
 
-    open fun hideCancelOrder() = orderStatus ?: 0 >= OrderStateEnum.PICKUP.status
+    open fun hideCancelOrder() = orderStatus ?: 0 >= OrderStateEnum.PICKUP.status || isPaid
 
 
     override fun toString(): String {
@@ -478,6 +480,20 @@ open class OrderModel(
 
         }
     }
+
+    fun getOrderTitle(orderType: Int, mContext: Context?): String? {
+        return when (orderType) {
+            OrderType.FOOD -> (mContext?.getText(R.string.shgardi_partner).toString()).plus("-")
+                .plus(pickupLocationDetails)
+            OrderType.PHARMACY -> mContext?.getText(R.string.nearest_pharmacy).toString()
+            OrderType.GROCERY -> mContext?.getText(R.string.nearest_supermarket).toString()
+            OrderType.SERVE -> mContext?.getText(R.string.serve_you).toString()
+            OrderType.PACKAGE -> mContext?.getText(R.string.send_package).toString()
+            OrderType.NORMAL -> mContext?.getText(R.string.anything).toString()
+            else -> null
+        }
+    }
+
 }
 
 

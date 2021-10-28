@@ -68,7 +68,6 @@ import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.domain.models.requests.CheckPhoneNumberWithPasswordModel
 import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
-import com.mnasat.nashmi.courier.domain.models.requests.RateUserRequest
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
@@ -79,11 +78,7 @@ import com.mnasat.nashmi.courier.presentation.base.EventLiveDataSingle
 import com.mnasat.nashmi.courier.presentation.chat.ChatFragment
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
 import com.mnasat.nashmi.courier.presentation.completeprofile.NewestCourierCompleteProfileActivity
-import com.mnasat.nashmi.courier.presentation.customerProfile.CustomerProfileActivity
 import com.mnasat.nashmi.courier.presentation.dialog.IdentityDialog
-import com.mnasat.nashmi.courier.presentation.dialog.confirm.ConfirmOrderPaidDialog
-import com.mnasat.nashmi.courier.presentation.dialog.confirm.ConfirmReceiveClientDialog
-import com.mnasat.nashmi.courier.presentation.dialog.confirm.ConfirmReceiveStoreDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.ReviewSuccessDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.UpdateProfileDialog
 import com.mnasat.nashmi.courier.presentation.home.main.MainFragmentViewModel
@@ -93,7 +88,6 @@ import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelFragment
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelViewModel
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsRunningActivity
-import com.mnasat.nashmi.courier.presentation.issueinvoice.AttachInvoiceActivity
 import com.mnasat.nashmi.courier.presentation.issueinvoice.IssueInvoiceActivity
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
@@ -115,6 +109,7 @@ import kotlinx.android.synthetic.main.main_toolbar.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -300,8 +295,16 @@ open class MainActivity : BaseActivity(),
 
     }
 
-    fun navigateToOrderProcess(id:String?){
-        NewOrderProcessActivity.start(this@MainActivity, startForResult,id)
+    fun popStackThenNavigateToNewOrderProcess(orderId: String?) {
+        runBlocking {
+            navController.popBackStack()
+            navigateToOrderProcess(orderId)
+        }
+    }
+
+
+    fun navigateToOrderProcess(id: String?) {
+        NewOrderProcessActivity.start(this@MainActivity, startForResult, id)
     }
 
     private var walletValue: String = "0.0"
@@ -1095,7 +1098,7 @@ open class MainActivity : BaseActivity(),
 
 
     fun showOrHideToolbar(show: Boolean) {
-            appToolbar?.isVisible = show
+        appToolbar?.isVisible = show
     }
 
     fun showOrHideNotificationButton(isShow: Boolean) {
@@ -1151,7 +1154,7 @@ open class MainActivity : BaseActivity(),
     }
 
     fun navigateToOrderProcessFragment(orderId: String?) {
-        NewOrderProcessActivity.start(this@MainActivity, startForResult,orderId)
+        NewOrderProcessActivity.start(this@MainActivity, startForResult, orderId)
 
         /*navController.navigate(R.id.order_process_graph, Bundle().apply {
 
@@ -1417,9 +1420,10 @@ open class MainActivity : BaseActivity(),
                 putExtra(EXTRA_ORDER_FILTER, orderFilter)
             })
         }
+
         fun sendShowDialogRatingAction(
             context: Context?,
-            order:OrderModel?
+            order: OrderModel?
         ) {
             context?.sendBroadcast(Intent(showDialogRatingAction).apply {
                 putExtras(bundleOf(orderModel to order))

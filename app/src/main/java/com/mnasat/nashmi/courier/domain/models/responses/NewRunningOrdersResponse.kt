@@ -23,9 +23,9 @@ class NewRunningOrdersResponse(
     var pickupLocation: PickupLocation? = PickupLocation(),
     var pickup_Details: String? = "",
     var profileImageURL: String? = "",
-    var cashFromCustomer : Float? = 0f,
-    var cashToStore : Float? = 0f,
-    var deliveryFee : Float? = 0f,
+    var cashFromCustomer: Float? = 0f,
+    var cashToStore: Float? = 0f,
+    var deliveryFee: Float? = 0f,
     var orderPaymentInfo: OrderPaymentInfo,
     var orderUserInfo: OrderUserInfo
 )
