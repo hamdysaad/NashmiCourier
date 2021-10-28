@@ -149,7 +149,7 @@
                     android:paddingEnd="10dp"
                     android:text="@{model.getPriceValue()}"
                     android:textAlignment="center"
-                    android:textColor="@color/outer_space"
+                    android:textColor="@color/outrageous_orange"
                     android:textColorHint="@color/ashgrey"
                     android:textSize="41sp"
                     tools:ignore="Autofill,HardcodedText" />
