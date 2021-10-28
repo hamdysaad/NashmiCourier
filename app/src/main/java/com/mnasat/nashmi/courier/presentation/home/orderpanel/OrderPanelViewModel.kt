@@ -29,7 +29,7 @@ class OrderPanelViewModel(
     var statusLiveDate = MutableLiveData<Resource<Boolean?>>()
     var currentLocaton: Location? = null
     val orderedCanceledSocket = signalRService.orderedCanceled
-
+    val orderedUpdatedSocket = signalRService.orderStatusUpdated
 
 
     val removeOrderFromListQueueSocket =

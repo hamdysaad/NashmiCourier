@@ -41,7 +41,7 @@ open class OrderModel(
     @SerializedName(alternate = arrayOf("PickupGeoLocation"), value = "pickupGeoLocation")
     var pickupGeoLocation: String? = null,
 
-    @SerializedName(alternate = arrayOf("OrderId", "Id"), value = "id")
+    @SerializedName(alternate = arrayOf("OrderId", "Id", "orderId"), value = "id")
     var id: String? = null,
 
     @SerializedName(alternate = arrayOf("Details"), value = "details")
@@ -373,7 +373,13 @@ open class OrderModel(
         OrderType.PACKAGE
     ))
 
-    open fun isInvoiceIssued() = isOrderWithInvoice() && priceR != -1.0
+    open fun handleInvoiceBtnText(context: Context) =
+        if (isInvoiceIssued()) context.getString(R.string.reissue_invoice) else context.getString(R.string.issue_invoice)
+
+    open fun isInvoiceIssued(): Boolean {
+        Timber.e("isInvoiceIssued fired ${isOrderWithInvoice()} ${priceR}")
+       return isOrderWithInvoice() && priceR != -1.0
+    }
 
     open fun canUploadInvoice(): Boolean {
         if (!isOrderWithInvoice())
@@ -419,7 +425,7 @@ open class OrderModel(
         return false
     }
 
-    open fun hideCancelOrder() = orderStatus ?: 0 >= OrderStateEnum.PICKUP.status
+    open fun hideCancelOrder() = orderStatus ?: 0 >= OrderStateEnum.PICKUP.status || isPaid
 
 
     override fun toString(): String {

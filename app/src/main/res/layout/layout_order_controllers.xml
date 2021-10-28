@@ -3,6 +3,11 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
+        <variable
+            name="viewModel"
+            type="com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessViewModel" />
+
+        <import type="android.content.Context"/>
 
         <variable
             name="activity"
@@ -144,7 +149,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:text="@{activity.orderModel.isInvoiceIssued() ? @string/reissue_invoice : @string/issue_invoice, default=`@string/issue_invoice`}"
+                    android:text="@{viewModel.orderModelLD.handleInvoiceBtnText(context)}"
                     android:textAlignment="center"
                     android:textColor="@color/davy_grey"
                     android:textSize="12sp"
