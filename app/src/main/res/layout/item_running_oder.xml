@@ -10,7 +10,7 @@
 
         <variable
             name="orderUserInfo"
-            type="com.mnasat.nashmi.courier.clean.domain.entities.OrderUserInfo" />
+            type="com.mnasat.nashmi.courier.domain.models.responses.OrderUserInfo" />
 
     </data>
 

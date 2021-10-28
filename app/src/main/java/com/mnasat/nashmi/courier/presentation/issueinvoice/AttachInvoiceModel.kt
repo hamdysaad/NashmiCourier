@@ -8,7 +8,6 @@ import base.shgardi.basestructure.image_url.imageIdentityURL
 import com.google.gson.Gson
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.requests.IssueInvoiceModel
-import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 
 class AttachInvoiceModel : IssueInvoiceModel() {
@@ -49,7 +48,7 @@ class AttachInvoiceModel : IssueInvoiceModel() {
     }
 
     fun getPriceValue(): String {
-        val price = if (isInvoiceIssued) invoicePrice else null
+        val price = if (isInvoiceIssued) invoicePrice?.toInt() else null
 
         return price?.toString() ?: ""
     }

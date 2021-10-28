@@ -75,7 +75,7 @@ class RunningOrdersAdapter(
 
             val binding = DataBindingUtil.bind<ItemRunningOderBinding>(holder.itemView)
             binding?.orderPaymentInfo = orders?.get(position)?.orderPaymentInfo
-
+            binding?.orderUserInfo = orders?.get(position)?.orderUserInfo
         }
 
         //add listeners

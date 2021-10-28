@@ -26,5 +26,6 @@ class NewRunningOrdersResponse(
     var cashFromCustomer : Float? = 0f,
     var cashToStore : Float? = 0f,
     var deliveryFee : Float? = 0f,
-    var orderPaymentInfo: OrderPaymentInfo
+    var orderPaymentInfo: OrderPaymentInfo,
+    var orderUserInfo: OrderUserInfo
 )
