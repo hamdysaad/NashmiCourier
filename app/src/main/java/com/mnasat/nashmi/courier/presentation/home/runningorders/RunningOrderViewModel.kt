@@ -7,10 +7,7 @@ import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.data.remote.APICallResult
 import com.mnasat.nashmi.courier.data.remote.toErrorMessage
 import com.mnasat.nashmi.courier.data.source.repositries.MainFragmentRepo
-import com.mnasat.nashmi.courier.domain.models.responses.GetNewRunningOrdersResponse
-import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
-import com.mnasat.nashmi.courier.domain.models.responses.NewRunningOrdersResponse
-import com.mnasat.nashmi.courier.domain.models.responses.OrderPaymentInfo
+import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.presentation.models.PaymentType
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import kotlinx.coroutines.Dispatchers
@@ -114,6 +111,8 @@ class RunningOrderViewModel(signalRService: SignalRService, val repo: MainFragme
             it.orderPaymentInfo =
                 OrderPaymentInfo(it.paymentType,it.orderType,1,it.deliveryFee,it.isPaid!!,
                    it.finalTotal?.toFloat(), it.cashFromCustomer,it.cashToStore)
+
+            it.orderUserInfo = OrderUserInfo(it.id,it.name,it.phoneNumber,it.profileImageURL)
         }
         return data
     }
