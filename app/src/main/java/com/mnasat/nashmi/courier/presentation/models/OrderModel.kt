@@ -139,6 +139,12 @@ open class OrderModel(
     @SerializedName(alternate = arrayOf("EstimatingOrderPrice"), value = "estimatingOrderPrice")
     var estimatingOrderPrice: Int? = null,
 
+    @SerializedName(alternate = arrayOf("CashFromCustomer"), value = "cashFromCustomer")
+    var cashFromCustomer : Float? = 0f,
+
+    @SerializedName(alternate = arrayOf("CashToStore"), value = "cashToStore")
+    var cashToStore : Float? = 0f,
+
     var orderPaymentInfo: OrderPaymentInfo? = null,
 
     ) : Serializable, Parcelable {
@@ -438,7 +444,8 @@ open class OrderModel(
             deliveryFee?.toFloat(),
             isPaid,
             finalTotal?.toFloat(),
-            0f,
+            cashFromCustomer,
+            cashToStore,
             showPaymentStatues
         )
     }

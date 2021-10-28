@@ -23,15 +23,8 @@ class NewRunningOrdersResponse(
     var pickupLocation: PickupLocation? = PickupLocation(),
     var pickup_Details: String? = "",
     var profileImageURL: String? = "",
+    var cashFromCustomer : Float? = 0f,
+    var cashToStore : Float? = 0f,
+    var deliveryFee : Float? = 0f,
     var orderPaymentInfo: OrderPaymentInfo
 )
-{
-fun getCourierPayToStore(context: Context?):String?{
-    return if (paymentType == PaymentType.Cash)
-        context?.getText(R.string.you_have_to_pay).toString()+
-                finalTotal.toString()+" "+context?.getText(R.string.SAR)+" "+context?.getText(R.string.paid_cash_to_store)?.toString()
-    else
-        context?.getText(R.string.you_not_pay_to_store).toString()
-
-}
-}

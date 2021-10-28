@@ -22,7 +22,8 @@ class OrderPaymentInfo(
     var deliverFee: Float?,
     var isPaid: Boolean,
     var orderTotal: Float?,
-    var orderVouture: Float?,
+    var cashFromCustomer : Float? = 0f,
+    var cashToStore : Float? = 0f,
     var showPaymentStatues : Boolean = true
 ) : Parcelable {
 
@@ -70,7 +71,7 @@ class OrderPaymentInfo(
     fun getToStoreValue(context: Context): String {
         return if (orderType == OrderType.FOOD.type) {
             if (paymentMethod==PaymentType.Cash )
-                orderTotal.toString().plus(" ").plus(context.getString(R.string.sar))
+                cashToStore.toString().plus(" ").plus(context.getString(R.string.sar))
             else
                 context.getString(R.string.nothing)
         } else ""
@@ -78,8 +79,8 @@ class OrderPaymentInfo(
 
     fun getFromUserValue(context: Context): String {
         return if (orderType == OrderType.FOOD.type) {
-            if (paymentMethod==PaymentType.Cash )
-                return orderTotal.toString().plus(" ").plus(context.getString(R.string.sar))
+            if (paymentMethod == PaymentType.Cash)
+                return cashFromCustomer.toString().plus(" ").plus(context.getString(R.string.sar))
             else
                 context.getString(R.string.nothing)
         } else ""
