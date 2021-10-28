@@ -403,10 +403,10 @@ open class OrderModel(
         if (needInvoice()) {
             return context?.getString(R.string.issue_invoice)
         }
-        if (clientShouldPay()) {
+        if (clientShouldPay() && orderStatus == OrderStatus.DELIVERING) {
             return context?.getString(R.string.ask_customer_to_pay)
         }
-        if (clientShouldConfirmPickup()) {
+        if (clientShouldConfirmPickup() && orderStatus == OrderStatus.DELIVERING) {
             return context?.getString(R.string.ask_customer_to_confirm_received)
         }
 
