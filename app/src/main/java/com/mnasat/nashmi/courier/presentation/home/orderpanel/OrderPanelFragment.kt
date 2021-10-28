@@ -21,6 +21,7 @@ import com.mnasat.nashmi.courier.databinding.FragmentOrderPanelBinding
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
+import com.mnasat.nashmi.courier.presentation.home.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.ListItemsUtils
@@ -28,7 +29,6 @@ import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.HIGHEST_PRICE
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.NEARBY
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.ui.multiple.other.setActiveAndDimmedViewBackgroundDrawable
-import com.mnasat.nashmi.courier.ui.multiple.other.setTapsBackground
 import kotlinx.android.synthetic.main.fragment_order_panel.*
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -47,6 +47,8 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
     val runningOrderVM by sharedViewModel<RunningOrderViewModel>()
 
     private val orderPanelVM by sharedViewModel<OrderPanelViewModel>()
+
+    private val mainFragmentViewModel by sharedViewModel<MainFragmentViewModel>()
 
     private var orderQueuelistItemsUtils: ListItemsUtils? = null
 
@@ -68,7 +70,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
         initSwitchBtn()
 
-        initSwitchState()
+        getRunningOrder()
 
         addListeners()
 
@@ -78,7 +80,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
     }
 
-    private fun initSwitchState() {
+    private fun getRunningOrder() {
         runningOrderVM.getRunningOrdersLd().observe(viewLifecycleOwner) {
 
             when (it.status) {
@@ -89,6 +91,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
                 Status.SUCCESS -> {
                     val canChangeState = it.data?.response.isNullOrEmpty()
                     binding.toggleSwitch.isEnabled = canChangeState
+                    Log.e("canChangeState=", canChangeState.toString())
                     updateNotConnectedText()
                 }
 
@@ -98,6 +101,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
                 )
             }
         }
+
     }
 
     override fun initUI(savedInstanceState: Bundle?) {
@@ -241,6 +245,12 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         })
 
         orderPanelVM.orderedCanceledSocket.observe(viewLifecycleOwner, Observer {
+            getRunningOrder()
+            orderPanelVM.refresh()
+        })
+
+        orderPanelVM.orderedUpdatedSocket.observe(viewLifecycleOwner, Observer {
+            getRunningOrder()
             orderPanelVM.refresh()
         })
 
@@ -299,8 +309,13 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         binding.tvNearby.setOnClickListener {
             if (filterType != NEARBY) {
                 filterType = NEARBY
-                setActiveAndDimmedViewBackgroundDrawable(tvNearby, tvHighestPrice, NEARBY, requireActivity())
-             //   setTapsBackground(tvNearby, tvHighestPrice, NEARBY, requireActivity())
+                setActiveAndDimmedViewBackgroundDrawable(
+                    tvNearby,
+                    tvHighestPrice,
+                    NEARBY,
+                    requireActivity()
+                )
+                //   setTapsBackground(tvNearby, tvHighestPrice, NEARBY, requireActivity())
                 refresh()
             }
         }
@@ -308,8 +323,13 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         binding.tvHighestPrice.setOnClickListener {
             if (filterType != HIGHEST_PRICE) {
                 filterType = HIGHEST_PRICE
-                setActiveAndDimmedViewBackgroundDrawable(tvHighestPrice,tvNearby, NEARBY, requireActivity())
-             //   setTapsBackground(tvHighestPrice, tvNearby, HIGHEST_PRICE, requireActivity())
+                setActiveAndDimmedViewBackgroundDrawable(
+                    tvHighestPrice,
+                    tvNearby,
+                    NEARBY,
+                    requireActivity()
+                )
+                //   setTapsBackground(tvHighestPrice, tvNearby, HIGHEST_PRICE, requireActivity())
                 refresh()
             }
         }
