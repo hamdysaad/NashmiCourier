@@ -23,6 +23,8 @@ class PharmacyOrderModel: OrderModel(), Serializable, Parcelable {
     override fun needInvoice() = !isInvoiceIssued() && orderStatus == OrderStatus.PICKING_UP
 
     override fun updateOrderStatusIfInvoiceIssued(): Boolean {
+        Timber.e("checkStatus fired in pharmacy")
+
         if (priceR != -1.0) {
             if (orderStatus ?: 0 < OrderStateEnum.PICKUP.status) {
                 return true
