@@ -14,6 +14,7 @@ import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityAttachInvoiceBinding
+import com.mnasat.nashmi.courier.domain.models.requests.IssueInvoiceModel
 import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.models.BuyerInfoModel
@@ -58,6 +59,7 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
                 issueInvoiceModel?.invoicePictureUrl = null
                 issueInvoiceModel?.invoicePicture = imageHandler?.getSelectedImageBase64()
                     ?: ""
+                prepareInvoiceModel()
                 updateUI()
             })
 
@@ -201,7 +203,11 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
     private fun invokeIssueInvoice() {
         issueInvoiceModel?.let {
 
-            viewModel.sendIssueInvoice(it).observe(this, {
+            viewModel.sendIssueInvoice(IssueInvoiceModel().apply {
+                orderId = it.orderId
+                invoicePrice = it.invoicePrice
+                invoicePicture = it.invoicePicture
+            }).observe(this, {
 
                 hideDialogLoading()
 

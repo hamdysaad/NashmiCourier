@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.domain.usecases.orderprocess
 
+import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MediatorLiveData
 import base.shgardi.basestructure.data_layer.Resource
@@ -137,12 +138,12 @@ class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService)
         val orderModel = currentStep?.orderModel
 
         if (issueInvoiceModel.orderId == null) {
-            liveData.value = Resource.error<AbstractOrderStep>("Order Finished", null)
+            liveData.value = Resource.error<AbstractOrderStep>("empty order id", null)
             return liveData
         }
 
         //Invoke send Issue invoice
-        Timber.e("sendIssueInvoice getOrder()?.id ${issueInvoiceModel?.orderId}")
+        Log.e("issueInvoiceModel", issueInvoiceModel.toString())
 
         //Socket invoke method
         val orderStatusUpdated = orderRepo.invokeSendIssueInvoice(issueInvoiceModel)
