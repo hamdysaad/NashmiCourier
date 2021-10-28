@@ -377,8 +377,9 @@ class AcceptOrderFragment : BaseFragment() {
 
 
     private fun navigateToOrderProcess(orderId: String?) {
-        findNavController().popBackStack()
-        NewOrderProcessActivity.start(requireActivity(), null, orderId)
+        val activity = requireActivity()
+        if(activity is MainActivity)
+            activity.popStackThenNavigateToNewOrderProcess(orderId)
     }
 
     private fun initMap() {
