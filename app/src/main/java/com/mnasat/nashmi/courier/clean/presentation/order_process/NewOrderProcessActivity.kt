@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.clean.presentation.order_process
 
 import android.app.Activity
 import android.content.Intent
+import android.content.res.Resources
 import android.os.Bundle
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
@@ -10,6 +11,7 @@ import androidx.lifecycle.lifecycleScope
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.domain.entities.OtherSideLocation
 import base.shgardi.basestructure.huawei.map_handler.*
+import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.DialogHandler
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.MapHandler
@@ -24,6 +26,7 @@ import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.rate.RateActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.final_activity_new_order_process.*
+import kotlinx.android.synthetic.main.fragment_accept_order.*
 import kotlinx.coroutines.flow.collectLatest
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -31,10 +34,13 @@ import timber.log.Timber
 import java.util.*
 
 class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcessBinding>() {
-    var dialog: NewOrderProcessBottomSheet? = null
     private val changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
 
     private var map: IShgardiMap? = null
+
+
+    var behavior: BottomSheetBehavior<*>? = null
+
 
     private val orderProcessViewModel by viewModel<NewOrderProcessViewModel>()
 
@@ -50,12 +56,20 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
         initMap()
 
+        setUi()
+
         initVars()
 
         observeOrderDetails()
 
         collectChannelEvents()
 
+    }
+
+    private fun setUi() {
+     behavior = BottomSheetBehavior.from(binding?.includeFinalActivityLayout?.root ?: return)
+        behavior?.peekHeight = (getScreenHeight() * 0.3).toInt()
+        behavior?.state = BottomSheetBehavior.STATE_EXPANDED
     }
 
     private fun initVars() {
@@ -78,8 +92,8 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                     NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled -> {
                         MainActivity.sendRefreshCurrentOrdersBoradCast(this@NewOrderProcessActivity)
                         doToast(this@NewOrderProcessActivity, getString(R.string.order_cancelled))
-                        dialog?.dismiss()
                         hideDialogLoading()
+                        onBackPressed()
                     }
                     is NewOrderProcessViewModel.OrderProcessEvent.HandleLoading -> {
                         if (event.isLoading) showDialogLoading() else hideDialogLoading()
@@ -102,17 +116,13 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
             if (map == null)
                 initMap()
 
-            if (dialog == null)
-                dialog =
-                    NewOrderProcessBottomSheet(this@NewOrderProcessActivity, orderProcessViewModel)
-
-            dialog?.show()
 
             handleChatUnreadMessages()
 
             binding?.activity = this@NewOrderProcessActivity
+            binding?.viewModel = orderProcessViewModel
 
-            dialog?.binding?.includeOrderPaymentInfo?.apply {
+            binding?.includeFinalActivityLayout?.includeOrderPaymentInfo?.apply {
                 orderProcessViewModel.getOrderPaymentInfo().controlVisibilityContainers(
                     cashFromUserContainer, cashToStoreContainer,
                     estimatedCostContainer, delimiter2
@@ -129,7 +139,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
             this@NewOrderProcessActivity
         ) {
 
-            dialog?.binding?.includeOrderUserInfo?.tvNumberOfMessagesChatOrderProcess?.apply {
+            binding?.includeFinalActivityLayout?.includeOrderUserInfo?.tvNumberOfMessagesChatOrderProcess?.apply {
                 isVisible = it != 0
                 text = if (it == 0) null else it.toString()
             }
@@ -138,8 +148,8 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     }
 
     private fun finishOrder() {
-        dialog?.dismiss()
         hideDialogLoading()
+        onBackPressed()
 
         RateActivity.start(this, orderModel)
     }
@@ -225,8 +235,8 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
             } catch (ex: java.lang.Exception) {
                 ex.printStackTrace()
-                dialog?.dismiss()
                 hideDialogLoading()
+                onBackPressed()
             }
         }
 
@@ -235,8 +245,8 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     private fun checkOrderIsNull(): Boolean {
         if (orderModel == null) {
             doToast(this@NewOrderProcessActivity, getString(R.string.something_went_wrong))
-            dialog?.dismiss()
             hideDialogLoading()
+            onBackPressed()
             return true
         }
         return false
@@ -423,4 +433,11 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         this@NewOrderProcessActivity,
         orderModel?.id
     )
+
+    private fun getScreenHeight(): Int = Resources.getSystem().displayMetrics.heightPixels
+
+    override fun onBackPressed() {
+        behavior?.state = BottomSheetBehavior.STATE_COLLAPSED
+        super.onBackPressed()
+    }
 }
