@@ -425,7 +425,7 @@ open class OrderModel(
         return false
     }
 
-    open fun hideCancelOrder() = orderStatus ?: 0 >= OrderStateEnum.PICKUP.status
+    open fun hideCancelOrder() = orderStatus ?: 0 >= OrderStateEnum.PICKUP.status || isPaid
 
 
     override fun toString(): String {

@@ -260,7 +260,7 @@ class NewOrderProcessViewModel(
                 Status.LOADING -> handleLoading(true)
                 else -> {
                     cancelOrderTimerJob.launch {
-                        delay(10000)
+                        delay(3000)
                         handleLoading(false)
                         channel.value = OrderProcessEvent.OrderCanceled
                     }
