@@ -94,6 +94,7 @@
         <include
             layout="@layout/layout_order_help"
             android:layout_width="match_parent"
+            app:viewModel="@{viewModel}"
             android:layout_height="wrap_content"
             app:activity="@{activity}" />
 

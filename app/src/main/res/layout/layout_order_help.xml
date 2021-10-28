@@ -9,6 +9,9 @@
         <variable
             name="activity"
             type="com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity" />
+        <variable
+            name="viewModel"
+            type="com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessViewModel" />
 
     </data>
 
@@ -112,7 +115,7 @@
             android:layout_marginBottom="10dp"
 
             android:orientation="horizontal"
-            android:visibility="@{!activity.orderModel.enableCancelFromGeneralConfig() &amp;&amp; !activity.orderModel.enableComplaintFromGeneralConfig()  ? View.GONE : View.VISIBLE}"
+            android:visibility="@{!viewModel.orderModelLD.enableCancelFromGeneralConfig() &amp;&amp; !activity.orderModel.enableComplaintFromGeneralConfig()  ? View.GONE : View.VISIBLE}"
             android:weightSum="10">
 
 
@@ -123,15 +126,15 @@
                 android:layout_gravity="center"
                 android:layout_margin="10dp"
                 android:layout_weight="5"
-                android:background="@{activity.orderModel.hideCancelOrder() ? @drawable/btn_cancel_disabled_bg_10_grey:@drawable/white_cornered_bg_10dp, default=`@drawable/white_cornered_bg_10dp`}"
-                android:clickable="@{!activity.orderModel.hideCancelOrder()}"
+                android:background="@{viewModel.orderModelLD.hideCancelOrder() ? @drawable/btn_cancel_disabled_bg_10_grey:@drawable/white_cornered_bg_10dp, default=`@drawable/white_cornered_bg_10dp`}"
+                android:clickable="@{!viewModel.orderModelLD.hideCancelOrder()}"
                 android:elevation="5dp"
-                android:focusable="@{!activity.orderModel.hideCancelOrder()}"
+                android:focusable="@{!viewModel.orderModelLD.hideCancelOrder()}"
                 android:gravity="center"
                 android:onClick="@{() ->activity.cancelOrder() }"
                 android:orientation="horizontal"
                 android:padding="7dp"
-                android:visibility="@{activity.orderModel.enableCancelFromGeneralConfig() ? View.VISIBLE : View.GONE  }"
+                android:visibility="@{viewModel.orderModelLD.enableCancelFromGeneralConfig() ? View.VISIBLE : View.GONE  }"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/linearLayout7"
@@ -172,7 +175,7 @@
                 android:onClick="@{() ->activity.navigateToComplaint() }"
                 android:orientation="horizontal"
                 android:padding="7dp"
-                android:visibility="@{activity.orderModel.enableComplaintFromGeneralConfig() ? View.VISIBLE:  View.GONE }"
+                android:visibility="@{viewModel.orderModelLD.enableComplaintFromGeneralConfig() ? View.VISIBLE:  View.GONE }"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@+id/linearLayout12"
                 app:layout_constraintStart_toStartOf="parent"
