@@ -366,6 +366,8 @@ open class OrderModel(
 
     open fun needInvoice() = false
 
+    open fun needCustomBg() = needInvoice() || (clientShouldPay() && orderStatus == OrderStatus.DELIVERING) || (clientShouldConfirmPickup() && orderStatus == OrderStatus.DELIVERING)
+
     open fun isOrderWithInvoice() = (orderType in listOf(
         OrderType.GROCERY,
         OrderType.PHARMACY,
@@ -378,7 +380,7 @@ open class OrderModel(
 
     open fun isInvoiceIssued(): Boolean {
         Timber.e("isInvoiceIssued fired ${isOrderWithInvoice()} ${priceR}")
-       return isOrderWithInvoice() && priceR != -1.0
+        return isOrderWithInvoice() && priceR != -1.0
     }
 
     open fun canUploadInvoice(): Boolean {
