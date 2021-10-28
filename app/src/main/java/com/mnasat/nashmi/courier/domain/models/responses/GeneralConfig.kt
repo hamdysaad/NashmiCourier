@@ -37,7 +37,7 @@ class GeneralConfig {
     @SerializedName("showQuquePaymentMethod")
     var showPaymentType: Boolean = false
 
-
+    @SerializedName("UseIntercomeChat")
     var useIntercomeChat: Boolean = false
 
     @SerializedName("forceUpdateDriverProfile")
