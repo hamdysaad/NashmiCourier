@@ -80,7 +80,9 @@
             layout="@layout/layout_order_controllers"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:activity="@{activity}" />
+            app:activity="@{activity}"
+            app:viewModel="@{viewModel}"
+            />
         <View
             android:layout_marginTop="5dp"
             android:background="@color/grey"

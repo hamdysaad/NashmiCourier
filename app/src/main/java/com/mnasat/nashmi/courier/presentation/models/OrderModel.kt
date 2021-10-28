@@ -141,10 +141,10 @@ open class OrderModel(
     var estimatingOrderPrice: Int? = null,
 
     @SerializedName(alternate = arrayOf("CashFromCustomer"), value = "cashFromCustomer")
-    var cashFromCustomer : Float? = 0f,
+    var cashFromCustomer: Float? = 0f,
 
     @SerializedName(alternate = arrayOf("CashToStore"), value = "cashToStore")
-    var cashToStore : Float? = 0f,
+    var cashToStore: Float? = 0f,
 
     var orderPaymentInfo: OrderPaymentInfo? = null,
 
@@ -373,7 +373,13 @@ open class OrderModel(
         OrderType.PACKAGE
     ))
 
-    open fun isInvoiceIssued() = isOrderWithInvoice() && priceR != -1.0
+    open fun handleInvoiceBtnText(context: Context) =
+        if (isInvoiceIssued()) context.getString(R.string.reissue_invoice) else context.getString(R.string.issue_invoice)
+
+    open fun isInvoiceIssued(): Boolean {
+        Timber.e("isInvoiceIssued fired ${isOrderWithInvoice()} ${priceR}")
+       return isOrderWithInvoice() && priceR != -1.0
+    }
 
     open fun canUploadInvoice(): Boolean {
         if (!isOrderWithInvoice())
