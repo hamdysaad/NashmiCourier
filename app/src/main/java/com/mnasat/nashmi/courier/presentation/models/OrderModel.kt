@@ -141,10 +141,10 @@ open class OrderModel(
     var estimatingOrderPrice: Int? = null,
 
     @SerializedName(alternate = arrayOf("CashFromCustomer"), value = "cashFromCustomer")
-    var cashFromCustomer : Float? = 0f,
+    var cashFromCustomer: Float? = 0f,
 
     @SerializedName(alternate = arrayOf("CashToStore"), value = "cashToStore")
-    var cashToStore : Float? = 0f,
+    var cashToStore: Float? = 0f,
 
     var orderPaymentInfo: OrderPaymentInfo? = null,
 
@@ -472,6 +472,20 @@ open class OrderModel(
 
         }
     }
+
+    fun getOrderTitle(orderType: Int, mContext: Context?): String? {
+        return when (orderType) {
+            OrderType.FOOD -> (mContext?.getText(R.string.shgardi_partner).toString()).plus("-")
+                .plus(pickupLocationDetails)
+            OrderType.PHARMACY -> mContext?.getText(R.string.nearest_pharmacy).toString()
+            OrderType.GROCERY -> mContext?.getText(R.string.nearest_supermarket).toString()
+            OrderType.SERVE -> mContext?.getText(R.string.serve_you).toString()
+            OrderType.PACKAGE -> mContext?.getText(R.string.send_package).toString()
+            OrderType.NORMAL -> mContext?.getText(R.string.anything).toString()
+            else -> null
+        }
+    }
+
 }
 
 
