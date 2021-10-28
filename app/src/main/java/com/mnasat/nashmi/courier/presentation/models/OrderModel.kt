@@ -41,7 +41,7 @@ open class OrderModel(
     @SerializedName(alternate = arrayOf("PickupGeoLocation"), value = "pickupGeoLocation")
     var pickupGeoLocation: String? = null,
 
-    @SerializedName(alternate = arrayOf("OrderId", "Id"), value = "id")
+    @SerializedName(alternate = arrayOf("OrderId", "Id", "orderId"), value = "id")
     var id: String? = null,
 
     @SerializedName(alternate = arrayOf("Details"), value = "details")
