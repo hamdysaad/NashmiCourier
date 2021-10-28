@@ -16,37 +16,21 @@ import com.mnasat.nashmi.courier.presentation.utiles.makeCall
 @SuppressLint("StaticFieldLeak")
 object DialogHandler {
 
-    private var confirmReceiveOrderDialog: ConfirmReceiveClientDialog? = null
-    private var clientPaidDialog: AskUserPayOrderDialog? = null
-    private var storeConfirmReceiveDialog: ConfirmReceiveStoreDialog? = null
-
-
-    private var cancelOrderDialog: CancelOrderDialog? = null
-
-
     fun showConfirmReceivedOrderDialog(context: Context, callback: (() -> Unit)? = null) {
-        if (confirmReceiveOrderDialog == null) confirmReceiveOrderDialog =
-            ConfirmReceiveClientDialog(context)
-
-        confirmReceiveOrderDialog?.showDialog {
+        ConfirmReceiveClientDialog(context).showDialog {
             callback?.invoke()
         }
     }
 
     fun showClientPayDialog(context: Context, callback: (() -> Unit)? = null) {
-        if (clientPaidDialog == null) clientPaidDialog =
-            AskUserPayOrderDialog(context)
-
-        clientPaidDialog?.showDialog {
+        AskUserPayOrderDialog(context).showDialog {
             callback?.invoke()
         }
     }
 
     fun showStoreReceiveDialog(context: Context, callback: (() -> Unit)? = null) {
-        if (storeConfirmReceiveDialog == null) storeConfirmReceiveDialog =
-            ConfirmReceiveStoreDialog(context)
 
-        storeConfirmReceiveDialog?.showDialog {
+        ConfirmReceiveStoreDialog(context).showDialog {
             callback?.invoke()
         }
     }
@@ -58,9 +42,7 @@ object DialogHandler {
         orderStatus: Int?,
         callback: ((OrderCancelReason, String?) -> Unit)? = null
     ) {
-        if (cancelOrderDialog == null) cancelOrderDialog = CancelOrderDialog()
-
-        cancelOrderDialog?.showDialog(
+       CancelOrderDialog().showDialog(
             context,
             object : CancelOrderDialog.ConfirmOrderCanclationListener {
 
