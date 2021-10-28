@@ -4,6 +4,7 @@ import android.content.Context
 import android.location.Location
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
+import androidx.lifecycle.distinctUntilChanged
 import com.mnasat.nashmi.courier.presentation.utiles.SingleLiveEvent
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 
@@ -46,7 +47,7 @@ class EventLiveDataSingle private constructor(val context: Context, val updateDr
     fun registerObservers() {
 
         try {
-            updateLocationLD.observeForever{updateDriverLocationSingle.onDriverLocationChange(it)}
+            updateLocationLD.distinctUntilChanged().observeForever{updateDriverLocationSingle.onDriverLocationChange(it)}
             eventLiveData.observeForever(eventLiveDataObserver)
             dispatchedOrderLD.observeForever(dispatchedOrderObserver)
             orderDeliveredLD.observeForever(orderDeliveredObserver)
