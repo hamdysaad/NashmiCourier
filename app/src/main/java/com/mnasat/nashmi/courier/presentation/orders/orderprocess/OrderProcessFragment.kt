@@ -12,12 +12,13 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.ColorRes
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
-import androidx.lifecycle.distinctUntilChanged
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
+import base.shgardi.basestructure.domain.entities.OtherSideLocation
 import base.shgardi.basestructure.huawei.map_handler.*
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import com.bumptech.glide.Glide
@@ -27,6 +28,7 @@ import com.google.android.gms.maps.model.Marker
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentOrderProcessBinding
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
+import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.usecases.orderprocess.AbstractOrderStep
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
@@ -119,6 +121,35 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         }
     }
 
+    fun checkIfCourierInRangeInFood(order: OrderModel?){
+
+            if (GeneralConfig.instance?.foodRestriction == true && order?.orderStatus
+                == OrderStateEnum.DriverAssigned.status
+            ) {
+                getCurrentLocation {
+                    it ?: return@getCurrentLocation
+                    if (!isDriverInRange(
+                            it.latitude,
+                            it.longitude,
+                            order.pickupLocation?.latitude,
+                            order.pickupLocation?.longitude,
+                            GeneralConfig.instance?.distanceRange ?: 0
+                        )
+                    ) {
+                        doToast(
+                            requireContext(),
+                            getString(R.string.you_re_still_out_of_range)
+                        )
+                        return@getCurrentLocation
+                    }
+                   orderProcessViewModel.changeState()
+
+                }
+                return
+            }
+            orderProcessViewModel.changeState()
+
+    }
 
     /*Order Pickup 4*/
     val orderPickupViewHandler = object : OrderStepViewHandler {
@@ -650,6 +681,13 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                     requireActivity(),
                     object : ChangeDriverStatusCustomDialog.ChangeStatusListener {
                         override fun changeStatus(id: Int) {
+                            val order = orderProcessViewModel.orderModel
+
+                            if(order?.orderType == OrderType.FOOD.type && order?.orderStatus == OrderStatus.DRIVER_ASSIGNED){
+                                checkIfCourierInRangeInFood(order = order)
+                                return
+                            }
+
                             orderProcessViewModel.changeState()
                         }
 
@@ -1594,7 +1632,8 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 //        }
 
         return when (order.orderType) {
-            OrderType.NORMAL.type, OrderType.GROCERY.type, OrderType.PHARMACY.type -> {
+
+            OrderType.NORMAL.type, OrderType.GROCERY.type, OrderType.PHARMACY.type,OrderType.PACKAGE.type-> {
                 // todo check if invoice is needed and already issued or not and do toast
                 /*if (order.price != -1.0)
                         return false*/
@@ -1644,10 +1683,16 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     private fun navigateToChat() {
 
         checkInternetConnection {
-            val bundle: Bundle =
-                Bundle().apply { putString(ORDER_ID, orderProcessViewModel.orderModel?.id) }
-            Navigation.findNavController(binding.root)
-                .navigate(R.id.chat_graph, bundle, NavOptions.Builder().build())
+//            val bundle: Bundle =
+//                Bundle().apply { putString(ORDER_ID, orderProcessViewModel.orderModel?.id) }
+//            Navigation.findNavController(binding.root)
+//                .navigate(R.id.chat_graph, bundle, NavOptions.Builder().build())
+
+            val order = orderProcessViewModel.orderModel
+            val chatOtherSideInfo = ChatOtherSideInfo(order?.buyerInfo?.fullName?:"",order?.buyerInfo?.phoneNumber?:"",
+                OtherSideLocation(order?.dropOffLocation?.latitude?:0.0,order?.dropOffLocation?.longitude)
+            )
+            base.shgardi.basestructure.presentation.chat.ChatActivity.start(requireActivity(),order?.id?:"",chatOtherSideInfo)
         }
 
     }
@@ -1890,9 +1935,13 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         map?.uiSettingsIsRotateGesturesEnabled = false
         map?.uiSettingsIsCompassEnabled(false)
 
-        viewLifecycleOwner.let {
-            observeLiveData()
+        try {
+            viewLifecycleOwner.let {
+                observeLiveData()
+            }
+        } catch (e: Exception) {
         }
+
 
         //todo add map style
         // setMapStyle(map, requireActivity(), TAG)

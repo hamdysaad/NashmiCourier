@@ -1,19 +1,20 @@
 package com.mnasat.nashmi.courier.presentation.home.main
 
 
-import android.content.Context
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.gson.JsonObject
 import com.microsoft.signalr.Action1
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
+import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
 import com.mnasat.nashmi.courier.data.remote.APICallResult
 import com.mnasat.nashmi.courier.data.remote.toErrorMessage
 import com.mnasat.nashmi.courier.data.source.repositries.MainFragmentRepo
 import com.mnasat.nashmi.courier.domain.models.responses.DriverOrderResponse
 import com.mnasat.nashmi.courier.domain.models.responses.GetIsActiveResponse
 import com.mnasat.nashmi.courier.presentation.models.SelectedTabModel
+import com.mnasat.nashmi.courier.presentation.utiles.NotificationType
 import com.mnasat.nashmi.courier.presentation.utiles.SOCKET_ERROR
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 import kotlinx.coroutines.Dispatchers
@@ -80,11 +81,15 @@ class MainFragmentViewModel(
 
     fun initViewPagerSelection() {
 
-        viewModelScope.launch{
+        viewModelScope.launch {
 
             val count = repo.getNewRunningOrdersCount()
 
-            if(count > 0){
+            if (count > 0) {
+                if (NotificationPrefs.getNotificationType() == NotificationType.NEW_ORDER) {
+                    NotificationPrefs.clear()
+                    return@launch
+                }
                 setSelectedTab(1)
                 return@launch
             }

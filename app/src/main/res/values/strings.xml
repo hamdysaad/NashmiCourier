@@ -45,7 +45,6 @@
     <string name="menu_settings">Settings</string>
     <string name="save">Save</string>
     <string name="english">العربية</string>
-    <string name="arabic">Arabic</string>
     <string name="privacy_policy">Privacy policy</string>
     <string name="questions_and_answers">Questions and answers</string>
     <string name="share_app">Share</string>
@@ -60,8 +59,6 @@
     <string name="reject">Reject</string>
     <string name="from">From</string>
     <string name="to">To</string>
-    <string name="requests">Requests</string>
-    <string name="my_wallet">My Wallet</string>
     <string name="order_number">Order number</string>
     <string name="user_action_typing">is typing</string>
     <string name="delivery_cost_35">Delivery cost 35 SAR</string>
@@ -100,7 +97,6 @@
     <string name="write_your_comment_here">Write your comment here</string>
     <string name="received">received</string>
     <string name="reorder">Reorder</string>
-    <string name="my_balance">My balance</string>
     <string name="home">Home</string>
     <string name="_0_300">0/300</string>
     <string name="minimum_required_characters_are_three">Minimum required characters are three</string>
@@ -118,7 +114,6 @@
     <string name="you_can_upload_a_photo_of_the_invoice">Upload a photo of the invoice</string>
     <string name="thank_you_for_rating">Thank you for rating</string>
     <string name="sar">SAR</string>
-    <string name="mapbox_">MapBox</string>
     <string name="google_map">Google map</string>
     <string name="products">Products</string>
     <string name="payment_type">Payment Type</string>
@@ -135,11 +130,6 @@
     <string name="tutorial_header_5">We are here to serve you!</string>
     <string name="tutorial_body_5">If you encounter any problem, contact technical support by phone. Technical application is available 24/7</string>
     <string name="date">Date</string>
-    <string name="orders">Orders</string>
-    <string name="earnings">Earnings</string>
-    <string name="no_data_avail">No data available</string>
-    <string name="total_profit_per_week">Total profit per week</string>
-    <string name="profit_today">Profit today</string>
     <string name="please_write_your_feedback">Please write your feedback</string>
     <string name="you_must_complete_order">To logout you must complete your order</string>
     <string name="exit">Exit</string>
@@ -448,10 +438,10 @@
     <string name="vehicle_registration">Vehicle Registration</string>
     <string name="please_take_a_clear_photo_of_your_vehicle_registeration">Please take a clear photo of your Vehicle Registration</string>
     <string name="please_take_a_clear_photo_driving_licience">please take a clear photo to driving licience</string>
-    <string name="phone_not_verified">Phone not verified</string>
     <string name="paid_cash_to_store">cash to the store </string>
     <string name="you_have_to_pay">You have to pay \u0020 </string>
     <string name="you_not_pay_to_store">\u0020 You don\'t  need to pay anything to the store </string>
+    <string name="you_re_still_out_of_range">You\'re still out of store range</string>
 
 </resources>
 

@@ -129,12 +129,12 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
         }
 
         if (GeneralConfig.instance?.showPaymentType == true) {
-            tvPaymentType.text = getPaymentTypeText(orderModel.paymentType)
+           // tvPaymentType.text = getPaymentTypeText(orderModel.paymentType)
 //            ivPaymentMethod.setImageDrawable(setPaymentImage(orderModel?.paymentType
 //                    ?: PaymentType.Cash))
         }
-        cl_payment.visibility =
-            if (GeneralConfig.instance?.showPaymentType == true) View.VISIBLE else View.GONE
+//        cl_payment.visibility =
+//            if (GeneralConfig.instance?.showPaymentType == true) View.VISIBLE else View.GONE
 
         // todo handle for order merchant
         if (orderModel.orderType == OrderType.MERCHANT) {
@@ -503,7 +503,8 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
                 //setMapStyle(map, requireActivity())
 
 
-                viewLifecycleOwner.let {
+                try{
+                    viewLifecycleOwner.let {
                     it.lifecycleScope.launchWhenStarted {
 
                         model.currentLocation.asFlow().collectLatest { location ->
@@ -542,6 +543,8 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
                     map ?: return,
                     base.shgardi.basestructure.utils.PolygonUtils.geometries
                 )
+                }catch(e: Exception){}
+
             }
 
         })

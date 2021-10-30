@@ -2,8 +2,6 @@ package com.mnasat.nashmi.courier.presentation.issueinvoice
 
 import android.content.Context
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -21,12 +19,14 @@ import com.mnasat.nashmi.courier.databinding.LayoutPutPriceBinding
 import com.mnasat.nashmi.courier.domain.models.requests.IssueInvoiceModel
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
+import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import kotlinx.android.synthetic.main.layout_put_price.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import org.koin.ext.isFloat
+import timber.log.Timber
 
 //import pl.tajchert.nammu.Nammu
 
@@ -45,7 +45,7 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
     var base64Image: String = ""
     val mainActivityViewModel: MainActivityViewModel by viewModel()
     var v: View? = null
-
+    var invoiceValue = 0.0f
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -146,7 +146,7 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
             when (v) {
                 btnSend -> {
 
-                    if (base64Image.isEmpty()) {
+                    if (base64Image.isEmpty() && !isOrderPackage()) {
                         Toast.makeText(
                             activity,
                             getString(R.string.please_upload_invoice_image),
@@ -171,55 +171,86 @@ class IssueInvoiceBottomSheetFragment() : BottomSheetDialogFragment(), View.OnCl
 
     }
 
+    override fun onStop() {
+        invoiceValue = if (etPrice.text.isNotEmpty()) etPrice.text.toString().toFloat() else 0.0f
+        super.onStop()
+    }
+
+    override fun onDestroy() {
+        Timber.e("TestingPrice ${ model.orderModelDriverOrderResponse?.driverStatuesOrder?.price}")
+        if (isOrderPackage() && model.orderModelDriverOrderResponse?.driverStatuesOrder?.price == -1.0) {
+            issueInvoiceModel.invoicePrice = invoiceValue
+            issueInvoiceModel.invoicePicture = base64Image
+            issueInvoiceModel.orderId = orderId
+            invokeIssueInvoice(false)
+        }
+        super.onDestroy()
+    }
+
+    private fun isOrderPackage() =
+        model.orderModelDriverOrderResponse?.driverStatuesOrder?.orderType == OrderType.PACKAGE.toString()
+
     private fun goBack() {
         activity?.onBackPressed()
     }
 
     private fun sendIssueInvoice() {
         try {
-            if (etPrice.text.isNullOrEmpty() || !etPrice.text.toString().isFloat()) {
-                doToast(requireContext(), getString(R.string.wrong_invoice_value))
-                return
-            }
-            if (etPrice.text.toString().toFloat() < 0.0) {
-                doToast(requireContext(), getString(R.string.wrong_invoice_value))
-                return
-            }
+            if (!isOrderPackage()) {
+                if (etPrice.text.isNullOrEmpty() || !etPrice.text.toString().isFloat()) {
+                    doToast(requireContext(), getString(R.string.wrong_invoice_value))
+                    return
+                }
+                if (etPrice.text.toString().toFloat() < 0.0) {
+                    doToast(requireContext(), getString(R.string.wrong_invoice_value))
+                    return
+                }
 
-            if (etPrice.text.toString().toFloat() > 2000f) {
-                doToast(requireContext(), getString(R.string.order_price_exceed))
-                return
+                if (etPrice.text.toString().toFloat() > 2000f) {
+                    doToast(requireContext(), getString(R.string.order_price_exceed))
+                    return
+                }
+
+
             }
             issueInvoiceModel.invoicePrice =
                 if (etPrice.text.isNotEmpty()) etPrice.text.toString().toFloat() else 0.0f
+
             issueInvoiceModel.invoicePicture = base64Image
             issueInvoiceModel.orderId = orderId
 
-            model.sendIssueInvoice(issueInvoiceModel).observe(viewLifecycleOwner, Observer {
-
-                hideDialogLoading()
-
-                when (it.status) {
-
-                    Status.LOADING -> showDialogLoading()
-
-                    Status.SUCCESS -> {
-                        refreshRunningOrders()
-                        goBack()
-                    }
-
-                    else -> requireActivity().let { it1 ->
-                        doToast(it1, it.message ?: getString(R.string.anErrorOccured))
-                        goBack()
-                    }
-                }
-
-            })
+            invokeIssueInvoice(true)
 
         } catch (ex: NumberFormatException) {
             ex.printStackTrace()
             doToast(requireContext(), getString(R.string.wrong_invoice_value))
         }
+    }
+
+    private fun invokeIssueInvoice(shouldBackAfter: Boolean) {
+        model.sendIssueInvoice(issueInvoiceModel).observe(requireActivity(), Observer {
+
+            hideDialogLoading()
+
+            when (it.status) {
+
+                Status.LOADING -> showDialogLoading()
+
+                Status.SUCCESS -> {
+                    model.orderModelDriverOrderResponse?.driverStatuesOrder?.price =
+                        invoiceValue.toDouble()
+                    refreshRunningOrders()
+                    if (shouldBackAfter)
+                        goBack()
+                }
+
+                else -> requireActivity().let { it1 ->
+                    doToast(it1, it.message ?: getString(R.string.anErrorOccured))
+                    goBack()
+                }
+            }
+
+        })
     }
 
 

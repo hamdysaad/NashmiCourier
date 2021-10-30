@@ -24,7 +24,7 @@ import timber.log.Timber
 
 private var myJob: Job? = null
 
-class ChatViewModel(val repo: ChatFragmentRepo) : ViewModel() {
+class ChatFragmentViewModel(val repo: ChatFragmentRepo) : ViewModel() {
 
 
     val messagesResList = ArrayList<MessageResponse>()

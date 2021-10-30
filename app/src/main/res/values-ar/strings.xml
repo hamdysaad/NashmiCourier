@@ -56,7 +56,6 @@
     <string name="save">حفظ</string>
 
     <string name="english">English</string>
-    <string name="arabic">عربى</string>
     <string name="share_app">شارك التطبيق</string>
     <string name="about_us">عن التطبيق</string>
     <string name="privacy_policy">سياسة الخصوصية</string>
@@ -71,8 +70,6 @@
     <string name="reject">رفض</string>
     <string name="from">من</string>
     <string name="to">الى</string>
-    <string name="requests">الطلبات</string>
-    <string name="my_wallet">محفظتى</string>
 
     <string name="order_number">رقم الطلب</string>
     <string name="user_action_typing">is typing</string>
@@ -114,7 +111,6 @@
     <string name="write_your_comment_here">اكتب تعليقك هنا</string>
     <string name="received">تم توصيلها</string>
     <string name="reorder">اعادة الطلب</string>
-    <string name="my_balance">حسابى</string>
     <string name="home">الرئيسية</string>
     <string name="_0_300">0/300</string>
     <string name="minimum_required_characters_are_three">الحد الأدنى المطلوب من الأحرف ثلاثة</string>
@@ -135,7 +131,6 @@
     <string name="you_can_upload_a_photo_of_the_invoice">ارفع صورة الفاتورة</string>
     <string name="thank_you_for_rating">تم التقييم بنجاح</string>
     <string name="sar">ريال</string>
-    <string name="mapbox_">MapBox</string>
     <string name="google_map">Google map</string>
     <string name="products">المنتجات</string>
     <string name="payment_type">طريقة الدفع</string>
@@ -153,11 +148,6 @@
     <string name="tutorial_header_5">نحن هنا لخدمتك!</string>
     <string name="tutorial_body_5">ان واجهتك أي مشكلة تواصل مع الدعم الفني هاتفياًوعبر التطبيق الفني متاحين 24 ساعة طوال الأسبوع</string>
     <string name="date">تاريخ</string>
-    <string name="orders">الطلبات</string>
-    <string name="earnings">ارباح</string>
-    <string name="no_data_avail">لا تتوافر حاليا معلومات</string>
-    <string name="total_profit_per_week">اجمالي ربح الاسبوع</string>
-    <string name="profit_today">ربح اليوم</string>
     <string name="please_write_your_feedback">يرجى كتابة ملاحظاتك</string>
     <string name="you_must_complete_order">لتسجيل الخروج ، يجب عليك إكمال الطلب</string>
 
@@ -479,9 +469,9 @@
     <string name="driver_changed">تم تغيير تفاصيل الطلب، ولا يمكنك متابعته حاليا</string>
     <string name="vehicle_registration">رخصة سير المركبة (الإستمارة)</string>
     <string name="please_take_a_clear_photo_of_your_vehicle_registeration">التقط صورة واضحة لرخصة سير المركبة (الإستمارة) </string>
-    <string name="phone_not_verified">لم يتم التحقق من رقم الجوال</string>
     <string name="you_have_to_pay">"يتطلب دفع مبلغ \u0020"</string>
     <string name="paid_cash_to_store">  نقدا الى المتجر</string>
     <string name="you_not_pay_to_store">"لا يتطلب دفع اى مبلغ الى المتجر "</string>
+    <string name="you_re_still_out_of_range">أنت لا تزال بيعد عن نطاق المتجر</string>
 
 </resources>

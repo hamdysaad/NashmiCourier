@@ -207,7 +207,7 @@ open class OrderModel(
 
     fun shouldUpdateOrderToPickingUp(): Boolean {
         when (orderType) {
-            com.mnasat.nashmi.courier.presentation.utiles.OrderType.NORMAL.type, com.mnasat.nashmi.courier.presentation.utiles.OrderType.GROCERY.type, com.mnasat.nashmi.courier.presentation.utiles.OrderType.PHARMACY.type -> {
+            com.mnasat.nashmi.courier.presentation.utiles.OrderType.NORMAL.type, com.mnasat.nashmi.courier.presentation.utiles.OrderType.GROCERY.type, com.mnasat.nashmi.courier.presentation.utiles.OrderType.PHARMACY.type,com.mnasat.nashmi.courier.presentation.utiles.OrderType.PACKAGE.type, -> {
                 if (price != -1.0 && orderStatus ?: 0 < OrderStateEnum.PICKUP.status) {
                     return true
                 }

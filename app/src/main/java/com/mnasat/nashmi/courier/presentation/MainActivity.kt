@@ -34,14 +34,17 @@ import androidx.navigation.ui.NavigationUI
 import base.shgardi.basestructure.base.FusedLocation
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
+import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.data_layer.Status.*
+import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.image_url.imageOrderingURL
 import base.shgardi.basestructure.intercom.logoutFromIntercom
 import base.shgardi.basestructure.intercom.sendTokenToServer
 import base.shgardi.basestructure.intercom.startIntercom
+import base.shgardi.basestructure.presentation.chat.ChatActivity
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.PolygonUtils
 import base.shgardi.basestructure.wallet.WalletVM
@@ -87,6 +90,7 @@ import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.settings.SettingsFragment
+import com.mnasat.nashmi.courier.presentation.splash.SplashActivityViewModel
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
@@ -105,6 +109,7 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 import ru.nikartm.support.ImageBadgeView
 import timber.log.Timber
 import kotlin.coroutines.CoroutineContext
+
 
 
 open class MainActivity : BaseActivity(),
@@ -128,6 +133,7 @@ open class MainActivity : BaseActivity(),
     val mapOrderDetailsViewModel by viewModel<MapOrderDetailsViewModel>()
     val eventLiveDataSingle by inject<EventLiveDataSingle>()
     private val settingViewModel: SettingViewModel by viewModel()
+    private val viewModel: SplashActivityViewModel by viewModel()
 
     lateinit var navController: NavController
 
@@ -313,16 +319,15 @@ open class MainActivity : BaseActivity(),
 
             if (!orderId.isNullOrEmpty()) {
                 isNotificationChat = true
-                val args = Bundle().apply {
-                    putString(ORDER_ID, orderId)
-                }
-                args.putSerializable(
-                    NOTIFICATION_TYPE,
-                    FastSave.getInstance().getString(NOTIFICATION_TYPE, "")
-                )
+//                val args = Bundle().apply {
+//                    putString(ORDER_ID, orderId)
+//                }
+//                args.putSerializable(
+//                    NOTIFICATION_TYPE,
+//                    FastSave.getInstance().getString(NOTIFICATION_TYPE, "")
+//                )
+                ChatActivity.start(this,orderId ,ChatOtherSideInfo())
 
-                Navigation.findNavController(this, R.id.my_nav_host_fragment)
-                    .navigate(R.id.chat_graph, args, null)
             }
             NotificationPrefs.clear()
             return
@@ -493,42 +498,31 @@ open class MainActivity : BaseActivity(),
         })
     }
 
+
     private fun loadInitialAPI() {
 
         //general config
-        /* homeViewModel.getGeneralConfiguration()
-         homeViewModel.getGeneralConfigLiveData.observe(this, Observer {
-             GeneralConfig.instance = it.response!!
+        homeViewModel.getGeneralConfiguration()
+        homeViewModel.getGeneralConfigLiveData.observe(this, Observer {
+            GeneralConfig.instance = it.response
 
-             Timber.e("loadInitialAPI: ${it.response.compensationFeature}")*/
-        if (profilePref.oldUserNeedUpdate == true) {
-            showUpdateProfileDialog()
-        }
-        //For testing if it true
+            Timber.e("loadInitialAPI: ${it.response?.compensationFeature}")
+            if (profilePref.oldUserNeedUpdate == true) {
+                showUpdateProfileDialog()
+            }
+            //For testing if it true
 //            it.response.compensationFeature = true
 
 
-        try {
-            Handler(Looper.getMainLooper()).postDelayed({
-                //Getting the main nav header menu
-                val mainNavMenu: Menu = nav_view.menu
-                //Getting the compensationFeature menu item
-                val compensationFeatureMenuItem: MenuItem =
-                    mainNavMenu.findItem(R.id.nav_compensation)
-                //Setting the visibility of the menu item
-                compensationFeatureMenuItem.isVisible =
-                    GeneralConfig.instance?.compensationFeature ?: false
-
-                Timber.e("menuFired ${GeneralConfig.instance?.compensationFeature}")
-
-            }, 2000)
-        } catch (e: Exception) {
-
-        }
+            //Getting the main nav header menu
+            val mainNavMenu: Menu = nav_view.menu
+            //Getting the compensationFeature menu item
+            val compensationFeatureMenuItem: MenuItem = mainNavMenu.findItem(R.id.nav_compensation)
+            //Setting the visibility of the menu item
+            compensationFeatureMenuItem.isVisible = it.response?.compensationFeature ?: false
 
 
-        //})
-
+        })
         //polygon points
         homeViewModel.getPolygonsGeometry()
 
@@ -904,6 +898,10 @@ open class MainActivity : BaseActivity(),
             View.INVISIBLE else ClPPReviewed?.visibility = View.INVISIBLE
 
 
+        GeneralConfig.instance?.hotlineAppearance?.let {
+            navigationView.menu.findItem(R.id.nav_call_us).setVisible(it)
+        }
+
     }
 
     private fun navigateToEitherUpdateOrProfileFragment() {
@@ -1166,10 +1164,14 @@ open class MainActivity : BaseActivity(),
         }
     }
 
-    fun navigateToChat(id: String) {
-        navController.navigate(R.id.chat_graph, Bundle().apply {
-            putString(ORDER_ID, id)
-        })
+    fun navigateToChat(orderId: String) {
+
+        val chatOtherSideInfo =ChatOtherSideInfo(name = profilePref.getUserInfo().name?:"",phone =  profilePref.getUserInfo().phoneNumber?:"",userType = UserType.DRIVER)
+        ChatActivity.start(this,orderId,chatOtherSideInfo)
+
+//        navController.navigate(R.id.chat_graph, Bundle().apply {
+//            putString(ORDER_ID, id)
+//        })
     }
 
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
