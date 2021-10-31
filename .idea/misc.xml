@@ -34,8 +34,10 @@
         <entry key="app/src/main/res/layout/custom_order_payment_info.xml" value="0.34270833333333334" />
         <entry key="app/src/main/res/layout/custom_order_user_info.xml" value="0.5482014388489208" />
         <entry key="app/src/main/res/layout/dialog_confirm_base.xml" value="0.1890625" />
+        <entry key="app/src/main/res/layout/dialog_waiting_for_review.xml" value="0.18125" />
         <entry key="app/src/main/res/layout/final_activity_new_order_process.xml" value="0.25" />
         <entry key="app/src/main/res/layout/fragment_accept_order.xml" value="0.25271739130434784" />
+        <entry key="app/src/main/res/layout/fragment_order_panel.xml" value="0.19791666666666666" />
         <entry key="app/src/main/res/layout/fragment_order_process.xml" value="0.16666666666666666" />
         <entry key="app/src/main/res/layout/layout_complain_order.xml" value="0.21105072463768115" />
         <entry key="app/src/main/res/layout/layout_final_order_details.xml" value="0.34270833333333334" />
