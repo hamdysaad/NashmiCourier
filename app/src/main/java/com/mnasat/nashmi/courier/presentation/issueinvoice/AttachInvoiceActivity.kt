@@ -98,11 +98,12 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
 
                     if (isInvoiceIssued) {
                         invoicePrice = order.price?.toFloat()
-                        invoicePictureUrl = orderingURL.plus(order.invoiceImageUrl)
+                        invoicePictureUrl = order.invoiceImageUrl
                     }
 
                 }
                 updateUI()
+                setIssuedInvoicePhoto()
             }
         })
 
