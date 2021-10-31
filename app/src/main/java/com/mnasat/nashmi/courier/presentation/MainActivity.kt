@@ -63,6 +63,7 @@ import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.base.socket.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.base.socket.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity
+import com.mnasat.nashmi.courier.data.local.prefrences.MultipleOrderPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
@@ -349,15 +350,8 @@ open class MainActivity : BaseActivity(),
 
             if (!orderId.isNullOrEmpty()) {
                 isNotificationChat = true
-//                val args = Bundle().apply {
-//                    putString(ORDER_ID, orderId)
-//                }
-//                args.putSerializable(
-//                    NOTIFICATION_TYPE,
-//                    FastSave.getInstance().getString(NOTIFICATION_TYPE, "")
-//                )
+                MultipleOrderPrefs.removeItemFromMap(orderId)
                 ChatActivity.start(this, orderId, ChatOtherSideInfo())
-
             }
             NotificationPrefs.clear()
             return
@@ -1184,6 +1178,7 @@ open class MainActivity : BaseActivity(),
             phone = profilePref.getUserInfo().phoneNumber ?: "",
             userType = UserType.DRIVER
         )
+        MultipleOrderPrefs.removeItemFromMap(orderId)
         ChatActivity.start(this, orderId, chatOtherSideInfo)
 
     }

@@ -5,6 +5,7 @@ package com.mnasat.nashmi.courier.data.local.prefrences
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.core.content.edit
+
 object SupportChatPrefs {
     private const val notificationSessionId = "notificationSessionId"
     private const val launchFromNotification = "launchFromNotification"
@@ -47,17 +48,19 @@ object SupportChatPrefs {
     }
 
     fun setOpenedSessionId(id: String) {
-        sharedPreference.edit (commit = true) { putString(openedSessionId, id) }
+        sharedPreference.edit(commit = true) { putString(openedSessionId, id) }
     }
 
     fun hasSessionId(): Boolean {
         return sharedPreference.contains(notificationSessionId) && sharedPreference.getString(
-            notificationSessionId, "") != ""
+            notificationSessionId, ""
+        ) != ""
     }
 
     fun hasOpenedSessionId(): Boolean {
         return sharedPreference.contains(openedSessionId) && sharedPreference.getString(
-            openedSessionId, "") != ""
+            openedSessionId, ""
+        ) != ""
     }
 
     fun clear() {

@@ -24,6 +24,7 @@ import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.Marker
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.data.local.prefrences.MultipleOrderPrefs
 import com.mnasat.nashmi.courier.databinding.FragmentOrderProcessBinding
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
@@ -119,7 +120,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
         }
     }
 
-    fun checkIfCourierInRangeInFood(order: OrderModel?){
+    fun checkIfCourierInRangeInFood(order: OrderModel?) {
 
         if (GeneralConfig.instance?.foodRestriction == true && order?.orderStatus
             == OrderStateEnum.DriverAssigned.status
@@ -681,7 +682,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
                         override fun changeStatus(id: Int) {
                             val order = orderProcessViewModel.orderModel
 
-                            if(order?.orderType == OrderType.FOOD.type && order?.orderStatus == OrderStatus.DRIVER_ASSIGNED){
+                            if (order?.orderType == OrderType.FOOD.type && order?.orderStatus == OrderStatus.DRIVER_ASSIGNED) {
                                 checkIfCourierInRangeInFood(order = order)
                                 return
                             }
@@ -1228,7 +1229,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
             }
         })
 
-        orderProcessViewModel.isStoreCanceled.observe(viewLifecycleOwner, Observer {
+        orderProcessViewModel.isStoreCanceled.observe(viewLifecycleOwner, {
             if (it != null) {
                 orderProcessViewModel.orderModel?.let { order ->
                     if (order.id == it) {
@@ -1631,7 +1632,7 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
 
         return when (order.orderType) {
 
-            OrderType.NORMAL.type, OrderType.GROCERY.type, OrderType.PHARMACY.type,OrderType.PACKAGE.type-> {
+            OrderType.NORMAL.type, OrderType.GROCERY.type, OrderType.PHARMACY.type, OrderType.PACKAGE.type -> {
                 // todo check if invoice is needed and already issued or not and do toast
                 /*if (order.price != -1.0)
                         return false*/
@@ -1681,16 +1682,20 @@ class OrderProcessFragment : CourierAppBaseAFragment<FragmentOrderProcessBinding
     private fun navigateToChat() {
 
         checkInternetConnection {
-//            val bundle: Bundle =
-//                Bundle().apply { putString(ORDER_ID, orderProcessViewModel.orderModel?.id) }
-//            Navigation.findNavController(binding.root)
-//                .navigate(R.id.chat_graph, bundle, NavOptions.Builder().build())
-
             val order = orderProcessViewModel.orderModel
-            val chatOtherSideInfo = ChatOtherSideInfo(order?.buyerInfo?.fullName?:"",order?.buyerInfo?.phoneNumber?:"",
-                OtherSideLocation(order?.dropOffLocation?.latitude?:0.0,order?.dropOffLocation?.longitude)
+            val chatOtherSideInfo = ChatOtherSideInfo(
+                order?.buyerInfo?.fullName ?: "", order?.buyerInfo?.phoneNumber ?: "",
+                OtherSideLocation(
+                    order?.dropOffLocation?.latitude ?: 0.0,
+                    order?.dropOffLocation?.longitude
+                )
             )
-            base.shgardi.basestructure.presentation.chat.ChatActivity.start(requireActivity(),order?.id?:"",chatOtherSideInfo)
+            MultipleOrderPrefs.removeItemFromMap(order?.id ?: "")
+            base.shgardi.basestructure.presentation.chat.ChatActivity.start(
+                requireActivity(),
+                order?.id ?: "",
+                chatOtherSideInfo
+            )
         }
 
     }
