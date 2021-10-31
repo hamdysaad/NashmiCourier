@@ -22,7 +22,7 @@ fun loadImage(view: ImageView, url: String?) {
         view.setImageDrawable(
             ContextCompat.getDrawable(
                 context,
-                R.drawable.profile_default_image
+                R.drawable.ic_avatar_person
             )
         )
     }

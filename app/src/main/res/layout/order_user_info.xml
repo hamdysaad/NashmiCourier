@@ -41,7 +41,7 @@
                 android:layout_height="match_parent"
                 android:contentDescription="@null"
                 android:scaleType="fitXY"
-                android:src="@drawable/profile_default_image"
+                android:src="@drawable/ic_avatar_person"
                 app:loadImage="@{model.userImage}" />
         </androidx.cardview.widget.CardView>
 
