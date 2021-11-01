@@ -83,6 +83,9 @@ interface ApiServices {
     @POST(ApiUrlsConstants.RATE)
     fun rateUserAsync(@Body rateUserRequest: RateUserRequest): Deferred<Response<RateUserResponse>>
 
+    @GET(ApiUrlsConstants.LAST_UNRATED_ORDER)
+    fun getLastUnratedOrderAsync(): Deferred<Response<LastUnratedResponse>>
+
 
     @GET(ApiUrlsConstants.CHAT)
     fun getChatsAsync(@Query("orderId") orderId: String): Deferred<Response<GetChatResponse>>
