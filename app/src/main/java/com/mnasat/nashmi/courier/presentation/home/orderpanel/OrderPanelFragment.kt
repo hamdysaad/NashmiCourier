@@ -58,8 +58,6 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
         initSwitchBtn()
 
-        getRunningOrder()
-
         addListeners()
 
         addObservers()
@@ -79,27 +77,6 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         }
     }
 
-    private fun getRunningOrder() {
-        runningOrderVM.getRunningOrdersLd().observe(viewLifecycleOwner) {
-
-            when (it.status) {
-
-                Status.LOADING -> {
-                }
-
-                Status.SUCCESS -> {
-                    val canChangeState = it.data?.response.isNullOrEmpty()
-                    binding.toggleSwitch.isEnabled = canChangeState
-                    updateNotConnectedText()
-                }
-
-                else -> ToastUtils.showErrorToast(
-                    requireActivity(), it.message
-                        ?: getString(R.string.anErrorOccured)
-                )
-            }
-        }
-    }
 
     private fun initSwitchBtn() {
 
@@ -121,8 +98,9 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         })
 
         orderPanelVM.statusLiveDate.observe(viewLifecycleOwner, {
-            it.data?.let { binding.toggleSwitch.isOn =it }
+            it.data?.let { binding.toggleSwitch.isOn = it }
         })
+
 
         profilePref.profileDataLD.observe(viewLifecycleOwner, {
             if (it.isActivated == false) {
@@ -243,6 +221,12 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
             it ?: return@Observer
         })
 
+        runningOrderVM.newRunningOrdersLiveData.observe(viewLifecycleOwner, {
+            val canChangeState = it.data?.response.isNullOrEmpty()
+            binding.toggleSwitch.isEnabled = canChangeState
+            updateNotConnectedText()
+        })
+
         orderPanelVM.addOrderToQueueFromSocket.observe(viewLifecycleOwner, Observer {
             Timber.e("$it")
             it ?: return@Observer
@@ -256,12 +240,10 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         })
 
         orderPanelVM.orderedCanceledSocket.observe(viewLifecycleOwner, {
-            getRunningOrder()
             orderPanelVM.refresh()
         })
 
         orderPanelVM.orderedUpdatedSocket.observe(viewLifecycleOwner, {
-            getRunningOrder()
             orderPanelVM.refresh()
         })
 
