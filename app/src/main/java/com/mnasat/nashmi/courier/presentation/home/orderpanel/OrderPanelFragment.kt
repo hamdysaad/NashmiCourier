@@ -224,6 +224,8 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         runningOrderVM.newRunningOrdersLiveData.observe(viewLifecycleOwner, {
             val canChangeState = it.data?.response.isNullOrEmpty()
             binding.toggleSwitch.isEnabled = canChangeState
+            if (canChangeState)
+                binding.toggleSwitch.isOn = canChangeState
             updateNotConnectedText()
         })
 
