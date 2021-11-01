@@ -187,7 +187,7 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
     private fun prepareInvoiceModel() {
         issueInvoiceModel?.apply {
             binding?.apply {
-                invoicePrice = body.etPrice.text.toString().toFloatOrNull() ?: 0f
+                invoicePrice = body.etPrice.text.toString().toFloatOrNull()
                 if (isInvoiceIssued && invoicePicture == null) {
                     invoicePicture = binding?.body?.ivInvoicePhoto?.drawable?.toBitmap()?.let {
                         encodeBitmapToBase64(
