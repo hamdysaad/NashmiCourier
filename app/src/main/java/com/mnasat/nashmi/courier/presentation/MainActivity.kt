@@ -93,6 +93,7 @@ import com.mnasat.nashmi.courier.presentation.issueinvoice.IssueInvoiceActivity
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
+import com.mnasat.nashmi.courier.presentation.rate.CheckUnratedOrdersService
 import com.mnasat.nashmi.courier.presentation.rate.RateActivity
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
@@ -285,6 +286,7 @@ open class MainActivity : BaseActivity(),
         ibBack.setOnClickListener(this)
 
         refreshCurrentOrders()
+        checkLastUnratedOrder()
 
         ib_menu_back.setSafeOnClickListener {
             navController.popBackStack()
@@ -294,6 +296,10 @@ open class MainActivity : BaseActivity(),
                 refreshCurrentOrders()
             }
 
+    }
+
+    private fun checkLastUnratedOrder() {
+        CheckUnratedOrdersService(this)
     }
 
     fun popStackThenNavigateToNewOrderProcess(orderId: String?) {

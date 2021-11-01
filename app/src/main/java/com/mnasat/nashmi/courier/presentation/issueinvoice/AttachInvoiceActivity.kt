@@ -93,8 +93,7 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
             hideDialogLoading()
             response?.driverOrderResponse?.driverStatuesOrder?.let { order ->
                 issueInvoiceModel = AttachInvoiceModel().apply {
-                    //  orderType = order.orderType?.toIntOrNull() ?: OrderType.PACKAGE.type
-                    orderType = OrderType.PACKAGE.type
+                    orderType = order.orderType?.toIntOrNull() ?: OrderType.PACKAGE.type
                     orderId = order.id
                     orderNumber = order.orderNumber
 
