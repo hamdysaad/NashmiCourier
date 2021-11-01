@@ -270,7 +270,7 @@
     <string name="order_from_nearest_pharmacy">Go to nearest pharmacy</string>
     <string name="order_from_nearest_gorcery">Go to nearest supermarket</string>
     <string name="your_order_will_appear_here">Orders will appear here</string>
-    <string name="change_status_to_accept_order">Change status to connect to accept order</string>
+    <string name="change_status_to_accept_order">Change the status to connected to receive orders</string>
     <string name="inactive">Inactive</string>
     <string name="contact_us_with_support">Or contact support to inquire about the reason for suspending your account</string>
     <string name="sagardi_agancy">Shgardia agency</string>
