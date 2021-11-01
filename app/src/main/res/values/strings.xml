@@ -193,7 +193,7 @@
     <string name="minimum_destrcition">Minimum description is 15 characters</string>
     <string name="nearby">Nearby</string>
     <string name="highest_price">Highest price</string>
-    <string name="no_orders_now">No orders now</string>
+    <string name="no_orders_now">There\'s no orders now</string>
     <string name="orders_panel">Orders panel</string>
     <string name="live_chat">Live chat</string>
     <string name="sent_image" tools:ignore="ExtraTranslation">Sent Image</string>
