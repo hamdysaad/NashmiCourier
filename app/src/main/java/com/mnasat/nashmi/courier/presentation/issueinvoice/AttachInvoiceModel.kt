@@ -5,6 +5,7 @@ import android.graphics.drawable.Drawable
 import android.view.View
 import androidx.appcompat.content.res.AppCompatResources
 import base.shgardi.basestructure.image_url.imageIdentityURL
+import base.shgardi.basestructure.image_url.imageOrderingURL
 import com.google.gson.Gson
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.requests.IssueInvoiceModel
@@ -30,7 +31,7 @@ class AttachInvoiceModel : IssueInvoiceModel() {
     }
 
     fun getInvoicePictureFullUrl(): String {
-        return imageIdentityURL.plus(invoicePictureUrl)
+        return imageOrderingURL.plus(invoicePictureUrl)
     }
 
     fun getPlaceHolderVisibility(): Int {

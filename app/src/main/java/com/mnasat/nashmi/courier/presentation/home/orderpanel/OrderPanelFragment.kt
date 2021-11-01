@@ -28,6 +28,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.ListItemsUtils
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.HIGHEST_PRICE
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.NEARBY
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import com.mnasat.nashmi.courier.presentation.waitforreview.WaitingForReviewDialog
 import com.mnasat.nashmi.courier.ui.multiple.other.setActiveAndDimmedViewBackgroundDrawable
 import kotlinx.android.synthetic.main.fragment_order_panel.*
 import kotlinx.coroutines.Job
@@ -129,14 +130,35 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
             }
         })
 
-        toggleSwitch?.setOnToggledListener { _, isOn ->
+        profilePref.profileDataLD.observe(viewLifecycleOwner, {
+            if (it.isActivated == false) {
+                binding.toggleSwitch.isOn = false
+                changeDriverStatus(false)
+            }
+        })
+
+
+        binding.toggleSwitch.setOnToggledListener { _, isOn ->
+            if (profilePref.getUserInfo().isActivated == false) {
+                WaitingForReviewDialog.showDialog(requireActivity())
+                lifecycleScope.launch {
+                    delay(1000)
+                    binding.toggleSwitch.isOn = false
+                }
+                return@setOnToggledListener
+            }
+
             changeDriverStatus(isOn)
         }
 
     }
 
-    private fun updateNotConnectedText(isOnline: Boolean = true) {
-        if (!isOnline) {
+
+    private fun updateNotConnectedText(
+        isOnline: Boolean = true,
+        isActivated: Boolean? = profilePref.getUserInfo().isActivated
+    ) {
+        if (!isOnline || isActivated == false) {
             binding.tvNotConnected.text = getString(R.string.you_cant_receive_orders)
             return
         }

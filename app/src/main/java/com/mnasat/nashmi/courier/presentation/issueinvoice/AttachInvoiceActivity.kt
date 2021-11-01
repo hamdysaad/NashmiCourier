@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.result.ActivityResultLauncher
+import androidx.core.graphics.drawable.toBitmap
 import androidx.core.widget.doOnTextChanged
 import androidx.lifecycle.lifecycleScope
 import base.shgardi.basestructure.data_layer.Status
@@ -74,6 +75,9 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
             if (!isInvoiceIssued)
                 return
 
+            if (invoicePictureUrl.isNullOrEmpty())
+                return
+
             invoicePictureUrl?.let { url ->
                 binding?.body?.ivInvoicePhoto?.let { iv ->
                     Glide.with(this@AttachInvoiceActivity)
@@ -98,11 +102,12 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
 
                     if (isInvoiceIssued) {
                         invoicePrice = order.price?.toFloat()
-                        invoicePictureUrl = orderingURL.plus(order.invoiceImageUrl)
+                        invoicePictureUrl = order.invoiceImageUrl
                     }
 
                 }
                 updateUI()
+                setIssuedInvoicePhoto()
             }
         })
 
@@ -184,6 +189,13 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
         issueInvoiceModel?.apply {
             binding?.apply {
                 invoicePrice = body.etPrice.text.toString().toFloatOrNull() ?: 0f
+                if (isInvoiceIssued && invoicePicture == null) {
+                    invoicePicture = binding?.body?.ivInvoicePhoto?.drawable?.toBitmap()?.let {
+                        encodeBitmapToBase64(
+                            it
+                        )
+                    }
+                }
             }
         }
     }
