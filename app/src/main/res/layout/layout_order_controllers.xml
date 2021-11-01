@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
         <variable
@@ -64,7 +65,7 @@
                     app:srcCompat="@drawable/ic_order_home" />
 
                 <TextView
-                    android:layout_width="match_parent"
+                    android:layout_width="70dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:text="@string/the_way_to_the_customer"
@@ -104,7 +105,7 @@
                     app:srcCompat="@drawable/ic_order_details" />
 
                 <TextView
-                    android:layout_width="match_parent"
+                    android:layout_width="65dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:text="@string/order_detais"
@@ -146,7 +147,7 @@
                     app:srcCompat="@drawable/ic_order_invoice" />
 
                 <TextView
-                    android:layout_width="match_parent"
+                    android:layout_width="65dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:text="@{viewModel.orderModelLD.handleInvoiceBtnText(context)}"
@@ -154,6 +155,7 @@
                     android:textColor="@color/davy_grey"
                     android:textSize="12sp"
                     android:textStyle="bold"
+                    tools:text="@string/issue_invoice"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="@+id/appCompatImageView"
                     app:layout_constraintStart_toStartOf="@+id/appCompatImageView"
@@ -186,7 +188,7 @@
                     app:srcCompat="@drawable/ic_order_store" />
 
                 <TextView
-                    android:layout_width="match_parent"
+                    android:layout_width="70dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:text="@string/the_way_to_the_store"

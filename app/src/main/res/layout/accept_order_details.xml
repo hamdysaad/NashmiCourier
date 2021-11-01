@@ -56,7 +56,7 @@
                     app:layout_constraintTop_toTopOf="parent"
                     tools:ignore="UseCompoundDrawables">
 
-                    <ImageView
+                    <de.hdodenhof.circleimageview.CircleImageView
                         android:layout_width="45dp"
                         android:layout_height="45dp"
                         android:minWidth="@dimen/_30sdp"
@@ -167,7 +167,7 @@
                             android:orientation="vertical"
                             tools:ignore="UseCompoundDrawables">
 
-                            <ImageView
+                            <de.hdodenhof.circleimageview.CircleImageView
                                 android:id="@+id/civStoreImage"
                                 android:layout_width="45dp"
                                 android:layout_height="45dp"
@@ -390,7 +390,7 @@
                     tools:ignore="UseCompoundDrawables">
 
 
-                    <ImageView
+                    <de.hdodenhof.circleimageview.CircleImageView
                         android:id="@+id/iv_user"
                         android:layout_width="45dp"
                         android:layout_height="45dp"

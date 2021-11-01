@@ -43,7 +43,7 @@
             android:layout_marginEnd="20dp"
             android:background="@{viewModel.orderModelLD.needCustomBg() ?@drawable/stroke_orange_10 :@drawable/bg_outrageous_orange_10, default=`@drawable/bg_outrageous_orange_10`}"
             android:onClick="@{() -> activity.updateOrderStatus()}"
-            android:padding="7dp"
+            android:padding="9dp"
             android:text="@{viewModel.orderModelLD.getOrderStepBtnText(context), default=`@string/change_status`}"
             android:textAlignment="center"
             android:textAllCaps="false"
@@ -53,9 +53,9 @@
 
         <View
             android:layout_marginTop="15dp"
-            android:background="@color/grey"
+            android:background="@color/whitesmoke"
             android:layout_width="match_parent"
-            android:layout_height="0.35dp"/>
+            android:layout_height="2.2dp"/>
         <include
             android:id="@+id/include_order_payment_info"
             layout="@layout/order_payment_info"
@@ -64,9 +64,9 @@
             app:orderPaymentInfo="@{viewModel.getOrderPaymentInfo()}" />
         <View
             android:layout_marginTop="5dp"
-            android:background="@color/grey"
+            android:background="@color/whitesmoke"
             android:layout_width="match_parent"
-            android:layout_height="0.35dp"/>
+            android:layout_height="2.2dp"/>
         <include
             android:id="@+id/include_order_user_info"
             layout="@layout/order_user_info"
@@ -76,9 +76,9 @@
             app:model="@{viewModel.getOrderUserInfo()}" />
         <View
             android:layout_marginTop="5dp"
-            android:background="@color/grey"
+            android:background="@color/whitesmoke"
             android:layout_width="match_parent"
-            android:layout_height="0.35dp"/>
+            android:layout_height="2.2dp"/>
         <include
             layout="@layout/layout_order_controllers"
             android:layout_width="match_parent"
@@ -88,9 +88,9 @@
             />
         <View
             android:layout_marginTop="5dp"
-            android:background="@color/grey"
+            android:background="@color/whitesmoke"
             android:layout_width="match_parent"
-            android:layout_height="0.35dp"/>
+            android:layout_height="2.2dp"/>
         <include
             layout="@layout/layout_order_help"
             android:layout_width="match_parent"
