@@ -262,8 +262,8 @@
     <string name="active">Active</string>
     <string name="update_national_id">Please update your National ID from Profile</string>
     <string name="order_in_rest_is_ready_receive_it">Order is confirmed, go to the store to collect it.</string>
-    <string name="map">map</string>
-    <string name="running_order">Running Order</string>
+    <string name="map">Map</string>
+    <string name="running_order">Running Orders</string>
     <string name="there_are_no_running_orders_now">There are no running orders now</string>
     <string name="go_to_order_panel">Go to the order panel, accept orders and start delivery</string>
     <string name="apply_tawakkalna">Apply for Tawakkalna</string>

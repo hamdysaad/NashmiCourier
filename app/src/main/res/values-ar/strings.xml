@@ -214,7 +214,7 @@
     <string name="minimum_destrcition">الحد الأدنى للوصف هو 15 حرفا</string>
     <string name="nearby">الاقرب</string>
     <string name="highest_price">الاعلى سعرا</string>
-    <string name="no_orders_now">لا يوجد طلبات حاليا</string>
+    <string name="no_orders_now">لا يوجد طلبات الان</string>
     <string name="orders_panel">لوحة الطلبات</string>
 
     <string name="live_chat">الدعم الفنى</string>
