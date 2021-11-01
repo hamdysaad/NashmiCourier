@@ -120,6 +120,10 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
             }
         })
 
+        orderPanelVM.statusLiveDate.observe(viewLifecycleOwner, {
+            it.data?.let { binding.toggleSwitch.isOn =it }
+        })
+
         profilePref.profileDataLD.observe(viewLifecycleOwner, {
             if (it.isActivated == false) {
                 binding.toggleSwitch.isOn = false
