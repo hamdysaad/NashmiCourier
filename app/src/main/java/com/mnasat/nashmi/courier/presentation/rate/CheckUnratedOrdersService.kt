@@ -32,6 +32,7 @@ class CheckUnratedOrdersService(val context: Context) :
 
 
     private fun openLastRateOrderActivity(order: LastUnratedOrder) {
+        LastUnratedOrderActivity.start(context, order)
     }
 
 

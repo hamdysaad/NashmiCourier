@@ -19,11 +19,11 @@ import com.mnasat.nashmi.courier.presentation.utiles.ORDER_DETAILS
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import javax.annotation.meta.When
 
-class RateActivity : CourierAppBaseActivity<ActivityRateBinding>() {
+open class RateActivity : CourierAppBaseActivity<ActivityRateBinding>() {
 
     val mainActivityViewModel: MainActivityViewModel by viewModel()
 
-    var orderModel: OrderModel? = null
+    protected var orderModel: OrderModel? = null
 
 
     override val layoutRes: Int
@@ -61,7 +61,7 @@ class RateActivity : CourierAppBaseActivity<ActivityRateBinding>() {
         }
     }
 
-    private fun getPassedArgs() {
+    open fun getPassedArgs() {
         orderModel = OrderModel.toOrderModel(intent.getStringExtra(ORDER_DETAILS))
     }
 
