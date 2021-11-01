@@ -2,9 +2,7 @@ package com.mnasat.nashmi.courier.presentation.settings
 
 
 import android.annotation.SuppressLint
-import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -21,7 +19,6 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.jakewharton.rxbinding.view.RxView
 import com.mnasat.nashmi.courier.AppStoreUtils
-import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.presentation.MainActivity
@@ -193,7 +190,7 @@ class SettingsFragment : BaseFragment() {
 
     private fun onLogoutClick() {
 
-        runningOrderViewModel.getRunningOrdersLd().observe(viewLifecycleOwner) {
+        runningOrderViewModel.getRunningOrders().observe(viewLifecycleOwner) {
 
             hideDialogLoading()
 

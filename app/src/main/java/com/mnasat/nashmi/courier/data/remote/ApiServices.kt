@@ -206,10 +206,10 @@ interface ApiServices {
 
     @GET(ApiUrlsConstants.NEW_RUNNING_ORDERS)
     fun getNewRunningOrdersAsync()
-            : Deferred<Response<GetNewRunningOrdersResponse>>
+            : Deferred<Response<GetRunningOrdersResponse>>
 
     @GET(ApiUrlsConstants.NEW_RUNNING_ORDERS)
-    fun getNewRunningOrdersLD(): LiveData<ApiResponse<GetNewRunningOrdersResponse?>>
+    fun getNewRunningOrdersLD(): LiveData<ApiResponse<GetRunningOrdersResponse?>>
 
     @GET(ApiUrlsConstants.DRIVER_AREA_CITY)
     fun getDriverAreaCity(): LiveData<ApiResponse<DriverAreaCityResponse?>>

@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
-class GetNewRunningOrdersResponse(
+class GetRunningOrdersResponse(
     var message: String? = "",
-    var response: List<NewRunningOrdersResponse>? = listOf(),
+    var response: List<RunningOrdersResponse>? = listOf(),
     var status: String? = ""
 )

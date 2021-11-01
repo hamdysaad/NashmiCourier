@@ -17,7 +17,7 @@ import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.domain.models.responses.NewRunningOrdersResponse
+import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.models.ChatUnreadMessagesEventSingle
@@ -35,7 +35,7 @@ class RunningOrdersFragment : BaseFragment(), RunningOrdersAdapter.OnOrderClickL
 
     private var startForResult: ActivityResultLauncher<Intent>? = null
 
-    private var orders = mutableListOf<NewRunningOrdersResponse>()
+    private var orders = mutableListOf<RunningOrdersResponse>()
 
     private val runningOrderVM by sharedViewModel<RunningOrderViewModel>()
 
@@ -226,7 +226,7 @@ class RunningOrdersFragment : BaseFragment(), RunningOrdersAdapter.OnOrderClickL
         override fun onReceive(context: Context?, intent: Intent?) {
             Timber.e("${intent?.getStringExtra("argChatMessage")}")
             intent?.getStringExtra("argChatMessage")?.let {
-                runningOrderVM.onRecieveMessage(Gson().fromJson(it, JsonObject::class.java))
+                runningOrderVM.onReceiveMessage(Gson().fromJson(it, JsonObject::class.java))
             }
         }
     }

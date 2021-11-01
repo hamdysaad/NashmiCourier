@@ -13,23 +13,6 @@ class OrdersDataRepository(val apiService: ApiServices) : OrderRepository {
         val map = HashMap<String, Any>()
         map["orderId"] = orderId
         return apiService.getOrderDetailsCallAsync(map)
-
-
-//        object : CallDeferedDataLayer<OrderDetailsResponse?>() {
-//            override fun fetchData(): Deferred<Response<OrderDetailsResponse?>> {
-//                val map = HashMap<String, Any>()
-//                map["orderId"] = orderId
-//                return apiService.getOrderDetailsCallAsync(map)
-//            }
-//
-//            override fun onFetchSuccess(response: OrderDetailsResponse?) {
-//                callback(Resource.success(data = response))
-//            }
-//            override fun onError(messageError: DataLayerError?) {
-//                Log.d("dfa", messageError.toString())
-//                callback(messageError?.let { Resource.error(it) })
-//            }
-//        }
     }
 
 }

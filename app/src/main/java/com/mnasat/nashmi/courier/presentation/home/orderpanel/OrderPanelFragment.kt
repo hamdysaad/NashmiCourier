@@ -21,7 +21,6 @@ import com.mnasat.nashmi.courier.databinding.FragmentOrderPanelBinding
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
-import com.mnasat.nashmi.courier.presentation.home.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.ListItemsUtils
@@ -44,14 +43,9 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
     private var switchToOnlineJob: Job? = null
     val profilePref by inject<ProfilePref>()
     private var currentLatLng: Location? = null
-
-    val runningOrderVM by sharedViewModel<RunningOrderViewModel>()
-
+    private val runningOrderViewModel by sharedViewModel<RunningOrderViewModel>()
     private val orderPanelVM by sharedViewModel<OrderPanelViewModel>()
-
-    private val mainFragmentViewModel by sharedViewModel<MainFragmentViewModel>()
-
-    private var orderQueuelistItemsUtils: ListItemsUtils? = null
+    private var orderQueuesItemsUtils: ListItemsUtils? = null
 
     override val layoutRes: Int
         get() = R.layout.fragment_order_panel
@@ -82,7 +76,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
     }
 
     private fun getRunningOrder() {
-        runningOrderVM.getRunningOrdersLd().observe(viewLifecycleOwner) {
+        runningOrderViewModel.getRunningOrders().observe(viewLifecycleOwner) {
 
             when (it.status) {
 
@@ -193,7 +187,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
     private fun initQueueAdapter() {
 
-        orderQueuelistItemsUtils =
+        orderQueuesItemsUtils =
             ListItemsUtils(context, binding.rvListQueue, binding.swiperefreshOrderPanel)
 
         mAdapter = OrderPanelAdapter(
@@ -206,9 +200,9 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
             layoutManager = LinearLayoutManager(activity)
         }
 
-        orderQueuelistItemsUtils?.listAdapter = mAdapter
+        orderQueuesItemsUtils?.listAdapter = mAdapter
 
-        orderQueuelistItemsUtils?.refresh = { refresh() }
+        orderQueuesItemsUtils?.refresh = { refresh() }
 
     }
 
@@ -242,7 +236,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
                     if (it.data != null) {
                         mAdapter.currentLatLng = orderPanelVM.currentLocaton
-                        orderQueuelistItemsUtils?.updateData(it)
+                        orderQueuesItemsUtils?.updateData(it)
                     }
 
                 }
@@ -257,13 +251,13 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         orderPanelVM.addOrderToQueueFromSocket.observe(viewLifecycleOwner, Observer {
             Timber.e("$it")
             it ?: return@Observer
-            orderQueuelistItemsUtils?.updateData(Resource.success(it))
+            orderQueuesItemsUtils?.updateData(Resource.success(it))
         })
 
         orderPanelVM.removeOrderFromListQueueSocket.observe(viewLifecycleOwner, Observer {
             Timber.e("$it")
             it ?: return@Observer
-            orderQueuelistItemsUtils?.updateData(Resource.success(it))
+            orderQueuesItemsUtils?.updateData(Resource.success(it))
         })
 
         orderPanelVM.orderedCanceledSocket.observe(viewLifecycleOwner, Observer {
@@ -306,8 +300,6 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
                 it.addView(binding.orderPanelContent)
             }
         }
-
-
     }
 
     private fun showNotConnected() {
