@@ -111,9 +111,11 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
                 Status.SUCCESS -> {
                     onToggleSwitchChanged(it.data ?: false)
+                    hideDialogLoading()
                 }
 
                 else -> {
+                    hideDialogLoading()
                 }
             }
         })
@@ -169,6 +171,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
     }
 
     private fun changeDriverStatus(isOn: Boolean) {
+        showDialogLoading()
         orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
             isOnline = isOn
             latitude = currentLatLng?.latitude
