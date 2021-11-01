@@ -66,6 +66,11 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
         initQueueAdapter()
 
+        bindUI()
+    }
+
+    private fun bindUI() {
+        binding.fragment = this
     }
 
     private fun initCurrentLocation() {
