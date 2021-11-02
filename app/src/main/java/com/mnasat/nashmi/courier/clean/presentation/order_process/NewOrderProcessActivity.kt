@@ -249,6 +249,12 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
             onBackPressed()
             return true
         }
+        if(orderModel?.orderStatus !in OrderStatus.DRIVER_ASSIGNED..OrderStatus.DELIVERING){
+            doToast(this@NewOrderProcessActivity, getString(R.string.something_went_wrong))
+            hideDialogLoading()
+            onBackPressed()
+            return true
+        }
         return false
     }
 
