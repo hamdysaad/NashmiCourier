@@ -350,7 +350,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
                     android:text="@string/order_from_nearest_pharmacy"
-                    android:textColor="@color/mountain_meadow"
+                    android:textColor="@color/black"
                     android:textSize="11sp" />
 
 

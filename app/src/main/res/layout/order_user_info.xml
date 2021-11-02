@@ -42,7 +42,10 @@
                 android:contentDescription="@null"
                 android:scaleType="fitXY"
                 android:src="@drawable/ic_avatar_person"
-                app:loadImage="@{model.userImage}" />
+                app:error="@{@drawable/ic_avatar_person}"
+                app:imageUrl="@{model.getProfilePictureUrlPath()}"
+                app:isProgress="@{false}"
+                app:placeholder="@{@drawable/ic_avatar_person}"/>
         </androidx.cardview.widget.CardView>
 
         <TextView

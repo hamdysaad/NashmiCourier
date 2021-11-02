@@ -49,9 +49,11 @@ class AttachInvoiceModel : IssueInvoiceModel() {
     }
 
     fun getPriceValue(): String {
-        val price = if (isInvoiceIssued) invoicePrice?.toInt() else null
+        invoicePrice?.let {
+            return if (it >= 0.0) it.toInt().toString() else ""
+        }
 
-        return price?.toString() ?: ""
+        return ""
     }
 
     fun getInvoicePhotoVisibility(): Int {

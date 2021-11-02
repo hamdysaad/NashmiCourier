@@ -1,12 +1,15 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
+import android.os.Parcelable
 import base.shgardi.basestructure.App_base.data.AppBaseResponse
+import kotlinx.android.parcel.Parcelize
 
 class LastUnratedResponse : AppBaseResponse() {
 
     val response: LastUnratedOrder? = null
 }
 
+@Parcelize
 data class LastUnratedOrder(
     val driverId: String?,
     val orderId: String?,
@@ -21,4 +24,4 @@ data class LastUnratedOrder(
     val userName: String?,
     val userNameAr: String?,
     val userProfilePictureUrl: String?
-)
+):Parcelable

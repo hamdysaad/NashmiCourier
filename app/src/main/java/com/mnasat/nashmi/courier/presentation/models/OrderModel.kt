@@ -366,7 +366,8 @@ open class OrderModel(
 
     open fun needInvoice() = false
 
-    open fun needCustomBg() = needInvoice() || (clientShouldPay() && orderStatus == OrderStatus.DELIVERING) || (clientShouldConfirmPickup() && orderStatus == OrderStatus.DELIVERING)
+    open fun needCustomBg() =
+        needInvoice() || (clientShouldPay() && orderStatus == OrderStatus.DELIVERING) || (clientShouldConfirmPickup() && orderStatus == OrderStatus.DELIVERING)
 
     open fun isOrderWithInvoice() = (orderType in listOf(
         OrderType.GROCERY,
@@ -412,15 +413,28 @@ open class OrderModel(
             return context?.getString(R.string.ask_customer_to_confirm_received)
         }
 
-        return context?.resources?.getStringArray(R.array.btn_arr_order_steps)
-            ?.get((orderStatus ?: OrderStatus.ASSIGNING_DRIVER) - 3)
-            ?.toString()
+        return try{
+            context?.resources?.getStringArray(R.array.btn_arr_order_steps)
+                ?.get((orderStatus ?: OrderStatus.ASSIGNING_DRIVER) - 3)
+                ?.toString()
+        }catch (e : Exception){
+            context?.resources?.getStringArray(R.array.btn_arr_order_steps)
+                ?.get(0)
+                ?.toString()
+        }
     }
 
-    open fun getOrderStepTvText(context: Context?) =
-        context?.resources?.getStringArray(R.array.arr_order_steps)
-            ?.get((orderStatus ?: OrderStatus.ASSIGNING_DRIVER) - 3)
-            ?.toString()
+    open fun getOrderStepTvText(context: Context?): String? =
+        try {
+            context?.resources?.getStringArray(R.array.arr_order_steps)
+                ?.get((orderStatus ?: OrderStatus.ASSIGNING_DRIVER) - 3)
+                ?.toString()
+        } catch (e: Exception) {
+            context?.resources?.getStringArray(R.array.arr_order_steps)
+                ?.get(0)
+                ?.toString()
+        }
+
 
     open fun updateOrderStatusIfInvoiceIssued(): Boolean {
         Timber.e("checkStatus fired in base")

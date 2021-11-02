@@ -46,10 +46,10 @@
         tools:ignore="GoogleAppIndexingWarning"
         tools:replace="android:allowBackup,android:label"
         tools:targetApi="n">
-        <activity android:name=".presentation.invoiceorder.OrderDetailsActivity">
-
-        </activity>
-
+        <activity
+            android:name=".presentation.rate.LastUnratedOrderActivity"
+            android:exported="true" />
+        <activity android:name=".presentation.invoiceorder.OrderDetailsActivity"></activity>
         <activity
             android:name=".presentation.customerProfile.CustomerProfileActivity"
             android:exported="true" />
@@ -63,7 +63,6 @@
             android:exported="true" />
         <activity android:name=".presentation.invoiceorder.OrderDetailsActivity" />
         <activity android:name=".presentation.invoiceorder.OrderDetailsRunningActivity" />
-
         <activity android:name="base.shgardi.basestructure.presentation.chat.ChatActivity" />
         <activity
             android:name=".presentation.wallet.chargewallet.CourierChargeWalletActivity"
@@ -97,8 +96,7 @@
             android:name="org.apache.http.legacy"
             android:required="false" />
 
-
-        <activity android:name="com.mnasat.nashmi.courier.presentation.splash.SplashActivity">
+        <activity android:name=".presentation.splash.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
