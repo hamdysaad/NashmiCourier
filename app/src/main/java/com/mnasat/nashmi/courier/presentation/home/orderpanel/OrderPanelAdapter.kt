@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation.home.orderpanel
 import android.content.Context
 import android.location.Location
 import android.view.View
+import androidx.core.view.isVisible
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
@@ -44,7 +45,8 @@ class OrderPanelAdapter(
 
             binding.orderPaymentInfo = paymentInfo
 
-            tvNameQueueItem.text = item?.getOrderTitle(item.orderType ?:0,mContext) ?: item?.pickupLocationDetails
+            tvNameQueueItem.text =
+                item?.getOrderTitle(item.orderType ?: 0, mContext) ?: item?.pickupLocationDetails
 
 
             if (item?.orderType == OrderType.MERCHANT) {
@@ -91,11 +93,17 @@ class OrderPanelAdapter(
                     )
                 })
 
-            if (item?.orderType == OrderType.GROCERY ||
-                item?.orderType == OrderType.PHARMACY
-            ) {
+
+            if (item?.orderType in listOf(OrderType.GROCERY, OrderType.PHARMACY, OrderType.SERVE)) {
                 llDistanceFromTo.visibility = View.GONE
                 llDistanceTo.visibility = View.VISIBLE
+
+                tvOrderNearest.isVisible = item?.orderType != OrderType.SERVE
+                tvOrderNearest.text =
+                    if (item?.orderType == OrderType.GROCERY) mContext.getString(R.string.order_from_nearest_gorcery) else mContext.getString(
+                        R.string.order_from_nearest_pharmacy
+                    )
+
             } else {
                 llDistanceFromTo.visibility = View.VISIBLE
                 llDistanceTo.visibility = View.GONE
