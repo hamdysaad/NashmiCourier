@@ -5,30 +5,46 @@ import android.content.SharedPreferences
 import com.google.common.reflect.TypeToken
 import com.google.gson.Gson
 import java.lang.reflect.Type
-import java.util.*
 
 object MultipleOrderPrefs {
     private const val SHARED_PREF = "multipleOrderPrefs"
+    private const val SHARED_UN_READ_MESSAGES = "unreadordersmessages"
     lateinit var sharedPreference: SharedPreferences
 
+    lateinit var unReadChatOrders: HashMap<String, Int>
     fun init(context: Context) {
         sharedPreference = context.getSharedPreferences(SHARED_PREF, Context.MODE_PRIVATE)
     }
 
-    fun getInvoicesFromSharedPrefs(): java.util.HashMap<String, Boolean> {
-        if (!sharedPreference.getString("multipleInvoices", "").isNullOrEmpty()) {
-            val type: Type = object : TypeToken<HashMap<String?, Boolean?>?>(){}.type
-            return Gson().fromJson(sharedPreference.getString("multipleInvoices", ""), type)
+    fun getInvoicesFromSharedPrefs(): HashMap<String, Int> {
+        if (!sharedPreference.getString(SHARED_UN_READ_MESSAGES, "").isNullOrEmpty()) {
+            val type: Type = object : TypeToken<HashMap<String?, Int?>?>() {}.type
+            return Gson().fromJson(sharedPreference.getString(SHARED_UN_READ_MESSAGES, ""), type)
         }
         return hashMapOf()
     }
 
-    fun saveInvoicesToSharedPrefs(items: HashMap<String, Boolean>) {
+    fun saveUnReadMessagesToSharedPrefs(items: HashMap<String, Int>) {
         val jsonString = Gson().toJson(items)
         val editor = sharedPreference.edit()
         editor.apply()
-        editor.putString("multipleInvoices", jsonString)
+        editor.putString(SHARED_UN_READ_MESSAGES, jsonString)
         editor.commit()
+    }
+
+    fun addItemToMap(orderId: String) {
+        unReadChatOrders = getInvoicesFromSharedPrefs()
+        val count :Int = unReadChatOrders[orderId] ?:0
+        unReadChatOrders.remove(orderId)
+        unReadChatOrders[orderId] = count.plus(1)
+        saveUnReadMessagesToSharedPrefs(unReadChatOrders)
+        unReadChatOrders.clear()
+    }
+
+    fun removeItemFromMap(orderId: String)
+    {
+        unReadChatOrders = getInvoicesFromSharedPrefs()
+        unReadChatOrders.remove(orderId)
     }
 
     fun clear() {

@@ -82,7 +82,7 @@ class OldOrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>
     }
 
     private fun getRunningOrder() {
-        runningOrderVM.getRunningOrdersLd().observe(viewLifecycleOwner) {
+        runningOrderVM.runningOrdersLiveData.observe(viewLifecycleOwner) {
 
             when (it.status) {
 
@@ -90,7 +90,7 @@ class OldOrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>
                 }
 
                 Status.SUCCESS -> {
-                    val canChangeState = it.data?.response.isNullOrEmpty()
+                    val canChangeState = it.data.isNullOrEmpty()
                     binding.toggleSwitch.isEnabled = canChangeState
                     Log.e("canChangeState=", canChangeState.toString())
                     updateNotConnectedText()

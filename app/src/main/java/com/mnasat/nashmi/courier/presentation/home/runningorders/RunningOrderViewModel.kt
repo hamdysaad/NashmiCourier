@@ -8,7 +8,6 @@ import com.mnasat.nashmi.courier.data.remote.APICallResult
 import com.mnasat.nashmi.courier.data.remote.toErrorMessage
 import com.mnasat.nashmi.courier.data.source.repositries.MainFragmentRepo
 import com.mnasat.nashmi.courier.domain.models.responses.*
-import com.mnasat.nashmi.courier.presentation.models.PaymentType
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -18,53 +17,39 @@ class RunningOrderViewModel(signalRService: SignalRService, val repo: MainFragme
 
 
     val messagesChatMap = HashMap<String, ArrayList<MessageResponse>>()
-
     val messageBadgesCount = MutableLiveData<HashMap<String, ArrayList<MessageResponse>>>()
 
-    val newRunningOrdersLiveData = MediatorLiveData<Resource<GetNewRunningOrdersResponse?>>()
+
+    // val newRunningOrdersLiveData = MutableLiveData<Resource<GetRunningOrdersResponse?>>()
 
     val errorMessage = MutableLiveData<String>()
 
     val closeOrderBySystemResponse = signalRService.closeOrderBySystem
     val dropOffUpdated = signalRService.orderDropOffUpdated
-
     val receiveMessage = signalRService.receiveMessage
-
     val orderCanceled = signalRService.orderedCanceled
     val orderStatusUpdated = signalRService.orderStatusUpdated
     val driverChanged = signalRService.driverChanged
     val orderPaid = signalRService.userOrderPaidConfirmation
+    val runningOrdersLiveData = MutableLiveData<Resource<List<RunningOrdersResponse>?>>()
+    val countRunningOrdersLiveData = MutableLiveData<Int>()
 
-    fun getNewRunningOrders() {
-
+    fun getRunningOrders() {
         clearMessageChat()
-
-        newRunningOrdersLiveData.addSource(repo.getNewRunningOrdersLD()) {
-            val data = it.data
-            if (data is GetNewRunningOrdersResponse) {
-                newRunningOrdersLiveData.postValue(Resource.success(checkOrdersData(data)))
-            } else
-                newRunningOrdersLiveData.postValue(Resource.success(null))
-            newRunningOrdersLiveData.postValue(it)
-        }
-    }
-
-    fun getRunningOrdersLd(): LiveData<Resource<GetNewRunningOrdersResponse?>> {
-
-        val newRunningOrdersLiveData = MutableLiveData<Resource<GetNewRunningOrdersResponse?>>()
         viewModelScope.launch(Dispatchers.IO) {
             when (val response = repo.getNewRunningOrders()) {
                 is APICallResult.Success<*> -> {
-
                     val data = response.data
-                    if (data is GetNewRunningOrdersResponse) {
-                        newRunningOrdersLiveData.postValue(Resource.success(checkOrdersData(data)))
-                    } else
-                        newRunningOrdersLiveData.postValue(Resource.success(null))
-                }
+                    if (data is GetRunningOrdersResponse) {
+                       val currentRunningOrders =
+                            checkOrdersData(data.response) as MutableList<RunningOrdersResponse>
 
+                            runningOrdersLiveData.postValue(Resource.success(currentRunningOrders))
+                    } else
+                        runningOrdersLiveData.postValue(Resource.success(null))
+                }
                 is APICallResult.Error<*> -> {
-                    newRunningOrdersLiveData.postValue(
+                    runningOrdersLiveData.postValue(
                         Resource.error(
                             response.toErrorMessage().toString()
                         )
@@ -72,13 +57,11 @@ class RunningOrderViewModel(signalRService: SignalRService, val repo: MainFragme
                 }
             }
         }
-
-        return newRunningOrdersLiveData
     }
 
 
     fun refreshRunningOrders() {
-        getNewRunningOrders()
+        getRunningOrders()
     }
 
     fun clearMessageChat() {
@@ -86,7 +69,7 @@ class RunningOrderViewModel(signalRService: SignalRService, val repo: MainFragme
         messageBadgesCount.value = messagesChatMap
     }
 
-    fun onRecieveMessage(messageJson: JsonObject) {
+    fun onReceiveMessage(messageJson: JsonObject) {
         val message = Parser.getChatMessageFromJson(messageJson)
         message?.orderId?.let { orderId ->
             val list = messagesChatMap[orderId] ?: ArrayList()
@@ -102,42 +85,26 @@ class RunningOrderViewModel(signalRService: SignalRService, val repo: MainFragme
             messagesChatMap[orderId] = list
 //            messageBadgesCount.value = MessageChatBadge(orderId , list.size.toString())
             messageBadgesCount.value = messagesChatMap
-
         }
     }
 
-    private fun checkOrdersData(data: GetNewRunningOrdersResponse): GetNewRunningOrdersResponse {
-        data.response?.map {
+    private fun checkOrdersData(data: List<RunningOrdersResponse>?): List<RunningOrdersResponse>? {
+        data?.map {
             it.orderPaymentInfo =
-                OrderPaymentInfo(it.paymentType,it.orderType,1,it.deliveryFee,it.isPaid!!,
-                   it.finalTotal?.toFloat(), it.cashFromCustomer,it.cashToStore)
+                OrderPaymentInfo(
+                    it.paymentType,
+                    it.orderType,
+                    it.estimatingOrderPrice,
+                    it.deliveryFee,
+                    it.isPaid!!,
+                    it.finalTotal?.toFloat(),
+                    it.cashFromCustomer,
+                    it.cashToStore
+                )
 
-            it.orderUserInfo = OrderUserInfo(it.id,it.name,it.phoneNumber,it.profileImageURL)
+            it.orderUserInfo = OrderUserInfo(it.id, it.name, it.phoneNumber, it.profileImageURL)
         }
         return data
     }
-
-
-    fun getCourierPayToStore(runningOrder: NewRunningOrdersResponse): Float? {
-        return if (runningOrder.paymentType == PaymentType.Cash)
-            runningOrder.finalTotal?.toFloat()
-        else
-            null
-    }
-
-//    fun setupDeliveryFee(orderType: Int ) {
-//
-//        if (orderType == OrderType.MERCHANT && deliveryFee == 0.0 && distanceTimesR == 0.0) {
-//            tvDeliveryFee?.text = context?.getString(R.string.to_be_determined)
-//            tvSar?.visibility = View.GONE
-//        } else {
-//            tvDeliveryFee?.text = ((deliveryFeeR?.toFloat()
-//                ?: 0f) + (extraFeeR?.toFloat() ?: 0f) + (extraStoreFeeR?.toFloat()
-//                ?: 0f)).toString()
-//            //tvDeliveryFee?.textSize = 26f
-//            tvSar?.visibility = View.VISIBLE
-//        }
-//    }
-
 
 }

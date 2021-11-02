@@ -3,9 +3,12 @@ package com.mnasat.nashmi.courier.clean.presentation.order_process
 import android.app.Activity
 import android.content.Intent
 import android.content.res.Resources
+import android.os.Build
 import android.os.Bundle
+import android.view.View
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.RequiresApi
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
@@ -52,7 +55,13 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     val orderModel: OrderModel?
         get() = orderProcessViewModel.orderModelLD.value
 
+    @RequiresApi(Build.VERSION_CODES.M)
     override fun initUI(savedInstanceState: Bundle?) {
+
+        val window = this.window
+        window.statusBarColor = getColor(R.color.white)
+        window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+
 
         initMap()
 

@@ -1,10 +1,6 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
-import android.content.Context
-import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.models.PaymentType
-
-class NewRunningOrdersResponse(
+class RunningOrdersResponse(
     var createdAt: String? = "",
     var dropOffLocation: PickupLocation? = PickupLocation(),
     var dropOff_Details: String? = "",
@@ -26,6 +22,7 @@ class NewRunningOrdersResponse(
     var cashFromCustomer: Float? = 0f,
     var cashToStore: Float? = 0f,
     var deliveryFee: Float? = 0f,
+    var estimatingOrderPrice: Int = 0,
     var orderPaymentInfo: OrderPaymentInfo,
     var orderUserInfo: OrderUserInfo
 )
