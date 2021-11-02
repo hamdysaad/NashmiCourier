@@ -372,7 +372,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="paid_with_cash2">Cash</string>
     <string name="paid_with_wallet2">Wallet</string>
     <string name="paid_with_bank2">Online Payment</string>
-    <string name="nearest_pharmacy">Nearest pharmacy</string>
+    <string name="nearest_pharmacy">Nearest Pharmacy</string>
     <string name="nearest_grocery">Nearest grocery</string>
     <string name="delivery_place">Delivery place</string>
     <string name="quantitiy">Qty.</string>
@@ -480,10 +480,10 @@ Ask the customer to confirm receiving the order</string>
     <string name="delivery_fee">Delivery fee</string>
     <string name="payment_method">payment method</string>
     <string name="user_profile"> User Profile </string>
-    <string name="nothing">"nothing "</string>
+    <string name="nothing">"Nothing "</string>
     <string name="product_list">Product List</string>
     <string name="not_paid">not paid</string>
-    <string name="electronic">electronic</string>
+    <string name="electronic">Online/Cash</string>
     <string name="order_details">Order Details</string>
     <string name="items">"items "</string>
     <string name="order_controllers">Order Controllers</string>

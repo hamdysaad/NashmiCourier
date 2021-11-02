@@ -212,8 +212,8 @@
     <string name="complaint">شكوى</string>
     <string name="select_complain_reason">يرجى اختيار سبب الشكوى</string>
     <string name="minimum_destrcition">الحد الأدنى للوصف هو 15 حرفا</string>
-    <string name="nearby">الاقرب</string>
-    <string name="highest_price">الاعلى سعرا</string>
+    <string name="nearby">الأقرب</string>
+    <string name="highest_price">أعلى سعر</string>
     <string name="no_orders_now">لا يوجد طلبات الان</string>
     <string name="orders_panel">لوحة الطلبات</string>
 
@@ -388,7 +388,7 @@
     <string name="paid_with_cash2">نقدا</string>
     <string name="paid_with_wallet2">محفظه</string>
     <string name="paid_with_bank2">حساب بنكي</string>
-    <string name="nearest_pharmacy">اقرب صيدليه</string>
+    <string name="nearest_pharmacy">أقرب صيدلية</string>
     <string name="nearest_grocery">اقرب سوبر ماركت</string>
     <string name="delivery_place">مكان التوصيل</string>
     <string name="quantitiy">عدد</string>
@@ -486,7 +486,7 @@
     <string name="nothing">لا شيء</string>
     <string name="product_list">قائمة الطلبات</string>
     <string name="not_paid">"غير مدفوع "</string>
-    <string name="electronic">الكتروني</string>
+    <string name="electronic">نقدا/إلكتروني</string>
     <string name="order_details">"تفاصيل الطلب "</string>
     <string name="items">"عناصر "</string>
     <string name="the_way_to_the_customer">الطريق للعميل</string>
