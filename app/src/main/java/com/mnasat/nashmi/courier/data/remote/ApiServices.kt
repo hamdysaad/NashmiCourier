@@ -208,8 +208,8 @@ interface ApiServices {
 
 
     @GET(ApiUrlsConstants.NEW_RUNNING_ORDERS)
-    fun getNewRunningOrdersAsync()
-            : Deferred<Response<GetRunningOrdersResponse>>
+    fun getNewRunningOrdersAsync(): Deferred<Response<GetRunningOrdersResponse>>
+
 
     @GET(ApiUrlsConstants.NEW_RUNNING_ORDERS)
     fun getNewRunningOrdersLD(): LiveData<ApiResponse<GetRunningOrdersResponse?>>

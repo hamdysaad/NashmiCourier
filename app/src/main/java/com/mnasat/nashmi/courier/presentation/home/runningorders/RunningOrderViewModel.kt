@@ -17,49 +17,38 @@ class RunningOrderViewModel(signalRService: SignalRService, val repo: MainFragme
 
 
     val messagesChatMap = HashMap<String, ArrayList<MessageResponse>>()
-
     val messageBadgesCount = MutableLiveData<HashMap<String, ArrayList<MessageResponse>>>()
 
-    val newRunningOrdersLiveData = MutableLiveData<Resource<GetRunningOrdersResponse?>>()
+
+    // val newRunningOrdersLiveData = MutableLiveData<Resource<GetRunningOrdersResponse?>>()
 
     val errorMessage = MutableLiveData<String>()
 
     val closeOrderBySystemResponse = signalRService.closeOrderBySystem
     val dropOffUpdated = signalRService.orderDropOffUpdated
-
     val receiveMessage = signalRService.receiveMessage
-
     val orderCanceled = signalRService.orderedCanceled
     val orderStatusUpdated = signalRService.orderStatusUpdated
     val driverChanged = signalRService.driverChanged
     val orderPaid = signalRService.userOrderPaidConfirmation
-    val runningOrdersLiveData = MutableLiveData<Resource<GetRunningOrdersResponse?>>()
-
-    fun getNewRunningOrders() {
-
-        clearMessageChat()
-
-//        newRunningOrdersLiveData.addSource(repo.getNewRunningOrdersLD()) {
-//            val data = it.data
-//            if (data is GetRunningOrdersResponse) {
-//                newRunningOrdersLiveData.postValue(Resource.success(checkOrdersData(data)))
-//            } else
-//                newRunningOrdersLiveData.postValue(Resource.success(null))
-//            newRunningOrdersLiveData.postValue(it)
-//        }
-    }
+    val runningOrdersLiveData = MutableLiveData<Resource<List<RunningOrdersResponse>?>>()
+    val countRunningOrdersLiveData = MutableLiveData<Int>()
+   // var currentRunningOrders = mutableListOf<RunningOrdersResponse>()
 
     fun getRunningOrders() {
+        clearMessageChat()
         viewModelScope.launch(Dispatchers.IO) {
             when (val response = repo.getNewRunningOrders()) {
                 is APICallResult.Success<*> -> {
                     val data = response.data
                     if (data is GetRunningOrdersResponse) {
-                        runningOrdersLiveData.postValue(Resource.success(checkOrdersData(data)))
+                       val currentRunningOrders =
+                            checkOrdersData(data.response) as MutableList<RunningOrdersResponse>
+
+                            runningOrdersLiveData.postValue(Resource.success(currentRunningOrders))
                     } else
                         runningOrdersLiveData.postValue(Resource.success(null))
                 }
-
                 is APICallResult.Error<*> -> {
                     runningOrdersLiveData.postValue(
                         Resource.error(
@@ -73,7 +62,7 @@ class RunningOrderViewModel(signalRService: SignalRService, val repo: MainFragme
 
 
     fun refreshRunningOrders() {
-        getNewRunningOrders()
+        getRunningOrders()
     }
 
     fun clearMessageChat() {
@@ -100,13 +89,21 @@ class RunningOrderViewModel(signalRService: SignalRService, val repo: MainFragme
         }
     }
 
-    private fun checkOrdersData(data: GetRunningOrdersResponse): GetRunningOrdersResponse {
-        data.response?.map {
+    private fun checkOrdersData(data: List<RunningOrdersResponse>?): List<RunningOrdersResponse>? {
+        data?.map {
             it.orderPaymentInfo =
-                OrderPaymentInfo(it.paymentType,it.orderType,it.estimatingOrderPrice,it.deliveryFee,it.isPaid!!,
-                   it.finalTotal?.toFloat(), it.cashFromCustomer,it.cashToStore)
+                OrderPaymentInfo(
+                    it.paymentType,
+                    it.orderType,
+                    it.estimatingOrderPrice,
+                    it.deliveryFee,
+                    it.isPaid!!,
+                    it.finalTotal?.toFloat(),
+                    it.cashFromCustomer,
+                    it.cashToStore
+                )
 
-            it.orderUserInfo = OrderUserInfo(it.id,it.name,it.phoneNumber,it.profileImageURL)
+            it.orderUserInfo = OrderUserInfo(it.id, it.name, it.phoneNumber, it.profileImageURL)
         }
         return data
     }

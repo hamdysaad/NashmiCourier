@@ -83,7 +83,6 @@ import com.mnasat.nashmi.courier.presentation.dialog.IdentityDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.ReviewSuccessDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.UpdateProfileDialog
 import com.mnasat.nashmi.courier.presentation.home.main.MainFragmentViewModel
-import com.mnasat.nashmi.courier.presentation.home.map.MapHomeFragment
 import com.mnasat.nashmi.courier.presentation.home.map.MapOrderDetailsViewModel
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelFragment
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelViewModel
@@ -126,7 +125,6 @@ open class MainActivity : BaseActivity(),
 
 
     private var fusedLocation: FusedLocation? = null
-    var mapHomeFragment: MapHomeFragment? = null
     var orderPanelFragment: OrderPanelFragment? = null
     val model by viewModel<HomeViewModel>()
     val sharedViewModel by viewModel<SharedViewModel>()
@@ -141,16 +139,12 @@ open class MainActivity : BaseActivity(),
     val mapOrderDetailsViewModel by viewModel<MapOrderDetailsViewModel>()
     val eventLiveDataSingle by inject<EventLiveDataSingle>()
     private val settingViewModel: SettingViewModel by viewModel()
-    private val viewModel: SplashActivityViewModel by viewModel()
 
     lateinit var navController: NavController
 
     val profilePref by inject<ProfilePref>()
 
     var user: User = User()
-
-    private var orderId: String? = ""
-    private var userId: String? = ""
     private var job: Job? = null
     lateinit var navOptions: NavOptions
     lateinit var drawerLayout: DrawerLayout
@@ -251,7 +245,6 @@ open class MainActivity : BaseActivity(),
             setupNavigation()
             customizeSideMenu() //Todo George
             initSideMenuAnimation()
-//            prepareLoggedInMenuItems("")
 
             val intent = intent
             if (intent != null) {
@@ -1328,8 +1321,6 @@ open class MainActivity : BaseActivity(),
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         fusedLocation?.onRequestPermissionsResult(requestCode, permissions, grantResults)
         orderPanelFragment?.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        mapHomeFragment?.onRequestPermissionsResult(requestCode, permissions, grantResults)
-
     }
 
     fun makeCallUs() {
@@ -1372,7 +1363,6 @@ open class MainActivity : BaseActivity(),
         Timber.e("registerRefreshOrderPanelBroadcast $b")
 
         try {
-
             if (b)
                 registerReceiver(refreshOrderPanelBroadcast, IntentFilter(refreshOrderPanelAction))
             else

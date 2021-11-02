@@ -73,34 +73,7 @@ class MainFragmentViewModel(
         }
     }
 
-
     fun refresh() {
         selectedTab.value = SelectedTabModel(selectedTab.value?.tab ?: 0)
-
-    }
-
-    fun initViewPagerSelection() {
-
-        viewModelScope.launch {
-
-            val count = repo.getNewRunningOrdersCount()
-
-            if (count > 0) {
-                if (NotificationPrefs.getNotificationType() == NotificationType.NEW_ORDER) {
-                    NotificationPrefs.clear()
-                    return@launch
-                }
-                setSelectedTab(1)
-                return@launch
-            }
-
-            if (getAppLanguage() == "en-US") {
-                setSelectedTab(0)
-            } else {
-                setSelectedTab(2)
-            }
-        }
-
-
     }
 }

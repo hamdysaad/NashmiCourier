@@ -189,18 +189,13 @@ class SettingsFragment : BaseFragment() {
 
 
     private fun onLogoutClick() {
-
-        runningOrderViewModel.getRunningOrders().observe(viewLifecycleOwner) {
-
+        runningOrderViewModel.getRunningOrders()
+        runningOrderViewModel.runningOrdersLiveData.observe(viewLifecycleOwner) {
             hideDialogLoading()
-
             when (it.status) {
-
-
                 Status.LOADING -> showDialogLoading()
-
                 Status.SUCCESS -> {
-                    if (it.data?.response?.isEmpty() == true) {
+                    if (it.data?.isEmpty() == true) {
                         LogoutDialog.showDialog(
                             requireActivity(),
                             object : LogoutDialog.LogoutDialogListener {

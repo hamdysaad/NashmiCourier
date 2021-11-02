@@ -4,7 +4,6 @@ package com.mnasat.nashmi.courier.presentation.home.orderpanel
 import android.content.Context
 import android.location.Location
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import androidx.activity.addCallback
 import androidx.lifecycle.LiveData
@@ -19,6 +18,7 @@ import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentOrderPanelBinding
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
+import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
@@ -58,9 +58,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         super.onViewCreated(view, savedInstanceState)
 
         orderPanelVM.currentLocation.observe(viewLifecycleOwner) { location ->
-
             currentLatLng = location
-
         }
 
         initSwitchBtn()
@@ -76,20 +74,13 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
     }
 
     private fun getRunningOrder() {
-        runningOrderViewModel.getRunningOrders().observe(viewLifecycleOwner) {
-
+        runningOrderViewModel.runningOrdersLiveData.observe(viewLifecycleOwner) {
             when (it.status) {
-
                 Status.LOADING -> {
                 }
-
                 Status.SUCCESS -> {
-                    val canChangeState = it.data?.response.isNullOrEmpty()
-                    binding.toggleSwitch.isEnabled = canChangeState
-                    Log.e("canChangeState=", canChangeState.toString())
-                    updateNotConnectedText()
+                    handleToggleButton(it.data)
                 }
-
                 else -> ToastUtils.showErrorToast(
                     requireActivity(), it.message
                         ?: getString(R.string.anErrorOccured)
@@ -99,9 +90,14 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
     }
 
+    private fun handleToggleButton(orders: List<RunningOrdersResponse>?) {
+        val canChangeState = orders.isNullOrEmpty()
+        binding.toggleSwitch.isEnabled = canChangeState
+        Timber.e(canChangeState.toString())
+        updateNotConnectedText()
+    }
+
     override fun initUI(savedInstanceState: Bundle?) {
-
-
     }
 
     private fun initSwitchBtn() {

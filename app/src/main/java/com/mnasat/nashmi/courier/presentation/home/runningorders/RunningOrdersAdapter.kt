@@ -27,7 +27,7 @@ class RunningOrdersAdapter(
     private var mContext: Context,
     private var chatUnreadMessagesEventSingle: ChatUnreadMessagesEventSingle,
     private var lifecycleOwner: LifecycleOwner,
-    private var mListener: OnOrderClickListener
+    private var mListener: RunningOrderClickListener
 ) : androidx.recyclerview.widget.RecyclerView.Adapter<RunningOrdersAdapter.ViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -173,13 +173,4 @@ class RunningOrdersAdapter(
             else -> null
         }
     }
-
-    interface OnOrderClickListener {
-        fun onClick(pos: Int)
-        fun onClickCall(pos: Int)
-        fun onClickBill(pos: Int)
-        fun onClickChat(pos: Int)
-        fun onClickWhatsApp(pos: Int)
-    }
-
 }
