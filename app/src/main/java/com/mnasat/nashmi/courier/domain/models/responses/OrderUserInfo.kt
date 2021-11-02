@@ -8,6 +8,6 @@ class OrderUserInfo(
     var userPhone : String? ,
     var userImage : String?
 ){
-    fun getProfilePictureUrlPath() = imageIdentityURL.plus(userImage)
+    fun loadProfilePictureUrlPath() = imageIdentityURL.plus(userImage)
 }
 

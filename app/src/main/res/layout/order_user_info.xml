@@ -43,7 +43,7 @@
                 android:scaleType="fitXY"
                 android:src="@drawable/ic_avatar_person"
                 app:error="@{@drawable/ic_avatar_person}"
-                app:imageUrl="@{model.getProfilePictureUrlPath()}"
+                app:imageUrl="@{model.loadProfilePictureUrlPath()}"
                 app:isProgress="@{false}"
                 app:placeholder="@{@drawable/ic_avatar_person}"/>
         </androidx.cardview.widget.CardView>

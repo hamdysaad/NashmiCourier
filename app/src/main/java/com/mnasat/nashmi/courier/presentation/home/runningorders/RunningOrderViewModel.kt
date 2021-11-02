@@ -33,7 +33,6 @@ class RunningOrderViewModel(signalRService: SignalRService, val repo: MainFragme
     val orderPaid = signalRService.userOrderPaidConfirmation
     val runningOrdersLiveData = MutableLiveData<Resource<List<RunningOrdersResponse>?>>()
     val countRunningOrdersLiveData = MutableLiveData<Int>()
-   // var currentRunningOrders = mutableListOf<RunningOrdersResponse>()
 
     fun getRunningOrders() {
         clearMessageChat()
