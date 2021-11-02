@@ -21,6 +21,7 @@
         <entry key="app/src/main/res/drawable/custom_selector_button_yellow.xml" value="0.35185185185185186" />
         <entry key="app/src/main/res/drawable/ic_confirm_pay.xml" value="0.35885416666666664" />
         <entry key="app/src/main/res/drawable/ic_paid_electronic.xml" value="0.33" />
+        <entry key="app/src/main/res/drawable/ic_pharmacy_item.xml" value="0.35885416666666664" />
         <entry key="app/src/main/res/drawable/order_process_orange_header.xml" value="0.35333333333333333" />
         <entry key="app/src/main/res/drawable/order_process_yellow_10.xml" value="0.35333333333333333" />
         <entry key="app/src/main/res/drawable/placeholder_order_image.xml" value="0.35333333333333333" />
@@ -28,6 +29,7 @@
         <entry key="app/src/main/res/drawable/stroke_white.xml" value="0.3490740740740741" />
         <entry key="app/src/main/res/drawable/taupe_order_process_10.xml" value="0.21041666666666667" />
         <entry key="app/src/main/res/layout/activity_attach_invoice.xml" value="0.2578125" />
+        <entry key="app/src/main/res/layout/activity_customer_profile.xml" value="0.3134057971014493" />
         <entry key="app/src/main/res/layout/activity_final_order_process.xml" value="0.18958333333333333" />
         <entry key="app/src/main/res/layout/activity_maps.xml" value="0.18958333333333333" />
         <entry key="app/src/main/res/layout/activity_new_order_process.xml" value="0.2595108695652174" />
@@ -39,7 +41,7 @@
         <entry key="app/src/main/res/layout/custom_order_user_info.xml" value="0.5482014388489208" />
         <entry key="app/src/main/res/layout/dialog_confirm_base.xml" value="0.1890625" />
         <entry key="app/src/main/res/layout/dialog_waiting_for_review.xml" value="0.18125" />
-        <entry key="app/src/main/res/layout/final_activity_new_order_process.xml" value="0.5" />
+        <entry key="app/src/main/res/layout/final_activity_new_order_process.xml" value="0.3314814814814815" />
         <entry key="app/src/main/res/layout/fragment_accept_order.xml" value="0.25271739130434784" />
         <entry key="app/src/main/res/layout/fragment_new_cards.xml" value="0.2578125" />
         <entry key="app/src/main/res/layout/fragment_notifications.xml" value="0.2578125" />
@@ -51,6 +53,7 @@
         <entry key="app/src/main/res/layout/item_queue_order.xml" value="0.2140625" />
         <entry key="app/src/main/res/layout/layout_attach_invoice_body.xml" value="0.23489583333333333" />
         <entry key="app/src/main/res/layout/layout_complain_order.xml" value="0.21105072463768115" />
+        <entry key="app/src/main/res/layout/layout_customer_profile_info.xml" value="0.3134057971014493" />
         <entry key="app/src/main/res/layout/layout_final_order_details.xml" value="0.22" />
         <entry key="app/src/main/res/layout/layout_new_order_item.xml" value="0.5" />
         <entry key="app/src/main/res/layout/layout_no_orders_queue.xml" value="0.2635416666666667" />
