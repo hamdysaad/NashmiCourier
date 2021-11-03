@@ -240,7 +240,7 @@
     <string name="with_delivery_fee">بقيمة التوصيل</string>
     <string name="with_order_amount">بقيمة الطلب</string>
     <string name="choose_the_order_number">أختر رقم الطلب الذى ترغب فى التعويض عنه</string>
-    <string name="upload_invoice_image">قم برفع صورة الفاتورة</string>
+    <string name="upload_invoice_image">رفع صورة الفاتورة</string>
     <string name="upload_store_image">قم برفع صورة المتجر</string>
     <string name="upload_order_image">قم برفع صورة الطلب</string>
     <string name="invoice_image">صورة الفاتورة</string>
@@ -497,7 +497,7 @@
     <string name="make_a_complaint">تقديم شكوى</string>
     <string name="have_a_problem">لديك مشكلة؟</string>
     <string name="you_re_still_out_of_range">أنت لا تزال بيعد عن نطاق المتجر</string>
-
+    <string name="the_issue_invoice">الفاتورة</string>
     <string name="wating_client_confirm_order">بانتظار تاكيد الاستلام من العميل</string>
     <string name="ask_user_pay_order">اطلب من العميل تاكيد الدفع</string>
     <string name="you_cant_do_that">لا يمكنك القيام بذلك ، لديك طلب جارى</string>
@@ -518,8 +518,8 @@
     <string name="required">(مطلوب)</string>
     <string name="paid_electronic">قام العميل بالدفع اليكترونينا</string>
     <string name="ask_store_confirm_order">اطلب من المتجر تأكيد استلام الطلب</string>
-    <string name="attach_invoice_photo">ارفاق صورة الفاتوة</string>
-    <string name="enter_invoice_price">ادخل قيمة الفاتورة</string>
+    <string name="attach_invoice_photo">رفع صورة الفاتورة</string>
+    <string name="enter_invoice_price">أدخل سعر الفاتورة</string>
     <string name="customer_profile">ملف العميل</string>
     <string name="there_re_no_comments_yet">لا توجد تعليقات حتى الآن!</string>
     <string name="reviews_will_be_appear_here">Reviews will be appear here</string>
