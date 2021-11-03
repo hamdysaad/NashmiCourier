@@ -114,7 +114,7 @@ open class RateActivity : CourierAppBaseActivity<ActivityRateBinding>() {
 
         binding?.includeRateDriver?.apply {
             if (driverRateBar.stars <= 3f
-                && editTextSahre.text?.trim()?.isEmpty() == true
+                && editTextSahre.text?.trim()?.isEmpty() != false
             ) {
                 ToastUtils.showErrorToast(
                     this@RateActivity,
@@ -126,7 +126,7 @@ open class RateActivity : CourierAppBaseActivity<ActivityRateBinding>() {
         }
 
         binding?.includeRateDriver?.apply {
-            if (driverRateBar.stars <= 3f
+            if (editTextSahre.text?.isNotEmpty() == true
                 && editTextSahre.text?.trim()?.length ?: 0 < 3
             ) {
                 ToastUtils.showErrorToast(

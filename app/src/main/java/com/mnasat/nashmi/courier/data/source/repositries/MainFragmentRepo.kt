@@ -8,9 +8,8 @@ import base.shgardi.basestructure.data_layer.Resource
 import com.mnasat.nashmi.courier.data.remote.APICallResult
 import com.mnasat.nashmi.courier.data.remote.ApiManager
 import com.mnasat.nashmi.courier.data.remote.BaseRepository
-import com.mnasat.nashmi.courier.data.remote.toErrorMessage
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
-import com.mnasat.nashmi.courier.domain.models.responses.GetNewRunningOrdersResponse
+import com.mnasat.nashmi.courier.domain.models.responses.GetRunningOrdersResponse
 import org.koin.core.KoinComponent
 import org.koin.core.inject
 
@@ -32,20 +31,20 @@ class MainFragmentRepo : BaseRepository() , KoinComponent{
 
 
 
-     fun getNewRunningOrdersLD(): LiveData<Resource<GetNewRunningOrdersResponse?>> {
+     fun getNewRunningOrdersLD(): LiveData<Resource<GetRunningOrdersResponse?>> {
 
 
-         return  object : NetworkBoundResource<GetNewRunningOrdersResponse? , GetNewRunningOrdersResponse?>(contextProviders){
-             override fun createCall(): LiveData<ApiResponse<GetNewRunningOrdersResponse?>> {
+         return  object : NetworkBoundResource<GetRunningOrdersResponse? , GetRunningOrdersResponse?>(contextProviders){
+             override fun createCall(): LiveData<ApiResponse<GetRunningOrdersResponse?>> {
                  return  ApiManager().networkInterface.getNewRunningOrdersLD()
 
              }
 
-             override fun getResult(): GetNewRunningOrdersResponse? {
+             override fun getResult(): GetRunningOrdersResponse? {
                  return  itemsData
              }
 
-             override fun saveCallResult(item: GetNewRunningOrdersResponse?) {
+             override fun saveCallResult(item: GetRunningOrdersResponse?) {
                 itemsData = item
              }
          }.asLiveData()
@@ -65,7 +64,7 @@ class MainFragmentRepo : BaseRepository() , KoinComponent{
            is APICallResult.Success<*> -> {
 
                 val data = response.data
-                if( data is GetNewRunningOrdersResponse){
+                if( data is GetRunningOrdersResponse){
                     data.response?.size ?: 0
                 }
                 else

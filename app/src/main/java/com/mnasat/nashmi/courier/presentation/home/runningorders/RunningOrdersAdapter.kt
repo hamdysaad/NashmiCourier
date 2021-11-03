@@ -14,7 +14,7 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ItemRunningOderBinding
-import com.mnasat.nashmi.courier.domain.models.responses.NewRunningOrdersResponse
+import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.presentation.customerProfile.CustomerProfileActivity
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.shuhart.stepview.StepView
@@ -23,11 +23,11 @@ import kotlinx.android.synthetic.main.order_payment_info.view.*
 import kotlinx.android.synthetic.main.order_user_info.view.*
 
 class RunningOrdersAdapter(
-    private var orders: MutableList<NewRunningOrdersResponse>?,
+    private var orders: MutableList<RunningOrdersResponse>?,
     private var mContext: Context,
     private var chatUnreadMessagesEventSingle: ChatUnreadMessagesEventSingle,
     private var lifecycleOwner: LifecycleOwner,
-    private var mListener: OnOrderClickListener
+    private var mListener: RunningOrderClickListener
 ) : androidx.recyclerview.widget.RecyclerView.Adapter<RunningOrdersAdapter.ViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -173,13 +173,4 @@ class RunningOrdersAdapter(
             else -> null
         }
     }
-
-    interface OnOrderClickListener {
-        fun onClick(pos: Int)
-        fun onClickCall(pos: Int)
-        fun onClickBill(pos: Int)
-        fun onClickChat(pos: Int)
-        fun onClickWhatsApp(pos: Int)
-    }
-
 }
