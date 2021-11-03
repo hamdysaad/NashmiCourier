@@ -486,7 +486,7 @@
     <string name="nothing">لا شيء</string>
     <string name="product_list">قائمة الطلبات</string>
     <string name="not_paid">"غير مدفوع "</string>
-    <string name="electronic">نقدا/إلكتروني</string>
+    <string name="electronic">إلكتروني</string>
     <string name="order_details">"تفاصيل الطلب "</string>
     <string name="items">"عناصر "</string>
     <string name="the_way_to_the_customer">الطريق للعميل</string>

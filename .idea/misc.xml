@@ -67,7 +67,7 @@
         <entry key="app/src/main/res/layout/layout_toolbar.xml" value="0.2" />
         <entry key="app/src/main/res/layout/main_toolbar.xml" value="0.3392210144927536" />
         <entry key="app/src/main/res/layout/normal_order_proccess_layout.xml" value="0.25226449275362317" />
-        <entry key="app/src/main/res/layout/order_payment_info.xml" value="0.9" />
+        <entry key="app/src/main/res/layout/order_payment_info.xml" value="0.67" />
         <entry key="app/src/main/res/layout/order_process_courier_actions.xml" value="0.16666666666666666" />
         <entry key="app/src/main/res/layout/order_process_details.xml" value="0.36376210235131395" />
         <entry key="app/src/main/res/layout/order_process_direction.xml" value="0.25226449275362317" />

@@ -483,7 +483,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="nothing">"Nothing "</string>
     <string name="product_list">Product List</string>
     <string name="not_paid">not paid</string>
-    <string name="electronic">Online/Cash</string>
+    <string name="electronic">Online</string>
     <string name="order_details">Order Details</string>
     <string name="items">"items "</string>
     <string name="order_controllers">Order Controllers</string>
