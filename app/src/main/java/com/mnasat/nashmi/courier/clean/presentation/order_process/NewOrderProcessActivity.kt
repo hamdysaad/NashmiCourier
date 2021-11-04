@@ -9,6 +9,7 @@ import android.view.View
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
+import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
@@ -58,10 +59,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     @RequiresApi(Build.VERSION_CODES.M)
     override fun initUI(savedInstanceState: Bundle?) {
 
-        val window = this.window
-        window.statusBarColor = getColor(R.color.white)
-        window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
-
+        initLayout()
 
         initMap()
 
@@ -75,10 +73,18 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
     }
 
+    private fun initLayout() {
+        val window = this.window
+        window.statusBarColor = ContextCompat.getColor(this@NewOrderProcessActivity, R.color.white)
+        window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+
+    }
+
     private fun setUi() {
-     behavior = BottomSheetBehavior.from(binding?.includeFinalActivityLayout?.root ?: return)
-        behavior?.peekHeight = (getScreenHeight() * 0.3).toInt()
-        behavior?.state = BottomSheetBehavior.STATE_EXPANDED
+     behavior = BottomSheetBehavior.from(binding?.includeFinalActivityLayout?.root ?: return).apply {
+         peekHeight = (getScreenHeight() * 0.3).toInt()
+         state = BottomSheetBehavior.STATE_EXPANDED
+     }
     }
 
     private fun initVars() {
@@ -147,7 +153,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
             orderModel?.id,
             this@NewOrderProcessActivity
         ) {
-
             binding?.includeFinalActivityLayout?.includeOrderUserInfo?.tvNumberOfMessagesChatOrderProcess?.apply {
                 isVisible = it != 0
                 text = if (it == 0) null else it.toString()
@@ -449,7 +454,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         orderModel?.id
     )
 
-    private fun getScreenHeight(): Int = Resources.getSystem().displayMetrics.heightPixels
+
 
     override fun onBackPressed() {
         behavior?.state = BottomSheetBehavior.STATE_COLLAPSED
