@@ -398,9 +398,11 @@ open class OrderModel(
 
     open fun clientShouldConfirmPickup() = !isDelivered && paymentType != PaymentType.Cash
 
-    open fun enableCancelFromGeneralConfig() = GeneralConfig.instance?.enableCancel
+    open fun enableCancelFromGeneralConfig() = GeneralConfig.instance?.orderCancelation
 
     open fun enableComplaintFromGeneralConfig() = GeneralConfig.instance?.compensationFeature
+
+    open fun enableComplaintAndCancel() = enableCancelFromGeneralConfig() == true || enableComplaintFromGeneralConfig() == true
 
     open fun getOrderStepBtnText(context: Context?): String? {
         if (needInvoice()) {

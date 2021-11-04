@@ -31,7 +31,7 @@ class GeneralConfig {
     @SerializedName("femaleFeature")
     var femaleFeature: Boolean = false
 
-    @SerializedName("compensationFeature")
+    @SerializedName("CompensationFeature")
     var compensationFeature: Boolean = false
 
     @SerializedName("showQuquePaymentMethod")
@@ -52,12 +52,14 @@ class GeneralConfig {
     @SerializedName("FoodRestriction")
     var foodRestriction: Boolean? =  false
 
-    @SerializedName("EnableOrderCancelationForUser")
-    var enableCancel: Boolean? =  false
-
+   /* @SerializedName("EnableOrderCancelationForUser")
+    var enableCancel: Boolean? =  false*/
 
     @SerializedName("HotlineAppearance")
     var hotlineAppearance: Boolean? = true
+
+    @SerializedName("OrderCancelation")
+    var orderCancelation: Boolean? = true
 
     val slogan: String?
         get() = (Gson().fromJson(

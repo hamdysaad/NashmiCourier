@@ -115,7 +115,7 @@
             android:layout_marginBottom="10dp"
 
             android:orientation="horizontal"
-            android:visibility="@{!viewModel.orderModelLD.enableCancelFromGeneralConfig() &amp;&amp; !activity.orderModel.enableComplaintFromGeneralConfig()  ? View.GONE : View.VISIBLE}"
+            android:visibility="@{viewModel.orderModelLD.enableComplaintAndCancel()  ? View.VISIBLE : View.GONE}"
             android:weightSum="10">
 
 
