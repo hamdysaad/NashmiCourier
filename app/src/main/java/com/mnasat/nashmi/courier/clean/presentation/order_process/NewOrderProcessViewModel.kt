@@ -3,6 +3,8 @@ package com.mnasat.nashmi.courier.clean.presentation.order_process
 import androidx.lifecycle.*
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
+import base.shgardi.basestructure.domain.entities.OtherSideLocation
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
@@ -345,4 +347,16 @@ class NewOrderProcessViewModel(
                 }
             }
         }
+
+    fun getChatOtherSideInfo(): ChatOtherSideInfo {
+        val order = orderModelLD.value
+       return ChatOtherSideInfo(
+                order?.buyerInfo?.fullName ?: "", order?.buyerInfo?.phoneNumber ?: "",
+                OtherSideLocation(
+                        order?.dropOffLocation?.latitude ?: 0.0,
+                        order?.dropOffLocation?.longitude
+                )
+        )
+    }
+
 }
