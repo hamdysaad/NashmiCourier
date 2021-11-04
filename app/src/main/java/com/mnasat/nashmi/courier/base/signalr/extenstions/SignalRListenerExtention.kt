@@ -11,6 +11,7 @@ import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
 import com.mnasat.nashmi.courier.presentation.utiles.SOCKET_TAG
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
+import com.mnasat.nashmi.courier.base.signalr.SocketErrorHandler
 import com.mnasat.nashmi.courier.base.signalr.enums.SocketMethodListener
 import timber.log.Timber
 
@@ -404,7 +405,6 @@ private fun SignalRService.userOrderPaidConfirmation() {
         Timber.e("$SOCKET_TAG ${SocketMethodListener.USER_ORDER__PAID_CONFIRMATION.method} listener=$it")
         userOrderPaidConfirmation.postValue(it)
     })
-
 }
 
 fun SignalRService.subscribeSocketError() {
@@ -413,15 +413,8 @@ fun SignalRService.subscribeSocketError() {
         soketError = infoObject
         Timber.e("${SocketMethodListener.SOCKET_ERROR.method} ${Gson().toJson(infoObject)}") // SocketError {"errorType":0,"message":"Invalid access token","connectionId":"-0ntfMOCszudSskCMoTMfA"}
         onSocketErrorHandler?.invoke(infoObject)
-
-//        val errorType = infoObject.get("errorType").asInt
-//        if (errorType == INVALID_TOKEN) {
-        /* GlobalScope.launch(Dispatchers.Main) {
-             refreshAccessToken()
-             openSocket()
-
-         }*/
-//        }
+        val message = Gson().fromJson(infoObject, SocketErrorHandler::class.java)?.message
+        socketErrorHandler.postValue(message)
     })
 }
 

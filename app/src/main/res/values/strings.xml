@@ -502,6 +502,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="serve_you"> Serve you</string>
     <string name="send_package">Send package</string>
     <string name="anything">Anything</string>
+    <string name="cant_accept_for_wallet"> you can not accept orders, your wallet less than 100 SAR </string>
 
 </resources>
 
