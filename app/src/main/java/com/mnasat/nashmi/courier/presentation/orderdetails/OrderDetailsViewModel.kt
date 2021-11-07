@@ -1,30 +1,35 @@
 package com.mnasat.nashmi.courier.presentation.orderdetails
 
 import android.os.Build
+import android.os.CountDownTimer
 import android.util.Log
-import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Transformations
 import androidx.lifecycle.ViewModel
 import base.shgardi.basestructure.App_base.WalletValueRes
+import base.shgardi.basestructure.data_layer.ContextProviders
 import base.shgardi.basestructure.data_layer.DataLayerError
 import base.shgardi.basestructure.data_layer.Resource
+import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLayer
 import base.shgardi.basestructure.wallet.WalletRepo
+import com.google.gson.Gson
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
+import com.mnasat.nashmi.courier.base.signalr.SocketBoundResource
+import com.mnasat.nashmi.courier.base.signalr.SocketErrorHandler
 import com.mnasat.nashmi.courier.data.source.repositries.OrderRepo
 import com.mnasat.nashmi.courier.domain.models.requests.AcceptOrderSocketReq
+import com.mnasat.nashmi.courier.domain.models.responses.AcceptOrderModel
 import com.mnasat.nashmi.courier.domain.models.responses.OrderDetailsResponse
 import com.mnasat.nashmi.courier.domain.usecases.orders.GetOrderDetails
 import com.mnasat.nashmi.courier.presentation.models.*
+import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
-import com.mnasat.nashmi.courier.presentation.utiles.Parser
-import com.mnasat.nashmi.courier.presentation.utiles.handleImageUrl
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.runBlocking
-import okhttp3.internal.wait
 import retrofit2.Response
+import timber.log.Timber
 import java.util.stream.Collectors
 import java.util.stream.Stream
 
@@ -32,16 +37,16 @@ class OrderDetailsViewModel(
     val orderRepo: OrderRepo,
     val getOrderDetails: GetOrderDetails,
     private val walletRepo: WalletRepo,
-    signalRService: SignalRService
-) :
-    ViewModel() {
+    val signalRService: SignalRService,
+    val contextProviders: ContextProviders
+) : ViewModel() {
 
 
     val orderDetailsRequest = MutableLiveData<String>()
     val orderDetailsResult = MutableLiveData<Resource<OrderModel>>()
-    val canAcceptOrder = MutableLiveData<Resource<Boolean>>()
-    val orderAccepted = MutableLiveData<Resource<Boolean>>()
-
+    val canAcceptOrderLiveData = MutableLiveData<Resource<Int>>()
+    val orderAcceptedLiveData = MutableLiveData<Resource<String>>()
+    var isSocketResponse: Boolean = false
 
     //On Order Dismiss
     val orderDismissedSocket = signalRService.orderDismissed
@@ -55,9 +60,23 @@ class OrderDetailsViewModel(
     var orderedCanceled = signalRService.orderedCanceled
 
 
+    val socketErrorLiveData = signalRService.soketError
+
 
     val orderDetailsRes = Transformations.switchMap(orderDetailsRequest) {
         orderRepo.callGerOrderDetails(it)
+    }
+
+    init {
+        signalRService.driverAcceptedOrder.observeForever {
+            isSocketResponse = true
+            orderAcceptedLiveData.postValue(Resource(Status.SUCCESS, orderDetails?.id))
+        }
+
+        signalRService.socketErrorHandler.observeForever {
+            isSocketResponse = true
+            orderAcceptedLiveData.postValue(Resource.Companion.error(it))
+        }
     }
 
     fun fetchOrder(orderId: String) {
@@ -115,27 +134,68 @@ class OrderDetailsViewModel(
     }
 
     /*ON DRIVER ACCEPT ORDER*/
-    fun onAcceptOrder(): LiveData<Resource<String?>>? {
-
-        var walletValue : Float
+    fun onAcceptOrder() {
+        isSocketResponse = false
+        canAcceptOrderLiveData.postValue(Resource.loading(null))
         runBlocking {
-            walletValue  =  walletRepo.getWalletValue().value?.data?.response?.balance?.toFloat()?: 0f
-        }
-        return when {
-            walletValue <= -100.0f -> {
-                canAcceptOrder.postValue(Resource.success(false))
-                null
+            walletRepo.getWalletValue().observeForever {
+                if (it.status == Status.SUCCESS) {
+                    if (it.data?.response?.balance != null) {
+                        if (it.data?.response?.balance?.toFloat()!! < -100)
+                            canAcceptOrderLiveData.postValue(Resource.error(R.string.cant_accept_for_wallet))
+                        else if (orderDetails != null) {
+                            startTimer()
+                            orderRepo.acceptOrderSocket(AcceptOrderSocketReq(orderDetails!!, true))
+                        }
+                    } else
+                        orderAcceptedLiveData.postValue(Resource.error(null))
+                } else if (it.status == Status.ERROR)
+                    orderAcceptedLiveData.postValue(Resource.error(null))
+
             }
-            orderDetails != null -> orderRepo.acceptOrderSocket(
-                AcceptOrderSocketReq(
-                    orderDetails!!,
-                    true
-                )
-            )
-            else -> null
         }
     }
 
+    private fun startTimer(){
+        object : CountDownTimer(10000,1000) {
+            override fun onTick(p0: Long) {
+                Timber.e("onTick p0 = $p0")
+                if (isSocketResponse)
+                    this.cancel()
+            }
+
+            override fun onFinish() {
+                if (isSocketResponse)
+                    this.cancel()
+                else
+                    orderAcceptedLiveData.postValue(Resource.Companion.error(null))
+            }
+        }.start()
+    }
+
+
+    fun acceptOrderSocket(
+        req: AcceptOrderSocketReq,
+        orderAccepted: MutableLiveData<Resource<String>>
+    ) {
+        object : SocketBoundResource<String?>(contextProviders, signalRService) {
+            override fun onInvokeSuccess(data: String?) {
+                Timber.e("onInvokeSuccess ${getEvent()}")
+            }
+
+            override fun onInvokeError(it: String?) {
+                orderAccepted.postValue(Resource.error(it))
+                Timber.e("it")
+            }
+
+            override fun getParameter(): Any = AcceptOrderModel().apply {
+                orderId = req.orderModel.id
+            }
+
+            override fun getEvent(): String = ACCEPT_ORDER_FROM_LIST_QUEUE
+        }
+
+    }
 
     private fun getCustomItems(items: List<OrderItemModel>?): List<CustomOrderItemHandler> {
         val mainList = mutableListOf<CustomOrderItemHandler>()
@@ -169,11 +229,6 @@ class OrderDetailsViewModel(
             itemsModel?.options?.let { finalList.addAll(it) }
             finalList
         }
-    }
-
-
-    fun getCourierWallet(): WalletValueRes? {
-        return walletRepo.getWalletValue().value?.data
     }
 
 }

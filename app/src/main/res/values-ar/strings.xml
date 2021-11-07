@@ -531,5 +531,6 @@
     <string name="serve_you">" خدمة"</string>
     <string name="send_package">أرسل غرض</string>
     <string name="anything">أى غرض</string>
+    <string name="cant_accept_for_wallet"> لا يمكنك قبول طلبات . محفظتك اقل من 100 ريال </string>
 
 </resources>

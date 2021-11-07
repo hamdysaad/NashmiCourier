@@ -71,6 +71,7 @@ open class SignalRService : KoinComponent {
     val userOrderDeliveredConfirmation by lazy { SingleLiveEvent<JsonObject?>() }
     val userOrderPaymentTypeUpdated by lazy { SingleLiveEvent<JsonObject?>() }
     val userOrderPaidConfirmation by lazy { SingleLiveEvent<JsonObject?>() }
+    val socketErrorHandler by lazy { SingleLiveEvent<String?>() }
 
 
     companion object {
@@ -121,9 +122,9 @@ open class SignalRService : KoinComponent {
 
         runBlocking(Dispatchers.IO) {
             GlobalScope.launch(Dispatchers.IO) {
-
                 if (hubConnection?.connectionState == HubConnectionState.DISCONNECTED)
                     return@launch
+
                 hubConnection?.invoke(event, parameters)?.doOnComplete {
                     onSuccess.invoke()
                 }?.doOnError {
@@ -134,6 +135,36 @@ open class SignalRService : KoinComponent {
                         )?.message
                     )
                 }?.subscribe()
+
+                if (isObjectNotReference(soketError)) {
+
+                    onError.invoke(
+                        Gson().fromJson(
+                            soketError,
+                            SocketErrorHandler::class.java
+                        )?.message
+                    )
+                    return@launch
+                }
+
+                if (!isConnected() || isUnauthorized(soketError)) {
+                    refreshToken(
+                        onSuccess = {
+                            GlobalScope.launch(Dispatchers.IO) { openSocket() }
+                        },
+                        onFailed = {
+                            onError.invoke(
+                                Gson().fromJson(
+                                    soketError,
+                                    SocketErrorHandler::class.java
+                                )?.message
+                            )
+                        }
+                    )
+                    return@launch
+                }
+
+
             }
         }
 

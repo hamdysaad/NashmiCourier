@@ -67,10 +67,6 @@ class MapOrderDetailsViewModel(
         orderRepo.callGerOrderDetails(it)
     }
 
-    /*ON DRIVER ACCEPT ORDER*/
-    fun onAcceptOrder(orderModel: OrderModel, isFromQueue: Boolean): LiveData<Resource<String?>> {
-       return orderRepo.acceptOrderSocket(AcceptOrderSocketReq(orderModel , isFromQueue))
-    }
 
     fun reset() {
         orderDismissedSocket.value = null

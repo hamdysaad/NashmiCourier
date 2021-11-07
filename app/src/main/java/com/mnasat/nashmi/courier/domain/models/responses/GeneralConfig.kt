@@ -52,8 +52,8 @@ class GeneralConfig {
     @SerializedName("FoodRestriction")
     var foodRestriction: Boolean? =  false
 
-    @SerializedName("EnableOrderCancelationForUser")
-    var enableCancel: Boolean? =  false
+   /* @SerializedName("EnableOrderCancelationForUser")
+    var enableCancel: Boolean? =  false*/
 
     @SerializedName("HotlineAppearance")
     var hotlineAppearance: Boolean? = true
