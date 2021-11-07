@@ -43,7 +43,7 @@ object MapHandler {
 
                 if (!isShgardiLatLngEmpty(pickupLatLng)) {
                     val markerOptions2 = ShgardiMarketOption().position(pickupLatLng)
-                    markerOptions2.title(activity.getString(R.string.pick_up))
+                    markerOptions2.title(activity.getString(R.string.store))
                     markerOptions2.icon(
                         if (orderModel?.orderType == OrderType.INTEGRATION)
                             R.drawable.bask
@@ -64,7 +64,7 @@ object MapHandler {
                     val markerOptions3 = ShgardiMarketOption().position(
                         dropOffLatLng
                     )
-                    markerOptions3.title(activity.getString(R.string.drop_off))
+                    markerOptions3.title(activity.getString(R.string.user))
                     markerOptions3.icon(
                         R.drawable.bitmap_user,
                         activity

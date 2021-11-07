@@ -125,12 +125,17 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
         orderProcessViewModel.orderModelLD.observe(this@NewOrderProcessActivity) {
             Timber.e("orderModelLD fired ${it.toString()}")
+
             if (checkOrderIsNull())
                 return@observe
 
-            if (map == null)
+            if (map != null)
+                addMarkersAndAnimate(it)
+            else
+            {
                 initMap()
-
+                addMarkersAndAnimate(it)
+            }
 
             handleChatUnreadMessages()
 
@@ -179,15 +184,14 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                 map?.uiSettingsIsRotateGesturesEnabled = false
                 map?.uiSettingsIsCompassEnabled(false)
 
-                addMarkersAndAnimate()
 
             }
 
         })
     }
 
-    private fun addMarkersAndAnimate() {
-        MapHandler.addMarkersAndAnimate(this@NewOrderProcessActivity, map, orderModel)
+    private fun addMarkersAndAnimate(orderModel: OrderModel?) {
+        MapHandler.addMarkersAndAnimate(this@NewOrderProcessActivity, map,orderModel)
     }
 
     override val layoutRes: Int

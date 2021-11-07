@@ -14,7 +14,6 @@ import base.shgardi.basestructure.image_url.imageIdentityURL
 import com.bumptech.glide.Glide
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity
 import com.mnasat.nashmi.courier.databinding.FragmentAcceptOrderBinding
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
@@ -27,10 +26,7 @@ import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.orderdetails.OrderDetailsViewModel
 import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderDetailsAdapter
-import com.mnasat.nashmi.courier.presentation.utiles.EXTRA_ORDER_ID
-import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID_LIST_QUEUE
-import com.mnasat.nashmi.courier.presentation.utiles.checkInternet
-import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.wallet.chargewallet.CourierChargeWalletActivity
 import kotlinx.android.synthetic.main.accept_order_details.*
 import kotlinx.android.synthetic.main.fragment_accept_order.*
@@ -151,13 +147,40 @@ class AcceptOrderFragment : BaseFragment() {
             }
         })
 
-        orderDetailsViewModel.canAcceptOrder.observe(viewLifecycleOwner, {
-            if (it.data == false)
-                DisallowedToAcceptOrderDialog().showDialog(requireActivity()) {
-                    CourierChargeWalletActivity.startChargeWallet(context)
+        orderDetailsViewModel.canAcceptOrderLiveData.observe(viewLifecycleOwner, {
+            when (it.status) {
+                Status.ERROR -> {
+                    hideDialogLoading()
+                    DisallowedToAcceptOrderDialog().showDialog(requireActivity()) {
+                        CourierChargeWalletActivity.startChargeWallet(context)
+                    }
                 }
+                Status.LOADING -> showDialogLoading()
+            }
         })
 
+        orderDetailsViewModel.orderAcceptedLiveData.observe(viewLifecycleOwner, {
+            when (it.status) {
+                Status.ERROR -> {
+                    hideDialogLoading()
+                    if (it.message != null)
+                        showErrorToast(requireActivity(), it.message.toString(), Toast.LENGTH_LONG)
+                    else
+                        showErrorToast(
+                            requireActivity(),
+                            getText(R.string.anErrorOccured).toString(),
+                            Toast.LENGTH_LONG
+                        )
+                }
+                Status.SUCCESS -> {
+                    hideDialogLoading()
+                    onOrderAccepted(it)
+                }
+                Status.LOADING -> showDialogLoading()
+            }
+        })
+
+        orderDetailsViewModel.socketErrorLiveData
     }
 
 
@@ -291,9 +314,7 @@ class AcceptOrderFragment : BaseFragment() {
     }
 
     private fun acceptOrder() {
-        orderDetailsViewModel.onAcceptOrder()?.observe(viewLifecycleOwner, {
-            onOrderAccepted(it)
-        })
+        orderDetailsViewModel.onAcceptOrder()
     }
 
 
@@ -381,7 +402,7 @@ class AcceptOrderFragment : BaseFragment() {
 
     private fun navigateToOrderProcess(orderId: String?) {
         val activity = requireActivity()
-        if(activity is MainActivity)
+        if (activity is MainActivity)
             activity.popStackThenNavigateToNewOrderProcess(orderId)
     }
 
