@@ -114,6 +114,8 @@ class NewOrderProcessViewModel(
 
         getOrderDetails(orderModelLD.value?.id)
 
+        channel.value = OrderProcessEvent.StoreNotConfirmedPickup
+
         signalRService.StoreNotConfirmedPickup.value = null
     }
 

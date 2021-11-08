@@ -113,6 +113,11 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                     is NewOrderProcessViewModel.OrderProcessEvent.HandleLoading -> {
                         if (event.isLoading) showDialogLoading() else hideDialogLoading()
                     }
+                    NewOrderProcessViewModel.OrderProcessEvent.StoreNotConfirmedPickup -> DialogHandler.showStoreReceiveDialog(this@NewOrderProcessActivity) {
+                        orderModel?.let { it1 ->
+                            orderProcessViewModel.invokePartnerUserConfirmed(it1)
+                        }
+                    }
                 }
             }
         }
@@ -351,15 +356,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                         this@NewOrderProcessActivity,
                         orderModel?.id
                     )
-                    return
-                }
-
-                if (orderModel?.orderType == OrderType.FOOD && orderModel?.isStoreConfirmedPickup == false) {
-                    DialogHandler.showStoreReceiveDialog(this@NewOrderProcessActivity) {
-                        orderModel?.let { it1 ->
-                            orderProcessViewModel.invokePartnerUserConfirmed(it1)
-                        }
-                    }
                     return
                 }
                 showConfirmDialogAndInvokeUpdateOrderStatus()
