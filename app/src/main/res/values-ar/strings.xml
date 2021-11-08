@@ -341,13 +341,13 @@
 
     <string-array name="arr_order_steps">
         <item>في الطريق الى المتجر</item>
-        <item>بانتظار استلام الطلب</item>
+        <item>@string/new_picking_up</item>
         <item>في الطريق الى العميل</item>
         <item>تم التوصيل</item>
     </string-array>
 
     <string-array name="btn_arr_order_steps">
-        <item>تغيير الحالة الى التقاط الطلب</item>
+        <item>@string/change_status_to_new_picking_up</item>
         <item>تغيير الحالة الى فى الطريق</item>
         <item>تغيير الحالة الى اكتمل التسليم</item>
         <item>اكتمل التسليم</item>
@@ -356,14 +356,14 @@
 
     <string-array name="arr_order_service_steps">
         <item>تم قبول الطلب</item>
-        <item>التقاط الطلب</item>
+        <item>@string/new_picking_up</item>
         <item>تقديم الخدمة للعميل</item>
         <item>اكتمل التسليم</item>
     </string-array>
 
 
     <string-array name="btn_arr_order_service_steps">
-        <item>تغيير الحالة الى التقاط الطلب</item>
+        <item>@string/change_status_to_new_picking_up</item>
         <item>تغيير الحالة الى فى الطريق</item>
         <item>تغيير الحالة الى اكتمل التسليم</item>
         <item>اكتمل التسليم</item>
@@ -532,5 +532,7 @@
     <string name="send_package">أرسل غرض</string>
     <string name="anything">أى غرض</string>
     <string name="cant_accept_for_wallet"> لا يمكنك قبول طلبات . محفظتك اقل من 100 ريال </string>
+    <string name="new_picking_up">وصلت للمتجر</string>
+    <string name="change_status_to_new_picking_up">تغيير الى وصلت للمتجر</string>
 
 </resources>
