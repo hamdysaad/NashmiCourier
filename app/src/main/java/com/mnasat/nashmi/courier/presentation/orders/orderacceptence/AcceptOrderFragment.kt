@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.core.view.isVisible
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
@@ -240,6 +241,17 @@ class AcceptOrderFragment : BaseFragment() {
         tvProductsCount?.text =
             (orderModel.items?.size!! + orderModel.extraItems?.size!!).toString()
                 .plus(" ").plus(getText(R.string.items).toString())
+
+        acceptBinding.orderDetailsContainer.apply {
+            llDistanceTo.isVisible = orderModel.orderType in listOf(OrderType.GROCERY, OrderType.SERVE, OrderType.PHARMACY)
+            llDistanceFromTo.isVisible = orderModel.orderType !in listOf(OrderType.GROCERY, OrderType.SERVE, OrderType.PHARMACY)
+
+            tvOrderNearest.isVisible = orderModel.orderType in listOf(OrderType.GROCERY, OrderType.PHARMACY)
+
+            if(orderModel.orderType == OrderType.GROCERY) tvOrderNearest.text  = requireContext().getString(R.string.order_from_nearest_gorcery)
+
+        }
+
     }
 
     private fun hidePickUpDistance() {
