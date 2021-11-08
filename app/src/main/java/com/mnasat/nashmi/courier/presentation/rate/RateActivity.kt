@@ -4,23 +4,20 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
-import androidx.core.widget.doOnTextChanged
-import androidx.lifecycle.Observer
 import base.shgardi.basestructure.utils.ToastUtils
-import base.shgardi.basestructure.utils.doToast
 import com.bumptech.glide.Glide
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityRateBinding
-import com.mnasat.nashmi.courier.domain.models.requests.RateUserRequest
+import com.mnasat.nashmi.courier.domain.models.requests.RateBody
+import com.mnasat.nashmi.courier.domain.models.requests.RatedUser
 import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
-import com.mnasat.nashmi.courier.presentation.models.RateInfo
+import com.mnasat.nashmi.courier.presentation.models.ShgardiUserType
 import com.mnasat.nashmi.courier.presentation.utiles.ORDER_DETAILS
 import org.koin.androidx.viewmodel.ext.android.viewModel
-import javax.annotation.meta.When
 
 open class RateActivity : CourierAppBaseActivity<ActivityRateBinding>() {
 
@@ -93,16 +90,16 @@ open class RateActivity : CourierAppBaseActivity<ActivityRateBinding>() {
     }
 
     private fun submitRate() {
-        val rateUserModel =
-            RateUserRequest()
-        rateUserModel.let {
-            it.value = binding?.includeRateDriver?.driverRateBar?.stars?.toDouble()?.div(2) ?: 5.0
-            it.comment = binding?.includeRateDriver?.editTextSahre?.text.toString()
-            it.orderId = orderModel?.id
-            it.userId = orderModel?.buyerInfo?.id
-        }.apply {
-            mainActivityViewModel.rateUser(rateUserModel)
-        }
+        mainActivityViewModel.rateUser(RateBody().apply {
+            orderId = orderModel?.id ?: ""
+
+            ratedUsers.add(RatedUser().apply {
+                comment = binding?.includeRateDriver?.editTextSahre?.text.toString()
+                value = binding?.includeRateDriver?.driverRateBar?.stars?.toDouble()?.div(2) ?: 5.0
+                ratedUserId = orderModel?.buyerInfo?.id ?: ""
+                ratedUserTypeId = ShgardiUserType.USER
+            })
+        })
     }
 
     private fun validate(): Boolean {

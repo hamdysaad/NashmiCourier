@@ -81,7 +81,7 @@ interface ApiServices {
     ): Deferred<Response<CancellationReasonResponse>>
 
     @POST(ApiUrlsConstants.RATE)
-    fun rateUserAsync(@Body rateUserRequest: RateUserRequest): Deferred<Response<RateUserResponse>>
+    fun rateUserAsync(@Body rateUserRequest: RateBody): Deferred<Response<RateUserResponse>>
 
     @GET(ApiUrlsConstants.LAST_UNRATED_ORDER)
     fun getLastUnratedOrderAsync(): Deferred<Response<LastUnratedResponse>>

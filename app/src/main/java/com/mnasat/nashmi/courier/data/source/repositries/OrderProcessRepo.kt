@@ -2,7 +2,7 @@ package com.mnasat.nashmi.courier.data.source.repositries
 
 import com.mnasat.nashmi.courier.presentation.ResponseListener
 import com.mnasat.nashmi.courier.data.remote.ApiManager
-import com.mnasat.nashmi.courier.domain.models.requests.RateUserRequest
+import com.mnasat.nashmi.courier.domain.models.requests.RateBody
 import com.mnasat.nashmi.courier.presentation.utiles.TIMEOUT
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.withTimeout
@@ -14,10 +14,10 @@ import javax.net.ssl.SSLHandshakeException
 
 class OrderProcessRepo() {
 
-    suspend fun rateUser(rateUserRequest: RateUserRequest, responseListener: ResponseListener) {
+    suspend fun rateUser(body: RateBody, responseListener: ResponseListener) {
         try {
             withTimeout(TIMEOUT) {
-                val result = ApiManager().networkInterface.rateUserAsync(rateUserRequest).await()
+                val result = ApiManager().networkInterface.rateUserAsync(body).await()
                 when {
                     result.code() == 200 -> responseListener.onSuccess(result)
                     result.code() == 500 || result.code() == 400 -> responseListener.onFailure()
