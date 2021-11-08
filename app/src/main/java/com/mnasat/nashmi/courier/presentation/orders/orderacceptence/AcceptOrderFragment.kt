@@ -187,6 +187,7 @@ class AcceptOrderFragment : BaseFragment() {
 
     private fun displayReceivedOrder(orderModel: OrderModel?) {
         sheetBehavior = BottomSheetBehavior.from(orderItemsContainer)
+        sheetBehavior?.isDraggable = false
         setUIData(orderModel)
         updateMap()
     }
@@ -243,12 +244,22 @@ class AcceptOrderFragment : BaseFragment() {
                 .plus(" ").plus(getText(R.string.items).toString())
 
         acceptBinding.orderDetailsContainer.apply {
-            llDistanceTo.isVisible = orderModel.orderType in listOf(OrderType.GROCERY, OrderType.SERVE, OrderType.PHARMACY)
-            llDistanceFromTo.isVisible = orderModel.orderType !in listOf(OrderType.GROCERY, OrderType.SERVE, OrderType.PHARMACY)
+            llDistanceTo.isVisible = orderModel.orderType in listOf(
+                OrderType.GROCERY,
+                OrderType.SERVE,
+                OrderType.PHARMACY
+            )
+            llDistanceFromTo.isVisible = orderModel.orderType !in listOf(
+                OrderType.GROCERY,
+                OrderType.SERVE,
+                OrderType.PHARMACY
+            )
 
-            tvOrderNearest.isVisible = orderModel.orderType in listOf(OrderType.GROCERY, OrderType.PHARMACY)
+            tvOrderNearest.isVisible =
+                orderModel.orderType in listOf(OrderType.GROCERY, OrderType.PHARMACY)
 
-            if(orderModel.orderType == OrderType.GROCERY) tvOrderNearest.text  = requireContext().getString(R.string.order_from_nearest_gorcery)
+            if (orderModel.orderType == OrderType.GROCERY) tvOrderNearest.text =
+                requireContext().getString(R.string.order_from_nearest_gorcery)
 
         }
 
