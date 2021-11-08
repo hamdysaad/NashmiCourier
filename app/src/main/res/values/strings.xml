@@ -285,29 +285,31 @@
     <string name="SAR">SAR</string>
     <string-array name="arr_order_steps" tools:ignore="ExtraTranslation">
         <item>Order Accepted</item>
-        <item>Picking up the order</item>
+        <item>@string/new_picking_up</item>
         <item>On the way</item>
         <item>Completed delivery</item>
     </string-array>
     <string-array name="btn_arr_order_steps">
-        <item>Change status to picking up order</item>
+        <item>@string/change_status_to_new_picking_up</item>
         <item>Change status to on the way</item>
         <item>Change status to completing delivery</item>
         <item>Completed delivery</item>
     </string-array>
     <string-array name="arr_order_service_steps">
         <item>Order Accepted</item>
-        <item>Picking up the order</item>
+        <item>@string/new_picking_up</item>
         <item>Serving client</item>
         <item>Completed delivery</item>
     </string-array>
     <string-array name="btn_arr_order_service_steps">
-        <item>Change status to picking up order</item>
+        <item>@string/change_status_to_new_picking_up</item>
         <item>Change status to on the way</item>
         <item>Change status to completing delivery</item>
         <item>Completed delivery</item>
     </string-array>
     <string name="bank_currency">Currency</string>
+    <string name="new_picking_up">Store Arrived</string>
+    <string name="change_status_to_new_picking_up">Change status to Store Arrived</string>
     <string name="dummy_bank">&quot;NCB &quot;</string>
     <string name="cannot_delete_primary_account">Cannot delete primary account</string>
     <string name="account_details_will_be_deleted">Account Details will be deleted</string>

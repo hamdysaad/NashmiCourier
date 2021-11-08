@@ -153,6 +153,7 @@ fun placeCustomMarkerOnMap(location: LatLng, type: Int, map: GoogleMap, activity
     markerOptions.icon(BitmapDescriptorFactory.fromResource(icon))
     val marker = map.addMarker(markerOptions)
     marker.tag = markerTag
+
         map.animateCamera(CameraUpdateFactory.newLatLngZoom(location, 15f))
 
     if (type != 1)

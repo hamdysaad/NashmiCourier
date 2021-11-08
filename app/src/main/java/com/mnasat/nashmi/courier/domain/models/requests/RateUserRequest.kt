@@ -1,25 +1,15 @@
 package com.mnasat.nashmi.courier.domain.models.requests
 
-import android.os.Parcelable
-import com.google.gson.annotations.Expose
-import com.google.gson.annotations.SerializedName
-import kotlinx.android.parcel.Parcelize
+import com.mnasat.nashmi.courier.presentation.models.ShgardiUserType
 
-@Parcelize
-class RateUserRequest(
-    @SerializedName("orderId")
-    @Expose
-    var orderId: String? = null,
+data class RateBody(
+    var orderId: String = "",
+    var ratedUsers: MutableList<RatedUser> = mutableListOf()
+)
 
-    @SerializedName("value")
-    @Expose
-    var value: Double? = null,
-
-    @SerializedName("comment")
-    @Expose
-    var comment: String? = null,
-
-    @SerializedName("orderUserId")
-    @Expose
-    var userId: String? = null
-) : Parcelable
+data class RatedUser(
+    var comment: String="",
+    var ratedUserId: String="",
+    var ratedUserTypeId: Int= ShgardiUserType.USER,
+    var value: Double=0.0
+)

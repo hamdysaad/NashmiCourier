@@ -5,6 +5,7 @@ import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import com.mnasat.nashmi.courier.domain.models.responses.LastUnratedOrder
+import com.mnasat.nashmi.courier.presentation.models.BuyerInfoModel
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.ORDER_DETAILS
 
@@ -18,9 +19,11 @@ class LastUnratedOrderActivity : RateActivity() {
         orderModel = OrderModel().apply {
             id = lastUnRatedOrder?.orderId
             orderNumber = lastUnRatedOrder?.orderNumber
-            buyerInfo?.id = lastUnRatedOrder?.userId
-            buyerInfo?.fullName = lastUnRatedOrder?.userName
-            buyerInfo?.profilePictureUrl = lastUnRatedOrder?.userProfilePictureUrl
+            buyerInfo = BuyerInfoModel(
+                id = lastUnRatedOrder?.userId,
+                fullName = lastUnRatedOrder?.userName,
+                profilePictureUrl = lastUnRatedOrder?.userProfilePictureUrl
+            )
         }
 
     }
