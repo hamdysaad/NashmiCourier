@@ -56,6 +56,8 @@ class OrderDetailsViewModel(
 
     var orderedCanceled = signalRService.orderedCanceled
 
+    var driverAcceptedOrder = signalRService.driverAcceptedOrder
+
     fun fetchOrder(orderId: String) {
         orderDetailsRequest.value = orderId
     }
@@ -122,13 +124,14 @@ class OrderDetailsViewModel(
                             orderRepo.acceptOrderSocket(AcceptOrderSocketReq(orderDetails!!, true))
                         }
                     } else
-                        orderAcceptedLiveData.postValue(Resource.error(null))
+                        canAcceptOrderLiveData.postValue(Resource.error(null))
                 } else if (it.status == Status.ERROR)
-                    orderAcceptedLiveData.postValue(Resource.error(null))
+                    canAcceptOrderLiveData.postValue(Resource.error(null))
             }
         }
 
-        signalRService.driverAcceptedOrder.observeForever {
+        driverAcceptedOrder.observeForever {
+            it?: return@observeForever
             isSocketResponse = true
             orderAcceptedLiveData.postValue(Resource(Status.SUCCESS, orderDetails?.id))
         }
@@ -141,7 +144,7 @@ class OrderDetailsViewModel(
 
 
     private fun startTimer() {
-        object : CountDownTimer(3000, 1000) {
+        object : CountDownTimer(1000*2000, 1000) {
             override fun onTick(p0: Long) {
                 Timber.e("onTick p0 = $p0")
                 if (isSocketResponse)
@@ -215,4 +218,10 @@ class OrderDetailsViewModel(
         }
     }
 
+
+    override fun onCleared() {
+        super.onCleared()
+        driverAcceptedOrder.value = null
+        signalRService.driverAcceptedOrder.value = null
+    }
 }

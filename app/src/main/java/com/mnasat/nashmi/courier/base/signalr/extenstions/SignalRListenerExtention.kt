@@ -119,7 +119,7 @@ private fun SignalRService.driverAcceptedOrder() {
 
     subscribe<Boolean?>(SocketMethodListener.DRIVER_ACCEPTED_ORDER.method, Action1 {
 
-        Timber.e("DRIVER_ACCEPTED_ORDER listener=$it")
+        Timber.e("$SOCKET_TAG DRIVER_ACCEPTED_ORDER listener=$it")
 
         try {
             driverAcceptedOrder.postValue(Resource.success(it))
@@ -149,14 +149,14 @@ private fun SignalRService.orderStatusUpdated() {
 
 private fun SignalRService.orderHitMap() {
     subscribe<JsonObject>(SocketMethodListener.ORDERS_HIT_MAP.method, Action1 {
-        Timber.e("ORDERS_HIT_MAP listener = $it")
+        Timber.e("$SOCKET_TAG ORDERS_HIT_MAP listener = $it")
         orderHitMap.onNext(it)
     })
 }
 
 private fun SignalRService.orderDecline() {
     subscribe<JsonObject>(SocketMethodListener.ORDER_DECLINED.method, Action1 {
-        Timber.e("ORDER_DECLINED listener = $it")
+        Timber.e("$SOCKET_TAG ORDER_DECLINED listener = $it")
         orderDecline.onNext(it)
     })
 }
@@ -255,7 +255,7 @@ private fun SignalRService.invoiceIssued() {
 
 private fun SignalRService.invoiceIssuedUpdated() {
     subscribe<JsonObject>(SocketMethodListener.INVOICE_ISSUED_UPDATED.method, Action1 {
-        Timber.e("INVOICE_ISSUED_UPDATED listener = $it")
+        Timber.e(" $SOCKET_TAG INVOICE_ISSUED_UPDATED listener = $it")
         invoiceIssuedUpdated.onNext(it)
     })
 }
@@ -277,14 +277,14 @@ private fun SignalRService.closeOrderBySystem() {
 
 private fun SignalRService.orderReassignedBySupport() {
     subscribe<JsonObject>(SocketMethodListener.ORDER_REASSIGNED_BY_SUPPORT.method, Action1 {
-        Timber.e("ORDER_REASSIGNED_BY_SUPPORT listener = $it")
+        Timber.e("$SOCKET_TAG ORDER_REASSIGNED_BY_SUPPORT listener = $it")
         orderReassignedBySupport.onNext(it)
     })
 }
 
 private fun SignalRService.receiveListQueue() {
     subscribe<JsonObject>(SocketMethodListener.RECEIVE_LIST_QUEUE.method, Action1 {
-        Timber.e("RECEIVE_LIST_QUEUE listener = $it")
+        Timber.e("$SOCKET_TAG RECEIVE_LIST_QUEUE listener = $it")
         receiveListQueue.onNext(it)
     })
 }
