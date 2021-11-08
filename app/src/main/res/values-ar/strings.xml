@@ -226,7 +226,7 @@
     <string name="cancel">الغاء</string>
     <string name="password">الرقم السرى</string>
     <string name="gender">النوع</string>
-    <string name="video_tutorial">فيديو تعليمي</string>
+    <string name="video_tutorial">طريقة الاستخدام</string>
     <string name="swipe_to_cancel">اسحب للإلغاء</string>
     <string name="hold_to_record">اضغط مع الاستمرار للتسجيل</string>
     <string name="request_compensation">طلب تعويض</string>
