@@ -43,7 +43,6 @@ class RunningOrderViewModel(signalRService: SignalRService, val repo: MainFragme
                     if (data is GetRunningOrdersResponse) {
                        val currentRunningOrders =
                             checkOrdersData(data.response) as MutableList<RunningOrdersResponse>
-
                             runningOrdersLiveData.postValue(Resource.success(currentRunningOrders))
                     } else
                         runningOrdersLiveData.postValue(Resource.success(null))

@@ -229,6 +229,8 @@ else
 
 
 val EXTRA_ORDER_ID: String = "extra_order_id"
+val EXTRA_ORDER_TYPE: String = "extra_order_type"
+val EXTRA_ORDER_STATUES: String = "extra_order_statues"
 
 
 const val NOTIFICATION_ACTIVITY_REQUEST_CODE = 9999

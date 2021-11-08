@@ -63,7 +63,7 @@ class CancelOrderDialog : CancellationReasonAdapter.OrderCancelReasonClickListen
                 }
             }
             reasons = result!!.response
-            recyclerView = dialog.findViewById(R.id.rv_reasons_cancel_order_dialog)!!
+            recyclerView = dialog.findViewById(R.id.rv_reasons_cancel_order)!!
             recyclerView.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(context)
             mAdapter = CancellationReasonAdapter(this@CancelOrderDialog, reasons, context)
             recyclerView.adapter = mAdapter

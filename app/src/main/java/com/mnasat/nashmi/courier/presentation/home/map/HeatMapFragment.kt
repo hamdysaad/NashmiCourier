@@ -72,11 +72,9 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
                     currentLatLng?.longitude!!
                 ), 13f
             )
-        }
-        catch (e:Exception){
+        } catch (e: Exception) {
 
         }
-
     }
 
     private fun addMarker(location: ShgardiLatLng?, title: String, icon: Int) {
@@ -87,6 +85,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
         marker.title(title)
         marker.icon(icon, requireActivity())
         try {
+            map?.clear()
             map?.addMarker(marker)
         } catch (e: Exception) {
         }
@@ -97,9 +96,11 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
         if (ordersPoints.isEmpty())
             return
         try {
-               map?.drawHitmap(this.ordersPoints.values.toList()  as? ArrayList<ShgardiLatLng>?: return)
+            map?.drawHitmap(
+                this.ordersPoints.values.toList() as? ArrayList<ShgardiLatLng> ?: return
+            )
         } catch (e: Exception) {
-            Timber.d("xc",e.toString())
+            Timber.d("xc", e.toString())
         }
     }
 
@@ -111,21 +112,20 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
 
     private fun addObservers() {
         orderDetailsViewModel.getHeatMapLiveData.observe(viewLifecycleOwner, { nearestHeatPoints ->
-            when(nearestHeatPoints.status)
-            {
-                LOADING ->{}
-                    //showDialogLoading()
-                SUCCESS ->
-                {
+            when (nearestHeatPoints.status) {
+                LOADING -> {
+                }
+                //showDialogLoading()
+                SUCCESS -> {
                     hideDialogLoading()
                     ordersPoints = nearestHeatPoints.data!!
                     drawHeatMap(ordersPoints)
                 }
-                ERROR ->
-                {
+                ERROR -> {
                     hideDialogLoading()
                     nearestHeatPoints.dataLayerError?.getMessage(context)?.let {
-                        doToast(requireContext(),
+                        doToast(
+                            requireContext(),
                             it
                         )
                     }
@@ -134,7 +134,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
             }
         })
 
-        orderDetailsViewModel.addedToHeatMapLiveData.observe(viewLifecycleOwner,{ heatMapPoint->
+        orderDetailsViewModel.addedToHeatMapLiveData.observe(viewLifecycleOwner, { heatMapPoint ->
             addPointToHeatMap(heatMapPoint)
         })
 
@@ -142,7 +142,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
 
     private fun addPointToHeatMap(heatMapPoint: MutableMap<String, LatLng>?) {
         heatMapPoint?.map {
-            ordersPoints.put(it.key,ShgardiLatLng(it.value.latitude,it.value.longitude))
+            ordersPoints.put(it.key, ShgardiLatLng(it.value.latitude, it.value.longitude))
         }
         drawHeatMap(ordersPoints)
     }
@@ -150,13 +150,13 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
 
     private fun updateMap() {
         try {
-                map?.clear()
-                base.shgardi.basestructure.utils.PolygonUtils.drawPolygonsGeometryMap(
-                    requireContext(),
-                    map ?: return,
-                    base.shgardi.basestructure.utils.PolygonUtils.geometries
-                )
-                drawHeatMap(ordersPoints)
+            map?.clear()
+            base.shgardi.basestructure.utils.PolygonUtils.drawPolygonsGeometryMap(
+                requireContext(),
+                map ?: return,
+                base.shgardi.basestructure.utils.PolygonUtils.geometries
+            )
+            drawHeatMap(ordersPoints)
         } catch (ex: Exception) {
             ex.printStackTrace()
         }

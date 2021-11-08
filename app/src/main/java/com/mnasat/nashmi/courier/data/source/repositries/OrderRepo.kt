@@ -33,7 +33,6 @@ class OrderRepo(
     fun callGerOrderDetails(it: String): LiveData<Resource<OrderModel?>> {
 
         val liveData = MutableLiveData<Resource<OrderModel?>>()
-        val acceptOrderLiveData = MutableLiveData<Resource<String?>>()
 
         val map = HashMap<String, Any>()
 

@@ -7,6 +7,7 @@ import androidx.core.view.isVisible
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
+import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ItemQueueOrderBinding
 import com.mnasat.nashmi.courier.presentation.base.AppBaseRVAdapter
@@ -14,6 +15,7 @@ import com.mnasat.nashmi.courier.presentation.base.BaseRVAdapter
 import com.mnasat.nashmi.courier.presentation.home.map.LocationDeterminedLaterDialog
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderType
+import com.mnasat.nashmi.courier.presentation.utiles.loadImage
 import kotlinx.android.synthetic.main.item_queue_order.view.*
 import kotlinx.android.synthetic.main.order_payment_info.view.*
 
@@ -69,7 +71,11 @@ class OrderPanelAdapter(
                 ll_integration_determined_later.visibility = View.VISIBLE
             }
 
-            tvUserName.text = mContext.getString(R.string.client)
+            tvUserName.text =
+                item?.buyerInfo?.fullName ?: mContext.getString(R.string.customer_name)
+
+            if (item?.buyerInfo?.profilePictureUrl != null)
+                loadImage(tvUserImage, item?.buyerInfo?.profilePictureUrl)
 
             tvDistanceFromStoreToClient.text = item?.getFromStoreToClientDistanceFormat()
 

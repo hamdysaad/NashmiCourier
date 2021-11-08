@@ -184,6 +184,7 @@
         <activity android:name=".presentation.authentications.CourierCreatePasswordActivity" />
         <activity android:name=".presentation.authentications.forgetpassword.CourierForgetPasswordActivity" />
         <activity android:name=".presentation.authentications.forgetpassword.CourierVerifyForgetPassword" />
+        <activity android:name=".clean.presentation.order_process.CancellationOrderActivity" />
         <activity
             android:name=".presentation.authentications.login.CourierLoginWithPasswordActivity"
             android:windowSoftInputMode="adjustResize" />

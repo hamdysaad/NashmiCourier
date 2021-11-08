@@ -32,14 +32,14 @@
         android:layout_marginTop="10dp"
         android:layout_marginBottom="10dp"
         android:src="@drawable/ic_order_cancel"
-        app:layout_constraintBottom_toTopOf="@+id/rv_reasons_cancel_order_dialog"
+        app:layout_constraintBottom_toTopOf="@+id/rv_reasons_cancel_order"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.497"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tvTitleCancelOrder" />
 
     <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rv_reasons_cancel_order_dialog"
+        android:id="@+id/rv_reasons_cancel_order"
         android:layout_width="match_parent"
         android:layout_height="150dp"
         android:layout_marginBottom="15dp"
@@ -64,9 +64,9 @@
         android:textAllCaps="false"
         android:textColor="@color/white"
         app:layout_constraintBottom_toTopOf="@+id/btn_cancel_dialog_reasons"
-        app:layout_constraintEnd_toEndOf="@id/rv_reasons_cancel_order_dialog"
-        app:layout_constraintStart_toStartOf="@id/rv_reasons_cancel_order_dialog"
-        app:layout_constraintTop_toBottomOf="@id/rv_reasons_cancel_order_dialog" />
+        app:layout_constraintEnd_toEndOf="@id/rv_reasons_cancel_order"
+        app:layout_constraintStart_toStartOf="@id/rv_reasons_cancel_order"
+        app:layout_constraintTop_toBottomOf="@id/rv_reasons_cancel_order" />
 
     <Button
         android:id="@+id/btn_cancel_dialog_reasons"

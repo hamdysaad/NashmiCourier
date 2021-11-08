@@ -716,7 +716,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
 
     private fun getOrderDetails() {
 
-        orderDetailsViewModel.orderDetailsRes.observe(viewLifecycleOwner, Observer {
+        orderDetailsViewModel.orderDetailsResult.observe(viewLifecycleOwner, Observer {
             hideDialogLoading()
 
             when (it.status) {
@@ -759,15 +759,15 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
 
-        orderDetailsViewModel.getOrderModel()
+       // orderDetailsViewModel.getOrderModel()
 
         when (requestCode) {
-            REQUEST_CALL_PERMISSIONS -> orderDetailsViewModel.getOrderModel()?.buyerInfo?.phoneNumber?.let {
-                call(
-                    requireActivity(),
-                    it
-                )
-            }
+//            REQUEST_CALL_PERMISSIONS -> orderDetailsViewModel.getOrderModel()?.buyerInfo?.phoneNumber?.let {
+//                call(
+//                    requireActivity(),
+//                    it
+//                )
+//            }
 //            REQUEST_EXTERNAL_STORE -> askForCameraPermissionInFragment(requireActivity(), this@ChatFragment)
 //            REQUEST_CAMERA_PERMISSION -> EasyImage.openCameraForImage(this@ChatFragment, 0)
             REQUEST_RECORD_AUDIO_PERMISSION -> RecordHelper.permissionToRecordAccepted =

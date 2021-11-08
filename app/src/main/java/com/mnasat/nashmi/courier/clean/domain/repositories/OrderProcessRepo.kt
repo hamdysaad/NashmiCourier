@@ -2,10 +2,7 @@ package com.mnasat.nashmi.courier.clean.domain.repositories
 
 import base.shgardi.basestructure.data_layer.Resource
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
-import com.mnasat.nashmi.courier.presentation.models.OrderModel
-import com.mnasat.nashmi.courier.presentation.models.ShowPartnerConfirmedModel
-import com.mnasat.nashmi.courier.presentation.models.ShowUserConfirmedModel
-import com.mnasat.nashmi.courier.presentation.models.UpdateOrderStatusModel
+import com.mnasat.nashmi.courier.presentation.models.*
 
 interface OrderProcessRepo {
 
@@ -27,4 +24,7 @@ interface OrderProcessRepo {
         it: ShowUserConfirmedModel,
         callback: ((Resource<Boolean?>) -> Unit)? = null
     )
+
+    fun getCancelReasons(orderType: Int, orderStatues: Int, callback: ((Resource<MutableList<OrderCancelReason>>) -> Unit)? = null)
+
 }

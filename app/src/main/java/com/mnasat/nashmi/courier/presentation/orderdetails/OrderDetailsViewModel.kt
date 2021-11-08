@@ -4,20 +4,16 @@ import android.os.Build
 import android.os.CountDownTimer
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.Transformations
 import androidx.lifecycle.ViewModel
-import base.shgardi.basestructure.App_base.WalletValueRes
 import base.shgardi.basestructure.data_layer.ContextProviders
 import base.shgardi.basestructure.data_layer.DataLayerError
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLayer
 import base.shgardi.basestructure.wallet.WalletRepo
-import com.google.gson.Gson
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.base.signalr.SocketBoundResource
-import com.mnasat.nashmi.courier.base.signalr.SocketErrorHandler
 import com.mnasat.nashmi.courier.data.source.repositries.OrderRepo
 import com.mnasat.nashmi.courier.domain.models.requests.AcceptOrderSocketReq
 import com.mnasat.nashmi.courier.domain.models.responses.AcceptOrderModel
@@ -41,12 +37,13 @@ class OrderDetailsViewModel(
     val contextProviders: ContextProviders
 ) : ViewModel() {
 
-
-    val orderDetailsRequest = MutableLiveData<String>()
+    val orderDetailsRequest = MutableLiveData<String?>()
     val orderDetailsResult = MutableLiveData<Resource<OrderModel>>()
-    val canAcceptOrderLiveData = MutableLiveData<Resource<Int>>()
-    val orderAcceptedLiveData = MutableLiveData<Resource<String>>()
+    val canAcceptOrderLiveData = SingleLiveEvent<Resource<Int>>()
+    val orderAcceptedLiveData = SingleLiveEvent<Resource<String>>()
+    val socketErrorLiveData = SingleLiveEvent<String>()
     var isSocketResponse: Boolean = false
+
 
     //On Order Dismiss
     val orderDismissedSocket = signalRService.orderDismissed
@@ -59,32 +56,8 @@ class OrderDetailsViewModel(
 
     var orderedCanceled = signalRService.orderedCanceled
 
-
-    val socketErrorLiveData = signalRService.soketError
-
-
-    val orderDetailsRes = Transformations.switchMap(orderDetailsRequest) {
-        orderRepo.callGerOrderDetails(it)
-    }
-
-    init {
-        signalRService.driverAcceptedOrder.observeForever {
-            isSocketResponse = true
-            orderAcceptedLiveData.postValue(Resource(Status.SUCCESS, orderDetails?.id))
-        }
-
-        signalRService.socketErrorHandler.observeForever {
-            isSocketResponse = true
-            orderAcceptedLiveData.postValue(Resource.Companion.error(it))
-        }
-    }
-
     fun fetchOrder(orderId: String) {
         orderDetailsRequest.value = orderId
-    }
-
-    fun getOrderModel(): OrderModel? {
-        return orderDetailsRes.value?.data
     }
 
     var orderDetails: OrderModel? = null
@@ -136,6 +109,7 @@ class OrderDetailsViewModel(
     /*ON DRIVER ACCEPT ORDER*/
     fun onAcceptOrder() {
         isSocketResponse = false
+        socketErrorLiveData.postValue(null)
         canAcceptOrderLiveData.postValue(Resource.loading(null))
         runBlocking {
             walletRepo.getWalletValue().observeForever {
@@ -151,13 +125,23 @@ class OrderDetailsViewModel(
                         orderAcceptedLiveData.postValue(Resource.error(null))
                 } else if (it.status == Status.ERROR)
                     orderAcceptedLiveData.postValue(Resource.error(null))
-
             }
+        }
+
+        signalRService.driverAcceptedOrder.observeForever {
+            isSocketResponse = true
+            orderAcceptedLiveData.postValue(Resource(Status.SUCCESS, orderDetails?.id))
+        }
+
+        signalRService.socketErrorHandler.observeForever {
+            isSocketResponse = true
+            socketErrorLiveData.postValue(it)
         }
     }
 
-    private fun startTimer(){
-        object : CountDownTimer(10000,1000) {
+
+    private fun startTimer() {
+        object : CountDownTimer(3000, 1000) {
             override fun onTick(p0: Long) {
                 Timber.e("onTick p0 = $p0")
                 if (isSocketResponse)
@@ -168,7 +152,7 @@ class OrderDetailsViewModel(
                 if (isSocketResponse)
                     this.cancel()
                 else
-                    orderAcceptedLiveData.postValue(Resource.Companion.error(null))
+                    orderAcceptedLiveData.postValue(Resource(Status.SUCCESS, orderDetails?.id))
             }
         }.start()
     }

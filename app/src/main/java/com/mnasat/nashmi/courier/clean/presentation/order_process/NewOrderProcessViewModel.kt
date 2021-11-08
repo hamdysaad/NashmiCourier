@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.clean.presentation.order_process
 
+import android.util.Log
 import androidx.lifecycle.*
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
@@ -15,6 +16,7 @@ import com.mnasat.nashmi.courier.clean.domain.useCases.*
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
+import com.mnasat.nashmi.courier.presentation.utiles.SingleLiveEvent
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import timber.log.Timber
@@ -44,10 +46,15 @@ class NewOrderProcessViewModel(
     private val isStoreCanceled = signalRService.storeOrderCanceled.distinctUntilChanged()
     private val closeOrderBySystem = signalRService.closeOrderBySystem.distinctUntilChanged()
     private val isPaidConfirmation = signalRService.userOrderPaidConfirmation.distinctUntilChanged()
-    private val paymentMethodUpdated = signalRService.userOrderPaymentTypeUpdated.distinctUntilChanged()
-    private val userOrderDelivered = signalRService.userOrderDeliveredConfirmation.distinctUntilChanged()
+    private val paymentMethodUpdated =
+        signalRService.userOrderPaymentTypeUpdated.distinctUntilChanged()
+    private val userOrderDelivered =
+        signalRService.userOrderDeliveredConfirmation.distinctUntilChanged()
+
+     val socketErrorHandler = signalRService.socketErrorHandler.distinctUntilChanged()
 
     val orderModelLD = MutableLiveData<OrderModel?>()
+    val cancelOrderReasonLiveData = MutableLiveData<Resource<MutableList<OrderCancelReason>?>>()
 
     val channel = MutableStateFlow<OrderProcessEvent>(OrderProcessEvent.HandleLoading(true))
 
@@ -125,7 +132,7 @@ class NewOrderProcessViewModel(
 
         if (!isSameOrder) return@Observer
 
-        getOrderDetails(orderModelLD?.value?.id)
+        getOrderDetails(orderModelLD.value?.id)
 
         signalRService.orderDropOffUpdated.value = null
     }
@@ -157,8 +164,18 @@ class NewOrderProcessViewModel(
         signalRService.storeOrderCanceled.value = null
     }
 
-    init {
+    private val socketErrorObserver = Observer<String?> {
+        it ?: return@Observer
+        Timber.e("NewOrderProcessViewModel fired socketErrorObserver $it")
+        if (orderModelLD.value?.id == it.orEmpty()) {
+            cancelOrderTimerJob.cancel()
+            handleLoading(false)
+            channel.value = OrderProcessEvent.SocketError(it)
+        }
+        signalRService.socketErrorHandler.value = null
+    }
 
+    init {
 
         storePickupConfirmationListener.observeForever(storePickupConfirmationObserver)
         isPaidConfirmation.observeForever(userPaidConfirmationObserver)
@@ -171,8 +188,7 @@ class NewOrderProcessViewModel(
         isOrderCanceled.observeForever(orderCanceledObserver)
         isStoreCanceled.observeForever(orderCanceledObserver)
         closeOrderBySystem.observeForever(orderCanceledObserver)
-
-
+        socketErrorHandler.observeForever(socketErrorObserver)
     }
 
     fun invokePartnerUserConfirmed(order: OrderModel) =
@@ -196,6 +212,17 @@ class NewOrderProcessViewModel(
             }
             orderModelLD.value = order
 
+        }
+    }
+
+    fun getOrderCancellationReasons(orderType: Int, orderStatues: Int) {
+        handleLoading(true)
+        getOrderDetailsUseCase.getCancellationReasons(orderType, orderStatues) {
+            handleLoading(false)
+            if (it.status == Status.SUCCESS)
+                cancelOrderReasonLiveData.postValue(Resource(Status.SUCCESS, data = it.data))
+            else if (it.status == Status.ERROR)
+                cancelOrderReasonLiveData.postValue(Resource.error(it.message))
         }
     }
 
@@ -251,18 +278,19 @@ class NewOrderProcessViewModel(
         }
     }
 
-    fun cancelOrderBySocket(extra: String?, reason: OrderCancelReason) =
+    fun cancelOrderBySocket(extra: String?, reason: OrderCancelReason, orderid: String) =
         cancelOrderUseCase(CancelOrderModel().apply {
-            orderId = orderModelLD.value?.id
             if (!extra.isNullOrEmpty()) cancellationReasonDesc = extra
             cancellationReasonId = "" + reason.id
+            orderId = orderid
 
         }) {
+            handleLoading(true)
             when (it.status) {
                 Status.LOADING -> handleLoading(true)
                 else -> {
                     cancelOrderTimerJob.launch {
-                        delay(2000)
+                        delay(3000)
                         handleLoading(false)
                         channel.value = OrderProcessEvent.OrderCanceled
                     }
@@ -289,6 +317,7 @@ class NewOrderProcessViewModel(
         object OrderFinished : OrderProcessEvent()
         object StoreNotConfirmedPickup : OrderProcessEvent()
         object OrderCanceled : OrderProcessEvent()
+        class SocketError(val message : String) : OrderProcessEvent()
         class HandleLoading(val isLoading: Boolean) : OrderProcessEvent()
     }
 
@@ -350,12 +379,12 @@ class NewOrderProcessViewModel(
 
     fun getChatOtherSideInfo(): ChatOtherSideInfo {
         val order = orderModelLD.value
-       return ChatOtherSideInfo(
-                order?.buyerInfo?.fullName ?: "", order?.buyerInfo?.phoneNumber ?: "",
-                OtherSideLocation(
-                        order?.dropOffLocation?.latitude ?: 0.0,
-                        order?.dropOffLocation?.longitude
-                )
+        return ChatOtherSideInfo(
+            order?.buyerInfo?.fullName ?: "", order?.buyerInfo?.phoneNumber ?: "",
+            OtherSideLocation(
+                order?.dropOffLocation?.latitude ?: 0.0,
+                order?.dropOffLocation?.longitude
+            )
         )
     }
 

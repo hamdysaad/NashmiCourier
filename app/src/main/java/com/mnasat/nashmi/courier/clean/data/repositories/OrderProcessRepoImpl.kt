@@ -1,21 +1,25 @@
 package com.mnasat.nashmi.courier.clean.data.repositories
 
+import android.util.Log
+import base.shgardi.basestructure.data.service.response.ChatListResponse
 import base.shgardi.basestructure.data_layer.ContextProviders
+import base.shgardi.basestructure.data_layer.DataLayerError
 import base.shgardi.basestructure.data_layer.DataLayerFactory
 import base.shgardi.basestructure.data_layer.Resource
+import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLayer
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.clean.data.mapper.OrderModelMapper
 import com.mnasat.nashmi.courier.clean.domain.repositories.OrderProcessRepo
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
-import com.mnasat.nashmi.courier.presentation.models.OrderModel
-import com.mnasat.nashmi.courier.presentation.models.ShowPartnerConfirmedModel
-import com.mnasat.nashmi.courier.presentation.models.ShowUserConfirmedModel
-import com.mnasat.nashmi.courier.presentation.models.UpdateOrderStatusModel
+import com.mnasat.nashmi.courier.domain.models.responses.CancellationReasonResponse
+import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.utiles.DRIVER_CANCEL_ORDER
 import com.mnasat.nashmi.courier.presentation.utiles.ShowStorePickupConfirmed
 import com.mnasat.nashmi.courier.presentation.utiles.ShowUserConfirmed
 import com.mnasat.nashmi.courier.presentation.utiles.UPDATE_ORDER_STATE
+import kotlinx.coroutines.Deferred
+import retrofit2.Response
 import timber.log.Timber
 
 class OrderProcessRepoImpl(
@@ -105,5 +109,28 @@ class OrderProcessRepoImpl(
             })
 
     }
+
+    override fun getCancelReasons(
+        orderType: Int, orderStatues: Int,
+        callback: ((Resource<MutableList<OrderCancelReason>>) -> Unit)?
+    ) {
+        callback?.invoke(Resource.loading(null))
+        object : CallDeferedDataLayer<CancellationReasonResponse>() {
+
+            override fun fetchData(): Deferred<Response<CancellationReasonResponse>> {
+              return  apiServices.getCancellationReasonAsync(orderType,orderStatues)
+            }
+
+            override fun onError(messageError: DataLayerError?) {
+                callback?.let { it(messageError?.let { Resource.error(it) }!!) }
+            }
+
+            override fun onFetchSuccess(response: CancellationReasonResponse?) {
+                callback?.let { it(Resource.success(data = response?.response)) }
+            }
+        }
+    }
+
+
 
 }

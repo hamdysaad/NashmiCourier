@@ -28,6 +28,9 @@ import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.wallet.chargewallet.CourierChargeWalletActivity
+import io.reactivex.Observable
+import io.reactivex.Observer
+import io.reactivex.disposables.Disposable
 import kotlinx.android.synthetic.main.accept_order_details.*
 import kotlinx.android.synthetic.main.fragment_accept_order.*
 import kotlinx.android.synthetic.main.item_queue_order.view.*
@@ -115,6 +118,7 @@ class AcceptOrderFragment : BaseFragment() {
         })
 
         orderDetailsViewModel.orderedCanceled.observe(viewLifecycleOwner, {
+            it ?: return@observe
             if (it == orderDetailsViewModel.orderDetails?.id) {
                 dismissOrderView()
                 doToast(
@@ -126,6 +130,7 @@ class AcceptOrderFragment : BaseFragment() {
         })
 
         orderDetailsViewModel.isStoreCanceled.observe(viewLifecycleOwner, {
+            it ?: return@observe
             if (it == orderDetailsViewModel.orderDetails?.id) {
                 dismissOrderView()
                 doToast(
@@ -137,6 +142,7 @@ class AcceptOrderFragment : BaseFragment() {
         })
 
         orderDetailsViewModel.closeOrderBySystem.observe(viewLifecycleOwner, {
+            it ?: return@observe
             if (it == orderDetailsViewModel.orderDetails?.id) {
                 dismissOrderView()
                 doToast(
@@ -147,7 +153,15 @@ class AcceptOrderFragment : BaseFragment() {
             }
         })
 
+        orderDetailsViewModel.socketErrorLiveData.observe(viewLifecycleOwner, {
+            it ?: return@observe
+            hideDialogLoading()
+            dismissOrderView()
+            showErrorToast(requireActivity(), it, Toast.LENGTH_LONG)
+        })
+
         orderDetailsViewModel.canAcceptOrderLiveData.observe(viewLifecycleOwner, {
+            it ?: return@observe
             when (it.status) {
                 Status.ERROR -> {
                     hideDialogLoading()
@@ -159,33 +173,12 @@ class AcceptOrderFragment : BaseFragment() {
             }
         })
 
-        orderDetailsViewModel.orderAcceptedLiveData.observe(viewLifecycleOwner, {
-            when (it.status) {
-                Status.ERROR -> {
-                    hideDialogLoading()
-                    if (it.message != null)
-                        showErrorToast(requireActivity(), it.message.toString(), Toast.LENGTH_LONG)
-                    else
-                        showErrorToast(
-                            requireActivity(),
-                            getText(R.string.anErrorOccured).toString(),
-                            Toast.LENGTH_LONG
-                        )
-                }
-                Status.SUCCESS -> {
-                    hideDialogLoading()
-                    onOrderAccepted(it)
-                }
-                Status.LOADING -> showDialogLoading()
-            }
-        })
-
-        orderDetailsViewModel.socketErrorLiveData
+        orderDetailsViewModel.orderAcceptedLiveData.observe(viewLifecycleOwner, acceptObserver)
     }
 
 
     private fun displayReceivedOrder(orderModel: OrderModel?) {
-        sheetBehavior = BottomSheetBehavior.from(orderItemsContainer)
+//        sheetBehavior = BottomSheetBehavior.from(orderItemsContainer)
         setUIData(orderModel)
         updateMap()
     }
@@ -281,7 +274,6 @@ class AcceptOrderFragment : BaseFragment() {
         try {
             currentLatLng?.let { currentLatLng ->
                 map?.clear()
-
                 addMarkers(orderDetailsViewModel.orderDetails)
                 updateDistances(orderDetailsViewModel.orderDetails)
             }
@@ -317,13 +309,18 @@ class AcceptOrderFragment : BaseFragment() {
         orderDetailsViewModel.onAcceptOrder()
     }
 
+    val acceptObserver: androidx.lifecycle.Observer<Resource<String>> =
+        androidx.lifecycle.Observer<Resource<String>> {
+            it ?: return@Observer
+            onOrderAccepted(it)
+        }
 
     private fun onOrderAccepted(it: Resource<String?>) {
-        hideDialogLoading()
         it ?: return
         when (it.status) {
             Status.LOADING -> showDialogLoading()
             Status.SUCCESS -> {
+                hideDialogLoading()
                 navigateToOrderProcess(it.data)
                 MainActivity.sendRefreshOrderPanelBoradCast(context)
             }
@@ -427,4 +424,5 @@ class AcceptOrderFragment : BaseFragment() {
         super.onDestroy()
         (activity as MainActivity).showOrHideToolbar(true)
     }
+
 }

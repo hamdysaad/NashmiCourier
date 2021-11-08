@@ -49,6 +49,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     private val orderProcessViewModel by viewModel<NewOrderProcessViewModel>()
 
     private var startForResult: ActivityResultLauncher<Intent>? = null
+    private var startForCancelResult: ActivityResultLauncher<Intent>? = null
 
     val chatUnreadMessagesEventSingle by inject<ChatUnreadMessagesEventSingle>()
 
@@ -91,6 +92,11 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         startForResult =
             registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
                 refreshApi()
+            }
+
+        startForCancelResult =
+            registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+                onBackPressed()
             }
     }
 
@@ -241,14 +247,14 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                     return@canClick
 
                 checkInternetConnection {
-
-                    DialogHandler.showCancelOrderDialog(
-                        this@NewOrderProcessActivity,
-                        orderModel?.getOrderTypeEnum()?.type ?: OrderType.FOOD,
-                        orderModel?.orderStatus
-                    ) { reason, extra ->
-                        orderProcessViewModel.cancelOrderBySocket(extra, reason)
-                    }
+                  CancellationOrderActivity.start(this,startForCancelResult!!,orderModel?.id,orderModel?.orderType?:0,orderModel?.orderStatus?:0)
+//                    DialogHandler.showCancelOrderDialog(
+//                        this@NewOrderProcessActivity,
+//                        orderModel?.getOrderTypeEnum()?.type ?: OrderType.FOOD,
+//                        orderModel?.orderStatus
+//                    ) { reason, extra ->
+//                        orderProcessViewModel.cancelOrderBySocket(extra, reason,orderModel?.id?:"")
+//                    }
                 }
 
             } catch (ex: java.lang.Exception) {

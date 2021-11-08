@@ -65,26 +65,17 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <androidx.coordinatorlayout.widget.CoordinatorLayout
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:layout_marginTop="10dp"
-                app:layout_constraintBottom_toTopOf="@+id/order_details_container"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/accept_tool_bare">
 
                 <LinearLayout
                     android:id="@+id/orderItemsContainer"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    app:layout_constraintBottom_toTopOf="@+id/order_details_container"
                     android:background="@drawable/order_process_white_header"
                     android:elevation="5dp"
                     android:orientation="vertical"
                     android:visibility="visible"
                     app:behavior_hideable="false"
-                    app:behavior_peekHeight="50dp"
-                    app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior"
                     tools:visibility="visible">
 
                     <View
@@ -120,6 +111,7 @@
                         android:layout_height="wrap_content"
                         android:background="@drawable/driver_new_order_bg"
                         android:clickable="true"
+                        android:visibility="gone"
                         android:fillViewport="true"
                         android:focusable="true">
 
@@ -223,7 +215,6 @@
 
                 </LinearLayout>
 
-            </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
 
             <include

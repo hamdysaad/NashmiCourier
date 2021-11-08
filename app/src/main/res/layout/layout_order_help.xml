@@ -113,9 +113,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="10dp"
-
             android:orientation="horizontal"
-            android:visibility="@{viewModel.orderModelLD.enableComplaintAndCancel()  ? View.VISIBLE : View.GONE}"
             android:weightSum="10">
 
 
@@ -134,7 +132,6 @@
                 android:onClick="@{() ->activity.cancelOrder() }"
                 android:orientation="horizontal"
                 android:padding="7dp"
-                android:visibility="@{viewModel.orderModelLD.enableCancelFromGeneralConfig() ? View.VISIBLE : View.GONE  }"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/linearLayout7"
