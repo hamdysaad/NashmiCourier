@@ -99,7 +99,8 @@ class CancellationOrderActivity : CourierAppBaseActivity<ActivityFinalOrderProce
                         MainActivity.sendRefreshCurrentOrdersBoradCast(this@CancellationOrderActivity)
                         doToast(this@CancellationOrderActivity, getString(R.string.order_cancelled))
                         hideDialogLoading()
-                        onBackPressed()
+                        setResult(RESULT_OK)
+                        finish()
                     }
                     is NewOrderProcessViewModel.OrderProcessEvent.HandleLoading -> {
                         if (event.isLoading) showDialogLoading() else hideDialogLoading()
