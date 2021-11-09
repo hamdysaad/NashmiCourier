@@ -499,7 +499,7 @@
     <string name="you_re_still_out_of_range">أنت لا تزال بيعد عن نطاق المتجر</string>
     <string name="the_issue_invoice">الفاتورة</string>
     <string name="wating_client_confirm_order">بانتظار تاكيد الاستلام من العميل</string>
-    <string name="ask_user_pay_order">اطلب من العميل تاكيد الدفع</string>
+    <string name="ask_user_pay_order">اطلب من العميل دفع الطلب</string>
     <string name="you_cant_do_that">لا يمكنك القيام بذلك ، لديك طلب جارى</string>
     <string name="ready_for_receive_orders">جاهز لاستقبال الطلبات</string>
     <string name="you_cant_receive_orders">لا يمكنك استقبال الطلبات</string>
