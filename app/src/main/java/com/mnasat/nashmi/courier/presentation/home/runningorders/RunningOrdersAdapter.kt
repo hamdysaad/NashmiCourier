@@ -58,7 +58,7 @@ class RunningOrdersAdapter(
 
             val options = RequestOptions()
                 .override(100, 100)
-                .placeholder(R.drawable.profile_default_image)
+                .placeholder(R.drawable.ic_avatar_person)
             Glide
                 .with(mContext)
                 .load(imageIdentityURL + orders?.get(position)?.profileImageURL)
