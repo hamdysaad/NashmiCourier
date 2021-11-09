@@ -24,5 +24,6 @@ class ServeOrderModel : OrderModel(), Serializable, Parcelable {
             ?.toString()
     }
 
+    override fun canNavigateToStore() = false
 
 }

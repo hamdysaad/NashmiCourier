@@ -384,6 +384,10 @@ open class OrderModel(
         return isOrderWithInvoice() && priceR != -1.0
     }
 
+    open fun canNavigateToStore(): Boolean {
+        return true
+    }
+
     open fun canUploadInvoice(): Boolean {
         if (!isOrderWithInvoice())
             return false
@@ -402,7 +406,8 @@ open class OrderModel(
 
     open fun enableComplaintFromGeneralConfig() = GeneralConfig.instance?.compensationFeature
 
-    open fun enableComplaintAndCancel() = enableCancelFromGeneralConfig() == true || enableComplaintFromGeneralConfig() == true
+    open fun enableComplaintAndCancel() =
+        enableCancelFromGeneralConfig() == true || enableComplaintFromGeneralConfig() == true
 
     open fun getOrderStepBtnText(context: Context?): String? {
         if (needInvoice()) {
@@ -415,11 +420,11 @@ open class OrderModel(
             return context?.getString(R.string.ask_customer_to_confirm_received)
         }
 
-        return try{
+        return try {
             context?.resources?.getStringArray(R.array.btn_arr_order_steps)
                 ?.get((orderStatus ?: OrderStatus.ASSIGNING_DRIVER) - 3)
                 ?.toString()
-        }catch (e : Exception){
+        } catch (e: Exception) {
             context?.resources?.getStringArray(R.array.btn_arr_order_steps)
                 ?.get(0)
                 ?.toString()
