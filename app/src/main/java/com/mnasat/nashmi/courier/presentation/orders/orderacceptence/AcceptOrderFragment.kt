@@ -29,9 +29,6 @@ import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.wallet.chargewallet.CourierChargeWalletActivity
-import io.reactivex.Observable
-import io.reactivex.Observer
-import io.reactivex.disposables.Disposable
 import kotlinx.android.synthetic.main.accept_order_details.*
 import kotlinx.android.synthetic.main.fragment_accept_order.*
 import kotlinx.android.synthetic.main.item_queue_order.view.*
@@ -108,9 +105,10 @@ class AcceptOrderFragment : BaseFragment() {
                     dismissOrderView()
                     doToast(
                         requireContext(),
-                        getText(R.string.orderNotFound).toString(),
+                        result.message?:getText(R.string.orderNotFound).toString(),
                         Toast.LENGTH_SHORT
                     )
+                    refreshOrderPanel()
                 }
                 Status.LOADING -> {
                     showDialogLoading()
@@ -175,6 +173,10 @@ class AcceptOrderFragment : BaseFragment() {
         })
 
         orderDetailsViewModel.orderAcceptedLiveData.observe(viewLifecycleOwner, acceptObserver)
+    }
+
+    private fun refreshOrderPanel() {
+        MainActivity.sendRefreshOrderPanelBoradCast(requireContext())
     }
 
 

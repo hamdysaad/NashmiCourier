@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.clean.data.mapper
 
-import com.mnasat.nashmi.courier.domain.models.responses.OrderDetailsRes
 import com.mnasat.nashmi.courier.domain.models.responses.OrderPaymentInfo
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 
@@ -13,6 +12,8 @@ object OrderPaymentInfoMapper {
             deliverFee = type?.deliveryFeeR?.toFloat(),
             isPaid = type?.isPaid ?: false,
             orderTotal = type?.priceR?.toFloat(),
+            cashFromCustomer = type?.cashFromCustomer,
+            cashToStore = type?.cashToStore,
             estimatingOrderPrice = type?.estimatingOrderPrice
         )
     }

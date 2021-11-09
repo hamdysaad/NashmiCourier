@@ -1,7 +1,5 @@
 package com.mnasat.nashmi.courier.base.signalr
 
-import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.distinctUntilChanged
 import base.shgardi.basestructure.App_base.auth.Auth
 import base.shgardi.basestructure.App_base.data.UnAuthorizeIntercepter
 import base.shgardi.basestructure.data_layer.Resource

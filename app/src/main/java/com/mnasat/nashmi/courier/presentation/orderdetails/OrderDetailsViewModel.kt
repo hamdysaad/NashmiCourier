@@ -2,7 +2,6 @@ package com.mnasat.nashmi.courier.presentation.orderdetails
 
 import android.os.Build
 import android.os.CountDownTimer
-import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import base.shgardi.basestructure.data_layer.ContextProviders
@@ -24,6 +23,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.runBlocking
+import org.json.JSONObject
 import retrofit2.Response
 import timber.log.Timber
 import java.util.stream.Collectors
@@ -82,8 +82,14 @@ class OrderDetailsViewModel(
             }
 
             override fun onError(messageError: DataLayerError?) {
-                Log.d("dfa", messageError.toString())
-                orderDetailsResult.postValue(Resource.error(messageError.toString()))
+            }
+
+            override fun onFetchErrorFromBody(errorBody: String?): String? {
+               // Log.d("errorBody", errorBody.toString())
+                val infoObject = JSONObject(errorBody)
+                val message =  infoObject.getString("message")
+                orderDetailsResult.postValue(Resource.error(message))
+                return super.onFetchErrorFromBody(errorBody)
             }
         }
     }
@@ -131,7 +137,7 @@ class OrderDetailsViewModel(
         }
 
         driverAcceptedOrder.observeForever {
-            it?: return@observeForever
+            it ?: return@observeForever
             isSocketResponse = true
             orderAcceptedLiveData.postValue(Resource(Status.SUCCESS, orderDetails?.id))
         }
@@ -144,7 +150,7 @@ class OrderDetailsViewModel(
 
 
     private fun startTimer() {
-        object : CountDownTimer(1000*2000, 1000) {
+        object : CountDownTimer(1000 * 2000, 1000) {
             override fun onTick(p0: Long) {
                 Timber.e("onTick p0 = $p0")
                 if (isSocketResponse)
@@ -223,5 +229,6 @@ class OrderDetailsViewModel(
         super.onCleared()
         driverAcceptedOrder.value = null
         signalRService.driverAcceptedOrder.value = null
+        signalRService.socketErrorHandler.value = null
     }
 }
