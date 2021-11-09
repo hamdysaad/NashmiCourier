@@ -33,5 +33,7 @@ class PharmacyOrderModel: OrderModel(), Serializable, Parcelable {
         return false
     }
 
+    override fun canNavigateToStore() = false
+
 
 }

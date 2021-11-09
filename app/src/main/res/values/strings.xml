@@ -290,21 +290,21 @@
         <item>Completed delivery</item>
     </string-array>
     <string-array name="btn_arr_order_steps">
-        <item>@string/change_status_to_new_picking_up</item>
-        <item>Change status to on the way</item>
-        <item>Change status to completing delivery</item>
+        <item>Change to picking up</item>
+        <item>Change to on the way</item>
+        <item>Change to completing the order</item>
         <item>Completed delivery</item>
     </string-array>
     <string-array name="arr_order_service_steps">
         <item>Order Accepted</item>
-        <item>@string/new_picking_up</item>
-        <item>Serving client</item>
-        <item>Completed delivery</item>
+        <item>On the way</item>
+        <item>Completing the order</item>
+        <item>Delivered</item>
     </string-array>
     <string-array name="btn_arr_order_service_steps">
-        <item>@string/change_status_to_new_picking_up</item>
-        <item>Change status to on the way</item>
-        <item>Change status to completing delivery</item>
+        <item>Order Accepted</item>
+        <item>Change to on the way</item>
+        <item>Change to completing the order</item>
         <item>Completed delivery</item>
     </string-array>
     <string name="bank_currency">Currency</string>
@@ -452,7 +452,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="you_have_to_pay">You have to pay \u0020 </string>
     <string name="you_not_pay_to_store">\u0020 You don\'t  need to pay anything to the store </string>
     <string name="wating_client_confirm_order">waiting client confirm Order</string>
-    <string name="ask_user_pay_order">Ask user pay order</string>
+    <string name="ask_user_pay_order">Ask the customer to pay the order</string>
     <string name="you_cant_do_that">You can\'t do this, You have running orders</string>
     <string name="ready_for_receive_orders">Ready for receiving orders</string>
     <string name="you_cant_receive_orders">You can\'t receive orders</string>

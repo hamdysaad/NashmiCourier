@@ -20,9 +20,10 @@ class ServeOrderModel : OrderModel(), Serializable, Parcelable {
 
     override fun getOrderStepTvText(context: Context?): String? {
         return context?.resources?.getStringArray(R.array.arr_order_service_steps)
-            ?.get((orderStatus ?: OrderStatus.ASSIGNING_DRIVER) - 2)
+            ?.get((orderStatus ?: OrderStatus.ASSIGNING_DRIVER) - 3)
             ?.toString()
     }
 
+    override fun canNavigateToStore() = false
 
 }

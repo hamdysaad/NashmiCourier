@@ -29,4 +29,6 @@ class GroceryOrderModel : OrderModel(), Serializable, Parcelable {
         return false
     }
 
+    override fun canNavigateToStore() = false
+
 }

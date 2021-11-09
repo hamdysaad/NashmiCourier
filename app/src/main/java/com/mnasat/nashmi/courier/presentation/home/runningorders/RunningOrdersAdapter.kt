@@ -51,8 +51,10 @@ class RunningOrdersAdapter(
 
             val statusIndex = orders?.get(position)?.orderStatus!! - 2
             stepView.go(statusIndex, true)
+            val arr =
+                if (orders?.get(position)?.orderType == OrderType.SERVE) R.array.arr_order_service_steps else R.array.arr_order_steps
             tvOrderState.text =
-                mContext.resources.getStringArray(R.array.arr_order_steps)[statusIndex - 1].toString()
+                mContext.resources.getStringArray(arr)[statusIndex - 1].toString()
 
             val options = RequestOptions()
                 .override(100, 100)
@@ -164,7 +166,8 @@ class RunningOrdersAdapter(
 
     fun getOrderTitle(pickupName: String?, orderType: Int): String? {
         return when (orderType) {
-            OrderType.FOOD -> mContext.getText(R.string.shgardi_partner).toString().plus("-").plus(pickupName)
+            OrderType.FOOD -> mContext.getText(R.string.shgardi_partner).toString().plus("-")
+                .plus(pickupName)
             OrderType.PHARMACY -> mContext.getText(R.string.nearest_pharmacy).toString()
             OrderType.GROCERY -> mContext.getText(R.string.nearest_supermarket).toString()
             OrderType.SERVE -> mContext.getText(R.string.serve_you).toString()
