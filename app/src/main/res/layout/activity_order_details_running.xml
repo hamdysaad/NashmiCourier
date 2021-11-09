@@ -97,7 +97,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="20dp"
                                 android:layout_marginTop="@dimen/_8sdp"
-                                android:text="@string/notes"
+                                android:text="@string/note"
                                 android:textColor="@color/outer_space"
                                 android:textSize="21sp"
                                 android:textStyle="bold"
