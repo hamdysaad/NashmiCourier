@@ -165,6 +165,7 @@
     <string name="order_cancelled_by_system">لا يوجد شقردى</string>
     <string name="order_cancelled_by_support">اغلق بواسطة الدعم الفني</string>
     <string name="notes">ملاحظات</string>
+    <string name="note">ملاحظة</string>
     <string name="delivery_value">قيمة التوصيل</string>
     <string name="bill">فاتورة</string>
     <string name="notifications">الاشعارات</string>
@@ -398,7 +399,7 @@
     <string name="fee_removed_from_wallet">سيتم خصم المبلغ %s ريال من محفظتك بعد تسليم الطلب</string>
 
     <string name="billing_image">صورة الفاتورة</string>
-    <string name="no_notes">لا يوجد</string>
+    <string name="no_notes">لا توجد ملاحظات</string>
     <string name="withdraw_from">يمكنك السحب من خلال</string>
     <string name="confirm_phone_number">اعادة ادخال رقم الهاتف</string>
     <string name="withdrawal_amount">قيمة التحويل</string>

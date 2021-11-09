@@ -145,6 +145,7 @@
     <string name="order_cancelled_by_system">Cancelled By System</string>
     <string name="order_cancelled_by_support">Cancelled By Support</string>
     <string name="notes">Notes</string>
+    <string name="note">Note</string>
     <string name="delivery_value">Delivery value</string>
     <string name="bill">Invoice</string>
     <string name="notifications">Notifications</string>
@@ -384,7 +385,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="fee_added_to_wallet">The amount %s SAR will be added to the wallet after delivering the order</string>
 
     <string name="billing_image">Invoice Image</string>
-    <string name="no_notes">No Notes</string>
+    <string name="no_notes">There are no notes</string>
     <string name="to_be_determined">To be determined</string>
     <string name="ask_user_for_location">Communicate with the user to determine his location</string>
     <string name="without">Without</string>

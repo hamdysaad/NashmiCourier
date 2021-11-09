@@ -99,15 +99,26 @@ class Order(
     }
 
     fun isSystemIntegration(): Boolean {
-        return orderType in listOf(OrderType.SYSTEM_INTEGRATION, OrderType.SYSTEM_INTEGRATION_SILENT)
+        return orderType in listOf(
+            OrderType.SYSTEM_INTEGRATION,
+            OrderType.SYSTEM_INTEGRATION_SILENT
+        )
     }
 
     fun isSystemIntegrationCash(): Boolean {
-        return orderType in listOf(OrderType.SYSTEM_INTEGRATION_CASH, OrderType.SYSTEM_INTEGRATION_CASH_SILENT)
+        return orderType in listOf(
+            OrderType.SYSTEM_INTEGRATION_CASH,
+            OrderType.SYSTEM_INTEGRATION_CASH_SILENT
+        )
     }
 
     fun isAllOrderIntegration(): Boolean {
-        return orderType in listOf(OrderType.SYSTEM_INTEGRATION, OrderType.SYSTEM_INTEGRATION_CASH, OrderType.SYSTEM_INTEGRATION_CASH_SILENT, OrderType.SYSTEM_INTEGRATION_SILENT)
+        return orderType in listOf(
+            OrderType.SYSTEM_INTEGRATION,
+            OrderType.SYSTEM_INTEGRATION_CASH,
+            OrderType.SYSTEM_INTEGRATION_CASH_SILENT,
+            OrderType.SYSTEM_INTEGRATION_SILENT
+        )
     }
 
     fun paymentText(context: Context): String? {
@@ -120,11 +131,28 @@ class Order(
     }
 
     fun handlePrice(context: Context): String? {
-        return if (priceR ?: 0.0 <= -1.0) context.getString(R.string.to_be_determined) else "${priceR ?: 0.0} ${context.getString(R.string.sar)}"
+        return if (priceR ?: 0.0 <= -1.0) context.getString(R.string.to_be_determined) else "${priceR ?: 0.0} ${
+            context.getString(
+                R.string.sar
+            )
+        }"
     }
 
     fun priceValue(): Double? {
         return if (priceR ?: 0.0 <= 0) 0.0 else priceR
+    }
+
+    fun getOrderTitle(mContext: Context): String? {
+        return when (orderType) {
+            OrderType.FOOD -> mContext.getText(R.string.shgardi_partner).toString().plus("-")
+                .plus(pickupLocationDetails)
+            OrderType.PHARMACY -> mContext.getText(R.string.nearest_pharmacy).toString()
+            OrderType.GROCERY -> mContext.getText(R.string.nearest_supermarket).toString()
+            OrderType.SERVE -> mContext.getText(R.string.serve_you).toString()
+            OrderType.PACKAGE -> mContext.getText(R.string.send_package).toString()
+            OrderType.NORMAL -> mContext.getText(R.string.anything).toString()
+            else -> mContext.getString(R.string.app_name2)
+        }
     }
 
 }
