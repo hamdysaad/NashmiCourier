@@ -340,17 +340,17 @@
     <string name="wrong_invoice_value">قيمة الفاتورة خاطئة</string>
 
     <string-array name="arr_order_steps">
-        <item>في الطريق الى المتجر</item>
-        <item>@string/new_picking_up</item>
-        <item>في الطريق الى العميل</item>
+        <item>تم القبول</item>
+        <item>التقاط الطلب</item>
+        <item>في الطريق</item>
         <item>تم التوصيل</item>
     </string-array>
 
     <string-array name="btn_arr_order_steps">
-        <item>@string/change_status_to_new_picking_up</item>
-        <item>تغيير الحالة الى فى الطريق</item>
-        <item>تغيير الحالة الى اكتمل التسليم</item>
-        <item>اكتمل التسليم</item>
+        <item>تغيير الى التقاط الطلب</item>
+        <item>تغيير الى فى الطريق</item>
+        <item>تغيير الى أكتمال الطلب</item>
+        <item>تم التوصيل</item>
     </string-array>
 
 
@@ -363,10 +363,10 @@
 
 
     <string-array name="btn_arr_order_service_steps">
-        <item>@string/change_status_to_new_picking_up</item>
+        <item>تم القبول</item>
         <item>تغيير الحالة الى فى الطريق</item>
-        <item>تغيير الحالة الى اكتمل التسليم</item>
-        <item>اكتمل التسليم</item>
+        <item>تغيير الى أكتمال الطلب</item>
+        <item>تم التوصيل</item>
     </string-array>
 
 

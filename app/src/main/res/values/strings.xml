@@ -290,9 +290,9 @@
         <item>Completed delivery</item>
     </string-array>
     <string-array name="btn_arr_order_steps">
-        <item>@string/change_status_to_new_picking_up</item>
-        <item>Change status to on the way</item>
-        <item>Change status to completing delivery</item>
+        <item>Change to picking up</item>
+        <item>Change to on the way</item>
+        <item>Change to completing the order</item>
         <item>Completed delivery</item>
     </string-array>
     <string-array name="arr_order_service_steps">
@@ -302,9 +302,9 @@
         <item>Delivered</item>
     </string-array>
     <string-array name="btn_arr_order_service_steps">
-        <item>@string/change_status_to_new_picking_up</item>
-        <item>Change status to on the way</item>
-        <item>Change status to completing delivery</item>
+        <item>Order Accepted</item>
+        <item>Change to on the way</item>
+        <item>Change to completing the order</item>
         <item>Completed delivery</item>
     </string-array>
     <string name="bank_currency">Currency</string>
