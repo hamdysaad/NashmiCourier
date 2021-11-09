@@ -297,9 +297,9 @@
     </string-array>
     <string-array name="arr_order_service_steps">
         <item>Order Accepted</item>
-        <item>@string/new_picking_up</item>
-        <item>Serving client</item>
-        <item>Completed delivery</item>
+        <item>On the way</item>
+        <item>Completing the order</item>
+        <item>Delivered</item>
     </string-array>
     <string-array name="btn_arr_order_service_steps">
         <item>@string/change_status_to_new_picking_up</item>

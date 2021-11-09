@@ -355,10 +355,10 @@
 
 
     <string-array name="arr_order_service_steps">
-        <item>تم قبول الطلب</item>
-        <item>@string/new_picking_up</item>
-        <item>تقديم الخدمة للعميل</item>
-        <item>اكتمل التسليم</item>
+        <item>تم القبول</item>
+        <item>فى الطريق</item>
+        <item>أكتمال الطلب</item>
+        <item>تم التوصيل</item>
     </string-array>
 
 
