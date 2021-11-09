@@ -20,6 +20,9 @@ import com.mnasat.nashmi.courier.presentation.cancelorder.CancellationReasonAdap
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.activity_cancel_order.*
+import kotlinx.android.synthetic.main.activity_cancel_order.btn_cancel_dialog_reasons
+import kotlinx.android.synthetic.main.activity_cancel_order.rv_reasons_cancel_order
+import kotlinx.android.synthetic.main.dialog_cancel_order.*
 import kotlinx.coroutines.flow.collectLatest
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.util.*
@@ -140,8 +143,7 @@ class CancellationOrderActivity : CourierAppBaseActivity<ActivityFinalOrderProce
     }
 
     override fun onReasonChecked(position: Int, isChecked: Boolean) {
-        reasons.map {
-        }
+        btn_confirm_cancel_order.isEnabled = true
         for (i in 0 until reasons.size) {
             reasons[i].isChecked = (i == position)
             selectedReason = reasons[position]
