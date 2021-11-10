@@ -174,7 +174,7 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
             }
 
 
-            if (!it.hasUploadedPhoto() && it.orderType != OrderType.PACKAGE.type) {
+            if (!it.hasUploadedPhoto()) {
                 YoYo.with(Techniques.Shake).duration(500).playOn(binding?.body?.cardPhoto)
                 doToast(this, getString(R.string.please_upload_invoice_image))
                 return false
