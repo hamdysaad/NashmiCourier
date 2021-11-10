@@ -291,7 +291,7 @@
         <item>Completed delivery</item>
     </string-array>
     <string-array name="btn_arr_order_steps">
-        <item>Change to picking up</item>
+        <item>Change to Store arrived</item>
         <item>Change to on the way</item>
         <item>Change to completing the order</item>
         <item>Completed delivery</item>

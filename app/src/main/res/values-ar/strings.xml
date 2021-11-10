@@ -342,13 +342,13 @@
 
     <string-array name="arr_order_steps">
         <item>تم القبول</item>
-        <item>التقاط الطلب</item>
+        <item>وصلت للمتجر</item>
         <item>في الطريق</item>
         <item>تم التوصيل</item>
     </string-array>
 
     <string-array name="btn_arr_order_steps">
-        <item>تغيير الى التقاط الطلب</item>
+        <item>تغيير الى وصلت للمتجر</item>
         <item>تغيير الى فى الطريق</item>
         <item>تغيير الى أكتمال الطلب</item>
         <item>تم التوصيل</item>
