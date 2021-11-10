@@ -96,6 +96,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
         startForCancelResult =
             registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+              if ( it.resultCode == RESULT_OK)
                 onBackPressed()
             }
     }
@@ -246,29 +247,12 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     fun cancelOrder() {
 
         ClickUtills.canClick {
-            try {
-
                 if (checkOrderIsNull())
                     return@canClick
-
                 checkInternetConnection {
                   CancellationOrderActivity.start(this,startForCancelResult!!,orderModel?.id,orderModel?.orderType?:0,orderModel?.orderStatus?:0)
-//                    DialogHandler.showCancelOrderDialog(
-//                        this@NewOrderProcessActivity,
-//                        orderModel?.getOrderTypeEnum()?.type ?: OrderType.FOOD,
-//                        orderModel?.orderStatus
-//                    ) { reason, extra ->
-//                        orderProcessViewModel.cancelOrderBySocket(extra, reason,orderModel?.id?:"")
-//                    }
                 }
-
-            } catch (ex: java.lang.Exception) {
-                ex.printStackTrace()
-                hideDialogLoading()
-                onBackPressed()
-            }
         }
-
     }
 
     private fun checkOrderIsNull(): Boolean {
