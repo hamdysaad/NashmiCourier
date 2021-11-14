@@ -367,7 +367,7 @@ open class OrderModel(
     open fun needInvoice() = false
 
     open fun needCustomBg() =
-        needInvoice() || (clientShouldPay() && orderStatus == OrderStatus.DELIVERING) || (clientShouldConfirmPickup() && orderStatus == OrderStatus.DELIVERING)
+        needInvoice() || (clientShouldPay() && orderStatus == OrderStatus.DELIVERING) || (clientShouldConfirmPickup() && orderStatus == OrderStatus.DELIVERING) || shouldStoreConfirmPickup()
 
     open fun isOrderWithInvoice() = (orderType in listOf(
         OrderType.GROCERY,
