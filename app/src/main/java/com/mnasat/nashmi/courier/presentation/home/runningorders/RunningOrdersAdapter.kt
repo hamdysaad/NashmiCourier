@@ -166,8 +166,7 @@ class RunningOrdersAdapter(
 
     fun getOrderTitle(pickupName: String?, orderType: Int): String? {
         return when (orderType) {
-            OrderType.FOOD -> mContext.getText(R.string.shgardi_partner).toString().plus("-")
-                .plus(pickupName)
+            OrderType.FOOD -> pickupName
             OrderType.PHARMACY -> mContext.getText(R.string.nearest_pharmacy).toString()
             OrderType.GROCERY -> mContext.getText(R.string.nearest_supermarket).toString()
             OrderType.SERVE -> mContext.getText(R.string.serve_you).toString()

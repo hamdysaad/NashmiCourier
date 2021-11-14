@@ -504,8 +504,7 @@ open class OrderModel(
 
     fun getOrderTitle(orderType: Int, mContext: Context?): String? {
         return when (orderType) {
-            OrderType.FOOD -> (mContext?.getText(R.string.shgardi_partner).toString()).plus("-")
-                .plus(pickupLocationDetails)
+            OrderType.FOOD -> pickupLocationDetails
             OrderType.PHARMACY -> mContext?.getText(R.string.nearest_pharmacy).toString()
             OrderType.GROCERY -> mContext?.getText(R.string.nearest_supermarket).toString()
             OrderType.SERVE -> mContext?.getText(R.string.serve_you).toString()
