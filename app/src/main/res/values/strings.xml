@@ -485,7 +485,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="user_profile">Customer Profile</string>
     <string name="nothing">"Nothing "</string>
     <string name="product_list">Product List</string>
-    <string name="not_paid">not paid</string>
+    <string name="not_paid">unpaid</string>
     <string name="electronic">Online</string>
     <string name="order_details">Order Details</string>
     <string name="items">"items "</string>
