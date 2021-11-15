@@ -379,8 +379,8 @@
     <string name="pick_up">مكان الالتقاط</string>
     <string name="drop_off">مكان التوصيل</string>
     <string name="location">الموقع</string>
-    <string name="ask_customer_to_pay">اطلب من العميل تاكيد الدفع الاليكتروني</string>
-    <string name="ask_customer_to_confirm_received">اطلب من العميل تاكيد استلامه الطلب</string>
+    <string name="ask_customer_to_pay">اطلب من العميل دفع الطلب</string>
+    <string name="ask_customer_to_confirm_received">اطلب من العميل تاكيد استلام الطلب</string>
     <string name="anErrorOccured">An erro occured</string>
     <string name="poorConnectionPleaseTryAgain">Poor connection, please try again</string>
     <string name="cant_cancel_order">Can\'t cancel order</string>
