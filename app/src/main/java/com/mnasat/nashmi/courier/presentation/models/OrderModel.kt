@@ -404,7 +404,7 @@ open class OrderModel(
 
     open fun enableCancelFromGeneralConfig() = GeneralConfig.instance?.orderCancelation
 
-    open fun enableComplaintFromGeneralConfig() = GeneralConfig.instance?.compensationFeature
+    open fun enableComplaintFromGeneralConfig() = GeneralConfig.instance?.complainFeature
 
     open fun enableComplaintAndCancel() =
         enableCancelFromGeneralConfig() == true || enableComplaintFromGeneralConfig() == true

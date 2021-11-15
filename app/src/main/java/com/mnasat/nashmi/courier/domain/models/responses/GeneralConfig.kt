@@ -34,6 +34,10 @@ class GeneralConfig {
     @SerializedName("CompensationFeature")
     var compensationFeature: Boolean = false
 
+
+    @SerializedName("complainFeature")
+    var complainFeature: Boolean = false
+
     @SerializedName("showQuquePaymentMethod")
     var showPaymentType: Boolean = false
 

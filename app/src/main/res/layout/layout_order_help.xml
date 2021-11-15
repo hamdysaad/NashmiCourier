@@ -124,6 +124,7 @@
                 android:layout_gravity="center"
                 android:layout_margin="10dp"
                 android:layout_weight="5"
+                android:visibility="@{viewModel.orderModelLD.enableCancelFromGeneralConfig() ? View.VISIBLE : View.GONE}"
                 android:background="@{viewModel.orderModelLD.hideCancelOrder() ? @drawable/btn_cancel_disabled_bg_10_grey:@drawable/white_cornered_bg_10dp, default=`@drawable/white_cornered_bg_10dp`}"
                 android:clickable="@{!viewModel.orderModelLD.hideCancelOrder()}"
                 android:elevation="3dp"
