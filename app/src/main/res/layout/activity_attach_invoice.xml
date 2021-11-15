@@ -65,21 +65,37 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-        <!--body-->
-        <include
-            android:id="@+id/body"
-            layout="@layout/layout_attach_invoice_body"
+        <ScrollView
+            app:layout_constraintTop_toBottomOf="@id/header"
+            app:layout_constraintBottom_toTopOf="@id/footer"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            app:model="@{model}"
-            app:layout_constraintBottom_toTopOf="@+id/footer"
-            app:layout_constraintTop_toBottomOf="@id/header" />
+            android:layout_height="0dp">
 
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="10dp"
-            android:background="@drawable/chat_header_gradient_background"
-            app:layout_constraintTop_toTopOf="@id/body" />
+            <!--body-->
+           <LinearLayout
+               android:orientation="vertical"
+               android:layout_width="match_parent"
+               android:layout_height="0dp">
+
+               <include
+                   android:id="@+id/body"
+                   layout="@layout/layout_attach_invoice_body"
+                   android:layout_width="match_parent"
+                   android:layout_height="match_parent"
+                   app:model="@{model}"
+                   app:layout_constraintBottom_toTopOf="@+id/footer"
+                   app:layout_constraintTop_toBottomOf="@id/header" />
+
+               <View
+                   android:layout_width="match_parent"
+                   android:layout_height="10dp"
+                   android:background="@drawable/chat_header_gradient_background"
+                   app:layout_constraintTop_toTopOf="@id/body" />
+
+           </LinearLayout>
+
+
+        </ScrollView>
 
         <!-- footer -->
         <LinearLayout
