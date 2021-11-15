@@ -202,6 +202,10 @@ class NewOrderProcessViewModel(
 
 
     fun getOrderDetails(orderId: String?) {
+        if(orderId.isNullOrEmpty()) {
+            orderModelLD.value = null
+            return
+        }
         handleLoading(true)
         getOrderDetailsUseCase.invoke(orderId = orderId) {
             handleLoading(false)
