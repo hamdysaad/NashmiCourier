@@ -409,8 +409,10 @@ open class OrderModel(
     open fun enableComplaintAndCancel() =
         enableCancelFromGeneralConfig() == true || enableComplaintFromGeneralConfig() == true
 
+    var shouldStoreConfirm: Boolean? = false
+
     open fun shouldStoreConfirmPickup() =
-        orderType == OrderType.FOOD && isStoreConfirmedPickup == false && orderStatus == OrderStatus.PICKING_UP
+        orderType == OrderType.FOOD && shouldStoreConfirm == true && orderStatus == OrderStatus.PICKING_UP
 
     open fun getOrderStepBtnText(context: Context?): String? {
         if (needInvoice()) {

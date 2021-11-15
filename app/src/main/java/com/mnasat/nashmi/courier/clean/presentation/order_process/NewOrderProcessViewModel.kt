@@ -113,7 +113,12 @@ class NewOrderProcessViewModel(
 
         if (!isSameOrder(it["orderId"].asString)) return@Observer
 
-        getOrderDetails(orderModelLD.value?.id)
+        //getOrderDetails(orderModelLD.value?.id)
+
+        //todo set shouldStoreConfirm to false
+        orderModelLD.value = orderModelLD.value?.apply {
+            shouldStoreConfirm = true
+        }
 
         channel.value = OrderProcessEvent.StoreNotConfirmedPickup
 
