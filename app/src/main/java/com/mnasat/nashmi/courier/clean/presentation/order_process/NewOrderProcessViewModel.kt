@@ -16,7 +16,6 @@ import com.mnasat.nashmi.courier.clean.domain.useCases.*
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
-import com.mnasat.nashmi.courier.presentation.utiles.SingleLiveEvent
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import timber.log.Timber
@@ -51,7 +50,7 @@ class NewOrderProcessViewModel(
     private val userOrderDelivered =
         signalRService.userOrderDeliveredConfirmation.distinctUntilChanged()
 
-     val socketErrorHandler = signalRService.socketErrorHandler.distinctUntilChanged()
+    private val socketErrorHandler = signalRService.socketErrorHandler.distinctUntilChanged()
 
     val orderModelLD = MutableLiveData<OrderModel?>()
     val cancelOrderReasonLiveData = MutableLiveData<Resource<MutableList<OrderCancelReason>?>>()
@@ -61,10 +60,7 @@ class NewOrderProcessViewModel(
     private val userPaidConfirmationObserver = Observer<JsonObject?> {
         it ?: return@Observer
 
-        val isSameOrder = it.getAsJsonPrimitive("orderId")?.asString?.toString()
-            .equals(orderModelLD.value?.id)
-
-        if (!isSameOrder) return@Observer
+        if (!isSameOrder(it.getAsJsonPrimitive("orderId")?.asString?.toString())) return@Observer
 
         getOrderDetails(orderModelLD.value?.id)
 
@@ -74,12 +70,13 @@ class NewOrderProcessViewModel(
 
     }
 
+    fun isSameOrder(id: String?) = id == orderModelLD.value?.id
+
     private val storePickupConfirmationObserver = Observer<String?> {
         it ?: return@Observer
         Timber.e("NewOrderProcessViewModel fired storePickupConfirmationListener")
-        val isSameOrder = it.equals(orderModelLD.value?.id)
 
-        if (!isSameOrder) return@Observer
+        if (!isSameOrder(it)) return@Observer
 
         getOrderDetails(orderModelLD.value?.id)
 
@@ -90,10 +87,7 @@ class NewOrderProcessViewModel(
         it ?: return@Observer
         Timber.e("NewOrderProcessViewModel fired orderStatusUpdated")
 
-
-        val isSameOrder = it.data?.id.equals(orderModelLD.value?.id)
-
-        if (!isSameOrder) return@Observer
+        if (!isSameOrder(it.data?.id)) return@Observer
 
         updateOrderStatusTimerJob.cancel()
 
@@ -116,8 +110,8 @@ class NewOrderProcessViewModel(
     private val storeNotConfirmedObserver = Observer<JsonObject?> {
         it ?: return@Observer
         Timber.e("NewOrderProcessViewModel fired storeNotConfirmedPickupListener")
-        val isSameOrder = it["orderId"].asString == orderModelLD.value?.id
-        if (!isSameOrder) return@Observer
+
+        if (!isSameOrder(it["orderId"].asString)) return@Observer
 
         getOrderDetails(orderModelLD.value?.id)
 
@@ -130,9 +124,7 @@ class NewOrderProcessViewModel(
         it ?: return@Observer
         Timber.e("NewOrderProcessViewModel fired orderDropOffUpdated")
 
-        val isSameOrder = it.equals(orderModelLD.value?.id)
-
-        if (!isSameOrder) return@Observer
+        if (!isSameOrder(it)) return@Observer
 
         getOrderDetails(orderModelLD.value?.id)
 
@@ -144,9 +136,7 @@ class NewOrderProcessViewModel(
         it ?: return@Observer
         Timber.e("NewOrderProcessViewModel fired isDriverChanged")
 
-        val isSameOrder = it.equals(orderModelLD.value?.id)
-
-        if (!isSameOrder) return@Observer
+        if (!isSameOrder(it)) return@Observer
 
         channel.value = OrderProcessEvent.OrderCanceled
 
@@ -156,7 +146,7 @@ class NewOrderProcessViewModel(
     private val orderCanceledObserver = Observer<String?> {
         it ?: return@Observer
         Timber.e("NewOrderProcessViewModel fired isStoreCanceled")
-        if (orderModelLD.value?.id == it.orEmpty()) {
+        if (isSameOrder(it)) {
             cancelOrderTimerJob.cancel()
             handleLoading(false)
             channel.value = OrderProcessEvent.OrderCanceled
@@ -169,7 +159,7 @@ class NewOrderProcessViewModel(
     private val socketErrorObserver = Observer<String?> {
         it ?: return@Observer
         Timber.e("NewOrderProcessViewModel fired socketErrorObserver $it")
-        if (orderModelLD.value?.id == it.orEmpty()) {
+        if (isSameOrder(it)) {
             cancelOrderTimerJob.cancel()
             handleLoading(false)
             channel.value = OrderProcessEvent.SocketError(it)
@@ -202,7 +192,7 @@ class NewOrderProcessViewModel(
 
 
     fun getOrderDetails(orderId: String?) {
-        if(orderId.isNullOrEmpty()) {
+        if (orderId.isNullOrEmpty()) {
             orderModelLD.value = null
             return
         }
@@ -323,7 +313,7 @@ class NewOrderProcessViewModel(
         object OrderFinished : OrderProcessEvent()
         object StoreNotConfirmedPickup : OrderProcessEvent()
         object OrderCanceled : OrderProcessEvent()
-        class SocketError(val message : String) : OrderProcessEvent()
+        class SocketError(val message: String) : OrderProcessEvent()
         class HandleLoading(val isLoading: Boolean) : OrderProcessEvent()
     }
 
