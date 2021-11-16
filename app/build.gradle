@@ -286,6 +286,7 @@ dependencies {
 
     //segmented tab layout
     implementation 'com.github.RobertApikyan:SegmentedControl:1.2.0'
+
     //bubble layout
     implementation 'com.github.MasayukiSuda:BubbleLayout:v1.2.1'
 
@@ -314,7 +315,7 @@ dependencies {
     implementation 'com.jakewharton.timber:timber:4.7.1'
 
     //base
-    def coreModule = "com.github.shgardi:shgardibase:v4.9.4"
+    def coreModule = "com.github.shgardi:shgardibase:v4.9.7"
     implementation "$coreModule"
 
     //multidex
@@ -339,6 +340,9 @@ dependencies {
    //  add intercom integration
 //    implementation 'io.intercom.android:intercom-sdk-base:8.0.0'
 //    implementation 'io.intercom.android:intercom-sdk:8.0.0'
+
+    //grpc
+    implementation "io.grpc:grpc-okhttp:1.32.2"
 
 }
 
