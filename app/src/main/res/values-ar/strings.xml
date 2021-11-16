@@ -536,6 +536,8 @@
     <string name="change_status_to_new_picking_up">تغيير الى وصلت للمتجر</string>
     <string name="cant_accept_for_wallet">" لا يمكنك قبول طلبات . محفظتك اقل من -100 ريال "</string>
     <string name="customer_name">"اسم العميل "</string>
-    <string name="you_re_still_out_of_range">أنت لا تزال بيعد عن نطاق المتجر</string>
+    <string name="cancelation_order">الغاء الطلب</string>
+    <string name="about_your_complaint">أخبرنا المزيد عن شكواك</string>
+    <string name="share_your_experience_details">يمكنك مشاركة التفاصيل عن تجربتك</string>
 
 </resources>

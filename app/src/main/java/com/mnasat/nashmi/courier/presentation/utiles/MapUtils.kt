@@ -279,15 +279,6 @@ fun loadNavigationView(sourceLat: String?, sourceLng: String?, destinationLat: S
     }
 
 }
-fun isDriverInRange(pickupLocationLat: Double?, pickupLocationLng: Double?,
-                    dropoffLocationLat: Double?, dropoffLocationLng: Double?, distanceRestriction:Int): Boolean {
-
-    val distance = FloatArray(2)
-    Location.distanceBetween(pickupLocationLat ?: 0.0, pickupLocationLng ?: 0.0,
-        dropoffLocationLat ?: 0.0, dropoffLocationLng ?: 0.0, distance)
-
-    return distance[0] <= distanceRestriction //* 100
-}
 
 /* @SuppressLint("LogNotTimber")
      fun getGoogleDirections(pickupLocation: LatLng, dropOffLocation: LatLng) {
