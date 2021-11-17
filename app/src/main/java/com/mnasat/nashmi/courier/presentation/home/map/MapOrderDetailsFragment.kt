@@ -1,23 +1,23 @@
 package com.mnasat.nashmi.courier.presentation.home.map
 
 import android.os.Bundle
+import android.os.CountDownTimer
 import android.view.View
 import androidx.lifecycle.Observer
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.utiles.OrderType
-import com.mnasat.nashmi.courier.presentation.orderdetails.OrderDetailsViewModel
 import com.mnasat.nashmi.courier.presentation.MainActivity
-import com.mnasat.nashmi.courier.presentation.utiles.DELIVERY_FEE_ORDER_INTEGRATION
-import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID_LIST_QUEUE
-import com.mnasat.nashmi.courier.presentation.utiles.ORDER_IS_FROM_QUEUE
-import com.mnasat.nashmi.courier.presentation.utiles.Parser
+import com.mnasat.nashmi.courier.presentation.orderdetails.OrderDetailsViewModel
+import com.mnasat.nashmi.courier.presentation.utiles.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import timber.log.Timber
 
 class MapOrderDetailsFragment : MapHomeFragment() {
 
     var deliveryFeeFromOrderQueue: Double? = null
     val orderDetailsViewModel: OrderDetailsViewModel by viewModel()
+
+    private var cTimer: CountDownTimer? = null
 
     override val layoutRes: Int
         get() = R.layout.fragment_home
@@ -30,13 +30,41 @@ class MapOrderDetailsFragment : MapHomeFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         checkOrderFromQueue()
+
+        Timber.e("onViewCreated ")
+        cTimer = object : CountDownTimer(15000, 1000) {
+
+            override fun onTick(millisUntilFinished: Long) {
+
+            }
+
+            override fun onFinish() {
+                try {
+                    requireActivity().onBackPressed()
+                } catch (ex: Exception) {
+                    ex.printStackTrace()
+                }
+
+            }
+
+        }.start()
+    }
+
+    override fun onDestroyView() {
+        try {
+            cTimer?.cancel()
+        } catch (ex: Exception) {
+            ex.printStackTrace()
+        }
+        Timber.e("onDestroyView")
+        super.onDestroyView()
     }
 
     override fun onResume() {
         super.onResume()
         (activity as MainActivity).setToolbarTitle(
-            model.orderModel?.orderNumber ?: "",
-            18f
+                model.orderModel?.orderNumber ?: "",
+                18f
         )
     }
 
@@ -75,13 +103,13 @@ class MapOrderDetailsFragment : MapHomeFragment() {
                 Status.SUCCESS -> {
                     model.orderModel = it.data
                     (activity as MainActivity).setToolbarTitle(
-                        orderDetailsViewModel.getOrderModel()?.orderNumber ?: "",
-                        18f
+                            orderDetailsViewModel.getOrderModel()?.orderNumber ?: "",
+                            18f
                     )
                     model.orderModel?.items?.forEach {
                         it.itemDetailsModel = Parser.parseItemDetails(
-                            it.itemDetail
-                                ?: ""
+                                it.itemDetail
+                                        ?: ""
                         )
                     }
                     if (it.data?.orderType == OrderType.INTEGRATION.type) {

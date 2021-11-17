@@ -830,9 +830,13 @@ open class MapHomeFragment : CourierAppBaseAFragment<FragmentHomeBinding>() {
             Status.LOADING -> showDialogLoading()
 
             Status.SUCCESS -> {
-                updateDriverLocationSingle.setOrderId(it.data)
-                navigateToOrderProcess(it.data)
-                MainActivity.sendRefreshOrderPanelBoradCast(context)
+               try{
+                   updateDriverLocationSingle.setOrderId(it.data)
+                   navigateToOrderProcess(it.data)
+                   MainActivity.sendRefreshOrderPanelBoradCast(context)
+               }catch (ex: Exception){
+                   ex.printStackTrace()
+               }
             }
 
             else -> {
