@@ -10,9 +10,10 @@ import com.mnasat.nashmi.courier.data.source.repositries.MainFragmentRepo
 import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
 
-class RunningOrderViewModel(signalRService: SignalRService, val repo: MainFragmentRepo) :
+class RunningOrderViewModel(val signalRService: SignalRService, val repo: MainFragmentRepo) :
     ViewModel() {
 
 
@@ -24,13 +25,6 @@ class RunningOrderViewModel(signalRService: SignalRService, val repo: MainFragme
 
     val errorMessage = MutableLiveData<String>()
 
-    val closeOrderBySystemResponse = signalRService.closeOrderBySystem
-    val dropOffUpdated = signalRService.orderDropOffUpdated
-    val receiveMessage = signalRService.receiveMessage
-    val orderCanceled = signalRService.orderedCanceled
-    val orderStatusUpdated = signalRService.orderStatusUpdated
-    val driverChanged = signalRService.driverChanged
-    val orderPaid = signalRService.userOrderPaidConfirmation
     val runningOrdersLiveData = MutableLiveData<Resource<List<RunningOrdersResponse>?>>()
     val countRunningOrdersLiveData = MutableLiveData<Int>()
 

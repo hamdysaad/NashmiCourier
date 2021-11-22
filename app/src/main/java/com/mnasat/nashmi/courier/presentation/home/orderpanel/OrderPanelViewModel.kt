@@ -15,6 +15,7 @@ import com.mnasat.nashmi.courier.domain.models.responses.GetDriverStatusResponse
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
@@ -28,12 +29,12 @@ class OrderPanelViewModel(
     val errorMessage = MutableLiveData<String>()
     var statusLiveDate = MutableLiveData<Resource<Boolean?>>()
     var currentLocaton: Location? = null
-    val orderedCanceledSocket = signalRService.orderedCanceled
-    val orderedUpdatedSocket = signalRService.orderStatusUpdated
+    val orderedCanceledSocket = signalRService.orderedCanceled.asLiveData()
+    val orderedUpdatedSocket = signalRService.orderStatusUpdated.asLiveData()
 
 
     val removeOrderFromListQueueSocket =
-        Transformations.map(signalRService.removeOrderFromListQueue) { orderId ->
+        Transformations.map(signalRService.removeOrderFromListQueue.asLiveData()) { orderId ->
 
             Timber.e("removeOrderFromListQueueSocket ${orderId}")
             orderId ?: return@map null
@@ -49,7 +50,7 @@ class OrderPanelViewModel(
         }
 
 
-    val addOrderToQueueFromSocket = Transformations.map(signalRService.addToOrderQueue) {
+    val addOrderToQueueFromSocket = Transformations.map(signalRService.addToOrderQueue.asLiveData()) {
 
         try {
             Timber.e("recievedOrder $it")

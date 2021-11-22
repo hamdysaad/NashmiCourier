@@ -105,7 +105,7 @@ class AcceptOrderFragment : BaseFragment() {
                     dismissOrderView()
                     doToast(
                         requireContext(),
-                        result.message?:getText(R.string.orderNotFound).toString(),
+                        result.message ?: getText(R.string.orderNotFound).toString(),
                         Toast.LENGTH_SHORT
                     )
                     refreshOrderPanel()
@@ -115,7 +115,6 @@ class AcceptOrderFragment : BaseFragment() {
                 }
             }
         })
-
         orderDetailsViewModel.orderedCanceled.observe(viewLifecycleOwner, {
             it ?: return@observe
             if (it == orderDetailsViewModel.orderDetails?.id) {
@@ -127,6 +126,7 @@ class AcceptOrderFragment : BaseFragment() {
                 )
             }
         })
+
 
         orderDetailsViewModel.isStoreCanceled.observe(viewLifecycleOwner, {
             it ?: return@observe

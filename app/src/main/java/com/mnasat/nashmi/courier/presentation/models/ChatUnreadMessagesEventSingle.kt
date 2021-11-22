@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.models
 
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.asLiveData
 import androidx.lifecycle.observe
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
@@ -23,7 +24,7 @@ class ChatUnreadMessagesEventSingle(val signalRService: SignalRService) {
 
     init {
 
-        signalRService.receiveMessage.observeForever {
+        signalRService.receiveMessage.asLiveData().observeForever {
             onReceiveMessage(it)
         }
 

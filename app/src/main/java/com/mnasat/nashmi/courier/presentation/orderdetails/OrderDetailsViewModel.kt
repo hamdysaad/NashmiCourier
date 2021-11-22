@@ -4,6 +4,7 @@ import android.os.Build
 import android.os.CountDownTimer
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.asLiveData
 import base.shgardi.basestructure.data_layer.ContextProviders
 import base.shgardi.basestructure.data_layer.DataLayerError
 import base.shgardi.basestructure.data_layer.Resource
@@ -22,6 +23,7 @@ import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
 import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
 import retrofit2.Response
@@ -46,17 +48,17 @@ class OrderDetailsViewModel(
 
 
     //On Order Dismiss
-    val orderDismissedSocket = signalRService.orderDismissed
+    val orderDismissedSocket = signalRService.orderDismissed.asLiveData()
 
     //storeOrderCanceled
-    val isStoreCanceled = signalRService.storeOrderCanceled
+    val isStoreCanceled = signalRService.storeOrderCanceled.asLiveData()
 
     // close by system
-    var closeOrderBySystem = signalRService.closeOrderBySystem
+    var closeOrderBySystem = signalRService.closeOrderBySystem.asLiveData()
 
-    var orderedCanceled = signalRService.orderedCanceled
+    var orderedCanceled= signalRService.orderedCanceled.asLiveData()
 
-    var driverAcceptedOrder = signalRService.driverAcceptedOrder
+    var driverAcceptedOrder = signalRService.driverAcceptedOrder.asLiveData()
 
     fun fetchOrder(orderId: String) {
         orderDetailsRequest.value = orderId
@@ -142,7 +144,7 @@ class OrderDetailsViewModel(
             orderAcceptedLiveData.postValue(Resource(Status.SUCCESS, orderDetails?.id))
         }
 
-        signalRService.socketErrorHandler.observeForever {
+        signalRService.socketErrorHandler.asLiveData().observeForever {
             isSocketResponse = true
             socketErrorLiveData.postValue(it)
         }
@@ -225,10 +227,10 @@ class OrderDetailsViewModel(
     }
 
 
-    override fun onCleared() {
+   /* override fun onCleared() {
         super.onCleared()
         driverAcceptedOrder.value = null
         signalRService.driverAcceptedOrder.value = null
         signalRService.socketErrorHandler.value = null
-    }
+    }*/
 }

@@ -91,6 +91,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     private fun initVars() {
         startForResult =
             registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+                if ( it.resultCode == RESULT_OK)
                 refreshApi()
             }
 
@@ -113,7 +114,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
                     NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled -> {
                         MainActivity.sendRefreshCurrentOrdersBoradCast(this@NewOrderProcessActivity)
-                        doToast(this@NewOrderProcessActivity, getString(R.string.order_cancelled))
+                       // doToast(this@NewOrderProcessActivity, getString(R.string.order_cancelled))
                         hideDialogLoading()
                         onBackPressed()
                     }
