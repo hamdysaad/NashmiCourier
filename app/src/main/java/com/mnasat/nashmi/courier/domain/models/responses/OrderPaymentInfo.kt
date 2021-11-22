@@ -41,7 +41,7 @@ class OrderPaymentInfo(
     fun getPaymentType(context: Context): String {
         return when (paymentMethod) {
             PaymentType.Cash -> context.getString(R.string.paid_with_cash2)
-            PaymentType.NWallet -> context.getString(R.string.paid_with_wallet2)
+            PaymentType.NWallet -> context.getString(R.string.electronic)
             PaymentType.Online -> context.getString(R.string.electronic)
             else -> context.getString(R.string.paid_with_cash2)
         }

@@ -74,8 +74,12 @@ class OrderPanelAdapter(
             tvUserName.text =
                 item?.buyerInfo?.fullName ?: mContext.getString(R.string.customer_name)
 
+            storeName.text =
+                item?.pickupLocationDetails ?: mContext.getString(R.string.store)
+
+
             if (item?.buyerInfo?.profilePictureUrl != null)
-                loadImage(tvUserImage, item?.buyerInfo?.profilePictureUrl)
+                loadImage(tvUserImage, item.buyerInfo?.profilePictureUrl)
 
             tvDistanceFromStoreToClient.text = item?.getFromStoreToClientDistanceFormat()
 

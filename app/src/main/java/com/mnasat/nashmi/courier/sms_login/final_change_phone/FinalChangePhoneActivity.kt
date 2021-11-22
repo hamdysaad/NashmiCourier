@@ -227,7 +227,7 @@ class FinalChangePhoneActivity : BaseActivity<ActivityAuthChangePhoneNumberBindi
                         0,
                         0
                     )
-                    maxlengthPhoneNumber.set(10)
+                    maxlengthPhoneNumber.set(11)
                 }
 
             },
