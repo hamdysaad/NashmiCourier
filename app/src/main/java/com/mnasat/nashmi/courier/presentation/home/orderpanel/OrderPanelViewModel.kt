@@ -35,7 +35,7 @@ class OrderPanelViewModel(
     val removeOrderFromListQueueSocket =
         Transformations.map(signalRService.removeOrderFromListQueue) { orderId ->
 
-            Timber.e("removeOrderFromListQueueSocket ${orderId}")
+            Timber.e("removeOrderFromListQueueSocket $orderId")
             orderId ?: return@map null
 
             orderQueueRes.value?.data?.forEach {

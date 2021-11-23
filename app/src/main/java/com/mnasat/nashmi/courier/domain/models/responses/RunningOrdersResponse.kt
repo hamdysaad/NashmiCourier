@@ -22,6 +22,7 @@ class RunningOrdersResponse(
     var cashFromCustomer: Float? = 0f,
     var cashToStore: Float? = 0f,
     var deliveryFee: Float? = 0f,
+    var extraFee: Float? = 0f,
     var estimatingOrderPrice: Int = 0,
     var orderPaymentInfo: OrderPaymentInfo,
     var orderUserInfo: OrderUserInfo

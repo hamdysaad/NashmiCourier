@@ -120,6 +120,8 @@ class OrderDetailsViewModel(
         socketErrorLiveData.postValue(null)
         canAcceptOrderLiveData.postValue(Resource.loading(null))
         runBlocking {
+            orderRepo.acceptOrderSocket(AcceptOrderSocketReq(orderDetails!!, true))
+
             walletRepo.getWalletValue().observeForever {
                 if (it.status == Status.SUCCESS) {
                     if (it.data?.response?.balance != null) {

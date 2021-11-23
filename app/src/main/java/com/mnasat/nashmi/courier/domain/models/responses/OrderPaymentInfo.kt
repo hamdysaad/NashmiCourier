@@ -20,6 +20,7 @@ class OrderPaymentInfo(
     var orderType: Int?,
     var estimatingOrderPrice: Int?,
     var deliverFee: Float?,
+    var userTips: Float = 0f,
     var isPaid: Boolean,
     var orderTotal: Float?,
     var cashFromCustomer : Float? = 0f,
@@ -30,7 +31,7 @@ class OrderPaymentInfo(
     fun getDeliveryFee(context: Context): String {
         return if (deliverFee != null)
             if (deliverFee!! > 0.0)
-                return deliverFee.toString().plus(" ").plus(context.getString(R.string.sar))
+                return (deliverFee?.plus(userTips)).toString().plus(" ").plus(context.getString(R.string.sar))
             else
                 (context.getString(R.string.to_be_determined))
         else

@@ -355,6 +355,16 @@ open class MainActivity : BaseActivity(),
             NotificationPrefs.clear()
             return
         }
+
+        if (NotificationPrefs.getNotificationType() == NotificationType.NEW_ORDER) {
+            val orderId = intent?.getStringExtra(ORDER_ID)
+            if (!orderId.isNullOrEmpty()) {
+                navigateToMapOrderDetailsFragment(orderId,0.0)
+            }
+            NotificationPrefs.clear()
+            return
+        }
+
     }
 
     override fun onNewIntent(intent: Intent?) {

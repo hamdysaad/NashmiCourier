@@ -95,6 +95,7 @@ class RunningOrderViewModel(signalRService: SignalRService, val repo: MainFragme
                     it.orderType,
                     it.estimatingOrderPrice,
                     it.deliveryFee,
+                   it.extraFee?:0f,
                     it.isPaid!!,
                     it.finalTotal?.toFloat(),
                     it.cashFromCustomer,

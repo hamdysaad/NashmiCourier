@@ -485,6 +485,7 @@ open class OrderModel(
             orderType,
             estimatingOrderPrice,
             deliveryFee?.toFloat(),
+            extraFee.toFloat(),
             isPaid,
             finalTotal?.toFloat(),
             cashFromCustomer,
