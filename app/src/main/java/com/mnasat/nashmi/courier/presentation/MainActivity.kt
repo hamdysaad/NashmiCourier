@@ -65,6 +65,7 @@ import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
 import com.mnasat.nashmi.courier.domain.models.requests.RateUserRequest
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
+import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.NewestCourierUpdateProfileActivity
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.presentation.addbankaccount.CreateBankAccountActivity
 import com.mnasat.nashmi.courier.presentation.authentications.AuthViewModel
@@ -72,7 +73,6 @@ import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.base.EventLiveDataSingle
 import com.mnasat.nashmi.courier.presentation.chat.ChatFragment
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
-import com.mnasat.nashmi.courier.presentation.completeprofile.NewestCourierCompleteProfileActivity
 import com.mnasat.nashmi.courier.presentation.dialog.IdentityDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.ReviewSuccessDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.UpdateProfileDialog
@@ -109,7 +109,6 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 import ru.nikartm.support.ImageBadgeView
 import timber.log.Timber
 import kotlin.coroutines.CoroutineContext
-
 
 
 open class MainActivity : BaseActivity(),
@@ -326,7 +325,7 @@ open class MainActivity : BaseActivity(),
 //                    NOTIFICATION_TYPE,
 //                    FastSave.getInstance().getString(NOTIFICATION_TYPE, "")
 //                )
-                ChatActivity.start(this,orderId ,ChatOtherSideInfo())
+                ChatActivity.start(this, orderId, ChatOtherSideInfo())
 
             }
             NotificationPrefs.clear()
@@ -454,7 +453,7 @@ open class MainActivity : BaseActivity(),
             startActivity(
                 Intent(
                     this@MainActivity,
-                    NewestCourierCompleteProfileActivity::class.java
+                    NewestCourierUpdateProfileActivity::class.java
                 )
             )
         }
@@ -1163,8 +1162,12 @@ open class MainActivity : BaseActivity(),
 
     fun navigateToChat(orderId: String) {
 
-        val chatOtherSideInfo =ChatOtherSideInfo(name = profilePref.getUserInfo().name?:"",phone =  profilePref.getUserInfo().phoneNumber?:"",userType = UserType.DRIVER)
-        ChatActivity.start(this,orderId,chatOtherSideInfo)
+        val chatOtherSideInfo = ChatOtherSideInfo(
+            name = profilePref.getUserInfo().name ?: "",
+            phone = profilePref.getUserInfo().phoneNumber ?: "",
+            userType = UserType.DRIVER
+        )
+        ChatActivity.start(this, orderId, chatOtherSideInfo)
 
 //        navController.navigate(R.id.chat_graph, Bundle().apply {
 //            putString(ORDER_ID, id)
