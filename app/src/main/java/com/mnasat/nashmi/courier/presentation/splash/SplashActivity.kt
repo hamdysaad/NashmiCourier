@@ -2,10 +2,13 @@ package com.mnasat.nashmi.courier.presentation.splash
 
 import android.app.AlertDialog
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import androidx.lifecycle.observe
 import base.shgardi.basestructure.base.BaseActivity
+import base.shgardi.basestructure.base.FlavorType
 import base.shgardi.basestructure.data_layer.Status
+import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivitySplashBinding
@@ -50,7 +53,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
                     openCompleteProfileActivity(it)
                 }
                 is PrepareAppCreateOpenHomeAction -> {
-                    openHomeActivity(it)
+                    openHomeActivity()
                 }
                 is PrepareAppCreatePasswordAction -> {
                     openCreatePasswordActivity(it)
@@ -108,7 +111,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
         finish()
     }
 
-    private fun openHomeActivity(it: PrepareAppCreateOpenHomeAction) {
+    private fun openHomeActivity() {
         startActivity(Intent(this@SplashActivity, MainActivity::class.java))
         finish()
     }
@@ -119,6 +122,9 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     }
 
     private fun openForceUpdateActivity(it: PrepareAppForceUpdate) {
+        if (BuildConfig.QA == FlavorType.DEV_NEW.value)
+            openHomeActivity()
+        else
         startActivity(Intent(this@SplashActivity, ForceUpdateActivity::class.java))
     }
 

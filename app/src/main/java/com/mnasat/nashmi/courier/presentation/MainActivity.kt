@@ -11,6 +11,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
@@ -269,6 +270,8 @@ open class MainActivity : BaseActivity(),
         }
 
         checkNotification()
+
+
         observeSupportNotifications()
         addSideMenuListeners()
 
@@ -327,10 +330,15 @@ open class MainActivity : BaseActivity(),
     private fun checkNotification() {
         Timber.e("checkNotification ${intent?.getStringExtra(ORDER_ID)}")
 
-        if (FastSave.getInstance().getString(NOTIFICATION_TYPE, "") == "")
-            return
 
-        if (NotificationPrefs.getNotificationType() == NotificationType.CHAT_SUPPORT_MESSAGE
+        val notificationType =  intent?.getStringExtra("notificationType")
+        Log.d("type ",notificationType.toString())
+
+
+//        if (FastSave.getInstance().getString(NOTIFICATION_TYPE, "") == "")
+//            return
+
+        if (notificationType == NotificationType.CHAT_SUPPORT_MESSAGE
             && SupportChatPrefs.isLaunchFromNotification()
         ) {
             startSupportChat(this, LauncherType.NOTIFICATION)
@@ -338,13 +346,13 @@ open class MainActivity : BaseActivity(),
             return
         }
 
-        if (NotificationPrefs.getNotificationType() == NotificationType.COMPENSATION_REQUEST) {
+        if (notificationType == NotificationType.COMPENSATION_REQUEST) {
             startActivity(Intent(this, CompensationActivity::class.java))
             NotificationPrefs.setNotificationType("")
             return
         }
 
-        if (NotificationPrefs.getNotificationType() == NotificationType.CHAT_MESSAGE) {
+        if (notificationType == NotificationType.CHAT_MESSAGE) {
             val orderId = intent?.getStringExtra(ORDER_ID)
 
             if (!orderId.isNullOrEmpty()) {
@@ -356,12 +364,12 @@ open class MainActivity : BaseActivity(),
             return
         }
 
-        if (NotificationPrefs.getNotificationType() == NotificationType.NEW_ORDER) {
+        if (notificationType == NotificationType.NEW_ORDER) {
             val orderId = intent?.getStringExtra(ORDER_ID)
             if (!orderId.isNullOrEmpty()) {
                 navigateToMapOrderDetailsFragment(orderId,0.0)
             }
-            NotificationPrefs.clear()
+//            NotificationPrefs.clear()
             return
         }
 

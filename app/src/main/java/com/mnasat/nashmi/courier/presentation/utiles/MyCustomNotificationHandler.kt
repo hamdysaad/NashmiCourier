@@ -53,7 +53,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
     override fun handleNotification(context: Context, remoteMessage: ShgardiRemoteMessages) {
         super.handleNotification(context, remoteMessage)
 
-        //intercom notification
+
         Timber.e("onMessageReceived ${remoteMessage.data}")
 
         handlePush(
@@ -65,6 +65,22 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
                 title = remoteMessage.title
             )
         )
+
+
+
+        //NEW ORDER
+        if (remoteMessage.data["notificationType"] == NotificationType.NEW_ORDER) {
+            try {
+                sendNotification(context, remoteMessage, false)
+                SoundUtils.playNewOrder()
+                //  NotificationPrefs.setNotificationType(NotificationType.NEW_ORDER)
+                NewOrder(remoteMessage)
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+
+            return
+        }
 
         if (remoteMessage.data["notificationType"] == NotificationType.COMPENSATION_REQUEST) {
             val compensationId = remoteMessage.data[NOTIFICATION_COMPENSATION_ID_KEY]
@@ -131,19 +147,6 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
         }
 
 
-        //NEW ORDER
-        if (remoteMessage.data["notificationType"] == NotificationType.NEW_ORDER) {
-            try {
-                sendNotification(context, remoteMessage, false)
-                SoundUtils.playNewOrder()
-                NotificationPrefs.setNotificationType(NotificationType.NEW_ORDER)
-                NewOrder(remoteMessage)
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-
-            return
-        }
 
         //ORDER SUSPENDED
         if (remoteMessage.data["notificationType"] == NotificationType.USER_SUSPENDED) {
