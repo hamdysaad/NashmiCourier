@@ -291,7 +291,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
     private fun onUserOrderRecieveConfirmation(orderId: String?) {
 //        val intent = Intent(USER_ORDER_DELIVERED_CONFIRMATION)
-        SignalRService.getInstance()?.userOrderDeliveredConfirmation?.postValue(JsonObject().apply {
+        SignalRService.getInstance()?.userOrderDeliveredConfirmation?.tryEmit(JsonObject().apply {
             addProperty(
                 "orderId",
                 orderId
@@ -303,7 +303,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
     private fun onUserOrderPaid(orderId: String?) {
 //        val intent = Intent(USER_ORDER__PAID_CONFIRMATION)
-        SignalRService.getInstance()?.userOrderPaidConfirmation?.postValue(JsonObject().apply {
+        SignalRService.getInstance()?.userOrderPaidConfirmation?.tryEmit(JsonObject().apply {
             addProperty(
                 "orderId",
                 orderId
@@ -323,7 +323,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
     private fun orderCancelledBySystem(remoteMessage: ShgardiRemoteMessages) {
         Timber.e("orderCancelledBySystem $remoteMessage")
 
-        signalRService.orderedCanceled.postValue(remoteMessage.data["orderId"])
+        signalRService.orderedCanceled.tryEmit(remoteMessage.data["orderId"])
 
 //        val mainActivityIntent = Intent(ORDER_CANCELED_BY_SYSTEM).putExtra("fcmOrderId", remoteMessage.data["orderId"])
 //        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
@@ -332,7 +332,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
     private fun NewOrder(remoteMessage: ShgardiRemoteMessages) {
         Timber.e("NewOrder ${remoteMessage.data}")
         try {
-            signalRService.addToOrderQueue.postValue(
+            signalRService.addToOrderQueue.tryEmit(
                 Gson().fromJson(
                     remoteMessage.data["order"],
                     OrderModel::class.java
@@ -349,7 +349,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
     private fun userChangeCourier(remoteMessage: ShgardiRemoteMessages) {
         Timber.e("userChangeCourier ${remoteMessage.data}")
         try {
-            signalRService.driverChanged.postValue(remoteMessage.data["orderId"])
+            signalRService.driverChanged.tryEmit(remoteMessage.data["orderId"])
         } catch (ex: java.lang.Exception) {
         }
     }

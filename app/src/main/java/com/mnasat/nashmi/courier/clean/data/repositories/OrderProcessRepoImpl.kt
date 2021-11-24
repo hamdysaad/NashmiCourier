@@ -72,7 +72,7 @@ class OrderProcessRepoImpl(
                 callback?.invoke(Resource.success(null))
             },
             onError = {
-                Resource.error(it, null)
+                callback?.invoke(Resource.error(it, null))
             })
     }
 

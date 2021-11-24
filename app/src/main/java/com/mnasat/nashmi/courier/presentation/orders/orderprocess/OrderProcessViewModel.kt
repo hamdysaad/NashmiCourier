@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation.orders.orderprocess
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Transformations
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.asLiveData
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
@@ -16,6 +17,7 @@ import com.mnasat.nashmi.courier.data.source.repositries.OrderRepo
 import com.mnasat.nashmi.courier.presentation.models.ShowPartnerConfirmedModel
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableSharedFlow
 import timber.log.Timber
 
 
@@ -89,10 +91,10 @@ class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderPro
 
     val TAG = OrderProcessViewModel::class.java.simpleName
 
-    var isOrderCanceled = signalRService.orderedCanceled
-    var isDriverChanged = signalRService.driverChanged
-    var isStoreCanceled = signalRService.storeOrderCanceled
-    var closeOrderBySystem = signalRService.closeOrderBySystem
+    var isOrderCanceled= signalRService.orderedCanceled.asLiveData()
+    var isDriverChanged = signalRService.driverChanged.asLiveData()
+    var isStoreCanceled = signalRService.storeOrderCanceled.asLiveData()
+    var closeOrderBySystem = signalRService.closeOrderBySystem.asLiveData()
 
 
 //    val receiveMessageResponse = signalRService.receiveMessage
@@ -140,10 +142,10 @@ class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderPro
     }
 
 
-    fun reset() {
+    /*fun reset() {
         userOrderPaidConfirmation.value = null
         orderDeliveredConfirmation.value = null
-    }
+    }*/
 
     fun refreshOrder() {
         Timber.e("TestingUpdate")

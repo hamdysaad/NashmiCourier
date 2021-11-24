@@ -9,5 +9,5 @@ import org.koin.core.KoinComponent
 class ShowPartnerConfirmedModeUseCase(private val orderProcessRepo: OrderProcessRepo) :
     KoinComponent {
 
-    operator fun invoke(it: ShowPartnerConfirmedModel) = orderProcessRepo.showPartnerConfirmedMode(it)
+    operator fun invoke(it: ShowPartnerConfirmedModel ,  callback: ((Resource<Boolean?>) -> Unit) ) = orderProcessRepo.showPartnerConfirmedMode(it , callback)
 }

@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.clean.presentation.order_process
 
-import android.util.Log
 import androidx.lifecycle.*
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
@@ -30,27 +29,28 @@ class NewOrderProcessViewModel(
 ) : ViewModel() {
 
 
+    private var job: Job? = null
     private val updateOrderStatusTimerJob = CoroutineScope(Dispatchers.IO)
     private val cancelOrderTimerJob = CoroutineScope(Dispatchers.IO)
 
 
     private val storePickupConfirmationListener =
-        signalRService.storePickupConfirmation.distinctUntilChanged()
-    private val orderStatusUpdateListener = signalRService.orderStatusUpdated.distinctUntilChanged()
+        signalRService.storePickupConfirmation.asLiveData()
+    private val orderStatusUpdateListener = signalRService.orderStatusUpdated.asLiveData()
     private val storeNotConfirmedPickupListener =
-        signalRService.StoreNotConfirmedPickup.distinctUntilChanged()
-    private val orderDropOffUpdated = signalRService.orderDropOffUpdated.distinctUntilChanged()
-    private val isDriverChanged = signalRService.driverChanged.distinctUntilChanged()
-    private val isOrderCanceled = signalRService.orderedCanceled.distinctUntilChanged()
-    private val isStoreCanceled = signalRService.storeOrderCanceled.distinctUntilChanged()
-    private val closeOrderBySystem = signalRService.closeOrderBySystem.distinctUntilChanged()
-    private val isPaidConfirmation = signalRService.userOrderPaidConfirmation.distinctUntilChanged()
+        signalRService.StoreNotConfirmedPickup.asLiveData()
+    private val orderDropOffUpdated = signalRService.orderDropOffUpdated.asLiveData()
+    private val isDriverChanged = signalRService.driverChanged.conflate().asLiveData()
+    private val isOrderCanceled = signalRService.orderedCanceled.asLiveData()
+    private val isStoreCanceled = signalRService.storeOrderCanceled.asLiveData()
+    private val closeOrderBySystem = signalRService.closeOrderBySystem.asLiveData()
+    private val isPaidConfirmation = signalRService.userOrderPaidConfirmation.asLiveData()
     private val paymentMethodUpdated =
-        signalRService.userOrderPaymentTypeUpdated.distinctUntilChanged()
+        signalRService.userOrderPaymentTypeUpdated.asLiveData()
     private val userOrderDelivered =
-        signalRService.userOrderDeliveredConfirmation.distinctUntilChanged()
+        signalRService.userOrderDeliveredConfirmation.asLiveData()
 
-    private val socketErrorHandler = signalRService.socketErrorHandler.distinctUntilChanged()
+    private val socketErrorHandler = signalRService.socketErrorHandler.asLiveData()
 
     val orderModelLD = MutableLiveData<OrderModel?>()
     val cancelOrderReasonLiveData = MutableLiveData<Resource<MutableList<OrderCancelReason>?>>()
@@ -64,10 +64,6 @@ class NewOrderProcessViewModel(
 
         getOrderDetails(orderModelLD.value?.id)
 
-        signalRService.userOrderPaidConfirmation.value = null
-        signalRService.userOrderDeliveredConfirmation.value = null
-        signalRService.userOrderPaymentTypeUpdated.value = null
-
     }
 
     fun isSameOrder(id: String?) = id == orderModelLD.value?.id
@@ -78,9 +74,12 @@ class NewOrderProcessViewModel(
 
         if (!isSameOrder(it)) return@Observer
 
-        getOrderDetails(orderModelLD.value?.id)
+        getOrderDetails(orderModelLD.value?.id){order ->
+            orderModelLD.value = order?.apply {
+                shouldStoreConfirm = false
+            }
+        }
 
-        signalRService.storePickupConfirmation.value = null
     }
 
     private val orderStatusUpdateObserver = Observer<Resource<OrderModel?>> {
@@ -89,7 +88,7 @@ class NewOrderProcessViewModel(
 
         if (!isSameOrder(it.data?.id)) return@Observer
 
-        updateOrderStatusTimerJob.cancel()
+        job?.cancel()
 
         handleLoading(false)
 
@@ -98,12 +97,11 @@ class NewOrderProcessViewModel(
 
         if (it.data?.isOrderCompleted() == true) {
             channel.value = OrderProcessEvent.OrderFinished
-            signalRService.orderStatusUpdated.value = null
+
             return@Observer
         }
 
         handleOrderStatusUpdateSuccess()
-        signalRService.orderStatusUpdated.value = null
 
     }
 
@@ -113,16 +111,14 @@ class NewOrderProcessViewModel(
 
         if (!isSameOrder(it["orderId"].asString)) return@Observer
 
-        //getOrderDetails(orderModelLD.value?.id)
-
-        //todo set shouldStoreConfirm to false
-        orderModelLD.value = orderModelLD.value?.apply {
-            shouldStoreConfirm = true
+        getOrderDetails(orderModelLD.value?.id){order ->
+            orderModelLD.value = order?.apply {
+                shouldStoreConfirm = true
+            }
         }
 
         channel.value = OrderProcessEvent.StoreNotConfirmedPickup
 
-        signalRService.StoreNotConfirmedPickup.value = null
     }
 
     private val orderDropOffChangedObserver = Observer<String?> {
@@ -133,7 +129,7 @@ class NewOrderProcessViewModel(
 
         getOrderDetails(orderModelLD.value?.id)
 
-        signalRService.orderDropOffUpdated.value = null
+
     }
 
 
@@ -145,7 +141,7 @@ class NewOrderProcessViewModel(
 
         channel.value = OrderProcessEvent.OrderCanceled
 
-        signalRService.driverChanged.value = null
+
     }
 
     private val orderCanceledObserver = Observer<String?> {
@@ -156,9 +152,7 @@ class NewOrderProcessViewModel(
             handleLoading(false)
             channel.value = OrderProcessEvent.OrderCanceled
         }
-        signalRService.orderedCanceled.value = null
-        signalRService.closeOrderBySystem.value = null
-        signalRService.storeOrderCanceled.value = null
+
     }
 
     private val socketErrorObserver = Observer<String?> {
@@ -169,7 +163,7 @@ class NewOrderProcessViewModel(
             handleLoading(false)
             channel.value = OrderProcessEvent.SocketError(it)
         }
-        signalRService.socketErrorHandler.value = null
+
     }
 
     init {
@@ -188,15 +182,31 @@ class NewOrderProcessViewModel(
         socketErrorHandler.observeForever(socketErrorObserver)
     }
 
-    fun invokePartnerUserConfirmed(order: OrderModel) =
+    fun invokePartnerUserConfirmed(order: OrderModel) {
+
+        job = updateOrderStatusTimerJob.launch {
+            delay(7000)
+            handleLoading(false)
+        }
+
         showPartnerConfirmedModeUseCase(ShowPartnerConfirmedModel().apply {
             orderNumber = order.orderNumber
             storeId = order.store?.id
             orderId = order.id
-        })
+        }) {
+            when (it.status) {
+                Status.LOADING -> handleLoading(true)
+                else -> {
+                    job?.cancel()
+                    handleLoading(false)
+                }
+            }
+        }
+    }
 
 
-    fun getOrderDetails(orderId: String?) {
+    fun getOrderDetails(orderId: String?, callback: ((OrderModel?) -> Unit)?= null)
+    {
         if (orderId.isNullOrEmpty()) {
             orderModelLD.value = null
             return
@@ -212,7 +222,7 @@ class NewOrderProcessViewModel(
                 return@invoke
             }
             orderModelLD.value = order
-
+            callback?.invoke(order)
         }
     }
 
@@ -332,7 +342,14 @@ class NewOrderProcessViewModel(
         return null
     }
 
-    fun invokeOrderUpdateStatus() =
+    fun invokeOrderUpdateStatus() {
+
+        job = updateOrderStatusTimerJob.launch {
+            delay(10000)
+            handleLoading(false)
+            handleOrderStatusUpdateSuccess()
+        }
+
         updateOrderStatusUseCase(UpdateOrderStatusModel().apply {
             orderId = orderModelLD.value?.id
             status = getNextOrderStep()
@@ -340,15 +357,14 @@ class NewOrderProcessViewModel(
             when (it.status) {
                 Status.LOADING -> handleLoading(true)
                 else -> {
-                    updateOrderStatusTimerJob.launch {
-                        delay(2000)
-                        handleLoading(false)
-                        handleOrderStatusUpdateSuccess()
-
-                    }
+                    job?.cancel()
+                    handleLoading(false)
+                    handleOrderStatusUpdateSuccess()
                 }
             }
         }
+
+    }
 
     private fun handleOrderStatusUpdateSuccess() {
 

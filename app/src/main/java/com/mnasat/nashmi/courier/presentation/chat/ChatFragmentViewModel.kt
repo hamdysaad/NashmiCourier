@@ -1,9 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.chat
 
-import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.Transformations
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.*
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.data.remote.APICallResult
 import com.mnasat.nashmi.courier.data.remote.toErrorMessage
@@ -30,7 +27,7 @@ class ChatFragmentViewModel(val repo: ChatFragmentRepo) : ViewModel() {
     val messagesResList = ArrayList<MessageResponse>()
 
 
-    val receivedMessage = Transformations.switchMap(repo.signalRService.receiveMessage) {
+    val receivedMessage = Transformations.switchMap(repo.signalRService.receiveMessage.asLiveData()) {
 
 
         it ?: return@switchMap MutableLiveData<Message>(null)

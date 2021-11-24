@@ -12,6 +12,7 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.isVisible
 import androidx.lifecycle.Observer
+import androidx.lifecycle.asLiveData
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import base.shgardi.basestructure.data_layer.Status
 import com.google.gson.Gson
@@ -22,7 +23,10 @@ import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.models.ChatUnreadMessagesEventSingle
-import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.mnasat.nashmi.courier.presentation.utiles.NotificationType
+import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import com.mnasat.nashmi.courier.presentation.utiles.goToWhatsappIfNotInContacts
+import com.mnasat.nashmi.courier.presentation.utiles.makeCall
 import kotlinx.android.synthetic.main.fragment_running_orders.*
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
@@ -73,26 +77,28 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
 
     private fun addObservers() {
 
-        runningOrderViewModel.closeOrderBySystemResponse.observe(viewLifecycleOwner, Observer {
+        runningOrderViewModel.signalRService.closeOrderBySystem.asLiveData().observe(viewLifecycleOwner, Observer {
             getRunningOrders()
         })
 
-        runningOrderViewModel.dropOffUpdated.observe(viewLifecycleOwner, Observer {
+        runningOrderViewModel.signalRService.orderDropOffUpdated.asLiveData().observe(viewLifecycleOwner, Observer {
             getRunningOrders()
         })
 
-        runningOrderViewModel.orderPaid.observe(viewLifecycleOwner, Observer {
+        runningOrderViewModel.signalRService.userOrderPaidConfirmation.asLiveData().observe(viewLifecycleOwner, Observer {
             getRunningOrders()
         })
-        runningOrderViewModel.orderStatusUpdated.observe(viewLifecycleOwner, Observer {
+        runningOrderViewModel.signalRService.orderStatusUpdated.asLiveData().observe(viewLifecycleOwner, Observer {
             runningOrderViewModel.getRunningOrders()
         })
 
-        runningOrderViewModel.orderCanceled.observe(viewLifecycleOwner, Observer {
+        runningOrderViewModel.signalRService.orderedCanceled.asLiveData().observe(viewLifecycleOwner, Observer {
             doToast(requireContext(), getString(R.string.order_cancelled))
             getRunningOrders()
+
         })
-        runningOrderViewModel.driverChanged.observe(viewLifecycleOwner, Observer {
+
+        runningOrderViewModel.signalRService.driverChanged.asLiveData().observe(viewLifecycleOwner, Observer {
             doToast(requireContext(), getString(R.string.driver_changed))
             getRunningOrders()
         })
