@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.clean.presentation.order_process
 
-import android.util.Log
 import androidx.lifecycle.*
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
@@ -75,7 +74,11 @@ class NewOrderProcessViewModel(
 
         if (!isSameOrder(it)) return@Observer
 
-        getOrderDetails(orderModelLD.value?.id)
+        getOrderDetails(orderModelLD.value?.id){order ->
+            orderModelLD.value = order?.apply {
+                shouldStoreConfirm = false
+            }
+        }
 
     }
 
@@ -108,11 +111,10 @@ class NewOrderProcessViewModel(
 
         if (!isSameOrder(it["orderId"].asString)) return@Observer
 
-        //getOrderDetails(orderModelLD.value?.id)
-
-        //todo set shouldStoreConfirm to false
-        orderModelLD.value = orderModelLD.value?.apply {
-            shouldStoreConfirm = true
+        getOrderDetails(orderModelLD.value?.id){order ->
+            orderModelLD.value = order?.apply {
+                shouldStoreConfirm = true
+            }
         }
 
         channel.value = OrderProcessEvent.StoreNotConfirmedPickup
@@ -182,8 +184,8 @@ class NewOrderProcessViewModel(
 
     fun invokePartnerUserConfirmed(order: OrderModel) {
 
-        job =  updateOrderStatusTimerJob.launch {
-            delay(10000)
+        job = updateOrderStatusTimerJob.launch {
+            delay(7000)
             handleLoading(false)
         }
 
@@ -192,7 +194,6 @@ class NewOrderProcessViewModel(
             storeId = order.store?.id
             orderId = order.id
         }) {
-
             when (it.status) {
                 Status.LOADING -> handleLoading(true)
                 else -> {
@@ -204,7 +205,8 @@ class NewOrderProcessViewModel(
     }
 
 
-    fun getOrderDetails(orderId: String?) {
+    fun getOrderDetails(orderId: String?, callback: ((OrderModel?) -> Unit)?= null)
+    {
         if (orderId.isNullOrEmpty()) {
             orderModelLD.value = null
             return
@@ -220,7 +222,7 @@ class NewOrderProcessViewModel(
                 return@invoke
             }
             orderModelLD.value = order
-
+            callback?.invoke(order)
         }
     }
 
@@ -363,6 +365,7 @@ class NewOrderProcessViewModel(
         }
 
     }
+
     private fun handleOrderStatusUpdateSuccess() {
 
         if (getNextOrderStep() == OrderStatus.DELIVERED) {
