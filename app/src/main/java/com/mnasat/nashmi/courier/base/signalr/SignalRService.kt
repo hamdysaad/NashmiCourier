@@ -21,6 +21,7 @@ import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.koin.core.KoinComponent
@@ -44,32 +45,72 @@ open class SignalRService : KoinComponent {
 
     private var hubConnection: com.microsoft.signalr.HubConnection? = null
 
-    val receivedOrder by lazy { SingleLiveEvent<OrderModel?>() }
-    val receiveMessage by lazy { SingleLiveEvent<MessageResponse?>() }
-    val storePickupConfirmation by lazy { SingleLiveEvent<String?>() }
-    val StoreNotConfirmedPickup by lazy { SingleLiveEvent<JsonObject?>() }
-    val orderStatusUpdated by lazy { SingleLiveEvent<Resource<OrderModel?>>() }
+    val receivedOrder by lazy { MutableSharedFlow<OrderModel?>(0, extraBufferCapacity = 10) }
+    val receiveMessage by lazy { MutableSharedFlow<MessageResponse?>(0, extraBufferCapacity = 10) }
+    val storePickupConfirmation by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
+    val StoreNotConfirmedPickup by lazy {
+        MutableSharedFlow<JsonObject?>(
+            0,
+            extraBufferCapacity = 10
+        )
+    }
+    val orderStatusUpdated by lazy {
+        MutableSharedFlow<Resource<OrderModel?>>(
+            0,
+            extraBufferCapacity = 10
+        )
+    }
     val orderHitMap by lazy { PublishSubject.create<JsonObject?>() }
     val orderDecline by lazy { PublishSubject.create<JsonObject?>() }
-    val orderDismissed by lazy { SingleLiveEvent<String?>() }
-    val orderedCanceled by lazy { SingleLiveEvent<String?>() }
-    val driverChanged by lazy { SingleLiveEvent<String?>() }
-    val storeOrderCanceled by lazy { SingleLiveEvent<String?>() }
-    val orderDropOffUpdated by lazy { SingleLiveEvent<String?>() }
-    val invoiceIssued by lazy { SingleLiveEvent<Resource<JsonObject?>>() }
+    val orderDismissed by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
+    val orderedCanceled by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
+    val driverChanged by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
+    val storeOrderCanceled by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
+    val orderDropOffUpdated by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
+    val invoiceIssued by lazy {
+        MutableSharedFlow<Resource<JsonObject?>>(
+            0,
+            extraBufferCapacity = 10
+        )
+    }
     val invoiceIssuedUpdated by lazy { PublishSubject.create<JsonObject?>() }
-    val closeOrderBySystem by lazy { SingleLiveEvent<String?>() }
+    val closeOrderBySystem by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
     val orderReassignedBySupport by lazy { PublishSubject.create<JsonObject?>() }
     val receiveListQueue by lazy { PublishSubject.create<JsonObject?>() }
-    val removeOrderFromListQueue by lazy { SingleLiveEvent<String?>() }
-    val itemAddedToListQueue by lazy { SingleLiveEvent<JsonObject?>() }
-    val addToOrderQueue by lazy { SingleLiveEvent<OrderModel?>() }
-    val addToHitMap by lazy { SingleLiveEvent<MutableMap<String, LatLng>?>() }
-    val driverAcceptedOrder by lazy { SingleLiveEvent<Resource<Boolean?>>() }
-    val userOrderDeliveredConfirmation by lazy { SingleLiveEvent<JsonObject?>() }
-    val userOrderPaymentTypeUpdated by lazy { SingleLiveEvent<JsonObject?>() }
-    val userOrderPaidConfirmation by lazy { SingleLiveEvent<JsonObject?>() }
-    val socketErrorHandler by lazy { SingleLiveEvent<String?>() }
+    val removeOrderFromListQueue by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
+    val itemAddedToListQueue by lazy { MutableSharedFlow<JsonObject?>(0, extraBufferCapacity = 10) }
+    val addToOrderQueue by lazy { MutableSharedFlow<OrderModel?>(0, extraBufferCapacity = 10) }
+    val addToHitMap by lazy {
+        MutableSharedFlow<MutableMap<String, LatLng>?>(
+            0,
+            extraBufferCapacity = 10
+        )
+    }
+    val driverAcceptedOrder by lazy {
+        MutableSharedFlow<Resource<Boolean?>>(
+            0,
+            extraBufferCapacity = 10
+        )
+    }
+    val userOrderDeliveredConfirmation by lazy {
+        MutableSharedFlow<JsonObject?>(
+            0,
+            extraBufferCapacity = 10
+        )
+    }
+    val userOrderPaymentTypeUpdated by lazy {
+        MutableSharedFlow<JsonObject?>(
+            0,
+            extraBufferCapacity = 10
+        )
+    }
+    val userOrderPaidConfirmation by lazy {
+        MutableSharedFlow<JsonObject?>(
+            0,
+            extraBufferCapacity = 10
+        )
+    }
+    val socketErrorHandler by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
 
 
     companion object {

@@ -35,10 +35,10 @@ class MapOrderDetailsViewModel(
 
 
     //On Order Dissmiss
-    val orderDismissedSocket =  signalRService.orderDismissed
+    val orderDismissedSocket =  signalRService.orderDismissed.asLiveData()
 
     //storeOrderCanceled
-    val isStoreCanceled = signalRService.storeOrderCanceled
+    val isStoreCanceled = signalRService.storeOrderCanceled.asLiveData()
 
 
 
@@ -46,13 +46,13 @@ class MapOrderDetailsViewModel(
    // val orderDeclinedLiveData = signalRService.itemAddedToListQueue
 
     //removeOrderFromListQueue
-    val removedFromQueueLiveData = signalRService.removeOrderFromListQueue
+    val removedFromQueueLiveData = signalRService.removeOrderFromListQueue.asLiveData()
 
     //addToHitMap
-    val addedToHeatMapLiveData =  signalRService.addToHitMap
+    val addedToHeatMapLiveData =  signalRService.addToHitMap.asLiveData()
 
     //on Receive Order
-    private val receivedOrderSocket =  signalRService.receivedOrder
+    private val receivedOrderSocket =  signalRService.receivedOrder.asLiveData()
 
     val receivedOrderLiveData = Transformations.map(receivedOrderSocket){
         orderModel = it
@@ -69,12 +69,12 @@ class MapOrderDetailsViewModel(
 
 
     fun reset() {
-        orderDismissedSocket.value = null
+      /*  orderDismissedSocket.value = null
         isStoreCanceled.value = null
         //orderDeclinedLiveData.value = null
         removedFromQueueLiveData.value = null
         addedToHeatMapLiveData.value = null
-        receivedOrderSocket.value = null
+        receivedOrderSocket.value = null*/
 
 
     }
@@ -82,12 +82,12 @@ class MapOrderDetailsViewModel(
     fun onDismissOrder() {
         orderModel = null
 
-        orderDismissedSocket.value = null
+      /*  orderDismissedSocket.value = null
         isStoreCanceled.value = null
         //orderDeclinedLiveData.value = null
         removedFromQueueLiveData.value = null
         addedToHeatMapLiveData.value = null
-        receivedOrderSocket.value = null
+        receivedOrderSocket.value = null*/
     }
 
     fun getHeatPoint(latitude: Double, longitude: Double) {

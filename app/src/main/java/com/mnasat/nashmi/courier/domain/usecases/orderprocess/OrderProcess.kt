@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.domain.usecases.orderprocess
 import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MediatorLiveData
+import androidx.lifecycle.asLiveData
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
@@ -33,7 +34,7 @@ class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService)
 
     init {
 
-        val isPaidConfirmation = signalRService.userOrderPaidConfirmation
+        val isPaidConfirmation = signalRService.userOrderPaidConfirmation.asLiveData()
 
         orderPaidConfirmation.addSource(isPaidConfirmation) {
 
@@ -48,7 +49,7 @@ class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService)
 
         }
 
-        orderPaidConfirmation.addSource(signalRService.userOrderPaymentTypeUpdated) {
+        orderPaidConfirmation.addSource(signalRService.userOrderPaymentTypeUpdated.asLiveData()) {
 
             orderPaidConfirmation.postValue(currentStep)
 
@@ -56,7 +57,7 @@ class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService)
 
         val isUserOrderRecieveConfirmation = signalRService.userOrderDeliveredConfirmation
 
-        orderDeliveredConfirmation.addSource(isUserOrderRecieveConfirmation) {
+        orderDeliveredConfirmation.addSource(isUserOrderRecieveConfirmation.asLiveData()) {
 
             val isDelivered =
                 it?.get("orderId")?.asString?.toString().equals(currentStep?.orderModel?.id)

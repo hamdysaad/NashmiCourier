@@ -88,7 +88,6 @@ import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelFragment
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelViewModel
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsRunningActivity
-import com.mnasat.nashmi.courier.presentation.issueinvoice.IssueInvoiceActivity
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
@@ -97,7 +96,6 @@ import com.mnasat.nashmi.courier.presentation.rate.RateActivity
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.settings.SettingsFragment
-import com.mnasat.nashmi.courier.presentation.splash.SplashActivityViewModel
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
@@ -1312,7 +1310,7 @@ open class MainActivity : BaseActivity(),
 
     fun navigateToPutPriceFragment(id: String?, startForResult: ActivityResultLauncher<Intent>?) {
 
-        IssueInvoiceActivity.navigateToPutPriceFragment(startForResult, this, id)
+        //IssueInvoiceActivity.navigateToPutPriceFragment(startForResult, this, id)
     }
 
     fun hideNotificationIcon() {

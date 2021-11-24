@@ -39,6 +39,8 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
     override val layoutRes: Int
         get() = R.layout.activity_attach_invoice
 
+    var orderId: String? = null
+
     override fun initUI(savedInstanceState: Bundle?) {
 
         getPassedArgs()
@@ -52,6 +54,8 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
         updateUI()
 
         setIssuedInvoicePhoto()
+
+        observeSocket()
     }
 
     private fun initImageHandler() {
@@ -114,6 +118,34 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
             ToastUtils.showErrorToast(this, it)
             finish()
         })
+
+
+    }
+
+    private fun observeSocket() {
+        viewModel.isDriverChanged.observe(this@AttachInvoiceActivity) {
+            if (isSameOrder(it))
+                finish()
+        }
+
+        viewModel.isOrderCanceled.observe(this@AttachInvoiceActivity) {
+            if (isSameOrder(it))
+                finish()
+        }
+
+        viewModel.isStoreCanceled.observe(this@AttachInvoiceActivity) {
+            if (isSameOrder(it))
+                finish()
+        }
+        viewModel.closeOrderBySystem.observe(this@AttachInvoiceActivity) {
+            if (isSameOrder(it))
+                finish()
+
+        }
+        viewModel.isPaidConfirmation.observe(this@AttachInvoiceActivity) {
+            if (isSameOrder(it?.getAsJsonPrimitive("orderId")?.asString?.toString()))
+                finish()
+        }
     }
 
     private fun addListeners() {
@@ -202,11 +234,13 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
     private fun getPassedArgs() {
         intent.getStringExtra(ARG_ISSUE_INVOICE)?.let {
             issueInvoiceModel = AttachInvoiceModel.toModel(it)
+            orderId  = issueInvoiceModel?.orderId
             return
         }
 
         intent.getStringExtra(ARG_ORDER_ID)?.let { orderId ->
             mainActivityVM.getDriverStates(orderId)
+            this.orderId = orderId
             showDialogLoading()
         }
     }
@@ -282,4 +316,6 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
             context?.startActivity(Intent(context, AttachInvoiceActivity::class.java))
         }
     }
+
+    fun isSameOrder(id: String?) = id == orderId
 }
