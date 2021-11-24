@@ -30,6 +30,7 @@ class NewOrderProcessViewModel(
 ) : ViewModel() {
 
 
+    private var job: Job? = null
     private val updateOrderStatusTimerJob = CoroutineScope(Dispatchers.IO)
     private val cancelOrderTimerJob = CoroutineScope(Dispatchers.IO)
 
@@ -89,7 +90,7 @@ class NewOrderProcessViewModel(
 
         if (!isSameOrder(it.data?.id)) return@Observer
 
-        updateOrderStatusTimerJob.cancel()
+        job?.cancel()
 
         handleLoading(false)
 
@@ -188,12 +189,28 @@ class NewOrderProcessViewModel(
         socketErrorHandler.observeForever(socketErrorObserver)
     }
 
-    fun invokePartnerUserConfirmed(order: OrderModel) =
+    fun invokePartnerUserConfirmed(order: OrderModel) {
+
+        job =  updateOrderStatusTimerJob.launch {
+            delay(10000)
+            handleLoading(false)
+        }
+
         showPartnerConfirmedModeUseCase(ShowPartnerConfirmedModel().apply {
             orderNumber = order.orderNumber
             storeId = order.store?.id
             orderId = order.id
-        })
+        }) {
+
+            when (it.status) {
+                Status.LOADING -> handleLoading(true)
+                else -> {
+                    job?.cancel()
+                    handleLoading(false)
+                }
+            }
+        }
+    }
 
 
     fun getOrderDetails(orderId: String?) {
@@ -332,7 +349,14 @@ class NewOrderProcessViewModel(
         return null
     }
 
-    fun invokeOrderUpdateStatus() =
+    fun invokeOrderUpdateStatus() {
+
+        job = updateOrderStatusTimerJob.launch {
+            delay(10000)
+            handleLoading(false)
+            handleOrderStatusUpdateSuccess()
+        }
+
         updateOrderStatusUseCase(UpdateOrderStatusModel().apply {
             orderId = orderModelLD.value?.id
             status = getNextOrderStep()
@@ -340,16 +364,14 @@ class NewOrderProcessViewModel(
             when (it.status) {
                 Status.LOADING -> handleLoading(true)
                 else -> {
-                    updateOrderStatusTimerJob.launch {
-                        delay(2000)
-                        handleLoading(false)
-                        handleOrderStatusUpdateSuccess()
-
-                    }
+                    job?.cancel()
+                    handleLoading(false)
+                    handleOrderStatusUpdateSuccess()
                 }
             }
         }
 
+    }
     private fun handleOrderStatusUpdateSuccess() {
 
         if (getNextOrderStep() == OrderStatus.DELIVERED) {
