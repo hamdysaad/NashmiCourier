@@ -325,8 +325,8 @@ open class MainActivity : BaseActivity(),
     private fun checkNotification() {
         Timber.e("checkNotification ${intent?.getStringExtra(ORDER_ID)}")
 
-        if (FastSave.getInstance().getString(NOTIFICATION_TYPE, "") == "")
-            return
+        /*if (FastSave.getInstance().getString(NOTIFICATION_TYPE, "") == "")
+            return*/
 
         if (NotificationPrefs.getNotificationType() == NotificationType.CHAT_SUPPORT_MESSAGE
             && SupportChatPrefs.isLaunchFromNotification()
