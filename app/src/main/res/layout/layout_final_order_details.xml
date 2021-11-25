@@ -96,7 +96,6 @@
                     android:layout_marginEnd="30dp"
                     android:layout_marginBottom="10dp"
                     android:layoutDirection="locale"
-                    app:handleOrderStep="@{viewModel.orderModelLD.orderStatus}"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
@@ -112,7 +111,6 @@
                     app:sv_nextStepCircleColor="@color/pastal_grey"
                     app:sv_selectedCircleColor="@color/outrageous_orange"
                     app:sv_selectedCircleRadius="12dp"
-                    app:sv_nextStepCircleEnabled="true"
                     app:sv_selectedStepNumberColor="@color/white"
                     app:sv_selectedTextColor="@color/white"
                     app:sv_stepLineWidth="5dp"
@@ -120,7 +118,8 @@
                     app:sv_stepPadding="5dp"
                     app:sv_stepViewStyle="@style/StepView"
                     app:sv_steps="@array/arr_order_steps"
-                    app:sv_stepsNumber="4"
+                    app:handleOrderStepCount="@{viewModel.orderModelLD.getOrderStatuesCount()}"
+                    app:handleOrderStep="@{viewModel.orderModelLD.getStepOrderStatues()}"
                     app:sv_textSize="0sp"
                     app:sv_typeface="@font/din_next_lt_arabic_regular" />
 

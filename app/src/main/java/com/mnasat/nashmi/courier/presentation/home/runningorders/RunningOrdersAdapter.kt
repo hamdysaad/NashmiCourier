@@ -56,6 +56,9 @@ class RunningOrdersAdapter(
             tvOrderState.text =
                 mContext.resources.getStringArray(arr)[statusIndex - 1].toString()
 
+            if (orders?.get(position)?.orderType == OrderType.SERVE)
+                stepView.setStepsNumber(3)
+
             val options = RequestOptions()
                 .override(100, 100)
                 .placeholder(R.drawable.ic_avatar_person)

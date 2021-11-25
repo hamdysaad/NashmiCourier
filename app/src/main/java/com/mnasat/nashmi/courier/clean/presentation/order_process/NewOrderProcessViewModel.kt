@@ -352,7 +352,7 @@ class NewOrderProcessViewModel(
 
         updateOrderStatusUseCase(UpdateOrderStatusModel().apply {
             orderId = orderModelLD.value?.id
-            status = getNextOrderStep()
+            status = orderModelLD.value?.getNextOrderStep(orderModelLD.value?.orderStatus?:0)
         }) {
             when (it.status) {
                 Status.LOADING -> handleLoading(true)

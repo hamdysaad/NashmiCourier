@@ -39,3 +39,8 @@ fun handleOrderSteps(view: StepView, step: Int?) {
         (step ?: 0) - 2, true
     )
 }
+
+@BindingAdapter("handleOrderStepCount")
+fun handleOrderStepCount(view: StepView, count: Int?) {
+    view.setStepsNumber(count?:0)
+}
