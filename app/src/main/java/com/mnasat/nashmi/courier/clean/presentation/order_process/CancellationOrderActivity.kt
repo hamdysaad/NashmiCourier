@@ -14,10 +14,9 @@ import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.huawei.map_handler.*
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityCancelOrderBinding
-import com.mnasat.nashmi.courier.databinding.ActivityFinalOrderProcessBinding
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
-import com.mnasat.nashmi.courier.presentation.cancelorder.CancellationReasonAdapter
+import com.mnasat.nashmi.courier.presentation.cancelorder.NewCancelOrderAdapter
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.activity_cancel_order.*
@@ -28,13 +27,12 @@ import kotlinx.coroutines.flow.collectLatest
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.util.*
 
-class CancellationOrderActivity : CourierAppBaseActivity<ActivityCancelOrderBinding>(),
-    CancellationReasonAdapter.OrderCancelReasonClickListener {
+class CancellationOrderActivity : CourierAppBaseActivity<ActivityCancelOrderBinding>() {
 
     private val orderProcessViewModel by viewModel<NewOrderProcessViewModel>()
     private var reasons: MutableList<OrderCancelReason> = mutableListOf()
     private lateinit var selectedReason: OrderCancelReason
-    private lateinit var mAdapter: CancellationReasonAdapter
+    private lateinit var mAdapter: NewCancelOrderAdapter
     private lateinit var orderId: String
 
 
@@ -57,12 +55,12 @@ class CancellationOrderActivity : CourierAppBaseActivity<ActivityCancelOrderBind
 
         btn_confirm_cancel_order.setOnClickListener {
             if (selectedReason.id == 3) {
-                if (mAdapter.getExtra().isNullOrEmpty()) {
+                if (mAdapter.textObs.get().isNullOrEmpty()) {
                     doToast(this, getString(R.string.please_add_extra_reason))
                     return@setOnClickListener
                 }
                 orderProcessViewModel.cancelOrderBySocket(
-                    mAdapter.getExtra(),
+                    mAdapter.textObs.get(),
                     selectedReason,
                     orderId
                 )
@@ -107,8 +105,12 @@ class CancellationOrderActivity : CourierAppBaseActivity<ActivityCancelOrderBind
                         if (event.isLoading) showDialogLoading() else hideDialogLoading()
                     }
 
-                    is NewOrderProcessViewModel.OrderProcessEvent.SocketError->{
-                        showErrorToast(this@CancellationOrderActivity,event.message,Toast.LENGTH_LONG)
+                    is NewOrderProcessViewModel.OrderProcessEvent.SocketError -> {
+                        showErrorToast(
+                            this@CancellationOrderActivity,
+                            event.message,
+                            Toast.LENGTH_LONG
+                        )
                     }
                 }
             }
@@ -118,7 +120,11 @@ class CancellationOrderActivity : CourierAppBaseActivity<ActivityCancelOrderBind
     private fun bindData(data: MutableList<OrderCancelReason>) {
         rv_reasons_cancel_order.layoutManager =
             androidx.recyclerview.widget.LinearLayoutManager(this)
-        mAdapter = CancellationReasonAdapter(this, data, this)
+        mAdapter = NewCancelOrderAdapter {
+            selectedReason = it
+
+
+        }
         rv_reasons_cancel_order.adapter = mAdapter
     }
 
@@ -144,15 +150,5 @@ class CancellationOrderActivity : CourierAppBaseActivity<ActivityCancelOrderBind
         }
     }
 
-    override fun onReasonChecked(position: Int, isChecked: Boolean) {
-        btn_confirm_cancel_order.isEnabled = true
-        for (i in 0 until reasons.size) {
-            reasons[i].isChecked = (i == position)
-            selectedReason = reasons[position]
-        }
 
-        rv_reasons_cancel_order.post {
-            mAdapter.notifyDataSetChanged()
-        }
-    }
 }

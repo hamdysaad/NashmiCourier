@@ -2,16 +2,24 @@ package com.mnasat.nashmi.courier.presentation.utiles
 
 import android.view.View
 import android.widget.ImageView
+import android.widget.RadioButton
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.databinding.BindingAdapter
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.context
 import com.shuhart.stepview.StepView
+import timber.log.Timber
 
 @BindingAdapter("app:yAxis")
 fun setRotationY(view: View, dummy: Any?) {
     view.rotationY = if (getAppLanguage() == ARABIC_SAUDIA) -180f else 0f
+}
+
+@BindingAdapter("handleSelected")
+fun handleSelected(view: RadioButton, selectedTag: String?) {
+    Timber.e("SelectedObs fired ${view.tag}")
+    view.isChecked = selectedTag == view.tag.toString()
 }
 
 @BindingAdapter("loadImage")
