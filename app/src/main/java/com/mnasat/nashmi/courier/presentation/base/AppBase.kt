@@ -7,6 +7,7 @@ import base.shgardi.basestructure.App
 import base.shgardi.basestructure.App_base.data.LogoutCallback
 import base.shgardi.basestructure.NetworkConstants
 import base.shgardi.basestructure.base.FlavorType
+import base.shgardi.basestructure.base.authentication.config.DebugEnvPrefs
 import base.shgardi.basestructure.huawei.push_notification.PushNotificationHandler
 import base.shgardi.basestructure.localization.LocaleHelper
 import com.mnasat.nashmi.courier.BuildConfig
@@ -85,4 +86,12 @@ open  class AppBase : App() {
 //                        InstabugInvocationEvent.SHAKE)
 //                .build()
     }
+
+//    override fun getBaseUrl(): String {
+//        val flavorType = DebugEnvPrefs.getFlavorEnv()
+//        if(flavorType ==   FlavorType.PROD.value )
+//            return "https://prelive.shgardi.app/"
+//
+//        return super.getBaseUrl()
+//    }
 }
