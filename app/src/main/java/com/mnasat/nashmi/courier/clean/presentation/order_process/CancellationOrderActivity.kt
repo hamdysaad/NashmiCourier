@@ -13,6 +13,7 @@ import androidx.lifecycle.lifecycleScope
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.huawei.map_handler.*
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.databinding.ActivityCancelOrderBinding
 import com.mnasat.nashmi.courier.databinding.ActivityFinalOrderProcessBinding
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
@@ -27,7 +28,7 @@ import kotlinx.coroutines.flow.collectLatest
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.util.*
 
-class CancellationOrderActivity : CourierAppBaseActivity<ActivityFinalOrderProcessBinding>(),
+class CancellationOrderActivity : CourierAppBaseActivity<ActivityCancelOrderBinding>(),
     CancellationReasonAdapter.OrderCancelReasonClickListener {
 
     private val orderProcessViewModel by viewModel<NewOrderProcessViewModel>()
