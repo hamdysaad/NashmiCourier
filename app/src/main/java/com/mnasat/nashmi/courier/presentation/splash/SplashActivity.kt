@@ -5,7 +5,9 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.lifecycle.observe
 import base.shgardi.basestructure.base.BaseActivity
+import base.shgardi.basestructure.base.FlavorType
 import base.shgardi.basestructure.data_layer.Status
+import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivitySplashBinding
@@ -17,7 +19,6 @@ import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLogin
 import com.mnasat.nashmi.courier.presentation.forceupdate.ForceUpdateActivity
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
 import com.mnasat.nashmi.courier.presentation.utiles.LogoutUtils
-import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID
 import com.mnasat.nashmi.courier.presentation.utiles.isInternetConnected
 import com.mnasat.nashmi.courier.presentation.utiles.orderId
 import org.koin.android.ext.android.inject
@@ -111,7 +112,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
         finish()
     }
 
-    private fun openHomeActivity(it: PrepareAppCreateOpenHomeAction) {
+    private fun openHomeActivity(it: PrepareAppCreateOpenHomeAction?) {
         val id = intent?.getStringExtra(orderId)
         val notificationType = intent?.getStringExtra("notificationType")
         Timber.e("checkNotificaiton $notificationType $id")
@@ -128,6 +129,9 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     }
 
     private fun openForceUpdateActivity(it: PrepareAppForceUpdate) {
+        if (BuildConfig.QA == FlavorType.DEV_NEW.value)
+            openHomeActivity(null)
+        else
         startActivity(Intent(this@SplashActivity, ForceUpdateActivity::class.java))
     }
 
