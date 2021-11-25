@@ -33,6 +33,7 @@ import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLogin
 import com.mnasat.nashmi.courier.presentation.models.FloatingButtonObserver
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
+import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
 import org.koin.core.inject
 import timber.log.Timber
 
@@ -364,10 +365,11 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
         var withSound = withSoundB
 
-        val intent = Intent(context, MainActivity::class.java)
+        val intent = Intent(context, SplashActivity::class.java)
 
         intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-        intent.putExtra(ORDER_ID, remoteMessage.data["orderId"])
+
+        intent.putExtra(orderId, remoteMessage.data["orderId"])
         intent.putExtra("notificationType", remoteMessage.data["notificationType"])
         if (remoteMessage.data["notificationType"] == NotificationType.CHAT_MESSAGE) {
             FastSave.getInstance()
