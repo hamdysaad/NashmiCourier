@@ -49,15 +49,30 @@ class RunningOrdersAdapter(
                 orders?.get(position)?.orderType ?: 0
             ) ?: orders?.get(position)?.pickup_Details
 
-            val statusIndex = orders?.get(position)?.orderStatus!! - 2
+            var statusIndex  = 0
+
+            //if (orders?.get(position)?.orderType == OrderType.SERVE)
+
+
+            if (orders?.get(position)?.orderType == OrderType.SERVE) {
+                stepView.setStepsNumber(3)
+
+                if (orders?.get(position)?.orderStatus!!>= OrderStatus.DELIVERING)
+                    statusIndex = orders?.get(position)?.orderStatus!! - 3
+                else
+                    statusIndex = orders?.get(position)?.orderStatus!! - 2
+            }
+            else
+                statusIndex = orders?.get(position)?.orderStatus!! - 2
+
+
             stepView.go(statusIndex, true)
+
             val arr =
                 if (orders?.get(position)?.orderType == OrderType.SERVE) R.array.arr_order_service_steps else R.array.arr_order_steps
             tvOrderState.text =
                 mContext.resources.getStringArray(arr)[statusIndex - 1].toString()
 
-            if (orders?.get(position)?.orderType == OrderType.SERVE)
-                stepView.setStepsNumber(3)
 
             val options = RequestOptions()
                 .override(100, 100)

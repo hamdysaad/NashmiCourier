@@ -40,10 +40,10 @@ class ServeOrderModel : OrderModel(), Serializable, Parcelable {
 
     override fun getStepOrderStatues():Int
     {
-         if (orderStatus!!>= 5)
-            return orderStatus!!-1
+        return if (orderStatus!!>= 5)
+            orderStatus!!-1
         else
-            return orderStatus!!
+            orderStatus!!
     }
 
     override fun getOrderStatuesCount(): Int {
