@@ -323,43 +323,38 @@ open class MainActivity : BaseActivity(),
     }
 
     private fun checkNotification() {
-        Timber.e("checkNotification ${intent?.getStringExtra(ORDER_ID)}")
+        Timber.e("checkNotification ${intent?.getStringExtra(orderId)} ${intent?.getStringExtra("notificationType")}")
 
-        /*if (FastSave.getInstance().getString(NOTIFICATION_TYPE, "") == "")
-            return*/
+        val notificationType = intent?.getStringExtra("notificationType")
 
-        if (NotificationPrefs.getNotificationType() == NotificationType.CHAT_SUPPORT_MESSAGE
+        if (notificationType== NotificationType.CHAT_SUPPORT_MESSAGE
             && SupportChatPrefs.isLaunchFromNotification()
         ) {
             startSupportChat(this, LauncherType.NOTIFICATION)
-            NotificationPrefs.clear()
             return
         }
 
-        if (NotificationPrefs.getNotificationType() == NotificationType.COMPENSATION_REQUEST) {
+        if (notificationType == NotificationType.COMPENSATION_REQUEST) {
             startActivity(Intent(this, CompensationActivity::class.java))
-            NotificationPrefs.setNotificationType("")
             return
         }
 
-        if (NotificationPrefs.getNotificationType() == NotificationType.CHAT_MESSAGE) {
-            val orderId = intent?.getStringExtra(ORDER_ID)
+        if (notificationType == NotificationType.CHAT_MESSAGE) {
+            val orderId = intent?.getStringExtra(orderId)
 
             if (!orderId.isNullOrEmpty()) {
                 isNotificationChat = true
                 MultipleOrderPrefs.removeItemFromMap(orderId)
                 ChatActivity.start(this, orderId, ChatOtherSideInfo())
             }
-            NotificationPrefs.clear()
             return
         }
 
-        if (NotificationPrefs.getNotificationType() == NotificationType.NEW_ORDER) {
-            val orderId = intent?.getStringExtra(ORDER_ID)
+        if (notificationType == NotificationType.NEW_ORDER) {
+            val orderId = intent?.getStringExtra(orderId)
             if (!orderId.isNullOrEmpty()) {
                 navigateToMapOrderDetailsFragment(orderId,0.0)
             }
-            NotificationPrefs.clear()
             return
         }
 

@@ -17,9 +17,12 @@ import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLogin
 import com.mnasat.nashmi.courier.presentation.forceupdate.ForceUpdateActivity
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
 import com.mnasat.nashmi.courier.presentation.utiles.LogoutUtils
+import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID
 import com.mnasat.nashmi.courier.presentation.utiles.isInternetConnected
+import com.mnasat.nashmi.courier.presentation.utiles.orderId
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import timber.log.Timber
 
 class SplashActivity : BaseActivity<ActivitySplashBinding>() {
 
@@ -109,7 +112,13 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     }
 
     private fun openHomeActivity(it: PrepareAppCreateOpenHomeAction) {
-        startActivity(Intent(this@SplashActivity, MainActivity::class.java))
+        val id = intent?.getStringExtra(orderId)
+        val notificationType = intent?.getStringExtra("notificationType")
+        Timber.e("checkNotificaiton $notificationType $id")
+        startActivity(Intent(this@SplashActivity, MainActivity::class.java).apply {
+            putExtra(orderId ,id)
+            putExtra("notificationType" ,notificationType)
+        })
         finish()
     }
 
