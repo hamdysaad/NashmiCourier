@@ -71,6 +71,7 @@ import com.mnasat.nashmi.courier.domain.models.requests.CheckPhoneNumberWithPass
 import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
+import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.NewestCourierUpdateProfileActivity
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.presentation.addbankaccount.CreateBankAccountActivity
 import com.mnasat.nashmi.courier.presentation.authentications.AuthViewModel
@@ -78,7 +79,6 @@ import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.base.EventLiveDataSingle
 import com.mnasat.nashmi.courier.presentation.chat.ChatFragment
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
-import com.mnasat.nashmi.courier.presentation.completeprofile.NewestCourierCompleteProfileActivity
 import com.mnasat.nashmi.courier.presentation.dialog.IdentityDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.ReviewSuccessDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.UpdateProfileDialog
@@ -485,7 +485,7 @@ open class MainActivity : BaseActivity(),
             startActivity(
                 Intent(
                     this@MainActivity,
-                    NewestCourierCompleteProfileActivity::class.java
+                    NewestCourierUpdateProfileActivity::class.java
                 )
             )
         }
