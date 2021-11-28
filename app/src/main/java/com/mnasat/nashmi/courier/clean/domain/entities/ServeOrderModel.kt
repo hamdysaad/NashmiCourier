@@ -10,7 +10,23 @@ import java.io.Serializable
 
 @Parcelize
 class ServeOrderModel : OrderModel(), Serializable, Parcelable {
+
     override fun getOrderStepBtnText(context: Context?): String? {
+        if (needInvoice()) {
+            return context?.getString(R.string.issue_invoice)
+        }
+
+        if(shouldStoreConfirmPickup())
+            return context?.getString(R.string.ask_store_confirm_order)
+
+
+        if (clientShouldPay() && orderStatus == OrderStatus.DELIVERING) {
+            return context?.getString(R.string.ask_customer_to_pay)
+        }
+        if (clientShouldConfirmPickup() && orderStatus == OrderStatus.DELIVERING) {
+            return context?.getString(R.string.ask_customer_to_confirm_received)
+        }
+
         return context?.resources?.getStringArray(R.array.btn_arr_order_service_steps)
             ?.get((getStepOrderStatues() ?: OrderStatus.ASSIGNING_DRIVER) - 2)
             ?.toString()
