@@ -122,9 +122,8 @@ class CancellationOrderActivity : CourierAppBaseActivity<ActivityCancelOrderBind
             androidx.recyclerview.widget.LinearLayoutManager(this)
         mAdapter = NewCancelOrderAdapter {
             selectedReason = it
-
-
         }
+        mAdapter.submitList(data)
         rv_reasons_cancel_order.adapter = mAdapter
     }
 
