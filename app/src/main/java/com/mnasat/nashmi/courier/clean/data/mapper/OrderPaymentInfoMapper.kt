@@ -9,6 +9,7 @@ object OrderPaymentInfoMapper {
         return OrderPaymentInfo(
             paymentMethod = type?.paymentType,
             orderType = type?.orderType,
+            userTips = type?.extraFee?.toFloat() ?: 0f,
             deliverFee = type?.deliveryFeeR?.toFloat(),
             isPaid = type?.isPaid ?: false,
             orderTotal = type?.priceR?.toFloat(),
