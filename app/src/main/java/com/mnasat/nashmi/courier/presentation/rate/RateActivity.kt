@@ -135,19 +135,6 @@ open class RateActivity : CourierAppBaseActivity<ActivityRateBinding>() {
             }
         }
 
-        binding?.includeRateDriver?.apply {
-            if (editTextSahre.text?.matches("[A-Za-z ]*".toRegex()) == false
-                && editTextSahre.text?.matches("[ ء-ي]*".toRegex()) == false
-            ) {
-                ToastUtils.showErrorToast(
-                    this@RateActivity,
-                    getString(R.string.only_letters_allowed)
-                )
-                YoYo.with(Techniques.Shake).duration(500).playOn(this.root)
-                return false
-            }
-        }
-
         return true
     }
 
