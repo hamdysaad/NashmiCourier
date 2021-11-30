@@ -324,7 +324,7 @@ open class MainActivity : BaseActivity(),
 
         val notificationType = intent?.getStringExtra("notificationType")
 
-        if (notificationType== NotificationType.CHAT_SUPPORT_MESSAGE
+        if (notificationType == NotificationType.CHAT_SUPPORT_MESSAGE
             && SupportChatPrefs.isLaunchFromNotification()
         ) {
             startSupportChat(this, LauncherType.NOTIFICATION)
@@ -350,7 +350,7 @@ open class MainActivity : BaseActivity(),
         if (notificationType == NotificationType.NEW_ORDER) {
             val orderId = intent?.getStringExtra(orderId)
             if (!orderId.isNullOrEmpty()) {
-                navigateToMapOrderDetailsFragment(orderId,0.0)
+                navigateToMapOrderDetailsFragment(orderId, 0.0)
             }
             return
         }
@@ -770,7 +770,8 @@ open class MainActivity : BaseActivity(),
                 }
             }
             ibNotification -> {
-
+                RateActivity.start(this, OrderModel())
+                return
                 if (navController.currentDestination?.id == R.id.bankAccountsFragment) {
                     startActivity(Intent(this, CreateBankAccountActivity::class.java))
                 } else {
