@@ -539,5 +539,6 @@
     <string name="cancelation_order">الغاء الطلب</string>
     <string name="about_your_complaint">أخبرنا المزيد عن شكواك</string>
     <string name="share_your_experience_details">يمكنك مشاركة التفاصيل عن تجربتك</string>
+    <string name="order_canceled">تم الغاء الطلب </string>
 
 </resources>
