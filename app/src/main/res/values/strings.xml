@@ -515,6 +515,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="your_accout_is_suspended">Your account is suspended</string>
     <string name="u_can_contact_support">You can contact to our Customer Service</string>
     <string name="contact_customer_service">Contact customer service</string>
+    <string name="order_canceled">Order Cancelled </string>
 
 </resources>
 

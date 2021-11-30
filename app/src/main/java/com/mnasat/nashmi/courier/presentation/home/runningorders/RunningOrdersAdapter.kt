@@ -62,8 +62,10 @@ class RunningOrdersAdapter(
                 else
                     statusIndex = orders?.get(position)?.orderStatus!! - 2
             }
-            else
+            else{
+                stepView.setStepsNumber(4)
                 statusIndex = orders?.get(position)?.orderStatus!! - 2
+            }
 
 
             stepView.go(statusIndex, true)

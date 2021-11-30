@@ -148,6 +148,18 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
         }
 
 
+        //order canceled
+        if (remoteMessage.data["notificationType"] == NotificationType.ORDER_CANCELED) {
+            try {
+                doHandlerToast(context, context.getString(R.string.order_canceled))
+                orderCancelledBySystem(remoteMessage)
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+
+            return
+        }
+
 
         //ORDER SUSPENDED
         if (remoteMessage.data["notificationType"] == NotificationType.USER_SUSPENDED) {

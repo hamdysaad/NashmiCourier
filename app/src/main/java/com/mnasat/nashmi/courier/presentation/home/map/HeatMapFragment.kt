@@ -119,6 +119,11 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
                 SUCCESS -> {
                     hideDialogLoading()
                     ordersPoints = nearestHeatPoints.data!!
+                    addMarker(
+                        currentLatLng,
+                        getText(R.string.you).toString(),
+                        R.drawable.ic_shgardi_current_location
+                    )
                     drawHeatMap(ordersPoints)
                 }
                 ERROR -> {
@@ -167,6 +172,11 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
             location?.let {
                 currentLatLng = ShgardiLatLng(it.latitude, it.longitude)
                 updateMap()
+                addMarker(
+                    currentLatLng,
+                    getText(R.string.you).toString(),
+                    R.drawable.ic_shgardi_current_location
+                )
                 getHeatMapAPI(location)
                 animateCameraToMyLocation()
             }
