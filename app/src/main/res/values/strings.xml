@@ -82,6 +82,7 @@
     <string name="update_btn">Update</string>
     <string name="region">Region</string>
     <string name="account_suspended">Account suspended</string>
+    <string name="suspended">Suspended</string>
     <string name="make_sure_account_is_activated">Make sure your account is Activated</string>
     <string name="retry">Retry</string>
     <string name="back">Back</string>
@@ -510,6 +511,10 @@ Ask the customer to confirm receiving the order</string>
     <string name="about_your_complaint">Tell us more about your complaint</string>
     <string name="share_your_experience_details">Share details about your experience </string>
     <string name="customer_name">Customer name</string>
+    <string name="oops_sorry_for_that">Oops, sorry for that</string>
+    <string name="your_accout_is_suspended">Your account is suspended</string>
+    <string name="u_can_contact_support">You can contact to our Customer Service</string>
+    <string name="contact_customer_service">Contact customer service</string>
     <string name="order_canceled">Order Cancelled </string>
 
 </resources>

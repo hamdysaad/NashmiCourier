@@ -23,7 +23,11 @@
         <entry key="app/src/main/res/drawable/button_selector_confirm_location.xml" value="0.35185185185185186" />
         <entry key="app/src/main/res/drawable/button_selector_confirm_location_extra_rounded.xml" value="0.35185185185185186" />
         <entry key="app/src/main/res/drawable/corened_white_bg.xml" value="0.35333333333333333" />
+        <entry key="app/src/main/res/drawable/curved_orange_yellow_bg.xml" value="0.23854166666666668" />
+        <entry key="app/src/main/res/drawable/curved_yellow_bg.xml" value="0.23854166666666668" />
         <entry key="app/src/main/res/drawable/custom_selector_button_yellow.xml" value="0.35185185185185186" />
+        <entry key="app/src/main/res/drawable/gainsboro_curved_borders.xml" value="0.23854166666666668" />
+        <entry key="app/src/main/res/drawable/gainsboro_curved_borders_25.xml" value="0.23854166666666668" />
         <entry key="app/src/main/res/drawable/order_process_orange_header.xml" value="0.35333333333333333" />
         <entry key="app/src/main/res/drawable/order_process_yellow_10.xml" value="0.35333333333333333" />
         <entry key="app/src/main/res/drawable/placeholder_order_image.xml" value="0.35333333333333333" />
@@ -33,6 +37,7 @@
         <entry key="app/src/main/res/layout/activity_final_order_process.xml" value="0.18958333333333333" />
         <entry key="app/src/main/res/layout/activity_maps.xml" value="0.18958333333333333" />
         <entry key="app/src/main/res/layout/activity_new_order_process.xml" value="0.2595108695652174" />
+        <entry key="app/src/main/res/layout/activity_pending.xml" value="0.14" />
         <entry key="app/src/main/res/layout/activity_rate.xml" value="0.196875" />
         <entry key="app/src/main/res/layout/bottom_confirmation_layout.xml" value="0.34270833333333334" />
         <entry key="app/src/main/res/layout/custom_order_details_item.xml" value="0.34270833333333334" />
