@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <import type="android.view.View" />
+        <import type="android.content.Context" />
+
+        <variable
+            name="orderPaymentInfo"
+            type="com.mnasat.nashmi.courier.domain.models.responses.OrderPaymentInfo" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="5dp"
+        android:paddingBottom="10dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/order_delivery_container"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toStartOf="@+id/payment_method_container"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/order_deliver_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="2dp"
+                android:gravity="center"
+                android:text="@string/delivery_fee"
+                android:textSize="10dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/order_deliver_value"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:textSize="12sp"
+                android:text="@{orderPaymentInfo.getDeliveryFee(context)}"
+                android:layout_marginTop="5dp"
+                app:layout_constraintEnd_toEndOf="@+id/order_deliver_title"
+                app:layout_constraintEnd_toStartOf="@+id/delimiter1"
+                app:layout_constraintStart_toStartOf="@+id/order_deliver_title"
+                app:layout_constraintTop_toBottomOf="@+id/order_deliver_title"
+                tools:text="15 Rial" />
+
+
+            <View
+                android:id="@+id/delimiter1"
+                android:layout_width="1dp"
+                android:layout_height="0dp"
+                android:layout_marginStart="5dp"
+                android:background="@color/dim_gray"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/order_deliver_title" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/payment_method_container"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toStartOf="@+id/cash_to_store_container"
+            app:layout_constraintStart_toEndOf="@+id/order_delivery_container"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/payment_type_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="2dp"
+                android:layout_marginEnd="5dp"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:lines="1"
+                android:text="@string/payment_method"
+                android:textSize="10dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+
+            <TextView
+                android:id="@+id/payment_type_value"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:textSize="12sp"
+                android:ellipsize="end"
+                android:layout_marginTop="5dp"
+                android:text="@{orderPaymentInfo.getPaymentType(context)}"
+                app:layout_constraintEnd_toEndOf="@+id/payment_type_title"
+                app:layout_constraintEnd_toStartOf="@+id/delimiter2"
+                app:layout_constraintStart_toStartOf="@+id/payment_type_title"
+                app:layout_constraintTop_toBottomOf="@+id/payment_type_title"
+                tools:text="electronic" />
+
+            <TextView
+                android:id="@+id/payment_statues"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:visibility="@{orderPaymentInfo.showPaymentStatues()}"
+                app:setTextColor="@{orderPaymentInfo.getPaymentStatuesColor(context)}"
+                tools:textColor="@color/green"
+                android:textStyle="bold"
+                android:textSize="12sp"
+                android:ellipsize="end"
+                android:text="@{orderPaymentInfo.getPaymentStatues(context)}"
+                app:layout_constraintEnd_toEndOf="@+id/payment_type_title"
+                app:layout_constraintEnd_toStartOf="@+id/delimiter2"
+                app:layout_constraintStart_toStartOf="@+id/payment_type_title"
+                app:layout_constraintTop_toBottomOf="@+id/payment_type_value"
+                tools:text="@string/paid" />
+
+
+            <View
+                android:id="@+id/delimiter2"
+                android:layout_width="1dp"
+                android:layout_height="0dp"
+                android:background="@color/dim_gray"
+                app:layout_constraintBottom_toBottomOf="@+id/payment_type_value"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cash_to_store_container"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:visibility="visible"
+            app:layout_constraintEnd_toStartOf="@+id/cash_from_user_container"
+            app:layout_constraintStart_toEndOf="@+id/payment_method_container"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/cash_to_store_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="2dp"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:lines="1"
+                android:text="@string/paid_cash_to_store"
+                android:textSize="10dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/cash_to_store_value"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:textSize="12sp"
+                android:text="@{orderPaymentInfo.getToStoreValue(context)}"
+                android:layout_marginTop="5dp"
+                app:layout_constraintEnd_toEndOf="@+id/cash_to_store_title"
+                app:layout_constraintStart_toStartOf="@+id/cash_to_store_title"
+                app:layout_constraintTop_toBottomOf="@+id/cash_to_store_title"
+                tools:text="50 Rial" />
+
+            <View
+                android:id="@+id/delimiter3"
+                android:layout_width="1dp"
+                android:layout_height="0dp"
+                android:background="@color/dim_gray"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cash_from_user_container"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:visibility="visible"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/cash_to_store_container"
+            app:layout_constraintTop_toTopOf="parent">
+
+
+            <TextView
+                android:id="@+id/cash_from_user_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="2dp"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:lines="1"
+                android:text="@string/paid_cash_from_user"
+                android:textSize="10dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/cash_from_user_value"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:textSize="12sp"
+                android:text="@{orderPaymentInfo.getFromUserValue(context)}"
+                android:layout_marginTop="5dp"
+                app:layout_constraintEnd_toEndOf="@+id/cash_from_user_title"
+                app:layout_constraintStart_toStartOf="@+id/cash_from_user_title"
+                app:layout_constraintTop_toBottomOf="@+id/cash_from_user_title"
+                tools:text="50 Rial" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/estimated_cost_container"
+            android:layout_width="0dp"
+            app:layout_constraintStart_toEndOf="@+id/payment_method_container"
+            app:layout_constraintTop_toTopOf="parent"
+            android:visibility="invisible"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/estimate_order_price_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="2dp"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:lines="1"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:text="@string/order_price_range"
+                android:textSize="10dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/estimate_order_price_value"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:textSize="12sp"
+                android:layout_marginTop="5dp"
+                android:text="@{orderPaymentInfo.getOrderPriceRange(context)}"
+                app:layout_constraintEnd_toEndOf="@+id/estimate_order_price_title"
+                app:layout_constraintStart_toStartOf="@+id/estimate_order_price_title"
+                app:layout_constraintTop_toBottomOf="@+id/estimate_order_price_title"
+                tools:text="50 Rial" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

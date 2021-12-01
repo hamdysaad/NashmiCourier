@@ -11,6 +11,7 @@ import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
 import com.mnasat.nashmi.courier.presentation.utiles.SOCKET_TAG
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
+import com.mnasat.nashmi.courier.base.signalr.SocketErrorHandler
 import com.mnasat.nashmi.courier.base.signalr.enums.SocketMethodListener
 import timber.log.Timber
 
@@ -65,7 +66,7 @@ private fun SignalRService.orderReceived() {
         Timber.e("$SOCKET_TAG RECEIVED_ORDER listener=$it")
         try {
             Gson().fromJson(it, OrderModel::class.java)?.let { orderModel ->
-                receivedOrder.postValue(orderModel)
+                receivedOrder.tryEmit(orderModel)
             }
         } catch (ex: Exception) {
             ex.printStackTrace()
@@ -78,7 +79,7 @@ private fun SignalRService.receiveMessage() {
         try {
             Timber.e("$SOCKET_TAG RECEIVE_MESSAGE listener=$it")
             val messageResponse = Gson().fromJson(it.toString(), MessageResponse::class.java)
-            receiveMessage.postValue(messageResponse)
+            receiveMessage.tryEmit(messageResponse)
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
@@ -92,7 +93,7 @@ private fun SignalRService.storePickupConfirmation() {
         try {
             Timber.e("$SOCKET_TAG storePickupConfirmation=$it")
             val orderId = it.get("orderId").asString
-            storePickupConfirmation.postValue(orderId)
+            storePickupConfirmation.tryEmit(orderId)
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
@@ -105,7 +106,7 @@ private fun SignalRService.storeNotConfirmedPickup() {
     subscribe<JsonObject>(SocketMethodListener.StoreNotConfirmedPickup.method, Action1 {
         try {
             Timber.e("$SOCKET_TAG StoreNotConfirmedPickup=$it")
-            StoreNotConfirmedPickup.postValue(it)
+            StoreNotConfirmedPickup.tryEmit(it)
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
@@ -118,13 +119,13 @@ private fun SignalRService.driverAcceptedOrder() {
 
     subscribe<Boolean?>(SocketMethodListener.DRIVER_ACCEPTED_ORDER.method, Action1 {
 
-        Timber.e("DRIVER_ACCEPTED_ORDER listener=$it")
+        Timber.e("$SOCKET_TAG DRIVER_ACCEPTED_ORDER listener=$it")
 
         try {
-            driverAcceptedOrder.postValue(Resource.success(it))
+            driverAcceptedOrder.tryEmit(Resource.success(it))
         } catch (ex: Exception) {
             ex.printStackTrace()
-            driverAcceptedOrder.postValue(Resource.error(ex.message))
+            driverAcceptedOrder.tryEmit(Resource.error(ex.message))
         }
     })
 }
@@ -136,26 +137,26 @@ private fun SignalRService.orderStatusUpdated() {
 
         try {
             Gson().fromJson<OrderModel>(it, OrderModel::class.java)?.let { orderModel ->
-                orderStatusUpdated.postValue(Resource.success(orderModel))
+                orderStatusUpdated.tryEmit(Resource.success(orderModel))
             }
 
         } catch (ex: Exception) {
             ex.printStackTrace()
-            orderStatusUpdated.postValue(Resource.error(ex.message))
+            orderStatusUpdated.tryEmit(Resource.error(ex.message))
         }
     })
 }
 
 private fun SignalRService.orderHitMap() {
     subscribe<JsonObject>(SocketMethodListener.ORDERS_HIT_MAP.method, Action1 {
-        Timber.e("ORDERS_HIT_MAP listener = $it")
+        Timber.e("$SOCKET_TAG ORDERS_HIT_MAP listener = $it")
         orderHitMap.onNext(it)
     })
 }
 
 private fun SignalRService.orderDecline() {
     subscribe<JsonObject>(SocketMethodListener.ORDER_DECLINED.method, Action1 {
-        Timber.e("ORDER_DECLINED listener = $it")
+        Timber.e("$SOCKET_TAG ORDER_DECLINED listener = $it")
         orderDecline.onNext(it)
     })
 }
@@ -170,7 +171,7 @@ private fun SignalRService.orderDismissed() {
             }"
         )
         if (it is String)
-            orderDismissed.postValue(it)
+            orderDismissed.tryEmit(it)
 
     })
 }
@@ -187,7 +188,9 @@ private fun SignalRService.driverChanged() {
 
         it ?: return@Action1
 
-        driverChanged.postValue(it.get("orderId")?.asString)
+        val x =driverChanged.tryEmit(it.get("orderId")?.asString)
+        Timber.e("Socket testingDriverChanged $x")
+
 
     })
 }
@@ -197,7 +200,8 @@ private fun SignalRService.orderedCanceled() {
         Timber.e("$SOCKET_TAG ORDERED_CANCELED listener=$it")
 
         if (it is String) {
-            orderedCanceled.postValue(it)
+          val x =  orderedCanceled.tryEmit(it)
+            Timber.e("Socket testingCanceled $x")
         }
 
     })
@@ -211,7 +215,7 @@ private fun SignalRService.storeOrderCanceled() {
         try {
 
             if (it is String) {
-                storeOrderCanceled.postValue(it)
+                storeOrderCanceled.tryEmit(it)
             }
 
         } catch (ex: Exception) {
@@ -228,7 +232,7 @@ private fun SignalRService.orderDropOffUpdated() {
 
         try {
             if (it is LinkedTreeMap<*, *>)
-                orderDropOffUpdated.postValue(it["orderId"]?.toString())
+                orderDropOffUpdated.tryEmit(it["orderId"]?.toString())
 
         } catch (ex: Exception) {
             ex.printStackTrace()
@@ -243,30 +247,28 @@ private fun SignalRService.invoiceIssued() {
         Timber.e("$SOCKET_TAG ${SocketMethodListener.INVOICE_ISSUED.method} listener=$it")
 
         try {
-            invoiceIssued.postValue(Resource.success(it))
+            invoiceIssued.tryEmit(Resource.success(it))
 
         } catch (ex: Exception) {
             ex.printStackTrace()
-            invoiceIssued.postValue(Resource.error(ex.message))
+            invoiceIssued.tryEmit(Resource.error(ex.message))
         }
     })
 }
 
 private fun SignalRService.invoiceIssuedUpdated() {
     subscribe<JsonObject>(SocketMethodListener.INVOICE_ISSUED_UPDATED.method, Action1 {
-        Timber.e("INVOICE_ISSUED_UPDATED listener = $it")
+        Timber.e(" $SOCKET_TAG INVOICE_ISSUED_UPDATED listener = $it")
         invoiceIssuedUpdated.onNext(it)
     })
 }
 
 private fun SignalRService.closeOrderBySystem() {
     subscribe<Any>(SocketMethodListener.CLOSE_ORDER_BY_SYSTEM.method, Action1 {
-
         Timber.e("$SOCKET_TAG ${SocketMethodListener.CLOSE_ORDER_BY_SYSTEM.method} listener=$it")
-
         try {
             if (it is String) {
-                closeOrderBySystem.postValue(it)
+                closeOrderBySystem.tryEmit(it)
             }
 
         } catch (ex: Exception) {
@@ -278,14 +280,14 @@ private fun SignalRService.closeOrderBySystem() {
 
 private fun SignalRService.orderReassignedBySupport() {
     subscribe<JsonObject>(SocketMethodListener.ORDER_REASSIGNED_BY_SUPPORT.method, Action1 {
-        Timber.e("ORDER_REASSIGNED_BY_SUPPORT listener = $it")
+        Timber.e("$SOCKET_TAG ORDER_REASSIGNED_BY_SUPPORT listener = $it")
         orderReassignedBySupport.onNext(it)
     })
 }
 
 private fun SignalRService.receiveListQueue() {
     subscribe<JsonObject>(SocketMethodListener.RECEIVE_LIST_QUEUE.method, Action1 {
-        Timber.e("RECEIVE_LIST_QUEUE listener = $it")
+        Timber.e("$SOCKET_TAG RECEIVE_LIST_QUEUE listener = $it")
         receiveListQueue.onNext(it)
     })
 }
@@ -302,14 +304,14 @@ private fun SignalRService.removeOrderFromListQueue() {
                 }"
             )
             if (it is LinkedTreeMap<*, *>) {
-                removeOrderFromListQueue.postValue(it["orderId"]?.toString())
+                removeOrderFromListQueue.tryEmit(it["orderId"]?.toString())
                 return@Action1
             }
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
 
-        removeOrderFromListQueue.postValue("")
+        removeOrderFromListQueue.tryEmit("")
     })
 }
 
@@ -317,7 +319,7 @@ private fun SignalRService.removeOrderFromListQueue() {
     subscribe<JsonObject>(SocketMethodListener.ITEM_ADDED_TO_LIST_QUEUE.method, Action1 {
         try {
             Timber.e("$SOCKET_TAG ${SocketMethodListener.ITEM_ADDED_TO_LIST_QUEUE.method} listener = $it")
-            itemAddedToListQueue.postValue(it)
+            itemAddedToListQueue.tryEmit(it)
         }catch (ex : Exception){
             ex.printStackTrace()
         }
@@ -330,7 +332,7 @@ private fun SignalRService.addToOrderQueue() {
         Timber.e("$SOCKET_TAG ${SocketMethodListener.ADD_TO_ORDER_QUEUE.method} listener=$it")
         try {
             Gson().fromJson<OrderModel>(it, OrderModel::class.java)?.let { orderModel ->
-                addToOrderQueue.postValue(orderModel)
+                addToOrderQueue.tryEmit(orderModel)
             }
 
         } catch (ex: Exception) {
@@ -351,7 +353,7 @@ private fun SignalRService.addToHitMap() {
             val latitude = it.get("latitude").asDouble
             val longitude = it.get("longitude").asDouble
 
-            addToHitMap.postValue(mutableMapOf(orderId to LatLng(latitude, longitude)))
+            addToHitMap.tryEmit(mutableMapOf(orderId to LatLng(latitude, longitude)))
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
@@ -386,7 +388,7 @@ private fun SignalRService.userOrderDeliveredConfirmation() {
 
     subscribe<JsonObject>(SocketMethodListener.USER_ORDER_DELIVERED_CONFIRMATION.method, Action1 {
         Timber.e("$SOCKET_TAG ${SocketMethodListener.USER_ORDER_DELIVERED_CONFIRMATION.method} listener=$it")
-        userOrderDeliveredConfirmation.postValue(it)
+        userOrderDeliveredConfirmation.tryEmit(it)
     })
 
 }
@@ -395,7 +397,7 @@ private fun SignalRService.userOrderPaymentTypeUpdated() {
 
     subscribe<JsonObject>(SocketMethodListener.USER_ORDER_PAYMENT_TYPE_UPDATED.method, Action1 {
         Log.e(SOCKET_TAG, "USER_ORDER_PAYMENT_TYPE_UPDATED listener=$it")
-        userOrderPaymentTypeUpdated.postValue(it)
+        userOrderPaymentTypeUpdated.tryEmit(it)
     })
 
 }
@@ -404,9 +406,8 @@ private fun SignalRService.userOrderPaidConfirmation() {
 
     subscribe<JsonObject>(SocketMethodListener.USER_ORDER__PAID_CONFIRMATION.method, Action1 {
         Timber.e("$SOCKET_TAG ${SocketMethodListener.USER_ORDER__PAID_CONFIRMATION.method} listener=$it")
-        userOrderPaidConfirmation.postValue(it)
+        userOrderPaidConfirmation.tryEmit(it)
     })
-
 }
 
 fun SignalRService.subscribeSocketError() {
@@ -415,15 +416,8 @@ fun SignalRService.subscribeSocketError() {
         soketError = infoObject
         Timber.e("${SocketMethodListener.SOCKET_ERROR.method} ${Gson().toJson(infoObject)}") // SocketError {"errorType":0,"message":"Invalid access token","connectionId":"-0ntfMOCszudSskCMoTMfA"}
         onSocketErrorHandler?.invoke(infoObject)
-
-//        val errorType = infoObject.get("errorType").asInt
-//        if (errorType == INVALID_TOKEN) {
-        /* GlobalScope.launch(Dispatchers.Main) {
-             refreshAccessToken()
-             openSocket()
-
-         }*/
-//        }
+        val message = Gson().fromJson(infoObject, SocketErrorHandler::class.java)?.message
+        socketErrorHandler.tryEmit(message)
     })
 }
 

@@ -11,12 +11,12 @@ import androidx.core.view.isVisible
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.models.CustomItemHandler
+import com.mnasat.nashmi.courier.presentation.models.CustomOrderItemHandler
 import com.mnasat.nashmi.courier.presentation.utiles.setImage
 import kotlinx.android.synthetic.main.layout_new_order_item.view.*
 
 class FinalOrderDetailsAdapter(
-    var items: MutableList<CustomItemHandler>,
+    var orderItems: MutableList<CustomOrderItemHandler>,
     var mContext: Context,
     var isAccepted: Boolean = true
 ) : RecyclerView.Adapter<FinalOrderDetailsAdapter.ViewHolder>() {
@@ -34,7 +34,7 @@ class FinalOrderDetailsAdapter(
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        val item = items[position]
+        val item = orderItems[position]
 
         holder.apply {
             setImage(item.image, ivItemImage, mContext)
@@ -77,7 +77,7 @@ class FinalOrderDetailsAdapter(
     }
 
     override fun getItemCount(): Int {
-        return items.size
+        return orderItems.size
     }
 
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {

@@ -7,14 +7,13 @@
     android:orientation="vertical"
     android:layoutDirection="locale">
 
-
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:layout_constraintStart_toStartOf="@+id/tvMainName"
         app:layout_constraintTop_toBottomOf="@+id/tvMainName">
 
-        <androidx.appcompat.widget.AppCompatImageView
+        <de.hdodenhof.circleimageview.CircleImageView
             android:id="@+id/iv_item_image"
             android:layout_width="50dp"
             android:layout_height="50dp"
@@ -22,7 +21,7 @@
             android:layout_marginTop="5dp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/placeholder_order_image" />
+            android:src="@drawable/placeholder_order_image"/>
 
         <TextView
             android:id="@+id/tvQuantity"
@@ -32,6 +31,7 @@
             android:textColor="@color/black"
             android:textSize="14sp"
             android:textStyle="bold"
+            android:layout_marginStart="10dp"
             app:layout_constraintBottom_toBottomOf="@+id/tvMainName"
             app:layout_constraintStart_toEndOf="@+id/iv_item_image"
             app:layout_constraintTop_toTopOf="@+id/tvMainName" />
@@ -41,8 +41,8 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="15dp"
-            android:layout_marginEnd="5dp"
-            android:text="Sandwich Chicken sadn asjond asnd asld "
+            android:layout_marginEnd="10dp"
+            tools:text="Sandwich Chicken sadn asjond asnd asld "
             android:textAlignment="viewStart"
             android:textColor="@color/taupe"
             android:textSize="14sp"
@@ -233,13 +233,9 @@
         android:id="@+id/view_end"
         android:layout_width="match_parent"
         android:layout_height="0.5dp"
-        android:layout_margin="10dp"
         android:layout_marginTop="5dp"
         android:layout_marginBottom="15dp"
         android:background="@color/black_2"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/cl_notes" />
 
 

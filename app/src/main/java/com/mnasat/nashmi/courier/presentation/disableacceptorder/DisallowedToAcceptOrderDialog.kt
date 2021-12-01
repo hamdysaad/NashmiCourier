@@ -8,6 +8,7 @@ import android.view.Gravity
 import android.view.ViewGroup
 import android.view.Window
 import android.widget.Button
+import android.widget.TextView
 import com.mnasat.nashmi.courier.R
 
 class DisallowedToAcceptOrderDialog {
@@ -31,6 +32,7 @@ class DisallowedToAcceptOrderDialog {
         window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         window?.setWindowAnimations(R.style.DialogAnimationPopUp)
         goToWallet = dialog?.findViewById(R.id.button_go_to_wallet)
+        val tvCancel : TextView? = dialog?.findViewById(R.id.text_cancel)
 
         if (dialog?.isShowing == false)
             dialog?.show()
@@ -41,5 +43,10 @@ class DisallowedToAcceptOrderDialog {
             dialog!!.dismiss()
             callback?.invoke()
         }
+
+        tvCancel?.setOnClickListener {
+            dialog!!.dismiss()
+        }
+
     }
 }

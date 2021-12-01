@@ -171,28 +171,21 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(),
     private fun getRunningOrders() {
         checkInternetConnection {
             showDialogLoading()
-            runningOrderViewModel.getNewRunningOrders()
+            runningOrderViewModel.getRunningOrders()
         }
     }
 
     private fun observeRunningOrders() {
-        runningOrderViewModel.newRunningOrdersLiveData.observe(
-            viewLifecycleOwner,
-            androidx.lifecycle.Observer {
-
+        runningOrderViewModel.runningOrdersLiveData.observe(
+            viewLifecycleOwner,{
                 hideDialogLoading()
-
-
                 when (it.status) {
-
                     Status.LOADING -> showDialogLoading()
-
                     Status.SUCCESS -> {
-                        numberOfOrders = it?.data?.response?.size ?: 0
+                        numberOfOrders = it?.data?.size ?: 0
                         binding.walletFragment = this@WalletFragment
 
                     }
-
                     else -> ToastUtils.showErrorToast(
                         requireActivity(),
                         it.message ?: getString(R.string.anErrorOccured)

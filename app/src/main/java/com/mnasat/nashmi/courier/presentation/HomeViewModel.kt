@@ -8,6 +8,7 @@ import base.shgardi.basestructure.polygons.PolygonsResponse
 import com.mnasat.nashmi.courier.data.remote.APICallResult
 import com.mnasat.nashmi.courier.data.remote.toErrorMessage
 import com.mnasat.nashmi.courier.data.source.repositries.HomeRepo
+import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.models.responses.GetGeneralConfigurationResponse
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -49,6 +50,7 @@ class HomeViewModel : ViewModel() {
                     val generalConfigurationResponse = response.data as GetGeneralConfigurationResponse
                     if (generalConfigurationResponse.response == null)
                         return@launch
+                    GeneralConfig.instance = generalConfigurationResponse.response
                     getGeneralConfigLiveData.postValue(generalConfigurationResponse)
                 }
 

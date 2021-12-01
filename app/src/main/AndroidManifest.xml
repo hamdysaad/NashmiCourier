@@ -31,6 +31,13 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="com.huawei.permission.SECURITY_DIAGNOSE" />
 
+    <uses-feature android:name="android.hardware.camera"
+        android:required="true" />
+    <queries>
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
+    </queries>
 
     <application
         android:name=".base.NashmiApplication"
@@ -47,12 +54,24 @@
         tools:ignore="GoogleAppIndexingWarning"
         tools:replace="android:allowBackup,android:label"
         tools:targetApi="n">
-        <activity android:name=".presentation.invoiceorder.OrderDetailsActivity">
-
-        </activity>
-
+        <activity
+            android:name=".presentation.rate.LastUnratedOrderActivity"
+            android:exported="true" />
+        <activity android:name=".presentation.invoiceorder.OrderDetailsActivity"></activity>
+        <activity
+            android:name=".presentation.customerProfile.CustomerProfileActivity"
+            android:exported="true" />
+        <activity
+            android:name=".presentation.issueinvoice.AttachInvoiceActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".presentation.rate.RateActivity"
+            android:exported="true" />
+        <activity android:name=".presentation.invoiceorder.OrderDetailsActivity" />
+        <activity android:name=".presentation.invoiceorder.OrderDetailsRunningActivity" />
         <activity android:name="base.shgardi.basestructure.presentation.chat.ChatActivity" />
-
         <activity
             android:name=".presentation.wallet.chargewallet.CourierChargeWalletActivity"
             android:launchMode="singleTask"
@@ -71,7 +90,6 @@
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
             android:resource="@mipmap/ic_launcher" />
-
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_color"
             android:resource="@color/colorAccent" />
@@ -86,8 +104,7 @@
             android:name="org.apache.http.legacy"
             android:required="false" />
 
-
-        <activity android:name="com.mnasat.nashmi.courier.presentation.splash.SplashActivity">
+        <activity android:name=".presentation.splash.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -136,30 +153,26 @@
             android:name="com.google.android.geo.API_KEY"
             android:value="@string/google_maps_key" />
 
-        <activity
-            android:name=".presentation.base.BaseActivity"
-            android:screenOrientation="fullSensor" />
+        <activity android:name=".presentation.base.BaseActivity" />
 
         <meta-data
             android:name="io.fabric.ApiKey"
             android:value="14051b2659fa1ccdb8421e95efcb4af044b4ce85" />
 
         <service
-            android:name="com.mnasat.nashmi.courier.notifications.huawei.FCMService"
+            android:name=".notifications.huawei.FCMService"
             android:exported="true">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
         </service>
-
         <service
-            android:name="com.mnasat.nashmi.courier.notifications.huawei.HCMService"
+            android:name=".notifications.huawei.HCMService"
             android:exported="false">
             <intent-filter>
                 <action android:name="com.huawei.push.action.MESSAGING_EVENT" />
             </intent-filter>
         </service>
-
 
         <activity android:name=".presentation.shagardicourierpending.PendingActivity" />
         <activity
@@ -168,16 +181,16 @@
         <activity android:name=".presentation.forceupdate.ForceUpdateActivity" />
         <activity android:name=".presentation.wallettransactions.TransactionDetailsActivity" />
         <activity android:name=".presentation.supportchat.SupportChatActivity" />
-
         <activity
             android:name=".presentation.issueinvoice.IssueInvoiceActivity"
             android:theme="@style/Theme_AppCompat_Translucent" /> <!-- android:launchMode="singleInstance" -->
-        <activity android:name="com.mnasat.nashmi.courier.presentation.authentications.ChangePasswordActivity" />
+        <activity android:name=".presentation.authentications.ChangePasswordActivity" />
         <activity android:name=".presentation.completeprofile.NewestCourierCompleteProfileActivity" />
         <activity android:name=".presentation.authentications.login.CourierLoginWithPhoneActivity" />
         <activity android:name=".presentation.authentications.CourierCreatePasswordActivity" />
         <activity android:name=".presentation.authentications.forgetpassword.CourierForgetPasswordActivity" />
         <activity android:name=".presentation.authentications.forgetpassword.CourierVerifyForgetPassword" />
+        <activity android:name=".clean.presentation.order_process.CancellationOrderActivity" />
         <activity
             android:name=".presentation.authentications.login.CourierLoginWithPasswordActivity"
             android:windowSoftInputMode="adjustResize" />
@@ -189,7 +202,8 @@
         <activity android:name=".sms_login.StcVerifyAccountActivity" />
         <activity android:name=".sms_login.VerifyChangePhoneActivity" />
         <activity android:name=".sms_login.final_change_phone.FinalChangePhoneActivity" />
-
+        <activity android:name=".clean.presentation.order_process.NewOrderProcessActivity" />
+        <activity android:name=".clean.presentation.complaint.ComplaintActivity" />
 
         <receiver android:name=".base.socket.recievers.BatteryReceiver">
             <intent-filter>
@@ -197,7 +211,7 @@
             </intent-filter>
         </receiver> <!-- Define your service -->
         <service
-            android:name="com.mnasat.nashmi.courier.base.signalr.connectivity.NetworkSchedulerService"
+            android:name=".base.signalr.connectivity.NetworkSchedulerService"
             android:exported="true"
             android:permission="android.permission.BIND_JOB_SERVICE" />
 
@@ -210,8 +224,6 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
-
-
     </application>
 
 </manifest>

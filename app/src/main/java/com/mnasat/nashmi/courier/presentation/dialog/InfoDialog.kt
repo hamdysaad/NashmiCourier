@@ -21,11 +21,10 @@ import kotlinx.android.synthetic.main.user_info_dialog_layout.*
 import kotlinx.android.synthetic.main.user_profile_image.*
 
 
-class InfoDialog(fragment: Fragment) {
+class InfoDialog() {
 
     var dialog: Dialog? = null
     var context: Context? = null
-    var fragment: Fragment? = null
 
     var user: BuyerInfoModel? = null
     lateinit var btnConfirm: LinearLayout
@@ -33,9 +32,7 @@ class InfoDialog(fragment: Fragment) {
 
     private lateinit var mListener: UserDialogListener
 
-    init {
-        this.fragment = fragment
-    }
+
 
     fun showDialog(context: Context, listener: UserDialogListener) {
 

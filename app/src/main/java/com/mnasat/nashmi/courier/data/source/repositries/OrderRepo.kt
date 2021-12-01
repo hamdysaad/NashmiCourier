@@ -53,31 +53,15 @@ class OrderRepo(
             override fun createCall(): Call<OrderDetailsRes?> {
                 return apiService.getOrderDetailsCall(map)
             }
-
         }
-
         return  liveData
 
-       /* return object : NetworkBoundResource<OrderModel?, OrderDetailsRes?>(contextProviders) {
-            override fun createCall(): LiveData<ApiResponse<OrderDetailsRes?>> {
-                return apiService.getOrderDetails(map)
-            }
-
-            override fun getResult(): OrderModel? = itemsData
-
-            override fun saveCallResult(item: OrderDetailsRes?) {
-                itemsData = item?.response?.order
-
-                //cache orderDetails
-            }
-        }.asLiveData()*/
     }
 
 
     fun getOrderQueue(request: OrderQueueRequest): LiveData<Resource<MutableList<OrderModel?>?>> {
 
         val liveData = MutableLiveData<Resource<MutableList<OrderModel?>?>>()
-
 
         val map = LinkedHashMap<String, Any>()
 
@@ -105,45 +89,16 @@ class OrderRepo(
             override fun createCall(): Call<OrderQueueResponse?> {
                return  apiService.getOrderQueueAsyncCall(map)
             }
-
         }
-
-        /*return object : NetworkBoundResource<MutableList<OrderModel?>?, OrderQueueResponse?>(contextProviders) {
-            override fun createCall(): LiveData<ApiResponse<OrderQueueResponse?>> {
-                return MediatorLiveData<ApiResponse<OrderQueueResponse?>>().apply {
-
-                    addSource(apiService.getOrderQueueAsync(map)){
-
-                        var apiResponse : ApiResponse<OrderQueueResponse?> = it
-
-                        if(it is ApiErrorResponse<*>)
-                            apiResponse = ApiSuccessResponse<OrderQueueResponse?>(OrderQueueResponse().apply { response = ArrayList() } , null)
-
-                        postValue(apiResponse)
-                    }
-
-                }
-            }
-
-            override fun getResult(): MutableList<OrderModel?>? = itemsData
-
-            override fun saveCallResult(item: OrderQueueResponse?) {
-                itemsData = item?.response
-            }
-        }.asLiveData()*/
-
         return  liveData
 
     }
 
 
-
-
-
-    fun acceptOrderSocket(req: AcceptOrderSocketReq): LiveData<Resource<String?>> {
-
-        return object : SocketBoundResource<String?>(contextProviders, signalRService) {
-
+    fun acceptOrderSocket(
+        req: AcceptOrderSocketReq
+    ) {
+         object : SocketBoundResource<String?>(contextProviders, signalRService) {
             override fun onInvokeSuccess(data: String?) {
                 Timber.e("onInvokeSuccess ${getEvent()}")
             }
@@ -158,18 +113,14 @@ class OrderRepo(
 
             override fun getEvent(): String = ACCEPT_ORDER_FROM_LIST_QUEUE
 
-            override fun getMethodConfirm(): LiveData<Resource<String?>> {
+//            override fun getMethodConfirm(): LiveData<Resource<String?>> {
+//                return MediatorLiveData<Resource<String?>>()
+//            }
 
-                return MediatorLiveData<Resource<String?>>().apply {
-                    addSource(signalRService.driverAcceptedOrder) {
-                        val resource = if (it.data == true) Resource.success(req.orderModel.id) else Resource.error<String?>(null)
-                        postValue(resource)
-                    }
-                }
-
-            }
-
-        }.asLiveData()
+             override fun onMethodConfirmSuccess(it: Resource<String?>) {
+                 super.onMethodConfirmSuccess(it)
+             }
+         }
 
     }
 

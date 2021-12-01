@@ -1,80 +1,97 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:orientation="vertical"
-    android:gravity="end"
-    android:layout_height="match_parent">
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="activity"
+            type="com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity" />
+
+        <import type="android.view.View" />
+    </data>
+
 
     <LinearLayout
-        android:id="@+id/linearClientGoogleMap"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="21dp"
-        android:layout_marginTop="15dp"
-        android:layout_marginBottom="10dp"
-        android:gravity="center"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="end"
         android:orientation="vertical">
 
-        <ImageView
-
+        <LinearLayout
+            android:id="@+id/linearClientGoogleMap"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@android:color/transparent"
-            android:scaleType="centerCrop"
-            android:src="@drawable/map_box_client"
-            android:textColor="@color/yellow_orange"
-            tools:ignore="ContentDescription"
-            tools:text="@string/google_map"
-            tools:textSize="20sp" />
+            android:layout_marginStart="21dp"
+            android:layout_marginTop="15dp"
+            android:layout_marginBottom="10dp"
+            android:gravity="center"
+            android:onClick="@{()-> activity.showPickupToDropOff()}"
+            android:orientation="vertical">
 
-        <TextView
+            <ImageView
+
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@android:color/transparent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/map_box_client"
+                android:textColor="@color/yellow_orange"
+                tools:ignore="ContentDescription"
+                tools:text="@string/google_map"
+                tools:textSize="20sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/curved_white_bg"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:text="@string/client" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/linearStoreGoogleMap"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/curved_white_bg"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp"
-            android:text="@string/client" />
+            android:layout_marginStart="21dp"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:onClick="@{()-> activity.showCurrentToPickup()}"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@android:color/transparent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/map_box_store"
+                android:textColor="@color/yellow_orange"
+                tools:ignore="ContentDescription"
+                tools:text="@string/google_map"
+                tools:textSize="20sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/curved_white_bg"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:text="@string/store" />
+
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btn_detect_location"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="3dp"
+            android:background="@color/fui_transparent"
+            android:src="@drawable/detect_location"
+            android:visibility="visible"
+            tools:ignore="ContentDescription" />
 
     </LinearLayout>
-    <LinearLayout
-        android:id="@+id/linearStoreGoogleMap"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="21dp"
-        android:layout_marginTop="10dp"
-        android:gravity="center"
-        android:orientation="vertical">
-
-        <ImageView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@android:color/transparent"
-            android:scaleType="centerCrop"
-            android:src="@drawable/map_box_store"
-            android:textColor="@color/yellow_orange"
-            tools:ignore="ContentDescription"
-            tools:text="@string/google_map"
-            tools:textSize="20sp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@drawable/curved_white_bg"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp"
-            android:text="@string/store" />
-
-    </LinearLayout>
-    <ImageButton
-        android:id="@+id/btn_detect_location"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:layout_marginEnd="3dp"
-        android:background="@color/fui_transparent"
-        android:src="@drawable/detect_location"
-        android:visibility="visible"
-        tools:ignore="ContentDescription" />
-
-</LinearLayout>
+</layout>

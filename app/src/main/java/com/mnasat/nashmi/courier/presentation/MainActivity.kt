@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.location.Location
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -18,13 +19,18 @@ import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.IdRes
+import androidx.annotation.RequiresApi
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.os.bundleOf
 import androidx.core.view.GravityCompat
+import androidx.core.view.isVisible
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.observe
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavController
@@ -48,7 +54,6 @@ import base.shgardi.basestructure.presentation.chat.ChatActivity
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.PolygonUtils
 import base.shgardi.basestructure.wallet.WalletVM
-import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.material.navigation.NavigationView
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
@@ -57,14 +62,15 @@ import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.isAppInForegro
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.base.socket.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.base.socket.recievers.ConnectivityReceiver
-import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
+import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity
+import com.mnasat.nashmi.courier.data.local.prefrences.MultipleOrderPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.domain.models.requests.CheckPhoneNumberWithPasswordModel
 import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
-import com.mnasat.nashmi.courier.domain.models.requests.RateUserRequest
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
+import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.NewestCourierUpdateProfileActivity
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.presentation.addbankaccount.CreateBankAccountActivity
 import com.mnasat.nashmi.courier.presentation.authentications.AuthViewModel
@@ -72,27 +78,26 @@ import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.base.EventLiveDataSingle
 import com.mnasat.nashmi.courier.presentation.chat.ChatFragment
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
-import com.mnasat.nashmi.courier.presentation.completeprofile.NewestCourierCompleteProfileActivity
 import com.mnasat.nashmi.courier.presentation.dialog.IdentityDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.ReviewSuccessDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.UpdateProfileDialog
 import com.mnasat.nashmi.courier.presentation.home.main.MainFragmentViewModel
-import com.mnasat.nashmi.courier.presentation.home.map.MapHomeFragment
 import com.mnasat.nashmi.courier.presentation.home.map.MapOrderDetailsViewModel
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelFragment
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelViewModel
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
-import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsActivity
-import com.mnasat.nashmi.courier.presentation.issueinvoice.IssueInvoiceActivity
+import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsRunningActivity
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
+import com.mnasat.nashmi.courier.presentation.rate.CheckUnratedOrdersService
+import com.mnasat.nashmi.courier.presentation.rate.RateActivity
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.settings.SettingsFragment
-import com.mnasat.nashmi.courier.presentation.splash.SplashActivityViewModel
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.mnasat.nashmi.courier.presentation.utiles.Config.GENERAL_CONFIG_TIME
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
 import com.mnasat.nashmi.courier.presentation.waitforreview.WaitingForReviewDialog
 import com.mnasat.nashmi.courier.utilis.*
@@ -100,9 +105,7 @@ import com.mnasat.nashmi.courier.utilis.extentions.setSafeOnClickListener
 import kotlinx.android.synthetic.main.courier_activity_main.*
 import kotlinx.android.synthetic.main.layout_floating_support_button.*
 import kotlinx.android.synthetic.main.main_toolbar.*
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
+import kotlinx.coroutines.*
 import org.json.JSONObject
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -111,14 +114,12 @@ import timber.log.Timber
 import kotlin.coroutines.CoroutineContext
 
 
-
 open class MainActivity : BaseActivity(),
     ChatFragment.OnChatFragmentInteract,
     CoroutineScope, View.OnClickListener, NavigationView.OnNavigationItemSelectedListener {
 
 
     private var fusedLocation: FusedLocation? = null
-    var mapHomeFragment: MapHomeFragment? = null
     var orderPanelFragment: OrderPanelFragment? = null
     val model by viewModel<HomeViewModel>()
     val sharedViewModel by viewModel<SharedViewModel>()
@@ -133,16 +134,12 @@ open class MainActivity : BaseActivity(),
     val mapOrderDetailsViewModel by viewModel<MapOrderDetailsViewModel>()
     val eventLiveDataSingle by inject<EventLiveDataSingle>()
     private val settingViewModel: SettingViewModel by viewModel()
-    private val viewModel: SplashActivityViewModel by viewModel()
 
     lateinit var navController: NavController
 
     val profilePref by inject<ProfilePref>()
 
     var user: User = User()
-
-    private var orderId: String? = ""
-    private var userId: String? = ""
     private var job: Job? = null
     lateinit var navOptions: NavOptions
     lateinit var drawerLayout: DrawerLayout
@@ -169,6 +166,10 @@ open class MainActivity : BaseActivity(),
     var clChangeLang: ConstraintLayout? = null
     var clNameHeader: ConstraintLayout? = null
     var badge_update: ImageBadgeView? = null
+
+
+    private var startForResult: ActivityResultLauncher<Intent>? = null
+
 
     private val navigationListener =
         NavController.OnDestinationChangedListener { controller, destination, arguments ->
@@ -200,13 +201,17 @@ open class MainActivity : BaseActivity(),
                 ibNotification.visibility = View.VISIBLE
         }
 
+    @RequiresApi(Build.VERSION_CODES.M)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         user = profilePref.getUserInfo()
 
-        loadInitialAPI()
+        val window = this.window
+        window.statusBarColor = getColor(R.color.white)
+        window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
 
+        loadInitialAPI()
         checkIfUserActivated()
 
         ConnectivityLiveData(this).observe(this, Observer {
@@ -235,7 +240,6 @@ open class MainActivity : BaseActivity(),
             setupNavigation()
             customizeSideMenu() //Todo George
             initSideMenuAnimation()
-//            prepareLoggedInMenuItems("")
 
             val intent = intent
             if (intent != null) {
@@ -270,11 +274,32 @@ open class MainActivity : BaseActivity(),
         ibBack.setOnClickListener(this)
 
         refreshCurrentOrders()
+        checkLastUnratedOrder()
 
         ib_menu_back.setSafeOnClickListener {
             navController.popBackStack()
         }
+        startForResult =
+            registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+                refreshCurrentOrders()
+            }
 
+    }
+
+    private fun checkLastUnratedOrder() {
+        CheckUnratedOrdersService(this)
+    }
+
+    fun popStackThenNavigateToNewOrderProcess(orderId: String?) {
+        runBlocking {
+            navController.popBackStack()
+            navigateToOrderProcess(orderId)
+        }
+    }
+
+
+    fun navigateToOrderProcess(id: String?) {
+        NewOrderProcessActivity.start(this@MainActivity, startForResult, id)
     }
 
     private var walletValue: String = "0.0"
@@ -295,43 +320,41 @@ open class MainActivity : BaseActivity(),
     }
 
     private fun checkNotification() {
-        Timber.e("checkNotification ${intent?.getStringExtra(ORDER_ID)}")
+        Timber.e("checkNotification ${intent?.getStringExtra(orderId)} ${intent?.getStringExtra("notificationType")}")
 
-        if (FastSave.getInstance().getString(NOTIFICATION_TYPE, "") == "")
-            return
+        val notificationType = intent?.getStringExtra("notificationType")
 
-        if (NotificationPrefs.getNotificationType() == NotificationType.CHAT_SUPPORT_MESSAGE
+        if (notificationType == NotificationType.CHAT_SUPPORT_MESSAGE
             && SupportChatPrefs.isLaunchFromNotification()
         ) {
             startSupportChat(this, LauncherType.NOTIFICATION)
-            NotificationPrefs.clear()
             return
         }
 
-        if (NotificationPrefs.getNotificationType() == NotificationType.COMPENSATION_REQUEST) {
+        if (notificationType == NotificationType.COMPENSATION_REQUEST) {
             startActivity(Intent(this, CompensationActivity::class.java))
-            NotificationPrefs.setNotificationType("")
             return
         }
 
-        if (NotificationPrefs.getNotificationType() == NotificationType.CHAT_MESSAGE) {
-            val orderId = intent?.getStringExtra(ORDER_ID)
+        if (notificationType == NotificationType.CHAT_MESSAGE) {
+            val orderId = intent?.getStringExtra(orderId)
 
             if (!orderId.isNullOrEmpty()) {
                 isNotificationChat = true
-//                val args = Bundle().apply {
-//                    putString(ORDER_ID, orderId)
-//                }
-//                args.putSerializable(
-//                    NOTIFICATION_TYPE,
-//                    FastSave.getInstance().getString(NOTIFICATION_TYPE, "")
-//                )
-                ChatActivity.start(this,orderId ,ChatOtherSideInfo())
-
+                MultipleOrderPrefs.removeItemFromMap(orderId)
+                ChatActivity.start(this, orderId, ChatOtherSideInfo())
             }
-            NotificationPrefs.clear()
             return
         }
+
+        if (notificationType == NotificationType.NEW_ORDER) {
+            val orderId = intent?.getStringExtra(orderId)
+            if (!orderId.isNullOrEmpty()) {
+                navigateToMapOrderDetailsFragment(orderId, 0.0)
+            }
+            return
+        }
+
     }
 
     override fun onNewIntent(intent: Intent?) {
@@ -445,7 +468,7 @@ open class MainActivity : BaseActivity(),
             startActivity(
                 Intent(
                     this@MainActivity,
-                    NewestCourierCompleteProfileActivity::class.java
+                    NewestCourierUpdateProfileActivity::class.java
                 )
             )
         }
@@ -502,7 +525,13 @@ open class MainActivity : BaseActivity(),
     private fun loadInitialAPI() {
 
         //general config
-        homeViewModel.getGeneralConfiguration()
+        lifecycleScope.launch {
+            while (true) {
+                homeViewModel.getGeneralConfiguration()
+                delay(GENERAL_CONFIG_TIME)
+            }
+        }
+
         homeViewModel.getGeneralConfigLiveData.observe(this, Observer {
             GeneralConfig.instance = it.response
 
@@ -606,6 +635,7 @@ open class MainActivity : BaseActivity(),
         try {
 
             registerRefreshOrderPanelBroadcast(true)
+            registerShowDialogRating(true)
             registerCurrentOrdersBroadcast(true)
 
             registerBroadcastUpdateWallet()
@@ -639,6 +669,21 @@ open class MainActivity : BaseActivity(),
                 onUpdateLocation(it)
             }
         }, 2000)
+    }
+
+    private fun registerShowDialogRating(b: Boolean) {
+
+        try {
+
+            if (b)
+                registerReceiver(showDialogRatingBroadcast, IntentFilter(showDialogRatingAction))
+            else
+                unregisterReceiver(showDialogRatingBroadcast)
+
+        } catch (ex: Exception) {
+            ex.printStackTrace()
+        }
+
     }
 
     override fun onStop() {
@@ -716,21 +761,6 @@ open class MainActivity : BaseActivity(),
     }
 
 
-    private fun callRateUser(rateInfo: RateInfo) {
-        val rateUserModel =
-            RateUserRequest()
-        rateUserModel.let {
-            it.value = rateInfo.rate
-            it.comment = rateInfo.notes
-            it.orderId = orderId
-            it.userId = userId
-
-        }.apply {
-            mainActivityViewModel.rateUser(rateUserModel)
-        }
-
-    }
-
     override fun onClick(v: View?) {
         when (v) {
             ib_menu_main_fragment -> {
@@ -740,14 +770,14 @@ open class MainActivity : BaseActivity(),
                     drawerLayout.openDrawer(GravityCompat.START)
                 }
             }
-            ibNotification ->
+            ibNotification -> {
                 if (navController.currentDestination?.id == R.id.bankAccountsFragment) {
                     startActivity(Intent(this, CreateBankAccountActivity::class.java))
                 } else {
                     Navigation.findNavController(this, R.id.my_nav_host_fragment)
                         .navigate(R.id.notificationsFragment, null, navOptions)
                 }
-
+            }
             ibBack -> onBackPressed()
 
         }
@@ -1069,11 +1099,7 @@ open class MainActivity : BaseActivity(),
 
 
     fun showOrHideToolbar(show: Boolean) {
-        if (show)
-            appToolbar?.visibility = View.VISIBLE
-        else
-            appToolbar?.visibility = View.GONE
-
+        appToolbar?.isVisible = show
     }
 
     fun showOrHideNotificationButton(isShow: Boolean) {
@@ -1129,16 +1155,18 @@ open class MainActivity : BaseActivity(),
     }
 
     fun navigateToOrderProcessFragment(orderId: String?) {
-        navController.navigate(R.id.order_process_graph, Bundle().apply {
+        NewOrderProcessActivity.start(this@MainActivity, startForResult, orderId)
+
+        /*navController.navigate(R.id.order_process_graph, Bundle().apply {
 
             putString(EXTRA_ORDER_ID, orderId)
 
-        })
+        })*/
     }
 
     fun navigateToMapOrderDetailsFragment(orderId: String, integrationDeliveryFee: Double?) {
 //        navController?.popBackStack()
-        navController.navigate(R.id.homeFragment, Bundle().apply {
+        navController.navigate(R.id.acceptOrder, Bundle().apply {
             putString(ORDER_ID_LIST_QUEUE, orderId)
             putDouble(DELIVERY_FEE_ORDER_INTEGRATION, integrationDeliveryFee ?: 0.0)
             putBoolean(ORDER_IS_FROM_QUEUE, true)
@@ -1146,32 +1174,20 @@ open class MainActivity : BaseActivity(),
     }
 
     fun showDialogRating(order: OrderModel?) {
-        checkInternetConnection {
 
-            val rateDialog = RateDialog()
-
-            val username = order?.buyerInfo?.fullName
-
-            val userProfileImage = order?.buyerInfo?.profilePictureUrl
-
-            rateDialog.showDialog(this, username ?: "", userProfileImage
-                ?: "", object : RateDialog.RateDialogListener {
-                override fun onSendRate(rateInfo: RateInfo) {
-                    callRateUser(rateInfo)
-                }
-            })
-
-        }
+        RateActivity.start(this, order)
     }
 
     fun navigateToChat(orderId: String) {
 
-        val chatOtherSideInfo =ChatOtherSideInfo(name = profilePref.getUserInfo().name?:"",phone =  profilePref.getUserInfo().phoneNumber?:"",userType = UserType.DRIVER)
-        ChatActivity.start(this,orderId,chatOtherSideInfo)
+        val chatOtherSideInfo = ChatOtherSideInfo(
+            name = profilePref.getUserInfo().name ?: "",
+            phone = profilePref.getUserInfo().phoneNumber ?: "",
+            userType = UserType.DRIVER
+        )
+        MultipleOrderPrefs.removeItemFromMap(orderId)
+        ChatActivity.start(this, orderId, chatOtherSideInfo)
 
-//        navController.navigate(R.id.chat_graph, Bundle().apply {
-//            putString(ORDER_ID, id)
-//        })
     }
 
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
@@ -1289,15 +1305,12 @@ open class MainActivity : BaseActivity(),
     }
 
     fun navigateToOrderDetailsActivity(id: String, isRunning: Boolean) {
-        startActivity(
-            Intent(this, OrderDetailsActivity::class.java).putExtra(ORDER_ID, id)
-                .putExtra(IS_RUNNING, isRunning)
-        )
+        OrderDetailsRunningActivity.start(this, id, isRunning)
     }
 
     fun navigateToPutPriceFragment(id: String?, startForResult: ActivityResultLauncher<Intent>?) {
 
-        IssueInvoiceActivity.navigateToPutPriceFragment(startForResult, this, id)
+        //IssueInvoiceActivity.navigateToPutPriceFragment(startForResult, this, id)
     }
 
     fun hideNotificationIcon() {
@@ -1316,8 +1329,6 @@ open class MainActivity : BaseActivity(),
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         fusedLocation?.onRequestPermissionsResult(requestCode, permissions, grantResults)
         orderPanelFragment?.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        mapHomeFragment?.onRequestPermissionsResult(requestCode, permissions, grantResults)
-
     }
 
     fun makeCallUs() {
@@ -1338,7 +1349,13 @@ open class MainActivity : BaseActivity(),
             fetchOrderQueue(filter)
         }
     }
-
+    val showDialogRatingBroadcast = object : BroadcastReceiver() {
+        override fun onReceive(p0: Context?, p1: Intent?) {
+            Timber.e("onReceive ${p1?.getIntExtra(EXTRA_ORDER_FILTER, OrdersFilter.NEARBY)}")
+            val order: OrderModel? = p1?.extras?.get(orderModel) as OrderModel?
+            showDialogRating(order)
+        }
+    }
     val refreshCurrentOrdersBroadcast = object : BroadcastReceiver() {
         override fun onReceive(p0: Context?, p1: Intent?) {
             refreshCurrentOrders()
@@ -1354,7 +1371,6 @@ open class MainActivity : BaseActivity(),
         Timber.e("registerRefreshOrderPanelBroadcast $b")
 
         try {
-
             if (b)
                 registerReceiver(refreshOrderPanelBroadcast, IntentFilter(refreshOrderPanelAction))
             else
@@ -1391,6 +1407,8 @@ open class MainActivity : BaseActivity(),
 
         const val refreshCurrentOrdersAction = "refresh_current_orders__action"
         const val refreshOrderPanelAction = "refresh_order_panel_action"
+        const val showDialogRatingAction = "show_dialog_rating_action"
+        const val orderModel = "order_model"
         const val EXTRA_ORDER_FILTER = "extra_order_filter"
 
         fun sendRefreshOrderPanelBoradCast(
@@ -1399,6 +1417,15 @@ open class MainActivity : BaseActivity(),
         ) {
             context?.sendBroadcast(Intent(refreshOrderPanelAction).apply {
                 putExtra(EXTRA_ORDER_FILTER, orderFilter)
+            })
+        }
+
+        fun sendShowDialogRatingAction(
+            context: Context?,
+            order: OrderModel?
+        ) {
+            context?.sendBroadcast(Intent(showDialogRatingAction).apply {
+                putExtras(bundleOf(orderModel to order))
             })
         }
 

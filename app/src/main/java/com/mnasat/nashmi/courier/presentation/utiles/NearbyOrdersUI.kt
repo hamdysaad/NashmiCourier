@@ -19,14 +19,18 @@ fun setActiveAndDimmedViewsTextColor(activeView: TextView, dimmedView: TextView,
 }
 
 fun setActiveAndDimmedViewBackgroundDrawable(activeView: TextView, dimmedView: TextView, type: Int,activity: Context) {
-    when (type) {
-        NEARBY -> {
-            activeView.background = ContextCompat.getDrawable(activity, R.drawable.left_cornered_orange)
-            dimmedView.background = ContextCompat.getDrawable(activity, R.drawable.right_cornered_gray)
-        }
-        HIGHEST_PRICE -> {
-            activeView.background = ContextCompat.getDrawable(activity, R.drawable.right_cornered_orange)
-            dimmedView.background = ContextCompat.getDrawable(activity, R.drawable.left_cornered_gray)
-        }
-    }
+
+    activeView.background = ContextCompat.getDrawable(activity, R.drawable.selected_tab_cornered)
+    dimmedView.background = ContextCompat.getDrawable(activity, R.drawable.unselected_tap_cornered)
+
+//    when (type) {
+//        NEARBY -> {
+//            activeView.background = ContextCompat.getDrawable(activity, R.drawable.selected_tab_cornered)
+//            dimmedView.background = ContextCompat.getDrawable(activity, R.drawable.unselected_tap_cornered)
+//        }
+//        HIGHEST_PRICE -> {
+//            activeView.background = ContextCompat.getDrawable(activity, R.drawable.selected_tab_cornered)
+//            dimmedView.background = ContextCompat.getDrawable(activity, R.drawable.left_cornered_gray)
+//        }
+   // }
 }

@@ -29,28 +29,30 @@ class MapOrderDetailsViewModel(
 
     var orderModel: OrderModel? = null
 
-    val getHeatMapLiveData = MutableLiveData<MutableMap<String, ShgardiLatLng>>()
+    val getHeatMapLiveData = MutableLiveData<Resource<MutableMap<String, ShgardiLatLng>>>()
 
     val errorMessage = MutableLiveData<String>()
 
 
     //On Order Dissmiss
-    val orderDismissedSocket =  signalRService.orderDismissed
+    val orderDismissedSocket =  signalRService.orderDismissed.asLiveData()
 
     //storeOrderCanceled
-    val isStoreCanceled = signalRService.storeOrderCanceled
+    val isStoreCanceled = signalRService.storeOrderCanceled.asLiveData()
+
+
 
     //itemAddedToListQueue
    // val orderDeclinedLiveData = signalRService.itemAddedToListQueue
 
     //removeOrderFromListQueue
-    val removedFromQueueLiveData = signalRService.removeOrderFromListQueue
+    val removedFromQueueLiveData = signalRService.removeOrderFromListQueue.asLiveData()
 
     //addToHitMap
-    val addedToHeatMapLiveData =  signalRService.addToHitMap
+    val addedToHeatMapLiveData =  signalRService.addToHitMap.asLiveData()
 
     //on Receive Order
-    private val receivedOrderSocket =  signalRService.receivedOrder
+    private val receivedOrderSocket =  signalRService.receivedOrder.asLiveData()
 
     val receivedOrderLiveData = Transformations.map(receivedOrderSocket){
         orderModel = it
@@ -65,19 +67,14 @@ class MapOrderDetailsViewModel(
         orderRepo.callGerOrderDetails(it)
     }
 
-    /*ON DRIVER ACCEPT ORDER*/
-    fun onAcceptOrder(orderModel: OrderModel, isFromQueue: Boolean): LiveData<Resource<String?>> {
-       return orderRepo.acceptOrderSocket(AcceptOrderSocketReq(orderModel , isFromQueue))
-
-    }
 
     fun reset() {
-        orderDismissedSocket.value = null
+      /*  orderDismissedSocket.value = null
         isStoreCanceled.value = null
         //orderDeclinedLiveData.value = null
         removedFromQueueLiveData.value = null
         addedToHeatMapLiveData.value = null
-        receivedOrderSocket.value = null
+        receivedOrderSocket.value = null*/
 
 
     }
@@ -85,17 +82,18 @@ class MapOrderDetailsViewModel(
     fun onDismissOrder() {
         orderModel = null
 
-        orderDismissedSocket.value = null
+      /*  orderDismissedSocket.value = null
         isStoreCanceled.value = null
         //orderDeclinedLiveData.value = null
         removedFromQueueLiveData.value = null
         addedToHeatMapLiveData.value = null
-        receivedOrderSocket.value = null
+        receivedOrderSocket.value = null*/
     }
 
     fun getHeatPoint(latitude: Double, longitude: Double) {
-        viewModelScope.launch(Dispatchers.Main) {
 
+        getHeatMapLiveData.value = Resource.loading(null)
+        viewModelScope.launch(Dispatchers.Main) {
             when (val response = repo.getHeatPoint(latitude, longitude)) {
                 is APICallResult.Success<*> -> {
                     val ordersHitMapResponse = response.data as GetOrdersHitMapResponse
@@ -106,14 +104,13 @@ class MapOrderDetailsViewModel(
                     if (ordersPoints.isEmpty())
                         return@launch
 
-                    getHeatMapLiveData.postValue(ordersPoints)
+                    getHeatMapLiveData.postValue(Resource.success(ordersPoints))
                 }
 
                 is APICallResult.Error<*> -> {
-                    errorMessage.postValue(response.toErrorMessage().toString())
+                    getHeatMapLiveData.postValue(Resource.error(response.toErrorMessage().toString()))
                 }
             }
-
         }
     }
 

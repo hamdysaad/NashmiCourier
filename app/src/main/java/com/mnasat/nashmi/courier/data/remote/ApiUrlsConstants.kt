@@ -7,8 +7,8 @@ import base.shgardi.basestructure.NetworkConstants
 
 object ApiUrlsConstants {
 
-    final val SOCKET_URL = NetworkConstants.getBaseUrl() + "socket"
-    final val SUPPORT_SOCKET_URL = NetworkConstants.getBaseUrl() + "chat"
+    val SOCKET_URL = NetworkConstants.getBaseUrl() + "socket"
+    val SUPPORT_SOCKET_URL = NetworkConstants.getBaseUrl() + "chat"
     const val COMPLETE_PROFILE = "identity/api/2.0/Account/Driver/Profile"
     const val FAQ = "common/api/1.0/Faq/driver/faqs"
     const val DRIVER_STATUS = "ordering/api/1.0/Drivers/status"
@@ -31,7 +31,8 @@ object ApiUrlsConstants {
     const val MY_ORDERS = "commonquery/api/1/CommonQuery/Driver/myOrderPaginated"
     const val PROFILE = "identity/api/2.1/Account/profile"
     const val CANCELLATION_REASONS = "ordering/api/1.0/CancellationReason/CancelationReasons"
-    const val RATE = "rating/api/1/OrderRating/orderrate"
+    const val RATE = "rating/api/1.1/OrderRating/orderrate"
+    const val LAST_UNRATED_ORDER = "rating/api/1.2/OrderRating/LastUnratedOrder"
     const val CHAT = "ordering/api/1.1/Chat/GetChats"
     const val ORDERS_PER_YEAR = "ordering/api/1/Orders/ListOrdersPerYear"
     const val ORDERS_PER_WEEK = "ordering/api/1/Orders/ListOrdersPerWeek"

@@ -1,0 +1,321 @@
+package com.mnasat.nashmi.courier.presentation.issueinvoice
+
+import android.content.Context
+import android.content.Intent
+import android.os.Bundle
+import androidx.activity.result.ActivityResultLauncher
+import androidx.core.graphics.drawable.toBitmap
+import androidx.core.widget.doOnTextChanged
+import androidx.lifecycle.lifecycleScope
+import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.utils.ImageHandlerSelection
+import base.shgardi.basestructure.utils.ToastUtils
+import com.bumptech.glide.Glide
+import com.daimajia.androidanimations.library.Techniques
+import com.daimajia.androidanimations.library.YoYo
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.databinding.ActivityAttachInvoiceBinding
+import com.mnasat.nashmi.courier.domain.models.requests.IssueInvoiceModel
+import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
+import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
+import com.mnasat.nashmi.courier.presentation.models.BuyerInfoModel
+import com.mnasat.nashmi.courier.presentation.utiles.*
+import kotlinx.android.synthetic.main.activity_auth_change_phone_number.*
+import kotlinx.android.synthetic.main.user_profile_image.*
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import org.koin.androidx.viewmodel.ext.android.viewModel
+
+class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBinding>() {
+
+    var issueInvoiceModel: AttachInvoiceModel? = null
+
+    private val mainActivityVM: MainActivityViewModel by viewModel()
+
+    val viewModel by viewModel<IssueInvoiceViewModel>()
+
+    private var imageHandler: ImageHandlerSelection? = null
+
+    override val layoutRes: Int
+        get() = R.layout.activity_attach_invoice
+
+    var orderId: String? = null
+
+    override fun initUI(savedInstanceState: Bundle?) {
+
+        getPassedArgs()
+
+        initImageHandler()
+
+        addListeners()
+
+        addObservers()
+
+        updateUI()
+
+        setIssuedInvoicePhoto()
+
+        observeSocket()
+    }
+
+    private fun initImageHandler() {
+        imageHandler =
+            ImageHandlerSelection(this, binding?.body?.ivInvoicePhoto, onImageSelectedCallback = {
+                issueInvoiceModel?.invoicePictureUrl = null
+                issueInvoiceModel?.invoicePicture = imageHandler?.getSelectedImageBase64()
+                    ?: ""
+                prepareInvoiceModel()
+                updateUI()
+            })
+
+    }
+
+    private fun updateUI() {
+        binding?.model = issueInvoiceModel
+    }
+
+    private fun setIssuedInvoicePhoto() {
+        issueInvoiceModel?.apply {
+            if (!isInvoiceIssued)
+                return
+
+            if (invoicePictureUrl.isNullOrEmpty())
+                return
+
+            invoicePictureUrl?.let { url ->
+                binding?.body?.ivInvoicePhoto?.let { iv ->
+                    Glide.with(this@AttachInvoiceActivity)
+                        .load(getInvoicePictureFullUrl())
+                        .into(iv)
+                }
+            }
+        }
+    }
+
+    private fun addObservers() {
+        mainActivityVM.mLDDriverStateResponse.observe(this, { response ->
+            hideDialogLoading()
+            response?.driverOrderResponse?.driverStatuesOrder?.let { order ->
+                issueInvoiceModel = AttachInvoiceModel().apply {
+                    orderType = order.orderType?.toIntOrNull() ?: OrderType.PACKAGE.type
+                    orderId = order.id
+                    orderNumber = order.orderNumber
+
+                    isInvoiceIssued = order.price != -1.0
+
+                    if (isInvoiceIssued) {
+                        invoicePrice = order.price?.toFloat()
+                        invoicePictureUrl = order.invoiceImageUrl
+                    }
+
+                }
+                updateUI()
+                setIssuedInvoicePhoto()
+            }
+        })
+
+        mainActivityVM.error.observe(this, {
+            ToastUtils.showErrorToast(this, it)
+            finish()
+        })
+
+
+    }
+
+    private fun observeSocket() {
+        viewModel.isDriverChanged.observe(this@AttachInvoiceActivity) {
+            if (isSameOrder(it))
+                finish()
+        }
+
+        viewModel.isOrderCanceled.observe(this@AttachInvoiceActivity) {
+            if (isSameOrder(it))
+                finish()
+        }
+
+        viewModel.isStoreCanceled.observe(this@AttachInvoiceActivity) {
+            if (isSameOrder(it))
+                finish()
+        }
+        viewModel.closeOrderBySystem.observe(this@AttachInvoiceActivity) {
+            if (isSameOrder(it))
+                finish()
+
+        }
+        viewModel.isPaidConfirmation.observe(this@AttachInvoiceActivity) {
+            if (isSameOrder(it?.getAsJsonPrimitive("orderId")?.asString?.toString()))
+                finish()
+        }
+    }
+
+    private fun addListeners() {
+
+        binding?.btnSend?.setOnClickListener {
+
+            if (!validateData())
+                return@setOnClickListener
+
+            prepareInvoiceModel()
+
+            invokeIssueInvoice()
+        }
+
+
+        binding?.body?.etPrice?.apply {
+            binding?.btnSend?.apply {
+                isEnabled = false
+                alpha = 0.5f
+            }
+
+            this.doOnTextChanged { text, start, before, count ->
+                binding?.btnSend?.apply {
+                    if (text.isNullOrEmpty()) {
+                        isEnabled = false
+                        alpha = 0.5f
+                    } else {
+                        isEnabled = true
+                        alpha = 1f
+                    }
+                }
+            }
+
+        }
+
+        binding?.cancel?.setOnClickListener {
+            finish()
+        }
+
+        binding?.body?.ibUpload?.setOnClickListener {
+            imageHandler?.openPickupImageDialog()
+        }
+    }
+
+    private fun validateData(): Boolean {
+        issueInvoiceModel?.let {
+
+            if (binding?.body?.etPrice?.text.isNullOrEmpty()) {
+                YoYo.with(Techniques.Shake).duration(500).playOn(binding?.body?.linearPrice)
+                doToast(this, getString(R.string.enter_invoice_price))
+                return false
+            }
+
+            if (binding?.body?.etPrice?.text.toString().toFloatOrNull() ?: 0f > 2000f) {
+                YoYo.with(Techniques.Shake).duration(500).playOn(binding?.body?.linearPrice)
+                doToast(this, getString(R.string.order_price_exceed))
+                return false
+            }
+
+
+            if (!it.hasUploadedPhoto()) {
+                YoYo.with(Techniques.Shake).duration(500).playOn(binding?.body?.cardPhoto)
+                doToast(this, getString(R.string.please_upload_invoice_image))
+                return false
+            }
+        }
+
+        return true
+    }
+
+    private fun prepareInvoiceModel() {
+        issueInvoiceModel?.apply {
+            binding?.apply {
+                invoicePrice = body.etPrice.text.toString().toFloatOrNull()
+                if (isInvoiceIssued && invoicePicture == null) {
+                    invoicePicture = binding?.body?.ivInvoicePhoto?.drawable?.toBitmap()?.let {
+                        encodeBitmapToBase64(
+                            it
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    private fun getPassedArgs() {
+        intent.getStringExtra(ARG_ISSUE_INVOICE)?.let {
+            issueInvoiceModel = AttachInvoiceModel.toModel(it)
+            orderId  = issueInvoiceModel?.orderId
+            return
+        }
+
+        intent.getStringExtra(ARG_ORDER_ID)?.let { orderId ->
+            mainActivityVM.getDriverStates(orderId)
+            this.orderId = orderId
+            showDialogLoading()
+        }
+    }
+
+    private fun invokeIssueInvoice() {
+        issueInvoiceModel?.let {
+
+            viewModel.sendIssueInvoice(IssueInvoiceModel().apply {
+                orderId = it.orderId
+                invoicePrice = it.invoicePrice
+                invoicePicture = it.invoicePicture
+            }).observe(this, {
+
+                hideDialogLoading()
+
+                when (it.status) {
+
+                    Status.LOADING -> showDialogLoading()
+
+                    Status.SUCCESS -> {
+                        lifecycleScope.launch {
+                            ToastUtils.showSuccessToast(
+                                this@AttachInvoiceActivity,
+                                getString(R.string.invoice_issued_successfully)
+                            )
+                            delay(1000)
+                            confirmAndBack()
+                        }
+
+                    }
+
+                    else -> {
+                        ToastUtils.showErrorToast(
+                            this,
+                            it.message ?: getString(R.string.anErrorOccured)
+                        )
+                    }
+                }
+
+            })
+        }
+    }
+
+    private fun confirmAndBack() {
+        setResult(RESULT_OK, intent)
+        finish()
+    }
+
+    companion object {
+
+
+        fun startForResult(
+            startForResult: ActivityResultLauncher<Intent>?,
+            context: Context?,
+            model: AttachInvoiceModel?
+        ) {
+            startForResult?.launch(Intent(context, AttachInvoiceActivity::class.java).apply {
+                putExtra(ARG_ISSUE_INVOICE, model?.toString())
+            })
+        }
+
+        fun startForResult(
+            startForResult: ActivityResultLauncher<Intent>?,
+            context: Context?,
+            orderId: String?
+        ) {
+            startForResult?.launch(Intent(context, AttachInvoiceActivity::class.java).apply {
+                putExtra(ARG_ORDER_ID, orderId)
+            })
+        }
+
+        fun startTest(context: Context?) {
+            context?.startActivity(Intent(context, AttachInvoiceActivity::class.java))
+        }
+    }
+
+    fun isSameOrder(id: String?) = id == orderId
+}

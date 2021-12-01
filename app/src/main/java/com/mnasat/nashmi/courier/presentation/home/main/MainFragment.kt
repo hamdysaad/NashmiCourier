@@ -1,30 +1,28 @@
 package com.mnasat.nashmi.courier.presentation.home.main
 
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.lifecycle.Observer
 import androidx.viewpager.widget.ViewPager
 import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderProcessViewModel
-import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.MainActivity
-import com.mnasat.nashmi.courier.presentation.utiles.HomeTabs
+import com.mnasat.nashmi.courier.presentation.base.BaseFragment
+import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.ARG_SPECIFIC_MAIN_TAB
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 import kotlinx.android.synthetic.main.fragment_main.*
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
-import org.koin.androidx.viewmodel.ext.android.viewModel
 
 
 class MainFragment : BaseFragment() {
 
-    val model by sharedViewModel<MainFragmentViewModel>()
+    val mainFragmentViewModel by sharedViewModel<MainFragmentViewModel>()
+    private val runningOrderViewModel by sharedViewModel<RunningOrderViewModel>()
 
     var currentLatLng: LatLng? = null
+    var currentTabSelection: Int? = -1
 
     private lateinit var viewPagerAdapter: MainViewPagerAdapter
 
@@ -33,8 +31,10 @@ class MainFragment : BaseFragment() {
     }
 
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
-                              savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         instance = this
 
         return inflater.inflate(R.layout.fragment_main, container, false)
@@ -42,9 +42,7 @@ class MainFragment : BaseFragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
         initUI()
-
         initViewPager()
 
         setSpecificTab()
@@ -56,21 +54,19 @@ class MainFragment : BaseFragment() {
     }
 
     private fun listenSocketMethods() {
-        model.listenSocketMethods()
+        mainFragmentViewModel.listenSocketMethods()
     }
 
-
     private fun addObservers() {
-
-        model.orderReceivedLiveData.observe(viewLifecycleOwner, Observer {
-            if (viewPagerMain?.currentItem == HomeTabs.RUNNING_ORDER)
-                viewPagerMain?.currentItem = HomeTabs.ORDER_PANEL
+        runningOrderViewModel.runningOrdersLiveData.observe(viewLifecycleOwner, {
+            if (it.data?.isNullOrEmpty() == false)
+                segmented_control.setSelectedSegment(1)
+            else
+                segmented_control.setSelectedSegment(0)
         })
     }
 
     private fun setSpecificTab() {
-
-
         if (arguments == null)
             return
 
@@ -91,23 +87,12 @@ class MainFragment : BaseFragment() {
     }
 
     private fun initViewPager() {
-
-
-        model.selectedTab.observe(viewLifecycleOwner, {
-            Log.d("TestingPutPrice ", "selectedTab observe")
-
-            segmented_control.setSelectedSegment(it.tab)
-        })
         viewPagerMain.offscreenPageLimit = 3
-
-        model.initViewPagerSelection()
-
         segmented_control.setOnSegmentSelectRequestListener {
             if (getAppLanguage() == "en-US") {
                 viewPagerMain.currentItem = it.sectionPosition
             } else {
                 viewPagerMain.currentItem = 2 - it.sectionPosition
-
             }
             true
         }
@@ -115,31 +100,27 @@ class MainFragment : BaseFragment() {
         viewPagerAdapter = MainViewPagerAdapter(childFragmentManager, this.requireContext())
         viewPagerMain?.adapter = viewPagerAdapter
         viewPagerMain?.addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
-            var currentPosition = 0
 
             override fun onPageScrollStateChanged(newPosition: Int) {
-
             }
 
-            override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {
+            override fun onPageScrolled(
+                position: Int,
+                positionOffset: Float,
+                positionOffsetPixels: Int
+            ) {
             }
 
             override fun onPageSelected(position: Int) {
-//                (viewPagerAdapter.getItem(position) as FragmentLifecycle).onResumeFragment()
-//                (viewPagerAdapter.getItem(currentPosition) as FragmentLifecycle).onPauseFragment()
-
-
                 if (getAppLanguage() == "en-US") {
-                    model.setSelectedTab(position)
-//                    segmented_control.setSelectedSegment(currentPosition)
+                    segmented_control.setSelectedSegment(position)
                 } else {
-                    model.setSelectedTab(2 - position)
-//                    segmented_control.setSelectedSegment(2 - currentPosition)
+                    segmented_control.setSelectedSegment(2 - position)
                 }
-
             }
 
         })
     }
+
 
 }

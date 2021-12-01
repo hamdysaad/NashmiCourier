@@ -13,6 +13,7 @@ import base.shgardi.basestructure.utils.ToastUtils
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.auth.FirebaseAuth
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.presentation.MainActivity
@@ -50,17 +51,15 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
         val intent = intent
         if (intent?.getStringExtra(IS_SUSPENDED) != null) {
             isSuspended = intent.getStringExtra(IS_SUSPENDED)
-            if (isSuspended == "1") {
-                tvSuspended.visibility = View.VISIBLE
-                tvWaiting.text = getString(R.string.make_sure_account_is_activated)
-                imageView.setImageResource(R.drawable.ic_user_suspended)
-            }
+//            if (isSuspended == "1") {
+//                tvSuspended.visibility = View.VISIBLE
+//                tvWaiting.text = getString(R.string.make_sure_account_is_activated)
+//                imageView.setImageResource(R.drawable.ic_user_suspended)
+//            }
         }
 
 
-        toolbar.tvCustomToolbarText.text = getString(R.string.sagardi_agancy)
-        toolbar.ib_menu_main_fragment.visibility = View.GONE
-        toolbar.ibNotification.visibility = View.GONE
+
         when {
             NetworkingUtils.isNetworkConnected -> {
                 mainActivityViewModel.getUser()
@@ -90,7 +89,7 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
 
         btnLogout.setOnClickListener(this)
         btnIntercom.setOnClickListener(this)
-        btnTwokolna.setOnClickListener(this)
+        //    btnTwokolna.setOnClickListener(this)
     }
 
     override fun onClick(v: View?) {
@@ -104,26 +103,22 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
             }
 
             btnIntercom -> {
-                if (NetworkingUtils.isNetworkConnected) {
-//                    Intercom.client().displayMessenger()
-                    startSupportChat(this)
-                } else
-                    startActivity(Intent(this, NoInternetConnection::class.java))
+                NavigationHandler.navigateToCustomerSupport(this)
             }
-            btnTwokolna -> {
-                when {
-                    NetworkingUtils.isNetworkConnected -> openWebViewActivity(
-                        APPLY_TAWAKKALNA_URL,
-                        getString(R.string.apply_tawakkalna),
-                        this
-                    )
-                    else -> Toast.makeText(
-                        this,
-                        getString(R.string.no_internet),
-                        Toast.LENGTH_SHORT
-                    ).show()
-                }
-            }
+//            btnTwokolna -> {
+//                when {
+//                    NetworkingUtils.isNetworkConnected -> openWebViewActivity(
+//                        APPLY_TAWAKKALNA_URL,
+//                        getString(R.string.apply_tawakkalna),
+//                        this
+//                    )
+//                    else -> Toast.makeText(
+//                        this,
+//                        getString(R.string.no_internet),
+//                        Toast.LENGTH_SHORT
+//                    ).show()
+//                }
+//            }
         }
     }
 
@@ -140,8 +135,6 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
                         val intent = Intent(this, MainActivity::class.java)
                         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
                         startActivity(intent)
-                    } else if (isSuspended) {
-                        tvWaiting.text = getString(R.string.account_is_suspended)
                     }
                 } else {
                     startActivity(Intent(this, SplashActivity::class.java))

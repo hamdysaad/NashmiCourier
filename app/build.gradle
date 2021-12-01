@@ -13,14 +13,6 @@ def QA = 0
 
 
 android {
-    signingConfigs {
-        release {
-            storeFile file('/home/hamdy/StudioProjects/shgardi/shgardi_apps_keystores/courier_release_credentials/nashmi_courier_release_key.jks')
-            storePassword 'N@P@$$word'
-            keyPassword 'N@P@$$word'
-            keyAlias 'nashmi_courier'
-        }
-    }
     compileSdkVersion 30
     defaultConfig {
         applicationId "com.mnasat.nashmi.courier"
@@ -32,7 +24,6 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
         resConfigs "en", "ar"
-        signingConfig signingConfigs.release
 
     }
 
@@ -324,7 +315,7 @@ dependencies {
     implementation 'com.jakewharton.timber:timber:4.7.1'
 
     //base
-    def coreModule = "com.github.shgardi:shgardibase:v4.9.7"
+    def coreModule = "com.github.shgardi:shgardibase:v5.0.1"
     implementation "$coreModule"
 
     //multidex

@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.di.coin
 
 
+import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessViewModel
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.UpdateProfileViewModel
 import com.mnasat.nashmi.courier.presentation.HomeViewModel
 import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
@@ -38,11 +39,11 @@ val viewModelModule = module {
     viewModel { RunningOrderViewModel(get(), get()) }
     viewModel { ChatFragmentViewModel(get()) }
     viewModel { SharedViewModel(get()) }
-    viewModel { IssueInvoiceViewModel(get()) }
+    viewModel { IssueInvoiceViewModel(get(), get()) }
     viewModel { OrderPanelViewModel(get(), get(), get()) }
     viewModel { MainFragmentViewModel(get(), get()) }
     viewModel { MainActivityViewModel(get(), get()) }
-    viewModel { OrderDetailsViewModel(get()) }
+    viewModel { OrderDetailsViewModel(get(),get(),get(),get(),get()) }
     viewModel { HomeViewModel() }
     viewModel { FaqViewModel(get()) }
     viewModel { SupportChatSessionsViewModel(get()) }
@@ -61,5 +62,6 @@ val viewModelModule = module {
     viewModel { SplashActivityViewModel(get(), get(), get(), get()) }
     viewModel { UpdateProfileViewModel(get()) }
     viewModel { FinalChangePhoneViewModel(get(), get()) }
+    viewModel{NewOrderProcessViewModel(get(), get(), get(), get(), get(), get())}
 
 }

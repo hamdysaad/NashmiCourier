@@ -4,19 +4,15 @@ package com.mnasat.nashmi.courier.presentation.home.orderpanel
 import android.content.Context
 import android.location.Location
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.view.View
 import androidx.activity.addCallback
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
-import androidx.lifecycle.distinctUntilChanged
-import androidx.lifecycle.observe
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentOrderPanelBinding
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
@@ -27,10 +23,13 @@ import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.ListItemsUtils
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.HIGHEST_PRICE
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.NEARBY
-import com.mnasat.nashmi.courier.presentation.utiles.VibrationUtils
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
-import com.mnasat.nashmi.courier.ui.multiple.other.setTapsBackground
+import com.mnasat.nashmi.courier.presentation.waitforreview.WaitingForReviewDialog
+import com.mnasat.nashmi.courier.ui.multiple.other.setActiveAndDimmedViewBackgroundDrawable
 import kotlinx.android.synthetic.main.fragment_order_panel.*
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import timber.log.Timber
@@ -38,30 +37,23 @@ import timber.log.Timber
 
 class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() {
 
-    val profilePref by inject<ProfilePref>()
+    private var switchToOnlineJob: Job? = null
+    private val profilePref by inject<ProfilePref>()
     private var currentLatLng: Location? = null
-
-    val runningOrderVM by sharedViewModel<RunningOrderViewModel>()
-
+    private val runningOrderVM by sharedViewModel<RunningOrderViewModel>()
     private val orderPanelVM by sharedViewModel<OrderPanelViewModel>()
-
-    private var orderQueuelistItemsUtils: ListItemsUtils? = null
+    private var queueUtils: ListItemsUtils? = null
+    private lateinit var mAdapter: OrderPanelAdapter
+    private var filterType = NEARBY
 
     override val layoutRes: Int
         get() = R.layout.fragment_order_panel
 
 
-    private lateinit var mAdapter: OrderPanelAdapter
-    private var filterType = NEARBY
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        orderPanelVM.currentLocation.observe(viewLifecycleOwner) { location ->
-
-            currentLatLng = location
-
-        }
+        initCurrentLocation()
 
         initSwitchBtn()
 
@@ -71,110 +63,96 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
         initQueueAdapter()
 
+        bindUI()
     }
 
-    override fun initUI(savedInstanceState: Bundle?) {
-
-
+    private fun bindUI() {
+        binding.fragment = this
     }
+
+    private fun initCurrentLocation() {
+        orderPanelVM.currentLocation.observe(viewLifecycleOwner) { location ->
+            currentLatLng = location
+        }
+    }
+
 
     private fun initSwitchBtn() {
-
-        Timber.e("initSwitchBtn")
 
         orderPanelVM.statusLiveDate.observe(viewLifecycleOwner, Observer {
 
             it ?: return@Observer
 
-
             when (it.status) {
 
                 Status.SUCCESS -> {
-                    onToggleSwitchChecked(it.data ?: false)
+                    onToggleSwitchChanged(it.data ?: false)
+                    hideDialogLoading()
                 }
 
-                else -> {}
+                else -> {
+                    hideDialogLoading()
+                }
             }
         })
 
-        toggleSwitch?.setOnClickListener {
-
-            Timber.e(" toggleSwitch?.setOnClickListener  %s", toggleSwitch?.isOn)
-
-            val isOn = !(toggleSwitch?.isOn ?: false)
-
-            onChangeDriverState(isOn)
-        }
-
-        toggleSwitch?.setOnToggledListener { _, isOn ->
-            Timber.e(" toggleSwitch?.setOnToggledListener  %s", isOn)
-            onToggleSwitchChecked(isOn )
-        }
-
-    }
-
-    private fun onChangeDriverState(isOn: Boolean) {
-
-        //toggleSwitch?.isOn = isOn
-
-        if (!isOn) {
-
-            runningOrderVM.getRunningOrdersLd().observe(viewLifecycleOwner) {
-
-                //hideDialogLoading()
-
-                when (it.status) {
+        orderPanelVM.statusLiveDate.observe(viewLifecycleOwner, {
+            it.data?.let { binding.toggleSwitch.isOn = it }
+        })
 
 
-                    Status.LOADING -> {}
+        profilePref.profileDataLD.observe(viewLifecycleOwner, {
+            if (it.isActivated == false) {
+                binding.toggleSwitch.isOn = false
+                changeDriverStatus(false)
+            }
+        })
 
-                    Status.SUCCESS -> {
-                        switchConnect(!it.data?.response.isNullOrEmpty(), isOn)
-                    }
-
-                    else -> ToastUtils.showErrorToast(requireActivity(), it.message
-                            ?: getString(R.string.anErrorOccured))
+        binding.toggleSwitch.setOnToggledListener { _, isOn ->
+            if (profilePref.getUserInfo().isActivated == false) {
+                WaitingForReviewDialog.showDialog(requireActivity())
+                lifecycleScope.launch {
+                    delay(1000)
+                    binding.toggleSwitch.isOn = false
                 }
-            }
-        }
-
-        else if (profilePref.getUserInfo().isActivated == false || profilePref.newUserWaitForReview == true) {
-
-            val activity = activity
-
-            if(activity is MainActivity){
-                activity.showWaitingForReviewDialog()
+                return@setOnToggledListener
             }
 
-            Handler(Looper.getMainLooper()).postDelayed({ onToggleSwitchChecked(false)}, 1000)
-
-        } else
-            switchConnect(false, isOn)
-    }
-
-    private fun onToggleSwitchChecked(isOn: Boolean) {
-        checkOnlineStatus(isOn)
-        VibrationUtils.playVibrationTick(requireContext(), 75)
-        toggleSwitch?.isOn = isOn
-    }
-
-    private fun updateViewBasedConnected(isOnline: Boolean) {
-        Timber.e("isOnline $isOnline")
-        checkOnlineStatus(isOnline)
-
-        if (toggleSwitch?.isOn != isOnline)
-            toggleSwitch?.isOn = isOnline
-    }
-
-    private fun checkOnlineStatus(isOnline: Boolean) {
-        when (isOnline) {
-            false -> showNotConnected()
-            else -> visibleOrderList()
+            changeDriverStatus(isOn)
         }
 
     }
 
-    private fun changeDriverState(isOn: Boolean) {
+
+    private fun updateNotConnectedText(
+        isOnline: Boolean = true,
+        isActivated: Boolean? = profilePref.getUserInfo().isActivated
+    ) {
+        if (!isOnline || isActivated == false) {
+            binding.tvNotConnected.text = getString(R.string.you_cant_receive_orders)
+            return
+        }
+
+        binding.tvNotConnected.text = if (binding.toggleSwitch.isEnabled)
+            getString(R.string.ready_for_receive_orders) else
+            getString(R.string.you_cant_do_that)
+    }
+
+    private fun onToggleSwitchChanged(isOn: Boolean) {
+        updateNotConnectedText(isOn)
+        when (isOn) {
+            false -> {
+                showNotConnectedLayout()
+            }
+
+            else -> {
+                visibleOrderList()
+            }
+        }
+    }
+
+    private fun changeDriverStatus(isOn: Boolean) {
+        showDialogLoading()
         orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
             isOnline = isOn
             latitude = currentLatLng?.latitude
@@ -182,47 +160,28 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         })
     }
 
-    private fun switchConnect(hasOrder: Boolean, isOn: Boolean) {
-
-        if (hasOrder) {
-            doToast(requireContext(), getString(R.string.you_have_running_order))
-            Handler(Looper.getMainLooper()).postDelayed({ onToggleSwitchChecked(true)}, 400)
-            if (currentLatLng == null) {
-                doToast(requireContext(), getString(R.string.open_gps))
-                return
-            }
-
-
-
-        } else {
-            changeDriverState(isOn)
-        }
-    }
-
     private fun initQueueAdapter() {
 
-        orderQueuelistItemsUtils = ListItemsUtils(context, binding.rvListQueue, binding.swiperefreshOrderPanel)
+        queueUtils =
+            ListItemsUtils(context, binding.rvListQueue, binding.swiperefreshOrderPanel)
 
         mAdapter = OrderPanelAdapter(
-                mContext = requireContext(),
-                currentLatLng = orderPanelVM.currentLocaton,
-                refresh = { refresh() }) { onOrderItemClick(it) }
+            mContext = requireContext(),
+            currentLatLng = orderPanelVM.currentLocaton,
+            refresh = { refresh() }) { onOrderItemClick(it) }
 
 
         binding.rvListQueue.apply {
             layoutManager = LinearLayoutManager(activity)
         }
 
-        orderQueuelistItemsUtils?.listAdapter = mAdapter
+        queueUtils?.listAdapter = mAdapter
 
-        orderQueuelistItemsUtils?.refresh = { refresh() }
+        queueUtils?.refresh = { refresh() }
 
     }
 
     private fun onOrderItemClick(it: OrderModel?) {
-        Timber.e("order id ${it?.id}")
-
-
         if (it == null) {
             doToast(requireContext(), getString(R.string.orderNotFound))
             return
@@ -249,7 +208,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
                     if (it.data != null) {
                         mAdapter.currentLatLng = orderPanelVM.currentLocaton
-                        orderQueuelistItemsUtils?.updateData(it)
+                        queueUtils?.updateData(it)
                     }
 
                 }
@@ -261,19 +220,32 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
             it ?: return@Observer
         })
 
+        runningOrderVM.runningOrdersLiveData.observe(viewLifecycleOwner, {
+            val runningOrdersCount = it.data?.size
+            val canChangeState = !(runningOrdersCount == null || runningOrdersCount > 0)
+            binding.toggleSwitch.isEnabled = canChangeState
+            if (canChangeState)
+                binding.toggleSwitch.isOn = canChangeState
+            updateNotConnectedText()
+        })
+
         orderPanelVM.addOrderToQueueFromSocket.observe(viewLifecycleOwner, Observer {
             Timber.e("$it")
             it ?: return@Observer
-            orderQueuelistItemsUtils?.updateData(Resource.success(it))
+            queueUtils?.updateData(Resource.success(it))
         })
 
         orderPanelVM.removeOrderFromListQueueSocket.observe(viewLifecycleOwner, Observer {
             Timber.e("$it")
             it ?: return@Observer
-            orderQueuelistItemsUtils?.updateData(Resource.success(it))
+            queueUtils?.updateData(Resource.success(it))
         })
 
-        orderPanelVM.orderedCanceledSocket.observe(viewLifecycleOwner, Observer {
+        orderPanelVM.orderedCanceledSocket.observe(viewLifecycleOwner, {
+            orderPanelVM.refresh()
+        })
+
+        orderPanelVM.orderedUpdatedSocket.observe(viewLifecycleOwner, {
             orderPanelVM.refresh()
         })
 
@@ -288,29 +260,35 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
     }
 
     private fun visibleOrderList() {
-        try {
+        if (switchToOnlineJob?.isActive == true)
+            return
+
+        if (!isResumed)
+            return
+
+        switchToOnlineJob = lifecycleScope.launch {
+            binding.orderPanelCotainer.let {
+                it.removeAllViews()
+                it.addView(inflateLayout(R.layout.layout_online_to_offline))
+            }
+
+            delay(1300)
 
             binding.orderPanelCotainer.let {
                 it.removeAllViews()
                 it.addView(binding.orderPanelContent)
             }
-        } catch (e: Exception) {
-
         }
+
+
     }
 
-    private fun showNotConnected() {
-        try {
-
-            binding.orderPanelCotainer.let {
-                it.removeAllViews()
-                it.addView(inflateLayout(R.layout.layout_not_connected))
-            }
-        } catch (e: Exception) {
-
+    private fun showNotConnectedLayout() {
+        binding.orderPanelCotainer.let {
+            it.removeAllViews()
+            it.addView(inflateLayout(R.layout.layout_not_connected))
         }
     }
-
 
     private fun addListeners() {
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
@@ -321,7 +299,12 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         binding.tvNearby.setOnClickListener {
             if (filterType != NEARBY) {
                 filterType = NEARBY
-                setTapsBackground(tvNearby, tvHighestPrice, NEARBY, requireActivity())
+                setActiveAndDimmedViewBackgroundDrawable(
+                    tvNearby,
+                    tvHighestPrice,
+                    NEARBY,
+                    requireActivity()
+                )
                 refresh()
             }
         }
@@ -329,7 +312,12 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         binding.tvHighestPrice.setOnClickListener {
             if (filterType != HIGHEST_PRICE) {
                 filterType = HIGHEST_PRICE
-                setTapsBackground(tvHighestPrice, tvNearby, HIGHEST_PRICE, requireActivity())
+                setActiveAndDimmedViewBackgroundDrawable(
+                    tvHighestPrice,
+                    tvNearby,
+                    NEARBY,
+                    requireActivity()
+                )
                 refresh()
             }
         }
@@ -338,21 +326,25 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
     private fun navigateToMapOrderDetails(orderId: String, integrationDeliveryFee: Double?) {
         if (activity is MainActivity) {
-            (activity as MainActivity).navigateToMapOrderDetailsFragment(orderId, integrationDeliveryFee)
+            (activity as MainActivity).navigateToMapOrderDetailsFragment(
+                orderId,
+                integrationDeliveryFee
+            )
         }
     }
 
-
     override fun onAttach(context: Context) {
         super.onAttach(context)
-        Timber.e("onAttach")
-
         if (context is MainActivity)
             context.orderPanelFragment = this
     }
 
     fun getDriverState(): LiveData<Resource<Boolean?>> {
         return orderPanelVM.statusLiveDate
+    }
+
+    override fun initUI(savedInstanceState: Bundle?) {
+        binding.toggleSwitch.isEnabled = false
     }
 
 }

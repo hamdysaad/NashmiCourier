@@ -9,7 +9,7 @@ import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.data.remote.ApiManager
 import com.mnasat.nashmi.courier.data.source.repositries.MainActivityRepo
 import com.mnasat.nashmi.courier.data.source.repositries.OrderProcessRepo
-import com.mnasat.nashmi.courier.domain.models.requests.RateUserRequest
+import com.mnasat.nashmi.courier.domain.models.requests.RateBody
 import com.mnasat.nashmi.courier.domain.models.responses.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.domain.models.responses.RateUserResponse
@@ -33,6 +33,7 @@ class MainActivityViewModel(
     var observerRateResponse = MutableLiveData<RateUserResponse>()
     private var rateUserResponse: RateUserResponse? = null
     val profileInfoLiveData: MutableLiveData<Resource<ProfileResponse>> = MutableLiveData()
+    val error: MutableLiveData<String> = MutableLiveData()
 
     private var myJob: Job? = null
 
@@ -55,6 +56,7 @@ class MainActivityViewModel(
                 }
 
                 override fun onFailure(response: Response<*>) {
+                    error.postValue(response.code().toString())
                     if (response.body() != null) {
                         driverStateResponse = response.body() as GetDriverOrderStatesResponse
                         mLDDriverStateResponse.postValue(driverStateResponse)
@@ -62,7 +64,6 @@ class MainActivityViewModel(
                 }
 
                 override fun onFailure() {
-
                 }
             })
         }
@@ -95,9 +96,9 @@ class MainActivityViewModel(
     }
 
 
-    fun rateUser(rateUserRequest: RateUserRequest) {
+    fun rateUser(rateBody: RateBody) {
         myJob = CoroutineScope(Dispatchers.IO).launch {
-            orderProcessRepo.rateUser(rateUserRequest, object : ResponseListener {
+            orderProcessRepo.rateUser(rateBody, object : ResponseListener {
                 override fun onSuccess(response: Response<*>) {
                     rateUserResponse = response.body() as RateUserResponse
                     observerRateResponse.postValue(rateUserResponse)

@@ -48,8 +48,8 @@
         tools:layout="@layout/fragment_bank_accounts" />
 
     <fragment
-        android:id="@+id/homeFragment"
-        android:name="com.mnasat.nashmi.courier.presentation.home.map.MapOrderDetailsFragment"
+        android:id="@+id/acceptOrder"
+        android:name="com.mnasat.nashmi.courier.presentation.orders.orderacceptence.AcceptOrderFragment"
         tools:layout="@layout/fragment_home" />
 
     <fragment
@@ -87,7 +87,6 @@
 
 
 
-    <include app:graph="@navigation/order_process_graph" />
     <include app:graph="@navigation/settings_graph" />
     <include app:graph="@navigation/chat_graph" />
 

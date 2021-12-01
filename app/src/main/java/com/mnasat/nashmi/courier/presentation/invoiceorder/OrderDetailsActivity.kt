@@ -450,7 +450,7 @@ class OrderDetailsActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                 text_price.isVisible = true
                 CoroutineScope(Dispatchers.IO).launch {
                     val finalList = withContext(Dispatchers.IO) {
-                        val mainList = mutableListOf<CustomItemHandler>()
+                        val mainList = mutableListOf<CustomOrderItemHandler>()
                         items.forEach { item ->
                             val itemsModel: ItemDetailsModel? = item.itemDetailsModel
                             val additions = mutableListOf<ItemModel>()
@@ -458,7 +458,7 @@ class OrderDetailsActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                             additions.addAll(itemsModel.options ?: return@forEach)
 
                             mainList.add(
-                                CustomItemHandler(
+                                CustomOrderItemHandler(
                                     additions = additions,
                                     removals = itemsModel.removes,
                                     note = item.note,

@@ -1,7 +1,5 @@
 package com.mnasat.nashmi.courier.base.signalr
 
-import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.distinctUntilChanged
 import base.shgardi.basestructure.App_base.auth.Auth
 import base.shgardi.basestructure.App_base.data.UnAuthorizeIntercepter
 import base.shgardi.basestructure.data_layer.Resource
@@ -23,6 +21,7 @@ import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.koin.core.KoinComponent
@@ -46,37 +45,79 @@ open class SignalRService : KoinComponent {
 
     private var hubConnection: com.microsoft.signalr.HubConnection? = null
 
-    val receivedOrder by lazy { SingleLiveEvent<OrderModel?>() }
-    val receiveMessage by lazy { SingleLiveEvent<MessageResponse?>() }
-    val storePickupConfirmation by lazy { SingleLiveEvent<String?>() }
-    val StoreNotConfirmedPickup by lazy { SingleLiveEvent<JsonObject?>() }
-    val orderStatusUpdated by lazy { SingleLiveEvent<Resource<OrderModel?>>() }
+    val receivedOrder by lazy { MutableSharedFlow<OrderModel?>(0, extraBufferCapacity = 10) }
+    val receiveMessage by lazy { MutableSharedFlow<MessageResponse?>(0, extraBufferCapacity = 10) }
+    val storePickupConfirmation by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
+    val StoreNotConfirmedPickup by lazy {
+        MutableSharedFlow<JsonObject?>(
+            0,
+            extraBufferCapacity = 10
+        )
+    }
+    val orderStatusUpdated by lazy {
+        MutableSharedFlow<Resource<OrderModel?>>(
+            0,
+            extraBufferCapacity = 10
+        )
+    }
     val orderHitMap by lazy { PublishSubject.create<JsonObject?>() }
     val orderDecline by lazy { PublishSubject.create<JsonObject?>() }
-    val orderDismissed by lazy { SingleLiveEvent<String?>() }
-    val orderedCanceled by lazy { SingleLiveEvent<String?>() }
-    val driverChanged by lazy { SingleLiveEvent<String?>() }
-    val storeOrderCanceled by lazy { SingleLiveEvent<String?>() }
-    val orderDropOffUpdated by lazy { SingleLiveEvent<String?>() }
-    val invoiceIssued by lazy { SingleLiveEvent<Resource<JsonObject?>>() }
+    val orderDismissed by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
+    val orderedCanceled by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
+    val driverChanged by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
+    val storeOrderCanceled by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
+    val orderDropOffUpdated by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
+    val invoiceIssued by lazy {
+        MutableSharedFlow<Resource<JsonObject?>>(
+            0,
+            extraBufferCapacity = 10
+        )
+    }
     val invoiceIssuedUpdated by lazy { PublishSubject.create<JsonObject?>() }
-    val closeOrderBySystem by lazy { SingleLiveEvent<String?>() }
+    val closeOrderBySystem by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
     val orderReassignedBySupport by lazy { PublishSubject.create<JsonObject?>() }
     val receiveListQueue by lazy { PublishSubject.create<JsonObject?>() }
-    val removeOrderFromListQueue by lazy { SingleLiveEvent<String?>() }
-    val itemAddedToListQueue by lazy { SingleLiveEvent<JsonObject?>() }
-    val addToOrderQueue by lazy { SingleLiveEvent<OrderModel?>() }
-    val addToHitMap by lazy { SingleLiveEvent<MutableMap<String, LatLng>?>() }
-    val driverAcceptedOrder by lazy { SingleLiveEvent<Resource<Boolean?>>() }
-    val userOrderDeliveredConfirmation by lazy { SingleLiveEvent<JsonObject?>() }
-    val userOrderPaymentTypeUpdated by lazy { SingleLiveEvent<JsonObject?>() }
-    val userOrderPaidConfirmation by lazy { SingleLiveEvent<JsonObject?>() }
+    val removeOrderFromListQueue by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
+    val itemAddedToListQueue by lazy { MutableSharedFlow<JsonObject?>(0, extraBufferCapacity = 10) }
+    val addToOrderQueue by lazy { MutableSharedFlow<OrderModel?>(0, extraBufferCapacity = 10) }
+    val addToHitMap by lazy {
+        MutableSharedFlow<MutableMap<String, LatLng>?>(
+            0,
+            extraBufferCapacity = 10
+        )
+    }
+    val driverAcceptedOrder by lazy {
+        MutableSharedFlow<Resource<Boolean?>>(
+            0,
+            extraBufferCapacity = 10
+        )
+    }
+    val userOrderDeliveredConfirmation by lazy {
+        MutableSharedFlow<JsonObject?>(
+            0,
+            extraBufferCapacity = 10
+        )
+    }
+    val userOrderPaymentTypeUpdated by lazy {
+        MutableSharedFlow<JsonObject?>(
+            0,
+            extraBufferCapacity = 10
+        )
+    }
+    val userOrderPaidConfirmation by lazy {
+        MutableSharedFlow<JsonObject?>(
+            0,
+            extraBufferCapacity = 10
+        )
+    }
+    val socketErrorHandler by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
 
 
     companion object {
         val connected = SingleLiveEvent<Boolean>()
         private var instance: SignalRService? = null
         var connectionId: String = ""
+
         //start service from any activity
         @Synchronized
         fun getInstance(): SignalRService? {
@@ -106,6 +147,67 @@ open class SignalRService : KoinComponent {
 
     }
 
+    @Synchronized
+    fun invokeMethod(
+        event: String,
+        parameters: Any,
+        onSuccess: () -> Unit,
+        onError: (String?) -> Unit
+    ) {
+
+        Timber.e("invokeing... Method $event parameter : ${Gson().toJson(parameters)}")
+        isSoketError = false
+        soketError = null
+
+        runBlocking(Dispatchers.IO) {
+            GlobalScope.launch(Dispatchers.IO) {
+                if (hubConnection?.connectionState == HubConnectionState.DISCONNECTED)
+                    return@launch
+
+                hubConnection?.invoke(event, parameters)?.doOnComplete {
+                    onSuccess.invoke()
+                }?.doOnError {
+                    onError.invoke(
+                        Gson().fromJson(
+                            soketError,
+                            base.shgardi.basestructure.base.utiles.signalR.SocketErrorHandler::class.java
+                        )?.message
+                    )
+                }?.subscribe()
+
+                if (isObjectNotReference(soketError)) {
+
+                    onError.invoke(
+                        Gson().fromJson(
+                            soketError,
+                            SocketErrorHandler::class.java
+                        )?.message
+                    )
+                    return@launch
+                }
+
+                if (!isConnected() || isUnauthorized(soketError)) {
+                    refreshToken(
+                        onSuccess = {
+                            GlobalScope.launch(Dispatchers.IO) { openSocket() }
+                        },
+                        onFailed = {
+                            onError.invoke(
+                                Gson().fromJson(
+                                    soketError,
+                                    SocketErrorHandler::class.java
+                                )?.message
+                            )
+                        }
+                    )
+                    return@launch
+                }
+
+
+            }
+        }
+
+    }
 
     internal fun subscribeAction1Object(event: String, callback: Action1<Any>) {
         hubConnection?.on(event, callback, Any::class.java)
@@ -114,7 +216,7 @@ open class SignalRService : KoinComponent {
 
     @Synchronized
     fun openSocket(count: Int = 0) {
-        if(!isInternetConnected(context = NashmiApplication.context)) return
+        if (!isInternetConnected(context = NashmiApplication.context)) return
 
         if (count > 20) return
 
@@ -126,9 +228,9 @@ open class SignalRService : KoinComponent {
 
         try {
             hubConnection = HubConnectionBuilder.create(getSocketUrl())
-                    .withAccessTokenProvider(Single.just(auth.getAccessToken()))
-                    .shouldSkipNegotiate(true)
-                    .build()
+                .withAccessTokenProvider(Single.just(auth.getAccessToken()))
+                .shouldSkipNegotiate(true)
+                .build()
 
 
             listenMethods()
@@ -182,9 +284,9 @@ open class SignalRService : KoinComponent {
             if (it?.message?.contains("401 Unauthorized") == true /*|| it?.message?.contains("transport") == true*/) {
                 Timber.e("401")
                 refreshToken(
-                        onSuccess = {
-                            GlobalScope.launch(Dispatchers.IO) { openSocket(count) }
-                        })
+                    onSuccess = {
+                        GlobalScope.launch(Dispatchers.IO) { openSocket(count) }
+                    })
 
             } else GlobalScope.launch(Dispatchers.IO) { openSocket(count) }
         } catch (ex: java.lang.Exception) {
@@ -202,7 +304,13 @@ open class SignalRService : KoinComponent {
     }
 
     @Synchronized
-    fun invokeMethod(event: String, parameters: Any, onSuccess: () -> Unit, onError: (String?) -> Unit, count: Int = 0) {
+    fun invokeMethod(
+        event: String,
+        parameters: Any,
+        onSuccess: () -> Unit,
+        onError: (String?) -> Unit,
+        count: Int = 0
+    ) {
 
         Timber.e("invokeing... Method $event parameter : ${Gson().toJson(parameters)}")
 
@@ -223,14 +331,25 @@ open class SignalRService : KoinComponent {
                     hubConnection?.invoke(event, parameters)?.blockingAwait()
 
                     if (!isInvokeError()) {
-                        Timber.e("$SOCKET_TAG invoke Successfully : $event parameter : ${Gson().toJson(parameters)}")
+                        Timber.e(
+                            "$SOCKET_TAG invoke Successfully : $event parameter : ${
+                                Gson().toJson(
+                                    parameters
+                                )
+                            }"
+                        )
                         onSuccess.invoke()
                         return@launch
                     } else {
 
 
                         if (count > 10) {
-                            onError.invoke(Gson().fromJson(soketError, SocketErrorHandler::class.java)?.message)
+                            onError.invoke(
+                                Gson().fromJson(
+                                    soketError,
+                                    SocketErrorHandler::class.java
+                                )?.message
+                            )
                             return@launch
                         }
 
@@ -243,13 +362,18 @@ open class SignalRService : KoinComponent {
 
                         if (!isConnected() || isUnauthorized(soketError)) {
                             refreshToken(
-                                    onSuccess = {
-                                        GlobalScope.launch(Dispatchers.IO) { openSocket() }
-                                        invokeMethod(event, parameters, onSuccess, onError, count + 1)
-                                    },
-                                    onFailed = {
-                                        onError.invoke(Gson().fromJson(soketError, SocketErrorHandler::class.java)?.message)
-                                    }
+                                onSuccess = {
+                                    GlobalScope.launch(Dispatchers.IO) { openSocket() }
+                                    invokeMethod(event, parameters, onSuccess, onError, count + 1)
+                                },
+                                onFailed = {
+                                    onError.invoke(
+                                        Gson().fromJson(
+                                            soketError,
+                                            SocketErrorHandler::class.java
+                                        )?.message
+                                    )
+                                }
                             )
                             return@launch
                         }

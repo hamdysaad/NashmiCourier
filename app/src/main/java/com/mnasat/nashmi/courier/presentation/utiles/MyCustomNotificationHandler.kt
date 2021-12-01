@@ -25,6 +25,7 @@ import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
+import com.mnasat.nashmi.courier.data.local.prefrences.MultipleOrderPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
 import com.mnasat.nashmi.courier.presentation.MainActivity
@@ -32,6 +33,7 @@ import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLogin
 import com.mnasat.nashmi.courier.presentation.models.FloatingButtonObserver
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
+import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
 import org.koin.core.inject
 import timber.log.Timber
 
@@ -52,7 +54,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
     override fun handleNotification(context: Context, remoteMessage: ShgardiRemoteMessages) {
         super.handleNotification(context, remoteMessage)
 
-        //intercom notification
+
         Timber.e("onMessageReceived ${remoteMessage.data}")
 
         handlePush(
@@ -64,6 +66,22 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
                 title = remoteMessage.title
             )
         )
+
+
+
+        //NEW ORDER
+        if (remoteMessage.data["notificationType"] == NotificationType.NEW_ORDER) {
+            try {
+                sendNotification(context, remoteMessage, false)
+                SoundUtils.playNewOrder()
+                //  NotificationPrefs.setNotificationType(NotificationType.NEW_ORDER)
+                NewOrder(remoteMessage)
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+
+            return
+        }
 
         if (remoteMessage.data["notificationType"] == NotificationType.COMPENSATION_REQUEST) {
             val compensationId = remoteMessage.data[NOTIFICATION_COMPENSATION_ID_KEY]
@@ -83,10 +101,17 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
             try {
                 NotificationPrefs.setNotificationType(NotificationType.CHAT_MESSAGE)
                 SoundUtils.playReceiveChatMessageSound()
+                val orderId =
+                    remoteMessage.data["message"].toString()
                 Timber.d("notification message ${remoteMessage.data}")
-                Timber.d("message body ${remoteMessage.data["message"].toString()}")
-                base.shgardi.basestructure.presentation.chat.ChatActivity.sendNewMessageFromNotification(context,remoteMessage.data["message"].toString())
-              //  sendNotification(context, remoteMessage)
+                Timber.d("message body }")
+                MultipleOrderPrefs.addItemToMap(orderId)
+                base.shgardi.basestructure.presentation.chat.ChatActivity.sendNewMessageFromNotification(
+                    context,
+                    orderId
+                )
+                if (!getTopActivity(context).equals("base.shgardi.basestructure.presentation.chat.ChatActivity"))
+                    sendNotification(context, remoteMessage)
             } catch (e: Exception) {
                 e.printStackTrace()
             }
@@ -123,19 +148,18 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
         }
 
 
-        //NEW ORDER
-        if (remoteMessage.data["notificationType"] == NotificationType.NEW_ORDER) {
+        //order canceled
+        if (remoteMessage.data["notificationType"] == NotificationType.ORDER_CANCELED) {
             try {
-                sendNotification(context, remoteMessage, false)
-                SoundUtils.playNewOrder()
-                NotificationPrefs.setNotificationType(NotificationType.NEW_ORDER)
-                NewOrder(remoteMessage)
+                doHandlerToast(context, context.getString(R.string.order_canceled))
+                orderCancelledBySystem(remoteMessage)
             } catch (e: Exception) {
                 e.printStackTrace()
             }
 
             return
         }
+
 
         //ORDER SUSPENDED
         if (remoteMessage.data["notificationType"] == NotificationType.USER_SUSPENDED) {
@@ -174,12 +198,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
         //USER ACTIVATED
         if (remoteMessage.data["notificationType"] == NotificationType.USER_ACTIVATED) {
-
-
             handleUserActivation(context, remoteMessage)
-
-
-
             return
         }
 
@@ -285,7 +304,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
     private fun onUserOrderRecieveConfirmation(orderId: String?) {
 //        val intent = Intent(USER_ORDER_DELIVERED_CONFIRMATION)
-        SignalRService.getInstance()?.userOrderDeliveredConfirmation?.postValue(JsonObject().apply {
+        SignalRService.getInstance()?.userOrderDeliveredConfirmation?.tryEmit(JsonObject().apply {
             addProperty(
                 "orderId",
                 orderId
@@ -297,7 +316,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
     private fun onUserOrderPaid(orderId: String?) {
 //        val intent = Intent(USER_ORDER__PAID_CONFIRMATION)
-        SignalRService.getInstance()?.userOrderPaidConfirmation?.postValue(JsonObject().apply {
+        SignalRService.getInstance()?.userOrderPaidConfirmation?.tryEmit(JsonObject().apply {
             addProperty(
                 "orderId",
                 orderId
@@ -317,7 +336,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
     private fun orderCancelledBySystem(remoteMessage: ShgardiRemoteMessages) {
         Timber.e("orderCancelledBySystem $remoteMessage")
 
-        signalRService.orderedCanceled.postValue(remoteMessage.data["orderId"])
+        signalRService.orderedCanceled.tryEmit(remoteMessage.data["orderId"])
 
 //        val mainActivityIntent = Intent(ORDER_CANCELED_BY_SYSTEM).putExtra("fcmOrderId", remoteMessage.data["orderId"])
 //        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
@@ -326,7 +345,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
     private fun NewOrder(remoteMessage: ShgardiRemoteMessages) {
         Timber.e("NewOrder ${remoteMessage.data}")
         try {
-            signalRService.addToOrderQueue.postValue(
+            signalRService.addToOrderQueue.tryEmit(
                 Gson().fromJson(
                     remoteMessage.data["order"],
                     OrderModel::class.java
@@ -343,7 +362,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
     private fun userChangeCourier(remoteMessage: ShgardiRemoteMessages) {
         Timber.e("userChangeCourier ${remoteMessage.data}")
         try {
-            signalRService.driverChanged.postValue(remoteMessage.data["orderId"])
+            signalRService.driverChanged.tryEmit(remoteMessage.data["orderId"])
         } catch (ex: java.lang.Exception) {
         }
     }
@@ -358,10 +377,11 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
         var withSound = withSoundB
 
-        val intent = Intent(context, MainActivity::class.java)
+        val intent = Intent(context, SplashActivity::class.java)
 
         intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-        intent.putExtra(ORDER_ID, remoteMessage.data["orderId"])
+
+        intent.putExtra(orderId, remoteMessage.data["orderId"])
         intent.putExtra("notificationType", remoteMessage.data["notificationType"])
         if (remoteMessage.data["notificationType"] == NotificationType.CHAT_MESSAGE) {
             FastSave.getInstance()
@@ -402,7 +422,8 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
             withSound = false
 
             try {
-                val notificationSound = Uri.parse(SoundUtils.uriString + R.raw.send_chat_message)
+                val notificationSound =
+                    Uri.parse(SoundUtils.uriString + R.raw.send_chat_message)
                 val ringTone =
                     RingtoneManager.getRingtone(NashmiApplication.context, notificationSound)
 
@@ -473,7 +494,12 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
     ) {
         if (withSound) {
             notificationBuilder = NotificationCompat.Builder(context, CHANNEL_ID2)
-                .setLargeIcon(BitmapFactory.decodeResource(context.resources, R.mipmap.ic_launcher))
+                .setLargeIcon(
+                    BitmapFactory.decodeResource(
+                        context.resources,
+                        R.mipmap.ic_launcher
+                    )
+                )
                 .setSmallIcon(R.drawable.ic_notification)
                 .setContentTitle(remoteMessage?.title)
                 .setContentText(remoteMessage?.body)
@@ -490,7 +516,12 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
         } else {
             notificationBuilder = NotificationCompat.Builder(context, CHANNEL_ID2)
-                .setLargeIcon(BitmapFactory.decodeResource(context.resources, R.mipmap.ic_launcher))
+                .setLargeIcon(
+                    BitmapFactory.decodeResource(
+                        context.resources,
+                        R.mipmap.ic_launcher
+                    )
+                )
                 .setSmallIcon(R.drawable.ic_notification)
                 .setContentTitle(remoteMessage?.title)
                 .setContentText(remoteMessage?.body)
@@ -509,39 +540,9 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
 
     fun createChatMessageJson(dataString: String?): JsonObject? {
-
-        /*
-        * {
-          "zza": {
-            "mMap": {
-              "google.delivered_priority": "normal",
-              "google.sent_time": 1595718510949,
-              "google.ttl": 180,
-              "google.original_priority": "normal",
-              "gcm.notification.e": "1",
-              "orderId": "5d39d320-d95e-4fc8-9cc9-8db6399a2c5e",
-              "gcm.notification.sound": "default",
-              "gcm.notification.title": "رسالة جديدة! (2007260036ZIRK)",
-              "from": "136138935454",
-              "gcm.notification.sound2": "client_courier_chat",
-              "google.message_id": "0:1595718510953750%47b3465e47b3465e",
-              "gcm.notification.body": "Hamza : dgbkbf",
-              "message": "{\"MessageDate\":\"2020-07-25T23:08:30.8602695Z\",\"Message\":\"dgbkbf\",\"SenderName\":\"Hamza\",\"SenderType\":1,\"ImageUrl\":\"\",\"OrderId\":\"5d39d320-d95e-4fc8-9cc9-8db6399a2c5e\",\"SenderId\":\"8691a521-9102-4ced-b1f9-28150a8d3f0f\",\"ImageBase64\":\"\",\"VoiceNoteBase64\":\"\",\"IsDriver\":true,\"ConnectionId\":\"R0fxDXggwuu3-PcqN4FE_Q\",\"Type\":1,\"SenderImageUrl\":\"UsersProfileImages\\/5506c860-32ad-4f11-982c-512d9269e244.jpg\",\"Location\":{\"Latitude\":0.0,\"Longitude\":0.0},\"ReceiverIds\":[\"8691a521-9102-4ced-b1f9-28150a8d3f0f\",\"bc84081d-e9fa-471f-8bb9-a89a2db91dec\",\"00000000-0000-0000-0000-000000000000\"]}",
-              "google.c.a.e": "1",
-              "google.c.sender.id": "136138935454",
-              "notificationType": "0",
-              "collapse_key": "com.mnasat.nashmi.courier"
-            }
-          }
-}
-        * */
-
         val data = Gson().fromJson(dataString, JsonObject::class.java)
-
         val jsonObject = JsonObject()
-
         jsonObject.addProperty("orderId", data["OrderId"].asString)
-//        jsonObject.addProperty("connectionId", data["ConnectionId"]?.asString ?: "")
         jsonObject.addProperty("type", data["Type"]?.asString)
         jsonObject.addProperty("isDriver", data["IsDriver"]?.asString)
         jsonObject.addProperty("messageDate", data["MessageDate"]?.asString)
@@ -555,14 +556,20 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
             addProperty("latitude", data["Latitude"]?.asString)
             addProperty("longitude", data["Longitude"]?.asString)
         })
-
-
         return jsonObject
     }
 
 
     companion object {
-        val NOTIFICATION_CHANNEL_ID = "100012"
-
+        const val NOTIFICATION_CHANNEL_ID = "100012"
     }
+
+    private fun getTopActivity(context: Context): String? {
+        val am = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+        val taskInfo = am.appTasks
+        Timber.d("CURRENT Activity ::%s", taskInfo[0].taskInfo.baseActivity?.className)
+        val componentInfo = taskInfo[0].taskInfo.baseActivity
+        return componentInfo?.className
+    }
+
 }

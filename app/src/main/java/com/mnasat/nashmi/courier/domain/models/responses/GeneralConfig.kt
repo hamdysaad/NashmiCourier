@@ -7,54 +7,63 @@ import com.mnasat.nashmi.courier.presentation.models.SquareSecret
 
 class GeneralConfig {
 
-    @SerializedName("maxAcceptDistance")
+    @SerializedName(alternate = ["MaxAcceptDistance"],value = "maxAcceptDistance")
     var maxAcceptDistance: Int = 0
 
-    @SerializedName("groceryFee")
+    @SerializedName(alternate = ["GroceryFee"],value = "groceryFee")
     var groceryFee: Int = 0
 
-    @SerializedName("pharmacyFee")
+    @SerializedName(alternate = ["PharmacyFee"],value = "pharmacyFee")
     var pharmacyFee: Int = 0
 
-    @SerializedName("femaleFee")
+    @SerializedName(alternate = ["FemaleFee"],value = "femaleFee")
     var femaleFee: Int = 0
 
-    @SerializedName("underMaintenance")
+    @SerializedName(alternate = ["UnderMaintenance"],value = "underMaintenance")
     var underMaintenance: Boolean = false;
 
-    @SerializedName("showHomeCategories")
+    @SerializedName(alternate = ["ShowHomeCategories"],value = "showHomeCategories")
     var showHomeCategories: Boolean = false
 
-    @SerializedName("showAllAutoCompleteResult")
+    @SerializedName(alternate = ["ShowAllAutoCompleteResult"],value = "showAllAutoCompleteResult")
     var showAllAutoCompleteResult: Boolean = false
 
-    @SerializedName("femaleFeature")
+    @SerializedName(alternate = ["FemaleFeature"],value = "femaleFeature")
     var femaleFeature: Boolean = false
 
-    @SerializedName("compensationFeature")
+    @SerializedName(alternate = ["compensationFeature"],value = "CompensationFeature")
     var compensationFeature: Boolean = false
 
-    @SerializedName("showQuquePaymentMethod")
+
+    @SerializedName(alternate = ["ComplainFeature"],value = "complainFeature")
+    var complainFeature: Boolean = false
+
+    @SerializedName(alternate = ["ShowQuquePaymentMethod"],value = "showQuquePaymentMethod")
     var showPaymentType: Boolean = false
 
-
+    @SerializedName(alternate = ["useIntercomeChat"],value = "UseIntercomeChat")
     var useIntercomeChat: Boolean = false
 
-    @SerializedName("forceUpdateDriverProfile")
+    @SerializedName(alternate = ["ForceUpdateDriverProfile"],value = "forceUpdateDriverProfile")
     var forceUpdateDriverProfile: Boolean = false
 
-    @SerializedName("courierAppSlogan")
+    @SerializedName(alternate = ["CourierAppSlogan"],value = "courierAppSlogan")
     var courierAppSlogan: String? = ""
 
-    @SerializedName("DistanceRaneg")
+    @SerializedName(alternate = ["distanceRaneg"],value = "DistanceRaneg")
     var distanceRange: Int? =  1000
 
-    @SerializedName("FoodRestriction")
+    @SerializedName(alternate = ["foodRestriction"],value = "FoodRestriction")
     var foodRestriction: Boolean? =  false
 
+   /* @SerializedName("EnableOrderCancelationForUser")
+    var enableCancel: Boolean? =  false*/
 
-    @SerializedName("HotlineAppearance")
+    @SerializedName(alternate = ["hotlineAppearance"],value = "HotlineAppearance")
     var hotlineAppearance: Boolean? = true
+
+    @SerializedName(alternate = ["orderCancelation"],value = "OrderCancelation")
+    var orderCancelation: Boolean? = true
 
     val slogan: String?
         get() = (Gson().fromJson(
@@ -62,7 +71,7 @@ class GeneralConfig {
             object : TypeToken<LocalizedName>() {}.type
         ) as? LocalizedName)?.getConcatenatedString()
 
-    @SerializedName("squareSecrets")
+    @SerializedName(alternate = ["SquareSecrets"],value = "squareSecrets")
     var squareSecrets: List<SquareSecret> = mutableListOf()
 
     companion object {

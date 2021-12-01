@@ -136,4 +136,7 @@ class DriverStatuesOrder : Serializable {
     @Expose
     var paymentType = 0
 
+    @SerializedName(alternate = arrayOf("isInvoiceIssued"), value = "IsInvoiceIssued")
+    var isInvoiceIssued: Boolean? = false
+
 }

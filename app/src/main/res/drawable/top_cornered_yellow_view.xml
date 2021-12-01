@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <solid android:color="@color/shaffron_yellow"/>
-    <corners android:topRightRadius="29dp"
-        android:topLeftRadius="29dp"
+    <solid android:color="@color/light_yellow"/>
+    <corners android:topRightRadius="10dp"
+        android:topLeftRadius="10dp"
         android:bottomRightRadius="0dp"
         android:bottomLeftRadius="0dp"/>
 

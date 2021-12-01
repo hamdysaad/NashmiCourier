@@ -64,14 +64,14 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            tools:src="@drawable/ic_close_bg_gray" />
+            tools:src="@drawable/placeholder_order_image" />
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 
     <View
-        android:id="@+id/view4"
+        android:id="@+id/seperator"
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:layout_marginStart="30dp"

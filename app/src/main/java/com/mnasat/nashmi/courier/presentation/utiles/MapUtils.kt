@@ -22,7 +22,6 @@ import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.model.*
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.orders.orderprocess.CURRENT_LOCATION_MARKER
 import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
 import java.io.IOException
 import java.util.*
@@ -154,7 +153,7 @@ fun placeCustomMarkerOnMap(location: LatLng, type: Int, map: GoogleMap, activity
     markerOptions.icon(BitmapDescriptorFactory.fromResource(icon))
     val marker = map.addMarker(markerOptions)
     marker.tag = markerTag
-    if (markerTag == CURRENT_LOCATION_MARKER)
+
         map.animateCamera(CameraUpdateFactory.newLatLngZoom(location, 15f))
 
     if (type != 1)

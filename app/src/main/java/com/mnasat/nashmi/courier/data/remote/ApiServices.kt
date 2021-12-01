@@ -81,7 +81,10 @@ interface ApiServices {
     ): Deferred<Response<CancellationReasonResponse>>
 
     @POST(ApiUrlsConstants.RATE)
-    fun rateUserAsync(@Body rateUserRequest: RateUserRequest): Deferred<Response<RateUserResponse>>
+    fun rateUserAsync(@Body rateUserRequest: RateBody): Deferred<Response<RateUserResponse>>
+
+    @GET(ApiUrlsConstants.LAST_UNRATED_ORDER)
+    fun getLastUnratedOrderAsync(): Deferred<Response<LastUnratedResponse>>
 
 
     @GET(ApiUrlsConstants.CHAT)
@@ -205,11 +208,11 @@ interface ApiServices {
 
 
     @GET(ApiUrlsConstants.NEW_RUNNING_ORDERS)
-    fun getNewRunningOrdersAsync()
-            : Deferred<Response<GetNewRunningOrdersResponse>>
+    fun getNewRunningOrdersAsync(): Deferred<Response<GetRunningOrdersResponse>>
+
 
     @GET(ApiUrlsConstants.NEW_RUNNING_ORDERS)
-    fun getNewRunningOrdersLD(): LiveData<ApiResponse<GetNewRunningOrdersResponse?>>
+    fun getNewRunningOrdersLD(): LiveData<ApiResponse<GetRunningOrdersResponse?>>
 
     @GET(ApiUrlsConstants.DRIVER_AREA_CITY)
     fun getDriverAreaCity(): LiveData<ApiResponse<DriverAreaCityResponse?>>
@@ -225,6 +228,10 @@ interface ApiServices {
 
     @GET("ordering/api/1/Orders/Driver/State")
     fun getOrderDetailsCall(@QueryMap map: HashMap<String, Any>): Call<OrderDetailsRes?>
+
+
+    @GET("ordering/api/1/Orders/Driver/State")
+    fun getOrderDetailsCallAsync(@QueryMap map: HashMap<String, Any>): Deferred<Response<OrderDetailsResponse?>>
 
 
     @GET("ordering/api/1/Orders/OrderQueue")
