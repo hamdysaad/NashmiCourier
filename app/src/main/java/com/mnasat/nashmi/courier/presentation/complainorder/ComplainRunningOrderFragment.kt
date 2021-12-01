@@ -17,6 +17,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.domain.models.requests.ComplainsRequest
 import com.mnasat.nashmi.courier.domain.models.responses.ComplainReasonsResponse
+import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.dialog.ComplainCustomDialog
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.suggestcomplain.SuggestAndComplainViewModel
@@ -28,7 +29,7 @@ import org.koin.android.ext.android.inject
 import rx.android.schedulers.AndroidSchedulers
 import java.util.concurrent.TimeUnit
 
-class ComplainRunningOrderFragment : Fragment(), RadioAdapter.OnRadiobuttonItemClick,
+class ComplainRunningOrderFragment : BaseFragment(), RadioAdapter.OnRadiobuttonItemClick,
     View.OnClickListener {
 
     override fun onClick(v: View?) {
@@ -144,16 +145,20 @@ class ComplainRunningOrderFragment : Fragment(), RadioAdapter.OnRadiobuttonItemC
 
     private fun observeComplainReasons() {
         viewModel.getComplainReasonsLiveData.observe(viewLifecycleOwner, Observer {
+
             when (it.status) {
                 Status.SUCCESS -> {
+                    hideDialogLoading()
                     reasonsList.clear()
                     it.data?.let { it1 -> reasonsList.addAll(it1) }
                     complainReasonsAdapter?.notifyDataSetChanged()
                 }
 
-                Status.ERROR ->
-                    it.message?.let { it1 -> doToast(requireContext(), it1, Toast.LENGTH_SHORT) }
-                Status.LOADING -> TODO()
+                Status.ERROR ->{
+                    hideDialogLoading()
+                    getString(R.string.anErrorOccured).let { it1 -> doToast(requireContext(), it1, Toast.LENGTH_SHORT) }
+                }
+                Status.LOADING -> showDialogLoading()
                 Status.EMPTY -> TODO()
             }
 
