@@ -75,7 +75,7 @@ open class OrderModel(
     var promoCode: String? = null,
 
     @SerializedName(alternate = arrayOf("OrderStatus", "status"), value = "orderStatus")
-    var orderStatus: Int? = null,
+    open  var orderStatus: Int? = null,
 
     @SerializedName(alternate = arrayOf("Distance"), value = "distance")
     var distance: Double? = null,
@@ -166,6 +166,10 @@ open class OrderModel(
         return ((deliveryFeeR ?: 0.0) + (extraFeeR ?: 0.0)).toString()
     }
 
+    open fun getStepOrderStatues():Int
+    {
+        return  orderStatus?:0
+    }
 
     fun getFromStoreToClientDistanceFormat(): CharSequence? {
         return String.format(Locale.ENGLISH, "%.1f", distanceTimesR)
@@ -235,6 +239,10 @@ open class OrderModel(
             }
             else -> return false
         }
+    }
+
+   open fun getOrderStatuesCount() : Int {
+        return 4
     }
 
     fun setupDeliveryFee(context: Context?, tvDeliveryFee: TextView?, tvSar: TextView?) {
@@ -432,7 +440,7 @@ open class OrderModel(
 
         return try {
             context?.resources?.getStringArray(R.array.btn_arr_order_steps)
-                ?.get((orderStatus ?: OrderStatus.ASSIGNING_DRIVER) - 3)
+                ?.get((getStepOrderStatues() ?: OrderStatus.ASSIGNING_DRIVER) - 3)
                 ?.toString()
         } catch (e: Exception) {
             context?.resources?.getStringArray(R.array.btn_arr_order_steps)
@@ -444,7 +452,7 @@ open class OrderModel(
     open fun getOrderStepTvText(context: Context?): String? =
         try {
             context?.resources?.getStringArray(R.array.arr_order_steps)
-                ?.get((orderStatus ?: OrderStatus.ASSIGNING_DRIVER) - 3)
+                ?.get((getStepOrderStatues() ?: OrderStatus.ASSIGNING_DRIVER) - 3)
                 ?.toString()
         } catch (e: Exception) {
             context?.resources?.getStringArray(R.array.arr_order_steps)
@@ -459,6 +467,18 @@ open class OrderModel(
     }
 
     open fun hideCancelOrder() = orderStatus ?: 0 >= OrderStateEnum.PICKUP.status || isPaid
+
+
+
+    open fun getNextOrderStep(orderStatues:Int): Int? {
+        if ((orderStatus
+                ?: 0) in OrderStatus.ASSIGNING_DRIVER..OrderStatus.DELIVERING
+        ) {
+            return (orderStatus ?: 0) + 1
+        }
+        return null
+    }
+
 
 
     override fun toString(): String {

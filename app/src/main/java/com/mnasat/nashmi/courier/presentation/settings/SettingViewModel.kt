@@ -33,17 +33,19 @@ class SettingViewModel(val apiService: ApiServices) : ViewModel(), KoinComponent
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 val logoutResponse = apiService.logoutAsync().await()
-                if (logoutResponse.status.equals(STATUS_SUCCESS, true))
-                    logoutLiveData.postValue(Resource(Status.SUCCESS, data = true))
-                else
-                    logoutLiveData.postValue(
-                        Resource(
-                            Status.ERROR,
-                            message = logoutResponse.message
-                        )
-                    )
+                logoutLiveData.postValue(Resource(Status.SUCCESS, data = true))
+
+//                if (logoutResponse.status.equals(STATUS_SUCCESS, true))
+//                    logoutLiveData.postValue(Resource(Status.SUCCESS, data = true))
+//                else
+//                    logoutLiveData.postValue(
+//                        Resource(
+//                            Status.ERROR,
+//                            message = logoutResponse.message
+//                        )
+//                    )
             } catch (e: Exception) {
-                logoutLiveData.postValue(Resource(Status.ERROR))
+                logoutLiveData.postValue(Resource(Status.SUCCESS, data = true))
             }
 
         }

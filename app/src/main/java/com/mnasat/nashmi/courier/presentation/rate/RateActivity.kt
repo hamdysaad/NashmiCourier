@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation.rate
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import base.shgardi.basestructure.utils.ToastUtils
 import com.bumptech.glide.Glide
@@ -82,7 +83,7 @@ open class RateActivity : CourierAppBaseActivity<ActivityRateBinding>() {
 
         binding?.includeRateDriver?.driverRateBar?.setOnStarChangeListener { ratingBar, star ->
             binding?.includeRateDriver?.linearRequired?.apply {
-                visibility = if (star <= 3f) View.VISIBLE else View.GONE
+                visibility = if (star > 2f) View.GONE else View.VISIBLE
             }
         }
 
@@ -110,8 +111,7 @@ open class RateActivity : CourierAppBaseActivity<ActivityRateBinding>() {
         }
 
         binding?.includeRateDriver?.apply {
-            if (driverRateBar.stars <= 3f
-                && editTextSahre.text?.trim()?.isEmpty() != false
+            if (driverRateBar.stars.div(2) <= 2f && editTextSahre.text?.trim()?.isEmpty() != false
             ) {
                 ToastUtils.showErrorToast(
                     this@RateActivity,
@@ -123,25 +123,13 @@ open class RateActivity : CourierAppBaseActivity<ActivityRateBinding>() {
         }
 
         binding?.includeRateDriver?.apply {
+
             if (editTextSahre.text?.isNotEmpty() == true
                 && editTextSahre.text?.trim()?.length ?: 0 < 3
             ) {
                 ToastUtils.showErrorToast(
                     this@RateActivity,
                     getString(R.string.enter_minimum_3_letters)
-                )
-                YoYo.with(Techniques.Shake).duration(500).playOn(this.root)
-                return false
-            }
-        }
-
-        binding?.includeRateDriver?.apply {
-            if (editTextSahre.text?.matches("[A-Za-z ]*".toRegex()) == false
-                && editTextSahre.text?.matches("[ ء-ي]*".toRegex()) == false
-            ) {
-                ToastUtils.showErrorToast(
-                    this@RateActivity,
-                    getString(R.string.only_letters_allowed)
                 )
                 YoYo.with(Techniques.Shake).duration(500).playOn(this.root)
                 return false

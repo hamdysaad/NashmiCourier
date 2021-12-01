@@ -63,7 +63,7 @@ class OrderPaymentInfo(
     }
 
      fun showPaymentStatues(): Int {
-        return if (paymentMethod ==  PaymentType.Online && showPaymentStatues)
+        return if ((paymentMethod ==  PaymentType.Online || paymentMethod ==PaymentType.NWallet) && showPaymentStatues)
             View.VISIBLE
         else
             View.GONE

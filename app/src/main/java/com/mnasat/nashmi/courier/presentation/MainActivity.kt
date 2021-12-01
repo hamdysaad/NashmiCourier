@@ -30,6 +30,7 @@ import androidx.core.view.isVisible
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.observe
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavController
@@ -53,7 +54,6 @@ import base.shgardi.basestructure.presentation.chat.ChatActivity
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.PolygonUtils
 import base.shgardi.basestructure.wallet.WalletVM
-import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.material.navigation.NavigationView
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
@@ -64,7 +64,6 @@ import com.mnasat.nashmi.courier.base.socket.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.base.socket.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity
 import com.mnasat.nashmi.courier.data.local.prefrences.MultipleOrderPrefs
-import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.domain.models.requests.CheckPhoneNumberWithPasswordModel
@@ -98,6 +97,7 @@ import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.settings.SettingsFragment
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.mnasat.nashmi.courier.presentation.utiles.Config.GENERAL_CONFIG_TIME
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
 import com.mnasat.nashmi.courier.presentation.waitforreview.WaitingForReviewDialog
 import com.mnasat.nashmi.courier.utilis.*
@@ -105,10 +105,7 @@ import com.mnasat.nashmi.courier.utilis.extentions.setSafeOnClickListener
 import kotlinx.android.synthetic.main.courier_activity_main.*
 import kotlinx.android.synthetic.main.layout_floating_support_button.*
 import kotlinx.android.synthetic.main.main_toolbar.*
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.*
 import org.json.JSONObject
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -327,7 +324,7 @@ open class MainActivity : BaseActivity(),
 
         val notificationType = intent?.getStringExtra("notificationType")
 
-        if (notificationType== NotificationType.CHAT_SUPPORT_MESSAGE
+        if (notificationType == NotificationType.CHAT_SUPPORT_MESSAGE
             && SupportChatPrefs.isLaunchFromNotification()
         ) {
             startSupportChat(this, LauncherType.NOTIFICATION)
@@ -353,7 +350,7 @@ open class MainActivity : BaseActivity(),
         if (notificationType == NotificationType.NEW_ORDER) {
             val orderId = intent?.getStringExtra(orderId)
             if (!orderId.isNullOrEmpty()) {
-                navigateToMapOrderDetailsFragment(orderId,0.0)
+                navigateToMapOrderDetailsFragment(orderId, 0.0)
             }
             return
         }
@@ -537,7 +534,13 @@ open class MainActivity : BaseActivity(),
     private fun loadInitialAPI() {
 
         //general config
-        homeViewModel.getGeneralConfiguration()
+        lifecycleScope.launch {
+            while (true) {
+                homeViewModel.getGeneralConfiguration()
+                delay(GENERAL_CONFIG_TIME)
+            }
+        }
+
         homeViewModel.getGeneralConfigLiveData.observe(this, Observer {
             GeneralConfig.instance = it.response
 
@@ -767,7 +770,6 @@ open class MainActivity : BaseActivity(),
                 }
             }
             ibNotification -> {
-
                 if (navController.currentDestination?.id == R.id.bankAccountsFragment) {
                     startActivity(Intent(this, CreateBankAccountActivity::class.java))
                 } else {

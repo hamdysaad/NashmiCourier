@@ -95,6 +95,7 @@
     <string name="update_btn">تحديث</string>
     <string name="region">المنطقه</string>
     <string name="account_suspended">الحساب معلق</string>
+    <string name="suspended">معلق</string>
     <string name="make_sure_account_is_activated">تأكد من تفعيل الحساب</string>
     <string name="retry">اعادة المحاولة</string>
     <string name="version_no">الاصدار رقم .</string>
@@ -539,5 +540,10 @@
     <string name="cancelation_order">الغاء الطلب</string>
     <string name="about_your_complaint">أخبرنا المزيد عن شكواك</string>
     <string name="share_your_experience_details">يمكنك مشاركة التفاصيل عن تجربتك</string>
+    <string name="order_canceled">تم الغاء الطلب </string>
+    <string name="oops_sorry_for_that">نعتذر لذلك</string>
+    <string name="your_accout_is_suspended">حسابك موقوف</string>
+    <string name="u_can_contact_support">يمكنك التواصل بخدمة العملاء</string>
+    <string name="contact_customer_service">يمكنك التواصل بخدمة العملاء</string>
 
 </resources>

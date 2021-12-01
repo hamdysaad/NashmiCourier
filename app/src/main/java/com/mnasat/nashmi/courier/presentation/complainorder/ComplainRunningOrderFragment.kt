@@ -14,6 +14,7 @@ import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.callUs
 import com.jakewharton.rxbinding.widget.RxTextView
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.domain.models.requests.ComplainsRequest
 import com.mnasat.nashmi.courier.domain.models.responses.ComplainReasonsResponse
 import com.mnasat.nashmi.courier.presentation.dialog.ComplainCustomDialog
@@ -64,9 +65,7 @@ class ComplainRunningOrderFragment : Fragment(), RadioAdapter.OnRadiobuttonItemC
 
             ibChat -> {
                 if (NetworkingUtils.isNetworkConnected) {
-//                    Intercom.client().displayMessenger()
-                    startSupportChat(requireActivity(), LauncherType.COMPLAIN_ORDER)
-
+                    NavigationHandler.navigateToCustomerSupport(requireActivity())
                 } else {
                     Toast.makeText(
                         activity,
@@ -243,7 +242,7 @@ class ComplainRunningOrderFragment : Fragment(), RadioAdapter.OnRadiobuttonItemC
     }
 
     companion object {
-        fun newInstance(orderNumber: String?,  orderId: String?, orderType: Int?) =
+        fun newInstance(orderNumber: String?, orderId: String?, orderType: Int?) =
             ComplainRunningOrderFragment().apply {
                 arguments = Bundle().apply {
                     putString(

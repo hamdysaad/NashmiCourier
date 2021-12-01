@@ -236,12 +236,14 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
     fun showCurrentToPickup() {
         ClickUtills.canClick {
-            getCurrentLocation { location ->
+            getCurrentLocation({
+                finish()
+            },{ location ->
                 location ?: return@getCurrentLocation
                 checkInternetConnection {
                     orderModel?.showCurrentToPickup(this@NewOrderProcessActivity, location)
                 }
-            }
+            })
         }
     }
 

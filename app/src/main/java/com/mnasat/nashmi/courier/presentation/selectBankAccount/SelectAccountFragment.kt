@@ -1,12 +1,15 @@
 package com.mnasat.nashmi.courier.presentation.selectBankAccount
 
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.os.bundleOf
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -21,6 +24,7 @@ import com.mnasat.nashmi.courier.presentation.addbankaccount.CreateBankAccountAc
 import com.mnasat.nashmi.courier.presentation.bankaccountlist.BankAccountsAdapter
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.utiles.BANK_ALAHLI_ID
+import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import kotlinx.android.synthetic.main.fragment_bank_accounts.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -36,6 +40,17 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
     private var oldPrimaryAccountPosition = -1
     private var newPrimaryAccountPosition = -1
 
+    val resultLauncher: ActivityResultLauncher<Intent> =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+
+            if (result.resultCode == Activity.RESULT_OK) {
+                // There are no request codes
+                if (NetworkingUtils.isNetworkConnected) {
+                    bankAccountViewModel.getBankAccounts()
+                }
+            }
+        }
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -49,12 +64,17 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
         observeGetBankAccountsLiveData()
         observeSetPrimaryBankAccount()
         btnAddAccount.setOnClickListener {
-            requireActivity().startActivity(
-                Intent(
-                    requireContext(),
-                    CreateBankAccountActivity::class.java
-                )
+            CreateBankAccountActivity.startActivityForResult(
+                this.requireActivity(),
+                resultLauncher
             )
+
+//            requireActivity().startActivity(
+//                Intent(
+//                    requireContext(),
+//                    CreateBankAccountActivity::class.java
+//                )
+//            )
         }
 
     }
