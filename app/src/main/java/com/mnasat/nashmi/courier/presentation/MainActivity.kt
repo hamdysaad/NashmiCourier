@@ -770,8 +770,6 @@ open class MainActivity : BaseActivity(),
                 }
             }
             ibNotification -> {
-                RateActivity.start(this, OrderModel())
-                return
                 if (navController.currentDestination?.id == R.id.bankAccountsFragment) {
                     startActivity(Intent(this, CreateBankAccountActivity::class.java))
                 } else {
