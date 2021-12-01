@@ -63,7 +63,7 @@ class AcceptOrderFragment : BaseFragment() {
 
     private fun getCourierCurrentLocation() {
         getCurrentLocation { location ->
-            val currentLocation = ShgardiLatLng(location?.latitude!!, location.longitude)
+            val currentLocation = ShgardiLatLng(location?.latitude ?: 0.0, location?.longitude?:0.0)
             currentLatLng = currentLocation
         }
     }
