@@ -141,7 +141,7 @@ interface ApiServices {
 
 
     @GET(ApiUrlsConstants.GET_COMPLAIN_REASONS)
-    fun getComplainReasonsListAsync(@Query("orderType") orderType: Int): Deferred<BaseResponse<List<ComplainReasonsResponse>?>>
+    fun getComplainReasonsListAsync(@Query("orderType") orderType: Int): Deferred<Response<ComplainResponse?>>
 
 
     @GET("/complaint/api/1/ChatSupport/sessionMessages")

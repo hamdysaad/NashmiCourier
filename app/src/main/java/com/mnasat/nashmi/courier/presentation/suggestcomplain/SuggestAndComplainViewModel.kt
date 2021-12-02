@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.suggestcomplain
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import base.shgardi.basestructure.data_layer.DataLayerFactory
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.data.source.repositries.SuggestAndComplainRepo
@@ -115,15 +116,21 @@ class SuggestAndComplainViewModel(private val helpRepo:SuggestAndComplainRepo) :
 
     var getComplainReasonsLiveData = MutableLiveData<Resource<List<ComplainReasonsResponse>?>> ()
     fun getComplainReasonsList(orderType: Int){
-        myJob = CoroutineScope(Dispatchers.IO).launch {
-            val complainReasonsResponse = helpRepo!!.getComplainReasonsListAsync(orderType).await()
 
-                if (complainReasonsResponse.status.equals(STATUS_SUCCESS,true))
-                    getComplainReasonsLiveData.postValue(Resource(status = Status.SUCCESS,data = complainReasonsResponse.response))
-                else
-                    getComplainReasonsLiveData.postValue(Resource(status = Status.ERROR,message = complainReasonsResponse.message))
-
-        }
+        getComplainReasonsLiveData.postValue(Resource.loading(null))
+        DataLayerFactory.withDeferred {
+            helpRepo.getComplainReasonsListAsync(orderType)
+        }.addOnSuccess {
+            getComplainReasonsLiveData.postValue(Resource(status = Status.SUCCESS,data = it?.response))
+        }.addOnError {
+            getComplainReasonsLiveData.postValue(Resource(status = Status.ERROR,message = it.toString()))
+        }.run()
+//        myJob = CoroutineScope(Dispatchers.IO).launch {
+//            val complainReasonsResponse = helpRepo.getComplainReasonsListAsync(orderType).await()
+//
+//                if (complainReasonsResponse.status.equals(STATUS_SUCCESS,true))
+//
+//        }
     }
 
     override fun onCleared() {

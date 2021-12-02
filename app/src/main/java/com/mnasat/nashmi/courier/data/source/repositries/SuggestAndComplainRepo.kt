@@ -9,9 +9,11 @@ import com.mnasat.nashmi.courier.domain.models.requests.ComplainsRequest
 import com.mnasat.nashmi.courier.data.remote.ApiManager
 import com.mnasat.nashmi.courier.domain.models.responses.BaseResponse
 import com.mnasat.nashmi.courier.domain.models.responses.ComplainReasonsResponse
+import com.mnasat.nashmi.courier.domain.models.responses.ComplainResponse
 import com.mnasat.nashmi.courier.presentation.utiles.TIMEOUT
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.withTimeout
+import retrofit2.Response
 import java.lang.RuntimeException
 import java.net.ConnectException
 import java.net.UnknownHostException
@@ -114,7 +116,7 @@ class SuggestAndComplainRepo(private val apiService : ApiServices) {
     var _Get_complainReasonsListLiveData: MutableLiveData<GetComplainReasonsResponse> = MutableLiveData()
     var getComplainReasonsLiveData: LiveData<GetComplainReasonsResponse> = _Get_complainReasonsListLiveData
 
-    fun getComplainReasonsListAsync(orderType: Int): Deferred<BaseResponse<List<ComplainReasonsResponse>?>> {
+    fun getComplainReasonsListAsync(orderType: Int): Deferred<Response<ComplainResponse?>> {
        return apiService.getComplainReasonsListAsync(orderType)
 
 
