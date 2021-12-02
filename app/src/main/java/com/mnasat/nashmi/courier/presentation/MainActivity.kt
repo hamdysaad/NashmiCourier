@@ -1094,6 +1094,9 @@ open class MainActivity : BaseActivity(),
         tvCustomToolbarText?.textSize = fontSize
     }
 
+    fun setDelimiterLineVisibility(isVisible : Boolean) {
+        line.isVisible = isVisible
+    }
 
     fun showOrHideToolbar(show: Boolean) {
         appToolbar?.isVisible = show

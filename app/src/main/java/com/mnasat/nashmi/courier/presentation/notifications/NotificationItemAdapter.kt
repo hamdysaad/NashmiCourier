@@ -89,65 +89,15 @@ class NotificationItemAdapter(
         }
 
         fun setRed(notification: NotificationsItem) {
-            if (extractDateToNewFormat(notification.createdAt) == todaysDate) {
-                itemView.iv_notification_item_icon.setImageResource(R.drawable.notify_cancel)
-                itemView.tv_title_notifications_item.setTextColor(
-                        getColor(context, R.color.red_new)
-
-                )
-                itemView.iv_notification_item_icon.setBackgroundResource(R.drawable.rounded_notfication_re)
-            } else {
-                itemView.iv_notification_item_icon.setImageResource(R.drawable.notify_cancel)
-                itemView.tv_title_notifications_item.setTextColor(
-                        getColor(context, R.color.red_new)
-
-                )
-                itemView.iv_notification_item_icon.setBackgroundResource(R.drawable.rounded_notfication_re_dimmed)
-            }
+            itemView.iv_notification_item_icon.setImageResource(R.drawable.notification_red)
         }
 
         fun setOrange(notification: NotificationsItem) {
-            if (extractDateToNewFormat(notification.createdAt) == todaysDate) {
-                itemView.tv_title_notifications_item.setTextColor(
-                        getColor(context, R.color.orange_new)
-
-                )
-                itemView.iv_notification_item_icon.setImageResource(R.drawable.notify_orange)
-                itemView.iv_notification_item_icon.setBackgroundResource(R.drawable.rounded_notfication_orange)
-            } else {
-                itemView.tv_title_notifications_item.setTextColor(
-                        getColor(context, R.color.orange_new)
-
-                )
-                itemView.iv_notification_item_icon.setImageResource(R.drawable.notify_orange)
-                itemView.iv_notification_item_icon.setBackgroundResource(R.drawable.rounded_notfication_orange_dimmed)
-            }
+            itemView.iv_notification_item_icon.setImageResource(R.drawable.notification_orange)
         }
 
         fun setGreen(notification: NotificationsItem) {
-            if (extractDateToNewFormat(notification.createdAt) == todaysDate) {
-                itemView.tv_title_notifications_item.setTextColor(
-                        getColor(context, R.color.new_green)
-
-                )
-                when (Locale.getDefault().language) {
-                    "ar" -> itemView.iv_notification_item_icon.setImageResource(R.drawable.notify_accept)
-                    else -> itemView.iv_notification_item_icon.setImageResource(R.drawable.notify_accept_left)
-
-                }
-                itemView.iv_notification_item_icon.setBackgroundResource(R.drawable.rounded_notfication_new_green)
-            } else {
-                itemView.tv_title_notifications_item.setTextColor(
-                        getColor(context, R.color.new_green)
-                )
-                when (Locale.getDefault().language) {
-                    "ar" -> itemView.iv_notification_item_icon.setImageResource(R.drawable.notify_accept)
-                    else -> itemView.iv_notification_item_icon.setImageResource(R.drawable.notify_accept_left)
-
-                }
-                itemView.iv_notification_item_icon.setBackgroundResource(R.drawable.rounded_notfication_dimmed_green)
-            }
-
+            itemView.iv_notification_item_icon.setImageResource(R.drawable.notification_green)
         }
     }
 }

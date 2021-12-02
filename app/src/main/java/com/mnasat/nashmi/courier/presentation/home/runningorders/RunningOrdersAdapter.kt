@@ -49,7 +49,7 @@ class RunningOrdersAdapter(
                 orders?.get(position)?.orderType ?: 0
             ) ?: orders?.get(position)?.pickup_Details
 
-            var statusIndex  = 0
+            var statusIndex = 0
 
             //if (orders?.get(position)?.orderType == OrderType.SERVE)
 
@@ -57,12 +57,11 @@ class RunningOrdersAdapter(
             if (orders?.get(position)?.orderType == OrderType.SERVE) {
                 stepView.setStepsNumber(3)
 
-                if (orders?.get(position)?.orderStatus!!>= OrderStatus.DELIVERING)
+                if (orders?.get(position)?.orderStatus!! >= OrderStatus.DELIVERING)
                     statusIndex = orders?.get(position)?.orderStatus!! - 3
                 else
                     statusIndex = orders?.get(position)?.orderStatus!! - 2
-            }
-            else{
+            } else {
                 stepView.setStepsNumber(4)
                 statusIndex = orders?.get(position)?.orderStatus!! - 2
             }

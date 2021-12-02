@@ -87,6 +87,7 @@ class MainFragment : BaseFragment() {
     }
 
     private fun initViewPager() {
+
         viewPagerMain.offscreenPageLimit = 3
         segmented_control.setOnSegmentSelectRequestListener {
             if (getAppLanguage() == "en-US") {

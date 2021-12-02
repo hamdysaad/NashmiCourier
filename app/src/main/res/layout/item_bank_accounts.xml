@@ -75,6 +75,7 @@
         android:background="@color/whitesmoke"
         android:elevation="1dp"
         android:gravity="center"
+        android:paddingBottom="5dp"
         android:orientation="horizontal"
         android:visibility="visible">
 
@@ -107,7 +108,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_20sdp"
                     android:layout_marginTop="@dimen/_5sdp"
-                    android:background="@drawable/gray_border_cornered_bg"
+                    android:background="@drawable/gray_border_bg"
                     android:ems="10"
                     android:hint="@string/bank_name_"
                     android:paddingStart="30dp"
@@ -143,7 +144,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_20sdp"
                     android:layout_marginTop="@dimen/_5sdp"
-                    android:background="@drawable/gray_border_cornered_bg"
+                    android:background="@drawable/gray_border_bg"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toEndOf="@+id/textView36"
                     app:layout_constraintTop_toBottomOf="@+id/tvBankName">
@@ -194,7 +195,7 @@
             android:layout_marginEnd="@dimen/_5sdp"
             android:gravity="center_horizontal"
             android:orientation="vertical"
-
+            android:elevation="@dimen/_10sdp"
             app:layout_constraintBottom_toTopOf="@+id/tvAccountNumber"
             app:layout_constraintStart_toEndOf="@+id/tvBankName"
             app:layout_constraintTop_toBottomOf="@+id/tvBankName">
@@ -212,13 +213,16 @@
                 android:layout_height="wrap_content"
                 android:scaleType="centerCrop"
                 android:src="@drawable/delete_bank_account" />
+
             <ImageView
                 android:id="@+id/ivDeleteAccount"
                 android:visibility="gone"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:scaleType="centerCrop"
+                android:elevation="10dp"
                 android:src="@drawable/delete_bank_account" />
+
 
             <TextView
                 android:id="@+id/tvDeleteBank"

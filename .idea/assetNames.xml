@@ -3,6 +3,10 @@
   <component name="assetNames">
     <option name="mapping">
       <map>
+        <entry key="compentaton_icon_1" value="notification_yellow" />
+        <entry key="compentaton_icon_1_1" value="notification_orange" />
+        <entry key="compentaton_icon_2" value="notification_red" />
+        <entry key="compentaton_icon_3" value="notification_green" />
         <entry key="contact" value="_45944" />
         <entry key="group_1090" value="ic_nashmi_logo" />
         <entry key="group_1091" value="ic_shqardy_service" />
@@ -21,6 +25,7 @@
         <entry key="group_1960" value="ic_cancel_complain" />
         <entry key="group_2102" value="empty_list_queue_view" />
         <entry key="group_2153" value="ic_order_panel" />
+        <entry key="group_2295" value="change_lang" />
         <entry key="group_3325" value="ic_payment_online_alert" />
         <entry key="group_3338" value="ic_driver_leave" />
         <entry key="group_354" value="ic_order_price" />
