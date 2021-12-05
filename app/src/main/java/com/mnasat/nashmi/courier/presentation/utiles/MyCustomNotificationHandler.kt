@@ -105,13 +105,14 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
                     remoteMessage.data["message"].toString()
                 Timber.d("notification message ${remoteMessage.data}")
                 Timber.d("message body }")
-                MultipleOrderPrefs.addItemToMap(orderId)
                 base.shgardi.basestructure.presentation.chat.ChatActivity.sendNewMessageFromNotification(
                     context,
                     orderId
                 )
-                if (!getTopActivity(context).equals("base.shgardi.basestructure.presentation.chat.ChatActivity"))
+                if (!getTopActivity(context).equals("base.shgardi.basestructure.presentation.chat.ChatActivity")) {
                     sendNotification(context, remoteMessage)
+                    MultipleOrderPrefs.addItemToMap(orderId)
+                }
             } catch (e: Exception) {
                 e.printStackTrace()
             }

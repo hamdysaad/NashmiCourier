@@ -45,6 +45,7 @@ import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.data_layer.Status.*
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
+import base.shgardi.basestructure.domain.entities.OtherSideLocation
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.image_url.imageOrderingURL
 import base.shgardi.basestructure.intercom.logoutFromIntercom
@@ -70,6 +71,7 @@ import com.mnasat.nashmi.courier.domain.models.requests.CheckPhoneNumberWithPass
 import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
+import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.NewestCourierUpdateProfileActivity
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.presentation.addbankaccount.CreateBankAccountActivity
@@ -1178,15 +1180,16 @@ open class MainActivity : BaseActivity(),
         RateActivity.start(this, order)
     }
 
-    fun navigateToChat(orderId: String) {
+    fun navigateToChat(order: RunningOrdersResponse) {
 
         val chatOtherSideInfo = ChatOtherSideInfo(
             name = profilePref.getUserInfo().name ?: "",
             phone = profilePref.getUserInfo().phoneNumber ?: "",
-            userType = UserType.DRIVER
+            userType = UserType.DRIVER,
+            otherSideLocation = OtherSideLocation(order.dropOffLocation?.latitude?:0.0,order.dropOffLocation?.longitude?:0.0)
         )
-        MultipleOrderPrefs.removeItemFromMap(orderId)
-        ChatActivity.start(this, orderId, chatOtherSideInfo)
+        MultipleOrderPrefs.removeItemFromMap(order.id?:"")
+        ChatActivity.start(this, order.id?:"", chatOtherSideInfo)
 
     }
 

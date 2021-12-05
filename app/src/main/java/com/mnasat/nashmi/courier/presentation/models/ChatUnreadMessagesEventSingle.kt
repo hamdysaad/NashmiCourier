@@ -76,6 +76,17 @@ class ChatUnreadMessagesEventSingle(val signalRService: SignalRService) {
     }
 
 
+
+     fun postReadMessage(orderId: String) {
+
+        if(canPostUnReadMessage){
+            messagesCountMap[orderId] = 0
+            unReadMessagesObserversMap[orderId]?.postValue(messagesCountMap[orderId])
+        }
+    }
+
+
+
     fun registerUnReadMessages(orderId : String? ,  lifecycleOwner: LifecycleOwner , callback  : (Int) -> Unit){
 
 

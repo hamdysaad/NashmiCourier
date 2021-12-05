@@ -36,6 +36,7 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
 
     val auth by inject<Auth>()
     val profilePref by inject<ProfilePref>()
+    val logoutDialog = LogoutDialog()
 
     var isSuspended: String? = ""
     private val settingViewModel: SettingViewModel by viewModel()
@@ -58,7 +59,11 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
 //            }
         }
 
-
+        logoutDialog.initialize(this,object : LogoutDialog.LogoutDialogListener {
+            override fun onLogout() {
+                this@PendingActivity.settingViewModel.logout()
+            }
+        })
 
         when {
             NetworkingUtils.isNetworkConnected -> {
@@ -95,11 +100,7 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
     override fun onClick(v: View?) {
         when (v) {
             btnLogout -> {
-                LogoutDialog.showDialog(this, object : LogoutDialog.LogoutDialogListener {
-                    override fun onLogout() {
-                        this@PendingActivity.settingViewModel.logout()
-                    }
-                })
+                logoutDialog.showDialog()
             }
 
             btnIntercom -> {

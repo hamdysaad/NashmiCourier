@@ -410,7 +410,7 @@ open class OrderModel(
 
     open fun clientShouldConfirmPickup() = !isDelivered && paymentType != PaymentType.Cash
 
-    open fun enableCancelFromGeneralConfig() = GeneralConfig.instance?.orderCancelation
+    open fun enableCancelFromGeneralConfig() = GeneralConfig.instance?.orderCancellation
 
     open fun enableComplaintFromGeneralConfig() = GeneralConfig.instance?.complainFeature
 

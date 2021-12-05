@@ -109,10 +109,11 @@ class RunningOrdersAdapter(
             ibChatRunningOrder.setOnClickListener {
                 if (orders?.get(position)?.orderType == OrderType.INTEGRATION)
                     mListener.onClickWhatsApp(position)
-                else
+                else {
                     mListener.onClickChat(position)
+                    chatUnreadMessagesEventSingle.postReadMessage(orders?.get(position)?.id?:"")
+                }
             }
-
             ivClientImageRunningOrder.setOnClickListener {
                 CustomerProfileActivity.start(context, orders?.get(position)?.id ?: "0")
             }
