@@ -442,7 +442,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
 
     override fun onBackPressed() {
-        behavior?.state = BottomSheetBehavior.STATE_COLLAPSED
+//        behavior?.state = BottomSheetBehavior.STATE_COLLAPSED
         super.onBackPressed()
     }
 }
