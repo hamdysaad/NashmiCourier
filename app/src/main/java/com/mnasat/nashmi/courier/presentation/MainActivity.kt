@@ -97,6 +97,7 @@ import com.mnasat.nashmi.courier.presentation.rate.RateActivity
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.settings.SettingsFragment
+import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.Config.GENERAL_CONFIG_TIME
@@ -530,6 +531,12 @@ open class MainActivity : BaseActivity(),
                 .show()
 
         })
+
+        mainActivityViewModel.isSuspended.observe(this, Observer {
+            startActivity(Intent(this,PendingActivity::class.java))
+            finish()
+        })
+
     }
 
 

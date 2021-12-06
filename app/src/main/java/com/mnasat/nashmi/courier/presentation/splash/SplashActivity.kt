@@ -18,6 +18,7 @@ import com.mnasat.nashmi.courier.presentation.authentications.forgetpassword.Cou
 import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
 import com.mnasat.nashmi.courier.presentation.completeprofile.NewestCourierCompleteProfileActivity
 import com.mnasat.nashmi.courier.presentation.forceupdate.ForceUpdateActivity
+import com.mnasat.nashmi.courier.presentation.generalsocketlistener.CourierSuspendEventSingle
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
 import com.mnasat.nashmi.courier.presentation.utiles.LogoutUtils
 import com.mnasat.nashmi.courier.presentation.utiles.isInternetConnected
@@ -30,9 +31,11 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
 
     private val viewModel: SplashActivityViewModel by viewModel()
     private val logoutUtils by inject<LogoutUtils>()
+    private val courierSuspendEventSingle by inject<CourierSuspendEventSingle>()
 
 
     private fun getConfigThenPrepareApp() {
+
         viewModel.getGeneralConfig().observe(this@SplashActivity) {
             when (it.status) {
                 Status.LOADING -> {
@@ -44,8 +47,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
 
     private fun prepareApp() {
         viewModel.prepareApp(this).observe(this) {
-
-
             when (it) {
 
                 is PrepareAppForceUpdate -> {

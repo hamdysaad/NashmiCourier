@@ -1,7 +1,5 @@
 package com.mnasat.nashmi.courier.clean.data.repositories
 
-import android.util.Log
-import base.shgardi.basestructure.data.service.response.ChatListResponse
 import base.shgardi.basestructure.data_layer.ContextProviders
 import base.shgardi.basestructure.data_layer.DataLayerError
 import base.shgardi.basestructure.data_layer.DataLayerFactory

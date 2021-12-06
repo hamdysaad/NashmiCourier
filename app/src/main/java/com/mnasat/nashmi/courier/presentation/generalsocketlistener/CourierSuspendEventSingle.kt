@@ -1,0 +1,45 @@
+package com.mnasat.nashmi.courier.presentation.generalsocketlistener
+
+import android.content.Intent
+import androidx.lifecycle.asLiveData
+import base.shgardi.basestructure.App_base.auth.Auth
+import com.mnasat.nashmi.courier.base.NashmiApplication
+import com.mnasat.nashmi.courier.base.signalr.SignalRService
+import com.mnasat.nashmi.courier.domain.models.responses.IsCourierSuspended
+import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
+import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
+
+class CourierSuspendEventSingle(val signalRService: SignalRService, val auth: Auth) {
+
+
+    init {
+//        signalRService.isCourierSuspended.asLiveData().observeForever {
+//          //  onCourierSuspended(it)
+//        }
+    }
+
+    /* From socket or onCourierSuspended */
+    private fun onCourierSuspended(isCourierSuspended : IsCourierSuspended?) {
+        if (isCourierSuspended?.isSuspend == true) {
+            val intent = Intent(NashmiApplication.context, PendingActivity::class.java)
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+            NashmiApplication.context.startActivity(intent)
+        } else {
+            if (auth.isLoggedIn()) {
+                val intent = Intent(NashmiApplication.context, MainActivity::class.java)
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                NashmiApplication.context.startActivity(intent)
+            } else {
+                val intent = Intent(
+                    NashmiApplication.context,
+                    CourierLoginWithPhoneActivity::class.java
+                )
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                NashmiApplication.context.startActivity(intent)
+            }
+        }
+
+    }
+
+}

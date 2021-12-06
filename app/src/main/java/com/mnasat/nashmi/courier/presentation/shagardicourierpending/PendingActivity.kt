@@ -4,7 +4,6 @@ package com.mnasat.nashmi.courier.presentation.shagardicourierpending
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
-import android.widget.Toast
 import base.shgardi.basestructure.App_base.auth.Auth
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
@@ -24,7 +23,6 @@ import com.mnasat.nashmi.courier.presentation.logout.LogoutDialog
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
-import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.activity_pending.*
 import kotlinx.android.synthetic.main.main_toolbar.view.*

@@ -29,5 +29,6 @@ enum class SocketMethodListener(var method: String) {
     USER_ORDER_DELIVERED_CONFIRMATION("UserOrderDeliveredConfirmation"),
     USER_ORDER_PAYMENT_TYPE_UPDATED("UserOrderPaymentTypeUpdated"),
     USER_ORDER__PAID_CONFIRMATION("UserOrderPaidConfirmation"),
-    ORDER_DROP_OFF_UPDATED("OrderUpdated")
+    ORDER_DROP_OFF_UPDATED("OrderUpdated"),
+    IS_SUSPENDED("CourierSuspend")
 }

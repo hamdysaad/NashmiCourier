@@ -15,6 +15,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.presentation.base.EventLiveDataSingle
 import com.mnasat.nashmi.courier.domain.usecases.orderprocess.OrderProcess
+import com.mnasat.nashmi.courier.presentation.generalsocketlistener.CourierSuspendEventSingle
 import org.koin.core.module.Module
 import org.koin.dsl.module
 
@@ -32,7 +33,11 @@ val appModule: Module = module {
     }
 
 
+    //SignalRService
+    single { SignalRService.getInstance() }
+
     single { ChatUnreadMessagesEventSingle(get()) }
+    single { CourierSuspendEventSingle(get(),get()) }
     single { MyCustomNotificationHandler() }
 
     //EventLiveDataSingle
@@ -40,9 +45,6 @@ val appModule: Module = module {
 
     single { UpdateDriverLocationSingle(get()) } // UpdateDriverLocationSingle
 
-
-    //SignalRService
-    single { SignalRService.getInstance() }
 
     //OrderProcess
     single { OrderProcess(get(), get()) }
