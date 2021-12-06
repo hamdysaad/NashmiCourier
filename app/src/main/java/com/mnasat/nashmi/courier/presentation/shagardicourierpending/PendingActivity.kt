@@ -4,6 +4,7 @@ package com.mnasat.nashmi.courier.presentation.shagardicourierpending
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import androidx.lifecycle.Observer
 import base.shgardi.basestructure.App_base.auth.Auth
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
@@ -12,6 +13,7 @@ import base.shgardi.basestructure.utils.ToastUtils
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.auth.FirebaseAuth
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
@@ -56,6 +58,24 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
 //                imageView.setImageResource(R.drawable.ic_user_suspended)
 //            }
         }
+
+
+        mainActivityViewModel.isSuspended.observe(this, Observer {isCourierSuspended->
+            if (isCourierSuspended?.isSuspend == false) {
+                if (auth.isLoggedIn()) {
+                    val intent = Intent(this, MainActivity::class.java)
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                    NashmiApplication.context.startActivity(intent)
+                } else {
+                    val intent = Intent(
+                        this,
+                        CourierLoginWithPhoneActivity::class.java
+                    )
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                    NashmiApplication.context.startActivity(intent)
+                }
+            }
+        })
 
         logoutDialog.initialize(this,object : LogoutDialog.LogoutDialogListener {
             override fun onLogout() {

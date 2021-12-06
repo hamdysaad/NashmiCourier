@@ -59,6 +59,7 @@ import com.google.android.gms.maps.model.LatLng
 import com.google.android.material.navigation.NavigationView
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.isAppInForeground
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.base.socket.recievers.BatteryReceiver
@@ -532,9 +533,12 @@ open class MainActivity : BaseActivity(),
 
         })
 
-        mainActivityViewModel.isSuspended.observe(this, Observer {
-            startActivity(Intent(this,PendingActivity::class.java))
-            finish()
+        mainActivityViewModel.isSuspended.observe(this, Observer {isCourierSuspended->
+            if (isCourierSuspended?.isSuspend == true) {
+                val intent = Intent(NashmiApplication.context, PendingActivity::class.java)
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                NashmiApplication.context.startActivity(intent)
+            }
         })
 
     }

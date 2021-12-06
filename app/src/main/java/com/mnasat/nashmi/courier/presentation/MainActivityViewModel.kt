@@ -40,9 +40,6 @@ class MainActivityViewModel(
 
     init {
         reconnectSocket()
-        isSuspended.observeForever {
-            Log.d("isSuspended", it.toString())
-        }
     }
 
     private fun reconnectSocket() {

@@ -165,9 +165,15 @@ private fun SignalRService.orderDecline() {
 }
 
 private fun SignalRService.isCourierSuspended() {
-    subscribe<String>(SocketMethodListener.IS_SUSPENDED.method, Action1 {
+    subscribe<JsonObject>(SocketMethodListener.IS_SUSPENDED.method, Action1 {
         Timber.e("$SOCKET_TAG IS_SUSPENDED listener = $it")
-        isCourierSuspended.tryEmit(it)
+        try {
+            Gson().fromJson<IsCourierSuspended>(it,IsCourierSuspended::class.java)?.let {
+                isCourierSuspended.tryEmit(it)
+            }
+        } catch (ex: Exception) {
+            ex.printStackTrace()
+        }
     })
 }
 

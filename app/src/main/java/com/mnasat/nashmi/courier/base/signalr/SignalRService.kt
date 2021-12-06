@@ -63,7 +63,7 @@ open class SignalRService : KoinComponent {
     }
     val orderHitMap by lazy { PublishSubject.create<JsonObject?>() }
     val orderDecline by lazy { PublishSubject.create<JsonObject?>() }
-    val isCourierSuspended by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
+    val isCourierSuspended by lazy { MutableSharedFlow<IsCourierSuspended?>(0, extraBufferCapacity = 10) }
     val orderDismissed by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
     val orderedCanceled by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
     val driverChanged by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }

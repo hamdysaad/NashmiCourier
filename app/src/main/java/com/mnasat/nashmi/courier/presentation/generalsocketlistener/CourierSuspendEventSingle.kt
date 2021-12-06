@@ -14,9 +14,9 @@ class CourierSuspendEventSingle(val signalRService: SignalRService, val auth: Au
 
 
     init {
-//        signalRService.isCourierSuspended.asLiveData().observeForever {
-//          //  onCourierSuspended(it)
-//        }
+        signalRService.isCourierSuspended.asLiveData().observeForever {
+            onCourierSuspended(it)
+        }
     }
 
     /* From socket or onCourierSuspended */

@@ -52,12 +52,12 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
     val signalRService: SignalRService by inject()
 
     val logoutUtils by inject<LogoutUtils>()
-//
-//    init {
+
+    init {
 //        signalRService.isCourierSuspended.asLiveData().observeForever {
 //            onCourierSuspended(it)
 //        }
-//    }
+    }
 
 
     /* From socket or onCourierSuspended */
@@ -197,34 +197,33 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
         //ORDER SUSPENDED
         if (remoteMessage.data["notificationType"] == NotificationType.USER_SUSPENDED) {
-//            try {
-//
-//                val isSuspended = remoteMessage.data["isSuspended"]?.toBoolean()
-//                if (isSuspended == true) {
-////                    val intent = Intent(NashmiApplication.context, PendingActivity::class.java)
-////                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-////                    NashmiApplication.context.startActivity(intent)
-//                } else {
-//                    if (auth.isLoggedIn()) {
-//                        val intent = Intent(NashmiApplication.context, MainActivity::class.java)
-//                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-//                        NashmiApplication.context.startActivity(intent)
-//                    } else {
-//                        val intent = Intent(
-//                            NashmiApplication.context,
-//                            CourierLoginWithPhoneActivity::class.java
-//                        )
-//                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-//                        NashmiApplication.context.startActivity(intent)
-//                    }
-//                }
-//
-//                profilePref.setUserInfo(profilePref.getUserInfo().apply {
-//                    this.isSuspended = isSuspended
-//                })
-//            } catch (e: Exception) {
-//                e.printStackTrace()
-//            }
+            try {
+                val isSuspended = remoteMessage.data["isSuspended"]?.toBoolean()
+                if (isSuspended == true) {
+                    val intent = Intent(NashmiApplication.context, PendingActivity::class.java)
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                    NashmiApplication.context.startActivity(intent)
+                } else {
+                    if (auth.isLoggedIn()) {
+                        val intent = Intent(NashmiApplication.context, MainActivity::class.java)
+                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                        NashmiApplication.context.startActivity(intent)
+                    } else {
+                        val intent = Intent(
+                            NashmiApplication.context,
+                            CourierLoginWithPhoneActivity::class.java
+                        )
+                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                        NashmiApplication.context.startActivity(intent)
+                    }
+                }
+
+                profilePref.setUserInfo(profilePref.getUserInfo().apply {
+                    this.isSuspended = isSuspended
+                })
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
 
             return
         }
