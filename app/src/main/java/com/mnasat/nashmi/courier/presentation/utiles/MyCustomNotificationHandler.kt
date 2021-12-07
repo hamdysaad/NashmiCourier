@@ -53,36 +53,6 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
     val logoutUtils by inject<LogoutUtils>()
 
-    init {
-//        signalRService.isCourierSuspended.asLiveData().observeForever {
-//            onCourierSuspended(it)
-//        }
-    }
-
-
-    /* From socket or onCourierSuspended */
-    private fun onCourierSuspended(isCourierSuspended : IsCourierSuspended?) {
-        if (isCourierSuspended?.isSuspend == true) {
-            val intent = Intent(NashmiApplication.context, PendingActivity::class.java)
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            NashmiApplication.context.startActivity(intent)
-        } else {
-            if (auth.isLoggedIn()) {
-                val intent = Intent(NashmiApplication.context, MainActivity::class.java)
-                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                NashmiApplication.context.startActivity(intent)
-            } else {
-                val intent = Intent(
-                    NashmiApplication.context,
-                    CourierLoginWithPhoneActivity::class.java
-                )
-                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                NashmiApplication.context.startActivity(intent)
-            }
-        }
-
-    }
-
 
     override fun handleNotification(context: Context, remoteMessage: ShgardiRemoteMessages) {
         super.handleNotification(context, remoteMessage)
