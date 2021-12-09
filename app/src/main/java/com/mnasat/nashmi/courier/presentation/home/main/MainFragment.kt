@@ -49,7 +49,7 @@ class MainFragment : BaseFragment() {
 
         listenSocketMethods()
 
-        addObservers()
+       addObservers()
 
     }
 
@@ -59,10 +59,16 @@ class MainFragment : BaseFragment() {
 
     private fun addObservers() {
         runningOrderViewModel.runningOrdersLiveData.observe(viewLifecycleOwner, {
-            if (it.data?.isNullOrEmpty() == false)
-                segmented_control.setSelectedSegment(1)
+            if (it.data?.isNullOrEmpty() == true)
+            {
+                if (getAppLanguage() == "en-US") {
+                    segmented_control.setSelectedSegment(0)
+                } else {
+                    segmented_control.setSelectedSegment(2)
+                }
+            }
             else
-                segmented_control.setSelectedSegment(0)
+                segmented_control.setSelectedSegment(1)
         })
     }
 
@@ -97,6 +103,13 @@ class MainFragment : BaseFragment() {
             }
             true
         }
+
+        if (getAppLanguage() == "en-US") {
+            segmented_control.setSelectedSegment(0)
+        } else {
+            segmented_control.setSelectedSegment(2)
+        }
+
 
         viewPagerAdapter = MainViewPagerAdapter(childFragmentManager, this.requireContext())
         viewPagerMain?.adapter = viewPagerAdapter
