@@ -375,6 +375,7 @@ class AcceptOrderFragment : BaseFragment() {
     }
 
     private fun dismissOrderView() {
+        if(isAdded.not()) return
         findNavController().popBackStack()
     }
 

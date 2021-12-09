@@ -208,7 +208,9 @@ class NewOrderProcessViewModel(
     fun getOrderDetails(orderId: String?, callback: ((OrderModel?) -> Unit)?= null)
     {
         if (orderId.isNullOrEmpty()) {
-            orderModelLD.value = null
+            viewModelScope.launch {
+                orderModelLD.value = null
+            }
             return
         }
         handleLoading(true)
@@ -221,8 +223,11 @@ class NewOrderProcessViewModel(
                 invokeOrderUpdateStatus()
                 return@invoke
             }
-            orderModelLD.value = order
-            callback?.invoke(order)
+
+            viewModelScope.launch {
+                orderModelLD.value = order
+                callback?.invoke(order)
+            }
         }
     }
 

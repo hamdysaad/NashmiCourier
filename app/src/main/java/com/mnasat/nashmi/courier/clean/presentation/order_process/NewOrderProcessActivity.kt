@@ -107,26 +107,36 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         lifecycleScope.launchWhenStarted {
 
             orderProcessViewModel.channel.collectLatest { event ->
-                when (event) {
-                    NewOrderProcessViewModel.OrderProcessEvent.OrderFinished -> {
-                        finishOrder()
-                    }
 
-                    NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled -> {
-                        MainActivity.sendRefreshCurrentOrdersBoradCast(this@NewOrderProcessActivity)
-                       // doToast(this@NewOrderProcessActivity, getString(R.string.order_cancelled))
-                        hideDialogLoading()
-                        onBackPressed()
-                    }
-                    is NewOrderProcessViewModel.OrderProcessEvent.HandleLoading -> {
-                        if (event.isLoading) showDialogLoading() else hideDialogLoading()
-                    }
-                    NewOrderProcessViewModel.OrderProcessEvent.StoreNotConfirmedPickup -> DialogHandler.showStoreReceiveDialog(this@NewOrderProcessActivity) {
-                        orderModel?.let { it1 ->
-                            orderProcessViewModel.invokePartnerUserConfirmed(it1)
+                try {
+                    when (event) {
+                        is NewOrderProcessViewModel.OrderProcessEvent.OrderFinished -> {
+                            finishOrder()
                         }
+
+                        is NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled -> {
+                            MainActivity.sendRefreshCurrentOrdersBoradCast(this@NewOrderProcessActivity)
+                            // doToast(this@NewOrderProcessActivity, getString(R.string.order_cancelled))
+                            hideDialogLoading()
+                            onBackPressed()
+                        }
+
+                        is NewOrderProcessViewModel.OrderProcessEvent.HandleLoading -> {
+                            if (event.isLoading) showDialogLoading() else hideDialogLoading()
+                        }
+
+                        is NewOrderProcessViewModel.OrderProcessEvent.StoreNotConfirmedPickup -> DialogHandler.showStoreReceiveDialog(this@NewOrderProcessActivity) {
+                            orderModel?.let { it1 ->
+                                orderProcessViewModel.invokePartnerUserConfirmed(it1)
+                            }
+                        }
+                        else -> refreshApi()
                     }
+                }catch (ex : Exception){
+                    ex.printStackTrace()
                 }
+
+
             }
         }
     }
@@ -440,9 +450,12 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     )
 
 
-
     override fun onBackPressed() {
-//        behavior?.state = BottomSheetBehavior.STATE_COLLAPSED
-        super.onBackPressed()
+        try {
+            super.onBackPressed()
+        }catch (ex : Exception){
+            ex.printStackTrace()
+            finish()
+        }
     }
 }

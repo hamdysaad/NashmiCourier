@@ -122,14 +122,21 @@ class OrderDetailsViewModel(
         socketErrorLiveData.postValue(null)
         canAcceptOrderLiveData.postValue(Resource.loading(null))
         runBlocking {
-            orderRepo.acceptOrderSocket(AcceptOrderSocketReq(orderDetails!!, true))
+
+            val orderDetails  = orderDetails
+            if(orderDetails == null){
+                canAcceptOrderLiveData.postValue(Resource.error(null))
+                return@runBlocking
+            }
+
+            orderRepo.acceptOrderSocket(AcceptOrderSocketReq(orderDetails, true))
 
             walletRepo.getWalletValue().observeForever {
                 if (it.status == Status.SUCCESS) {
                     if (it.data?.response?.balance != null) {
                         if (it.data?.response?.balance?.toFloat()!! < -100)
                             canAcceptOrderLiveData.postValue(Resource.error(R.string.cant_accept_for_wallet))
-                        else if (orderDetails != null) {
+                        else  {
                             startTimer()
                             orderRepo.acceptOrderSocket(AcceptOrderSocketReq(orderDetails!!, true))
                         }
