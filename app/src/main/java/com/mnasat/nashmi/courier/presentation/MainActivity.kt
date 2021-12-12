@@ -116,8 +116,8 @@ import kotlin.coroutines.CoroutineContext
 
 
 open class MainActivity : BaseActivity(),
-    ChatFragment.OnChatFragmentInteract,
-    CoroutineScope, View.OnClickListener, NavigationView.OnNavigationItemSelectedListener {
+        ChatFragment.OnChatFragmentInteract,
+        CoroutineScope, View.OnClickListener, NavigationView.OnNavigationItemSelectedListener {
 
 
     private var fusedLocation: FusedLocation? = null
@@ -173,38 +173,42 @@ open class MainActivity : BaseActivity(),
 
 
     private val navigationListener =
-        NavController.OnDestinationChangedListener { controller, destination, arguments ->
-            tvCustomToolbarText.text = destination.label.toString()
+            NavController.OnDestinationChangedListener { controller, destination, arguments ->
+                tvCustomToolbarText.text = destination.label.toString()
 
-            if (destination.id == R.id.mainFragment) {
-                ib_menu_back.visibility = View.GONE
-                ib_menu_main_fragment.visibility = View.VISIBLE
-            } else {
-                ib_menu_back.visibility = View.VISIBLE
-                ib_menu_main_fragment.visibility = View.GONE
-            }
+                if (destination.id == R.id.mainFragment) {
+                    ib_menu_back.visibility = View.GONE
+                    ib_menu_main_fragment.visibility = View.VISIBLE
+                } else {
+                    ib_menu_back.visibility = View.VISIBLE
+                    ib_menu_main_fragment.visibility = View.GONE
+                }
 
-            if (destination.id == R.id.bankAccountsFragment)
-                ibNotification.setImageResource(R.drawable.ic_add_bank_account)
-            else
-                ibNotification.setImageResource(R.drawable.ic_nav_bell)
+                if (destination.id == R.id.bankAccountsFragment)
+                    ibNotification.setImageResource(R.drawable.ic_add_bank_account)
+                else
+                    ibNotification.setImageResource(R.drawable.ic_nav_bell)
 
-            if (destination.id in listOf(
-                    R.id.myOrdersFragment,
-                    R.id.walletFragment,
-                    R.id.settingsFragment,
-                    R.id.faqFragment,
-                    R.id.legalFragment
+                if (destination.id in listOf(
+                                R.id.myOrdersFragment,
+                                R.id.walletFragment,
+                                R.id.settingsFragment,
+                                R.id.faqFragment,
+                                R.id.legalFragment
+                        )
                 )
-            )
-                ibNotification.visibility = View.GONE
-            else
-                ibNotification.visibility = View.VISIBLE
-        }
+                    ibNotification.visibility = View.GONE
+                else
+                    ibNotification.visibility = View.VISIBLE
+            }
 
     @RequiresApi(Build.VERSION_CODES.M)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        initLocation()
+        initRequestUpdateLocation()
+
 
         user = profilePref.getUserInfo()
 
@@ -256,10 +260,10 @@ open class MainActivity : BaseActivity(),
 
         try {
             LocalBroadcastManager
-                .getInstance(this)
-                .registerReceiver(
-                    userActivatedReceived, IntentFilter(NotificationType.USER_ACTIVATED)
-                )
+                    .getInstance(this)
+                    .registerReceiver(
+                            userActivatedReceived, IntentFilter(NotificationType.USER_ACTIVATED)
+                    )
         } catch (e: Exception) {
 
         }
@@ -281,9 +285,9 @@ open class MainActivity : BaseActivity(),
             navController.popBackStack()
         }
         startForResult =
-            registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-                refreshCurrentOrders()
-            }
+                registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+                    refreshCurrentOrders()
+                }
 
     }
 
@@ -326,7 +330,7 @@ open class MainActivity : BaseActivity(),
         val notificationType = intent?.getStringExtra("notificationType")
 
         if (notificationType == NotificationType.CHAT_SUPPORT_MESSAGE
-            && SupportChatPrefs.isLaunchFromNotification()
+                && SupportChatPrefs.isLaunchFromNotification()
         ) {
             startSupportChat(this, LauncherType.NOTIFICATION)
             return
@@ -396,8 +400,8 @@ open class MainActivity : BaseActivity(),
         when (type) {
             PHOTO_VIEW -> {
                 startActivity(
-                    Intent(this@MainActivity, PhotoViewActivity::class.java)
-                        .putExtra(PHOTO_URL, imageOrderingURL.plus(imgPath))
+                        Intent(this@MainActivity, PhotoViewActivity::class.java)
+                                .putExtra(PHOTO_URL, imageOrderingURL.plus(imgPath))
                 )
             }
         }
@@ -412,9 +416,12 @@ open class MainActivity : BaseActivity(),
 
     private fun checkIfUserActivated() {
 
-        getCurrentLocation { currentLatLng ->
+        Timber.e("checkIfUserActivated")
 
-            Timber.e("getCurrentLocation : ${currentLatLng.toString()}")
+
+        getLocationHandler().builder().addOnSuccess { currentLatLng ->
+
+            Timber.e("getCurrentLocation onSuccess : ${currentLatLng.toString()}")
 
             mapOrderDetailsViewModel.currentLocation.postValue(currentLatLng)
             orderPanelVM.currentLocation.postValue(currentLatLng)
@@ -422,7 +429,7 @@ open class MainActivity : BaseActivity(),
             if (profilePref.newUserWaitForReview == true) {
                 showWaitingForReviewDialog()
                 orderPanelVM.statusLiveDate.postValue(Resource.success(false))
-                return@getCurrentLocation
+                return@addOnSuccess
             }
 
             orderPanelVM.getDriverStatusLD().observe(this) {
@@ -440,7 +447,7 @@ open class MainActivity : BaseActivity(),
             }
 
             fetchOrderQueue()
-        }
+        }.build()
 
 
         if (profilePref.oldUserNeedUpdate == false && profilePref.newUserWaitForReview == false && !CompleteProfilePrefs.getStatus().isSeen) {
@@ -452,8 +459,8 @@ open class MainActivity : BaseActivity(),
         try {
             dismissDialogs()
             ReviewSuccessDialog.showDialog(
-                this, name = profilePref.getUserInfo().name,
-                image = profilePref.getUserInfo().profilePictureUrl
+                    this, name = profilePref.getUserInfo().name,
+                    image = profilePref.getUserInfo().profilePictureUrl
             )
         } catch (ex: Exception) {
             ex.printStackTrace()
@@ -463,14 +470,14 @@ open class MainActivity : BaseActivity(),
     private fun showUpdateProfileDialog() {
         dismissDialogs()
         UpdateProfileDialog.showDialog(
-            this@MainActivity,
-            GeneralConfig.instance?.forceUpdateDriverProfile
+                this@MainActivity,
+                GeneralConfig.instance?.forceUpdateDriverProfile
         ) {
             startActivity(
-                Intent(
-                    this@MainActivity,
-                    NewestCourierUpdateProfileActivity::class.java
-                )
+                    Intent(
+                            this@MainActivity,
+                            NewestCourierUpdateProfileActivity::class.java
+                    )
             )
         }
     }
@@ -488,18 +495,19 @@ open class MainActivity : BaseActivity(),
 
     fun fetchOrderQueue(filter: Int = OrdersFilter.NEARBY) {
 
-        getCurrentLocation {
+        Timber.e("fetchOrderQueue")
 
-            if (it == null) {
-                doToast(this, getString(R.string.need_open_location))
-            }
-
-            orderPanelVM.currentLocaton = it
-
-            val latLng = it.let { it?.latitude?.let { it1 -> LatLng(it1, it.longitude) } }
-
-            orderPanelVM.getOrderQueue(latLng, filter)
-        }
+        getLocationHandler()
+                .builder()
+                .addOnSuccess {
+                    Timber.e("fetchOrderQueue addOnSuccess")
+                    if (it == null) {
+                        doToast(this, getString(R.string.need_open_location))
+                    }
+                    orderPanelVM.currentLocaton = it
+                    val latLng = it.let { it?.latitude?.let { it1 -> LatLng(it1, it.longitude) } }
+                    orderPanelVM.getOrderQueue(latLng, filter)
+                }.build()
     }
 
     private fun addObserve() {
@@ -517,7 +525,7 @@ open class MainActivity : BaseActivity(),
             if (it == null)
                 return@Observer
             Toast.makeText(this, getString(R.string.thank_you_for_rating), Toast.LENGTH_SHORT)
-                .show()
+                    .show()
 
         })
     }
@@ -580,9 +588,9 @@ open class MainActivity : BaseActivity(),
                     }
                     ERROR -> {
                         doToast(
-                            baseContext,
-                            getText(R.string.server_error).toString(),
-                            Toast.LENGTH_SHORT
+                                baseContext,
+                                getText(R.string.server_error).toString(),
+                                Toast.LENGTH_SHORT
                         )
                     }
                     else -> {
@@ -599,7 +607,7 @@ open class MainActivity : BaseActivity(),
         if (SupportChatPrefs.getFloatingButtonCounter() > 0) {
             include_floating_support.visibility = View.VISIBLE
             tv_counter_support_floating.text =
-                SupportChatPrefs.getFloatingButtonCounter().toString()
+                    SupportChatPrefs.getFloatingButtonCounter().toString()
         }
 
         FloatingButtonObserver.isVisible.observe(this, Observer { isVisible ->
@@ -622,10 +630,10 @@ open class MainActivity : BaseActivity(),
             Timber.d("TestingWalletValue main %s", it.data?.response?.balance ?: "0")
             walletValue = it.data?.response?.balance?.toDouble()?.toFloat2DigitString() ?: "0.0"
             navigationView.menu.findItem(R.id.nav_wallet).title = getString(R.string.wallet)
-                .plus("  ")
-                .plus(walletValue)
-                .plus(" ")
-                .plus(getString(R.string.currency_unit))
+                    .plus("  ")
+                    .plus(walletValue)
+                    .plus(" ")
+                    .plus(getString(R.string.currency_unit))
         })
     }
 
@@ -645,16 +653,16 @@ open class MainActivity : BaseActivity(),
             isAppInForeground = true
 
             LocalBroadcastManager
-                .getInstance(this)
-                .registerReceiver(
-                    mSocketOrderReceived, IntentFilter(ORDER_DETAILS)
-                )
+                    .getInstance(this)
+                    .registerReceiver(
+                            mSocketOrderReceived, IntentFilter(ORDER_DETAILS)
+                    )
 
             LocalBroadcastManager
-                .getInstance(this)
-                .registerReceiver(
-                    mSocketLocationUpdated, IntentFilter(UPDATE_LOCATION)
-                )
+                    .getInstance(this)
+                    .registerReceiver(
+                            mSocketLocationUpdated, IntentFilter(UPDATE_LOCATION)
+                    )
 
             requestLocationUpdate()
 
@@ -665,10 +673,10 @@ open class MainActivity : BaseActivity(),
 
     private fun requestLocationUpdate() {
         Handler(Looper.getMainLooper()).postDelayed({
-            requestUpdateLocation {
+            getUpdateLocationHandler().builder().addOnSuccess {
                 Timber.e("TestingUpdateUpdate ${it?.latitude} ${it?.longitude}")
                 onUpdateLocation(it)
-            }
+            }.build()
         }, 2000)
     }
 
@@ -699,8 +707,8 @@ open class MainActivity : BaseActivity(),
             locationLat?.let {
                 locationLng?.let { it1 ->
                     sharedViewModel.locationUpdated(
-                        it,
-                        it1
+                            it,
+                            it1
                     )
                 }
             }
@@ -722,6 +730,8 @@ open class MainActivity : BaseActivity(),
     private val userActivatedReceived = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
 
+            Timber.e("userActivatedReceived onReceive")
+
             try {
                 val isActivated = intent.getBooleanExtra("isActivated", false)
 
@@ -729,19 +739,20 @@ open class MainActivity : BaseActivity(),
                     WaitingForReviewDialog.isShowingDismiss()
                     if (ReviewSuccessDialog.dialog?.isShowing != true)
                         ReviewSuccessDialog.showDialog(
-                            this@MainActivity, name = profilePref.getUserInfo().name,
-                            image = profilePref.getUserInfo().profilePictureUrl
+                                this@MainActivity, name = profilePref.getUserInfo().name,
+                                image = profilePref.getUserInfo().profilePictureUrl
                         )
                 } else
                     showWaitingForReviewDialog()
 
-                getCurrentLocation { currentLatLng ->
+                getLocationHandler().builder().addOnSuccess { currentLatLng ->
+                    Timber.e("userActivatedReceived addOnSuccess")
                     orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
                         isOnline = isActivated
                         latitude = currentLatLng?.latitude
                         longitude = currentLatLng?.longitude
                     })
-                }
+                }.build()
 
                 if (user.isActivated == true && user.isComplete == true)
                     ivProfilePicture?.visibility = View.INVISIBLE
@@ -776,7 +787,7 @@ open class MainActivity : BaseActivity(),
                     startActivity(Intent(this, CreateBankAccountActivity::class.java))
                 } else {
                     Navigation.findNavController(this, R.id.my_nav_host_fragment)
-                        .navigate(R.id.notificationsFragment, null, navOptions)
+                            .navigate(R.id.notificationsFragment, null, navOptions)
                 }
             }
             ibBack -> onBackPressed()
@@ -822,7 +833,7 @@ open class MainActivity : BaseActivity(),
 
     private fun initSideMenuAnimation() {
         mDrawerToggle = object :
-            ActionBarDrawerToggle(this, drawerLayout, null, R.string.app_name, R.string.app_name) {
+                ActionBarDrawerToggle(this, drawerLayout, null, R.string.app_name, R.string.app_name) {
             override fun onDrawerClosed(view: View) {
             }
 
@@ -849,11 +860,11 @@ open class MainActivity : BaseActivity(),
 
     private fun initNavOptions() {
         navOptions = NavOptions.Builder()
-            .setEnterAnim(R.anim.nothing)
-            .setExitAnim(R.anim.nothing)
-            .setPopEnterAnim(R.anim.nothing)
-            .setPopExitAnim(R.anim.nothing)
-            .build()
+                .setEnterAnim(R.anim.nothing)
+                .setExitAnim(R.anim.nothing)
+                .setPopEnterAnim(R.anim.nothing)
+                .setPopExitAnim(R.anim.nothing)
+                .build()
     }
 
     fun navigateToHome() {
@@ -875,7 +886,7 @@ open class MainActivity : BaseActivity(),
         args.putSerializable(ORDER_TYPE, orderType)
         args.putSerializable(PHONE_NUMBER, callUs)
         Navigation.findNavController(this, R.id.my_nav_host_fragment)
-            .navigate(R.id.complainRunningOrderFragment, args, navOptions)
+                .navigate(R.id.complainRunningOrderFragment, args, navOptions)
     }
 
 
@@ -886,9 +897,9 @@ open class MainActivity : BaseActivity(),
         }
 
         LocalBroadcastManager.getInstance(this)
-            .registerReceiver(
-                mFCMWalletUpdated, IntentFilter(PAYMENT)
-            )
+                .registerReceiver(
+                        mFCMWalletUpdated, IntentFilter(PAYMENT)
+                )
     }
 
 
@@ -901,7 +912,7 @@ open class MainActivity : BaseActivity(),
         clNameHeader = headerView.findViewById(R.id.clNameHeader) //Todo() George
         badge_update = headerView.findViewById(R.id.badge_update) //Todo() George
         badge_update?.visibility =
-            if (profilePref.oldUserNeedUpdate == true) View.VISIBLE else View.GONE
+                if (profilePref.oldUserNeedUpdate == true) View.VISIBLE else View.GONE
 
         btnOpenIdentity?.setOnClickListener {
             if (drawerLayout.isDrawerOpen(GravityCompat.START))
@@ -926,7 +937,7 @@ open class MainActivity : BaseActivity(),
         tvUserName = headerView.findViewById(R.id.tv_menu_header_user_name)
 
         if (user.isActivated == true && user.isComplete == true) ivProfilePicture?.visibility =
-            View.INVISIBLE else ClPPReviewed?.visibility = View.INVISIBLE
+                View.INVISIBLE else ClPPReviewed?.visibility = View.INVISIBLE
 
 
         GeneralConfig.instance?.hotlineAppearance?.let {
@@ -984,9 +995,9 @@ open class MainActivity : BaseActivity(),
     private fun updateUi(data: ProfileResponse) {
         setImage(imageIdentityURL + data?.profilePictureUrl, ivProfilePicture!!, applicationContext)
         setImage(
-            imageIdentityURL + data?.profilePictureUrl,
-            ivProfilePictureReviewed!!,
-            applicationContext
+                imageIdentityURL + data?.profilePictureUrl,
+                ivProfilePictureReviewed!!,
+                applicationContext
         )
         tvUserName?.text = data?.fullName
     }
@@ -995,22 +1006,22 @@ open class MainActivity : BaseActivity(),
 
         logoutFromIntercom()
         base.shgardi.basestructure.intercom.registerIntercomUser(
-            "${USER_TYPE}_${profilePref.getUserInfo().phoneNumber}_2"
+                "${USER_TYPE}_${profilePref.getUserInfo().phoneNumber}_2"
         )
 
         base.shgardi.basestructure.intercom.initIntercomUserData(
-            userId = profilePref.getUserInfo().id.orEmpty(),
-            name = profilePref.getUserInfo().name,
-            email = profile.email,
-            phoneNumber = profile.phoneNumber,
-            orderId = "",
-            userType = USER_TYPE
+                userId = profilePref.getUserInfo().id.orEmpty(),
+                name = profilePref.getUserInfo().name,
+                email = profile.email,
+                phoneNumber = profile.phoneNumber,
+                orderId = "",
+                userType = USER_TYPE
         )
         FCMManager.prepareFCMToken(this@MainActivity) {
             sendTokenToServer(
-                application, if (it.contains("fcmTokenProvider"))
-                    it.removeSuffix("/fcmTokenProvider_2")
-                else it
+                    application, if (it.contains("fcmTokenProvider"))
+                it.removeSuffix("/fcmTokenProvider_2")
+            else it
             )
         }
 
@@ -1182,9 +1193,9 @@ open class MainActivity : BaseActivity(),
     fun navigateToChat(orderId: String) {
 
         val chatOtherSideInfo = ChatOtherSideInfo(
-            name = profilePref.getUserInfo().name ?: "",
-            phone = profilePref.getUserInfo().phoneNumber ?: "",
-            userType = UserType.DRIVER
+                name = profilePref.getUserInfo().name ?: "",
+                phone = profilePref.getUserInfo().phoneNumber ?: "",
+                userType = UserType.DRIVER
         )
         MultipleOrderPrefs.removeItemFromMap(orderId)
         ChatActivity.start(this, orderId, chatOtherSideInfo)
@@ -1255,14 +1266,14 @@ open class MainActivity : BaseActivity(),
             R.id.nav_how_open_bank_account -> {
                 when {
                     NetworkingUtils.isNetworkConnected -> openWebViewActivity(
-                        VIDEO_OPEN_AHLY_BANK_ACCOUNT_TUTORIAL,
-                        getString(R.string.how_open_bank_account),
-                        this
+                            VIDEO_OPEN_AHLY_BANK_ACCOUNT_TUTORIAL,
+                            getString(R.string.how_open_bank_account),
+                            this
                     )
                     else -> Toast.makeText(
-                        this,
-                        getString(R.string.no_internet),
-                        Toast.LENGTH_SHORT
+                            this,
+                            getString(R.string.no_internet),
+                            Toast.LENGTH_SHORT
                     ).show()
                 }
             }
@@ -1273,14 +1284,14 @@ open class MainActivity : BaseActivity(),
 //                startActivity(intent)
                 when {
                     NetworkingUtils.isNetworkConnected -> openWebViewActivity(
-                        CREATE_AHLY_BANK_ACCOUNT_ONLINE,
-                        getString(R.string.open_bank_account),
-                        this
+                            CREATE_AHLY_BANK_ACCOUNT_ONLINE,
+                            getString(R.string.open_bank_account),
+                            this
                     )
                     else -> Toast.makeText(
-                        this,
-                        getString(R.string.no_internet),
-                        Toast.LENGTH_SHORT
+                            this,
+                            getString(R.string.no_internet),
+                            Toast.LENGTH_SHORT
                     ).show()
                 }
             }
@@ -1289,14 +1300,14 @@ open class MainActivity : BaseActivity(),
             R.id.nav_use_application -> {
                 when {
                     NetworkingUtils.isNetworkConnected -> openWebViewActivity(
-                        VIDEO_TUTORIAL_URL,
-                        getString(R.string.video_tutorial),
-                        this
+                            VIDEO_TUTORIAL_URL,
+                            getString(R.string.video_tutorial),
+                            this
                     )
                     else -> Toast.makeText(
-                        this,
-                        getString(R.string.no_internet),
-                        Toast.LENGTH_SHORT
+                            this,
+                            getString(R.string.no_internet),
+                            Toast.LENGTH_SHORT
                     ).show()
                 }
             }
@@ -1323,9 +1334,9 @@ open class MainActivity : BaseActivity(),
     }
 
     override fun onRequestPermissionsResult(
-        requestCode: Int,
-        permissions: Array<out String>,
-        grantResults: IntArray
+            requestCode: Int,
+            permissions: Array<out String>,
+            grantResults: IntArray
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         fusedLocation?.onRequestPermissionsResult(requestCode, permissions, grantResults)
@@ -1346,7 +1357,7 @@ open class MainActivity : BaseActivity(),
         override fun onReceive(p0: Context?, p1: Intent?) {
             Timber.e("onReceive ${p1?.getIntExtra(EXTRA_ORDER_FILTER, OrdersFilter.NEARBY)}")
             val filter = p1?.getIntExtra(EXTRA_ORDER_FILTER, OrdersFilter.NEARBY)
-                ?: OrdersFilter.NEARBY
+                    ?: OrdersFilter.NEARBY
             fetchOrderQueue(filter)
         }
     }
@@ -1387,8 +1398,8 @@ open class MainActivity : BaseActivity(),
         try {
             if (b)
                 registerReceiver(
-                    refreshCurrentOrdersBroadcast,
-                    IntentFilter(refreshCurrentOrdersAction)
+                        refreshCurrentOrdersBroadcast,
+                        IntentFilter(refreshCurrentOrdersAction)
                 )
             else
                 unregisterReceiver(refreshCurrentOrdersBroadcast)
@@ -1413,8 +1424,8 @@ open class MainActivity : BaseActivity(),
         const val EXTRA_ORDER_FILTER = "extra_order_filter"
 
         fun sendRefreshOrderPanelBoradCast(
-            context: Context?,
-            orderFilter: Int = OrdersFilter.NEARBY
+                context: Context?,
+                orderFilter: Int = OrdersFilter.NEARBY
         ) {
             context?.sendBroadcast(Intent(refreshOrderPanelAction).apply {
                 putExtra(EXTRA_ORDER_FILTER, orderFilter)
@@ -1422,8 +1433,8 @@ open class MainActivity : BaseActivity(),
         }
 
         fun sendShowDialogRatingAction(
-            context: Context?,
-            order: OrderModel?
+                context: Context?,
+                order: OrderModel?
         ) {
             context?.sendBroadcast(Intent(showDialogRatingAction).apply {
                 putExtras(bundleOf(orderModel to order))

@@ -92,6 +92,8 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
     ): View? {
 //        orderState = OrderStatePrefs.getOrderState()
 
+        initLocation()
+
         mMessages = mutableListOf()
         mJob = Job()
         socketViewModel = ViewModelProviders.of(this).get(SupportSocketViewModel::class.java)
@@ -399,8 +401,8 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
 
     private fun sendCurrentLocation() {
         try {
-            getCurrentLocation {
-                it ?: return@getCurrentLocation
+            getLocationHandler()?.builder()?.addOnSuccess {
+                it ?: return@addOnSuccess
                 val request = SendMessageRequest()
                 request.chatSessionId = sessionInfo.id
                 request.type = MessageResponse.LOCATION
@@ -408,7 +410,7 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
                 request.location!!.longitude = it.longitude
                 showDialogLoading()
                 socketViewModel.sendMessage(request)
-            }
+            }?.build()
         } catch (e: Exception) {
 
         }
