@@ -4,7 +4,7 @@ package com.mnasat.nashmi.courier.presentation.shagardicourierpending
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
-import android.widget.Toast
+import androidx.lifecycle.Observer
 import base.shgardi.basestructure.App_base.auth.Auth
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
@@ -13,6 +13,7 @@ import base.shgardi.basestructure.utils.ToastUtils
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.auth.FirebaseAuth
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
@@ -24,7 +25,6 @@ import com.mnasat.nashmi.courier.presentation.logout.LogoutDialog
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
-import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.activity_pending.*
 import kotlinx.android.synthetic.main.main_toolbar.view.*
@@ -36,6 +36,7 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
 
     val auth by inject<Auth>()
     val profilePref by inject<ProfilePref>()
+    val logoutDialog = LogoutDialog()
 
     var isSuspended: String? = ""
     private val settingViewModel: SettingViewModel by viewModel()
@@ -59,6 +60,28 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
         }
 
 
+        mainActivityViewModel.isSuspended.observe(this, Observer {isCourierSuspended->
+            if (isCourierSuspended?.isSuspend == false) {
+                if (auth.isLoggedIn()) {
+                    val intent = Intent(this, MainActivity::class.java)
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                    NashmiApplication.context.startActivity(intent)
+                } else {
+                    val intent = Intent(
+                        this,
+                        CourierLoginWithPhoneActivity::class.java
+                    )
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                    NashmiApplication.context.startActivity(intent)
+                }
+            }
+        })
+
+        logoutDialog.initialize(this,object : LogoutDialog.LogoutDialogListener {
+            override fun onLogout() {
+                this@PendingActivity.settingViewModel.logout()
+            }
+        })
 
         when {
             NetworkingUtils.isNetworkConnected -> {
@@ -95,11 +118,7 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
     override fun onClick(v: View?) {
         when (v) {
             btnLogout -> {
-                LogoutDialog.showDialog(this, object : LogoutDialog.LogoutDialogListener {
-                    override fun onLogout() {
-                        this@PendingActivity.settingViewModel.logout()
-                    }
-                })
+                logoutDialog.showDialog()
             }
 
             btnIntercom -> {

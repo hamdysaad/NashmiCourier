@@ -196,7 +196,7 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
     }
 
     override fun onClickChat(pos: Int) {
-        (activity as MainActivity).navigateToChat(orders[pos].id ?: "")
+        (activity as MainActivity).navigateToChat(orders[pos])
     }
 
     override fun onClickWhatsApp(pos: Int) {

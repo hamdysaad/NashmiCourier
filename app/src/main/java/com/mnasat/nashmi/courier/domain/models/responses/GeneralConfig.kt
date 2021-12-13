@@ -62,8 +62,8 @@ class GeneralConfig {
     @SerializedName(alternate = ["hotlineAppearance"],value = "HotlineAppearance")
     var hotlineAppearance: Boolean? = true
 
-    @SerializedName(alternate = ["orderCancelation"],value = "OrderCancelation")
-    var orderCancelation: Boolean? = true
+    @SerializedName(alternate = ["orderCancellation"],value = "OrderCancellation")
+    var orderCancellation: Boolean? = true
 
     val slogan: String?
         get() = (Gson().fromJson(

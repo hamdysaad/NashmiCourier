@@ -14,8 +14,8 @@
             type="base.shgardi.basestructure.base.authentication.completeProfile.User" />
 
         <variable
-            name="newPersonalProfileFragment"
-            type="com.mnasat.nashmi.courier.presentation.courierprofile.NewPersonalProfileFragment" />
+            name="courierProfileFragment"
+            type="com.mnasat.nashmi.courier.presentation.courierprofile.CourierProfileFragment" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -23,7 +23,6 @@
         android:layout_marginTop="45dp"
         android:layout_height="match_parent"
         android:background="@color/white"
-
         android:orientation="vertical">
 
 
@@ -31,7 +30,8 @@
             android:id="@+id/scrollView4"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_marginBottom="10dp"
+            android:paddingBottom="@dimen/_10sdp"
+            android:background="@color/white_smoke2"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -47,17 +47,20 @@
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/layout_change_picture"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_margin="15dp"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/ic_auth_pp_avatar">
+                    android:elevation="@dimen/_10sdp"
+                    android:background="@color/white"
+                    android:padding="@dimen/_15sdp"
+                    >
 
                     <de.hdodenhof.circleimageview.CircleImageView
                         android:id="@+id/iv_profile_picture"
-                        android:layout_width="100dp"
-                        android:layout_height="100dp"
+                        android:layout_width="120dp"
+                        android:layout_height="120dp"
                         android:visibility="visible"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:background="@drawable/ic_auth_pp_avatar"
                         app:civ_circle_background_color="@color/white"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
@@ -66,10 +69,9 @@
                     <ImageView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/normak_cornered_bg"
                         android:src="@drawable/ic_camera_dimmed"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintBottom_toBottomOf="@+id/iv_profile_picture"
+                        app:layout_constraintEnd_toEndOf="@+id/iv_profile_picture"
                         tools:ignore="ContentDescription" />
 
 

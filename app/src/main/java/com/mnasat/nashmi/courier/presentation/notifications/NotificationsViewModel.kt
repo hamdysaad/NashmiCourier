@@ -9,6 +9,7 @@ import com.mnasat.nashmi.courier.data.remote.toErrorMessage
 import com.mnasat.nashmi.courier.data.source.repositries.NotificationsRepo
 import com.mnasat.nashmi.courier.presentation.utiles.groupNotificationsByDate
 import com.mnasat.nashmi.courier.domain.models.responses.NotificationsResponse
+import com.mnasat.nashmi.courier.presentation.utiles.SingleLiveEvent
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import timber.log.Timber
@@ -23,7 +24,7 @@ class NotificationsViewModel : ViewModel() {
     private var repo = NotificationsRepo()
 
     internal val extractedItems =
-            MutableLiveData<MutableMap<String, MutableList<NotificationsItem>>>()
+            SingleLiveEvent<MutableMap<String, MutableList<NotificationsItem>>>()
     internal val errorSingleLiveEvent = MutableLiveData<Int>()
 
 
@@ -46,7 +47,6 @@ class NotificationsViewModel : ViewModel() {
 
                 is APICallResult.Error<*> -> {
                     Timber.d( "response error")
-
                     isRequesting.postValue(false)
                     errorSingleLiveEvent.postValue(response.toErrorMessage())
                 }

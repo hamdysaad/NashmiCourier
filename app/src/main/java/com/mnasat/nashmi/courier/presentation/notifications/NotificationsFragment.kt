@@ -6,7 +6,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.activity.addCallback
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.RecyclerView
@@ -29,7 +28,7 @@ class NotificationsFragment : BaseFragment(), NotificationItemAdapter.Notificati
     private var mainActivity: MainActivity? = null
     private lateinit var rootView: View
     private lateinit var mAdapterNotification: NotificationGroupAdapter
-    val model by viewModels<NotificationsViewModel>()
+    val notificationsViewModel by viewModels<NotificationsViewModel>()
     var hasNextPage: Boolean = false
 
 
@@ -38,8 +37,6 @@ class NotificationsFragment : BaseFragment(), NotificationItemAdapter.Notificati
             savedInstanceState: Bundle?
     ): View {
         rootView = inflater.inflate(R.layout.fragment_notifications, container, false)
-
-
         return rootView
     }
 
@@ -55,24 +52,21 @@ class NotificationsFragment : BaseFragment(), NotificationItemAdapter.Notificati
 
             checkInternetConnection(
                     action = {
-
-                        model.extractedItems.postValue(mutableMapOf())
                         Timber.d("getNotifications")
-                        model.isRequesting.value = true
+                        notificationsViewModel.isRequesting.value = true
                         showDialogLoading()
-                        model.getNotifications()
-
+                        notificationsViewModel.getNotifications()
                     },
                     onDisconnected = {
                        startActivity(Intent(requireActivity(), NoInternetConnection::class.java))
                     })
         }
 
-        model.hasNextPage.observe(viewLifecycleOwner, Observer {
+        notificationsViewModel.hasNextPage.observe(viewLifecycleOwner, Observer {
             hasNextPage = it
         })
 
-        model.extractedItems.observe(viewLifecycleOwner, Observer {
+        notificationsViewModel.extractedItems.observe(viewLifecycleOwner, Observer {
 
             hideDialogLoading()
 
@@ -87,7 +81,7 @@ class NotificationsFragment : BaseFragment(), NotificationItemAdapter.Notificati
             rv_notifications_fragments.visibility = View.VISIBLE
         })
 
-        model.errorSingleLiveEvent.observe(viewLifecycleOwner, Observer {
+        notificationsViewModel.errorSingleLiveEvent.observe(viewLifecycleOwner, Observer {
             doToast(requireContext(), getString(it))
         })
 
@@ -105,9 +99,9 @@ class NotificationsFragment : BaseFragment(), NotificationItemAdapter.Notificati
                     if (rv_notifications_fragments?.canScrollVertically(1) == false) {
                         if (!hasNextPage)
                             return
-                        if (!model.isRequesting.value!!) {
-                            model.isRequesting.value = true
-                            model.findNextNotifications()
+                        if (!notificationsViewModel.isRequesting.value!!) {
+                            notificationsViewModel.isRequesting.value = true
+                            notificationsViewModel.findNextNotifications()
                         }
                     }
                 }

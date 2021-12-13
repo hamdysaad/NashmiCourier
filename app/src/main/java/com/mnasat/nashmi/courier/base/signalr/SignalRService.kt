@@ -12,6 +12,7 @@ import com.microsoft.signalr.HubConnectionState
 import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.base.signalr.extenstions.initialListener
 import com.mnasat.nashmi.courier.data.remote.ApiUrlsConstants.SOCKET_URL
+import com.mnasat.nashmi.courier.domain.models.responses.IsCourierSuspended
 import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.SOCKET_TAG
@@ -59,6 +60,7 @@ open class SignalRService : KoinComponent {
     }
     val orderHitMap by lazy { PublishSubject.create<JsonObject?>() }
     val orderDecline by lazy { PublishSubject.create<JsonObject?>() }
+    val isCourierSuspended by lazy { MutableSharedFlow<IsCourierSuspended?>(0, extraBufferCapacity = 10) }
     val orderDismissed by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
     val orderedCanceled by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
     val driverChanged by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }

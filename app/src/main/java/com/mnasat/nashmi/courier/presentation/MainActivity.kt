@@ -46,6 +46,7 @@ import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.data_layer.Status.*
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
+import base.shgardi.basestructure.domain.entities.OtherSideLocation
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.image_url.imageOrderingURL
 import base.shgardi.basestructure.intercom.logoutFromIntercom
@@ -59,6 +60,7 @@ import com.google.android.gms.maps.model.LatLng
 import com.google.android.material.navigation.NavigationView
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.isAppInForeground
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.base.socket.recievers.BatteryReceiver
@@ -71,6 +73,7 @@ import com.mnasat.nashmi.courier.domain.models.requests.CheckPhoneNumberWithPass
 import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
+import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.NewestCourierUpdateProfileActivity
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.presentation.addbankaccount.CreateBankAccountActivity
@@ -96,6 +99,7 @@ import com.mnasat.nashmi.courier.presentation.rate.RateActivity
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.settings.SettingsFragment
+import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.Config.GENERAL_CONFIG_TIME
@@ -524,6 +528,15 @@ open class MainActivity : BaseActivity(),
                     .show()
 
         })
+
+        mainActivityViewModel.isSuspended.observe(this, Observer {isCourierSuspended->
+            if (isCourierSuspended?.isSuspend == true) {
+                val intent = Intent(NashmiApplication.context, PendingActivity::class.java)
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                NashmiApplication.context.startActivity(intent)
+            }
+        })
+
     }
 
 
@@ -1105,6 +1118,9 @@ open class MainActivity : BaseActivity(),
         tvCustomToolbarText?.textSize = fontSize
     }
 
+    fun setDelimiterLineVisibility(isVisible : Boolean) {
+        line.isVisible = isVisible
+    }
 
     fun showOrHideToolbar(show: Boolean) {
         appToolbar?.isVisible = show
@@ -1186,15 +1202,16 @@ open class MainActivity : BaseActivity(),
         RateActivity.start(this, order)
     }
 
-    fun navigateToChat(orderId: String) {
+    fun navigateToChat(order: RunningOrdersResponse) {
 
         val chatOtherSideInfo = ChatOtherSideInfo(
-                name = profilePref.getUserInfo().name ?: "",
-                phone = profilePref.getUserInfo().phoneNumber ?: "",
-                userType = UserType.DRIVER
+            name = profilePref.getUserInfo().name ?: "",
+            phone = profilePref.getUserInfo().phoneNumber ?: "",
+            userType = UserType.DRIVER,
+            otherSideLocation = OtherSideLocation(order.dropOffLocation?.latitude?:0.0,order.dropOffLocation?.longitude?:0.0)
         )
-        MultipleOrderPrefs.removeItemFromMap(orderId)
-        ChatActivity.start(this, orderId, chatOtherSideInfo)
+        MultipleOrderPrefs.removeItemFromMap(order.id?:"")
+        ChatActivity.start(this, order.id?:"", chatOtherSideInfo)
 
     }
 

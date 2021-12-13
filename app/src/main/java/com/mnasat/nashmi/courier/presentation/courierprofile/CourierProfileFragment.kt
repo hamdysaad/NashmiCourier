@@ -21,7 +21,7 @@ import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 
-class NewPersonalProfileFragment : BaseFragment<FragmentPersonalProfileNewBinding>() {
+class CourierProfileFragment : BaseFragment<FragmentPersonalProfileNewBinding>() {
     val profilePref by inject<ProfilePref>()
 
     val viewModel by viewModel<NewPersonalProfileViewModel>()
@@ -33,9 +33,9 @@ class NewPersonalProfileFragment : BaseFragment<FragmentPersonalProfileNewBindin
 
         binding.root.layoutDirection = setAppViewDirection()
 
-        binding.newPersonalProfileFragment = this@NewPersonalProfileFragment
-        binding.profilePref = this@NewPersonalProfileFragment.profilePref
-        binding.lifecycleOwner = this@NewPersonalProfileFragment.viewLifecycleOwner
+        binding.courierProfileFragment = this@CourierProfileFragment
+        binding.profilePref = this@CourierProfileFragment.profilePref
+        binding.lifecycleOwner = this@CourierProfileFragment.viewLifecycleOwner
         bindViews()
 
         binding.containerPhoneProfile.setOnClickListener {
@@ -85,7 +85,7 @@ class NewPersonalProfileFragment : BaseFragment<FragmentPersonalProfileNewBindin
       //  binding.tvPhoneNumberChange.text = user.phoneNumber
     }
 
-    val startforResult =
+    val startForResult =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
             if (it.resultCode == Activity.RESULT_OK) {
                 bindViews()
@@ -106,8 +106,14 @@ class NewPersonalProfileFragment : BaseFragment<FragmentPersonalProfileNewBindin
     override fun onResume() {
         super.onResume()
         (activity as MainActivity).setToolbarTitle(getString(R.string.edit_profile))
+        (activity as MainActivity).setDelimiterLineVisibility(false)
         (activity as MainActivity).showOrHideToolbarButtonsButton(false)
 
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        (activity as MainActivity).setDelimiterLineVisibility(true)
     }
 
     fun goBack() {

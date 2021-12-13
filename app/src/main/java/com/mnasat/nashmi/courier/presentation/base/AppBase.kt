@@ -17,6 +17,7 @@ import com.mnasat.nashmi.courier.di.coin.useCasesModule
 import com.mnasat.nashmi.courier.di.coin.useCaseModule
 import com.mnasat.nashmi.courier.di.coin.viewModelModule
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
+import com.mnasat.nashmi.courier.presentation.generalsocketlistener.CourierSuspendEventSingle
 import com.mnasat.nashmi.courier.presentation.utiles.LogoutUtils
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
 import org.koin.android.ext.android.inject

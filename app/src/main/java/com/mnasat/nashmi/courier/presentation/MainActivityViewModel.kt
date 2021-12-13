@@ -1,8 +1,7 @@
 package com.mnasat.nashmi.courier.presentation
 
-import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
+import android.util.Log
+import androidx.lifecycle.*
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
@@ -37,6 +36,7 @@ class MainActivityViewModel(
 
     private var myJob: Job? = null
 
+    val isSuspended = signalRService.isCourierSuspended.asLiveData()
 
     init {
         reconnectSocket()

@@ -15,6 +15,7 @@ import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.ToastUtils
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.jakewharton.rxbinding.view.RxView
@@ -49,7 +50,8 @@ class SettingsFragment : BaseFragment() {
     private  val settingViewModel : SettingViewModel  by viewModel()
     private lateinit var rootView: View
     private var driverAbout: String? = null
-
+    lateinit var dialog : BottomSheetDialog
+     val logoutDialog = LogoutDialog()
     companion object {
         var instance: SettingsFragment? = null
     }
@@ -69,6 +71,11 @@ class SettingsFragment : BaseFragment() {
         super.onViewCreated(view, savedInstanceState)
         root.layoutDirection = setAppViewDirection()
         parseRemoteConfigStaticUrls()
+        logoutDialog.initialize(requireActivity(),object : LogoutDialog.LogoutDialogListener {
+            override fun onLogout() {
+                logout()
+            }
+        })
 
         tv_version_no_setting.text = requireContext().getVersionName()
 
@@ -196,13 +203,8 @@ class SettingsFragment : BaseFragment() {
                 Status.LOADING -> showDialogLoading()
                 Status.SUCCESS -> {
                     if (it.data?.isEmpty() == true) {
-                        LogoutDialog.showDialog(
-                            requireActivity(),
-                            object : LogoutDialog.LogoutDialogListener {
-                                override fun onLogout() {
-                                    logout()
-                                }
-                            })
+                        logoutDialog.showDialog()
+
                     } else
                         Toast.makeText(
                             activity,

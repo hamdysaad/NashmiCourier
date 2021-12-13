@@ -12,6 +12,7 @@ import android.net.Uri
 import android.os.Build
 import android.util.Log
 import androidx.core.app.NotificationCompat
+import androidx.lifecycle.asLiveData
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavDeepLinkBuilder
 import base.shgardi.basestructure.App_base.auth.Auth
@@ -28,6 +29,7 @@ import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.data.local.prefrences.MultipleOrderPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
+import com.mnasat.nashmi.courier.domain.models.responses.IsCourierSuspended
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
 import com.mnasat.nashmi.courier.presentation.models.FloatingButtonObserver
@@ -50,6 +52,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
     val signalRService: SignalRService by inject()
 
     val logoutUtils by inject<LogoutUtils>()
+
 
     override fun handleNotification(context: Context, remoteMessage: ShgardiRemoteMessages) {
         super.handleNotification(context, remoteMessage)
@@ -105,13 +108,14 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
                     remoteMessage.data["message"].toString()
                 Timber.d("notification message ${remoteMessage.data}")
                 Timber.d("message body }")
-                MultipleOrderPrefs.addItemToMap(orderId)
                 base.shgardi.basestructure.presentation.chat.ChatActivity.sendNewMessageFromNotification(
                     context,
                     orderId
                 )
-                if (!getTopActivity(context).equals("base.shgardi.basestructure.presentation.chat.ChatActivity"))
+                if (!getTopActivity(context).equals("base.shgardi.basestructure.presentation.chat.ChatActivity")) {
                     sendNotification(context, remoteMessage)
+                    MultipleOrderPrefs.addItemToMap(orderId)
+                }
             } catch (e: Exception) {
                 e.printStackTrace()
             }
@@ -164,7 +168,6 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
         //ORDER SUSPENDED
         if (remoteMessage.data["notificationType"] == NotificationType.USER_SUSPENDED) {
             try {
-
                 val isSuspended = remoteMessage.data["isSuspended"]?.toBoolean()
                 if (isSuspended == true) {
                     val intent = Intent(NashmiApplication.context, PendingActivity::class.java)

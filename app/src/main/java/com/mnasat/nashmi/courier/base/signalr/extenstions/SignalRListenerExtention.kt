@@ -13,6 +13,8 @@ import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.base.signalr.SocketErrorHandler
 import com.mnasat.nashmi.courier.base.signalr.enums.SocketMethodListener
+import com.mnasat.nashmi.courier.domain.models.responses.IsCourierSuspended
+import com.mnasat.nashmi.courier.presentation.generalsocketlistener.CourierSuspendEventSingle
 import timber.log.Timber
 
 fun SignalRService.initialListener() {
@@ -45,6 +47,7 @@ fun SignalRService.initialListener() {
     OrderRequested()
     BroadcastDriverLocationMobile()
     orderDropOffUpdated()
+    isCourierSuspended()
 }
 
 private fun SignalRService.BroadcastDriverLocationMobile() {
@@ -160,6 +163,20 @@ private fun SignalRService.orderDecline() {
         orderDecline.onNext(it)
     })
 }
+
+private fun SignalRService.isCourierSuspended() {
+    subscribe<JsonObject>(SocketMethodListener.IS_SUSPENDED.method, Action1 {
+        Timber.e("$SOCKET_TAG IS_SUSPENDED listener = $it")
+        try {
+            Gson().fromJson<IsCourierSuspended>(it,IsCourierSuspended::class.java)?.let {
+                isCourierSuspended.tryEmit(it)
+            }
+        } catch (ex: Exception) {
+            ex.printStackTrace()
+        }
+    })
+}
+
 
 private fun SignalRService.orderDismissed() {
     subscribe<Any>(SocketMethodListener.ORDERED_DISMISSED.method, Action1 {
@@ -447,5 +464,6 @@ fun SignalRService.removeAllMethod() {
     remove(SocketMethodListener.USER_ORDER_DELIVERED_CONFIRMATION.method)
     remove(SocketMethodListener.USER_ORDER_PAYMENT_TYPE_UPDATED.method)
     remove(SocketMethodListener.USER_ORDER__PAID_CONFIRMATION.method)
+    remove(SocketMethodListener.IS_SUSPENDED.method)
 
 }

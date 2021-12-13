@@ -15,7 +15,7 @@
 
     <fragment
         android:id="@+id/newPersonalProfileFragment"
-        android:name="com.mnasat.nashmi.courier.presentation.courierprofile.NewPersonalProfileFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.courierprofile.CourierProfileFragment"
         android:label="@string/personal_profile"
         tools:layout="@layout/fragment_personal_profile_new" />
 
