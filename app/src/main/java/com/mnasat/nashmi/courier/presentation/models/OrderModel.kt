@@ -515,7 +515,7 @@ open class OrderModel(
     }
 
     fun checkIfCourierInRangeInFood(activity: AppBaseActivity<*>, callback: (Boolean) -> Unit) {
-        activity.getLocationHandler().builder().addOnSuccess {
+        activity.getLocationBuilder()?.addOnSuccess {
             it ?: return@addOnSuccess
             if (!isDriverInRange(
                     it.latitude,
@@ -529,7 +529,7 @@ open class OrderModel(
                 return@addOnSuccess
             }
             callback(true)
-        }.build()
+        }?.getLocation()
     }
 
     fun getOrderTitle(orderType: Int, mContext: Context?): String? {

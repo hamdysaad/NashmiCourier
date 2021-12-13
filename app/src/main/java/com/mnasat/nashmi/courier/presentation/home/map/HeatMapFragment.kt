@@ -32,9 +32,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
     override val layoutRes: Int
         get() = R.layout.fragment_heat_map
 
-    override fun initUI(savedInstanceState: Bundle?) {
-        initLocation()
-    }
+    override fun initUI(savedInstanceState: Bundle?) {}
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -54,7 +52,11 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
                 map = iMyMap
                 map?.uiSettingsIsRotateGesturesEnabled = false
                 map?.uiSettingsIsCompassEnabled(false)
-                getLocationHandler()?.builder()?.addOnSuccess {
+                getLocationBuilder()?.addOnLoading {
+//                    showDialogLoading()
+                }?.addOnDismissLoading {
+//                    hideDialogLoading()
+                }?.addOnSuccess {
                     currentLatLng = it?.latitude?.let { it1 -> ShgardiLatLng(it1, it.longitude) }
                     animateCameraToMyLocation()
                     addMarker(
@@ -63,7 +65,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
                         R.drawable.ic_shgardi_current_location
                     )
                     it?.let { it1 -> getHeatMapAPI(it1) }
-                }?.build()
+                }?.getLocation()
             }
         })
     }
@@ -172,7 +174,11 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
     }
 
     private fun detectCurrentLocation() {
-        getLocationHandler()?.builder()?.addOnSuccess { location ->
+        getLocationBuilder()?.addOnLoading {
+//            showDialogLoading()
+        }?.addOnDismissLoading {
+//            hideDialogLoading()
+        }?.addOnSuccess { location ->
             location?.let {
                 currentLatLng = ShgardiLatLng(it.latitude, it.longitude)
                 updateMap()
@@ -184,7 +190,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
                 getHeatMapAPI(location)
                 animateCameraToMyLocation()
             }
-        }?.build()
+        }?.getLocation()
     }
 
     private fun getHeatMapAPI(location: Location) {

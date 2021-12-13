@@ -206,10 +206,6 @@ open class MainActivity : BaseActivity(),
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        initLocation()
-        initRequestUpdateLocation()
-
-
         user = profilePref.getUserInfo()
 
         val window = this.window
@@ -419,35 +415,36 @@ open class MainActivity : BaseActivity(),
         Timber.e("checkIfUserActivated")
 
 
-        getLocationHandler().builder().addOnSuccess { currentLatLng ->
+        getLocationBuilder()
+                ?.addOnSuccess { currentLatLng ->
 
-            Timber.e("getCurrentLocation onSuccess : ${currentLatLng.toString()}")
+                    Timber.e("getCurrentLocation onSuccess : ${currentLatLng.toString()}")
 
-            mapOrderDetailsViewModel.currentLocation.postValue(currentLatLng)
-            orderPanelVM.currentLocation.postValue(currentLatLng)
+                    mapOrderDetailsViewModel.currentLocation.postValue(currentLatLng)
+                    orderPanelVM.currentLocation.postValue(currentLatLng)
 
-            if (profilePref.newUserWaitForReview == true) {
-                showWaitingForReviewDialog()
-                orderPanelVM.statusLiveDate.postValue(Resource.success(false))
-                return@addOnSuccess
-            }
+                    if (profilePref.newUserWaitForReview == true) {
+                        showWaitingForReviewDialog()
+                        orderPanelVM.statusLiveDate.postValue(Resource.success(false))
+                        return@addOnSuccess
+                    }
 
-            orderPanelVM.getDriverStatusLD().observe(this) {
+                    orderPanelVM.getDriverStatusLD().observe(this) {
 
-                orderPanelVM.statusLiveDate.postValue(it)
+                        orderPanelVM.statusLiveDate.postValue(it)
 
-                if (it.status != LOADING && it.data == false && profilePref.getUserInfo().isActivated == true && profilePref.newUserWaitForReview == false) {
+                        if (it.status != LOADING && it.data == false && profilePref.getUserInfo().isActivated == true && profilePref.newUserWaitForReview == false) {
 
-                    orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
-                        isOnline = it.data
-                        latitude = currentLatLng?.latitude
-                        longitude = currentLatLng?.longitude
-                    })
-                }
-            }
+                            orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
+                                isOnline = it.data
+                                latitude = currentLatLng?.latitude
+                                longitude = currentLatLng?.longitude
+                            })
+                        }
+                    }
 
-            fetchOrderQueue()
-        }.build()
+                    fetchOrderQueue()
+                }?.getLocation()
 
 
         if (profilePref.oldUserNeedUpdate == false && profilePref.newUserWaitForReview == false && !CompleteProfilePrefs.getStatus().isSeen) {
@@ -497,9 +494,8 @@ open class MainActivity : BaseActivity(),
 
         Timber.e("fetchOrderQueue")
 
-        getLocationHandler()
-                .builder()
-                .addOnSuccess {
+        getLocationBuilder()
+                ?.addOnSuccess {
                     Timber.e("fetchOrderQueue addOnSuccess")
                     if (it == null) {
                         doToast(this, getString(R.string.need_open_location))
@@ -507,7 +503,7 @@ open class MainActivity : BaseActivity(),
                     orderPanelVM.currentLocaton = it
                     val latLng = it.let { it?.latitude?.let { it1 -> LatLng(it1, it.longitude) } }
                     orderPanelVM.getOrderQueue(latLng, filter)
-                }.build()
+                }?.getLocation()
     }
 
     private fun addObserve() {
@@ -673,10 +669,10 @@ open class MainActivity : BaseActivity(),
 
     private fun requestLocationUpdate() {
         Handler(Looper.getMainLooper()).postDelayed({
-            getUpdateLocationHandler().builder().addOnSuccess {
+            getLocationBuilder()?.addOnSuccess {
                 Timber.e("TestingUpdateUpdate ${it?.latitude} ${it?.longitude}")
                 onUpdateLocation(it)
-            }.build()
+            }?.getLocation()
         }, 2000)
     }
 
@@ -745,14 +741,14 @@ open class MainActivity : BaseActivity(),
                 } else
                     showWaitingForReviewDialog()
 
-                getLocationHandler().builder().addOnSuccess { currentLatLng ->
+                getLocationBuilder()?.addOnSuccess { currentLatLng ->
                     Timber.e("userActivatedReceived addOnSuccess")
                     orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
                         isOnline = isActivated
                         latitude = currentLatLng?.latitude
                         longitude = currentLatLng?.longitude
                     })
-                }.build()
+                }?.getLocation()
 
                 if (user.isActivated == true && user.isComplete == true)
                     ivProfilePicture?.visibility = View.INVISIBLE

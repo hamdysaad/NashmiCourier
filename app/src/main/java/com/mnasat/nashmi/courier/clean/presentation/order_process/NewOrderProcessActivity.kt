@@ -249,16 +249,15 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     fun showCurrentToPickup() {
         ClickUtills.canClick {
 
-            getLocationHandler()
-                    .builder()
-                    .addOnError {
+            getLocationBuilder()
+                    ?.addOnError {
                         finish()
                     }
-                    .addOnSuccess {
+                    ?.addOnSuccess {
                         checkInternetConnection {
                             orderModel?.showCurrentToPickup(this, it)
                         }
-                    }.build()
+                    }?.getLocation()
         }
     }
 
@@ -393,23 +392,29 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                                 OrderType.SYSTEM_INTEGRATION_SILENT
                         )
                 ) {
-                    getLocationHandler().builder().addOnSuccess {
-                        it ?: return@addOnSuccess
-                        if (!isDriverInRange(
-                                        it.latitude,
-                                        it.longitude,
-                                        orderModel?.dropOffLocation?.latitude,
-                                        orderModel?.dropOffLocation?.longitude
-                                )
-                        ) {
-                            doToast(
-                                    this@NewOrderProcessActivity,
-                                    getString(R.string.change_status_customer)
-                            )
-                            return@addOnSuccess
-                        }
-                        showConfirmDialogAndInvokeUpdateOrderStatus()
-                    }.build()
+                    getLocationBuilder()
+                            ?.addOnLoading {
+                                showDialogLoading()
+                            }?.addOnDismissLoading {
+                                hideDialogLoading()
+                            }
+                            ?.addOnSuccess {
+                                it ?: return@addOnSuccess
+                                if (!isDriverInRange(
+                                                it.latitude,
+                                                it.longitude,
+                                                orderModel?.dropOffLocation?.latitude,
+                                                orderModel?.dropOffLocation?.longitude
+                                        )
+                                ) {
+                                    doToast(
+                                            this@NewOrderProcessActivity,
+                                            getString(R.string.change_status_customer)
+                                    )
+                                    return@addOnSuccess
+                                }
+                                showConfirmDialogAndInvokeUpdateOrderStatus()
+                            }?.getLocation()
                     return
                 }
                 showConfirmDialogAndInvokeUpdateOrderStatus()

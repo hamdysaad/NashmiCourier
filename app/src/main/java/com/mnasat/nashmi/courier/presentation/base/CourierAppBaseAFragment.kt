@@ -4,6 +4,7 @@ import androidx.databinding.ViewDataBinding
 import base.shgardi.basestructure.App_base.AppBaseFragment
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import timber.log.Timber
 
 abstract class CourierAppBaseAFragment<T : ViewDataBinding> : AppBaseFragment<T>() {
 
@@ -40,6 +41,11 @@ abstract class CourierAppBaseAFragment<T : ViewDataBinding> : AppBaseFragment<T>
         hideDialogLoading()
         hideKeyboard()
         super.onDestroy()
+    }
+
+    override fun initLocation() {
+        Timber.e("initLocation")
+        super.initLocation()
     }
 
 }

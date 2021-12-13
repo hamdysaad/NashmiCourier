@@ -53,7 +53,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        initCurrentLocation()
+        initCurrentLocationObserve()
 
         initSwitchBtn()
 
@@ -70,7 +70,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         binding.fragment = this
     }
 
-    private fun initCurrentLocation() {
+    private fun initCurrentLocationObserve() {
         orderPanelVM.currentLocation.observe(viewLifecycleOwner) { location ->
             currentLatLng = location
         }

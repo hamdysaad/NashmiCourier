@@ -559,7 +559,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
 
     private fun sendLocation() {
         try {
-            getLocationHandler()?.builder()?.addOnSuccess {
+            getLocationBuilder()?.addOnSuccess {
                 it ?: return@addOnSuccess
                 val messageRequest = MessageRequest()
                 messageRequest.orderId = orderDetails?.id
@@ -568,7 +568,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
                 messageRequest.location?.longitude = it.longitude
                 chatViewModel.sendMessage(messageRequest)
                 include_order_chat_actions.visibility = View.GONE
-            }?.build()
+            }?.getLocation()
 
         } catch (e: Exception) {
         }

@@ -17,9 +17,8 @@ object MapHandler {
             orderModel: OrderModel?
     ) {
         try {
-            activity.getLocationHandler()
-                    .builder()
-                    .addOnSuccess { location ->
+            activity.getLocationBuilder()
+                    ?.addOnSuccess { location ->
 
                         location ?: return@addOnSuccess
                         val myLatLng = ShgardiLatLng(
@@ -79,7 +78,7 @@ object MapHandler {
                         }
 
                         //map?.setCameraPosition(arrayListOf(myLatLng, pickupLatLng, dropOffLatLng), true)
-                    }.build()
+                    }?.getLocation()
         } catch (e: Exception) {
             e.printStackTrace()
         }

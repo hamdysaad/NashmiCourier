@@ -62,13 +62,13 @@ class AcceptOrderFragment : BaseFragment() {
     }
 
     private fun getCourierCurrentLocation() {
-        getLocationHandler()?.builder()?.addOnError{
+        getLocationBuilder()?.addOnError{
             dismissOrderView()
         }?.addOnSuccess {  location ->
             location ?: dismissOrderView()
             val currentLocation = ShgardiLatLng(location?.latitude ?: 0.0, location?.longitude?:0.0)
             currentLatLng = currentLocation
-        }?.build()
+        }?.getLocation()
     }
 
     private fun listenClicksListeners() {
@@ -327,11 +327,11 @@ class AcceptOrderFragment : BaseFragment() {
 
 
     private fun detectCurrentLocation() {
-        getLocationHandler()?.builder()?.addOnSuccess { location ->
+        getLocationBuilder()?.addOnSuccess { location ->
             location?.let {
                 currentLatLng = ShgardiLatLng(it.latitude, it.longitude)
             }
-        }?.build()
+        }?.getLocation()
     }
 
     private fun acceptOrder() {

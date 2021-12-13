@@ -8,6 +8,7 @@ import base.shgardi.basestructure.localization.LocaleHelper
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.utiles.checkInternet
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import timber.log.Timber
 
 abstract class CourierAppBaseActivity<T : ViewDataBinding> : AppBaseThemeActivity<T>() {
 
@@ -33,6 +34,11 @@ abstract class CourierAppBaseActivity<T : ViewDataBinding> : AppBaseThemeActivit
 
     override fun attachBase(base: Context?): Context? {
         return LocaleHelper.onAttach(base, AppCompatDelegate.getDefaultNightMode())
+    }
+
+    override fun initLocation() {
+        Timber.e("initLocation")
+        super.initLocation()
     }
 
 }

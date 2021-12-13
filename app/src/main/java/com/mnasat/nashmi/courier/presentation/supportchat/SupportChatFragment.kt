@@ -401,7 +401,7 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
 
     private fun sendCurrentLocation() {
         try {
-            getLocationHandler()?.builder()?.addOnSuccess {
+            getLocationBuilder()?.addOnSuccess {
                 it ?: return@addOnSuccess
                 val request = SendMessageRequest()
                 request.chatSessionId = sessionInfo.id
@@ -410,7 +410,7 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
                 request.location!!.longitude = it.longitude
                 showDialogLoading()
                 socketViewModel.sendMessage(request)
-            }?.build()
+            }?.getLocation()
         } catch (e: Exception) {
 
         }
