@@ -47,10 +47,16 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
             childFragmentManager.findFragmentById(R.id.fragmentMapHomeFragment) as? ShgardiMapFragment
         mapFragment?.getMapAsync(object : ShgardiOnMapReadyCallback {
             override fun onMapReady(iMyMap: IShgardiMap) {
+                if(isAdded.not()) return
+
                 map = iMyMap
                 map?.uiSettingsIsRotateGesturesEnabled = false
                 map?.uiSettingsIsCompassEnabled(false)
-                getCurrentLocation {
+                getLocationBuilder()?.addOnLoading {
+//                    showDialogLoading()
+                }?.addOnDismissLoading {
+//                    hideDialogLoading()
+                }?.addOnSuccess {
                     currentLatLng = it?.latitude?.let { it1 -> ShgardiLatLng(it1, it.longitude) }
                     animateCameraToMyLocation()
                     addMarker(
@@ -59,7 +65,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
                         R.drawable.ic_shgardi_current_location
                     )
                     it?.let { it1 -> getHeatMapAPI(it1) }
-                }
+                }?.getLocation()
             }
         })
     }
@@ -168,7 +174,11 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
     }
 
     private fun detectCurrentLocation() {
-        getCurrentLocation { location ->
+        getLocationBuilder()?.addOnLoading {
+//            showDialogLoading()
+        }?.addOnDismissLoading {
+//            hideDialogLoading()
+        }?.addOnSuccess { location ->
             location?.let {
                 currentLatLng = ShgardiLatLng(it.latitude, it.longitude)
                 updateMap()
@@ -180,7 +190,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
                 getHeatMapAPI(location)
                 animateCameraToMyLocation()
             }
-        }
+        }?.getLocation()
     }
 
     private fun getHeatMapAPI(location: Location) {

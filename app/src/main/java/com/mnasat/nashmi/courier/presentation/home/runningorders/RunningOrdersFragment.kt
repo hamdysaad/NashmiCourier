@@ -129,8 +129,8 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
         }
         orders.clear()
         displayNoRunningOrders(false)
-        orders.addAll(currentOrders?.toMutableList()!!)
-        adapter.notifyDataSetChanged()
+        orders.addAll(currentOrders?.toMutableList() ?: emptyList())
+        initAdapter()
     }
 
     private fun getRunningOrders() {
@@ -153,7 +153,6 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
             )
             val rvRecent = rvRunningOrders as AnimatedRecyclerView
             rvRecent.adapter = adapter
-            adapter.notifyDataSetChanged()
             rvRecent.scheduleLayoutAnimation()
         } catch (e: Exception) {
 

@@ -7,6 +7,7 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.distinctUntilChanged
 import com.mnasat.nashmi.courier.presentation.utiles.SingleLiveEvent
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
+import timber.log.Timber
 
 class EventLiveDataSingle private constructor(val context: Context, val updateDriverLocationSingle: UpdateDriverLocationSingle) {
 
@@ -37,6 +38,10 @@ class EventLiveDataSingle private constructor(val context: Context, val updateDr
 
     }
 
+    val onLocationObserver = Observer<Location?> {
+        Timber.e(" updateLocationLD.observeForever location : ${it.toString()}")
+        updateDriverLocationSingle.onDriverLocationChange(it)
+    }
 
     init {
         registerObservers()
@@ -59,6 +64,8 @@ class EventLiveDataSingle private constructor(val context: Context, val updateDr
 
     //on background state
     fun unRegisterObservers() {
+
+        updateLocationLD.removeObserver(onLocationObserver)
         eventLiveData.removeObserver(eventLiveDataObserver)
         dispatchedOrderLD.removeObserver(dispatchedOrderObserver)
         orderDeliveredLD.removeObserver(orderDeliveredObserver)
@@ -66,6 +73,8 @@ class EventLiveDataSingle private constructor(val context: Context, val updateDr
     }
 
     fun updateLocation(location: Location?) {
+
+        Timber.e("updateLocation location : ${location.toString()}")
 
         location?.let { updateLocationLD.postValue(it) }
     }

@@ -20,11 +20,8 @@ import com.mnasat.nashmi.courier.presentation.utiles.SingleLiveEvent
 import com.mnasat.nashmi.courier.presentation.utiles.isInternetConnected
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
 import org.koin.core.KoinComponent
 import org.koin.core.inject
 import timber.log.Timber
@@ -51,14 +48,14 @@ open class SignalRService : KoinComponent {
     val storePickupConfirmation by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
     val StoreNotConfirmedPickup by lazy {
         MutableSharedFlow<JsonObject?>(
-            0,
-            extraBufferCapacity = 10
+                0,
+                extraBufferCapacity = 10
         )
     }
     val orderStatusUpdated by lazy {
         MutableSharedFlow<Resource<OrderModel?>>(
-            0,
-            extraBufferCapacity = 10
+                0,
+                extraBufferCapacity = 10
         )
     }
     val orderHitMap by lazy { PublishSubject.create<JsonObject?>() }
@@ -71,8 +68,8 @@ open class SignalRService : KoinComponent {
     val orderDropOffUpdated by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
     val invoiceIssued by lazy {
         MutableSharedFlow<Resource<JsonObject?>>(
-            0,
-            extraBufferCapacity = 10
+                0,
+                extraBufferCapacity = 10
         )
     }
     val invoiceIssuedUpdated by lazy { PublishSubject.create<JsonObject?>() }
@@ -84,32 +81,32 @@ open class SignalRService : KoinComponent {
     val addToOrderQueue by lazy { MutableSharedFlow<OrderModel?>(0, extraBufferCapacity = 10) }
     val addToHitMap by lazy {
         MutableSharedFlow<MutableMap<String, LatLng>?>(
-            0,
-            extraBufferCapacity = 10
+                0,
+                extraBufferCapacity = 10
         )
     }
     val driverAcceptedOrder by lazy {
         MutableSharedFlow<Resource<Boolean?>>(
-            0,
-            extraBufferCapacity = 10
+                0,
+                extraBufferCapacity = 10
         )
     }
     val userOrderDeliveredConfirmation by lazy {
         MutableSharedFlow<JsonObject?>(
-            0,
-            extraBufferCapacity = 10
+                0,
+                extraBufferCapacity = 10
         )
     }
     val userOrderPaymentTypeUpdated by lazy {
         MutableSharedFlow<JsonObject?>(
-            0,
-            extraBufferCapacity = 10
+                0,
+                extraBufferCapacity = 10
         )
     }
     val userOrderPaidConfirmation by lazy {
         MutableSharedFlow<JsonObject?>(
-            0,
-            extraBufferCapacity = 10
+                0,
+                extraBufferCapacity = 10
         )
     }
     val socketErrorHandler by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
@@ -151,10 +148,10 @@ open class SignalRService : KoinComponent {
 
     @Synchronized
     fun invokeMethod(
-        event: String,
-        parameters: Any,
-        onSuccess: () -> Unit,
-        onError: (String?) -> Unit
+            event: String,
+            parameters: Any,
+            onSuccess: () -> Unit,
+            onError: (String?) -> Unit
     ) {
 
         Timber.e("invokeing... Method $event parameter : ${Gson().toJson(parameters)}")
@@ -162,50 +159,53 @@ open class SignalRService : KoinComponent {
         soketError = null
 
         runBlocking(Dispatchers.IO) {
-            GlobalScope.launch(Dispatchers.IO) {
-                if (hubConnection?.connectionState == HubConnectionState.DISCONNECTED)
-                    return@launch
 
-                hubConnection?.invoke(event, parameters)?.doOnComplete {
-                    onSuccess.invoke()
-                }?.doOnError {
-                    onError.invoke(
-                        Gson().fromJson(
-                            soketError,
-                            base.shgardi.basestructure.base.utiles.signalR.SocketErrorHandler::class.java
-                        )?.message
-                    )
-                }?.subscribe()
+            CoroutineScope(Dispatchers.IO).launch {
+                try {
 
-                if (isObjectNotReference(soketError)) {
+                    if (hubConnection?.connectionState == HubConnectionState.DISCONNECTED)
+                        return@launch
 
-                    onError.invoke(
-                        Gson().fromJson(
-                            soketError,
-                            SocketErrorHandler::class.java
-                        )?.message
-                    )
-                    return@launch
-                }
+                    hubConnection?.invoke(event, parameters)
+                            ?.doOnComplete {
+                                onSuccess.invoke()
+                            }
+                            ?.doOnError {
+                                onError.invoke(Gson().fromJson(soketError, base.shgardi.basestructure.base.utiles.signalR.SocketErrorHandler::class.java)?.message)
+                            }
+                            ?.subscribe()
 
-                if (!isConnected() || isUnauthorized(soketError)) {
-                    refreshToken(
-                        onSuccess = {
-                            GlobalScope.launch(Dispatchers.IO) { openSocket() }
-                        },
-                        onFailed = {
-                            onError.invoke(
+                    if (isObjectNotReference(soketError)) {
+
+                        onError.invoke(
                                 Gson().fromJson(
-                                    soketError,
-                                    SocketErrorHandler::class.java
+                                        soketError,
+                                        SocketErrorHandler::class.java
                                 )?.message
-                            )
-                        }
-                    )
-                    return@launch
+                        )
+                        return@launch
+                    }
+
+                    if (!isConnected() || isUnauthorized(soketError)) {
+                        refreshToken(
+                                onSuccess = {
+                                    GlobalScope.launch(Dispatchers.IO) { openSocket() }
+                                },
+                                onFailed = {
+                                    onError.invoke(
+                                            Gson().fromJson(
+                                                    soketError,
+                                                    SocketErrorHandler::class.java
+                                            )?.message
+                                    )
+                                }
+                        )
+                        return@launch
+                    }
+                } catch (ex: Exception) {
+                    ex.printStackTrace()
+                    onError.invoke(null)
                 }
-
-
             }
         }
 
@@ -230,9 +230,9 @@ open class SignalRService : KoinComponent {
 
         try {
             hubConnection = HubConnectionBuilder.create(getSocketUrl())
-                .withAccessTokenProvider(Single.just(auth.getAccessToken()))
-                .shouldSkipNegotiate(true)
-                .build()
+                    .withAccessTokenProvider(Single.just(auth.getAccessToken()))
+                    .shouldSkipNegotiate(true)
+                    .build()
 
 
             listenMethods()
@@ -286,9 +286,9 @@ open class SignalRService : KoinComponent {
             if (it?.message?.contains("401 Unauthorized") == true /*|| it?.message?.contains("transport") == true*/) {
                 Timber.e("401")
                 refreshToken(
-                    onSuccess = {
-                        GlobalScope.launch(Dispatchers.IO) { openSocket(count) }
-                    })
+                        onSuccess = {
+                            GlobalScope.launch(Dispatchers.IO) { openSocket(count) }
+                        })
 
             } else GlobalScope.launch(Dispatchers.IO) { openSocket(count) }
         } catch (ex: java.lang.Exception) {
@@ -307,11 +307,11 @@ open class SignalRService : KoinComponent {
 
     @Synchronized
     fun invokeMethod(
-        event: String,
-        parameters: Any,
-        onSuccess: () -> Unit,
-        onError: (String?) -> Unit,
-        count: Int = 0
+            event: String,
+            parameters: Any,
+            onSuccess: () -> Unit,
+            onError: (String?) -> Unit,
+            count: Int = 0
     ) {
 
         Timber.e("invokeing... Method $event parameter : ${Gson().toJson(parameters)}")
@@ -334,11 +334,11 @@ open class SignalRService : KoinComponent {
 
                     if (!isInvokeError()) {
                         Timber.e(
-                            "$SOCKET_TAG invoke Successfully : $event parameter : ${
-                                Gson().toJson(
-                                    parameters
-                                )
-                            }"
+                                "$SOCKET_TAG invoke Successfully : $event parameter : ${
+                                    Gson().toJson(
+                                            parameters
+                                    )
+                                }"
                         )
                         onSuccess.invoke()
                         return@launch
@@ -347,10 +347,10 @@ open class SignalRService : KoinComponent {
 
                         if (count > 10) {
                             onError.invoke(
-                                Gson().fromJson(
-                                    soketError,
-                                    SocketErrorHandler::class.java
-                                )?.message
+                                    Gson().fromJson(
+                                            soketError,
+                                            SocketErrorHandler::class.java
+                                    )?.message
                             )
                             return@launch
                         }
@@ -364,18 +364,18 @@ open class SignalRService : KoinComponent {
 
                         if (!isConnected() || isUnauthorized(soketError)) {
                             refreshToken(
-                                onSuccess = {
-                                    GlobalScope.launch(Dispatchers.IO) { openSocket() }
-                                    invokeMethod(event, parameters, onSuccess, onError, count + 1)
-                                },
-                                onFailed = {
-                                    onError.invoke(
-                                        Gson().fromJson(
-                                            soketError,
-                                            SocketErrorHandler::class.java
-                                        )?.message
-                                    )
-                                }
+                                    onSuccess = {
+                                        GlobalScope.launch(Dispatchers.IO) { openSocket() }
+                                        invokeMethod(event, parameters, onSuccess, onError, count + 1)
+                                    },
+                                    onFailed = {
+                                        onError.invoke(
+                                                Gson().fromJson(
+                                                        soketError,
+                                                        SocketErrorHandler::class.java
+                                                )?.message
+                                        )
+                                    }
                             )
                             return@launch
                         }

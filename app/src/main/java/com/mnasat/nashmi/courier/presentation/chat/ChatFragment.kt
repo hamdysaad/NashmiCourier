@@ -122,6 +122,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         //   alreadyShown = false
+        initLocation()
         val orderID = arguments?.getString(ORDER_ID)
         if (orderID.isNullOrEmpty()) {
             showOrderNotFoundError()
@@ -558,8 +559,8 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
 
     private fun sendLocation() {
         try {
-            getCurrentLocation {
-                it ?: return@getCurrentLocation
+            getLocationBuilder()?.addOnSuccess {
+                it ?: return@addOnSuccess
                 val messageRequest = MessageRequest()
                 messageRequest.orderId = orderDetails?.id
                 messageRequest.type = MessageResponse.LOCATION
@@ -567,7 +568,7 @@ class ChatFragment : BaseFragment(), MessageAdapter.ChatImageClickListener {
                 messageRequest.location?.longitude = it.longitude
                 chatViewModel.sendMessage(messageRequest)
                 include_order_chat_actions.visibility = View.GONE
-            }
+            }?.getLocation()
 
         } catch (e: Exception) {
         }

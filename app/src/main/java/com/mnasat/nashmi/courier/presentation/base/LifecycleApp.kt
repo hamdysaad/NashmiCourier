@@ -5,6 +5,8 @@ import android.app.Application
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import base.shgardi.basestructure.App_base.AppBaseActivity
+import com.mnasat.nashmi.courier.presentation.MainActivity
 import org.koin.android.ext.android.inject
 import timber.log.Timber
 import java.util.concurrent.atomic.AtomicBoolean
@@ -18,16 +20,13 @@ open class LifecycleApp : AppBase(), Application.ActivityLifecycleCallbacks {
 
 
     fun onEnterForeground() {
-
         Timber.e("onEnterForeground")
-
         eventLiveDataSingle.registerObservers()
     }
 
     fun onEnterBackground() {
 
         Timber.e("onEnterBackground")
-
 
         eventLiveDataSingle.unRegisterObservers()
     }
@@ -51,6 +50,7 @@ open class LifecycleApp : AppBase(), Application.ActivityLifecycleCallbacks {
         if (applicationBackgrounded.get()) {
             onEnterForeground()
             applicationBackgrounded.set(false)
+
         }
     }
 
@@ -60,8 +60,12 @@ open class LifecycleApp : AppBase(), Application.ActivityLifecycleCallbacks {
     }
 
     override fun onActivityPaused(activity: Activity) {
-        mCurrentActivity = null
-        determineBackgroundStatus()
+
+        try {
+            mCurrentActivity = null
+            determineBackgroundStatus()
+        }catch (ex : Exception){}
+
     }
 
     override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {

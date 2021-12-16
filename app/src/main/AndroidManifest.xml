@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     package="com.mnasat.nashmi.courier">
 
+    <uses-permission android:name="com.huawei.permission.SECURITY_DIAGNOSE" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
@@ -69,7 +70,6 @@
         <activity
             android:name=".presentation.rate.RateActivity"
             android:exported="true" />
-        <activity android:name=".presentation.invoiceorder.OrderDetailsActivity" />
         <activity android:name=".presentation.invoiceorder.OrderDetailsRunningActivity" />
         <activity android:name="base.shgardi.basestructure.presentation.chat.ChatActivity" />
         <activity
@@ -181,9 +181,6 @@
         <activity android:name=".presentation.forceupdate.ForceUpdateActivity" />
         <activity android:name=".presentation.wallettransactions.TransactionDetailsActivity" />
         <activity android:name=".presentation.supportchat.SupportChatActivity" />
-        <activity
-            android:name=".presentation.issueinvoice.IssueInvoiceActivity"
-            android:theme="@style/Theme_AppCompat_Translucent" /> <!-- android:launchMode="singleInstance" -->
         <activity android:name=".presentation.authentications.ChangePasswordActivity" />
         <activity android:name=".presentation.completeprofile.NewestCourierCompleteProfileActivity" />
         <activity android:name=".presentation.authentications.login.CourierLoginWithPhoneActivity" />

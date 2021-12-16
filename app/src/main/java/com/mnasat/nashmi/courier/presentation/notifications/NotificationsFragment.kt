@@ -22,8 +22,7 @@ import kotlinx.coroutines.launch
 import timber.log.Timber
 
 
-class NotificationsFragment : BaseFragment(),
-        NotificationItemAdapter.NotificationsItemClickListener {
+class NotificationsFragment : BaseFragment(), NotificationItemAdapter.NotificationsItemClickListener {
 
 
     private var mainActivity: MainActivity? = null

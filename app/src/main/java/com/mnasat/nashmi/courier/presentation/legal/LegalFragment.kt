@@ -12,6 +12,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.fragment_legal.*
 import org.json.JSONObject
+import timber.log.Timber
 import java.util.*
 
 
@@ -55,6 +56,7 @@ class LegalFragment : Fragment(), View.OnClickListener {
             }
 
             tvLocationInformation -> {
+                Timber.e("driverAbout : $driverAbout")
                 if (NetworkingUtils.isNetworkConnected) {
                     openWebViewActivity(
                         driverAbout,
@@ -91,6 +93,9 @@ class LegalFragment : Fragment(), View.OnClickListener {
 
     private fun parseRemoteConfigStaticUrls() {
         val staticUrlsString = remoteConfig?.getString(STATIC_URLS) ?: return
+
+        Timber.e("staticUrlsString : $staticUrlsString")
+
         val staticUrlsJsonObject = JSONObject(staticUrlsString)
         when {
             Locale.getDefault().language == "ar" -> {

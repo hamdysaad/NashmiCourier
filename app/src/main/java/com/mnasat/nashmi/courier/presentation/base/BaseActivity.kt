@@ -65,9 +65,5 @@ open class BaseActivity : CourierAppBaseActivity<ViewDataBinding>() {
     }
 
 
-    override fun getCurrentLocation(onDenyCallback: (() -> Unit)?, callback: (Location?) -> Unit) {
-        super.getCurrentLocation(onDenyCallback, callback)
-    }
-
 
 }
