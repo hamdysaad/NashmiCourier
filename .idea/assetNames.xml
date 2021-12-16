@@ -49,7 +49,12 @@
         <entry key="icon_awesome_check_circle_1" value="ic_primary_dimmed" />
         <entry key="icon_awesome_play_circle" value="open_bank_account_tutorial" />
         <entry key="icon_awesome_th_list" value="ic_orders_panel" />
+        <entry key="icon_feather_edit_2-1" value="icon_edit" />
+        <entry key="icon_feather_repeat-1" value="icon_feather_repeat_1" />
+        <entry key="icon_ionic_ios_camera-1" value="icon_ionic_ios_camera_1" />
         <entry key="icon_ionic_md_add_circle_outline" value="ic_add_bank_account" />
+        <entry key="icon_ionic_md_close" value="icon_edit_close" />
+        <entry key="icon_ionic_md_close-1" value="icon_ionic_md_close_1" />
         <entry key="line_59" value="gray_line" />
         <entry key="mask_group_3" value="ic_user_avater" />
         <entry key="path_9417" value="ic_signup_user" />

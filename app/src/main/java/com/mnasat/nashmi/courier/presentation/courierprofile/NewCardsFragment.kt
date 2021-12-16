@@ -1,8 +1,14 @@
 package com.mnasat.nashmi.courier.presentation.courierprofile
 
+import android.animation.ObjectAnimator
+import android.graphics.Path
 import android.os.Bundle
+import android.view.View
+import android.view.animation.AccelerateInterpolator
+import android.view.animation.PathInterpolator
 import base.shgardi.basestructure.base.BaseFragment
 import base.shgardi.basestructure.base.authentication.ProfilePref
+import base.shgardi.basestructure.utils.openPickupImageDialog
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentNewCardsBinding
 import com.mnasat.nashmi.courier.presentation.MainActivity
@@ -21,6 +27,17 @@ class NewCardsFragment : BaseFragment<FragmentNewCardsBinding>() {
         setImage(profilePref.getUserInfo().natilonalityWithProfileImage, binding.ivPhotoWithId, requireContext())
 
         setImage(profilePref.getUserInfo().vehicleRegistrationImageURL, binding.ivVehicleRegisteration, requireContext())
+
+
+        binding.ivEditIDCard.setOnClickListener {
+            binding.IDUpdateGroup.visibility = View.VISIBLE
+            binding.ivEditIDCard.visibility = View.GONE
+        }
+
+        binding.ivEditedIdCard.setOnClickListener {
+
+        }
+
     }
 
     override val layoutRes: Int
