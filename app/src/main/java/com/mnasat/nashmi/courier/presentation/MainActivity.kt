@@ -1422,6 +1422,14 @@ open class MainActivity : BaseActivity(),
         }
     }
 
+    fun getHeaderContainer(): View? {
+        return headerContainer
+    }
+
+    fun getHeaderContent(): View? {
+        return cl_custom_header_main
+    }
+
     companion object {
 
         var isFcmSent = false
