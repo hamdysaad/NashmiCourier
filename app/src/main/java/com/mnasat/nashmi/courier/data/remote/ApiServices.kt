@@ -244,5 +244,12 @@ interface ApiServices {
     @GET(ApiUrlsConstants.DRIVER_STATE)
     fun getRunningOrderDetailsAsync(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): LiveData<ApiResponse<FinalOrderDet?>>
 
+    
+    @Multipart
+    @PUT("/identity/api/2.1/Account/Driver/Profile")
+    fun updateCourierDocumentsAsync(
+        @Body documents : Map<String,RequestBody>
+    ):  Deferred<BaseResponse<UpdateDocumentResponse?>>
+
 
 }

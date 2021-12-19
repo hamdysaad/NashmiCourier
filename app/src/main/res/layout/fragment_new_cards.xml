@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
@@ -9,234 +10,209 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginTop="45dp"
         android:orientation="vertical">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <include
+            android:id="@+id/toolbar"
+            layout="@layout/edit_document_toolbar" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_documents"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:paddingBottom="5dp">
-
-            <TextView
-                android:id="@+id/idCardTitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="start"
-                android:layout_marginStart="25dp"
-                android:layout_marginTop="20dp"
-                android:text="@string/id_card"
-                android:textColor="@color/black"
-                android:textSize="18sp"
-                android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <ImageView
-                android:id="@+id/ivEditIDCard"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="end"
-                android:layout_marginEnd="@dimen/_15sdp"
-                android:layout_marginBottom="3dp"
-                android:background="@drawable/white_cornered_bg"
-                android:elevation="5dp"
-                android:padding="5dp"
-                android:src="@drawable/icon_edit"
-                app:layout_constraintBottom_toBottomOf="@+id/idCardTitle"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/idCardTitle" />
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_margin="25dp"
-            android:animateLayoutChanges="true"
-            android:background="@drawable/white_cornered_bg_10dp"
-            android:gravity="center"
-            android:padding="10dp">
+            android:layout_height="match_parent"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:itemCount="4"
+            tools:listitem="@layout/courier_document_item" />
 
 
-            <androidx.appcompat.widget.AppCompatImageView
-                android:id="@+id/ivIdCard"
-                android:layout_width="0dp"
-                android:layout_height="75dp"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginTop="10dp"
-                android:layout_marginBottom="10dp"
-                android:maxWidth="@dimen/_150sdp"
-                android:scaleType="fitXY"
-                app:layout_constraintEnd_toStartOf="@+id/arrow"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintWidth_percent="0.4"
-                app:srcCompat="@drawable/ic_id_place_holder_front" />
-
-            <androidx.appcompat.widget.AppCompatImageView
-                android:id="@+id/arrow"
-                android:layout_width="wrap_content"
-                android:layout_height="27dp"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginStart="@dimen/_15sdp"
-                android:layout_marginBottom="10dp"
-                android:tint="@color/taupe_gray"
-                android:visibility="visible"
-                app:layout_constraintBottom_toBottomOf="@+id/ivIdCard"
-                app:layout_constraintEnd_toStartOf="@+id/ivEditedIdCard"
-                app:layout_constraintStart_toEndOf="@+id/ivIdCard"
-                app:layout_constraintTop_toTopOf="@+id/ivIdCard"
-                app:srcCompat="@drawable/ic_back_ar" />
-
-            <androidx.appcompat.widget.AppCompatImageView
-                android:id="@+id/ivEditedIdCard"
-                android:layout_width="0dp"
-                android:layout_height="75dp"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginStart="@dimen/_15sdp"
-                android:layout_marginBottom="10dp"
-                android:background="@drawable/gray1_border_bg"
-                android:scaleType="fitXY"
-                android:visibility="visible"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@+id/arrow"
-                app:layout_constraintTop_toTopOf="@+id/ivIdCard" />
-
-            <androidx.appcompat.widget.AppCompatImageView
-                android:id="@+id/ivCameraEditedIdCard"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginStart="@dimen/_15sdp"
-                android:background="@drawable/gray_border_bg"
-                android:src="@drawable/ic_camera"
-                android:tint="@color/color_orange1"
-                android:visibility="visible"
-                app:layout_constraintBottom_toBottomOf="@+id/ivIdCard"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@+id/arrow"
-                app:layout_constraintTop_toTopOf="@+id/ivIdCard" />
-
-            <TextView
-                android:id="@+id/update_text"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/update_btn"
-                app:layout_constraintEnd_toEndOf="@+id/ivEditedIdCard"
-                app:layout_constraintStart_toStartOf="@+id/ivEditedIdCard"
-                app:layout_constraintTop_toBottomOf="@+id/ivEditedIdCard" />
-
-            <ImageView
-                android:id="@+id/close_id_edit"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/orange_border_bg"
-                android:elevation="5dp"
-                android:padding="5dp"
-                android:visibility="gone"
-                android:src="@drawable/icon_edit_close"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <androidx.constraintlayout.widget.Group
-                android:id="@+id/ID_update_group"
-                android:visibility="gone"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                app:constraint_referenced_ids="arrow,ivCameraEditedIdCard,update_text,ivEditedIdCard" />
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
+        <!--        <androidx.constraintlayout.widget.ConstraintLayout-->
+        <!--            android:layout_width="match_parent"-->
+        <!--            android:layout_height="wrap_content"-->
+        <!--            android:layout_margin="25dp"-->
+        <!--            android:animateLayoutChanges="true"-->
+        <!--            android:background="@drawable/white_cornered_bg_10dp"-->
+        <!--            android:gravity="center"-->
+        <!--            android:padding="10dp">-->
 
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="start"
-            android:layout_marginStart="25dp"
-            android:text="@string/driving_liscence"
-            android:textColor="@color/black"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:visibility="visible" />
+        <!--            <androidx.appcompat.widget.AppCompatImageView-->
+        <!--                android:id="@+id/ivIdCard"-->
+        <!--                android:layout_width="0dp"-->
+        <!--                android:layout_height="75dp"-->
+        <!--                android:layout_gravity="center_horizontal"-->
+        <!--                android:layout_marginTop="10dp"-->
+        <!--                android:layout_marginBottom="10dp"-->
+        <!--                android:maxWidth="@dimen/_150sdp"-->
+        <!--                android:scaleType="fitXY"-->
+        <!--                app:layout_constraintEnd_toStartOf="@+id/arrow"-->
+        <!--                app:layout_constraintStart_toStartOf="parent"-->
+        <!--                app:layout_constraintTop_toTopOf="parent"-->
+        <!--                app:layout_constraintWidth_percent="0.4"-->
+        <!--                app:srcCompat="@drawable/ic_id_place_holder_front" />-->
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_margin="25dp"
-            android:background="@drawable/white_cornered_bg_10dp"
-            android:orientation="vertical"
-            android:visibility="visible">
+        <!--            <androidx.appcompat.widget.AppCompatImageView-->
+        <!--                android:id="@+id/arrow"-->
+        <!--                android:layout_width="wrap_content"-->
+        <!--                android:layout_height="27dp"-->
+        <!--                android:layout_gravity="center_horizontal"-->
+        <!--                android:layout_marginStart="@dimen/_15sdp"-->
+        <!--                android:layout_marginBottom="10dp"-->
+        <!--                android:tint="@color/taupe_gray"-->
+        <!--                android:visibility="visible"-->
+        <!--                app:layout_constraintBottom_toBottomOf="@+id/ivIdCard"-->
+        <!--                app:layout_constraintEnd_toStartOf="@+id/ivEditedIdCard"-->
+        <!--                app:layout_constraintStart_toEndOf="@+id/ivIdCard"-->
+        <!--                app:layout_constraintTop_toTopOf="@+id/ivIdCard"-->
+        <!--                app:srcCompat="@drawable/ic_back_ar" />-->
+
+        <!--            <androidx.appcompat.widget.AppCompatImageView-->
+        <!--                android:id="@+id/ivEditedIdCard"-->
+        <!--                android:layout_width="0dp"-->
+        <!--                android:layout_height="75dp"-->
+        <!--                android:layout_gravity="center_horizontal"-->
+        <!--                android:layout_marginStart="@dimen/_15sdp"-->
+        <!--                android:layout_marginBottom="10dp"-->
+        <!--                android:background="@drawable/gray1_border_bg"-->
+        <!--                android:scaleType="fitXY"-->
+        <!--                android:visibility="visible"-->
+        <!--                app:layout_constraintEnd_toEndOf="parent"-->
+        <!--                app:layout_constraintStart_toEndOf="@+id/arrow"-->
+        <!--                app:layout_constraintTop_toTopOf="@+id/ivIdCard" />-->
+
+        <!--            <androidx.appcompat.widget.AppCompatImageView-->
+        <!--                android:id="@+id/ivCameraEditedIdCard"-->
+        <!--                android:layout_width="wrap_content"-->
+        <!--                android:layout_height="wrap_content"-->
+        <!--                android:layout_gravity="center_horizontal"-->
+        <!--                android:layout_marginStart="@dimen/_15sdp"-->
+        <!--                android:background="@drawable/gray_border_bg"-->
+        <!--                android:src="@drawable/ic_camera"-->
+        <!--                android:tint="@color/color_orange1"-->
+        <!--                android:visibility="visible"-->
+        <!--                app:layout_constraintBottom_toBottomOf="@+id/ivIdCard"-->
+        <!--                app:layout_constraintEnd_toEndOf="parent"-->
+        <!--                app:layout_constraintStart_toEndOf="@+id/arrow"-->
+        <!--                app:layout_constraintTop_toTopOf="@+id/ivIdCard" />-->
+
+        <!--            <TextView-->
+        <!--                android:id="@+id/update_text"-->
+        <!--                android:layout_width="wrap_content"-->
+        <!--                android:layout_height="wrap_content"-->
+        <!--                android:text="@string/update_btn"-->
+        <!--                app:layout_constraintEnd_toEndOf="@+id/ivEditedIdCard"-->
+        <!--                app:layout_constraintStart_toStartOf="@+id/ivEditedIdCard"-->
+        <!--                app:layout_constraintTop_toBottomOf="@+id/ivEditedIdCard" />-->
+
+        <!--            <ImageView-->
+        <!--                android:id="@+id/close_id_edit"-->
+        <!--                android:layout_width="wrap_content"-->
+        <!--                android:layout_height="wrap_content"-->
+        <!--                android:background="@drawable/orange_border_bg"-->
+        <!--                android:elevation="5dp"-->
+        <!--                android:padding="5dp"-->
+        <!--                android:visibility="gone"-->
+        <!--                android:src="@drawable/icon_edit_close"-->
+        <!--                app:layout_constraintEnd_toEndOf="parent"-->
+        <!--                app:layout_constraintTop_toTopOf="parent" />-->
+
+        <!--            <androidx.constraintlayout.widget.Group-->
+        <!--                android:id="@+id/ID_update_group"-->
+        <!--                android:visibility="gone"-->
+        <!--                android:layout_width="wrap_content"-->
+        <!--                android:layout_height="wrap_content"-->
+        <!--                app:constraint_referenced_ids="arrow,ivCameraEditedIdCard,update_text,ivEditedIdCard" />-->
+
+        <!--        </androidx.constraintlayout.widget.ConstraintLayout>-->
 
 
-            <androidx.appcompat.widget.AppCompatImageView
-                android:id="@+id/ivDriverLiscence"
-                android:layout_width="150dp"
-                android:layout_height="75dp"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginTop="10dp"
-                android:layout_marginBottom="10dp"
-                android:scaleType="fitXY"
-                app:srcCompat="@drawable/ic_id_place_holder_front" />
-        </LinearLayout>
+        <!--        <TextView-->
+        <!--            android:layout_width="wrap_content"-->
+        <!--            android:layout_height="wrap_content"-->
+        <!--            android:layout_gravity="start"-->
+        <!--            android:layout_marginStart="25dp"-->
+        <!--            android:text="@string/driving_liscence"-->
+        <!--            android:textColor="@color/black"-->
+        <!--            android:textSize="18sp"-->
+        <!--            android:textStyle="bold"-->
+        <!--            android:visibility="visible" />-->
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="start"
-            android:layout_marginStart="25dp"
-            android:text="@string/live_photo_with_your_id"
-            android:textColor="@color/black"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_margin="25dp"
-            android:background="@drawable/white_cornered_bg_10dp"
-            android:orientation="vertical">
+        <!--        <LinearLayout-->
+        <!--            android:layout_width="match_parent"-->
+        <!--            android:layout_height="wrap_content"-->
+        <!--            android:layout_margin="25dp"-->
+        <!--            android:background="@drawable/white_cornered_bg_10dp"-->
+        <!--            android:orientation="vertical"-->
+        <!--            android:visibility="visible">-->
 
 
-            <androidx.appcompat.widget.AppCompatImageView
-                android:id="@+id/ivPhotoWithId"
-                android:layout_width="150dp"
-                android:layout_height="75dp"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginTop="10dp"
-                android:layout_marginBottom="10dp"
-                android:scaleType="fitXY"
-                app:srcCompat="@drawable/ic_id_place_holder_front" />
-        </LinearLayout>
+        <!--            <androidx.appcompat.widget.AppCompatImageView-->
+        <!--                android:id="@+id/ivDriverLiscence"-->
+        <!--                android:layout_width="150dp"-->
+        <!--                android:layout_height="75dp"-->
+        <!--                android:layout_gravity="center_horizontal"-->
+        <!--                android:layout_marginTop="10dp"-->
+        <!--                android:layout_marginBottom="10dp"-->
+        <!--                android:scaleType="fitXY"-->
+        <!--                app:srcCompat="@drawable/ic_id_place_holder_front" />-->
+        <!--        </LinearLayout>-->
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="start"
-            android:layout_marginStart="25dp"
-            android:text="@string/vehicle_registration"
-            android:textColor="@color/black"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+        <!--        <TextView-->
+        <!--            android:layout_width="wrap_content"-->
+        <!--            android:layout_height="wrap_content"-->
+        <!--            android:layout_gravity="start"-->
+        <!--            android:layout_marginStart="25dp"-->
+        <!--            android:text="@string/live_photo_with_your_id"-->
+        <!--            android:textColor="@color/black"-->
+        <!--            android:textSize="18sp"-->
+        <!--            android:textStyle="bold" />-->
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_margin="25dp"
-            android:background="@drawable/white_cornered_bg_10dp"
-            android:orientation="vertical">
+        <!--        <LinearLayout-->
+        <!--            android:layout_width="match_parent"-->
+        <!--            android:layout_height="wrap_content"-->
+        <!--            android:layout_margin="25dp"-->
+        <!--            android:background="@drawable/white_cornered_bg_10dp"-->
+        <!--            android:orientation="vertical">-->
 
 
-            <androidx.appcompat.widget.AppCompatImageView
-                android:id="@+id/ivVehicleRegisteration"
-                android:layout_width="150dp"
-                android:layout_height="75dp"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginTop="10dp"
-                android:layout_marginBottom="10dp"
-                android:scaleType="fitXY"
-                app:srcCompat="@drawable/ic_id_place_holder_front" />
-        </LinearLayout>
+        <!--            <androidx.appcompat.widget.AppCompatImageView-->
+        <!--                android:id="@+id/ivPhotoWithId"-->
+        <!--                android:layout_width="150dp"-->
+        <!--                android:layout_height="75dp"-->
+        <!--                android:layout_gravity="center_horizontal"-->
+        <!--                android:layout_marginTop="10dp"-->
+        <!--                android:layout_marginBottom="10dp"-->
+        <!--                android:scaleType="fitXY"-->
+        <!--                app:srcCompat="@drawable/ic_id_place_holder_front" />-->
+        <!--        </LinearLayout>-->
+
+        <!--        <TextView-->
+        <!--            android:layout_width="wrap_content"-->
+        <!--            android:layout_height="wrap_content"-->
+        <!--            android:layout_gravity="start"-->
+        <!--            android:layout_marginStart="25dp"-->
+        <!--            android:text="@string/vehicle_registration"-->
+        <!--            android:textColor="@color/black"-->
+        <!--            android:textSize="18sp"-->
+        <!--            android:textStyle="bold" />-->
+
+        <!--        <LinearLayout-->
+        <!--            android:layout_width="match_parent"-->
+        <!--            android:layout_height="wrap_content"-->
+        <!--            android:layout_margin="25dp"-->
+        <!--            android:background="@drawable/white_cornered_bg_10dp"-->
+        <!--            android:orientation="vertical">-->
+
+
+        <!--            <androidx.appcompat.widget.AppCompatImageView-->
+        <!--                android:id="@+id/ivVehicleRegisteration"-->
+        <!--                android:layout_width="150dp"-->
+        <!--                android:layout_height="75dp"-->
+        <!--                android:layout_gravity="center_horizontal"-->
+        <!--                android:layout_marginTop="10dp"-->
+        <!--                android:layout_marginBottom="10dp"-->
+        <!--                android:scaleType="fitXY"-->
+        <!--                app:srcCompat="@drawable/ic_id_place_holder_front" />-->
+        <!--        </LinearLayout>-->
 
 
     </LinearLayout>

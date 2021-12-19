@@ -66,10 +66,10 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
                 data = remoteMessage.data,
                 isHasNotification = remoteMessage.isHasNotification,
                 body = remoteMessage.body,
-                title = remoteMessage.title
+                title = remoteMessage.title,
+                sound = remoteMessage.sound
             )
         )
-
 
 
         //NEW ORDER
@@ -295,7 +295,8 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
                     data = HashMap<String, String>().toMutableMap(),
                     body = message,
                     title = null,
-                    isHasNotification = true
+                    isHasNotification = true,
+                    sound = null
                 ),
                 withSoundB = true
             )
