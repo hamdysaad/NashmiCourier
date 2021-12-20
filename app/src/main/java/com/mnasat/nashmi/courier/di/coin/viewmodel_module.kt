@@ -54,7 +54,7 @@ val viewModelModule = module {
     viewModel { MapOrderDetailsViewModel(get(), get(), get(), get()) }
     viewModel { OrderProcessViewModel(get(), get()) }
     viewModel { InvoiceOrderViewModel(get()) }
-    viewModel { NewPersonalProfileViewModel(get()) }
+    viewModel { NewPersonalProfileViewModel(get(),get()) }
     viewModel { CourierCompleteProfileViewModel(get()) }
     viewModel { CourierLoginViewModel(get(), get()) }
     viewModel { SettingViewModel(get()) }

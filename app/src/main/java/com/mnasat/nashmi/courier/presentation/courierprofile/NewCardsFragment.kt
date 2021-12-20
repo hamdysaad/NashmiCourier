@@ -4,31 +4,72 @@ import android.os.Bundle
 import androidx.core.view.isVisible
 import base.shgardi.basestructure.base.BaseFragment
 import base.shgardi.basestructure.base.authentication.ProfilePref
+import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.ImageHandlerSelection
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.DialogHandler
 import com.mnasat.nashmi.courier.databinding.FragmentNewCardsBinding
 import com.mnasat.nashmi.courier.domain.models.responses.EditDocumentItem
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentEnum
 import org.koin.android.ext.android.inject
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class NewCardsFragment : BaseFragment<FragmentNewCardsBinding>(), OnDocumentListener {
 
     val profilePref by inject<ProfilePref>()
     var documentAdapter: CourierDocumentAdapter? = null
     val documentList = ArrayList<EditDocumentItem>()
+    private val profileViewModel by viewModel<NewPersonalProfileViewModel>()
     lateinit var imageHandlerSelection: ImageHandlerSelection
 
     override fun initUI(savedInstanceState: Bundle?) {
 
         createDocumentList()
-        documentAdapter = CourierDocumentAdapter(this, requireContext(),this)
+        profileViewModel.getProfileDocuments()
+        documentAdapter = CourierDocumentAdapter(this, requireContext(), this)
         documentAdapter?.setDocumentsItems(documentList)
         binding.rvDocuments.adapter = documentAdapter
+        setActions()
+        observeONLiveData()
 
+    }
+
+    private fun observeONLiveData() {
+
+        profileViewModel.updateDocumentsLiveData.observe(viewLifecycleOwner, {
+            when (it.status) {
+                Status.LOADING -> showDialogLoading()
+                Status.SUCCESS -> {
+                    hideDialogLoading()
+                }
+                Status.ERROR -> {
+                    hideDialogLoading()
+                }
+
+            }
+        })
+
+        profileViewModel.getDocumentsLiveData.observe(viewLifecycleOwner, {
+            when (it.status) {
+                Status.LOADING -> showDialogLoading()
+                Status.SUCCESS -> {
+                    hideDialogLoading()
+                }
+                Status.ERROR -> {
+                    hideDialogLoading()
+                }
+
+            }
+        })
+
+    }
+
+    private fun setActions() {
         binding.toolbar.saveBtn.setOnClickListener {
-            documentAdapter?.documents?.map {
-
+            documentAdapter?.documents ?: return@setOnClickListener
+            DialogHandler.showConfirmSaveDocumentsDialog(requireContext()) {
+                profileViewModel.updateProfileDocuments(documentAdapter?.documents!!)
             }
         }
     }
@@ -90,6 +131,11 @@ class NewCardsFragment : BaseFragment<FragmentNewCardsBinding>(), OnDocumentList
                 editDocumentType = EditDocumentEnum.VehicleRegistrationImage
             )
         )
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        (activity as MainActivity).showOrHideToolbar(true)
     }
 
 }

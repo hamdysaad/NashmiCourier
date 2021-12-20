@@ -516,6 +516,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="u_can_contact_support">You can contact to our Customer Service</string>
     <string name="contact_customer_service">Contact customer service</string>
     <string name="order_canceled">Order Cancelled </string>
+    <string name="confirm_save_documents">Are you sure Documents image is correct?</string>
 
 </resources>
 

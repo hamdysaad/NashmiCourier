@@ -15,6 +15,7 @@ import com.mnasat.nashmi.courier.domain.models.requests.*
 import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.presentation.models.FinalOrderDet
 import kotlinx.coroutines.Deferred
+import okhttp3.MultipartBody
 import okhttp3.RequestBody
 import retrofit2.Call
 import retrofit2.Response
@@ -244,12 +245,16 @@ interface ApiServices {
     @GET(ApiUrlsConstants.DRIVER_STATE)
     fun getRunningOrderDetailsAsync(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): LiveData<ApiResponse<FinalOrderDet?>>
 
-    
-    @Multipart
-    @PUT("/identity/api/2.1/Account/Driver/Profile")
-    fun updateCourierDocumentsAsync(
-        @Body documents : Map<String,RequestBody>
-    ):  Deferred<BaseResponse<UpdateDocumentResponse?>>
 
+
+    @Headers("Accept: multipart/form-data")
+    @PUT(ApiUrlsConstants.COURIER_DOCUMENTS)
+    fun updateCourierDocumentsAsync(
+        @Body documents: MultipartBody
+    ):  Deferred<Response<UpdateDocumentResponse?>>
+
+
+    @GET(ApiUrlsConstants.COURIER_DOCUMENTS)
+    fun getCourierDocumentsAsync():  Deferred<Response<WaitingCourierDocuments?>>
 
 }

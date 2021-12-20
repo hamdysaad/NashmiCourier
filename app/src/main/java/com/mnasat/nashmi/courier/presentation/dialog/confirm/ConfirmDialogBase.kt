@@ -4,10 +4,7 @@ import android.app.Dialog
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
-import android.view.Gravity
-import android.view.LayoutInflater
-import android.view.ViewGroup
-import android.view.Window
+import android.view.*
 import androidx.databinding.DataBindingUtil
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.DialogConfirmBaseBinding
@@ -42,6 +39,10 @@ abstract class ConfirmDialogBase(protected val context: Context) {
             onConfirm?.invoke()
         }
 
+        binding?.btnCancelClaim?.setOnClickListener {
+            dialog?.dismiss()
+        }
+
         dialog?.window!!.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         dialog?.window!!.setLayout(
             ViewGroup.LayoutParams.MATCH_PARENT,
@@ -52,6 +53,8 @@ abstract class ConfirmDialogBase(protected val context: Context) {
         setDesc()
         setTitle()
         setIcon()
+        showCancelButton()
+
     }
 
     abstract fun setDesc()
@@ -59,5 +62,9 @@ abstract class ConfirmDialogBase(protected val context: Context) {
     abstract fun setTitle()
 
     abstract fun setIcon()
+
+    open fun showCancelButton(){
+        binding?.btnCancelClaim?.visibility = View.GONE
+    }
 
 }

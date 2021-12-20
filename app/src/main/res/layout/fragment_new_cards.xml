@@ -22,6 +22,7 @@
             android:layout_height="match_parent"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             tools:itemCount="4"
+            android:background="@color/white_smoke2"
             tools:listitem="@layout/courier_document_item" />
 
 
