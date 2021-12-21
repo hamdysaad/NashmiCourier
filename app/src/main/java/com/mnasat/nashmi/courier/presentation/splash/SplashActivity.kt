@@ -131,7 +131,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     }
 
     private fun openForceUpdateActivity(it: PrepareAppForceUpdate) {
-        if (BuildConfig.QA == FlavorType.DEV.value)
+        if (BuildConfig.QA != FlavorType.PROD.value)
             openHomeActivity(null)
         else
             startActivity(Intent(this@SplashActivity, ForceUpdateActivity::class.java))

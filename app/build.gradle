@@ -76,7 +76,7 @@ android {
             QA = 0
             buildConfigField "int", "QA", "" + QA
         }
-        staging {
+        stage {
             dimension "developer"
             QA = 1
             buildConfigField "int", "QA", "" + QA
@@ -84,17 +84,6 @@ android {
         prod {
             dimension "developer"
             QA = 2
-            buildConfigField "int", 'QA', "" + QA
-        }
-
-        aws {
-            dimension "developer"
-            QA = 3
-            buildConfigField "int", 'QA', "" + QA
-        }
-        dev_new {
-            dimension "developer"
-            QA = 4
             buildConfigField "int", 'QA', "" + QA
         }
 
