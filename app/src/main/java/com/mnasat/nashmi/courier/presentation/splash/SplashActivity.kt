@@ -131,10 +131,10 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     }
 
     private fun openForceUpdateActivity(it: PrepareAppForceUpdate) {
-        if (BuildConfig.QA == FlavorType.DEV_NEW.value)
+        if (BuildConfig.QA == FlavorType.DEV.value)
             openHomeActivity(null)
         else
-        startActivity(Intent(this@SplashActivity, ForceUpdateActivity::class.java))
+            startActivity(Intent(this@SplashActivity, ForceUpdateActivity::class.java))
     }
 
     override val layoutRes: Int
