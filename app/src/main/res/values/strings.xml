@@ -517,6 +517,10 @@ Ask the customer to confirm receiving the order</string>
     <string name="contact_customer_service">Contact customer service</string>
     <string name="order_canceled">Order Cancelled </string>
     <string name="confirm_save_documents">Are you sure Documents image is correct?</string>
+    <string name="document_pending">under review </string>
+    <string name="document_reject">Document rejected</string>
+    <string name="update_will_review">Updated Data will be reviewed</string>
+    <string name="update_document_rejected">Update Document Rejected</string>
 
 </resources>
 

@@ -15,7 +15,7 @@ class CourierProfileDataRepository(val apiService: ApiServices) : CourierProfile
         return apiService.updateCourierDocumentsAsync(map)
     }
 
-    override fun getCourierDocuments(): Deferred<Response<WaitingCourierDocuments?>> {
+    override fun getCourierDocuments(): Deferred<Response<UpdateDocumentResponse?>> {
         return apiService.getCourierDocumentsAsync()
     }
 

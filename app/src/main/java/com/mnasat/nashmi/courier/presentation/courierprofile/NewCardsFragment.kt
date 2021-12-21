@@ -2,16 +2,20 @@ package com.mnasat.nashmi.courier.presentation.courierprofile
 
 import android.os.Bundle
 import androidx.core.view.isVisible
+import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.base.BaseFragment
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.ImageHandlerSelection
+import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.DialogHandler
 import com.mnasat.nashmi.courier.databinding.FragmentNewCardsBinding
 import com.mnasat.nashmi.courier.domain.models.responses.EditDocumentItem
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentEnum
+import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentStatuesEnum
+import com.mnasat.nashmi.courier.presentation.utiles.identityURL
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
@@ -27,7 +31,7 @@ class NewCardsFragment : BaseFragment<FragmentNewCardsBinding>(), OnDocumentList
 
         createDocumentList()
         profileViewModel.getProfileDocuments()
-        documentAdapter = CourierDocumentAdapter(this, requireContext(), this)
+        documentAdapter = CourierDocumentAdapter(this,requireContext(), this)
         documentAdapter?.setDocumentsItems(documentList)
         binding.rvDocuments.adapter = documentAdapter
         setActions()
@@ -41,9 +45,13 @@ class NewCardsFragment : BaseFragment<FragmentNewCardsBinding>(), OnDocumentList
             when (it.status) {
                 Status.LOADING -> showDialogLoading()
                 Status.SUCCESS -> {
+                    DialogHandler.showDocumentsChangeSuccessfullyDialog(requireContext())
                     hideDialogLoading()
+                    onShowSaveButton(false)
+                    onEnableSaveButton(false)
                 }
                 Status.ERROR -> {
+                    ToastUtils.showErrorToast(requireActivity(), getString(R.string.anErrorOccured))
                     hideDialogLoading()
                 }
 
@@ -55,10 +63,24 @@ class NewCardsFragment : BaseFragment<FragmentNewCardsBinding>(), OnDocumentList
                 Status.LOADING -> showDialogLoading()
                 Status.SUCCESS -> {
                     hideDialogLoading()
+                    it.data?.map { document ->
+                        documentAdapter?.documents?.filter { it.editDocumentType == document.imageType }
+                            ?.get(0)
+                            ?.apply {
+                                editDocumentStatuesType = document.status
+                                updatedImage = identityURL + document.url
+                                if (document.status == EditDocumentStatuesEnum.Approved.value)
+                                    currentImage = identityURL + document.currentUrl
+                            }
+                    }
+                    documentAdapter?.notifyDataSetChanged()
                 }
                 Status.ERROR -> {
+                    ToastUtils.showErrorToast(requireActivity(), getString(R.string.anErrorOccured))
                     hideDialogLoading()
                 }
+
+                else -> hideDialogLoading()
 
             }
         })
@@ -72,6 +94,10 @@ class NewCardsFragment : BaseFragment<FragmentNewCardsBinding>(), OnDocumentList
                 profileViewModel.updateProfileDocuments(documentAdapter?.documents!!)
             }
         }
+
+        binding.toolbar.ivBack.setOnClickListener {
+            findNavController().popBackStack()
+        }
     }
 
 
@@ -84,7 +110,15 @@ class NewCardsFragment : BaseFragment<FragmentNewCardsBinding>(), OnDocumentList
         (activity as MainActivity).showOrHideToolbar(false)
     }
 
-    override fun onShowSaveButton(show: Boolean) {
+    override fun onShowSaveButton(show: Boolean, checkOtherItems: Boolean) {
+        val showSave =
+            documentAdapter?.documents?.filter { it.newImageSelected != null }.isNullOrEmpty()
+        if (checkOtherItems) {
+            binding.toolbar.saveBtn.isVisible = !showSave
+            return
+        }
+        if (showSave)
+            onEnableSaveButton(false)
         binding.toolbar.saveBtn.isVisible = show
     }
 
@@ -104,7 +138,7 @@ class NewCardsFragment : BaseFragment<FragmentNewCardsBinding>(), OnDocumentList
                 title = getString(R.string.id_card),
                 currentImage = profilePref.getUserInfo().nationalIdImageUrl,
                 imageHandlerSelection = imageHandlerSelectionForIdCard,
-                editDocumentType = EditDocumentEnum.NationalityImage
+                editDocumentType = EditDocumentEnum.NationalityImage.value
             )
         )
         documentList.add(
@@ -112,7 +146,7 @@ class NewCardsFragment : BaseFragment<FragmentNewCardsBinding>(), OnDocumentList
                 title = getString(R.string.driving_liscence),
                 currentImage = profilePref.getUserInfo().licenseNumberPicture,
                 imageHandlerSelection = imageHandlerSelectionForDrivingLicence,
-                editDocumentType = EditDocumentEnum.LicenceImage
+                editDocumentType = EditDocumentEnum.LicenceImage.value
             )
         )
         documentList.add(
@@ -120,7 +154,7 @@ class NewCardsFragment : BaseFragment<FragmentNewCardsBinding>(), OnDocumentList
                 title = getString(R.string.live_photo_with_your_id),
                 currentImage = profilePref.getUserInfo().natilonalityWithProfileImage,
                 imageHandlerSelection = imageHandlerSelectionForLivePhoto,
-                editDocumentType = EditDocumentEnum.NatilonalityWithProfileImage
+                editDocumentType = EditDocumentEnum.NatilonalityWithProfileImage.value
             )
         )
         documentList.add(
@@ -128,7 +162,7 @@ class NewCardsFragment : BaseFragment<FragmentNewCardsBinding>(), OnDocumentList
                 title = getString(R.string.vehicle_registration),
                 currentImage = profilePref.getUserInfo().vehicleRegistrationImageURL,
                 imageHandlerSelection = imageHandlerSelectionForVehicle,
-                editDocumentType = EditDocumentEnum.VehicleRegistrationImage
+                editDocumentType = EditDocumentEnum.VehicleRegistrationImage.value
             )
         )
     }

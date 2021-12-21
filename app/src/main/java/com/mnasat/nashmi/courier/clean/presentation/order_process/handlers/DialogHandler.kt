@@ -74,4 +74,16 @@ object DialogHandler {
         }
     }
 
+    fun showDocumentsChangeSuccessfullyDialog(context: Context, callback: (() -> Unit)? = null) {
+        DocumentsChangeSuccessfullyDialog(context).showDialog {
+            callback?.invoke()
+        }
+    }
+
+    fun showUpdateDocumentsRejectedDialog(context: Context, callback: (() -> Unit)? = null) {
+        UpdateDocumentsRejectedDialog(context).showDialog {
+            callback?.invoke()
+        }
+    }
+
 }

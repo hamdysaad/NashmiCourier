@@ -8,5 +8,5 @@ import okhttp3.MultipartBody
 interface CourierProfileRepository {
     fun updateCourierDocuments(map: MultipartBody): Deferred<retrofit2.Response<UpdateDocumentResponse?>>
 
-    fun getCourierDocuments(): Deferred<retrofit2.Response<WaitingCourierDocuments?>>
+    fun getCourierDocuments(): Deferred<retrofit2.Response<UpdateDocumentResponse?>>
 }

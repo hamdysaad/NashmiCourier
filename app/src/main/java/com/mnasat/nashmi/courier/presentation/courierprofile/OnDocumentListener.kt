@@ -1,10 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.courierprofile
 
-import androidx.appcompat.widget.AppCompatImageView
-import com.mnasat.nashmi.courier.domain.models.responses.EditDocumentItem
-
 interface OnDocumentListener {
 
-   fun onShowSaveButton (show : Boolean)
+   fun onShowSaveButton (show: Boolean, checkOtherItems: Boolean=false)
    fun onEnableSaveButton(enable : Boolean)
 }

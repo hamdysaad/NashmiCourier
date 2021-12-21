@@ -13,7 +13,7 @@ class UpdateProfileDocuments(private val repo: CourierProfileRepository) {
         return repo.updateCourierDocuments(map)
     }
 
-    fun getWaitingCourierDocuments(): Deferred<Response<WaitingCourierDocuments?>> {
+    fun getWaitingCourierDocuments(): Deferred<Response<UpdateDocumentResponse?>> {
         return repo.getCourierDocuments()
     }
 

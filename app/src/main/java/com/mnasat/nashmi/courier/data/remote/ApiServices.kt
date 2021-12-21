@@ -255,6 +255,6 @@ interface ApiServices {
 
 
     @GET(ApiUrlsConstants.COURIER_DOCUMENTS)
-    fun getCourierDocumentsAsync():  Deferred<Response<WaitingCourierDocuments?>>
+    fun getCourierDocumentsAsync():  Deferred<Response<UpdateDocumentResponse?>>
 
 }

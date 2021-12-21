@@ -253,6 +253,15 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
             return
         }
 
+        /*ChangeProfileRequestReviewed */
+        if (remoteMessage.data["title"] == "ChangeProfileRequestReviewed") {
+            try {
+                openDocumentProfileScreen()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+            return
+        }
 
 //        if (remoteMessage?.data.isNotEmpty()) {
 //            Log.d(TAG, "Message data : " + remoteMessage.data)
@@ -265,6 +274,10 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
             Log.d(TAG, "Message body : " + remoteMessage?.body)
             sendNotification(context, remoteMessage)
         }
+
+    }
+
+    private fun openDocumentProfileScreen() {
 
     }
 

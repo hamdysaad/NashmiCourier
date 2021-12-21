@@ -1,16 +1,15 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
 import base.shgardi.basestructure.utils.ImageHandlerSelection
-import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentEnum
-import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentStatuesEnum
 import java.io.File
 
 class EditDocumentItem(
     var id: Int? = 0,
     var title: String? = "",
-    val currentImage: String? = "",
+    var currentImage: String? = "",
+    var updatedImage: String? = "",
     val imageHandlerSelection: ImageHandlerSelection,
-    val editDocumentType: EditDocumentEnum,
-    val editDocumentStatuesType: EditDocumentStatuesEnum = EditDocumentStatuesEnum.Approved,
+    val editDocumentType: Int,
+    var editDocumentStatuesType: Int?=0,
     var newImageSelected: File? = null,
 )
