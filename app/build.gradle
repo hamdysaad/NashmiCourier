@@ -19,7 +19,7 @@ android {
         minSdkVersion 21
         targetSdkVersion 30
         versionCode  6// 1002
-        versionName  "2.01" // 3.66
+        versionName  "2.02" // 3.66
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
@@ -76,7 +76,7 @@ android {
             QA = 0
             buildConfigField "int", "QA", "" + QA
         }
-        staging {
+        stage {
             dimension "developer"
             QA = 1
             buildConfigField "int", "QA", "" + QA
@@ -84,17 +84,6 @@ android {
         prod {
             dimension "developer"
             QA = 2
-            buildConfigField "int", 'QA', "" + QA
-        }
-
-        aws {
-            dimension "developer"
-            QA = 3
-            buildConfigField "int", 'QA', "" + QA
-        }
-        dev_new {
-            dimension "developer"
-            QA = 4
             buildConfigField "int", 'QA', "" + QA
         }
 
@@ -315,7 +304,7 @@ dependencies {
     implementation 'com.jakewharton.timber:timber:4.7.1'
 
     //base
-    def coreModule = "com.github.shgardi:shgardibase:v5.3.1"
+    def coreModule = "com.github.shgardi:shgardibase:v5.3.2"
     implementation "$coreModule"
 
     //multidex

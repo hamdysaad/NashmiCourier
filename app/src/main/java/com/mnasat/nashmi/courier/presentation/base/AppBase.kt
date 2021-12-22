@@ -59,10 +59,8 @@ open  class AppBase : App() {
     override fun getBuildType(): FlavorType {
         return when(BuildConfig.QA){
             FlavorType.DEV.value -> FlavorType.DEV
-            FlavorType.DEV_NEW.value -> FlavorType.DEV_NEW
             FlavorType.STAGING.value -> FlavorType.STAGING
             FlavorType.PROD.value -> FlavorType.PROD
-            FlavorType.AWS.value -> FlavorType.AWS
             else  -> FlavorType.DEV
         }
     }

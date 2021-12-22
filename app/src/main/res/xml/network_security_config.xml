@@ -2,20 +2,16 @@
 <network-security-config>
 
     <domain-config cleartextTrafficPermitted="true">
-        <domain includeSubdomains="true">api.nashmi.co</domain>
+        <domain includeSubdomains="true">api.shgardi.app</domain>
     </domain-config>
 
 
     <domain-config cleartextTrafficPermitted="true">
-        <domain includeSubdomains="true">stage.nashmi.co</domain>
+        <domain includeSubdomains="true">api-stage.shgardi.app</domain>
     </domain-config>
 
     <domain-config cleartextTrafficPermitted="true">
-        <domain includeSubdomains="true">dev.nashmi.co</domain>
-    </domain-config>
-
-    <domain-config cleartextTrafficPermitted="true">
-        <domain includeSubdomains="true">k8s-default-ingresss-b10e4b9819-1657726550.eu-central-1.elb.amazonaws.com</domain>
+        <domain includeSubdomains="true">api-dev.shgardi.app</domain>
     </domain-config>
 
 </network-security-config>

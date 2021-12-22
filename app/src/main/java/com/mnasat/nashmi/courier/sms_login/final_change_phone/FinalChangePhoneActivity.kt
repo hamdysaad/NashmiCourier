@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import androidx.databinding.ObservableField
+import base.shgardi.basestructure.App_base.AppBaseActivity
 import base.shgardi.basestructure.base.BaseActivity
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.dialog.AuthCustomDialog
@@ -29,7 +30,7 @@ import com.mnasat.nashmi.courier.sms_login.VerifyChangePhoneActivity
 import kotlinx.android.synthetic.main.activity_auth_change_phone_number.*
 import org.koin.android.ext.android.inject
 
-class FinalChangePhoneActivity : BaseActivity<ActivityAuthChangePhoneNumberBinding>() {
+class FinalChangePhoneActivity : AppBaseActivity<ActivityAuthChangePhoneNumberBinding>() {
 
 
     val maxlengthPhoneNumber = ObservableField<Int>(9)
@@ -195,8 +196,8 @@ class FinalChangePhoneActivity : BaseActivity<ActivityAuthChangePhoneNumberBindi
     }
 
     fun showCountryCodeDialog() {
-        SelectCountryCodeDialog.showDialog(
-            this@FinalChangePhoneActivity,
+        SelectCountryCodeDialog().showDialog(
+            this,
             object : SelectCountryCodeDialog.CountryCodeListener {
                 override fun onChooseKSA() {
                     selectedCountryCode = COUNTRY_CODE_SAUDI

@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.bankaccountlist
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -26,6 +27,7 @@ import com.mnasat.nashmi.courier.presentation.addbankaccount.CreateBankAccountAc
 import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.presentation.utiles.setAppViewDirection
+import kotlinx.android.synthetic.main.activity_new_invoice.*
 import kotlinx.android.synthetic.main.fragment_bank_accounts.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
@@ -33,12 +35,12 @@ import timber.log.Timber
 
 const val CREATE_BANK_ACCOUNT_REQUEST_CODE = 1
 
-class BankAccountsFragment : Fragment(), View.OnClickListener,
-    BankAccountsAdapter.OnBankAccountAdapterListener {
+class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapter.OnBankAccountAdapterListener {
 
-    val resultLauncher: ActivityResultLauncher<Intent> =
-        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+    private var headerContainerView: View? = null
+    private var headerContentView: View? = null
 
+    val resultLauncher: ActivityResultLauncher<Intent> = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             if (result.resultCode == Activity.RESULT_OK) {
                 // There are no request codes
                 if (NetworkingUtils.isNetworkConnected) {
@@ -102,10 +104,13 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
             (activity as MainActivity).navController.popBackStack()
             (activity as MainActivity).navController.navigate(R.id.mainFragment)
         })
-
         initBankAccountList()
         btnAddAccount.setOnClickListener(this)
-
+        if (NetworkingUtils.isNetworkConnected) {
+            bankAccountViewModel.getBankAccounts()
+        }
+        observeGetBankAccountsLiveData()
+        observeDeleteBankAccount()
     }
 
 
@@ -120,14 +125,6 @@ class BankAccountsFragment : Fragment(), View.OnClickListener,
         }
     }
 
-    override fun onActivityCreated(savedInstanceState: Bundle?) {
-        super.onActivityCreated(savedInstanceState)
-        if (NetworkingUtils.isNetworkConnected) {
-            bankAccountViewModel.getBankAccounts()
-        }
-        observeGetBankAccountsLiveData()
-        observeDeleteBankAccount()
-    }
 
 
     private fun observeDeleteBankAccount() {
