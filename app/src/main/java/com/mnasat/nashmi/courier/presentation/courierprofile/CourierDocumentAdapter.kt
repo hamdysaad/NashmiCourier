@@ -104,11 +104,10 @@ class CourierDocumentAdapter(
                     R.color.red_new
                 )
             }
-            EditDocumentStatuesEnum.Approved.value -> setImage(
-                item.updatedImage,
-                holder.itemView.ivIdCard,
-                mContext
-            )
+            EditDocumentStatuesEnum.Approved.value ->{
+                setImage(  item.updatedImage, holder.itemView.ivIdCard,mContext)
+                hideEditedImage(holder)
+            }
         }
     }
 
@@ -131,5 +130,11 @@ class CourierDocumentAdapter(
         holder.itemView.ID_update_group.visibility = View.VISIBLE
         holder.itemView.ivEditIDCard.visibility = View.GONE
         holder.itemView.close_id_edit.visibility = View.VISIBLE
+    }
+
+    private fun hideEditedImage(holder: DocumentViewHolder) {
+        holder.itemView.ID_update_group.visibility = View.GONE
+        holder.itemView.ivEditIDCard.visibility = View.VISIBLE
+        holder.itemView.close_id_edit.visibility = View.GONE
     }
 }
