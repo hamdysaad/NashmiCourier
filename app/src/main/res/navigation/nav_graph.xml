@@ -20,10 +20,10 @@
         tools:layout="@layout/fragment_personal_profile_new" />
 
     <fragment
-        android:id="@+id/newCardsFragment"
-        android:name="com.mnasat.nashmi.courier.presentation.courierprofile.NewCardsFragment"
+        android:id="@+id/editDocumentsFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.courierprofile.EditProfileDocumentsFragment"
         android:label="@string/documents_info"
-        tools:layout="@layout/fragment_new_cards" />
+        tools:layout="@layout/fragment_edit_documents" />
     <fragment
         android:id="@+id/myOrdersFragment"
         android:name="com.mnasat.nashmi.courier.presentation.orders.myorders.MyOrdersFragment"
@@ -79,6 +79,7 @@
         android:name="com.mnasat.nashmi.courier.presentation.wallet.StcFragment"
         android:label="@string/STC"
         tools:layout="@layout/fragment_stc_transfer" />
+
     <fragment
         android:id="@+id/confirmTransactionFragment"
         android:name="com.mnasat.nashmi.courier.presentation.wallettransactions.ConfirmTransactionFragment"

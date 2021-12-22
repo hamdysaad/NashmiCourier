@@ -74,14 +74,20 @@ object DialogHandler {
         }
     }
 
-    fun showDocumentsChangeSuccessfullyDialog(context: Context, callback: (() -> Unit)? = null) {
+    fun showDocumentsUpdateSuccessfullyDialog(context: Context, callback: (() -> Unit)? = null) {
         DocumentsChangeSuccessfullyDialog(context).showDialog {
             callback?.invoke()
         }
     }
 
-    fun showUpdateDocumentsRejectedDialog(context: Context, callback: (() -> Unit)? = null) {
-        UpdateDocumentsRejectedDialog(context).showDialog {
+    fun showUpdateDocumentsRejectedDialog(reason:String,context: Context, callback: (() -> Unit)? = null) {
+        UpdateDocumentsRejectedDialog(reason,context).showDialog {
+            callback?.invoke()
+        }
+    }
+
+    fun showUpdateDocumentsApprovedDialog(context: Context, callback: (() -> Unit)? = null) {
+        UpdateDocumentsApprovedDialog(context).showDialog {
             callback?.invoke()
         }
     }

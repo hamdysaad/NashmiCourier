@@ -54,7 +54,7 @@ abstract class ConfirmDialogBase(protected val context: Context) {
         setTitle()
         setIcon()
         showCancelButton()
-
+        showDescription()
     }
 
     abstract fun setDesc()
@@ -65,6 +65,10 @@ abstract class ConfirmDialogBase(protected val context: Context) {
 
     open fun showCancelButton(){
         binding?.btnCancelClaim?.visibility = View.GONE
+    }
+
+    open fun showDescription(){
+        binding?.tvDesc?.visibility = View.GONE
     }
 
 }

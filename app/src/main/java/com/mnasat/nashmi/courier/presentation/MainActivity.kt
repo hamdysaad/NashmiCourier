@@ -327,7 +327,7 @@ open class MainActivity : BaseActivity(),
     private fun checkNotification() {
         Timber.e("checkNotification ${intent?.getStringExtra(orderId)} ${intent?.getStringExtra("notificationType")}")
 
-        val notificationType = intent?.getStringExtra("notificationType")
+       val notificationType = intent?.getStringExtra("notificationType")
 
         if (notificationType == NotificationType.CHAT_SUPPORT_MESSAGE
                 && SupportChatPrefs.isLaunchFromNotification()
@@ -357,6 +357,11 @@ open class MainActivity : BaseActivity(),
             if (!orderId.isNullOrEmpty()) {
                 navigateToMapOrderDetailsFragment(orderId, 0.0)
             }
+            return
+        }
+
+        if (notificationType == NotificationType.COURIER_DOCUMENTS_UPDATED) {
+            navController.navigate(R.id.editDocumentsFragment)
             return
         }
 

@@ -65,7 +65,7 @@ class CourierProfileFragment : BaseFragment<FragmentPersonalProfileNewBinding>()
 
 
         binding.cardImagesValid.setOnClickListener {
-            MainActivity.instance?.navController?.navigate(R.id.newCardsFragment)
+            MainActivity.instance?.navController?.navigate(R.id.editDocumentsFragment)
         }
 
 

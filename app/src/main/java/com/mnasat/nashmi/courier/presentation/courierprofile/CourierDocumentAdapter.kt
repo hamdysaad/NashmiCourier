@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.courierprofile
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
@@ -14,7 +15,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.setImage
 import kotlinx.android.synthetic.main.courier_document_item.view.*
 
 class CourierDocumentAdapter(
-    val fragment: NewCardsFragment, val mContext: Context, val listener: OnDocumentListener
+    val fragment: EditProfileDocumentsFragment, val mContext: Context, val listener: OnDocumentListener
 ) : RecyclerView.Adapter<CourierDocumentAdapter.DocumentViewHolder>() {
 
     var documents = listOf<EditDocumentItem>()
@@ -63,6 +64,7 @@ class CourierDocumentAdapter(
         }
 
         holder.itemView.ivEditedIdCard.setOnClickListener {
+            listener.onShowSaveButton(true)
             item.imageHandlerSelection.openPickupImageDialog {
                 holder.itemView.ivEditedIdCard.setImageURI(it?.fileUri)
                 item.newImageSelected = compressBitmap(
@@ -71,9 +73,7 @@ class CourierDocumentAdapter(
                         ?: return@openPickupImageDialog
                 )
                 holder.itemView.close_id_edit.isEnabled = true
-                holder.itemView.close_id_edit.setImageResource(R.drawable.icon_edit_close)
-                holder.itemView.close_id_edit.background =
-                    AppCompatResources.getDrawable(mContext, R.drawable.orange_border_bg)
+                holder.itemView.close_id_edit.setImageResource(R.drawable.edit_discard)
                 listener.onEnableSaveButton(true)
             }
         }
@@ -88,7 +88,7 @@ class CourierDocumentAdapter(
                 showEditedImage(holder)
                 changeCloseEditButton(
                     holder,
-                    R.drawable.notify_accept,
+                    R.drawable.document_pending,
                     R.string.document_pending,
                     item.updatedImage
                 )
@@ -98,9 +98,10 @@ class CourierDocumentAdapter(
                 showEditedImage(holder)
                 changeCloseEditButton(
                     holder,
-                    R.drawable.ic_cancel,
+                    R.drawable.edit_discard,
                     R.string.document_reject,
-                    item.updatedImage
+                    item.updatedImage,
+                    R.color.red_new
                 )
             }
             EditDocumentStatuesEnum.Approved.value -> setImage(
@@ -111,16 +112,18 @@ class CourierDocumentAdapter(
         }
     }
 
+    @SuppressLint("ResourceAsColor")
     private fun changeCloseEditButton(
         holder: DocumentViewHolder,
         newDrawable: Int,
         documentPending: Int,
-        updatedImage: String?
+        updatedImage: String?,
+        textColor : Int = R.color.darkgray_2
     ) {
         holder.itemView.close_id_edit.isEnabled = false
-        holder.itemView.close_id_edit.background = null
         holder.itemView.close_id_edit.setImageResource(newDrawable)
         holder.itemView.update_text.text = mContext.getString(documentPending)
+        holder.itemView.update_text.setTextColor(mContext.getColor(textColor))
         setImage(updatedImage, holder.itemView.ivEditedIdCard, mContext)
     }
 

@@ -48,23 +48,25 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_10sdp"
-        android:layout_marginEnd="@dimen/_10sdp"
         android:layout_marginTop="@dimen/_5sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
         android:animateLayoutChanges="true"
+        android:paddingBottom="10dp"
         android:background="@drawable/white_cornered_bg_10dp"
         android:gravity="center"
-        android:padding="10dp">
+        >
 
 
-        <androidx.appcompat.widget.AppCompatImageView
+        <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/ivIdCard"
             android:layout_width="0dp"
-            android:layout_height="75dp"
+            android:layout_height="85dp"
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="10dp"
             android:layout_marginBottom="10dp"
             android:maxWidth="@dimen/_150sdp"
             android:scaleType="fitXY"
+            app:shapeAppearance="@style/ImageView.Corner"
             app:layout_constraintEnd_toStartOf="@+id/arrow"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
@@ -86,16 +88,18 @@
             app:layout_constraintTop_toTopOf="@+id/ivIdCard"
             app:srcCompat="@drawable/ic_back_ar" />
 
-        <androidx.appcompat.widget.AppCompatImageView
+        <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/ivEditedIdCard"
             android:layout_width="0dp"
-            android:layout_height="75dp"
+            android:layout_height="85dp"
             android:layout_gravity="center_horizontal"
-            android:layout_marginStart="@dimen/_15sdp"
+            android:layout_marginStart="15dp"
             android:layout_marginBottom="10dp"
             android:background="@drawable/gray1_border_bg"
             android:scaleType="fitXY"
             android:visibility="visible"
+            android:layout_marginEnd="10dp"
+            app:shapeAppearance="@style/ImageView.Corner"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@+id/arrow"
             app:layout_constraintTop_toTopOf="@+id/ivIdCard" />
@@ -120,6 +124,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/update_btn"
+            android:textColor="@color/darkgray_2"
             app:layout_constraintEnd_toEndOf="@+id/ivEditedIdCard"
             app:layout_constraintStart_toStartOf="@+id/ivEditedIdCard"
             app:layout_constraintTop_toBottomOf="@+id/ivEditedIdCard" />
@@ -128,19 +133,26 @@
             android:id="@+id/close_id_edit"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/orange_border_bg"
             android:elevation="5dp"
-            android:padding="5dp"
+            android:src="@drawable/edit_discard"
             android:visibility="gone"
-            android:src="@drawable/icon_edit_close"
+            android:scaleType="fitXY"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <androidx.constraintlayout.widget.Group
-            android:id="@+id/ID_update_group"
-            android:visibility="gone"
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guid1"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintWidth_percent="0.10"
+            />
+
+        <androidx.constraintlayout.widget.Group
+            android:id="@+id/ID_update_group"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
             app:constraint_referenced_ids="arrow,ivCameraEditedIdCard,update_text,ivEditedIdCard" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>

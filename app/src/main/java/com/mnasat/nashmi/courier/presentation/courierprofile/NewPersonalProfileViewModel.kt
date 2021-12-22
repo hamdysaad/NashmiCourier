@@ -12,6 +12,8 @@ import com.mnasat.nashmi.courier.domain.models.responses.EditDocumentItem
 import com.mnasat.nashmi.courier.domain.models.responses.Image
 import com.mnasat.nashmi.courier.domain.models.responses.UpdateDocumentResponse
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.UpdateProfileDocuments
+import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentStatuesEnum
+import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 import kotlinx.coroutines.Deferred
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
@@ -31,6 +33,8 @@ class NewPersonalProfileViewModel(
         MutableLiveData<Resource<UpdateDocumentResponse>>()
     val getDocumentsLiveData: MutableLiveData<Resource<List<Image>>> =
         MutableLiveData<Resource<List<Image>>>()
+    val documentsChangeStatuesLiveData: MutableLiveData<Pair<Int, String>> =
+        MutableLiveData<Pair<Int, String>>()
 
     fun getProfileDocuments() {
         getDocumentsLiveData.postValue(Resource.loading(null))
@@ -48,9 +52,35 @@ class NewPersonalProfileViewModel(
                     getDocumentsLiveData.postValue(Resource.success(null))
                 else
                     getDocumentsLiveData.postValue(Resource.success(response?.response?.images))
+
+                //// check if contain reject or approve
+                checkEditDocumentsStatues(response)
             }
 
         }
+    }
+
+    private fun checkEditDocumentsStatues(response: UpdateDocumentResponse?) {
+        if (response?.response?.images?.any { it.status == EditDocumentStatuesEnum.Rejected.value } == true) {
+            // in case of rejected extract reason
+            val rejectedReason = StringBuilder()
+            response.response.images.filter{ it.status == EditDocumentStatuesEnum.Rejected.value}.forEach {
+                if (getAppLanguage() == "en")
+                    rejectedReason.append("${it.rejectReason.en} /n")
+                else
+                rejectedReason.append("${it.rejectReason.ar} /n")
+            }
+            documentsChangeStatuesLiveData.postValue(
+                Pair(
+                    first = EditDocumentStatuesEnum.Rejected.value,
+                    second = rejectedReason.toString()
+                )
+            )
+        } else if (response?.response?.images?.all { it.status == EditDocumentStatuesEnum.Approved.value } == true)
+            documentsChangeStatuesLiveData.postValue(  Pair(
+                first = EditDocumentStatuesEnum.Approved.value,
+                second = ""
+            ))
     }
 
     fun updateProfileDocuments(documents: List<EditDocumentItem>) {

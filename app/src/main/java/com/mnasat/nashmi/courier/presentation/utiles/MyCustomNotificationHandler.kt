@@ -10,9 +10,7 @@ import android.media.AudioAttributes
 import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Build
-import android.util.Log
 import androidx.core.app.NotificationCompat
-import androidx.lifecycle.asLiveData
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavDeepLinkBuilder
 import base.shgardi.basestructure.App_base.auth.Auth
@@ -29,7 +27,6 @@ import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.data.local.prefrences.MultipleOrderPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
-import com.mnasat.nashmi.courier.domain.models.responses.IsCourierSuspended
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
 import com.mnasat.nashmi.courier.presentation.models.FloatingButtonObserver
@@ -165,7 +162,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
         }
 
 
-        //ORDER SUSPENDED
+        //Courier SUSPENDED
         if (remoteMessage.data["notificationType"] == NotificationType.USER_SUSPENDED) {
             try {
                 val isSuspended = remoteMessage.data["isSuspended"]?.toBoolean()
@@ -254,32 +251,27 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
         }
 
         /*ChangeProfileRequestReviewed */
-        if (remoteMessage.data["title"] == "ChangeProfileRequestReviewed") {
+        if (remoteMessage.data["notificationType"] == NotificationType.COURIER_DOCUMENTS_UPDATED) {
             try {
-                openDocumentProfileScreen()
+                sendActionToDocumentsScreen(context)
             } catch (e: Exception) {
                 e.printStackTrace()
             }
             return
         }
 
-//        if (remoteMessage?.data.isNotEmpty()) {
-//            Log.d(TAG, "Message data : " + remoteMessage.data)
-//            sendNotification(context, remoteMessage)
-//            return
-//        }
-
-
-        if (remoteMessage != null) {
-            Log.d(TAG, "Message body : " + remoteMessage?.body)
-            sendNotification(context, remoteMessage)
-        }
+        Timber.d("Message body : %s", remoteMessage.body)
+        sendNotification(context, remoteMessage)
 
     }
 
-    private fun openDocumentProfileScreen() {
+    private fun sendActionToDocumentsScreen(context: Context) {
+
+        LocalBroadcastManager.getInstance(context)
+            .sendBroadcast(Intent(NotificationType.COURIER_DOCUMENTS_UPDATED))
 
     }
+
 
     private fun handleUserActivation(context: Context, remoteMessage: ShgardiRemoteMessages) {
 
@@ -518,8 +510,8 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
                     )
                 )
                 .setSmallIcon(R.drawable.ic_notification)
-                .setContentTitle(remoteMessage?.title)
-                .setContentText(remoteMessage?.body)
+                .setContentTitle(remoteMessage.title)
+                .setContentText(remoteMessage.body)
                 .setAutoCancel(true)
                 .setOngoing(false)
                 .setLights(Color.RED, 1000, 1000)
@@ -540,8 +532,8 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
                     )
                 )
                 .setSmallIcon(R.drawable.ic_notification)
-                .setContentTitle(remoteMessage?.title)
-                .setContentText(remoteMessage?.body)
+                .setContentTitle(remoteMessage.title)
+                .setContentText(remoteMessage.body)
                 .setAutoCancel(true)
                 .setOngoing(false)
                 .setLights(Color.RED, 1000, 1000)

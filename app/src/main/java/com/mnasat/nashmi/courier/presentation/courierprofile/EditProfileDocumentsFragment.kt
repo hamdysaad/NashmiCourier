@@ -1,7 +1,13 @@
 package com.mnasat.nashmi.courier.presentation.courierprofile
 
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.os.Bundle
+import android.view.View
 import androidx.core.view.isVisible
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.base.BaseFragment
 import base.shgardi.basestructure.base.authentication.ProfilePref
@@ -10,16 +16,18 @@ import base.shgardi.basestructure.utils.ImageHandlerSelection
 import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.DialogHandler
-import com.mnasat.nashmi.courier.databinding.FragmentNewCardsBinding
+import com.mnasat.nashmi.courier.databinding.FragmentEditDocumentsBinding
 import com.mnasat.nashmi.courier.domain.models.responses.EditDocumentItem
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentEnum
 import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentStatuesEnum
+import com.mnasat.nashmi.courier.presentation.utiles.NotificationType
 import com.mnasat.nashmi.courier.presentation.utiles.identityURL
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
-class NewCardsFragment : BaseFragment<FragmentNewCardsBinding>(), OnDocumentListener {
+class EditProfileDocumentsFragment : BaseFragment<FragmentEditDocumentsBinding>(),
+    OnDocumentListener {
 
     val profilePref by inject<ProfilePref>()
     var documentAdapter: CourierDocumentAdapter? = null
@@ -31,11 +39,15 @@ class NewCardsFragment : BaseFragment<FragmentNewCardsBinding>(), OnDocumentList
 
         createDocumentList()
         profileViewModel.getProfileDocuments()
-        documentAdapter = CourierDocumentAdapter(this,requireContext(), this)
+        documentAdapter = CourierDocumentAdapter(this, requireContext(), this)
         documentAdapter?.setDocumentsItems(documentList)
         binding.rvDocuments.adapter = documentAdapter
         setActions()
         observeONLiveData()
+        LocalBroadcastManager.getInstance(requireContext()).registerReceiver(
+            updateDocumentChangeListener,
+            IntentFilter(NotificationType.COURIER_DOCUMENTS_UPDATED)
+        )
 
     }
 
@@ -45,7 +57,7 @@ class NewCardsFragment : BaseFragment<FragmentNewCardsBinding>(), OnDocumentList
             when (it.status) {
                 Status.LOADING -> showDialogLoading()
                 Status.SUCCESS -> {
-                    DialogHandler.showDocumentsChangeSuccessfullyDialog(requireContext())
+                    DialogHandler.showDocumentsUpdateSuccessfullyDialog(requireContext())
                     hideDialogLoading()
                     onShowSaveButton(false)
                     onEnableSaveButton(false)
@@ -85,6 +97,17 @@ class NewCardsFragment : BaseFragment<FragmentNewCardsBinding>(), OnDocumentList
             }
         })
 
+        profileViewModel.documentsChangeStatuesLiveData.observe(viewLifecycleOwner, { statues ->
+            when (statues.first) {
+                EditDocumentStatuesEnum.Rejected.value -> DialogHandler.showUpdateDocumentsRejectedDialog(
+                    statues.second,
+                    requireContext()
+                )
+                EditDocumentStatuesEnum.Approved.value -> DialogHandler.showUpdateDocumentsApprovedDialog(
+                    requireContext()
+                )
+            }
+        })
     }
 
     private fun setActions() {
@@ -102,7 +125,7 @@ class NewCardsFragment : BaseFragment<FragmentNewCardsBinding>(), OnDocumentList
 
 
     override val layoutRes: Int
-        get() = R.layout.fragment_new_cards
+        get() = R.layout.fragment_edit_documents
 
     override fun onResume() {
         super.onResume()
@@ -114,12 +137,12 @@ class NewCardsFragment : BaseFragment<FragmentNewCardsBinding>(), OnDocumentList
         val showSave =
             documentAdapter?.documents?.filter { it.newImageSelected != null }.isNullOrEmpty()
         if (checkOtherItems) {
-            binding.toolbar.saveBtn.isVisible = !showSave
+            binding.toolbar.saveBtn.visibility = if (showSave) View.GONE else View.VISIBLE
             return
         }
         if (showSave)
             onEnableSaveButton(false)
-        binding.toolbar.saveBtn.isVisible = show
+        binding.toolbar.saveBtn.visibility = if (show) View.VISIBLE else View.GONE
     }
 
     override fun onEnableSaveButton(enable: Boolean) {
@@ -170,6 +193,15 @@ class NewCardsFragment : BaseFragment<FragmentNewCardsBinding>(), OnDocumentList
     override fun onDestroy() {
         super.onDestroy()
         (activity as MainActivity).showOrHideToolbar(true)
+        LocalBroadcastManager
+            .getInstance(requireContext())
+            .unregisterReceiver(updateDocumentChangeListener)
+    }
+
+    private val updateDocumentChangeListener = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            profileViewModel.getProfileDocuments()
+        }
     }
 
 }
