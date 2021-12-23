@@ -269,10 +269,8 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
     }
 
     private fun sendActionToDocumentsScreen(context: Context) {
-
         LocalBroadcastManager.getInstance(context)
             .sendBroadcast(Intent(NotificationType.COURIER_DOCUMENTS_UPDATED))
-
     }
 
 
