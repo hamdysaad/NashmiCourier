@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.domain.models.responses
 
 import com.google.gson.annotations.Expose
 import com.google.gson.annotations.SerializedName
+import com.mnasat.nashmi.courier.data.remote.configrations.AppBaseResponse
 import java.io.Serializable
 
 data class CreateBankAccountResponse(
@@ -32,4 +33,4 @@ data class CreateBankAccountResponse(
     @SerializedName("id")
     @Expose
     var id: String? = null
-)
+)  : AppBaseResponse()

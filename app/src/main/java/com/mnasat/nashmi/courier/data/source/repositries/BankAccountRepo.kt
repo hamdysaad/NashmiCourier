@@ -20,7 +20,7 @@ const val PAGE_SIZE = 10
 class BankAccountRepo(val apiServices: ApiServices) {
     private val disposables = CompositeDisposable()
 
-    fun createBankAccountAsync(request: CreateBankAccountRequest): Deferred<BaseResponse<CreateBankAccountResponse>> {
+    fun createBankAccountAsync(request: CreateBankAccountRequest): Deferred<Response<CreateBankAccountResponse>> {
         return  apiServices.createBankAccountAsync(request)
     }
 
