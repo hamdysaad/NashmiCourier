@@ -8,11 +8,11 @@ class UpdateDocumentsRejectedDialog(val reason : String, context: Context) : Con
 
 
     override fun setDesc() {
-        binding?.tvDesc?.text = context.getString(R.string.update_document_rejected)
+        binding?.tvDesc?.text = reason
     }
 
     override fun setTitle() {
-        binding?.tvTitle?.text = reason
+        binding?.tvTitle?.text = context.getString(R.string.update_document_rejected)
     }
 
     override fun setIcon() {
@@ -21,5 +21,9 @@ class UpdateDocumentsRejectedDialog(val reason : String, context: Context) : Con
 
     override fun showDescription() {
         binding?.tvDesc?.visibility = View.VISIBLE
+    }
+
+    override fun setDoneButtonText() {
+        binding?.btnConfirmClaim?.text = context.getString(R.string.string_ok)
     }
 }

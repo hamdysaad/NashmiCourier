@@ -55,6 +55,7 @@ abstract class ConfirmDialogBase(protected val context: Context) {
         setIcon()
         showCancelButton()
         showDescription()
+        setDoneButtonText()
     }
 
     abstract fun setDesc()
@@ -69,6 +70,10 @@ abstract class ConfirmDialogBase(protected val context: Context) {
 
     open fun showDescription(){
         binding?.tvDesc?.visibility = View.GONE
+    }
+
+    open fun setDoneButtonText(){
+        binding?.btnConfirmClaim?.text = context.getString(R.string.yes)
     }
 
 }

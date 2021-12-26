@@ -16,7 +16,7 @@ class DocumentsChangeSuccessfullyDialog(context: Context) : ConfirmDialogBase(co
     }
 
     override fun setIcon() {
-        binding?.ivIcon?.setImageResource(R.drawable.confirm_save_document)
+        binding?.ivIcon?.setImageResource(R.drawable.documents_will_reviewed)
     }
 
 }
