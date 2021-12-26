@@ -544,7 +544,7 @@
     <string name="oops_sorry_for_that">نعتذر لذلك</string>
     <string name="your_accout_is_suspended">حسابك موقوف</string>
     <string name="u_can_contact_support">يمكنك التواصل بخدمة العملاء</string>
-    <string name="contact_customer_service">يمكنك التواصل بخدمة العملاء</string>
+    <string name="contact_customer_service"> التواصل بخدمة العملاء</string>
     <string name="update_will_review">ستتم مراجعه بياناتك</string>
     <string name="confirm_save_documents">هل انت متاكد من صحه بياناتك</string>
     <string name="update_document_rejected">" تم رفض تحديث الوثيقه  من فضلك ادخل البيانات بشكل صحيح"</string>

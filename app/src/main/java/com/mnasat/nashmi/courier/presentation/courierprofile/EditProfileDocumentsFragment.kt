@@ -77,6 +77,7 @@ class EditProfileDocumentsFragment : BaseFragment<FragmentEditDocumentsBinding>(
                     hideDialogLoading()
                     it.data?.map { document ->
                         documentAdapter?.documents?.filter { it.editDocumentType == document.imageType }
+                            .takeIf { it?.isNotEmpty() ?: false }
                             ?.get(0)
                             ?.apply {
                                 editDocumentStatuesType = document.status
