@@ -5,7 +5,7 @@ import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.appcompat.content.res.AppCompatResources
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.utils.compressBitmap
 import com.mnasat.nashmi.courier.R
@@ -15,7 +15,10 @@ import com.mnasat.nashmi.courier.presentation.utiles.setImage
 import kotlinx.android.synthetic.main.courier_document_item.view.*
 
 class CourierDocumentAdapter(
-    val fragment: EditProfileDocumentsFragment, val mContext: Context, val listener: OnDocumentListener
+    val fragment: EditProfileDocumentsFragment,
+    val mContext: Context,
+    val listener: OnDocumentListener,
+    val canEditDocument: Boolean
 ) : RecyclerView.Adapter<CourierDocumentAdapter.DocumentViewHolder>() {
 
     var documents = listOf<EditDocumentItem>()
@@ -50,17 +53,22 @@ class CourierDocumentAdapter(
             listener.onShowSaveButton(true)
         }
 
+        holder.itemView.ivEditIDCard.isVisible = canEditDocument
         holder.itemView.close_id_edit.setOnClickListener {
-            if (item.editDocumentStatuesType !in listOf(EditDocumentStatuesEnum.Rejected.value,EditDocumentStatuesEnum.Pending.value) ) {
+            if (item.editDocumentStatuesType !in listOf(
+                    EditDocumentStatuesEnum.Rejected.value,
+                    EditDocumentStatuesEnum.Pending.value
+                )
+            ) {
                 holder.itemView.ID_update_group.visibility = View.GONE
                 holder.itemView.ivEditIDCard.visibility = View.VISIBLE
                 holder.itemView.ivEditedIdCard.setImageResource(R.drawable.gray1_border_bg)
                 holder.itemView.close_id_edit.visibility = View.GONE
             } else {
-                handleCurrentState(item,holder)
+                handleCurrentState(item, holder)
             }
             item.newImageSelected = null
-            listener.onShowSaveButton(false,checkOtherItems  = true)
+            listener.onShowSaveButton(false, checkOtherItems = true)
         }
 
         holder.itemView.ivEditedIdCard.setOnClickListener {
@@ -104,8 +112,8 @@ class CourierDocumentAdapter(
                     R.color.red_new
                 )
             }
-            EditDocumentStatuesEnum.Approved.value ->{
-                setImage(  item.updatedImage, holder.itemView.ivIdCard,mContext)
+            EditDocumentStatuesEnum.Approved.value -> {
+                setImage(item.updatedImage, holder.itemView.ivIdCard, mContext)
                 hideEditedImage(holder)
             }
         }
@@ -117,7 +125,7 @@ class CourierDocumentAdapter(
         newDrawable: Int,
         documentPending: Int,
         updatedImage: String?,
-        textColor : Int = R.color.darkgray_2
+        textColor: Int = R.color.darkgray_2
     ) {
         holder.itemView.close_id_edit.isEnabled = false
         holder.itemView.close_id_edit.setImageResource(newDrawable)

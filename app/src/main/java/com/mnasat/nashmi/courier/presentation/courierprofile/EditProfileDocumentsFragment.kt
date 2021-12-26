@@ -6,7 +6,6 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.os.Bundle
 import android.view.View
-import androidx.core.view.isVisible
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.base.BaseFragment
@@ -18,6 +17,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.DialogHandler
 import com.mnasat.nashmi.courier.databinding.FragmentEditDocumentsBinding
 import com.mnasat.nashmi.courier.domain.models.responses.EditDocumentItem
+import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentEnum
 import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentStatuesEnum
@@ -34,12 +34,14 @@ class EditProfileDocumentsFragment : BaseFragment<FragmentEditDocumentsBinding>(
     val documentList = ArrayList<EditDocumentItem>()
     private val profileViewModel by viewModel<NewPersonalProfileViewModel>()
     lateinit var imageHandlerSelection: ImageHandlerSelection
-
+    val canEditDocument = GeneralConfig.instance?.editDocuments ?: true
     override fun initUI(savedInstanceState: Bundle?) {
 
         createDocumentList()
-        profileViewModel.getProfileDocuments()
-        documentAdapter = CourierDocumentAdapter(this, requireContext(), this)
+        if (canEditDocument)
+            profileViewModel.getProfileDocuments()
+
+        documentAdapter = CourierDocumentAdapter(this, requireContext(), this,canEditDocument)
         documentAdapter?.setDocumentsItems(documentList)
         binding.rvDocuments.adapter = documentAdapter
         setActions()
