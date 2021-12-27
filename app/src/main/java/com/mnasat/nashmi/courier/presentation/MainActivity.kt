@@ -294,7 +294,9 @@ open class MainActivity : BaseActivity(),
     }
 
     private fun initUpdateLocation() {
-        getLocationBuilder()?.addOnSuccess {
+        getLocationBuilder()?.addOnPermissionDeny {
+            initUpdateLocation()
+        }?.addOnSuccess {
             updateDriverLocationSingle.onDriverLocationChange(it)
         }?.requestUpdateLocation()
     }
