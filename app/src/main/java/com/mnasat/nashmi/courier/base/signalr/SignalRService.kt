@@ -158,6 +158,7 @@ open class SignalRService : KoinComponent {
         isSoketError = false
         soketError = null
 
+
         runBlocking(Dispatchers.IO) {
 
             CoroutineScope(Dispatchers.IO).launch {
