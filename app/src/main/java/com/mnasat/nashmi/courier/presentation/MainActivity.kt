@@ -123,7 +123,7 @@ open class MainActivity : BaseActivity(),
         ChatFragment.OnChatFragmentInteract,
         CoroutineScope, View.OnClickListener, NavigationView.OnNavigationItemSelectedListener {
 
-
+    val updateDriverLocationSingle  by inject<UpdateDriverLocationSingle>()
     private var fusedLocation: FusedLocation? = null
     var orderPanelFragment: OrderPanelFragment? = null
     val model by viewModel<HomeViewModel>()
@@ -289,6 +289,14 @@ open class MainActivity : BaseActivity(),
                     refreshCurrentOrders()
                 }
 
+        initUpdateLocation()
+
+    }
+
+    private fun initUpdateLocation() {
+        getLocationBuilder()?.addOnSuccess {
+            updateDriverLocationSingle.onDriverLocationChange(it)
+        }?.requestUpdateLocation()
     }
 
     private fun checkLastUnratedOrder() {
@@ -823,8 +831,6 @@ open class MainActivity : BaseActivity(),
                 unregisterReceiver(mFCMWalletUpdated)
             if (BatteryUtils.mBatInfoReceiver.isOrderedBroadcast)
                 unregisterReceiver(BatteryUtils.mBatInfoReceiver)
-
-            stopLocationUpdates()
         } catch (e: RuntimeException) {
             e.printStackTrace()
         }
@@ -1142,9 +1148,6 @@ open class MainActivity : BaseActivity(),
 
     override fun onDestroy() {
         super.onDestroy()
-
-        stopLocationUpdates()
-
         try {
             if (connectivityReceiver.isOrderedBroadcast)
                 unregisterReceiver(connectivityReceiver)

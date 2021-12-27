@@ -40,6 +40,7 @@ import java.util.*
 class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcessBinding>() {
     private val changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
 
+    private val updateDriverLocationSingle  by inject<UpdateDriverLocationSingle>()
     private var map: IShgardiMap? = null
 
 
@@ -74,6 +75,14 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
         collectChannelEvents()
 
+        initUpadteLocation()
+
+    }
+
+    private fun initUpadteLocation() {
+        getLocationBuilder()?.addOnSuccess {
+            updateDriverLocationSingle.onDriverLocationChange(it)
+        }?.getCurrentLocation()
     }
 
     private fun initLayout() {
@@ -139,13 +148,14 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                     ex.printStackTrace()
                 }
 
-
             }
         }
     }
 
     private fun observeOrderDetails() {
         val orderId: String? = intent?.getStringExtra(EXTRA_ORDER_ID)
+
+        updateDriverLocationSingle.setOrderId(orderId)
 
         orderProcessViewModel.getOrderDetails(orderId)
 
@@ -194,7 +204,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     private fun finishOrder() {
         hideDialogLoading()
         onBackPressed()
-
+        updateDriverLocationSingle.setOrderId(null)
         RateActivity.start(this, orderModel)
     }
 
