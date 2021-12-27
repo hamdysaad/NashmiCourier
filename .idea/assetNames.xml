@@ -4,6 +4,13 @@
     <option name="mapping">
       <map>
         <entry key="group_21952" value="documents_will_reviewed" />
+        <entry key="group_3124" value="ic_delete" />
+        <entry key="icon_feather_edit_2-1" value="icon_feather_edit_2_1" />
+        <entry key="icon_feather_edit_2-2" value="icon_feather_edit_2_2" />
+        <entry key="icon_feather_edit_2-3" value="icon_feather_edit_2_3" />
+        <entry key="icon_ionic_ios_camera-1" value="icon_ionic_ios_camera_1" />
+        <entry key="icon_ionic_ios_camera-2" value="icon_ionic_ios_camera_2" />
+        <entry key="icon_ionic_ios_camera-3" value="icon_ionic_ios_camera_3" />
       </map>
     </option>
   </component>

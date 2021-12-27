@@ -178,7 +178,6 @@ open class MainActivity : BaseActivity(),
 
     private val navigationListener =
             NavController.OnDestinationChangedListener { controller, destination, arguments ->
-                tvCustomToolbarText.text = destination.label.toString()
 
                 if (destination.id == R.id.mainFragment) {
                     ib_menu_back.visibility = View.GONE
@@ -188,10 +187,12 @@ open class MainActivity : BaseActivity(),
                     ib_menu_main_fragment.visibility = View.GONE
                 }
 
-                if (destination.id == R.id.bankAccountsFragment)
-                    ibNotification.setImageResource(R.drawable.ic_add_bank_account)
+                if (destination.id in listOf(R.id.bankAccountsFragment,R.id.editDocumentsFragment))
+                    appToolbar.visibility = View.GONE
                 else
-                    ibNotification.setImageResource(R.drawable.ic_nav_bell)
+                    appToolbar.visibility = View.VISIBLE
+
+                tvCustomToolbarText.text = destination.label?: getString(R.string.app_name)
 
                 if (destination.id in listOf(
                                 R.id.myOrdersFragment,
@@ -797,12 +798,8 @@ open class MainActivity : BaseActivity(),
                 }
             }
             ibNotification -> {
-                if (navController.currentDestination?.id == R.id.bankAccountsFragment) {
-                    startActivity(Intent(this, CreateBankAccountActivity::class.java))
-                } else {
                     Navigation.findNavController(this, R.id.my_nav_host_fragment)
                             .navigate(R.id.notificationsFragment, null, navOptions)
-                }
             }
             ibBack -> onBackPressed()
 

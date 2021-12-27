@@ -4,17 +4,30 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:paddingTop="@dimen/toolbare_margin_top"
     android:background="@color/white"
     tools:context=".presentation.bankaccountlist.BankAccountsFragment">
 
-   <androidx.recyclerview.widget.RecyclerView
-       android:id="@+id/rvBankAccounts"
-       android:layout_width="match_parent"
-       android:layout_height="match_parent"
-       android:padding="5dp"
-       tools:listitem="@layout/item_bank_accounts"
-       android:visibility="visible"/>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <include
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/bank_accounts_toolbar"
+            layout="@layout/bank_accounts_toolbar" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvBankAccounts"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="15dp"
+            android:padding="5dp"
+            android:visibility="visible"
+            tools:listitem="@layout/item_bank_accounts" />
+
+    </LinearLayout>
 
 
     <!--Empty Screen-->
@@ -22,8 +35,7 @@
         android:id="@+id/emptyViewContainer"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:visibility="gone"
-        >
+        android:visibility="gone">
 
         <ImageView
             android:id="@+id/imageView12"
@@ -70,10 +82,9 @@
 
     <ProgressBar
         android:id="@+id/progress"
-        android:visibility="gone"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        />
+        android:visibility="gone" />
 
 </FrameLayout>

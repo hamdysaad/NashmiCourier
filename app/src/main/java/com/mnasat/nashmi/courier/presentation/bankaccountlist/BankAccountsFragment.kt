@@ -2,17 +2,17 @@ package com.mnasat.nashmi.courier.presentation.bankaccountlist
 
 import android.annotation.SuppressLint
 import android.app.Activity
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.activity.addCallback
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.data_layer.Status
@@ -27,7 +27,7 @@ import com.mnasat.nashmi.courier.presentation.addbankaccount.CreateBankAccountAc
 import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.presentation.utiles.setAppViewDirection
-import kotlinx.android.synthetic.main.activity_new_invoice.*
+import kotlinx.android.synthetic.main.bank_accounts_toolbar.*
 import kotlinx.android.synthetic.main.fragment_bank_accounts.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
@@ -37,8 +37,6 @@ const val CREATE_BANK_ACCOUNT_REQUEST_CODE = 1
 
 class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapter.OnBankAccountAdapterListener {
 
-    private var headerContainerView: View? = null
-    private var headerContentView: View? = null
 
     val resultLauncher: ActivityResultLauncher<Intent> = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             if (result.resultCode == Activity.RESULT_OK) {
@@ -96,16 +94,21 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
         if (NetworkingUtils.isNetworkConnected) {
             bankAccountViewModel.getBankAccounts()
         }
+      //  (activity as MainActivity).showOrHideToolbar(false)
+
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        activity?.onBackPressedDispatcher?.addCallback(this, onBackPressed = {
-            (activity as MainActivity).navController.popBackStack()
-            (activity as MainActivity).navController.navigate(R.id.mainFragment)
-        })
+//        activity?.onBackPressedDispatcher?.addCallback(this, onBackPressed = {
+//            (activity as MainActivity).navController.popBackStack()
+////            (activity as MainActivity).navController.navigate(R.id.mainFragment)
+//        })
+
         initBankAccountList()
         btnAddAccount.setOnClickListener(this)
+        ibBack.setOnClickListener(this)
+        ibAddAccount.setOnClickListener(this)
         if (NetworkingUtils.isNetworkConnected) {
             bankAccountViewModel.getBankAccounts()
         }
@@ -122,6 +125,8 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
                     resultLauncher
                 )
             }
+            ibBack-> findNavController().popBackStack()
+            ibAddAccount-> startActivity(Intent(requireContext(), CreateBankAccountActivity::class.java))
         }
     }
 
@@ -158,6 +163,11 @@ class BankAccountsFragment : Fragment(), View.OnClickListener, BankAccountsAdapt
         }
     }
 
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        bank_accounts_toolbar.visibility = View.GONE
+    }
 
     private fun initBankAccountList() {
         layoutManager = LinearLayoutManager(activity)

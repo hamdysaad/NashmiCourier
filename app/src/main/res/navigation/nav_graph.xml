@@ -44,7 +44,6 @@
     <fragment
         android:id="@+id/bankAccountsFragment"
         android:name="com.mnasat.nashmi.courier.presentation.bankaccountlist.BankAccountsFragment"
-        android:label="@string/bank_account"
         tools:layout="@layout/fragment_bank_accounts" />
 
     <fragment
