@@ -239,7 +239,7 @@ class AcceptOrderFragment : BaseFragment() {
 
         tvAddressDistance?.text = orderModel.getFromCourierToStoreDistanceFormat(currentLatLng)
         tvProductsCount?.text =
-            (orderModel.items?.size!! + orderModel.extraItems?.size!!).toString()
+            ((orderModel.items?.size ?: 0) + (orderModel.extraItems?.size ?:0)).toString()
                 .plus(" ").plus(getText(R.string.items).toString())
 
         acceptBinding.orderDetailsContainer.apply {
