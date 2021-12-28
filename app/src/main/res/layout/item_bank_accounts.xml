@@ -206,8 +206,7 @@
                 android:id="@+id/ivPrimary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:scaleType="centerCrop"
-                android:src="@drawable/delete_bank_account" />
+                android:src="@drawable/ic_delete" />
 
             <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/ivDeleteAccount"
@@ -223,7 +222,6 @@
                 android:id="@+id/tvDeleteBank"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="-10dp"
                 android:padding="@dimen/_3sdp"
                 android:text="@string/delete"
                 android:textColor="@color/cool_gray"
