@@ -1,6 +1,8 @@
 package com.mnasat.nashmi.courier.data.remote.repositries
 
 import com.mnasat.nashmi.courier.data.remote.ApiServices
+import com.mnasat.nashmi.courier.domain.models.responses.GetProfileResponse
+import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.domain.models.responses.UpdateDocumentResponse
 import com.mnasat.nashmi.courier.domain.models.responses.WaitingCourierDocuments
 import com.mnasat.nashmi.courier.domain.repositries.CourierProfileRepository
@@ -17,6 +19,10 @@ class CourierProfileDataRepository(val apiService: ApiServices) : CourierProfile
 
     override fun getCourierDocuments(): Deferred<Response<UpdateDocumentResponse?>> {
         return apiService.getCourierDocumentsAsync()
+    }
+
+    override fun getUserProfile(): Deferred<Response<GetProfileResponse?>> {
+        return apiService.getProfileAsync()
     }
 
 }

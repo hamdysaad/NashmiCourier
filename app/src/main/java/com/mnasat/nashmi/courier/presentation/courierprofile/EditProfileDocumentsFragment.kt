@@ -32,7 +32,7 @@ class EditProfileDocumentsFragment : BaseFragment<FragmentEditDocumentsBinding>(
     val profilePref by inject<ProfilePref>()
     var documentAdapter: CourierDocumentAdapter? = null
     val documentList = ArrayList<EditDocumentItem>()
-    private val profileViewModel by viewModel<NewPersonalProfileViewModel>()
+    private val profileViewModel by viewModel<ProfileViewModel>()
     lateinit var imageHandlerSelection: ImageHandlerSelection
     val canEditDocument = GeneralConfig.instance?.editDocuments ?: true
     override fun initUI(savedInstanceState: Bundle?) {
@@ -130,12 +130,6 @@ class EditProfileDocumentsFragment : BaseFragment<FragmentEditDocumentsBinding>(
     override val layoutRes: Int
         get() = R.layout.fragment_edit_documents
 
-    override fun onResume() {
-        super.onResume()
-        (activity as MainActivity).showOrHideToolbarButtonsButton(false)
-        (activity as MainActivity).showOrHideToolbar(false)
-    }
-
     override fun onShowSaveButton(show: Boolean, checkOtherItems: Boolean) {
         val showSave =
             documentAdapter?.documents?.filter { it.newImageSelected != null }.isNullOrEmpty()
@@ -195,7 +189,6 @@ class EditProfileDocumentsFragment : BaseFragment<FragmentEditDocumentsBinding>(
 
     override fun onDestroy() {
         super.onDestroy()
-        (activity as MainActivity).showOrHideToolbar(true)
         LocalBroadcastManager
             .getInstance(requireContext())
             .unregisterReceiver(updateDocumentChangeListener)

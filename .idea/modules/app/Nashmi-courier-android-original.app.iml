@@ -170,7 +170,7 @@
     <orderEntry type="library" name="Gradle: org.reactivestreams:reactive-streams:1.0.3" level="project" />
     <orderEntry type="library" name="Gradle: io.reactivex:rxjava:1.2.3" level="project" />
     <orderEntry type="library" name="Gradle: org.jsoup:jsoup:1.13.1" level="project" />
-    <orderEntry type="library" name="Gradle: com.github.shgardi:shgardibase:v5.3.2@aar" level="project" />
+    <orderEntry type="library" name="Gradle: com.github.shgardi:shgardibase:v5.3.8@aar" level="project" />
     <orderEntry type="library" name="Gradle: androidx.databinding:databinding-adapters:4.2.2@aar" level="project" />
     <orderEntry type="library" name="Gradle: androidx.databinding:databinding-runtime:4.2.2@aar" level="project" />
     <orderEntry type="library" name="Gradle: androidx.databinding:viewbinding:7.0.0@aar" level="project" />

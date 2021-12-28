@@ -21,6 +21,7 @@ import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
 import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
+import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
 import com.mnasat.nashmi.courier.presentation.logout.LogoutDialog
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
@@ -40,6 +41,7 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
 
     var isSuspended: String? = ""
     private val settingViewModel: SettingViewModel by viewModel()
+    private val profileViewModel by  viewModel<ProfileViewModel>()
 
     val mainActivityViewModel: MainActivityViewModel by viewModel()
     private val pendingActivityViewModel: PendingActivityViewModel by viewModel()
@@ -85,15 +87,13 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
 
         when {
             NetworkingUtils.isNetworkConnected -> {
-                mainActivityViewModel.getUser()
+                profileViewModel.getUser()
                 observeDriverActivationStatus()
             }
 
             else ->
                 startActivity(Intent(this, NoInternetConnection::class.java))
         }
-
-        observeProfileInfo()
 
         this.settingViewModel.logoutLiveData.observe(this, {
             hideDialogLoading()
@@ -163,14 +163,6 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
         })
     }
 
-    private fun observeProfileInfo() {
-        mainActivityViewModel.profileInfoLiveData.observe(this, {
-            if (it != null) {
-                it.data?.let { it1 -> saveLocale(it1) }
-            }
-        })
-    }
-
     private fun doLogout(isLoggedOut: Boolean) {
         if (isLoggedOut) {
             try {
@@ -191,16 +183,6 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
         } else {
             doToast(this, getString(R.string.failed_to_logout))
         }
-    }
-
-    private fun saveLocale(it: ProfileResponse) {
-        profilePref.setUserInfo(profilePref.getUserInfo().apply {
-            name = it.fullName
-            email = it.email
-            gender = it.gender
-            profilePictureUrl = it.profilePictureUrl
-            nationalId = it.nationalId
-        })
     }
 
 //    override fun onBackPressed() {

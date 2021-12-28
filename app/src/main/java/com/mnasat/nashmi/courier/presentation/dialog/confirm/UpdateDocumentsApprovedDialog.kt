@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.dialog.confirm
 
 import android.content.Context
-import android.view.View
 import com.mnasat.nashmi.courier.R
 
 class UpdateDocumentsApprovedDialog(context: Context) : ConfirmDialogBase(context) {

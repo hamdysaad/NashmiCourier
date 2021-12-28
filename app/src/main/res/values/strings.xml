@@ -344,6 +344,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="client_confirm_order">The customer confirmed the order, you can end the order now</string>
     <string name="support">support</string>
     <string name="string_ok">Ok</string>
+    <string name="done">Done</string>
     <string name="i_ban_must_be_letters_or_numbers">IBAN must contains letters or numbers.</string>
     <string name="wrong_invoice_value">Wrong Invoice Value</string>
     <string name="title_today">Today</string>

@@ -2,16 +2,17 @@ package com.mnasat.nashmi.courier.presentation.courierprofile
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.ViewModel
+import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.DataLayerError
 import base.shgardi.basestructure.data_layer.Resource
+import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLayer
+import base.shgardi.basestructure.image_url.imageIdentityURL
 import com.mnasat.nashmi.courier.data.source.repositries.NewPersonalProfileRepo
-import com.mnasat.nashmi.courier.domain.models.responses.DriverAreaCityResponse
-import com.mnasat.nashmi.courier.domain.models.responses.EditDocumentItem
-import com.mnasat.nashmi.courier.domain.models.responses.Image
-import com.mnasat.nashmi.courier.domain.models.responses.UpdateDocumentResponse
+import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.UpdateProfileDocuments
+import com.mnasat.nashmi.courier.presentation.base.BaseViewModel
+import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentEnum
 import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentStatuesEnum
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 import kotlinx.coroutines.Deferred
@@ -20,10 +21,11 @@ import okhttp3.RequestBody
 import retrofit2.Response
 import timber.log.Timber
 
-class NewPersonalProfileViewModel(
+class ProfileViewModel(
     var repo: NewPersonalProfileRepo,
-    val updateProfileDocuments: UpdateProfileDocuments
-) : ViewModel() {
+    val updateProfileDocuments: UpdateProfileDocuments,
+    val profilePref : ProfilePref
+) : BaseViewModel() {
 
     fun getDriverCityArea(): LiveData<Resource<DriverAreaCityResponse?>> {
         return repo.getDriverAreaCity()
@@ -35,6 +37,8 @@ class NewPersonalProfileViewModel(
         MutableLiveData<Resource<List<Image>>>()
     val documentsChangeStatuesLiveData: MutableLiveData<Pair<Int, String>> =
         MutableLiveData<Pair<Int, String>>()
+
+    val profileInfoLiveData: MutableLiveData<Resource<ProfileResponse>> = MutableLiveData()
 
     fun getProfileDocuments() {
         getDocumentsLiveData.postValue(Resource.loading(null))
@@ -61,6 +65,13 @@ class NewPersonalProfileViewModel(
     }
 
     private fun checkEditDocumentsStatues(response: UpdateDocumentResponse?) {
+
+        saveApprovedImagesInLocal(response)
+        if (profilePref.getUserInfo().courierConfirmUpdateDocumentDialog == true)
+            return
+
+        changeCourierConfirmUpdateDocumentDialog(true)
+
         if (response?.response?.images?.any { it.status == EditDocumentStatuesEnum.Rejected.value } == true) {
             // in case of rejected extract reason
             val rejectedReason = StringBuilder()
@@ -81,6 +92,37 @@ class NewPersonalProfileViewModel(
                 first = EditDocumentStatuesEnum.Approved.value,
                 second = ""
             ))
+    }
+
+    private fun changeCourierConfirmUpdateDocumentDialog(flag: Boolean) {
+        profilePref.setUserInfo(profilePref.getUserInfo().apply{
+            this.courierConfirmUpdateDocumentDialog = flag
+        })
+    }
+
+    private fun saveApprovedImagesInLocal(data: UpdateDocumentResponse?) {
+
+        data?.response?.images?.filter { it.status ==  EditDocumentStatuesEnum.Approved.value}.takeIf { !it.isNullOrEmpty() }
+            ?.map {
+                    when(it.imageType){
+                        EditDocumentEnum.NatilonalityWithProfileImage.value->
+                            profilePref.setUserInfo(profilePref.getUserInfo().apply {
+                                natilonalityWithProfileImage = imageIdentityURL + it.url
+                            })
+                        EditDocumentEnum.LicenceImage.value->
+                            profilePref.setUserInfo(profilePref.getUserInfo().apply {
+                                licenseNumberPicture = imageIdentityURL + it.url
+                            })
+                        EditDocumentEnum.VehicleRegistrationImage.value->
+                            profilePref.setUserInfo(profilePref.getUserInfo().apply {
+                                vehicleRegistrationImageURL = imageIdentityURL + it.url
+                            })
+                        EditDocumentEnum.NationalityImage.value->
+                            profilePref.setUserInfo(profilePref.getUserInfo().apply {
+                                nationalIdImageUrl = imageIdentityURL + it.url
+                            })
+                    }
+            }
     }
 
     fun updateProfileDocuments(documents: List<EditDocumentItem>) {
@@ -115,13 +157,68 @@ class NewPersonalProfileViewModel(
                 }
 
                 override fun onFetchSuccess(response: UpdateDocumentResponse?) {
+                    changeCourierConfirmUpdateDocumentDialog(false)
                     Timber.d("updateDocumentSuccess  response.toString()")
                     updateDocumentsLiveData.postValue(Resource.success(null))
                     getDocumentsLiveData.postValue(Resource.success(response?.response?.images))
+                    checkEditDocumentsStatues(response)
                 }
             }
 
         } catch (e: Exception) {
         }
     }
+
+    fun getUser() {
+
+        object : CallDeferedDataLayer<GetProfileResponse?>(){
+            override fun fetchData(): Deferred<Response<GetProfileResponse?>> {
+               return updateProfileDocuments.getUserProfile()
+            }
+
+            override fun onError(messageError: DataLayerError?) {
+            }
+
+            override fun onFetchSuccess(data: GetProfileResponse?) {
+                Timber.d("profile is ${data?.response?.fullName}")
+                saveUserInLocal(data?.response)
+                profileInfoLiveData.postValue(
+                    Resource(
+                        status = Status.SUCCESS,
+                        data = data?.response
+                    )
+                )
+            }
+
+            override fun onFetchErrorFromBody(errorBody: String?): String? {
+                profileInfoLiveData.postValue(
+                    Resource(
+                        status = Status.ERROR,
+                        message = getParsingErrorMessage(errorBody)
+                    )
+                )
+                return super.onFetchErrorFromBody(errorBody)
+            }
+        }
+    }
+
+    private fun saveUserInLocal(profile: ProfileResponse?) {
+        profile?: return
+        profilePref.setUserInfo(profilePref.getUserInfo().apply {
+            name = profile.fullName
+            email = profile.email
+            id = profile.id
+            gender = profile.gender
+            profilePictureUrl = imageIdentityURL + profile.profilePictureUrl
+            nationalId = profile.nationalId
+            natilonalityWithProfileImage = imageIdentityURL + profile.photoWithIdImageURL
+            licenseNumber = imageIdentityURL + profile.licenseNumber
+            nationalIdImageUrl = imageIdentityURL + profile.nationalIdImageUrl
+            id = profile.id
+            licenseNumberPicture = imageIdentityURL + profile.licenseNumberPicture
+            profilePicturePath = imageIdentityURL + profile.profilePictureUrl
+            vehicleRegistrationImageURL = imageIdentityURL + profile.vehicleRegistrationImageURL
+        })
+    }
+
 }

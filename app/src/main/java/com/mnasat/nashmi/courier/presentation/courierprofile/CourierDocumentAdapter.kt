@@ -46,14 +46,18 @@ class CourierDocumentAdapter(
 
         setImage(item.currentImage, holder.itemView.ivIdCard, mContext)
         holder.itemView.idCardTitle.text = item.title
-        handleCurrentState(item, holder)
 
+        if (!canEditDocument) {
+            holder.itemView.ivEditIDCard.isVisible = canEditDocument
+                return
+        }
+
+        handleCurrentState(item, holder)
         holder.itemView.ivEditIDCard.setOnClickListener {
             showEditedImage(holder)
             listener.onShowSaveButton(true)
         }
 
-        holder.itemView.ivEditIDCard.isVisible = canEditDocument
         holder.itemView.close_id_edit.setOnClickListener {
             if (item.editDocumentStatuesType !in listOf(
                     EditDocumentStatuesEnum.Rejected.value,
@@ -106,7 +110,7 @@ class CourierDocumentAdapter(
                 showEditedImage(holder)
                 changeCloseEditButton(
                     holder,
-                    R.drawable.edit_discard,
+                    R.drawable.reject_document_icon,
                     R.string.document_reject,
                     item.updatedImage,
                     R.color.red_new
@@ -114,6 +118,10 @@ class CourierDocumentAdapter(
             }
             EditDocumentStatuesEnum.Approved.value -> {
                 setImage(item.updatedImage, holder.itemView.ivIdCard, mContext)
+                holder.itemView.ivEditedIdCard.setImageResource(0)
+                holder.itemView.update_text.text = mContext.getString(R.string.update_btn)
+                holder.itemView.close_id_edit.setImageResource(R.drawable.edit_discard)
+                holder.itemView.close_id_edit.isEnabled = true
                 hideEditedImage(holder)
             }
         }

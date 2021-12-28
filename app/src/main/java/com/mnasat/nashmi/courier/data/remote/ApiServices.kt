@@ -73,7 +73,7 @@ interface ApiServices {
 
 
     @GET(ApiUrlsConstants.PROFILE)
-    fun getProfileAsync(): Deferred<BaseResponse<ProfileResponse>>
+    fun getProfileAsync(): Deferred<Response<GetProfileResponse?>>
 
     @GET(ApiUrlsConstants.CANCELLATION_REASONS)
     fun getCancellationReasonAsync(

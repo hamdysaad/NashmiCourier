@@ -274,6 +274,7 @@
     <string name="store">المتجر</string>
     <string name="notification_sound">صوت الإشعار</string>
     <string name="you">انت</string>
+    <string name="done">تم</string>
     <string name="order_canceled_by_support">تم اغلاق الطلب من خلال الدعم</string>
     <string name="open_gps">قم بفتح تحديد الموقع</string>
     <string name="order_canceled_from_store">قام المتجر بالغاء الطلب</string>

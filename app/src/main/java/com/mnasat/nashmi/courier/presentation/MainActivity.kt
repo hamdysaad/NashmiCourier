@@ -82,6 +82,7 @@ import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.base.EventLiveDataSingle
 import com.mnasat.nashmi.courier.presentation.chat.ChatFragment
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
+import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
 import com.mnasat.nashmi.courier.presentation.dialog.IdentityDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.ReviewSuccessDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.UpdateProfileDialog
@@ -133,6 +134,7 @@ open class MainActivity : BaseActivity(),
     val mainFragmentModel by viewModel<MainFragmentViewModel>()
     val walletVM by viewModel<WalletVM>()
     val homeViewModel by viewModel<HomeViewModel>()
+    val profileViewModel by viewModel<ProfileViewModel>()
 
     private val runningOrderVM by viewModel<RunningOrderViewModel>()
     private val orderPanelVM by viewModel<OrderPanelViewModel>()
@@ -239,7 +241,7 @@ open class MainActivity : BaseActivity(),
         parseRemoteConfigStaticUrls()
         initNavOptions()
         if (NetworkingUtils.isNetworkConnected) {
-            mainActivityViewModel.getUser()
+            profileViewModel.getUser()
             observeProfileInfo()
         }
         runOnUiThread {
@@ -984,11 +986,11 @@ open class MainActivity : BaseActivity(),
 
 
     private fun observeProfileInfo() {
-        mainActivityViewModel.profileInfoLiveData.observe(this, Observer {
+        profileViewModel.profileInfoLiveData.observe(this, Observer {
             when (it.status) {
                 Status.SUCCESS -> {
                     it.data?.let { it1 -> updateUi(it1) }
-                    it.data?.let { it1 -> saveLocale(it1) }
+                  //  it.data?.let { it1 -> saveLocale(it1) }
                     it.data?.let { it1 -> initIntercom(it1) }
                     //it.data?.phoneNumber?.let { it1 -> checkPhoneNumberWithPassword(it1) }
                 }
@@ -1004,13 +1006,9 @@ open class MainActivity : BaseActivity(),
     }
 
     private fun updateUi(data: ProfileResponse) {
-        setImage(imageIdentityURL + data?.profilePictureUrl, ivProfilePicture!!, applicationContext)
-        setImage(
-                imageIdentityURL + data?.profilePictureUrl,
-                ivProfilePictureReviewed!!,
-                applicationContext
-        )
-        tvUserName?.text = data?.fullName
+        setImage(imageIdentityURL + data.profilePictureUrl, ivProfilePicture!!, applicationContext)
+        setImage(imageIdentityURL + data.profilePictureUrl, ivProfilePictureReviewed!!,applicationContext)
+        tvUserName?.text = data.fullName
     }
 
     private fun initIntercom(profile: ProfileResponse) {
@@ -1168,8 +1166,6 @@ open class MainActivity : BaseActivity(),
             gender = it.gender
             profilePictureUrl = imageIdentityURL + it.profilePictureUrl
             nationalId = it.nationalId
-
-
             natilonalityWithProfileImage = imageIdentityURL + it.photoWithIdImageURL
             licenseNumber = imageIdentityURL + it.licenseNumber
             nationalIdImageUrl = imageIdentityURL + it.nationalIdImageUrl

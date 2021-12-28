@@ -24,7 +24,7 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 class CourierProfileFragment : BaseFragment<FragmentPersonalProfileNewBinding>() {
     val profilePref by inject<ProfilePref>()
 
-    val viewModel by viewModel<NewPersonalProfileViewModel>()
+    val viewModel by viewModel<ProfileViewModel>()
 
     override val layoutRes: Int
         get() = R.layout.fragment_personal_profile_new
@@ -107,7 +107,7 @@ class CourierProfileFragment : BaseFragment<FragmentPersonalProfileNewBinding>()
         super.onResume()
         (activity as MainActivity).setToolbarTitle(getString(R.string.edit_profile))
         (activity as MainActivity).setDelimiterLineVisibility(false)
-        (activity as MainActivity).showOrHideToolbarButtonsButton(false)
+      //  (activity as MainActivity).showOrHideToolbarButtonsButton(false)
 
     }
 

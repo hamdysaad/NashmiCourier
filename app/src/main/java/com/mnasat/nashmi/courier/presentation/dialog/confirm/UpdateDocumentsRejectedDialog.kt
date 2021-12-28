@@ -24,6 +24,6 @@ class UpdateDocumentsRejectedDialog(val reason : String, context: Context) : Con
     }
 
     override fun setDoneButtonText() {
-        binding?.btnConfirmClaim?.text = context.getString(R.string.string_ok)
+        binding?.btnConfirmClaim?.text = context.getString(R.string.done)
     }
 }

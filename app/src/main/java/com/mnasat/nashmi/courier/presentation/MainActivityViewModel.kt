@@ -1,18 +1,16 @@
 package com.mnasat.nashmi.courier.presentation
 
-import android.util.Log
-import androidx.lifecycle.*
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.asLiveData
 import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
-import com.mnasat.nashmi.courier.data.remote.ApiManager
 import com.mnasat.nashmi.courier.data.source.repositries.MainActivityRepo
 import com.mnasat.nashmi.courier.data.source.repositries.OrderProcessRepo
 import com.mnasat.nashmi.courier.domain.models.requests.RateBody
 import com.mnasat.nashmi.courier.domain.models.responses.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.domain.models.responses.RateUserResponse
-import com.mnasat.nashmi.courier.presentation.utiles.STATUS_SUCCESS
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -31,7 +29,6 @@ class MainActivityViewModel(
     var rateStatusCode = MutableLiveData<Int>()
     var observerRateResponse = MutableLiveData<RateUserResponse>()
     private var rateUserResponse: RateUserResponse? = null
-    val profileInfoLiveData: MutableLiveData<Resource<ProfileResponse>> = MutableLiveData()
     val error: MutableLiveData<String> = MutableLiveData()
 
     private var myJob: Job? = null
@@ -70,30 +67,7 @@ class MainActivityViewModel(
     }
 
 
-    fun getUser() {
-        viewModelScope.launch(Dispatchers.IO) {
-            try {
-                val profileResponse = ApiManager().networkInterface.getProfileAsync().await()
-                if (profileResponse.status.equals(STATUS_SUCCESS, true))
-                    profileInfoLiveData.postValue(
-                        Resource(
-                            status = Status.SUCCESS,
-                            data = profileResponse.response
-                        )
-                    )
-                else
-                    profileInfoLiveData.postValue(
-                        Resource(
-                            status = Status.ERROR,
-                            message = profileResponse.message
-                        )
-                    )
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-        }
 
-    }
 
 
     fun rateUser(rateBody: RateBody) {
