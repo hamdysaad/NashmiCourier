@@ -74,15 +74,20 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         observeOrderDetails()
 
         collectChannelEvents()
+    }
 
+    override fun onResume() {
+        super.onResume()
         initUpadteLocation()
 
     }
 
     private fun initUpadteLocation() {
-        getLocationBuilder()?.addOnSuccess {
+        getLocationBuilder()?.addOnPermissionDeny {
+          initUpadteLocation()
+        }?.addOnSuccess {
             updateDriverLocationSingle.onDriverLocationChange(it)
-        }?.getCurrentLocation()
+        }?.requestUpdateLocation(5 * 1000)
     }
 
     private fun initLayout() {
@@ -176,6 +181,8 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
             binding?.activity = this@NewOrderProcessActivity
             binding?.viewModel = orderProcessViewModel
+            binding?.includeFinalActivityLayout?.includeOrderUserInfo?.onChatClickListener = View.OnClickListener { navigateToChat() }
+            binding?.includeFinalActivityLayout?.includeOrderUserInfo?.onCallClickListener = View.OnClickListener { callUser() }
 
             binding?.includeFinalActivityLayout?.includeOrderPaymentInfo?.apply {
                 orderProcessViewModel.getOrderPaymentInfo().controlVisibilityContainers(
@@ -183,8 +190,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                         estimatedCostContainer, delimiter2
                 )
             }
-
-
         }
     }
 

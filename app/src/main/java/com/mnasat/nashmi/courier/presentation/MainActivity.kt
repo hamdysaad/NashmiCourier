@@ -289,16 +289,6 @@ open class MainActivity : BaseActivity(),
                     refreshCurrentOrders()
                 }
 
-        initUpdateLocation()
-
-    }
-
-    private fun initUpdateLocation() {
-        getLocationBuilder()?.addOnPermissionDeny {
-            initUpdateLocation()
-        }?.addOnSuccess {
-            updateDriverLocationSingle.onDriverLocationChange(it)
-        }?.requestUpdateLocation()
     }
 
     private fun checkLastUnratedOrder() {
@@ -415,13 +405,6 @@ open class MainActivity : BaseActivity(),
                 )
             }
         }
-    }
-
-
-    private fun onUpdateLocation(it: Location?) {
-        Timber.e("onUpdateLocation ${it.toString()}")
-        //doToast(this , "onUpdateLocation ${it.toString()}")
-        eventLiveDataSingle.updateLocation(it)
     }
 
     private fun checkIfUserActivated() {
@@ -691,12 +674,11 @@ open class MainActivity : BaseActivity(),
     }
 
     private fun requestLocationUpdate() {
-        Handler(Looper.getMainLooper()).postDelayed({
-            getLocationBuilder()?.addOnSuccess {
-                Timber.e("TestingUpdateUpdate ${it?.latitude} ${it?.longitude}")
-                onUpdateLocation(it)
-            }?.getLocation()
-        }, 2000)
+        getLocationBuilder()?.addOnPermissionDeny {
+            requestLocationUpdate()
+        }?.addOnSuccess {
+            updateDriverLocationSingle.onDriverLocationChange(it)
+        }?.requestUpdateLocation(30 * 1000)
     }
 
     private fun registerShowDialogRating(b: Boolean) {

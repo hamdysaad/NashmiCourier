@@ -98,22 +98,24 @@ class RunningOrdersAdapter(
             val binding = DataBindingUtil.bind<ItemRunningOderBinding>(holder.itemView)
             binding?.orderPaymentInfo = orders?.get(position)?.orderPaymentInfo
             binding?.orderUserInfo = orders?.get(position)?.orderUserInfo
+
+            binding?.frameDriverInfoOrderProcess?.onChatClickListener = View.OnClickListener {
+                if (orders?.get(position)?.orderType == OrderType.INTEGRATION)
+                    mListener.onClickWhatsApp(position)
+                else {
+                    mListener.onClickChat(position)
+                    chatUnreadMessagesEventSingle.postReadMessage(orders?.get(position)?.id ?: "")
+                }
+            }
+
+            binding?.frameDriverInfoOrderProcess?.onCallClickListener = View.OnClickListener {
+                mListener.onClickCall(position)
+            }
         }
 
         //add listeners
         holder.itemView.apply {
 
-            ibCallRunningOrder.setOnClickListener {
-                mListener.onClickCall(position)
-            }
-            ibChatRunningOrder.setOnClickListener {
-                if (orders?.get(position)?.orderType == OrderType.INTEGRATION)
-                    mListener.onClickWhatsApp(position)
-                else {
-                    mListener.onClickChat(position)
-                    chatUnreadMessagesEventSingle.postReadMessage(orders?.get(position)?.id?:"")
-                }
-            }
             ivClientImageRunningOrder.setOnClickListener {
                 CustomerProfileActivity.start(context, orders?.get(position)?.id ?: "0")
             }

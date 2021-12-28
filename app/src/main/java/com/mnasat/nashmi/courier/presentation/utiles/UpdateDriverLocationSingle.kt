@@ -7,6 +7,7 @@ import com.mnasat.nashmi.courier.domain.models.requests.LocationLatLng
 import com.mnasat.nashmi.courier.domain.models.requests.SendDriverLocationModel
 import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import timber.log.Timber
+import kotlin.math.absoluteValue
 
 class UpdateDriverLocationSingle(val signalRService: SignalRService , context: Context) : BasePreferenceStorage(context){
 
@@ -16,6 +17,9 @@ class UpdateDriverLocationSingle(val signalRService: SignalRService , context: C
     private var orderId: String? = null
 
     private fun getOrderId(): String? = orderId
+    private var lastLocation : Location ? = null
+    private val rangeWithOrder = 20 //M
+    private val rangeWithoutOrder = 500 //M
 
     init {
         orderId = getString("orderId" , "")
@@ -39,6 +43,11 @@ class UpdateDriverLocationSingle(val signalRService: SignalRService , context: C
 
         val orderId = getOrderId() ?: ""
 
+        if(orderId.isEmpty() && isLocationWithoutOrderInRange(it)) return
+
+        if(orderId.isEmpty().not() && isLocationWithOrderInRange(it)) return
+
+
         val requestParam =  SendDriverLocationModel().apply {
 
             this.orderId = orderId
@@ -48,5 +57,26 @@ class UpdateDriverLocationSingle(val signalRService: SignalRService , context: C
         signalRService.invokeMethod(UPDATE_DRIVER_LOCATION,requestParam, {}, {})
 
         callback?.invoke(it)
+
+        lastLocation = it
+    }
+
+    private fun isLocationWithOrderInRange(it: Location): Boolean {
+        lastLocation ?: return false
+        return  calculateTheDiff(rangeWithOrder , it)
+    }
+
+    private fun isLocationWithoutOrderInRange(it: Location): Boolean {
+        lastLocation ?: return false
+        return calculateTheDiff(rangeWithoutOrder , it)
+
+    }
+
+    private fun calculateTheDiff(range: Int, location: Location): Boolean {
+        val distance = location.distanceTo(lastLocation).absoluteValue
+        Timber.e("distance : $distance")
+        val b = distance < range
+        Timber.e("calculateTheDiff , b : $b")
+        return  b
     }
 }
