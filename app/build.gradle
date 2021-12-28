@@ -18,8 +18,8 @@ android {
         applicationId "com.mnasat.nashmi.courier"
         minSdkVersion 21
         targetSdkVersion 30
-        versionCode  116// 1002
-        versionName  "3.80" // 3.66
+        versionCode  8// 1002
+        versionName  "2.05" // 3.66
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
