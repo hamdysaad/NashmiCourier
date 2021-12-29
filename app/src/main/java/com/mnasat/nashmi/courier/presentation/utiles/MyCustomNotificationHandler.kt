@@ -577,11 +577,17 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
     }
 
     private fun getTopActivity(context: Context): String? {
-        val am = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
-        val taskInfo = am.appTasks
-        Timber.d("CURRENT Activity ::%s", taskInfo[0].taskInfo.baseActivity?.className)
-        val componentInfo = taskInfo[0].taskInfo.baseActivity
-        return componentInfo?.className
+        try {
+            val am = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+            val taskInfo = am.appTasks
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                Timber.d("CURRENT Activity ::%s", taskInfo[0].taskInfo.baseActivity?.className)
+                val componentInfo = taskInfo[0].taskInfo.baseActivity
+                return componentInfo?.className
+            }
+        }catch (ex : Exception){ex.printStackTrace()}
+
+        return ""
     }
 
 }

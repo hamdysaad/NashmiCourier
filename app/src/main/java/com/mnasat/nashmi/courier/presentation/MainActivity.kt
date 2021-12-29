@@ -124,7 +124,7 @@ open class MainActivity : BaseActivity(),
         ChatFragment.OnChatFragmentInteract,
         CoroutineScope, View.OnClickListener, NavigationView.OnNavigationItemSelectedListener {
 
-
+    val updateDriverLocationSingle  by inject<UpdateDriverLocationSingle>()
     private var fusedLocation: FusedLocation? = null
     var orderPanelFragment: OrderPanelFragment? = null
     val model by viewModel<HomeViewModel>()
@@ -415,13 +415,6 @@ open class MainActivity : BaseActivity(),
         }
     }
 
-
-    private fun onUpdateLocation(it: Location?) {
-        Timber.e("onUpdateLocation ${it.toString()}")
-        //doToast(this , "onUpdateLocation ${it.toString()}")
-        eventLiveDataSingle.updateLocation(it)
-    }
-
     private fun checkIfUserActivated() {
 
         Timber.e("checkIfUserActivated")
@@ -689,12 +682,11 @@ open class MainActivity : BaseActivity(),
     }
 
     private fun requestLocationUpdate() {
-        Handler(Looper.getMainLooper()).postDelayed({
-            getLocationBuilder()?.addOnSuccess {
-                Timber.e("TestingUpdateUpdate ${it?.latitude} ${it?.longitude}")
-                onUpdateLocation(it)
-            }?.getLocation()
-        }, 2000)
+        getLocationBuilder()?.addOnPermissionDeny {
+            requestLocationUpdate()
+        }?.addOnSuccess {
+            updateDriverLocationSingle.onDriverLocationChange(it)
+        }?.requestUpdateLocation(30 * 1000)
     }
 
     private fun registerShowDialogRating(b: Boolean) {
@@ -827,8 +819,6 @@ open class MainActivity : BaseActivity(),
                 unregisterReceiver(mFCMWalletUpdated)
             if (BatteryUtils.mBatInfoReceiver.isOrderedBroadcast)
                 unregisterReceiver(BatteryUtils.mBatInfoReceiver)
-
-            stopLocationUpdates()
         } catch (e: RuntimeException) {
             e.printStackTrace()
         }
@@ -1142,9 +1132,6 @@ open class MainActivity : BaseActivity(),
 
     override fun onDestroy() {
         super.onDestroy()
-
-        stopLocationUpdates()
-
         try {
             if (connectivityReceiver.isOrderedBroadcast)
                 unregisterReceiver(connectivityReceiver)

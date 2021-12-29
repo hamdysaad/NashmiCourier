@@ -40,6 +40,7 @@ import java.util.*
 class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcessBinding>() {
     private val changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
 
+    private val updateDriverLocationSingle  by inject<UpdateDriverLocationSingle>()
     private var map: IShgardiMap? = null
 
 
@@ -73,7 +74,20 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         observeOrderDetails()
 
         collectChannelEvents()
+    }
 
+    override fun onResume() {
+        super.onResume()
+        initUpadteLocation()
+
+    }
+
+    private fun initUpadteLocation() {
+        getLocationBuilder()?.addOnPermissionDeny {
+          initUpadteLocation()
+        }?.addOnSuccess {
+            updateDriverLocationSingle.onDriverLocationChange(it)
+        }?.requestUpdateLocation(5 * 1000)
     }
 
     private fun initLayout() {
@@ -139,13 +153,14 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                     ex.printStackTrace()
                 }
 
-
             }
         }
     }
 
     private fun observeOrderDetails() {
         val orderId: String? = intent?.getStringExtra(EXTRA_ORDER_ID)
+
+        updateDriverLocationSingle.setOrderId(orderId)
 
         orderProcessViewModel.getOrderDetails(orderId)
 
@@ -166,6 +181,8 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
             binding?.activity = this@NewOrderProcessActivity
             binding?.viewModel = orderProcessViewModel
+            binding?.includeFinalActivityLayout?.includeOrderUserInfo?.onChatClickListener = View.OnClickListener { navigateToChat() }
+            binding?.includeFinalActivityLayout?.includeOrderUserInfo?.onCallClickListener = View.OnClickListener { callUser() }
 
             binding?.includeFinalActivityLayout?.includeOrderPaymentInfo?.apply {
                 orderProcessViewModel.getOrderPaymentInfo().controlVisibilityContainers(
@@ -173,8 +190,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                         estimatedCostContainer, delimiter2
                 )
             }
-
-
         }
     }
 
@@ -194,7 +209,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     private fun finishOrder() {
         hideDialogLoading()
         onBackPressed()
-
+        updateDriverLocationSingle.setOrderId(null)
         RateActivity.start(this, orderModel)
     }
 

@@ -43,7 +43,7 @@ val appModule: Module = module {
     //EventLiveDataSingle
     single { EventLiveDataSingle.getInstance(get(), get()) }
 
-    single { UpdateDriverLocationSingle(get()) } // UpdateDriverLocationSingle
+    single { UpdateDriverLocationSingle(get() , get()) } // UpdateDriverLocationSingle
 
 
     //OrderProcess

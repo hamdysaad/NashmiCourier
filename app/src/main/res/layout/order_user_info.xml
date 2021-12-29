@@ -9,6 +9,15 @@
             name="activity"
             type="com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity" />
 
+
+        <variable
+            name="onChatClickListener"
+            type="android.view.View.OnClickListener" />
+
+        <variable
+            name="onCallClickListener"
+            type="android.view.View.OnClickListener" />
+
         <import type="android.text.TextUtils" />
 
         <variable
@@ -79,7 +88,7 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="15dp"
             android:contentDescription="@null"
-            android:onClick="@{() -> activity.navigateToChat()}"
+            android:onClick="@{(v) -> onChatClickListener.onClick(v)}"
             android:paddingBottom="5dp"
             android:src="@drawable/user_chat"
             app:layout_constraintBottom_toBottomOf="@id/cardViewClientImageRunningOrder"
@@ -93,7 +102,7 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="5dp"
             android:contentDescription="@null"
-            android:onClick="@{()-> activity.callUser()}"
+            android:onClick="@{(v)-> onCallClickListener.onClick(v)}"
             android:paddingBottom="5dp"
             android:src="@drawable/user_call"
             app:layout_constraintBottom_toBottomOf="@id/cardViewClientImageRunningOrder"
