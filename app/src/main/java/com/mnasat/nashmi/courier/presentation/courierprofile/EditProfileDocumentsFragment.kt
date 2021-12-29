@@ -134,12 +134,12 @@ class EditProfileDocumentsFragment : BaseFragment<FragmentEditDocumentsBinding>(
         val showSave =
             documentAdapter?.documents?.filter { it.newImageSelected != null }.isNullOrEmpty()
         if (checkOtherItems) {
-            binding.toolbar.saveBtn.visibility = if (showSave) View.GONE else View.VISIBLE
+            binding.toolbar.saveBtn.visibility = if (showSave) View.INVISIBLE else View.VISIBLE
             return
         }
         if (showSave)
             onEnableSaveButton(false)
-        binding.toolbar.saveBtn.visibility = if (show) View.VISIBLE else View.GONE
+        binding.toolbar.saveBtn.visibility = if (show) View.VISIBLE else View.INVISIBLE
     }
 
     override fun onEnableSaveButton(enable: Boolean) {
