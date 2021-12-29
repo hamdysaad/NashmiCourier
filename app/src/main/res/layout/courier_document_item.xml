@@ -71,7 +71,18 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintWidth_percent="0.4"
-            app:srcCompat="@drawable/ic_id_place_holder_front" />
+            android:src="@drawable/empty_document_placeholder" />
+
+        <TextView
+            android:id="@+id/current_doc_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/current"
+            android:textColor="@color/black"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="@+id/ivIdCard"
+            app:layout_constraintStart_toStartOf="@+id/ivIdCard"
+            app:layout_constraintTop_toBottomOf="@+id/ivIdCard" />
 
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/arrow"
@@ -124,7 +135,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/update_btn"
-            android:textColor="@color/darkgray_2"
+            android:textColor="@color/black"
             app:layout_constraintEnd_toEndOf="@+id/ivEditedIdCard"
             app:layout_constraintStart_toStartOf="@+id/ivEditedIdCard"
             app:layout_constraintTop_toBottomOf="@+id/ivEditedIdCard" />
@@ -153,7 +164,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:visibility="gone"
-            app:constraint_referenced_ids="arrow,ivCameraEditedIdCard,update_text,ivEditedIdCard" />
+            app:constraint_referenced_ids="current_doc_text,arrow,ivCameraEditedIdCard,update_text,ivEditedIdCard" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

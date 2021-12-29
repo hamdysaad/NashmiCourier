@@ -44,7 +44,7 @@ class CourierDocumentAdapter(
     override fun onBindViewHolder(holder: DocumentViewHolder, position: Int) {
         val item = documents[position]
 
-        setImage(item.currentImage, holder.itemView.ivIdCard, mContext)
+        setImage(item.currentImage, holder.itemView.ivIdCard, mContext,R.drawable.empty_document_placeholder)
         holder.itemView.idCardTitle.text = item.title
 
         if (!canEditDocument) {

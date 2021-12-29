@@ -18,4 +18,8 @@ class UpdateDocumentsApprovedDialog(context: Context) : ConfirmDialogBase(contex
         binding?.ivIcon?.setImageResource(R.drawable.update_document_rejected)
     }
 
+    override fun setDoneButtonText() {
+        binding?.btnConfirmClaim?.text = context.getString(R.string.done)
+    }
+
 }

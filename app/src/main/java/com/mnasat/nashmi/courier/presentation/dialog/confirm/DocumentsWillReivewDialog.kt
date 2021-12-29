@@ -19,4 +19,8 @@ class DocumentsChangeSuccessfullyDialog(context: Context) : ConfirmDialogBase(co
         binding?.ivIcon?.setImageResource(R.drawable.documents_will_reviewed)
     }
 
+    override fun setDoneButtonText() {
+        binding?.btnConfirmClaim?.text = context.getString(R.string.done)
+    }
+
 }

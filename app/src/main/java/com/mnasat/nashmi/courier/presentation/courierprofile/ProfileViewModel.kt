@@ -78,19 +78,18 @@ class ProfileViewModel(
 
         if (response?.response?.images?.any { it.status == EditDocumentStatuesEnum.Rejected.value } == true) {
             // in case of rejected extract reason
-            val rejectedReason = StringBuilder()
-            response.response.images.filter{ it.status == EditDocumentStatuesEnum.Rejected.value}.forEach {
-                if (getAppLanguage() == "en")
-                    rejectedReason.append("${it.rejectReason.en} /n")
-                else
-                rejectedReason.append("${it.rejectReason.ar} /n")
-            }
-            documentsChangeStatuesLiveData.postValue(
-                Pair(
-                    first = EditDocumentStatuesEnum.Rejected.value,
-                    second = rejectedReason.toString()
+            response.response.images.last { it.status == EditDocumentStatuesEnum.Rejected.value }.apply {
+                documentsChangeStatuesLiveData.postValue(
+                    Pair(
+                        first = EditDocumentStatuesEnum.Rejected.value,
+                        second = if (getAppLanguage() == "en-US")
+                            rejectReason.en
+                        else
+                            rejectReason.ar
+                    )
                 )
-            )
+            }
+
         } else if (response?.response?.images?.all { it.status == EditDocumentStatuesEnum.Approved.value } == true)
             documentsChangeStatuesLiveData.postValue(  Pair(
                 first = EditDocumentStatuesEnum.Approved.value,

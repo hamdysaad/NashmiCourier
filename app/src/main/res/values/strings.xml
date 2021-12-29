@@ -519,10 +519,11 @@ Ask the customer to confirm receiving the order</string>
     <string name="order_canceled">Order Cancelled </string>
     <string name="confirm_save_documents">Are you sure Documents image is correct?</string>
     <string name="document_pending">waiting for review </string>
-    <string name="document_reject">Document rejected</string>
+    <string name="document_reject">" Update rejected"</string>
     <string name="update_will_review">your data will be reviewed</string>
     <string name="update_document_rejected">your updated Document is rejected  please insert the right information</string>
-    <string name="update_document_approved">your data approved successfully</string>
+    <string name="update_document_approved">"your uploaded document has been reviewed. successfully approved "</string>
+    <string name="current">Current</string>
 
 </resources>
 

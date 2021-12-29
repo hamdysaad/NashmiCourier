@@ -549,8 +549,9 @@
     <string name="update_will_review">ستتم مراجعه بياناتك</string>
     <string name="confirm_save_documents">هل انت متاكد من صحه بياناتك؟</string>
     <string name="update_document_rejected">تم رفض تحديث الوثيقه .  من فضلك ادخل البيانات بشكل صحيح  </string>
-    <string name="document_reject">تم الرفض</string>
+    <string name="document_reject">"تم رفض الوثيقه "</string>
     <string name="document_pending">قيد المراجعة</string>
     <string name="update_document_approved">تمت مراجعه بياناتك تمت الموافقه بنجاح</string>
+    <string name="current">" الوثيقه الحاليه"</string>
 
 </resources>

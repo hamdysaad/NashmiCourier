@@ -3,8 +3,12 @@
   <component name="assetNames">
     <option name="mapping">
       <map>
+        <entry key="download-1" value="download_1" />
+        <entry key="download-2" value="download_2" />
+        <entry key="download-3" value="download_3" />
         <entry key="group_21952" value="documents_will_reviewed" />
         <entry key="group_21972" value="reject_document_icon" />
+        <entry key="group_21975" value="empty_document_placeholder" />
         <entry key="group_3124" value="ic_delete" />
         <entry key="icon_feather_edit_2-1" value="icon_feather_edit_2_1" />
         <entry key="icon_feather_edit_2-2" value="icon_feather_edit_2_2" />
