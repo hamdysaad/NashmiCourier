@@ -11,9 +11,7 @@ import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Build
 import android.util.Log
-import androidx.annotation.RequiresApi
 import androidx.core.app.NotificationCompat
-import androidx.lifecycle.asLiveData
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavDeepLinkBuilder
 import base.shgardi.basestructure.App_base.auth.Auth
@@ -30,7 +28,6 @@ import com.mnasat.nashmi.courier.base.signalr.SignalRService
 import com.mnasat.nashmi.courier.data.local.prefrences.MultipleOrderPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
-import com.mnasat.nashmi.courier.domain.models.responses.IsCourierSuspended
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
 import com.mnasat.nashmi.courier.presentation.models.FloatingButtonObserver
@@ -55,12 +52,10 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
     val logoutUtils by inject<LogoutUtils>()
 
 
-    override fun handleNotification(context: Context, remoteMessage: ShgardiRemoteMessages) {
+    override fun handleNotification(context: Context, shgardiRemoteMessages : ShgardiRemoteMessages) {
+        var remoteMessage = shgardiRemoteMessages
         super.handleNotification(context, remoteMessage)
-
-
         Timber.e("onMessageReceived ${remoteMessage.data}")
-
         handlePush(
                 (NashmiApplication.context) as Application,
                 ShgardiRemoteMessages(
@@ -69,14 +64,28 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
                         body = remoteMessage.body,
                         title = remoteMessage.title,
                         sound = remoteMessage.sound
-
                 )
         )
 
-
         //NEW ORDER
         if (remoteMessage.data["notificationType"] == NotificationType.NEW_ORDER) {
+
             try {
+
+                if(remoteMessage.isHasNotification.not()){
+                        val data = remoteMessage.data
+                        val title = data["Title"] ?: ""
+                        val body = data["Text"] ?: ""
+                        val sound = data["Sound"] ?: ""
+                        remoteMessage =  ShgardiRemoteMessages(
+                                title =  title,
+                                sound = sound,
+                                body = body,
+                                data = remoteMessage.data,
+                                isHasNotification = true
+                        )
+                }
+
                 sendNotification(context, remoteMessage, false)
 //                SoundUtils.playNewOrder()
                 //  NotificationPrefs.setNotificationType(NotificationType.NEW_ORDER)
