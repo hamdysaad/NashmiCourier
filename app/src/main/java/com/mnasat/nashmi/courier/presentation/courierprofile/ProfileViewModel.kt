@@ -58,19 +58,23 @@ class ProfileViewModel(
                     getDocumentsLiveData.postValue(Resource.success(response?.response?.images))
 
                 //// check if contain reject or approve
-                checkEditDocumentsStatues(response)
+                checkEditDocumentsStatues(response,true)
             }
 
         }
     }
 
-    private fun checkEditDocumentsStatues(response: UpdateDocumentResponse?) {
+    private fun checkEditDocumentsStatues(response: UpdateDocumentResponse?,isFromGet : Boolean = false) {
 
         saveApprovedImagesInLocal(response)
-        if (profilePref.getUserInfo().courierConfirmUpdateDocumentDialog == true)
-            return
 
-        changeCourierConfirmUpdateDocumentDialog(true)
+        Timber.d("courierConfirmUpdateDocumentDialog is ${profilePref.getUserInfo().courierConfirmUpdateDocumentDialog}")
+
+        if (isFromGet) {
+            if (profilePref.getUserInfo().courierConfirmUpdateDocumentDialog == true)
+                return
+            changeCourierConfirmUpdateDocumentDialog(true)
+        }
 
         if (response?.response?.images?.any { it.status == EditDocumentStatuesEnum.Rejected.value } == true) {
             // in case of rejected extract reason
@@ -158,6 +162,7 @@ class ProfileViewModel(
 
                 override fun onFetchSuccess(response: UpdateDocumentResponse?) {
                     changeCourierConfirmUpdateDocumentDialog(false)
+                    Timber.d("courierConfirmUpdateDocumentDialog is ${profilePref.getUserInfo().courierConfirmUpdateDocumentDialog}")
                     Timber.d("updateDocumentSuccess  response.toString()")
                     updateDocumentsLiveData.postValue(Resource.success(null))
                     getDocumentsLiveData.postValue(Resource.success(response?.response?.images))

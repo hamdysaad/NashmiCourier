@@ -63,6 +63,7 @@ class EditProfileDocumentsFragment : BaseFragment<FragmentEditDocumentsBinding>(
                     hideDialogLoading()
                     onShowSaveButton(false)
                     onEnableSaveButton(false)
+                    clearRequestFiles()
                 }
                 Status.ERROR -> {
                     ToastUtils.showErrorToast(requireActivity(), getString(R.string.anErrorOccured))
@@ -111,6 +112,13 @@ class EditProfileDocumentsFragment : BaseFragment<FragmentEditDocumentsBinding>(
                 )
             }
         })
+    }
+
+    private fun clearRequestFiles() {
+        documentAdapter?.documents?.map {
+            if (it.newImageSelected!=null)
+                it.newImageSelected = null
+        }
     }
 
     private fun setActions() {
