@@ -38,7 +38,11 @@ class ForceUpdateActivity : BaseActivity() {
         Log.e(TAG, minimumVersion ?: "")
         Log.e(TAG, currentVersion ?: "")
 
-        btn_skip_update?.visibility = if (currentVersion?.toDouble() ?: 0.0 < minimumVersion?.toDouble() ?: 0.0) View.GONE else View.VISIBLE
+        btn_skip_update?.visibility = try {
+            if ((currentVersion?.toDouble() ?: 0.0) < (minimumVersion?.toDouble() ?: 0.0)) View.GONE else View.VISIBLE
+        } catch (ex: Exception) {
+            View.GONE
+        }
 
 
         btnUpdate.setOnClickListener {
