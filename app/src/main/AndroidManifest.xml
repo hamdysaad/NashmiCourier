@@ -54,7 +54,8 @@
         android:usesCleartextTraffic="true"
         tools:ignore="GoogleAppIndexingWarning"
         tools:replace="android:allowBackup,android:label"
-        tools:targetApi="n">
+        tools:targetApi="n"
+        android:hardwareAccelerated="false">
         <activity
             android:name=".presentation.rate.LastUnratedOrderActivity"
             android:exported="true" />
