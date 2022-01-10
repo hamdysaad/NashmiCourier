@@ -169,43 +169,60 @@ open class SignalRService : KoinComponent {
 
                     hubConnection?.invoke(event, parameters)
                             ?.doOnComplete {
-                                onSuccess.invoke()
-                            }
-                            ?.doOnError {
-                                onError.invoke(Gson().fromJson(soketError, base.shgardi.basestructure.base.utiles.signalR.SocketErrorHandler::class.java)?.message)
-                            }
-                            ?.subscribe()
 
-                    if (isObjectNotReference(soketError)) {
 
-                        onError.invoke(
-                                Gson().fromJson(
-                                        soketError,
-                                        SocketErrorHandler::class.java
-                                )?.message
-                        )
-                        return@launch
-                    }
-
-                    if (!isConnected() || isUnauthorized(soketError)) {
-                        refreshToken(
-                                onSuccess = {
-                                    GlobalScope.launch(Dispatchers.IO) { openSocket() }
-                                },
-                                onFailed = {
+                                if (isObjectNotReference(soketError)) {
                                     onError.invoke(
                                             Gson().fromJson(
                                                     soketError,
                                                     SocketErrorHandler::class.java
                                             )?.message
                                     )
+                                    return@doOnComplete
                                 }
-                        )
-                        return@launch
-                    }
+
+                                if (!isConnected() || isUnauthorized(soketError)) {
+                                    refreshToken(
+                                            onSuccess = {
+                                                CoroutineScope(Dispatchers.IO).launch {
+                                                    openSocket(0) {
+                                                        invokeMethod(event, parameters, onSuccess, onError)
+                                                    }
+                                                }
+                                            },
+                                            onFailed = {
+                                                onError.invoke(
+                                                        Gson().fromJson(
+                                                                soketError,
+                                                                SocketErrorHandler::class.java
+                                                        )?.message
+                                                )
+                                            }
+                                    )
+                                    return@doOnComplete
+                                }
+
+                                onSuccess.invoke()
+                                Timber.e("invokeing success Method $event parameter : ${Gson().toJson(parameters)}")
+
+                            }
+                            ?.doOnError {
+                                Timber.e("invokeing error $it Method $event parameter : ${Gson().toJson(parameters)}")
+                                onError.invoke(Gson().fromJson(soketError, base.shgardi.basestructure.base.utiles.signalR.SocketErrorHandler::class.java)?.message)
+                            }
+                            ?.subscribe()
+
+
                 } catch (ex: Exception) {
                     ex.printStackTrace()
-                    onError.invoke(null)
+                    openSocket(0,
+                            onConnected = {
+                                invokeMethod(event, parameters, onSuccess, onError)
+                            },
+                            onError = {
+                                onError(null)
+                            }
+                    )
                 }
             }
         }
@@ -218,14 +235,14 @@ open class SignalRService : KoinComponent {
     }
 
     @Synchronized
-    fun openSocket(count: Int = 0) {
-        if (!isInternetConnected(context = NashmiApplication.context)) return
+    fun openSocket(count: Int = 0, onError: (() -> Unit)? = null , onConnected: (() -> Unit)? = null) {
 
-        if (count > 20) return
+        if (count > 20) {
+            onError?.invoke()
+            return
+        }
 
-        if (auth.getAccessToken().isNullOrEmpty()) return
-
-        if (isConnected()) return
+        if (auth.isLoggedIn().not()) return
 
         Timber.e("openSocket")
 
@@ -258,9 +275,10 @@ open class SignalRService : KoinComponent {
 
                 Timber.e("connected")
                 connected.postValue(true)
+                onConnected?.invoke()
 
             } else if (count < 20)
-                openSocket(count + 1)
+                openSocket(count + 1, onConnected)
 
         } catch (e: Exception) {
             e.printStackTrace()
@@ -288,10 +306,10 @@ open class SignalRService : KoinComponent {
                 Timber.e("401")
                 refreshToken(
                         onSuccess = {
-                            GlobalScope.launch(Dispatchers.IO) { openSocket(count) }
+                            CoroutineScope(Dispatchers.IO).launch { openSocket(count) }
                         })
-
-            } else GlobalScope.launch(Dispatchers.IO) { openSocket(count) }
+            } else
+                CoroutineScope(Dispatchers.IO).launch { openSocket(count) }
         } catch (ex: java.lang.Exception) {
             ex.printStackTrace()
         }
@@ -323,7 +341,7 @@ open class SignalRService : KoinComponent {
 
         runBlocking(Dispatchers.IO) {
 
-            GlobalScope.launch(Dispatchers.IO) {
+            CoroutineScope(Dispatchers.IO).launch {
 
                 try {
 
