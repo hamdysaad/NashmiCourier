@@ -13,7 +13,7 @@ import com.mnasat.nashmi.courier.base.socket.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
-import kotlinx.android.synthetic.main.activity_no_internet_connection.*
+import kotlinx.android.synthetic.main.activity_courier_no_internet_connection.*
 
 class NoInternetConnection : BaseActivity() ,View.OnClickListener{
 
@@ -23,7 +23,7 @@ class NoInternetConnection : BaseActivity() ,View.OnClickListener{
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_no_internet_connection)
+        setContentView(R.layout.activity_courier_no_internet_connection)
         btnRetry.setOnClickListener(this)
     }
 

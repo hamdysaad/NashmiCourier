@@ -15,6 +15,7 @@ import com.mnasat.nashmi.courier.presentation.completeprofile.NewestCourierCompl
 class StcVerifyAccountActivity : AbstractStcVerifyActivity() {
     override val smsType: Int?
         get() = SmsType.UserSMSVerificationAuthCode.type
+
     override val userType: Int
         get() = UserType.DRIVER
 
