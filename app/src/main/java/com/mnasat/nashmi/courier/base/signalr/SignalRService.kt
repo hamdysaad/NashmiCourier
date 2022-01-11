@@ -9,7 +9,6 @@ import com.google.gson.JsonObject
 import com.microsoft.signalr.Action1
 import com.microsoft.signalr.HubConnectionBuilder
 import com.microsoft.signalr.HubConnectionState
-import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.base.signalr.extenstions.initialListener
 import com.mnasat.nashmi.courier.data.remote.ApiUrlsConstants.SOCKET_URL
 import com.mnasat.nashmi.courier.domain.models.responses.IsCourierSuspended
@@ -17,7 +16,6 @@ import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.SOCKET_TAG
 import com.mnasat.nashmi.courier.presentation.utiles.SingleLiveEvent
-import com.mnasat.nashmi.courier.presentation.utiles.isInternetConnected
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
 import kotlinx.coroutines.*
@@ -29,6 +27,7 @@ import timber.log.Timber
 open class SignalRService : KoinComponent {
 
 
+    private val tryCount = 20
     var onSocketErrorHandler: ((JsonObject) -> Unit)? = null
 
     val auth by inject<Auth>()
@@ -158,75 +157,66 @@ open class SignalRService : KoinComponent {
         isSoketError = false
         soketError = null
 
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
 
-        runBlocking(Dispatchers.IO) {
+                hubConnection?.invoke(event, parameters)
+                        ?.doOnComplete {
 
-            CoroutineScope(Dispatchers.IO).launch {
-                try {
+                            if (isObjectNotReference(soketError)) {
+                                onError.invoke(
+                                        Gson().fromJson(
+                                                soketError,
+                                                SocketErrorHandler::class.java
+                                        )?.message
+                                )
+                                return@doOnComplete
+                            }
 
-                    if (hubConnection?.connectionState == HubConnectionState.DISCONNECTED)
-                        return@launch
-
-                    hubConnection?.invoke(event, parameters)
-                            ?.doOnComplete {
-
-
-                                if (isObjectNotReference(soketError)) {
-                                    onError.invoke(
-                                            Gson().fromJson(
-                                                    soketError,
-                                                    SocketErrorHandler::class.java
-                                            )?.message
-                                    )
-                                    return@doOnComplete
-                                }
-
-                                if (!isConnected() || isUnauthorized(soketError)) {
-                                    refreshToken(
-                                            onSuccess = {
-                                                CoroutineScope(Dispatchers.IO).launch {
-                                                    openSocket(0) {
-                                                        invokeMethod(event, parameters, onSuccess, onError)
-                                                    }
+                            if (!isConnected() || isUnauthorized(soketError)) {
+                                refreshToken(
+                                        onSuccess = {
+                                            CoroutineScope(Dispatchers.IO).launch {
+                                                openSocket(0) {
+                                                    invokeMethod(event, parameters, onSuccess, onError)
                                                 }
-                                            },
-                                            onFailed = {
-                                                onError.invoke(
-                                                        Gson().fromJson(
-                                                                soketError,
-                                                                SocketErrorHandler::class.java
-                                                        )?.message
-                                                )
                                             }
-                                    )
-                                    return@doOnComplete
-                                }
-
-                                onSuccess.invoke()
-                                Timber.e("invokeing success Method $event parameter : ${Gson().toJson(parameters)}")
-
+                                        },
+                                        onFailed = {
+                                            onError.invoke(
+                                                    Gson().fromJson(
+                                                            soketError,
+                                                            SocketErrorHandler::class.java
+                                                    )?.message
+                                            )
+                                        }
+                                )
+                                return@doOnComplete
                             }
-                            ?.doOnError {
-                                Timber.e("invokeing error $it Method $event parameter : ${Gson().toJson(parameters)}")
-                                onError.invoke(Gson().fromJson(soketError, base.shgardi.basestructure.base.utiles.signalR.SocketErrorHandler::class.java)?.message)
-                            }
-                            ?.subscribe()
+
+                            onSuccess.invoke()
+                            Timber.e("invokeing success Method $event parameter : ${Gson().toJson(parameters)}")
+
+                        }
+                        ?.doOnError {
+                            Timber.e("invokeing error $it Method $event parameter : ${Gson().toJson(parameters)}")
+                            onError.invoke(Gson().fromJson(soketError, base.shgardi.basestructure.base.utiles.signalR.SocketErrorHandler::class.java)?.message)
+                        }
+                        ?.subscribe()
 
 
-                } catch (ex: Exception) {
-                    ex.printStackTrace()
-                    openSocket(0,
-                            onConnected = {
-                                invokeMethod(event, parameters, onSuccess, onError)
-                            },
-                            onError = {
-                                onError(null)
-                            }
-                    )
-                }
+            } catch (ex: Exception) {
+                ex.printStackTrace()
+                openSocket(0,
+                        onConnected = {
+                            invokeMethod(event, parameters, onSuccess, onError)
+                        },
+                        onError = {
+                            onError(null)
+                        }
+                )
             }
         }
-
     }
 
     internal fun subscribeAction1Object(event: String, callback: Action1<Any>) {
@@ -235,14 +225,17 @@ open class SignalRService : KoinComponent {
     }
 
     @Synchronized
-    fun openSocket(count: Int = 0, onError: (() -> Unit)? = null , onConnected: (() -> Unit)? = null) {
+    fun openSocket(count: Int = 0, onError: (() -> Unit)? = null, onConnected: (() -> Unit)? = null) {
 
-        if (count > 20) {
+        if (count > tryCount) {
             onError?.invoke()
             return
         }
 
-        if (auth.isLoggedIn().not()) return
+        if (auth.isLoggedIn().not()) {
+            onError?.invoke()
+            return
+        }
 
         Timber.e("openSocket")
 
@@ -270,14 +263,14 @@ open class SignalRService : KoinComponent {
 
                     connected.postValue(false)
 
-                    onExceptionConnection(it)
+                    onExceptionConnection(it , count, onError, onConnected )
                 }
 
                 Timber.e("connected")
                 connected.postValue(true)
                 onConnected?.invoke()
 
-            } else if (count < 20)
+            } else if (count < tryCount)
                 openSocket(count + 1, onConnected)
 
         } catch (e: Exception) {
@@ -285,7 +278,7 @@ open class SignalRService : KoinComponent {
             Timber.e("Exception message  ${e.message}")
             Timber.e("Exception ${Gson().toJson(e)}")
 
-            if (count < 20) onExceptionConnection(e, count + 1)
+            onExceptionConnection(e, count , onError, onConnected )
         }
     }
 
@@ -298,7 +291,7 @@ open class SignalRService : KoinComponent {
     }
 
     @Synchronized
-    fun onExceptionConnection(it: java.lang.Exception?, count: Int = 0) {
+    fun onExceptionConnection(it: Exception?, count: Int = 0, onError: (() -> Unit)? = null, onConnected: (() -> Unit)? = null) {
         Timber.e("onExceptionConnection")
         Timber.e("onExceptionConnection ${soketError.toString()}")
         try {
@@ -306,12 +299,16 @@ open class SignalRService : KoinComponent {
                 Timber.e("401")
                 refreshToken(
                         onSuccess = {
-                            CoroutineScope(Dispatchers.IO).launch { openSocket(count) }
+                            CoroutineScope(Dispatchers.IO).launch { openSocket(count + 1 , onError, onConnected) }
+                        },
+                        onFailed = {
+                            CoroutineScope(Dispatchers.IO).launch { openSocket(count + 1 , onError, onConnected) }
                         })
             } else
-                CoroutineScope(Dispatchers.IO).launch { openSocket(count) }
+                CoroutineScope(Dispatchers.IO).launch { openSocket(count + 1 , onError, onConnected) }
         } catch (ex: java.lang.Exception) {
             ex.printStackTrace()
+            CoroutineScope(Dispatchers.IO).launch { openSocket(count + 1 , onError, onConnected) }
         }
     }
 
@@ -322,105 +319,6 @@ open class SignalRService : KoinComponent {
 
     private fun isConnected(): Boolean {
         return hubConnection?.connectionState == HubConnectionState.CONNECTED
-    }
-
-    @Synchronized
-    fun invokeMethod(
-            event: String,
-            parameters: Any,
-            onSuccess: () -> Unit,
-            onError: (String?) -> Unit,
-            count: Int = 0
-    ) {
-
-        Timber.e("invokeing... Method $event parameter : ${Gson().toJson(parameters)}")
-
-        isSoketError = false
-        soketError = null
-
-
-        runBlocking(Dispatchers.IO) {
-
-            CoroutineScope(Dispatchers.IO).launch {
-
-                try {
-
-                    onSocketErrorHandler = {
-
-                    }
-
-                    hubConnection?.invoke(event, parameters)?.blockingAwait()
-
-                    if (!isInvokeError()) {
-                        Timber.e(
-                                "$SOCKET_TAG invoke Successfully : $event parameter : ${
-                                    Gson().toJson(
-                                            parameters
-                                    )
-                                }"
-                        )
-                        onSuccess.invoke()
-                        return@launch
-                    } else {
-
-
-                        if (count > 10) {
-                            onError.invoke(
-                                    Gson().fromJson(
-                                            soketError,
-                                            SocketErrorHandler::class.java
-                                    )?.message
-                            )
-                            return@launch
-                        }
-
-
-                        if (isObjectNotReference(soketError)) {
-                            reconnect()
-                            invokeMethod(event, parameters, onSuccess, onError, count + 1)
-                            return@launch
-                        }
-
-                        if (!isConnected() || isUnauthorized(soketError)) {
-                            refreshToken(
-                                    onSuccess = {
-                                        GlobalScope.launch(Dispatchers.IO) { openSocket() }
-                                        invokeMethod(event, parameters, onSuccess, onError, count + 1)
-                                    },
-                                    onFailed = {
-                                        onError.invoke(
-                                                Gson().fromJson(
-                                                        soketError,
-                                                        SocketErrorHandler::class.java
-                                                )?.message
-                                        )
-                                    }
-                            )
-                            return@launch
-                        }
-
-
-                        openSocket()
-                        invokeMethod(event, parameters, onSuccess, onError, count + 1)
-                    }
-
-                } catch (e: Exception) {
-                    e.printStackTrace()
-                    Timber.e("$SOCKET_TAG  ${e.localizedMessage}")
-                    Timber.e("$SOCKET_TAG socket not connected : $event")
-
-                    if (count > 10) {
-                        onError.invoke(null)
-                        return@launch
-                    }
-
-                    openSocket()
-                    invokeMethod(event, parameters, onSuccess, onError, count + 1)
-                }
-
-            }
-        }
-
     }
 
     private fun isObjectNotReference(soketError: JsonObject?): Boolean {
@@ -448,7 +346,7 @@ open class SignalRService : KoinComponent {
     }
 
     fun reconnect() {
-        GlobalScope.launch(Dispatchers.IO) {
+        CoroutineScope(Dispatchers.IO).launch {
             instance?.openSocket()
         }
     }
