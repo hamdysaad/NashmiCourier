@@ -6,23 +6,20 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.gson.JsonObject
 import com.microsoft.signalr.Action1
-import com.mnasat.nashmi.courier.base.signalr.SignalRService
-import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
+import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.data.remote.APICallResult
 import com.mnasat.nashmi.courier.data.remote.toErrorMessage
 import com.mnasat.nashmi.courier.data.source.repositries.MainFragmentRepo
 import com.mnasat.nashmi.courier.domain.models.responses.DriverOrderResponse
 import com.mnasat.nashmi.courier.domain.models.responses.GetIsActiveResponse
 import com.mnasat.nashmi.courier.presentation.models.SelectedTabModel
-import com.mnasat.nashmi.courier.presentation.utiles.NotificationType
 import com.mnasat.nashmi.courier.presentation.utiles.SOCKET_ERROR
-import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 class MainFragmentViewModel(
-    val signalRService: SignalRService,
-    val repo: MainFragmentRepo
+        val courierSignalRService: CourierSignalRService,
+        val repo: MainFragmentRepo
 ) : ViewModel() {
 
     val selectedTab = MutableLiveData<SelectedTabModel>()
@@ -51,7 +48,7 @@ class MainFragmentViewModel(
     }
 
     private fun listenSocketError() {
-        signalRService.subscribe<JsonObject>(SOCKET_ERROR, Action1 {
+        courierSignalRService.subscribe<JsonObject>(SOCKET_ERROR, Action1 {
             val errorMessage = it.get("message").asString
             socketErrorLiveData.postValue(errorMessage)
         })

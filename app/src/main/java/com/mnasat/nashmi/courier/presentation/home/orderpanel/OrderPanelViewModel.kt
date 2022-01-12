@@ -4,7 +4,7 @@ import android.location.Location
 import androidx.lifecycle.*
 import base.shgardi.basestructure.data_layer.Resource
 import com.google.android.gms.maps.model.LatLng
-import com.mnasat.nashmi.courier.base.signalr.SignalRService
+import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.data.remote.APICallResult
 import com.mnasat.nashmi.courier.data.remote.toErrorMessage
 import com.mnasat.nashmi.courier.data.source.repositries.MainFragmentRepo
@@ -15,26 +15,25 @@ import com.mnasat.nashmi.courier.domain.models.responses.GetDriverStatusResponse
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
 class OrderPanelViewModel(
     val orderRepo: OrderRepo,
     val repo: MainFragmentRepo,
-    val signalRService: SignalRService
+    val courierSignalRService: CourierSignalRService
 ) : ViewModel() {
 
     val currentLocation = MutableLiveData<Location?>()
     val errorMessage = MutableLiveData<String>()
     var statusLiveDate = MutableLiveData<Resource<Boolean?>>()
     var currentLocaton: Location? = null
-    val orderedCanceledSocket = signalRService.orderedCanceled.asLiveData()
-    val orderedUpdatedSocket = signalRService.orderStatusUpdated.asLiveData()
+    val orderedCanceledSocket = courierSignalRService.orderedCanceled.asLiveData()
+    val orderedUpdatedSocket = courierSignalRService.orderStatusUpdated.asLiveData()
 
 
     val removeOrderFromListQueueSocket =
-        Transformations.map(signalRService.removeOrderFromListQueue.asLiveData()) { orderId ->
+        Transformations.map(courierSignalRService.removeOrderFromListQueue.asLiveData()) { orderId ->
 
             Timber.e("removeOrderFromListQueueSocket $orderId")
             orderId ?: return@map null
@@ -50,7 +49,7 @@ class OrderPanelViewModel(
         }
 
 
-    val addOrderToQueueFromSocket = Transformations.map(signalRService.addToOrderQueue.asLiveData()) {
+    val addOrderToQueueFromSocket = Transformations.map(courierSignalRService.addToOrderQueue.asLiveData()) {
 
         try {
             Timber.e("recievedOrder $it")

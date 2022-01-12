@@ -12,7 +12,7 @@ import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLayer
 import base.shgardi.basestructure.wallet.WalletRepo
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.base.signalr.SignalRService
+import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.base.signalr.SocketBoundResource
 import com.mnasat.nashmi.courier.data.source.repositries.OrderRepo
 import com.mnasat.nashmi.courier.domain.models.requests.AcceptOrderSocketReq
@@ -23,7 +23,6 @@ import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
 import kotlinx.coroutines.Deferred
-import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
 import retrofit2.Response
@@ -32,11 +31,11 @@ import java.util.stream.Collectors
 import java.util.stream.Stream
 
 class OrderDetailsViewModel(
-    val orderRepo: OrderRepo,
-    val getOrderDetails: GetOrderDetails,
-    private val walletRepo: WalletRepo,
-    val signalRService: SignalRService,
-    val contextProviders: ContextProviders
+        val orderRepo: OrderRepo,
+        val getOrderDetails: GetOrderDetails,
+        private val walletRepo: WalletRepo,
+        val courierSignalRService: CourierSignalRService,
+        val contextProviders: ContextProviders
 ) : ViewModel() {
 
     val orderDetailsRequest = MutableLiveData<String?>()
@@ -48,17 +47,17 @@ class OrderDetailsViewModel(
 
 
     //On Order Dismiss
-    val orderDismissedSocket = signalRService.orderDismissed.asLiveData()
+    val orderDismissedSocket = courierSignalRService.orderDismissed.asLiveData()
 
     //storeOrderCanceled
-    val isStoreCanceled = signalRService.storeOrderCanceled.asLiveData()
+    val isStoreCanceled = courierSignalRService.storeOrderCanceled.asLiveData()
 
     // close by system
-    var closeOrderBySystem = signalRService.closeOrderBySystem.asLiveData()
+    var closeOrderBySystem = courierSignalRService.closeOrderBySystem.asLiveData()
 
-    var orderedCanceled= signalRService.orderedCanceled.asLiveData()
+    var orderedCanceled= courierSignalRService.orderedCanceled.asLiveData()
 
-    var driverAcceptedOrder = signalRService.driverAcceptedOrder.asLiveData()
+    var driverAcceptedOrder = courierSignalRService.driverAcceptedOrder.asLiveData()
 
     fun fetchOrder(orderId: String) {
         orderDetailsRequest.value = orderId
@@ -153,7 +152,7 @@ class OrderDetailsViewModel(
             orderAcceptedLiveData.postValue(Resource(Status.SUCCESS, orderDetails?.id))
         }
 
-        signalRService.socketErrorHandler.asLiveData().observeForever {
+        courierSignalRService.socketErrorHandler.asLiveData().observeForever {
             isSocketResponse = true
             socketErrorLiveData.postValue(it)
         }
@@ -182,7 +181,7 @@ class OrderDetailsViewModel(
         req: AcceptOrderSocketReq,
         orderAccepted: MutableLiveData<Resource<String>>
     ) {
-        object : SocketBoundResource<String?>(contextProviders, signalRService) {
+        object : SocketBoundResource<String?>(contextProviders, courierSignalRService) {
             override fun onInvokeSuccess(data: String?) {
                 Timber.e("onInvokeSuccess ${getEvent()}")
             }

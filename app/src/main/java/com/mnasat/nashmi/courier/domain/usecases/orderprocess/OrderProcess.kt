@@ -6,7 +6,7 @@ import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.asLiveData
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
-import com.mnasat.nashmi.courier.base.signalr.SignalRService
+import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.data.source.repositries.OrderRepo
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.domain.models.requests.IssueInvoiceModel
@@ -20,7 +20,7 @@ import com.mnasat.nashmi.courier.domain.usecases.orderprocess.ordersteps.OrderDe
 import com.mnasat.nashmi.courier.domain.usecases.orderprocess.ordersteps.OrderPickupStep
 import timber.log.Timber
 
-class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService) {
+class OrderProcess(val orderRepo: OrderRepo, val courierSignalRService: CourierSignalRService) {
 
 
     val orderRefreshLivedata = SingleLiveEvent<AbstractOrderStep?>()
@@ -34,7 +34,7 @@ class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService)
 
     init {
 
-        val isPaidConfirmation = signalRService.userOrderPaidConfirmation.asLiveData()
+        val isPaidConfirmation = courierSignalRService.userOrderPaidConfirmation.asLiveData()
 
         orderPaidConfirmation.addSource(isPaidConfirmation) {
 
@@ -49,13 +49,13 @@ class OrderProcess(val orderRepo: OrderRepo, val signalRService: SignalRService)
 
         }
 
-        orderPaidConfirmation.addSource(signalRService.userOrderPaymentTypeUpdated.asLiveData()) {
+        orderPaidConfirmation.addSource(courierSignalRService.userOrderPaymentTypeUpdated.asLiveData()) {
 
             orderPaidConfirmation.postValue(currentStep)
 
         }
 
-        val isUserOrderRecieveConfirmation = signalRService.userOrderDeliveredConfirmation
+        val isUserOrderRecieveConfirmation = courierSignalRService.userOrderDeliveredConfirmation
 
         orderDeliveredConfirmation.addSource(isUserOrderRecieveConfirmation.asLiveData()) {
 

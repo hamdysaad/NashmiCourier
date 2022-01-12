@@ -3,13 +3,11 @@ package com.mnasat.nashmi.courier.presentation
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.asLiveData
-import base.shgardi.basestructure.data_layer.Resource
-import com.mnasat.nashmi.courier.base.signalr.SignalRService
+import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.data.source.repositries.MainActivityRepo
 import com.mnasat.nashmi.courier.data.source.repositries.OrderProcessRepo
 import com.mnasat.nashmi.courier.domain.models.requests.RateBody
 import com.mnasat.nashmi.courier.domain.models.responses.GetDriverOrderStatesResponse
-import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.domain.models.responses.RateUserResponse
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -18,8 +16,8 @@ import kotlinx.coroutines.launch
 import retrofit2.Response
 
 class MainActivityViewModel(
-    val signalRService: SignalRService,
-    val orderProcessRepo: OrderProcessRepo
+        val courierSignalRService: CourierSignalRService,
+        val orderProcessRepo: OrderProcessRepo
 ) : ViewModel() {
 
     var mainActivityRepo = MainActivityRepo()
@@ -33,14 +31,14 @@ class MainActivityViewModel(
 
     private var myJob: Job? = null
 
-    val isSuspended = signalRService.isCourierSuspended.asLiveData()
+    val isSuspended = courierSignalRService.isCourierSuspended.asLiveData()
 
     init {
         reconnectSocket()
     }
 
     private fun reconnectSocket() {
-        signalRService.reconnect()
+        courierSignalRService.reconnect()
     }
 
 
@@ -104,7 +102,7 @@ class MainActivityViewModel(
         super.onCleared()
         myJob?.cancel()
 
-        signalRService.stopSocket()
+        courierSignalRService.stopSocket()
     }
 
 

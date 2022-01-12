@@ -6,7 +6,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.asLiveData
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
-import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.models.ShowUserConfirmedModel
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.domain.models.responses.RateUserResponse
@@ -17,7 +16,6 @@ import com.mnasat.nashmi.courier.data.source.repositries.OrderRepo
 import com.mnasat.nashmi.courier.presentation.models.ShowPartnerConfirmedModel
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.flow.MutableSharedFlow
 import timber.log.Timber
 
 
@@ -25,7 +23,7 @@ class OrderProcessViewModel(val orderRepo: OrderRepo, val orderProcess: OrderPro
     ViewModel() {
 
 
-    val signalRService = orderProcess.signalRService
+    val signalRService = orderProcess.courierSignalRService
 
     val orderStatusUpdateListener = signalRService.orderStatusUpdated
 

@@ -4,11 +4,12 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.asLiveData
 import androidx.lifecycle.observe
-import com.mnasat.nashmi.courier.base.signalr.SignalRService
+import base.shgardi.basestructure.data.service.response.ChatMessagesResponse
+import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
 import com.mnasat.nashmi.courier.presentation.utiles.SingleLiveEvent
 
-class ChatUnreadMessagesEventSingle(val signalRService: SignalRService) {
+class ChatUnreadMessagesEventSingle(val courierSignalRService: CourierSignalRService) {
 
 
     private var canPostUnReadMessage: Boolean = true
@@ -17,22 +18,20 @@ class ChatUnreadMessagesEventSingle(val signalRService: SignalRService) {
 
     val unReadMessagesObserversMap = HashMap<String , MutableLiveData<Int>>()
 
-    private val allMessages = HashMap<String, MutableList<MessageResponse?>>()
+    private val allMessages = HashMap<String, MutableList<ChatMessagesResponse?>>()
 
-    val onReceiveMessageLiveData = SingleLiveEvent<MessageResponse?>()
-
+    val onReceiveMessageLiveData = SingleLiveEvent<ChatMessagesResponse?>()
 
     init {
 
-        signalRService.receiveMessage.asLiveData().observeForever {
+        courierSignalRService.receiveMessage.observeForever {
             onReceiveMessage(it)
         }
-
     }
 
 
     /*From socket or push notification*/
-    private fun onReceiveMessage(messageResponse: MessageResponse?) {
+    private fun onReceiveMessage(messageResponse: ChatMessagesResponse?) {
         val message = messageResponse
         message?.orderId?.let { orderId ->
 
@@ -53,7 +52,7 @@ class ChatUnreadMessagesEventSingle(val signalRService: SignalRService) {
         }
     }
 
-    fun setMessages(orderId: String, messages: MutableList<MessageResponse?>) {
+    fun setMessages(orderId: String, messages: MutableList<ChatMessagesResponse?>) {
 
         allMessages[orderId] = messages
 
