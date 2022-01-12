@@ -17,6 +17,7 @@ import com.mnasat.nashmi.courier.base.signalr.SocketBoundResource
 import com.mnasat.nashmi.courier.data.source.repositries.OrderRepo
 import com.mnasat.nashmi.courier.domain.models.requests.AcceptOrderSocketReq
 import com.mnasat.nashmi.courier.domain.models.responses.AcceptOrderModel
+import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.models.responses.OrderDetailsResponse
 import com.mnasat.nashmi.courier.domain.usecases.orders.GetOrderDetails
 import com.mnasat.nashmi.courier.presentation.models.*
@@ -133,7 +134,8 @@ class OrderDetailsViewModel(
             walletRepo.getWalletValue().observeForever {
                 if (it.status == Status.SUCCESS) {
                     if (it.data?.response?.balance != null) {
-                        if (it.data?.response?.balance?.toFloat()!! < -100)
+                        val courierBalanceLimitToAcceptOrder = GeneralConfig.instance?.getCourierBalanceLimitToAcceptOrder() ?: 0
+                        if ((it.data?.response?.balance?.toFloat() ?: 0f) < courierBalanceLimitToAcceptOrder.toFloat())
                             canAcceptOrderLiveData.postValue(Resource.error(R.string.cant_accept_for_wallet))
                         else  {
                             startTimer()

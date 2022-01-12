@@ -207,7 +207,6 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener, 
     @RequiresApi(Build.VERSION_CODES.M)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
         user = profilePref.getUserInfo()
 
         val window = this.window
