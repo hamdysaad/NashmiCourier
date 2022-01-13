@@ -277,6 +277,7 @@
                 android:background="@drawable/gray_border_bg"
                 android:elevation="5dp"
                 android:ems="10"
+                android:maxLines="1"
                 android:layout_marginBottom="5dp"
                 android:hint="GB XXXX XXXX XXXX XXXX"
                 android:paddingStart="15dp"
