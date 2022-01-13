@@ -4,26 +4,26 @@ import android.util.Log
 import com.google.gson.JsonObject
 import com.microsoft.signalr.Action1
 import com.mnasat.nashmi.courier.data.remote.ApiUrlsConstants
-import com.mnasat.nashmi.courier.base.signalr.SignalRService
+import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.presentation.utiles.ChatSocketMethodListener
 import com.mnasat.nashmi.courier.presentation.utiles.SOCKET_TAG
 import io.reactivex.subjects.PublishSubject
 import timber.log.Timber
 
-class SupportSignalRService private constructor() : SignalRService() {
+class SupportCourierSignalRService private constructor() : CourierSignalRService() {
 
     val supportReceiveMessage by lazy { PublishSubject.create<JsonObject>() }
     val closedMessage by lazy { PublishSubject.create<JsonObject>() }
 
     companion object {
-        var myIntstance: SupportSignalRService? = null
+        var myIntstance: SupportCourierSignalRService? = null
         var mConnectionId: String? = ""
 
         @Synchronized
-        fun getInstance(): SupportSignalRService? {
+        fun getInstance(): SupportCourierSignalRService? {
             if (myIntstance == null) {
                 Timber.e("getInstance")
-                myIntstance = SupportSignalRService()
+                myIntstance = SupportCourierSignalRService()
                 myIntstance?.reconnect()
             }
             return myIntstance

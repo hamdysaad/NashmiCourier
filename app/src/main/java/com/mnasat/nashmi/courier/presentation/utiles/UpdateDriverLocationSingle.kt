@@ -5,11 +5,11 @@ import android.location.Location
 import base.shgardi.basestructure.base.BasePreferenceStorage
 import com.mnasat.nashmi.courier.domain.models.requests.LocationLatLng
 import com.mnasat.nashmi.courier.domain.models.requests.SendDriverLocationModel
-import com.mnasat.nashmi.courier.base.signalr.SignalRService
+import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import timber.log.Timber
 import kotlin.math.absoluteValue
 
-class UpdateDriverLocationSingle(val signalRService: SignalRService , context: Context) : BasePreferenceStorage(context){
+class UpdateDriverLocationSingle(val courierSignalRService: CourierSignalRService, context: Context) : BasePreferenceStorage(context){
 
 
     private var callback: ((Location?) -> Unit)? = null
@@ -54,7 +54,7 @@ class UpdateDriverLocationSingle(val signalRService: SignalRService , context: C
             location = LocationLatLng(it.latitude , it.longitude)
         }
 
-        signalRService.invokeMethod(UPDATE_DRIVER_LOCATION,requestParam, {}, {})
+        courierSignalRService.invokeMethod(UPDATE_DRIVER_LOCATION,requestParam, {}, {})
 
         callback?.invoke(it)
 

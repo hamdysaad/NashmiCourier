@@ -6,7 +6,6 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.location.Location
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -62,7 +61,7 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.isAppInForeground
-import com.mnasat.nashmi.courier.base.signalr.SignalRService
+import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.base.socket.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.base.socket.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity
@@ -76,11 +75,9 @@ import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.NewestCourierUpdateProfileActivity
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
-import com.mnasat.nashmi.courier.presentation.addbankaccount.CreateBankAccountActivity
 import com.mnasat.nashmi.courier.presentation.authentications.AuthViewModel
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.base.EventLiveDataSingle
-import com.mnasat.nashmi.courier.presentation.chat.ChatFragment
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
 import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
 import com.mnasat.nashmi.courier.presentation.dialog.IdentityDialog
@@ -120,9 +117,7 @@ import timber.log.Timber
 import kotlin.coroutines.CoroutineContext
 
 
-open class MainActivity : BaseActivity(),
-        ChatFragment.OnChatFragmentInteract,
-        CoroutineScope, View.OnClickListener, NavigationView.OnNavigationItemSelectedListener {
+open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener, NavigationView.OnNavigationItemSelectedListener {
 
     val updateDriverLocationSingle  by inject<UpdateDriverLocationSingle>()
     private var fusedLocation: FusedLocation? = null
@@ -212,7 +207,6 @@ open class MainActivity : BaseActivity(),
     @RequiresApi(Build.VERSION_CODES.M)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
         user = profilePref.getUserInfo()
 
         val window = this.window
@@ -226,7 +220,7 @@ open class MainActivity : BaseActivity(),
             if (!it.isConnected) {
                 startActivity(Intent(this, NoInternetConnection::class.java))
             } else
-                SignalRService.getInstance()?.reconnect()
+                CourierSignalRService.getInstance()?.reconnect()
         })
 
         setContentView(R.layout.courier_activity_main)
@@ -375,45 +369,6 @@ open class MainActivity : BaseActivity(),
         Timber.e("onNewIntent")
     }
 
-
-    override fun onChatPinIconClick(orderId: String?, type: Int) {
-
-        when (type) {
-            BACK -> {
-                popUpFragment()
-                navigateToOrderProcessFragment(orderId)
-            }
-
-            CANCEL_ORDER -> {
-                restartOrderCycle()
-            }
-
-            PUSH_NOTIFICATION_BACK -> {
-                navigateToOrderProcessFragment(orderId)
-            }
-
-            ORDER_CANCELLED -> {
-                popUpFragment()
-                navigateToOrderProcessFragment(orderId)
-            }
-        }
-    }
-
-    override fun onChatFragmentInteract(orderNumber: String, orderId: String, orderType: Int) {
-        navigateToComplainCurrentOrder(orderNumber, orderId, orderType)
-    }
-
-
-    override fun onChatFragmentInteract(type: Int, imgPath: String) {
-        when (type) {
-            PHOTO_VIEW -> {
-                startActivity(
-                        Intent(this@MainActivity, PhotoViewActivity::class.java)
-                                .putExtra(PHOTO_URL, imageOrderingURL.plus(imgPath))
-                )
-            }
-        }
-    }
 
     private fun checkIfUserActivated() {
 

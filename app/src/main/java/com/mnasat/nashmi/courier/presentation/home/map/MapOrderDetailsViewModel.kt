@@ -10,10 +10,9 @@ import com.mnasat.nashmi.courier.domain.models.responses.GetOrdersHitMapResponse
 import com.mnasat.nashmi.courier.data.remote.APICallResult
 import com.mnasat.nashmi.courier.data.remote.toErrorMessage
 import com.mnasat.nashmi.courier.data.source.repositries.MainFragmentRepo
-import com.mnasat.nashmi.courier.domain.models.requests.AcceptOrderSocketReq
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.data.source.repositries.OrderRepo
-import com.mnasat.nashmi.courier.base.signalr.SignalRService
+import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -22,7 +21,7 @@ class MapOrderDetailsViewModel(
     val orderRepo: OrderRepo,
     val walletRepo: WalletRepo,
     val repo : MainFragmentRepo,
-    val signalRService: SignalRService) : ViewModel() {
+    val courierSignalRService: CourierSignalRService) : ViewModel() {
 
 
     val currentLocation =  MutableLiveData<Location?>()
@@ -35,10 +34,10 @@ class MapOrderDetailsViewModel(
 
 
     //On Order Dissmiss
-    val orderDismissedSocket =  signalRService.orderDismissed.asLiveData()
+    val orderDismissedSocket =  courierSignalRService.orderDismissed.asLiveData()
 
     //storeOrderCanceled
-    val isStoreCanceled = signalRService.storeOrderCanceled.asLiveData()
+    val isStoreCanceled = courierSignalRService.storeOrderCanceled.asLiveData()
 
 
 
@@ -46,13 +45,13 @@ class MapOrderDetailsViewModel(
    // val orderDeclinedLiveData = signalRService.itemAddedToListQueue
 
     //removeOrderFromListQueue
-    val removedFromQueueLiveData = signalRService.removeOrderFromListQueue.asLiveData()
+    val removedFromQueueLiveData = courierSignalRService.removeOrderFromListQueue.asLiveData()
 
     //addToHitMap
-    val addedToHeatMapLiveData =  signalRService.addToHitMap.asLiveData()
+    val addedToHeatMapLiveData =  courierSignalRService.addToHitMap.asLiveData()
 
     //on Receive Order
-    private val receivedOrderSocket =  signalRService.receivedOrder.asLiveData()
+    private val receivedOrderSocket =  courierSignalRService.receivedOrder.asLiveData()
 
     val receivedOrderLiveData = Transformations.map(receivedOrderSocket){
         orderModel = it

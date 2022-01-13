@@ -10,7 +10,7 @@ import androidx.lifecycle.Observer
 import androidx.navigation.NavController
 import androidx.navigation.Navigation
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.base.socket.SupportSignalRService
+import com.mnasat.nashmi.courier.base.socket.SupportCourierSignalRService
 import com.mnasat.nashmi.courier.base.socket.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
@@ -95,7 +95,7 @@ class SupportChatActivity : BaseActivity() {
     private fun openSocket() {
         try {
             CoroutineScope(Dispatchers.IO).launch {
-                SupportSignalRService.getInstance()?.openSocket()
+                SupportCourierSignalRService.getInstance()?.connectToSocket()
             }
 //            startSupportChatSocketService()
         } catch (e: Exception) {

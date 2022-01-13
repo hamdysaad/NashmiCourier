@@ -77,28 +77,28 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
 
     private fun addObservers() {
 
-        runningOrderViewModel.signalRService.closeOrderBySystem.asLiveData().observe(viewLifecycleOwner, Observer {
+        runningOrderViewModel.courierSignalRService.closeOrderBySystem.asLiveData().observe(viewLifecycleOwner, Observer {
             getRunningOrders()
         })
 
-        runningOrderViewModel.signalRService.orderDropOffUpdated.asLiveData().observe(viewLifecycleOwner, Observer {
+        runningOrderViewModel.courierSignalRService.orderDropOffUpdated.asLiveData().observe(viewLifecycleOwner, Observer {
             getRunningOrders()
         })
 
-        runningOrderViewModel.signalRService.userOrderPaidConfirmation.asLiveData().observe(viewLifecycleOwner, Observer {
+        runningOrderViewModel.courierSignalRService.userOrderPaidConfirmation.asLiveData().observe(viewLifecycleOwner, Observer {
             getRunningOrders()
         })
-        runningOrderViewModel.signalRService.orderStatusUpdated.asLiveData().observe(viewLifecycleOwner, Observer {
+        runningOrderViewModel.courierSignalRService.orderStatusUpdated.asLiveData().observe(viewLifecycleOwner, Observer {
             runningOrderViewModel.getRunningOrders()
         })
 
-        runningOrderViewModel.signalRService.orderedCanceled.asLiveData().observe(viewLifecycleOwner, Observer {
+        runningOrderViewModel.courierSignalRService.orderedCanceled.asLiveData().observe(viewLifecycleOwner, Observer {
             doToast(requireContext(), getString(R.string.order_cancelled))
             getRunningOrders()
 
         })
 
-        runningOrderViewModel.signalRService.driverChanged.asLiveData().observe(viewLifecycleOwner, Observer {
+        runningOrderViewModel.courierSignalRService.driverChanged.asLiveData().observe(viewLifecycleOwner, Observer {
             doToast(requireContext(), getString(R.string.driver_changed))
             getRunningOrders()
         })

@@ -5,7 +5,7 @@ import base.shgardi.basestructure.data_layer.DataLayerError
 import base.shgardi.basestructure.data_layer.DataLayerFactory
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLayer
-import com.mnasat.nashmi.courier.base.signalr.SignalRService
+import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.clean.data.mapper.OrderModelMapper
 import com.mnasat.nashmi.courier.clean.domain.repositories.OrderProcessRepo
 import com.mnasat.nashmi.courier.data.remote.ApiServices
@@ -24,7 +24,7 @@ class OrderProcessRepoImpl(
     val apiServices: ApiServices,
     private val orderModelMapper: OrderModelMapper,
     val contextProviders: ContextProviders,
-    val signalRService: SignalRService
+    val courierSignalRService: CourierSignalRService
 ) : OrderProcessRepo {
     override fun getOrderDetails(orderId: String?, callback: ((OrderModel?) -> Unit)?) {
         DataLayerFactory.withCall {
@@ -45,7 +45,7 @@ class OrderProcessRepoImpl(
     ) {
 
         callback?.invoke(Resource.loading(null))
-        signalRService.invokeMethod(
+        courierSignalRService.invokeMethod(
             event = DRIVER_CANCEL_ORDER,
             parameters = it,
             onSuccess = {
@@ -63,7 +63,7 @@ class OrderProcessRepoImpl(
         Timber.e("showPartnerConfirmedMode()")
 
         callback?.invoke(Resource.loading(null))
-        signalRService.invokeMethod(
+        courierSignalRService.invokeMethod(
             event = ShowStorePickupConfirmed,
             parameters = it,
             onSuccess = {
@@ -79,7 +79,7 @@ class OrderProcessRepoImpl(
         callback: ((Resource<OrderModel?>) -> Unit)?
     ) {
         callback?.invoke(Resource.loading(null))
-        signalRService.invokeMethod(
+        courierSignalRService.invokeMethod(
             event = UPDATE_ORDER_STATE,
             parameters = updateOrderStatusModel,
             onSuccess = {
@@ -96,7 +96,7 @@ class OrderProcessRepoImpl(
     ) {
 
         callback?.invoke(Resource.loading(null))
-        signalRService.invokeMethod(
+        courierSignalRService.invokeMethod(
             event = ShowUserConfirmed,
             parameters = it,
             onSuccess = {

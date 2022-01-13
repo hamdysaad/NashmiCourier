@@ -1,27 +1,21 @@
 package com.mnasat.nashmi.courier.base.signalr.extenstions
 
 import android.util.Log
+import base.shgardi.basestructure.base.utiles.signalr.SocketErrorHandler
 import base.shgardi.basestructure.data_layer.Resource
 import com.google.android.gms.maps.model.LatLng
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.google.gson.internal.LinkedTreeMap
 import com.microsoft.signalr.Action1
-import com.mnasat.nashmi.courier.domain.models.responses.MessageResponse
-import com.mnasat.nashmi.courier.presentation.utiles.SOCKET_TAG
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
-import com.mnasat.nashmi.courier.base.signalr.SignalRService
-import com.mnasat.nashmi.courier.base.signalr.SocketErrorHandler
+import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.base.signalr.enums.SocketMethodListener
 import com.mnasat.nashmi.courier.domain.models.responses.IsCourierSuspended
-import com.mnasat.nashmi.courier.presentation.generalsocketlistener.CourierSuspendEventSingle
 import timber.log.Timber
 
-fun SignalRService.initialListener() {
-    subscribeConnectionInfo()
-    subscribeSocketError()
+fun CourierSignalRService.initialListener() {
     orderReceived()
-    receiveMessage()
     storePickupConfirmation()
     storeNotConfirmedPickup()
     driverAcceptedOrder()
@@ -50,21 +44,21 @@ fun SignalRService.initialListener() {
     isCourierSuspended()
 }
 
-private fun SignalRService.BroadcastDriverLocationMobile() {
+private fun CourierSignalRService.BroadcastDriverLocationMobile() {
     subscribe<JsonObject>(SocketMethodListener.BroadcastDriverLocationMobile.method, Action1 {
         Timber.e("$SOCKET_TAG ${SocketMethodListener.BroadcastDriverLocationMobile.method} listener=$it")
 
     })
 }
 
-private fun SignalRService.OrderRequested() {
+private fun CourierSignalRService.OrderRequested() {
     subscribe<JsonObject>(SocketMethodListener.OrderRequested.method, Action1 {
         Timber.e("$SOCKET_TAG ${SocketMethodListener.OrderRequested.method} listener=$it")
 
     })
 }
 
-private fun SignalRService.orderReceived() {
+private fun CourierSignalRService.orderReceived() {
     subscribe<JsonObject>(SocketMethodListener.RECEIVED_ORDER.method, Action1 {
         Timber.e("$SOCKET_TAG RECEIVED_ORDER listener=$it")
         try {
@@ -77,21 +71,8 @@ private fun SignalRService.orderReceived() {
     })
 }
 
-private fun SignalRService.receiveMessage() {
-    subscribe<JsonObject>(SocketMethodListener.RECEIVE_MESSAGE.method, Action1 {
-        try {
-            Timber.e("$SOCKET_TAG RECEIVE_MESSAGE listener=$it")
-            val messageResponse = Gson().fromJson(it.toString(), MessageResponse::class.java)
-            receiveMessage.tryEmit(messageResponse)
-        } catch (ex: Exception) {
-            ex.printStackTrace()
-        }
 
-
-    })
-}
-
-private fun SignalRService.storePickupConfirmation() {
+private fun CourierSignalRService.storePickupConfirmation() {
     subscribe<JsonObject>(SocketMethodListener.STORE_PICKUP_CONFIRMATION.method, Action1 {
         try {
             Timber.e("$SOCKET_TAG storePickupConfirmation=$it")
@@ -105,7 +86,7 @@ private fun SignalRService.storePickupConfirmation() {
     })
 }
 
-private fun SignalRService.storeNotConfirmedPickup() {
+private fun CourierSignalRService.storeNotConfirmedPickup() {
     subscribe<JsonObject>(SocketMethodListener.StoreNotConfirmedPickup.method, Action1 {
         try {
             Timber.e("$SOCKET_TAG StoreNotConfirmedPickup=$it")
@@ -118,7 +99,7 @@ private fun SignalRService.storeNotConfirmedPickup() {
     })
 }
 
-private fun SignalRService.driverAcceptedOrder() {
+private fun CourierSignalRService.driverAcceptedOrder() {
 
     subscribe<Boolean?>(SocketMethodListener.DRIVER_ACCEPTED_ORDER.method, Action1 {
 
@@ -133,7 +114,7 @@ private fun SignalRService.driverAcceptedOrder() {
     })
 }
 
-private fun SignalRService.orderStatusUpdated() {
+private fun CourierSignalRService.orderStatusUpdated() {
     subscribe<JsonObject>(SocketMethodListener.ORDER_STATUS_UPDATED.method, Action1 {
 
         Timber.e("$SOCKET_TAG ${SocketMethodListener.ORDER_STATUS_UPDATED} listener=$it")
@@ -150,21 +131,21 @@ private fun SignalRService.orderStatusUpdated() {
     })
 }
 
-private fun SignalRService.orderHitMap() {
+private fun CourierSignalRService.orderHitMap() {
     subscribe<JsonObject>(SocketMethodListener.ORDERS_HIT_MAP.method, Action1 {
         Timber.e("$SOCKET_TAG ORDERS_HIT_MAP listener = $it")
         orderHitMap.onNext(it)
     })
 }
 
-private fun SignalRService.orderDecline() {
+private fun CourierSignalRService.orderDecline() {
     subscribe<JsonObject>(SocketMethodListener.ORDER_DECLINED.method, Action1 {
         Timber.e("$SOCKET_TAG ORDER_DECLINED listener = $it")
         orderDecline.onNext(it)
     })
 }
 
-private fun SignalRService.isCourierSuspended() {
+private fun CourierSignalRService.isCourierSuspended() {
     subscribe<JsonObject>(SocketMethodListener.IS_SUSPENDED.method, Action1 {
         Timber.e("$SOCKET_TAG IS_SUSPENDED listener = $it")
         try {
@@ -178,7 +159,7 @@ private fun SignalRService.isCourierSuspended() {
 }
 
 
-private fun SignalRService.orderDismissed() {
+private fun CourierSignalRService.orderDismissed() {
     subscribe<Any>(SocketMethodListener.ORDERED_DISMISSED.method, Action1 {
         Timber.e(
             "$SOCKET_TAG ${SocketMethodListener.ORDERED_DISMISSED.method} listener = ${
@@ -193,7 +174,7 @@ private fun SignalRService.orderDismissed() {
     })
 }
 
-private fun SignalRService.driverChanged() {
+private fun CourierSignalRService.driverChanged() {
     subscribe<JsonObject>(SocketMethodListener.DRIVER_CHANGED.method, Action1 {
         Timber.e(
             "$SOCKET_TAG ${SocketMethodListener.DRIVER_CHANGED.method} listener = ${
@@ -212,7 +193,7 @@ private fun SignalRService.driverChanged() {
     })
 }
 
-private fun SignalRService.orderedCanceled() {
+private fun CourierSignalRService.orderedCanceled() {
     subscribe<Any>(SocketMethodListener.ORDERED_CANCELED.method, Action1 {
         Timber.e("$SOCKET_TAG ORDERED_CANCELED listener=$it")
 
@@ -224,7 +205,7 @@ private fun SignalRService.orderedCanceled() {
     })
 }
 
-private fun SignalRService.storeOrderCanceled() {
+private fun CourierSignalRService.storeOrderCanceled() {
     subscribe<Any>(SocketMethodListener.STORE_ORDER_CANCELED.method, Action1 {
 
         Timber.e("$SOCKET_TAG ${SocketMethodListener.STORE_ORDER_CANCELED.method} listener=$it")
@@ -242,7 +223,7 @@ private fun SignalRService.storeOrderCanceled() {
     })
 }
 
-private fun SignalRService.orderDropOffUpdated() {
+private fun CourierSignalRService.orderDropOffUpdated() {
     subscribe<Any>(SocketMethodListener.ORDER_DROP_OFF_UPDATED.method, Action1 {
 
         Timber.e("$SOCKET_TAG ${SocketMethodListener.ORDER_DROP_OFF_UPDATED.method} listener=$it")
@@ -259,7 +240,7 @@ private fun SignalRService.orderDropOffUpdated() {
 }
 
 
-private fun SignalRService.invoiceIssued() {
+private fun CourierSignalRService.invoiceIssued() {
     subscribe<JsonObject>(SocketMethodListener.INVOICE_ISSUED.method, Action1 {
         Timber.e("$SOCKET_TAG ${SocketMethodListener.INVOICE_ISSUED.method} listener=$it")
 
@@ -273,14 +254,14 @@ private fun SignalRService.invoiceIssued() {
     })
 }
 
-private fun SignalRService.invoiceIssuedUpdated() {
+private fun CourierSignalRService.invoiceIssuedUpdated() {
     subscribe<JsonObject>(SocketMethodListener.INVOICE_ISSUED_UPDATED.method, Action1 {
         Timber.e(" $SOCKET_TAG INVOICE_ISSUED_UPDATED listener = $it")
         invoiceIssuedUpdated.onNext(it)
     })
 }
 
-private fun SignalRService.closeOrderBySystem() {
+private fun CourierSignalRService.closeOrderBySystem() {
     subscribe<Any>(SocketMethodListener.CLOSE_ORDER_BY_SYSTEM.method, Action1 {
         Timber.e("$SOCKET_TAG ${SocketMethodListener.CLOSE_ORDER_BY_SYSTEM.method} listener=$it")
         try {
@@ -295,21 +276,21 @@ private fun SignalRService.closeOrderBySystem() {
     })
 }
 
-private fun SignalRService.orderReassignedBySupport() {
+private fun CourierSignalRService.orderReassignedBySupport() {
     subscribe<JsonObject>(SocketMethodListener.ORDER_REASSIGNED_BY_SUPPORT.method, Action1 {
         Timber.e("$SOCKET_TAG ORDER_REASSIGNED_BY_SUPPORT listener = $it")
         orderReassignedBySupport.onNext(it)
     })
 }
 
-private fun SignalRService.receiveListQueue() {
+private fun CourierSignalRService.receiveListQueue() {
     subscribe<JsonObject>(SocketMethodListener.RECEIVE_LIST_QUEUE.method, Action1 {
         Timber.e("$SOCKET_TAG RECEIVE_LIST_QUEUE listener = $it")
         receiveListQueue.onNext(it)
     })
 }
 
-private fun SignalRService.removeOrderFromListQueue() {
+private fun CourierSignalRService.removeOrderFromListQueue() {
     subscribe<Any>(SocketMethodListener.REMOVE_ORDER_FROM_LIST_QUEUE.method, Action1 {
 
         try {
@@ -343,7 +324,7 @@ private fun SignalRService.removeOrderFromListQueue() {
     })
 }*/
 
-private fun SignalRService.addToOrderQueue() {
+private fun CourierSignalRService.addToOrderQueue() {
     subscribe<JsonObject>(SocketMethodListener.ADD_TO_ORDER_QUEUE.method, Action1 {
 
         Timber.e("$SOCKET_TAG ${SocketMethodListener.ADD_TO_ORDER_QUEUE.method} listener=$it")
@@ -359,7 +340,7 @@ private fun SignalRService.addToOrderQueue() {
     })
 }
 
-private fun SignalRService.addToHitMap() {
+private fun CourierSignalRService.addToHitMap() {
 
     subscribe<JsonObject>(SocketMethodListener.ADD_TO_HIT_MAP.method, Action1 {
 
@@ -378,7 +359,7 @@ private fun SignalRService.addToHitMap() {
     })
 }
 
-fun SignalRService.subscribeConnectionInfo() {
+fun CourierSignalRService.subscribeConnectionInfo() {
 
     subscribe(SocketMethodListener.CONNECTION_INFO.method, Action1 { infoObject: JsonObject? ->
 
@@ -391,8 +372,8 @@ fun SignalRService.subscribeConnectionInfo() {
         )
 
         try {
-            SignalRService.connectionId = infoObject?.get("connectionId")!!.asString
-            Log.d("TestingConnectionId ", "signal r listeners id = " + SignalRService.connectionId)
+            CourierSignalRService.connectionId = infoObject?.get("connectionId")!!.asString
+            Log.d("TestingConnectionId ", "signal r listeners id = " + CourierSignalRService.connectionId)
 
         } catch (ex: Exception) {
             ex.printStackTrace()
@@ -401,7 +382,7 @@ fun SignalRService.subscribeConnectionInfo() {
     })
 }
 
-private fun SignalRService.userOrderDeliveredConfirmation() {
+private fun CourierSignalRService.userOrderDeliveredConfirmation() {
 
     subscribe<JsonObject>(SocketMethodListener.USER_ORDER_DELIVERED_CONFIRMATION.method, Action1 {
         Timber.e("$SOCKET_TAG ${SocketMethodListener.USER_ORDER_DELIVERED_CONFIRMATION.method} listener=$it")
@@ -410,7 +391,7 @@ private fun SignalRService.userOrderDeliveredConfirmation() {
 
 }
 
-private fun SignalRService.userOrderPaymentTypeUpdated() {
+private fun CourierSignalRService.userOrderPaymentTypeUpdated() {
 
     subscribe<JsonObject>(SocketMethodListener.USER_ORDER_PAYMENT_TYPE_UPDATED.method, Action1 {
         Log.e(SOCKET_TAG, "USER_ORDER_PAYMENT_TYPE_UPDATED listener=$it")
@@ -419,7 +400,7 @@ private fun SignalRService.userOrderPaymentTypeUpdated() {
 
 }
 
-private fun SignalRService.userOrderPaidConfirmation() {
+private fun CourierSignalRService.userOrderPaidConfirmation() {
 
     subscribe<JsonObject>(SocketMethodListener.USER_ORDER__PAID_CONFIRMATION.method, Action1 {
         Timber.e("$SOCKET_TAG ${SocketMethodListener.USER_ORDER__PAID_CONFIRMATION.method} listener=$it")
@@ -427,7 +408,7 @@ private fun SignalRService.userOrderPaidConfirmation() {
     })
 }
 
-fun SignalRService.subscribeSocketError() {
+fun CourierSignalRService.subscribeSocketError() {
     subscribe(SocketMethodListener.SOCKET_ERROR.method, Action1 { infoObject: JsonObject ->
         isSoketError = true
         soketError = infoObject
@@ -438,7 +419,7 @@ fun SignalRService.subscribeSocketError() {
     })
 }
 
-fun SignalRService.removeAllMethod() {
+fun CourierSignalRService.removeAllMethod() {
 
     remove(SocketMethodListener.RECEIVED_ORDER.method)
     remove(SocketMethodListener.RECEIVE_MESSAGE.method)

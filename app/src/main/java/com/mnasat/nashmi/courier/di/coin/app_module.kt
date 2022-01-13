@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.di.coin
 
 import base.shgardi.basestructure.data_layer.ApiServiceFactory
-import com.mnasat.nashmi.courier.base.signalr.SignalRService
+import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.clean.data.mapper.OrderModelMapper
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.data.remote.ApiUrlsConstants.NEW_RUNNING_ORDERS
@@ -34,7 +34,7 @@ val appModule: Module = module {
 
 
     //SignalRService
-    single { SignalRService.getInstance() }
+    single { CourierSignalRService.getInstance() }
 
     single { ChatUnreadMessagesEventSingle(get()) }
     single { CourierSuspendEventSingle(get(),get()) }

@@ -4,8 +4,12 @@ import com.google.gson.Gson
 import com.google.gson.annotations.SerializedName
 import com.google.gson.reflect.TypeToken
 import com.mnasat.nashmi.courier.presentation.models.SquareSecret
+import kotlin.math.absoluteValue
 
 class GeneralConfig {
+
+    @SerializedName(alternate = ["CourierBalanceLimitToAcceptOrder"],value = "courierBalanceLimitToAcceptOrder")
+    var courierBalanceLimitToAcceptOrder: Int? = 0
 
     @SerializedName(alternate = ["MaxAcceptDistance"],value = "maxAcceptDistance")
     var maxAcceptDistance: Int = 0
@@ -78,6 +82,11 @@ class GeneralConfig {
 
     @SerializedName(alternate = ["SquareSecrets"],value = "squareSecrets")
     var squareSecrets: List<SquareSecret> = mutableListOf()
+
+
+    fun getCourierBalanceLimitToAcceptOrder() : Int{
+        return  courierBalanceLimitToAcceptOrder ?: 0
+    }
 
     companion object {
         var instance: GeneralConfig? = GeneralConfig()
