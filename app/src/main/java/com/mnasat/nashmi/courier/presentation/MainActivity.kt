@@ -119,6 +119,7 @@ import kotlin.coroutines.CoroutineContext
 
 open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener, NavigationView.OnNavigationItemSelectedListener {
 
+    val courierSignalRService  by inject<CourierSignalRService>()
     val updateDriverLocationSingle  by inject<UpdateDriverLocationSingle>()
     private var fusedLocation: FusedLocation? = null
     var orderPanelFragment: OrderPanelFragment? = null
@@ -220,7 +221,7 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener, 
             if (!it.isConnected) {
                 startActivity(Intent(this, NoInternetConnection::class.java))
             } else
-                CourierSignalRService.getInstance()?.reconnect()
+                courierSignalRService.connectToSocket()
         })
 
         setContentView(R.layout.courier_activity_main)

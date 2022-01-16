@@ -9,11 +9,14 @@ import com.mnasat.nashmi.courier.domain.models.responses.IsCourierSuspended
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.SingleLiveEvent
 import io.reactivex.subjects.PublishSubject
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.launch
 import org.koin.core.KoinComponent
 import timber.log.Timber
 
-open class CourierSignalRService : SignalRService(),KoinComponent {
+open class CourierSignalRService : SignalRService(), KoinComponent {
 
 
     var onSocketErrorHandler: ((JsonObject) -> Unit)? = null
@@ -71,6 +74,7 @@ open class CourierSignalRService : SignalRService(),KoinComponent {
                 extraBufferCapacity = 10
         )
     }
+
     val userOrderPaymentTypeUpdated by lazy {
         MutableSharedFlow<JsonObject?>(
                 0,
@@ -83,6 +87,58 @@ open class CourierSignalRService : SignalRService(),KoinComponent {
                 0,
                 extraBufferCapacity = 10
         )
+    }
+
+//    init {
+//       initOnLogin()
+//    }
+//
+//    private fun initOnLogin() {
+//        auth.authDataLD.observeForever {
+//            reconnect()
+//        }
+//    }
+
+
+    override fun openSocket(count: Int, onError: (() -> Unit)?, onConnected: (() -> Unit)?) {
+        Timber.e("openSocket count : $count")
+        Timber.e("openSocket auth.isLoggedIn().not() : ${auth.isLoggedIn().not()}")
+
+        super.openSocket(count, onError, onConnected)
+    }
+
+    override fun reconnect() {
+        Timber.e("reconnect")
+        super.reconnect()
+    }
+
+
+    override fun invokeMethod(event: String, parameters: Any, onSuccess: () -> Unit, onError: (String?) -> Unit) {
+        Timber.e("invokeMethod event : $event")
+        super.invokeMethod(event, parameters, onSuccess, onError)
+    }
+
+    override fun onExceptionConnection(it: Exception?, count: Int, onError: (() -> Unit)?, onConnected: (() -> Unit)?) {
+        Timber.e("onExceptionConnection count : $count")
+
+        if (count > 10) {
+            refreshToken(
+                    onSuccess = {
+                        CoroutineScope(Dispatchers.IO).launch { openSocket(count + 1, onError, onConnected) }
+                    },
+                    onFailed = {
+                        CoroutineScope(Dispatchers.IO).launch { openSocket(count + 1, onError, onConnected) }
+                    }
+            )
+            return
+        }
+
+        super.onExceptionConnection(it, count, onError, onConnected)
+    }
+
+    override fun stopSocket() {
+        Timber.e("stopSocket")
+        super.stopSocket()
     }
 
     companion object {
