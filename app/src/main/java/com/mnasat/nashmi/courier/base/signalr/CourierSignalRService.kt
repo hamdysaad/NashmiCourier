@@ -109,7 +109,7 @@ open class CourierSignalRService : SignalRService(), KoinComponent {
 
     override fun reconnect() {
         Timber.e("reconnect")
-        super.reconnect()
+        connectToSocket()
     }
 
 
