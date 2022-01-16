@@ -46,26 +46,23 @@ class NashmiApplication : LifecycleApp() {
 
     override fun onCreate() {
         super.onCreate()
-
         Timber.e(NetworkConstants.getBaseUrl())
-
         FastSave.init(applicationContext)
         NotificationPrefs.init(applicationContext)
         SupportChatPrefs.init(applicationContext)
         UserSettingPrefs.init(applicationContext)
         MultipleOrderPrefs.init(applicationContext)
         CommonPrefs.init(applicationContext)
-        //  instance = this
         context = applicationContext
-//        Intercom.initialize(this, "android_sdk-8fcf45fb92073d0a54f28892ec2899b43fa94360", "t7nc7v52")
         MapsInitializer.initialize(this)
         createNotificationChannel(CHANNEL_ID)
-        // FCMManager.prepareFCMToken(baseContext)
         subscribeMainTopic()
         scheduleNetworkAlarmJob()
         addGeneralizedRxErrorHandler()
         integrateWithInterCome()
     }
+
+
 
     private fun integrateWithInterCome() {
         initIntercom(INTERCOM_API_KEY, INTERCOM_APP_ID,this)

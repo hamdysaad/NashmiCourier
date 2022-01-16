@@ -129,7 +129,7 @@ class OrderDetailsViewModel(
                 return@runBlocking
             }
 
-            orderRepo.acceptOrderSocket(AcceptOrderSocketReq(orderDetails, true))
+//            orderRepo.acceptOrderSocket(AcceptOrderSocketReq(orderDetails, true))
 
             walletRepo.getWalletValue().observeForever {
                 if (it.status == Status.SUCCESS) {
