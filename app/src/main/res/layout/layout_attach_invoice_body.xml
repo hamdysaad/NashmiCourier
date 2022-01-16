@@ -129,12 +129,13 @@
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="10dp"
                 android:layout_marginEnd="20dp"
+                android:layout_marginBottom="10dp"
                 android:background="@drawable/curved_snow_bg_15"
                 android:gravity="center"
                 android:orientation="horizontal"
                 android:padding="10dp">
 
-                <EditText
+                <androidx.appcompat.widget.AppCompatEditText
                     android:id="@+id/etPrice"
                     android:layout_width="150dp"
                     android:layout_height="wrap_content"
@@ -144,15 +145,15 @@
                     android:ems="10"
                     android:hint="0000"
                     android:inputType="number"
+                    android:gravity="center"
                     android:maxLength="4"
-                    android:paddingStart="10dp"
-                    android:paddingEnd="10dp"
+                    android:focusableInTouchMode="true"
                     android:text="@{model.getPriceValue()}"
                     android:textAlignment="center"
+                    android:fitsSystemWindows="true"
                     android:textColor="@color/outrageous_orange"
                     android:textColorHint="@color/ashgrey"
-                    android:textSize="41sp"
-                    tools:ignore="Autofill,HardcodedText" />
+                    android:textSize="24sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -160,6 +161,7 @@
                     android:layout_marginTop="8dp"
                     android:layout_marginEnd="10dp"
                     android:text="@string/currency_unit"
+                    android:layout_gravity="start"
                     android:textColor="@color/black"
                     android:textSize="22sp" />
 
