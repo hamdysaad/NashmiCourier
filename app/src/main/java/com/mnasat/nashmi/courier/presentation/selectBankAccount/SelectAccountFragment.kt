@@ -27,6 +27,10 @@ import com.mnasat.nashmi.courier.presentation.utiles.BANK_ALAHLI_ID
 import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import kotlinx.android.synthetic.main.fragment_bank_accounts.*
+import kotlinx.android.synthetic.main.fragment_bank_accounts.btnAddAccount
+import kotlinx.android.synthetic.main.fragment_bank_accounts.emptyViewContainer
+import kotlinx.android.synthetic.main.fragment_bank_accounts.rvBankAccounts
+import kotlinx.android.synthetic.main.fragment_select_account.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 
@@ -68,13 +72,20 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
                 this.requireActivity(),
                 resultLauncher
             )
-
 //            requireActivity().startActivity(
 //                Intent(
 //                    requireContext(),
 //                    CreateBankAccountActivity::class.java
 //                )
 //            )
+        }
+
+        btnNext.setOnClickListener {
+            val bundle = bundleOf("chosenBank" to bankAccountsList.filter { it.isPrimary == true }.takeIf { !it.isNullOrEmpty() }?.get(0))
+            (activity as MainActivity).navController.navigate(
+                    R.id.confirmTransactionFragment,
+                    bundle
+            )
         }
 
     }
@@ -143,7 +154,7 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
     private fun handleBankAccountsResponse(bankAccounts: BankAccountsResponse?) {
         if (bankAccounts?.bankItems?.isEmpty() == true) {
             emptyViewContainer.visibility = View.VISIBLE
-            rvBankAccounts.visibility = View.GONE
+            accountsContainer.visibility = View.GONE
         } else {
             bankAccountsList.clear()
             bankAccounts!!.bankItems?.let { it1 -> bankAccountsList.addAll(it1) }
@@ -156,31 +167,17 @@ class SelectAccountFragment : BaseFragment(), BankAccountsAdapter.OnBankAccountA
     }
 
     override fun onSetPrimary(position: Int, oldPosition: Int?, accountId: String?) {
-        oldPrimaryAccountPosition = oldPosition!!
-        newPrimaryAccountPosition = position
-        bankAccountViewModel.setPrimaryBankAccount(accountId!!)
+
     }
 
 
     override fun onClick(position: Int) {
-        try {
-            if (bankAccountsList.isNotEmpty()) {
-                if (bankAccountsList[position].bankId != BANK_ALAHLI_ID) {
-                    doToast(requireContext(), getString(R.string.only_alahli_supported))
-                    return
-                }
-                val bundle = bundleOf("chosenBank" to bankAccountsList[position])
-                (activity as MainActivity).navController.navigate(
-                    R.id.confirmTransactionFragment,
-                    bundle
-                )
-            }
-        } catch (e: Exception) {
-            e.printStackTrace()
-        } catch (e: IndexOutOfBoundsException) {
-            e.printStackTrace()
-        }
 
+        bankAccountsList.forEach {
+            it.isPrimary = false
+        }
+       bankAccountsList[position].isPrimary = true
+       bankAccountsAdapter?.notifyDataSetChanged()
     }
 
     @SuppressLint("MissingSuperCall")

@@ -88,26 +88,8 @@ class BankAccountsAdapter(var showDelete: Boolean, var bankAccountsList: ArrayLi
             }
         }
 
-        holder.setPrimaryBtn.setOnClickListener {
-            var newPosition = 0
-            newPosition = if (position == bankAccountsList.size) (position - 1) else position
-            try {
-                mListener.onSetPrimary(newPosition, primaryAccountPosition, bankAccountsList[newPosition].id!!)
-                notifyDataSetChanged()
-                Timber.d( "primary success %s", newPosition.toString())
-
-            } catch (e: Exception) {
-               e.printStackTrace()
-
-            }
-        }
-
         holder.bankDetailsContainer.setOnClickListener {
-            try {
-                mListener.onClick(position)
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
+            mListener.onClick(position)
         }
 
         holder.ivShowBank.setOnClickListener {
