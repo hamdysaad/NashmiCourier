@@ -28,11 +28,15 @@ class PhotoWithIdFragment : BaseFragment<FragmentPhotoWithIdBinding>() {
     override val layoutRes: Int
         get() = R.layout.fragment_photo_with_id
 
+    val step = 2
+
+
     override fun initUI(savedInstanceState: Bundle?) {
 
-
+        mListener?.setStep(step)
 
         getMyViewModel()?.request?.observe(viewLifecycleOwner) {
+
             courierRequest = it
 
             if (courierRequest?.natilonalityWithProfileImage != null || profilePref.getUserInfo().natilonalityWithProfileImage?.isEmpty() == false) {
@@ -101,14 +105,12 @@ class PhotoWithIdFragment : BaseFragment<FragmentPhotoWithIdBinding>() {
 
         binding.btnNextFrag.setOnClickListener {
             if (!validate()) return@setOnClickListener
-
             getMyViewModel()?.updateRequest(courierRequest)
-
-            mListener?.onNavigate()
+            mListener?.nextToStep(step+1)
         }
 
         binding.btnBackFrag.setOnClickListener {
-            mListener?.onBack()
+           activity?.onBackPressed()
         }
     }
 
@@ -148,6 +150,7 @@ class PhotoWithIdFragment : BaseFragment<FragmentPhotoWithIdBinding>() {
         super.onAttach(context)
         if (context is AuthNavigationListener) {
             mListener = context
+            mListener?.setStep(step)
         }
     }
 

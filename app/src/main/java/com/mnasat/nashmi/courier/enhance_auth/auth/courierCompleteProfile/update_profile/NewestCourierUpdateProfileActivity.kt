@@ -21,19 +21,17 @@ class NewestCourierUpdateProfileActivity : NewestCourierCompleteProfileActivity(
 
 
     override fun getViewModel(): BaseCompleteProfileViewModel? {
-        return mModel
+        return getCompleteProfileViewModel()
     }
 
     override fun getCompleteProfileViewModel(): CourierCompleteProfileViewModel? {
         return mModel
     }
 
-    override fun handle() {
-        if (step == 3) {
-            updateProfile()
-            return
-        }
-        super.handle()
+
+
+    override fun submit() {
+        updateProfile()
     }
 
     fun updateProfile() {
