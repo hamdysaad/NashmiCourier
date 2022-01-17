@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.core.view.isVisible
+import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.lifecycle.observe
 import base.shgardi.basestructure.base.authentication.completeProfile.base.AbstractCompleteProfileActivity
@@ -24,17 +25,18 @@ import com.mnasat.nashmi.courier.presentation.waitforreview.WaitingForReviewDial
 import kotlinx.android.synthetic.main.activity_main_auth.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
-open class NewestCourierCompleteProfileActivity : AbstractCompleteProfileActivity<ActivityMainAuthBinding>(),
-    AuthNavigationListener {
+open class NewestCourierCompleteProfileActivity : AbstractCompleteProfileActivity<ActivityMainAuthBinding>(), AuthNavigationListener {
 
 
-    val courierCompleteProfileViewModel: CourierCompleteProfileViewModel by viewModel()
+    private  val viewModel : CourierCompleteProfileViewModel by viewModel()
 
-    var courierRequest: CourierCompleteProfileRequest? = CourierCompleteProfileRequest()
+    var courierRequest  = CourierCompleteProfileRequest()
+
 
     override var request: Any
-        get() = courierRequest!!
+        get() = courierRequest
         set(value) {}
+
 
     var fragments = arrayOf(
         CompleteProfileFragment(),
@@ -42,7 +44,6 @@ open class NewestCourierCompleteProfileActivity : AbstractCompleteProfileActivit
         PhotoWithIdFragment(),
         ProfileCreateSuccessfullyFragment()
     )
-    var step = 0
 
     override val layoutRes: Int
         get() = R.layout.activity_main_auth
@@ -50,27 +51,28 @@ open class NewestCourierCompleteProfileActivity : AbstractCompleteProfileActivit
     override fun initUI(savedInstanceState: Bundle?) {
         super.initUI(savedInstanceState)
 
-
         getCompleteProfileViewModel()?.request?.observe(this@NewestCourierCompleteProfileActivity) {
+            it ?: return@observe
             courierRequest = it
         }
-        addCompleteProfileFragment()
+
+        replaceFragment(fragments[0] , false)
 
         image_close_screen.setOnClickListener {
             onBackPressed()
         }
     }
 
-    private fun setStepView() {
-        step_view_auth.go(step, true)
-        if (step == 4) step_view_auth.done(true)
+    private fun setStepView(step : Int) {
+        step_view_auth?.go(step, true)
     }
 
-    private fun addCompleteProfileFragment() {
-        supportFragmentManager.beginTransaction()
-            .replace(R.id.main_container, CompleteProfileFragment())
-            .addToBackStack(null)
-            .commit()
+    fun setStepViewDone() {
+        step_view_auth?.done(true)
+    }
+
+    private fun replaceFragment(fragment : Fragment , addToBack : Boolean = true) {
+       replaceFragment(fragment  , R.id.main_container , addToBack)
     }
 
     override fun observeResponses() {
@@ -81,10 +83,10 @@ open class NewestCourierCompleteProfileActivity : AbstractCompleteProfileActivit
                 Status.SUCCESS -> {
                     hideDialogLoading()
                     try {
-                        courierRequest?.profileImage?.delete()
-                        courierRequest?.nationalityImage?.delete()
-                        courierRequest?.licenceImage?.delete()
-                        courierRequest?.natilonalityWithProfileImage?.delete()
+                        courierRequest.profileImage?.delete()
+                        courierRequest.nationalityImage?.delete()
+                        courierRequest.licenceImage?.delete()
+                        courierRequest.natilonalityWithProfileImage?.delete()
                     } catch (e: Exception) {
 
                     }
@@ -127,62 +129,33 @@ open class NewestCourierCompleteProfileActivity : AbstractCompleteProfileActivit
                 this.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
             }
         )
+
         finish()
     }
 
-    override fun onNavigate() {
-        if(step != 0) binding?.imageCloseScreen?.isVisible = true
-        if (step == 4) finishActivityAndPreventBack()
-        handle()
-    }
-
-   open fun handle() {
-        when (step) {
-            0, 1 -> {
-                step++
-                setStepView()
-                navigateToNextStep()
-            }
-            2 -> {
-                step++
-                setStepView()
-                navigateToNextStep()
-            }
-            3 -> {
-                doRequest()
-            }
-        }
-    }
-
-     fun finishActivityAndPreventBack() {
+    fun finishActivityAndPreventBack() {
         if (profilePref.getUserInfo().hasPassword == false) {
             CourierCreatePasswordActivity.start(this)
-            this.finish()
+            finish()
             return
         }
-        goToMain()
+        onSubmitSuccess()
     }
 
-    override fun onBack() {
-        onBackPressed()
+
+    override fun setStep(i: Int) {
+        setStepView(i)
+        binding?.imageCloseScreen?.isVisible = i != 0
+
     }
 
-    fun navigateToNextStep() {
-        supportFragmentManager.beginTransaction()
-            .replace(R.id.main_container, fragments[step])
-            .addToBackStack(null)
-            .commit()
+    override fun setStepDone() {
+        setStepViewDone()
     }
 
-    override fun onBackPressed() {
-        if (step == 0) {
-            binding?.imageCloseScreen?.isVisible = false
-            return
-        }
-        step--
-        setStepView()
-        super.onBackPressed()
 
+    override fun submit() {
+        doRequest()
     }
 
     override fun validate(): Boolean {
@@ -200,21 +173,38 @@ open class NewestCourierCompleteProfileActivity : AbstractCompleteProfileActivit
         }
     }
 
-    override fun getViewModel(): BaseCompleteProfileViewModel? {
-        return  courierCompleteProfileViewModel
-    }
 
-    open fun getCompleteProfileViewModel() : CourierCompleteProfileViewModel?{
-        return courierCompleteProfileViewModel
-    }
 
     override fun goToMain() {
         MainActivity.start(this)
     }
 
+    override fun onSubmitSuccess() {
+        goToMain()
+        finish()
+    }
+
+    override fun nextToStep(i: Int) {
+        try {
+            replaceFragment(fragments[i])
+        }catch (ex : Exception){
+            ex.printStackTrace()
+        }
+    }
+
+    override fun getViewModel(): BaseCompleteProfileViewModel? {
+        return getCompleteProfileViewModel()
+    }
+
+    open fun getCompleteProfileViewModel() : CourierCompleteProfileViewModel? = viewModel
+
+
 }
 
 interface AuthNavigationListener {
-    fun onNavigate()
-    fun onBack()
+    fun setStep(i: Int)
+    fun setStepDone()
+    fun submit()
+    fun onSubmitSuccess()
+    fun nextToStep(i: Int)
 }

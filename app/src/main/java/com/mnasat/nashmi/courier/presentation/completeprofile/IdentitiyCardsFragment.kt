@@ -27,11 +27,15 @@ class IdentitiyCardsFragment : BaseFragment<FragmentIdentityCardsBinding>() {
 
     val profilePref by inject<ProfilePref>()
 
+    val step = 1
+
+
 
     var courierRequest: CourierCompleteProfileRequest? = CourierCompleteProfileRequest()
 
     override fun initUI(savedInstanceState: Bundle?) {
 
+        mListener?.setStep(step)
 
         getMyViewModel()?.request?.observe(viewLifecycleOwner) {
             courierRequest = it
@@ -103,7 +107,7 @@ class IdentitiyCardsFragment : BaseFragment<FragmentIdentityCardsBinding>() {
                 return@setOnClickListener
 
             getMyViewModel()?.updateRequest(courierRequest)
-            mListener?.onNavigate()
+            mListener?.nextToStep(step+1)
         }
 
         binding.clUploadVehicle.setOnClickListener {
@@ -113,7 +117,7 @@ class IdentitiyCardsFragment : BaseFragment<FragmentIdentityCardsBinding>() {
              drivingLicenceHandlerSelection?.openPickupImageDialog()
         }
         binding.btnBackFrag.setOnClickListener {
-            mListener?.onBack()
+           activity?.onBackPressed()
         }
     }
 
@@ -152,6 +156,7 @@ class IdentitiyCardsFragment : BaseFragment<FragmentIdentityCardsBinding>() {
         super.onAttach(context)
         if (context is AuthNavigationListener) {
             mListener = context
+            mListener?.setStep(2)
         }
     }
 

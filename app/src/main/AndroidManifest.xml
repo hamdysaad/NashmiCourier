@@ -183,7 +183,13 @@
         <activity android:name=".presentation.wallettransactions.TransactionDetailsActivity" />
         <activity android:name=".presentation.supportchat.SupportChatActivity" />
         <activity android:name=".presentation.authentications.ChangePasswordActivity" />
-        <activity android:name=".presentation.completeprofile.NewestCourierCompleteProfileActivity" />
+        <activity android:name=".presentation.completeprofile.NewestCourierCompleteProfileActivity" >
+
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
         <activity android:name=".presentation.authentications.login.CourierLoginWithPhoneActivity" />
         <activity android:name=".presentation.authentications.CourierCreatePasswordActivity" />
         <activity android:name=".presentation.authentications.forgetpassword.CourierForgetPasswordActivity" />
