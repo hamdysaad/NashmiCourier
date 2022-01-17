@@ -257,4 +257,12 @@ interface ApiServices {
     @GET(ApiUrlsConstants.COURIER_DOCUMENTS)
     fun getCourierDocumentsAsync():  Deferred<Response<UpdateDocumentResponse?>>
 
+    @GET(ApiUrlsConstants.ORDER_RATE)
+    fun getUserReviewsAsync(    @Query("PageIndex") pageIndex: Int,
+                                @Query("PageSize") pageSize: Int,
+                                @Query("RatedUserId") RatedUserId: String,
+                                @Query("HasCommentsOnly") HasCommentsOnly: Boolean = true
+    ):  Deferred<Response<GetUserReviewsResponse?>>
+
+
 }
