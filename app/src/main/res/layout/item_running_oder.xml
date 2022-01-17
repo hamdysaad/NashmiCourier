@@ -26,13 +26,34 @@
 
 
         <TextView
-            android:id="@+id/tvStoreNameRunningOrder"
-            android:layout_width="match_parent"
+            android:id="@+id/tvOrderType"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:gravity="center"
             android:maxLines="1"
             android:paddingBottom="8dp"
+            android:text="@string/shgardi_partner"
+            android:paddingTop="5dp"
+            android:textColor="@color/black"
+            android:textStyle="bold"
+            android:textSize="14sp"
+            android:layout_marginStart="5dp"
+            android:drawablePadding="10dp"
+            android:drawableStart="@drawable/order_type_store"
+            app:layout_constraintTop_toTopOf="parent"
+            android:background="@drawable/gray_border_cornered_bg"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:ignore="HardcodedText" />
+
+        <TextView
+            android:id="@+id/tvStoreNameRunningOrder"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="start"
+            android:maxLines="1"
+            android:paddingBottom="8dp"
             android:text="mac"
+            android:layout_marginStart="10dp"
             android:paddingTop="5dp"
             android:textColor="@color/black"
             android:textStyle="bold"
@@ -40,7 +61,7 @@
             app:layout_constraintTop_toTopOf="parent"
             android:background="@drawable/gray_border_cornered_bg"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/tvOrderType"
             tools:ignore="HardcodedText" />
 
         <View

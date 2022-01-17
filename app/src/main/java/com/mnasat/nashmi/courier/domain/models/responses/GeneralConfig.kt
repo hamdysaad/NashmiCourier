@@ -9,7 +9,7 @@ import kotlin.math.absoluteValue
 class GeneralConfig {
 
     @SerializedName(alternate = ["CourierBalanceLimitToAcceptOrder"],value = "courierBalanceLimitToAcceptOrder")
-    var courierBalanceLimitToAcceptOrder: Int? = 0
+    var courierBalanceLimitToAcceptOrder: String? = null
 
     @SerializedName(alternate = ["MaxAcceptDistance"],value = "maxAcceptDistance")
     var maxAcceptDistance: Int = 0
@@ -84,8 +84,8 @@ class GeneralConfig {
     var squareSecrets: List<SquareSecret> = mutableListOf()
 
 
-    fun getCourierBalanceLimitToAcceptOrder() : Int{
-        return  courierBalanceLimitToAcceptOrder ?: 0
+    fun getCourierBalanceLimitToAcceptOrder() : Float{
+        return  courierBalanceLimitToAcceptOrder?.toFloat()?:0f
     }
 
     companion object {
