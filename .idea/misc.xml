@@ -10,15 +10,52 @@
         <entry key="..\:/android projects/Nashmi-courier-android/app/src/main/res/layout/layout_attach_invoice_body.xml" value="0.264" />
         <entry key="..\:/android projects/Nashmi-courier-android/app/src/main/res/layout/layout_compensation_select_image.xml" value="0.17916666666666667" />
         <entry key="..\:/android projects/Nashmi-courier-android/app/src/main/res/layout/layout_rate_card.xml" value="0.4" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/drawable-ar/order_type_back_package.xml" value="0.25833333333333336" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/drawable-ar/order_type_back_partner.xml" value="0.25833333333333336" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/drawable-ar/order_type_back_pharmacy.xml" value="0.25833333333333336" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/drawable-ar/order_type_back_service.xml" value="0.25833333333333336" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/drawable-ar/order_type_back_store.xml" value="0.25833333333333336" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/drawable-ar/order_type_back_supermarket.xml" value="0.25833333333333336" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/drawable/_45944.xml" value="0.25833333333333336" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/drawable/bg_border_change_lang.xml" value="0.25833333333333336" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/drawable/bg_btn_confirm.xml" value="0.25833333333333336" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/drawable/cornered_white_bg.xml" value="0.25833333333333336" />
         <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/drawable/curved_orange_yellow_bottom.xml" value="0.20885416666666667" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/drawable/ic_store_location.xml" value="0.25833333333333336" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/drawable/normal_order_type_back_package.xml" value="0.25833333333333336" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/drawable/normal_order_type_back_partner.xml" value="0.25833333333333336" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/drawable/normal_order_type_back_pharmacy.xml" value="0.25833333333333336" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/drawable/normal_order_type_back_service.xml" value="0.25833333333333336" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/drawable/normal_order_type_back_store.xml" value="0.25833333333333336" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/drawable/normal_order_type_back_supermarket.xml" value="0.25833333333333336" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/drawable/order_type_back_package.xml" value="0.25833333333333336" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/drawable/order_type_back_partner.xml" value="0.25833333333333336" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/drawable/order_type_back_pharmacy.xml" value="0.25833333333333336" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/drawable/order_type_back_service.xml" value="0.25833333333333336" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/drawable/order_type_back_store.xml" value="0.25833333333333336" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/drawable/order_type_back_supermarket.xml" value="0.25833333333333336" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/drawable/order_type_pakage.xml" value="0.25833333333333336" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/drawable/order_type_pharmacy.xml" value="0.18854166666666666" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/drawable/order_type_store.xml" value="0.24270833333333333" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/drawable/order_type_supermarket.xml" value="0.24270833333333333" />
         <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/layout/activity_customer_profile.xml" value="0.2421875" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/layout/activity_final_order_process.xml" value="0.2421875" />
         <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/layout/activity_reviews_list.xml" value="0.2421875" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/layout/dialog_rate.xml" value="0.2421875" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/layout/final_activity_new_order_process.xml" value="0.19895833333333332" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/layout/fragment_accept_order.xml" value="0.4518950437317784" />
         <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/layout/fragment_bank_accounts.xml" value="0.2421875" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/layout/fragment_running_orders.xml" value="0.23846153846153847" />
         <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/layout/fragment_select_account.xml" value="0.2421875" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/layout/fragment_settings.xml" value="0.4" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/layout/item_queue_order.xml" value="0.264" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/layout/item_running_oder.xml" value="0.2" />
         <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/layout/layout_accounts.xml" value="0.2421875" />
         <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/layout/layout_customer_profile_info.xml" value="0.264" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/layout/layout_toolbar.xml" value="0.4" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/layout/order_payment_info.xml" value="0.2421875" />
         <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/layout/user_item_review.xml" value="0.2421875" />
-        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/menu/activity_main_drawer.xml" value="0.12604166666666666" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/menu/activity_main_drawer.xml" value="0.4" />
         <entry key="app/src/main/res/layout/activity_new_invoice.xml" value="0.17028985507246377" />
         <entry key="app/src/main/res/layout/new_invoice_details_card.xml" value="0.291213768115942" />
       </map>

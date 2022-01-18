@@ -2,18 +2,16 @@ package com.mnasat.nashmi.courier.clean.presentation.order_process
 
 import android.app.Activity
 import android.content.Intent
-import android.content.res.Resources
 import android.os.Build
 import android.os.Bundle
 import android.view.View
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
-import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
-import base.shgardi.basestructure.domain.entities.OtherSideLocation
 import base.shgardi.basestructure.huawei.map_handler.*
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
@@ -21,7 +19,9 @@ import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.Dialo
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.MapHandler
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.databinding.ActivityFinalOrderProcessBinding
+import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
+import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.changedriverstatus.ChangeDriverStatusCustomDialog
@@ -159,6 +159,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
     private fun observeOrderDetails() {
         val orderId: String? = intent?.getStringExtra(EXTRA_ORDER_ID)
+        val orderType: String? = intent?.getStringExtra(EXTRA_ORDER_TYPE)
 
         updateDriverLocationSingle.setOrderId(orderId)
 
@@ -166,6 +167,9 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
         orderProcessViewModel.orderModelLD.observe(this@NewOrderProcessActivity) {
             Timber.e("orderModelLD fired ${it.toString()}")
+
+            initOrderTypeInfo(it?.orderType?:OrderType.FOOD)
+
 
             if (checkOrderIsNull())
                 return@observe
@@ -191,6 +195,15 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                 )
             }
         }
+    }
+
+    private fun initOrderTypeInfo(orderType: Int) {
+        ////set order type info
+        val orderTypeTheme = OrderTypeTheme(orderType)
+        tvOrderType.text = getString(orderTypeTheme.stringText)
+        cardview_order_type.background = (AppCompatResources.getDrawable(this,orderTypeTheme.normalBackGround))
+        order_type_icon.setImageResource(orderTypeTheme.drawableStart)
+
     }
 
     private fun handleChatUnreadMessages() {

@@ -526,6 +526,10 @@ Ask the customer to confirm receiving the order</string>
     <string name="current">Current</string>
     <string name="select_bank">Select Bank</string>
     <string name="select_bank_currency">Select Currency</string>
+    <string name="pharmacy">Pharmacy</string>
+    <string name="service">Service</string>
+    <string name="supermarket">SuperMarcket</string>
+    <string name="app_language">Application Language</string>
 
 </resources>
 

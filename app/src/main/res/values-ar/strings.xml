@@ -555,5 +555,9 @@
     <string name="current">" الوثيقه الحاليه"</string>
     <string name="select_bank">اختر البنك</string>
     <string name="select_bank_currency">"اختر العملة "</string>
+    <string name="pharmacy">صيدلية</string>
+    <string name="service">خدمة</string>
+    <string name="supermarket">بقالة</string>
+    <string name="app_language">لغة التطبيق</string>
 
 </resources>
