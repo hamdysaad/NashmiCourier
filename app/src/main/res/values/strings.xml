@@ -368,7 +368,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="withdrawal_through">Withdrawal through</string>
     <string name="select_service">Please select one of the available Services</string>
     <string name="phone_number_not_match">Phone number  not match</string>
-    <string name="you_cannot_receice_order_now">You are not allowed to receive order now.</string>
+    <string name="you_cannot_receice_order_now">You can\'t accept this order as there is no enough balance in the wallet</string>
     <string name="you_have_excede_limit_fess">You have exceeded the limit of fees.</string>
     <string name="go_to_wallet">Go to wallet</string>
     <string name="charge">Charge</string>
@@ -526,6 +526,10 @@ Ask the customer to confirm receiving the order</string>
     <string name="current">Current</string>
     <string name="select_bank">Select Bank</string>
     <string name="select_bank_currency">Select Currency</string>
+    <string name="pharmacy">Pharmacy</string>
+    <string name="service">Service</string>
+    <string name="supermarket">SuperMarcket</string>
+    <string name="app_language">Application Language</string>
 
 </resources>
 

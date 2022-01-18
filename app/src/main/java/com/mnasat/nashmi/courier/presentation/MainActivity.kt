@@ -47,7 +47,6 @@ import base.shgardi.basestructure.data_layer.Status.*
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.domain.entities.OtherSideLocation
 import base.shgardi.basestructure.image_url.imageIdentityURL
-import base.shgardi.basestructure.image_url.imageOrderingURL
 import base.shgardi.basestructure.intercom.logoutFromIntercom
 import base.shgardi.basestructure.intercom.sendTokenToServer
 import base.shgardi.basestructure.intercom.startIntercom
@@ -91,7 +90,6 @@ import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderVie
 import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsRunningActivity
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
-import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.presentation.rate.CheckUnratedOrdersService
 import com.mnasat.nashmi.courier.presentation.rate.RateActivity
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog

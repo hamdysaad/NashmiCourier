@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.view.isVisible
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.data_layer.Resource
@@ -16,6 +17,7 @@ import com.bumptech.glide.Glide
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentAcceptOrderBinding
+import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.disableacceptorder.DisallowedToAcceptOrderDialog
@@ -208,6 +210,15 @@ class AcceptOrderFragment : BaseFragment() {
         )
 
         payment_statues.visibility = View.GONE
+
+        ////set order type info
+        val orderTypeTheme = OrderTypeTheme(orderModel.orderType ?: OrderType.FOOD)
+        tvOrderType.text = context?.getString(orderTypeTheme.stringText)
+        cardview_order_type.background = (AppCompatResources.getDrawable(requireContext(),orderTypeTheme.normalBackGround))
+        order_type_icon.setImageResource(orderTypeTheme.drawableStart)
+
+
+
 
         //// bind user ifo
         tvUserName.text = orderModel.buyerInfo?.fullName ?: getText(R.string.user_name)

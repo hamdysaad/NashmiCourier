@@ -11,6 +11,7 @@ import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLogin
 import com.mnasat.nashmi.courier.presentation.completeprofile.CourierCompleteProfileViewModel
 import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
 import com.mnasat.nashmi.courier.presentation.currency.CurrencyViewModel
+import com.mnasat.nashmi.courier.presentation.customerProfile.RateViewModel
 import com.mnasat.nashmi.courier.presentation.faq.FaqViewModel
 import com.mnasat.nashmi.courier.presentation.home.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.presentation.home.map.MapOrderDetailsViewModel
@@ -61,5 +62,5 @@ val viewModelModule = module {
     viewModel { UpdateProfileViewModel(get()) }
     viewModel { FinalChangePhoneViewModel(get(), get()) }
     viewModel{NewOrderProcessViewModel(get(), get(), get(), get(), get(), get())}
-
+    viewModel { RateViewModel(get()) }
 }

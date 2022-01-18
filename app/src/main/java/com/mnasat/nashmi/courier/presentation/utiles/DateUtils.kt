@@ -192,4 +192,20 @@ object DateUtils {
     }
 
 
+    @SuppressLint("SimpleDateFormat")
+    fun extractDateAndTime(createdAt: String? , targetFormat: String?): String? {
+        try {
+            var spf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US)
+            spf.timeZone = TimeZone.getTimeZone("UTC")
+            val newDate = spf.parse(createdAt)
+            spf.timeZone = Calendar.getInstance().timeZone
+            spf = SimpleDateFormat(targetFormat, Locale.US)
+            return newDate?.let { spf.format(it) }
+        }catch (ex : Exception){
+            ex.printStackTrace()
+            return null
+        }
+    }
+
+
 }

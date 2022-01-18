@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation.home.orderpanel
 import android.content.Context
 import android.location.Location
 import android.view.View
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.view.isVisible
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
@@ -10,6 +11,7 @@ import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ItemQueueOrderBinding
+import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
 import com.mnasat.nashmi.courier.presentation.base.AppBaseRVAdapter
 import com.mnasat.nashmi.courier.presentation.base.BaseRVAdapter
 import com.mnasat.nashmi.courier.presentation.home.map.LocationDeterminedLaterDialog
@@ -49,6 +51,13 @@ class OrderPanelAdapter(
 
             tvNameQueueItem.text =
                 item?.getOrderTitle(item.orderType ?: 0, mContext) ?: item?.pickupLocationDetails
+
+
+
+            val orderTypeTheme = OrderTypeTheme(item?.orderType ?: OrderType.FOOD)
+            tvOrderType.text = mContext.getString(orderTypeTheme.stringText)
+            tvOrderType.background = AppCompatResources.getDrawable(mContext,orderTypeTheme.backGround)
+            tvOrderType.setCompoundDrawablesRelativeWithIntrinsicBounds(AppCompatResources.getDrawable(mContext,orderTypeTheme.drawableStart),null,null,null)
 
 
             if (item?.orderType == OrderType.MERCHANT) {
