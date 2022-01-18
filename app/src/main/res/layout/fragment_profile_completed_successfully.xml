@@ -140,7 +140,7 @@
                 android:background="@drawable/rounded_yellow_25"
                 android:elevation="5dp"
                 android:padding="15dp"
-                android:text="@string/next"
+                android:text="@string/confirm"
                 android:textAllCaps="false"
                 android:textSize="16sp"
                 android:textStyle="bold"
