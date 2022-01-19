@@ -56,6 +56,8 @@
         <entry key="app/src/main/res/layout/fragment_order_process.xml" value="0.16666666666666666" />
         <entry key="app/src/main/res/layout/fragment_select_account.xml" value="0.17136752136752137" />
         <entry key="app/src/main/res/layout/item_bank_accounts.xml" value="0.33" />
+        <entry key="app/src/main/res/layout/item_reason_cancel_order.xml" value="0.1594017094017094" />
+        <entry key="app/src/main/res/layout/item_reason_cancel_order_other.xml" value="0.25" />
         <entry key="app/src/main/res/layout/item_running_oder.xml" value="0.11851851851851852" />
         <entry key="app/src/main/res/layout/layout_complain_order.xml" value="0.21105072463768115" />
         <entry key="app/src/main/res/layout/layout_final_order_details.xml" value="0.34270833333333334" />
