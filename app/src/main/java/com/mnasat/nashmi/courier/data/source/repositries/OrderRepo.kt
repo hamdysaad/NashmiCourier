@@ -93,9 +93,9 @@ class OrderRepo(
 
     }
 
-
     fun acceptOrderSocket(
-        req: AcceptOrderSocketReq
+        req: AcceptOrderSocketReq,
+        onErrorCallBack :((String?) ->Unit)
     ) {
          object : SocketBoundResource<String?>(contextProviders, courierSignalRService) {
             override fun onInvokeSuccess(data: String?) {
@@ -103,7 +103,8 @@ class OrderRepo(
             }
 
             override fun onInvokeError(it: String?) {
-                Timber.e("it")
+                Timber.e("invoke response $it")
+                onErrorCallBack(it)
             }
 
             override fun getParameter(): Any = AcceptOrderModel().apply {
@@ -111,14 +112,6 @@ class OrderRepo(
             }
 
             override fun getEvent(): String = ACCEPT_ORDER_FROM_LIST_QUEUE
-
-//            override fun getMethodConfirm(): LiveData<Resource<String?>> {
-//                return MediatorLiveData<Resource<String?>>()
-//            }
-
-             override fun onMethodConfirmSuccess(it: Resource<String?>) {
-                 super.onMethodConfirmSuccess(it)
-             }
          }
 
     }

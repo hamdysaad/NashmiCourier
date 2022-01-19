@@ -65,6 +65,7 @@ abstract class SocketBoundResource<ResponseType> constructor(private val context
 
             }, onError = {
                 result.postValue(Resource.error(it))
+                onInvokeError(it)
                 counter?.cancel()
             })
 

@@ -531,6 +531,8 @@ Ask the customer to confirm receiving the order</string>
     <string name="supermarket">SuperMarcket</string>
     <string name="app_language">Application Language</string>
     <string name="_package">package</string>
+    <string name="shgardi_partner_txt">Shgardi Partner</string>
+    <string name="_store">Store</string>
 
 </resources>
 

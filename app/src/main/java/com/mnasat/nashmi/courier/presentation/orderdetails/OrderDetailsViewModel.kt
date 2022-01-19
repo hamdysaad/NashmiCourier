@@ -139,7 +139,9 @@ class OrderDetailsViewModel(
                             canAcceptOrderLiveData.postValue(Resource.error(R.string.cant_accept_for_wallet))
                         else  {
                             startTimer()
-                            orderRepo.acceptOrderSocket(AcceptOrderSocketReq(orderDetails, true))
+                            orderRepo.acceptOrderSocket(AcceptOrderSocketReq(orderDetails, true)){errorMessage->
+                                orderAcceptedLiveData.postValue(Resource.error(errorMessage))
+                            }
                         }
                     } else
                         canAcceptOrderLiveData.postValue(Resource.error(null))

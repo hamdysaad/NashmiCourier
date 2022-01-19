@@ -9,7 +9,7 @@ class OrderTypeTheme(val orderType : Int = OrderType.FOOD,var backGround :Int=0,
         when(orderType){
             OrderType.FOOD->{
                 drawableStart = R.drawable.icon_awesome_store
-                stringText = R.string.shgardi_partner
+                stringText = R.string.shgardi_partner_txt
                 backGround = R.drawable.order_type_back_partner
                 backGroundColor = R.color.order_type_color_partner
                 normalBackGround = R.drawable.normal_order_type_back_partner
@@ -51,7 +51,7 @@ class OrderTypeTheme(val orderType : Int = OrderType.FOOD,var backGround :Int=0,
 
             else->{
                 drawableStart = R.drawable.order_type_store
-                stringText = R.string.store
+                stringText = R.string._store
                 backGround = R.drawable.order_type_back_store
                 backGroundColor = R.color.order_type_color_store
                 normalBackGround = R.drawable.normal_order_type_back_store

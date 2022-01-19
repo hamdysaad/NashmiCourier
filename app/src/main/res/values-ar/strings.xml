@@ -272,6 +272,7 @@
     <string name="this_order_has_compensation_already">هذا الطلب له تعويض من قبل</string>
     <string name="client">العميل</string>
     <string name="store">المتجر</string>
+    <string name="_store">متجر</string>
     <string name="notification_sound">صوت الإشعار</string>
     <string name="you">انت</string>
     <string name="done">تم</string>
@@ -560,5 +561,6 @@
     <string name="supermarket">بقالة</string>
     <string name="app_language">لغة التطبيق</string>
     <string name="_package">شحنة</string>
+    <string name="shgardi_partner_txt">شريك شقردي </string>
 
 </resources>
