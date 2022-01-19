@@ -10,6 +10,7 @@ import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.authentications.CourierCreatePasswordActivity
 import com.mnasat.nashmi.courier.presentation.completeprofile.AuthNavigationListener
 import com.mnasat.nashmi.courier.presentation.completeprofile.NewestCourierCompleteProfileActivity
+import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 import org.koin.android.ext.android.inject
 
 class ProfileCreateSuccessfullyFragment :
@@ -27,11 +28,16 @@ class ProfileCreateSuccessfullyFragment :
     override fun initUI(savedInstanceState: Bundle?) {
 
         binding.btnNextFrag.setOnClickListener {
-            mListener?.submit()
+            ClickUtills.canClick {
+                mListener?.submit()
+            }
+
         }
 
         binding.btnBackFrag.setOnClickListener {
-          activity?.onBackPressed()
+
+            ClickUtills.canClick { activity?.onBackPressed() }
+
         }
 
     }
