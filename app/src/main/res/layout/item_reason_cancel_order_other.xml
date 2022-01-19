@@ -3,12 +3,14 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
-        <import type="androidx.databinding.ObservableField"/>
+
+        <import type="androidx.databinding.ObservableField" />
 
 
         <variable
             name="textObs"
             type="ObservableField&lt;String&gt;" />
+
         <variable
             name="selectedObs"
             type="ObservableField&lt;String&gt;" />
@@ -21,13 +23,13 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="15dp"
+            android:layout_marginStart="5dp"
             android:layout_marginTop="10dp"
-            android:minHeight="50dp"
             android:layout_marginEnd="15dp"
             android:layout_marginBottom="10dp"
             android:background="@drawable/gainsboro_curved_"
             android:elevation="5dp"
+            android:minHeight="50dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -36,37 +38,40 @@
 
             <RadioButton
                 android:id="@+id/radio_button_reason_items"
+                handleSelected="@{selectedObs}"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="15dp"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="10dp"
                 android:gravity="center_vertical"
-                android:paddingTop="10dp"
-                android:paddingEnd="10dp"
-                handleSelected="@{selectedObs}"
                 android:paddingStart="10dp"
+                android:paddingTop="5dp"
+                android:paddingEnd="0dp"
                 android:paddingBottom="5dp"
+                android:buttonTint="@color/outrageous_orange"
                 android:textColor="@color/black"
                 android:textSize="13.5sp"
-                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <EditText
                 android:id="@+id/et_extra_cancel"
                 android:layout_width="0dp"
-                android:layout_height="60dp"
-                android:text="@={textObs}"
-                android:layout_marginStart="10dp"
+                android:layout_height="70dp"
                 android:layout_marginTop="10dp"
-                android:textColorHint="@color/black"
                 android:layout_marginEnd="15dp"
                 android:layout_marginBottom="10dp"
                 android:background="@drawable/gainsboro_curved_borders"
                 android:gravity="top"
                 android:hint="@string/other"
-                android:paddingStart="5dp"
+                android:padding="10dp"
+                android:paddingStart="15dp"
                 android:paddingEnd="5dp"
+                android:text="@={textObs}"
                 android:textAllCaps="false"
+                android:textColor="@color/black"
+                android:textColorHint="@color/platinum"
+                android:textSize="14sp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/radio_button_reason_items"

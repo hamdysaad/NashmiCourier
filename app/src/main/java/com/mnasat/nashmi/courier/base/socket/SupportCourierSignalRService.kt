@@ -16,18 +16,12 @@ class SupportCourierSignalRService private constructor() : CourierSignalRService
     val closedMessage by lazy { PublishSubject.create<JsonObject>() }
 
     companion object {
-        var myIntstance: SupportCourierSignalRService? = null
+        var myIntstance: SupportCourierSignalRService = SupportCourierSignalRService()
         var mConnectionId: String? = ""
 
         @Synchronized
-        fun getInstance(): SupportCourierSignalRService? {
-            if (myIntstance == null) {
-                Timber.e("getInstance")
-                myIntstance = SupportCourierSignalRService()
-                myIntstance?.reconnect()
-            }
-            return myIntstance
-        }
+        fun getInstance(): SupportCourierSignalRService = myIntstance
+
     }
 
     override fun listenMethods() {
@@ -36,7 +30,7 @@ class SupportCourierSignalRService private constructor() : CourierSignalRService
         closedMessage()
     }
 
-    override fun getConnId(): String? {
+    fun getConnId(): String? {
         return mConnectionId
     }
 
