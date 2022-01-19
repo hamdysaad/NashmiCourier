@@ -89,33 +89,22 @@ open class CourierSignalRService : SignalRService(), KoinComponent {
         )
     }
 
-//    init {
-//       initOnLogin()
-//    }
-//
-//    private fun initOnLogin() {
-//        auth.authDataLD.observeForever {
-//            reconnect()
-//        }
-//    }
-
-
-    override fun openSocket(count: Int, onError: (() -> Unit)?, onConnected: (() -> Unit)?) {
+    override suspend fun openSocket(count: Int, onError: (() -> Unit)?, onConnected: (() -> Unit)?) {
         Timber.e("openSocket count : $count")
         Timber.e("openSocket auth.isLoggedIn().not() : ${auth.isLoggedIn().not()}")
 
         super.openSocket(count, onError, onConnected)
     }
 
-    override fun reconnect() {
+    fun reconnect() {
         Timber.e("reconnect")
         connectToSocket()
     }
 
 
-    override fun invokeMethod(event: String, parameters: Any, onSuccess: () -> Unit, onError: (String?) -> Unit) {
+    override fun invokeMethod(event: String, parameters: Any, onSuccess: () -> Unit, onError: (String?) -> Unit , count: Int) {
         Timber.e("invokeMethod event : $event")
-        super.invokeMethod(event, parameters, onSuccess, onError)
+        super.invokeMethod(event, parameters, onSuccess, onError , count)
     }
 
     override fun onExceptionConnection(it: Exception?, count: Int, onError: (() -> Unit)?, onConnected: (() -> Unit)?) {
@@ -141,22 +130,20 @@ open class CourierSignalRService : SignalRService(), KoinComponent {
         super.stopSocket()
     }
 
+    override fun connectToSocket() {
+        Timber.e("connectToSocket")
+        if(isConnected()) return
+        super.connectToSocket()
+    }
+
     companion object {
         val connected = SingleLiveEvent<Boolean>()
-        private var instance: CourierSignalRService? = null
+        private var instance = CourierSignalRService()
         var connectionId: String = ""
 
         //start service from any activity
         @Synchronized
-        fun getInstance(): CourierSignalRService? {
-            if (instance == null) {
-                Timber.e("getInstance")
-                instance = CourierSignalRService()
-                instance?.connectToSocket()
-            }
-            return instance
-        }
-
+        fun getInstance() = instance
     }
 
     override fun listenMethods() {
