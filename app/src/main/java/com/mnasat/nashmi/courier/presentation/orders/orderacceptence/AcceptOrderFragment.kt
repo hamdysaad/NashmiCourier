@@ -466,4 +466,8 @@ class AcceptOrderFragment : BaseFragment() {
         (activity as MainActivity).showOrHideToolbar(true)
     }
 
+    override fun onResume() {
+        super.onResume()
+        (activity as MainActivity).showOrHideToolbar(false)
+    }
 }
