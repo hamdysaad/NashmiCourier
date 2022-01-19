@@ -33,6 +33,8 @@ open class NewestCourierCompleteProfileActivity : AbstractCompleteProfileActivit
     var courierRequest  = CourierCompleteProfileRequest()
 
 
+
+
     override var request: Any
         get() = courierRequest
         set(value) {}
@@ -76,48 +78,46 @@ open class NewestCourierCompleteProfileActivity : AbstractCompleteProfileActivit
     }
 
     override fun observeResponses() {
-        getCompleteProfileViewModel()?.result?.observe(this, Observer {
-            hideDialogLoading()
-            when (it.status) {
-                Status.LOADING -> showDialogLoading()
-                Status.SUCCESS -> {
-                    hideDialogLoading()
-                    try {
-                        courierRequest.profileImage?.delete()
-                        courierRequest.nationalityImage?.delete()
-                        courierRequest.licenceImage?.delete()
-                        courierRequest.natilonalityWithProfileImage?.delete()
-                    } catch (e: Exception) {
-
-                    }
-                    getCompleteProfileViewModel()?.updateRequest(CourierCompleteProfileRequest())
-
-                    if (profilePref.newUserWaitForReview == true)
-                        WaitingForReviewDialog.showDialog(this@NewestCourierCompleteProfileActivity) {
-                            finishActivityAndPreventBack()
-                        }
-                    if (profilePref.oldUserNeedUpdate == false
-                        && profilePref.newUserWaitForReview == false
-                        && !CompleteProfilePrefs.getStatus().isSeen
-                    ) {
-                        ReviewSuccessDialog.showDialog(
-                            this@NewestCourierCompleteProfileActivity,
-                            name = profilePref.getUserInfo().name,
-                            image = profilePref.getUserInfo().profilePictureUrl
-                        ) {
-                            finishActivityAndPreventBack()
-                        }
-                    }
-                }
-                Status.ERROR -> {
-                    doToast(this@NewestCourierCompleteProfileActivity, it.data?.message ?: errMsg)
-                }
-                else -> {
-                    hideDialogLoading()
-                }
-
-            }
-        })
+//        getCompleteProfileViewModel()?.result?.observe(this, Observer {
+//            hideDialogLoading()
+//            when (it.status) {
+//                Status.LOADING -> showDialogLoading()
+//                Status.SUCCESS -> {
+//                    hideDialogLoading()
+//
+//                    if (profilePref.newUserWaitForReview == true) {
+//                        WaitingForReviewDialog.showDialog(this@NewestCourierCompleteProfileActivity) {
+//                            finishActivityAndPreventBack()
+//                        }
+//                        return@Observer
+//                    }
+//
+//                    if (profilePref.oldUserNeedUpdate == false
+//                        && profilePref.newUserWaitForReview == false
+//                        && !CompleteProfilePrefs.getStatus().isSeen
+//                    ) {
+//                        ReviewSuccessDialog.showDialog(
+//                            this@NewestCourierCompleteProfileActivity,
+//                            name = profilePref.getUserInfo().name,
+//                            image = profilePref.getUserInfo().profilePictureUrl
+//                        ) {
+//                            finishActivityAndPreventBack()
+//                        }
+//                        return@Observer
+//                    }
+//
+//                    finishActivityAndPreventBack()
+//
+//                }
+//                Status.ERROR -> {
+//                    doToast(this@NewestCourierCompleteProfileActivity, it.data?.message ?: errMsg)
+//                }
+//                else -> {
+//                    hideDialogLoading()
+//                }
+//
+//            }
+//        })
     }
 
     fun navigateToLoginAndFinish() {
@@ -134,6 +134,17 @@ open class NewestCourierCompleteProfileActivity : AbstractCompleteProfileActivit
     }
 
     fun finishActivityAndPreventBack() {
+        try {
+            courierRequest.profileImage?.delete()
+            courierRequest.nationalityImage?.delete()
+            courierRequest.licenceImage?.delete()
+            courierRequest.natilonalityWithProfileImage?.delete()
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+
+        getCompleteProfileViewModel()?.updateRequest(CourierCompleteProfileRequest())
+
         if (profilePref.getUserInfo().hasPassword == false) {
             CourierCreatePasswordActivity.start(this)
             finish()
@@ -155,7 +166,46 @@ open class NewestCourierCompleteProfileActivity : AbstractCompleteProfileActivit
 
 
     override fun submit() {
-        doRequest()
+
+        getViewModel()?.repo?.completeProfile(request)?.observe(this){
+            when (it.status) {
+                Status.LOADING -> showDialogLoading()
+                Status.SUCCESS -> {
+                    hideDialogLoading()
+                    if (profilePref.newUserWaitForReview == true) {
+                        WaitingForReviewDialog.showDialog(this@NewestCourierCompleteProfileActivity) {
+                            finishActivityAndPreventBack()
+                        }
+                        return@observe
+                    }
+
+                    if (profilePref.oldUserNeedUpdate == false
+                            && profilePref.newUserWaitForReview == false
+                            && !CompleteProfilePrefs.getStatus().isSeen
+                    ) {
+                        ReviewSuccessDialog.showDialog(
+                                this@NewestCourierCompleteProfileActivity,
+                                name = profilePref.getUserInfo().name,
+                                image = profilePref.getUserInfo().profilePictureUrl
+                        ) {
+                            finishActivityAndPreventBack()
+                        }
+                        return@observe
+                    }
+
+                    finishActivityAndPreventBack()
+                }
+
+                Status.ERROR -> {
+                    hideDialogLoading()
+                    doToast(this@NewestCourierCompleteProfileActivity, it.data?.message ?: errMsg)
+                }
+                else -> {
+                    hideDialogLoading()
+                }
+            }
+
+        }
     }
 
     override fun validate(): Boolean {
@@ -199,6 +249,9 @@ open class NewestCourierCompleteProfileActivity : AbstractCompleteProfileActivit
     open fun getCompleteProfileViewModel() : CourierCompleteProfileViewModel? = viewModel
 
 
+    override fun showDialogLoading() {
+        super.showDialogLoading(60 * 1000L , null)
+    }
 }
 
 interface AuthNavigationListener {

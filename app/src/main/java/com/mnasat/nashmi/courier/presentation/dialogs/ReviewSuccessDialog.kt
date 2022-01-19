@@ -71,6 +71,7 @@ object ReviewSuccessDialog {
 
         } catch (ex: Exception) {
             ex.printStackTrace()
+            callback?.invoke()
         }
     }
 

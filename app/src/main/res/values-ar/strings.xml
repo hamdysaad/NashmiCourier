@@ -409,7 +409,7 @@
     <string name="withdrawal_through">سحب من خلال</string>
     <string name="select_service">برجاء اختيار احدى طرق السحب المتاحة</string>
     <string name="phone_number_not_match">رقم الجوال ليس متطابق</string>
-    <string name="you_cannot_receice_order_now">لا يمكنك قبول طلبات الان</string>
+    <string name="you_cannot_receice_order_now">لا يمكنك قبول هذا الطلب لعدم وجود رصيد كافي في المحفظة</string>
     <string name="you_have_excede_limit_fess">تم تعدي الحد المسموح للعموله</string>
     <string name="go_to_wallet">الذهاب الي المحفظه</string>
     <string name="to_be_determined">سيتم التحديد لاحقا</string>
