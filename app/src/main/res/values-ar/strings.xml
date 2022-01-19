@@ -559,5 +559,6 @@
     <string name="service">خدمة</string>
     <string name="supermarket">بقالة</string>
     <string name="app_language">لغة التطبيق</string>
+    <string name="_package">شحنة</string>
 
 </resources>

@@ -8,11 +8,11 @@ class OrderTypeTheme(val orderType : Int = OrderType.FOOD,var backGround :Int=0,
     init {
         when(orderType){
             OrderType.FOOD->{
-                drawableStart = R.drawable.order_type_store
+                drawableStart = R.drawable.icon_awesome_store
                 stringText = R.string.shgardi_partner
                 backGround = R.drawable.order_type_back_partner
-                backGroundColor = R.color.order_type_color_store
-                normalBackGround = R.drawable.normal_order_type_back_store
+                backGroundColor = R.color.order_type_color_partner
+                normalBackGround = R.drawable.normal_order_type_back_partner
             }
 
             OrderType.PHARMACY->{
@@ -39,6 +39,14 @@ class OrderTypeTheme(val orderType : Int = OrderType.FOOD,var backGround :Int=0,
                 backGround = R.drawable.order_type_back_supermarket
                 backGroundColor = R.color.order_type_color_supermarket
                 normalBackGround = R.drawable.normal_order_type_back_supermarket
+            }
+
+            OrderType.PACKAGE->{
+                drawableStart = R.drawable.order_type_pakage
+                stringText = R.string._package
+                backGround = R.drawable.order_type_back_package
+                backGroundColor = R.color.order_type_color_package
+                normalBackGround = R.drawable.normal_order_type_back_package
             }
 
             else->{

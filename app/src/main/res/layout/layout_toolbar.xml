@@ -102,7 +102,6 @@
                 android:layout_height="wrap_content"
                 android:padding="8dp"
                 android:scaleType="fitXY"
-                android:src="@drawable/order_type_pharmacy"
                 />
 
         </androidx.cardview.widget.CardView>
@@ -117,7 +116,7 @@
             android:textStyle="bold"
             android:layout_marginBottom="5dp"
             android:layout_marginEnd="8dp"
-            android:text="@string/shgardi_partner"
+            tools:text="@string/shgardi_partner"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             tools:ignore="HardcodedText" />
