@@ -123,7 +123,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
-            <include layout="@layout/activity_no_internet_connection" />
+            <include layout="@layout/activity_courier_no_internet_connection" />
 
         </FrameLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>

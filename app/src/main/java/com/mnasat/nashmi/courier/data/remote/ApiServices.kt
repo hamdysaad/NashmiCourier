@@ -15,6 +15,7 @@ import com.mnasat.nashmi.courier.domain.models.requests.*
 import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.presentation.models.FinalOrderDet
 import kotlinx.coroutines.Deferred
+import okhttp3.MultipartBody
 import okhttp3.RequestBody
 import retrofit2.Call
 import retrofit2.Response
@@ -72,7 +73,7 @@ interface ApiServices {
 
 
     @GET(ApiUrlsConstants.PROFILE)
-    fun getProfileAsync(): Deferred<BaseResponse<ProfileResponse>>
+    fun getProfileAsync(): Deferred<Response<GetProfileResponse?>>
 
     @GET(ApiUrlsConstants.CANCELLATION_REASONS)
     fun getCancellationReasonAsync(
@@ -120,7 +121,7 @@ interface ApiServices {
     fun claimMoneyAsync(@Body request: UserClaimRequest): Deferred<Response<GetUserClaimResponse>>
 
     @POST(ApiUrlsConstants.BANK_ACCOUNT)
-    fun createBankAccountAsync(@Body request: CreateBankAccountRequest): Deferred<BaseResponse<CreateBankAccountResponse>>
+    fun createBankAccountAsync(@Body request: CreateBankAccountRequest): Deferred<Response<CreateBankAccountResponse>>
 
     @GET(ApiUrlsConstants.GET_BANK_ACCOUNT)
     fun getBankAccountAsync(
@@ -243,6 +244,25 @@ interface ApiServices {
 
     @GET(ApiUrlsConstants.DRIVER_STATE)
     fun getRunningOrderDetailsAsync(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): LiveData<ApiResponse<FinalOrderDet?>>
+
+
+
+    @Headers("Accept: multipart/form-data")
+    @PUT(ApiUrlsConstants.COURIER_DOCUMENTS)
+    fun updateCourierDocumentsAsync(
+        @Body documents: MultipartBody
+    ):  Deferred<Response<UpdateDocumentResponse?>>
+
+
+    @GET(ApiUrlsConstants.COURIER_DOCUMENTS)
+    fun getCourierDocumentsAsync():  Deferred<Response<UpdateDocumentResponse?>>
+
+    @GET(ApiUrlsConstants.ORDER_RATE)
+    fun getUserReviewsAsync(    @Query("PageIndex") pageIndex: Int,
+                                @Query("PageSize") pageSize: Int,
+                                @Query("RatedUserId") RatedUserId: String,
+                                @Query("HasCommentsOnly") HasCommentsOnly: Boolean = true
+    ):  Deferred<Response<GetUserReviewsResponse?>>
 
 
 }

@@ -38,6 +38,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
                 android:paddingStart="10dp"
+                android:buttonTint="@color/outrageous_orange"
                 android:paddingTop="10dp"
                 handleSelected="@{selectedObs}"
                 android:paddingEnd="10dp"

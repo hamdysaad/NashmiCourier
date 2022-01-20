@@ -7,17 +7,13 @@ import base.shgardi.basestructure.App
 import base.shgardi.basestructure.App_base.data.LogoutCallback
 import base.shgardi.basestructure.NetworkConstants
 import base.shgardi.basestructure.base.FlavorType
-import base.shgardi.basestructure.base.authentication.config.DebugEnvPrefs
+import base.shgardi.basestructure.base.utiles.signalr.SignalRService
 import base.shgardi.basestructure.huawei.push_notification.PushNotificationHandler
 import base.shgardi.basestructure.localization.LocaleHelper
 import com.mnasat.nashmi.courier.BuildConfig
-import com.mnasat.nashmi.courier.di.coin.appModule
-import com.mnasat.nashmi.courier.di.coin.repoModule
-import com.mnasat.nashmi.courier.di.coin.useCasesModule
-import com.mnasat.nashmi.courier.di.coin.useCaseModule
-import com.mnasat.nashmi.courier.di.coin.viewModelModule
+import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
+import com.mnasat.nashmi.courier.di.coin.*
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
-import com.mnasat.nashmi.courier.presentation.generalsocketlistener.CourierSuspendEventSingle
 import com.mnasat.nashmi.courier.presentation.utiles.LogoutUtils
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
 import org.koin.android.ext.android.inject
@@ -71,12 +67,18 @@ open  class AppBase : App() {
         get() = BuildConfig.DEBUG
 
     override fun getModulesList(): List<Module> {
-        return listOf(appModule, viewModelModule, repoModule, useCaseModule,useCasesModule)
+        return listOf(getCourierAppModule(this), viewModelModule, repoModule, useCaseModule,useCasesModule)
     }
 
     override fun getNotificationHandler(): PushNotificationHandler {
         return notificationHandler
     }
+
+    override fun getSocket(): SignalRService? {
+        return getCourierSocket()
+    }
+
+    fun getCourierSocket() = CourierSignalRService.getInstance()
 
     override fun attachBase(base: Context?): Context? {
         return LocaleHelper.onAttach(base, AppCompatDelegate.getDefaultNightMode())

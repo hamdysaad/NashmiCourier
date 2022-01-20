@@ -83,8 +83,8 @@ class MainFragment : BaseFragment() {
     }
 
     private fun initUI() {
-        (activity as MainActivity).showOrHideToolbarButtonsButton(true)
-        (activity as MainActivity).setToolbarTitle(getString(R.string.app_name))
+       // (activity as MainActivity).showOrHideToolbarButtonsButton(true)
+        //(activity as MainActivity).setToolbarTitle(getString(R.string.app_name))
     }
 
     override fun onResume() {

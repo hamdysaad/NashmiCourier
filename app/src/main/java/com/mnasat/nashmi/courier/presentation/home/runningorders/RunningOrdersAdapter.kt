@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import androidx.databinding.DataBindingUtil
 import androidx.lifecycle.LifecycleOwner
@@ -14,6 +15,7 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ItemRunningOderBinding
+import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.presentation.customerProfile.CustomerProfileActivity
 import com.mnasat.nashmi.courier.presentation.models.*
@@ -43,6 +45,7 @@ class RunningOrdersAdapter(
                 holder.itemView.cash_from_user_container, holder.itemView.cash_to_store_container,
                 holder.itemView.estimated_cost_container, holder.itemView.delimiter2
             )
+
 
             tvStoreName.text = getOrderTitle(
                 orders?.get(position)?.pickup_Details,
@@ -98,6 +101,11 @@ class RunningOrdersAdapter(
             val binding = DataBindingUtil.bind<ItemRunningOderBinding>(holder.itemView)
             binding?.orderPaymentInfo = orders?.get(position)?.orderPaymentInfo
             binding?.orderUserInfo = orders?.get(position)?.orderUserInfo
+
+            val orderTypeTheme = OrderTypeTheme(orders?.get(position)?.orderType ?: OrderType.FOOD)
+            binding?.tvOrderType?.text = mContext.getString(orderTypeTheme.stringText)
+            binding?.tvOrderType?.background = AppCompatResources.getDrawable(mContext,orderTypeTheme.backGround)
+            binding?.tvOrderType?.setCompoundDrawablesRelativeWithIntrinsicBounds(AppCompatResources.getDrawable(mContext,orderTypeTheme.drawableStart),null,null,null)
 
             binding?.frameDriverInfoOrderProcess?.onChatClickListener = View.OnClickListener {
                 if (orders?.get(position)?.orderType == OrderType.INTEGRATION)

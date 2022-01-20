@@ -7,7 +7,7 @@ import base.shgardi.basestructure.interfaces.NetworkErrorHandler
 import com.google.gson.Gson
 import com.jakewharton.retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory
 import com.mnasat.nashmi.courier.BuildConfig
-import com.mnasat.nashmi.courier.base.signalr.SignalRService
+import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.data.remote.LimitApiInterceptor
 import okhttp3.Dispatcher
@@ -16,17 +16,17 @@ import retrofit2.Retrofit
 import java.util.*
 
 open class CourierAppAPIConfig(
-    context : Context,
-    dispatcher: Dispatcher,
-    gson: Gson,
-    val limitApiInterceptor: LimitApiInterceptor,
-    val signalRService: SignalRService,
-    unAuthorizeInterceptor : UnAuthorizeIntercepter
+        context : Context,
+        dispatcher: Dispatcher,
+        gson: Gson,
+        val limitApiInterceptor: LimitApiInterceptor,
+        val courierSignalRService: CourierSignalRService,
+        unAuthorizeInterceptor : UnAuthorizeIntercepter
 ) : AppAPIConfig(context , dispatcher , unAuthorizeInterceptor , gson) {
 
 
     init {
-        unAuthorizeInterceptor.onRefreshTokenSuccess = {signalRService.reconnect()}
+        unAuthorizeInterceptor.onRefreshTokenSuccess = {courierSignalRService.reconnect()}
     }
 
     override fun addOKHttpConfig(client: OkHttpClient.Builder) {

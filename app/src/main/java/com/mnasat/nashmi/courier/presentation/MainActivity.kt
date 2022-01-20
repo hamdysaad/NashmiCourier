@@ -6,7 +6,6 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.location.Location
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -48,7 +47,6 @@ import base.shgardi.basestructure.data_layer.Status.*
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.domain.entities.OtherSideLocation
 import base.shgardi.basestructure.image_url.imageIdentityURL
-import base.shgardi.basestructure.image_url.imageOrderingURL
 import base.shgardi.basestructure.intercom.logoutFromIntercom
 import base.shgardi.basestructure.intercom.sendTokenToServer
 import base.shgardi.basestructure.intercom.startIntercom
@@ -62,7 +60,7 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.isAppInForeground
-import com.mnasat.nashmi.courier.base.signalr.SignalRService
+import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.base.socket.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.base.socket.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity
@@ -76,12 +74,11 @@ import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.NewestCourierUpdateProfileActivity
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
-import com.mnasat.nashmi.courier.presentation.addbankaccount.CreateBankAccountActivity
 import com.mnasat.nashmi.courier.presentation.authentications.AuthViewModel
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.base.EventLiveDataSingle
-import com.mnasat.nashmi.courier.presentation.chat.ChatFragment
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
+import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
 import com.mnasat.nashmi.courier.presentation.dialog.IdentityDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.ReviewSuccessDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.UpdateProfileDialog
@@ -93,7 +90,6 @@ import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderVie
 import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsRunningActivity
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
-import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.presentation.rate.CheckUnratedOrdersService
 import com.mnasat.nashmi.courier.presentation.rate.RateActivity
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
@@ -119,10 +115,9 @@ import timber.log.Timber
 import kotlin.coroutines.CoroutineContext
 
 
-open class MainActivity : BaseActivity(),
-        ChatFragment.OnChatFragmentInteract,
-        CoroutineScope, View.OnClickListener, NavigationView.OnNavigationItemSelectedListener {
+open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener, NavigationView.OnNavigationItemSelectedListener {
 
+    val courierSignalRService  by inject<CourierSignalRService>()
     val updateDriverLocationSingle  by inject<UpdateDriverLocationSingle>()
     private var fusedLocation: FusedLocation? = null
     var orderPanelFragment: OrderPanelFragment? = null
@@ -133,6 +128,7 @@ open class MainActivity : BaseActivity(),
     val mainFragmentModel by viewModel<MainFragmentViewModel>()
     val walletVM by viewModel<WalletVM>()
     val homeViewModel by viewModel<HomeViewModel>()
+    val profileViewModel by viewModel<ProfileViewModel>()
 
     private val runningOrderVM by viewModel<RunningOrderViewModel>()
     private val orderPanelVM by viewModel<OrderPanelViewModel>()
@@ -178,7 +174,6 @@ open class MainActivity : BaseActivity(),
 
     private val navigationListener =
             NavController.OnDestinationChangedListener { controller, destination, arguments ->
-                tvCustomToolbarText.text = destination.label.toString()
 
                 if (destination.id == R.id.mainFragment) {
                     ib_menu_back.visibility = View.GONE
@@ -188,10 +183,12 @@ open class MainActivity : BaseActivity(),
                     ib_menu_main_fragment.visibility = View.GONE
                 }
 
-                if (destination.id == R.id.bankAccountsFragment)
-                    ibNotification.setImageResource(R.drawable.ic_add_bank_account)
+                if (destination.id in listOf(R.id.bankAccountsFragment,R.id.editDocumentsFragment))
+                    appToolbar.visibility = View.GONE
                 else
-                    ibNotification.setImageResource(R.drawable.ic_nav_bell)
+                    appToolbar.visibility = View.VISIBLE
+
+                tvCustomToolbarText.text = destination.label?: getString(R.string.app_name)
 
                 if (destination.id in listOf(
                                 R.id.myOrdersFragment,
@@ -209,12 +206,11 @@ open class MainActivity : BaseActivity(),
     @RequiresApi(Build.VERSION_CODES.M)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
         user = profilePref.getUserInfo()
 
         val window = this.window
         window.statusBarColor = ContextCompat.getColor(this, R.color.white)
-//        window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+        window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
 
         loadInitialAPI()
         checkIfUserActivated()
@@ -223,7 +219,7 @@ open class MainActivity : BaseActivity(),
             if (!it.isConnected) {
                 startActivity(Intent(this, NoInternetConnection::class.java))
             } else
-                SignalRService.getInstance()?.reconnect()
+                courierSignalRService.connectToSocket()
         })
 
         setContentView(R.layout.courier_activity_main)
@@ -238,7 +234,7 @@ open class MainActivity : BaseActivity(),
         parseRemoteConfigStaticUrls()
         initNavOptions()
         if (NetworkingUtils.isNetworkConnected) {
-            mainActivityViewModel.getUser()
+            profileViewModel.getUser()
             observeProfileInfo()
         }
         runOnUiThread {
@@ -327,7 +323,7 @@ open class MainActivity : BaseActivity(),
     private fun checkNotification() {
         Timber.e("checkNotification ${intent?.getStringExtra(orderId)} ${intent?.getStringExtra("notificationType")}")
 
-        val notificationType = intent?.getStringExtra("notificationType")
+       val notificationType = intent?.getStringExtra("notificationType")
 
         if (notificationType == NotificationType.CHAT_SUPPORT_MESSAGE
                 && SupportChatPrefs.isLaunchFromNotification()
@@ -360,6 +356,11 @@ open class MainActivity : BaseActivity(),
             return
         }
 
+        if (notificationType == NotificationType.COURIER_DOCUMENTS_UPDATED) {
+            navController.navigate(R.id.editDocumentsFragment)
+            return
+        }
+
     }
 
     override fun onNewIntent(intent: Intent?) {
@@ -367,45 +368,6 @@ open class MainActivity : BaseActivity(),
         Timber.e("onNewIntent")
     }
 
-
-    override fun onChatPinIconClick(orderId: String?, type: Int) {
-
-        when (type) {
-            BACK -> {
-                popUpFragment()
-                navigateToOrderProcessFragment(orderId)
-            }
-
-            CANCEL_ORDER -> {
-                restartOrderCycle()
-            }
-
-            PUSH_NOTIFICATION_BACK -> {
-                navigateToOrderProcessFragment(orderId)
-            }
-
-            ORDER_CANCELLED -> {
-                popUpFragment()
-                navigateToOrderProcessFragment(orderId)
-            }
-        }
-    }
-
-    override fun onChatFragmentInteract(orderNumber: String, orderId: String, orderType: Int) {
-        navigateToComplainCurrentOrder(orderNumber, orderId, orderType)
-    }
-
-
-    override fun onChatFragmentInteract(type: Int, imgPath: String) {
-        when (type) {
-            PHOTO_VIEW -> {
-                startActivity(
-                        Intent(this@MainActivity, PhotoViewActivity::class.java)
-                                .putExtra(PHOTO_URL, imageOrderingURL.plus(imgPath))
-                )
-            }
-        }
-    }
 
     private fun checkIfUserActivated() {
 
@@ -784,12 +746,8 @@ open class MainActivity : BaseActivity(),
                 }
             }
             ibNotification -> {
-                if (navController.currentDestination?.id == R.id.bankAccountsFragment) {
-                    startActivity(Intent(this, CreateBankAccountActivity::class.java))
-                } else {
                     Navigation.findNavController(this, R.id.my_nav_host_fragment)
                             .navigate(R.id.notificationsFragment, null, navOptions)
-                }
             }
             ibBack -> onBackPressed()
 
@@ -972,11 +930,11 @@ open class MainActivity : BaseActivity(),
 
 
     private fun observeProfileInfo() {
-        mainActivityViewModel.profileInfoLiveData.observe(this, Observer {
+        profileViewModel.profileInfoLiveData.observe(this, Observer {
             when (it.status) {
                 Status.SUCCESS -> {
                     it.data?.let { it1 -> updateUi(it1) }
-                    it.data?.let { it1 -> saveLocale(it1) }
+                  //  it.data?.let { it1 -> saveLocale(it1) }
                     it.data?.let { it1 -> initIntercom(it1) }
                     //it.data?.phoneNumber?.let { it1 -> checkPhoneNumberWithPassword(it1) }
                 }
@@ -992,13 +950,9 @@ open class MainActivity : BaseActivity(),
     }
 
     private fun updateUi(data: ProfileResponse) {
-        setImage(imageIdentityURL + data?.profilePictureUrl, ivProfilePicture!!, applicationContext)
-        setImage(
-                imageIdentityURL + data?.profilePictureUrl,
-                ivProfilePictureReviewed!!,
-                applicationContext
-        )
-        tvUserName?.text = data?.fullName
+        setImage(imageIdentityURL + data.profilePictureUrl, ivProfilePicture!!, applicationContext)
+        setImage(imageIdentityURL + data.profilePictureUrl, ivProfilePictureReviewed!!,applicationContext)
+        tvUserName?.text = data.fullName
     }
 
     private fun initIntercom(profile: ProfileResponse) {
@@ -1153,8 +1107,6 @@ open class MainActivity : BaseActivity(),
             gender = it.gender
             profilePictureUrl = imageIdentityURL + it.profilePictureUrl
             nationalId = it.nationalId
-
-
             natilonalityWithProfileImage = imageIdentityURL + it.photoWithIdImageURL
             licenseNumber = imageIdentityURL + it.licenseNumber
             nationalIdImageUrl = imageIdentityURL + it.nationalIdImageUrl

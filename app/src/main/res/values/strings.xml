@@ -168,7 +168,7 @@
     <string name="menu_tutorial">Video Tutorial</string>
     <string name="no_account_found">No account found</string>
     <string name="add_your_account">Add your account</string>
-    <string name="bank_account">Bank account</string>
+    <string name="bank_account">Bank accounts</string>
     <string name="delete">Delete</string>
     <string name="bank_name">Bank name</string>
     <string name="bank_name_">Bank name</string>
@@ -344,6 +344,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="client_confirm_order">The customer confirmed the order, you can end the order now</string>
     <string name="support">support</string>
     <string name="string_ok">Ok</string>
+    <string name="done">Done</string>
     <string name="i_ban_must_be_letters_or_numbers">IBAN must contains letters or numbers.</string>
     <string name="wrong_invoice_value">Wrong Invoice Value</string>
     <string name="title_today">Today</string>
@@ -367,7 +368,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="withdrawal_through">Withdrawal through</string>
     <string name="select_service">Please select one of the available Services</string>
     <string name="phone_number_not_match">Phone number  not match</string>
-    <string name="you_cannot_receice_order_now">You are not allowed to receive order now.</string>
+    <string name="you_cannot_receice_order_now">You can\'t accept this order as there is no enough balance in the wallet</string>
     <string name="you_have_excede_limit_fess">You have exceeded the limit of fees.</string>
     <string name="go_to_wallet">Go to wallet</string>
     <string name="charge">Charge</string>
@@ -516,6 +517,22 @@ Ask the customer to confirm receiving the order</string>
     <string name="u_can_contact_support">You can contact to our Customer Service</string>
     <string name="contact_customer_service">Contact customer service</string>
     <string name="order_canceled">Order Cancelled </string>
+    <string name="confirm_save_documents">Are you sure Documents image is correct?</string>
+    <string name="document_pending">waiting for review </string>
+    <string name="document_reject">" Update rejected"</string>
+    <string name="update_will_review">your data will be reviewed</string>
+    <string name="update_document_rejected">your updated Document is rejected  please insert the right information</string>
+    <string name="update_document_approved">"your uploaded document has been reviewed. successfully approved "</string>
+    <string name="current">Current</string>
+    <string name="select_bank">Select Bank</string>
+    <string name="select_bank_currency">Select Currency</string>
+    <string name="pharmacy">Pharmacy</string>
+    <string name="service">Service</string>
+    <string name="supermarket">SuperMarcket</string>
+    <string name="app_language">Application Language</string>
+    <string name="_package">package</string>
+    <string name="shgardi_partner_txt">Shgardi Partner</string>
+    <string name="_store">Store</string>
 
 </resources>
 

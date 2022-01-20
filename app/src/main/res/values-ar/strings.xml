@@ -272,8 +272,10 @@
     <string name="this_order_has_compensation_already">هذا الطلب له تعويض من قبل</string>
     <string name="client">العميل</string>
     <string name="store">المتجر</string>
+    <string name="_store">متجر</string>
     <string name="notification_sound">صوت الإشعار</string>
     <string name="you">انت</string>
+    <string name="done">تم</string>
     <string name="order_canceled_by_support">تم اغلاق الطلب من خلال الدعم</string>
     <string name="open_gps">قم بفتح تحديد الموقع</string>
     <string name="order_canceled_from_store">قام المتجر بالغاء الطلب</string>
@@ -408,7 +410,7 @@
     <string name="withdrawal_through">سحب من خلال</string>
     <string name="select_service">برجاء اختيار احدى طرق السحب المتاحة</string>
     <string name="phone_number_not_match">رقم الجوال ليس متطابق</string>
-    <string name="you_cannot_receice_order_now">لا يمكنك قبول طلبات الان</string>
+    <string name="you_cannot_receice_order_now">لا يمكنك قبول هذا الطلب لعدم وجود رصيد كافي في المحفظة</string>
     <string name="you_have_excede_limit_fess">تم تعدي الحد المسموح للعموله</string>
     <string name="go_to_wallet">الذهاب الي المحفظه</string>
     <string name="to_be_determined">سيتم التحديد لاحقا</string>
@@ -544,6 +546,21 @@
     <string name="oops_sorry_for_that">نعتذر لذلك</string>
     <string name="your_accout_is_suspended">حسابك موقوف</string>
     <string name="u_can_contact_support">يمكنك التواصل بخدمة العملاء</string>
-    <string name="contact_customer_service">يمكنك التواصل بخدمة العملاء</string>
+    <string name="contact_customer_service"> التواصل بخدمة العملاء</string>
+    <string name="update_will_review">ستتم مراجعه بياناتك</string>
+    <string name="confirm_save_documents">هل انت متاكد من صحه بياناتك؟</string>
+    <string name="update_document_rejected">تم رفض تحديث الوثيقه .  من فضلك ادخل البيانات بشكل صحيح  </string>
+    <string name="document_reject">"تم رفض الوثيقه "</string>
+    <string name="document_pending">قيد المراجعة</string>
+    <string name="update_document_approved">تمت مراجعه بياناتك تمت الموافقه بنجاح</string>
+    <string name="current">" الوثيقه الحاليه"</string>
+    <string name="select_bank">اختر البنك</string>
+    <string name="select_bank_currency">"اختر العملة "</string>
+    <string name="pharmacy">صيدلية</string>
+    <string name="service">خدمة</string>
+    <string name="supermarket">بقالة</string>
+    <string name="app_language">لغة التطبيق</string>
+    <string name="_package">شحنة</string>
+    <string name="shgardi_partner_txt">شريك شقردي </string>
 
 </resources>

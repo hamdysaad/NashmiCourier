@@ -136,14 +136,13 @@ class CreateBankAccountActivity : BaseActivity(), View.OnClickListener,
     }
 
     private fun observeCreateBankAccountResponse() {
-
         bankAccountViewModel.createBankAccountLiveData.observe(this, {
             when (it.status) {
                 Status.SUCCESS ->
                     handleCreateBankAccountSuccessfully()
                 ERROR -> {
                     hideDialogLoading()
-                    it.message?.let { it1 -> doToast(baseContext, it1, Toast.LENGTH_SHORT) }
+                        doToast(baseContext, it.message?:getString(R.string.anErrorOccured), Toast.LENGTH_LONG)
                 }
                 LOADING ->
                     showDialogLoading()

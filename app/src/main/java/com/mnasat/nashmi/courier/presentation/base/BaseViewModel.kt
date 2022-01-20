@@ -8,6 +8,7 @@ import com.mnasat.nashmi.courier.domain.models.responses.BaseResponse
 import com.mnasat.nashmi.courier.domain.models.responses.MakeBankAsPrimaryResponse
 import com.mnasat.nashmi.courier.domain.models.responses.Response
 import kotlinx.coroutines.Deferred
+import org.json.JSONObject
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 import javax.net.ssl.SSLHandshakeException
@@ -47,6 +48,12 @@ open class BaseViewModel : ViewModel() {
 
         return APICallResult.Error(NetworkConstants.genericError)
     }
+
+    fun getParsingErrorMessage(errorBody: String?): String? {
+        val infoObject = JSONObject(errorBody)
+        return infoObject.getString("message")
+    }
+
 
 
 }

@@ -19,10 +19,12 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentCompleteProfileBinding
 import com.mnasat.nashmi.courier.domain.models.requests.CourierCompleteProfileRequest
 import com.mnasat.nashmi.courier.presentation.citiesandregions.FinalRegionsDialog
+import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 import com.mnasat.nashmi.courier.presentation.utiles.setImage
 import org.koin.android.ext.android.inject
 
 class CompleteProfileFragment : BaseFragment<FragmentCompleteProfileBinding>() {
+
     private var mListener: AuthNavigationListener? = null
     var courierRequest: CourierCompleteProfileRequest? = CourierCompleteProfileRequest()
 
@@ -38,6 +40,7 @@ class CompleteProfileFragment : BaseFragment<FragmentCompleteProfileBinding>() {
 
     var selectedNationalId: String? = profilePref.getUserInfo().nationalId
 
+    val step = 0
 
     private fun getMyViewModel(): CourierCompleteProfileViewModel? {
         val activity = requireActivity()
@@ -48,6 +51,7 @@ class CompleteProfileFragment : BaseFragment<FragmentCompleteProfileBinding>() {
     }
 
     override fun initUI(savedInstanceState: Bundle?) {
+        mListener?.setStep(step)
 
         getMyViewModel()?.request?.observe(viewLifecycleOwner) {
             courierRequest = it
@@ -216,22 +220,25 @@ class CompleteProfileFragment : BaseFragment<FragmentCompleteProfileBinding>() {
     }
 
     fun showGenderDialog() {
-        SelectGenderDialog.showDialog(
-            requireContext(),
-            object : SelectGenderDialog.GenderSelectionListener {
-                override fun onChooseMale() {
-                    gender = GENDER_MALE
-                    binding.tvGenderType.text = getString(R.string.male)
-                }
+        ClickUtills.canClick {
+            SelectGenderDialog.showDialog(
+                    requireContext(),
+                    object : SelectGenderDialog.GenderSelectionListener {
+                        override fun onChooseMale() {
+                            gender = GENDER_MALE
+                            binding.tvGenderType.text = getString(R.string.male)
+                        }
 
-                override fun onChooseFemale() {
-                    gender = GENDER_FEMALE
-                    binding.tvGenderType.text = getString(R.string.female)
+                        override fun onChooseFemale() {
+                            gender = GENDER_FEMALE
+                            binding.tvGenderType.text = getString(R.string.female)
 
-                }
-            },
-            gender
-        )
+                        }
+                    },
+                    gender
+            )
+        }
+
     }
 
     fun setGender(): String =
@@ -242,21 +249,24 @@ class CompleteProfileFragment : BaseFragment<FragmentCompleteProfileBinding>() {
         }
 
     fun showRegionsDialog() {
-        getMyViewModel()?.getRegions()?.observe(viewLifecycleOwner) {
-            hideDialogLoading()
-            when (it.status) {
-                Status.LOADING -> showDialogLoading()
-                Status.SUCCESS -> {
-                    FinalRegionsDialog.showDialog(requireContext(), it.data?.response) {
-                        courierRequest?.areaId = it.first?.id
-                        courierRequest?.cityId = it.second?.id
-                        selectedRegion =
-                            "${requireContext().getString(R.string.ksa)}, ${it.first?.name}, ${it.second?.name}"
-                        binding.selectedRegion = selectedRegion
-                    }
-                }
-                else -> {
 
+        ClickUtills.canClick {
+            getMyViewModel()?.getRegions()?.observe(viewLifecycleOwner) {
+                hideDialogLoading()
+                when (it.status) {
+                    Status.LOADING -> showDialogLoading()
+                    Status.SUCCESS -> {
+                        FinalRegionsDialog.showDialog(requireContext(), it.data?.response) {
+                            courierRequest?.areaId = it.first?.id
+                            courierRequest?.cityId = it.second?.id
+                            selectedRegion =
+                                    "${requireContext().getString(R.string.ksa)}, ${it.first?.name}, ${it.second?.name}"
+                            binding.selectedRegion = selectedRegion
+                        }
+                    }
+                    else -> {
+
+                    }
                 }
             }
         }
@@ -288,7 +298,7 @@ class CompleteProfileFragment : BaseFragment<FragmentCompleteProfileBinding>() {
                                 return@observe
                             }
                             getMyViewModel()?.updateRequest(courierRequest)
-                            mListener?.onNavigate()
+                            mListener?.nextToStep(step+1)
                         }
 
                         Status.LOADING -> showDialogLoading()
@@ -300,7 +310,7 @@ class CompleteProfileFragment : BaseFragment<FragmentCompleteProfileBinding>() {
                 }
         } else {
             getMyViewModel()?.updateRequest(courierRequest)
-            mListener?.onNavigate()
+            mListener?.nextToStep(step+1)
         }
 
 

@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.utiles
 
+import android.R
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -11,21 +12,24 @@ import android.provider.MediaStore.Images
 import android.util.Base64
 import android.webkit.URLUtil
 import android.widget.ImageView
-import base.shgardi.basestructure.utils.getRealPathFromURI
 import androidx.exifinterface.media.ExifInterface
+import base.shgardi.basestructure.utils.getRealPathFromURI
 import com.bumptech.glide.Glide
+import com.bumptech.glide.request.RequestOptions
 import com.bumptech.glide.request.target.CustomTarget
 import java.io.*
 import java.util.*
 
 
-fun setImage(imgPath: String?, imageView: ImageView, context: Context) {
+fun setImage(imgPath: String?, imageView: ImageView, context: Context,placeHolder : Int? = null) {
 
     try {
         if (imgPath.isNullOrEmpty())
             return
 
-
+        val requestOptions = RequestOptions()
+        placeHolder?.let { requestOptions.placeholder(it) }
+        placeHolder?.let { requestOptions.error(it) }
         if (URLUtil.isValidUrl(imgPath)) {
             Glide.with(context).load(imgPath).into(imageView)
             return
@@ -44,7 +48,7 @@ fun setImage(imgPath: String?, imageView: ImageView, context: Context) {
             return
         }
 
-        Glide.with(context).load(imgFile).into(imageView)
+        Glide.with(context).load(imgFile).apply(requestOptions).into(imageView)
 
     } catch (e: Exception) {
 

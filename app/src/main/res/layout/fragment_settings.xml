@@ -333,7 +333,7 @@
                 android:layout_height="match_parent"
                 android:layout_marginStart="10dp"
                 android:layout_weight="2"
-                android:text="@string/language"
+                android:text="@string/app_language"
                 android:textColor="@color/dimgray" />
 
             <TextView
@@ -344,6 +344,7 @@
                 android:drawableEnd="@drawable/ic_more2"
                 android:drawablePadding="10dp"
                 android:gravity="center"
+                android:visibility="gone"
                 android:text="@string/english"
                 android:textColor="@color/dimgray" />
 

@@ -2,8 +2,10 @@ package com.mnasat.nashmi.courier.presentation.addbankaccount
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import base.shgardi.basestructure.data_layer.DataLayerError
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLayer
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.source.repositries.BankAccountRepo
 import com.mnasat.nashmi.courier.domain.models.requests.CreateBankAccountRequest
@@ -14,8 +16,11 @@ import com.mnasat.nashmi.courier.domain.models.responses.CreateBankAccountRespon
 import com.mnasat.nashmi.courier.domain.models.responses.MakeBankAsPrimaryResponse
 import com.mnasat.nashmi.courier.presentation.utiles.STATUS_SUCCESS
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import org.json.JSONObject
+import retrofit2.Response
 import timber.log.Timber
 
 class BankAccountViewModel(private val bankAccountRepo: BankAccountRepo) : ViewModel() {
@@ -35,39 +40,37 @@ class BankAccountViewModel(private val bankAccountRepo: BankAccountRepo) : ViewM
                 status = Status.LOADING
             )
         )
-        CoroutineScope(Dispatchers.IO).launch {
-            try {
-                val createBankAccountResponse =
-                    bankAccountRepo.createBankAccountAsync(request).await()
+        object : CallDeferedDataLayer<CreateBankAccountResponse>() {
+            override fun fetchData(): Deferred<Response<CreateBankAccountResponse>> {
+                return bankAccountRepo.createBankAccountAsync(request)
+            }
 
-                if (createBankAccountResponse.status.equals(STATUS_SUCCESS, true))
-                    createBankAccountLiveData.postValue(
-                        Resource(
-                            status = Status.SUCCESS,
-                            data = createBankAccountResponse.response
-                        )
-                    )
-                else
-                    createBankAccountLiveData.postValue(
-                        Resource(
-                            status = Status.ERROR,
-                            message = createBankAccountResponse.message
-                        )
-                    )
-            } catch (e: Exception) {
+            override fun onError(messageError: DataLayerError?) {
+            }
+
+            override fun onFetchSuccess(response: CreateBankAccountResponse?) {
                 createBankAccountLiveData.postValue(
                     Resource(
-                        status = Status.ERROR,
-                        message = R.string.anErrorOccured.toString()
+                        status = Status.SUCCESS,
+                        data = response
                     )
                 )
             }
-
+            override fun onFetchErrorFromBody(errorBody: String?): String? {
+                createBankAccountLiveData.postValue(
+                    Resource.error(getErrorMessage(errorBody))
+                )
+                return super.onFetchErrorFromBody(errorBody)
+            }
         }
 
 
     }
 
+    fun getErrorMessage(errorBody: String?): String? {
+        val infoObject = JSONObject(errorBody)
+        return infoObject.getString("message")
+    }
 
     fun deleteBankAccount(bankId: String, position: Int) {
         deleteBankLiveData.postValue(Resource(status = Status.LOADING))

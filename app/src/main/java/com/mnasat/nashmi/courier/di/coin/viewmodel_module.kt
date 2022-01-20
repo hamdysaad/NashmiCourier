@@ -8,10 +8,10 @@ import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
 import com.mnasat.nashmi.courier.presentation.addbankaccount.BankAccountViewModel
 import com.mnasat.nashmi.courier.presentation.authentications.AuthViewModel
 import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginViewModel
-import com.mnasat.nashmi.courier.presentation.chat.ChatFragmentViewModel
 import com.mnasat.nashmi.courier.presentation.completeprofile.CourierCompleteProfileViewModel
-import com.mnasat.nashmi.courier.presentation.courierprofile.NewPersonalProfileViewModel
+import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
 import com.mnasat.nashmi.courier.presentation.currency.CurrencyViewModel
+import com.mnasat.nashmi.courier.presentation.customerProfile.RateViewModel
 import com.mnasat.nashmi.courier.presentation.faq.FaqViewModel
 import com.mnasat.nashmi.courier.presentation.home.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.presentation.home.map.MapOrderDetailsViewModel
@@ -37,7 +37,6 @@ val viewModelModule = module {
 
     viewModel { WalletViewModel() }
     viewModel { RunningOrderViewModel(get(), get()) }
-    viewModel { ChatFragmentViewModel(get()) }
     viewModel { SharedViewModel(get()) }
     viewModel { IssueInvoiceViewModel(get(), get()) }
     viewModel { OrderPanelViewModel(get(), get(), get()) }
@@ -54,7 +53,7 @@ val viewModelModule = module {
     viewModel { MapOrderDetailsViewModel(get(), get(), get(), get()) }
     viewModel { OrderProcessViewModel(get(), get()) }
     viewModel { InvoiceOrderViewModel(get()) }
-    viewModel { NewPersonalProfileViewModel(get()) }
+    viewModel { ProfileViewModel(get(),get(),get()) }
     viewModel { CourierCompleteProfileViewModel(get()) }
     viewModel { CourierLoginViewModel(get(), get()) }
     viewModel { SettingViewModel(get()) }
@@ -63,5 +62,5 @@ val viewModelModule = module {
     viewModel { UpdateProfileViewModel(get()) }
     viewModel { FinalChangePhoneViewModel(get(), get()) }
     viewModel{NewOrderProcessViewModel(get(), get(), get(), get(), get(), get())}
-
+    viewModel { RateViewModel(get()) }
 }

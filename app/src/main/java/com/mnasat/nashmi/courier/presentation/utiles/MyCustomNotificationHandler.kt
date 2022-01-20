@@ -10,7 +10,6 @@ import android.media.AudioAttributes
 import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Build
-import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavDeepLinkBuilder
@@ -24,7 +23,7 @@ import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.NashmiApplication
-import com.mnasat.nashmi.courier.base.signalr.SignalRService
+import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.data.local.prefrences.MultipleOrderPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
@@ -47,7 +46,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
     val auth by inject<Auth>()
 
-    val signalRService: SignalRService by inject()
+    val courierSignalRService: CourierSignalRService by inject()
 
     val logoutUtils by inject<LogoutUtils>()
 
@@ -176,7 +175,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
         }
 
 
-        //ORDER SUSPENDED
+        //Courier SUSPENDED
         if (remoteMessage.data["notificationType"] == NotificationType.USER_SUSPENDED) {
             try {
                 val isSuspended = remoteMessage.data["isSuspended"]?.toBoolean()
@@ -264,20 +263,26 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
             return
         }
 
-
-//        if (remoteMessage?.data.isNotEmpty()) {
-//            Log.d(TAG, "Message data : " + remoteMessage.data)
-//            sendNotification(context, remoteMessage)
-//            return
-//        }
-
-
-        if (remoteMessage != null) {
-            Log.d(TAG, "Message body : " + remoteMessage?.body)
-            sendNotification(context, remoteMessage)
+        /*ChangeProfileRequestReviewed */
+        if (remoteMessage.data["notificationType"] == NotificationType.COURIER_DOCUMENTS_UPDATED) {
+            try {
+                sendActionToDocumentsScreen(context)
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+            return
         }
 
+        Timber.d("Message body : %s", remoteMessage.body)
+        sendNotification(context, remoteMessage)
+
     }
+
+    private fun sendActionToDocumentsScreen(context: Context) {
+        LocalBroadcastManager.getInstance(context)
+            .sendBroadcast(Intent(NotificationType.COURIER_DOCUMENTS_UPDATED))
+    }
+
 
     private fun handleUserActivation(context: Context, remoteMessage: ShgardiRemoteMessages) {
 
@@ -319,7 +324,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
     private fun onUserOrderRecieveConfirmation(orderId: String?) {
 //        val intent = Intent(USER_ORDER_DELIVERED_CONFIRMATION)
-        SignalRService.getInstance()?.userOrderDeliveredConfirmation?.tryEmit(JsonObject().apply {
+        CourierSignalRService.getInstance()?.userOrderDeliveredConfirmation?.tryEmit(JsonObject().apply {
             addProperty(
                     "orderId",
                     orderId
@@ -331,7 +336,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
     private fun onUserOrderPaid(orderId: String?) {
 //        val intent = Intent(USER_ORDER__PAID_CONFIRMATION)
-        SignalRService.getInstance()?.userOrderPaidConfirmation?.tryEmit(JsonObject().apply {
+        CourierSignalRService.getInstance()?.userOrderPaidConfirmation?.tryEmit(JsonObject().apply {
             addProperty(
                     "orderId",
                     orderId
@@ -351,7 +356,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
     private fun orderCancelledBySystem(remoteMessage: ShgardiRemoteMessages) {
         Timber.e("orderCancelledBySystem $remoteMessage")
 
-        signalRService.orderedCanceled.tryEmit(remoteMessage.data["orderId"])
+        courierSignalRService.orderedCanceled.tryEmit(remoteMessage.data["orderId"])
 
 //        val mainActivityIntent = Intent(ORDER_CANCELED_BY_SYSTEM).putExtra("fcmOrderId", remoteMessage.data["orderId"])
 //        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
@@ -360,7 +365,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
     private fun NewOrder(remoteMessage: ShgardiRemoteMessages) {
         Timber.e("NewOrder ${remoteMessage.data}")
         try {
-            signalRService.addToOrderQueue.tryEmit(
+            courierSignalRService.addToOrderQueue.tryEmit(
                     Gson().fromJson(
                             remoteMessage.data["order"],
                             OrderModel::class.java
@@ -377,7 +382,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
     private fun userChangeCourier(remoteMessage: ShgardiRemoteMessages) {
         Timber.e("userChangeCourier ${remoteMessage.data}")
         try {
-            signalRService.driverChanged.tryEmit(remoteMessage.data["orderId"])
+            courierSignalRService.driverChanged.tryEmit(remoteMessage.data["orderId"])
         } catch (ex: java.lang.Exception) {
         }
     }

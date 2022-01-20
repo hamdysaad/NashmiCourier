@@ -2,7 +2,6 @@ package com.mnasat.nashmi.courier.data.source.repositries
 
 
 import androidx.lifecycle.LiveData
-import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.data_layer.*
 import com.mnasat.nashmi.courier.presentation.models.ShowUserConfirmedModel
@@ -15,7 +14,7 @@ import com.mnasat.nashmi.courier.domain.models.requests.AcceptOrderSocketReq
 import com.mnasat.nashmi.courier.domain.models.requests.OrderQueueRequest
 import com.mnasat.nashmi.courier.domain.models.responses.OrderQueueResponse
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import com.mnasat.nashmi.courier.base.signalr.SignalRService
+import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.base.signalr.SocketBoundResource
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.domain.models.responses.OrderDetailsRes
@@ -28,7 +27,7 @@ import timber.log.Timber
 class OrderRepo(
     val apiService: ApiServices,
     val contextProviders: ContextProviders,
-    val signalRService: SignalRService) : BaseRepository() {
+    val courierSignalRService: CourierSignalRService) : BaseRepository() {
 
     fun callGerOrderDetails(it: String): LiveData<Resource<OrderModel?>> {
 
@@ -94,17 +93,18 @@ class OrderRepo(
 
     }
 
-
     fun acceptOrderSocket(
-        req: AcceptOrderSocketReq
+        req: AcceptOrderSocketReq,
+        onErrorCallBack :((String?) ->Unit)
     ) {
-         object : SocketBoundResource<String?>(contextProviders, signalRService) {
+         object : SocketBoundResource<String?>(contextProviders, courierSignalRService) {
             override fun onInvokeSuccess(data: String?) {
                 Timber.e("onInvokeSuccess ${getEvent()}")
             }
 
             override fun onInvokeError(it: String?) {
-                Timber.e("it")
+                Timber.e("invoke response $it")
+                onErrorCallBack(it)
             }
 
             override fun getParameter(): Any = AcceptOrderModel().apply {
@@ -112,21 +112,13 @@ class OrderRepo(
             }
 
             override fun getEvent(): String = ACCEPT_ORDER_FROM_LIST_QUEUE
-
-//            override fun getMethodConfirm(): LiveData<Resource<String?>> {
-//                return MediatorLiveData<Resource<String?>>()
-//            }
-
-             override fun onMethodConfirmSuccess(it: Resource<String?>) {
-                 super.onMethodConfirmSuccess(it)
-             }
          }
 
     }
 
     fun invokeOrderUpdateStatus(updateOrderStatusModel: UpdateOrderStatusModel): LiveData<Resource<OrderModel?>> {
 
-        return object : SocketBoundResource<OrderModel?>(contextProviders, signalRService) {
+        return object : SocketBoundResource<OrderModel?>(contextProviders, courierSignalRService) {
 
             override fun onInvokeSuccess(data: OrderModel?) {
                 Timber.e("onInvokeSuccess ${getEvent()}")
@@ -149,7 +141,7 @@ class OrderRepo(
     fun invokeSendIssueInvoice(it: IssueInvoiceModel): LiveData<Resource<Boolean?>> {
 
 
-        return object : SocketBoundResource<Boolean?>(contextProviders, signalRService) {
+        return object : SocketBoundResource<Boolean?>(contextProviders, courierSignalRService) {
 
             override fun onInvokeSuccess(data: Boolean?) {
                 Timber.e("onInvokeSuccess ${getEvent()}")
@@ -171,7 +163,7 @@ class OrderRepo(
 
     fun cancelOrderBySocket(it: CancelOrderModel): LiveData<Resource<Boolean?>> {
 
-        return object : SocketBoundResource<Boolean?>(contextProviders, signalRService) {
+        return object : SocketBoundResource<Boolean?>(contextProviders, courierSignalRService) {
 
             override fun onInvokeSuccess(data: Boolean?) {
                 Timber.e("onInvokeSuccess ${getEvent()}")
@@ -194,7 +186,7 @@ class OrderRepo(
 
     fun showUserConfirmedMode(it: ShowUserConfirmedModel): LiveData<Resource<Boolean?>> {
 
-        return object : SocketBoundResource<Boolean?>(contextProviders, signalRService) {
+        return object : SocketBoundResource<Boolean?>(contextProviders, courierSignalRService) {
 
             override fun onInvokeSuccess(data: Boolean?) {
                 Timber.e("onInvokeSuccess ${getEvent()}")
@@ -219,7 +211,7 @@ class OrderRepo(
         Timber.e("showPartnerConfirmedMode()")
 
 
-        return object : SocketBoundResource<Boolean?>(contextProviders, signalRService) {
+        return object : SocketBoundResource<Boolean?>(contextProviders, courierSignalRService) {
 
             override fun onInvokeSuccess(data: Boolean?) {
                 Timber.e("onInvokeSuccess ${getEvent()}")

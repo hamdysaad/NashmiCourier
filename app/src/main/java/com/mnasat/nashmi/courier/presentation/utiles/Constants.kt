@@ -54,7 +54,7 @@ const val ARABIC_SAUDIA = "ar-SA"
 const val ENGLISH_US = "en-US"
 
 var orderingURL = NetworkConstants.getBaseUrl().plus("ordering/")
-var identityURL = NetworkConstants.getBaseUrl().plus("identity/")
+var identityURL = NetworkConstants.getImageBaseUrlWithNewDev().plus("identity/")
 var complaintURL = NetworkConstants.getBaseUrl().plus("complaint/")
 var catalogURL = NetworkConstants.getBaseUrl().plus("catalog/")
 

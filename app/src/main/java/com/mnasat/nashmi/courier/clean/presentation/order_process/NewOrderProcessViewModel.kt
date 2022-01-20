@@ -7,7 +7,7 @@ import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.domain.entities.OtherSideLocation
 import com.google.gson.Gson
 import com.google.gson.JsonObject
-import com.mnasat.nashmi.courier.base.signalr.SignalRService
+import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.clean.data.mapper.OrderPaymentInfoMapper
 import com.mnasat.nashmi.courier.clean.data.mapper.OrderUserInfoMapper
 import com.mnasat.nashmi.courier.clean.domain.entities.*
@@ -25,7 +25,7 @@ class NewOrderProcessViewModel(
     private val showPartnerConfirmedModeUseCase: ShowPartnerConfirmedModeUseCase,
     private val updateOrderStatusUseCase: UpdateOrderStatusUseCase,
     private val showUserConfirmedModeUseCase: ShowUserConfirmedModeUseCase,
-    private val signalRService: SignalRService
+    private val courierSignalRService: CourierSignalRService
 ) : ViewModel() {
 
 
@@ -35,22 +35,22 @@ class NewOrderProcessViewModel(
 
 
     private val storePickupConfirmationListener =
-        signalRService.storePickupConfirmation.asLiveData()
-    private val orderStatusUpdateListener = signalRService.orderStatusUpdated.asLiveData()
+        courierSignalRService.storePickupConfirmation.asLiveData()
+    private val orderStatusUpdateListener = courierSignalRService.orderStatusUpdated.asLiveData()
     private val storeNotConfirmedPickupListener =
-        signalRService.StoreNotConfirmedPickup.asLiveData()
-    private val orderDropOffUpdated = signalRService.orderDropOffUpdated.asLiveData()
-    private val isDriverChanged = signalRService.driverChanged.conflate().asLiveData()
-    private val isOrderCanceled = signalRService.orderedCanceled.asLiveData()
-    private val isStoreCanceled = signalRService.storeOrderCanceled.asLiveData()
-    private val closeOrderBySystem = signalRService.closeOrderBySystem.asLiveData()
-    private val isPaidConfirmation = signalRService.userOrderPaidConfirmation.asLiveData()
+        courierSignalRService.StoreNotConfirmedPickup.asLiveData()
+    private val orderDropOffUpdated = courierSignalRService.orderDropOffUpdated.asLiveData()
+    private val isDriverChanged = courierSignalRService.driverChanged.conflate().asLiveData()
+    private val isOrderCanceled = courierSignalRService.orderedCanceled.asLiveData()
+    private val isStoreCanceled = courierSignalRService.storeOrderCanceled.asLiveData()
+    private val closeOrderBySystem = courierSignalRService.closeOrderBySystem.asLiveData()
+    private val isPaidConfirmation = courierSignalRService.userOrderPaidConfirmation.asLiveData()
     private val paymentMethodUpdated =
-        signalRService.userOrderPaymentTypeUpdated.asLiveData()
+        courierSignalRService.userOrderPaymentTypeUpdated.asLiveData()
     private val userOrderDelivered =
-        signalRService.userOrderDeliveredConfirmation.asLiveData()
+        courierSignalRService.userOrderDeliveredConfirmation.asLiveData()
 
-    private val socketErrorHandler = signalRService.socketErrorHandler.asLiveData()
+    private val socketErrorHandler = courierSignalRService.socketErrorHandler.asLiveData()
 
     val orderModelLD = MutableLiveData<OrderModel?>()
     val cancelOrderReasonLiveData = MutableLiveData<Resource<MutableList<OrderCancelReason>?>>()

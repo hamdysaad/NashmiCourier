@@ -2,18 +2,16 @@ package com.mnasat.nashmi.courier.clean.presentation.order_process
 
 import android.app.Activity
 import android.content.Intent
-import android.content.res.Resources
 import android.os.Build
 import android.os.Bundle
 import android.view.View
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
-import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
-import base.shgardi.basestructure.domain.entities.OtherSideLocation
 import base.shgardi.basestructure.huawei.map_handler.*
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
@@ -21,7 +19,9 @@ import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.Dialo
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.MapHandler
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.databinding.ActivityFinalOrderProcessBinding
+import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
+import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.changedriverstatus.ChangeDriverStatusCustomDialog
@@ -159,6 +159,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
     private fun observeOrderDetails() {
         val orderId: String? = intent?.getStringExtra(EXTRA_ORDER_ID)
+        val orderType: String? = intent?.getStringExtra(EXTRA_ORDER_TYPE)
 
         updateDriverLocationSingle.setOrderId(orderId)
 
@@ -166,6 +167,9 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
         orderProcessViewModel.orderModelLD.observe(this@NewOrderProcessActivity) {
             Timber.e("orderModelLD fired ${it.toString()}")
+
+            initOrderTypeInfo(it?.orderType?:OrderType.FOOD)
+
 
             if (checkOrderIsNull())
                 return@observe
@@ -191,6 +195,15 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                 )
             }
         }
+    }
+
+    private fun initOrderTypeInfo(orderType: Int) {
+        ////set order type info
+        val orderTypeTheme = OrderTypeTheme(orderType)
+        tvOrderType.text = getString(orderTypeTheme.stringText)
+        cardview_order_type.background = (AppCompatResources.getDrawable(this,orderTypeTheme.normalBackGround))
+        order_type_icon.setImageResource(orderTypeTheme.drawableStart)
+
     }
 
     private fun handleChatUnreadMessages() {
@@ -353,91 +366,96 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
     fun updateOrderStatus() {
 
-        when (orderModel?.orderStatus) {
-            OrderStatus.DRIVER_ASSIGNED -> {
-                if (orderModel?.orderType == OrderType.FOOD && GeneralConfig.instance?.foodRestriction == true) {
-                    orderModel?.checkIfCourierInRangeInFood(this@NewOrderProcessActivity) {
-                        if (!it) {
-                            doToast(
-                                    this@NewOrderProcessActivity,
-                                    getString(R.string.you_re_still_out_of_range)
-                            )
+        ClickUtills.canClick {
+            when (orderModel?.orderStatus) {
+                OrderStatus.DRIVER_ASSIGNED -> {
+                    if (orderModel?.orderType == OrderType.FOOD && GeneralConfig.instance?.foodRestriction == true) {
+                        orderModel?.checkIfCourierInRangeInFood(this@NewOrderProcessActivity) {
+                            if (!it) {
+                                doToast(
+                                        this@NewOrderProcessActivity,
+                                        getString(R.string.you_re_still_out_of_range)
+                                )
+                                return@checkIfCourierInRangeInFood
+                            }
+                            showConfirmDialogAndInvokeUpdateOrderStatus()
                             return@checkIfCourierInRangeInFood
                         }
-                        showConfirmDialogAndInvokeUpdateOrderStatus()
-                        return@checkIfCourierInRangeInFood
+                        return@canClick
                     }
-                    return
+                    showConfirmDialogAndInvokeUpdateOrderStatus()
+
                 }
-                showConfirmDialogAndInvokeUpdateOrderStatus()
-
-            }
-            OrderStatus.PICKING_UP -> {
-                if (orderModel?.needInvoice() == true) {
-                    NavigationHandler.navigateToPutPriceFragment(
-                            startForResult,
-                            this@NewOrderProcessActivity,
-                            orderModel?.id
-                    )
-                    return
-                }
-                showConfirmDialogAndInvokeUpdateOrderStatus()
-
-            }
-            OrderStatus.DELIVERING -> {
-
-                if (orderModel?.clientShouldPay() == true) {
-                    DialogHandler.showClientPayDialog(this@NewOrderProcessActivity)
-                    return
-                }
-
-                if (orderModel?.clientShouldConfirmPickup() == true) {
-                    DialogHandler.showConfirmReceivedOrderDialog(this@NewOrderProcessActivity) {
-                        orderProcessViewModel.showUserConfirmedMode()
-                    }
-                    return
-                }
-
-
-
-                if (orderModel?.orderType in listOf(
-                                OrderType.SYSTEM_INTEGRATION,
-                                OrderType.SYSTEM_INTEGRATION_CASH,
-                                OrderType.SYSTEM_INTEGRATION_CASH_SILENT,
-                                OrderType.SYSTEM_INTEGRATION_SILENT
+                OrderStatus.PICKING_UP -> {
+                    if (orderModel?.needInvoice() == true) {
+                        NavigationHandler.navigateToPutPriceFragment(
+                                startForResult,
+                                this@NewOrderProcessActivity,
+                                orderModel?.id
                         )
-                ) {
-                    getLocationBuilder()
-                            ?.addOnLoading {
-                                showDialogLoading()
-                            }?.addOnDismissLoading {
-                                hideDialogLoading()
-                            }
-                            ?.addOnSuccess {
-                                it ?: return@addOnSuccess
-                                if (!isDriverInRange(
-                                                it.latitude,
-                                                it.longitude,
-                                                orderModel?.dropOffLocation?.latitude,
-                                                orderModel?.dropOffLocation?.longitude
-                                        )
-                                ) {
-                                    doToast(
-                                            this@NewOrderProcessActivity,
-                                            getString(R.string.change_status_customer)
-                                    )
-                                    return@addOnSuccess
-                                }
-                                showConfirmDialogAndInvokeUpdateOrderStatus()
-                            }?.getLocation()
-                    return
+                        return@canClick
+                    }
+                    showConfirmDialogAndInvokeUpdateOrderStatus()
+
                 }
-                showConfirmDialogAndInvokeUpdateOrderStatus()
+                OrderStatus.DELIVERING -> {
+
+                    if (orderModel?.clientShouldPay() == true) {
+                        DialogHandler.showClientPayDialog(this@NewOrderProcessActivity)
+                        return@canClick
+                    }
+
+                    if (orderModel?.clientShouldConfirmPickup() == true) {
+                        DialogHandler.showConfirmReceivedOrderDialog(this@NewOrderProcessActivity) {
+                            orderProcessViewModel.showUserConfirmedMode()
+                        }
+                        return@canClick
+                    }
+
+
+
+                    if (orderModel?.orderType in listOf(
+
+                                    OrderType.SYSTEM_INTEGRATION,
+                                    OrderType.SYSTEM_INTEGRATION_CASH,
+                                    OrderType.SYSTEM_INTEGRATION_CASH_SILENT,
+                                    OrderType.SYSTEM_INTEGRATION_SILENT
+                            )
+                    ) {
+                        getLocationBuilder()
+                                ?.addOnLoading {
+                                    showDialogLoading()
+                                }?.addOnDismissLoading {
+                                    hideDialogLoading()
+                                }
+                                ?.addOnSuccess {
+                                    it ?: return@addOnSuccess
+                                    if (!isDriverInRange(
+                                                    it.latitude,
+                                                    it.longitude,
+                                                    orderModel?.dropOffLocation?.latitude,
+                                                    orderModel?.dropOffLocation?.longitude
+                                            )
+                                    ) {
+                                        doToast(
+                                                this@NewOrderProcessActivity,
+                                                getString(R.string.change_status_customer)
+                                        )
+                                        return@addOnSuccess
+                                    }
+                                    showConfirmDialogAndInvokeUpdateOrderStatus()
+                                }?.getLocation()
+                        return@canClick
+                    }
+                    showConfirmDialogAndInvokeUpdateOrderStatus()
+
+                }
+                else -> showConfirmDialogAndInvokeUpdateOrderStatus()
 
             }
-            else -> showConfirmDialogAndInvokeUpdateOrderStatus()
 
         }
+
 
 
     }

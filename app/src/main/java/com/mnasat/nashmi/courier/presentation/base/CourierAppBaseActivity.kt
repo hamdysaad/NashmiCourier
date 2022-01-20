@@ -41,4 +41,12 @@ abstract class CourierAppBaseActivity<T : ViewDataBinding> : AppBaseThemeActivit
         super.initLocation()
     }
 
+    override fun stopLocationUpdates() {
+        try {
+            super.stopLocationUpdates()
+        }catch (ex : Exception){
+            ex.printStackTrace()
+        }
+    }
+
 }

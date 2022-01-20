@@ -32,6 +32,7 @@ object ApiUrlsConstants {
     const val PROFILE = "identity/api/2.1/Account/profile"
     const val CANCELLATION_REASONS = "ordering/api/1.0/CancellationReason/CancelationReasons"
     const val RATE = "rating/api/1.1/OrderRating/orderrate"
+    const val ORDER_RATE = "rating/api/1/OrderRating/rating"
     const val LAST_UNRATED_ORDER = "rating/api/1.2/OrderRating/LastUnratedOrder"
     const val CHAT = "ordering/api/1.1/Chat/GetChats"
     const val ORDERS_PER_YEAR = "ordering/api/1/Orders/ListOrdersPerYear"
@@ -43,27 +44,12 @@ object ApiUrlsConstants {
     const val OLD_ORDER_DETAILS = "commonquery/api/1/CommonQuery/Order/GetOrder"
     const val ORDER_DETAILS = DRIVER_STATE
 
-    const val BANK_ACCOUNT = "payments/api/1/BankAccount"
-    const val GET_BANK_ACCOUNT = "payments/api/1/BankAccount/page"
 
-    //    const val GET_BANK_ACCOUNT = "payments/api/1/BankAccount/GetByUser"
-    const val GET_BANKS_LIST = "payments/api/1/Bank/All"
     const val GET_COMPLAIN_REASONS = "complaint/api/1/ComplaintTypes/GetAllLight"
-    const val UPDATE_PERSONAL_PROFILE = "identity/api/2.0/Account/driver/profile"
-    const val SET_BANK_ACCOUNT_PRIMARY = "payments/api/1.0/BankAccount/setAsPrimary"
-    const val DELETE_BANK_ACCOUNT = "payments/api/1.0/BankAccount"
-    const val SET_USER_PASSWORD = "identity/api/2.0/Account/profile/SetUserPassword"
-    const val VALIDATE_PHONE_NUMBER = "identity/api/2.0/Account/profile/validatephoneNumber"
-    const val CHECK_PHONE_NUMBER_WITH_PASSWORD = "identity/api/2.0/Account/profile/CheckPhoneNumberWithPassword"
-    const val HAS_PASSWORD = "identity/api/2.0/Account/profile/HasPassword"
-    const val CHANGE_PASSWORD = "identity/api/2.0/Account/profile/ChangeUserPassword"
-    const val LOGIN_WITH_PASSWORD = "identity/api/2.0/Account/LoginWithPassword"
-    const val CHANGE_PHONE_NUMBER = "identity/api/2.0/Account/profile/phoneNumber"
-    const val FORGET_PASSWORD = "identity/api/2.0/Account/profile/ForgetUserPassword"
+
     const val ORDERS_HIT_MAP = "ordering/api/1/Orders/OrdersHitMap"
     const val GET_COMPENSATION_QUESTIONS = "complaint/api/1/CompensationQuestion/GetAll"
     const val GET_MY_ORDERS_TODAY = "commonquery/Api/1/CommonQuery/Driver/myOrderToday"
-    const val GET_AVAILABLE_CURRENCIES = "payments/api/1/Currency/GetActive"
     const val GET_COMPENSATION_LIST = "complaint/api/1/Compensation/GetPage"
     const val GET_COMPENSATION_POLICIES = "complaint/api/1/CompensationPolicy/GetAll"
     const val GET_COMPENSATION_DETAILS = "/complaint/api/1/Compensation/{id}/"
@@ -73,7 +59,30 @@ object ApiUrlsConstants {
     const val ORDER_QUEUE = "ordering/api/1/Orders/OrderQueue"
     const val NEW_RUNNING_ORDERS = "ordering/api/1/Orders/Driver/CurrentOrders"
     const val DRIVER_AREA_CITY = "location/api/1/DriverLocation/DriverAreaCity"
+
+
+    ////////////// Payment    //////////////
+    const val SET_BANK_ACCOUNT_PRIMARY = "payments/api/1.0/BankAccount/setAsPrimary"
+    const val DELETE_BANK_ACCOUNT = "payments/api/1.0/BankAccount"
     const val CLAIM_REQUEST_TYPE = "payments/api/1/PaymentSetting/ClaimRequestType"
+    const val GET_AVAILABLE_CURRENCIES = "payments/api/1/Currency/GetActive"
+    const val BANK_ACCOUNT = "payments/api/1/BankAccount"
+    const val GET_BANK_ACCOUNT = "payments/api/1/BankAccount/page"
+    const val GET_BANKS_LIST = "payments/api/1/Bank/All"
+
+
+
+    ////////////// IDENTITY   //////////////
+    const val UPDATE_PERSONAL_PROFILE = "identity/api/2.0/Account/driver/profile"
+    const val SET_USER_PASSWORD = "identity/api/2.0/Account/profile/SetUserPassword"
+    const val VALIDATE_PHONE_NUMBER = "identity/api/2.0/Account/profile/validatephoneNumber"
+    const val CHECK_PHONE_NUMBER_WITH_PASSWORD = "identity/api/2.0/Account/profile/CheckPhoneNumberWithPassword"
+    const val HAS_PASSWORD = "identity/api/2.0/Account/profile/HasPassword"
+    const val CHANGE_PASSWORD = "identity/api/2.0/Account/profile/ChangeUserPassword"
+    const val LOGIN_WITH_PASSWORD = "identity/api/2.0/Account/LoginWithPassword"
+    const val CHANGE_PHONE_NUMBER = "identity/api/2.0/Account/profile/phoneNumber"
+    const val FORGET_PASSWORD = "identity/api/2.0/Account/profile/ForgetUserPassword"
+    const val COURIER_DOCUMENTS = "/identity/api/2/Account/ChangeProfileImage"
 
 
 }

@@ -23,22 +23,27 @@ class ConnectivityLiveData(val context: Context) : LiveData<NetworkState>() {
     private lateinit var networkCallback: ConnectivityManager.NetworkCallback
 
     override fun onActive() {
-        super.onActive()
-        notifyNetworkStatus()
-        when {
-            // for devices above Nougat
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.N -> connectivityManager.registerDefaultNetworkCallback(getConnectivityManagerCallback())
+        try {
+            super.onActive()
+            notifyNetworkStatus()
+            when {
+                // for devices above Nougat
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.N -> connectivityManager.registerDefaultNetworkCallback(getConnectivityManagerCallback())
 
-            // for devices b/w Lollipop and Nougat
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP -> lollipopNetworkAvailableRequest()
+                // for devices b/w Lollipop and Nougat
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP -> lollipopNetworkAvailableRequest()
 
-            //below lollipop
-            else -> {
-                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.LOLLIPOP) {
-                    context.registerReceiver(networkReceiver, IntentFilter("android.net.conn.CONNECTIVITY_CHANGE"))
+                //below lollipop
+                else -> {
+                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.LOLLIPOP) {
+                        context.registerReceiver(networkReceiver, IntentFilter("android.net.conn.CONNECTIVITY_CHANGE"))
+                    }
                 }
             }
+        }catch (ex : Exception){
+            ex.printStackTrace()
         }
+
     }
 
     override fun onInactive() {

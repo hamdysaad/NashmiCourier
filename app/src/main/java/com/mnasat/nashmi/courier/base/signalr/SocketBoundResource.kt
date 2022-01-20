@@ -10,7 +10,7 @@ import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 
 
-abstract class SocketBoundResource<ResponseType> constructor(private val contextProviders: ContextProviders, val signalRService: SignalRService) {
+abstract class SocketBoundResource<ResponseType> constructor(private val contextProviders: ContextProviders, val courierSignalRService: CourierSignalRService) {
 
     var itemsData: ResponseType? = null
 
@@ -39,7 +39,7 @@ abstract class SocketBoundResource<ResponseType> constructor(private val context
             result.postValue(Resource.loading(null))
 
 
-            signalRService.invokeMethod(event = getEvent(), parameters = getParameter(), onSuccess = {
+            courierSignalRService.invokeMethod(event = getEvent(), parameters = getParameter(), onSuccess = {
 
                 counter?.cancel()
 
@@ -65,6 +65,7 @@ abstract class SocketBoundResource<ResponseType> constructor(private val context
 
             }, onError = {
                 result.postValue(Resource.error(it))
+                onInvokeError(it)
                 counter?.cancel()
             })
 

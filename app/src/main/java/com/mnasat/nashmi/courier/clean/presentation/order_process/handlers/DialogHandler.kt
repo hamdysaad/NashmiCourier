@@ -5,10 +5,7 @@ import android.app.Activity
 import android.content.Context
 import com.mnasat.nashmi.courier.presentation.cancelorder.CancelOrderDialog
 import com.mnasat.nashmi.courier.presentation.dialog.InfoDialog
-import com.mnasat.nashmi.courier.presentation.dialog.confirm.AskUserPayOrderDialog
-import com.mnasat.nashmi.courier.presentation.dialog.confirm.ConfirmOrderPaidDialog
-import com.mnasat.nashmi.courier.presentation.dialog.confirm.ConfirmReceiveClientDialog
-import com.mnasat.nashmi.courier.presentation.dialog.confirm.ConfirmReceiveStoreDialog
+import com.mnasat.nashmi.courier.presentation.dialog.confirm.*
 import com.mnasat.nashmi.courier.presentation.models.BuyerInfoModel
 import com.mnasat.nashmi.courier.presentation.models.OrderCancelReason
 import com.mnasat.nashmi.courier.presentation.utiles.makeCall
@@ -42,7 +39,7 @@ object DialogHandler {
         orderStatus: Int?,
         callback: ((OrderCancelReason, String?) -> Unit)? = null
     ) {
-       CancelOrderDialog().showDialog(
+        CancelOrderDialog().showDialog(
             context,
             object : CancelOrderDialog.ConfirmOrderCanclationListener {
 
@@ -69,7 +66,30 @@ object DialogHandler {
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
-
-
     }
+
+    fun showConfirmSaveDocumentsDialog(context: Context, callback: (() -> Unit)? = null) {
+        ConfirmSaveDocumentsDialog(context).showDialog {
+            callback?.invoke()
+        }
+    }
+
+    fun showDocumentsUpdateSuccessfullyDialog(context: Context, callback: (() -> Unit)? = null) {
+        DocumentsChangeSuccessfullyDialog(context).showDialog {
+            callback?.invoke()
+        }
+    }
+
+    fun showUpdateDocumentsRejectedDialog(reason:String,context: Context, callback: (() -> Unit)? = null) {
+        UpdateDocumentsRejectedDialog(reason,context).showDialog {
+            callback?.invoke()
+        }
+    }
+
+    fun showUpdateDocumentsApprovedDialog(context: Context, callback: (() -> Unit)? = null) {
+        UpdateDocumentsApprovedDialog(context).showDialog {
+            callback?.invoke()
+        }
+    }
+
 }

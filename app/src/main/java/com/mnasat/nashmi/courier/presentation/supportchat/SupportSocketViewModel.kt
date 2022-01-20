@@ -4,7 +4,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.JsonObject
-import com.mnasat.nashmi.courier.base.socket.SupportSignalRService
+import com.mnasat.nashmi.courier.base.socket.SupportCourierSignalRService
 import com.mnasat.nashmi.courier.domain.models.requests.SendMessageRequest
 import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID
 import com.mnasat.nashmi.courier.presentation.utiles.ORDER_NUMBER
@@ -18,7 +18,7 @@ class SupportSocketViewModel : ViewModel() {
     val receivedMessage = MutableLiveData<JsonObject>()
     val closedSession = MutableLiveData<String>()
 
-    var supportSocketInstance = SupportSignalRService.getInstance()
+    var supportSocketInstance = SupportCourierSignalRService.getInstance()
 
     fun listenReceiveMessage() {
         supportSocketInstance?.supportReceiveMessage!!.subscribeOn(Schedulers.io())
