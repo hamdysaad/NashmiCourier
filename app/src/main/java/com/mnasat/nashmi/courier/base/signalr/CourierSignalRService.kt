@@ -109,19 +109,7 @@ open class CourierSignalRService : SignalRService(), KoinComponent {
 
     override fun onExceptionConnection(it: Exception?, count: Int, onError: (() -> Unit)?, onConnected: (() -> Unit)?) {
         Timber.e("onExceptionConnection count : $count")
-
-        if (count > 10) {
-            refreshToken(
-                    onSuccess = {
-                        CoroutineScope(Dispatchers.IO).launch { openSocket(count + 1, onError, onConnected) }
-                    },
-                    onFailed = {
-                        CoroutineScope(Dispatchers.IO).launch { openSocket(count + 1, onError, onConnected) }
-                    }
-            )
-            return
-        }
-
+        if (count > tryCount) return
         super.onExceptionConnection(it, count, onError, onConnected)
     }
 
