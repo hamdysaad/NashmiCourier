@@ -108,7 +108,6 @@
         app:indicatorSize="100dp"
         app:indicatorColor="@color/color_orange1"
         app:trackColor="@color/white"
-        android:tooltipText="@string/shgardi_partner"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
