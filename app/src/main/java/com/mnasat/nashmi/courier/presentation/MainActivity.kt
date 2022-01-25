@@ -272,6 +272,7 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener, 
 
         ib_menu_main_fragment.setOnClickListener(this)
         ibNotification.setOnClickListener(this)
+        ibReward.setOnClickListener(this)
         ibBack.setOnClickListener(this)
 
         refreshCurrentOrders()
@@ -748,6 +749,10 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener, 
             ibNotification -> {
                     Navigation.findNavController(this, R.id.my_nav_host_fragment)
                             .navigate(R.id.notificationsFragment, null, navOptions)
+            }
+            ibReward-> {
+                Navigation.findNavController(this, R.id.my_nav_host_fragment)
+                    .navigate(R.id.courierRewards, null, navOptions)
             }
             ibBack -> onBackPressed()
 

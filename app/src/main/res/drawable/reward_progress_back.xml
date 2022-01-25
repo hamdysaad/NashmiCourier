@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@android:id/background"
         android:gravity="center_vertical|fill_horizontal">
         <shape android:shape="rectangle">
             <corners android:radius="10dp"/>
-            <size android:height="10dp"/>
+            <size android:height="5dp"/>
             <solid android:color="@color/white"/>
         </shape>
     </item>
@@ -18,7 +17,7 @@
                 <corners
                     android:radius="10dp"
                     />
-                <size android:height="20dp"/>
+                <size android:height="5dp"/>
                 <solid android:color="@color/color_orange1"/>
             </shape>
         </scale>
