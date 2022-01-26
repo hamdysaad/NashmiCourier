@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.reward
 
+import android.animation.ObjectAnimator
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -20,6 +21,9 @@ class CourierRewardsFragment : BaseFragment() {
         rewardBinding = FragmentCourierRewardBinding.inflate(inflater)
         rewardsAdapter = CourierRewardAdapter(requireContext())
         rewardBinding.rvRewards.adapter = rewardsAdapter
+
+       // RewardCompleteDialog.showDialog(requireContext())
+       // RewardFoundDialog.showDialog(requireContext())
 
         return rewardBinding.root
     }

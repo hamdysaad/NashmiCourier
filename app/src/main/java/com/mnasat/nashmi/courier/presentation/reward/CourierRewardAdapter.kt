@@ -1,11 +1,14 @@
 package com.mnasat.nashmi.courier.presentation.reward
 
+import android.animation.ObjectAnimator
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.animation.DecelerateInterpolator
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
+import kotlinx.android.synthetic.main.reward_item.view.*
 
 class CourierRewardAdapter(val context:Context) : RecyclerView.Adapter<CourierRewardAdapter.ViewHolder>() {
 
@@ -17,10 +20,10 @@ class CourierRewardAdapter(val context:Context) : RecyclerView.Adapter<CourierRe
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
 
-        fun bind(){
-
-        }
-
+        val animy = ObjectAnimator.ofInt(holder.itemView.orders_progress, "progress", 60)
+        animy.duration = 800
+        animy.interpolator =  DecelerateInterpolator()
+        animy.start()
     }
 
     override fun getItemCount(): Int {
@@ -28,9 +31,6 @@ class CourierRewardAdapter(val context:Context) : RecyclerView.Adapter<CourierRe
     }
 
 
-    inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView){
-
-
-    }
+    inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView)
 
 }
