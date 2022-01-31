@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation.courierprofile
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.base.authentication.ProfilePref
+import base.shgardi.basestructure.base.authentication.completeProfile.User
 import base.shgardi.basestructure.data_layer.DataLayerError
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
@@ -39,6 +40,19 @@ class ProfileViewModel(
         MutableLiveData<Pair<Int, String>>()
 
     val profileInfoLiveData: MutableLiveData<Resource<ProfileResponse>> = MutableLiveData()
+
+    val profileDataLiveData: MutableLiveData<Resource<User>> = MutableLiveData()
+
+
+    init {
+
+       val user =  profilePref.getUserInfo()
+
+        profileDataLiveData.value = Resource.success(user)
+    }
+
+
+
 
     fun getProfileDocuments() {
         getDocumentsLiveData.postValue(Resource.loading(null))

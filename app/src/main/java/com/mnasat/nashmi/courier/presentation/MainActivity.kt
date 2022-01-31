@@ -94,18 +94,12 @@ import com.mnasat.nashmi.courier.presentation.rate.CheckUnratedOrdersService
 import com.mnasat.nashmi.courier.presentation.rate.RateActivity
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
-import com.mnasat.nashmi.courier.presentation.settings.SettingsFragment
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
-import com.mnasat.nashmi.courier.presentation.side_menu.SideMenuFragment
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.Config.GENERAL_CONFIG_TIME
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
 import com.mnasat.nashmi.courier.presentation.waitforreview.WaitingForReviewDialog
-import com.mnasat.nashmi.courier.utilis.*
-import com.mnasat.nashmi.courier.utilis.extentions.setSafeOnClickListener
-import kotlinx.android.synthetic.main.courier_activity_main.*
-import kotlinx.android.synthetic.main.layout_floating_support_button.*
 import kotlinx.android.synthetic.main.main_toolbar.*
 import kotlinx.coroutines.*
 import org.json.JSONObject
@@ -116,7 +110,7 @@ import timber.log.Timber
 import kotlin.coroutines.CoroutineContext
 
 
-open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener {
+open class MainActivity : BaseActivity(), CoroutineScope {
 
     val courierSignalRService  by inject<CourierSignalRService>()
     val updateDriverLocationSingle  by inject<UpdateDriverLocationSingle>()
@@ -175,7 +169,6 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         user = profilePref.getUserInfo()
-
         val window = this.window
         window.statusBarColor = ContextCompat.getColor(this, R.color.white)
         window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
@@ -226,26 +219,19 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener {
         }
 
         checkNotification()
-        observeSupportNotifications()
         addSideMenuListeners()
-
         addObserve()
 
-        ib_menu_main_fragment.setOnClickListener(this)
-        ibNotification.setOnClickListener(this)
-        ibBack.setOnClickListener(this)
-
         refreshCurrentOrders()
+
         checkLastUnratedOrder()
 
-        ib_menu_back.setSafeOnClickListener {
-            navController.popBackStack()
-        }
         startForResult =
                 registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
                     refreshCurrentOrders()
                 }
 
+        navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
     }
 
     private fun checkLastUnratedOrder() {
@@ -523,28 +509,7 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener {
         }
     }
 
-    private fun observeSupportNotifications() {
-        if (SupportChatPrefs.getFloatingButtonCounter() > 0) {
-            include_floating_support.visibility = View.VISIBLE
-            tv_counter_support_floating.text =
-                    SupportChatPrefs.getFloatingButtonCounter().toString()
-        }
-
-        FloatingButtonObserver.isVisible.observe(this, Observer { isVisible ->
-            include_floating_support.visibility = if (isVisible) View.VISIBLE else View.GONE
-        })
-
-        FloatingButtonObserver.notificationCount.observe(this, Observer { counter ->
-            tv_counter_support_floating.text = counter.toString()
-            SupportChatPrefs.setFloatingButtonCounter(counter)
-        })
-
-        ib_floating_support.setOnClickListener {
-            startSupportChat(this, LauncherType.NOTIFICATION)
-        }
-    }
-
-    fun observeWalletValue() {
+    private fun observeWalletValue() {
 
         walletVM.onWalletValueRes.observe(this, Observer {
             Timber.d("TestingWalletValue main %s", it.data?.response?.balance ?: "0")
@@ -686,20 +651,6 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener {
     }
 
 
-    override fun onClick(v: View?) {
-        when (v) {
-            ib_menu_main_fragment -> {
-                Navigation.findNavController(this, R.id.my_nav_host_fragment).navigate(R.id.sideMenuFragment)
-            }
-            ibNotification -> {
-                    Navigation.findNavController(this, R.id.my_nav_host_fragment)
-                            .navigate(R.id.notificationsFragment, null, navOptions)
-            }
-            ibBack -> onBackPressed()
-
-        }
-    }
-
 
     override fun onPause() {
         super.onPause()
@@ -771,7 +722,7 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener {
     }
 
 
-    private fun navigateToEitherUpdateOrProfileFragment() {
+    fun navigateToEitherUpdateOrProfileFragment() {
         if (profilePref.oldUserNeedUpdate == true)
             showUpdateProfileDialog()
         else
@@ -818,16 +769,6 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener {
 
     }
 
-
-    private fun checkPhoneNumberWithPassword(phoneNumber: String) {
-        CheckPhoneNumberWithPasswordModel().apply {
-            this.phoneNumber = phoneNumber
-            userType = USER_TYPE
-            authViewModel.checkPhoneNumberWithPassword(this)
-        }
-    }
-
-
     override fun onBackPressed() {
         try {
             super.onBackPressed()
@@ -835,20 +776,6 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener {
             ex.printStackTrace()
         }
 
-    }
-
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-
-        if (requestCode == DRAW_OVER_OTHER_APP_PERMISSION) {
-            restartApplication(this)
-        }
-
-        if (requestCode == NOTIFICATION_ACTIVITY_REQUEST_CODE && resultCode == RESULT_OK) {
-            val result: Boolean? = data?.getBooleanExtra("notification_result", false)
-            if (result == true) SettingsFragment.instance?.removeNotificationIcon()
-        }
     }
 
 
@@ -860,32 +787,11 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener {
     }
 
 
-    fun setToolbarTitle(title: String, fontSize: Float = 20f) {
-        tvCustomToolbarText?.text = title
-        tvCustomToolbarText?.textSize = fontSize
-    }
-
     fun setDelimiterLineVisibility(isVisible : Boolean) {
         line.isVisible = isVisible
     }
 
-    fun showOrHideToolbar(show: Boolean) {
-        appToolbar?.isVisible = show
-    }
 
-    fun showOrHideNotificationButton(isShow: Boolean) {
-        when {
-            isShow -> ibNotification?.visibility = View.VISIBLE
-            else -> ibNotification?.visibility = View.GONE
-        }
-    }
-
-    fun isNotificationNavigationEnabled(isEnabled: Boolean) {
-        when {
-            isEnabled -> ibNotification.isEnabled = true
-            else -> ibNotification.isEnabled = false
-        }
-    }
 
     override fun onDestroy() {
         super.onDestroy()
@@ -922,12 +828,6 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener {
 
     fun navigateToOrderProcessFragment(orderId: String?) {
         NewOrderProcessActivity.start(this@MainActivity, startForResult, orderId)
-
-        /*navController.navigate(R.id.order_process_graph, Bundle().apply {
-
-            putString(EXTRA_ORDER_ID, orderId)
-
-        })*/
     }
 
     fun navigateToMapOrderDetailsFragment(orderId: String, integrationDeliveryFee: Double?) {
@@ -1080,35 +980,8 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener {
         //IssueInvoiceActivity.navigateToPutPriceFragment(startForResult, this, id)
     }
 
-    fun hideNotificationIcon() {
-        ibNotification?.visibility = View.GONE
-    }
 
-    fun showNotificationIcon() {
-        ibNotification?.visibility = View.VISIBLE
-    }
-
-    override fun onRequestPermissionsResult(
-            requestCode: Int,
-            permissions: Array<out String>,
-            grantResults: IntArray
-    ) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        fusedLocation?.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        orderPanelFragment?.onRequestPermissionsResult(requestCode, permissions, grantResults)
-    }
-
-    fun makeCallUs() {
-        if (NetworkingUtils.isNetworkConnected) {
-            callUs?.let { makeCall(this, it) }
-            cacheExpiration?.let { remoteConfig?.fetch(it) }
-            remoteConfig?.activate()
-        } else
-            startActivity(Intent(this, NoInternetConnection::class.java))
-    }
-
-
-    val refreshOrderPanelBroadcast = object : BroadcastReceiver() {
+    private val refreshOrderPanelBroadcast = object : BroadcastReceiver() {
         override fun onReceive(p0: Context?, p1: Intent?) {
             Timber.e("onReceive ${p1?.getIntExtra(EXTRA_ORDER_FILTER, OrdersFilter.NEARBY)}")
             val filter = p1?.getIntExtra(EXTRA_ORDER_FILTER, OrdersFilter.NEARBY)
@@ -1116,14 +989,14 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener {
             fetchOrderQueue(filter)
         }
     }
-    val showDialogRatingBroadcast = object : BroadcastReceiver() {
+    private val showDialogRatingBroadcast = object : BroadcastReceiver() {
         override fun onReceive(p0: Context?, p1: Intent?) {
             Timber.e("onReceive ${p1?.getIntExtra(EXTRA_ORDER_FILTER, OrdersFilter.NEARBY)}")
             val order: OrderModel? = p1?.extras?.get(orderModel) as OrderModel?
             showDialogRating(order)
         }
     }
-    val refreshCurrentOrdersBroadcast = object : BroadcastReceiver() {
+    private val refreshCurrentOrdersBroadcast = object : BroadcastReceiver() {
         override fun onReceive(p0: Context?, p1: Intent?) {
             refreshCurrentOrders()
         }
@@ -1133,7 +1006,7 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener {
         runningOrderVM.refreshRunningOrders()
     }
 
-    fun registerRefreshOrderPanelBroadcast(b: Boolean) {
+    private fun registerRefreshOrderPanelBroadcast(b: Boolean) {
 
         Timber.e("registerRefreshOrderPanelBroadcast $b")
 
@@ -1148,7 +1021,7 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener {
         }
     }
 
-    fun registerCurrentOrdersBroadcast(b: Boolean) {
+    private fun registerCurrentOrdersBroadcast(b: Boolean) {
         Timber.e("registerCurrentOrdersBroadcast $b")
         try {
             if (b)
@@ -1162,14 +1035,6 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener {
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
-    }
-
-    fun getHeaderContainer(): View? {
-        return headerContainer
-    }
-
-    fun getHeaderContent(): View? {
-        return cl_custom_header_main
     }
 
     companion object {

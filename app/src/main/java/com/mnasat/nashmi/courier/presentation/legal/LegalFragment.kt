@@ -9,6 +9,8 @@ import androidx.fragment.app.Fragment
 import base.shgardi.basestructure.utils.openWebViewActivity
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.databinding.FragmentLegalBinding
+import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.fragment_legal.*
 import org.json.JSONObject
@@ -16,7 +18,7 @@ import timber.log.Timber
 import java.util.*
 
 
-class LegalFragment : Fragment(), View.OnClickListener {
+class LegalFragment : CourierBaseBackFragment<FragmentLegalBinding>(), View.OnClickListener {
 
     private var remoteConfig: FirebaseRemoteConfig? = null
     private var driverTerms: String? = null
@@ -74,14 +76,6 @@ class LegalFragment : Fragment(), View.OnClickListener {
     }
 
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        remoteConfig = initFireBaseRemoteConfig()
-        return inflater.inflate(R.layout.fragment_legal, container, false)
-    }
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         parseRemoteConfigStaticUrls()
@@ -109,6 +103,17 @@ class LegalFragment : Fragment(), View.OnClickListener {
                 driverAbout = staticUrlsJsonObject.get(DRIVER_LOCATION_URL_EN).toString()
             }
         }
+    }
+
+    override val title: String?
+        get() = context?.getString(R.string.legal)
+
+    override val layoutRes: Int
+        get() = R.layout.fragment_legal
+
+    override fun initUI(savedInstanceState: Bundle?) {
+        remoteConfig = initFireBaseRemoteConfig()
+
     }
 
 }

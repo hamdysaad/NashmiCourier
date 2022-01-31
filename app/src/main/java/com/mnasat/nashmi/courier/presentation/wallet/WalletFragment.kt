@@ -13,7 +13,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.Window
 import android.widget.Button
-import androidx.activity.addCallback
 import androidx.lifecycle.Observer
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -29,6 +28,7 @@ import com.mnasat.nashmi.courier.domain.models.responses.TransactionHistoryRespo
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
+import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment
 import com.mnasat.nashmi.courier.presentation.dialog.AvailableServicesDialog
 import com.mnasat.nashmi.courier.presentation.wallettransactions.TransactionDetailsActivity
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
@@ -49,24 +49,20 @@ import timber.log.Timber
 import java.net.UnknownHostException
 
 
-class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(),
-    TransactionHistoryAdapter.OnItemClickListener {
+class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(), TransactionHistoryAdapter.OnItemClickListener {
 
 
     private var availableServicesDialog: AvailableServicesDialog? = null
     private lateinit var rvHistory: RecyclerView
     private var adapterHistory: TransactionHistoryAdapter? = null
-    var transactions: MutableList<Any> = mutableListOf()
+    private var transactions: MutableList<Any> = mutableListOf()
     private var isExpanded: Boolean = false
     private var walletValue: Double = 0.0
-    val model by viewModel<WalletViewModel>()
-    var emptyView: View? = null
-    val TAG = WalletFragment::class.java.simpleName
-    lateinit var withdrawOptionsDialog: BottomSheetDialog
-    private lateinit var accountsView: View
-
-    val mainActivityViewModel by viewModel<MainActivityViewModel>()
-    val runningOrderViewModel: RunningOrderViewModel by viewModel()
+    private val model by viewModel<WalletViewModel>()
+    private var emptyView: View? = null
+    private val TAG = WalletFragment::class.java.simpleName
+    private val mainActivityViewModel by viewModel<MainActivityViewModel>()
+    private val runningOrderViewModel: RunningOrderViewModel by viewModel()
 
     val walletVM by sharedViewModel<WalletVM>()
 
@@ -122,14 +118,14 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(),
             displayAllTransactionHistory()
         })
 
-        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
-            if (sliding_layout.panelState == SlidingUpPanelLayout.PanelState.EXPANDED) {
-                sliding_layout.panelState = SlidingUpPanelLayout.PanelState.COLLAPSED
-                return@addCallback
-            }
-            (activity as MainActivity).navController.popBackStack()
-            (activity as MainActivity).navController.navigate(R.id.mainFragment)
-        })
+//        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
+//            if (sliding_layout.panelState == SlidingUpPanelLayout.PanelState.EXPANDED) {
+//                sliding_layout.panelState = SlidingUpPanelLayout.PanelState.COLLAPSED
+//                return@addCallback
+//            }
+//            (activity as MainActivity).navController.popBackStack()
+//            (activity as MainActivity).navController.navigate(R.id.mainFragment)
+//        })
 
 
         sliding_layout.addPanelSlideListener(object : SlidingUpPanelLayout.PanelSlideListener {
@@ -169,30 +165,28 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(),
     }
 
     private fun getRunningOrders() {
-        checkInternetConnection {
-            showDialogLoading()
-            runningOrderViewModel.getRunningOrders()
-        }
+        showDialogLoading()
+        runningOrderViewModel.getRunningOrders()
     }
 
     private fun observeRunningOrders() {
         runningOrderViewModel.runningOrdersLiveData.observe(
-            viewLifecycleOwner,{
-                hideDialogLoading()
-                when (it.status) {
-                    Status.LOADING -> showDialogLoading()
-                    Status.SUCCESS -> {
-                        numberOfOrders = it?.data?.size ?: 0
-                        binding.walletFragment = this@WalletFragment
+            viewLifecycleOwner) {
+            hideDialogLoading()
+            when (it.status) {
+                Status.LOADING -> showDialogLoading()
+                Status.SUCCESS -> {
+                    numberOfOrders = it?.data?.size ?: 0
+                    binding.walletFragment = this@WalletFragment
 
-                    }
-                    else -> ToastUtils.showErrorToast(
+                }
+                else -> ToastUtils.showErrorToast(
                         requireActivity(),
                         it.message ?: getString(R.string.anErrorOccured)
-                    )
-                }
+                )
+            }
 
-            })
+        }
 
         runningOrderViewModel.errorMessage.observe(viewLifecycleOwner, Observer {
             hideDialogLoading()
@@ -330,14 +324,10 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(),
 
     override fun onResume() {
         super.onResume()
-
         try {
             registerBroadcastUpdateWallet()
-
             showDialogLoading()
             updateWallet()
-            (activity as MainActivity).setToolbarTitle(getString(R.string.wallet))
-//            (activity as MainActivity).setMarginBetweenToolbarAndFrag()
         } catch (ex: java.lang.Exception) {
             ex.printStackTrace()
         }
@@ -457,5 +447,8 @@ class WalletFragment : CourierAppBaseAFragment<FragmentWalletBinding>(),
     fun enableWithdraw(): Boolean {
         return walletValue > 0 && numberOfOrders == 0
     }
+
+    override val title: String?
+        get() = context?.getString(R.string.wallet)
 
 }

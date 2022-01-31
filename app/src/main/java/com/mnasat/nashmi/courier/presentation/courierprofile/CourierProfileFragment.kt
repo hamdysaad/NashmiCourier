@@ -6,6 +6,7 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.Observer
+import base.shgardi.basestructure.App_base.toolbar.BackToolbarFragment
 import base.shgardi.basestructure.base.BaseFragment
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
@@ -13,6 +14,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentPersonalProfileNewBinding
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.authentications.ChangePasswordActivity
+import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 import com.mnasat.nashmi.courier.presentation.utiles.setAppViewDirection
 import com.mnasat.nashmi.courier.presentation.utiles.setImage
@@ -21,7 +23,9 @@ import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 
-class CourierProfileFragment : BaseFragment<FragmentPersonalProfileNewBinding>() {
+class CourierProfileFragment : CourierBaseBackFragment<FragmentPersonalProfileNewBinding>() {
+
+
     val profilePref by inject<ProfilePref>()
 
     val viewModel by viewModel<ProfileViewModel>()
@@ -103,22 +107,9 @@ class CourierProfileFragment : BaseFragment<FragmentPersonalProfileNewBinding>()
             gender
     }
 
-    override fun onResume() {
-        super.onResume()
-        (activity as MainActivity).setToolbarTitle(getString(R.string.edit_profile))
-        (activity as MainActivity).setDelimiterLineVisibility(false)
-      //  (activity as MainActivity).showOrHideToolbarButtonsButton(false)
 
-    }
-
-    override fun onDestroy() {
-        super.onDestroy()
-        (activity as MainActivity).setDelimiterLineVisibility(true)
-    }
-
-    fun goBack() {
-        requireActivity().onBackPressed()
-    }
+    override val title: String?
+        get() = context?.getString(R.string.edit_profile)
 
 
 }

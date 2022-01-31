@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.presentation.side_menu
 
-import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -14,7 +13,6 @@ import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.intercom.startIntercom
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentSideMenuBinding
-import com.mnasat.nashmi.courier.databinding.SideMenuItemsBinding
 import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
@@ -22,19 +20,15 @@ import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
 import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
-import com.mnasat.nashmi.courier.presentation.generalwebview.WebViewActivity
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import kotlinx.android.synthetic.main.side_menu_items.*
-import kotlinx.android.synthetic.main.side_menu_items.view.*
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class SideMenuFragment :  CourierAppBaseAFragment<FragmentSideMenuBinding>(){
-    private var mainActivity: MainActivity? = null
 
     // courier data
     val profileViewModel by viewModel<ProfileViewModel>()
@@ -42,17 +36,42 @@ class SideMenuFragment :  CourierAppBaseAFragment<FragmentSideMenuBinding>(){
 
     //change lang
     private val settingViewModel: SettingViewModel by viewModel()
+
     override val layoutRes: Int
         get() = R.layout.fragment_side_menu
-
-
 
     override fun initUI(savedInstanceState: Bundle?) {
         changeLang()
         courierInfo()
         closeArrow()
         selectFragments()
+        initProfile()
     }
+
+    private fun initProfile() {
+        profileViewModel.profileDataLiveData.observe(viewLifecycleOwner){
+            when(it.status){
+                Status.LOADING -> {}
+                Status.SUCCESS -> {
+                    binding.sideMenuProfile = SideMenuProfile(it.data)
+                    binding.ciCourierBorder.setOnClickListener {
+                        ClickUtills.canClick { openEditProfile() }
+                    }
+                }
+                else -> {}
+            }
+        }
+    }
+
+    private fun openEditProfile() {
+
+        val activity = activity
+
+        if(activity is MainActivity)
+            activity.navigateToEitherUpdateOrProfileFragment()
+
+    }
+
 
     private fun changeLang(){
         binding.clChangeLang.setOnClickListener {
@@ -222,17 +241,5 @@ class SideMenuFragment :  CourierAppBaseAFragment<FragmentSideMenuBinding>(){
         }
     }
 
-    override fun onAttach(context: Context) {
-        super.onAttach(context)
-        if(context is  MainActivity)
-            mainActivity = context
-
-        mainActivity?.showOrHideToolbar(false)
-    }
-
-    override fun onDetach() {
-        mainActivity?.showOrHideToolbar(true)
-        super.onDetach()
-    }
 
 }

@@ -44,7 +44,6 @@ class WebViewActivity : BaseActivity(), View.OnClickListener {
 
         ibNotification.visibility = View.GONE
         ibBack.visibility = View.VISIBLE
-        ib_menu_main_fragment.visibility = View.GONE
 
         ibBack.setOnClickListener(this)
 
