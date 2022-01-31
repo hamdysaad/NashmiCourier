@@ -2,6 +2,7 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 <androidx.cardview.widget.CardView
+    android:id="@+id/reward_card"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -53,7 +54,7 @@
             android:textColor="@color/white"
             app:layout_constraintStart_toStartOf="@+id/tv_title"
             app:layout_constraintTop_toBottomOf="@+id/tv_title"
-            android:text="10 SAR" />
+            tools:text="10 SAR" />
 
 
         <androidx.appcompat.widget.AppCompatTextView
@@ -67,7 +68,7 @@
             android:textColor="@color/white"
             app:layout_constraintStart_toStartOf="@+id/reward_price"
             app:layout_constraintTop_toBottomOf="@+id/reward_price"
-            android:text="10 SAR" />
+            tools:text="10 SAR" />
 
 
         <androidx.appcompat.widget.AppCompatTextView
@@ -91,7 +92,7 @@
             android:textColor="@color/white"
             app:layout_constraintStart_toEndOf="@+id/reward_valid_till"
             app:layout_constraintTop_toBottomOf="@+id/reward_time"
-            android:text="25/3/2020" />
+            tools:text="25/3/2020" />
 
 
         <com.google.android.material.progressindicator.CircularProgressIndicator

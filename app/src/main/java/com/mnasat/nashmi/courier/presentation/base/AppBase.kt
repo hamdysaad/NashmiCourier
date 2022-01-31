@@ -67,7 +67,7 @@ open  class AppBase : App() {
         get() = BuildConfig.DEBUG
 
     override fun getModulesList(): List<Module> {
-        return listOf(getCourierAppModule(this), viewModelModule, repoModule, useCaseModule,useCasesModule)
+        return listOf(getCourierAppModule(this), viewModelModule, repoModule,useCasesModule)
     }
 
     override fun getNotificationHandler(): PushNotificationHandler {
