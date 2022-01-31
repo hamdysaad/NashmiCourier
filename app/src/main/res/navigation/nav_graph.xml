@@ -89,5 +89,9 @@
 
     <include app:graph="@navigation/settings_graph" />
     <include app:graph="@navigation/chat_graph" />
+    <fragment
+        android:id="@+id/sideMenuFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.side_menu.SideMenuFragment"
+        tools:layout="@layout/fragment_side_menu"/>
 
 </navigation>
