@@ -4,21 +4,26 @@ import android.os.Bundle
 import android.view.View
 import androidx.navigation.Navigation
 import androidx.viewpager.widget.ViewPager
+import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.utils.ClickUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentMainBinding
 import com.mnasat.nashmi.courier.databinding.MainToolbarBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseTitleToolbarFragment
+import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.ARG_SPECIFIC_MAIN_TAB
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
+import com.mnasat.nashmi.courier.presentation.utiles.setImage
 import kotlinx.android.synthetic.main.fragment_main.*
+import kotlinx.android.synthetic.main.main_toolbar.*
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 
 
 class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
 
 
+    private val profileViewModel by sharedViewModel<ProfileViewModel>()
     private val mainFragmentViewModel by sharedViewModel<MainFragmentViewModel>()
     private val runningOrderViewModel by sharedViewModel<RunningOrderViewModel>()
 
@@ -115,18 +120,20 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
         }
     }
 
-    private fun initToolbar(it: MainToolbarBinding) {
+    private fun initToolbar(toolbarBinging: MainToolbarBinding) {
 
-        it.ibNotification?.setOnClickListener {
 
+        profileViewModel.profileDataLiveData.observe(viewLifecycleOwner){
+            toolbarBinging.profileImageUrl = imageIdentityURL + it.data?.profilePictureUrl
+        }
+
+        toolbarBinging.ibNotification?.setOnClickListener {
             ClickUtils.canClick {
                 activity?.let { it1 -> Navigation.findNavController(it1, R.id.my_nav_host_fragment).navigate(R.id.notificationsFragment, null, navOptions) }
             }
-
         }
 
-
-        it.profileImageIV.setOnClickListener {
+        toolbarBinging.profileImageIV.setOnClickListener {
             activity?.let { it1 -> Navigation.findNavController(it1, R.id.my_nav_host_fragment).navigate(R.id.sideMenuFragment) }
         }
     }

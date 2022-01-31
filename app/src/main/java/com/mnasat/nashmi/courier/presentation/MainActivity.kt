@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.presentation
 
 
-import android.annotation.SuppressLint
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -10,8 +9,6 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.view.Menu
-import android.view.MenuItem
 import android.view.View
 import android.widget.Button
 import android.widget.ImageView
@@ -21,13 +18,10 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.IdRes
 import androidx.annotation.RequiresApi
-import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
-import androidx.core.view.GravityCompat
 import androidx.core.view.isVisible
-import androidx.drawerlayout.widget.DrawerLayout
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
@@ -36,7 +30,6 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
-import androidx.navigation.ui.NavigationUI
 import base.shgardi.basestructure.base.FusedLocation
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
@@ -49,13 +42,11 @@ import base.shgardi.basestructure.domain.entities.OtherSideLocation
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.intercom.logoutFromIntercom
 import base.shgardi.basestructure.intercom.sendTokenToServer
-import base.shgardi.basestructure.intercom.startIntercom
 import base.shgardi.basestructure.presentation.chat.ChatActivity
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.PolygonUtils
 import base.shgardi.basestructure.wallet.WalletVM
 import com.google.android.gms.maps.model.LatLng
-import com.google.android.material.navigation.NavigationView
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.NashmiApplication
@@ -67,7 +58,6 @@ import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProces
 import com.mnasat.nashmi.courier.data.local.prefrences.MultipleOrderPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
-import com.mnasat.nashmi.courier.domain.models.requests.CheckPhoneNumberWithPasswordModel
 import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
@@ -112,6 +102,7 @@ import kotlin.coroutines.CoroutineContext
 
 open class MainActivity : BaseActivity(), CoroutineScope {
 
+    private var callUsHandler: CallHandler? = null
     val courierSignalRService  by inject<CourierSignalRService>()
     val updateDriverLocationSingle  by inject<UpdateDriverLocationSingle>()
     private var fusedLocation: FusedLocation? = null
@@ -232,7 +223,20 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                 }
 
         navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
+
+        initCallUs()
     }
+
+    private fun initCallUs() {
+        callUsHandler = CallHandler(activity = this , phone = callUs )
+        cacheExpiration?.let { remoteConfig?.fetch(it) }
+        remoteConfig?.activate()
+    }
+
+    fun callUs(){
+        callUsHandler?.makeCall()
+    }
+
 
     private fun checkLastUnratedOrder() {
         CheckUnratedOrdersService(this)
@@ -734,39 +738,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         val staticUrlsString = remoteConfig?.getString(STATIC_URLS)
         val staticUrlsJsonObject = staticUrlsString?.let { JSONObject(it) }
         callUs = staticUrlsJsonObject?.get(CALL_US).toString()
-    }
-
-
-
-    private fun updateUi(data: ProfileResponse) {
-        setImage(imageIdentityURL + data.profilePictureUrl, ivProfilePicture!!, applicationContext)
-        setImage(imageIdentityURL + data.profilePictureUrl, ivProfilePictureReviewed!!,applicationContext)
-        tvUserName?.text = data.fullName
-    }
-
-    private fun initIntercom(profile: ProfileResponse) {
-
-        logoutFromIntercom()
-        base.shgardi.basestructure.intercom.registerIntercomUser(
-                "${USER_TYPE}_${profilePref.getUserInfo().phoneNumber}_2"
-        )
-
-        base.shgardi.basestructure.intercom.initIntercomUserData(
-                userId = profilePref.getUserInfo().id.orEmpty(),
-                name = profilePref.getUserInfo().name,
-                email = profile.email,
-                phoneNumber = profile.phoneNumber,
-                orderId = "",
-                userType = USER_TYPE
-        )
-        FCMManager.prepareFCMToken(this@MainActivity) {
-            sendTokenToServer(
-                    application, if (it.contains("fcmTokenProvider"))
-                it.removeSuffix("/fcmTokenProvider_2")
-            else it
-            )
-        }
-
     }
 
     override fun onBackPressed() {

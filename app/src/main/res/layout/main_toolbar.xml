@@ -3,6 +3,11 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <data>
+        <variable
+            name="profileImageUrl"
+            type="String" />
+    </data>
 
     <FrameLayout
         android:id="@+id/headerContainer"
@@ -35,7 +40,7 @@
                 tools:ignore="MissingPrefix,RtlSymmetry" />
 
             <de.hdodenhof.circleimageview.CircleImageView
-                android:id="@+id/ib_menu_main_fragment"
+                android:id="@+id/profileImageIV"
                 android:layout_width="50dp"
                 android:layout_height="50dp"
                 android:layout_marginStart="10dp"
@@ -43,12 +48,17 @@
                 android:layout_marginBottom="5dp"
                 android:background="@color/transparent"
                 android:contentDescription="@null"
-                android:src="@drawable/side_menu_orange"
+                android:src="@drawable/ic_avatar_person"
                 android:visibility="visible"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                tools:ignore="MissingPrefix,RtlSymmetry" />
+                tools:ignore="MissingPrefix,RtlSymmetry"
+                app:imageUrl="@{profileImageUrl}"
+                app:placeholder="@{@drawable/ic_avatar_person}"
+                app:error="@{@drawable/ic_avatar_person}"
+                app:isProgress="@{false}"
+                />
 
 
             <androidx.appcompat.widget.AppCompatImageButton
