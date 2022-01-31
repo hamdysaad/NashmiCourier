@@ -5,6 +5,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
+import androidx.fragment.app.FragmentManager
 import androidx.lifecycle.Observer
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.base.authentication.ProfilePref
@@ -17,6 +18,7 @@ import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.bankaccountlist.BankAccountsFragment
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
 import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
@@ -140,6 +142,10 @@ class SideMenuFragment :  CourierAppBaseAFragment<FragmentSideMenuBinding>(){
                 }
                 binding.flFrag.tvSideBankAcc.setOnClickListener {
                     findNavController().navigate(R.id.bankAccountsFragment)
+//                    val bankAccountsFragment = BankAccountsFragment()
+//                    val sideMenuFragment = SideMenuFragment()
+//                    val fragmentManager: FragmentManager = requireActivity().supportFragmentManager
+//                    fragmentManager.beginTransaction().replace(R.id.cl_close,bankAccountsFragment).addToBackStack(null).commit()
                 }
                 binding.flFrag.tvBankTutorial.setOnClickListener {
                     when {

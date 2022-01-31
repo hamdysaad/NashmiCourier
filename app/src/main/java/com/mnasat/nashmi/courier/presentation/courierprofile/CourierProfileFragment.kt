@@ -10,6 +10,7 @@ import base.shgardi.basestructure.App_base.toolbar.BackToolbarFragment
 import base.shgardi.basestructure.base.BaseFragment
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.image_url.imageIdentityURL
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentPersonalProfileNewBinding
 import com.mnasat.nashmi.courier.presentation.MainActivity
@@ -84,9 +85,9 @@ class CourierProfileFragment : CourierBaseBackFragment<FragmentPersonalProfileNe
         binding.tvIdNumber.text = user.nationalId
         binding.tvLicenceNo.text = user.licenseNumber
         binding.tvGenderType.text = user.gender?.let { getTranslatedGender(it) }
-        setImage(user.profilePictureUrl, binding.ivProfilePicture, requireContext())
+        setImage(imageIdentityURL + user.profilePictureUrl, binding.ivProfilePicture, requireContext())
 
-      //  binding.tvPhoneNumberChange.text = user.phoneNumber
+        binding.tvPhoneNumberChange.text = user.phoneNumber
     }
 
     val startForResult =
