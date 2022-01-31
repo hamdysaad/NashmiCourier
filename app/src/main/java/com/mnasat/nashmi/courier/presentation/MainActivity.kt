@@ -231,6 +231,9 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener {
 
         addObserve()
 
+        setImage(imageIdentityURL + profilePref.getUserInfo().profilePictureUrl
+        ,ib_menu_main_fragment,this)
+
         ib_menu_main_fragment.setOnClickListener(this)
         ibNotification.setOnClickListener(this)
         ibBack.setOnClickListener(this)
