@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.DecelerateInterpolator
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItem
@@ -21,13 +22,14 @@ class CourierRewardAdapter(val context:Context) : RecyclerView.Adapter<CourierRe
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
 
-
         val rewardItem = rewardList?.get(position)
-        holder.itemView.reward_card.setCardBackgroundColor(rewardItem?.backGroundColor?: R.color.reward_blue)
+        holder.itemView.reward_card.setCardBackgroundColor(ContextCompat.getColor(context,rewardItem?.backGroundColor?:R.color.deimed_orange))
         holder.itemView.reward_price.text = rewardItem?.amount.toString().plus(" ").plus(context.getString(R.string.sar))
         holder.itemView.reward_time.text = rewardItem?.rewardsTime
-        holder.itemView.reward_time.text = rewardItem?.rewardsDate
-        holder.itemView.reward_time.text = rewardItem?.rewardsDate
+        holder.itemView.reward_valid_till_date.text = rewardItem?.rewardsDate
+        holder.itemView.tv_title.text = context.getString(rewardItem?.rewardTitleText?: R.string.welcome_reward)
+        holder.itemView.order_progress_percentage.text = rewardItem?.rewardProgressValue.toString().plus("%")
+        holder.itemView.reward_completed_orders.text = String.format(context.getString(R.string.completed_order),rewardItem?.achievedOrderCount,rewardItem?.orderCountPerDay)
 
         setRewardProgress(holder,rewardItem)
     }
@@ -37,10 +39,11 @@ class CourierRewardAdapter(val context:Context) : RecyclerView.Adapter<CourierRe
         anime.duration = 800
         anime.interpolator =  DecelerateInterpolator()
         anime.start()
+
     }
 
     override fun getItemCount(): Int {
-        return 3
+        return rewardList?.size ?: 0
     }
 
     fun updateData(data : List<CourierRewardItem> ){

@@ -534,12 +534,13 @@ Ask the customer to confirm receiving the order</string>
     <string name="shgardi_partner_txt">Shgardi Partner</string>
     <string name="_store">Store</string>
     <string name="welcome_reward">Welcome Reward</string>
+    <string name="daily_reward">Daily Reward</string>
     <string name="more_info">More info</string>
     <string name="rewards">Rewards</string>
     <string name="welcome_reward_popup">Welcome to Shgardi Reward Program</string>
     <string name="order_reward_message_title">Complete  %1$s Orders within day And win %2$d SAR every day</string>
     <string name="order_reward_message_body">Awards program when tou complete  %1$s Orders within one day And you will get an award</string>
     <string name="reward_congratulations">Congratulations, the transaction will be completed shortly</string>
-
+    <string name="completed_order">Completed \n %1$s / %2$s </string>
 </resources>
 

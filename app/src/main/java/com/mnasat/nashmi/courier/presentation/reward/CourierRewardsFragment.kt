@@ -9,6 +9,8 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentCourierRewardBinding
 import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItem
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
+import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.extractDateToNewFormat
+import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTimeOnly
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class CourierRewardsFragment : BaseFragment() {
@@ -16,7 +18,7 @@ class CourierRewardsFragment : BaseFragment() {
     private lateinit var rewardBinding : FragmentCourierRewardBinding
     private  var rewardsAdapter : CourierRewardAdapter?= null
 
-    private val rewardViewModel : RewardViewModel by viewModel<RewardViewModel>()
+    private val rewardViewModel : RewardViewModel by viewModel()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -27,6 +29,7 @@ class CourierRewardsFragment : BaseFragment() {
         rewardsAdapter = CourierRewardAdapter(requireContext())
         rewardBinding.rvRewards.adapter = rewardsAdapter
 
+        rewardViewModel.getRewardsList()
         observeOnData()
        // RewardCompleteDialog.showDialog(requireContext())
        // RewardFoundDialog.showDialog(requireContext())
@@ -39,7 +42,7 @@ class CourierRewardsFragment : BaseFragment() {
             when(it.status){
                 Status.SUCCESS->{
                     hideDialogLoading()
-                    setUpUiLogic(it.data)
+                    it.data?.let { it1 -> rewardsAdapter?.updateData(it1) }
                 }
 
                 Status.ERROR->{
@@ -51,9 +54,5 @@ class CourierRewardsFragment : BaseFragment() {
         })
     }
 
-    private fun setUpUiLogic(data: List<CourierRewardItem>?) {
-        data?.map {
-            it.backGroundColor = if (it.status == RewardStatues.EXPIRED.value ) R.color.dim_gray_2 else R.color.white_smoke2
-        }
-    }
+
 }

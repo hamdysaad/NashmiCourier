@@ -23,6 +23,7 @@ data class CourierRewardItem(
     @SerializedName("status") var status: Int? = null,
     @SerializedName("validPeriod") var validPeriod: Int? = null,
     var backGroundColor: Int? = null,
+    var rewardTitleText: Int? = null,
     var rewardProgressValue: Int? = null,
     var rewardsTime: String? = null,
     var progressPercentage: Int? = null

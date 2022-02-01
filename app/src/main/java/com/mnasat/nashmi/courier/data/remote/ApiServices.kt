@@ -265,8 +265,10 @@ interface ApiServices {
     ): Deferred<Response<GetUserReviewsResponse?>>
 
 
+    @GET(ApiUrlsConstants.LOYALITY_URL.plus(ApiUrlsConstants.GET_REWARD_LIST))
     fun getCourierRewardsAsync(): Deferred<Response<GetRewardsListResponse?>>
 
+    @GET(ApiUrlsConstants.LOYALITY_URL.plus(ApiUrlsConstants.GET_REWARD_LIST))
     fun getCourierRewardProgressAsync(): Deferred<Response<GetRewardProgressResponse?>>
 
 }
