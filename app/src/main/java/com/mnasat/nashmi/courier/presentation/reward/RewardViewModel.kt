@@ -79,12 +79,16 @@ class RewardViewModel(val rewardsUseCase: GetCourierRewards,val rewardProgress: 
         }
     }
 
-    private fun getFakeList() :List<CourierRewardItem>{
+     fun getFakeList() :List<CourierRewardItem>{
        return listOf(
            CourierRewardItem("3fa85f64-5717-4562-b3fc-2c963f66afa6", "2022-01-31T12:08:35.852Z",20f,5,3,2,1),
            CourierRewardItem("3fa85f64-5717-4562-b3fc-2c963f66afa4", "2022-02-05T12:10:35.852Z",10f,5,2,1,2),
            CourierRewardItem("3fa85f64-5717-4562-b3fc-2c963f66afa7", "2022-02-06T12:06:35.852Z",50f,5,1,3,2)
        )
+    }
+
+    private fun setUpUiModel(){
+
     }
 
 }
