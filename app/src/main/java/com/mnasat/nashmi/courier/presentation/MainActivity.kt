@@ -40,8 +40,6 @@ import base.shgardi.basestructure.data_layer.Status.*
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.domain.entities.OtherSideLocation
 import base.shgardi.basestructure.image_url.imageIdentityURL
-import base.shgardi.basestructure.intercom.logoutFromIntercom
-import base.shgardi.basestructure.intercom.sendTokenToServer
 import base.shgardi.basestructure.presentation.chat.ChatActivity
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.PolygonUtils
@@ -653,29 +651,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             rateDialog?.dismissRateDialog()
         }
     }
-
-
-    /*override fun onClick(v: View?) {
-        when (v) {
-            ib_menu_main_fragment -> {
-                if (drawerLayout.isDrawerOpen(GravityCompat.START))
-                    drawerLayout.closeDrawer(GravityCompat.START)
-                else {
-                    drawerLayout.openDrawer(GravityCompat.START)
-                }
-            }
-            ibNotification -> {
-                    Navigation.findNavController(this, R.id.my_nav_host_fragment)
-                            .navigate(R.id.notificationsFragment, null, navOptions)
-            }
-            ibReward-> {
-                Navigation.findNavController(this, R.id.my_nav_host_fragment)
-                    .navigate(R.id.courierRewards, null, navOptions)
-            }
-            ibBack -> onBackPressed()
-
-        }
-    }*/
 
 
     override fun onPause() {

@@ -13,6 +13,7 @@ import com.mnasat.nashmi.courier.presentation.base.CourierBaseTitleToolbarFragme
 import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.ARG_SPECIFIC_MAIN_TAB
+import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 import com.mnasat.nashmi.courier.presentation.utiles.setImage
 import kotlinx.android.synthetic.main.fragment_main.*
@@ -122,6 +123,12 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
 
     private fun initToolbar(toolbarBinging: MainToolbarBinding) {
 
+
+        toolbarBinging.ibReward.setOnClickListener {
+            ClickUtills.canClick {
+                activity?.let { it1 -> Navigation.findNavController(it1, R.id.my_nav_host_fragment).navigate(R.id.notificationsFragment, null, navOptions) }
+            }
+        }
 
         profileViewModel.profileDataLiveData.observe(viewLifecycleOwner){
             toolbarBinging.profileImageUrl = imageIdentityURL + it.data?.profilePictureUrl
