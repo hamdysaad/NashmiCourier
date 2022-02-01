@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+<androidx.cardview.widget.CardView
+    android:id="@+id/reward_card"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="10dp"
+    android:layout_marginBottom="15dp"
+    app:cardBackgroundColor="@color/reward_blue"
+    app:cardCornerRadius="10dp">
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="10dp">
+
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tv_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/welcome_reward"
+            android:textColor="@color/white"
+            android:textSize="20sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/more_info"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:rotation="45"
+            android:src="@drawable/reward_price_filled"
+            android:text="@string/more_info"
+            android:textColor="@color/color_orange1"
+            android:tint="@color/ash_grey"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/reward_price"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"
+            android:drawableStart="@drawable/reward_price_filled"
+            android:drawablePadding="5dp"
+            android:drawableTint="@color/white"
+            android:textColor="@color/white"
+            app:layout_constraintStart_toStartOf="@+id/tv_title"
+            app:layout_constraintTop_toBottomOf="@+id/tv_title"
+            tools:text="10 SAR" />
+
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/reward_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:drawableStart="@drawable/reward_time_filled"
+            android:drawablePadding="5dp"
+            android:drawableTint="@color/white"
+            android:textColor="@color/white"
+            app:layout_constraintStart_toStartOf="@+id/reward_price"
+            app:layout_constraintTop_toBottomOf="@+id/reward_price"
+            tools:text="10 SAR" />
+
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/reward_valid_till"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:drawablePadding="5dp"
+            android:textColor="@color/white"
+            app:layout_constraintStart_toStartOf="@+id/reward_time"
+            app:layout_constraintTop_toBottomOf="@+id/reward_time"
+            android:text="Valid to : " />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/reward_valid_till_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:drawablePadding="5dp"
+            android:textStyle="bold"
+            android:textColor="@color/white"
+            app:layout_constraintStart_toEndOf="@+id/reward_valid_till"
+            app:layout_constraintTop_toBottomOf="@+id/reward_time"
+            tools:text="25/3/2020" />
+
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:id="@+id/orders_progress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            tools:progress="65"
+            app:indicatorColor="@color/color_orange1"
+            app:indicatorSize="100dp"
+            android:animateLayoutChanges="true"
+            app:indeterminateAnimationType="disjoint"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:trackColor="@color/white" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="@+id/orders_progress"
+            app:layout_constraintEnd_toEndOf="@+id/orders_progress"
+            app:layout_constraintStart_toStartOf="@+id/orders_progress"
+            app:layout_constraintTop_toTopOf="@+id/orders_progress">
+
+            <androidx.appcompat.widget.AppCompatCheckedTextView
+                android:id="@+id/order_progress_percentage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:foregroundGravity="center"
+                android:gravity="center"
+                android:text="65% "
+                android:textColor="@color/white" />
+
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:gravity="center"
+                android:text="completed  &#xA; 2/3 "
+                android:textColor="@color/white"
+                app:layout_constraintEnd_toEndOf="@+id/orders_progress"
+                app:layout_constraintStart_toStartOf="@+id/orders_progress"
+                app:layout_constraintTop_toBottomOf="@+id/order_progress_percentage" />
+
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.cardview.widget.CardView>
+</layout>

@@ -14,6 +14,7 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.Observer
 import androidx.lifecycle.asLiveData
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
+import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.data_layer.Status
 import com.google.gson.Gson
 import com.google.gson.JsonObject
@@ -28,6 +29,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.presentation.utiles.goToWhatsappIfNotInContacts
 import com.mnasat.nashmi.courier.presentation.utiles.makeCall
 import kotlinx.android.synthetic.main.fragment_running_orders.*
+import kotlinx.android.synthetic.main.main_reward_item.*
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import timber.log.Timber
@@ -65,6 +67,13 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
         initAdapter()
         addObservers()
         initSwipeToRefresh()
+        initClickListener()
+    }
+
+    private fun initClickListener() {
+        more_info.setOnClickListener {
+            findNavController().navigate(R.id.courierRewards)
+        }
     }
 
     private fun initSwipeToRefresh() {
@@ -139,7 +148,7 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
 
     private fun displayNoRunningOrders(isNoOrders: Boolean) {
         layoutNoRunningOrders?.isVisible = isNoOrders
-        rvRunningOrders?.isVisible = !isNoOrders
+        orders_containers?.isVisible = !isNoOrders
     }
 
     private fun initAdapter() {

@@ -1,0 +1,11 @@
+<component name="libraryTable">
+  <library name="Gradle: com.github.shgardi:shgardibase:v5.5.1@aar">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/../Sdk/caches/transforms-2/files-2.1/b89145fa515c72dafc4cdc5c1b8b660b/jetified-shgardibase-v5.5.1/jars/classes.jar!/" />
+      <root url="file://$PROJECT_DIR$/../Sdk/caches/transforms-2/files-2.1/b89145fa515c72dafc4cdc5c1b8b660b/jetified-shgardibase-v5.5.1/res" />
+      <root url="file://$PROJECT_DIR$/../Sdk/caches/transforms-2/files-2.1/b89145fa515c72dafc4cdc5c1b8b660b/jetified-shgardibase-v5.5.1/AndroidManifest.xml" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

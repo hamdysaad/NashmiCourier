@@ -655,6 +655,28 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     }
 
 
+    /*override fun onClick(v: View?) {
+        when (v) {
+            ib_menu_main_fragment -> {
+                if (drawerLayout.isDrawerOpen(GravityCompat.START))
+                    drawerLayout.closeDrawer(GravityCompat.START)
+                else {
+                    drawerLayout.openDrawer(GravityCompat.START)
+                }
+            }
+            ibNotification -> {
+                    Navigation.findNavController(this, R.id.my_nav_host_fragment)
+                            .navigate(R.id.notificationsFragment, null, navOptions)
+            }
+            ibReward-> {
+                Navigation.findNavController(this, R.id.my_nav_host_fragment)
+                    .navigate(R.id.courierRewards, null, navOptions)
+            }
+            ibBack -> onBackPressed()
+
+        }
+    }*/
+
 
     override fun onPause() {
         super.onPause()

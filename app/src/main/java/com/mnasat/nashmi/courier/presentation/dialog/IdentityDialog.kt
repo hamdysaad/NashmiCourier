@@ -33,6 +33,7 @@ class IdentityDialog : KoinComponent {
     val profilePref by inject<ProfilePref>()
 
     init {
+
     }
 
     fun showDialog(activity: Activity, isActive: Boolean) {
