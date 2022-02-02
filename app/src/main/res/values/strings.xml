@@ -209,7 +209,7 @@
     <string name="video_tutorial">Video tutorial</string>
     <string name="swipe_to_cancel">Swipe to cancel</string>
     <string name="hold_to_record">Hold to record</string>
-    <string name="request_compensation">Request Compensation</string>
+    <string name="request_compensation">Compensation Request</string>
     <string name="compensation">Compensation</string>
     <string name="add_request">Add Request</string>
     <string name="no_compensation_requests">your orders numbers does not match with application policy</string>
@@ -536,6 +536,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="money">Financial transactions</string>
     <string name="_support">Support</string>
     <string name="side_support">Support</string>
+
 
 </resources>
 
