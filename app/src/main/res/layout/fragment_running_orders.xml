@@ -13,7 +13,7 @@
         android:layout_height="match_parent">
 
 
-        <com.mlsdev.animatedrv.AnimatedRecyclerView
+        <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvRunningOrders"
             android:layout_width="match_parent"
             android:layout_height="0dp"
@@ -21,16 +21,12 @@
             android:padding="5dp"
             android:background="@color/white_smoke2"
             android:visibility="visible"
-            app:animationDuration="600"
-            app:layoutAnimation="@anim/layout_animation_from_bottom"
-            app:layoutManagerOrientation="vertical"
-            app:layoutManagerReverse="false"
-            app:layoutManagerType="linear"
             app:layout_constraintTop_toTopOf="parent"
             tools:itemCount="3"
             app:layout_constraintBottom_toBottomOf="parent"
             android:layout_marginBottom="20dp"
-            tools:listitem="@layout/item_running_oder" />
+            tools:listitem="@layout/item_running_oder"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
 
         <include
             android:id="@+id/layoutNoRunningOrders"

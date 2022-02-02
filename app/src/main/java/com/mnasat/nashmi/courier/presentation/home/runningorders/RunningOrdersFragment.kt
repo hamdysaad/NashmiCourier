@@ -51,9 +51,7 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        runningOrderViewModel.getRunningOrders()
-        startForResult =
-            registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        startForResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
                 getRunningOrders()
             }
         return inflater.inflate(R.layout.fragment_running_orders, container, false)
@@ -89,7 +87,7 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
             getRunningOrders()
         })
         runningOrderViewModel.courierSignalRService.orderStatusUpdated.asLiveData().observe(viewLifecycleOwner, Observer {
-            runningOrderViewModel.getRunningOrders()
+           getRunningOrders()
         })
 
         runningOrderViewModel.courierSignalRService.orderedCanceled.asLiveData().observe(viewLifecycleOwner, Observer {
@@ -151,9 +149,8 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
                 viewLifecycleOwner,
                 this
             )
-            val rvRecent = rvRunningOrders as AnimatedRecyclerView
+            val rvRecent = rvRunningOrders
             rvRecent.adapter = adapter
-            rvRecent.scheduleLayoutAnimation()
         } catch (e: Exception) {
 
         }
