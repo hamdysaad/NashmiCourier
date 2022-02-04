@@ -1,13 +1,10 @@
 package com.mnasat.nashmi.courier.presentation.reward
 
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.ViewModel
 import base.shgardi.basestructure.data_layer.DataLayerError
 import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLayer
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.clean.domain.useCases.reating.GetUserReviewsUseCase
 import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItem
 import com.mnasat.nashmi.courier.domain.models.responses.GetRewardProgressResponse
 import com.mnasat.nashmi.courier.domain.models.responses.GetRewardsListResponse
@@ -15,9 +12,10 @@ import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewardProgres
 import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewards
 import com.mnasat.nashmi.courier.presentation.base.BaseViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
+import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.convertDateToHour
+import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.convertDateToHourWithoutMilliSecond
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTimeOnly
 import kotlinx.coroutines.Deferred
-import org.json.JSONObject
 import retrofit2.Response
 
 class RewardViewModel(
@@ -27,11 +25,8 @@ class RewardViewModel(
 
 
     val rewardsListLiveData = MutableLiveData<Resource<List<CourierRewardItem>>>()
-    val rewardProgressLiveData = MutableLiveData<Resource<CourierRewardItem>>()
+    val rewardProgressLiveData = MutableLiveData<CourierRewardItem>()
 
-    init {
-        getRewardsList()
-    }
 
     fun getRewardsList() {
         rewardsListLiveData.postValue(Resource.loading(null))
@@ -71,10 +66,10 @@ class RewardViewModel(
             }
 
             override fun onFetchSuccess(response: GetRewardProgressResponse?) {
-                if (response != null)
-                    rewardProgressLiveData.postValue(Resource.success(getFakeList()[0]))
+                if (response?.response == null)
+                    rewardProgressLiveData.postValue(setUpItem(getFakeList()[0]))
                 else
-                    rewardProgressLiveData.postValue(Resource.success(response))
+                    rewardProgressLiveData.postValue(setUpItem(response.response))
             }
 
             override fun onFetchErrorFromBody(errorBody: String?): String? {
@@ -118,20 +113,25 @@ class RewardViewModel(
 
     private fun setUpUiLogic(data: List<CourierRewardItem>?) {
         data?.map {
-            it.apply {
-                backGroundColor = if (it.status == RewardStatues.IN_PROGRESS.value) {
-                    if (it.policyTypeId == RewardTypes.WELCOME.value) R.color.deimed_orange
-                    else R.color.reward_blue
-                } else R.color.deimed_gray
-                rewardTitleText =
-                    if (it.policyTypeId == RewardTypes.WELCOME.value) R.string.welcome_reward else R.string.daily_reward
-                rewardProgressValue =
-                    ((it.achievedOrderCount!!.toDouble() / it.orderCountPerDay!!.toDouble()) * 100).toInt()
-                rewardsTime = it.rewardsDate?.toTimeOnly()
-                rewardsDate = rewardsDate?.let { it1 -> DateUtils.extractDateToNewFormat(it1) }
-            }
+            setUpItem(it)
         }
         data?.let { rewardsListLiveData.postValue(Resource.success(data)) }
+    }
+
+    private fun setUpItem(courierRewardItem: CourierRewardItem?): CourierRewardItem? {
+        courierRewardItem?.apply {
+            backGroundColor = if (courierRewardItem.status == RewardStatues.IN_PROGRESS.value) {
+                if (courierRewardItem.policyTypeId == RewardTypes.WELCOME.value) R.color.deimed_orange
+                else R.color.reward_blue
+            } else R.color.deimed_gray
+            rewardTitleText =
+                if (courierRewardItem.policyTypeId == RewardTypes.WELCOME.value) R.string.welcome_reward else R.string.daily_reward
+            rewardProgressValue =
+                ((courierRewardItem.achievedOrderCount!!.toDouble() / courierRewardItem.orderCountPerDay!!.toDouble()) * 100).toInt()
+            rewardsTime = courierRewardItem.rewardsDate?.let { convertDateToHourWithoutMilliSecond(it) }
+            rewardsDate = rewardsDate?.let { it1 -> DateUtils.extractDateToNewFormatWithoutMilliSecond(it1) }
+        }
+        return courierRewardItem
     }
 
 }

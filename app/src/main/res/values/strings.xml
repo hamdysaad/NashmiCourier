@@ -540,7 +540,9 @@ Ask the customer to confirm receiving the order</string>
     <string name="welcome_reward_popup">Welcome to Shgardi Reward Program</string>
     <string name="order_reward_message_title">Complete  %1$s Orders within day And win %2$d SAR every day</string>
     <string name="order_reward_message_body">Awards program when tou complete  %1$s Orders within one day And you will get an award</string>
-    <string name="reward_congratulations">Congratulations, the transaction will be completed shortly</string>
+    <string name="reward_congratulations">Congratulations \n  the transaction will be completed shortly</string>
     <string name="completed_order">Completed \n %1$s / %2$s </string>
+    <string name="completed_reward_order_progress">Completed : %1$s / %2$s </string>
+    <string name="valid_to">Valid to : </string>
 </resources>
 
