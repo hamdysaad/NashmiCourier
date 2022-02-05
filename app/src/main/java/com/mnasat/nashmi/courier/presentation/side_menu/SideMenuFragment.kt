@@ -188,6 +188,11 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
     private fun initMenuItems() {
 
+        GeneralConfig.instance?.compensationFeature?.let {
+            binding.flFrag.sideRequest.visibility  = if(it) View.VISIBLE else View.GONE
+            binding.flFrag.tvSideRequest.visibility  = if(it) View.VISIBLE else View.GONE
+        }
+
 
         if (isFinanceCollapsed.not()) {
             expandFinance()
