@@ -133,6 +133,8 @@
   <color name="order_type_color_store">#1afedb80</color>
   <color name="order_type_color_food">#1afedb80</color>
   <color name="order_type_color_service">#1aae6b98</color>
+  <color name="deimed_orange">#feaa7d</color>
+  <color name="deimed_gray">#ffc4c4c4</color>
 
 </resources>
 

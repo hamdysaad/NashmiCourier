@@ -6,6 +6,7 @@ import base.shgardi.basestructure.data_layer.DataLayerError
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLayer
+import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.domain.useCases.reating.GetUserReviewsUseCase
 import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItem
 import com.mnasat.nashmi.courier.domain.models.responses.GetRewardProgressResponse
@@ -13,11 +14,16 @@ import com.mnasat.nashmi.courier.domain.models.responses.GetRewardsListResponse
 import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewardProgress
 import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewards
 import com.mnasat.nashmi.courier.presentation.base.BaseViewModel
+import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
+import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTimeOnly
 import kotlinx.coroutines.Deferred
 import org.json.JSONObject
 import retrofit2.Response
 
-class RewardViewModel(val rewardsUseCase: GetCourierRewards,val rewardProgress: GetCourierRewardProgress) : BaseViewModel() {
+class RewardViewModel(
+    val rewardsUseCase: GetCourierRewards,
+    val rewardProgress: GetCourierRewardProgress
+) : BaseViewModel() {
 
 
     val rewardsListLiveData = MutableLiveData<Resource<List<CourierRewardItem>>>()
@@ -27,9 +33,9 @@ class RewardViewModel(val rewardsUseCase: GetCourierRewards,val rewardProgress: 
         getRewardsList()
     }
 
-    private fun getRewardsList(){
-
-        object :CallDeferedDataLayer<GetRewardsListResponse?>(){
+    fun getRewardsList() {
+        rewardsListLiveData.postValue(Resource.loading(null))
+        object : CallDeferedDataLayer<GetRewardsListResponse?>() {
             override fun fetchData(): Deferred<Response<GetRewardsListResponse?>> {
                 return rewardsUseCase.invoke()
             }
@@ -40,10 +46,9 @@ class RewardViewModel(val rewardsUseCase: GetCourierRewards,val rewardProgress: 
 
             override fun onFetchSuccess(response: GetRewardsListResponse?) {
                 if (response?.response?.isEmpty() == true)
-                rewardsListLiveData.postValue(Resource.success(getFakeList()))
-
+                    setUpUiLogic(getFakeList())
                 else
-                rewardsListLiveData.postValue(Resource.success(response?.response))
+                    setUpUiLogic(response?.response)
             }
 
             override fun onFetchErrorFromBody(errorBody: String?): String? {
@@ -54,9 +59,9 @@ class RewardViewModel(val rewardsUseCase: GetCourierRewards,val rewardProgress: 
     }
 
 
-    private fun getRewardProgress(){
+     fun getRewardProgress() {
 
-        object :CallDeferedDataLayer<GetRewardProgressResponse?>(){
+        object : CallDeferedDataLayer<GetRewardProgressResponse?>() {
             override fun fetchData(): Deferred<Response<GetRewardProgressResponse?>> {
                 return rewardProgress.invoke()
             }
@@ -66,7 +71,7 @@ class RewardViewModel(val rewardsUseCase: GetCourierRewards,val rewardProgress: 
             }
 
             override fun onFetchSuccess(response: GetRewardProgressResponse?) {
-                if (response!= null)
+                if (response != null)
                     rewardProgressLiveData.postValue(Resource.success(getFakeList()[0]))
                 else
                     rewardProgressLiveData.postValue(Resource.success(response))
@@ -79,16 +84,54 @@ class RewardViewModel(val rewardsUseCase: GetCourierRewards,val rewardProgress: 
         }
     }
 
-     fun getFakeList() :List<CourierRewardItem>{
-       return listOf(
-           CourierRewardItem("3fa85f64-5717-4562-b3fc-2c963f66afa6", "2022-01-31T12:08:35.852Z",20f,5,3,2,1),
-           CourierRewardItem("3fa85f64-5717-4562-b3fc-2c963f66afa4", "2022-02-05T12:10:35.852Z",10f,5,2,1,2),
-           CourierRewardItem("3fa85f64-5717-4562-b3fc-2c963f66afa7", "2022-02-06T12:06:35.852Z",50f,5,1,3,2)
-       )
+    fun getFakeList(): List<CourierRewardItem> {
+        return listOf(
+            CourierRewardItem(
+                "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                "2022-01-31T12:08:35.852Z",
+                20f,
+                5,
+                3,
+                1,
+                1
+            ),
+            CourierRewardItem(
+                "3fa85f64-5717-4562-b3fc-2c963f66afa4",
+                "2022-02-05T12:10:35.852Z",
+                10f,
+                5,
+                2,
+                2,
+                1
+            ),
+            CourierRewardItem(
+                "3fa85f64-5717-4562-b3fc-2c963f66afa7",
+                "2022-02-06T12:06:35.852Z",
+                50f,
+                5,
+                1,
+                3,
+                2
+            )
+        )
     }
 
-    private fun setUpUiModel(){
-
+    private fun setUpUiLogic(data: List<CourierRewardItem>?) {
+        data?.map {
+            it.apply {
+                backGroundColor = if (it.status == RewardStatues.IN_PROGRESS.value) {
+                    if (it.policyTypeId == RewardTypes.WELCOME.value) R.color.deimed_orange
+                    else R.color.reward_blue
+                } else R.color.deimed_gray
+                rewardTitleText =
+                    if (it.policyTypeId == RewardTypes.WELCOME.value) R.string.welcome_reward else R.string.daily_reward
+                rewardProgressValue =
+                    ((it.achievedOrderCount!!.toDouble() / it.orderCountPerDay!!.toDouble()) * 100).toInt()
+                rewardsTime = it.rewardsDate?.toTimeOnly()
+                rewardsDate = rewardsDate?.let { it1 -> DateUtils.extractDateToNewFormat(it1) }
+            }
+        }
+        data?.let { rewardsListLiveData.postValue(Resource.success(data)) }
     }
 
 }
