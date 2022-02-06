@@ -9,7 +9,9 @@ import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import base.shgardi.basestructure.App_base.toolbar.BackToolbarActivity
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.databinding.WebviewPolicyBinding
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import kotlinx.android.synthetic.main.main_toolbar.*
 import kotlinx.android.synthetic.main.webview_policy.*
@@ -22,30 +24,31 @@ import timber.log.Timber
  *        String TiTle
  */
 
-class WebViewActivity : BaseActivity(), View.OnClickListener {
-    override fun onClick(v: View?) {
-        when (v?.id) {
-            R.id.ibBack -> finish()
+class WebViewActivity : BackToolbarActivity<WebviewPolicyBinding>() {
+
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return when (item.itemId) {
+            android.R.id.home -> {
+                onBackPressed()
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
         }
     }
 
-    @SuppressLint("SetJavaScriptEnabled")
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContentView(R.layout.webview_policy)
+    override val layoutRes: Int
+        get() = R.layout.webview_policy
 
+    override fun initUI(savedInstanceState: Bundle?) {
         showDialogLoading()
         //get data from previous activity url and title
         val url: String? = intent.getStringExtra("URL")
         val title: String? = intent.getStringExtra("TITLE")
 
         //set title
-        tvCustomToolbarText.text = title
+        this.title = title
 
-        ibNotification.visibility = View.GONE
-        ibBack.visibility = View.VISIBLE
-
-        ibBack.setOnClickListener(this)
 
         wv_policy.settings.javaScriptEnabled = true
         wv_policy.settings.allowFileAccess = false
@@ -62,24 +65,13 @@ class WebViewActivity : BaseActivity(), View.OnClickListener {
             }
 
             override fun onReceivedError(
-                view: WebView?,
-                request: WebResourceRequest?,
-                error: WebResourceError?
+                    view: WebView?,
+                    request: WebResourceRequest?,
+                    error: WebResourceError?
             ) {
                 super.onReceivedError(view, request, error)
                 Timber.d(error.toString())
             }
-        }
-
-    }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        return when (item.itemId) {
-            android.R.id.home -> {
-                onBackPressed()
-                true
-            }
-            else -> super.onOptionsItemSelected(item)
         }
     }
 
