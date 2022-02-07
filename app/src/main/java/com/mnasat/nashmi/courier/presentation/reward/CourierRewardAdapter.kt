@@ -26,10 +26,16 @@ class CourierRewardAdapter(val context:Context) : RecyclerView.Adapter<CourierRe
         holder.itemView.reward_card.setCardBackgroundColor(ContextCompat.getColor(context,rewardItem?.backGroundColor?:R.color.deimed_orange))
         holder.itemView.reward_price.text = rewardItem?.amount.toString().plus(" ").plus(context.getString(R.string.sar))
         holder.itemView.reward_time.text = rewardItem?.rewardsTime
-        holder.itemView.reward_valid_till_date.text = rewardItem?.rewardsDate
         holder.itemView.tv_title.text = context.getString(rewardItem?.rewardTitleText?: R.string.welcome_reward)
         holder.itemView.order_progress_percentage.text = rewardItem?.rewardProgressValue.toString().plus("%")
         holder.itemView.reward_completed_orders.text = String.format(context.getString(R.string.completed_order),rewardItem?.achievedOrderCount,rewardItem?.orderCountPerDay)
+        if (rewardItem?.status != RewardStatues.IN_PROGRESS.value)
+        {    holder.itemView.reward_valid_till.visibility = View.GONE
+             holder.itemView.reward_valid_till_date.text = context.getString(rewardItem?.statuesText!!)
+            holder.itemView.reward_valid_till_date.setTextColor(ContextCompat.getColor(context,rewardItem.statuesTextColor?:R.color.white))
+        }
+        else
+            holder.itemView.reward_valid_till_date.text = rewardItem.rewardsDate
 
         setRewardProgress(holder,rewardItem)
     }

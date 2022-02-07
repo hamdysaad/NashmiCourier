@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.home.runningorders
 
+import android.animation.ObjectAnimator
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -8,6 +9,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.animation.DecelerateInterpolator
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.isVisible
@@ -20,16 +22,19 @@ import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItem
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.models.ChatUnreadMessagesEventSingle
+import com.mnasat.nashmi.courier.presentation.reward.RewardViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.presentation.utiles.goToWhatsappIfNotInContacts
 import com.mnasat.nashmi.courier.presentation.utiles.makeCall
 import kotlinx.android.synthetic.main.fragment_running_orders.*
 import kotlinx.android.synthetic.main.main_reward_item.*
+import kotlinx.android.synthetic.main.main_reward_item.view.*
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import timber.log.Timber
@@ -45,6 +50,7 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
     private var orders = mutableListOf<RunningOrdersResponse>()
 
     private val runningOrderViewModel by sharedViewModel<RunningOrderViewModel>()
+    private val rewardViewModel by sharedViewModel<RewardViewModel>()
 
     private lateinit var adapter: RunningOrdersAdapter
 
@@ -66,6 +72,18 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
         addObservers()
         initSwipeToRefresh()
         initClickListener()
+    }
+
+
+    private fun bindRewardProgress(progress: CourierRewardItem?) {
+        reward_completed_orders.text = String.format(context?.getString(R.string.completed_reward_order_progress)!!,progress?.achievedOrderCount,progress?.orderCountPerDay)
+        reward_price.text = progress?.amount.toString().plus(" ").plus(requireContext().getString(R.string.sar))
+        reward_time.text =  progress?.rewardsTime
+        tv_title.text =  getString(progress?.rewardTitleText ?: R.string.welcome_reward)
+        val anime = ObjectAnimator.ofInt(reward_progress, "progress", progress?.rewardProgressValue?:0)
+        anime.duration = 800
+        anime.interpolator = DecelerateInterpolator()
+        anime.start()
     }
 
     private fun initClickListener() {
@@ -127,7 +145,14 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
                 }
             }
         })
+
+        rewardViewModel.rewardProgressLiveData.observe(viewLifecycleOwner, {
+            it?: return@observe
+            reward_item.isVisible = true
+            bindRewardProgress(it)
+        })
     }
+
 
     private fun setupOrderItems(currentOrders: List<RunningOrdersResponse>?) {
         if (currentOrders?.isEmpty() == true) {

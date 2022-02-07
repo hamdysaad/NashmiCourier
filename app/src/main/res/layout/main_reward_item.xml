@@ -3,10 +3,12 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main_container"
     android:paddingStart="10dp"
     android:paddingEnd="10dp"
     android:paddingTop="5dp"
     android:paddingBottom="5dp"
+    android:visibility="gone"
     android:background="@color/reward_orange"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
@@ -21,7 +23,7 @@
         android:textStyle="bold"
         android:textSize="16sp"
         app:layout_constraintTop_toTopOf="parent"
-        android:text="@string/welcome_reward"
+        tools:text="@string/welcome_reward"
         />
 
 
@@ -49,7 +51,7 @@
         android:drawableStart="@drawable/reward_valid_price"
         app:layout_constraintStart_toStartOf="@+id/tv_title"
         app:layout_constraintTop_toBottomOf="@+id/tv_title"
-        android:text="10 SAR"
+        tools:text="10 SAR"
         />
 
 
@@ -64,7 +66,7 @@
         app:layout_constraintStart_toEndOf="@+id/reward_price"
         app:layout_constraintEnd_toStartOf="@+id/reward_completed_orders"
         app:layout_constraintTop_toTopOf="@+id/reward_price"
-        android:text="10 SAR"
+        tools:text="10 SAR"
         />
 
 
@@ -77,7 +79,7 @@
         android:textColor="@color/taupe"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@+id/reward_price"
-        android:text="Completed: 2/3"
+        tools:text="Completed: 2/3"
         />
 
 

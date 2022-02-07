@@ -56,13 +56,25 @@ object DateUtils {
         val splitDateArr = this.split("+")
         return convertDateToHour(splitDateArr[0])
     }
-
+   // 2022-02-03T00:00:00
     fun convertDateToHour(currentDate: String): String {
         var date = currentDate
-        var spf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS", Locale.getDefault())
+        var spf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.getDefault())
         spf.timeZone = TimeZone.getTimeZone("UTC")
         val newDate = spf.parse(date)
 
+        spf = SimpleDateFormat("hh:mm", Locale.getDefault())
+        spf.timeZone = TimeZone.getDefault()
+        date = spf.format(newDate)
+        return date
+    }
+
+
+    fun convertDateToHourWithoutMilliSecond(currentDate: String): String {
+        var date = currentDate
+        var spf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.getDefault())
+        spf.timeZone = TimeZone.getTimeZone("UTC")
+        val newDate = spf.parse(date)
         spf = SimpleDateFormat("hh:mm", Locale.getDefault())
         spf.timeZone = TimeZone.getDefault()
         date = spf.format(newDate)
@@ -182,6 +194,22 @@ object DateUtils {
 
         return date
 
+    }
+
+
+    fun extractDateToNewFormatWithoutMilliSecond(currentDate: String): String? {
+        var date = currentDate
+
+        try {
+            var spf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.getDefault())
+            val newDate = spf.parse(date)
+            spf = SimpleDateFormat("dd/MM/yyyy")
+            date = spf.format(newDate)
+        } catch (e: Exception) {
+            e.printStackTrace()
+
+        }
+        return date
     }
 
     fun getTodayDate(): String {

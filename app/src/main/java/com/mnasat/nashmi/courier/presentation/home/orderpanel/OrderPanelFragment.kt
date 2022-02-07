@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.view.View
 import android.view.animation.DecelerateInterpolator
 import androidx.activity.addCallback
+import androidx.core.view.isVisible
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
@@ -19,10 +20,13 @@ import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentOrderPanelBinding
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
+import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItem
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
+import com.mnasat.nashmi.courier.presentation.reward.RewardViewModel
+import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTimeOnly
 import com.mnasat.nashmi.courier.presentation.utiles.ListItemsUtils
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.HIGHEST_PRICE
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.NEARBY
@@ -47,6 +51,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
     private var currentLatLng: Location? = null
     private val runningOrderVM by sharedViewModel<RunningOrderViewModel>()
     private val orderPanelVM by sharedViewModel<OrderPanelViewModel>()
+    private val rewardViewModel by sharedViewModel<RewardViewModel>()
     private var queueUtils: ListItemsUtils? = null
     private lateinit var mAdapter: OrderPanelAdapter
     private var filterType = NEARBY
@@ -69,15 +74,12 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         initQueueAdapter()
 
         bindUI()
+
+        rewardViewModel.getRewardProgress()
     }
 
     private fun bindUI() {
         binding.fragment = this
-        val animy = ObjectAnimator.ofInt(binding.rewardItem.rewardProgress, "progress", 60)
-        animy.duration = 800
-        animy.interpolator =  DecelerateInterpolator()
-        animy.start()
-
     }
 
     private fun initCurrentLocationObserve() {
@@ -259,6 +261,22 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
             orderPanelVM.refresh()
         })
 
+        rewardViewModel.rewardProgressLiveData.observe(viewLifecycleOwner, {
+            it?: return@observe
+            binding.rewardItem.mainContainer.isVisible = true
+            bindRewardProgress(it)
+        })
+    }
+
+    private fun bindRewardProgress(progress: CourierRewardItem?) {
+        binding.rewardItem.rewardCompletedOrders.text = String.format(context?.getString(R.string.completed_reward_order_progress)!!,progress?.achievedOrderCount,progress?.orderCountPerDay)
+        binding.rewardItem.rewardPrice.text = progress?.amount.toString().plus(" ").plus(requireContext().getString(R.string.sar))
+        binding.rewardItem.rewardTime.text =  progress?.rewardsTime
+        binding.rewardItem.tvTitle.text =  getString(progress?.rewardTitleText ?: R.string.welcome_reward)
+        val anime = ObjectAnimator.ofInt(binding.rewardItem.rewardProgress, "progress", progress?.rewardProgressValue?:0)
+        anime.duration = 800
+        anime.interpolator = DecelerateInterpolator()
+        anime.start()
     }
 
     private fun hideSwipeToRefresh() {
