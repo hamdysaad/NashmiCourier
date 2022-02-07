@@ -61,7 +61,14 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         closeArrow()
         initMenuItems()
         initProfile()
+        badgeVisibility()
 
+    }
+
+    private fun badgeVisibility(){
+        if(profilePref.getUserInfo().isActivated == true){
+            binding.ivBadge.visibility = View.VISIBLE
+        }else{binding.ivBadge.visibility = View.GONE}
     }
 
 
