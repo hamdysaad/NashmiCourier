@@ -20,7 +20,6 @@ import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.data_layer.Status
 import com.google.gson.Gson
 import com.google.gson.JsonObject
-import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItem
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
@@ -78,7 +77,7 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
     private fun bindRewardProgress(progress: CourierRewardItem?) {
         reward_completed_orders.text = String.format(context?.getString(R.string.completed_reward_order_progress)!!,progress?.achievedOrderCount,progress?.orderCountPerDay)
         reward_price.text = progress?.amount.toString().plus(" ").plus(requireContext().getString(R.string.sar))
-        reward_time.text =  progress?.rewardsTime
+        reward_time.text =  progress?.rewardReminderTime
         tv_title.text =  getString(progress?.rewardTitleText ?: R.string.welcome_reward)
         val anime = ObjectAnimator.ofInt(reward_progress, "progress", progress?.rewardProgressValue?:0)
         anime.duration = 800

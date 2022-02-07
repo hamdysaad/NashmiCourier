@@ -572,8 +572,8 @@
     <string name="transferred">تم الارسال</string>
     <string name="achieved">تمت</string>
     <string name="valid_to">متاح الي :</string>
-    <string name="completed_order">أكمل  \n %1$s / %2$s </string>
-    <string name="completed_reward_order_progress">أكمل : %1$s / %2$s </string>
+    <string name="completed_order">تم  \n %1$s / %2$s </string>
+    <string name="completed_reward_order_progress">تم : %1$s / %2$s </string>
     <string name="order_reward_message_title">أكمل  %1$s طلبات كل يوم واربح  %2$s  ريال  </string>
     <string name="order_reward_message_body">   أكمل  %1$s طلبات خلال يوم  واربح مكآفأة  </string>
     <string name="money">المعاملات المالية</string>

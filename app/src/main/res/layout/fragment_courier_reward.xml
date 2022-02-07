@@ -13,11 +13,11 @@
             android:background="@color/white_smoke2">
 
 
+
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvRewards"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_marginTop="65dp"
                 android:layout_marginBottom="20dp"
                 android:background="@color/white_smoke2"
                 android:padding="5dp"
@@ -27,6 +27,7 @@
                 app:layout_constraintTop_toTopOf="parent"
                 tools:itemCount="3"
                 tools:listitem="@layout/reward_item" />
+
 
 
         </androidx.constraintlayout.widget.ConstraintLayout>

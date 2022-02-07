@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.reward
 
 import androidx.lifecycle.MutableLiveData
-import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.DataLayerError
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLayer
@@ -14,9 +13,7 @@ import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewardProgres
 import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewards
 import com.mnasat.nashmi.courier.presentation.base.BaseViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
-import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.convertDateToHour
-import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.convertDateToHourWithoutMilliSecond
-import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTimeOnly
+import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.getReminderTime
 import kotlinx.coroutines.Deferred
 import retrofit2.Response
 
@@ -143,9 +140,8 @@ class RewardViewModel(
             rewardTitleText =
                 if (courierRewardItem.policyTypeId == RewardTypes.WELCOME.value) R.string.welcome_reward else R.string.daily_reward
             rewardProgressValue = getRewardProgressValue(courierRewardItem)
-            rewardsTime =
-                courierRewardItem.rewardsDate?.let { convertDateToHourWithoutMilliSecond(it) }
-            rewardsDate =
+
+            rewardFormattedDate =
                 rewardsDate?.let { it1 -> DateUtils.extractDateToNewFormatWithoutMilliSecond(it1) }
             showTranslatedRewardPopup =  (courierRewardItem.status == RewardStatues.ACHIEVED.value && !UserSettingPrefs.setNewRewardItem(courierRewardItem.id))
               showAchievedRewardPopup =  (courierRewardItem.status == RewardStatues.TRANSFERRED.value && !UserSettingPrefs.setNewRewardItem(courierRewardItem.id))
@@ -156,10 +152,10 @@ class RewardViewModel(
         return courierRewardItem
     }
 
-    private fun getRewardBackground(courierRewardItem: CourierRewardItem): Int? {
+    private fun getRewardBackground(courierRewardItem: CourierRewardItem): Int {
         return if (courierRewardItem.status == RewardStatues.IN_PROGRESS.value) {
-            if (courierRewardItem.policyTypeId == RewardTypes.WELCOME.value) R.color.deimed_orange
-            else R.color.reward_blue
+            if (courierRewardItem.policyTypeId == RewardTypes.WELCOME.value) R.color.reward_blue
+            else R.color.deimed_orange
         } else R.color.deimed_gray
     }
 
