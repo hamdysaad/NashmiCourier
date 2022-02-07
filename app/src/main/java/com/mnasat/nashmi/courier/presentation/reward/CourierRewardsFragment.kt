@@ -5,12 +5,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import base.shgardi.basestructure.data_layer.Status
-import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentCourierRewardBinding
 import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItem
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
-import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.extractDateToNewFormat
-import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTimeOnly
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class CourierRewardsFragment : BaseFragment() {
@@ -31,9 +28,6 @@ class CourierRewardsFragment : BaseFragment() {
 
         rewardViewModel.getRewardsList()
         observeOnData()
-       // RewardCompleteDialog.showDialog(requireContext())
-       // RewardFoundDialog.showDialog(requireContext())
-
         return rewardBinding.root
     }
 
@@ -42,7 +36,7 @@ class CourierRewardsFragment : BaseFragment() {
             when(it.status){
                 Status.SUCCESS->{
                     hideDialogLoading()
-                    it.data?.let { it1 -> rewardsAdapter?.updateData(it1) }
+                    bindData(it.data)
                 }
 
                 Status.ERROR->{
@@ -52,6 +46,16 @@ class CourierRewardsFragment : BaseFragment() {
                 Status.LOADING->showDialogLoading()
             }
         })
+    }
+
+    private fun bindData(data: List<CourierRewardItem>?) {
+        data?.let { rewardsAdapter?.updateData(it) }
+        data?.map {
+            if (it.showAchievedRewardPopup == true)
+             RewardCompleteDialog.showDialog(requireContext(),it)
+            if (it.showNewRewardPopup == true)
+             RewardFoundDialog.showDialog(requireContext(),it)
+        }
     }
 
 

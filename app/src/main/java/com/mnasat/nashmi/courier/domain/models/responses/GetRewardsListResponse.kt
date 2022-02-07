@@ -26,7 +26,12 @@ data class CourierRewardItem(
     var rewardTitleText: Int? = null,
     var rewardProgressValue: Int? = null,
     var rewardsTime: String? = null,
-    var progressPercentage: Int? = null
+    var progressPercentage: Int? = null,
+    var showAchievedRewardPopup: Boolean? = true,
+    var showTranslatedRewardPopup: Boolean? = true,
+    var showNewRewardPopup: Boolean? = true,
+    var statuesText : Int?=null,
+    var statuesTextColor : Int?=null
 
 
 )

@@ -8,8 +8,10 @@ import androidx.core.content.edit
 
 object UserSettingPrefs {
     private const val openChangePassword = "openChangePassword"
+    private const val viewRewardItem = "viewRewardItem"
 
     private const val SHARED_PREF = "USER_SETTING"
+    private const val REWARD_UNREAD_SET = "REWARD_UNREAD_SET"
     lateinit var sharedPreference: SharedPreferences
 
 
@@ -23,13 +25,31 @@ object UserSettingPrefs {
     }
 
     fun setOpenChangePassword(isOpenChangePassword: Boolean) {
-        UserSettingPrefs.sharedPreference.edit {
+        sharedPreference.edit {
             putBoolean(
                 openChangePassword,
                 isOpenChangePassword
             )
         }
     }
+
+    fun setNewRewardItem(isOpenReward: String?) :Boolean{
+
+        val currentSet : ArrayList<String?>? =
+            sharedPreference.getStringSet(REWARD_UNREAD_SET, emptySet())?.toMutableList() as ArrayList<String?>?
+        if (currentSet?.contains(isOpenReward) == true)
+            return true
+
+        currentSet?.add(isOpenReward)
+        sharedPreference.edit {
+            putStringSet(
+                REWARD_UNREAD_SET,
+                currentSet?.toSet()
+            ).apply()
+        }
+        return false
+    }
+
 
 
     fun clear() {
