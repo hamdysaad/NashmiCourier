@@ -11,6 +11,8 @@ import android.content.Context
 import android.os.Build
 import androidx.annotation.RequiresApi
 import base.shgardi.basestructure.NetworkConstants
+import base.shgardi.basestructure.base.FlavorType
+import base.shgardi.basestructure.base.authentication.config.DebugEnvPrefs
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.MapsInitializer
 import com.mnasat.nashmi.courier.R
@@ -24,8 +26,6 @@ import com.mnasat.nashmi.courier.data.local.prefrences.UserSettingPrefs
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager.subscribeMainTopic
 import com.mnasat.nashmi.courier.presentation.base.LifecycleApp
 import com.mnasat.nashmi.courier.presentation.utiles.CHANNEL_ID
-import com.mnasat.nashmi.courier.presentation.utiles.INTERCOM_API_KEY
-import com.mnasat.nashmi.courier.presentation.utiles.INTERCOM_APP_ID
 import io.reactivex.plugins.RxJavaPlugins
 import timber.log.Timber
 
@@ -65,7 +65,21 @@ class NashmiApplication : LifecycleApp() {
 
 
     private fun integrateWithInterCome() {
+
+        //intercom
+        val INTERCOM_API_KEY = if (DebugEnvPrefs.getFlavorEnv() in listOf(FlavorType.DEV.value, FlavorType.STAGING.value))
+            "android_sdk-2f99f73ca61c6e58235175cd2367cb3f6f5add66" // dev or stage
+        else
+            "android_sdk-066efa2d3832fbf4d08632e44a508a4e77c1b534" // "android_sdk-55ad0466df81e8cc560accb9c2383e7f021a5b47" // production
+
+        val INTERCOM_APP_ID = if (DebugEnvPrefs.getFlavorEnv() in listOf(FlavorType.DEV.value, FlavorType.STAGING.value))
+            "erkb4h7s" // DEV OR STAGE
+        else
+            "romgpw6w" //"cp8tj2fn" //PROD
+
+
         initIntercom(INTERCOM_API_KEY, INTERCOM_APP_ID,this)
+
     }
 
     private fun addGeneralizedRxErrorHandler() {

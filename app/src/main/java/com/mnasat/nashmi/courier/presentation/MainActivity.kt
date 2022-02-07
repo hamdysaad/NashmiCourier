@@ -90,6 +90,8 @@ import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.Config.GENERAL_CONFIG_TIME
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
 import com.mnasat.nashmi.courier.presentation.waitforreview.WaitingForReviewDialog
+import io.intercom.android.sdk.Intercom
+import io.intercom.android.sdk.UserAttributes
 import kotlinx.android.synthetic.main.main_toolbar.*
 import kotlinx.coroutines.*
 import org.json.JSONObject
@@ -166,6 +168,8 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
         loadInitialAPI()
         checkIfUserActivated()
+        //intercom
+        changeLangIntercom()
 
         ConnectivityLiveData(this).observe(this, Observer {
             if (!it.isConnected) {
@@ -478,6 +482,12 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             PolygonUtils.saveGeometries(it)
         })
 
+    }
+
+    private fun changeLangIntercom(){
+        Intercom.client().updateUser(
+            UserAttributes.Builder().withLanguageOverride(
+                getAppLanguage()).build())
     }
 
     private fun addSideMenuListeners() {
