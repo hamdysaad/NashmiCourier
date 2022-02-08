@@ -39,15 +39,18 @@
                 app:layout_constraintTop_toTopOf="parent"
                 tools:ignore="MissingPrefix,RtlSymmetry" />
 
-            <de.hdodenhof.circleimageview.CircleImageView
+            <com.makeramen.roundedimageview.RoundedImageView
                 android:id="@+id/profileImageIV"
                 android:layout_width="50dp"
                 android:layout_height="50dp"
+                android:contentDescription="@null"
+                android:elevation="@dimen/_15sdp"
+                android:scaleType="centerCrop"
+                app:riv_corner_radius="10dip"
                 android:layout_marginStart="10dp"
                 android:layout_marginTop="5dp"
                 android:layout_marginBottom="5dp"
                 android:background="@color/transparent"
-                android:contentDescription="@null"
                 android:src="@drawable/ic_avatar_person"
                 android:visibility="visible"
                 app:layout_constraintBottom_toBottomOf="parent"

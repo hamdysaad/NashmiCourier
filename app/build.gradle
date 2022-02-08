@@ -333,6 +333,9 @@ dependencies {
     //grpc
     implementation "io.grpc:grpc-okhttp:1.32.2"
 
+    //intercom
+    implementation 'io.intercom.android:intercom-sdk-base:10.6.0'
+
 }
 
 

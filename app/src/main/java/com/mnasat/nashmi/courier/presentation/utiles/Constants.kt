@@ -1,7 +1,10 @@
 package com.mnasat.nashmi.courier.presentation.utiles
 
+import base.shgardi.basestructure.App
 import com.mnasat.nashmi.courier.BuildConfig.QA
 import base.shgardi.basestructure.NetworkConstants
+import base.shgardi.basestructure.base.FlavorType
+import com.mnasat.nashmi.courier.base.NashmiApplication
 
 const val TRANSFER_STATUS = "TRANSFER_STATUS"
 const val TRANSFER_DONE = "TRANSFER_DONE"
@@ -52,6 +55,8 @@ const val PHOTO_VIEW: Int = 2103
 const val TIMEOUT = 9000L
 const val ARABIC_SAUDIA = "ar-SA"
 const val ENGLISH_US = "en-US"
+//intercom
+const val ARABIC = "ar"
 
 var orderingURL = NetworkConstants.getBaseUrl().plus("ordering/")
 var identityURL = NetworkConstants.getImageBaseUrlWithNewDev().plus("identity/")
@@ -216,18 +221,6 @@ const val FORGET_PASSWORD = "forget_password"
 const val FROM_CHANGE_PHONE_NUMBER = "from_change_phone_number"
 const val ARG_SPECIFIC_MAIN_TAB = "argMainTabs"
 const val ARG_ISSUE_INVOICE = "argIssueInvoice"
-
-//intercom
-val INTERCOM_API_KEY = if (QA in listOf(0, 1))
-    "android_sdk-2f99f73ca61c6e58235175cd2367cb3f6f5add66" // dev or stage
-else
-    "android_sdk-066efa2d3832fbf4d08632e44a508a4e77c1b534" // "android_sdk-55ad0466df81e8cc560accb9c2383e7f021a5b47" // production
-
-val INTERCOM_APP_ID = if (QA in listOf(0, 1))
-    "erkb4h7s" // DEV OR STAGE
-else
-    "romgpw6w" //"cp8tj2fn" //PROD
-
 
 val EXTRA_ORDER_ID: String = "extra_order_id"
 val EXTRA_ORDER_TYPE: String = "extra_order_type"
