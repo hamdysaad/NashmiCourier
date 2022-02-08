@@ -5,6 +5,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
+import androidx.core.view.isVisible
 import androidx.lifecycle.Observer
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.base.authentication.ProfilePref
@@ -195,9 +196,15 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
     private fun initMenuItems() {
 
-        GeneralConfig.instance?.compensationFeature?.let {
-            binding.flFrag.sideRequest.visibility  = if(it) View.VISIBLE else View.GONE
-            binding.flFrag.tvSideRequest.visibility  = if(it) View.VISIBLE else View.GONE
+        GeneralConfig.instance?.let { config ->
+            with(binding.flFrag) {
+
+                sideRequest.isVisible = config.compensationFeature
+                tvSideRequest.isVisible = config.compensationFeature
+
+                sideContact.isVisible = config.hotlineAppearance
+                tvContact.isVisible = config.hotlineAppearance
+            }
         }
 
 
