@@ -550,7 +550,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="expired">Expired</string>
     <string name="transferred">Transferred</string>
     <string name="achieved">Achieved</string>
-    <string name="_day">D</string>
+    <string name="_day">d</string>
     <string name="_hour">h</string>
     <string name="_mints">m</string>
 </resources>

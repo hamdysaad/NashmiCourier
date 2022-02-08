@@ -104,7 +104,7 @@
                 android:textAlignment="center"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@+id/ibReward"
-                app:layout_constraintStart_toEndOf="@+id/ib_menu_main_fragment"
+                app:layout_constraintStart_toEndOf="@+id/profileImageIV"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <androidx.appcompat.widget.AppCompatTextView

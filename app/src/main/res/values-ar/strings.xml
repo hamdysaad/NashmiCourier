@@ -579,5 +579,8 @@
     <string name="money">المعاملات المالية</string>
     <string name="_support">الدعم</string>
     <string name="side_support">الدعم المباشر</string>
+    <string name="_hour">س</string>
+    <string name="_mints">د</string>
+    <string name="_day">ي</string>
 
 </resources>

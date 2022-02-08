@@ -16,28 +16,12 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class CourierRewardsFragment : CourierBaseBackFragment<FragmentCourierRewardBinding>() {
 
-    private lateinit var rewardBinding : FragmentCourierRewardBinding
     private  var rewardsAdapter : CourierRewardAdapter?= null
 
     private val rewardViewModel : RewardViewModel by viewModel()
 
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
-        rewardBinding = FragmentCourierRewardBinding.inflate(inflater)
-        rewardsAdapter = CourierRewardAdapter(requireContext())
-        rewardBinding.rvRewards.adapter = rewardsAdapter
-
-        rewardViewModel.getRewardsList()
-        observeOnData()
-        return rewardBinding.root
-    }
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-      //  rewardBinding = FragmentCourierRewardBinding.inflate(inflater)
         rewardsAdapter = CourierRewardAdapter(requireContext())
         binding.rvRewards.adapter = rewardsAdapter
         rewardViewModel.getRewardsList()
