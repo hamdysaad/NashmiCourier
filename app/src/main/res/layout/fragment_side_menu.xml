@@ -91,11 +91,12 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 android:background="@drawable/bg_border_rounded"
                 app:riv_mutate_background="true"
+                android:src="@color/grey"
                app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:imageUrl="@{sideMenuProfile.profileImageUrl}"
-                app:placeholder="@{@drawable/ic_avatar_person}"
-                app:error="@{@drawable/ic_avatar_person}"
+                app:placeholder="@{@color/grey}"
+                app:error="@{@color/grey}"
                 app:isProgress="@{false}"
                 android:layout_marginBottom="10dp"/>
 
@@ -108,7 +109,9 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:srcCompat="@drawable/ic_shgardi_badge"
-                android:visibility="gone"/>
+                android:visibility="gone"
+                tools:visibility="visible"
+                />
 
 
         </androidx.constraintlayout.widget.ConstraintLayout>
