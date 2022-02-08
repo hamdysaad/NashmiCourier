@@ -19,7 +19,7 @@ android {
         minSdkVersion 21
         targetSdkVersion 30
         versionCode  24// 1002
-        versionName  "2.26" // 3.66
+        versionName  "2.27" // 3.66
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
@@ -332,6 +332,9 @@ dependencies {
 
     //grpc
     implementation "io.grpc:grpc-okhttp:1.32.2"
+
+    //intercom
+    implementation 'io.intercom.android:intercom-sdk-base:10.6.0'
 
 }
 

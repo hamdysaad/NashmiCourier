@@ -12,6 +12,7 @@ import base.shgardi.basestructure.data_layer.ApiResponse
 import base.shgardi.basestructure.data_layer.ContextProviders
 import base.shgardi.basestructure.data_layer.NetworkBoundResource
 import base.shgardi.basestructure.data_layer.Resource
+import base.shgardi.basestructure.image_url.imageIdentityURL
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.domain.models.requests.CourierCompleteProfileRequest
 import com.mnasat.nashmi.courier.domain.models.responses.FinalRegionsResponse
@@ -95,6 +96,13 @@ open class CourierCompleteProfileRepo(
                     email = (user as CourierCompleteProfileRequest).email
                     name = user.fullName?.trim()
                     //profilePicturePath = user.profileImage
+                    profilePictureUrl = imageIdentityURL +  user.profileImage
+                    nationalId = user.nationalId
+                    gender = user.gender
+                    licenseNumberPicture = imageIdentityURL + user.licenceImage
+                    nationalIdImageUrl = imageIdentityURL + user.nationalityImage
+                    natilonalityWithProfileImage = imageIdentityURL + user.natilonalityWithProfileImage
+                    vehicleRegistrationImageURL = imageIdentityURL + user.VehicleRegistration
                     isComplete = true
                 }
                 profilePref.setUserInfo(mUser)
