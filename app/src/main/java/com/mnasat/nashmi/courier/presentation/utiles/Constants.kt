@@ -163,6 +163,7 @@ var ORDER_FROM_LIST_QUEUE: String = "order_from_list_queue"
 var ORDER_ID_LIST_QUEUE: String = "order_id_list_queue"
 var DELIVERY_FEE_ORDER_INTEGRATION: String = "delivery_fee_integration"
 var ORDER_IS_FROM_QUEUE: String = "ORDER_IS_FROM_QUEUE"
+var ORDER_IS_ONE_TO_ONE_ASSIGNING: String = "orderIsOneToOneAssigning"
 var IS_FIRST_LOGIN: String = "is_first_login"
 const val FROM_COMPLETE_PROFILE: String = "from_complete_profile"
 const val TRUE: Int = 10289

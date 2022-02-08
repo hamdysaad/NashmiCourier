@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.activity.addCallback
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.view.isVisible
 import androidx.navigation.fragment.findNavController
@@ -18,8 +19,10 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentAcceptOrderBinding
 import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
+import com.mnasat.nashmi.courier.gone
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
+import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
 import com.mnasat.nashmi.courier.presentation.disableacceptorder.DisallowedToAcceptOrderDialog
 import com.mnasat.nashmi.courier.presentation.home.map.MapOrderDetailsViewModel
 import com.mnasat.nashmi.courier.presentation.models.CustomOrderItemHandler
@@ -31,6 +34,7 @@ import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.wallet.chargewallet.CourierChargeWalletActivity
+import com.mnasat.nashmi.courier.visibleIf
 import kotlinx.android.synthetic.main.accept_order_details.*
 import kotlinx.android.synthetic.main.fragment_accept_order.*
 import kotlinx.android.synthetic.main.item_queue_order.view.*
@@ -49,6 +53,7 @@ class AcceptOrderFragment : BaseFragment() {
     val orderDetailsViewModel: OrderDetailsViewModel by viewModel()
     lateinit var acceptBinding: FragmentAcceptOrderBinding
     private var sheetBehavior: BottomSheetBehavior<*>? = null
+    private var isOneToOneAssigning: Boolean = false
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -61,14 +66,24 @@ class AcceptOrderFragment : BaseFragment() {
         initMap()
         listenObserver()
         listenClicksListeners()
+        checkOneToOneAssigning()
     }
 
+    private fun checkOneToOneAssigning() {
+        arguments?.getBoolean(ORDER_IS_ONE_TO_ONE_ASSIGNING)?.let { isOneToOne ->
+            isOneToOneAssigning = isOneToOne
+            acceptBinding.back.visibleIf(!isOneToOne)
+        }
+    }
+
+
     private fun getCourierCurrentLocation() {
-        getLocationBuilder()?.addOnError{
+        getLocationBuilder()?.addOnError {
             dismissOrderView()
-        }?.addOnSuccess {  location ->
+        }?.addOnSuccess { location ->
             location ?: dismissOrderView()
-            val currentLocation = ShgardiLatLng(location?.latitude ?: 0.0, location?.longitude?:0.0)
+            val currentLocation =
+                ShgardiLatLng(location?.latitude ?: 0.0, location?.longitude ?: 0.0)
             currentLatLng = currentLocation
         }?.getLocation()
     }
@@ -99,6 +114,12 @@ class AcceptOrderFragment : BaseFragment() {
     }
 
     private fun listenObserver() {
+        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
+            if (isOneToOneAssigning)
+                return@addCallback
+
+            (activity as MainActivity).navController.popBackStack()
+        })
 
         orderDetailsViewModel.orderDetailsResult.observe(viewLifecycleOwner, { result ->
             when (result.status) {
@@ -214,10 +235,9 @@ class AcceptOrderFragment : BaseFragment() {
         ////set order type info
         val orderTypeTheme = OrderTypeTheme(orderModel.orderType ?: OrderType.FOOD)
         tvOrderType.text = context?.getString(orderTypeTheme.stringText)
-        cardview_order_type.background = (AppCompatResources.getDrawable(requireContext(),orderTypeTheme.normalBackGround))
+        cardview_order_type.background =
+            (AppCompatResources.getDrawable(requireContext(), orderTypeTheme.normalBackGround))
         order_type_icon.setImageResource(orderTypeTheme.drawableStart)
-
-
 
 
         //// bind user ifo
@@ -250,7 +270,7 @@ class AcceptOrderFragment : BaseFragment() {
 
         tvAddressDistance?.text = orderModel.getFromCourierToStoreDistanceFormat(currentLatLng)
         tvProductsCount?.text =
-            ((orderModel.items?.size ?: 0) + (orderModel.extraItems?.size ?:0)).toString()
+            ((orderModel.items?.size ?: 0) + (orderModel.extraItems?.size ?: 0)).toString()
                 .plus(" ").plus(getText(R.string.items).toString())
 
         acceptBinding.orderDetailsContainer.apply {
@@ -387,7 +407,7 @@ class AcceptOrderFragment : BaseFragment() {
     }
 
     private fun dismissOrderView() {
-        if(isAdded.not()) return
+        if (isAdded.not()) return
         findNavController().popBackStack()
     }
 
