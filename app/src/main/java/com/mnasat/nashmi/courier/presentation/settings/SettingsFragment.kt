@@ -15,6 +15,7 @@ import base.shgardi.basestructure.App_base.toolbar.BackToolbarFragment
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
+import base.shgardi.basestructure.utils.Timber
 import base.shgardi.basestructure.utils.ToastUtils
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.firebase.auth.FirebaseAuth
@@ -119,6 +120,7 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
         }
 
         RxView.clicks(aboutUsContainer).subscribe {
+            Timber.e("driverAbout url : $driverAbout")
             driverAbout?.let { it1 ->
                 openWebViewActivity(
                     it1,

@@ -22,6 +22,7 @@ import com.mnasat.nashmi.courier.presentation.issueinvoice.IssueInvoiceViewModel
 import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
 import com.mnasat.nashmi.courier.presentation.orderdetails.OrderDetailsViewModel
 import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderProcessViewModel
+import com.mnasat.nashmi.courier.presentation.reward.RewardViewModel
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivityViewModel
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivityViewModel
@@ -63,4 +64,5 @@ val viewModelModule = module {
     viewModel { FinalChangePhoneViewModel(get(), get()) }
     viewModel{NewOrderProcessViewModel(get(), get(), get(), get(), get(), get())}
     viewModel { RateViewModel(get()) }
+    viewModel { RewardViewModel(get(),get()) }
 }

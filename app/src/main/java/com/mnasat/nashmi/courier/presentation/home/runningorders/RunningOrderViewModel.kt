@@ -12,13 +12,10 @@ import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
-class RunningOrderViewModel(val courierSignalRService: CourierSignalRService, val repo: MainFragmentRepo) :
-    ViewModel() {
-
+class RunningOrderViewModel(val courierSignalRService: CourierSignalRService, val repo: MainFragmentRepo) : ViewModel() {
 
     val messagesChatMap = HashMap<String, ArrayList<MessageResponse>>()
     val messageBadgesCount = MutableLiveData<HashMap<String, ArrayList<MessageResponse>>>()
-
 
     // val newRunningOrdersLiveData = MutableLiveData<Resource<GetRunningOrdersResponse?>>()
 
@@ -26,6 +23,10 @@ class RunningOrderViewModel(val courierSignalRService: CourierSignalRService, va
 
     val runningOrdersLiveData = MutableLiveData<Resource<List<RunningOrdersResponse>?>>()
     val countRunningOrdersLiveData = MutableLiveData<Int>()
+
+    init {
+        getRunningOrders()
+    }
 
     fun getRunningOrders() {
         clearMessageChat()

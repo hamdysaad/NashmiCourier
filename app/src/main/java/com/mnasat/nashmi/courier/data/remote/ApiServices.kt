@@ -246,23 +246,29 @@ interface ApiServices {
     fun getRunningOrderDetailsAsync(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): LiveData<ApiResponse<FinalOrderDet?>>
 
 
-
     @Headers("Accept: multipart/form-data")
     @PUT(ApiUrlsConstants.COURIER_DOCUMENTS)
     fun updateCourierDocumentsAsync(
         @Body documents: MultipartBody
-    ):  Deferred<Response<UpdateDocumentResponse?>>
+    ): Deferred<Response<UpdateDocumentResponse?>>
 
 
     @GET(ApiUrlsConstants.COURIER_DOCUMENTS)
-    fun getCourierDocumentsAsync():  Deferred<Response<UpdateDocumentResponse?>>
+    fun getCourierDocumentsAsync(): Deferred<Response<UpdateDocumentResponse?>>
 
     @GET(ApiUrlsConstants.ORDER_RATE)
-    fun getUserReviewsAsync(    @Query("PageIndex") pageIndex: Int,
-                                @Query("PageSize") pageSize: Int,
-                                @Query("RatedUserId") RatedUserId: String,
-                                @Query("HasCommentsOnly") HasCommentsOnly: Boolean = true
-    ):  Deferred<Response<GetUserReviewsResponse?>>
+    fun getUserReviewsAsync(
+        @Query("PageIndex") pageIndex: Int,
+        @Query("PageSize") pageSize: Int,
+        @Query("RatedUserId") RatedUserId: String,
+        @Query("HasCommentsOnly") HasCommentsOnly: Boolean = true
+    ): Deferred<Response<GetUserReviewsResponse?>>
 
+
+    @GET(ApiUrlsConstants.LOYALITY_URL.plus(ApiUrlsConstants.GET_REWARD_LIST))
+    fun getCourierRewardsAsync(): Deferred<Response<GetRewardsListResponse?>>
+
+    @GET(ApiUrlsConstants.LOYALITY_URL.plus(ApiUrlsConstants.GET_REWARD_LIST))
+    fun getCourierRewardProgressAsync(): Deferred<Response<GetRewardProgressResponse?>>
 
 }

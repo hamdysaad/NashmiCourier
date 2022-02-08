@@ -10,8 +10,8 @@
     <ScrollView
         android:id="@+id/side_container"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@drawable/ic_side_menu_right_bg"
+        android:layout_height="wrap_content"
+        android:fillViewport="false"
         android:scrollbars="none">
 
         <LinearLayout
@@ -19,7 +19,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="@drawable/ic_side_menu_right_bg"
             android:paddingStart="15dp"
             android:paddingTop="25dp"
             android:paddingEnd="15dp"

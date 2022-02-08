@@ -1,14 +1,17 @@
 package com.mnasat.nashmi.courier.presentation.home.orderpanel
 
 
+import android.animation.ObjectAnimator
 import android.content.Context
 import android.location.Location
 import android.os.Bundle
 import android.view.View
+import android.view.animation.DecelerateInterpolator
 import androidx.activity.addCallback
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Resource
@@ -27,6 +30,8 @@ import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.presentation.waitforreview.WaitingForReviewDialog
 import com.mnasat.nashmi.courier.ui.multiple.other.setActiveAndDimmedViewBackgroundDrawable
 import kotlinx.android.synthetic.main.fragment_order_panel.*
+import kotlinx.android.synthetic.main.main_reward_item.*
+import kotlinx.android.synthetic.main.reward_item.view.*
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -68,6 +73,11 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
     private fun bindUI() {
         binding.fragment = this
+        val animy = ObjectAnimator.ofInt(binding.rewardItem.rewardProgress, "progress", 60)
+        animy.duration = 800
+        animy.interpolator =  DecelerateInterpolator()
+        animy.start()
+
     }
 
     private fun initCurrentLocationObserve() {
@@ -320,6 +330,10 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
                 )
                 refresh()
             }
+        }
+
+        more_info.setOnClickListener {
+            findNavController().navigate(R.id.courierRewards)
         }
 
     }

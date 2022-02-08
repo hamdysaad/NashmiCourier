@@ -57,7 +57,6 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
     override fun initUI(savedInstanceState: Bundle?) {
         changeLang()
-        courierInfo()
         closeArrow()
         initMenuItems()
         initProfile()
@@ -105,10 +104,8 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
                 }
                 Status.SUCCESS -> {
                     initIntercom(it.data)
-                    binding.sideMenuProfile = SideMenuProfile(it.data)
-                    binding.ciCourierBorder.setOnClickListener {
-                        ClickUtills.canClick { openEditProfile() }
-                    }
+                    courierInfo(it.data)
+
                 }
                 else -> {
                 }
@@ -153,17 +150,32 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         }
     }
 
-    private fun courierInfo() {
+    private fun courierInfo(data: User?) {
+
+
+        binding.sideMenuProfile = SideMenuProfile(data)
+        binding.ciCourierBorder.setOnClickListener {
+            ClickUtills.canClick { openEditProfile() }
+        }
+
         //courier data
         binding.tvCourierName.text = profilePref.getUserInfo().name
+
         setImage(
                 imageIdentityURL + profilePref.getUserInfo().profilePictureUrl,
                 binding.ciCourierBorder,
                 requireContext()
         )
+
         //edit courier profile
         binding.ivEdit.setOnClickListener {
-            findNavController().navigate(R.id.newPersonalProfileFragment)
+            ClickUtills.canClick { openEditProfile() }
+//            findNavController().navigate(R.id.newPersonalProfileFragment)
+        }
+
+        binding.tvCourierName.setOnClickListener {
+            ClickUtills.canClick { openEditProfile() }
+//            findNavController().navigate(R.id.newPersonalProfileFragment)
         }
     }
 
@@ -182,6 +194,11 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
     }
 
     private fun initMenuItems() {
+
+        GeneralConfig.instance?.compensationFeature?.let {
+            binding.flFrag.sideRequest.visibility  = if(it) View.VISIBLE else View.GONE
+            binding.flFrag.tvSideRequest.visibility  = if(it) View.VISIBLE else View.GONE
+        }
 
 
         if (isFinanceCollapsed.not()) {

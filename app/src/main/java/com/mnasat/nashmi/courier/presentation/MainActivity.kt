@@ -40,8 +40,6 @@ import base.shgardi.basestructure.data_layer.Status.*
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.domain.entities.OtherSideLocation
 import base.shgardi.basestructure.image_url.imageIdentityURL
-import base.shgardi.basestructure.intercom.logoutFromIntercom
-import base.shgardi.basestructure.intercom.sendTokenToServer
 import base.shgardi.basestructure.presentation.chat.ChatActivity
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.PolygonUtils
@@ -663,7 +661,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             rateDialog?.dismissRateDialog()
         }
     }
-
 
 
     override fun onPause() {

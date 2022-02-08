@@ -7,22 +7,17 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.databinding.FragmentFaqBinding
+import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment
 import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
 import kotlinx.android.synthetic.main.fragment_faq.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 
-class FaqFragment : androidx.fragment.app.Fragment() {
+class FaqFragment : CourierBaseBackFragment<FragmentFaqBinding>() {
 
     private var adapter: FaqExpandableAdapter? = null
     val faqViewModel by viewModel<FaqViewModel>()
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_faq, container, false)
-    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -37,14 +32,21 @@ class FaqFragment : androidx.fragment.app.Fragment() {
         else
             Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT).show()
 
-        faqViewModel.faqListLivedata.observe(viewLifecycleOwner, {
+        faqViewModel.faqListLivedata.observe(viewLifecycleOwner) {
             faqProgressbar.visibility = View.GONE
             adapter = FaqExpandableAdapter(it)
 
             rv_faq.adapter = adapter
             rv_faq.visibility = View.VISIBLE
-        })
+        }
     }
+
+    override val title: String?
+        get() =getString(R.string.questions_and_answers)
+    override val layoutRes: Int
+        get() = R.layout.fragment_faq
+
+    override fun initUI(savedInstanceState: Bundle?) {}
 
 
 }

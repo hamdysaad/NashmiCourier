@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:paddingStart="10dp"
+    android:paddingEnd="10dp"
+    android:paddingTop="5dp"
+    android:paddingBottom="5dp"
+    android:background="@color/reward_orange"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tv_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        android:textColor="@color/black"
+        android:textStyle="bold"
+        android:textSize="16sp"
+        app:layout_constraintTop_toTopOf="parent"
+        android:text="@string/welcome_reward"
+        />
+
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/more_info"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:textColor="@color/color_orange1"
+        app:layout_constraintTop_toTopOf="parent"
+        android:text="@string/more_info"
+        />
+
+
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/reward_price"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:drawablePadding="5dp"
+        android:textSize="12sp"
+        android:textColor="@color/taupe"
+        android:drawableStart="@drawable/reward_valid_price"
+        app:layout_constraintStart_toStartOf="@+id/tv_title"
+        app:layout_constraintTop_toBottomOf="@+id/tv_title"
+        android:text="10 SAR"
+        />
+
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/reward_time"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:drawablePadding="5dp"
+        android:textSize="12sp"
+        android:textColor="@color/taupe"
+        android:drawableStart="@drawable/reward_valid_time"
+        app:layout_constraintStart_toEndOf="@+id/reward_price"
+        app:layout_constraintEnd_toStartOf="@+id/reward_completed_orders"
+        app:layout_constraintTop_toTopOf="@+id/reward_price"
+        android:text="10 SAR"
+        />
+
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/reward_completed_orders"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:drawablePadding="5dp"
+        android:textSize="12sp"
+        android:textColor="@color/taupe"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/reward_price"
+        android:text="Completed: 2/3"
+        />
+
+
+    <ProgressBar
+        android:id="@+id/reward_progress"
+        android:layout_width="0dp"
+        app:layout_constraintStart_toStartOf="@+id/reward_price"
+        style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+        tools:progress="80"
+        android:progressDrawable="@drawable/reward_progress_back"
+        android:layout_marginTop="5dp"
+        app:layout_constraintTop_toBottomOf="@+id/reward_price"
+        app:layout_constraintEnd_toEndOf="@+id/reward_completed_orders"
+        android:layout_height="wrap_content"/>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

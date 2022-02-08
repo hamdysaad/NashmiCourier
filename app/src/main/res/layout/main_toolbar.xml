@@ -79,9 +79,22 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
+            <androidx.appcompat.widget.AppCompatImageButton
+                android:id="@+id/ibReward"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="0dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="@null"
+                android:elevation="1dp"
+                android:src="@drawable/reward_valid_price"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/ibNotification"
+                app:layout_constraintTop_toTopOf="parent" />
+
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/tvCustomToolbarText"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:background="@android:color/transparent"
                 android:ellipsize="end"
@@ -93,10 +106,8 @@
                 android:padding="5dp"
                 android:textAlignment="center"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toStartOf="@+id/ibNotification"
-                app:layout_constraintStart_toStartOf="parent"
-                android:layout_marginStart="70dp"
-                android:layout_marginEnd="60dp"
+                app:layout_constraintEnd_toStartOf="@+id/ibReward"
+                app:layout_constraintStart_toEndOf="@+id/ib_menu_main_fragment"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <androidx.appcompat.widget.AppCompatTextView
