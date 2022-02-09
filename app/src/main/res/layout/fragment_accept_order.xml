@@ -282,10 +282,11 @@
             layout="@layout/layout_one_to_one_counter"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="50dp"
+            android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="@id/coordinator"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            android:layout_marginBottom="60dp"
             tools:visibility="visible" />
 
 

@@ -533,6 +533,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="_package">package</string>
     <string name="shgardi_partner_txt">Shgardi Partner</string>
     <string name="_store">Store</string>
+    <string name="seconds_to_accept">Seconds to accept</string>
 
 </resources>
 

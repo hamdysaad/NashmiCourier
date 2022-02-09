@@ -562,5 +562,6 @@
     <string name="app_language">لغة التطبيق</string>
     <string name="_package">شحنة</string>
     <string name="shgardi_partner_txt">شريك شقردي </string>
+    <string name="seconds_to_accept">ثانية لاستلام الطلب</string>
 
 </resources>

@@ -10,7 +10,6 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
@@ -99,7 +98,6 @@ import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.Config.GENERAL_CONFIG_TIME
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
 import com.mnasat.nashmi.courier.presentation.waitforreview.WaitingForReviewDialog
-import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.utilis.extentions.setSafeOnClickListener
 import kotlinx.android.synthetic.main.courier_activity_main.*
 import kotlinx.android.synthetic.main.layout_floating_support_button.*
@@ -284,7 +282,7 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener,
                 refreshCurrentOrders()
             }
 
-        navigateToMapOrderDetailsFragment("b1d63a5b-9e49-4988-b9bd-0bf953c9f1c8", isOneToOne = true)
+        navigateToOneToOneFragment("b1d63a5b-9e49-4988-b9bd-0bf953c9f1c8")
 
     }
 
@@ -470,8 +468,7 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener,
 
         mainFragmentModel.courierSignalRService.receivedOrder.asLiveData()
             .observe(this@MainActivity, Observer {
-                Log.e("tahataha", it.toString())
-                it?.id?.let { it1 -> navigateToMapOrderDetailsFragment(it1, isOneToOne = true) }
+                navigateToOneToOneFragment(it?.id)
             })
 
         mainFragmentModel.isDriverActiveLiveData.observe(this@MainActivity, Observer {
@@ -1140,15 +1137,20 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener,
 
     fun navigateToMapOrderDetailsFragment(
         orderId: String,
-        integrationDeliveryFee: Double? = null,
-        isOneToOne: Boolean? = null
+        integrationDeliveryFee: Double? = null
     ) {
 //        navController?.popBackStack()
         navController.navigate(R.id.acceptOrder, Bundle().apply {
             putString(ORDER_ID_LIST_QUEUE, orderId)
             putDouble(DELIVERY_FEE_ORDER_INTEGRATION, integrationDeliveryFee ?: 0.0)
             putBoolean(ORDER_IS_FROM_QUEUE, true)
-            isOneToOne?.let { putBoolean(ORDER_IS_ONE_TO_ONE_ASSIGNING, it) }
+        })
+    }
+
+    private fun navigateToOneToOneFragment(orderId: String?) {
+        navController.navigate(R.id.oneToOneAcceptOrder, Bundle().apply {
+            putString(ORDER_ID_LIST_QUEUE, orderId)
+            putBoolean(ORDER_IS_FROM_QUEUE, true)
         })
     }
 

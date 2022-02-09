@@ -48,16 +48,15 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.util.*
 
 
-class AcceptOrderFragment : BaseFragment() {
+open class AcceptOrderFragment : BaseFragment() {
 
     private var map: IShgardiMap? = null
     val mapOrderDetailsViewModel by sharedViewModel<MapOrderDetailsViewModel>()
     private var currentLatLng: ShgardiLatLng? = null
     val orderDetailsViewModel: OrderDetailsViewModel by viewModel()
-    lateinit var acceptBinding: FragmentAcceptOrderBinding
+    protected lateinit var acceptBinding: FragmentAcceptOrderBinding
     private var sheetBehavior: BottomSheetBehavior<*>? = null
-    private var isOneToOneAssigning: Boolean = false
-    private var oneToOneCount: Int = 0
+
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -70,38 +69,8 @@ class AcceptOrderFragment : BaseFragment() {
         initMap()
         listenObserver()
         listenClicksListeners()
-        checkOneToOneAssigning()
     }
 
-    private fun checkOneToOneAssigning() {
-        arguments?.getBoolean(ORDER_IS_ONE_TO_ONE_ASSIGNING)?.let { isOneToOne ->
-            isOneToOneAssigning = isOneToOne
-            acceptBinding.back.visibleIf(!isOneToOne)
-            acceptBinding.oneToOneCounter.apply {
-                if (!isOneToOne)
-                    return@apply
-
-                oneToOneCount = GeneralConfig.instance?.oneToOneTimerAcceptance ?: 0
-                seekbar.max = oneToOneCount
-                count.text = oneToOneCount.toString()
-                root.visible()
-
-                lifecycleScope.launch {
-                    while (true) {
-                        if (oneToOneCount <= 0) {
-                            back()
-                            return@launch
-                        }
-
-                        seekbar.progress = oneToOneCount
-                        oneToOneCount--
-                        count.text = oneToOneCount.toString()
-                        delay(1000)
-                    }
-                }
-            }
-        }
-    }
 
 
     private fun getCourierCurrentLocation() {
@@ -140,17 +109,9 @@ class AcceptOrderFragment : BaseFragment() {
         return acceptBinding.root
     }
 
-    private fun back() {
-        (activity as MainActivity).navController.popBackStack()
-    }
 
     private fun listenObserver() {
-        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
-            if (isOneToOneAssigning)
-                return@addCallback
 
-            back()
-        })
 
         orderDetailsViewModel.orderDetailsResult.observe(viewLifecycleOwner, { result ->
             when (result.status) {
