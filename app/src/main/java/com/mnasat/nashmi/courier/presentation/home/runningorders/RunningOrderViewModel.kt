@@ -24,10 +24,6 @@ class RunningOrderViewModel(val courierSignalRService: CourierSignalRService, va
     val runningOrdersLiveData = MutableLiveData<Resource<List<RunningOrdersResponse>?>>()
     val countRunningOrdersLiveData = MutableLiveData<Int>()
 
-    init {
-        getRunningOrders()
-    }
-
     fun getRunningOrders() {
         clearMessageChat()
         viewModelScope.launch(Dispatchers.IO) {
