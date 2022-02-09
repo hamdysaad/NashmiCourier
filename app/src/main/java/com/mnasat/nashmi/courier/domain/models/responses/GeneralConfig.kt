@@ -57,6 +57,9 @@ class GeneralConfig {
     @SerializedName(alternate = ["distanceRaneg"],value = "DistanceRaneg")
     var distanceRange: Int? =  1000
 
+    @SerializedName(alternate = ["oneToOneTimerAcceptance"],value = "OneToOneTimerAcceptance")
+    var oneToOneTimerAcceptance: Int? =  0
+
     @SerializedName(alternate = ["foodRestriction"],value = "FoodRestriction")
     var foodRestriction: Boolean? =  false
 

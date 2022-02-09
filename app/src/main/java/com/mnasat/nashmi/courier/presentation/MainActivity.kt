@@ -284,6 +284,8 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener,
                 refreshCurrentOrders()
             }
 
+        navigateToMapOrderDetailsFragment("b1d63a5b-9e49-4988-b9bd-0bf953c9f1c8", isOneToOne = true)
+
     }
 
     private fun checkLastUnratedOrder() {

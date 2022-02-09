@@ -9,6 +9,7 @@ import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.view.isVisible
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
@@ -19,10 +20,9 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentAcceptOrderBinding
 import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
-import com.mnasat.nashmi.courier.gone
+import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
-import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
 import com.mnasat.nashmi.courier.presentation.disableacceptorder.DisallowedToAcceptOrderDialog
 import com.mnasat.nashmi.courier.presentation.home.map.MapOrderDetailsViewModel
 import com.mnasat.nashmi.courier.presentation.models.CustomOrderItemHandler
@@ -34,12 +34,15 @@ import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.wallet.chargewallet.CourierChargeWalletActivity
+import com.mnasat.nashmi.courier.visible
 import com.mnasat.nashmi.courier.visibleIf
 import kotlinx.android.synthetic.main.accept_order_details.*
 import kotlinx.android.synthetic.main.fragment_accept_order.*
 import kotlinx.android.synthetic.main.item_queue_order.view.*
 import kotlinx.android.synthetic.main.order_payment_info.*
 import kotlinx.android.synthetic.main.order_payment_info.view.*
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.util.*
@@ -54,6 +57,7 @@ class AcceptOrderFragment : BaseFragment() {
     lateinit var acceptBinding: FragmentAcceptOrderBinding
     private var sheetBehavior: BottomSheetBehavior<*>? = null
     private var isOneToOneAssigning: Boolean = false
+    private var oneToOneCount: Int = 0
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -73,6 +77,29 @@ class AcceptOrderFragment : BaseFragment() {
         arguments?.getBoolean(ORDER_IS_ONE_TO_ONE_ASSIGNING)?.let { isOneToOne ->
             isOneToOneAssigning = isOneToOne
             acceptBinding.back.visibleIf(!isOneToOne)
+            acceptBinding.oneToOneCounter.apply {
+                if (!isOneToOne)
+                    return@apply
+
+                oneToOneCount = GeneralConfig.instance?.oneToOneTimerAcceptance ?: 0
+                seekbar.max = oneToOneCount
+                count.text = oneToOneCount.toString()
+                root.visible()
+
+                lifecycleScope.launch {
+                    while (true) {
+                        if (oneToOneCount <= 0) {
+                            back()
+                            return@launch
+                        }
+
+                        seekbar.progress = oneToOneCount
+                        oneToOneCount--
+                        count.text = oneToOneCount.toString()
+                        delay(1000)
+                    }
+                }
+            }
         }
     }
 
@@ -113,12 +140,16 @@ class AcceptOrderFragment : BaseFragment() {
         return acceptBinding.root
     }
 
+    private fun back() {
+        (activity as MainActivity).navController.popBackStack()
+    }
+
     private fun listenObserver() {
         requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
             if (isOneToOneAssigning)
                 return@addCallback
 
-            (activity as MainActivity).navController.popBackStack()
+            back()
         })
 
         orderDetailsViewModel.orderDetailsResult.observe(viewLifecycleOwner, { result ->
