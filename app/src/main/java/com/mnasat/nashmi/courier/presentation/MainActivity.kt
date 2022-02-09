@@ -281,9 +281,6 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener,
             registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
                 refreshCurrentOrders()
             }
-
-        navigateToOneToOneFragment("b1d63a5b-9e49-4988-b9bd-0bf953c9f1c8")
-
     }
 
     private fun checkLastUnratedOrder() {
