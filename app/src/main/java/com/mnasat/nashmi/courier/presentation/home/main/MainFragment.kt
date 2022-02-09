@@ -126,7 +126,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
 
         toolbarBinging.ibReward.setOnClickListener {
             ClickUtills.canClick {
-                activity?.let { it1 -> Navigation.findNavController(it1, R.id.my_nav_host_fragment).navigate(R.id.notificationsFragment, null, navOptions) }
+                activity?.let { it1 -> Navigation.findNavController(it1, R.id.my_nav_host_fragment).navigate(R.id.courierRewards, null, navOptions) }
             }
         }
 

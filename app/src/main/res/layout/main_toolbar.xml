@@ -41,8 +41,8 @@
 
             <com.makeramen.roundedimageview.RoundedImageView
                 android:id="@+id/profileImageIV"
-                android:layout_width="45dp"
-                android:layout_height="45dp"
+                android:layout_width="35dp"
+                android:layout_height="35dp"
                 android:contentDescription="@null"
                 android:elevation="@dimen/_15sdp"
                 android:scaleType="centerCrop"

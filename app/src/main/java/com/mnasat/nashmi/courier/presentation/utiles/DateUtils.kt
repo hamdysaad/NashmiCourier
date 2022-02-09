@@ -237,8 +237,9 @@ object DateUtils {
         }
     }
 
-    fun getReminderTime(rewardDate :String? ,context : Context) :String {
+    fun getReminderTime( rewardDate :String? ,context : Context) :String {
        //val  rewardDate : String = "2022-02-07T23:59:00"
+        val rewardDate =  rewardDate?.replaceAfter("T","23:59:00")
         val sdf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US)
         sdf.timeZone = TimeZone.getDefault()
         val endDate = sdf.parse(rewardDate)

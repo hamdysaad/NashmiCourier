@@ -143,8 +143,8 @@ class RewardViewModel(
 
             rewardFormattedDate =
                 rewardsDate?.let { it1 -> DateUtils.extractDateToNewFormatWithoutMilliSecond(it1) }
-            showTranslatedRewardPopup =  (courierRewardItem.status == RewardStatues.ACHIEVED.value && !UserSettingPrefs.setNewRewardItem(courierRewardItem.id))
-              showAchievedRewardPopup =  (courierRewardItem.status == RewardStatues.TRANSFERRED.value && !UserSettingPrefs.setNewRewardItem(courierRewardItem.id))
+            showAchievedRewardPopup    =  (courierRewardItem.status == RewardStatues.ACHIEVED.value && !UserSettingPrefs.setNewRewardItem(courierRewardItem.id))
+            showTranslatedRewardPopup =  (courierRewardItem.status == RewardStatues.TRANSFERRED.value && !UserSettingPrefs.setNewRewardItem(courierRewardItem.id))
             showNewRewardPopup =  (courierRewardItem.status == RewardStatues.IN_PROGRESS.value && !UserSettingPrefs.setNewRewardItem(courierRewardItem.id))
            statuesText = getRewardStatuesText(courierRewardItem)
             statuesTextColor = checkRewardStatuesColor(courierRewardItem)
