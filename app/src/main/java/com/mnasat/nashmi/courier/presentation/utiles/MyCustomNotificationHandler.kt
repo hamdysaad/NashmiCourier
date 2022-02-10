@@ -24,7 +24,6 @@ import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
-import com.mnasat.nashmi.courier.data.local.prefrences.MultipleOrderPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
 import com.mnasat.nashmi.courier.presentation.MainActivity
@@ -115,16 +114,20 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
                 NotificationPrefs.setNotificationType(NotificationType.CHAT_MESSAGE)
                 SoundUtils.playReceiveChatMessageSound()
                 val orderId =
-                        remoteMessage.data["message"].toString()
+                    remoteMessage.data["message"].toString()
                 Timber.d("notification message ${remoteMessage.data}")
                 Timber.d("message body }")
                 base.shgardi.basestructure.presentation.chat.ChatActivity.sendNewMessageFromNotification(
-                        context,
-                        orderId
+                    context,
+                    orderId
                 )
                 if (!getTopActivity(context).equals("base.shgardi.basestructure.presentation.chat.ChatActivity")) {
                     sendNotification(context, remoteMessage)
-                    MultipleOrderPrefs.addItemToMap(orderId)
+                    context.sendBroadcast(
+                        Intent(REFRESH_UNREAD_MESSAGES_COUNT_ACTION).apply {
+                            putExtra(ORDER_ID_TAG, orderId)
+                        }
+                    )
                 }
             } catch (e: Exception) {
                 e.printStackTrace()
@@ -584,6 +587,9 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
     companion object {
         const val NOTIFICATION_CHANNEL_ID = "100012"
+
+        const val REFRESH_UNREAD_MESSAGES_COUNT_ACTION = "refresh_unread_chat_count"
+        const val ORDER_ID_TAG = "orderId"
     }
 
     private fun getTopActivity(context: Context): String? {
