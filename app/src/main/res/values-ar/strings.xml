@@ -570,7 +570,7 @@
     <string name="reward_congratulations">تهانينا  \n سوف يتم تحويل مكافأتك في اسرع وقت </string>
     <string name="expired">انتهت</string>
     <string name="transferred">تم الارسال</string>
-    <string name="achieved">تمت</string>
+    <string name="achieved">تمت (سيتم التحويل بنهايه اليوم)</string>
     <string name="valid_to">متاح الي :</string>
     <string name="completed_order">تم  \n %1$s / %2$s </string>
     <string name="completed_reward_order_progress">تم : %1$s / %2$s </string>

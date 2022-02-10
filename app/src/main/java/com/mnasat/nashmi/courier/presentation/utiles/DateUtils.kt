@@ -4,6 +4,8 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.util.Log
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.presentation.reward.RewardStatues
+import com.mnasat.nashmi.courier.presentation.reward.RewardTypes
 import java.text.DateFormat
 import java.text.DateFormatSymbols
 import java.text.ParseException
@@ -237,9 +239,10 @@ object DateUtils {
         }
     }
 
-    fun getReminderTime( rewardDate :String? ,context : Context) :String {
-       //val  rewardDate : String = "2022-02-07T23:59:00"
-        val rewardDate =  rewardDate?.replaceAfter("T","23:59:00")
+    fun getReminderTime(originalDate: String?, context: Context, policyTypeId: Int?) :String {
+        var rewardDate = originalDate
+       if (policyTypeId == RewardTypes.DAILY.value)
+         rewardDate =  originalDate?.replaceAfter("T","23:59:00")
         val sdf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US)
         sdf.timeZone = TimeZone.getDefault()
         val endDate = sdf.parse(rewardDate)
@@ -262,7 +265,7 @@ object DateUtils {
         val elapsedSeconds: Long = different / secondsInMilli
 
         return if (elapsedDays>0)
-            "$elapsedDays : ${context.getString(R.string._day)}$elapsedHours${context.getString(R.string._hour)} : $elapsedMinutes ${context.getString(R.string._mints)} "
+            "$elapsedDays${context.getString(R.string._day)} :  $elapsedHours${context.getString(R.string._hour)} : $elapsedMinutes${context.getString(R.string._mints)} "
         else if (elapsedHours >0)
             "$elapsedHours${context.getString(R.string._hour)}  : $elapsedMinutes${context.getString(R.string._mints)}"
         else

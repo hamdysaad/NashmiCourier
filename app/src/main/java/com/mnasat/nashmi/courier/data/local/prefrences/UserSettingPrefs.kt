@@ -5,6 +5,7 @@ package com.mnasat.nashmi.courier.data.local.prefrences
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.core.content.edit
+import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItem
 
 object UserSettingPrefs {
     private const val openChangePassword = "openChangePassword"
@@ -33,14 +34,14 @@ object UserSettingPrefs {
         }
     }
 
-    fun setNewRewardItem(isOpenReward: String?) :Boolean{
+    fun setNewRewardItem(reward: CourierRewardItem?) :Boolean{
 
         val currentSet : ArrayList<String?>? =
             sharedPreference.getStringSet(REWARD_UNREAD_SET, emptySet())?.toMutableList() as ArrayList<String?>?
-        if (currentSet?.contains(isOpenReward) == true)
+        if (currentSet?.contains(reward?.id.plus(reward?.status)) == true)
             return true
 
-        currentSet?.add(isOpenReward)
+        currentSet?.add(reward?.id.plus(reward?.status))
         sharedPreference.edit {
             putStringSet(
                 REWARD_UNREAD_SET,

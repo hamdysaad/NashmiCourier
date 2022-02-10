@@ -49,12 +49,7 @@ class CourierRewardsFragment : CourierBaseBackFragment<FragmentCourierRewardBind
         //if (data?.isEmpty() == true)
 
         data?.let { rewardsAdapter?.updateData(it) }
-        data?.map {
-            if (it.showAchievedRewardPopup == true)
-             RewardCompleteDialog.showDialog(requireContext(),it)
-            if (it.showNewRewardPopup == true)
-             RewardFoundDialog.showDialog(requireContext(),it)
-        }
+
     }
 
     override val title: String?

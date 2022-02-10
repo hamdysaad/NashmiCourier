@@ -28,9 +28,9 @@ data class CourierRewardItem(
     var rewardProgressValue: Int? = null,
     var rewardReminderTime: String? = null,
     var progressPercentage: Int? = null,
-    var showAchievedRewardPopup: Boolean? = true,
-    var showTranslatedRewardPopup: Boolean? = true,
-    var showNewRewardPopup: Boolean? = true,
+    var showAchievedRewardPopup: Boolean? = false,
+    var showTranslatedRewardPopup: Boolean? = false,
+    var showNewRewardPopup: Boolean? = false,
     var statuesText : Int?=null,
     var statuesTextColor : Int?=null
 
