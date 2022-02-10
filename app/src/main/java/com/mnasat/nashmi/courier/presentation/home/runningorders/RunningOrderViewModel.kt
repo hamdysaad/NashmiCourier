@@ -1,7 +1,10 @@
 package com.mnasat.nashmi.courier.presentation.home.runningorders
 
-import androidx.lifecycle.*
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.data_layer.Resource
+import base.shgardi.basestructure.domain.usecaes.GetUnreadMessagesUseCase
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.data.remote.APICallResult
@@ -11,8 +14,14 @@ import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlin.collections.set
 
-class RunningOrderViewModel(val courierSignalRService: CourierSignalRService, val repo: MainFragmentRepo) : ViewModel() {
+class RunningOrderViewModel(
+    val courierSignalRService: CourierSignalRService,
+    val repo: MainFragmentRepo,
+    private val unreadMessageUsecase: GetUnreadMessagesUseCase
+) : ViewModel() {
 
     val messagesChatMap = HashMap<String, ArrayList<MessageResponse>>()
     val messageBadgesCount = MutableLiveData<HashMap<String, ArrayList<MessageResponse>>>()
@@ -24,16 +33,18 @@ class RunningOrderViewModel(val courierSignalRService: CourierSignalRService, va
     val runningOrdersLiveData = MutableLiveData<Resource<List<RunningOrdersResponse>?>>()
     val countRunningOrdersLiveData = MutableLiveData<Int>()
 
-    fun getRunningOrders() {
+    fun getRunningOrders(refreshUnreadCount: Boolean = false) {
         clearMessageChat()
         viewModelScope.launch(Dispatchers.IO) {
             when (val response = repo.getNewRunningOrders()) {
                 is APICallResult.Success<*> -> {
                     val data = response.data
                     if (data is GetRunningOrdersResponse) {
-                       val currentRunningOrders =
+                        val currentRunningOrders =
                             checkOrdersData(data.response) as MutableList<RunningOrdersResponse>
-                            runningOrdersLiveData.postValue(Resource.success(currentRunningOrders))
+                        runningOrdersLiveData.postValue(Resource.success(currentRunningOrders))
+                        if (refreshUnreadCount && currentRunningOrders.isNotEmpty())
+                            getUnreadMessages(currentRunningOrders)
                     } else
                         runningOrdersLiveData.postValue(Resource.success(null))
                 }
@@ -49,8 +60,35 @@ class RunningOrderViewModel(val courierSignalRService: CourierSignalRService, va
     }
 
 
-    fun refreshRunningOrders() {
-        getRunningOrders()
+    @Synchronized
+    private suspend fun getUnreadMessages(ordersList: List<RunningOrdersResponse>) {
+        withContext(Dispatchers.IO) {
+            val ids = ordersList.filter { !it.id.isNullOrEmpty() }.map { it.id!! }
+            unreadMessageUsecase.getListOfOrdersUnreadMessagesCount(ids) { countList ->
+                if (countList.isNotEmpty()) {
+                    val updatedList = ordersList.map { order ->
+                        order.copy(
+                            unReadMessageCount = countList.find { it.orderId == order.id }
+                                ?.unReadedMessageCount ?: 0
+                        )
+                    }
+                    runningOrdersLiveData.postValue(Resource.success(updatedList))
+                }
+            }
+        }
+    }
+
+    fun refreshUnreadMessagesCount() {
+        viewModelScope.launch {
+            runningOrdersLiveData.value?.data?.let {
+                getUnreadMessages(it)
+            }
+        }
+    }
+
+
+    fun refreshRunningOrders(refreshUnreadCount: Boolean = false) {
+        getRunningOrders(refreshUnreadCount)
     }
 
     fun clearMessageChat() {
@@ -85,7 +123,7 @@ class RunningOrderViewModel(val courierSignalRService: CourierSignalRService, va
                     it.orderType,
                     it.estimatingOrderPrice,
                     it.deliveryFee,
-                   it.extraFee?:0f,
+                    it.extraFee ?: 0f,
                     it.isPaid!!,
                     it.finalTotal?.toFloat(),
                     it.cashFromCustomer,

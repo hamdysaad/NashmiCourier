@@ -37,7 +37,7 @@ import org.koin.dsl.module
 val viewModelModule = module {
 
     viewModel { WalletViewModel() }
-    viewModel { RunningOrderViewModel(get(), get()) }
+    viewModel { RunningOrderViewModel(get(), get(),get()) }
     viewModel { SharedViewModel(get()) }
     viewModel { IssueInvoiceViewModel(get(), get()) }
     viewModel { OrderPanelViewModel(get(), get(), get()) }
