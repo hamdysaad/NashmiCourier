@@ -215,18 +215,21 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         addSideMenuListeners()
         addObserve()
 
-        refreshCurrentOrders()
-
         checkLastUnratedOrder()
 
         startForResult =
-                registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-                    refreshCurrentOrders()
-                }
+            registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+                //refreshCurrentOrders()
+            }
 
         navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
 
         initCallUs()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        refreshCurrentOrders()
     }
 
     private fun initCallUs() {
