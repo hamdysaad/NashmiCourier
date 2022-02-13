@@ -36,7 +36,6 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
         initViewPager()
         setSpecificTab()
         listenSocketMethods()
-       addObservers()
 
     }
 
@@ -45,15 +44,8 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
     }
 
     private fun addObservers() {
-        runningOrderViewModel.runningOrdersLiveData.observe(viewLifecycleOwner) {
-            if (it.data?.isNullOrEmpty() == true) {
-                if (getAppLanguage() == "en-US") {
-                    segmented_control.setSelectedSegment(0)
-                } else {
-                    segmented_control.setSelectedSegment(2)
-                }
-            } else
-                segmented_control.setSelectedSegment(1)
+        runningOrderViewModel.startTabPos.observe(viewLifecycleOwner) {
+            segmented_control.setSelectedSegment(it)
         }
     }
 
@@ -71,6 +63,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
 
     private fun initViewPager() {
 
+
         viewPagerMain.offscreenPageLimit = 3
         segmented_control.setOnSegmentSelectRequestListener {
             if (getAppLanguage() == "en-US") {
@@ -81,19 +74,15 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
             true
         }
 
-        if (getAppLanguage() == "en-US") {
-            segmented_control.setSelectedSegment(0)
-        } else {
-            segmented_control.setSelectedSegment(2)
-        }
-
 
         viewPagerAdapter = MainViewPagerAdapter(childFragmentManager, this.requireContext())
         viewPagerMain?.adapter = viewPagerAdapter
-        viewPagerMain?.addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
+        runningOrderViewModel.startTabPos.observe(viewLifecycleOwner) {
+            segmented_control.setSelectedSegment(it)
+        }
 
-            override fun onPageScrollStateChanged(newPosition: Int) {
-            }
+        viewPagerMain?.addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
+            override fun onPageScrollStateChanged(newPosition: Int) {}
 
             override fun onPageScrolled(
                 position: Int,
@@ -104,13 +93,17 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
 
             override fun onPageSelected(position: Int) {
                 if (getAppLanguage() == "en-US") {
-                    segmented_control.setSelectedSegment(position)
+                   onTabSelected(position)
                 } else {
-                    segmented_control.setSelectedSegment(2 - position)
+                    onTabSelected(2 - position)
                 }
             }
 
         })
+    }
+
+    private fun onTabSelected(position: Int) {
+        runningOrderViewModel.setSelectedPosition(position)
     }
 
 

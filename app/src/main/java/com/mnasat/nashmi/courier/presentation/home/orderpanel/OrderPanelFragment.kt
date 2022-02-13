@@ -259,19 +259,19 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
             queueUtils?.updateData(Resource.success(it))
         })
 
-        orderPanelVM.orderedCanceledSocket.observe(viewLifecycleOwner, {
+        orderPanelVM.orderedCanceledSocket.observe(viewLifecycleOwner) {
             orderPanelVM.refresh()
-        })
+        }
 
-        orderPanelVM.orderedUpdatedSocket.observe(viewLifecycleOwner, {
+        orderPanelVM.orderedUpdatedSocket.observe(viewLifecycleOwner) {
             orderPanelVM.refresh()
-        })
+        }
 
-        rewardViewModel.rewardProgressLiveData.observe(viewLifecycleOwner, {
-            it?: return@observe
+        rewardViewModel.rewardProgressLiveData.observe(viewLifecycleOwner) {
+            it ?: return@observe
             binding.rewardItem.mainContainer.isVisible = true
             bindRewardProgress(it)
-        })
+        }
     }
 
     private fun bindRewardProgress(progress: CourierRewardItem?) {

@@ -9,6 +9,8 @@ import com.mnasat.nashmi.courier.data.remote.toErrorMessage
 import com.mnasat.nashmi.courier.data.source.repositries.MainFragmentRepo
 import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
+import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
+import kotlinx.android.synthetic.main.fragment_main.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -23,6 +25,15 @@ class RunningOrderViewModel(val courierSignalRService: CourierSignalRService, va
 
     val runningOrdersLiveData = MutableLiveData<Resource<List<RunningOrdersResponse>?>>()
     val countRunningOrdersLiveData = MutableLiveData<Int>()
+    val startTabPos = MutableLiveData<Int>()
+
+
+    fun setSelectedPosition(pos: Int) {
+        viewModelScope.launch {
+            startTabPos.value = pos
+        }
+
+    }
 
     fun getRunningOrders() {
         clearMessageChat()
@@ -31,18 +42,32 @@ class RunningOrderViewModel(val courierSignalRService: CourierSignalRService, va
                 is APICallResult.Success<*> -> {
                     val data = response.data
                     if (data is GetRunningOrdersResponse) {
-                       val currentRunningOrders =
-                            checkOrdersData(data.response) as MutableList<RunningOrdersResponse>
-                            runningOrdersLiveData.postValue(Resource.success(currentRunningOrders))
+                        val currentRunningOrders = checkOrdersData(data.response) as MutableList<RunningOrdersResponse>
+                        runningOrdersLiveData.postValue(Resource.success(currentRunningOrders))
                     } else
                         runningOrdersLiveData.postValue(Resource.success(null))
+
+
+                    //Handle Selected tab
+                    val it = runningOrdersLiveData.value?.data ?: emptyList()
+                    if (it.isNullOrEmpty()) {
+                        if (getAppLanguage() == "en-US") {
+                            setSelectedPosition(0)
+                        } else {
+                            setSelectedPosition(2)
+                        }
+                    } else
+                        setSelectedPosition(1)
+
                 }
                 is APICallResult.Error<*> -> {
                     runningOrdersLiveData.postValue(
-                        Resource.error(
-                            response.toErrorMessage().toString()
-                        )
+                            Resource.error(
+                                    response.toErrorMessage().toString()
+                            )
                     )
+
+                    setSelectedPosition(0)
                 }
             }
         }
@@ -80,17 +105,17 @@ class RunningOrderViewModel(val courierSignalRService: CourierSignalRService, va
     private fun checkOrdersData(data: List<RunningOrdersResponse>?): List<RunningOrdersResponse>? {
         data?.map {
             it.orderPaymentInfo =
-                OrderPaymentInfo(
-                    it.paymentType,
-                    it.orderType,
-                    it.estimatingOrderPrice,
-                    it.deliveryFee,
-                   it.extraFee?:0f,
-                    it.isPaid!!,
-                    it.finalTotal?.toFloat(),
-                    it.cashFromCustomer,
-                    it.cashToStore
-                )
+                    OrderPaymentInfo(
+                            it.paymentType,
+                            it.orderType,
+                            it.estimatingOrderPrice,
+                            it.deliveryFee,
+                            it.extraFee ?: 0f,
+                            it.isPaid!!,
+                            it.finalTotal?.toFloat(),
+                            it.cashFromCustomer,
+                            it.cashToStore
+                    )
 
             it.orderUserInfo = OrderUserInfo(it.id, it.name, it.phoneNumber, it.profileImageURL)
         }
