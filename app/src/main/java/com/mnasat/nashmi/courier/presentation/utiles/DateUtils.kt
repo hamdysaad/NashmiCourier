@@ -243,10 +243,10 @@ object DateUtils {
         var rewardDate = originalDate
        if (policyTypeId == RewardTypes.DAILY.value)
          rewardDate =  originalDate?.replaceAfter("T","23:59:00")
-        val sdf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US)
-        sdf.timeZone = TimeZone.getDefault()
+        val sdf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.ENGLISH)
+        sdf.timeZone = TimeZone.getTimeZone("utc")
         val endDate = sdf.parse(rewardDate)
-        val currentDate =  Date()
+        val currentDate =  Calendar.getInstance(TimeZone.getDefault() , Locale.ENGLISH).time
         var different : Long =   endDate.time -  currentDate.time
         val secondsInMilli: Long = 1000
         val minutesInMilli = secondsInMilli * 60
