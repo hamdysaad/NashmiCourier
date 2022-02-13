@@ -6,6 +6,7 @@ import androidx.navigation.Navigation
 import androidx.viewpager.widget.ViewPager
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.utils.ClickUtils
+import base.shgardi.basestructure.utils.Timber
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentMainBinding
 import com.mnasat.nashmi.courier.databinding.MainToolbarBinding
@@ -78,6 +79,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
         viewPagerAdapter = MainViewPagerAdapter(childFragmentManager, this.requireContext())
         viewPagerMain?.adapter = viewPagerAdapter
         runningOrderViewModel.startTabPos.observe(viewLifecycleOwner) {
+            Timber.e("startTabPos $it")
             segmented_control.setSelectedSegment(it)
         }
 

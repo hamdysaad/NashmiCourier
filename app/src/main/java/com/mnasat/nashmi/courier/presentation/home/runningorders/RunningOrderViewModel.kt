@@ -40,25 +40,26 @@ class RunningOrderViewModel(val courierSignalRService: CourierSignalRService, va
         viewModelScope.launch(Dispatchers.IO) {
             when (val response = repo.getNewRunningOrders()) {
                 is APICallResult.Success<*> -> {
-                    val data = response.data
-                    if (data is GetRunningOrdersResponse) {
-                        val currentRunningOrders = checkOrdersData(data.response) as MutableList<RunningOrdersResponse>
-                        runningOrdersLiveData.postValue(Resource.success(currentRunningOrders))
-                    } else
-                        runningOrdersLiveData.postValue(Resource.success(null))
+                    viewModelScope.launch {
+                        val data = response.data
+                        if (data is GetRunningOrdersResponse) {
+                            val currentRunningOrders = checkOrdersData(data.response) as MutableList<RunningOrdersResponse>
+                            runningOrdersLiveData.setValue(Resource.success(currentRunningOrders))
+                        } else
+                            runningOrdersLiveData.setValue(Resource.success(null))
 
 
-                    //Handle Selected tab
-                    val it = runningOrdersLiveData.value?.data ?: emptyList()
-                    if (it.isNullOrEmpty()) {
-                        if (getAppLanguage() == "en-US") {
-                            setSelectedPosition(0)
-                        } else {
-                            setSelectedPosition(2)
-                        }
-                    } else
-                        setSelectedPosition(1)
-
+                        //Handle Selected tab
+                        val it = runningOrdersLiveData.value?.data ?: emptyList()
+                        if (it.isNullOrEmpty()) {
+                            if (getAppLanguage() == "en-US") {
+                                setSelectedPosition(0)
+                            } else {
+                                setSelectedPosition(2)
+                            }
+                        } else
+                            setSelectedPosition(1)
+                    }
                 }
                 is APICallResult.Error<*> -> {
                     runningOrdersLiveData.postValue(
