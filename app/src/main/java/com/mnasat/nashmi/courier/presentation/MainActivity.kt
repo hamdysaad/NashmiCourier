@@ -41,7 +41,6 @@ import base.shgardi.basestructure.data_layer.Status.LOADING
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.domain.entities.OtherSideLocation
 import base.shgardi.basestructure.image_url.imageIdentityURL
-import base.shgardi.basestructure.presentation.chat.ChatActivity
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.PolygonUtils
 import base.shgardi.basestructure.wallet.WalletVM
@@ -53,6 +52,7 @@ import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.isAppInForegro
 import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.base.socket.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.base.socket.recievers.ConnectivityReceiver
+import com.mnasat.nashmi.courier.clean.presentation.chat.CourierChatActivity
 import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
@@ -298,7 +298,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             val orderId = intent?.getStringExtra(orderId)
             if (!orderId.isNullOrEmpty()) {
                 isNotificationChat = true
-                ChatActivity.start(this, orderId, ChatOtherSideInfo())
+                CourierChatActivity.start(this, orderId, ChatOtherSideInfo())
             }
             return
         }
@@ -839,7 +839,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                 order.dropOffLocation?.longitude ?: 0.0
             )
         )
-        ChatActivity.start(this, order.id ?: "", chatOtherSideInfo)
+        CourierChatActivity.start(this, order.id ?: "", chatOtherSideInfo)
     }
 
 //    override fun onNavigationItemSelected(item: MenuItem): Boolean {

@@ -25,7 +25,6 @@ import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItem
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
-import com.mnasat.nashmi.courier.presentation.models.ChatUnreadMessagesEventSingle
 import com.mnasat.nashmi.courier.presentation.reward.RewardViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.fragment_running_orders.*
@@ -37,8 +36,6 @@ import timber.log.Timber
 
 class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
 
-
-    val chatUnreadMessagesEventSingle by inject<ChatUnreadMessagesEventSingle>()
 
     private var startForResult: ActivityResultLauncher<Intent>? = null
 
