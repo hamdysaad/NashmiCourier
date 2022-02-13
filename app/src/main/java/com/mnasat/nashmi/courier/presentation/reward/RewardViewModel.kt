@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.reward
 
 import androidx.lifecycle.MutableLiveData
+import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.DataLayerError
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLayer
@@ -18,13 +19,13 @@ import retrofit2.Response
 
 class RewardViewModel(
     val rewardsUseCase: GetCourierRewards,
-    val rewardProgress: GetCourierRewardProgress
+    val rewardProgress: GetCourierRewardProgress,
+    val profile : ProfilePref
 ) : BaseViewModel() {
 
 
     val rewardsListLiveData = MutableLiveData<Resource<List<CourierRewardItem>>>()
     val rewardProgressLiveData = MutableLiveData<CourierRewardItem>()
-
 
     fun getRewardsList() {
         rewardsListLiveData.postValue(Resource.loading(null))
@@ -41,7 +42,7 @@ class RewardViewModel(
                 //    if (response?.response?.isEmpty() == true)
                 // setUpUiLogic(getFakeList())
                 //   else
-                            setUpUiLogic(response?.response)
+                setUpUiLogic(response?.response)
             }
 
             override fun onFetchErrorFromBody(errorBody: String?): String? {
@@ -92,7 +93,7 @@ class RewardViewModel(
 
     private fun setUpUiLogic(data: List<CourierRewardItem>?) {
         data?.map {
-            setUpItem(it,true)
+            setUpItem(it, true)
         }
         data?.let { rewardsListLiveData.postValue(Resource.success(data)) }
     }
@@ -109,12 +110,12 @@ class RewardViewModel(
 
             rewardFormattedDate =
                 rewardsDate?.let { it1 -> DateUtils.extractDateToNewFormatWithoutMilliSecond(it1) }
-            if (courierRewardItem.status == RewardStatues.ACHIEVED.value && isNotProgressReward)
-                showAchievedRewardPopup = !UserSettingPrefs.setNewRewardItem(courierRewardItem)
-            if (courierRewardItem.status == RewardStatues.TRANSFERRED.value && isNotProgressReward)
-                showTranslatedRewardPopup = !UserSettingPrefs.setNewRewardItem(courierRewardItem)
-            if (courierRewardItem.status == RewardStatues.IN_PROGRESS.value && isNotProgressReward)
-                showNewRewardPopup = !UserSettingPrefs.setNewRewardItem(courierRewardItem)
+            if (courierRewardItem.policyTypeId == RewardTypes.WELCOME.value) {
+                if (courierRewardItem.status == RewardStatues.ACHIEVED.value)
+                    showAchievedRewardPopup = UserSettingPrefs.setNewRewardItem(courierRewardItem,profile.phoneNumber)
+                if (courierRewardItem.status == RewardStatues.IN_PROGRESS.value)
+                    showNewRewardPopup = UserSettingPrefs.setNewRewardItem(courierRewardItem, profile.phoneNumber)
+            }
             statuesText = getRewardStatuesText(courierRewardItem)
             statuesTextColor = checkRewardStatuesColor(courierRewardItem)
         }

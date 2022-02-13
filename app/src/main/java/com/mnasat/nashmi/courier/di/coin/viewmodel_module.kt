@@ -64,5 +64,5 @@ val viewModelModule = module {
     viewModel { FinalChangePhoneViewModel(get(), get()) }
     viewModel{NewOrderProcessViewModel(get(), get(), get(), get(), get(), get())}
     viewModel { RateViewModel(get()) }
-    viewModel { RewardViewModel(get(),get()) }
+    viewModel { RewardViewModel(get(),get(),get()) }
 }

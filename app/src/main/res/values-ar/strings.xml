@@ -574,7 +574,7 @@
     <string name="valid_to">متاح الي :</string>
     <string name="completed_order">تم  \n %1$s / %2$s </string>
     <string name="completed_reward_order_progress">تم : %1$s / %2$s </string>
-    <string name="order_reward_message_title">أكمل  %1$s طلبات كل يوم واربح  %2$s  ريال  </string>
+    <string name="order_reward_message_title">اتم  %1$s طلبات خلال %2$s يوم واكسب   %3$s  ريال  مكافأه البرنامج عندما تحقق  </string>
     <string name="order_reward_message_body">   أكمل  %1$s طلبات خلال يوم  واربح مكآفأة  </string>
     <string name="money">المعاملات المالية</string>
     <string name="_support">الدعم</string>
@@ -582,5 +582,6 @@
     <string name="_hour">س</string>
     <string name="_mints">د</string>
     <string name="_day">ي</string>
-
+    <string name="welcome_to">مرحبا بك في</string>
+    <string name="shgardi_welcome_reward">(مكافأة ترحيب شقردي)</string>
 </resources>

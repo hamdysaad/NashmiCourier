@@ -34,21 +34,22 @@ object UserSettingPrefs {
         }
     }
 
-    fun setNewRewardItem(reward: CourierRewardItem?) :Boolean{
+    fun setNewRewardItem(reward: CourierRewardItem?, phoneNumber: String) :Boolean{
 
+        val rewardId = phoneNumber.plus(reward?.id.plus(reward?.status))
         val currentSet : ArrayList<String?>? =
             sharedPreference.getStringSet(REWARD_UNREAD_SET, emptySet())?.toMutableList() as ArrayList<String?>?
-        if (currentSet?.contains(reward?.id.plus(reward?.status)) == true)
-            return true
+        if (currentSet?.contains(rewardId)== true)
+            return false
 
-        currentSet?.add(reward?.id.plus(reward?.status))
+        currentSet?.add(rewardId)
         sharedPreference.edit {
             putStringSet(
                 REWARD_UNREAD_SET,
                 currentSet?.toSet()
             ).apply()
         }
-        return false
+        return true
     }
 
 

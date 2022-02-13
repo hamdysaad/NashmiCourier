@@ -33,13 +33,24 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="20dp"
                 android:gravity="center"
-                android:text="@string/welcome_reward_popup"
+                android:text="@string/welcome_to"
                 android:textColor="@color/black"
                 android:textSize="21sp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/ivIcon" />
 
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/shgardi_welcome_reward"
+                android:textColor="@color/yellow_orange"
+                android:textSize="21sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/ivIcon" />
 
 
             <pl.droidsonroids.gif.GifImageView
@@ -61,26 +72,11 @@
                 android:gravity="center"
                 android:text="@string/order_reward_message_title"
                 android:textColor="@color/black"
-                android:textSize="20sp"
+                android:textSize="16sp"
                 android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/ivIcon" />
-
-
-            <TextView
-                android:id="@+id/tvDesc"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_margin="10dp"
-                android:gravity="center"
-                android:text="@string/order_reward_message_body"
-                android:textColor="@color/dimgray"
-                android:textSize="15sp"
-                app:layout_constraintBottom_toTopOf="@+id/btnConfirmClaim"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tvTitle" />
 
 
             <Button
@@ -89,6 +85,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:layout_marginBottom="5dp"
+                android:layout_marginTop="10dp"
                 android:background="@drawable/bg_outrageous_orange_10"
                 android:elevation="10dp"
                 android:minWidth="@dimen/_110sdp"
