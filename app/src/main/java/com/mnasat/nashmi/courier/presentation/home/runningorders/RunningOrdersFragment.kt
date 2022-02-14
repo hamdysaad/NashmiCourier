@@ -37,8 +37,6 @@ import timber.log.Timber
 class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
 
 
-    private var startForResult: ActivityResultLauncher<Intent>? = null
-
     private val runningOrderViewModel by sharedViewModel<RunningOrderViewModel>()
     private val rewardViewModel by sharedViewModel<RewardViewModel>()
 
@@ -49,10 +47,6 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        startForResult =
-            registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-                getRunningOrders()
-            }
         return inflater.inflate(R.layout.fragment_running_orders, container, false)
     }
 
