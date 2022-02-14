@@ -3,6 +3,7 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
+        <entry key="..\:/Users/ZBook/.gradle/caches/transforms-2/files-2.1/b89145fa515c72dafc4cdc5c1b8b660b/jetified-shgardibase-v5.5.1/res/drawable/white_cornered_bg_10dp.xml" value="0.1505" />
         <entry key="..\:/android projects/Nashmi-courier-android/app/src/main/res/layout/activity_attach_invoice.xml" value="0.2" />
         <entry key="..\:/android projects/Nashmi-courier-android/app/src/main/res/layout/activity_create_bank_account.xml" value="0.2421875" />
         <entry key="..\:/android projects/Nashmi-courier-android/app/src/main/res/layout/activity_rate.xml" value="0.2421875" />
@@ -95,6 +96,28 @@
         <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/layout/user_item_review.xml" value="0.2421875" />
         <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/menu/activity_main_drawer.xml" value="0.4" />
         <entry key="..\:/android_projects/Sdk/caches/transforms-2/files-2.1/b89145fa515c72dafc4cdc5c1b8b660b/jetified-shgardibase-v5.5.1/res/drawable/bg_rounded_orange.xml" value="0.21666666666666667" />
+        <entry key="..\:/shgardi/courier/app/src/main/res/drawable/light_yellow2.xml" value="0.1495" />
+        <entry key="..\:/shgardi/courier/app/src/main/res/drawable/light_yellow_rounded.xml" value="0.1505" />
+        <entry key="..\:/shgardi/courier/app/src/main/res/drawable/reward_valid_price.xml" value="0.1505" />
+        <entry key="..\:/shgardi/courier/app/src/main/res/drawable/rounded_bg_white_smoke.xml" value="0.1505" />
+        <entry key="..\:/shgardi/courier/app/src/main/res/drawable/rounded_white.xml" value="0.1505" />
+        <entry key="..\:/shgardi/courier/app/src/main/res/drawable/tab_selector1.xml" value="0.1505" />
+        <entry key="..\:/shgardi/courier/app/src/main/res/drawable/tab_selector2.xml" value="0.1505" />
+        <entry key="..\:/shgardi/courier/app/src/main/res/drawable/tabselector.xml" value="0.1505" />
+        <entry key="..\:/shgardi/courier/app/src/main/res/drawable/tabshape.xml" value="0.1505" />
+        <entry key="..\:/shgardi/courier/app/src/main/res/drawable/white_border_bg.xml" value="0.1505" />
+        <entry key="..\:/shgardi/courier/app/src/main/res/drawable/white_cornered_bg.xml" value="0.1505" />
+        <entry key="..\:/shgardi/courier/app/src/main/res/drawable/white_rounded_corners.xml" value="0.1505" />
+        <entry key="..\:/shgardi/courier/app/src/main/res/layout-v26/fragment_main.xml" value="0.2421875" />
+        <entry key="..\:/shgardi/courier/app/src/main/res/layout/courier_activity_main.xml" value="0.19880290722530997" />
+        <entry key="..\:/shgardi/courier/app/src/main/res/layout/custom_tab_layout.xml" value="0.40348101265822783" />
+        <entry key="..\:/shgardi/courier/app/src/main/res/layout/fragment_main.xml" value="0.2361111111111111" />
+        <entry key="..\:/shgardi/courier/app/src/main/res/layout/fragment_order_panel.xml" value="0.19880290722530997" />
+        <entry key="..\:/shgardi/courier/app/src/main/res/layout/layout_header_compensation.xml" value="0.19880290722530997" />
+        <entry key="..\:/shgardi/courier/app/src/main/res/layout/main2.xml" value="0.176" />
+        <entry key="..\:/shgardi/courier/app/src/main/res/layout/main_reward_item.xml" value="0.19880290722530997" />
+        <entry key="..\:/shgardi/courier/app/src/main/res/layout/main_toolbar.xml" value="0.19880290722530997" />
+        <entry key="..\:/shgardi/courier/app/src/main/res/layout/maintab.xml" value="0.2421875" />
         <entry key="app/src/main/res/layout/activity_new_invoice.xml" value="0.17028985507246377" />
         <entry key="app/src/main/res/layout/new_invoice_details_card.xml" value="0.291213768115942" />
       </map>

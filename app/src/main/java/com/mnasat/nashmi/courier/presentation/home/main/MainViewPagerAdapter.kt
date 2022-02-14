@@ -2,27 +2,24 @@ package com.mnasat.nashmi.courier.presentation.home.main
 
 import android.content.Context
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
+import androidx.fragment.app.FragmentPagerAdapter
 import androidx.fragment.app.FragmentStatePagerAdapter
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.context
 import com.mnasat.nashmi.courier.presentation.home.map.HeatMapFragment
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelFragment
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrdersFragment
 
 
-class MainViewPagerAdapter(fm: androidx.fragment.app.FragmentManager, private val context: Context) : FragmentStatePagerAdapter(fm) {
-    
-    private var orderPanel = OrderPanelFragment()
-    private var runningOrder = RunningOrdersFragment()
-    private var heatMapFragment = HeatMapFragment()
+class MainViewPagerAdapter(fm: FragmentManager):
+    FragmentPagerAdapter(fm,BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT){
 
+    private val fragmentList = ArrayList<Fragment>()
+    private val fragmentTitleList = ArrayList<String>()
 
     override fun getItem(position: Int): Fragment {
-        return when (position) {
-            0 -> orderPanel
-            1 -> runningOrder
-            2 -> heatMapFragment
-            else -> orderPanel
-        }
+        return fragmentList[position]
     }
 
     override fun getCount(): Int {
@@ -30,12 +27,17 @@ class MainViewPagerAdapter(fm: androidx.fragment.app.FragmentManager, private va
     }
 
     override fun getPageTitle(position: Int): CharSequence? {
-        return when (position) {
-            0 -> context.getString(R.string.orders_panel)
-            1 -> context.getString(R.string.running_order)
-            2 -> context.getString(R.string.map)
-            else -> null
-        }
+        return fragmentTitleList[position]
+//            0 -> context.getString(R.string.orders_panel)
+//            1 -> context.getString(R.string.running_order)
+//            2 -> context.getString(R.string.map)
+//            else -> null
+
+    }
+
+    fun addFragment(fragment: Fragment, title:String){
+        fragmentList.add(fragment)
+        fragmentTitleList.add(title)
     }
 
     companion object {
