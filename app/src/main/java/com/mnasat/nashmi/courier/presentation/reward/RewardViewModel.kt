@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.presentation.reward
 
-import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.DataLayerError
 import base.shgardi.basestructure.data_layer.Resource
@@ -14,6 +13,7 @@ import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewardProgres
 import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewards
 import com.mnasat.nashmi.courier.presentation.base.BaseViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
+import com.mnasat.nashmi.courier.presentation.utiles.SingleLiveEvent
 import kotlinx.coroutines.Deferred
 import retrofit2.Response
 
@@ -24,8 +24,8 @@ class RewardViewModel(
 ) : BaseViewModel() {
 
 
-    val rewardsListLiveData = MutableLiveData<Resource<List<CourierRewardItem>>>()
-    val rewardProgressLiveData = MutableLiveData<CourierRewardItem>()
+    val rewardsListLiveData = SingleLiveEvent<Resource<List<CourierRewardItem>>>()
+    val rewardProgressLiveData = SingleLiveEvent<CourierRewardItem>()
 
     fun getRewardsList() {
         rewardsListLiveData.postValue(Resource.loading(null))
@@ -39,9 +39,6 @@ class RewardViewModel(
             }
 
             override fun onFetchSuccess(response: GetRewardsListResponse?) {
-                //    if (response?.response?.isEmpty() == true)
-                // setUpUiLogic(getFakeList())
-                //   else
                 setUpUiLogic(response?.response)
             }
 
@@ -64,9 +61,6 @@ class RewardViewModel(
             }
 
             override fun onFetchSuccess(response: GetRewardProgressResponse?) {
-//                if (response?.response == null)
-//                  rewardProgressLiveData.postValue(setUpItem(getFakeList()[0]))
-//                else
                 rewardProgressLiveData.postValue(setUpItem(response?.response))
             }
 
@@ -75,20 +69,6 @@ class RewardViewModel(
             }
 
         }
-    }
-
-    fun getFakeList(): List<CourierRewardItem> {
-        return listOf(
-            CourierRewardItem(
-                "3fa85f64-5717-4562-b3fc-2c963f66afa714",
-                "2022-02-06T12:06:35.852Z",
-                50f,
-                5,
-                5,
-                3,
-                3
-            )
-        )
     }
 
     private fun setUpUiLogic(data: List<CourierRewardItem>?) {
