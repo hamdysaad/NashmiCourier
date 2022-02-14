@@ -67,17 +67,15 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
 
 
     private fun bindRewardProgress(progress: CourierRewardItem?) {
-        reward_completed_orders.text = String.format(
-            context?.getString(R.string.completed_reward_order_progress)!!,
-            progress?.achievedOrderCount,
-            progress?.orderCountPerDay
+        reward_completed_orders.text = String.format(context?.getString(R.string.completed_reward_order_progress)!!,progress?.achievedOrderCount,progress?.orderCountPerDay)
+        reward_price.text = progress?.amount.toString().plus(" ").plus(requireContext().getString(R.string.sar))
+        reward_time.text = DateUtils.getReminderTime(
+            progress?.rewardsDate,
+            requireContext(),
+            progress?.policyTypeId
         )
-        reward_price.text =
-            progress?.amount.toString().plus(" ").plus(requireContext().getString(R.string.sar))
-        reward_time.text = DateUtils.getReminderTime(progress?.rewardsDate, requireContext())
-        tv_title.text = getString(progress?.rewardTitleText ?: R.string.welcome_reward)
-        val anime =
-            ObjectAnimator.ofInt(reward_progress, "progress", progress?.rewardProgressValue ?: 0)
+        tv_title.text =  getString(progress?.rewardTitleText ?: R.string.welcome_reward)
+        val anime = ObjectAnimator.ofInt(reward_progress, "progress", progress?.rewardProgressValue?:0)
         anime.duration = 800
         anime.interpolator = DecelerateInterpolator()
         anime.start()

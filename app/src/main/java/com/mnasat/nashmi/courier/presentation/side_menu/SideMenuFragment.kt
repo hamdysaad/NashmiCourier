@@ -261,21 +261,15 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 //                    fragmentManager.beginTransaction().replace(R.id.cl_close,bankAccountsFragment).addToBackStack(null).commit()
         }
         binding.flFrag.tvBankTutorial.setOnClickListener {
-            when {
-                NetworkingUtils.isNetworkConnected ->
-                    openWebViewActivity(VIDEO_OPEN_AHLY_BANK_ACCOUNT_TUTORIAL, getString(R.string.how_open_bank_account), requireActivity())
-                else -> doToast(requireContext(), getString(R.string.no_internet), Toast.LENGTH_SHORT)
+
+            ClickUtills.canClick {
+                openWebViewActivity(VIDEO_OPEN_AHLY_BANK_ACCOUNT_TUTORIAL, getString(R.string.how_open_bank_account), requireActivity())
             }
         }
         binding.flFrag.tvOpenBank.setOnClickListener {
-            val intent = Intent(Intent.ACTION_VIEW)
-            intent.data = Uri.parse(CREATE_AHLY_BANK_ACCOUNT_ONLINE)
-            startActivity(intent)
 
-            when {
-                NetworkingUtils.isNetworkConnected ->
-                    openWebViewActivity(CREATE_AHLY_BANK_ACCOUNT_ONLINE, getString(R.string.open_bank_account), requireActivity())
-                else -> doToast(requireContext(), getString(R.string.no_internet), Toast.LENGTH_SHORT)
+            ClickUtills.canClick {
+                openWebViewActivity(CREATE_AHLY_BANK_ACCOUNT_ONLINE, getString(R.string.open_bank_account), requireActivity())
             }
 
         }

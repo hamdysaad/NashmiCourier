@@ -146,7 +146,7 @@ open class NewestCourierCompleteProfileActivity : AbstractCompleteProfileActivit
         getCompleteProfileViewModel()?.updateRequest(CourierCompleteProfileRequest())
 
         if (profilePref.getUserInfo().hasPassword == false) {
-            CourierCreatePasswordActivity.start(this)
+            startCreatePasswordActivity()
             finish()
             return
         }

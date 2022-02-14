@@ -16,6 +16,8 @@ import com.mnasat.nashmi.courier.data.source.repositries.MainFragmentRepo
 import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
+import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
+import kotlinx.android.synthetic.main.fragment_main.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -36,6 +38,15 @@ class RunningOrderViewModel(
 
     val runningOrdersLiveData = MutableLiveData<Resource<List<RunningOrdersResponse>?>>()
     val countRunningOrdersLiveData = MutableLiveData<Int>()
+    val startTabPos = MutableLiveData<Int>()
+
+
+    fun setSelectedPosition(pos: Int) {
+        viewModelScope.launch {
+            startTabPos.value = pos
+        }
+
+    }
 
     val refreshUnreadMessagesCountReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -50,22 +61,37 @@ class RunningOrderViewModel(
         viewModelScope.launch(Dispatchers.IO) {
             when (val response = repo.getNewRunningOrders()) {
                 is APICallResult.Success<*> -> {
-                    val data = response.data
+                    viewModelScope.launch {val data = response.data
                     if (data is GetRunningOrdersResponse) {
                         val currentRunningOrders =
                             checkOrdersData(data.response) as MutableList<RunningOrdersResponse>
-                        runningOrdersLiveData.postValue(Resource.success(currentRunningOrders))
+                        runningOrdersLiveData.setValue(Resource.success(currentRunningOrders))
                         if (refreshUnreadCount && currentRunningOrders.isNotEmpty())
                             getUnreadMessages(currentRunningOrders)
                     } else
-                        runningOrdersLiveData.postValue(Resource.success(null))
+                        runningOrdersLiveData.setValue(Resource.success(null))
+
+
+                        //Handle Selected tab
+                        val it = runningOrdersLiveData.value?.data ?: emptyList()
+                        if (it.isNullOrEmpty()) {
+                            if (getAppLanguage() == "en-US") {
+                                setSelectedPosition(0)
+                            } else {
+                                setSelectedPosition(2)
+                            }
+                        } else
+                            setSelectedPosition(1)
+                    }
                 }
                 is APICallResult.Error<*> -> {
                     runningOrdersLiveData.postValue(
-                        Resource.error(
-                            response.toErrorMessage().toString()
-                        )
+                            Resource.error(
+                                    response.toErrorMessage().toString()
+                            )
                     )
+
+                    setSelectedPosition(0)
                 }
             }
         }

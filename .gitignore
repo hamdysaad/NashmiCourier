@@ -1,8 +1,9 @@
-/.gradle/*
-/.idea/*
-/app/prod/*
-/app/developing/*
-/app/release/*
-/app/stage/*
+/.gradle/
+/.idea/
+/app/prod/
+/app/developing/
+/app/dev/
+/app/release/
+/app/stage/
 /local.properties
 /app/build/
