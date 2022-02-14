@@ -36,7 +36,11 @@ class CourierRewardAdapter(val context:Context) : RecyclerView.Adapter<CourierRe
             holder.itemView.reward_valid_till_date.setTextColor(ContextCompat.getColor(context,rewardItem.statuesTextColor?:R.color.white))
         }
         else {
-            holder.itemView.reward_time.text = DateUtils.getReminderTime(rewardItem.rewardsDate,context)
+            holder.itemView.reward_time.text = DateUtils.getReminderTime(
+                rewardItem.rewardsDate,
+                context,
+                rewardItem.policyTypeId
+            )
             holder.itemView.reward_valid_till_date.text = rewardItem.rewardFormattedDate
         }
         setRewardProgress(holder,rewardItem)

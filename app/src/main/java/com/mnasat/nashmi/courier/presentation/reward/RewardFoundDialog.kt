@@ -27,8 +27,7 @@ object RewardFoundDialog {
                     dialog?.dismiss()
                 }
 
-                dialog?.tvDesc?.text = String.format(context.getString(R.string.order_reward_message_body),rewardItem.orderCountPerDay , rewardItem.amount)
-                dialog?.tvTitle?.text = String.format(context.getString(R.string.order_reward_message_title),rewardItem.orderCountPerDay , rewardItem.amount)
+                dialog?.tvTitle?.text = String.format(context.getString(R.string.order_reward_message_title),rewardItem.orderCountPerDay, 2 , rewardItem.amount)
                 val window = dialog?.window
                 window?.setLayout(
                         ViewGroup.LayoutParams.MATCH_PARENT,

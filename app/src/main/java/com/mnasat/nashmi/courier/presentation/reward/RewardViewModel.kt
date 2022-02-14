@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.reward
 
 import androidx.lifecycle.MutableLiveData
+import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.DataLayerError
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLayer
@@ -13,19 +14,18 @@ import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewardProgres
 import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewards
 import com.mnasat.nashmi.courier.presentation.base.BaseViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
-import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.getReminderTime
 import kotlinx.coroutines.Deferred
 import retrofit2.Response
 
 class RewardViewModel(
     val rewardsUseCase: GetCourierRewards,
-    val rewardProgress: GetCourierRewardProgress
+    val rewardProgress: GetCourierRewardProgress,
+    val profile : ProfilePref
 ) : BaseViewModel() {
 
 
     val rewardsListLiveData = MutableLiveData<Resource<List<CourierRewardItem>>>()
     val rewardProgressLiveData = MutableLiveData<CourierRewardItem>()
-
 
     fun getRewardsList() {
         rewardsListLiveData.postValue(Resource.loading(null))
@@ -39,10 +39,10 @@ class RewardViewModel(
             }
 
             override fun onFetchSuccess(response: GetRewardsListResponse?) {
-//                if (response?.response?.isEmpty() == true)
-//                    setUpUiLogic(getFakeList())
-//                else
-                            setUpUiLogic(response?.response)
+                //    if (response?.response?.isEmpty() == true)
+                // setUpUiLogic(getFakeList())
+                //   else
+                setUpUiLogic(response?.response)
             }
 
             override fun onFetchErrorFromBody(errorBody: String?): String? {
@@ -67,7 +67,7 @@ class RewardViewModel(
 //                if (response?.response == null)
 //                  rewardProgressLiveData.postValue(setUpItem(getFakeList()[0]))
 //                else
-                  rewardProgressLiveData.postValue(setUpItem(response?.response))
+                rewardProgressLiveData.postValue(setUpItem(response?.response))
             }
 
             override fun onFetchErrorFromBody(errorBody: String?): String? {
@@ -80,61 +80,28 @@ class RewardViewModel(
     fun getFakeList(): List<CourierRewardItem> {
         return listOf(
             CourierRewardItem(
-                "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-                "2022-01-31T12:08:35.852Z",
-                20f,
-                5,
-                3,
-                1,
-                1
-            ),
-            CourierRewardItem(
-                "3fa85f64-5717-4562-b3fc-2c963f66afa4",
-                "2022-02-05T12:10:35.852Z",
-                10f,
-                5,
-                2,
-                2,
-                1
-            ),
-            CourierRewardItem(
-                "3fa85f64-5717-4562-b3fc-2c963f66afa7",
-                "2022-02-06T12:06:35.852Z",
-                50f,
-                5,
-                1,
-                3,
-                2
-            ),
-            CourierRewardItem(
-                "3fa85f64-5717-4562-b3fc-2c963f66afa7",
+                "3fa85f64-5717-4562-b3fc-2c963f66afa714",
                 "2022-02-06T12:06:35.852Z",
                 50f,
                 5,
                 5,
                 3,
                 3
-            ),
-            CourierRewardItem(
-                "3fa85f64-5717-4562-b3fc-2c963f66afa7",
-                "2022-02-06T12:06:35.852Z",
-                20f,
-                5,
-                5,
-                3,
-                4
             )
         )
     }
 
     private fun setUpUiLogic(data: List<CourierRewardItem>?) {
         data?.map {
-            setUpItem(it)
+            setUpItem(it, true)
         }
         data?.let { rewardsListLiveData.postValue(Resource.success(data)) }
     }
 
-    private fun setUpItem(courierRewardItem: CourierRewardItem?): CourierRewardItem? {
+    private fun setUpItem(
+        courierRewardItem: CourierRewardItem?,
+        isNotProgressReward: Boolean = false
+    ): CourierRewardItem? {
         courierRewardItem?.apply {
             backGroundColor = getRewardBackground(courierRewardItem)
             rewardTitleText =
@@ -143,10 +110,13 @@ class RewardViewModel(
 
             rewardFormattedDate =
                 rewardsDate?.let { it1 -> DateUtils.extractDateToNewFormatWithoutMilliSecond(it1) }
-            showAchievedRewardPopup    =  (courierRewardItem.status == RewardStatues.ACHIEVED.value && !UserSettingPrefs.setNewRewardItem(courierRewardItem.id))
-            showTranslatedRewardPopup =  (courierRewardItem.status == RewardStatues.TRANSFERRED.value && !UserSettingPrefs.setNewRewardItem(courierRewardItem.id))
-            showNewRewardPopup =  (courierRewardItem.status == RewardStatues.IN_PROGRESS.value && !UserSettingPrefs.setNewRewardItem(courierRewardItem.id))
-           statuesText = getRewardStatuesText(courierRewardItem)
+            if (courierRewardItem.policyTypeId == RewardTypes.WELCOME.value) {
+                if (courierRewardItem.status == RewardStatues.ACHIEVED.value)
+                    showAchievedRewardPopup = UserSettingPrefs.setNewRewardItem(courierRewardItem,profile.phoneNumber)
+                if (courierRewardItem.status == RewardStatues.IN_PROGRESS.value)
+                    showNewRewardPopup = UserSettingPrefs.setNewRewardItem(courierRewardItem, profile.phoneNumber)
+            }
+            statuesText = getRewardStatuesText(courierRewardItem)
             statuesTextColor = checkRewardStatuesColor(courierRewardItem)
         }
         return courierRewardItem
@@ -175,8 +145,8 @@ class RewardViewModel(
     private fun checkRewardStatuesColor(courierRewardItem: CourierRewardItem): Int {
         return when (courierRewardItem.status) {
             RewardStatues.EXPIRED.value -> R.color.red_new
-            RewardStatues.ACHIEVED.value -> R.color.yellow_orange
-            else -> R.color.green
+            RewardStatues.ACHIEVED.value -> R.color.green
+            else -> R.color.outrageouse_orange
         }
     }
 }
