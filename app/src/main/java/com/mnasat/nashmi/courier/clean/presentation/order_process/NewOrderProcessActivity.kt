@@ -80,6 +80,11 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         collectChannelEvents()
     }
 
+    override fun onRestart() {
+        super.onRestart()
+        refreshApi()
+    }
+
     override fun onResume() {
         super.onResume()
         initUpadteLocation()
