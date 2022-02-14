@@ -93,14 +93,13 @@ class RewardViewModel(
 
     private fun setUpUiLogic(data: List<CourierRewardItem>?) {
         data?.map {
-            setUpItem(it, true)
+            setUpItem(it)
         }
         data?.let { rewardsListLiveData.postValue(Resource.success(data)) }
     }
 
     private fun setUpItem(
-        courierRewardItem: CourierRewardItem?,
-        isNotProgressReward: Boolean = false
+        courierRewardItem: CourierRewardItem?
     ): CourierRewardItem? {
         courierRewardItem?.apply {
             backGroundColor = getRewardBackground(courierRewardItem)
@@ -111,11 +110,11 @@ class RewardViewModel(
             rewardFormattedDate =
                 rewardsDate?.let { it1 -> DateUtils.extractDateToNewFormatWithoutMilliSecond(it1) }
             if (courierRewardItem.policyTypeId == RewardTypes.WELCOME.value) {
-                if (courierRewardItem.status == RewardStatues.ACHIEVED.value)
-                    showAchievedRewardPopup = UserSettingPrefs.setNewRewardItem(courierRewardItem,profile.phoneNumber)
                 if (courierRewardItem.status == RewardStatues.IN_PROGRESS.value)
-                    showNewRewardPopup = UserSettingPrefs.setNewRewardItem(courierRewardItem, profile.phoneNumber)
+                    showNewRewardPopup = UserSettingPrefs.setNewRewardItem(courierRewardItem, profile.getUserInfo().phoneNumber)
             }
+            if (courierRewardItem.status == RewardStatues.ACHIEVED.value)
+                showAchievedRewardPopup = UserSettingPrefs.setNewRewardItem(courierRewardItem,profile.getUserInfo().phoneNumber)
             statuesText = getRewardStatuesText(courierRewardItem)
             statuesTextColor = checkRewardStatuesColor(courierRewardItem)
         }
