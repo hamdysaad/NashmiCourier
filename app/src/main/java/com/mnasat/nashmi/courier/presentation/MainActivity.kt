@@ -466,8 +466,13 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener,
     private fun addObserve() {
 
         mainFragmentModel.orderReceivedLiveData.observe(this@MainActivity, Observer { orderModel ->
+            Log.e("Assigning", "orderReceivedLiveData" + orderModel?.id)
             AssigningSingle.addOrder(orderModel?.id)
-            navigateToOneToOneFragment(orderModel?.id)
+        })
+
+        AssigningSingle.newOrderLD.observe(this@MainActivity, Observer {
+            Log.e("Assigning", "newOrderLD" + it)
+            navigateToOneToOneFragment(it)
         })
 
         mainFragmentModel.isDriverActiveLiveData.observe(this@MainActivity, Observer {

@@ -1,8 +1,8 @@
 package com.mnasat.nashmi.courier.presentation.orders.orderacceptence
 
 import android.util.Log
+import androidx.lifecycle.MutableLiveData
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
-import com.mnasat.nashmi.courier.presentation.utiles.LogoutUtils
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -11,6 +11,8 @@ import kotlinx.coroutines.launch
 object AssigningSingle {
     private val orders = mutableMapOf<String, AssigningCounter>()
 
+    val newOrderLD = MutableLiveData<String?>()
+
     fun addOrder(orderId: String?) {
         orderId ?: return
 
@@ -18,6 +20,9 @@ object AssigningSingle {
             return
 
         orders[orderId] = AssigningCounter()
+
+        Log.e("Assigning", "orderAdded" + orderId)
+        newOrderLD.postValue(orderId)
     }
 
 

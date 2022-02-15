@@ -103,7 +103,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
         //ForceOrderRequested
         if (remoteMessage.data["notificationType"] == NotificationType.FORCE_ORDER_REQUESTED) {
-            Log.e("Assigning", "FORCE_ORDER_REQUESTED")
+            Log.e("Assigning", "notificationType = FORCE_ORDER_REQUESTED")
             try {
                 if (remoteMessage.isHasNotification.not()) {
                     val data = remoteMessage.data
