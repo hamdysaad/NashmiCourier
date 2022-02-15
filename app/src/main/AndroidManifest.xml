@@ -72,7 +72,10 @@
             android:name=".presentation.rate.RateActivity"
             android:exported="true" />
         <activity android:name=".presentation.invoiceorder.OrderDetailsRunningActivity" />
-        <activity android:name=".clean.presentation.chat.CourierChatActivity" />
+
+        <activity android:name=".clean.presentation.chat.CourierChatActivity"
+            android:hardwareAccelerated="true"
+            />
         <activity
             android:name=".presentation.wallet.chargewallet.CourierChargeWalletActivity"
             android:launchMode="singleTask"
