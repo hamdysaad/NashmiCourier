@@ -119,6 +119,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
                 }
 
                 sendNotification(context, remoteMessage, false)
+                SoundUtils.playForceAssigningSound()
                 forceOrderRequested(remoteMessage)
             } catch (e: Exception) {
                 e.printStackTrace()

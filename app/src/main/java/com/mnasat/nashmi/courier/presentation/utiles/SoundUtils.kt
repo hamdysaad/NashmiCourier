@@ -35,6 +35,12 @@ object SoundUtils {
         val ringTone = RingtoneManager.getRingtone(NashmiApplication.context, notificationSound)
         ringTone.play()
     }
+    fun playForceAssigningSound() {
+        val notificationSound = Uri.parse(uriString + R.raw.force_assigning)
+
+        val ringTone = RingtoneManager.getRingtone(NashmiApplication.context, notificationSound)
+        ringTone.play()
+    }
 
     fun getNotificationsSound(notificationType: String): Uri? {
         when (notificationType) {

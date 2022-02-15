@@ -464,11 +464,10 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener,
 
     private fun addObserve() {
 
-        mainFragmentModel.courierSignalRService.receivedOrder.asLiveData()
-            .observe(this@MainActivity, Observer {
-                Log.e("Assigning", "receivedOrder")
-                navigateToOneToOneFragment(it?.id)
-            })
+        mainFragmentModel.orderReceivedLiveData.observe(this@MainActivity, Observer {
+            Log.e("Assigning", "receivedOrder")
+            navigateToOneToOneFragment(it?.id)
+        })
 
         mainFragmentModel.isDriverActiveLiveData.observe(this@MainActivity, Observer {
             if (it == null) return@Observer
