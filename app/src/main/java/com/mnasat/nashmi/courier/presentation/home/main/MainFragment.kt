@@ -5,8 +5,10 @@ import android.view.Gravity
 import android.view.View
 import androidx.fragment.app.FragmentManager
 import androidx.navigation.Navigation
+import androidx.viewpager.widget.ViewPager
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.utils.ClickUtils
+import base.shgardi.basestructure.utils.Timber
 import com.google.android.gms.maps.MapFragment
 import com.google.android.material.tabs.TabLayout
 import com.mnasat.nashmi.courier.R
@@ -38,6 +40,8 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
     private val mainFragmentViewModel by sharedViewModel<MainFragmentViewModel>()
     private val runningOrderViewModel by sharedViewModel<RunningOrderViewModel>()
 
+    private lateinit var viewPagerAdapter: MainViewPagerAdapter
+
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -45,12 +49,10 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
         initViewPager()
         setSpecificTab()
         listenSocketMethods()
-        addObservers()
-
     }
 
     private fun setUpTabs() {
-        val adapter = MainViewPagerAdapter(requireFragmentManager())
+        val adapter = MainViewPagerAdapter(parentFragmentManager)
         adapter.addFragment(OrderPanelFragment(), "orderPanel")
         adapter.addFragment(RunningOrdersFragment(), "Running orders")
         adapter.addFragment(HeatMapFragment(), "Map")
@@ -79,19 +81,6 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
         mainFragmentViewModel.listenSocketMethods()
     }
 
-    private fun addObservers() {
-        runningOrderViewModel.runningOrdersLiveData.observe(viewLifecycleOwner) {
-            if (it.data?.isNullOrEmpty() == true) {
-                if (getAppLanguage() == "en-US") {
-                    tab_layout.getTabAt(0)?.select()
-                } else {
-                    tab_layout.getTabAt(2)?.select()
-                }
-            } else
-                tab_layout.getTabAt(1)?.select()
-        }
-    }
-
     private fun setSpecificTab() {
         if (arguments == null)
             return
@@ -105,49 +94,41 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
 
 
     private fun initViewPager() {
-//
-//        viewPagerMain.offscreenPageLimit = 3
-//        segmented_control.setOnSegmentSelectRequestListener {
-//            if (getAppLanguage() == "en-US") {
-//                viewPagerMain.currentItem = it.sectionPosition
-//            } else {
-//                viewPagerMain.currentItem = 2 - it.sectionPosition
-//            }
-//            true
-//        }
-//
-//        if (getAppLanguage() == "en-US") {
-//            segmented_control.setSelectedSegment(0)
-//        } else {
-//            segmented_control.setSelectedSegment(2)
-//        }
-//
-//
-//        viewPagerAdapter = MainViewPagerAdapter(childFragmentManager, this.requireContext())
-//        viewPagerMain?.adapter = viewPagerAdapter
-//        viewPagerMain?.addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
-//
-//            override fun onPageScrollStateChanged(newPosition: Int) {
-//            }
-//
-//            override fun onPageScrolled(
-//                position: Int,
-//                positionOffset: Float,
-//                positionOffsetPixels: Int
-//            ) {
-//            }
-//
-//            override fun onPageSelected(position: Int) {
-//                if (getAppLanguage() == "en-US") {
-//                    segmented_control.setSelectedSegment(position)
-//                } else {
-//                    segmented_control.setSelectedSegment(2 - position)
-//                }
-//            }
-//
-//        })
+
+
+        viewPagerMain.offscreenPageLimit = 3
+
+        viewPagerAdapter = MainViewPagerAdapter(childFragmentManager, this.requireContext())
+        viewPagerMain?.adapter = viewPagerAdapter
+        runningOrderViewModel.startTabPos.observe(viewLifecycleOwner) {
+            Timber.e("startTabPos $it")
+            tab_layout.getTabAt(it)?.select()
+        }
+
+        viewPagerMain?.addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
+            override fun onPageScrollStateChanged(newPosition: Int) {}
+
+            override fun onPageScrolled(
+                position: Int,
+                positionOffset: Float,
+                positionOffsetPixels: Int
+            ) {
+            }
+
+            override fun onPageSelected(position: Int) {
+                if (getAppLanguage() == "en-US") {
+                   onTabSelected(position)
+                } else {
+                    onTabSelected(2 - position)
+                }
+            }
+
+        })
     }
 
+    private fun onTabSelected(position: Int) {
+        runningOrderViewModel.setSelectedPosition(position)
+    }
 
     override fun createToolbarView(): View {
         return MainToolbarBinding.inflate(layoutInflater).let {
@@ -161,7 +142,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
 
         toolbarBinging.ibReward.setOnClickListener {
             ClickUtills.canClick {
-                activity?.let { it1 -> Navigation.findNavController(it1, R.id.my_nav_host_fragment).navigate(R.id.notificationsFragment, null, navOptions) }
+                activity?.let { it1 -> Navigation.findNavController(it1, R.id.my_nav_host_fragment).navigate(R.id.courierRewards, null, navOptions) }
             }
         }
 

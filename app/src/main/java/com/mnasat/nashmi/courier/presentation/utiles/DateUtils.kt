@@ -4,6 +4,8 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.util.Log
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.presentation.reward.RewardStatues
+import com.mnasat.nashmi.courier.presentation.reward.RewardTypes
 import java.text.DateFormat
 import java.text.DateFormatSymbols
 import java.text.ParseException
@@ -205,11 +207,11 @@ object DateUtils {
         try {
             var spf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.getDefault())
             val newDate = spf.parse(date)
-            spf = SimpleDateFormat("dd/MM/yyyy")
+            val pattern = if (Locale.getDefault().language == "en")  "dd/MM/yyyy" else "yyyy/MM/dd"
+            spf = SimpleDateFormat(pattern)
             date = spf.format(newDate)
         } catch (e: Exception) {
             e.printStackTrace()
-
         }
         return date
     }
@@ -237,12 +239,15 @@ object DateUtils {
         }
     }
 
-    fun getReminderTime(rewardDate :String? ,context : Context) :String {
-       //val  rewardDate : String = "2022-02-07T23:59:00"
-        val sdf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US)
-        sdf.timeZone = TimeZone.getDefault()
+    fun getReminderTime(originalDate: String?, context: Context, policyTypeId: Int?) :String {
+        var rewardDate = originalDate
+       if (policyTypeId == RewardTypes.DAILY.value)
+         rewardDate =  originalDate?.replaceAfter("T","23:59:00")
+        val sdf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.ENGLISH)
+        if (policyTypeId != RewardTypes.DAILY.value)
+        sdf.timeZone = TimeZone.getTimeZone("utc")
         val endDate = sdf.parse(rewardDate)
-        val currentDate =  Date()
+        val currentDate =  Calendar.getInstance(TimeZone.getDefault() , Locale.ENGLISH).time
         var different : Long =   endDate.time -  currentDate.time
         val secondsInMilli: Long = 1000
         val minutesInMilli = secondsInMilli * 60
@@ -261,7 +266,7 @@ object DateUtils {
         val elapsedSeconds: Long = different / secondsInMilli
 
         return if (elapsedDays>0)
-            "$elapsedDays : ${context.getString(R.string._day)}$elapsedHours${context.getString(R.string._hour)} : $elapsedMinutes ${context.getString(R.string._mints)} "
+            "$elapsedDays${context.getString(R.string._day)} :  $elapsedHours${context.getString(R.string._hour)} : $elapsedMinutes${context.getString(R.string._mints)} "
         else if (elapsedHours >0)
             "$elapsedHours${context.getString(R.string._hour)}  : $elapsedMinutes${context.getString(R.string._mints)}"
         else

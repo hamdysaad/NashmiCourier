@@ -27,10 +27,7 @@ import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.models.ChatUnreadMessagesEventSingle
 import com.mnasat.nashmi.courier.presentation.reward.RewardViewModel
-import com.mnasat.nashmi.courier.presentation.utiles.NotificationType
-import com.mnasat.nashmi.courier.presentation.utiles.doToast
-import com.mnasat.nashmi.courier.presentation.utiles.goToWhatsappIfNotInContacts
-import com.mnasat.nashmi.courier.presentation.utiles.makeCall
+import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.fragment_running_orders.*
 import kotlinx.android.synthetic.main.main_reward_item.*
 import kotlinx.android.synthetic.main.main_reward_item.view.*
@@ -77,7 +74,11 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
     private fun bindRewardProgress(progress: CourierRewardItem?) {
         reward_completed_orders.text = String.format(context?.getString(R.string.completed_reward_order_progress)!!,progress?.achievedOrderCount,progress?.orderCountPerDay)
         reward_price.text = progress?.amount.toString().plus(" ").plus(requireContext().getString(R.string.sar))
-        reward_time.text =  progress?.rewardReminderTime
+        reward_time.text = DateUtils.getReminderTime(
+            progress?.rewardsDate,
+            requireContext(),
+            progress?.policyTypeId
+        )
         tv_title.text =  getString(progress?.rewardTitleText ?: R.string.welcome_reward)
         val anime = ObjectAnimator.ofInt(reward_progress, "progress", progress?.rewardProgressValue?:0)
         anime.duration = 800

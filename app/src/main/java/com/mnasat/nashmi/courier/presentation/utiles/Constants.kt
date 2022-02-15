@@ -227,4 +227,7 @@ val EXTRA_ORDER_TYPE: String = "extra_order_type"
 val EXTRA_ORDER_STATUES: String = "extra_order_statues"
 
 
+val ORDER_FINISHED: String = "ORDER_FINISHED"
+
+
 const val NOTIFICATION_ACTIVITY_REQUEST_CODE = 9999
