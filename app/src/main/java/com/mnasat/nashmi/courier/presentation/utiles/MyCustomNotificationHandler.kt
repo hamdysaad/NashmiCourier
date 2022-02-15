@@ -32,6 +32,7 @@ import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
 import com.mnasat.nashmi.courier.presentation.models.FloatingButtonObserver
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
+import com.mnasat.nashmi.courier.presentation.orders.orderacceptence.AssigningSingle
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
 import org.koin.core.inject
@@ -120,6 +121,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
                 sendNotification(context, remoteMessage, false)
                 SoundUtils.playForceAssigningSound()
+                AssigningSingle.addOrder(remoteMessage.data["orderId"])
                 forceOrderRequested(remoteMessage)
             } catch (e: Exception) {
                 e.printStackTrace()

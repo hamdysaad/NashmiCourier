@@ -88,6 +88,7 @@ import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderVie
 import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsRunningActivity
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
+import com.mnasat.nashmi.courier.presentation.orders.orderacceptence.AssigningSingle
 import com.mnasat.nashmi.courier.presentation.rate.CheckUnratedOrdersService
 import com.mnasat.nashmi.courier.presentation.rate.RateActivity
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
@@ -464,9 +465,9 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener,
 
     private fun addObserve() {
 
-        mainFragmentModel.orderReceivedLiveData.observe(this@MainActivity, Observer {
-            Log.e("Assigning", "receivedOrder")
-            navigateToOneToOneFragment(it?.id)
+        mainFragmentModel.orderReceivedLiveData.observe(this@MainActivity, Observer { orderModel ->
+            AssigningSingle.addOrder(orderModel?.id)
+            navigateToOneToOneFragment(orderModel?.id)
         })
 
         mainFragmentModel.isDriverActiveLiveData.observe(this@MainActivity, Observer {
