@@ -72,6 +72,7 @@ import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.NewestCourierUpdateProfileActivity
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
+import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.authentications.AuthViewModel
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.base.EventLiveDataSingle
@@ -88,7 +89,7 @@ import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderVie
 import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsRunningActivity
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
-import com.mnasat.nashmi.courier.presentation.orders.orderacceptence.AssigningSingle
+import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
 import com.mnasat.nashmi.courier.presentation.rate.CheckUnratedOrdersService
 import com.mnasat.nashmi.courier.presentation.rate.RateActivity
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
@@ -466,13 +467,11 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener,
     private fun addObserve() {
 
         mainFragmentModel.orderReceivedLiveData.observe(this@MainActivity, Observer { orderModel ->
-            Log.e("Assigning", "orderReceivedLiveData" + orderModel?.id)
             AssigningSingle.addOrder(orderModel?.id)
         })
 
         AssigningSingle.newOrderLD.observe(this@MainActivity, Observer {
-            Log.e("Assigning", "newOrderLD" + it)
-            navigateToOneToOneFragment(it)
+            navigateAssigningFragment(it)
         })
 
         mainFragmentModel.isDriverActiveLiveData.observe(this@MainActivity, Observer {
@@ -1151,8 +1150,8 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener,
         })
     }
 
-    private fun navigateToOneToOneFragment(orderId: String?) {
-        navController.navigate(R.id.oneToOneAcceptOrder, Bundle().apply {
+    private fun navigateAssigningFragment(orderId: String?) {
+        navController.navigate(R.id.assigningFragment, Bundle().apply {
             putString(ORDER_ID_LIST_QUEUE, orderId)
             putBoolean(ORDER_IS_FROM_QUEUE, true)
         })

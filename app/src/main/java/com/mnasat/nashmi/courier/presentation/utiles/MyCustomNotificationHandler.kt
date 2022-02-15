@@ -29,10 +29,11 @@ import com.mnasat.nashmi.courier.data.local.prefrences.MultipleOrderPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
 import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
 import com.mnasat.nashmi.courier.presentation.models.FloatingButtonObserver
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
-import com.mnasat.nashmi.courier.presentation.orders.orderacceptence.AssigningSingle
+import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
 import org.koin.core.inject
@@ -103,7 +104,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
         //ForceOrderRequested
         if (remoteMessage.data["notificationType"] == NotificationType.FORCE_ORDER_REQUESTED) {
-            Log.e("Assigning", "notificationType = FORCE_ORDER_REQUESTED")
+            AssigningLog.e("notification = FORCE_ORDER_REQUESTED")
             try {
                 if (remoteMessage.isHasNotification.not()) {
                     val data = remoteMessage.data

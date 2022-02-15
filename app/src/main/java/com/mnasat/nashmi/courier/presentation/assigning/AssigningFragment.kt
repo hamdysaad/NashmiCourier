@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.presentation.orders.orderacceptence
+package com.mnasat.nashmi.courier.presentation.assigning
 
 import android.os.Bundle
 import android.util.Log
@@ -7,9 +7,10 @@ import androidx.activity.addCallback
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.gone
 import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.orders.orderacceptence.AcceptOrderFragment
 import com.mnasat.nashmi.courier.visible
 
-class OneToOneAcceptFragment : AcceptOrderFragment() {
+class AssigningFragment : AcceptOrderFragment() {
     private var oneToOneCount: Int = 0
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -41,8 +42,6 @@ class OneToOneAcceptFragment : AcceptOrderFragment() {
             AssigningSingle.getOrder(orderId)?.counterLD?.observe(
                 viewLifecycleOwner
             ) { oneToOneCount ->
-                Log.e("Assigning", "counterLD=" + oneToOneCount)
-
                 if (oneToOneCount == 0) {
                     back()
                     return@observe

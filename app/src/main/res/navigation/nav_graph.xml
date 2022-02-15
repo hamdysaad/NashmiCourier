@@ -52,8 +52,8 @@
         tools:layout="@layout/fragment_home" />
 
     <fragment
-        android:id="@+id/oneToOneAcceptOrder"
-        android:name="com.mnasat.nashmi.courier.presentation.orders.orderacceptence.OneToOneAcceptFragment"
+        android:id="@+id/assigningFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.assigning.AssigningFragment"
         tools:layout="@layout/fragment_home" />
 
     <fragment
