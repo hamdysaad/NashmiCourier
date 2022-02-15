@@ -336,6 +336,9 @@ dependencies {
     //intercom
     implementation 'io.intercom.android:intercom-sdk-base:10.6.0'
 
+    //viewpager2
+    implementation("com.google.android.material:material:1.1.0-beta01")
+
 }
 
 
