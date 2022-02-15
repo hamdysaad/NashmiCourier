@@ -120,6 +120,8 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
                     )
                 }
 
+                (context as? NashmiApplication)?.isApplicationActive?:return
+
                 sendNotification(context, remoteMessage, false)
                 SoundUtils.playForceAssigningSound()
                 AssigningSingle.addOrder(remoteMessage.data["orderId"])
@@ -547,6 +549,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
                 notificationManager.createNotificationChannel(notificationChannel)
 
             }
+
 
             if (withSound)
             //   ringTone.play()
