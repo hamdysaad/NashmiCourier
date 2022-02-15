@@ -549,8 +549,8 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
             }
 
             if (withSound)
-                ringTone.play()
-            notificationManager.notify(mNotificationId, notificationBuilder!!.build())
+            //   ringTone.play()
+                notificationManager.notify(mNotificationId, notificationBuilder!!.build())
 
         } catch (e: Exception) {
             e.printStackTrace()
