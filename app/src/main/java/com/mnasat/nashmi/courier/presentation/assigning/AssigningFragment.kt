@@ -36,19 +36,20 @@ class AssigningFragment : AcceptOrderFragment() {
         acceptBinding.oneToOneCounter.apply {
             oneToOneCount = GeneralConfig.instance?.oneToOneTimerAcceptance ?: 0
             seekbar.max = oneToOneCount
+            seekbar.progress = oneToOneCount
             count.text = oneToOneCount.toString()
             root.visible()
 
             AssigningSingle.getOrder(orderId)?.counterLD?.observe(
                 viewLifecycleOwner
-            ) { oneToOneCount ->
-                if (oneToOneCount == 0) {
+            ) { acceptCount ->
+                if (acceptCount == 0) {
                     back()
                     return@observe
                 }
 
-                seekbar.progress = acceptTime() - oneToOneCount
-                count.text = (oneToOneCount).toString()
+                seekbar.progress = acceptCount
+                count.text = (acceptCount).toString()
 
             }
         }
