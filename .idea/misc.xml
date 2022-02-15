@@ -109,15 +109,22 @@
         <entry key="..\:/shgardi/courier/app/src/main/res/drawable/white_cornered_bg.xml" value="0.1505" />
         <entry key="..\:/shgardi/courier/app/src/main/res/drawable/white_rounded_corners.xml" value="0.1505" />
         <entry key="..\:/shgardi/courier/app/src/main/res/layout-v26/fragment_main.xml" value="0.2421875" />
+        <entry key="..\:/shgardi/courier/app/src/main/res/layout/bank_accounts_toolbar.xml" value="0.19880290722530997" />
         <entry key="..\:/shgardi/courier/app/src/main/res/layout/courier_activity_main.xml" value="0.19880290722530997" />
         <entry key="..\:/shgardi/courier/app/src/main/res/layout/custom_tab_layout.xml" value="0.40348101265822783" />
         <entry key="..\:/shgardi/courier/app/src/main/res/layout/fragment_main.xml" value="0.2361111111111111" />
+        <entry key="..\:/shgardi/courier/app/src/main/res/layout/fragment_notifications.xml" value="0.19880290722530997" />
         <entry key="..\:/shgardi/courier/app/src/main/res/layout/fragment_order_panel.xml" value="0.19880290722530997" />
+        <entry key="..\:/shgardi/courier/app/src/main/res/layout/fragment_photo_view.xml" value="0.19880290722530997" />
+        <entry key="..\:/shgardi/courier/app/src/main/res/layout/item_group_notification.xml" value="0.19880290722530997" />
         <entry key="..\:/shgardi/courier/app/src/main/res/layout/layout_header_compensation.xml" value="0.19880290722530997" />
+        <entry key="..\:/shgardi/courier/app/src/main/res/layout/layout_toolbar.xml" value="0.19880290722530997" />
         <entry key="..\:/shgardi/courier/app/src/main/res/layout/main2.xml" value="0.176" />
         <entry key="..\:/shgardi/courier/app/src/main/res/layout/main_reward_item.xml" value="0.19880290722530997" />
         <entry key="..\:/shgardi/courier/app/src/main/res/layout/main_toolbar.xml" value="0.19880290722530997" />
         <entry key="..\:/shgardi/courier/app/src/main/res/layout/maintab.xml" value="0.2421875" />
+        <entry key="..\:/shgardi/courier/app/src/main/res/layout/suggest_complain_toolbar.xml" value="0.19880290722530997" />
+        <entry key="..\:/shgardi/courier/app/src/main/res/layout/test_notification_activity.xml" value="0.19880290722530997" />
         <entry key="app/src/main/res/layout/activity_new_invoice.xml" value="0.17028985507246377" />
         <entry key="app/src/main/res/layout/new_invoice_details_card.xml" value="0.291213768115942" />
       </map>

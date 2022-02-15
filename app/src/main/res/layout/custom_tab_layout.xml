@@ -7,7 +7,7 @@
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/backgro"
+        android:id="@+id/custom_tab"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         >

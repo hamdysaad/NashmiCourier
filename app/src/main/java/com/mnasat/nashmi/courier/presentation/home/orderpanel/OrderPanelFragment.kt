@@ -403,7 +403,10 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
     override fun onDestroyView() {
         super.onDestroyView()
-        context?.unregisterReceiver(orderFinishBroadCastReceiver)
+        try {
+            context?.unregisterReceiver(orderFinishBroadCastReceiver)
+        }
+        catch (e :IllegalArgumentException) {null}
     }
 
     private val orderFinishBroadCastReceiver =  object : BroadcastReceiver() {
