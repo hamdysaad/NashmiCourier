@@ -96,6 +96,34 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
             return
         }
 
+        //ForceOrderRequested
+        if (remoteMessage.data["notificationType"] == NotificationType.FORCE_ORDER_REQUESTED) {
+
+            try {
+
+                if(remoteMessage.isHasNotification.not()){
+                        val data = remoteMessage.data
+                        val title = data["Title"] ?: ""
+                        val body = data["Text"] ?: ""
+                        val sound = data["Sound"] ?: ""
+                        remoteMessage =  ShgardiRemoteMessages(
+                                title =  title,
+                                sound = sound,
+                                body = body,
+                                data = remoteMessage.data,
+                                isHasNotification = true
+                        )
+                }
+
+                sendNotification(context, remoteMessage, false)
+                forceOrderRequested(remoteMessage)
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+
+            return
+        }
+
         if (remoteMessage.data["notificationType"] == NotificationType.COMPENSATION_REQUEST) {
             val compensationId = remoteMessage.data[NOTIFICATION_COMPENSATION_ID_KEY]
             NotificationPrefs.setNotificationType(NotificationType.COMPENSATION_REQUEST)
@@ -377,6 +405,19 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
 //        val mainActivityIntent = Intent(NEW_ORDER).putExtra("fcmOrderId", remoteMessage.data["orderId"])
 //        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(mainActivityIntent)
+    }
+
+    private fun forceOrderRequested(remoteMessage: ShgardiRemoteMessages) {
+        Timber.e("forceOrderRequested ${remoteMessage.data}")
+        try {
+            courierSignalRService.receivedOrder.tryEmit(
+                    Gson().fromJson(
+                            remoteMessage.data["order"],
+                            OrderModel::class.java
+                    )
+            )
+        } catch (ex: java.lang.Exception) {
+        }
     }
 
     private fun userChangeCourier(remoteMessage: ShgardiRemoteMessages) {
