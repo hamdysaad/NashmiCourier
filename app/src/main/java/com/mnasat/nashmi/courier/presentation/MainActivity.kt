@@ -10,6 +10,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
@@ -465,6 +466,7 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener,
 
         mainFragmentModel.courierSignalRService.receivedOrder.asLiveData()
             .observe(this@MainActivity, Observer {
+                Log.e("Assigning", "receivedOrder")
                 navigateToOneToOneFragment(it?.id)
             })
 
