@@ -56,21 +56,20 @@ open class AcceptOrderFragment : BaseFragment() {
     val orderDetailsViewModel: OrderDetailsViewModel by viewModel()
     protected lateinit var acceptBinding: FragmentAcceptOrderBinding
     private var sheetBehavior: BottomSheetBehavior<*>? = null
-
+    protected var orderId: String? = null
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         (activity as MainActivity).showOrHideToolbar(false)
         getCourierCurrentLocation()
-        val orderId = arguments?.getString(ORDER_ID_LIST_QUEUE)
+        orderId = arguments?.getString(ORDER_ID_LIST_QUEUE)
         orderId?.let { orderDetailsViewModel.getOrderDetails(it) }
         detectCurrentLocation()
         initMap()
         listenObserver()
         listenClicksListeners()
     }
-
 
 
     private fun getCourierCurrentLocation() {

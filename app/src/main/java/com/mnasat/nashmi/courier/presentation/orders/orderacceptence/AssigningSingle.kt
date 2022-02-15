@@ -25,13 +25,17 @@ object AssigningSingle {
         newOrderLD.postValue(orderId)
     }
 
+    fun getOrder(orderId: String?): AssigningCounter? {
+        return orders[orderId]
+    }
 
     fun hasOrder(orderId: String) = orders[orderId]?.isCounting() == true
 }
 
 
 class AssigningCounter {
-    private var count: Int = 0
+    private var count: Int = acceptTime()
+    val counterLD = MutableLiveData<Int>()
 
     init {
         startCount()
@@ -42,6 +46,8 @@ class AssigningCounter {
             repeat(acceptTime()) {
                 delay(1000)
                 count--
+                Log.e("Assigning", "repeat=" + count)
+                counterLD.postValue(count)
             }
         }
     }

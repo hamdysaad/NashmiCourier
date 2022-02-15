@@ -1,15 +1,13 @@
 package com.mnasat.nashmi.courier.presentation.orders.orderacceptence
 
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import androidx.activity.addCallback
-import androidx.lifecycle.lifecycleScope
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.gone
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.visible
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 
 class OneToOneAcceptFragment : AcceptOrderFragment() {
     private var oneToOneCount: Int = 0
@@ -40,21 +38,24 @@ class OneToOneAcceptFragment : AcceptOrderFragment() {
             count.text = oneToOneCount.toString()
             root.visible()
 
-            lifecycleScope.launch {
-                for (i in 0..oneToOneCount) {
-                    if (oneToOneCount == 0) {
-                        back()
-                        return@launch
-                    }
+            AssigningSingle.getOrder(orderId)?.counterLD?.observe(
+                viewLifecycleOwner
+            ) { oneToOneCount ->
+                Log.e("Assigning", "counterLD=" + oneToOneCount)
 
-                    seekbar.progress = i
-                    oneToOneCount--
-                    count.text = oneToOneCount.toString()
-                    delay(1000)
+                if (oneToOneCount == 0) {
+                    back()
+                    return@observe
                 }
-            }
 
+                seekbar.progress = acceptTime() - oneToOneCount
+                count.text = (oneToOneCount).toString()
+
+            }
         }
     }
+
+    private fun acceptTime() = GeneralConfig.instance?.oneToOneTimerAcceptance ?: 0
+
 
 }
