@@ -124,7 +124,7 @@
   <color name="title_grey">#969696</color>
   <color name="outrageousorange">#ff6a46</color>
   <color name="reward_orange">#1AFD6A46</color>
-  <color name="reward_blue">#8b8ffb</color>
+  <color name="reward_blue">#8b8ffc</color>
   <color name="darkgray_2">#adadad</color>
   <color name="order_type_color_partner">#1AFF9999</color>
   <color name="order_type_color_pharmacy">#1A7cd3e9</color>
@@ -133,7 +133,7 @@
   <color name="order_type_color_store">#1afedb80</color>
   <color name="order_type_color_food">#1afedb80</color>
   <color name="order_type_color_service">#1aae6b98</color>
-  <color name="deimed_orange">#feaa7d</color>
+  <color name="deimed_orange">#ffa97e</color>
   <color name="deimed_gray">#ffc4c4c4</color>
 
 </resources>

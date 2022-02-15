@@ -15,7 +15,10 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:padding="10dp">
+            android:paddingTop="15dp"
+            android:paddingEnd="10dp"
+            android:paddingStart="10dp"
+            android:paddingBottom="15dp">
 
 
             <androidx.appcompat.widget.AppCompatTextView
@@ -29,28 +32,14 @@
                 app:layout_constraintTop_toTopOf="parent" />
 
 
-            <androidx.appcompat.widget.AppCompatImageView
-                android:id="@+id/more_info"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:rotation="45"
-                android:src="@drawable/reward_price_filled"
-                android:text="@string/more_info"
-                android:textColor="@color/color_orange1"
-                android:tint="@color/ash_grey"
-                android:visibility="gone"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/reward_price"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="15dp"
-                android:drawableStart="@drawable/reward_price_filled"
-                android:drawablePadding="5dp"
                 android:drawableTint="@color/white"
+                android:drawableStart="@drawable/reward_valid_price"
+                android:drawablePadding="5dp"
                 android:textColor="@color/white"
                 app:layout_constraintStart_toStartOf="@+id/tv_title"
                 app:layout_constraintTop_toBottomOf="@+id/tv_title"
@@ -62,7 +51,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:drawableStart="@drawable/reward_time_filled"
+                android:drawableStart="@drawable/reward_valid_time"
                 android:drawablePadding="5dp"
                 android:drawableTint="@color/white"
                 android:textColor="@color/white"
@@ -75,23 +64,23 @@
                 android:id="@+id/reward_valid_till"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
                 android:drawablePadding="5dp"
                 android:textColor="@color/white"
                 app:layout_constraintStart_toStartOf="@+id/reward_time"
-                app:layout_constraintTop_toBottomOf="@+id/reward_time"
-                tools:text="Valid to : " />
+                app:layout_constraintTop_toBottomOf="@+id/orders_progress"
+                android:text="@string/valid_to" />
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/reward_valid_till_date"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
                 android:drawablePadding="5dp"
+                android:layout_marginStart="3dp"
                 android:textColor="@color/white"
                 android:textStyle="bold"
+                android:textDirection="locale"
+                app:layout_constraintTop_toTopOf="@+id/reward_valid_till"
                 app:layout_constraintStart_toEndOf="@+id/reward_valid_till"
-                app:layout_constraintTop_toBottomOf="@+id/reward_time"
                 tools:text="25/3/2020" />
 
 
@@ -103,7 +92,6 @@
                 app:indeterminateAnimationType="disjoint"
                 app:indicatorColor="@color/color_orange1"
                 app:indicatorSize="100dp"
-                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 app:trackColor="@color/white"

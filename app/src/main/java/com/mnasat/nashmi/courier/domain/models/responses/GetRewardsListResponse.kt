@@ -24,9 +24,15 @@ data class CourierRewardItem(
     @SerializedName("validPeriod") var validPeriod: Int? = null,
     var backGroundColor: Int? = null,
     var rewardTitleText: Int? = null,
+    var rewardFormattedDate: String? = null,
     var rewardProgressValue: Int? = null,
-    var rewardsTime: String? = null,
-    var progressPercentage: Int? = null
+    var rewardReminderTime: String? = null,
+    var progressPercentage: Int? = null,
+    var showAchievedRewardPopup: Boolean? = false,
+    var showTranslatedRewardPopup: Boolean? = false,
+    var showNewRewardPopup: Boolean? = false,
+    var statuesText : Int?=null,
+    var statuesTextColor : Int?=null
 
 
 )

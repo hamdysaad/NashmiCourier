@@ -8,13 +8,14 @@ import android.view.Gravity
 import android.view.ViewGroup
 import android.view.Window
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItem
 import kotlinx.android.synthetic.main.dialog_reward_found.*
 
 object RewardFoundDialog {
 
     var dialog: Dialog? = null
 
-    fun showDialog(context: Context, forceUpdate: Boolean? = false) {
+    fun showDialog(context: Context, rewardItem: CourierRewardItem) {
 
         try {
             if(dialog == null){
@@ -26,8 +27,7 @@ object RewardFoundDialog {
                     dialog?.dismiss()
                 }
 
-                dialog?.setCancelable(forceUpdate == false)
-
+                dialog?.tvTitle?.text = String.format(context.getString(R.string.order_reward_message_title),rewardItem.orderCountPerDay, 2 , rewardItem.amount)
                 val window = dialog?.window
                 window?.setLayout(
                         ViewGroup.LayoutParams.MATCH_PARENT,

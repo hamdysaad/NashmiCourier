@@ -62,7 +62,7 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
         imageHandler =
             ImageHandlerSelection(this, binding?.body?.ivInvoicePhoto, onImageSelectedCallback = {
                 issueInvoiceModel?.invoicePictureUrl = null
-                issueInvoiceModel?.invoicePicture = imageHandler?.getSelectedImageBase64()
+                issueInvoiceModel?.invoicePicture =  it?.toBase64(quality = 3)
                     ?: ""
                 prepareInvoiceModel()
                 updateUI()

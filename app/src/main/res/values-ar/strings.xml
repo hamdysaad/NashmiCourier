@@ -562,8 +562,26 @@
     <string name="app_language">لغة التطبيق</string>
     <string name="_package">شحنة</string>
     <string name="shgardi_partner_txt">شريك شقردي </string>
+    <string name="welcome_reward_popup">" اهلا بك في برنامج مكافآت شقردي"</string>
+    <string name="rewards">المكافآت</string>
+    <string name="more_info">تفاصيل </string>
+    <string name="welcome_reward">مكافئة ترحيبية</string>
+    <string name="daily_reward">مكافئة يومية</string>
+    <string name="reward_congratulations">تهانينا  \n سوف يتم تحويل مكافأتك في اسرع وقت </string>
+    <string name="expired">انتهت</string>
+    <string name="transferred">تم الارسال</string>
+    <string name="achieved">تمت (سيتم التحويل بنهايه اليوم)</string>
+    <string name="valid_to"> متاح الي :  </string>
+    <string name="completed_order">تم  \n %1$s / %2$s </string>
+    <string name="completed_reward_order_progress">تم : %1$s / %2$s </string>
+    <string name="order_reward_message_title">اتم  %1$s طلبات خلال %2$s يوم واكسب   %3$s  ريال  مكافأه البرنامج عندما تحقق  </string>
+    <string name="order_reward_message_body">   أكمل  %1$s طلبات خلال يوم  واربح مكآفأة  </string>
     <string name="money">المعاملات المالية</string>
     <string name="_support">الدعم</string>
     <string name="side_support">الدعم المباشر</string>
-
+    <string name="_hour">س</string>
+    <string name="_mints">د</string>
+    <string name="_day">ي</string>
+    <string name="welcome_to">مرحبا بك في</string>
+    <string name="shgardi_welcome_reward">(مكافأة ترحيب شقردي)</string>
 </resources>

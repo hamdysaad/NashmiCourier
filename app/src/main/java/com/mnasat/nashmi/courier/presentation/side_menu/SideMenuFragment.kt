@@ -5,6 +5,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
+import androidx.core.view.isVisible
 import androidx.lifecycle.Observer
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.base.authentication.ProfilePref
@@ -195,9 +196,15 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
     private fun initMenuItems() {
 
-        GeneralConfig.instance?.compensationFeature?.let {
-            binding.flFrag.sideRequest.visibility  = if(it) View.VISIBLE else View.GONE
-            binding.flFrag.tvSideRequest.visibility  = if(it) View.VISIBLE else View.GONE
+        GeneralConfig.instance?.let { config ->
+            with(binding.flFrag) {
+
+                sideRequest.isVisible = config.compensationFeature
+                tvSideRequest.isVisible = config.compensationFeature
+
+                sideContact.isVisible = config.hotlineAppearance
+                tvContact.isVisible = config.hotlineAppearance
+            }
         }
 
 
@@ -254,21 +261,15 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 //                    fragmentManager.beginTransaction().replace(R.id.cl_close,bankAccountsFragment).addToBackStack(null).commit()
         }
         binding.flFrag.tvBankTutorial.setOnClickListener {
-            when {
-                NetworkingUtils.isNetworkConnected ->
-                    openWebViewActivity(VIDEO_OPEN_AHLY_BANK_ACCOUNT_TUTORIAL, getString(R.string.how_open_bank_account), requireActivity())
-                else -> doToast(requireContext(), getString(R.string.no_internet), Toast.LENGTH_SHORT)
+
+            ClickUtills.canClick {
+                openWebViewActivity(VIDEO_OPEN_AHLY_BANK_ACCOUNT_TUTORIAL, getString(R.string.how_open_bank_account), requireActivity())
             }
         }
         binding.flFrag.tvOpenBank.setOnClickListener {
-            val intent = Intent(Intent.ACTION_VIEW)
-            intent.data = Uri.parse(CREATE_AHLY_BANK_ACCOUNT_ONLINE)
-            startActivity(intent)
 
-            when {
-                NetworkingUtils.isNetworkConnected ->
-                    openWebViewActivity(CREATE_AHLY_BANK_ACCOUNT_ONLINE, getString(R.string.open_bank_account), requireActivity())
-                else -> doToast(requireContext(), getString(R.string.no_internet), Toast.LENGTH_SHORT)
+            ClickUtills.canClick {
+                openWebViewActivity(CREATE_AHLY_BANK_ACCOUNT_ONLINE, getString(R.string.open_bank_account), requireActivity())
             }
 
         }

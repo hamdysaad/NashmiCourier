@@ -41,8 +41,8 @@
 
             <com.makeramen.roundedimageview.RoundedImageView
                 android:id="@+id/profileImageIV"
-                android:layout_width="50dp"
-                android:layout_height="50dp"
+                android:layout_width="35dp"
+                android:layout_height="35dp"
                 android:contentDescription="@null"
                 android:elevation="@dimen/_15sdp"
                 android:scaleType="centerCrop"
@@ -51,15 +51,15 @@
                 android:layout_marginTop="5dp"
                 android:layout_marginBottom="5dp"
                 android:background="@color/transparent"
-                android:src="@drawable/ic_avatar_person"
+                android:src="@color/grey"
                 android:visibility="visible"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 tools:ignore="MissingPrefix,RtlSymmetry"
                 app:imageUrl="@{profileImageUrl}"
-                app:placeholder="@{@drawable/ic_avatar_person}"
-                app:error="@{@drawable/ic_avatar_person}"
+                app:placeholder="@{@color/grey}"
+                app:error="@{@color/grey}"
                 app:isProgress="@{false}"
                 />
 
@@ -107,7 +107,7 @@
                 android:textAlignment="center"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@+id/ibReward"
-                app:layout_constraintStart_toEndOf="@+id/ib_menu_main_fragment"
+                app:layout_constraintStart_toEndOf="@+id/profileImageIV"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <androidx.appcompat.widget.AppCompatTextView
