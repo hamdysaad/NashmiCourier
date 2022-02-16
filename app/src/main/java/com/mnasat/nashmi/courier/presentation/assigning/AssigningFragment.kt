@@ -27,6 +27,16 @@ class AssigningFragment : AcceptOrderFragment() {
         })
     }
 
+    override fun acceptOrder() {
+        AssigningSound.stop(orderId)
+        super.acceptOrder()
+    }
+
+    override fun dismissOrderView() {
+        AssigningSound.stop(orderId)
+        super.dismissOrderView()
+    }
+
     private fun back() {
         (activity as MainActivity).navController.popBackStack()
     }

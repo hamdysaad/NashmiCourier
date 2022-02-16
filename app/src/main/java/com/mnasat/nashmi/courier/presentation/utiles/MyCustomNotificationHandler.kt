@@ -34,6 +34,7 @@ import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLogin
 import com.mnasat.nashmi.courier.presentation.models.FloatingButtonObserver
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
+import com.mnasat.nashmi.courier.presentation.assigning.AssigningSound
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
 import org.koin.core.inject
@@ -42,7 +43,6 @@ import timber.log.Timber
 class MyCustomNotificationHandler : PushNotificationHandler() {
     private var withSound: Boolean = false
     internal var mNotificationId = 0
-    var notificationSound: Uri? = null
     var notificationBuilder: NotificationCompat.Builder? = null
     private val TAG = "FCM Service"
     val profilePref by inject<ProfilePref>()
@@ -120,10 +120,10 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
                     )
                 }
 
-                (context as? NashmiApplication)?.isApplicationActive?:return
+                (context as? NashmiApplication)?.isApplicationActive ?: return
 
                 sendNotification(context, remoteMessage, false)
-                SoundUtils.playForceAssigningSound()
+                AssigningSound.play(remoteMessage.data["orderId"])
                 AssigningSingle.addOrder(remoteMessage.data["orderId"])
                 forceOrderRequested(remoteMessage)
             } catch (e: Exception) {
@@ -443,7 +443,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
         remoteMessage: ShgardiRemoteMessages,
         withSoundB: Boolean = false
     ) {
-        notificationSound = null
+        val notificationSound = null
 
         var withSound = withSoundB
 
@@ -484,7 +484,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
                 if (withSound) {
                     val alarmSound =
                         Uri.parse("android.resource://" + context.packageName.toString() + "/" + R.raw.order)
-                    notificationSound = alarmSound
+                    val notificationSound = alarmSound
                 }
                 setNotificationBuilder(context, withSound, remoteMessage, pendingIntent)
             } catch (e: KotlinNullPointerException) {
@@ -550,10 +550,10 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
             }
 
+            notificationManager.notify(mNotificationId, notificationBuilder!!.build())
 
-            if (withSound)
+            // if (withSound)
             //   ringTone.play()
-                notificationManager.notify(mNotificationId, notificationBuilder!!.build())
 
         } catch (e: Exception) {
             e.printStackTrace()
@@ -582,7 +582,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
                 .setLights(Color.RED, 1000, 1000)
                 .setDefaults(Notification.DEFAULT_SOUND and Notification.DEFAULT_VIBRATE and Notification.DEFAULT_LIGHTS)
                 .setVibrate(longArrayOf(1000, 1000, 1000, 1000, 1000))
-                .setSound(notificationSound)
+                .setSound(null)
                 .setContentIntent(pendingIntent)
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                 .setPriority(NotificationCompat.PRIORITY_MAX)

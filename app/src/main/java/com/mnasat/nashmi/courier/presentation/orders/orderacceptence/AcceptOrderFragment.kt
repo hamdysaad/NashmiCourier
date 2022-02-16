@@ -111,9 +111,9 @@ open class AcceptOrderFragment : BaseFragment() {
                     hideDialogLoading()
                     dismissOrderView()
                     doToast(
-                            requireContext(),
-                            result.message ?: getText(R.string.orderNotFound).toString(),
-                            Toast.LENGTH_SHORT
+                        requireContext(),
+                        result.message ?: getText(R.string.orderNotFound).toString(),
+                        Toast.LENGTH_SHORT
                     )
                     refreshOrderPanel()
                 }
@@ -127,9 +127,9 @@ open class AcceptOrderFragment : BaseFragment() {
             if (it == orderDetailsViewModel.orderDetails?.id) {
                 dismissOrderView()
                 doToast(
-                        requireContext(),
-                        getText(R.string.order_cancelled).toString(),
-                        Toast.LENGTH_SHORT
+                    requireContext(),
+                    getText(R.string.order_cancelled).toString(),
+                    Toast.LENGTH_SHORT
                 )
             }
         }
@@ -140,9 +140,9 @@ open class AcceptOrderFragment : BaseFragment() {
             if (it == orderDetailsViewModel.orderDetails?.id) {
                 dismissOrderView()
                 doToast(
-                        requireContext(),
-                        getText(R.string.order_canceled_from_store).toString(),
-                        Toast.LENGTH_SHORT
+                    requireContext(),
+                    getText(R.string.order_canceled_from_store).toString(),
+                    Toast.LENGTH_SHORT
                 )
             }
         }
@@ -152,9 +152,9 @@ open class AcceptOrderFragment : BaseFragment() {
             if (it == orderDetailsViewModel.orderDetails?.id) {
                 dismissOrderView()
                 doToast(
-                        requireContext(),
-                        getText(R.string.order_cancelled_by_system).toString(),
-                        Toast.LENGTH_SHORT
+                    requireContext(),
+                    getText(R.string.order_cancelled_by_system).toString(),
+                    Toast.LENGTH_SHORT
                 )
             }
         }
@@ -345,7 +345,7 @@ open class AcceptOrderFragment : BaseFragment() {
         }?.getLocation()
     }
 
-    private fun acceptOrder() {
+    open fun acceptOrder() {
         orderDetailsViewModel.onAcceptOrder()
     }
 
@@ -386,7 +386,7 @@ open class AcceptOrderFragment : BaseFragment() {
         }
     }
 
-    private fun dismissOrderView() {
+    open fun dismissOrderView() {
         if (isAdded.not()) return
         findNavController().popBackStack()
     }
@@ -459,7 +459,6 @@ open class AcceptOrderFragment : BaseFragment() {
 
     override val layoutRes: Int
         get() = R.layout.fragment_accept_order
-
 
 
 }
