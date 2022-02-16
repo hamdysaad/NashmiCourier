@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.assigning
 
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import androidx.activity.addCallback
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
@@ -34,7 +33,8 @@ class AssigningFragment : AcceptOrderFragment() {
 
     override fun dismissOrderView() {
         AssigningSound.stop(orderId)
-        super.dismissOrderView()
+        AssigningSingle.removeOrder(orderId)
+        back()
     }
 
     private fun back() {
@@ -64,8 +64,5 @@ class AssigningFragment : AcceptOrderFragment() {
             }
         }
     }
-
-    private fun acceptTime() = GeneralConfig.instance?.oneToOneTimerAcceptance ?: 0
-
 
 }

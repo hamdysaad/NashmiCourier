@@ -23,4 +23,13 @@ object AssigningSingle {
     fun getOrder(orderId: String?): AssigningCounter? {
         return orders[orderId]
     }
+
+    fun hasOrder(orderId: String?): Boolean {
+        return orders.containsKey(orderId)
+    }
+
+    fun removeOrder(orderId: String?) {
+        AssigningLog.e("removeOrder=$orderId")
+        orders.remove(orderId)
+    }
 }
