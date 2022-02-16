@@ -20,7 +20,6 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_marginTop="45dp"
         android:layout_height="match_parent"
         android:background="@color/white"
         android:orientation="vertical">
@@ -70,6 +69,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:src="@drawable/ic_camera_dimmed"
+                        android:visibility="gone"
                         app:layout_constraintBottom_toBottomOf="@+id/iv_profile_picture"
                         app:layout_constraintEnd_toEndOf="@+id/iv_profile_picture"
                         tools:ignore="ContentDescription" />
@@ -120,7 +120,6 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="-6dp"
                                 android:background="@null"
-                                android:text="@{profilePref.profileDataLD.phoneNumber}"
                                 android:textAlignment="viewStart"
                                 android:textColor="@color/darkgray_3"
                                 android:textSize="15sp"
@@ -128,6 +127,8 @@
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
                                 app:layout_constraintTop_toTopOf="parent" />
+<!--                                android:text="@{profilePref.profileDataLD.phoneNumber}"-->
+
 
 
                         </LinearLayout>
@@ -191,15 +192,15 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="-6dp"
-                                android:background="@null"
                                 android:text="**************"
+                                android:background="@null"
                                 android:textColor="@color/darkgray_3"
                                 android:textSize="15sp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
                                 app:layout_constraintTop_toTopOf="parent"
-                                tools:ignore="HardcodedText" />
+                                />
 
 
                         </LinearLayout>

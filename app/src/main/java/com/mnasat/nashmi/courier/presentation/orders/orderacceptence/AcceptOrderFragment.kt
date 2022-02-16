@@ -6,10 +6,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.activity.addCallback
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.view.isVisible
-import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
@@ -20,11 +18,9 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentAcceptOrderBinding
 import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
-import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.disableacceptorder.DisallowedToAcceptOrderDialog
-import com.mnasat.nashmi.courier.presentation.home.map.MapOrderDetailsViewModel
 import com.mnasat.nashmi.courier.presentation.models.CustomOrderItemHandler
 import com.mnasat.nashmi.courier.presentation.models.OrderItemModel
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
@@ -32,26 +28,20 @@ import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.orderdetails.OrderDetailsViewModel
 import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderDetailsAdapter
-import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID_LIST_QUEUE
+import com.mnasat.nashmi.courier.presentation.utiles.checkInternet
+import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import com.mnasat.nashmi.courier.presentation.utiles.showErrorToast
 import com.mnasat.nashmi.courier.presentation.wallet.chargewallet.CourierChargeWalletActivity
-import com.mnasat.nashmi.courier.visible
-import com.mnasat.nashmi.courier.visibleIf
 import kotlinx.android.synthetic.main.accept_order_details.*
 import kotlinx.android.synthetic.main.fragment_accept_order.*
-import kotlinx.android.synthetic.main.item_queue_order.view.*
 import kotlinx.android.synthetic.main.order_payment_info.*
-import kotlinx.android.synthetic.main.order_payment_info.view.*
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
-import java.util.*
 
 
 open class AcceptOrderFragment : BaseFragment() {
 
     private var map: IShgardiMap? = null
-    val mapOrderDetailsViewModel by sharedViewModel<MapOrderDetailsViewModel>()
     private var currentLatLng: ShgardiLatLng? = null
     val orderDetailsViewModel: OrderDetailsViewModel by viewModel()
     protected lateinit var acceptBinding: FragmentAcceptOrderBinding
@@ -61,7 +51,6 @@ open class AcceptOrderFragment : BaseFragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        (activity as MainActivity).showOrHideToolbar(false)
         getCourierCurrentLocation()
         orderId = arguments?.getString(ORDER_ID_LIST_QUEUE)
         orderId?.let { orderDetailsViewModel.getOrderDetails(it) }
@@ -112,7 +101,7 @@ open class AcceptOrderFragment : BaseFragment() {
     private fun listenObserver() {
 
 
-        orderDetailsViewModel.orderDetailsResult.observe(viewLifecycleOwner, { result ->
+        orderDetailsViewModel.orderDetailsResult.observe(viewLifecycleOwner) { result ->
             when (result.status) {
                 Status.SUCCESS -> {
                     hideDialogLoading()
@@ -122,9 +111,9 @@ open class AcceptOrderFragment : BaseFragment() {
                     hideDialogLoading()
                     dismissOrderView()
                     doToast(
-                        requireContext(),
-                        result.message ?: getText(R.string.orderNotFound).toString(),
-                        Toast.LENGTH_SHORT
+                            requireContext(),
+                            result.message ?: getText(R.string.orderNotFound).toString(),
+                            Toast.LENGTH_SHORT
                     )
                     refreshOrderPanel()
                 }
@@ -132,52 +121,52 @@ open class AcceptOrderFragment : BaseFragment() {
                     showDialogLoading()
                 }
             }
-        })
-        orderDetailsViewModel.orderedCanceled.observe(viewLifecycleOwner, {
+        }
+        orderDetailsViewModel.orderedCanceled.observe(viewLifecycleOwner) {
             it ?: return@observe
             if (it == orderDetailsViewModel.orderDetails?.id) {
                 dismissOrderView()
                 doToast(
-                    requireContext(),
-                    getText(R.string.order_cancelled).toString(),
-                    Toast.LENGTH_SHORT
+                        requireContext(),
+                        getText(R.string.order_cancelled).toString(),
+                        Toast.LENGTH_SHORT
                 )
             }
-        })
+        }
 
 
-        orderDetailsViewModel.isStoreCanceled.observe(viewLifecycleOwner, {
+        orderDetailsViewModel.isStoreCanceled.observe(viewLifecycleOwner) {
             it ?: return@observe
             if (it == orderDetailsViewModel.orderDetails?.id) {
                 dismissOrderView()
                 doToast(
-                    requireContext(),
-                    getText(R.string.order_canceled_from_store).toString(),
-                    Toast.LENGTH_SHORT
+                        requireContext(),
+                        getText(R.string.order_canceled_from_store).toString(),
+                        Toast.LENGTH_SHORT
                 )
             }
-        })
+        }
 
-        orderDetailsViewModel.closeOrderBySystem.observe(viewLifecycleOwner, {
+        orderDetailsViewModel.closeOrderBySystem.observe(viewLifecycleOwner) {
             it ?: return@observe
             if (it == orderDetailsViewModel.orderDetails?.id) {
                 dismissOrderView()
                 doToast(
-                    requireContext(),
-                    getText(R.string.order_cancelled_by_system).toString(),
-                    Toast.LENGTH_SHORT
+                        requireContext(),
+                        getText(R.string.order_cancelled_by_system).toString(),
+                        Toast.LENGTH_SHORT
                 )
             }
-        })
+        }
 
-        orderDetailsViewModel.socketErrorLiveData.observe(viewLifecycleOwner, {
+        orderDetailsViewModel.socketErrorLiveData.observe(viewLifecycleOwner) {
             it ?: return@observe
             hideDialogLoading()
             dismissOrderView()
             showErrorToast(requireActivity(), it, Toast.LENGTH_LONG)
-        })
+        }
 
-        orderDetailsViewModel.canAcceptOrderLiveData.observe(viewLifecycleOwner, {
+        orderDetailsViewModel.canAcceptOrderLiveData.observe(viewLifecycleOwner) {
             it ?: return@observe
             when (it.status) {
                 Status.ERROR -> {
@@ -188,7 +177,7 @@ open class AcceptOrderFragment : BaseFragment() {
                 }
                 Status.LOADING -> showDialogLoading()
             }
-        })
+        }
 
         orderDetailsViewModel.orderAcceptedLiveData.observe(viewLifecycleOwner, acceptObserver)
     }
@@ -410,7 +399,7 @@ open class AcceptOrderFragment : BaseFragment() {
         addMarker(
             currentLatLng!!,
             getString(R.string.you),
-            R.drawable.ic_shgardi_current_location
+            R.drawable.ic_shgardi_delivery
         )
         map?.animateCamera(
             ShgardiLatLng(
@@ -472,13 +461,5 @@ open class AcceptOrderFragment : BaseFragment() {
         get() = R.layout.fragment_accept_order
 
 
-    override fun onDestroy() {
-        super.onDestroy()
-        (activity as MainActivity).showOrHideToolbar(true)
-    }
 
-    override fun onResume() {
-        super.onResume()
-        (activity as MainActivity).showOrHideToolbar(false)
-    }
 }

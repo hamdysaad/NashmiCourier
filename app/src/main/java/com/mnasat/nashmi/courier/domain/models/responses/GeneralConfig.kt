@@ -72,7 +72,7 @@ class GeneralConfig {
     var enableCancel: Boolean? =  false*/
 
     @SerializedName(alternate = ["hotlineAppearance"],value = "HotlineAppearance")
-    var hotlineAppearance: Boolean? = true
+    var hotlineAppearance: Boolean = true
 
     @SerializedName(alternate = ["orderCancellation"],value = "OrderCancellation")
     var orderCancellation: Boolean? = true

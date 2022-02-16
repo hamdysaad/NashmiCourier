@@ -11,8 +11,11 @@ import androidx.lifecycle.ViewModelProviders
 import androidx.lifecycle.lifecycleScope
 import androidx.paging.LoadState
 import androidx.recyclerview.widget.LinearLayoutManager
+import base.shgardi.basestructure.App_base.toolbar.BackToolbarFragment
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.databinding.FragmentMyOrdersBinding
 import com.mnasat.nashmi.courier.domain.models.responses.OrderItem
+import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment
 import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsActivity
 import com.mnasat.nashmi.courier.presentation.listeners.OnOrderListener
 import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
@@ -24,18 +27,10 @@ import kotlinx.coroutines.launch
 import timber.log.Timber
 
 
-class MyOrdersFragment : androidx.fragment.app.Fragment(), OnOrderListener {
+class MyOrdersFragment : CourierBaseBackFragment<FragmentMyOrdersBinding>(), OnOrderListener {
 
     private var myOrdersAdapter: MyOrdersRecyclerAdapter? = null
     private lateinit var viewModel: MyOrdersViewModel
-
-
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
-        return inflater.inflate(R.layout.fragment_my_orders, container, false)
-    }
 
 
     override fun onMyOrderItemClick(orderOrderItem: OrderItem) {
@@ -115,6 +110,15 @@ class MyOrdersFragment : androidx.fragment.app.Fragment(), OnOrderListener {
         progressBar?.visibility = View.GONE
         rvMyOrders?.visibility = View.GONE
         noData?.visibility = View.VISIBLE
+    }
+
+    override val title: String?
+        get() = context?.getString(R.string.my_orders)
+
+    override val layoutRes: Int
+        get() = R.layout.fragment_my_orders
+
+    override fun initUI(savedInstanceState: Bundle?) {
     }
 
 }

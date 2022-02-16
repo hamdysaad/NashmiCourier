@@ -66,7 +66,6 @@ class StcFragment : BaseFragment() {
         savedInstanceState: Bundle?
     ): View? {
         rootview = inflater.inflate(R.layout.fragment_stc_transfer, container, false)
-        MainActivity.instance?.showOrHideToolbar(false)
         return rootview
     }
 
@@ -319,7 +318,6 @@ class StcFragment : BaseFragment() {
 
     override fun onResume() {
         super.onResume()
-        MainActivity.instance?.showOrHideToolbar(false)
         updateWallet()
 
     }
@@ -328,10 +326,5 @@ class StcFragment : BaseFragment() {
         walletVM.updateWalletValue()
     }
 
-    override fun onStop() {
-        super.onStop()
-        MainActivity.instance?.showOrHideToolbar(true)
-
-    }
 
 }

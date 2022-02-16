@@ -29,7 +29,7 @@ object MapHandler {
                         )
                         markerOptions.title(activity.getString(R.string.you))
                         markerOptions.icon(
-                                R.drawable.ic_shgardi_current_location,
+                                R.drawable.ic_shgardi_delivery,
                                 activity
                         )
                         map?.addMarker(markerOptions)

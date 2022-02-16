@@ -1,44 +1,27 @@
 package com.mnasat.nashmi.courier.presentation.notifications
 
-import android.content.Context
-import android.content.Intent
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.RecyclerView
+import base.shgardi.basestructure.App_base.toolbar.BackToolbarFragment
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.databinding.FragmentNotificationsBinding
 import com.mnasat.nashmi.courier.domain.models.responses.NotificationsItem
-import com.mnasat.nashmi.courier.presentation.base.BaseFragment
-import com.mnasat.nashmi.courier.presentation.MainActivity
-import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
+import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import kotlinx.android.synthetic.main.fragment_notifications.*
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.launch
 import timber.log.Timber
 
 
-class NotificationsFragment : BaseFragment(), NotificationItemAdapter.NotificationsItemClickListener {
+class NotificationsFragment : CourierBaseBackFragment<FragmentNotificationsBinding>(), NotificationItemAdapter.NotificationsItemClickListener {
 
-
-    private var mainActivity: MainActivity? = null
     private lateinit var rootView: View
     private lateinit var mAdapterNotification: NotificationGroupAdapter
     val notificationsViewModel by viewModels<NotificationsViewModel>()
     var hasNextPage: Boolean = false
 
-
-    override fun onCreateView(
-            inflater: LayoutInflater, container: ViewGroup?,
-            savedInstanceState: Bundle?
-    ): View {
-        rootView = inflater.inflate(R.layout.fragment_notifications, container, false)
-        return rootView
-    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -48,19 +31,23 @@ class NotificationsFragment : BaseFragment(), NotificationItemAdapter.Notificati
         initRecyclerView()
 
 
-        GlobalScope.launch(Dispatchers.Main) {
+//        GlobalScope.launch(Dispatchers.Main) {
+//
+//            checkInternetConnection(
+//                    action = {
+//                        Timber.d("getNotifications")
+//                        notificationsViewModel.isRequesting.value = true
+//                        showDialogLoading()
+//                        notificationsViewModel.getNotifications()
+//                    },
+//                    onDisconnected = {
+//                       startActivity(Intent(requireActivity(), NoInternetConnection::class.java))
+//                    })
+//        }
 
-            checkInternetConnection(
-                    action = {
-                        Timber.d("getNotifications")
-                        notificationsViewModel.isRequesting.value = true
-                        showDialogLoading()
-                        notificationsViewModel.getNotifications()
-                    },
-                    onDisconnected = {
-                       startActivity(Intent(requireActivity(), NoInternetConnection::class.java))
-                    })
-        }
+        Timber.d("getNotifications")
+        showDialogLoading()
+        notificationsViewModel.getNotifications()
 
         notificationsViewModel.hasNextPage.observe(viewLifecycleOwner, Observer {
             hasNextPage = it
@@ -75,7 +62,7 @@ class NotificationsFragment : BaseFragment(), NotificationItemAdapter.Notificati
                 rv_notifications_fragments.visibility = View.GONE
                 return@Observer
             }
-            Timber.d( "size %s", it.size)
+            Timber.d("size %s", it.size)
             mAdapterNotification.setNotifications(it)
             include_no_notifications_fragment.visibility = View.GONE
             rv_notifications_fragments.visibility = View.VISIBLE
@@ -112,7 +99,7 @@ class NotificationsFragment : BaseFragment(), NotificationItemAdapter.Notificati
                             requireContext()
                     )
             rv_notifications_fragments.adapter = mAdapterNotification
-        }catch (ex : Exception) {
+        } catch (ex: Exception) {
             ex.printStackTrace()
             context?.let { doToast(it, getString(R.string.anErrorOccured)) }
             activity?.onBackPressed()
@@ -120,22 +107,18 @@ class NotificationsFragment : BaseFragment(), NotificationItemAdapter.Notificati
         }
     }
 
-    override fun onAttach(context: Context) {
-        super.onAttach(context)
 
-        if(context is MainActivity) {
-            mainActivity = context
-            mainActivity?.hideNotificationIcon()
-        }
-    }
+    override fun onNotificationsItemItemClick(position: Int, notifications: NotificationsItem) {}
 
-    override fun onDetach() {
-        super.onDetach()
+    override val title: String?
+        get() = context?.getString(R.string.notifications)
 
-        mainActivity?.showNotificationIcon()
-    }
 
-    override fun onNotificationsItemItemClick(position: Int, notifications: NotificationsItem) {
+    override val layoutRes: Int
+        get() = R.layout.fragment_notifications
+
+    override fun initUI(savedInstanceState: Bundle?) {
+        rootView = binding.root
     }
 
 }
