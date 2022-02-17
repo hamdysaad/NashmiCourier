@@ -11,10 +11,13 @@ class WalletRepo: BaseRepository(){
         return ApiManager().networkInterface.claimMoneyAsync(request).await()
 
     }
+
     suspend fun getAvailableClaims(): Any {
         return callApi(call = {
             ApiManager().networkInterface.getAvailableClaimsAsync().await()
         })
     }
+
+
 
 }

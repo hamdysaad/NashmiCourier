@@ -4,26 +4,29 @@ import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import base.shgardi.basestructure.data_layer.DataLayerError
+import base.shgardi.basestructure.data_layer.Resource
+import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLayer
 import com.mnasat.nashmi.courier.data.source.repositries.WalletRepo
-import com.mnasat.nashmi.courier.domain.models.responses.AvailableClaimsResponse
 import com.mnasat.nashmi.courier.domain.models.requests.UserClaimRequest
-import com.mnasat.nashmi.courier.domain.models.responses.GetUserClaimResponse
 import com.mnasat.nashmi.courier.data.remote.ApiManager
-import com.mnasat.nashmi.courier.domain.models.responses.TransactionHistoryResponse
 import com.mnasat.nashmi.courier.data.remote.APICallResult
 import com.mnasat.nashmi.courier.data.remote.toErrorMessage
+import com.mnasat.nashmi.courier.domain.models.responses.*
+import com.mnasat.nashmi.courier.domain.usecases.wallet.GetChargeWalletConfiguration
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import com.mnasat.nashmi.courier.presentation.utiles.TIMEOUT
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.*
+import retrofit2.Response
 
-class WalletViewModel : ViewModel() {
+class WalletViewModel(
+    val getChargeWalletConfiguration : GetChargeWalletConfiguration
+) : ViewModel() {
 
     companion object {
         var TAG = WalletViewModel::class.java.simpleName
     }
+    val chargeWalletLimitLiveData = MutableLiveData<Resource<WalletConfigurationResponse>>()
 
     val repo = WalletRepo()
 
@@ -89,4 +92,23 @@ class WalletViewModel : ViewModel() {
 
         return banksResponse
     }
+
+
+    fun getWalletConfigurations (){
+        chargeWalletLimitLiveData.postValue(Resource.loading(null))
+        object : CallDeferedDataLayer<GetWalletConfigurationResponse>(){
+            override fun fetchData(): Deferred<Response<GetWalletConfigurationResponse>> {
+                return getChargeWalletConfiguration.invoke()
+            }
+
+            override fun onError(messageError: DataLayerError?) {
+                chargeWalletLimitLiveData.postValue(Resource.Companion.error(null))
+            }
+
+            override fun onFetchSuccess(response: GetWalletConfigurationResponse?) {
+                chargeWalletLimitLiveData.postValue(Resource.success(response?.response))
+            }
+        }
+    }
+
 }
