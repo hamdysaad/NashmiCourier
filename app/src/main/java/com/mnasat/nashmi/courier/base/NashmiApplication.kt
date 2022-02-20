@@ -19,7 +19,6 @@ import com.mnasat.nashmi.courier.R
 import base.shgardi.basestructure.intercom.initIntercom
 import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.base.signalr.connectivity.NetworkSchedulerService
-import com.mnasat.nashmi.courier.data.local.prefrences.MultipleOrderPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.UserSettingPrefs
@@ -49,7 +48,6 @@ class NashmiApplication : LifecycleApp() {
         NotificationPrefs.init(applicationContext)
         SupportChatPrefs.init(applicationContext)
         UserSettingPrefs.init(applicationContext)
-        MultipleOrderPrefs.init(applicationContext)
         CommonPrefs.init(applicationContext)
         context = applicationContext
         MapsInitializer.initialize(this)

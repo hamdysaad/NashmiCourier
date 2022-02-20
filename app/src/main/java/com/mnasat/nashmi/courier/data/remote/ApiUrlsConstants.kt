@@ -89,4 +89,8 @@ object ApiUrlsConstants {
     const val GET_REWARD_PROGRESS = "/ProgressReward"
 
 
+   ///////// nPay    ////
+   const val NPAY_SERVICE = "npay/api/1/"
+   const val WALLET_CONFIGURATIONS = "WalletChargingConfigurations/UserType"
+
 }

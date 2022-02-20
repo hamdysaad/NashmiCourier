@@ -66,9 +66,8 @@
                 android:layout_height="wrap_content"
                 android:drawablePadding="5dp"
                 android:textColor="@color/white"
-                android:layout_marginTop="@dimen/_15sdp"
                 app:layout_constraintStart_toStartOf="@+id/reward_time"
-                app:layout_constraintTop_toBottomOf="@+id/reward_time"
+                app:layout_constraintTop_toBottomOf="@+id/orders_progress"
                 android:text="@string/valid_to" />
 
             <androidx.appcompat.widget.AppCompatTextView
@@ -76,10 +75,11 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:drawablePadding="5dp"
+                android:layout_marginStart="3dp"
                 android:textColor="@color/white"
                 android:textStyle="bold"
-                android:layout_marginTop="@dimen/_15sdp"
-                app:layout_constraintTop_toBottomOf="@+id/reward_time"
+                android:textDirection="locale"
+                app:layout_constraintTop_toTopOf="@+id/reward_valid_till"
                 app:layout_constraintStart_toEndOf="@+id/reward_valid_till"
                 tools:text="25/3/2020" />
 
@@ -92,8 +92,6 @@
                 app:indeterminateAnimationType="disjoint"
                 app:indicatorColor="@color/color_orange1"
                 app:indicatorSize="100dp"
-                android:layout_marginBottom="5dp"
-                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 app:trackColor="@color/white"

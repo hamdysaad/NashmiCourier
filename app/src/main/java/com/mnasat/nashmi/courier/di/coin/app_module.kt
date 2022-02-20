@@ -44,7 +44,7 @@ fun getCourierAppModule(appBase: AppBase): Module {
         single { appBase.getCourierSocket() }
 
         single { ChatUnreadMessagesEventSingle(get()) }
-        single { CourierSuspendEventSingle(get(), get()) }
+        single { CourierSuspendEventSingle(get(),get()) }
         single { MyCustomNotificationHandler() }
 
         //EventLiveDataSingle

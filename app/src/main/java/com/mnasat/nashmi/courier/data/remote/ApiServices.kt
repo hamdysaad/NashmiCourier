@@ -271,4 +271,9 @@ interface ApiServices {
     @GET(ApiUrlsConstants.LOYALITY_URL.plus(ApiUrlsConstants.GET_REWARD_PROGRESS))
     fun getCourierRewardProgressAsync(): Deferred<Response<GetRewardProgressResponse?>>
 
+    /// get available wallet range
+    @GET(ApiUrlsConstants.NPAY_SERVICE.plus(ApiUrlsConstants.WALLET_CONFIGURATIONS))
+    fun getWalletChargingConfigurationsAsync():  Deferred<Response<GetWalletConfigurationResponse>>
+
+
 }
