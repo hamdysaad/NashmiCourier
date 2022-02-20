@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.clean.presentation.order_process.handlers
 
-import base.shgardi.basestructure.App_base.AppBaseActivity
+import base.shgardi.basestructure.app_base.AppBaseActivity
 import base.shgardi.basestructure.huawei.map_handler.IShgardiMap
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import base.shgardi.basestructure.huawei.map_handler.ShgardiMarketOption

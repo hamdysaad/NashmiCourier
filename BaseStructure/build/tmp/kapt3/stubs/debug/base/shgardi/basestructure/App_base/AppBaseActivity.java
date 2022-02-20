@@ -1,4 +1,4 @@
-package base.shgardi.basestructure.App_base;
+package base.shgardi.basestructure.app_base;
 
 import java.lang.System;
 

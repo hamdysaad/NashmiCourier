@@ -5,7 +5,7 @@ import android.app.Application
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import base.shgardi.basestructure.App_base.AppBaseActivity
+import base.shgardi.basestructure.app_base.AppBaseActivity
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import org.koin.android.ext.android.inject
 import timber.log.Timber

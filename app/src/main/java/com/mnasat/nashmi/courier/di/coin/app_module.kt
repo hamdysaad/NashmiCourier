@@ -1,14 +1,12 @@
 package com.mnasat.nashmi.courier.di.coin
 
 import base.shgardi.basestructure.data_layer.ApiServiceFactory
-import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.clean.data.mapper.OrderModelMapper
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.data.remote.ApiUrlsConstants.NEW_RUNNING_ORDERS
 import com.mnasat.nashmi.courier.data.remote.ApiUrlsConstants.ORDER_QUEUE
 import com.mnasat.nashmi.courier.data.remote.LimitApiInterceptor
 import com.mnasat.nashmi.courier.data.remote.LimitModel
-import com.mnasat.nashmi.courier.data.remote.configrations.EndPointApiConfig
 import com.mnasat.nashmi.courier.presentation.models.ChatUnreadMessagesEventSingle
 import com.mnasat.nashmi.courier.presentation.utiles.LogoutUtils
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
@@ -51,41 +49,6 @@ fun getCourierAppModule(appBase: AppBase): Module {
         //OrderProcess
         single { OrderProcess(get(), get()) }
 
-
-        single {
-            ApiServiceFactory.getService<ApiServices>(
-                    EndPointApiConfig(
-                            get(),
-                            get(),
-                            get(),
-                            get(),
-                            get(),
-                            get()
-                    )
-            )
-        }//ApiEndpointInterface
-
-
-        single {
-            NetworkModule.retrofit(
-                    get(), //OKHttpClient
-                    get(), //Json
-                    get(), //Firebase Remote config
-                    get() //cheExpiration
-            )
-        }//Retrofit
-
-        single {
-            NetworkModule.okHttpClient(
-                    get(), //UnAuthorizeIntercepter
-                    get(), //HttpLoggingInterceptor
-                    get() //Dispatcher
-            )
-        }//okHttpClient
-
-        single { NetworkModule.remoteConfig() }//FirebaseRemoteConfig
-
-        single { NetworkModule.cheExpiration(get()) }//cheExpiration
 
         single { LogoutUtils(get()) }//LogoutUtils
 

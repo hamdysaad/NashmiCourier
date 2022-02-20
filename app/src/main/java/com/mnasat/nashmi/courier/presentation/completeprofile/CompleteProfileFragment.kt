@@ -5,8 +5,8 @@ import android.os.Bundle
 import android.util.Patterns
 import android.view.View
 import androidx.lifecycle.observe
-import base.shgardi.basestructure.App_base.GENDER_FEMALE
-import base.shgardi.basestructure.App_base.GENDER_MALE
+import base.shgardi.basestructure.app_base.GENDER_FEMALE
+import base.shgardi.basestructure.app_base.GENDER_MALE
 import base.shgardi.basestructure.NetworkConstants
 import base.shgardi.basestructure.base.BaseFragment
 import base.shgardi.basestructure.base.authentication.ProfilePref

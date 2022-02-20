@@ -5,7 +5,7 @@ import android.view.View
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.RecyclerView
-import base.shgardi.basestructure.App_base.toolbar.BackToolbarFragment
+import base.shgardi.basestructure.app_base.toolbar.BackToolbarFragment
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentNotificationsBinding
 import com.mnasat.nashmi.courier.domain.models.responses.NotificationsItem

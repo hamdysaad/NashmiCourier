@@ -41,12 +41,10 @@ class NashmiApplication : LifecycleApp() {
 
         @SuppressLint("StaticFieldLeak")
         lateinit var context: Context
-
     }
 
     override fun onCreate() {
         super.onCreate()
-        Timber.e(NetworkConstants.getBaseUrl())
         FastSave.init(applicationContext)
         NotificationPrefs.init(applicationContext)
         SupportChatPrefs.init(applicationContext)

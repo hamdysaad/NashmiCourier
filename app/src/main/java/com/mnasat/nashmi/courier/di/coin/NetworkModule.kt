@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.di.coin
 
 
-import base.shgardi.basestructure.App_base.data.UnAuthorizeIntercepter
+import base.shgardi.basestructure.app_base.data.UnAuthorizeIntercepter
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder

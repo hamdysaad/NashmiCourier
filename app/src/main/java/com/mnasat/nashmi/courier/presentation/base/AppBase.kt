@@ -4,7 +4,7 @@ package com.mnasat.nashmi.courier.presentation.base
 import android.content.Context
 import androidx.appcompat.app.AppCompatDelegate
 import base.shgardi.basestructure.App
-import base.shgardi.basestructure.App_base.data.LogoutCallback
+import base.shgardi.basestructure.app_base.data.LogoutCallback
 import base.shgardi.basestructure.NetworkConstants
 import base.shgardi.basestructure.base.FlavorType
 import base.shgardi.basestructure.base.utiles.signalr.SignalRService
