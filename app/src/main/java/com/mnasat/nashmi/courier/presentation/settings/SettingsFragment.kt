@@ -11,9 +11,11 @@ import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.lifecycle.observe
 import androidx.navigation.fragment.findNavController
+import base.shgardi.basestructure.App_base.toolbar.BackToolbarFragment
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
+import base.shgardi.basestructure.utils.Timber
 import base.shgardi.basestructure.utils.ToastUtils
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.firebase.auth.FirebaseAuth
@@ -21,10 +23,10 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.jakewharton.rxbinding.view.RxView
 import com.mnasat.nashmi.courier.AppStoreUtils
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.databinding.FragmentSettingsBinding
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
-import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
-import com.mnasat.nashmi.courier.presentation.base.BaseFragment
+import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment
 import com.mnasat.nashmi.courier.presentation.changelanguage.ChangeLanguageDialog
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.logout.LogoutDialog
@@ -33,38 +35,27 @@ import com.mnasat.nashmi.courier.presentation.suggestcomplain.SuggestAndComplain
 import com.mnasat.nashmi.courier.presentation.tutorial.TutorialActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.fragment_settings.*
-import kotlinx.android.synthetic.main.fragment_settings.view.*
 import org.json.JSONObject
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.util.*
 
 
-class SettingsFragment : BaseFragment() {
-    val profilePref by inject<ProfilePref>()
+class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
 
+    private val profilePref by inject<ProfilePref>()
     private val runningOrderViewModel: RunningOrderViewModel by viewModel()
-    val changeLanguageDialog = ChangeLanguageDialog()
-
+    private val changeLanguageDialog = ChangeLanguageDialog()
     private var remoteConfig: FirebaseRemoteConfig? = null
     private  val settingViewModel : SettingViewModel  by viewModel()
     private lateinit var rootView: View
     private var driverAbout: String? = null
     lateinit var dialog : BottomSheetDialog
      val logoutDialog = LogoutDialog()
-    companion object {
-        var instance: SettingsFragment? = null
-    }
 
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
-        rootView = inflater.inflate(R.layout.fragment_settings, container, false)
-        remoteConfig = initFireBaseRemoteConfig()
-        return rootView
-    }
+    override val layoutRes: Int
+        get() = R.layout.fragment_settings
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -129,6 +120,7 @@ class SettingsFragment : BaseFragment() {
         }
 
         RxView.clicks(aboutUsContainer).subscribe {
+            Timber.e("driverAbout url : $driverAbout")
             driverAbout?.let { it1 ->
                 openWebViewActivity(
                     it1,
@@ -166,7 +158,7 @@ class SettingsFragment : BaseFragment() {
             }
         }
 
-        settingViewModel.changeLanguageLiveData?.observe(viewLifecycleOwner, {
+        settingViewModel.changeLanguageLiveData?.observe(viewLifecycleOwner) {
             when (it.status) {
                 Status.SUCCESS -> {
                     changeLanguageDialog.dialog?.dismiss()
@@ -175,22 +167,12 @@ class SettingsFragment : BaseFragment() {
                     restartApp(requireActivity())
                 }
                 Status.ERROR -> {
-                    doToast(requireContext(),context?.getText(R.string.anErrorOccured).toString(),Toast.LENGTH_SHORT)
+                    doToast(requireContext(), context?.getText(R.string.anErrorOccured).toString(), Toast.LENGTH_SHORT)
                 }
-                else->{
+                else -> {
                     // TODO: 6/23/2021  add loading
                 }
             }
-
-        })
-
-
-    }
-
-    fun removeNotificationIcon() {
-        try {
-            rootView.iv_notifications_not_active?.isVisible = false
-        } catch (e: Exception) {
         }
     }
 
@@ -281,11 +263,6 @@ class SettingsFragment : BaseFragment() {
         }
     }*/
 
-    @SuppressLint("MissingSuperCall")
-    override fun onResume() {
-        super.onResume()
-        (activity as MainActivity).showOrHideToolbar(true)
-    }
 
 
     private fun parseRemoteConfigStaticUrls() {
@@ -301,13 +278,19 @@ class SettingsFragment : BaseFragment() {
         }
     }
 
-
     override fun onActivityResult(requestCode: Int, resultCode: Int, intent: Intent?) {
         super.onActivityResult(requestCode, resultCode, intent)
         if (requestCode == DRAW_OVER_OTHER_APP_PERMISSION) {
             restartApplication(requireActivity())
         }
 
+    }
+
+    override val title: String?
+        get() = context?.getString(R.string.settings)
+
+    override fun initUI(savedInstanceState: Bundle?) {
+        remoteConfig = initFireBaseRemoteConfig()
     }
 
 

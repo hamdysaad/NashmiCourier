@@ -1,7 +1,11 @@
 package com.mnasat.nashmi.courier.presentation.utiles
 
 import android.annotation.SuppressLint
+import android.content.Context
 import android.util.Log
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.presentation.reward.RewardStatues
+import com.mnasat.nashmi.courier.presentation.reward.RewardTypes
 import java.text.DateFormat
 import java.text.DateFormatSymbols
 import java.text.ParseException
@@ -56,13 +60,25 @@ object DateUtils {
         val splitDateArr = this.split("+")
         return convertDateToHour(splitDateArr[0])
     }
-
+   // 2022-02-03T00:00:00
     fun convertDateToHour(currentDate: String): String {
         var date = currentDate
-        var spf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS", Locale.getDefault())
+        var spf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.getDefault())
         spf.timeZone = TimeZone.getTimeZone("UTC")
         val newDate = spf.parse(date)
 
+        spf = SimpleDateFormat("hh:mm", Locale.getDefault())
+        spf.timeZone = TimeZone.getDefault()
+        date = spf.format(newDate)
+        return date
+    }
+
+
+    fun convertDateToHourWithoutMilliSecond(currentDate: String): String {
+        var date = currentDate
+        var spf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.getDefault())
+        spf.timeZone = TimeZone.getTimeZone("UTC")
+        val newDate = spf.parse(date)
         spf = SimpleDateFormat("hh:mm", Locale.getDefault())
         spf.timeZone = TimeZone.getDefault()
         date = spf.format(newDate)
@@ -184,6 +200,22 @@ object DateUtils {
 
     }
 
+
+    fun extractDateToNewFormatWithoutMilliSecond(currentDate: String): String? {
+        var date = currentDate
+
+        try {
+            var spf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.getDefault())
+            val newDate = spf.parse(date)
+            val pattern = if (Locale.getDefault().language == "en")  "dd/MM/yyyy" else "yyyy/MM/dd"
+            spf = SimpleDateFormat(pattern)
+            date = spf.format(newDate)
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+        return date
+    }
+
     fun getTodayDate(): String {
         val todayDate = Calendar.getInstance().time
         val formatter = SimpleDateFormat("dd/MM/yyyy")
@@ -205,6 +237,41 @@ object DateUtils {
             ex.printStackTrace()
             return null
         }
+    }
+
+    fun getReminderTime(originalDate: String?, context: Context, policyTypeId: Int?) :String {
+        var rewardDate = originalDate
+       if (policyTypeId == RewardTypes.DAILY.value)
+         rewardDate =  originalDate?.replaceAfter("T","23:59:00")
+        val sdf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.ENGLISH)
+        if (policyTypeId != RewardTypes.DAILY.value)
+        sdf.timeZone = TimeZone.getTimeZone("utc")
+        val endDate = sdf.parse(rewardDate)
+        val currentDate =  Calendar.getInstance(TimeZone.getDefault() , Locale.ENGLISH).time
+        var different : Long =   endDate.time -  currentDate.time
+        val secondsInMilli: Long = 1000
+        val minutesInMilli = secondsInMilli * 60
+        val hoursInMilli = minutesInMilli * 60
+        val daysInMilli = hoursInMilli * 24
+
+        val elapsedDays: Long = different / daysInMilli
+        different %= daysInMilli
+
+        val elapsedHours: Long = different / hoursInMilli
+        different %= hoursInMilli
+
+        val elapsedMinutes: Long = different / minutesInMilli
+        different %= minutesInMilli
+
+        val elapsedSeconds: Long = different / secondsInMilli
+
+        return if (elapsedDays>0)
+            "$elapsedDays${context.getString(R.string._day)} :  $elapsedHours${context.getString(R.string._hour)} : $elapsedMinutes${context.getString(R.string._mints)} "
+        else if (elapsedHours >0)
+            "$elapsedHours${context.getString(R.string._hour)}  : $elapsedMinutes${context.getString(R.string._mints)}"
+        else
+            "$elapsedMinutes${context.getString(R.string._mints)}"
+
     }
 
 

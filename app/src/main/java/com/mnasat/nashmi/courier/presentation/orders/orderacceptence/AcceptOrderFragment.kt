@@ -44,7 +44,6 @@ import java.util.*
 class AcceptOrderFragment : BaseFragment() {
 
     private var map: IShgardiMap? = null
-    val mapOrderDetailsViewModel by sharedViewModel<MapOrderDetailsViewModel>()
     private var currentLatLng: ShgardiLatLng? = null
     val orderDetailsViewModel: OrderDetailsViewModel by viewModel()
     lateinit var acceptBinding: FragmentAcceptOrderBinding
@@ -53,7 +52,6 @@ class AcceptOrderFragment : BaseFragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        (activity as MainActivity).showOrHideToolbar(false)
         getCourierCurrentLocation()
         val orderId = arguments?.getString(ORDER_ID_LIST_QUEUE)
         orderId?.let { orderDetailsViewModel.getOrderDetails(it) }
@@ -100,7 +98,7 @@ class AcceptOrderFragment : BaseFragment() {
 
     private fun listenObserver() {
 
-        orderDetailsViewModel.orderDetailsResult.observe(viewLifecycleOwner, { result ->
+        orderDetailsViewModel.orderDetailsResult.observe(viewLifecycleOwner) { result ->
             when (result.status) {
                 Status.SUCCESS -> {
                     hideDialogLoading()
@@ -110,9 +108,9 @@ class AcceptOrderFragment : BaseFragment() {
                     hideDialogLoading()
                     dismissOrderView()
                     doToast(
-                        requireContext(),
-                        result.message ?: getText(R.string.orderNotFound).toString(),
-                        Toast.LENGTH_SHORT
+                            requireContext(),
+                            result.message ?: getText(R.string.orderNotFound).toString(),
+                            Toast.LENGTH_SHORT
                     )
                     refreshOrderPanel()
                 }
@@ -120,52 +118,52 @@ class AcceptOrderFragment : BaseFragment() {
                     showDialogLoading()
                 }
             }
-        })
-        orderDetailsViewModel.orderedCanceled.observe(viewLifecycleOwner, {
+        }
+        orderDetailsViewModel.orderedCanceled.observe(viewLifecycleOwner) {
             it ?: return@observe
             if (it == orderDetailsViewModel.orderDetails?.id) {
                 dismissOrderView()
                 doToast(
-                    requireContext(),
-                    getText(R.string.order_cancelled).toString(),
-                    Toast.LENGTH_SHORT
+                        requireContext(),
+                        getText(R.string.order_cancelled).toString(),
+                        Toast.LENGTH_SHORT
                 )
             }
-        })
+        }
 
 
-        orderDetailsViewModel.isStoreCanceled.observe(viewLifecycleOwner, {
+        orderDetailsViewModel.isStoreCanceled.observe(viewLifecycleOwner) {
             it ?: return@observe
             if (it == orderDetailsViewModel.orderDetails?.id) {
                 dismissOrderView()
                 doToast(
-                    requireContext(),
-                    getText(R.string.order_canceled_from_store).toString(),
-                    Toast.LENGTH_SHORT
+                        requireContext(),
+                        getText(R.string.order_canceled_from_store).toString(),
+                        Toast.LENGTH_SHORT
                 )
             }
-        })
+        }
 
-        orderDetailsViewModel.closeOrderBySystem.observe(viewLifecycleOwner, {
+        orderDetailsViewModel.closeOrderBySystem.observe(viewLifecycleOwner) {
             it ?: return@observe
             if (it == orderDetailsViewModel.orderDetails?.id) {
                 dismissOrderView()
                 doToast(
-                    requireContext(),
-                    getText(R.string.order_cancelled_by_system).toString(),
-                    Toast.LENGTH_SHORT
+                        requireContext(),
+                        getText(R.string.order_cancelled_by_system).toString(),
+                        Toast.LENGTH_SHORT
                 )
             }
-        })
+        }
 
-        orderDetailsViewModel.socketErrorLiveData.observe(viewLifecycleOwner, {
+        orderDetailsViewModel.socketErrorLiveData.observe(viewLifecycleOwner) {
             it ?: return@observe
             hideDialogLoading()
             dismissOrderView()
             showErrorToast(requireActivity(), it, Toast.LENGTH_LONG)
-        })
+        }
 
-        orderDetailsViewModel.canAcceptOrderLiveData.observe(viewLifecycleOwner, {
+        orderDetailsViewModel.canAcceptOrderLiveData.observe(viewLifecycleOwner) {
             it ?: return@observe
             when (it.status) {
                 Status.ERROR -> {
@@ -176,7 +174,7 @@ class AcceptOrderFragment : BaseFragment() {
                 }
                 Status.LOADING -> showDialogLoading()
             }
-        })
+        }
 
         orderDetailsViewModel.orderAcceptedLiveData.observe(viewLifecycleOwner, acceptObserver)
     }
@@ -399,7 +397,7 @@ class AcceptOrderFragment : BaseFragment() {
         addMarker(
             currentLatLng!!,
             getString(R.string.you),
-            R.drawable.ic_shgardi_current_location
+            R.drawable.ic_shgardi_delivery
         )
         map?.animateCamera(
             ShgardiLatLng(
@@ -461,13 +459,5 @@ class AcceptOrderFragment : BaseFragment() {
         get() = R.layout.fragment_accept_order
 
 
-    override fun onDestroy() {
-        super.onDestroy()
-        (activity as MainActivity).showOrHideToolbar(true)
-    }
 
-    override fun onResume() {
-        super.onResume()
-        (activity as MainActivity).showOrHideToolbar(false)
-    }
 }

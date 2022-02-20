@@ -4,7 +4,9 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
-
+        <variable
+            name="profileImageUrl"
+            type="String" />
     </data>
 
     <FrameLayout
@@ -37,41 +39,29 @@
                 app:layout_constraintTop_toTopOf="parent"
                 tools:ignore="MissingPrefix,RtlSymmetry" />
 
-            <androidx.appcompat.widget.AppCompatImageButton
-                android:id="@+id/ib_menu_main_fragment"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="1dp"
-                android:background="@color/transparent"
+            <com.makeramen.roundedimageview.RoundedImageView
+                android:id="@+id/profileImageIV"
+                android:layout_width="35dp"
+                android:layout_height="35dp"
                 android:contentDescription="@null"
-                android:elevation="1dp"
-                android:padding="20dp"
-                android:scaleX="-1"
-                android:src="@drawable/side_menu_orange"
-                android:tint="@color/light_yellow"
+                android:elevation="@dimen/_15sdp"
+                android:scaleType="centerCrop"
+                app:riv_corner_radius="10dip"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="5dp"
+                android:background="@color/transparent"
+                android:src="@color/grey"
                 android:visibility="visible"
-                app:chainUseRtl="true"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                tools:ignore="MissingPrefix,RtlSymmetry" />
-
-            <androidx.appcompat.widget.AppCompatImageButton
-                android:id="@+id/ib_menu_back"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="1dp"
-                android:background="@color/transparent"
-                android:contentDescription="@null"
-                android:elevation="1dp"
-                android:padding="20dp"
-                android:src="@drawable/ic_back"
-                android:visibility="gone"
-                app:chainUseRtl="true"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                tools:ignore="MissingPrefix,RtlSymmetry" />
+                tools:ignore="MissingPrefix,RtlSymmetry"
+                app:imageUrl="@{profileImageUrl}"
+                app:placeholder="@{@color/grey}"
+                app:error="@{@color/grey}"
+                app:isProgress="@{false}"
+                />
 
 
             <androidx.appcompat.widget.AppCompatImageButton
@@ -89,9 +79,22 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
+            <androidx.appcompat.widget.AppCompatImageButton
+                android:id="@+id/ibReward"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="0dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="@null"
+                android:elevation="1dp"
+                android:src="@drawable/reward_valid_price"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/ibNotification"
+                app:layout_constraintTop_toTopOf="parent" />
+
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/tvCustomToolbarText"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:background="@android:color/transparent"
                 android:ellipsize="end"
@@ -103,10 +106,8 @@
                 android:padding="5dp"
                 android:textAlignment="center"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toStartOf="@+id/ibNotification"
-                app:layout_constraintStart_toStartOf="parent"
-                android:layout_marginStart="60dp"
-                android:layout_marginEnd="60dp"
+                app:layout_constraintEnd_toStartOf="@+id/ibReward"
+                app:layout_constraintStart_toEndOf="@+id/profileImageIV"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <androidx.appcompat.widget.AppCompatTextView

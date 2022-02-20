@@ -86,8 +86,20 @@
         tools:layout="@layout/fragment_confirm_transaction" />
 
 
+    <fragment
+        android:id="@+id/courierRewards"
+        android:name="com.mnasat.nashmi.courier.presentation.reward.CourierRewardsFragment"
+        android:label="@string/rewards"
+        tools:layout="@layout/fragment_courier_reward" />
+
+
+
 
     <include app:graph="@navigation/settings_graph" />
     <include app:graph="@navigation/chat_graph" />
+    <fragment
+        android:id="@+id/sideMenuFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.side_menu.SideMenuFragment"
+        tools:layout="@layout/fragment_side_menu"/>
 
 </navigation>

@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.presentation
 
 
-import android.annotation.SuppressLint
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -10,8 +9,6 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.view.Menu
-import android.view.MenuItem
 import android.view.View
 import android.widget.Button
 import android.widget.ImageView
@@ -21,13 +18,10 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.IdRes
 import androidx.annotation.RequiresApi
-import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
-import androidx.core.view.GravityCompat
 import androidx.core.view.isVisible
-import androidx.drawerlayout.widget.DrawerLayout
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
@@ -36,7 +30,6 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
-import androidx.navigation.ui.NavigationUI
 import base.shgardi.basestructure.base.FusedLocation
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
@@ -47,15 +40,11 @@ import base.shgardi.basestructure.data_layer.Status.*
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.domain.entities.OtherSideLocation
 import base.shgardi.basestructure.image_url.imageIdentityURL
-import base.shgardi.basestructure.intercom.logoutFromIntercom
-import base.shgardi.basestructure.intercom.sendTokenToServer
-import base.shgardi.basestructure.intercom.startIntercom
 import base.shgardi.basestructure.presentation.chat.ChatActivity
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.PolygonUtils
 import base.shgardi.basestructure.wallet.WalletVM
 import com.google.android.gms.maps.model.LatLng
-import com.google.android.material.navigation.NavigationView
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.NashmiApplication
@@ -67,7 +56,6 @@ import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProces
 import com.mnasat.nashmi.courier.data.local.prefrences.MultipleOrderPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
-import com.mnasat.nashmi.courier.domain.models.requests.CheckPhoneNumberWithPasswordModel
 import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
@@ -94,17 +82,14 @@ import com.mnasat.nashmi.courier.presentation.rate.CheckUnratedOrdersService
 import com.mnasat.nashmi.courier.presentation.rate.RateActivity
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
-import com.mnasat.nashmi.courier.presentation.settings.SettingsFragment
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.Config.GENERAL_CONFIG_TIME
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
 import com.mnasat.nashmi.courier.presentation.waitforreview.WaitingForReviewDialog
-import com.mnasat.nashmi.courier.utilis.*
-import com.mnasat.nashmi.courier.utilis.extentions.setSafeOnClickListener
-import kotlinx.android.synthetic.main.courier_activity_main.*
-import kotlinx.android.synthetic.main.layout_floating_support_button.*
+import io.intercom.android.sdk.Intercom
+import io.intercom.android.sdk.UserAttributes
 import kotlinx.android.synthetic.main.main_toolbar.*
 import kotlinx.coroutines.*
 import org.json.JSONObject
@@ -115,8 +100,9 @@ import timber.log.Timber
 import kotlin.coroutines.CoroutineContext
 
 
-open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener, NavigationView.OnNavigationItemSelectedListener {
+open class MainActivity : BaseActivity(), CoroutineScope {
 
+    private var callUsHandler: CallHandler? = null
     val courierSignalRService  by inject<CourierSignalRService>()
     val updateDriverLocationSingle  by inject<UpdateDriverLocationSingle>()
     private var fusedLocation: FusedLocation? = null
@@ -143,11 +129,7 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener, 
     var user: User = User()
     private var job: Job? = null
     lateinit var navOptions: NavOptions
-    lateinit var drawerLayout: DrawerLayout
-    lateinit var navigationView: NavigationView
-    private lateinit var headerView: View
 
-    lateinit var mDrawerToggle: ActionBarDrawerToggle
     var language = ""
     private var callUs: String? = null
     var isConnected: Boolean = false
@@ -172,48 +154,20 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener, 
     private var startForResult: ActivityResultLauncher<Intent>? = null
 
 
-    private val navigationListener =
-            NavController.OnDestinationChangedListener { controller, destination, arguments ->
 
-                if (destination.id == R.id.mainFragment) {
-                    ib_menu_back.visibility = View.GONE
-                    ib_menu_main_fragment.visibility = View.VISIBLE
-                } else {
-                    ib_menu_back.visibility = View.VISIBLE
-                    ib_menu_main_fragment.visibility = View.GONE
-                }
-
-                if (destination.id in listOf(R.id.bankAccountsFragment,R.id.editDocumentsFragment))
-                    appToolbar.visibility = View.GONE
-                else
-                    appToolbar.visibility = View.VISIBLE
-
-                tvCustomToolbarText.text = destination.label?: getString(R.string.app_name)
-
-                if (destination.id in listOf(
-                                R.id.myOrdersFragment,
-                                R.id.walletFragment,
-                                R.id.settingsFragment,
-                                R.id.faqFragment,
-                                R.id.legalFragment
-                        )
-                )
-                    ibNotification.visibility = View.GONE
-                else
-                    ibNotification.visibility = View.VISIBLE
-            }
 
     @RequiresApi(Build.VERSION_CODES.M)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         user = profilePref.getUserInfo()
-
         val window = this.window
         window.statusBarColor = ContextCompat.getColor(this, R.color.white)
         window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
 
         loadInitialAPI()
         checkIfUserActivated()
+        //intercom
+        changeLangIntercom()
 
         ConnectivityLiveData(this).observe(this, Observer {
             if (!it.isConnected) {
@@ -233,14 +187,7 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener, 
         remoteConfig = initFireBaseRemoteConfig()
         parseRemoteConfigStaticUrls()
         initNavOptions()
-        if (NetworkingUtils.isNetworkConnected) {
-            profileViewModel.getUser()
-            observeProfileInfo()
-        }
         runOnUiThread {
-            setupNavigation()
-            customizeSideMenu() //Todo George
-            initSideMenuAnimation()
 
             val intent = intent
             if (intent != null) {
@@ -265,27 +212,33 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener, 
         }
 
         checkNotification()
-        observeSupportNotifications()
         addSideMenuListeners()
-
         addObserve()
 
-        ib_menu_main_fragment.setOnClickListener(this)
-        ibNotification.setOnClickListener(this)
-        ibBack.setOnClickListener(this)
-
         refreshCurrentOrders()
+
         checkLastUnratedOrder()
 
-        ib_menu_back.setSafeOnClickListener {
-            navController.popBackStack()
-        }
         startForResult =
                 registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
                     refreshCurrentOrders()
                 }
 
+        navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
+
+        initCallUs()
     }
+
+    private fun initCallUs() {
+        callUsHandler = CallHandler(activity = this , phone = callUs )
+        cacheExpiration?.let { remoteConfig?.fetch(it) }
+        remoteConfig?.activate()
+    }
+
+    fun callUs(){
+        callUsHandler?.makeCall()
+    }
+
 
     private fun checkLastUnratedOrder() {
         CheckUnratedOrdersService(this)
@@ -516,12 +469,7 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener, 
 //            it.response.compensationFeature = true
 
 
-            //Getting the main nav header menu
-            val mainNavMenu: Menu = nav_view.menu
-            //Getting the compensationFeature menu item
-            val compensationFeatureMenuItem: MenuItem = mainNavMenu.findItem(R.id.nav_compensation)
-            //Setting the visibility of the menu item
-            compensationFeatureMenuItem.isVisible = it.response?.compensationFeature ?: false
+
 
 
         })
@@ -532,6 +480,12 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener, 
             PolygonUtils.saveGeometries(it)
         })
 
+    }
+
+    private fun changeLangIntercom(){
+        Intercom.client().updateUser(
+            UserAttributes.Builder().withLanguageOverride(
+                getAppLanguage()).build())
     }
 
     private fun addSideMenuListeners() {
@@ -567,37 +521,11 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener, 
         }
     }
 
-    private fun observeSupportNotifications() {
-        if (SupportChatPrefs.getFloatingButtonCounter() > 0) {
-            include_floating_support.visibility = View.VISIBLE
-            tv_counter_support_floating.text =
-                    SupportChatPrefs.getFloatingButtonCounter().toString()
-        }
-
-        FloatingButtonObserver.isVisible.observe(this, Observer { isVisible ->
-            include_floating_support.visibility = if (isVisible) View.VISIBLE else View.GONE
-        })
-
-        FloatingButtonObserver.notificationCount.observe(this, Observer { counter ->
-            tv_counter_support_floating.text = counter.toString()
-            SupportChatPrefs.setFloatingButtonCounter(counter)
-        })
-
-        ib_floating_support.setOnClickListener {
-            startSupportChat(this, LauncherType.NOTIFICATION)
-        }
-    }
-
-    fun observeWalletValue() {
+    private fun observeWalletValue() {
 
         walletVM.onWalletValueRes.observe(this, Observer {
             Timber.d("TestingWalletValue main %s", it.data?.response?.balance ?: "0")
             walletValue = it.data?.response?.balance?.toDouble()?.toFloat2DigitString() ?: "0.0"
-            navigationView.menu.findItem(R.id.nav_wallet).title = getString(R.string.wallet)
-                    .plus("  ")
-                    .plus(walletValue)
-                    .plus(" ")
-                    .plus(getString(R.string.currency_unit))
         })
     }
 
@@ -612,7 +540,6 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener, 
             registerCurrentOrdersBroadcast(true)
 
             registerBroadcastUpdateWallet()
-            navController.addOnDestinationChangedListener(navigationListener)
 
             isAppInForeground = true
 
@@ -736,28 +663,8 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener, 
     }
 
 
-    override fun onClick(v: View?) {
-        when (v) {
-            ib_menu_main_fragment -> {
-                if (drawerLayout.isDrawerOpen(GravityCompat.START))
-                    drawerLayout.closeDrawer(GravityCompat.START)
-                else {
-                    drawerLayout.openDrawer(GravityCompat.START)
-                }
-            }
-            ibNotification -> {
-                    Navigation.findNavController(this, R.id.my_nav_host_fragment)
-                            .navigate(R.id.notificationsFragment, null, navOptions)
-            }
-            ibBack -> onBackPressed()
-
-        }
-    }
-
-
     override fun onPause() {
         super.onPause()
-        navController.removeOnDestinationChangedListener(navigationListener)
         registerRefreshOrderPanelBroadcast(false)
         registerCurrentOrdersBroadcast(false)
         registerBroadcastUpdateWallet(false)
@@ -779,41 +686,7 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener, 
     }
 
 
-    @SuppressLint("NullSafeMutableLiveData")
-    private fun restartOrderCycle() {
-        mainActivityViewModel.mLDDriverStateResponse.postValue(null)
-        navigateToHome()
-        enableOrDisableToolbarMenuButton(true)
-        showOrHideToolbarButtonsButton(true)
-    }
 
-
-    private fun initSideMenuAnimation() {
-        mDrawerToggle = object :
-                ActionBarDrawerToggle(this, drawerLayout, null, R.string.app_name, R.string.app_name) {
-            override fun onDrawerClosed(view: View) {
-            }
-
-            override fun onDrawerOpened(drawerView: View) {
-                try {
-//                    SocketService.instance!!.fn_update()
-                } catch (e: Exception) {
-                }
-            }
-
-            override fun onDrawerSlide(drawerView: View, slideOffset: Float) {
-                super.onDrawerSlide(drawerView, slideOffset)
-                if (language == "ar-SA") {
-                    mainView.translationX = -(slideOffset * drawerView.width)
-                } else {
-                    mainView.translationX = slideOffset * drawerView.width
-                }
-                drawerLayout.bringChildToFront(drawerView)
-                drawerLayout.requestLayout()
-            }
-        }
-        drawerLayout.addDrawerListener(mDrawerToggle)
-    }
 
     private fun initNavOptions() {
         navOptions = NavOptions.Builder()
@@ -860,67 +733,13 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener, 
     }
 
 
-    private fun customizeSideMenu() {
-        ivProfilePicture = headerView.findViewById(R.id.iv_profile_picture_menu)
-        ClPPReviewed = headerView.findViewById(R.id.cl_pp_reviewd)
-        ivProfilePictureReviewed = headerView.findViewById(R.id.iv_courier_image)
-        btnOpenIdentity = headerView.findViewById(R.id.btnOpenIdentity)
-        clChangeLang = headerView.findViewById(R.id.cl_change_language_menu_header)
-        clNameHeader = headerView.findViewById(R.id.clNameHeader) //Todo() George
-        badge_update = headerView.findViewById(R.id.badge_update) //Todo() George
-        badge_update?.visibility =
-                if (profilePref.oldUserNeedUpdate == true) View.VISIBLE else View.GONE
-
-        btnOpenIdentity?.setOnClickListener {
-            if (drawerLayout.isDrawerOpen(GravityCompat.START))
-                drawerLayout.closeDrawer(GravityCompat.START)
-            mainFragmentModel.isDriverActive()
-        }
-
-        ivProfilePicture?.setOnClickListener {
-            navigateToEitherUpdateOrProfileFragment()
-        }
-
-        ClPPReviewed?.setOnClickListener {
-            navigateToEitherUpdateOrProfileFragment()
-        }
-        clNameHeader?.setOnClickListener {
-            navigateToEitherUpdateOrProfileFragment()
-        }
-
-        val user = profilePref.getUserInfo()
-        setImage(user.profilePictureUrl, ivProfilePicture!!, applicationContext)
-        setImage(user.profilePictureUrl, ivProfilePictureReviewed!!, applicationContext)
-        tvUserName = headerView.findViewById(R.id.tv_menu_header_user_name)
-
-        if (user.isActivated == true && user.isComplete == true) ivProfilePicture?.visibility =
-                View.INVISIBLE else ClPPReviewed?.visibility = View.INVISIBLE
-
-
-        GeneralConfig.instance?.hotlineAppearance?.let {
-            navigationView.menu.findItem(R.id.nav_call_us).setVisible(it)
-        }
-
-    }
-
-    private fun navigateToEitherUpdateOrProfileFragment() {
-        if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
-            drawerLayout.closeDrawer(GravityCompat.START)
-        }
+    fun navigateToEitherUpdateOrProfileFragment() {
         if (profilePref.oldUserNeedUpdate == true)
             showUpdateProfileDialog()
         else
             setFragmentDestination(R.id.newPersonalProfileFragment, null)
     }
 
-    private fun setupNavigation() {
-        drawerLayout = findViewById(R.id.drawer_layout)
-        navigationView = findViewById(R.id.nav_view)
-        headerView = navigationView.getHeaderView(0)
-        navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
-        NavigationUI.setupWithNavController(navigationView, navController)
-        navigationView.setNavigationItemSelectedListener(this)
-    }
 
     private fun parseRemoteConfigStaticUrls() {
         val staticUrlsString = remoteConfig?.getString(STATIC_URLS)
@@ -928,75 +747,8 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener, 
         callUs = staticUrlsJsonObject?.get(CALL_US).toString()
     }
 
-
-    private fun observeProfileInfo() {
-        profileViewModel.profileInfoLiveData.observe(this, Observer {
-            when (it.status) {
-                Status.SUCCESS -> {
-                    it.data?.let { it1 -> updateUi(it1) }
-                  //  it.data?.let { it1 -> saveLocale(it1) }
-                    it.data?.let { it1 -> initIntercom(it1) }
-                    //it.data?.phoneNumber?.let { it1 -> checkPhoneNumberWithPassword(it1) }
-                }
-                ERROR -> {
-                    doToast(this, getText(R.string.anErrorOccured).toString(), Toast.LENGTH_SHORT)
-                }
-                LOADING -> {
-
-                }
-                EMPTY -> TODO()
-            }
-        })
-    }
-
-    private fun updateUi(data: ProfileResponse) {
-        setImage(imageIdentityURL + data.profilePictureUrl, ivProfilePicture!!, applicationContext)
-        setImage(imageIdentityURL + data.profilePictureUrl, ivProfilePictureReviewed!!,applicationContext)
-        tvUserName?.text = data.fullName
-    }
-
-    private fun initIntercom(profile: ProfileResponse) {
-
-        logoutFromIntercom()
-        base.shgardi.basestructure.intercom.registerIntercomUser(
-                "${USER_TYPE}_${profilePref.getUserInfo().phoneNumber}_2"
-        )
-
-        base.shgardi.basestructure.intercom.initIntercomUserData(
-                userId = profilePref.getUserInfo().id.orEmpty(),
-                name = profilePref.getUserInfo().name,
-                email = profile.email,
-                phoneNumber = profile.phoneNumber,
-                orderId = "",
-                userType = USER_TYPE
-        )
-        FCMManager.prepareFCMToken(this@MainActivity) {
-            sendTokenToServer(
-                    application, if (it.contains("fcmTokenProvider"))
-                it.removeSuffix("/fcmTokenProvider_2")
-            else it
-            )
-        }
-
-    }
-
-
-    private fun checkPhoneNumberWithPassword(phoneNumber: String) {
-        CheckPhoneNumberWithPasswordModel().apply {
-            this.phoneNumber = phoneNumber
-            userType = USER_TYPE
-            authViewModel.checkPhoneNumberWithPassword(this)
-        }
-    }
-
-
     override fun onBackPressed() {
         try {
-
-            if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
-                drawerLayout.closeDrawer(GravityCompat.START)
-                return
-            }
             super.onBackPressed()
         } catch (ex: java.lang.Exception) {
             ex.printStackTrace()
@@ -1005,84 +757,19 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener, 
     }
 
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-
-        if (requestCode == DRAW_OVER_OTHER_APP_PERMISSION) {
-            restartApplication(this)
-        }
-
-        if (requestCode == NOTIFICATION_ACTIVITY_REQUEST_CODE && resultCode == RESULT_OK) {
-            val result: Boolean? = data?.getBooleanExtra("notification_result", false)
-            if (result == true) SettingsFragment.instance?.removeNotificationIcon()
-        }
-    }
-
-    override fun onSupportNavigateUp(): Boolean {
-        return NavigationUI.navigateUp(this.navController, drawerLayout)
-    }
-
     private fun setFragmentDestination(@IdRes resId: Int, bundle: Bundle?) {
         runOnUiThread {
-            if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
-                drawerLayout.closeDrawer(GravityCompat.START)
-            }
             navController.navigate(resId, bundle, navOptions)
         }
 
     }
 
 
-    fun showOrHideToolbarButtonsButton(isShow: Boolean) {
-        when {
-            isShow -> {
-                ib_menu_main_fragment?.visibility = View.VISIBLE
-                ibNotification?.visibility = View.VISIBLE
-                ibBack?.visibility = View.GONE
-            }
-            else -> {
-                ib_menu_main_fragment?.visibility = View.GONE
-                ibNotification?.visibility = View.GONE
-                ibBack?.visibility = View.VISIBLE
-            }
-        }
-    }
-
-    private fun enableOrDisableToolbarMenuButton(isEnabled: Boolean) {
-        ib_menu_main_fragment.isEnabled = isEnabled
-        when {
-            isEnabled -> drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_UNLOCKED)
-            else -> drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
-        }
-    }
-
-
-    fun setToolbarTitle(title: String, fontSize: Float = 20f) {
-        tvCustomToolbarText?.text = title
-        tvCustomToolbarText?.textSize = fontSize
-    }
-
     fun setDelimiterLineVisibility(isVisible : Boolean) {
         line.isVisible = isVisible
     }
 
-    fun showOrHideToolbar(show: Boolean) {
-        appToolbar?.isVisible = show
-    }
 
-    fun showOrHideNotificationButton(isShow: Boolean) {
-        when {
-            isShow -> ibNotification?.visibility = View.VISIBLE
-            else -> ibNotification?.visibility = View.GONE
-        }
-    }
-
-    fun isNotificationNavigationEnabled(isEnabled: Boolean) {
-        when {
-            isEnabled -> ibNotification.isEnabled = true
-            else -> ibNotification.isEnabled = false
-        }
-    }
 
     override fun onDestroy() {
         super.onDestroy()
@@ -1119,12 +806,6 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener, 
 
     fun navigateToOrderProcessFragment(orderId: String?) {
         NewOrderProcessActivity.start(this@MainActivity, startForResult, orderId)
-
-        /*navController.navigate(R.id.order_process_graph, Bundle().apply {
-
-            putString(EXTRA_ORDER_ID, orderId)
-
-        })*/
     }
 
     fun navigateToMapOrderDetailsFragment(orderId: String, integrationDeliveryFee: Double?) {
@@ -1154,119 +835,119 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener, 
 
     }
 
-    override fun onNavigationItemSelected(item: MenuItem): Boolean {
-
-        when (item.itemId) {
-
-            R.id.nav_home -> {
-                navController.popBackStack()
-                navController.navigate(R.id.mainFragment)
-            }
-
-            R.id.nav_my_orders -> {
-                if (NetworkingUtils.isNetworkConnected) {
-                    setFragmentDestination(R.id.myOrdersFragment, null)
-                } else
-                    startActivity(Intent(this, NoInternetConnection::class.java))
-            }
-
-            R.id.nav_wallet -> {
-                val bundle = Bundle()
-                setFragmentDestination(R.id.walletFragment, bundle)
-
-            }
-            R.id.nav_bank -> {
-                if (NetworkingUtils.isNetworkConnected) {
-                    setFragmentDestination(R.id.bankAccountsFragment, null)
-                } else
-                    startActivity(Intent(this, NoInternetConnection::class.java))
-
-            }
-
-            //Support
-            R.id.nav_support -> {
-                if (GeneralConfig.instance?.useIntercomeChat == true) {
-                    startIntercom()
-                } else
-                    startSupportChat(this@MainActivity, LauncherType.HOME_MENU)
-            }
-
-            R.id.nav_compensation -> {
-                if (!NetworkingUtils.isNetworkConnected) {
-                    return false
-                }
-
-                startActivity(Intent(this, CompensationActivity::class.java))
-
-            }
-
-            R.id.nav_call_us -> {
-                if (NetworkingUtils.isNetworkConnected) {
-                    callUs?.let { makeCall(this, it) }
-                    cacheExpiration?.let { remoteConfig?.fetch(it) }
-                    remoteConfig?.activate()
-                } else
-                    startActivity(Intent(this, NoInternetConnection::class.java))
-            }
-            R.id.nav_settings -> {
-                if (NetworkingUtils.isNetworkConnected) {
-                    setFragmentDestination(R.id.settings_graph, null)
-                } else
-                    startActivity(Intent(this, NoInternetConnection::class.java))
-            }
-
-            R.id.nav_how_open_bank_account -> {
-                when {
-                    NetworkingUtils.isNetworkConnected -> openWebViewActivity(
-                            VIDEO_OPEN_AHLY_BANK_ACCOUNT_TUTORIAL,
-                            getString(R.string.how_open_bank_account),
-                            this
-                    )
-                    else -> Toast.makeText(
-                            this,
-                            getString(R.string.no_internet),
-                            Toast.LENGTH_SHORT
-                    ).show()
-                }
-            }
-
-            R.id.nav_open_bank_account_online -> {
-//                val intent = Intent(Intent.ACTION_VIEW)
-//                intent.data = Uri.parse(CREATE_AHLY_BANK_ACCOUNT_ONLINE)
-//                startActivity(intent)
-                when {
-                    NetworkingUtils.isNetworkConnected -> openWebViewActivity(
-                            CREATE_AHLY_BANK_ACCOUNT_ONLINE,
-                            getString(R.string.open_bank_account),
-                            this
-                    )
-                    else -> Toast.makeText(
-                            this,
-                            getString(R.string.no_internet),
-                            Toast.LENGTH_SHORT
-                    ).show()
-                }
-            }
-
-
-            R.id.nav_use_application -> {
-                when {
-                    NetworkingUtils.isNetworkConnected -> openWebViewActivity(
-                            VIDEO_TUTORIAL_URL,
-                            getString(R.string.video_tutorial),
-                            this
-                    )
-                    else -> Toast.makeText(
-                            this,
-                            getString(R.string.no_internet),
-                            Toast.LENGTH_SHORT
-                    ).show()
-                }
-            }
-        }
-        drawer_layout.closeDrawer(GravityCompat.START)
-        return true
-    }
+//    override fun onNavigationItemSelected(item: MenuItem): Boolean {
+//
+//        when (item.itemId) {
+//
+//            R.id.nav_home -> {
+//                navController.popBackStack()
+//                navController.navigate(R.id.mainFragment)
+//            }
+//
+//            R.id.nav_my_orders -> {
+//                if (NetworkingUtils.isNetworkConnected) {
+//                    setFragmentDestination(R.id.myOrdersFragment, null)
+//                } else
+//                    startActivity(Intent(this, NoInternetConnection::class.java))
+//            }
+//
+//            R.id.nav_wallet -> {
+//                val bundle = Bundle()
+//                setFragmentDestination(R.id.walletFragment, bundle)
+//
+//            }
+//            R.id.nav_bank -> {
+//                if (NetworkingUtils.isNetworkConnected) {
+//                    setFragmentDestination(R.id.bankAccountsFragment, null)
+//                } else
+//                    startActivity(Intent(this, NoInternetConnection::class.java))
+//
+//            }
+//
+//            //Support
+//            R.id.nav_support -> {
+//                if (GeneralConfig.instance?.useIntercomeChat == true) {
+//                    startIntercom()
+//                } else
+//                    startSupportChat(this@MainActivity, LauncherType.HOME_MENU)
+//            }
+//
+//            R.id.nav_compensation -> {
+//                if (!NetworkingUtils.isNetworkConnected) {
+//                    return false
+//                }
+//
+//                startActivity(Intent(this, CompensationActivity::class.java))
+//
+//            }
+//
+//            R.id.nav_call_us -> {
+//                if (NetworkingUtils.isNetworkConnected) {
+//                    callUs?.let { makeCall(this, it) }
+//                    cacheExpiration?.let { remoteConfig?.fetch(it) }
+//                    remoteConfig?.activate()
+//                } else
+//                    startActivity(Intent(this, NoInternetConnection::class.java))
+//            }
+//            R.id.nav_settings -> {
+//                if (NetworkingUtils.isNetworkConnected) {
+//                    setFragmentDestination(R.id.settings_graph, null)
+//                } else
+//                    startActivity(Intent(this, NoInternetConnection::class.java))
+//            }
+//
+//            R.id.nav_how_open_bank_account -> {
+//                when {
+//                    NetworkingUtils.isNetworkConnected -> openWebViewActivity(
+//                            VIDEO_OPEN_AHLY_BANK_ACCOUNT_TUTORIAL,
+//                            getString(R.string.how_open_bank_account),
+//                            this
+//                    )
+//                    else -> Toast.makeText(
+//                            this,
+//                            getString(R.string.no_internet),
+//                            Toast.LENGTH_SHORT
+//                    ).show()
+//                }
+//            }
+//
+//            R.id.nav_open_bank_account_online -> {
+////                val intent = Intent(Intent.ACTION_VIEW)
+////                intent.data = Uri.parse(CREATE_AHLY_BANK_ACCOUNT_ONLINE)
+////                startActivity(intent)
+//                when {
+//                    NetworkingUtils.isNetworkConnected -> openWebViewActivity(
+//                            CREATE_AHLY_BANK_ACCOUNT_ONLINE,
+//                            getString(R.string.open_bank_account),
+//                            this
+//                    )
+//                    else -> Toast.makeText(
+//                            this,
+//                            getString(R.string.no_internet),
+//                            Toast.LENGTH_SHORT
+//                    ).show()
+//                }
+//            }
+//
+//
+//            R.id.nav_use_application -> {
+//                when {
+//                    NetworkingUtils.isNetworkConnected -> openWebViewActivity(
+//                            VIDEO_TUTORIAL_URL,
+//                            getString(R.string.video_tutorial),
+//                            this
+//                    )
+//                    else -> Toast.makeText(
+//                            this,
+//                            getString(R.string.no_internet),
+//                            Toast.LENGTH_SHORT
+//                    ).show()
+//                }
+//            }
+//        }
+//        drawer_layout.closeDrawer(GravityCompat.START)
+//        return true
+//    }
 
     fun navigateToOrderDetailsActivity(id: String, isRunning: Boolean) {
         OrderDetailsRunningActivity.start(this, id, isRunning)
@@ -1277,35 +958,8 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener, 
         //IssueInvoiceActivity.navigateToPutPriceFragment(startForResult, this, id)
     }
 
-    fun hideNotificationIcon() {
-        ibNotification?.visibility = View.GONE
-    }
 
-    fun showNotificationIcon() {
-        ibNotification?.visibility = View.VISIBLE
-    }
-
-    override fun onRequestPermissionsResult(
-            requestCode: Int,
-            permissions: Array<out String>,
-            grantResults: IntArray
-    ) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        fusedLocation?.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        orderPanelFragment?.onRequestPermissionsResult(requestCode, permissions, grantResults)
-    }
-
-    fun makeCallUs() {
-        if (NetworkingUtils.isNetworkConnected) {
-            callUs?.let { makeCall(this, it) }
-            cacheExpiration?.let { remoteConfig?.fetch(it) }
-            remoteConfig?.activate()
-        } else
-            startActivity(Intent(this, NoInternetConnection::class.java))
-    }
-
-
-    val refreshOrderPanelBroadcast = object : BroadcastReceiver() {
+    private val refreshOrderPanelBroadcast = object : BroadcastReceiver() {
         override fun onReceive(p0: Context?, p1: Intent?) {
             Timber.e("onReceive ${p1?.getIntExtra(EXTRA_ORDER_FILTER, OrdersFilter.NEARBY)}")
             val filter = p1?.getIntExtra(EXTRA_ORDER_FILTER, OrdersFilter.NEARBY)
@@ -1313,14 +967,14 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener, 
             fetchOrderQueue(filter)
         }
     }
-    val showDialogRatingBroadcast = object : BroadcastReceiver() {
+    private val showDialogRatingBroadcast = object : BroadcastReceiver() {
         override fun onReceive(p0: Context?, p1: Intent?) {
             Timber.e("onReceive ${p1?.getIntExtra(EXTRA_ORDER_FILTER, OrdersFilter.NEARBY)}")
             val order: OrderModel? = p1?.extras?.get(orderModel) as OrderModel?
             showDialogRating(order)
         }
     }
-    val refreshCurrentOrdersBroadcast = object : BroadcastReceiver() {
+    private val refreshCurrentOrdersBroadcast = object : BroadcastReceiver() {
         override fun onReceive(p0: Context?, p1: Intent?) {
             refreshCurrentOrders()
         }
@@ -1330,7 +984,7 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener, 
         runningOrderVM.refreshRunningOrders()
     }
 
-    fun registerRefreshOrderPanelBroadcast(b: Boolean) {
+    private fun registerRefreshOrderPanelBroadcast(b: Boolean) {
 
         Timber.e("registerRefreshOrderPanelBroadcast $b")
 
@@ -1345,7 +999,7 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener, 
         }
     }
 
-    fun registerCurrentOrdersBroadcast(b: Boolean) {
+    private fun registerCurrentOrdersBroadcast(b: Boolean) {
         Timber.e("registerCurrentOrdersBroadcast $b")
         try {
             if (b)
@@ -1359,14 +1013,6 @@ open class MainActivity : BaseActivity(), CoroutineScope, View.OnClickListener, 
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
-    }
-
-    fun getHeaderContainer(): View? {
-        return headerContainer
-    }
-
-    fun getHeaderContent(): View? {
-        return cl_custom_header_main
     }
 
     companion object {

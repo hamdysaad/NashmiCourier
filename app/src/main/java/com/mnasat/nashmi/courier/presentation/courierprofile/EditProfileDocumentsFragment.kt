@@ -11,6 +11,7 @@ import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.base.BaseFragment
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.utils.ImageHandlerSelection
 import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
@@ -164,7 +165,7 @@ class EditProfileDocumentsFragment : BaseFragment<FragmentEditDocumentsBinding>(
         documentList.add(
             EditDocumentItem(
                 title = getString(R.string.id_card),
-                currentImage = profilePref.getUserInfo().nationalIdImageUrl,
+                currentImage = imageIdentityURL + profilePref.getUserInfo().nationalIdImageUrl,
                 imageHandlerSelection = imageHandlerSelectionForIdCard,
                 editDocumentType = EditDocumentEnum.NationalityImage.value
             )
@@ -172,7 +173,7 @@ class EditProfileDocumentsFragment : BaseFragment<FragmentEditDocumentsBinding>(
         documentList.add(
             EditDocumentItem(
                 title = getString(R.string.driving_liscence),
-                currentImage = profilePref.getUserInfo().licenseNumberPicture,
+                currentImage = imageIdentityURL +  profilePref.getUserInfo().licenseNumberPicture,
                 imageHandlerSelection = imageHandlerSelectionForDrivingLicence,
                 editDocumentType = EditDocumentEnum.LicenceImage.value
             )
@@ -180,7 +181,7 @@ class EditProfileDocumentsFragment : BaseFragment<FragmentEditDocumentsBinding>(
         documentList.add(
             EditDocumentItem(
                 title = getString(R.string.live_photo_with_your_id),
-                currentImage = profilePref.getUserInfo().natilonalityWithProfileImage,
+                currentImage = imageIdentityURL +  profilePref.getUserInfo().natilonalityWithProfileImage,
                 imageHandlerSelection = imageHandlerSelectionForLivePhoto,
                 editDocumentType = EditDocumentEnum.NatilonalityWithProfileImage.value
             )
@@ -188,7 +189,7 @@ class EditProfileDocumentsFragment : BaseFragment<FragmentEditDocumentsBinding>(
         documentList.add(
             EditDocumentItem(
                 title = getString(R.string.vehicle_registration),
-                currentImage = profilePref.getUserInfo().vehicleRegistrationImageURL,
+                currentImage = imageIdentityURL +  profilePref.getUserInfo().vehicleRegistrationImageURL,
                 imageHandlerSelection = imageHandlerSelectionForVehicle,
                 editDocumentType = EditDocumentEnum.VehicleRegistrationImage.value
             )

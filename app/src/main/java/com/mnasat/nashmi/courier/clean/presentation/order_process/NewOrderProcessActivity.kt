@@ -28,6 +28,7 @@ import com.mnasat.nashmi.courier.presentation.changedriverstatus.ChangeDriverSta
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.rate.RateActivity
+import com.mnasat.nashmi.courier.presentation.reward.RewardViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.final_activity_new_order_process.*
 import kotlinx.android.synthetic.main.fragment_accept_order.*
@@ -224,6 +225,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         onBackPressed()
         updateDriverLocationSingle.setOrderId(null)
         RateActivity.start(this, orderModel)
+        this.sendBroadcast(Intent(ORDER_FINISHED))
     }
 
     private fun initMap() {
