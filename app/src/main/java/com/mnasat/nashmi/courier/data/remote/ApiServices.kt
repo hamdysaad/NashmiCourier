@@ -272,8 +272,8 @@ interface ApiServices {
     fun getCourierRewardProgressAsync(): Deferred<Response<GetRewardProgressResponse?>>
 
     /// get available wallet range
-    @GET("WalletChargingConfigurations")
-    fun getWalletChargingConfigurationsAsync(@Path("UserType") userType: Int = UserType.DRIVER):  Deferred<Response<GetWalletConfigurationResponse>>
+    @GET(ApiUrlsConstants.NPAY_SERVICE.plus(ApiUrlsConstants.WALLET_CONFIGURATIONS))
+    fun getWalletChargingConfigurationsAsync():  Deferred<Response<GetWalletConfigurationResponse>>
 
 
 }
