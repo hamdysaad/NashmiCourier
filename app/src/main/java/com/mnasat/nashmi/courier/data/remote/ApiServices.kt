@@ -271,4 +271,9 @@ interface ApiServices {
     @GET(ApiUrlsConstants.LOYALITY_URL.plus(ApiUrlsConstants.GET_REWARD_PROGRESS))
     fun getCourierRewardProgressAsync(): Deferred<Response<GetRewardProgressResponse?>>
 
+    /// get available wallet range
+    @GET("WalletChargingConfigurations")
+    fun getWalletChargingConfigurationsAsync(@Path("UserType") userType: Int = UserType.DRIVER):  Deferred<Response<GetWalletConfigurationResponse>>
+
+
 }

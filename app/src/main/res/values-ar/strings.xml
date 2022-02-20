@@ -571,7 +571,7 @@
     <string name="expired">انتهت</string>
     <string name="transferred">تم الارسال</string>
     <string name="achieved">تمت (سيتم التحويل بنهايه اليوم)</string>
-    <string name="valid_to">متاح الي :</string>
+    <string name="valid_to"> متاح الي :  </string>
     <string name="completed_order">تم  \n %1$s / %2$s </string>
     <string name="completed_reward_order_progress">تم : %1$s / %2$s </string>
     <string name="order_reward_message_title">اتم  %1$s طلبات خلال %2$s يوم واكسب   %3$s  ريال  مكافأه البرنامج عندما تحقق  </string>
@@ -584,4 +584,6 @@
     <string name="_day">ي</string>
     <string name="welcome_to">مرحبا بك في</string>
     <string name="shgardi_welcome_reward">(مكافأة ترحيب شقردي)</string>
+    <string name="wallet_range">الرجاء إدخال قيمة المبلغ بين %1$s إلى  %2$s ريال سعودي</string>
+
 </resources>

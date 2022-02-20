@@ -11,6 +11,7 @@ import com.mnasat.nashmi.courier.domain.usecases.courierprofile.UpdateProfileDoc
 import com.mnasat.nashmi.courier.domain.usecases.orders.GetOrderDetails
 import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewardProgress
 import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewards
+import com.mnasat.nashmi.courier.domain.usecases.wallet.GetChargeWalletConfiguration
 import org.koin.dsl.module
 
 
@@ -26,4 +27,5 @@ val useCasesModule = module {
     single { UpdateOrderStatusUseCase(get()) }
     single { ShowUserConfirmedModeUseCase(get()) }
     single { GetUserReviewsUseCase(get()) }
+    single { GetChargeWalletConfiguration(get()) }
 }

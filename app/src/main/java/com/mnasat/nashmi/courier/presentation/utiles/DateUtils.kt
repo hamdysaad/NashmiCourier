@@ -207,11 +207,11 @@ object DateUtils {
         try {
             var spf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.getDefault())
             val newDate = spf.parse(date)
-            spf = SimpleDateFormat("dd/MM/yyyy")
+            val pattern = if (Locale.getDefault().language == "en")  "dd/MM/yyyy" else "yyyy/MM/dd"
+            spf = SimpleDateFormat(pattern)
             date = spf.format(newDate)
         } catch (e: Exception) {
             e.printStackTrace()
-
         }
         return date
     }
@@ -244,6 +244,7 @@ object DateUtils {
        if (policyTypeId == RewardTypes.DAILY.value)
          rewardDate =  originalDate?.replaceAfter("T","23:59:00")
         val sdf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.ENGLISH)
+        if (policyTypeId != RewardTypes.DAILY.value)
         sdf.timeZone = TimeZone.getTimeZone("utc")
         val endDate = sdf.parse(rewardDate)
         val currentDate =  Calendar.getInstance(TimeZone.getDefault() , Locale.ENGLISH).time

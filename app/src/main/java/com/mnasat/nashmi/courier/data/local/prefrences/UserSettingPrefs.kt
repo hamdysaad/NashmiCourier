@@ -34,7 +34,7 @@ object UserSettingPrefs {
         }
     }
 
-    fun setNewRewardItem(reward: CourierRewardItem?, phoneNumber: String) :Boolean{
+    fun setNewRewardItem(reward: CourierRewardItem?, phoneNumber: String?) :Boolean{
 
         val rewardId = phoneNumber.plus(reward?.id.plus(reward?.status))
         val currentSet : ArrayList<String?>? =
