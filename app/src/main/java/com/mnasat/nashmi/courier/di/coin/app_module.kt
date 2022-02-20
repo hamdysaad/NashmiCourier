@@ -3,13 +3,11 @@ package com.mnasat.nashmi.courier.di.coin
 import base.shgardi.basestructure.data_layer.ApiServiceFactory
 import com.mnasat.nashmi.courier.base.socket.SupportCourierSignalRService
 import com.mnasat.nashmi.courier.clean.data.mapper.OrderModelMapper
-import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.data.remote.ApiUrlsConstants.NEW_RUNNING_ORDERS
 import com.mnasat.nashmi.courier.data.remote.ApiUrlsConstants.ORDER_QUEUE
 import com.mnasat.nashmi.courier.data.remote.LimitApiInterceptor
 import com.mnasat.nashmi.courier.data.remote.LimitModel
 import com.mnasat.nashmi.courier.data.remote.configrations.CourierAppAPIConfig
-import com.mnasat.nashmi.courier.presentation.models.ChatUnreadMessagesEventSingle
 import com.mnasat.nashmi.courier.presentation.utiles.LogoutUtils
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
@@ -43,7 +41,6 @@ fun getCourierAppModule(appBase: AppBase): Module {
         //SignalRService
         single { appBase.getCourierSocket() }
 
-        single { ChatUnreadMessagesEventSingle(get()) }
         single { CourierSuspendEventSingle(get(),get()) }
         single { MyCustomNotificationHandler() }
 
