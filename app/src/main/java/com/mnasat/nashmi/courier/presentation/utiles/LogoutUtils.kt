@@ -15,6 +15,7 @@ import org.koin.core.inject
 class LogoutUtils(val auth: Auth) : KoinComponent {
 
     val profilePref by inject<ProfilePref>()
+    val courierSignalRService by inject<CourierSignalRService>()
 
     @Synchronized
     fun logOut() {
@@ -32,7 +33,7 @@ class LogoutUtils(val auth: Auth) : KoinComponent {
 //            }
             FCMManager.deleteFCMToken()
 
-            CourierSignalRService.getInstance()?.stopSocket()
+            courierSignalRService.stopSocket()
             profilePref.clear()
             //CommonPrefs.clear()
             CompleteProfilePrefs.clear()

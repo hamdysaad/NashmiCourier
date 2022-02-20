@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.util.Patterns
 import android.view.View
 import androidx.lifecycle.observe
+import base.shgardi.basestructure.App
 import base.shgardi.basestructure.app_base.GENDER_FEMALE
 import base.shgardi.basestructure.app_base.GENDER_MALE
 import base.shgardi.basestructure.NetworkConstants
@@ -41,6 +42,7 @@ class CompleteProfileFragment : BaseFragment<FragmentCompleteProfileBinding>() {
     var selectedNationalId: String? = profilePref.getUserInfo().nationalId
 
     val step = 0
+    private val app : App by inject()
 
     private fun getMyViewModel(): CourierCompleteProfileViewModel? {
         val activity = requireActivity()
@@ -70,7 +72,7 @@ class CompleteProfileFragment : BaseFragment<FragmentCompleteProfileBinding>() {
                     if (courierRequest?.profileImage?.toString()
                             ?.contains("com.mnasat.nashmi.courier") == false
                     )
-                        NetworkConstants.getBaseUrl() + courierRequest?.profileImage.toString()
+                        app.getBaseUrl() + courierRequest?.profileImage.toString()
                     else courierRequest?.profileImage.toString()
 
                 } else profilePref.getUserInfo().profilePicturePath,

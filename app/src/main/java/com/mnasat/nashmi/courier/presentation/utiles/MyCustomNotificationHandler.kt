@@ -324,7 +324,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
     private fun onUserOrderRecieveConfirmation(orderId: String?) {
 //        val intent = Intent(USER_ORDER_DELIVERED_CONFIRMATION)
-        CourierSignalRService.getInstance()?.userOrderDeliveredConfirmation?.tryEmit(JsonObject().apply {
+        courierSignalRService.userOrderDeliveredConfirmation.tryEmit(JsonObject().apply {
             addProperty(
                     "orderId",
                     orderId
@@ -336,7 +336,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
     private fun onUserOrderPaid(orderId: String?) {
 //        val intent = Intent(USER_ORDER__PAID_CONFIRMATION)
-        CourierSignalRService.getInstance()?.userOrderPaidConfirmation?.tryEmit(JsonObject().apply {
+        courierSignalRService.userOrderPaidConfirmation.tryEmit(JsonObject().apply {
             addProperty(
                     "orderId",
                     orderId

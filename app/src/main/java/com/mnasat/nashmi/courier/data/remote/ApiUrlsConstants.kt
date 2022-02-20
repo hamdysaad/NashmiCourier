@@ -7,10 +7,7 @@ import base.shgardi.basestructure.NetworkConstants
 
 object ApiUrlsConstants {
 
-
-   const val LOYALITY_URL = "loyalty/api/1/Rewards/User"
-    val SOCKET_URL = NetworkConstants.getBaseUrl() + "socket"
-    val SUPPORT_SOCKET_URL = NetworkConstants.getBaseUrl() + "chat"
+    const val LOYALITY_URL = "loyalty/api/1/Rewards/User"
     const val COMPLETE_PROFILE = "identity/api/2.0/Account/Driver/Profile"
     const val FAQ = "common/api/1.0/Faq/driver/faqs"
     const val DRIVER_STATUS = "ordering/api/1.0/Drivers/status"

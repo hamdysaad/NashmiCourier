@@ -27,6 +27,7 @@ import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivityViewModel
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivityViewModel
 import com.mnasat.nashmi.courier.presentation.suggestcomplain.SuggestAndComplainViewModel
+import com.mnasat.nashmi.courier.presentation.supportchat.SupportSocketViewModel
 import com.mnasat.nashmi.courier.presentation.supportchatlist.SupportChatSessionsViewModel
 import com.mnasat.nashmi.courier.presentation.wallet.WalletViewModel
 import com.mnasat.nashmi.courier.sms_login.final_change_phone.FinalChangePhoneViewModel
@@ -36,6 +37,7 @@ import org.koin.dsl.module
 
 val viewModelModule = module {
 
+    viewModel { SupportSocketViewModel(get()) }
     viewModel { WalletViewModel() }
     viewModel { RunningOrderViewModel(get(), get()) }
     viewModel { SharedViewModel(get()) }

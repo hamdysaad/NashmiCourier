@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.base.socket
 
 import android.util.Log
+import base.shgardi.basestructure.App
 import com.google.gson.JsonObject
 import com.microsoft.signalr.Action1
 import com.mnasat.nashmi.courier.data.remote.ApiUrlsConstants
@@ -10,17 +11,17 @@ import com.mnasat.nashmi.courier.presentation.utiles.SOCKET_TAG
 import io.reactivex.subjects.PublishSubject
 import timber.log.Timber
 
-class SupportCourierSignalRService private constructor() : CourierSignalRService() {
+class SupportCourierSignalRService private constructor(app: App) : CourierSignalRService(app) {
 
     val supportReceiveMessage by lazy { PublishSubject.create<JsonObject>() }
     val closedMessage by lazy { PublishSubject.create<JsonObject>() }
 
     companion object {
-        var myIntstance: SupportCourierSignalRService = SupportCourierSignalRService()
+        var myIntstance: SupportCourierSignalRService?  = null
         var mConnectionId: String? = ""
 
         @Synchronized
-        fun getInstance(): SupportCourierSignalRService = myIntstance
+        fun getInstance(app: App): SupportCourierSignalRService = myIntstance ?: SupportCourierSignalRService(app)
 
     }
 
@@ -42,7 +43,6 @@ class SupportCourierSignalRService private constructor() : CourierSignalRService
 
             Log.d("TestingConnectionId ", "support id = " + mConnectionId)
         })
-
     }
 
     private fun supportReceiveMessage() {
@@ -60,12 +60,6 @@ class SupportCourierSignalRService private constructor() : CourierSignalRService
             Log.e(SOCKET_TAG, "$infoObject")
             closedMessage.onNext(infoObject)
         })
-
     }
-
-    override fun getSocketUrl(): String? {
-        return ApiUrlsConstants.SUPPORT_SOCKET_URL
-    }
-
 
 }

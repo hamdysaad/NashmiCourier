@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.base.signalr
 
+import base.shgardi.basestructure.App
 import base.shgardi.basestructure.base.utiles.signalr.SignalRService
 import base.shgardi.basestructure.data_layer.Resource
 import com.google.android.gms.maps.model.LatLng
@@ -16,7 +17,7 @@ import kotlinx.coroutines.launch
 import org.koin.core.KoinComponent
 import timber.log.Timber
 
-open class CourierSignalRService() : SignalRService(), KoinComponent {
+open class CourierSignalRService(val app : App) : SignalRService(), KoinComponent {
 
 
     var onSocketErrorHandler: ((JsonObject) -> Unit)? = null
@@ -109,7 +110,7 @@ open class CourierSignalRService() : SignalRService(), KoinComponent {
 
     override fun onExceptionConnection(it: Exception?, count: Int, onError: (() -> Unit)?, onConnected: (() -> Unit)?) {
         Timber.e("onExceptionConnection count : $count")
-        if (count > tryCount) return
+//        if (count > tryCount) return
         super.onExceptionConnection(it, count, onError, onConnected)
     }
 
@@ -120,22 +121,22 @@ open class CourierSignalRService() : SignalRService(), KoinComponent {
 
     override fun connectToSocket() {
         Timber.e("connectToSocket")
-        if(isConnected()) return
+//        if(isConnected()) return
         super.connectToSocket()
     }
 
     override fun getSocketUrl(): String {
-        return app
+        return app.getBaseUrl()+"socket"
     }
 
     companion object {
         val connected = SingleLiveEvent<Boolean>()
-        private var instance = CourierSignalRService()
+        private var instance : CourierSignalRService? = null
         var connectionId: String = ""
 
         //start service from any activity
         @Synchronized
-        fun getInstance() = instance
+        fun getInstance(app: App) = instance ?:  CourierSignalRService(app)
     }
 
     override fun listenMethods() {
