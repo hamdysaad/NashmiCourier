@@ -6,7 +6,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import androidx.databinding.ObservableField
-import base.shgardi.basestructure.App_base.AppBaseActivity
+import base.shgardi.basestructure.app_base.AppBaseActivity
 import base.shgardi.basestructure.base.BaseActivity
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.dialog.AuthCustomDialog
@@ -114,7 +114,7 @@ class FinalChangePhoneActivity : AppBaseActivity<ActivityAuthChangePhoneNumberBi
                         Handler(Looper.getMainLooper()).postDelayed({
                             YoYo.with(Techniques.Shake).duration(500).playOn(ll_confirm_number)
                             binding?.btnConfirmChangePhone?.isEnabled = true
-                        }, base.shgardi.basestructure.App_base.TWO_SECOND)
+                        }, base.shgardi.basestructure.app_base.TWO_SECOND)
                         return@observe
                     }
                     if (it?.data?.isSMSSent == true) {

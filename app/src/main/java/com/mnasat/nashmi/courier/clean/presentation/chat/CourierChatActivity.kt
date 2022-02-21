@@ -3,8 +3,8 @@ package com.mnasat.nashmi.courier.clean.presentation.chat
 import android.content.Context
 import android.content.Intent
 import androidx.activity.result.ActivityResultLauncher
-import base.shgardi.basestructure.App_base.CHAT_OTHER_SIDE_INFO
-import base.shgardi.basestructure.App_base.ORDER_ID
+import base.shgardi.basestructure.app_base.CHAT_OTHER_SIDE_INFO
+import base.shgardi.basestructure.app_base.ORDER_ID
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.presentation.chat.ChatActivity
 

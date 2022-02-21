@@ -541,7 +541,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="more_info">More info</string>
     <string name="rewards">Rewards</string>
     <string name="welcome_reward_popup">Welcome to Shgardi Reward Program</string>
-    <string name="order_reward_message_title">Complete  %1$s Orders within %2$s day And win %3$s SAR Awards Program  when you complete</string>
+    <string name="order_reward_message_title">Complete  %1$s Orders within %2$s days And win %3$s SAR Awards Program  when you complete</string>
     <string name="order_reward_message_body">Awards program when tou complete  %1$s Orders within one day And you will get an award</string>
     <string name="reward_congratulations">Congratulations \n  the transaction will be completed shortly</string>
     <string name="completed_order">Completed \n %1$s / %2$s </string>
@@ -555,5 +555,8 @@ Ask the customer to confirm receiving the order</string>
     <string name="_mints">m</string>
     <string name="welcome_to">Welcome to</string>
     <string name="shgardi_welcome_reward">(Shgardi Welcome Reward)</string>
+    <string name="wallet_range">Please enter amount value between %1$s to %2$s SAR</string>
+    <string name="no_reward_found">No Reward Found</string>
+
 </resources>
 

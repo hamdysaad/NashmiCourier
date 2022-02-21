@@ -1,15 +1,13 @@
 package com.mnasat.nashmi.courier.presentation.reward
 
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import android.widget.Toast
+import androidx.core.view.isVisible
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentCourierRewardBinding
 import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItem
-import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment
 import com.mnasat.nashmi.courier.presentation.utiles.showErrorToast
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -33,10 +31,12 @@ class CourierRewardsFragment : CourierBaseBackFragment<FragmentCourierRewardBind
                 Status.SUCCESS->{
                     hideDialogLoading()
                     bindData(it.data)
+                    binding.swipeRefreshLayout.isRefreshing  = false
                 }
 
                 Status.ERROR->{
                     hideDialogLoading()
+                    binding.swipeRefreshLayout.isRefreshing  = false
                     showErrorToast(requireActivity(),it.message?: getString(R.string.anErrorOccured),Toast.LENGTH_LONG)
                 }
 
@@ -46,8 +46,9 @@ class CourierRewardsFragment : CourierBaseBackFragment<FragmentCourierRewardBind
     }
 
     private fun bindData(data: List<CourierRewardItem>?) {
-        //if (data?.isEmpty() == true)
-
+        if (data?.isEmpty() == true)
+            binding.noRewards.isVisible = true
+        else
         data?.let { rewardsAdapter?.updateData(it) }
 
     }
@@ -57,6 +58,9 @@ class CourierRewardsFragment : CourierBaseBackFragment<FragmentCourierRewardBind
 
     override fun initUI(savedInstanceState: Bundle?) {
 
+        binding.swipeRefreshLayout.setOnRefreshListener {
+            rewardViewModel.getRewardsList()
+        }
 
     }
 

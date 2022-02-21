@@ -9,7 +9,7 @@ import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import base.shgardi.basestructure.App_base.toolbar.BackToolbarActivity
+import base.shgardi.basestructure.app_base.toolbar.BackToolbarActivity
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.WebviewPolicyBinding
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity

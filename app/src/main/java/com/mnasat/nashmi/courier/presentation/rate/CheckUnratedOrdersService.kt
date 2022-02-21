@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.rate
 
 import android.content.Context
-import base.shgardi.basestructure.App_base.data.AppErrorBaseResponse
+import base.shgardi.basestructure.app_base.data.AppErrorBaseResponse
 import base.shgardi.basestructure.data_layer.DataLayerFactory
 import com.google.gson.Gson
 import com.mnasat.nashmi.courier.data.remote.ApiManager

@@ -62,7 +62,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
                     addMarker(
                         currentLatLng,
                         getText(R.string.you).toString(),
-                        R.drawable.ic_shgardi_current_location
+                        R.drawable.ic_shgardi_delivery
                     )
                     it?.let { it1 -> getHeatMapAPI(it1) }
                 }?.getLocation()
@@ -128,7 +128,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
                     addMarker(
                             currentLatLng,
                             getText(R.string.you).toString(),
-                            R.drawable.ic_shgardi_current_location
+                            R.drawable.ic_shgardi_delivery
                     )
                     drawHeatMap(ordersPoints)
                 }
@@ -185,7 +185,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
                 addMarker(
                     currentLatLng,
                     getText(R.string.you).toString(),
-                    R.drawable.ic_shgardi_current_location
+                    R.drawable.ic_shgardi_delivery
                 )
                 getHeatMapAPI(location)
                 animateCameraToMyLocation()

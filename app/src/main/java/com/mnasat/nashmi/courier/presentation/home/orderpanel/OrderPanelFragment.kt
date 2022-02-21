@@ -287,10 +287,13 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
         // check popup
          if (progress?.showAchievedRewardPopup == true)
-                RewardCompleteDialog.showDialog(requireContext(),progress)
-            if (progress?.showNewRewardPopup == true)
-                RewardFoundDialog.showDialog(requireContext(),progress)
-
+         {    RewardCompleteDialog.showDialog(requireContext(),progress)
+             progress.showAchievedRewardPopup = false
+         }
+         if (progress?.showNewRewardPopup == true) {
+             RewardFoundDialog.showDialog(requireContext(), progress)
+             progress.showAchievedRewardPopup = false
+         }
     }
 
     private fun hideSwipeToRefresh() {
