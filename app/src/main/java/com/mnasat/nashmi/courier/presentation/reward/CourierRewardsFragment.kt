@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation.reward
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
+import androidx.core.view.isVisible
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentCourierRewardBinding
@@ -45,8 +46,9 @@ class CourierRewardsFragment : CourierBaseBackFragment<FragmentCourierRewardBind
     }
 
     private fun bindData(data: List<CourierRewardItem>?) {
-        //if (data?.isEmpty() == true)
-
+        if (data?.isEmpty() == true)
+            binding.noRewards.isVisible = true
+        else
         data?.let { rewardsAdapter?.updateData(it) }
 
     }

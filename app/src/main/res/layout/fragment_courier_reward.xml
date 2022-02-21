@@ -29,6 +29,16 @@
                 tools:layout_editor_absoluteX="0dp"
                 tools:listitem="@layout/reward_item" />
 
+            <TextView
+                android:id="@+id/no_rewards"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:textSize="24sp"
+                android:textColor="@color/black"
+                android:visibility="gone"
+                android:text="@string/no_reward_found"
+                />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
