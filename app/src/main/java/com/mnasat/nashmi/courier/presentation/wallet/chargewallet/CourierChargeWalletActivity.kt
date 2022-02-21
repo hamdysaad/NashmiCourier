@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.wallet.chargewallet
 
 import android.content.Context
 import android.content.Intent
+import android.os.Bundle
 import android.widget.Toast
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.doToast
@@ -19,15 +20,14 @@ class CourierChargeWalletActivity : AbstractChargeWalletActivity() {
     private val walletViewModel by viewModel<WalletViewModel>()
 
     override fun onSubmitClick() {
-        walletViewModel.getWalletConfigurations()
-        walletViewModel.chargeWalletLimitLiveData.observe(this, {
+        walletViewModel.getWalletConfigurations().observe(this, {
             when (it.status) {
                 Status.SUCCESS -> {
                     hideDialogLoading()
                     handleUserChargeValue(it.data)
                 }
                 Status.LOADING -> showDialogLoading()
-                Status.ERROR -> {
+                else -> {
                     hideDialogLoading()
                     doToast(this, getString(R.string.anErrorOccured),Toast.LENGTH_LONG)
                 }
@@ -53,5 +53,11 @@ class CourierChargeWalletActivity : AbstractChargeWalletActivity() {
 
         }
     }
+
+    override fun initUI(savedInstanceState: Bundle?) {
+        binding?.amountET?.hint = getString(R.string.wallet_charge_hint)
+        super.initUI(savedInstanceState)
+    }
+
 
 }
