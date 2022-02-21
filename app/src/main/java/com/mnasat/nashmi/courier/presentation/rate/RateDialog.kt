@@ -17,6 +17,7 @@ import com.bumptech.glide.request.RequestOptions
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.models.RateInfo
 import base.shgardi.basestructure.NetworkConstants
+import base.shgardi.basestructure.image_url.imageIdentityURL
 
 
 class RateDialog {
@@ -35,7 +36,7 @@ class RateDialog {
     private var ivImage: ImageView? = null
     private var tvName: TextView? = null
     private var tvError: TextView? = null
-    val imageBaseUrl =  NetworkConstants.getBaseUrl() + "identity/"
+    val imageBaseUrl =  imageIdentityURL
 
 
     // use singleton design pattern to create single instance of RetrofitClient for the app

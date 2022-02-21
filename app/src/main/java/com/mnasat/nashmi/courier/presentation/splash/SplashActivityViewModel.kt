@@ -5,7 +5,7 @@ import android.content.Context
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.ViewModel
-import base.shgardi.basestructure.App_base.common.appVersion.CommonRepo
+import base.shgardi.basestructure.app_base.common.appVersion.CommonRepo
 import base.shgardi.basestructure.base.authentication.AuthRepo
 import base.shgardi.basestructure.data_layer.*
 import base.shgardi.basestructure.utils.getVersionName

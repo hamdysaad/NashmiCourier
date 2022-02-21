@@ -2,7 +2,7 @@ package com.mnasat.nashmi.courier.sms_login
 
 import android.content.Context
 import android.content.Intent
-import base.shgardi.basestructure.App_base.PHONE_NUMBER
+import base.shgardi.basestructure.app_base.PHONE_NUMBER
 import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.base.authentication.login.model.LoginResult
 import base.shgardi.basestructure.base.authentication.verificationActivity.sms_verify.AbstractStcVerifyActivity

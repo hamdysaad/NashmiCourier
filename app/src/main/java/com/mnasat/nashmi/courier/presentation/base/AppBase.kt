@@ -4,8 +4,7 @@ package com.mnasat.nashmi.courier.presentation.base
 import android.content.Context
 import androidx.appcompat.app.AppCompatDelegate
 import base.shgardi.basestructure.App
-import base.shgardi.basestructure.App_base.data.LogoutCallback
-import base.shgardi.basestructure.NetworkConstants
+import base.shgardi.basestructure.app_base.data.LogoutCallback
 import base.shgardi.basestructure.base.FlavorType
 import base.shgardi.basestructure.base.utiles.signalr.SignalRService
 import base.shgardi.basestructure.huawei.push_notification.PushNotificationHandler
@@ -31,10 +30,6 @@ open  class AppBase : App() {
 
     override fun onCreate() {
         super.onCreate()
-    //    initInstaBug()
-
-        Timber.e(NetworkConstants.getBaseUrl())
-
         if (BuildConfig.DEBUG) {
             Timber.plant(Timber.DebugTree())
         }
@@ -63,8 +58,6 @@ open  class AppBase : App() {
 
     override fun getIsDebugBuild(): Boolean = BuildConfig.DEBUG
 
-    override val isDebug: Boolean
-        get() = BuildConfig.DEBUG
 
     override fun getModulesList(): List<Module> {
         return listOf(getCourierAppModule(this), viewModelModule, repoModule,useCasesModule)
@@ -78,16 +71,10 @@ open  class AppBase : App() {
         return getCourierSocket()
     }
 
-    fun getCourierSocket() = CourierSignalRService.getInstance()
+    fun getCourierSocket() = CourierSignalRService.getInstance(this)
 
     override fun attachBase(base: Context?): Context? {
         return LocaleHelper.onAttach(base, AppCompatDelegate.getDefaultNightMode())
-    }
-    private fun initInstaBug() {
-//        Instabug.Builder(this, INSTABUG_ID)
-//                .setInvocationEvents(
-//                        InstabugInvocationEvent.SHAKE)
-//                .build()
     }
 
 //    override fun getBaseUrl(): String {

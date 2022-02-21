@@ -218,10 +218,10 @@ interface ApiServices {
     @GET(ApiUrlsConstants.DRIVER_AREA_CITY)
     fun getDriverAreaCity(): LiveData<ApiResponse<DriverAreaCityResponse?>>
 
-    @GET(base.shgardi.basestructure.App_base.data.ApiUrls.REGIONS)
+    @GET(base.shgardi.basestructure.app_base.data.ApiUrls.REGIONS)
     fun getFinalRegions(): LiveData<ApiResponse<FinalRegionsResponse?>>
 
-    @GET(base.shgardi.basestructure.App_base.data.ApiUrls.VALIDATE_NATIONAL_ID)
+    @GET(base.shgardi.basestructure.app_base.data.ApiUrls.VALIDATE_NATIONAL_ID)
     fun validateNationalID(
         @Query("NationalId") NationalId: String? = null,
         @Query("UserTypeId") UserTypeId: Int = UserType.DRIVER

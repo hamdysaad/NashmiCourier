@@ -13,20 +13,18 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
 
 
-class SupportSocketViewModel : ViewModel() {
+class SupportSocketViewModel(private val supportSocketInstance : SupportCourierSignalRService) : ViewModel() {
 
     val receivedMessage = MutableLiveData<JsonObject>()
     val closedSession = MutableLiveData<String>()
 
-    var supportSocketInstance = SupportCourierSignalRService.getInstance()
 
     fun listenReceiveMessage() {
-        supportSocketInstance?.supportReceiveMessage!!.subscribeOn(Schedulers.io())
+        supportSocketInstance.supportReceiveMessage.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe({
+                .subscribe {
                     receivedMessage.postValue(it)
-
-                })
+                }
 
     }
 
@@ -43,9 +41,9 @@ class SupportSocketViewModel : ViewModel() {
     fun listenCloseSession() {
         supportSocketInstance?.closedMessage!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe({
+                .subscribe {
                     val sessionId = it!!.get("id").asString
                     closedSession.postValue(sessionId)
-                })
+                }
     }
 }

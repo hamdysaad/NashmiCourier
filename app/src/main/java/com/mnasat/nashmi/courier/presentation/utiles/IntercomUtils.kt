@@ -1,8 +1,8 @@
 package base.shgardi.basestructure.intercom
 
 import android.app.Application
-import base.shgardi.basestructure.App_base.INTERCOM_ORDER_ID
-import base.shgardi.basestructure.App_base.INTERCOM_USER_TYPE
+import base.shgardi.basestructure.app_base.INTERCOM_ORDER_ID
+import base.shgardi.basestructure.app_base.INTERCOM_USER_TYPE
 import base.shgardi.basestructure.huawei.push_notification.ShgardiRemoteMessages
 import io.intercom.android.sdk.Intercom
 import io.intercom.android.sdk.UserAttributes
