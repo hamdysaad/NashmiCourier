@@ -7,6 +7,8 @@ import android.widget.Toast
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.doToast
 import base.shgardi.basestructure.wallet.charge_wallet.AbstractChargeWalletActivity
+import com.daimajia.androidanimations.library.Techniques
+import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.WalletConfigurationResponse
 import com.mnasat.nashmi.courier.presentation.wallet.WalletViewModel
@@ -27,35 +29,55 @@ class CourierChargeWalletActivity : AbstractChargeWalletActivity() {
                     handleUserChargeValue(it.data)
                 }
                 Status.LOADING -> showDialogLoading()
-                else -> {
+                Status.ERROR -> {
                     hideDialogLoading()
-                    doToast(this, getString(R.string.anErrorOccured),Toast.LENGTH_LONG)
+                    doToast(this, getString(R.string.anErrorOccured), Toast.LENGTH_LONG)
                 }
+                else -> hideDialogLoading()
+
+
             }
         })
     }
 
     private fun handleUserChargeValue(walletRang: WalletConfigurationResponse?) {
         walletRang ?: return
-        val userAmount = super.chargeWalletVM.amount?.toFloat()
-        if (userAmount ?: 0f in walletRang.minimumAmount.toFloat()..walletRang.maximumAmount.toFloat())
-            super.onSubmitClick()
-        else
-            showErrorMsgDialog(String.format(getString(R.string.wallet_range), walletRang.minimumAmount, walletRang.maximumAmount))
+        val userAmount = super.chargeWalletVM.amount
+        if (userAmount == null || userAmount.trim() == "")
+            YoYo.with(Techniques.Shake).duration(500).playOn(binding?.amountET)
+        else {
+            if (userAmount.toFloat() in walletRang.minimumAmount.toFloat()..walletRang.maximumAmount.toFloat())
+                super.onSubmitClick()
+            else
+                showErrorMsgDialog(
+                    String.format(
+                        getString(R.string.wallet_range),
+                        walletRang.minimumAmount,
+                        walletRang.maximumAmount
+                    )
+                )
+        }
     }
 
-    companion object{
+    companion object {
 
 
-        fun startChargeWallet(context: Context?){
+        fun startChargeWallet(context: Context?) {
 
-            context?.startActivity(Intent(context , CourierChargeWalletActivity::class.java))
+            context?.startActivity(Intent(context, CourierChargeWalletActivity::class.java))
 
         }
     }
 
     override fun initUI(savedInstanceState: Bundle?) {
-        binding?.amountET?.hint = getString(R.string.wallet_charge_hint)
+        walletViewModel.getWalletConfigurations().observe(this, {
+            if (it.status == Status.SUCCESS)
+                binding?.amountET?.hint = String.format(
+                    getString(R.string.wallet_range),
+                    it.data?.minimumAmount,
+                    it.data?.maximumAmount
+                )
+        })
         super.initUI(savedInstanceState)
     }
 
