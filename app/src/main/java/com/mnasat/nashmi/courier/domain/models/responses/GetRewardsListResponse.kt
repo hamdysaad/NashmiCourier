@@ -31,8 +31,8 @@ data class CourierRewardItem(
     var showAchievedRewardPopup: Boolean? = false,
     var showTranslatedRewardPopup: Boolean? = false,
     var showNewRewardPopup: Boolean? = false,
-    var statuesText : Int?=null,
-    var statuesTextColor : Int?=null
+    var statuesText: Int? = null,
+    var statuesTextColor: Int? = null
 
 
 )

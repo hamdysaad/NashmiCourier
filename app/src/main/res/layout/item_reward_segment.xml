@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="itemViewModel"
+            type="com.mnasat.nashmi.courier.presentation.home.viewModels.ItemSegmentRewardViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="11dp">
+
+        <!--      <androidx.constraintlayout.widget.Guideline-->
+        <!--        android:id="@+id/easy_guide"-->
+        <!--        android:layout_width="wrap_content"-->
+        <!--        android:layout_height="wrap_content"-->
+        <!--        android:orientation="vertical"-->
+        <!--        app:layout_constraintGuide_percent="0.25" />-->
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tv_progress_count"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{itemViewModel.segmentReward.order_count}"
+            android:textAlignment="center"
+            android:textAppearance="@style/TextAppearance.AppCompat.Small"
+            android:textColor="@color/taupe"
+            app:layout_constraintBottom_toTopOf="@id/reward_progress"
+            app:layout_constraintEnd_toStartOf="@id/tv_segment_amount"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:text="3/5" />
+
+        <ProgressBar
+            android:id="@+id/reward_progress"
+            style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:progress="@{itemViewModel.segmentReward.progress}"
+            android:progressDrawable="@drawable/reward_progress_back"
+            app:layout_constraintBottom_toBottomOf="@id/tv_segment_amount"
+            app:layout_constraintEnd_toStartOf="@id/tv_segment_amount"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/tv_segment_amount"
+            tools:progress="100" />
+
+        <LinearLayout
+            android:id="@+id/tv_segment_amount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/circle_segment"
+            android:gravity="center"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tv_segment_value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="@{itemViewModel.segmentReward.reward_price}"
+                android:textColor="@color/black"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                tools:text="200" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tv_segment_currency"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:text="@string/sar"
+                android:textColor="@color/black"
+                android:textSize="5sp"
+                tools:ignore="SmallSp"
+                tools:text="@string/sar" />
+
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>
