@@ -83,6 +83,7 @@
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:srcCompat="@drawable/ic_group_606"
+                        android:visibility="gone"
                         tools:ignore="ContentDescription" />
 
 

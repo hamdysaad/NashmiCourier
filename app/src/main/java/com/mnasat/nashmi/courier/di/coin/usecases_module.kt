@@ -2,11 +2,16 @@ package com.mnasat.nashmi.courier.di.coin
 
 
 
+import com.mnasat.nashmi.courier.clean.domain.useCases.*
+import com.mnasat.nashmi.courier.clean.domain.useCases.reating.GetUserReviewsUseCase
 import com.mnasat.nashmi.courier.data.remote.repositries.CourierProfileDataRepository
 import com.mnasat.nashmi.courier.data.remote.repositries.OrdersDataRepository
 import com.mnasat.nashmi.courier.domain.repositries.CourierProfileRepository
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.UpdateProfileDocuments
 import com.mnasat.nashmi.courier.domain.usecases.orders.GetOrderDetails
+import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewardProgress
+import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewards
+import com.mnasat.nashmi.courier.domain.usecases.wallet.GetChargeWalletConfiguration
 import org.koin.dsl.module
 
 
@@ -14,5 +19,13 @@ val useCasesModule = module {
 
     factory { GetOrderDetails(get<OrdersDataRepository>()) }
     factory { UpdateProfileDocuments(get<CourierProfileDataRepository>()) }
-
+    factory { GetCourierRewards(get<CourierProfileDataRepository>()) }
+    factory { GetCourierRewardProgress(get<CourierProfileDataRepository>()) }
+    single { GetOrderDetailsUseCase(get()) }
+    single { CancelOrderUseCase(get()) }
+    single { ShowPartnerConfirmedModeUseCase(get()) }
+    single { UpdateOrderStatusUseCase(get()) }
+    single { ShowUserConfirmedModeUseCase(get()) }
+    single { GetUserReviewsUseCase(get()) }
+    single { GetChargeWalletConfiguration(get()) }
 }

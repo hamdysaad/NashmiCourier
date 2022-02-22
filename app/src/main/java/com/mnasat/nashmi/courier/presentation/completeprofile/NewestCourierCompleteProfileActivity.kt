@@ -146,7 +146,7 @@ open class NewestCourierCompleteProfileActivity : AbstractCompleteProfileActivit
         getCompleteProfileViewModel()?.updateRequest(CourierCompleteProfileRequest())
 
         if (profilePref.getUserInfo().hasPassword == false) {
-            CourierCreatePasswordActivity.start(this)
+            startCreatePasswordActivity()
             finish()
             return
         }
@@ -251,6 +251,10 @@ open class NewestCourierCompleteProfileActivity : AbstractCompleteProfileActivit
 
     override fun showDialogLoading() {
         super.showDialogLoading(60 * 1000L , null)
+    }
+
+    override fun startCreatePasswordActivity() {
+        CourierCreatePasswordActivity.start(this)
     }
 }
 

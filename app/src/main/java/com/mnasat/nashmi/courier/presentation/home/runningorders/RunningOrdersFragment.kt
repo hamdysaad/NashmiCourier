@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.home.runningorders
 
+import android.animation.ObjectAnimator
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -8,26 +9,28 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.animation.DecelerateInterpolator
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.isVisible
 import androidx.lifecycle.Observer
 import androidx.lifecycle.asLiveData
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
+import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.data_layer.Status
 import com.google.gson.Gson
 import com.google.gson.JsonObject
-import com.mlsdev.animatedrv.AnimatedRecyclerView
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItem
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.models.ChatUnreadMessagesEventSingle
-import com.mnasat.nashmi.courier.presentation.utiles.NotificationType
-import com.mnasat.nashmi.courier.presentation.utiles.doToast
-import com.mnasat.nashmi.courier.presentation.utiles.goToWhatsappIfNotInContacts
-import com.mnasat.nashmi.courier.presentation.utiles.makeCall
+import com.mnasat.nashmi.courier.presentation.reward.RewardViewModel
+import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.fragment_running_orders.*
+import kotlinx.android.synthetic.main.main_reward_item.*
+import kotlinx.android.synthetic.main.main_reward_item.view.*
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import timber.log.Timber
@@ -43,6 +46,7 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
     private var orders = mutableListOf<RunningOrdersResponse>()
 
     private val runningOrderViewModel by sharedViewModel<RunningOrderViewModel>()
+    private val rewardViewModel by sharedViewModel<RewardViewModel>()
 
     private lateinit var adapter: RunningOrdersAdapter
 
@@ -51,9 +55,7 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        runningOrderViewModel.getRunningOrders()
-        startForResult =
-            registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        startForResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
                 getRunningOrders()
             }
         return inflater.inflate(R.layout.fragment_running_orders, container, false)
@@ -65,6 +67,29 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
         initAdapter()
         addObservers()
         initSwipeToRefresh()
+        initClickListener()
+    }
+
+
+    private fun bindRewardProgress(progress: CourierRewardItem?) {
+        reward_completed_orders.text = String.format(context?.getString(R.string.completed_reward_order_progress)!!,progress?.achievedOrderCount,progress?.orderCountPerDay)
+        reward_price.text = progress?.amount.toString().plus(" ").plus(requireContext().getString(R.string.sar))
+        reward_time.text = DateUtils.getReminderTime(
+            progress?.rewardsDate,
+            requireContext(),
+            progress?.policyTypeId
+        )
+        tv_title.text =  getString(progress?.rewardTitleText ?: R.string.welcome_reward)
+        val anime = ObjectAnimator.ofInt(reward_progress, "progress", progress?.rewardProgressValue?:0)
+        anime.duration = 800
+        anime.interpolator = DecelerateInterpolator()
+        anime.start()
+    }
+
+    private fun initClickListener() {
+        more_info.setOnClickListener {
+            findNavController().navigate(R.id.courierRewards)
+        }
     }
 
     private fun initSwipeToRefresh() {
@@ -89,7 +114,7 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
             getRunningOrders()
         })
         runningOrderViewModel.courierSignalRService.orderStatusUpdated.asLiveData().observe(viewLifecycleOwner, Observer {
-            runningOrderViewModel.getRunningOrders()
+           getRunningOrders()
         })
 
         runningOrderViewModel.courierSignalRService.orderedCanceled.asLiveData().observe(viewLifecycleOwner, Observer {
@@ -120,7 +145,14 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
                 }
             }
         })
+
+        rewardViewModel.rewardProgressLiveData.observe(viewLifecycleOwner, {
+            it?: return@observe
+            reward_item.isVisible = true
+            bindRewardProgress(it)
+        })
     }
+
 
     private fun setupOrderItems(currentOrders: List<RunningOrdersResponse>?) {
         if (currentOrders?.isEmpty() == true) {
@@ -139,7 +171,7 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
 
     private fun displayNoRunningOrders(isNoOrders: Boolean) {
         layoutNoRunningOrders?.isVisible = isNoOrders
-        rvRunningOrders?.isVisible = !isNoOrders
+        orders_containers?.isVisible = !isNoOrders
     }
 
     private fun initAdapter() {
@@ -151,9 +183,8 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
                 viewLifecycleOwner,
                 this
             )
-            val rvRecent = rvRunningOrders as AnimatedRecyclerView
+            val rvRecent = rvRunningOrders
             rvRecent.adapter = adapter
-            rvRecent.scheduleLayoutAnimation()
         } catch (e: Exception) {
 
         }

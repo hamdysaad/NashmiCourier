@@ -62,7 +62,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
                     addMarker(
                         currentLatLng,
                         getText(R.string.you).toString(),
-                        R.drawable.ic_shgardi_current_location
+                        R.drawable.ic_shgardi_delivery
                     )
                     it?.let { it1 -> getHeatMapAPI(it1) }
                 }?.getLocation()
@@ -117,7 +117,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
     }
 
     private fun addObservers() {
-        orderDetailsViewModel.getHeatMapLiveData.observe(viewLifecycleOwner, { nearestHeatPoints ->
+        orderDetailsViewModel.getHeatMapLiveData.observe(viewLifecycleOwner) { nearestHeatPoints ->
             when (nearestHeatPoints.status) {
                 LOADING -> {
                 }
@@ -126,9 +126,9 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
                     hideDialogLoading()
                     ordersPoints = nearestHeatPoints.data!!
                     addMarker(
-                        currentLatLng,
-                        getText(R.string.you).toString(),
-                        R.drawable.ic_shgardi_current_location
+                            currentLatLng,
+                            getText(R.string.you).toString(),
+                            R.drawable.ic_shgardi_delivery
                     )
                     drawHeatMap(ordersPoints)
                 }
@@ -136,18 +136,18 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
                     hideDialogLoading()
                     nearestHeatPoints.dataLayerError?.getMessage(context)?.let {
                         doToast(
-                            requireContext(),
-                            it
+                                requireContext(),
+                                it
                         )
                     }
                 }
                 EMPTY -> TODO()
             }
-        })
+        }
 
-        orderDetailsViewModel.addedToHeatMapLiveData.observe(viewLifecycleOwner, { heatMapPoint ->
+        orderDetailsViewModel.addedToHeatMapLiveData.observe(viewLifecycleOwner) { heatMapPoint ->
             addPointToHeatMap(heatMapPoint)
-        })
+        }
 
     }
 
@@ -185,7 +185,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
                 addMarker(
                     currentLatLng,
                     getText(R.string.you).toString(),
-                    R.drawable.ic_shgardi_current_location
+                    R.drawable.ic_shgardi_delivery
                 )
                 getHeatMapAPI(location)
                 animateCameraToMyLocation()
@@ -194,6 +194,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
     }
 
     private fun getHeatMapAPI(location: Location) {
+        Timber.e("getHeatMapAPI , loction = $location")
         orderDetailsViewModel.getHeatPoint(location.latitude, location.longitude)
     }
 
