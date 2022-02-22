@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.utiles
 
-import base.shgardi.basestructure.App_base.auth.Auth
+import base.shgardi.basestructure.app_base.auth.Auth
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.intercom.logoutFromIntercom
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
@@ -15,6 +15,7 @@ import org.koin.core.inject
 class LogoutUtils(val auth: Auth) : KoinComponent {
 
     val profilePref by inject<ProfilePref>()
+    val courierSignalRService by inject<CourierSignalRService>()
 
     @Synchronized
     fun logOut() {
@@ -32,7 +33,7 @@ class LogoutUtils(val auth: Auth) : KoinComponent {
 //            }
             FCMManager.deleteFCMToken()
 
-            CourierSignalRService.getInstance()?.stopSocket()
+            courierSignalRService.stopSocket()
             profilePref.clear()
             //CommonPrefs.clear()
             CompleteProfilePrefs.clear()

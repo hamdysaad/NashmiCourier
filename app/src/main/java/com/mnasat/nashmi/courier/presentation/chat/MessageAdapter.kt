@@ -474,10 +474,10 @@ class MessageAdapter(
         }
 
         fun setImageMessage(imgPath: Any, chatType: Int) {
-            if (null == mImageView) return
+            val mImageView = mImageView ?: return
             val url = if (chatType == ChatTypes.SUPPORT_CHAT) complaintURL else orderingURL
-            val imgURL = url + imgPath as String
-            Glide.with(context).load(imgURL).into(mImageView!!)
+            val imgURL = url + imgPath.toString()
+            Glide.with(context).load(imgURL).into(mImageView)
         }
     }
 

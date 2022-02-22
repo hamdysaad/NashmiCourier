@@ -6,6 +6,7 @@ import android.content.IntentFilter
 import android.net.ConnectivityManager
 import android.os.Bundle
 import android.os.Handler
+import android.os.Looper
 import androidx.lifecycle.Observer
 import androidx.navigation.NavController
 import androidx.navigation.Navigation
@@ -24,6 +25,7 @@ import com.mnasat.nashmi.courier.domain.models.responses.ChatSessionsResponse
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import org.koin.android.ext.android.inject
 
 
 class SupportChatActivity : BaseActivity() {
@@ -33,6 +35,7 @@ class SupportChatActivity : BaseActivity() {
     private var launcherType: Int = LauncherType.HOME_MENU
     private var connectivityReceiver: ConnectivityReceiver? = null
     private var isNeedRefresh: Boolean = false
+    private val supportCourierSignalRService by inject<SupportCourierSignalRService>()
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -41,7 +44,7 @@ class SupportChatActivity : BaseActivity() {
 
         openSocket()
 
-        Handler().postDelayed({
+        Handler(Looper.getMainLooper()).postDelayed({
             setupNavigation()
             determineLauncherType()
             navigate()
@@ -94,10 +97,7 @@ class SupportChatActivity : BaseActivity() {
 
     private fun openSocket() {
         try {
-            CoroutineScope(Dispatchers.IO).launch {
-                SupportCourierSignalRService.getInstance()?.connectToSocket()
-            }
-//            startSupportChatSocketService()
+            supportCourierSignalRService.connectToSocket()
         } catch (e: Exception) {
         }
     }

@@ -36,11 +36,11 @@ import base.shgardi.basestructure.base.authentication.completeProfile.User
 import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.data_layer.Status.*
+import base.shgardi.basestructure.data_layer.Status.ERROR
+import base.shgardi.basestructure.data_layer.Status.LOADING
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.domain.entities.OtherSideLocation
 import base.shgardi.basestructure.image_url.imageIdentityURL
-import base.shgardi.basestructure.presentation.chat.ChatActivity
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.PolygonUtils
 import base.shgardi.basestructure.wallet.WalletVM
@@ -52,8 +52,8 @@ import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.isAppInForegro
 import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.base.socket.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.base.socket.recievers.ConnectivityReceiver
+import com.mnasat.nashmi.courier.clean.presentation.chat.CourierChatActivity
 import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity
-import com.mnasat.nashmi.courier.data.local.prefrences.MultipleOrderPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
@@ -78,7 +78,9 @@ import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelFragment
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelViewModel
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsRunningActivity
-import com.mnasat.nashmi.courier.presentation.models.*
+import com.mnasat.nashmi.courier.presentation.models.LauncherType
+import com.mnasat.nashmi.courier.presentation.models.OrderModel
+import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.rate.CheckUnratedOrdersService
 import com.mnasat.nashmi.courier.presentation.rate.RateActivity
@@ -88,6 +90,7 @@ import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActi
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.Config.GENERAL_CONFIG_TIME
+import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler.Companion.REFRESH_UNREAD_MESSAGES_COUNT_ACTION
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
 import com.mnasat.nashmi.courier.presentation.waitforreview.WaitingForReviewDialog
 import io.intercom.android.sdk.Intercom
@@ -215,18 +218,21 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         addSideMenuListeners()
         addObserve()
 
-        refreshCurrentOrders()
-
         checkLastUnratedOrder()
 
         startForResult =
             registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-                refreshCurrentOrders()
+                //refreshCurrentOrders()
             }
 
         navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
 
         initCallUs()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        refreshCurrentOrders()
     }
 
     private fun initCallUs() {
@@ -292,11 +298,9 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
         if (notificationType == NotificationType.CHAT_MESSAGE) {
             val orderId = intent?.getStringExtra(orderId)
-
             if (!orderId.isNullOrEmpty()) {
                 isNotificationChat = true
-                MultipleOrderPrefs.removeItemFromMap(orderId)
-                ChatActivity.start(this, orderId, ChatOtherSideInfo())
+                CourierChatActivity.start(this, orderId, ChatOtherSideInfo())
             }
             return
         }
@@ -556,6 +560,11 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
             requestLocationUpdate()
 
+            registerReceiver(
+                runningOrderVM.refreshUnreadMessagesCountReceiver,
+                IntentFilter(REFRESH_UNREAD_MESSAGES_COUNT_ACTION)
+            )
+
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
@@ -667,6 +676,9 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         registerRefreshOrderPanelBroadcast(false)
         registerCurrentOrdersBroadcast(false)
         registerBroadcastUpdateWallet(false)
+
+        unregisterReceiver(runningOrderVM.refreshUnreadMessagesCountReceiver)
+
         try {
             rateDialog = null
             if (mSocketOrderReceived.isOrderedBroadcast)
@@ -829,9 +841,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                 order.dropOffLocation?.longitude ?: 0.0
             )
         )
-        MultipleOrderPrefs.removeItemFromMap(order.id ?: "")
-        ChatActivity.start(this, order.id ?: "", chatOtherSideInfo)
-
+        CourierChatActivity.start(this, order.id ?: "", chatOtherSideInfo)
     }
 
 //    override fun onNavigationItemSelected(item: MenuItem): Boolean {
@@ -980,7 +990,8 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     }
 
     private fun refreshCurrentOrders() {
-        runningOrderVM.refreshRunningOrders()
+        //Every time we will refresh the orders from main activity we need to refresh the orders count
+        runningOrderVM.refreshRunningOrders(true)
     }
 
     private fun registerRefreshOrderPanelBroadcast(b: Boolean) {

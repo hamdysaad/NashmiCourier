@@ -155,13 +155,18 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
                     remoteMessage.data["message"].toString()
                 Timber.d("notification message ${remoteMessage.data}")
                 Timber.d("message body }")
-                base.shgardi.basestructure.presentation.chat.ChatActivity.sendNewMessageFromNotification(
+                CourierChatActivity.sendNewMessagesFromNotificationBroadcast(
                     context,
                     orderId
                 )
                 if (!getTopActivity(context).equals("base.shgardi.basestructure.presentation.chat.ChatActivity")) {
                     sendNotification(context, remoteMessage)
-                    MultipleOrderPrefs.addItemToMap(orderId)
+                    context.sendBroadcast(
+                        Intent(REFRESH_UNREAD_MESSAGES_COUNT_ACTION).apply {
+
+                            putExtra(ORDER_ID_TAG, getRealOrderId(orderId))
+                        }
+                    )
                 }
             } catch (e: Exception) {
                 e.printStackTrace()
@@ -361,7 +366,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
     private fun onUserOrderRecieveConfirmation(orderId: String?) {
 //        val intent = Intent(USER_ORDER_DELIVERED_CONFIRMATION)
-        CourierSignalRService.getInstance()?.userOrderDeliveredConfirmation?.tryEmit(JsonObject().apply {
+        courierSignalRService.userOrderDeliveredConfirmation.tryEmit(JsonObject().apply {
             addProperty(
                 "orderId",
                 orderId
@@ -373,7 +378,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
     private fun onUserOrderPaid(orderId: String?) {
 //        val intent = Intent(USER_ORDER__PAID_CONFIRMATION)
-        CourierSignalRService.getInstance()?.userOrderPaidConfirmation?.tryEmit(JsonObject().apply {
+        courierSignalRService.userOrderPaidConfirmation.tryEmit(JsonObject().apply {
             addProperty(
                 "orderId",
                 orderId
@@ -633,9 +638,23 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
         return jsonObject
     }
 
+    private fun getRealOrderId(messageJson: String): String? {
+        return try {
+            val json = Gson().fromJson(messageJson, JsonObject::class.java)
+            json["OrderId"].asString
+        } catch (e: Exception) {
+            e.printStackTrace()
+            null
+        }
+
+    }
+
 
     companion object {
         const val NOTIFICATION_CHANNEL_ID = "100012"
+
+        const val REFRESH_UNREAD_MESSAGES_COUNT_ACTION = "refresh_unread_chat_count"
+        const val ORDER_ID_TAG = "orderId"
     }
 
     private fun getTopActivity(context: Context): String? {

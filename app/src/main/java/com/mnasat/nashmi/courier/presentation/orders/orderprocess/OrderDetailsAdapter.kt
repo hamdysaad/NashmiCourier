@@ -23,7 +23,6 @@ import java.util.*
 /**
  * Created by shehab on 1/29/2018.
  */
-val orderItemsImageBaseUrl = NetworkConstants.getBaseUrl() + "ordering/"
 
 class OrderDetailsAdapter(
     var items: ArrayList<OrderItemModel>,

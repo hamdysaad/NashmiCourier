@@ -58,10 +58,10 @@ const val ENGLISH_US = "en-US"
 //intercom
 const val ARABIC = "ar"
 
-var orderingURL = NetworkConstants.getBaseUrl().plus("ordering/")
-var identityURL = NetworkConstants.getImageBaseUrlWithNewDev().plus("identity/")
-var complaintURL = NetworkConstants.getBaseUrl().plus("complaint/")
-var catalogURL = NetworkConstants.getBaseUrl().plus("catalog/")
+var orderingURL = App.appInstance?.getBaseUrl()?.plus("ordering/")
+var identityURL = App.appInstance?.getBaseUrl()?.plus("identity/")
+var complaintURL = App.appInstance?.getBaseUrl()?.plus("complaint/")
+var catalogURL = App.appInstance?.getBaseUrl()?.plus("catalog/")
 
 //country codes
 const val COUNTRY_CODE_EGYPT = "+20"

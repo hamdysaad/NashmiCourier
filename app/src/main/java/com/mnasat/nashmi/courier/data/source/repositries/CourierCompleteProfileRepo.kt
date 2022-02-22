@@ -2,8 +2,8 @@ package com.mnasat.nashmi.courier.data.source.repositries
 
 import androidx.lifecycle.LiveData
 import base.shgardi.basestructure.App
-import base.shgardi.basestructure.App_base.auth.Auth
-import base.shgardi.basestructure.App_base.data.BaseApiService
+import base.shgardi.basestructure.app_base.auth.Auth
+import base.shgardi.basestructure.app_base.data.BaseApiService
 import base.shgardi.basestructure.base.authentication.AuthRepo
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import com.mnasat.nashmi.courier.domain.models.responses.NationalIdResponse

@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.sms_login
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import base.shgardi.basestructure.App_base.PHONE_NUMBER
+import base.shgardi.basestructure.app_base.PHONE_NUMBER
 import base.shgardi.basestructure.base.authentication.changePhone.ChangePhoneViewModel
 import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.base.authentication.login.model.LoginResult
