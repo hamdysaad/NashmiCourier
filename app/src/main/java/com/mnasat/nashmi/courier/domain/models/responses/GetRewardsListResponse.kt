@@ -22,6 +22,7 @@ data class CourierRewardItem(
     @SerializedName("policyTypeId") var policyTypeId: Int? = null,
     @SerializedName("status") var status: Int? = null,
     @SerializedName("validPeriod") var validPeriod: Int? = null,
+
     var backGroundColor: Int? = null,
     var rewardTitleText: Int? = null,
     var rewardFormattedDate: String? = null,

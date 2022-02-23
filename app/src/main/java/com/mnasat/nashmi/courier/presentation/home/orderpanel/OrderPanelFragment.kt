@@ -313,13 +313,11 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 //            progress.showAchievedRewardPopup = false
 //        }
         val segmentRewardList: List<SegmentReward> = listOf(
-            SegmentReward(70, "3/5", "50"),
-            SegmentReward(0, "3/10", "150"),
-            SegmentReward(0, "3/15", "20"),
+            SegmentReward(70, "5/5", "50")
         )
         val segmentRewardAdapter = SegmentRewardAdapter()
         segmentRewardAdapter.differ.submitList(segmentRewardList)
-        val layoutManager = GridLayoutManager(requireActivity(), 3)
+        val layoutManager = GridLayoutManager(requireActivity(), 1)
         binding.rewardItem.mainContainer.rc_segment.layoutManager = layoutManager
         binding.rewardItem.mainContainer.rc_segment.adapter = segmentRewardAdapter
 

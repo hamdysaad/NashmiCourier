@@ -10,8 +10,7 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@color/white_smoke2">
+            android:layout_height="match_parent">
 
 
             <androidx.recyclerview.widget.RecyclerView
@@ -19,7 +18,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_marginTop="4dp"
-                android:background="@color/white_smoke2"
                 android:padding="5dp"
                 app:animationDuration="600"
                 app:layoutAnimation="@anim/layout_animation_from_bottom"
@@ -29,15 +27,35 @@
                 tools:layout_editor_absoluteX="0dp"
                 tools:listitem="@layout/reward_item" />
 
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/easy_guide"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.2" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ic_empty_reward"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:layout_marginTop="@dimen/_11sdp"
+                android:src="@drawable/ic_empty_reward"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/easy_guide" />
+
             <TextView
                 android:id="@+id/no_rewards"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
+                android:layout_height="wrap_content"
                 android:text="@string/no_reward_found"
-                android:textColor="@color/black"
-                android:textSize="24sp"
-                android:visibility="gone" />
+                android:textAlignment="center"
+                android:visibility="gone"
+                android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+                android:textColor="@color/pastal_grey"
+                android:textStyle="bold"
+                app:layout_constraintTop_toBottomOf="@id/ic_empty_reward" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 

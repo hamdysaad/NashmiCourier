@@ -61,7 +61,7 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
 
 
     private fun bindRewardProgress(progress: CourierRewardItem?) {
-        reward_completed_orders.text = String.format(context?.getString(R.string.completed_reward_order_progress)!!,progress?.achievedOrderCount,progress?.orderCountPerDay)
+//        reward_completed_orders.text = String.format(context?.getString(R.string.completed_reward_order_progress)!!,progress?.achievedOrderCount,progress?.orderCountPerDay)
         reward_price.text = progress?.amount.toString().plus(" ").plus(requireContext().getString(R.string.sar))
         reward_time.text = DateUtils.getReminderTime(
             progress?.rewardsDate,

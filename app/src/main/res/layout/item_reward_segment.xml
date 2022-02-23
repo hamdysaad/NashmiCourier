@@ -3,6 +3,8 @@
 
     <data>
 
+        <import type="android.view.View" />
+
         <variable
             name="itemViewModel"
             type="com.mnasat.nashmi.courier.presentation.home.viewModels.ItemSegmentRewardViewModel" />
@@ -10,7 +12,7 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:app="http://schemas.android.com/apk/res-auto"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="11dp">
 
@@ -39,13 +41,15 @@
             style="@style/Widget.AppCompat.ProgressBar.Horizontal"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="-1dp"
+            android:layout_marginEnd="-2dp"
             android:progress="@{itemViewModel.segmentReward.progress}"
             android:progressDrawable="@drawable/reward_progress_back"
             app:layout_constraintBottom_toBottomOf="@id/tv_segment_amount"
             app:layout_constraintEnd_toStartOf="@id/tv_segment_amount"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="@id/tv_segment_amount"
-            tools:progress="100" />
+            tools:progress="70" />
 
         <LinearLayout
             android:id="@+id/tv_segment_amount"
@@ -53,7 +57,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
-            android:background="@drawable/circle_segment"
+            android:background="@drawable/ic_circle_segment"
             android:gravity="center"
             android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -69,6 +73,7 @@
                 android:textColor="@color/black"
                 android:textSize="11sp"
                 android:textStyle="bold"
+                android:visibility="@{itemViewModel.segmentReward.progress==100?View.GONE:View.VISIBLE}"
                 tools:text="200" />
 
             <androidx.appcompat.widget.AppCompatTextView
@@ -78,10 +83,16 @@
                 android:layout_gravity="center_horizontal"
                 android:text="@string/sar"
                 android:textColor="@color/black"
-                android:textSize="5sp"
+                android:textSize="7sp"
+                android:visibility="@{itemViewModel.segmentReward.progress==100?View.GONE:View.VISIBLE}"
                 tools:ignore="SmallSp"
                 tools:text="@string/sar" />
 
+            <androidx.appcompat.widget.AppCompatImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/ic_check"
+                android:visibility="@{itemViewModel.segmentReward.progress &lt; 100?View.GONE:View.VISIBLE}" />
         </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 

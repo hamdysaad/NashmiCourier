@@ -14,9 +14,9 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class CourierRewardsFragment : CourierBaseBackFragment<FragmentCourierRewardBinding>() {
 
-    private  var rewardsAdapter : CourierRewardAdapter?= null
+    private var rewardsAdapter: CourierRewardAdapter? = null
 
-    private val rewardViewModel : RewardViewModel by viewModel()
+    private val rewardViewModel: RewardViewModel by viewModel()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -25,31 +25,37 @@ class CourierRewardsFragment : CourierBaseBackFragment<FragmentCourierRewardBind
         rewardViewModel.getRewardsList()
         observeOnData()
     }
+
     private fun observeOnData() {
-        rewardViewModel.rewardsListLiveData.observe(viewLifecycleOwner,{
-            when(it.status){
-                Status.SUCCESS->{
+        rewardViewModel.rewardsListLiveData.observe(viewLifecycleOwner) {
+            when (it.status) {
+                Status.SUCCESS -> {
                     hideDialogLoading()
                     bindData(it.data)
-                    binding.swipeRefreshLayout.isRefreshing  = false
+                    binding.swipeRefreshLayout.isRefreshing = false
                 }
 
-                Status.ERROR->{
+                Status.ERROR -> {
                     hideDialogLoading()
-                    binding.swipeRefreshLayout.isRefreshing  = false
-                    showErrorToast(requireActivity(),it.message?: getString(R.string.anErrorOccured),Toast.LENGTH_LONG)
+                    binding.swipeRefreshLayout.isRefreshing = false
+                    showErrorToast(
+                        requireActivity(),
+                        it.message ?: getString(R.string.anErrorOccured),
+                        Toast.LENGTH_LONG
+                    )
                 }
 
-                Status.LOADING->showDialogLoading()
+                Status.LOADING -> showDialogLoading()
             }
-        })
+        }
     }
 
     private fun bindData(data: List<CourierRewardItem>?) {
-        if (data?.isEmpty() == true)
+        if (data?.isEmpty() == true) {
             binding.noRewards.isVisible = true
-        else
-        data?.let { rewardsAdapter?.updateData(it) }
+            binding.icEmptyReward.isVisible = true
+        } else
+            data?.let { rewardsAdapter?.updateData(it) }
 
     }
 
