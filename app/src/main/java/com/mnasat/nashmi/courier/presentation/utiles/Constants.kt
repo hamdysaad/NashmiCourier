@@ -16,6 +16,10 @@ const val CREATE_AHLY_BANK_ACCOUNT_ONLINE = "https://new.alahlionline.com/accoun
 
 const val APPLY_TAWAKKALNA_URL = "https://permit.shgardi.app/"
 
+//shgardi pouch
+const val VIDEO_SHGARDI_POUCH = "http://www.youtube.com/embed/WJQxHtcNVv4"
+const val OPEN_EN_APPLY_POUCH = "https://web-dev.shgardi.app/en/DriverboutchRequest"
+const val OPEN_AR_APPLY_POUCH = "https://web-dev.shgardi.app/ar/driverboutchrequest"
 
 const val BANK_ALAHLI_BETA = "00612720-ca7f-4f25-974e-c4e86a27de95"
 const val BANK_ALAHLI_ALPHA = "047a9707-8bd5-40ad-be8d-0ca5263609d1"
