@@ -4,7 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.net.ConnectivityManager
-import base.shgardi.basestructure.App_base.auth.Auth
+import base.shgardi.basestructure.app_base.auth.Auth
 import org.koin.core.KoinComponent
 import org.koin.core.inject
 

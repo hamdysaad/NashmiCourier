@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Bundle
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.observe
+import base.shgardi.basestructure.App
 import base.shgardi.basestructure.NetworkConstants
 import base.shgardi.basestructure.base.BaseFragment
 import base.shgardi.basestructure.base.authentication.ProfilePref
@@ -25,7 +26,8 @@ class IdentitiyCardsFragment : BaseFragment<FragmentIdentityCardsBinding>() {
 
     private var mListener: AuthNavigationListener? = null
 
-    val profilePref by inject<ProfilePref>()
+    private val profilePref by inject<ProfilePref>()
+    private val app by inject<App>()
 
     val step = 1
 
@@ -46,7 +48,7 @@ class IdentitiyCardsFragment : BaseFragment<FragmentIdentityCardsBinding>() {
                         if (courierRequest?.licenceImage?.toString()
                                 ?.contains("com.mnasat.nashmi.courier") == false
                         )
-                            NetworkConstants.getBaseUrl() + courierRequest?.licenceImage.toString()
+                            app.getBaseUrl() + courierRequest?.licenceImage.toString()
                         else courierRequest?.licenceImage.toString()
                     } else
                         profilePref.getUserInfo().licenseNumberPicture,
@@ -62,7 +64,7 @@ class IdentitiyCardsFragment : BaseFragment<FragmentIdentityCardsBinding>() {
                         if (courierRequest?.VehicleRegistration?.toString()
                                 ?.contains("com.mnasat.nashmi.courier") == false
                         )
-                            NetworkConstants.getBaseUrl() + courierRequest?.VehicleRegistration.toString()
+                            app.getBaseUrl() + courierRequest?.VehicleRegistration.toString()
                         else courierRequest?.VehicleRegistration.toString()
                     } else
                         profilePref.getUserInfo().vehicleRegistrationImageURL,
