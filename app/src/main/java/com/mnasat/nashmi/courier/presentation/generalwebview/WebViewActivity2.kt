@@ -11,7 +11,7 @@ import android.view.Window
 import android.webkit.*
 import android.widget.FrameLayout
 import androidx.annotation.RequiresApi
-import base.shgardi.basestructure.App_base.toolbar.BackToolbarActivity
+import base.shgardi.basestructure.app_base.toolbar.BackToolbarActivity
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityWebView2Binding
 import com.mnasat.nashmi.courier.databinding.WebviewPolicyBinding
