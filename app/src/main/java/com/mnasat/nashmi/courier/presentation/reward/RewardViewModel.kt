@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.reward
 
+import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.DataLayerError
 import base.shgardi.basestructure.data_layer.Resource
@@ -25,7 +26,7 @@ class RewardViewModel(
 
 
     val rewardsListLiveData = SingleLiveEvent<Resource<List<CourierRewardItem>>>()
-    val rewardProgressLiveData = SingleLiveEvent<CourierRewardItem>()
+    val rewardProgressLiveData = MutableLiveData<CourierRewardItem>()
 
     fun getRewardsList() {
         rewardsListLiveData.postValue(Resource.loading(null))

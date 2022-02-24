@@ -26,7 +26,6 @@ class WalletViewModel(
     companion object {
         var TAG = WalletViewModel::class.java.simpleName
     }
-    val chargeWalletLimitLiveData = MutableLiveData<Resource<WalletConfigurationResponse>>()
 
     val repo = WalletRepo()
 
@@ -94,7 +93,9 @@ class WalletViewModel(
     }
 
 
-    fun getWalletConfigurations (){
+    fun getWalletConfigurations (): MutableLiveData<Resource<WalletConfigurationResponse>> {
+        val chargeWalletLimitLiveData = MutableLiveData<Resource<WalletConfigurationResponse>>()
+
         chargeWalletLimitLiveData.postValue(Resource.loading(null))
         object : CallDeferedDataLayer<GetWalletConfigurationResponse>(){
             override fun fetchData(): Deferred<Response<GetWalletConfigurationResponse>> {
@@ -109,6 +110,8 @@ class WalletViewModel(
                 chargeWalletLimitLiveData.postValue(Resource.success(response?.response))
             }
         }
+
+        return chargeWalletLimitLiveData
     }
 
 }
