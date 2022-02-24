@@ -565,8 +565,8 @@
     <string name="welcome_reward_popup">" اهلا بك في برنامج مكافآت شقردي"</string>
     <string name="rewards">المكافآت</string>
     <string name="more_info">تفاصيل </string>
-    <string name="welcome_reward">مكافئة ترحيبية</string>
-    <string name="daily_reward">مكافئة يومية</string>
+    <string name="welcome_reward">المكافأه الترحيبيه</string>
+    <string name="daily_reward">مكافأه اليوم</string>
     <string name="reward_congratulations">تهانينا  \n سوف يتم تحويل مكافأتك في اسرع وقت </string>
     <string name="expired">انتهت</string>
     <string name="transferred">تم الارسال</string>
@@ -587,6 +587,8 @@
     <string name="wallet_range">الرجاء إدخال قيمة المبلغ بين %1$s إلى  %2$s ريال سعودي</string>
     <string name="no_reward_found">لا يوجد اي مكافأت لديك</string>
     <string name="wallet_charge_hint">أو أدخل قيمة جديدة </string>
-    <string name="achieved_money">Achieved</string>
+    <string name="achieved_money">حققت</string>
+    <string name="active_rewards">المكافأة النشطة</string>
+    <string name="previous_reward">المكافأة السابقة</string>
 
 </resources>
