@@ -26,7 +26,7 @@ object AssigningSound {
     fun stop(id: String?) {
         if (orderId != id)
             return
-        FlashlightUtil.open()
+        FlashlightUtil.close()
         ringTone?.stop()
     }
 }
