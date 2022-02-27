@@ -33,8 +33,7 @@ class AssigningFragment : AcceptOrderFragment() {
 
     override fun dismissOrderView() {
         AssigningSound.stop(orderId)
-        AssigningSingle.removeOrder(orderId)
-        back()
+        AssigningSingle.rejectOrder(orderId)
     }
 
     private fun back() {

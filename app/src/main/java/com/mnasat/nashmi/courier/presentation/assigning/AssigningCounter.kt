@@ -3,13 +3,11 @@ package com.mnasat.nashmi.courier.presentation.assigning
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.*
 
 class AssigningCounter {
     private var count: Int = acceptTime()
+    private var counterJob: Job? = null
     val counterLD = MutableLiveData<Int>()
 
     init {
@@ -17,7 +15,7 @@ class AssigningCounter {
     }
 
     private fun startCount() {
-        CoroutineScope(Dispatchers.IO).launch {
+        counterJob = CoroutineScope(Dispatchers.IO).launch {
             repeat(acceptTime()) {
                 delay(1000)
                 count--
@@ -25,6 +23,11 @@ class AssigningCounter {
                 counterLD.postValue(count)
             }
         }
+    }
+
+    fun stopCounter() {
+        counterLD.postValue(0)
+        counterJob?.cancel()
     }
 
     private fun acceptTime() = GeneralConfig.instance?.oneToOneTimerAcceptance ?: 0

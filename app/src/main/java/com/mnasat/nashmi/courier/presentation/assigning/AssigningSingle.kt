@@ -28,8 +28,8 @@ object AssigningSingle {
         return orders.containsKey(orderId)
     }
 
-    fun removeOrder(orderId: String?) {
-        AssigningLog.e("removeOrder=$orderId")
-        orders.remove(orderId)
+    fun rejectOrder(orderId: String?) {
+        AssigningLog.e("rejectOrder=$orderId")
+        orders[orderId]?.stopCounter()
     }
 }
