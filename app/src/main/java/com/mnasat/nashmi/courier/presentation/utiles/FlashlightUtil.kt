@@ -24,10 +24,20 @@ object FlashlightUtil {
         cameraId = camManager?.cameraIdList?.get(0)
     }
 
-    fun open() = toggle(true)
+    fun open() {
+        toggle(true)
+        autoStop()
+    }
 
     fun close() = toggle(false)
 
+
+    fun autoStop() {
+        CoroutineScope(Dispatchers.IO).launch {
+            delay(15000)
+            close()
+        }
+    }
 
     private fun toggle(on: Boolean) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {

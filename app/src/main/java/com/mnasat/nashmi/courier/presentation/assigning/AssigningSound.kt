@@ -5,6 +5,7 @@ import android.media.RingtoneManager
 import android.net.Uri
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.NashmiApplication
+import com.mnasat.nashmi.courier.presentation.utiles.FlashlightUtil
 import com.mnasat.nashmi.courier.presentation.utiles.SoundUtils
 
 object AssigningSound {
@@ -19,11 +20,13 @@ object AssigningSound {
     fun play(id: String?) {
         this.orderId = id
         ringTone?.play()
+        FlashlightUtil.open()
     }
 
     fun stop(id: String?) {
         if (orderId != id)
             return
+        FlashlightUtil.open()
         ringTone?.stop()
     }
 }
