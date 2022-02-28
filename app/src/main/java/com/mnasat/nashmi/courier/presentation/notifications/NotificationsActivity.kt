@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import androidx.activity.result.ActivityResultLauncher
 import base.shgardi.basestructure.base.authentication.login.UserType
+import base.shgardi.basestructure.data_layer.NotificationType
 import base.shgardi.basestructure.presentation.notifications.AbstractNotificationsActivity
 
 class NotificationsActivity: AbstractNotificationsActivity() {
@@ -32,8 +33,8 @@ class NotificationsActivity: AbstractNotificationsActivity() {
             else context.startActivity(intent)
         }
 
-        fun sendRefreshUnreadCountBroadCast(context: Context) {
-            AbstractNotificationsActivity.sendRefreshUnreadCountBroadCast(context)
+        fun sendRefreshUnreadCountBroadCast(context: Context,type: NotificationType) {
+            AbstractNotificationsActivity.sendRefreshUnreadCountBroadCast(context,type)
         }
 
     }
