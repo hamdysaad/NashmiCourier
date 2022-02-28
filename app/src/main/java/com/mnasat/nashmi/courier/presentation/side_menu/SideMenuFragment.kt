@@ -208,6 +208,8 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
                 sideContact.isVisible = config.hotlineAppearance
                 tvContact.isVisible = config.hotlineAppearance
 
+                // shgardi pouch visibility
+                clPouch.isVisible = config.isPouchEnabled
             }
         }
 
@@ -279,15 +281,11 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         }
 
         // shgardi pouch
-        if(isPouchVisible.not()){
-            binding.flFrag.clPouch.visibility = View.GONE
-        }else{
             binding.flFrag.clPouch.setOnClickListener {
                 ClickUtills.canClick {
                     openWebViewPouchActivity(VIDEO_SHGARDI_POUCH, getString(R.string.pouch), requireActivity())
                 }
             }
-        }
 
 
         binding.flFrag.tvSideSupportt.setOnClickListener {
