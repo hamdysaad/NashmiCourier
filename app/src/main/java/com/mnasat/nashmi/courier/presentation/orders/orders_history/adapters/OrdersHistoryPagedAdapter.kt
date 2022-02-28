@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.presentation.orders.myorders
+package com.mnasat.nashmi.courier.presentation.orders.orders_history.adapters
 
 import android.content.Context
 import android.util.Log
@@ -17,9 +17,9 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.OrderItem
 import com.mnasat.nashmi.courier.presentation.listeners.OnOrderListener
 import com.mnasat.nashmi.courier.presentation.models.OrderType
+import com.mnasat.nashmi.courier.presentation.orders.orders_history.ui_state.OrderHistoryItemUiState
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.convertDateToDay
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.convertDateToMonth
-import kotlinx.android.synthetic.main.my_orders_list_item.view.*
 
 /**
  * Created by shehab on 1/29/2018.
@@ -38,13 +38,18 @@ const val ORDER_PACKAGE = 2
 
 
 class MyOrdersRecyclerAdapter(var mContext: Context, var mListener: OnOrderListener) :
-    PagingDataAdapter<OrderItem, MyOrdersRecyclerAdapter.MyOrdersViewHolder>(REPO_COMPARATOR) {
+    PagingDataAdapter<OrderHistoryItemUiState, MyOrdersRecyclerAdapter.MyOrdersViewHolder>(
+        REPO_COMPARATOR
+    ) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyOrdersViewHolder {
-        val v = LayoutInflater.from(parent.context)
-            .inflate(R.layout.my_orders_list_item, parent, false)
-
+        val v = LayoutInflater.from(parent.context).inflate(viewType, parent, false)
         return MyOrdersViewHolder(v)
+    }
+
+    override fun getItemViewType(position: Int): Int {
+        //TODO CHANGE LAYOUT
+        return getItem(position)?.getLayoutRes() ?: R.layout.my_orders_list_item_details
     }
 
 
@@ -78,42 +83,51 @@ class MyOrdersRecyclerAdapter(var mContext: Context, var mListener: OnOrderListe
         @DrawableRes rootDrawableId: Int,
         @DrawableRes dateDrawableId: Int
     ) {
-        holder.root.background = ContextCompat.getDrawable(mContext, rootDrawableId)
-        holder.dateContainer.background = ContextCompat.getDrawable(mContext, dateDrawableId)
+//        holder.root.background = ContextCompat.getDrawable(mContext, rootDrawableId)
+//        holder.dateContainer.background = ContextCompat.getDrawable(mContext, dateDrawableId)
     }
 
     companion object {
-        private val REPO_COMPARATOR = object : DiffUtil.ItemCallback<OrderItem>() {
-            override fun areItemsTheSame(oldOrderItem: OrderItem, newOrderItem: OrderItem): Boolean =
-                oldOrderItem.id == newOrderItem.id
+        private val REPO_COMPARATOR = object : DiffUtil.ItemCallback<OrderHistoryItemUiState>() {
+            override fun areItemsTheSame(
+                oldOrderItem: OrderHistoryItemUiState,
+                newOrderItem: OrderHistoryItemUiState
+            ): Boolean =
+                oldOrderItem.getId() == newOrderItem.getId()
 
-            override fun areContentsTheSame(oldOrderItem: OrderItem, newOrderItem: OrderItem): Boolean =
-                oldOrderItem.equals(newOrderItem)
+            override fun areContentsTheSame(
+                oldOrderItem: OrderHistoryItemUiState,
+                newOrderItem: OrderHistoryItemUiState
+            ): Boolean =
+                oldOrderItem.toString() == newOrderItem.toString()
         }
     }
 
     override fun onBindViewHolder(holder: MyOrdersViewHolder, position: Int) {
 
-        holder.itemView.setOnClickListener {
-            getItem(position)?.let { it1 -> mListener.onMyOrderItemClick(it1) }
-        }
 
-        getItem(position)?.let { holder.bind(it) }
+        holder.bindItem(getItem(position), position)
+
+//        holder.itemView.setOnClickListener {
+//            getItem(position)?.let { it1 -> mListener.onMyOrderItemClick(it1) }
+//        }
+//
+//        getItem(position)?.let { holder.bind(it) }
     }
 
 
     inner class MyOrdersViewHolder(view: View) : RecyclerView.ViewHolder(view) {
 
-        val tvDateDay: TextView = itemView.tvDateDay
-        val tvDateMonth: TextView = itemView.tvDateMonth
-        val tvName: TextView = itemView.tvName
-        val tvPickUp: TextView = itemView.tvPickUp
-        val tvDistination: TextView = itemView.tvDistination
-        val tvRecived: TextView = itemView.tvRecived
-        val tvPrice: TextView = itemView.tvPrice
-        val ivStatusIcon: ImageView = itemView.ivStatusIcon
-        val root: ConstraintLayout = itemView.root
-        val dateContainer: ConstraintLayout = itemView.dateContainer
+        //        val tvDateDay: TextView = itemView.tvDateDay
+//        val tvDateMonth: TextView = itemView.tvDateMonth
+//        val tvName: TextView = itemView.tvName
+//        val tvPickUp: TextView = itemView.tvPickUp
+//        val tvDistination: TextView = itemView.tvDistination
+//        val tvRecived: TextView = itemView.tvRecived
+//        val tvPrice: TextView = itemView.tvPrice
+//        val ivStatusIcon: ImageView = itemView.ivStatusIcon
+//        val root: ConstraintLayout = itemView.root
+//        val dateContainer: ConstraintLayout = itemView.dateContainer
         val context = itemView.context
         private lateinit var order: OrderItem
 
@@ -156,41 +170,46 @@ class MyOrdersRecyclerAdapter(var mContext: Context, var mListener: OnOrderListe
                         R.drawable.date_rounded_corners
                     )
                 }
-                tvName.text = order.orderNumber
-                tvPrice.text =
-                    order.finalTotal.toString().plus(" ").plus(mContext.getString(R.string.sar))
-                tvPickUp.text = when (order.orderType) {
-                    OrderType.PHARMACY -> mContext.getString(R.string.nearest_pharmacy)
-                    OrderType.GROCERY -> mContext.getString(R.string.nearest_pharmacy)
-                    else -> order.pickupDetails
-                }
-                tvDistination.text = order.dropOffAddress
-                tvRecived.text = setOrderStatusText(order.orderStatus.toString(), mContext)
-
-                val ORDER_STATUS = order.orderStatus.toString()
-                if (ORDER_STATUS == ORDER_CANCELLED || ORDER_STATUS == ORDER_CANCELLED_BY_SYSTEM || ORDER_STATUS == ORDER_CANCELLED_BY_SUPPORT)
-                    ivStatusIcon.setImageDrawable(
-                        ContextCompat.getDrawable(
-                            mContext,
-                            R.drawable.ic_cancel
-                        )
-                    )
-                else
-                    ivStatusIcon.setImageDrawable(
-                        ContextCompat.getDrawable(
-                            mContext,
-                            R.drawable.ic_recived
-                        )
-                    )
-
-                if (order.createdAt != null) {
-                    tvDateDay.text = convertDateToDay(order.createdAt!!)
-                    tvDateMonth.text = convertDateToMonth(order.createdAt!!)
-                }
+//                tvName.text = order.orderNumber
+//                tvPrice.text =
+//                    order.finalTotal.toString().plus(" ").plus(mContext.getString(R.string.sar))
+//                tvPickUp.text = when (order.orderType) {
+//                    OrderType.PHARMACY -> mContext.getString(R.string.nearest_pharmacy)
+//                    OrderType.GROCERY -> mContext.getString(R.string.nearest_pharmacy)
+//                    else -> order.pickupDetails
+//                }
+//                tvDistination.text = order.dropOffAddress
+//                tvRecived.text = setOrderStatusText(order.orderStatus.toString(), mContext)
+//
+//                val ORDER_STATUS = order.orderStatus.toString()
+//                if (ORDER_STATUS == ORDER_CANCELLED || ORDER_STATUS == ORDER_CANCELLED_BY_SYSTEM || ORDER_STATUS == ORDER_CANCELLED_BY_SUPPORT)
+//                    ivStatusIcon.setImageDrawable(
+//                        ContextCompat.getDrawable(
+//                            mContext,
+//                            R.drawable.ic_cancel
+//                        )
+//                    )
+//                else
+//                    ivStatusIcon.setImageDrawable(
+//                        ContextCompat.getDrawable(
+//                            mContext,
+//                            R.drawable.ic_recived
+//                        )
+//                    )
+//
+//                if (order.createdAt != null) {
+//                    tvDateDay.text = convertDateToDay(order.createdAt!!)
+//                    tvDateMonth.text = convertDateToMonth(order.createdAt!!)
+//                }
 
             } catch (e: Exception) {
                 Log.d("order Bind Exception ", e.toString())
             }
+        }
+
+        fun bindItem(item: OrderHistoryItemUiState?, position: Int) {
+            item?.bind(itemView, position)
+
         }
     }
 

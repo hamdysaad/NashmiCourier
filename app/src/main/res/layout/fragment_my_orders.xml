@@ -9,7 +9,7 @@
         android:layout_height="match_parent"
         android:background="@color/whitesmoke"
         android:orientation="vertical"
-        tools:context=".presentation.orders.myorders.MyOrdersFragment">
+        tools:context=".presentation.orders.orders_history.MyOrdersFragment">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/noData"
@@ -62,7 +62,7 @@
             app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            tools:listitem="@layout/my_orders_list_item">
+            tools:listitem="@layout/my_orders_list_item_date">
 
         </androidx.recyclerview.widget.RecyclerView>
 
