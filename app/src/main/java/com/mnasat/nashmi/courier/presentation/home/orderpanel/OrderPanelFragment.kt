@@ -408,8 +408,8 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
     private val orderFinishBroadCastReceiver =  object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
-            rewardViewModel.getRewardProgress()
-            refresh()
+//            rewardViewModel.getRewardProgress()
+//            refresh()
 
         }
     }
