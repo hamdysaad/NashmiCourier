@@ -13,6 +13,7 @@ import com.mnasat.nashmi.courier.databinding.MainToolbarBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseTitleToolbarFragment
 import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
+import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivity
 import com.mnasat.nashmi.courier.presentation.utiles.ARG_SPECIFIC_MAIN_TAB
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
@@ -129,9 +130,10 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
             toolbarBinging.profileImageUrl = imageIdentityURL + it.data?.profilePictureUrl
         }
 
-        toolbarBinging.ibNotification?.setOnClickListener {
+        toolbarBinging.ibNotification.setOnClickListener {
             ClickUtils.canClick {
-                activity?.let { it1 -> Navigation.findNavController(it1, R.id.my_nav_host_fragment).navigate(R.id.notificationsFragment, null, navOptions) }
+                //TODO pass launcher for getting result count
+                NotificationsActivity.start(requireContext())
             }
         }
 
