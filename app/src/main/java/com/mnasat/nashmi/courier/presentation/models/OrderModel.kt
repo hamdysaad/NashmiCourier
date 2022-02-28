@@ -6,7 +6,7 @@ import android.location.Location
 import android.os.Parcelable
 import android.view.View
 import android.widget.TextView
-import base.shgardi.basestructure.App_base.AppBaseActivity
+import base.shgardi.basestructure.app_base.AppBaseActivity
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.google.gson.Gson
 import com.google.gson.annotations.SerializedName

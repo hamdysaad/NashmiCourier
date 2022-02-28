@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.clean.presentation.order_process.handlers
 
-import base.shgardi.basestructure.App_base.AppBaseActivity
+import base.shgardi.basestructure.app_base.AppBaseActivity
 import base.shgardi.basestructure.huawei.map_handler.IShgardiMap
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import base.shgardi.basestructure.huawei.map_handler.ShgardiMarketOption
@@ -29,7 +29,7 @@ object MapHandler {
                         )
                         markerOptions.title(activity.getString(R.string.you))
                         markerOptions.icon(
-                                R.drawable.ic_shgardi_current_location,
+                                R.drawable.ic_shgardi_delivery,
                                 activity
                         )
                         map?.addMarker(markerOptions)

@@ -397,7 +397,7 @@ class AcceptOrderFragment : BaseFragment() {
         addMarker(
             currentLatLng!!,
             getString(R.string.you),
-            R.drawable.ic_shgardi_current_location
+            R.drawable.ic_shgardi_delivery
         )
         map?.animateCamera(
             ShgardiLatLng(

@@ -1,10 +1,14 @@
 package com.mnasat.nashmi.courier.clean.presentation.order_process
 
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
 import androidx.lifecycle.*
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.domain.entities.OtherSideLocation
+import base.shgardi.basestructure.domain.usecaes.GetUnreadMessagesUseCase
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
@@ -14,9 +18,12 @@ import com.mnasat.nashmi.courier.clean.domain.entities.*
 import com.mnasat.nashmi.courier.clean.domain.useCases.*
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.presentation.models.*
+import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
+import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler.Companion.ORDER_ID_TAG
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
 import kotlinx.coroutines.*
-import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.conflate
 import timber.log.Timber
 
 class NewOrderProcessViewModel(
@@ -25,7 +32,8 @@ class NewOrderProcessViewModel(
     private val showPartnerConfirmedModeUseCase: ShowPartnerConfirmedModeUseCase,
     private val updateOrderStatusUseCase: UpdateOrderStatusUseCase,
     private val showUserConfirmedModeUseCase: ShowUserConfirmedModeUseCase,
-    private val courierSignalRService: CourierSignalRService
+    private val courierSignalRService: CourierSignalRService,
+    private val getUnreadMessagesUseCase: GetUnreadMessagesUseCase
 ) : ViewModel() {
 
 
@@ -55,6 +63,20 @@ class NewOrderProcessViewModel(
     val orderModelLD = MutableLiveData<OrderModel?>()
     val cancelOrderReasonLiveData = MutableLiveData<Resource<MutableList<OrderCancelReason>?>>()
 
+    private val _unreadMessagesCount = MutableLiveData(0)
+    val unreadMessagesCount: LiveData<Int> = _unreadMessagesCount
+
+    val refreshUnreadMessagesCountReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (intent.action == MyCustomNotificationHandler.REFRESH_UNREAD_MESSAGES_COUNT_ACTION) {
+                orderModelLD.value?.id?.let {
+                    if (it == intent.getStringExtra(ORDER_ID_TAG))
+                        increaseUnreadMessagesCount()
+                }
+            }
+        }
+    }
+
     val channel = MutableStateFlow<OrderProcessEvent>(OrderProcessEvent.HandleLoading(true))
 
     private val userPaidConfirmationObserver = Observer<JsonObject?> {
@@ -74,7 +96,7 @@ class NewOrderProcessViewModel(
 
         if (!isSameOrder(it)) return@Observer
 
-        getOrderDetails(orderModelLD.value?.id){order ->
+        getOrderDetails(orderModelLD.value?.id) { order ->
             orderModelLD.value = order?.apply {
                 shouldStoreConfirm = false
             }
@@ -111,7 +133,7 @@ class NewOrderProcessViewModel(
 
         if (!isSameOrder(it["orderId"].asString)) return@Observer
 
-        getOrderDetails(orderModelLD.value?.id){order ->
+        getOrderDetails(orderModelLD.value?.id) { order ->
             orderModelLD.value = order?.apply {
                 shouldStoreConfirm = true
             }
@@ -205,8 +227,7 @@ class NewOrderProcessViewModel(
     }
 
 
-    fun getOrderDetails(orderId: String?, callback: ((OrderModel?) -> Unit)?= null)
-    {
+    fun getOrderDetails(orderId: String?, callback: ((OrderModel?) -> Unit)? = null) {
         if (orderId.isNullOrEmpty()) {
             viewModelScope.launch {
                 orderModelLD.value = null
@@ -228,8 +249,11 @@ class NewOrderProcessViewModel(
                 orderModelLD.value = order
                 callback?.invoke(order)
             }
+
+            updateUnreadMessagesCount()
         }
     }
+
 
     fun getOrderCancellationReasons(orderType: Int, orderStatues: Int) {
         handleLoading(true)
@@ -357,7 +381,7 @@ class NewOrderProcessViewModel(
 
         updateOrderStatusUseCase(UpdateOrderStatusModel().apply {
             orderId = orderModelLD.value?.id
-            status = orderModelLD.value?.getNextOrderStep(orderModelLD.value?.orderStatus?:0)
+            status = orderModelLD.value?.getNextOrderStep(orderModelLD.value?.orderStatus ?: 0)
         }) {
             when (it.status) {
                 Status.LOADING -> handleLoading(true)
@@ -408,6 +432,27 @@ class NewOrderProcessViewModel(
                 order?.dropOffLocation?.longitude
             )
         )
+    }
+
+    private fun updateUnreadMessagesCount() {
+        orderModelLD.value?.id?.let { orderId ->
+            getUnreadMessagesUseCase.getListOfOrdersUnreadMessagesCount(listOf(orderId)) { list ->
+                if (list.isNotEmpty())
+                    _unreadMessagesCount.postValue(list[0].unReadedMessageCount)
+            }
+        }
+    }
+
+    fun clearUnreadMessagesCount() {
+        viewModelScope.launch {
+            _unreadMessagesCount.value = 0
+        }
+    }
+
+    fun increaseUnreadMessagesCount() {
+        viewModelScope.launch {
+            _unreadMessagesCount.value = (_unreadMessagesCount.value ?: 0) + 1
+        }
     }
 
 }
