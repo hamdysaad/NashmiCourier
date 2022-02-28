@@ -7,3 +7,7 @@
 /app/stage/
 /local.properties
 /app/build/
+
+BaseStructure
+
+build/kotlin/sessions/

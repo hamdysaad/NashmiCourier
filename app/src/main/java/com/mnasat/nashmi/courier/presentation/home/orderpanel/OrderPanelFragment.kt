@@ -398,12 +398,21 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
     override fun onResume() {
         super.onResume()
-        context?.registerReceiver(orderFinishBroadCastReceiver, IntentFilter(ORDER_FINISHED))
+        registerOnOrderFinished(true)
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
-        context?.unregisterReceiver(orderFinishBroadCastReceiver)
+        registerOnOrderFinished(false)
+    }
+
+    private fun registerOnOrderFinished(b: Boolean) {
+        try {
+            if(b)
+                context?.registerReceiver(orderFinishBroadCastReceiver, IntentFilter(ORDER_FINISHED))
+            else
+                context?.unregisterReceiver(orderFinishBroadCastReceiver)
+        }catch (ex : Exception){ }
     }
 
     private val orderFinishBroadCastReceiver =  object : BroadcastReceiver() {
