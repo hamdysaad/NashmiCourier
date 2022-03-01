@@ -21,6 +21,8 @@ import com.mnasat.nashmi.courier.presentation.invoiceorder.InvoiceOrderViewModel
 import com.mnasat.nashmi.courier.presentation.issueinvoice.IssueInvoiceViewModel
 import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
 import com.mnasat.nashmi.courier.presentation.orderdetails.OrderDetailsViewModel
+import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderProcessViewModel
+import com.mnasat.nashmi.courier.presentation.orders.orders_history.OrdersHistoryViewModel
 import com.mnasat.nashmi.courier.presentation.reward.RewardViewModel
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivityViewModel
@@ -38,14 +40,14 @@ val viewModelModule = module {
 
     viewModel { SupportSocketViewModel(get()) }
     viewModel { WalletViewModel(get()) }
-    viewModel { RunningOrderViewModel(get(), get(),get()) }
+    viewModel { RunningOrderViewModel(get(), get(), get()) }
     viewModel { SharedViewModel(get()) }
     viewModel { IssueInvoiceViewModel(get(), get()) }
     viewModel { OrderPanelViewModel(get(), get(), get()) }
     viewModel { MainFragmentViewModel(get(), get()) }
     viewModel { MainActivityViewModel(get(), get()) }
     viewModel { OrderDetailsViewModel(get(),get(),get(),get(),get()) }
-    viewModel { HomeViewModel() }
+    viewModel { HomeViewModel(get()) }
     viewModel { FaqViewModel(get()) }
     viewModel { SupportChatSessionsViewModel(get()) }
     viewModel { CurrencyViewModel(get()) }
@@ -54,7 +56,7 @@ val viewModelModule = module {
     viewModel { BankAccountViewModel(get()) }
     viewModel { MapOrderDetailsViewModel(get(), get(), get(), get()) }
     viewModel { InvoiceOrderViewModel(get()) }
-    viewModel { ProfileViewModel(get(),get(),get()) }
+    viewModel { ProfileViewModel(get(), get(), get()) }
     viewModel { CourierCompleteProfileViewModel(get()) }
     viewModel { CourierLoginViewModel(get(), get()) }
     viewModel { SettingViewModel(get()) }
@@ -62,7 +64,9 @@ val viewModelModule = module {
     viewModel { SplashActivityViewModel(get(), get(), get(), get()) }
     viewModel { UpdateProfileViewModel(get()) }
     viewModel { FinalChangePhoneViewModel(get(), get()) }
-    viewModel{NewOrderProcessViewModel(get(), get(), get(), get(), get(), get(),get())}
+    viewModel { NewOrderProcessViewModel(get(), get(), get(), get(), get(), get(), get()) }
     viewModel { RateViewModel(get()) }
     viewModel { RewardViewModel(get(),get(),get(),get()) }
+    viewModel { RewardViewModel(get(), get(), get(),get()) }
+    viewModel { OrdersHistoryViewModel(get()) }
 }

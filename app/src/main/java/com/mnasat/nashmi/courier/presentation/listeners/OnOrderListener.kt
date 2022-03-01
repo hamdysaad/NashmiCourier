@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.listeners
 
-import com.mnasat.nashmi.courier.domain.models.responses.OrderItem
+import com.mnasat.nashmi.courier.presentation.orders.orders_history.ui_state.OrderHistoryItemUiState
 
 interface OnOrderListener {
-    fun onMyOrderItemClick(orderOrderItem: OrderItem)
+    fun onMyOrderItemClick(orderOrderItem: OrderHistoryItemUiState)
 }
