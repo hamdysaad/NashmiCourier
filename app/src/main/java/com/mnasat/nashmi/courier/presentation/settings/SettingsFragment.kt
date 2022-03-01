@@ -211,25 +211,13 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
 
                 Status.LOADING -> showDialogLoading()
 
-                Status.SUCCESS -> {
-                    val isLoggedOut = it.data ?: false
-
-                    if (isLoggedOut) {
+                else -> activity?.let { it1 ->
                         hideDialogLoading()
                         FirebaseAuth.getInstance().signOut()
                         profilePref.clear()
                         CompleteProfilePrefs.clear()
                         CourierLoginWithPhoneActivity.start(context)
                         activity?.finish()
-
-                    } else {
-                        hideDialogLoading()
-                        doToast(requireContext(), getString(R.string.failed_to_logout))
-                    }
-                }
-
-                else -> activity?.let { it1 ->
-                    ToastUtils.showErrorToast(it1, it.message ?: getString(R.string.anErrorOccured))
                 }
             }
         }
