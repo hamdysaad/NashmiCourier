@@ -590,5 +590,7 @@
     <string name="apply_pouch">تقدم لطلب الحقيبه</string>
     <string name="no_reward_found">لا يوجد اي مكافأت لديك</string>
     <string name="wallet_charge_hint">أو أدخل قيمة جديدة </string>
+    <string name="time">الوقت</string>
+    <string name="payment">الدفع</string>
 
 </resources>

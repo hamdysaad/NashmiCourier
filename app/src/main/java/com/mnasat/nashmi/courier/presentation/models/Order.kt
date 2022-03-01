@@ -4,6 +4,8 @@ import android.content.Context
 import com.google.common.reflect.TypeToken
 import com.google.gson.Gson
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toLocalizedDate
+import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTimeDate
 import com.mnasat.nashmi.courier.presentation.utiles.roundDecimal
 
 class Order(
@@ -62,6 +64,8 @@ class Order(
     val extraStoreFeeR: Double? get() = extraStoreFee?.roundDecimal()
     val partnerPromoDiscountR: Double? get() = partnerPromoDiscount?.roundDecimal()
     val cashbackVoucherValueR: Double get() = cashbackVoucherValue?.roundDecimal()
+    val createdAtTime: String? get() = createdAt?.toTimeDate()
+    val createdAtDate: String? get() = createdAt?.toLocalizedDate()
 
     fun parseStoreInfo(): OrderExtraInfo? {
         return try {

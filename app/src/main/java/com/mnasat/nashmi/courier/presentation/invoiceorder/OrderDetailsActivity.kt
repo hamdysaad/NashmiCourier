@@ -23,6 +23,7 @@ import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_new_invoice.*
 import kotlinx.android.synthetic.main.close_order_toolbar.*
 import kotlinx.android.synthetic.main.new_invoice_details_card.*
+import kotlinx.android.synthetic.main.order_details_bar.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -52,16 +53,16 @@ class OrderDetailsActivity : BaseActivity<ActivityNewInvoiceBinding>() {
     override fun initUI(savedInstanceState: Bundle?) {
 
 
-        val mapFragment = this.supportFragmentManager
-            .findFragmentById(R.id.fragment_map_pickup_location) as? ShgardiMapFragment
-        mapFragment?.getMapAsync(object : ShgardiOnMapReadyCallback {
-            override fun onMapReady(iMyMap: IShgardiMap) {
-                map = iMyMap
-                initMap()
-                setMarkers()
-            }
-
-        })
+//        val mapFragment = this.supportFragmentManager
+//            .findFragmentById(R.id.fragment_map_pickup_location) as? ShgardiMapFragment
+//        mapFragment?.getMapAsync(object : ShgardiOnMapReadyCallback {
+//            override fun onMapReady(iMyMap: IShgardiMap) {
+//                map = iMyMap
+//                initMap()
+//                setMarkers()
+//            }
+//
+//        })
 
 
         val orderId = intent?.getStringExtra(ORDER_ID)
@@ -94,7 +95,8 @@ class OrderDetailsActivity : BaseActivity<ActivityNewInvoiceBinding>() {
         })
 
 
-        ivBack?.setOnClickListener { onBackPressed() }
+       // ivBack?.setOnClickListener { onBackPressed() }
+          iv_back_black.setOnClickListener { onBackPressed() }
 
     }
 
@@ -153,9 +155,10 @@ class OrderDetailsActivity : BaseActivity<ActivityNewInvoiceBinding>() {
 
     private fun setUi() {
         setMarkers()
-        setPP()
+        //setPP()
+        setStorePhoto()
         setInvoice()
-        order?.setStatusIcon()
+        //order?.setStatusIcon()
         inflateOrderItems()
     }
 
@@ -413,10 +416,16 @@ class OrderDetailsActivity : BaseActivity<ActivityNewInvoiceBinding>() {
     }
 
 
-    private fun setPP() {
-        if (!order?.buyerInfo?.profilePictureUrl.isNullOrEmpty())
+//    private fun setPP() {
+//        if (!order?.buyerInfo?.profilePictureUrl.isNullOrEmpty())
+//            Glide.with(this@OrderDetailsActivity)
+//                .load(imageIdentityURL.plus(order?.buyerInfo?.profilePictureUrl)).into(ivUserPhoto)
+//    }
+
+    private fun setStorePhoto() {
+        if (!order?.storeInfo?.profilePictureUrl.isNullOrEmpty())
             Glide.with(this@OrderDetailsActivity)
-                .load(imageIdentityURL.plus(order?.buyerInfo?.profilePictureUrl)).into(ivUserPhoto)
+                .load(imageIdentityURL.plus(order?.storeInfo?.profilePictureUrl)).into(iv_storePhoto)
     }
 
     private fun setInvoice() {
@@ -436,13 +445,13 @@ class OrderDetailsActivity : BaseActivity<ActivityNewInvoiceBinding>() {
         return if (order?.notes.isNullOrBlank()) getString(R.string.no_notes) else order?.notes
     }
 
-    private fun Order.setStatusIcon() {
-        image_order_status.setImageDrawable(
-            if (this.orderStatus in (OrderStatus.ASSIGNING_DRIVER..OrderStatus.DELIVERED)) ContextCompat.getDrawable(
-                this@OrderDetailsActivity, R.drawable.vector_delivered
-            ) else ContextCompat.getDrawable(this@OrderDetailsActivity, R.drawable.ic_error_red)
-        )
-    }
+//    private fun Order.setStatusIcon() {
+//        image_order_status.setImageDrawable(
+//            if (this.orderStatus in (OrderStatus.ASSIGNING_DRIVER..OrderStatus.DELIVERED)) ContextCompat.getDrawable(
+//                this@OrderDetailsActivity, R.drawable.vector_delivered
+//            ) else ContextCompat.getDrawable(this@OrderDetailsActivity, R.drawable.ic_error_red)
+//        )
+//    }
 
     private fun initListItems(items: ArrayList<Item>, extraItems: ArrayList<Item>) {
         if (!items.isNullOrEmpty()) {

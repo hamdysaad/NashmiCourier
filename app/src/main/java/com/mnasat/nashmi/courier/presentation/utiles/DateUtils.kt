@@ -50,6 +50,7 @@ object DateUtils {
 //    + ", " + dateDay
     }
 
+    // time only
     fun String.toTimeDate(): String {
         val splitDateArr = this.split("+")
         val dateDay = extractDate(splitDateArr[0])
@@ -272,6 +273,14 @@ object DateUtils {
         else
             "$elapsedMinutes${context.getString(R.string._mints)}"
 
+    }
+
+    //date only
+    fun String.toLocalizedDate(): String {
+        val dateStr = this.split("T").first().toString()
+        val date = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).parse(dateStr)
+        val dateFormat = SimpleDateFormat("dd-MM-yyyy", Locale.getDefault())
+        return dateFormat.format(date)
     }
 
 
