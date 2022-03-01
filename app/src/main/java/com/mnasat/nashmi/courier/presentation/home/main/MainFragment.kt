@@ -40,9 +40,9 @@ import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
 
 
-    private var orderPanelTab : CustomTabLayoutBinding?=null
-    private var runningOrdersTab : CustomTabLayoutBinding?=null
-    private var mapTab : CustomTabLayoutBinding?=null
+    private var orderPanelTab: CustomTabLayoutBinding? = null
+    private var runningOrdersTab: CustomTabLayoutBinding? = null
+    private var mapTab: CustomTabLayoutBinding? = null
     private val profileViewModel by sharedViewModel<ProfileViewModel>()
     private val mainFragmentViewModel by sharedViewModel<MainFragmentViewModel>()
     private val runningOrderViewModel by sharedViewModel<RunningOrderViewModel>()
@@ -86,7 +86,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
         homeViewModel.loadUnreadNotificationsCount()
     }
 
-    private fun setUpTabsWithViewPager2(){
+    private fun setUpTabsWithViewPager2() {
         val adapter = MainViewPagerAdapter(childFragmentManager, lifecycle)
         binding.viewPagerMain.adapter = adapter
 
@@ -94,7 +94,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
         binding.viewPagerMain.offscreenPageLimit = 3
 
         orderPanelTab = CustomTabLayoutBinding.inflate(layoutInflater)
-        orderPanelTab.let { orderPanelTab->
+        orderPanelTab.let { orderPanelTab ->
             orderPanelTab?.tabTitle?.setText(R.string.orders_panel)
             val tab1 = binding.tabLayout.newTab()
             tab1.customView = orderPanelTab?.root
@@ -103,7 +103,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
         }
 
         runningOrdersTab = CustomTabLayoutBinding.inflate(layoutInflater)
-        runningOrdersTab.let { runningOrdersTab->
+        runningOrdersTab.let { runningOrdersTab ->
             runningOrdersTab?.tabTitle?.setText(R.string.running_order)
             val tab2 = binding.tabLayout.newTab()
             tab2.customView = runningOrdersTab?.root
@@ -111,8 +111,8 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
             binding.tabLayout.addTab(tab2)
         }
 
-       mapTab = CustomTabLayoutBinding.inflate(layoutInflater)
-        mapTab.let { mapTab->
+        mapTab = CustomTabLayoutBinding.inflate(layoutInflater)
+        mapTab.let { mapTab ->
             mapTab?.tabTitle?.setText(R.string.map)
             val tab3 = binding.tabLayout.newTab()
             tab3.customView = mapTab?.root
@@ -121,25 +121,30 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
         }
 
 
-        TabLayoutMediator(tab_layout ,
-            binding.viewPagerMain){ tab , position->
-            when(position){
-                0 -> { tab.customView = orderPanelTab?.root
- }
-                1 -> { tab.customView = runningOrdersTab?.root
- }
-                2 -> { tab.customView = mapTab?.root
- }
+        TabLayoutMediator(
+            tab_layout,
+            binding.viewPagerMain
+        ) { tab, position ->
+            when (position) {
+                0 -> {
+                    tab.customView = orderPanelTab?.root
+                }
+                1 -> {
+                    tab.customView = runningOrdersTab?.root
+                }
+                2 -> {
+                    tab.customView = mapTab?.root
+                }
             }
         }.attach()
 
-                runningOrderViewModel.startTabPos.observe(viewLifecycleOwner) {
+        runningOrderViewModel.startTabPos.observe(viewLifecycleOwner) {
             Timber.e("startTabPos $it")
             tab_layout.getTabAt(it)?.select()
         }
 
 
-                binding.tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener{
+        binding.tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab?) {
                 Timber.e("onTabSelected ${tab?.position}")
                 this@MainFragment.onTabSelected(tab?.position ?: 0)
@@ -153,14 +158,16 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
 
         })
 
-        binding.viewPagerMain.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
+        binding.viewPagerMain.registerOnPageChangeCallback(object :
+            ViewPager2.OnPageChangeCallback() {
             override fun onPageScrollStateChanged(newPosition: Int) {}
 
             override fun onPageScrolled(
                 position: Int,
                 positionOffset: Float,
                 positionOffsetPixels: Int
-            ) {}
+            ) {
+            }
 
             override fun onPageSelected(position: Int) {
                 Timber.e("onPageSelected $position")
