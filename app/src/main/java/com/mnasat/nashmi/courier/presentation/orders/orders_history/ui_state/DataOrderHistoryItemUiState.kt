@@ -27,7 +27,7 @@ class DataOrderHistoryItemUiState(private val item: OrderHistoryApiModel?) :
 
     override fun getOrderStatus(): String = item?.orderStatus.toString()
     override fun getId(): String {
-        return item?.id ?: ""
+        return item?.orderNumber ?: ""
     }
 
     fun getOrderTime() = DateUtils.convertTo24TimeFormat(item?.createdAt ?: "")
