@@ -39,6 +39,8 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
     private var isFinanceCollapsed: Boolean = true
     private var isSupportCollapsed: Boolean = true
+    //shgardi pouch flag
+    private var isPouchVisible: Boolean = true
 
     // courier data
     private val profileViewModel by sharedViewModel<ProfileViewModel>()
@@ -192,6 +194,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         Timber.e("onSaveInstanceState , isFinanceCollapsed $isFinanceCollapsed")
         outState.putBoolean("isFinanceCollapsed" , isFinanceCollapsed)
         outState.putBoolean("isSupportCollapsed" , isSupportCollapsed)
+
     }
 
     private fun initMenuItems() {
@@ -204,6 +207,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
                 sideContact.isVisible = config.hotlineAppearance
                 tvContact.isVisible = config.hotlineAppearance
+
             }
         }
 
@@ -273,6 +277,18 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
             }
 
         }
+
+        // shgardi pouch
+        if(isPouchVisible.not()){
+            binding.flFrag.clPouch.visibility = View.GONE
+        }else{
+            binding.flFrag.clPouch.setOnClickListener {
+                ClickUtills.canClick {
+                    openWebViewPouchActivity(VIDEO_SHGARDI_POUCH, getString(R.string.pouch), requireActivity())
+                }
+            }
+        }
+
 
         binding.flFrag.tvSideSupportt.setOnClickListener {
             if (GeneralConfig.instance?.useIntercomeChat == true) {

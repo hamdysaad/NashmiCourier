@@ -13,7 +13,7 @@ def QA = 0
 
 
 android {
-    compileSdkVersion 31
+    compileSdkVersion 30
     defaultConfig {
         applicationId "com.mnasat.nashmi.courier"
         minSdkVersion 21

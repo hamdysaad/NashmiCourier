@@ -585,6 +585,9 @@
     <string name="welcome_to">مرحبا بك في</string>
     <string name="shgardi_welcome_reward">(مكافأة ترحيب شقردي)</string>
     <string name="wallet_range">الرجاء إدخال قيمة المبلغ بين %1$s إلى  %2$s ريال سعودي</string>
+    <string name="pouch">شنطة شقردي</string>
+    <string name="apply">قدم هنا</string>
+    <string name="apply_pouch">تقدم لطلب الحقيبه</string>
     <string name="no_reward_found">لا يوجد اي مكافأت لديك</string>
     <string name="wallet_charge_hint">أو أدخل قيمة جديدة </string>
     <string name="unread_inbox_message_format">لديك %1$d رسالة جديدة</string>
