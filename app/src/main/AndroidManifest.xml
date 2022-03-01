@@ -59,7 +59,7 @@
         tools:replace="android:allowBackup,android:label"
         tools:targetApi="n">
         <activity
-            android:name=".presentation.generalwebview.WebViewActivity2"
+            android:name=".presentation.generalwebview.PouchActivity"
             android:exported="true" />
         <activity
             android:name=".presentation.rate.LastUnratedOrderActivity"
