@@ -30,11 +30,6 @@
         android:label="@string/my_orders"
         tools:layout="@layout/fragment_my_orders" />
 
-    <fragment
-        android:id="@+id/notificationsFragment"
-        android:name="com.mnasat.nashmi.courier.presentation.notifications.NotificationsFragment"
-        android:label="@string/notifications"
-        tools:layout="@layout/fragment_notifications" />
 
     <fragment
         android:id="@+id/walletFragment"
