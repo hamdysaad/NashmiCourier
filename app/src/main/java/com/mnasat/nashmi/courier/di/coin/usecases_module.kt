@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.di.coin
 
 
-
 import com.mnasat.nashmi.courier.clean.domain.useCases.*
 import com.mnasat.nashmi.courier.clean.domain.useCases.reating.GetUserReviewsUseCase
 import com.mnasat.nashmi.courier.data.remote.repositries.CourierProfileDataRepository
@@ -9,6 +8,7 @@ import com.mnasat.nashmi.courier.data.remote.repositries.OrdersDataRepository
 import com.mnasat.nashmi.courier.domain.repositries.CourierProfileRepository
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.UpdateProfileDocuments
 import com.mnasat.nashmi.courier.domain.usecases.orders.GetOrderDetails
+import com.mnasat.nashmi.courier.domain.usecases.orders.GetOrderHistoryUseCase
 import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewardProgress
 import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewards
 import com.mnasat.nashmi.courier.domain.usecases.wallet.GetChargeWalletConfiguration
@@ -28,4 +28,5 @@ val useCasesModule = module {
     single { ShowUserConfirmedModeUseCase(get()) }
     single { GetUserReviewsUseCase(get()) }
     single { GetChargeWalletConfiguration(get()) }
+    single { GetOrderHistoryUseCase(get()) }
 }

@@ -16,7 +16,7 @@ android {
     compileSdkVersion 30
     defaultConfig {
         applicationId "com.mnasat.nashmi.courier"
-        minSdkVersion 21
+        minSdk 26
         targetSdkVersion 30
         versionCode  30// 1002
         versionName  "2.42" // 3.66
@@ -335,6 +335,9 @@ dependencies {
 
     //intercom
     implementation 'io.intercom.android:intercom-sdk-base:10.6.0'
+
+    //viewpager2
+    implementation("com.google.android.material:material:1.1.0-beta01")
 
 }
 

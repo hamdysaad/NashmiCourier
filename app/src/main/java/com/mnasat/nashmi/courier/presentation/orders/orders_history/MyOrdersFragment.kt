@@ -1,41 +1,37 @@
-package com.mnasat.nashmi.courier.presentation.orders.myorders
+package com.mnasat.nashmi.courier.presentation.orders.orders_history
 
 
 import android.content.Intent
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import android.widget.Toast
-import androidx.lifecycle.ViewModelProviders
 import androidx.lifecycle.lifecycleScope
 import androidx.paging.LoadState
 import androidx.recyclerview.widget.LinearLayoutManager
-import base.shgardi.basestructure.app_base.toolbar.BackToolbarFragment
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentMyOrdersBinding
-import com.mnasat.nashmi.courier.domain.models.responses.OrderItem
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment
 import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsActivity
 import com.mnasat.nashmi.courier.presentation.listeners.OnOrderListener
-import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
+import com.mnasat.nashmi.courier.presentation.orders.orders_history.adapters.MyOrdersRecyclerAdapter
+import com.mnasat.nashmi.courier.presentation.orders.orders_history.ui_state.OrderHistoryItemUiState
 import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID
-import com.mnasat.nashmi.courier.ui.fragment.myorders.MyOrdersViewModel
 import kotlinx.android.synthetic.main.fragment_my_orders.*
-import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.launch
-import timber.log.Timber
+import kotlinx.coroutines.flow.collect
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 
 class MyOrdersFragment : CourierBaseBackFragment<FragmentMyOrdersBinding>(), OnOrderListener {
 
     private var myOrdersAdapter: MyOrdersRecyclerAdapter? = null
-    private lateinit var viewModel: MyOrdersViewModel
+    val viewModel by viewModel<OrdersHistoryViewModel>()
 
 
-    override fun onMyOrderItemClick(orderOrderItem: OrderItem) {
-        if (orderOrderItem.orderStatus != null) {
-            openOrderDetails(orderOrderItem.id)
+    override fun onMyOrderItemClick(orderOrderItem: OrderHistoryItemUiState) {
+        if (orderOrderItem.getOrderStatus() != null && !orderOrderItem.getOrderStatus()
+                .equals("0")
+        ) {
+            openOrderDetails(orderOrderItem.getId())
         }
     }
 
@@ -48,20 +44,7 @@ class MyOrdersFragment : CourierBaseBackFragment<FragmentMyOrdersBinding>(), OnO
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
         initOrdersList()
-        viewModel = ViewModelProviders.of(this).get(MyOrdersViewModel::class.java)
-
-        if (NetworkingUtils.isNetworkConnected) {
-            lifecycleScope.launch {
-                viewModel.getMyOrdersList().collectLatest {
-                    Timber.d("order response is $it")
-                    myOrdersAdapter?.submitData(it)
-                }
-            }
-        } else
-            Toast.makeText(activity, getString(R.string.no_internet_connection), Toast.LENGTH_SHORT)
-                .show()
 
     }
 
@@ -101,15 +84,21 @@ class MyOrdersFragment : CourierBaseBackFragment<FragmentMyOrdersBinding>(), OnO
                                 .show()
                 }
             }
-
         }
+
+
+        lifecycleScope.launchWhenResumed {
+            viewModel.ordersHistory.collect {
+                myOrdersAdapter?.submitData(it)
+            }
+        }
+
     }
 
 
     private fun noOrdersFound() {
         progressBar?.visibility = View.GONE
         rvMyOrders?.visibility = View.GONE
-        noData?.visibility = View.VISIBLE
     }
 
     override val title: String?
