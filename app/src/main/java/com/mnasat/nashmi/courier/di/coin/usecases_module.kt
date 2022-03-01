@@ -28,5 +28,5 @@ val useCasesModule = module {
     single { ShowUserConfirmedModeUseCase(get()) }
     single { GetUserReviewsUseCase(get()) }
     single { GetChargeWalletConfiguration(get()) }
-    single { GetOrderHistoryUseCase(get()) }
+    factory { GetOrderHistoryUseCase(get()) }
 }

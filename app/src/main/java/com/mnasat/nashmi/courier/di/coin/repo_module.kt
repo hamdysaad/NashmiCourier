@@ -40,8 +40,8 @@ val repoModule = module {
     }
     single { OrdersDataRepository(get()) }
     single { CourierProfileDataRepository(get()) }
-    single<OrdersRepository> {
-        return@single OrdersRepositoryImpl(get())
+    factory<OrdersRepository> {
+        return@factory OrdersRepositoryImpl(get())
     }
 
 }
