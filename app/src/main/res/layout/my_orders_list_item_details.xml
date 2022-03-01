@@ -3,7 +3,14 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <data>
 
+        <import type="android.view.View" />
+
+        <variable
+            name="dataUiState"
+            type="com.mnasat.nashmi.courier.presentation.orders.orders_history.ui_state.DataOrderHistoryItemUiState" />
+    </data>
 
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
@@ -20,29 +27,25 @@
             android:layout_height="wrap_content"
             android:layoutDirection="locale">
 
-            <LinearLayout
-                android:id="@+id/partner_container"
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvOrderType"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@color/colorPrimary"
-                android:orientation="horizontal"
-                android:padding="8dp"
+                android:layout_height="0dp"
+                android:drawablePadding="5dp"
+                android:gravity="center"
+                android:maxLines="1"
+                android:minWidth="80dp"
+                android:paddingStart="10dp"
+                android:paddingTop="5dp"
+                android:paddingEnd="8dp"
+                android:paddingBottom="8dp"
+                android:textColor="@color/black"
+                android:textSize="11sp"
+                android:textStyle="normal"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
+                app:layout_constraintTop_toTopOf="parent"
+                tools:ignore="HardcodedText" />
 
-                <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/ic_from_type"
-                    android:layout_width="24dp"
-                    android:layout_height="15dp"
-                    android:src="@drawable/ic_shgardi" />
-
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/liver"
-                    android:textSize="11sp"
-                    tools:text="@string/shgardi_partner" />
-            </LinearLayout>
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/tv_order_id"
@@ -51,10 +54,11 @@
                 android:layout_marginStart="6dp"
                 android:layout_marginTop="4dp"
                 android:layout_marginEnd="6dp"
+                android:text="@{dataUiState.id}"
                 android:textAppearance="@style/TextAppearance.AppCompat.Small"
                 android:textColor="@color/liver"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@id/partner_container"
+                app:layout_constraintStart_toEndOf="@id/tvOrderType"
                 app:layout_constraintTop_toTopOf="parent"
                 tools:text="F220124184353VEUD" />
 
@@ -63,7 +67,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:barrierDirection="bottom"
-                app:constraint_referenced_ids="tv_order_id,partner_container" />
+                app:constraint_referenced_ids="tv_order_id,tvOrderType" />
 
             <View
                 android:layout_width="match_parent"
@@ -78,8 +82,9 @@
                 android:layout_marginTop="16dp"
                 android:layout_marginEnd="8dp"
                 android:drawableEnd="@drawable/right_arrow"
+                android:text="@{dataUiState.finalTotal.concat(` `).concat(@string/sar)}"
+                android:textAppearance="@style/TextAppearance.AppCompat.Medium"
                 android:textColor="@color/outer_space"
-                android:textSize="14sp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/br"
                 tools:text="150 SAR" />
@@ -97,6 +102,7 @@
                 android:ellipsize="end"
                 android:gravity="start|center_vertical"
                 android:maxLines="1"
+                android:text="@{dataUiState.orderTime}"
                 android:textAlignment="viewStart"
                 android:textAppearance="@style/TextAppearance.AppCompat.Small"
                 android:textColor="@color/liver"
@@ -124,6 +130,7 @@
                 android:layout_marginBottom="8dp"
                 android:ellipsize="end"
                 android:maxLines="1"
+                android:text="@{dataUiState.pickUpDetails}"
                 android:textAlignment="viewStart"
                 app:layout_constraintBottom_toBottomOf="@+id/imageView10"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -157,6 +164,7 @@
                 android:layout_marginBottom="8dp"
                 android:ellipsize="end"
                 android:maxLines="1"
+                android:text="@{dataUiState.dropOffDetails}"
                 android:textAlignment="viewStart"
                 app:layout_constraintBottom_toBottomOf="@+id/imageView11"
                 app:layout_constraintEnd_toEndOf="@+id/tvPickUp"
@@ -207,7 +215,7 @@
                     android:layout_marginTop="8dp"
                     android:layout_marginEnd="10dp"
                     android:layout_marginBottom="8dp"
-                    android:text="@string/received"
+                    android:text="@{dataUiState.orderStatusText(context)}"
                     android:textColor="@color/manatee"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toStartOf="@id/guideline"
@@ -221,8 +229,7 @@
                     android:layout_marginStart="25dp"
                     app:layout_constraintBottom_toBottomOf="@id/tvRecived"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="@id/tvRecived"
-                    app:srcCompat="@drawable/ic_recived" />
+                    app:layout_constraintTop_toTopOf="@id/tvRecived" />
 
                 <View
                     android:id="@+id/v3"
@@ -254,7 +261,7 @@
                     android:id="@+id/your_rating_value"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/your_rate"
+                    android:text="@{dataUiState.buyerRate}"
                     android:textAppearance="@style/TextAppearance.AppCompat.Small"
                     android:textColor="@color/black"
                     tools:text="4.5" />
@@ -264,6 +271,7 @@
                     android:layout_height="match_parent"
                     android:layout_marginStart="4dp"
                     android:layout_marginEnd="4dp"
+                    android:visibility="@{dataUiState.courierRated==true?View.VISIBLE:View.GONE,default=gone}"
                     app:constraint_referenced_ids="your_rating,ic_rate_star,your_rating_value"
                     app:flow_horizontalGap="4dp"
                     app:flow_horizontalStyle="packed"
@@ -271,6 +279,20 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@id/v3"
                     app:layout_constraintTop_toTopOf="parent" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/no_rate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/no_rate"
+                    android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                    android:textColor="@color/black"
+                    android:visibility="@{dataUiState.courierRated==false?View.VISIBLE:View.GONE}"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/v3"
+                    app:layout_constraintTop_toTopOf="parent" />
+
             </androidx.constraintlayout.widget.ConstraintLayout>
 
         </androidx.constraintlayout.widget.ConstraintLayout>

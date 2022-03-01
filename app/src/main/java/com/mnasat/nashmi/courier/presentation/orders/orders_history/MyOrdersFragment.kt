@@ -5,27 +5,20 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
-import androidx.fragment.app.viewModels
-import androidx.lifecycle.ViewModelProviders
 import androidx.lifecycle.lifecycleScope
 import androidx.paging.LoadState
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentMyOrdersBinding
-import com.mnasat.nashmi.courier.domain.models.responses.OrderItem
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment
 import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsActivity
 import com.mnasat.nashmi.courier.presentation.listeners.OnOrderListener
 import com.mnasat.nashmi.courier.presentation.orders.orders_history.adapters.MyOrdersRecyclerAdapter
-import com.mnasat.nashmi.courier.presentation.supportchat.SupportChatFragmentViewModel
-import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
+import com.mnasat.nashmi.courier.presentation.orders.orders_history.ui_state.OrderHistoryItemUiState
 import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID
 import kotlinx.android.synthetic.main.fragment_my_orders.*
 import kotlinx.coroutines.flow.collect
-import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
-import timber.log.Timber
 
 
 class MyOrdersFragment : CourierBaseBackFragment<FragmentMyOrdersBinding>(), OnOrderListener {
@@ -34,9 +27,11 @@ class MyOrdersFragment : CourierBaseBackFragment<FragmentMyOrdersBinding>(), OnO
     val viewModel by viewModel<OrdersHistoryViewModel>()
 
 
-    override fun onMyOrderItemClick(orderOrderItem: OrderItem) {
-        if (orderOrderItem.orderStatus != null) {
-            openOrderDetails(orderOrderItem.id)
+    override fun onMyOrderItemClick(orderOrderItem: OrderHistoryItemUiState) {
+        if (orderOrderItem.getOrderStatus() != null && !orderOrderItem.getOrderStatus()
+                .equals("0")
+        ) {
+            openOrderDetails(orderOrderItem.getId())
         }
     }
 
@@ -104,7 +99,6 @@ class MyOrdersFragment : CourierBaseBackFragment<FragmentMyOrdersBinding>(), OnO
     private fun noOrdersFound() {
         progressBar?.visibility = View.GONE
         rvMyOrders?.visibility = View.GONE
-        noData?.visibility = View.VISIBLE
     }
 
     override val title: String?
