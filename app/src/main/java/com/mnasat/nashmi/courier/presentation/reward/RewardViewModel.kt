@@ -35,7 +35,7 @@ class RewardViewModel(
                 return rewardsUseCase.invoke()
             }
 
-            override fun onError(messageError: DataLayerError?) {
+            override fun onError(messageError: DataLayerError) {
                 rewardsListLiveData.postValue(Resource.error(null))
             }
 
@@ -57,7 +57,7 @@ class RewardViewModel(
                 return rewardProgress.invoke()
             }
 
-            override fun onError(messageError: DataLayerError?) {
+            override fun onError(messageError: DataLayerError) {
                 rewardsListLiveData.postValue(Resource.error(null))
             }
 

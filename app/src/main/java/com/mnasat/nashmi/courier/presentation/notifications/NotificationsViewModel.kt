@@ -13,7 +13,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.SingleLiveEvent
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import timber.log.Timber
-
+@Deprecated("")
 class NotificationsViewModel : ViewModel() {
 
     private var page = 0

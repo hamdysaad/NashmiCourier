@@ -13,7 +13,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.NotificationType
 import kotlinx.android.synthetic.main.item_notifications.view.*
 import java.util.*
 
-
+@Deprecated("")
 class NotificationItemAdapter(
     private val listener: NotificationsItemClickListener,
     private val notifications: MutableList<NotificationsItem>

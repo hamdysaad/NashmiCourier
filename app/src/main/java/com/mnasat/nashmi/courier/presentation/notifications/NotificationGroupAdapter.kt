@@ -10,6 +10,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.NotificationsItem
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.getTodayDate
 
+@Deprecated("")
 class NotificationGroupAdapter(
     private val listener: NotificationItemAdapter.NotificationsItemClickListener,
     val context: Context

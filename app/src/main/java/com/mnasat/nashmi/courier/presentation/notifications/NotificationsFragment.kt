@@ -14,7 +14,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import kotlinx.android.synthetic.main.fragment_notifications.*
 import timber.log.Timber
 
-
+@Deprecated("")
 class NotificationsFragment : CourierBaseBackFragment<FragmentNotificationsBinding>(), NotificationItemAdapter.NotificationsItemClickListener {
 
     private lateinit var rootView: View
