@@ -24,6 +24,7 @@ import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
 import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
+import com.mnasat.nashmi.courier.presentation.generalwebview.WebViewActivity2
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
@@ -214,6 +215,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         }
 
 
+
         if (isFinanceCollapsed.not()) {
             expandFinance()
         } else {
@@ -283,7 +285,8 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         // shgardi pouch
             binding.flFrag.clPouch.setOnClickListener {
                 ClickUtills.canClick {
-                    openWebViewPouchActivity(VIDEO_SHGARDI_POUCH, getString(R.string.pouch), requireActivity())
+                    //openWebViewPouchActivity(VIDEO_SHGARDI_POUCH, getString(R.string.pouch), requireActivity())
+                    startActivity(Intent(activity, WebViewActivity2::class.java))
                 }
             }
 
