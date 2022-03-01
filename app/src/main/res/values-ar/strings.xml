@@ -94,7 +94,7 @@
     <string name="please_update">توجد نسخة جديدة للتطبيق , من فضلك قم بتحديث التطبيق عن طريق زيارتك لمتجر التطبيقات</string>
     <string name="update_btn">تحديث</string>
     <string name="region">المنطقه</string>
-    <string name="account_suspended">الحساب معلق</string>
+    <string name="account_suspended">الحساب مغلق</string>
     <string name="suspended">معلق</string>
     <string name="make_sure_account_is_activated">تأكد من تفعيل الحساب</string>
     <string name="retry">اعادة المحاولة</string>
@@ -585,6 +585,9 @@
     <string name="welcome_to">مرحبا بك في</string>
     <string name="shgardi_welcome_reward">(مكافأة ترحيب شقردي)</string>
     <string name="wallet_range">الرجاء إدخال قيمة المبلغ بين %1$s إلى  %2$s ريال سعودي</string>
+    <string name="pouch">شنطة شقردي</string>
+    <string name="apply">قدم هنا</string>
+    <string name="apply_pouch">تقدم لطلب الحقيبه</string>
     <string name="no_reward_found">لا يوجد اي مكافأت لديك</string>
     <string name="wallet_charge_hint">أو أدخل قيمة جديدة </string>
     <string name="your_rate">تقيمك</string>

@@ -45,6 +45,7 @@ import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.generalwebview.WebViewActivity
+import com.mnasat.nashmi.courier.presentation.generalwebview.WebViewActivity2
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.settings.SettingsFragment
 import com.mnasat.nashmi.courier.presentation.utiles.PermissionsUtils.checkCallPermissionInFragment
@@ -275,6 +276,13 @@ fun hideActionBar(supportActionBar: androidx.appcompat.app.ActionBar?) {
 fun openWebViewActivity(url: String, titleRes: String, activity: Activity) {
 
     val intent = Intent(activity, WebViewActivity::class.java)
+    intent.putExtra("URL", url)
+    intent.putExtra("TITLE", titleRes)
+    activity.startActivity(intent)
+}
+
+fun openWebViewPouchActivity(url: String, titleRes: String, activity: Activity){
+    val intent = Intent(activity, WebViewActivity2::class.java)
     intent.putExtra("URL", url)
     intent.putExtra("TITLE", titleRes)
     activity.startActivity(intent)
