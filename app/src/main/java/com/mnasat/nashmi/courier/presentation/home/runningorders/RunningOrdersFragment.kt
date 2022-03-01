@@ -10,8 +10,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.DecelerateInterpolator
-import androidx.activity.result.ActivityResultLauncher
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.isVisible
 import androidx.lifecycle.Observer
 import androidx.lifecycle.asLiveData
@@ -28,8 +26,8 @@ import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.reward.RewardViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.fragment_running_orders.*
+import kotlinx.android.synthetic.main.layout_no_running_orders.*
 import kotlinx.android.synthetic.main.main_reward_item.*
-import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import timber.log.Timber
 
@@ -73,7 +71,9 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
         anime.duration = 800
         anime.interpolator = DecelerateInterpolator()
         anime.start()
+
     }
+
 
     private fun initClickListener() {
         more_info.setOnClickListener {
