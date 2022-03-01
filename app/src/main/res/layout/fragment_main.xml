@@ -7,8 +7,8 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/white"
-        android:animateLayoutChanges="true">
+        android:animateLayoutChanges="true"
+        android:background="@color/white">
 
 
         <com.google.android.material.tabs.TabLayout
@@ -40,57 +40,23 @@
 
 
 
+        <FrameLayout
+            android:id="@+id/popupContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/_40sdp"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:visibility="visible">
+
+            <include
+                android:id="@+id/messagePop"
+                layout="@layout/home_inbox_unread_message_layout" />
+
+        </FrameLayout>
+
+
     </androidx.constraintlayout.widget.ConstraintLayout>
-
-<!--    <androidx.constraintlayout.widget.ConstraintLayout-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:animateLayoutChanges="true">-->
-<!--        -->
-<!--            <com.google.android.material.tabs.TabLayout-->
-<!--                android:id="@+id/tab_layout"-->
-<!--                android:layout_width="match_parent"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                app:tabBackground="@drawable/tabselector"-->
-<!--                android:background="@drawable/rounded_white"-->
-<!--                android:textSize="14sp"-->
-<!--                android:textAlignment="center"-->
-<!--                app:layout_constraintStart_toStartOf="parent"-->
-<!--                app:layout_constraintEnd_toEndOf="parent"-->
-<!--                app:layout_constraintTop_toTopOf="parent"-->
-<!--                app:layout_constraintBottom_toTopOf="@+id/viewPagerMain"-->
-<!--                app:tabIndicatorColor="@color/white"-->
-<!--                >-->
-<!--                <com.google.android.material.tabs.TabItem-->
-<!--                    android:id="@+id/tab1"-->
-<!--                    android:layout_width="wrap_content"-->
-<!--                    android:textSize="14sp"-->
-<!--                    android:layout_height="wrap_content"-->
-<!--                    android:text="@string/orders_panel"/>-->
-
-<!--                <com.google.android.material.tabs.TabItem-->
-<!--                    android:id="@+id/tab2"-->
-<!--                    android:layout_width="wrap_content"-->
-<!--                    android:textSize="14sp"-->
-<!--                    android:layout_height="wrap_content"-->
-<!--                    android:text="@string/running_order"/>-->
-
-<!--                <com.google.android.material.tabs.TabItem-->
-<!--                    android:id="@+id/tab3"-->
-<!--                    android:layout_width="wrap_content"-->
-<!--                    android:textSize="14sp"-->
-<!--                    android:layout_height="wrap_content"-->
-<!--                    android:text="@string/map"/>-->
-<!--            </com.google.android.material.tabs.TabLayout>-->
-<!--        -->
-
-<!--            <androidx.viewpager.widget.ViewPager-->
-<!--                android:background="@color/white"-->
-<!--                android:id="@+id/viewPagerMain"-->
-<!--                android:layout_width="match_parent"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"-->
-<!--                app:layout_constraintTop_toBottomOf="parent"/>-->
-
-<!--    </androidx.constraintlayout.widget.ConstraintLayout>-->
 </layout>
