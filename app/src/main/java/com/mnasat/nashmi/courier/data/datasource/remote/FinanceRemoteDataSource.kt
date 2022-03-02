@@ -16,5 +16,4 @@ class FinanceRemoteDataSource(val apiServices: FinanceApiServices) {
         remoteDataLayerOf { apiServices.getCourierRewardProgress() }.run()
 
 
-
 }

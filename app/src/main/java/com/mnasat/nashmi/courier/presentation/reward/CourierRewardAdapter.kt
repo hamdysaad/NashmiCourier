@@ -10,12 +10,13 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItem
+import com.mnasat.nashmi.courier.presentation.models.rewards.CourierRewardItemUiState
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
 import kotlinx.android.synthetic.main.reward_item.view.*
 
 class CourierRewardAdapter(val context:Context) : RecyclerView.Adapter<CourierRewardAdapter.ViewHolder>() {
 
-    var rewardList : List<CourierRewardItem> ?=null
+    var rewardList : List<CourierRewardItemUiState> ?=null
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val view = LayoutInflater.from(context).inflate(R.layout.reward_item,parent,false)
         return ViewHolder(view)
@@ -46,7 +47,7 @@ class CourierRewardAdapter(val context:Context) : RecyclerView.Adapter<CourierRe
         setRewardProgress(holder,rewardItem)
     }
 
-    private fun setRewardProgress(holder: ViewHolder, rewardItem: CourierRewardItem?) {
+    private fun setRewardProgress(holder: ViewHolder, rewardItem: CourierRewardItemUiState?) {
         val anime = ObjectAnimator.ofInt(holder.itemView.orders_progress, "progress", rewardItem?.rewardProgressValue?:0)
         anime.duration = 800
         anime.interpolator =  DecelerateInterpolator()
@@ -58,7 +59,7 @@ class CourierRewardAdapter(val context:Context) : RecyclerView.Adapter<CourierRe
         return rewardList?.size ?: 0
     }
 
-    fun updateData(data : List<CourierRewardItem> ){
+    fun updateData(data : List<CourierRewardItemUiState> ){
         rewardList = data
         notifyDataSetChanged()
     }

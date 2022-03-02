@@ -4,12 +4,14 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.core.view.isVisible
+import androidx.lifecycle.lifecycleScope
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentCourierRewardBinding
-import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItem
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment
+import com.mnasat.nashmi.courier.presentation.models.rewards.CourierRewardItemUiState
 import com.mnasat.nashmi.courier.presentation.utiles.showErrorToast
+import kotlinx.coroutines.flow.collect
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class CourierRewardsFragment : CourierBaseBackFragment<FragmentCourierRewardBinding>() {
@@ -26,11 +28,18 @@ class CourierRewardsFragment : CourierBaseBackFragment<FragmentCourierRewardBind
         observeOnData()
     }
     private fun observeOnData() {
+
+        lifecycleScope.launchWhenStarted {
+            rewardViewModel.rewardListFlowState.collect {
+                bindData(it.data)
+            }
+        }
+
         rewardViewModel.rewardsListLiveData.observe(viewLifecycleOwner,{
             when(it.status){
                 Status.SUCCESS->{
                     hideDialogLoading()
-                    bindData(it.data)
+                //    bindData(it.data)
                     binding.swipeRefreshLayout.isRefreshing  = false
                 }
 
@@ -45,7 +54,7 @@ class CourierRewardsFragment : CourierBaseBackFragment<FragmentCourierRewardBind
         })
     }
 
-    private fun bindData(data: List<CourierRewardItem>?) {
+    private fun bindData(data: List<CourierRewardItemUiState>?) {
         if (data?.isEmpty() == true)
             binding.noRewards.isVisible = true
         else

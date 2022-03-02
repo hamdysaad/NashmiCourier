@@ -1,12 +1,14 @@
 package com.mnasat.nashmi.courier.domain.repositries
 
-import com.mnasat.nashmi.courier.domain.models.responses.*
-import kotlinx.coroutines.Deferred
-import okhttp3.MultipartBody
+import com.mnasat.nashmi.courier.domain.models.responses.GetRewardProgressDto
+import com.mnasat.nashmi.courier.domain.models.responses.GetRewardsListDto
 
 interface FinanceRepository {
 
-    fun getCourierRewards() : Deferred<retrofit2.Response<GetRewardsListResponse?>>
+    suspend fun getCourierRewards(): GetRewardsListDto
 
-    fun getCourierRewardProgress() : Deferred<retrofit2.Response<GetRewardProgressResponse?>>
+    suspend fun getCourierRewardProgress(): GetRewardProgressDto
+
+    suspend fun rewardPopupVisibility(rewardId :String): Boolean
+
 }

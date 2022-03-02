@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.reward
 
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.asLiveData
 import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.DataLayerError
@@ -14,22 +13,20 @@ import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItem
 import com.mnasat.nashmi.courier.domain.models.responses.GetRewardProgressResponse
 import com.mnasat.nashmi.courier.domain.models.responses.GetRewardsListResponse
 import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewardProgress
-import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewards
+import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewardsUseCase
 import com.mnasat.nashmi.courier.presentation.base.BaseViewModel
+import com.mnasat.nashmi.courier.presentation.models.rewards.CourierRewardItemUiState
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
-import com.mnasat.nashmi.courier.presentation.utiles.ORDER_FINISHED
 import com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum
 import com.mnasat.nashmi.courier.presentation.utiles.SingleLiveEvent
 import kotlinx.coroutines.Deferred
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asSharedFlow
-import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import retrofit2.Response
 
 class RewardViewModel(
-    val rewardsUseCase: GetCourierRewards,
+    private val rewardsUseCaseUseCase: GetCourierRewardsUseCase,
     val rewardProgress: GetCourierRewardProgress,
     val signalRService: CourierSignalRService,
     val profile: ProfilePref
@@ -39,7 +36,8 @@ class RewardViewModel(
     val rewardsListLiveData = SingleLiveEvent<Resource<List<CourierRewardItem>>>()
     val rewardProgressLiveData = MutableLiveData<CourierRewardItem>()
 
-//    val rewardListFlowState = MutableStateFlow<Resource<List<CourierRewardItem>>>(Resource.empty())
+    val rewardListFlowState =
+        MutableStateFlow<Resource<List<CourierRewardItemUiState>>>(Resource.empty())
 
     init {
         viewModelScope.launch {
@@ -51,26 +49,30 @@ class RewardViewModel(
     }
 
     fun getRewardsList() {
-        rewardsListLiveData.postValue(Resource.loading(null))
-        object : CallDeferedDataLayer<GetRewardsListResponse?>() {
-            override fun fetchData(): Deferred<Response<GetRewardsListResponse?>> {
-                return rewardsUseCase.invoke()
-            }
+            rewardsUseCaseUseCase.invoke(Dispatchers.IO).onEach {
+                rewardListFlowState.emit(it)
+            }.launchIn(viewModelScope)
 
-            override fun onError(messageError: DataLayerError) {
-                rewardsListLiveData.postValue(Resource.error(null))
-            }
-
-            override fun onFetchSuccess(response: GetRewardsListResponse?) {
-             //   viewModelScope.launch { rewardListFlowState.emit(Resource.success(response?.response)) }
-                setUpUiLogic(response?.response)
-            }
-
-            override fun onFetchErrorFromBody(errorBody: String?): String? {
-                return super.onFetchErrorFromBody(getParsingErrorMessage(errorBody))
-            }
-
-        }
+//        rewardsListLiveData.postValue(Resource.loading(null))
+//        object : CallDeferedDataLayer<GetRewardsListResponse?>() {
+//            override fun fetchData(): Deferred<Response<GetRewardsListResponse?>> {
+//                return rewardsUseCaseUseCase.invoke()
+//            }
+//
+//            override fun onError(messageError: DataLayerError) {
+//                rewardsListLiveData.postValue(Resource.error(null))
+//            }
+//
+//            override fun onFetchSuccess(response: GetRewardsListResponse?) {
+//             //   viewModelScope.launch { rewardListFlowState.emit(Resource.success(response?.response)) }
+//                setUpUiLogic(response?.response)
+//            }
+//
+//            override fun onFetchErrorFromBody(errorBody: String?): String? {
+//                return super.onFetchErrorFromBody(getParsingErrorMessage(errorBody))
+//            }
+//
+//        }
     }
 
 
@@ -115,10 +117,16 @@ class RewardViewModel(
                 rewardsDate?.let { it1 -> DateUtils.extractDateToNewFormatWithoutMilliSecond(it1) }
             if (courierRewardItem.policyTypeId == RewardTypes.WELCOME.value) {
                 if (courierRewardItem.status == RewardStatues.IN_PROGRESS.value)
-                    showNewRewardPopup = UserSettingPrefs.setNewRewardItem(courierRewardItem, profile.getUserInfo().phoneNumber)
+                    showNewRewardPopup = UserSettingPrefs.setNewRewardItem(
+                        courierRewardItem,
+                        profile.getUserInfo().phoneNumber
+                    )
             }
             if (courierRewardItem.status == RewardStatues.ACHIEVED.value)
-                showAchievedRewardPopup = UserSettingPrefs.setNewRewardItem(courierRewardItem,profile.getUserInfo().phoneNumber)
+                showAchievedRewardPopup = UserSettingPrefs.setNewRewardItem(
+                    courierRewardItem,
+                    profile.getUserInfo().phoneNumber
+                )
             statuesText = getRewardStatuesText(courierRewardItem)
             statuesTextColor = checkRewardStatuesColor(courierRewardItem)
         }
