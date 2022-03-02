@@ -564,6 +564,10 @@ Ask the customer to confirm receiving the order</string>
     <string name="payment">Payment</string>
     <string name="your_rate">Your_rating</string>
     <string name="no_rate">No rate</string>
+    <string name="shgardi_driver">Shgardi Driver</string>
+    <string name="driver_rate">Your rating</string>
+    <string name="delivery_address">Delivery Address</string>
+    <string name="shgardi_user">Shgardi User</string>
 
     <string name="unread_inbox_message_format">You have new %1$d message</string>
 </resources>

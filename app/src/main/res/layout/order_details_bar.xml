@@ -12,6 +12,7 @@
             android:id="@+id/iv_back_black"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layoutDirection="ltr"
             android:padding="20dp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"

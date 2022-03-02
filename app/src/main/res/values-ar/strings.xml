@@ -593,6 +593,10 @@
     <string name="payment">الدفع</string>
     <string name="your_rate">تقيمك</string>
     <string name="no_rate">لا يوجد تقيم</string>
+    <string name="shgardi_driver">كابتن شقردي</string>
+    <string name="driver_rate">تقييمك</string>
+    <string name="delivery_address">مكان التوصيل</string>
+    <string name="shgardi_user">اسم العميل</string>
 
     <string name="unread_inbox_message_format">لديك %1$d رسالة جديدة</string>
 </resources>

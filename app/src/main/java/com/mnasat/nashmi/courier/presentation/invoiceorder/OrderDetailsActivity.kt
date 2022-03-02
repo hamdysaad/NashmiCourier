@@ -155,8 +155,9 @@ class OrderDetailsActivity : BaseActivity<ActivityNewInvoiceBinding>() {
 
     private fun setUi() {
         setMarkers()
-        //setPP()
+        setPP()
         setStorePhoto()
+        setDriverPhoto()
         setInvoice()
         //order?.setStatusIcon()
         inflateOrderItems()
@@ -416,16 +417,22 @@ class OrderDetailsActivity : BaseActivity<ActivityNewInvoiceBinding>() {
     }
 
 
-//    private fun setPP() {
-//        if (!order?.buyerInfo?.profilePictureUrl.isNullOrEmpty())
-//            Glide.with(this@OrderDetailsActivity)
-//                .load(imageIdentityURL.plus(order?.buyerInfo?.profilePictureUrl)).into(ivUserPhoto)
-//    }
+    private fun setPP() {
+        if (!order?.buyerInfo?.profilePictureUrl.isNullOrEmpty())
+            Glide.with(this@OrderDetailsActivity)
+                .load(imageIdentityURL.plus(order?.buyerInfo?.profilePictureUrl)).into(iv_user_photo)
+    }
 
     private fun setStorePhoto() {
         if (!order?.storeInfo?.profilePictureUrl.isNullOrEmpty())
             Glide.with(this@OrderDetailsActivity)
                 .load(imageIdentityURL.plus(order?.storeInfo?.profilePictureUrl)).into(iv_storePhoto)
+    }
+
+    private fun setDriverPhoto() {
+        if (!order?.driverInfo?.profilePictureUrl.isNullOrEmpty())
+            Glide.with(this@OrderDetailsActivity)
+                .load(imageIdentityURL.plus(order?.driverInfo?.profilePictureUrl)).into(iv_driver_photo)
     }
 
     private fun setInvoice() {

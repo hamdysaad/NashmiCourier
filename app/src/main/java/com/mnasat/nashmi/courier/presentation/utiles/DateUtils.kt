@@ -50,13 +50,13 @@ object DateUtils {
 //    + ", " + dateDay
     }
 
-    // time only
+
     fun String.toTimeDate(): String {
         val splitDateArr = this.split("+")
         val dateDay = extractDate(splitDateArr[0])
         return convertDateToHour(splitDateArr[0]) + ", " + dateDay
     }
-
+    // time only
     fun String.toTime(): String {
         val splitDateArr = this.split("+")
         return convertDateToHour(splitDateArr[0])
