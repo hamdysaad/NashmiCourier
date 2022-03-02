@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="dateUiState"
+            type="com.mnasat.nashmi.courier.presentation.orders.orders_history.ui_state.DateOrderHistoryItemUiState" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <View
+            android:id="@+id/v1"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_marginStart="30dp"
+            android:layout_marginEnd="20dp"
+            android:background="@color/platinum"
+            app:layout_constraintBottom_toBottomOf="@id/tv_order_dates"
+            app:layout_constraintEnd_toStartOf="@+id/tv_order_dates"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/tv_order_dates" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tv_order_dates"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@{dateUiState.id}"
+            android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+            android:textColor="@color/black"
+            app:layout_constraintEnd_toStartOf="@+id/v2"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toEndOf="@+id/v1"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="January 31, 2022" />
+
+        <View
+            android:id="@+id/v2"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="30dp"
+            android:background="@color/platinum"
+            app:layout_constraintBottom_toBottomOf="@id/tv_order_dates"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toEndOf="@+id/tv_order_dates"
+            app:layout_constraintTop_toTopOf="@id/tv_order_dates" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

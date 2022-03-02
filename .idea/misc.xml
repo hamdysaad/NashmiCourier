@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DesignSurface">
+    <option name="filePathToZoomLevelMap">
+      <map>
+        <entry key="../../.gradle/caches/transforms-2/files-2.1/7aee7d02778a591ab0cc15349966b6ab/jetified-shgardibase-v5.6.6-dev/res/drawable/circle_yellow_strok.xml" value="0.26" />
+        <entry key="../../.gradle/caches/transforms-2/files-2.1/b210a83fca753a6c5e9d8eee4e7293b2/jetified-shgardibase-v5.6.8/res/layout/default_empty_data_layout.xml" value="0.34322916666666664" />
+        <entry key="../../.gradle/caches/transforms-2/files-2.1/e714715379eec237fb7fbe29bc1c3d0c/jetified-intercom-sdk-base-10.6.0/res/drawable/intercom_solid_circle.xml" value="0.26" />
+        <entry key="../../.gradle/caches/transforms-2/files-2.1/e714715379eec237fb7fbe29bc1c3d0c/jetified-intercom-sdk-base-10.6.0/res/layout/intercom_empty_screen.xml" value="0.34322916666666664" />
+        <entry key="app/src/main/res/drawable/bottom_cornered_grey.xml" value="0.345" />
+        <entry key="app/src/main/res/drawable/calendar.xml" value="0.345" />
+        <entry key="app/src/main/res/drawable/circle_bg.xml" value="0.26" />
+        <entry key="app/src/main/res/drawable/circle_reward_progress_back.xml" value="0.26" />
+        <entry key="app/src/main/res/drawable/circle_segment.xml" value="0.14" />
+        <entry key="app/src/main/res/drawable/date_rounded_darkpink_corners.xml" value="0.345" />
+        <entry key="app/src/main/res/drawable/group_24392.xml" value="0.298" />
+        <entry key="app/src/main/res/drawable/ic_check.xml" value="0.345" />
+        <entry key="app/src/main/res/drawable/ic_circle_segment.xml" value="0.345" />
+        <entry key="app/src/main/res/drawable/icon_ionic_md_time.xml" value="0.345" />
+        <entry key="app/src/main/res/drawable/line.xml" value="0.345" />
+        <entry key="app/src/main/res/drawable/line_dash.xml" value="0.345" />
+        <entry key="app/src/main/res/drawable/line_drawable.xml" value="0.345" />
+        <entry key="app/src/main/res/drawable/my_orders_cell_darkpink_bg.xml" value="0.345" />
+        <entry key="app/src/main/res/drawable/normal_order_type_back_partner.xml" value="0.345" />
+        <entry key="app/src/main/res/drawable/oval.xml" value="0.345" />
+        <entry key="app/src/main/res/drawable/oval_dark.xml" value="0.345" />
+        <entry key="app/src/main/res/drawable/reward_progress_back.xml" value="0.345" />
+        <entry key="app/src/main/res/drawable/reward_valid_price.xml" value="0.345" />
+        <entry key="app/src/main/res/drawable/right_arrow.xml" value="0.345" />
+        <entry key="app/src/main/res/drawable/tick_square.xml" value="0.345" />
+        <entry key="app/src/main/res/drawable/top_cornered_white.xml" value="0.345" />
+        <entry key="app/src/main/res/layout/activity_order_details_running.xml" value="0.34322916666666664" />
+        <entry key="app/src/main/res/layout/empty_orders.xml" value="0.34322916666666664" />
+        <entry key="app/src/main/res/layout/fragment_courier_reward.xml" value="0.34322916666666664" />
+        <entry key="app/src/main/res/layout/fragment_my_orders.xml" value="0.34322916666666664" />
+        <entry key="app/src/main/res/layout/fragment_order_panel.xml" value="0.33" />
+        <entry key="app/src/main/res/layout/fragment_running_orders.xml" value="0.34322916666666664" />
+        <entry key="app/src/main/res/layout/fragment_side_menu.xml" value="0.34322916666666664" />
+        <entry key="app/src/main/res/layout/item_queue_order.xml" value="0.34322916666666664" />
+        <entry key="app/src/main/res/layout/item_reward_segment.xml" value="0.67" />
+        <entry key="app/src/main/res/layout/item_running_oder.xml" value="0.34322916666666664" />
+        <entry key="app/src/main/res/layout/layout_recycler_order_details.xml" value="0.34322916666666664" />
+        <entry key="app/src/main/res/layout/main_reward_item.xml" value="0.5" />
+        <entry key="app/src/main/res/layout/my_orders_list_item.xml" value="0.34322916666666664" />
+        <entry key="app/src/main/res/layout/my_orders_list_item_date.xml" value="0.34322916666666664" />
+        <entry key="app/src/main/res/layout/my_orders_list_item_details.xml" value="0.5" />
+        <entry key="app/src/main/res/layout/order_process_details.xml" value="0.34322916666666664" />
+        <entry key="app/src/main/res/layout/reward_item.xml" value="0.5" />
+        <entry key="app/src/main/res/layout/side_menu_items.xml" value="0.34322916666666664" />
+        <entry key="app/src/main/res/menu/activity_main_drawer.xml" value="0.16875" />
+      </map>
+    </option>
+  </component>
+  <component name="ExternalStorageConfigurationManager" enabled="true" />
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_11" default="true" project-jdk-name="11" project-jdk-type="JavaSDK" />
+</project>

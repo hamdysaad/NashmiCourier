@@ -1,11 +1,14 @@
 package com.mnasat.nashmi.courier.presentation.reward
 
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.asLiveData
+import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.DataLayerError
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLayer
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.data.local.prefrences.UserSettingPrefs
 import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItem
 import com.mnasat.nashmi.courier.domain.models.responses.GetRewardProgressResponse
@@ -14,19 +17,38 @@ import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewardProgres
 import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewards
 import com.mnasat.nashmi.courier.presentation.base.BaseViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
+import com.mnasat.nashmi.courier.presentation.utiles.ORDER_FINISHED
+import com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum
 import com.mnasat.nashmi.courier.presentation.utiles.SingleLiveEvent
 import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.launch
 import retrofit2.Response
 
 class RewardViewModel(
     val rewardsUseCase: GetCourierRewards,
     val rewardProgress: GetCourierRewardProgress,
-    val profile : ProfilePref
+    val signalRService: CourierSignalRService,
+    val profile: ProfilePref
 ) : BaseViewModel() {
 
 
     val rewardsListLiveData = SingleLiveEvent<Resource<List<CourierRewardItem>>>()
     val rewardProgressLiveData = MutableLiveData<CourierRewardItem>()
+
+//    val rewardListFlowState = MutableStateFlow<Resource<List<CourierRewardItem>>>(Resource.empty())
+
+    init {
+        viewModelScope.launch {
+            signalRService.orderStatusUpdated.asSharedFlow().collect {
+                if (it.data?.orderStatus == OrderStateEnum.DELIVERED.status)
+                    getRewardProgress()
+            }
+        }
+    }
 
     fun getRewardsList() {
         rewardsListLiveData.postValue(Resource.loading(null))
@@ -35,11 +57,12 @@ class RewardViewModel(
                 return rewardsUseCase.invoke()
             }
 
-            override fun onError(messageError: DataLayerError?) {
+            override fun onError(messageError: DataLayerError) {
                 rewardsListLiveData.postValue(Resource.error(null))
             }
 
             override fun onFetchSuccess(response: GetRewardsListResponse?) {
+             //   viewModelScope.launch { rewardListFlowState.emit(Resource.success(response?.response)) }
                 setUpUiLogic(response?.response)
             }
 
@@ -57,7 +80,7 @@ class RewardViewModel(
                 return rewardProgress.invoke()
             }
 
-            override fun onError(messageError: DataLayerError?) {
+            override fun onError(messageError: DataLayerError) {
                 rewardsListLiveData.postValue(Resource.error(null))
             }
 

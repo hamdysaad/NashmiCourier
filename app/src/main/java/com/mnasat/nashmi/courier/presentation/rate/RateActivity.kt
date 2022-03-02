@@ -34,6 +34,7 @@ open class RateActivity : CourierAppBaseActivity<ActivityRateBinding>() {
 
         getPassedArgs()
 
+
         addListeners()
 
         addObservers()
@@ -43,9 +44,9 @@ open class RateActivity : CourierAppBaseActivity<ActivityRateBinding>() {
     }
 
     private fun addObservers() {
-        mainActivityViewModel.rateStatusCode.observe(this, {
+        mainActivityViewModel.rateStatusCode.observe(this) {
             finishRate()
-        })
+        }
     }
 
     private fun setInfo() {

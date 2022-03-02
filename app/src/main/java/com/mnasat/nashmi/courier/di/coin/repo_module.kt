@@ -2,6 +2,8 @@ package com.mnasat.nashmi.courier.di.coin
 
 
 import com.mnasat.nashmi.courier.clean.data.repositories.OrderProcessRepoImpl
+import com.mnasat.nashmi.courier.data.orders.OrdersRepository
+import com.mnasat.nashmi.courier.data.orders.OrdersRepositoryImpl
 import com.mnasat.nashmi.courier.data.remote.repositries.CourierProfileDataRepository
 import com.mnasat.nashmi.courier.data.remote.repositries.OrdersDataRepository
 import com.mnasat.nashmi.courier.data.source.repositries.*
@@ -38,5 +40,8 @@ val repoModule = module {
     }
     single { OrdersDataRepository(get()) }
     single { CourierProfileDataRepository(get()) }
+    factory<OrdersRepository> {
+        return@factory OrdersRepositoryImpl(get())
+    }
 
 }

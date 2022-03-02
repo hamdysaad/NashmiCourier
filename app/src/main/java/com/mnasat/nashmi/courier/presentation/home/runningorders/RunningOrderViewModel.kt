@@ -75,11 +75,7 @@ class RunningOrderViewModel(
                         //Handle Selected tab
                         val it = runningOrdersLiveData.value?.data ?: emptyList()
                         if (it.isNullOrEmpty()) {
-                            if (getAppLanguage() == "en-US") {
-                                setSelectedPosition(0)
-                            } else {
-                                setSelectedPosition(2)
-                            }
+                            setSelectedPosition(0)
                         } else
                             setSelectedPosition(1)
                     }

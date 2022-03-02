@@ -18,8 +18,8 @@ android {
         applicationId "com.mnasat.nashmi.courier"
         minSdkVersion 21
         targetSdkVersion 30
-        versionCode  30// 1002
-        versionName  "2.42" // 3.66
+        versionCode  30
+        versionName  "2.46"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
@@ -304,7 +304,7 @@ dependencies {
     implementation 'com.jakewharton.timber:timber:4.7.1'
 
     //base
-    def coreModule = "com.github.shgardi:shgardibase:v5.6.8"
+    def coreModule = "com.github.Shgardi:ShgardiBase:5.6.21"
     implementation "$coreModule"
 
     //multidex
@@ -335,6 +335,9 @@ dependencies {
 
     //intercom
     implementation 'io.intercom.android:intercom-sdk-base:10.6.0'
+
+    //viewpager2
+    implementation("com.google.android.material:material:1.1.0-beta01")
 
 }
 
