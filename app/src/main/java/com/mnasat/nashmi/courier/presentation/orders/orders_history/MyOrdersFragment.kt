@@ -86,7 +86,6 @@ class MyOrdersFragment : CourierBaseBackFragment<FragmentMyOrdersBinding>(), OnO
             }
         }
 
-
         lifecycleScope.launchWhenResumed {
             viewModel.ordersHistory.collect {
                 myOrdersAdapter?.submitData(it)

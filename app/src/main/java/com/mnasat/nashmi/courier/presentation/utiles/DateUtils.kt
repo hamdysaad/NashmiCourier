@@ -92,7 +92,7 @@ object DateUtils {
         var spf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale("en"))
         spf.timeZone = TimeZone.getTimeZone("UTC")
         val newDate = spf.parse(date)
-        spf = SimpleDateFormat("MMM dd , yyyy", Locale("en"))
+        spf = SimpleDateFormat("MMM dd , yyyy HH:mm", Locale("en"))
         spf.timeZone = TimeZone.getDefault()
         date = spf.format(newDate)
         return date

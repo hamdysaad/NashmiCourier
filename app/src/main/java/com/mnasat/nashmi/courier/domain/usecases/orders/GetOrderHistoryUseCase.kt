@@ -31,18 +31,18 @@ class GetOrderHistoryUseCase(private val repoistory: OrdersRepository) {
                         val response = repoistory.getOrdersHistory(PageIndex, PageSize)
                         val items = mutableListOf<OrderHistoryItemUiState>()
                         val data = response.data
-                        if (data.isNullOrEmpty() && PageIndex == 1) {
-                            items.add(EmptyOrderHistoryItemUiState())
-                            return items
-                        }
+//                        if (data.isNullOrEmpty() && PageIndex == 1) {
+//                            items.add(EmptyOrderHistoryItemUiState())
+//                            return items
+//                        }
 
                         //group by date
                         data?.groupBy { it.createdAt }
                             ?.forEach {
 
                                 //Add Date item
-                                it.key?.let { it1 -> DateOrderHistoryItemUiState(it1) }
-                                    ?.let { it2 -> items.add(it2) }
+//                                it.key?.let { it1 -> DateOrderHistoryItemUiState(it1) }
+//                                    ?.let { it2 -> items.add(it2) }
 
                                 //add items
                                 items.addAll(it.value.map { DataOrderHistoryItemUiState(it) })

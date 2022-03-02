@@ -30,7 +30,7 @@ class DataOrderHistoryItemUiState(private val item: OrderHistoryApiModel?) :
         return item?.orderNumber ?: ""
     }
 
-    fun getOrderTime() = DateUtils.convertTo24TimeFormat(item?.createdAt ?: "")
+    fun getOrderTime() = DateUtils.convertDateWithDayName(item?.createdAt ?: "")
     fun getPickUpDetails(): String = item?.pickupDetails ?: ""
     fun getDropOffDetails(): String = item?.dropOffAddress ?: ""
     fun getFinalTotal(): String = item?.finalTotal.toString()
@@ -62,7 +62,7 @@ class DataOrderHistoryItemUiState(private val item: OrderHistoryApiModel?) :
         ORDER_CANCELLED_BY_SUPPORT ->
             context.getString(R.string.order_cancelled_by_support)
         else ->
-            ""
+            context.getString(R.string.order_cancelled)
     }
 
     fun orderTheme(binding: MyOrdersListItemDetailsBinding?, context: Context) {
@@ -79,9 +79,5 @@ class DataOrderHistoryItemUiState(private val item: OrderHistoryApiModel?) :
 
 
     }
-
-//    fun orderTypeBackground(): Int = OrderTypeTheme(item?.orderType ?: OrderType.FOOD).backGround
-//    fun orderTypeText(): Int = OrderTypeTheme(item?.orderType ?: OrderType.FOOD).stringText
-//    fun orderTypeDrawable(): Int = OrderTypeTheme(item?.orderType ?: OrderType.FOOD).drawableStart
 
 }
