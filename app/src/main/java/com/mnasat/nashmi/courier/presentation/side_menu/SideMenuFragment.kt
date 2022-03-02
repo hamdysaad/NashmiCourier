@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.side_menu
 
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
@@ -24,6 +23,7 @@ import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
 import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
+import com.mnasat.nashmi.courier.presentation.generalwebview.PouchActivity
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
@@ -208,8 +208,11 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
                 sideContact.isVisible = config.hotlineAppearance
                 tvContact.isVisible = config.hotlineAppearance
 
+                // shgardi pouch visibility
+                clPouch.isVisible = config.isPouchEnabled
             }
         }
+
 
 
         if (isFinanceCollapsed.not()) {
@@ -279,15 +282,12 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         }
 
         // shgardi pouch
-        if(isPouchVisible.not()){
-            binding.flFrag.clPouch.visibility = View.GONE
-        }else{
             binding.flFrag.clPouch.setOnClickListener {
                 ClickUtills.canClick {
-                    openWebViewPouchActivity(VIDEO_SHGARDI_POUCH, getString(R.string.pouch), requireActivity())
+                    //openWebViewPouchActivity(VIDEO_SHGARDI_POUCH, getString(R.string.pouch), requireActivity())
+                    startActivity(Intent(activity, PouchActivity::class.java))
                 }
             }
-        }
 
 
         binding.flFrag.tvSideSupportt.setOnClickListener {

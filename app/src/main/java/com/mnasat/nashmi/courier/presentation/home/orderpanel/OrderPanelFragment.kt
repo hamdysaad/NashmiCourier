@@ -2,10 +2,7 @@ package com.mnasat.nashmi.courier.presentation.home.orderpanel
 
 
 import android.animation.ObjectAnimator
-import android.content.BroadcastReceiver
 import android.content.Context
-import android.content.Intent
-import android.content.IntentFilter
 import android.location.Location
 import android.os.Bundle
 import android.view.View
@@ -33,7 +30,6 @@ import com.mnasat.nashmi.courier.presentation.reward.RewardFoundDialog
 import com.mnasat.nashmi.courier.presentation.reward.RewardViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
 import com.mnasat.nashmi.courier.presentation.utiles.ListItemsUtils
-import com.mnasat.nashmi.courier.presentation.utiles.ORDER_FINISHED
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.HIGHEST_PRICE
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.NEARBY
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
@@ -275,39 +271,25 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
     }
 
     private fun bindRewardProgress(progress: CourierRewardItem?) {
-        binding.rewardItem.rewardCompletedOrders.text = String.format(
-            context?.getString(R.string.completed_reward_order_progress)!!,
-            progress?.achievedOrderCount,
-            progress?.orderCountPerDay
-        )
-        binding.rewardItem.rewardPrice.text =
-            progress?.amount.toString().plus(" ").plus(requireContext().getString(R.string.sar))
-        binding.rewardItem.rewardTime.text = DateUtils.getReminderTime(
-            progress?.rewardsDate,
-            requireContext(),
-            progress?.policyTypeId
-        )
-        binding.rewardItem.tvTitle.text =
-            getString(progress?.rewardTitleText ?: R.string.welcome_reward)
-        val anime = ObjectAnimator.ofInt(
-            binding.rewardItem.rewardProgress,
-            "progress",
-            progress?.rewardProgressValue ?: 0
-        )
+        binding.rewardItem.rewardCompletedOrders.text = String.format(context?.getString(R.string.completed_reward_order_progress)!!,progress?.achievedOrderCount,progress?.orderCountPerDay)
+        binding.rewardItem.rewardPrice.text = progress?.amount.toString().plus(" ").plus(requireContext().getString(R.string.sar))
+        binding.rewardItem.rewardTime.text = DateUtils.getReminderTime(progress?.rewardsDate,requireContext(),progress?.policyTypeId)
+        binding.rewardItem.tvTitle.text =  getString(progress?.rewardTitleText ?: R.string.welcome_reward)
+        val anime = ObjectAnimator.ofInt(binding.rewardItem.rewardProgress, "progress", progress?.rewardProgressValue?:0)
         anime.duration = 800
         anime.interpolator = DecelerateInterpolator()
         anime.start()
 
 
         // check popup
-        if (progress?.showAchievedRewardPopup == true) {
-            RewardCompleteDialog.showDialog(requireContext(), progress)
-            progress.showAchievedRewardPopup = false
-        }
-        if (progress?.showNewRewardPopup == true) {
-            RewardFoundDialog.showDialog(requireContext(), progress)
-            progress.showAchievedRewardPopup = false
-        }
+         if (progress?.showAchievedRewardPopup == true)
+         {    RewardCompleteDialog.showDialog(requireContext(),progress)
+             progress.showAchievedRewardPopup = false
+         }
+         if (progress?.showNewRewardPopup == true) {
+             RewardFoundDialog.showDialog(requireContext(), progress)
+             progress.showNewRewardPopup = false
+         }
     }
 
     private fun hideSwipeToRefresh() {
@@ -410,34 +392,4 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         binding.toggleSwitch.isEnabled = false
     }
 
-    override fun onResume() {
-        super.onResume()
-        registerOnOrderFinished(true)
-    }
-
-    override fun onDestroyView() {
-        super.onDestroyView()
-        registerOnOrderFinished(false)
-    }
-
-    private fun registerOnOrderFinished(b: Boolean) {
-        try {
-            if (b)
-                context?.registerReceiver(
-                    orderFinishBroadCastReceiver,
-                    IntentFilter(ORDER_FINISHED)
-                )
-            else
-                context?.unregisterReceiver(orderFinishBroadCastReceiver)
-        } catch (ex: Exception) {
-        }
-    }
-
-    private val orderFinishBroadCastReceiver = object : BroadcastReceiver() {
-        override fun onReceive(context: Context?, intent: Intent?) {
-            rewardViewModel.getRewardProgress()
-            refresh()
-
-        }
-    }
 }
