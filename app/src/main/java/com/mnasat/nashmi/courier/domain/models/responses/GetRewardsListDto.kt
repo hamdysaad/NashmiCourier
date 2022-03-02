@@ -8,6 +8,11 @@ class GetRewardsListDto(
 ) : AppBaseResponse()
 
 
+class GetRewardProgressDto(
+    val response: CourierRewardItemDto
+) : AppBaseResponse()
+
+
 data class CourierRewardItemDto(
 
     @SerializedName("id") var id: String? = null,
@@ -18,17 +23,4 @@ data class CourierRewardItemDto(
     @SerializedName("policyTypeId") var policyTypeId: Int? = null,
     @SerializedName("status") var status: Int? = null,
     @SerializedName("validPeriod") var validPeriod: Int? = null,
-    var backGroundColor: Int? = null,
-    var rewardTitleText: Int? = null,
-    var rewardFormattedDate: String? = null,
-    var rewardProgressValue: Int? = null,
-    var rewardReminderTime: String? = null,
-    var progressPercentage: Int? = null,
-    var showAchievedRewardPopup: Boolean? = false,
-    var showTranslatedRewardPopup: Boolean? = false,
-    var showNewRewardPopup: Boolean? = false,
-    var statuesText : Int?=null,
-    var statuesTextColor : Int?=null
-
-
 )
