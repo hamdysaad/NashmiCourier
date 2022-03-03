@@ -45,7 +45,7 @@ class BankAccountViewModel(private val bankAccountRepo: BankAccountRepo) : ViewM
                 return bankAccountRepo.createBankAccountAsync(request)
             }
 
-            override fun onError(messageError: DataLayerError?) {
+            override fun onError(messageError: DataLayerError) {
             }
 
             override fun onFetchSuccess(response: CreateBankAccountResponse?) {

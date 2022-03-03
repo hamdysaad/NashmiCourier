@@ -12,10 +12,15 @@ const val TRANSFER_FAILED = "TRANSFER_FAILED"
 
 const val VIDEO_TUTORIAL_URL = "https://www.youtube.com/embed/YzusXluClvo?rel=0"
 const val VIDEO_OPEN_AHLY_BANK_ACCOUNT_TUTORIAL = "https://www.youtube.com/embed/Kk5BpF3n5H0"
-const val CREATE_AHLY_BANK_ACCOUNT_ONLINE = "https://new.alahlionline.com/account-opening/#/registration/onlineAccountOpening-personal"
+const val CREATE_AHLY_BANK_ACCOUNT_ONLINE =
+    "https://new.alahlionline.com/account-opening/#/registration/onlineAccountOpening-personal"
 
 const val APPLY_TAWAKKALNA_URL = "https://permit.shgardi.app/"
 
+//shgardi pouch
+const val VIDEO_SHGARDI_POUCH = "http://www.youtube.com/embed/WJQxHtcNVv4"
+const val OPEN_EN_APPLY_POUCH = "https://web-dev.shgardi.app/en/DriverboutchRequest"
+const val OPEN_AR_APPLY_POUCH = "https://web-dev.shgardi.app/ar/driverboutchrequest"
 
 const val BANK_ALAHLI_BETA = "00612720-ca7f-4f25-974e-c4e86a27de95"
 const val BANK_ALAHLI_ALPHA = "047a9707-8bd5-40ad-be8d-0ca5263609d1"
@@ -35,7 +40,8 @@ val BANK_ALAHLI_ID = when (com.mnasat.nashmi.courier.BuildConfig.QA) {
 
 
 val customCountryCodes = if (com.mnasat.nashmi.courier.BuildConfig.QA !in listOf(0, 1)
-        && com.mnasat.nashmi.courier.BuildConfig.BUILD_TYPE != "debug") "SA" else "SA,EG"
+    && com.mnasat.nashmi.courier.BuildConfig.BUILD_TYPE != "debug"
+) "SA" else "SA,EG"
 
 
 //const val BANK_ALAHLI_ID = "047a9707-8bd5-40ad-be8d-0ca5263609d1" // live
@@ -55,6 +61,7 @@ const val PHOTO_VIEW: Int = 2103
 const val TIMEOUT = 9000L
 const val ARABIC_SAUDIA = "ar-SA"
 const val ENGLISH_US = "en-US"
+
 //intercom
 const val ARABIC = "ar"
 
@@ -231,3 +238,16 @@ val ORDER_FINISHED: String = "ORDER_FINISHED"
 
 
 const val NOTIFICATION_ACTIVITY_REQUEST_CODE = 9999
+
+// Order status
+const val ORDER_SUBMITTED = 1
+const val ORDER_ASSIGNING = 2
+const val ORDER_ACCEPTED = 3
+const val ORDER_PICKING_UP = 4
+const val ORDER_DELIVERING = 5
+const val ORDER_DELIVERED = 6
+const val ORDER_STATUS_CANCELLED = 7
+const val ORDER_CANCELLED_BY_SYSTEM = 8
+const val ORDER_CANCELLED_BY_SUPPORT = 9
+const val EXTRA_FEES = 3
+const val ORDER_PACKAGE = 2

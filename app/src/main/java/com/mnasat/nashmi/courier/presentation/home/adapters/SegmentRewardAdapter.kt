@@ -10,16 +10,21 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ItemRewardSegmentBinding
-import com.mnasat.nashmi.courier.domain.models.segment_reward.SegmentReward
-import com.mnasat.nashmi.courier.presentation.home.viewModels.ItemSegmentRewardViewModel
+import com.mnasat.nashmi.courier.presentation.models.rewards.RewardSegmentUiState
 
 class SegmentRewardAdapter : RecyclerView.Adapter<SegmentRewardAdapter.ViewHolder>() {
-    private val differCallback = object : DiffUtil.ItemCallback<SegmentReward>() {
-        override fun areItemsTheSame(oldItem: SegmentReward, newItem: SegmentReward): Boolean {
-            return oldItem.order_count == newItem.order_count
+    private val differCallback = object : DiffUtil.ItemCallback<RewardSegmentUiState>() {
+        override fun areItemsTheSame(
+            oldItem: RewardSegmentUiState,
+            newItem: RewardSegmentUiState
+        ): Boolean {
+            return oldItem.amount == newItem.amount
         }
 
-        override fun areContentsTheSame(oldItem: SegmentReward, newItem: SegmentReward): Boolean {
+        override fun areContentsTheSame(
+            oldItem: RewardSegmentUiState,
+            newItem: RewardSegmentUiState
+        ): Boolean {
             return oldItem == newItem
         }
     }
@@ -32,14 +37,12 @@ class SegmentRewardAdapter : RecyclerView.Adapter<SegmentRewardAdapter.ViewHolde
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val data = differ.currentList[position]
-        Log.e("onBindViewHolder", "onBindViewHolder: " + data.order_count)
-        val itemViewModel = ItemSegmentRewardViewModel(data)
-        holder.setViewModel(itemViewModel)
+        Log.e("onBindViewHolder", "onBindViewHolder: " + data.orderCount)
+        holder.setUiModel(data)
 
     }
 
     override fun getItemCount(): Int {
-        Log.e("getItemCount", "getItemCount: "+differ.currentList.size)
         return differ.currentList.size
     }
 
@@ -69,8 +72,8 @@ class SegmentRewardAdapter : RecyclerView.Adapter<SegmentRewardAdapter.ViewHolde
             itemLayoutBinding.unbind()
         }
 
-        fun setViewModel(itemViewModel: ItemSegmentRewardViewModel) {
-            itemLayoutBinding.itemViewModel = itemViewModel
+        fun setUiModel(rewardSegmentUiState: RewardSegmentUiState) {
+            itemLayoutBinding.itemUiModel = rewardSegmentUiState
         }
     }
 

@@ -49,7 +49,7 @@
     <string name="not_connected">غير متصل</string>
     <!--    <string name="km">Km</string>-->
 
-    <string name="menu_my_orders">طلباتي</string>
+    <string name="menu_my_orders">سجل طلباتي</string>
     <string name="menu_settings">الاعدادات</string>
 
     <string name="hello_blank_fragment">Hello blank fragment</string>
@@ -64,7 +64,7 @@
     <string name="server_error">حدث خطا ما</string>
     <string name="something_went_wrong">حدث خطا ما</string>
     <string name="settings">الأعدادات</string>
-    <string name="my_orders">طلباتى</string>
+    <string name="my_orders">سجل طلباتى</string>
     <string name="personal_profile">الملف الشخصى</string>
     <string name="accept">قبول</string>
     <string name="reject">رفض</string>
@@ -94,7 +94,7 @@
     <string name="please_update">توجد نسخة جديدة للتطبيق , من فضلك قم بتحديث التطبيق عن طريق زيارتك لمتجر التطبيقات</string>
     <string name="update_btn">تحديث</string>
     <string name="region">المنطقه</string>
-    <string name="account_suspended">الحساب معلق</string>
+    <string name="account_suspended">الحساب مغلق</string>
     <string name="suspended">معلق</string>
     <string name="make_sure_account_is_activated">تأكد من تفعيل الحساب</string>
     <string name="retry">اعادة المحاولة</string>
@@ -467,7 +467,6 @@
     <string name="final_withdrawal_amount">اجمالي قيمة السحب من المحفظة</string>
     <string name="stc_wallet_no">رقم محفظة stc</string>
     <string name="confirm_withdrawal">تأكيد السحب</string>
-    <string name="there_are_no_notification">لا يوجد اشعارات</string>
     <string name="how_open_bank_account"> طريقة فتح حساب في البنك الأهلي  </string>
     <string name="open_bank_account"> فتح حساب في البنك الأهلي</string>
     <string name="excellent">ممتاز</string>
@@ -585,10 +584,16 @@
     <string name="welcome_to">مرحبا بك في</string>
     <string name="shgardi_welcome_reward">(مكافأة ترحيب شقردي)</string>
     <string name="wallet_range">الرجاء إدخال قيمة المبلغ بين %1$s إلى  %2$s ريال سعودي</string>
+    <string name="pouch">شنطة شقردي</string>
+    <string name="apply">قدم هنا</string>
+    <string name="apply_pouch">تقدم لطلب الحقيبه</string>
     <string name="no_reward_found">لا يوجد اي مكافأت لديك</string>
     <string name="wallet_charge_hint">أو أدخل قيمة جديدة </string>
     <string name="achieved_money">حققت</string>
     <string name="active_rewards">المكافأة النشطة</string>
     <string name="previous_reward">المكافأة السابقة</string>
-
+    <string name="your_rate">تقيمك</string>
+    <string name="no_rate">لا يوجد تقيم</string>
+    <string name="unread_inbox_message_format">لديك %1$d رسالة جديدة</string>
+    <string name="slash">/</string>
 </resources>

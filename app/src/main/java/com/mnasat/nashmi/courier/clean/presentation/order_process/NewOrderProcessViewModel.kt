@@ -122,7 +122,9 @@ class NewOrderProcessViewModel(
 
             return@Observer
         }
-
+//        viewModelScope.launch {
+//        courierSignalRService.orderStatusUpdated.emit(it)
+//        }
         handleOrderStatusUpdateSuccess()
 
     }
