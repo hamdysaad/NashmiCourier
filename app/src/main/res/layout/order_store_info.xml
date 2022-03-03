@@ -14,7 +14,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="5dp"
+        android:background="@color/white"
         android:paddingBottom="10dp">
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -23,7 +23,7 @@
             android:layout_height="wrap_content"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            android:layout_marginStart="@dimen/_35sdp">
+            android:layout_marginStart="@dimen/_25sdp">
 
             <TextView
                 android:id="@+id/tv_order_date"
@@ -42,10 +42,12 @@
                 app:layout_constraintTop_toBottomOf="@+id/tv_order_date"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                android:text="2020-2-13"
+                android:layout_marginEnd="8dp"
+                android:text="@{order.createdAtDate}"
+                tools:text="2020-2-13"
                 android:textColor="@color/black"
                 android:textStyle="bold"
-                android:textSize="12sp"/>
+                android:textSize="15sp"/>
 
             <View
                 android:layout_width="1dp"
@@ -83,11 +85,12 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/tv_order_time"
-                android:text="4:00 pm"
+                android:text="@{order.createdAtTime}"
+                tools:text="4:00 pm"
                 android:textAlignment="center"
                 android:textColor="@color/black"
                 android:textStyle="bold"
-                android:textSize="12sp"/>
+                android:textSize="15sp"/>
 
             <View
                 android:layout_width="1dp"
@@ -130,7 +133,7 @@
                 android:textAlignment="center"
                 android:textColor="@color/black"
                 android:textStyle="bold"
-                android:textSize="12sp"/>
+                android:textSize="15sp"/>
 
             <View
                 android:layout_width="1dp"
@@ -173,7 +176,7 @@
                 android:textAlignment="center"
                 android:textColor="@color/black"
                 android:textStyle="bold"
-                android:textSize="12sp"/>
+                android:textSize="15sp"/>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 

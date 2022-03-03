@@ -563,6 +563,10 @@ Ask the customer to confirm receiving the order</string>
     <string name="wallet_charge_hint">or enter new amount </string>
     <string name="time">Time</string>
     <string name="payment">Payment</string>
+    <string name="shgardi_driver">Shgardi Driver</string>
+    <string name="driver_rate">Your rating</string>
+    <string name="delivery_address">Delivery Address</string>
+    <string name="shgardi_user">Shgardi User</string>
 
 </resources>
 

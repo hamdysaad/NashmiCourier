@@ -592,5 +592,9 @@
     <string name="wallet_charge_hint">أو أدخل قيمة جديدة </string>
     <string name="time">الوقت</string>
     <string name="payment">الدفع</string>
+    <string name="shgardi_driver">كابتن شقردي</string>
+    <string name="driver_rate">تقييمك</string>
+    <string name="delivery_address">مكان التوصيل</string>
+    <string name="shgardi_user">اسم العميل</string>
 
 </resources>

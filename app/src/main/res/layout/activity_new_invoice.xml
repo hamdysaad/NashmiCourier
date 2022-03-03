@@ -51,7 +51,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:layout_marginBottom="25dp"
-                        android:background="@drawable/close_order_bg"
+                        android:background="@color/grey_200"
                         android:elevation="10dp"
                         android:paddingBottom="30dp"
                         app:layout_constraintBottom_toBottomOf="parent"
@@ -85,14 +85,15 @@
                             android:id="@+id/storeContainer"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:background="@color/white"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toBottomOf="@+id/order_details_tool_bar">
 
                             <de.hdodenhof.circleimageview.CircleImageView
                                 android:id="@+id/iv_storePhoto"
-                                android:layout_width="@dimen/_50sdp"
-                                android:layout_height="@dimen/_50sdp"
+                                android:layout_width="@dimen/_60sdp"
+                                android:layout_height="@dimen/_60sdp"
                                 android:layout_marginStart="30dp"
                                 android:padding="10dp"
                                 app:layout_constraintTop_toTopOf="parent"
@@ -108,10 +109,8 @@
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 android:layout_marginEnd="100dp"
-                                android:paddingStart="10dp"
                                 android:paddingBottom="10dp"
                                 app:layout_constraintStart_toEndOf="@+id/iv_storePhoto"
-                                android:layout_marginStart="15dp"
                                 android:text="@{order.storeInfo.fullName}"
                                 android:textColor="@color/outer_space"
                                 android:textStyle="bold"
@@ -130,11 +129,10 @@
                                     android:id="@+id/iv_star"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    app:layout_constraintTop_toTopOf="parent"
+                                    android:src="@drawable/star"
                                     app:layout_constraintBottom_toBottomOf="parent"
                                     app:layout_constraintStart_toStartOf="parent"
-                                    android:padding="10dp"
-                                    android:src="@drawable/star"/>
+                                    app:layout_constraintTop_toTopOf="parent" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
@@ -156,8 +154,7 @@
                             android:id="@+id/cl_order_date_container"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            app:layout_constraintTop_toBottomOf="@+id/storeContainer"
-                            android:layout_marginTop="10dp">
+                            app:layout_constraintTop_toBottomOf="@+id/storeContainer">
                             <include
                                 android:id="@+id/order_date_container"
                                 layout="@layout/order_store_info"
@@ -195,6 +192,15 @@
                                 android:paddingBottom="2dp"
                                 android:textSize="15sp"
                                 />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/cl_order_driver"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:layout_constraintTop_toBottomOf="@+id/cl_order_title"
+                            android:layout_marginTop="10dp">
 
                         </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -390,80 +396,139 @@
                             android:paddingEnd="@dimen/_6sdp"
                             app:layout_constraintEnd_toEndOf="@+id/cl_order_title"
                             app:layout_constraintStart_toStartOf="@+id/cl_order_title"
-                            app:layout_constraintTop_toBottomOf="@+id/cl_order_title">
+                            app:layout_constraintTop_toBottomOf="@+id/cl_order_title"
+                            >
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_25sdp"
+                                android:layout_marginBottom="@dimen/_10sdp"
+                                android:text="@string/driver_rate"
+                                android:textStyle="bold"
+                                android:textSize="15sp"
+                                android:textColor="@color/black"/>
 
 
                             <androidx.constraintlayout.widget.ConstraintLayout
                                 android:id="@+id/layout_cash_method"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:orientation="horizontal"
-                                android:visibility="visible"
+                                android:background="@drawable/cornered_white_bg"
+                                android:layout_marginStart="@dimen/_20sdp"
+                                android:layout_marginEnd="@dimen/_20sdp"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintTop_toTopOf="parent">
 
-                                >
-
-                                <androidx.appcompat.widget.AppCompatTextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginStart="@dimen/_15sdp"
-                                    android:text="@string/payment_type"
-                                    android:textColor="@color/outer_space"
-                                    android:textSize="16sp"
-                                    android:textStyle="bold"
-                                    app:layout_constraintBottom_toBottomOf="parent"
-                                    app:layout_constraintStart_toEndOf="@id/image_cash_method"
-                                    app:layout_constraintTop_toTopOf="parent" />
-
-                                <androidx.appcompat.widget.AppCompatImageView
-                                    android:id="@+id/image_cash_method"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
+                                <de.hdodenhof.circleimageview.CircleImageView
+                                    android:id="@+id/iv_driver_photo"
+                                    android:layout_width="@dimen/_60sdp"
+                                    android:layout_height="@dimen/_60sdp"
+                                    android:layout_marginStart="@dimen/_20sdp"
                                     android:layout_marginTop="@dimen/_5sdp"
-                                    android:scaleType="centerCrop"
-                                    app:layout_constraintBottom_toBottomOf="parent"
-                                    app:layout_constraintStart_toStartOf="parent"
+                                    android:layout_marginBottom="@dimen/_5sdp"
+                                    android:padding="10dp"
+                                    android:src="@drawable/ic_avatar_person"
                                     app:layout_constraintTop_toTopOf="parent"
-                                    app:srcCompat="@drawable/cash_method"
+                                    app:layout_constraintBottom_toBottomOf="parent"
+                                    app:layout_constraintStart_toStartOf="parent"/>
 
-
-                                    />
-
-                                <View
-                                    android:id="@+id/view5"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="@dimen/_1sdp"
-                                    android:layout_marginTop="@dimen/_5sdp"
-                                    android:layout_marginEnd="@dimen/_15sdp"
-                                    android:background="@color/grey_200"
-                                    app:layout_constraintEnd_toEndOf="parent"
-                                    app:layout_constraintStart_toStartOf="parent"
-
-
-                                    app:layout_constraintTop_toBottomOf="@id/image_cash_method" />
-
-                                <androidx.appcompat.widget.AppCompatTextView
-                                    android:id="@+id/text_view_payment_method"
+                                <TextView
+                                    android:id="@+id/tv_driver_name"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginTop="10dp"
-                                    android:layout_marginEnd="15dp"
-                                    android:layout_marginBottom="10dp"
-                                    android:text="@{order.paymentText(context)}"
-                                    android:textColor="@color/black"
-                                    android:textSize="@dimen/_11ssp"
-                                    app:layout_constraintBottom_toTopOf="@+id/view5"
+                                    android:layout_marginTop="@dimen/_15sdp"
+                                    android:text="@string/shgardi_driver"
+                                    app:layout_constraintTop_toTopOf="parent"
+                                    app:layout_constraintStart_toEndOf="@+id/iv_driver_photo"/>
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_5sdp"
+                                    app:layout_constraintTop_toBottomOf="@+id/tv_driver_name"
+                                    app:layout_constraintStart_toEndOf="@+id/iv_driver_photo"
+                                    android:text="@{order.driverInfo.fullName}"
+                                    tools:text="bassant hassan"
+                                    android:textStyle="bold"
+                                    android:textSize="15sp"
+                                    android:textColor="@color/black"/>
+
+                                <RatingBar
+                                    android:id="@+id/rate_driver"
+                                    style="@style/Widget.AppCompat.RatingBar.Small"
+                                    android:visibility="visible"
+                                    android:rating="@{Float.parseFloat(String.valueOf(order.driverInfo.rate))}"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_20sdp"
+                                    android:layout_marginEnd="@dimen/_10sdp"
                                     app:layout_constraintEnd_toEndOf="parent"
-                                    app:layout_constraintTop_toTopOf="parent" />
+                                    app:layout_constraintTop_toTopOf="parent"/>
+
+
+
+<!--                                <androidx.appcompat.widget.AppCompatTextView-->
+<!--                                    android:layout_width="wrap_content"-->
+<!--                                    android:layout_height="wrap_content"-->
+<!--                                    android:layout_marginStart="@dimen/_15sdp"-->
+<!--                                    android:text="@string/payment_type"-->
+<!--                                    android:textColor="@color/outer_space"-->
+<!--                                    android:textSize="16sp"-->
+<!--                                    android:textStyle="bold"-->
+<!--                                    app:layout_constraintBottom_toBottomOf="parent"-->
+<!--                                    app:layout_constraintStart_toEndOf="@id/image_cash_method"-->
+<!--                                    app:layout_constraintTop_toTopOf="parent" />-->
+
+<!--                                <androidx.appcompat.widget.AppCompatImageView-->
+<!--                                    android:id="@+id/image_cash_method"-->
+<!--                                    android:layout_width="wrap_content"-->
+<!--                                    android:layout_height="wrap_content"-->
+<!--                                    android:layout_marginTop="@dimen/_5sdp"-->
+<!--                                    android:scaleType="centerCrop"-->
+<!--                                    app:layout_constraintBottom_toBottomOf="parent"-->
+<!--                                    app:layout_constraintStart_toStartOf="parent"-->
+<!--                                    app:layout_constraintTop_toTopOf="parent"-->
+<!--                                    app:srcCompat="@drawable/cash_method"-->
+
+
+<!--                                    />-->
+
+<!--                                <View-->
+<!--                                    android:id="@+id/view5"-->
+<!--                                    android:layout_width="match_parent"-->
+<!--                                    android:layout_height="@dimen/_1sdp"-->
+<!--                                    android:layout_marginTop="@dimen/_5sdp"-->
+<!--                                    android:layout_marginEnd="@dimen/_15sdp"-->
+<!--                                    android:background="@color/grey_200"-->
+<!--                                    app:layout_constraintEnd_toEndOf="parent"-->
+<!--                                    app:layout_constraintStart_toStartOf="parent"-->
+
+
+<!--                                    app:layout_constraintTop_toBottomOf="@id/image_cash_method" />-->
+
+<!--                                <androidx.appcompat.widget.AppCompatTextView-->
+<!--                                    android:id="@+id/text_view_payment_method"-->
+<!--                                    android:layout_width="wrap_content"-->
+<!--                                    android:layout_height="wrap_content"-->
+<!--                                    android:layout_marginTop="10dp"-->
+<!--                                    android:layout_marginEnd="15dp"-->
+<!--                                    android:layout_marginBottom="10dp"-->
+<!--                                    android:text="@{order.paymentText(context)}"-->
+<!--                                    android:textColor="@color/black"-->
+<!--                                    android:textSize="@dimen/_11ssp"-->
+<!--                                    app:layout_constraintBottom_toTopOf="@+id/view5"-->
+<!--                                    app:layout_constraintEnd_toEndOf="parent"-->
+<!--                                    app:layout_constraintTop_toTopOf="parent" />-->
 
                             </androidx.constraintlayout.widget.ConstraintLayout>
 
                             <androidx.constraintlayout.widget.ConstraintLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="@dimen/_13sdp">
+                                android:layout_marginTop="@dimen/_13sdp"
+                                android:layout_marginBottom="@dimen/_10sdp">
 
                                 <androidx.constraintlayout.widget.ConstraintLayout
                                     android:id="@+id/layout_destination"
@@ -479,28 +544,29 @@
                                     <androidx.appcompat.widget.AppCompatTextView
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:layout_marginStart="@dimen/_15sdp"
-                                        android:text="@string/delivery_place"
-                                        android:textColor="@color/outer_space"
-                                        android:textSize="16sp"
+                                        android:layout_marginStart="@dimen/_25sdp"
+                                        android:text="@string/delivery_address"
+                                        android:textColor="@color/black"
+                                        android:textSize="15sp"
                                         android:textStyle="bold"
-                                        app:layout_constraintBottom_toBottomOf="parent"
-                                        app:layout_constraintStart_toEndOf="@id/image_current_location"
-                                        app:layout_constraintTop_toTopOf="parent" />
-
-                                    <androidx.appcompat.widget.AppCompatImageView
-                                        android:id="@+id/image_current_location"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
                                         android:layout_marginTop="@dimen/_5sdp"
-                                        android:scaleType="centerCrop"
                                         app:layout_constraintBottom_toBottomOf="parent"
                                         app:layout_constraintStart_toStartOf="parent"
-                                        app:layout_constraintTop_toTopOf="parent"
-                                        app:srcCompat="@drawable/icon_vector_current_location"
+                                        app:layout_constraintTop_toTopOf="parent" />
+
+<!--                                    <androidx.appcompat.widget.AppCompatImageView-->
+<!--                                        android:id="@+id/image_current_location"-->
+<!--                                        android:layout_width="wrap_content"-->
+<!--                                        android:layout_height="wrap_content"-->
+<!--                                        android:layout_marginTop="@dimen/_5sdp"-->
+<!--                                        android:scaleType="centerCrop"-->
+<!--                                        app:layout_constraintBottom_toBottomOf="parent"-->
+<!--                                        app:layout_constraintStart_toStartOf="parent"-->
+<!--                                        app:layout_constraintTop_toTopOf="parent"-->
+<!--                                        app:srcCompat="@drawable/icon_vector_current_location"-->
 
 
-                                        />
+<!--                                        />-->
 
 
                                 </androidx.constraintlayout.widget.ConstraintLayout>
@@ -510,9 +576,13 @@
 
 
                             <LinearLayout
+                                android:id="@+id/address_container"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:orientation="vertical">
+                                android:orientation="vertical"
+                                android:background="@drawable/cornered_white_bg"
+                                android:layout_marginStart="@dimen/_20sdp"
+                                android:layout_marginEnd="@dimen/_20sdp">
 
                                 <androidx.constraintlayout.widget.ConstraintLayout
                                     android:id="@+id/layout_from_container"
@@ -526,7 +596,6 @@
                                     <LinearLayout
                                         android:layout_width="match_parent"
                                         android:layout_height="wrap_content"
-                                        android:orientation="horizontal"
                                         app:layout_constraintEnd_toEndOf="parent"
                                         app:layout_constraintStart_toStartOf="parent"
                                         app:layout_constraintTop_toTopOf="parent">
@@ -552,6 +621,7 @@
                                                     android:layout_width="@dimen/_10sdp"
                                                     android:layout_height="@dimen/_10sdp"
                                                     android:layout_marginTop="@dimen/_9sdp"
+                                                    android:layout_marginStart="@dimen/_5sdp"
                                                     app:layout_constraintBottom_toBottomOf="parent"
                                                     app:layout_constraintStart_toStartOf="parent"
                                                     app:layout_constraintTop_toTopOf="parent"
@@ -559,18 +629,18 @@
 
                                                     />
 
-                                                <androidx.appcompat.widget.AppCompatTextView
-                                                    android:id="@+id/text_view_from"
-                                                    android:layout_width="@dimen/_40sdp"
-                                                    android:layout_height="wrap_content"
-                                                    android:layout_marginStart="@dimen/_5sdp"
-                                                    android:text="@string/from"
-                                                    android:textColor="@color/davy_gray2"
-                                                    android:textSize="@dimen/_12ssp"
-                                                    android:textStyle="bold"
-                                                    app:layout_constraintBottom_toBottomOf="parent"
-                                                    app:layout_constraintStart_toEndOf="@id/image_from"
-                                                    app:layout_constraintTop_toTopOf="parent" />
+<!--                                                <androidx.appcompat.widget.AppCompatTextView-->
+<!--                                                    android:id="@+id/text_view_from"-->
+<!--                                                    android:layout_width="@dimen/_40sdp"-->
+<!--                                                    android:layout_height="wrap_content"-->
+<!--                                                    android:layout_marginStart="@dimen/_5sdp"-->
+<!--                                                    android:text="@string/from"-->
+<!--                                                    android:textColor="@color/davy_gray2"-->
+<!--                                                    android:textSize="@dimen/_12ssp"-->
+<!--                                                    android:textStyle="bold"-->
+<!--                                                    app:layout_constraintBottom_toBottomOf="parent"-->
+<!--                                                    app:layout_constraintStart_toEndOf="@id/image_from"-->
+<!--                                                    app:layout_constraintTop_toTopOf="parent" />-->
 
                                             </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -580,9 +650,10 @@
                                         <androidx.constraintlayout.widget.ConstraintLayout
                                             android:layout_width="match_parent"
                                             android:layout_height="wrap_content"
-                                            android:layout_marginStart="@dimen/_5sdp"
+                                            android:layout_marginStart="@dimen/_15sdp"
                                             android:layout_marginTop="@dimen/_10sdp"
-                                            android:background="@drawable/snow_border_bg"
+                                            android:layout_marginEnd="@dimen/_10sdp"
+                                            android:background="@color/white"
                                             android:padding="@dimen/_10sdp"
                                             app:layout_constraintBottom_toBottomOf="parent"
                                             app:layout_constraintEnd_toEndOf="parent"
@@ -592,7 +663,6 @@
                                                 android:id="@+id/tvPickUp"
                                                 android:layout_width="0dp"
                                                 android:layout_height="wrap_content"
-                                                android:layout_marginStart="10dp"
                                                 android:layout_marginEnd="@dimen/_10sdp"
                                                 android:ellipsize="end"
                                                 android:maxLines="3"
@@ -629,37 +699,37 @@
 
                                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                                <View
-                                    android:id="@+id/separator_three_lines"
-                                    android:layout_width="@dimen/_3sdp"
-                                    android:layout_height="@dimen/_70sdp"
-                                    android:layout_marginStart="@dimen/_3sdp"
-                                    android:layout_marginTop="-57dp"
-                                    android:layout_marginBottom="-25dp"
-                                    android:background="@drawable/dash_line_from_to"
-                                    app:layout_constraintBottom_toTopOf="@id/layout_to_container"
-                                    app:layout_constraintStart_toStartOf="parent"
-                                    app:layout_constraintTop_toBottomOf="@id/layout_from_container" />
+<!--                                <View-->
+<!--                                    android:id="@+id/separator_three_lines"-->
+<!--                                    android:layout_width="@dimen/_3sdp"-->
+<!--                                    android:layout_height="@dimen/_70sdp"-->
+<!--                                    android:layout_marginStart="@dimen/_3sdp"-->
+<!--                                    android:layout_marginTop="-57dp"-->
+<!--                                    android:layout_marginBottom="-25dp"-->
+<!--                                    android:background="@drawable/dash_line_from_to"-->
+<!--                                    app:layout_constraintBottom_toTopOf="@id/layout_to_container"-->
+<!--                                    app:layout_constraintStart_toStartOf="parent"-->
+<!--                                    app:layout_constraintTop_toBottomOf="@id/layout_from_container" />-->
 
-                                <View
-                                    android:id="@+id/separator_two_lines"
-                                    android:layout_width="@dimen/_3sdp"
-                                    android:layout_height="@dimen/_70sdp"
-                                    android:layout_marginStart="@dimen/_3sdp"
-                                    android:layout_marginTop="-48dp"
-                                    android:layout_marginBottom="-25dp"
-                                    android:background="@drawable/dash_line_from_to"
-                                    android:visibility="gone"
-                                    app:layout_constraintBottom_toTopOf="@id/layout_to_container"
-                                    app:layout_constraintStart_toStartOf="parent"
-                                    app:layout_constraintTop_toBottomOf="@id/layout_from_container" />
+<!--                                <View-->
+<!--                                    android:id="@+id/separator_two_lines"-->
+<!--                                    android:layout_width="@dimen/_3sdp"-->
+<!--                                    android:layout_height="@dimen/_70sdp"-->
+<!--                                    android:layout_marginStart="@dimen/_3sdp"-->
+<!--                                    android:layout_marginTop="-48dp"-->
+<!--                                    android:layout_marginBottom="-25dp"-->
+<!--                                    android:background="@drawable/dash_line_from_to"-->
+<!--                                    android:visibility="gone"-->
+<!--                                    app:layout_constraintBottom_toTopOf="@id/layout_to_container"-->
+<!--                                    app:layout_constraintStart_toStartOf="parent"-->
+<!--                                    app:layout_constraintTop_toBottomOf="@id/layout_from_container" />-->
 
                                 <View
                                     android:id="@+id/separator_one_line"
-                                    android:layout_width="@dimen/_3sdp"
-                                    android:layout_height="@dimen/_50sdp"
-                                    android:layout_marginStart="@dimen/_3sdp"
-                                    android:layout_marginTop="-25dp"
+                                    android:layout_width="6dp"
+                                    android:layout_height="72dp"
+                                    android:layout_marginStart="@dimen/_8sdp"
+                                    android:layout_marginTop="-18dp"
                                     android:layout_marginBottom="-25dp"
                                     android:background="@drawable/dash_line_from_to"
                                     android:visibility="visible"
@@ -683,26 +753,27 @@
 
                                         <androidx.appcompat.widget.AppCompatImageView
                                             android:id="@+id/image_to"
-                                            android:layout_width="@dimen/_10sdp"
-                                            android:layout_height="@dimen/_10sdp"
+                                            android:layout_width="10dp"
+                                            android:layout_height="20dp"
+                                            android:layout_marginStart="@dimen/_7sdp"
                                             android:layout_marginTop="@dimen/_9sdp"
                                             app:layout_constraintBottom_toBottomOf="parent"
                                             app:layout_constraintStart_toStartOf="parent"
                                             app:layout_constraintTop_toTopOf="parent"
                                             app:srcCompat="@drawable/oval_dark" />
 
-                                        <androidx.appcompat.widget.AppCompatTextView
-                                            android:id="@+id/text_view_to"
-                                            android:layout_width="@dimen/_40sdp"
-                                            android:layout_height="wrap_content"
-                                            android:layout_marginStart="@dimen/_5sdp"
-                                            android:text="@string/to"
-                                            android:textColor="@color/davy_gray2"
-                                            android:textSize="@dimen/_12ssp"
-                                            android:textStyle="bold"
-                                            app:layout_constraintBottom_toBottomOf="parent"
-                                            app:layout_constraintStart_toEndOf="@id/image_to"
-                                            app:layout_constraintTop_toTopOf="parent" />
+<!--                                        <androidx.appcompat.widget.AppCompatTextView-->
+<!--                                            android:id="@+id/text_view_to"-->
+<!--                                            android:layout_width="@dimen/_40sdp"-->
+<!--                                            android:layout_height="wrap_content"-->
+<!--                                            android:layout_marginStart="@dimen/_5sdp"-->
+<!--                                            android:text="@string/to"-->
+<!--                                            android:textColor="@color/davy_gray2"-->
+<!--                                            android:textSize="@dimen/_12ssp"-->
+<!--                                            android:textStyle="bold"-->
+<!--                                            app:layout_constraintBottom_toBottomOf="parent"-->
+<!--                                            app:layout_constraintStart_toEndOf="@id/image_to"-->
+<!--                                            app:layout_constraintTop_toTopOf="parent" />-->
 
 
                                     </androidx.constraintlayout.widget.ConstraintLayout>
@@ -710,19 +781,19 @@
                                     <androidx.constraintlayout.widget.ConstraintLayout
                                         android:layout_width="match_parent"
                                         android:layout_height="wrap_content"
-                                        android:layout_marginStart="@dimen/_5sdp"
-                                        android:background="@drawable/snow_border_bg"
+                                        android:layout_marginStart="@dimen/_15sdp"
+                                        android:background="@color/white"
                                         android:padding="@dimen/_10sdp"
+                                        android:layout_marginEnd="@dimen/_10sdp"
+                                        android:layout_marginBottom="@dimen/_10sdp"
                                         app:layout_constraintBottom_toBottomOf="parent"
                                         app:layout_constraintEnd_toEndOf="parent"
-                                        app:layout_constraintStart_toEndOf="@id/text_view_to"
                                         app:layout_constraintTop_toTopOf="parent">
 
                                         <androidx.appcompat.widget.AppCompatTextView
                                             android:id="@+id/tvDestination"
                                             android:layout_width="0dp"
                                             android:layout_height="wrap_content"
-                                            android:layout_marginStart="10dp"
                                             android:layout_marginEnd="@dimen/_10sdp"
                                             android:ellipsize="end"
                                             android:maxLines="3"
@@ -784,72 +855,72 @@
                             app:srcCompat="@drawable/location_yellow" />
 
 
-                        <androidx.constraintlayout.widget.ConstraintLayout
-                            android:id="@+id/layout_notes"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_10sdp"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toBottomOf="@id/linearLayout">
+<!--                        <androidx.constraintlayout.widget.ConstraintLayout-->
+<!--                            android:id="@+id/layout_notes"-->
+<!--                            android:layout_width="match_parent"-->
+<!--                            android:layout_height="wrap_content"-->
+<!--                            android:layout_marginTop="@dimen/_10sdp"-->
+<!--                            app:layout_constraintEnd_toEndOf="parent"-->
+<!--                            app:layout_constraintStart_toStartOf="parent"-->
+<!--                            app:layout_constraintTop_toBottomOf="@id/linearLayout">-->
 
-                            <View
-                                android:id="@+id/view_top_color"
-                                android:layout_width="match_parent"
-                                android:layout_height="@dimen/_10sdp"
-                                android:background="@color/white_smoke"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toTopOf="parent"
+<!--                            <View-->
+<!--                                android:id="@+id/view_top_color"-->
+<!--                                android:layout_width="match_parent"-->
+<!--                                android:layout_height="@dimen/_10sdp"-->
+<!--                                android:background="@color/white_smoke"-->
+<!--                                app:layout_constraintEnd_toEndOf="parent"-->
+<!--                                app:layout_constraintStart_toStartOf="parent"-->
+<!--                                app:layout_constraintTop_toTopOf="parent"-->
 
-                                />
+<!--                                />-->
 
-                            <androidx.appcompat.widget.AppCompatImageView
-                                android:id="@+id/image_notes"
-                                android:layout_width="@dimen/_20sdp"
-                                android:layout_height="@dimen/_20sdp"
-                                android:layout_marginStart="@dimen/_20sdp"
-                                android:layout_marginTop="@dimen/_11sdp"
-                                android:scaleType="centerCrop"
-                                app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toBottomOf="@id/view_top_color"
-                                app:srcCompat="@drawable/icon_vector_notes" />
+<!--                            <androidx.appcompat.widget.AppCompatImageView-->
+<!--                                android:id="@+id/image_notes"-->
+<!--                                android:layout_width="@dimen/_20sdp"-->
+<!--                                android:layout_height="@dimen/_20sdp"-->
+<!--                                android:layout_marginStart="@dimen/_20sdp"-->
+<!--                                android:layout_marginTop="@dimen/_11sdp"-->
+<!--                                android:scaleType="centerCrop"-->
+<!--                                app:layout_constraintStart_toStartOf="parent"-->
+<!--                                app:layout_constraintTop_toBottomOf="@id/view_top_color"-->
+<!--                                app:srcCompat="@drawable/icon_vector_notes" />-->
 
-                            <androidx.appcompat.widget.AppCompatTextView
-                                android:id="@+id/text_notes_title"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="@dimen/_10sdp"
-                                android:layout_marginTop="@dimen/_8sdp"
-                                android:text="@string/notes"
-                                android:textColor="@color/outer_space"
-                                android:textSize="16sp"
-                                android:textStyle="bold"
-                                app:layout_constraintStart_toEndOf="@id/image_notes"
-                                app:layout_constraintTop_toBottomOf="@id/view_top_color" />
+<!--                            <androidx.appcompat.widget.AppCompatTextView-->
+<!--                                android:id="@+id/text_notes_title"-->
+<!--                                android:layout_width="wrap_content"-->
+<!--                                android:layout_height="wrap_content"-->
+<!--                                android:layout_marginStart="@dimen/_10sdp"-->
+<!--                                android:layout_marginTop="@dimen/_8sdp"-->
+<!--                                android:text="@string/notes"-->
+<!--                                android:textColor="@color/outer_space"-->
+<!--                                android:textSize="16sp"-->
+<!--                                android:textStyle="bold"-->
+<!--                                app:layout_constraintStart_toEndOf="@id/image_notes"-->
+<!--                                app:layout_constraintTop_toBottomOf="@id/view_top_color" />-->
 
-                            <androidx.appcompat.widget.AppCompatTextView
-                                android:id="@+id/text_view_notes"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="@dimen/_40sdp"
-                                android:layout_marginTop="@dimen/_15sdp"
-                                android:layout_marginEnd="@dimen/_30sdp"
-                                android:background="@drawable/snow_border_bg"
-                                android:gravity="center"
-                                android:padding="@dimen/_5sdp"
-                                android:text="@{activity.setNotes()}"
-                                android:textColor="@color/outerspace"
-                                android:textSize="@dimen/_13ssp"
-                                android:textStyle="normal"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toBottomOf="@id/text_notes_title"
+<!--                            <androidx.appcompat.widget.AppCompatTextView-->
+<!--                                android:id="@+id/text_view_notes"-->
+<!--                                android:layout_width="match_parent"-->
+<!--                                android:layout_height="wrap_content"-->
+<!--                                android:layout_marginStart="@dimen/_40sdp"-->
+<!--                                android:layout_marginTop="@dimen/_15sdp"-->
+<!--                                android:layout_marginEnd="@dimen/_30sdp"-->
+<!--                                android:background="@drawable/snow_border_bg"-->
+<!--                                android:gravity="center"-->
+<!--                                android:padding="@dimen/_5sdp"-->
+<!--                                android:text="@{activity.setNotes()}"-->
+<!--                                android:textColor="@color/outerspace"-->
+<!--                                android:textSize="@dimen/_13ssp"-->
+<!--                                android:textStyle="normal"-->
+<!--                                app:layout_constraintEnd_toEndOf="parent"-->
+<!--                                app:layout_constraintStart_toStartOf="parent"-->
+<!--                                app:layout_constraintTop_toBottomOf="@id/text_notes_title"-->
 
-                                />
+<!--                                />-->
 
 
-                        </androidx.constraintlayout.widget.ConstraintLayout>
+<!--                        </androidx.constraintlayout.widget.ConstraintLayout>-->
 
                         <LinearLayout
                             android:id="@+id/itemsContainer"
@@ -924,20 +995,20 @@
                             android:layout_marginTop="@dimen/_12sdp"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toBottomOf="@id/layout_notes"
+                            app:layout_constraintTop_toBottomOf="@id/linearLayout"
 
                             >
 
-                            <View
-                                android:id="@+id/view_top_color_products"
-                                android:layout_width="match_parent"
-                                android:layout_height="@dimen/_10sdp"
-                                android:background="@color/white_smoke"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintHorizontal_bias="0.0"
-                                app:layout_constraintStart_toStartOf="parent"
+<!--                            <View-->
+<!--                                android:id="@+id/view_top_color_products"-->
+<!--                                android:layout_width="match_parent"-->
+<!--                                android:layout_height="@dimen/_10sdp"-->
+<!--                                android:background="@color/white_smoke"-->
+<!--                                app:layout_constraintEnd_toEndOf="parent"-->
+<!--                                app:layout_constraintHorizontal_bias="0.0"-->
+<!--                                app:layout_constraintStart_toStartOf="parent"-->
 
-                                app:layout_constraintTop_toTopOf="parent" />
+<!--                                app:layout_constraintTop_toTopOf="parent" />-->
 
                             <androidx.constraintlayout.widget.ConstraintLayout
                                 android:id="@+id/layout_header_products"
@@ -948,7 +1019,6 @@
                                 android:orientation="horizontal"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toBottomOf="@id/view_top_color_products"
                                 app:layout_constraintTop_toTopOf="parent"
 
                                 >
@@ -959,30 +1029,31 @@
                                     android:layout_height="wrap_content"
                                     android:layout_marginStart="@dimen/_8sdp"
                                     android:text="@string/products"
-                                    android:textColor="@color/outer_space"
-                                    android:textSize="16sp"
+                                    android:textColor="@color/black"
+                                    android:textSize="15sp"
                                     android:textStyle="bold"
                                     app:layout_constraintBottom_toBottomOf="parent"
-                                    app:layout_constraintStart_toEndOf="@id/image_products"
-                                    app:layout_constraintTop_toTopOf="parent" />
-
-                                <androidx.appcompat.widget.AppCompatImageView
-                                    android:id="@+id/image_products"
-                                    android:layout_width="@dimen/_20sdp"
-                                    android:layout_height="@dimen/_20sdp"
-                                    android:scaleType="centerCrop"
-                                    app:layout_constraintBottom_toBottomOf="parent"
-                                    app:layout_constraintStart_toStartOf="parent"
                                     app:layout_constraintTop_toTopOf="parent"
-                                    app:srcCompat="@drawable/ic_icon_awesome_shopping_cart"
+                                    app:layout_constraintStart_toStartOf="parent"/>
 
-                                    />
+<!--                                <androidx.appcompat.widget.AppCompatImageView-->
+<!--                                    android:id="@+id/image_products"-->
+<!--                                    android:layout_width="@dimen/_20sdp"-->
+<!--                                    android:layout_height="@dimen/_20sdp"-->
+<!--                                    android:scaleType="centerCrop"-->
+<!--                                    app:layout_constraintBottom_toBottomOf="parent"-->
+<!--                                    app:layout_constraintStart_toStartOf="parent"-->
+<!--                                    app:layout_constraintTop_toTopOf="parent"-->
+<!--                                    app:srcCompat="@drawable/ic_icon_awesome_shopping_cart"-->
+
+<!--                                    />-->
 
 
                             </androidx.constraintlayout.widget.ConstraintLayout>
 
 
                             <androidx.constraintlayout.widget.ConstraintLayout
+                                android:id="@+id/cl_products"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="@dimen/_20sdp"
@@ -1096,6 +1167,67 @@
 
                             </androidx.constraintlayout.widget.ConstraintLayout>
 
+                            <androidx.constraintlayout.widget.ConstraintLayout
+                                android:id="@+id/cl_user_rate"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                app:layout_constraintTop_toBottomOf="@+id/cl_products"
+                                android:layout_marginTop="@dimen/_20sdp"
+                                android:background="@drawable/cornered_white_bg"
+                                android:layout_marginStart="@dimen/_20sdp"
+                                android:layout_marginEnd="@dimen/_20sdp"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent">
+
+                                <de.hdodenhof.circleimageview.CircleImageView
+                                    android:id="@+id/iv_user_photo"
+                                    android:layout_width="@dimen/_60sdp"
+                                    android:layout_height="@dimen/_60sdp"
+                                    android:layout_marginStart="@dimen/_20sdp"
+                                    android:layout_marginTop="@dimen/_5sdp"
+                                    android:layout_marginBottom="@dimen/_5sdp"
+                                    android:padding="10dp"
+                                    android:src="@drawable/ic_avatar_person"
+                                    app:layout_constraintTop_toTopOf="parent"
+                                    app:layout_constraintBottom_toBottomOf="parent"
+                                    app:layout_constraintStart_toStartOf="parent"/>
+
+                                <TextView
+                                    android:id="@+id/tv_user_name"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_15sdp"
+                                    android:text="@string/shgardi_user"
+                                    app:layout_constraintTop_toTopOf="parent"
+                                    app:layout_constraintStart_toEndOf="@+id/iv_user_photo"/>
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_5sdp"
+                                    app:layout_constraintTop_toBottomOf="@+id/tv_user_name"
+                                    app:layout_constraintStart_toEndOf="@+id/iv_user_photo"
+                                    android:text="@{order.buyerInfo.fullName}"
+                                    tools:text="bassant hassan"
+                                    android:textStyle="bold"
+                                    android:textSize="15sp"
+                                    android:textColor="@color/black"/>
+
+                                <RatingBar
+                                    android:id="@+id/rate_user"
+                                    style="@style/Widget.AppCompat.RatingBar.Small"
+                                    android:visibility="visible"
+                                    android:rating="@{Float.parseFloat(String.valueOf(order.buyerInfo.rate))}"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_40sdp"
+                                    android:layout_marginEnd="@dimen/_10sdp"
+                                    app:layout_constraintEnd_toEndOf="parent"
+                                    app:layout_constraintTop_toTopOf="parent"/>
+
+
+                            </androidx.constraintlayout.widget.ConstraintLayout>
+
 
                         </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -1113,50 +1245,76 @@
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toBottomOf="@+id/layout_products" />
 
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            app:layout_constraintTop_toBottomOf="@+id/layout_products"
+                            app:layout_constraintStart_toStartOf="parent"
+                            android:text="@string/bill"
+                            android:textColor="@color/black"
+                            android:textSize="15sp"
+                            android:textStyle="bold"
+                            android:layout_marginStart="@dimen/_20sdp"
+                            android:layout_marginTop="@dimen/_20sdp"/>
+
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/layout_billing_top_view"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_10sdp"
+                            android:layout_marginTop="@dimen/_40sdp"
+                            android:background="@drawable/cornered_white_bg"
                             app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintHorizontal_bias="0.0"
                             app:layout_constraintStart_toStartOf="parent"
+                            android:layout_marginEnd="@dimen/_20sdp"
+                            android:layout_marginStart="@dimen/_20sdp"
                             app:layout_constraintTop_toBottomOf="@id/layout_products">
 
 
-                            <View
-                                android:id="@+id/view_top_color_billing"
-                                android:layout_width="match_parent"
-                                android:layout_height="@dimen/_10sdp"
-                                android:background="@color/white_smoke"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toTopOf="parent"
+                            <!--                            <View-->
+                            <!--                                android:id="@+id/view_top_color_billing"-->
+                            <!--                                android:layout_width="match_parent"-->
+                            <!--                                android:layout_height="@dimen/_10sdp"-->
+                            <!--                                android:background="@color/white_smoke"-->
+                            <!--                                app:layout_constraintEnd_toEndOf="parent"-->
+                            <!--                                app:layout_constraintStart_toStartOf="parent"-->
+                            <!--                                app:layout_constraintTop_toTopOf="parent"-->
 
-                                />
+                            <!--                                />-->
 
                             <androidx.appcompat.widget.AppCompatImageView
                                 android:id="@+id/image_billing"
-                                android:layout_width="@dimen/_20sdp"
-                                android:layout_height="@dimen/_20sdp"
+                                android:layout_width="@dimen/_40sdp"
+                                android:layout_height="@dimen/_40sdp"
                                 android:layout_marginStart="@dimen/_20sdp"
-                                android:layout_marginTop="@dimen/_11sdp"
+                                android:layout_marginTop="@dimen/_5sdp"
                                 android:scaleType="centerCrop"
+                                android:padding="@dimen/_10sdp"
                                 app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toBottomOf="@id/view_top_color_billing"
-                                app:srcCompat="@drawable/ic_icon_awesome_file_invoice_dollar" />
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:srcCompat="@drawable/ic_group_5551" />
 
                             <androidx.appcompat.widget.AppCompatTextView
                                 android:id="@+id/text_view_billing"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="@dimen/_10sdp"
-                                android:layout_marginTop="@dimen/_8sdp"
+                                android:layout_marginTop="@dimen/_15sdp"
                                 android:text="@string/bill"
                                 android:textColor="@color/outer_space"
                                 android:textSize="16sp"
                                 android:textStyle="bold"
                                 app:layout_constraintStart_toEndOf="@id/image_billing"
-                                app:layout_constraintTop_toBottomOf="@id/view_top_color_billing" />
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <ImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="@dimen/_20sdp"
+                                android:src="@drawable/ic_next"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
 
                             <androidx.constraintlayout.widget.ConstraintLayout
                                 android:id="@+id/layout_invoice_image_container"
@@ -1209,19 +1367,32 @@
 
                             </androidx.constraintlayout.widget.ConstraintLayout>
 
+                            <androidx.constraintlayout.widget.ConstraintLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                app:layout_constraintTop_toBottomOf="@+id/layout_billing_top_view"
+                                android:layout_marginTop="@dimen/_20sdp"
+                                android:background="@drawable/cornered_white_bg"
+                                android:layout_marginStart="@dimen/_20sdp"
+                                android:layout_marginEnd="@dimen/_20sdp">
+
+                            </androidx.constraintlayout.widget.ConstraintLayout>
+
 
                         </androidx.constraintlayout.widget.ConstraintLayout>
 
-                        <include
-                            android:id="@+id/layout_fees_new"
-                            layout="@layout/new_invoice_details_card"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:visibility="visible"
-                            app:customDetails="@{customDetails}"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toBottomOf="@id/layout_billing_top_view" />
+
+
+<!--                                                <include-->
+<!--                            android:id="@+id/layout_fees_new"-->
+<!--                            layout="@layout/new_invoice_details_card"-->
+<!--                            android:layout_width="match_parent"-->
+<!--                            android:layout_height="wrap_content"-->
+<!--                            android:visibility="visible"-->
+<!--                            app:customDetails="@{customDetails}"-->
+<!--                            app:layout_constraintEnd_toEndOf="parent"-->
+<!--                            app:layout_constraintStart_toStartOf="parent"-->
+<!--                            app:layout_constraintTop_toBottomOf="@id/layout_billing_top_view" />-->
 
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
