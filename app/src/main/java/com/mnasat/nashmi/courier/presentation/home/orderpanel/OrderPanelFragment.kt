@@ -114,17 +114,17 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
             }
         })
 
-        orderPanelVM.statusLiveDate.observe(viewLifecycleOwner, {
+        orderPanelVM.statusLiveDate.observe(viewLifecycleOwner) {
             it.data?.let { binding.toggleSwitch.isOn = it }
-        })
+        }
 
 
-        profilePref.profileDataLD.observe(viewLifecycleOwner, {
+        profilePref.profileDataLD.observe(viewLifecycleOwner) {
             if (it.isActivated == false) {
                 binding.toggleSwitch.isOn = false
                 changeDriverStatus(false)
             }
-        })
+        }
 
         binding.toggleSwitch.setOnToggledListener { _, isOn ->
             if (profilePref.getUserInfo().isActivated == false) {
@@ -267,11 +267,11 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
             orderPanelVM.refresh()
         }
 
-//        rewardViewModel.rewardProgressLiveData.observe(viewLifecycleOwner) {
-//            it ?: return@observe
+        rewardViewModel.rewardProgressLiveData.observe(viewLifecycleOwner) {
+            it ?: return@observe
             binding.rewardItem.mainContainer.isVisible = true
         bindRewardProgress(CourierRewardItem())
-//        }
+        }
     }
 
     private fun bindRewardProgress(progress: CourierRewardItem?) {
@@ -294,16 +294,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 //             RewardFoundDialog.showDialog(requireContext(), progress)
 //             progress.showNewRewardPopup = false
 //         }
-        val segmentRewardList: List<SegmentReward> = listOf(
-            SegmentReward(70, "3/5", "50"),
-            SegmentReward(0, "3/10", "150"),
-            SegmentReward(0, "3/15", "20"),
-        )
-        val segmentRewardAdapter = SegmentRewardAdapter()
-        segmentRewardAdapter.differ.submitList(segmentRewardList)
-        val layoutManager = GridLayoutManager(requireActivity(), 3)
-        binding.rewardItem.mainContainer.rc_segment.layoutManager = layoutManager
-        binding.rewardItem.mainContainer.rc_segment.adapter = segmentRewardAdapter
+
     }
 
     private fun hideSwipeToRefresh() {
