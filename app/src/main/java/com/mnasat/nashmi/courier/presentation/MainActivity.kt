@@ -816,11 +816,13 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
     fun navigateToMapOrderDetailsFragment(orderId: String, integrationDeliveryFee: Double?) {
 //        navController?.popBackStack()
-        navController.navigate(R.id.acceptOrder, Bundle().apply {
-            putString(ORDER_ID_LIST_QUEUE, orderId)
-            putDouble(DELIVERY_FEE_ORDER_INTEGRATION, integrationDeliveryFee ?: 0.0)
-            putBoolean(ORDER_IS_FROM_QUEUE, true)
-        })
+        if (this::navController.isInitialized) {
+            navController.navigate(R.id.acceptOrder, Bundle().apply {
+                putString(ORDER_ID_LIST_QUEUE, orderId)
+                putDouble(DELIVERY_FEE_ORDER_INTEGRATION, integrationDeliveryFee ?: 0.0)
+                putBoolean(ORDER_IS_FROM_QUEUE, true)
+            })
+        }
     }
 
     fun showDialogRating(order: OrderModel?) {

@@ -38,6 +38,7 @@ import kotlinx.android.synthetic.main.order_payment_info.*
 import kotlinx.android.synthetic.main.order_payment_info.view.*
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import timber.log.Timber
 import java.util.*
 
 
@@ -62,11 +63,12 @@ class AcceptOrderFragment : BaseFragment() {
     }
 
     private fun getCourierCurrentLocation() {
-        getLocationBuilder()?.addOnError{
+        getLocationBuilder()?.addOnError {
             dismissOrderView()
-        }?.addOnSuccess {  location ->
+        }?.addOnSuccess { location ->
             location ?: dismissOrderView()
-            val currentLocation = ShgardiLatLng(location?.latitude ?: 0.0, location?.longitude?:0.0)
+            val currentLocation =
+                ShgardiLatLng(location?.latitude ?: 0.0, location?.longitude ?: 0.0)
             currentLatLng = currentLocation
         }?.getLocation()
     }
@@ -108,9 +110,9 @@ class AcceptOrderFragment : BaseFragment() {
                     hideDialogLoading()
                     dismissOrderView()
                     doToast(
-                            requireContext(),
-                            result.message ?: getText(R.string.orderNotFound).toString(),
-                            Toast.LENGTH_SHORT
+                        requireContext(),
+                        result.message ?: getText(R.string.orderNotFound).toString(),
+                        Toast.LENGTH_SHORT
                     )
                     refreshOrderPanel()
                 }
@@ -124,9 +126,9 @@ class AcceptOrderFragment : BaseFragment() {
             if (it == orderDetailsViewModel.orderDetails?.id) {
                 dismissOrderView()
                 doToast(
-                        requireContext(),
-                        getText(R.string.order_cancelled).toString(),
-                        Toast.LENGTH_SHORT
+                    requireContext(),
+                    getText(R.string.order_cancelled).toString(),
+                    Toast.LENGTH_SHORT
                 )
             }
         }
@@ -137,9 +139,9 @@ class AcceptOrderFragment : BaseFragment() {
             if (it == orderDetailsViewModel.orderDetails?.id) {
                 dismissOrderView()
                 doToast(
-                        requireContext(),
-                        getText(R.string.order_canceled_from_store).toString(),
-                        Toast.LENGTH_SHORT
+                    requireContext(),
+                    getText(R.string.order_canceled_from_store).toString(),
+                    Toast.LENGTH_SHORT
                 )
             }
         }
@@ -149,9 +151,9 @@ class AcceptOrderFragment : BaseFragment() {
             if (it == orderDetailsViewModel.orderDetails?.id) {
                 dismissOrderView()
                 doToast(
-                        requireContext(),
-                        getText(R.string.order_cancelled_by_system).toString(),
-                        Toast.LENGTH_SHORT
+                    requireContext(),
+                    getText(R.string.order_cancelled_by_system).toString(),
+                    Toast.LENGTH_SHORT
                 )
             }
         }
@@ -212,23 +214,39 @@ class AcceptOrderFragment : BaseFragment() {
         ////set order type info
         val orderTypeTheme = OrderTypeTheme(orderModel.orderType ?: OrderType.FOOD)
         tvOrderType.text = context?.getString(orderTypeTheme.stringText)
-        cardview_order_type.background = (AppCompatResources.getDrawable(requireContext(),orderTypeTheme.normalBackGround))
+        cardview_order_type.background =
+            (AppCompatResources.getDrawable(requireContext(), orderTypeTheme.normalBackGround))
         order_type_icon.setImageResource(orderTypeTheme.drawableStart)
-
-
 
 
         //// bind user ifo
         tvUserName.text = orderModel.buyerInfo?.fullName ?: getText(R.string.user_name)
         val clientProfilePic = imageIdentityURL + orderModel.buyerInfo?.profilePictureUrl
-        Glide.with(requireContext()).load(clientProfilePic).error(R.drawable.user_default)
-            .into(iv_user)
+        Timber.d("Full profilePictureUrl $clientProfilePic")
+        clientProfilePic.apply {
+            if (isNullOrEmpty()) {
+                iv_userPlaceHolder.visibility = View.VISIBLE
+            } else {
+                iv_user.visibility = View.VISIBLE
+                Glide.with(requireContext()).load(clientProfilePic)
+                    .error(R.drawable.ic_shgardi_user)
+                    .into(iv_user)
+            }
+        }
 
         //// bind store ifo
         tvStoreName.text = orderModel.store?.fullName ?: getText(R.string.store)
         val storeProfilePic = imageIdentityURL + orderModel.store?.profilePictureUrl
-        Glide.with(requireContext()).load(storeProfilePic).error(R.drawable.user_default)
-            .into(civStoreImage)
+        storeProfilePic.apply {
+            if (isNullOrEmpty()) {
+                civStoreImagePlaceHolder.visibility = View.VISIBLE
+            } else {
+                civStoreImage.visibility = View.VISIBLE
+                Glide.with(requireContext()).load(storeProfilePic)
+                    .error(R.drawable.bitmap_store_new_2)
+                    .into(civStoreImage)
+            }
+        }
 
         shgardi_partner.text = orderModel.getOrderTitle(orderModel.orderType ?: 0, requireContext())
             ?: orderModel.pickupGeoLocation
@@ -248,7 +266,7 @@ class AcceptOrderFragment : BaseFragment() {
 
         tvAddressDistance?.text = orderModel.getFromCourierToStoreDistanceFormat(currentLatLng)
         tvProductsCount?.text =
-            ((orderModel.items?.size ?: 0) + (orderModel.extraItems?.size ?:0)).toString()
+            ((orderModel.items?.size ?: 0) + (orderModel.extraItems?.size ?: 0)).toString()
                 .plus(" ").plus(getText(R.string.items).toString())
 
         acceptBinding.orderDetailsContainer.apply {
@@ -385,7 +403,7 @@ class AcceptOrderFragment : BaseFragment() {
     }
 
     private fun dismissOrderView() {
-        if(isAdded.not()) return
+        if (isAdded.not()) return
         findNavController().popBackStack()
     }
 
@@ -397,7 +415,7 @@ class AcceptOrderFragment : BaseFragment() {
         addMarker(
             currentLatLng!!,
             getString(R.string.you),
-            R.drawable.ic_shgardi_delivery
+            R.drawable.ic_shgardi_delivery_new
         )
         map?.animateCamera(
             ShgardiLatLng(
@@ -411,7 +429,7 @@ class AcceptOrderFragment : BaseFragment() {
             orderModel.pickupLocation?.latitude ?: 0.0,
             orderModel.pickupLocation?.longitude ?: 0.0
         )
-        addMarker(storeLocation, getString(R.string.store), R.drawable.bitmap_store_new)
+        addMarker(storeLocation, getString(R.string.store), R.drawable.bitmap_store_new_2)
 
         //client marker
         val clientLocation = ShgardiLatLng(
@@ -419,7 +437,7 @@ class AcceptOrderFragment : BaseFragment() {
             orderModel.dropOffLocation?.longitude ?: 0.0
         )
 
-        addMarker(clientLocation, getString(R.string.client), R.drawable.bitmap_user)
+        addMarker(clientLocation, getString(R.string.client), R.drawable.ic_shgardi_user)
     }
 
 
@@ -457,7 +475,6 @@ class AcceptOrderFragment : BaseFragment() {
 
     override val layoutRes: Int
         get() = R.layout.fragment_accept_order
-
 
 
 }
