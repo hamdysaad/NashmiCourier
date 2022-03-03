@@ -76,11 +76,14 @@
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
                             />
+
                         <View
                             android:layout_width="match_parent"
                             android:layout_height="2dp"
                             app:layout_constraintTop_toBottomOf="@+id/order_details_tool_bar"
                             android:background="@drawable/gray_cornered_bg"/>
+
+
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/storeContainer"
                             android:layout_width="match_parent"
