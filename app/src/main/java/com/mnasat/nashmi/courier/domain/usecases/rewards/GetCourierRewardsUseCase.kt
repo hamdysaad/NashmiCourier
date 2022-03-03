@@ -21,13 +21,28 @@ class GetCourierRewardsUseCase(private val repository: FinanceRepository) {
             emit(
                 Resource(
                     status = Status.SUCCESS,
-                    data = RewardItemsUiState().fromRewardDto(result.response).rewardsList. map { item ->
+                    data = RewardItemsUiState().fromRewardDto(result.response).rewardsList.onEach {item->
                         item.showAchievedRewardPopup =
                             repository.rewardPopupVisibility(item.id ?: "")
                         item.showNewRewardPopup = repository.rewardPopupVisibility(item.id ?: "")
-                    } as List<CourierRewardItemUiState>,
+                    },
                     message = result.getMessageError()
                 )
             )
         }.flowOn(dispatcher)
 }
+
+
+//. map { item ->
+//    item.showAchievedRewardPopup =
+//        repository.rewardPopupVisibility(item.id ?: "")
+//    item.showNewRewardPopup = repository.rewardPopupVisibility(item.id ?: "")
+//}
+
+//fun ttt(): ArrayList<CourierRewardItemUiState> {
+//    return RewardItemsUiState().fromRewardDto(emptyList()).rewardsList.forEach {
+//
+//        Map
+//    }
+
+//}

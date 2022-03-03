@@ -28,30 +28,24 @@ class CourierRewardsFragment : CourierBaseBackFragment<FragmentCourierRewardBind
         observeOnData()
     }
     private fun observeOnData() {
-
         lifecycleScope.launchWhenStarted {
             rewardViewModel.rewardListFlowState.collect {
-                bindData(it.data)
+                when(it.status){
+                    Status.SUCCESS->{
+                        hideDialogLoading()
+                        bindData(it.data)
+                        binding.swipeRefreshLayout.isRefreshing  = false
+                    }
+                    Status.ERROR->{
+                        hideDialogLoading()
+                        binding.swipeRefreshLayout.isRefreshing  = false
+                        showErrorToast(requireActivity(),it.message?: getString(R.string.anErrorOccured),Toast.LENGTH_LONG)
+                    }
+
+                    Status.LOADING->showDialogLoading()
+                }
             }
         }
-
-        rewardViewModel.rewardsListLiveData.observe(viewLifecycleOwner,{
-            when(it.status){
-                Status.SUCCESS->{
-                    hideDialogLoading()
-                //    bindData(it.data)
-                    binding.swipeRefreshLayout.isRefreshing  = false
-                }
-
-                Status.ERROR->{
-                    hideDialogLoading()
-                    binding.swipeRefreshLayout.isRefreshing  = false
-                    showErrorToast(requireActivity(),it.message?: getString(R.string.anErrorOccured),Toast.LENGTH_LONG)
-                }
-
-                Status.LOADING->showDialogLoading()
-            }
-        })
     }
 
     private fun bindData(data: List<CourierRewardItemUiState>?) {
@@ -59,7 +53,6 @@ class CourierRewardsFragment : CourierBaseBackFragment<FragmentCourierRewardBind
             binding.noRewards.isVisible = true
         else
         data?.let { rewardsAdapter?.updateData(it) }
-
     }
 
     override val title: String?

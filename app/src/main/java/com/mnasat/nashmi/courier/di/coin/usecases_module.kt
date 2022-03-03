@@ -21,7 +21,7 @@ val useCasesModule = module {
     factory { GetOrderDetails(get<OrdersDataRepository>()) }
     factory { UpdateProfileDocuments(get<CourierProfileDataRepository>()) }
     factory { GetCourierRewardsUseCase(get<FinanceDataRepository>()) }
-    factory { GetCourierRewardProgress(get<CourierProfileDataRepository>()) }
+    factory { GetCourierRewardProgress(get<FinanceDataRepository>()) }
     single { GetOrderDetailsUseCase(get()) }
     single { CancelOrderUseCase(get()) }
     single { ShowPartnerConfirmedModeUseCase(get()) }

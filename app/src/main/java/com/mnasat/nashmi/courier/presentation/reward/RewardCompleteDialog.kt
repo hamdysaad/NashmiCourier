@@ -15,7 +15,7 @@ object RewardCompleteDialog {
 
     var dialog: Dialog? = null
 
-    fun showDialog(context: Context, courierRewardItem: CourierRewardItem) {
+    fun showDialog(context: Context, courierRewardItem: CourierRewardItem?) {
 
         try {
             if(dialog == null){

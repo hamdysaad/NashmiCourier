@@ -13,21 +13,24 @@ import android.view.animation.DecelerateInterpolator
 import androidx.core.view.isVisible
 import androidx.lifecycle.Observer
 import androidx.lifecycle.asLiveData
+import androidx.lifecycle.lifecycleScope
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.fragment.findNavController
+import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItem
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
+import com.mnasat.nashmi.courier.presentation.models.rewards.CourierRewardItemUiState
 import com.mnasat.nashmi.courier.presentation.reward.RewardViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.fragment_running_orders.*
 import kotlinx.android.synthetic.main.layout_no_running_orders.*
 import kotlinx.android.synthetic.main.main_reward_item.*
+import kotlinx.coroutines.flow.collect
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import timber.log.Timber
 
@@ -58,19 +61,19 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
     }
 
 
-    private fun bindRewardProgress(progress: CourierRewardItem?) {
-        reward_completed_orders.text = String.format(context?.getString(R.string.completed_reward_order_progress)!!,progress?.achievedOrderCount,progress?.orderCountPerDay)
-        reward_price.text = progress?.amount.toString().plus(" ").plus(requireContext().getString(R.string.sar))
-        reward_time.text = DateUtils.getReminderTime(
-            progress?.rewardsDate,
-            requireContext(),
-            progress?.policyTypeId
-        )
-        tv_title.text =  getString(progress?.rewardTitleText ?: R.string.welcome_reward)
-        val anime = ObjectAnimator.ofInt(reward_progress, "progress", progress?.rewardProgressValue?:0)
-        anime.duration = 800
-        anime.interpolator = DecelerateInterpolator()
-        anime.start()
+    private fun bindRewardProgress(progress: Resource<CourierRewardItemUiState>) {
+//        reward_completed_orders.text = String.format(context?.getString(R.string.completed_reward_order_progress)!!,progress?.achievedOrderCount,progress?.orderCountPerDay)
+//        reward_price.text = progress?.amount.toString().plus(" ").plus(requireContext().getString(R.string.sar))
+//        reward_time.text = DateUtils.getReminderTime(
+//            progress?.rewardsDate,
+//            requireContext(),
+//            progress?.policyTypeId
+//        )
+//        tv_title.text =  getString(progress?.rewardTitleText ?: R.string.welcome_reward)
+//        val anime = ObjectAnimator.ofInt(reward_progress, "progress", progress?.rewardProgressValue?:0)
+//        anime.duration = 800
+//        anime.interpolator = DecelerateInterpolator()
+//        anime.start()
 
     }
 
@@ -141,11 +144,15 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
             }
         })
 
-        rewardViewModel.rewardProgressLiveData.observe(viewLifecycleOwner) {
-            it ?: return@observe
-            reward_item.isVisible = true
-            bindRewardProgress(it)
+        lifecycleScope.launchWhenStarted {
+            rewardViewModel.rewardProgressFlowState.collect{
+                if (it.data!=null) {
+                    reward_item.isVisible = true
+                    bindRewardProgress(it)
+                }
+            }
         }
+
     }
 
 

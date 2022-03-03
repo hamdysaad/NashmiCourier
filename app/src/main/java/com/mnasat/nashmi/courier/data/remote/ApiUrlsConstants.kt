@@ -7,7 +7,7 @@ import base.shgardi.basestructure.NetworkConstants
 
 object ApiUrlsConstants {
 
-    const val LOYALITY_URL = "loyalty/api/1/Rewards/User"
+    const val LOYALITY_URL = "loyalty/api/1"
     const val COMPLETE_PROFILE = "identity/api/2.0/Account/Driver/Profile"
     const val FAQ = "common/api/1.0/Faq/driver/faqs"
     const val DRIVER_STATUS = "ordering/api/1.0/Drivers/status"
@@ -85,8 +85,8 @@ object ApiUrlsConstants {
 
 
     ///////////// loyalty   /////////////
-    const val GET_REWARD_LIST = "/RewardList"
-    const val GET_REWARD_PROGRESS = "/ProgressReward"
+    const val GET_REWARD_LIST = "/Rewards/RewardList"
+    const val GET_REWARD_PROGRESS = "/Rewards/ProgressReward"
 
 
    ///////// nPay    ////

@@ -20,11 +20,11 @@ import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentOrderPanelBinding
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
-import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItem
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
+import com.mnasat.nashmi.courier.presentation.models.rewards.CourierRewardItemUiState
 import com.mnasat.nashmi.courier.presentation.reward.RewardCompleteDialog
 import com.mnasat.nashmi.courier.presentation.reward.RewardFoundDialog
 import com.mnasat.nashmi.courier.presentation.reward.RewardViewModel
@@ -40,6 +40,7 @@ import kotlinx.android.synthetic.main.main_reward_item.*
 import kotlinx.android.synthetic.main.reward_item.view.*
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
@@ -263,33 +264,36 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
             orderPanelVM.refresh()
         }
 
-        rewardViewModel.rewardProgressLiveData.observe(viewLifecycleOwner) {
-            it ?: return@observe
-            binding.rewardItem.mainContainer.isVisible = true
-            bindRewardProgress(it)
+        lifecycleScope.launchWhenStarted {
+            rewardViewModel.rewardProgressFlowState.collect{
+                if (it.data!=null) {
+                    bindRewardProgress(it.data)
+                    binding.rewardItem.mainContainer.isVisible = true
+                }
+            }
         }
     }
 
-    private fun bindRewardProgress(progress: CourierRewardItem?) {
-        binding.rewardItem.rewardCompletedOrders.text = String.format(context?.getString(R.string.completed_reward_order_progress)!!,progress?.achievedOrderCount,progress?.orderCountPerDay)
-        binding.rewardItem.rewardPrice.text = progress?.amount.toString().plus(" ").plus(requireContext().getString(R.string.sar))
-        binding.rewardItem.rewardTime.text = DateUtils.getReminderTime(progress?.rewardsDate,requireContext(),progress?.policyTypeId)
-        binding.rewardItem.tvTitle.text =  getString(progress?.rewardTitleText ?: R.string.welcome_reward)
-        val anime = ObjectAnimator.ofInt(binding.rewardItem.rewardProgress, "progress", progress?.rewardProgressValue?:0)
-        anime.duration = 800
-        anime.interpolator = DecelerateInterpolator()
-        anime.start()
-
-
-        // check popup
-         if (progress?.showAchievedRewardPopup == true)
-         {    RewardCompleteDialog.showDialog(requireContext(),progress)
-             progress.showAchievedRewardPopup = false
-         }
-         if (progress?.showNewRewardPopup == true) {
-             RewardFoundDialog.showDialog(requireContext(), progress)
-             progress.showNewRewardPopup = false
-         }
+    private fun bindRewardProgress(progress: CourierRewardItemUiState?) {
+//        binding.rewardItem.rewardCompletedOrders.text = String.format(context?.getString(R.string.completed_reward_order_progress)!!,progress?.achievedOrderCount,progress?.orderCountPerDay)
+//        binding.rewardItem.rewardPrice.text = progress?.amount.toString().plus(" ").plus(requireContext().getString(R.string.sar))
+//        binding.rewardItem.rewardTime.text = DateUtils.getReminderTime(progress?.rewardsDate,requireContext(),progress?.policyTypeId)
+//        binding.rewardItem.tvTitle.text =  getString(progress?.rewardTitleText ?: R.string.welcome_reward)
+//        val anime = ObjectAnimator.ofInt(binding.rewardItem.rewardProgress, "progress", progress?.rewardProgressValue?:0)
+//        anime.duration = 800
+//        anime.interpolator = DecelerateInterpolator()
+//        anime.start()
+//
+//
+//        // check popup
+//         if (progress?.showAchievedRewardPopup == true)
+//         {    RewardCompleteDialog.showDialog(requireContext(),progress)
+//             progress.showAchievedRewardPopup = false
+//         }
+//         if (progress?.showNewRewardPopup == true) {
+//             RewardFoundDialog.showDialog(requireContext(), progress)
+//             progress.showNewRewardPopup = false
+//         }
     }
 
     private fun hideSwipeToRefresh() {

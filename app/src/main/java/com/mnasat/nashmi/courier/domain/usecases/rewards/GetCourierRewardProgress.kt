@@ -1,18 +1,30 @@
 package com.mnasat.nashmi.courier.domain.usecases.rewards
 
-import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItem
-import com.mnasat.nashmi.courier.domain.models.responses.GetRewardProgressResponse
-import com.mnasat.nashmi.courier.domain.models.responses.GetRewardsListResponse
-import com.mnasat.nashmi.courier.domain.repositries.CourierProfileRepository
-import kotlinx.coroutines.Deferred
-import retrofit2.Response
+import base.shgardi.basestructure.data_layer.Resource
+import base.shgardi.basestructure.data_layer.Status
+import com.mnasat.nashmi.courier.domain.repositries.FinanceRepository
+import com.mnasat.nashmi.courier.presentation.models.rewards.CourierRewardItemUiState
+import com.mnasat.nashmi.courier.presentation.models.rewards.mapToRewardUiState
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
 
-class GetCourierRewardProgress(private val repository : CourierProfileRepository) {
+class GetCourierRewardProgress(private val repository: FinanceRepository) {
 
-    fun invoke() : Deferred<Response<GetRewardProgressResponse?>> {
-      return   repository.getCourierRewardProgress()
+    fun invoke(dispatcher: CoroutineDispatcher = Dispatchers.Default): Flow<Resource<CourierRewardItemUiState>> {
+        return flow {
+            emit(Resource.loading())
+            val result = repository.getCourierRewardProgress()
+            emit(
+                Resource(
+                    status = Status.SUCCESS,
+                    data = result.response?.mapToRewardUiState(),
+                    message  = result.getMessageError()
+                )
+            )
+        }.flowOn(dispatcher)
     }
-
-
 
 }

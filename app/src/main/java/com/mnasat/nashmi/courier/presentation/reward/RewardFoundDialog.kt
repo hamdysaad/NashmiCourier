@@ -15,7 +15,7 @@ object RewardFoundDialog {
 
     var dialog: Dialog? = null
 
-    fun showDialog(context: Context, rewardItem: CourierRewardItem) {
+    fun showDialog(context: Context, rewardItem: CourierRewardItem?) {
 
         try {
             if(dialog == null){
@@ -27,7 +27,7 @@ object RewardFoundDialog {
                     dialog?.dismiss()
                 }
 
-                dialog?.tvTitle?.text = String.format(context.getString(R.string.order_reward_message_title),rewardItem.orderCountPerDay,rewardItem.validPeriod?:0 , rewardItem.amount)
+                dialog?.tvTitle?.text = String.format(context.getString(R.string.order_reward_message_title),rewardItem?.orderCountPerDay,rewardItem?.validPeriod?:0 , rewardItem?.amount)
                 val window = dialog?.window
                 window?.setLayout(
                         ViewGroup.LayoutParams.MATCH_PARENT,

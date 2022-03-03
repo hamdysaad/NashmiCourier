@@ -15,7 +15,7 @@ interface FinanceApiServices {
     suspend fun getCourierRewardsList(): GetRewardsListDto
 
     @GET(ApiUrlsConstants.LOYALITY_URL.plus(ApiUrlsConstants.GET_REWARD_PROGRESS))
-    fun getCourierRewardProgress(): GetRewardProgressDto
+    suspend fun getCourierRewardProgress(): GetRewardProgressDto
 
     /// get available wallet range
     @GET(ApiUrlsConstants.NPAY_SERVICE.plus(ApiUrlsConstants.WALLET_CONFIGURATIONS))

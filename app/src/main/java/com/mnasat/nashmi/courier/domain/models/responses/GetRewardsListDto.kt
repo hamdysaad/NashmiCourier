@@ -4,12 +4,12 @@ import com.google.gson.annotations.SerializedName
 import com.mnasat.nashmi.courier.data.remote.configrations.AppBaseResponse
 
 class GetRewardsListDto(
-    val response: List<CourierRewardItemDto>
+    val response: List<CourierRewardItemDto>? = null
 ) : AppBaseResponse()
 
 
 class GetRewardProgressDto(
-    val response: CourierRewardItemDto
+    val response: CourierRewardItemDto? = null
 ) : AppBaseResponse()
 
 
@@ -23,4 +23,12 @@ data class CourierRewardItemDto(
     @SerializedName("policyTypeId") var policyTypeId: Int? = null,
     @SerializedName("status") var status: Int? = null,
     @SerializedName("validPeriod") var validPeriod: Int? = null,
+    @SerializedName("driverRewardSegments") var driverRewardSegments: List<RewardSegmentItem>? = null,
+)
+
+data class RewardSegmentItem(
+    @SerializedName("amount") var amount: String? = null,
+    @SerializedName("orderCount") var orderCount: Int? = null,
+    @SerializedName("achievedOrderCount") var achievedOrderCount: Int? = null,
+    @SerializedName("status") var status: Int? = null,
 )
