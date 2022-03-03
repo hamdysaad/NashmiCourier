@@ -28,15 +28,6 @@
             tools:listitem="@layout/item_running_oder"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
 
-        <include
-            android:id="@+id/reward_item"
-            layout="@layout/main_reward_item"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent" />
-
 
         <include
             android:id="@+id/layoutNoRunningOrders"
@@ -45,6 +36,15 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
+
+        <include
+            android:id="@+id/reward_item"
+            layout="@layout/main_reward_item"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
 
 
         <androidx.constraintlayout.widget.Group

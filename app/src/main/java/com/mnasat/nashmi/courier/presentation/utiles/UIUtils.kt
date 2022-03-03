@@ -30,26 +30,18 @@ import androidx.annotation.ColorRes
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.ViewModelProviders
-import base.shgardi.basestructure.data_layer.Status
 import com.appizona.yehiahd.fastsave.FastSave
 import com.firebase.ui.auth.AuthUI
-import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.auth.PhoneAuthProvider
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
-import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
-import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.generalwebview.WebViewActivity
-import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
-import com.mnasat.nashmi.courier.presentation.settings.SettingsFragment
 import com.mnasat.nashmi.courier.presentation.utiles.PermissionsUtils.checkCallPermissionInFragment
 import com.mnasat.nashmi.courier.presentation.utiles.PermissionsUtils.hasCallPermission
-import com.mnasat.nashmi.courier.presentation.utiles.state.ResourceState
 import java.io.ByteArrayOutputStream
 import java.util.*
 import java.util.concurrent.TimeUnit
@@ -279,6 +271,7 @@ fun openWebViewActivity(url: String, titleRes: String, activity: Activity) {
     intent.putExtra("TITLE", titleRes)
     activity.startActivity(intent)
 }
+
 
 
 fun textColor(

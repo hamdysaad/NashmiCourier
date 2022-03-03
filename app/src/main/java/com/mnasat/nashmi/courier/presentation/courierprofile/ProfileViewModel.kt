@@ -61,7 +61,7 @@ class ProfileViewModel(
                 return updateProfileDocuments.getWaitingCourierDocuments()
             }
 
-            override fun onError(messageError: DataLayerError?) {
+            override fun onError(messageError: DataLayerError) {
                 getDocumentsLiveData.postValue(Resource.error(null))
             }
 
@@ -168,7 +168,7 @@ class ProfileViewModel(
                     return updateProfileDocuments.invoke(builder.build())
                 }
 
-                override fun onError(messageError: DataLayerError?) {
+                override fun onError(messageError: DataLayerError) {
                     Timber.d("updateDocumentError  $messageError.toString()")
                     updateDocumentsLiveData.postValue(Resource.error(null))
                 }
@@ -194,7 +194,7 @@ class ProfileViewModel(
                return updateProfileDocuments.getUserProfile()
             }
 
-            override fun onError(messageError: DataLayerError?) {
+            override fun onError(messageError: DataLayerError) {
             }
 
             override fun onFetchSuccess(data: GetProfileResponse?) {

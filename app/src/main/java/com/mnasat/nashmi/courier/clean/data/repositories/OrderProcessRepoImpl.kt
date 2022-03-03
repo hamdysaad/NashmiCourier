@@ -119,7 +119,7 @@ class OrderProcessRepoImpl(
               return  apiServices.getCancellationReasonAsync(orderType,orderStatues)
             }
 
-            override fun onError(messageError: DataLayerError?) {
+            override fun onError(messageError: DataLayerError) {
                 callback?.let { it(messageError?.let { Resource.error(it) }!!) }
             }
 

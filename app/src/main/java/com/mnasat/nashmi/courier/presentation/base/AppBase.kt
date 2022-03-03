@@ -20,10 +20,11 @@ import org.koin.core.module.Module
 import timber.log.Timber
 
 
-open  class AppBase : App() {
+open class AppBase : App() {
 
 
-    override fun generateFcmToken(context: Context, callback: (String?) -> Unit ) = FCMManager.prepareFCMToken(callback = callback)
+    override fun generateFcmToken(context: Context, callback: (String?) -> Unit) =
+        FCMManager.prepareFCMToken(callback = callback)
 
     private val logoutUtils by inject<LogoutUtils>()
     private val notificationHandler by inject<MyCustomNotificationHandler>()
@@ -48,11 +49,11 @@ open  class AppBase : App() {
     }
 
     override fun getBuildType(): FlavorType {
-        return when(BuildConfig.QA){
+        return when (BuildConfig.QA) {
             FlavorType.DEV.value -> FlavorType.DEV
             FlavorType.STAGING.value -> FlavorType.STAGING
             FlavorType.PROD.value -> FlavorType.PROD
-            else  -> FlavorType.DEV
+            else -> FlavorType.DEV
         }
     }
 
@@ -60,7 +61,13 @@ open  class AppBase : App() {
 
 
     override fun getModulesList(): List<Module> {
-        return listOf(getCourierAppModule(this), viewModelModule, repoModule,useCasesModule)
+        return listOf(
+            getCourierAppModule(this),
+            viewModelModule,
+            repoModule,
+            useCasesModule,
+            dataSourceModule
+        )
     }
 
     override fun getNotificationHandler(): PushNotificationHandler {

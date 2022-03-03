@@ -4,6 +4,7 @@ import androidx.lifecycle.LiveData
 import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.data_layer.ApiResponse
 import base.shgardi.basestructure.polygons.PolygonsResponse
+import com.mnasat.nashmi.courier.data.orders.order_history.OrderHistoryDTO
 import com.mnasat.nashmi.courier.domain.models.compensation.create.request.CreateCompensationRequest
 import com.mnasat.nashmi.courier.domain.models.compensation.create.response.CreateCompensationResponse
 import com.mnasat.nashmi.courier.domain.models.compensation.details.CompensationDetailsResponse
@@ -70,6 +71,12 @@ interface ApiServices {
         @Query("PageIndex") pageIndex: Int,
         @Query("PageSize") pageSize: Int
     ): Deferred<BaseResponse<MyOrdersResponse>>
+
+    @GET(ApiUrlsConstants.MY_ORDERS)
+    fun getMyOrdersPagined(
+        @Query("PageIndex") pageIndex: Int,
+        @Query("PageSize") pageSize: Int
+    ): Deferred<Response<OrderHistoryDTO?>>
 
 
     @GET(ApiUrlsConstants.PROFILE)

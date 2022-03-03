@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
+
         <variable
             name="profileImageUrl"
             type="String" />
@@ -43,25 +44,24 @@
                 android:id="@+id/profileImageIV"
                 android:layout_width="35dp"
                 android:layout_height="35dp"
-                android:contentDescription="@null"
-                android:elevation="@dimen/_15sdp"
-                android:scaleType="centerCrop"
-                app:riv_corner_radius="10dip"
                 android:layout_marginStart="10dp"
                 android:layout_marginTop="5dp"
                 android:layout_marginBottom="5dp"
                 android:background="@color/transparent"
+                android:contentDescription="@null"
+                android:elevation="@dimen/_15sdp"
+                android:scaleType="centerCrop"
                 android:src="@color/grey"
                 android:visibility="visible"
+                app:error="@{@color/grey}"
+                app:imageUrl="@{profileImageUrl}"
+                app:isProgress="@{false}"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                tools:ignore="MissingPrefix,RtlSymmetry"
-                app:imageUrl="@{profileImageUrl}"
                 app:placeholder="@{@color/grey}"
-                app:error="@{@color/grey}"
-                app:isProgress="@{false}"
-                />
+                app:riv_corner_radius="10dip"
+                tools:ignore="MissingPrefix,RtlSymmetry" />
 
 
             <androidx.appcompat.widget.AppCompatImageButton
@@ -78,6 +78,24 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/txtNotificationsCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/_4sdp"
+                android:background="@drawable/tab_badge"
+                android:elevation="1dp"
+                android:gravity="center"
+                android:minWidth="@dimen/_20sdp"
+                android:visibility="gone"
+                tools:visibility="visible"
+                android:minHeight="@dimen/_20sdp"
+                android:textColor="@color/white"
+                android:textSize="11sp"
+                app:layout_constraintEnd_toEndOf="@id/ibNotification"
+                app:layout_constraintTop_toTopOf="@id/ibNotification"
+                tools:text="1" />
 
             <androidx.appcompat.widget.AppCompatImageButton
                 android:id="@+id/ibReward"
@@ -99,12 +117,12 @@
                 android:background="@android:color/transparent"
                 android:ellipsize="end"
                 android:gravity="center"
+                android:padding="5dp"
                 android:text="@string/app_name"
+                android:textAlignment="center"
                 android:textColor="@color/outer_space"
                 android:textSize="20sp"
                 android:textStyle="bold"
-                android:padding="5dp"
-                android:textAlignment="center"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@+id/ibReward"
                 app:layout_constraintStart_toEndOf="@+id/profileImageIV"
