@@ -20,7 +20,7 @@ class RewardItemsUiState() {
 data class CourierRewardItemUiState(
     var id: String? = null,
     var rewardsDate: String? = null,
-    var amount: Float? = null,
+    var amount: Float? = 0f,
     var orderCountPerDay: Int? = null,
     var achievedOrderCount: Int? = null,
     var policyTypeId: Int? = null,
@@ -131,22 +131,20 @@ fun CourierRewardItemDto.mapToRewardUiState(): CourierRewardItemUiState {
         rewardFormattedDate = DateUtils.convertDateWithDayMonth(
             this.rewardsDate ?: ""
         ),
+        amount = this.driverRewardSegments?.last()?.amount?.toFloat() ?:0f,
         policyTypeId = this.policyTypeId,
         rewardsDate = this.rewardsDate,
         statuesTextColor = checkRewardStatuesColor(this),
         driverRewardSegments = this.driverRewardSegments?.map { segment ->
-            amount = amount!! + (segment.amount?.toFloat() ?: 0f)
+            val progress = (segment.achievedOrderCount!!.toDouble() / segment.orderCount!!.toDouble())*100
             RewardSegmentUiState(
                 amount = segment.amount,
                 orderCount = segment.orderCount ?: 0,
                 achievedOrderCount = segment.achievedOrderCount ?: 0,
                 status = segment.status,
-                segmentProgress = ((achievedOrderCount ?: 0.toDouble() / (segment.orderCount
-                    ?: 1).toDouble()).toDouble() * 100).roundToInt()
+                segmentProgress = progress.toInt()
             )
         },
-        amount = driverRewardSegments?.map { it.amount?.toFloat() }
-            ?.sumByDouble { (it ?: 0.0).toDouble() }?.toFloat()
     )
 }
 
