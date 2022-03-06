@@ -24,6 +24,7 @@ data class CourierRewardItemUiState(
     var validPeriod: Int? = null,
     var backGroundColor: Int? = null,
     var rewardTitleText: Int? = null,
+    var rewardTitleDrawable: Int = R.drawable.ic_welcome_reward_title,
     var rewardFormattedDate: String? = null,
     var rewardReminderTime: String? = null,
     var showAchievedRewardPopup: Boolean? = false,
@@ -77,6 +78,13 @@ data class CourierRewardItemUiState(
         }
     }
 
+    fun getRemainTime(context: Context): String =
+        DateUtils.getReminderTime(
+            rewardsDate,
+            context,
+            policyTypeId
+        )
+
 }
 
 
@@ -86,7 +94,13 @@ data class RewardSegmentUiState(
     var achievedOrderCount: Int = 0,
     var segmentProgress: Int = 0,
     var status: Int? = null,
-)
+) {
+    fun getAchieved(context: Context): String {
+
+        return achievedOrderCount.toString()
+            .plus(context.getString(R.string.slash).plus(orderCount))
+    }
+}
 
 
 fun RewardItemsUiState.fromRewardDto(dtoList: List<CourierRewardItemDto>?): RewardItemsUiState {
@@ -105,23 +119,27 @@ fun CourierRewardItemDto.mapToRewardUiState(): CourierRewardItemUiState {
         backGroundColor = getRewardBackground(this),
         rewardTitleText =
         if (this.policyTypeId == RewardTypes.WELCOME.value) R.string.welcome_reward else R.string.daily_reward,
+        rewardTitleDrawable =
+        if (this.policyTypeId == RewardTypes.WELCOME.value) R.drawable.ic_welcome_reward_title else R.drawable.ic_daily_reward_title,
         rewardFormattedDate = DateUtils.convertDateWithDayMonth(
             this.rewardsDate ?: ""
         ),
         policyTypeId = this.policyTypeId,
-        amount = this.amount,
         rewardsDate = this.rewardsDate,
         statuesTextColor = checkRewardStatuesColor(this),
-        driverRewardSegments = this.driverRewardSegments?.map {
+        driverRewardSegments = this.driverRewardSegments?.map { segment ->
+            amount = amount!! + (segment.amount?.toFloat() ?: 0f)
             RewardSegmentUiState(
-                amount = it.amount,
-                orderCount = it.orderCount ?: 0,
-                achievedOrderCount = it.achievedOrderCount ?: 0,
-                status = it.status,
-                segmentProgress = ((achievedOrderCount ?: 0.toDouble() / (it.orderCount
+                amount = segment.amount,
+                orderCount = segment.orderCount ?: 0,
+                achievedOrderCount = segment.achievedOrderCount ?: 0,
+                status = segment.status,
+                segmentProgress = ((achievedOrderCount ?: 0.toDouble() / (segment.orderCount
                     ?: 1).toDouble()).toDouble() * 100).roundToInt()
             )
-        }
+        },
+        amount = driverRewardSegments?.map { it.amount?.toFloat() }
+            ?.sumByDouble { (it ?: 0.0).toDouble() }?.toFloat()
     )
 }
 

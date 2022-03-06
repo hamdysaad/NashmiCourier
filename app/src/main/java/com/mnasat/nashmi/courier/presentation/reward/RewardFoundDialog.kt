@@ -8,7 +8,6 @@ import android.view.Gravity
 import android.view.ViewGroup
 import android.view.Window
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItem
 import com.mnasat.nashmi.courier.presentation.models.rewards.CourierRewardItemUiState
 import kotlinx.android.synthetic.main.dialog_reward_found.*
 

@@ -294,13 +294,13 @@ object DateUtils {
         val elapsedSeconds: Long = different / secondsInMilli
 
         return if (elapsedDays > 0)
-            "$elapsedDays${context.getString(R.string._day)} :  $elapsedHours${context.getString(R.string._hour)} : $elapsedMinutes${
+            "$elapsedDays${context.getString(R.string._day)} : $elapsedHours${context.getString(R.string._hour)} : $elapsedMinutes${
                 context.getString(
                     R.string._mints
                 )
             } "
         else if (elapsedHours > 0)
-            "$elapsedHours${context.getString(R.string._hour)}  : $elapsedMinutes${
+            "$elapsedHours${context.getString(R.string._hour)} : $elapsedMinutes${
                 context.getString(
                     R.string._mints
                 )

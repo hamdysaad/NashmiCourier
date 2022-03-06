@@ -4,7 +4,7 @@ import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Resource
 import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
-import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewardProgress
+import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewardProgressUseCase
 import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewardsUseCase
 import com.mnasat.nashmi.courier.presentation.base.BaseViewModel
 import com.mnasat.nashmi.courier.presentation.models.rewards.CourierRewardItemUiState
@@ -15,9 +15,8 @@ import kotlinx.coroutines.launch
 
 class RewardViewModel(
     private val rewardsUseCaseUseCase: GetCourierRewardsUseCase,
-    val rewardProgress: GetCourierRewardProgress,
-    val signalRService: CourierSignalRService,
-    val profile: ProfilePref
+    private val rewardProgressUseCase: GetCourierRewardProgressUseCase,
+    val signalRService: CourierSignalRService
 ) : BaseViewModel() {
 
     val rewardListFlowState =
@@ -45,7 +44,7 @@ class RewardViewModel(
 
 
     fun getRewardProgress() {
-        rewardProgress.invoke(Dispatchers.IO).onEach {
+        rewardProgressUseCase.invoke(Dispatchers.IO).onEach {
             rewardProgressFlowState.emit(it)
         }.launchIn(viewModelScope)
     }

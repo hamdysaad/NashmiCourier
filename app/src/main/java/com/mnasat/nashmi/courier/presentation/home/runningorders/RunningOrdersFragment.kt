@@ -64,7 +64,7 @@ class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBindi
         binding.rewardItem.rewardUiState = courierRewardItemUiState
         binding.rewardItem.tvTitle.text = getString(courierRewardItemUiState?.rewardTitleText!!)
         val segmentRewardAdapter = SegmentRewardAdapter()
-        segmentRewardAdapter.differ.submitList(courierRewardItemUiState.driverRewardSegments)
+        segmentRewardAdapter.updateData(courierRewardItemUiState.driverRewardSegments!!)
         val layoutManager = GridLayoutManager(
             requireActivity(),
             courierRewardItemUiState.driverRewardSegments!!.size

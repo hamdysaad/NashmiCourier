@@ -277,7 +277,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         binding.rewardItem.rewardUiState = courierRewardItemUiState
         binding.rewardItem.tvTitle.text = getString(courierRewardItemUiState?.rewardTitleText!!)
         val segmentRewardAdapter = SegmentRewardAdapter()
-        segmentRewardAdapter.differ.submitList(courierRewardItemUiState.driverRewardSegments)
+        segmentRewardAdapter.updateData(courierRewardItemUiState.driverRewardSegments!!)
         val layoutManager = GridLayoutManager(
             requireActivity(),
             courierRewardItemUiState.driverRewardSegments!!.size
@@ -285,11 +285,11 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         binding.rewardItem.mainContainer.rc_segment.layoutManager = layoutManager
         binding.rewardItem.mainContainer.rc_segment.adapter = segmentRewardAdapter
 //        // check popup
-        if (courierRewardItemUiState.showAchievedRewardPopup == true) {
-            RewardCompleteDialog.showDialog(requireContext(), courierRewardItemUiState)
+        if (courierRewardItemUiState?.showAchievedRewardPopup == true) {
+            RewardCompleteDialog.showDialog(requireContext())
             courierRewardItemUiState.showAchievedRewardPopup = false
         }
-        if (courierRewardItemUiState.showNewRewardPopup == true) {
+        if (courierRewardItemUiState?.showNewRewardPopup == true) {
             RewardFoundDialog.showDialog(requireContext(), courierRewardItemUiState)
             courierRewardItemUiState.showNewRewardPopup = false
         }

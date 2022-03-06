@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.reward
 
 import android.content.Context
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -53,6 +54,7 @@ class CourierRewardAdapter(val context: Context) :
                 rewardItem?.backGroundColor ?: R.color.ruddy_pink
             )
         )
+        holder.itemLayoutBinding.icTitle.setImageResource(rewardItem.rewardTitleDrawable)
 //        holder.itemView.reward_price.text = rewardItem?.amount.toString().plus(" ").plus(context.getString(R.string.sar))
 //        holder.itemView.tv_title.text = context.getString(rewardItem?.rewardTitleText?: R.string.welcome_reward)
         //  holder.itemView.order_progress_percentage.text = rewardItem?.rewardProgressValue.toString().plus("%")
@@ -102,7 +104,7 @@ class CourierRewardAdapter(val context: Context) :
         )
         itemLayoutBinding.rcRewardSegment.layoutManager = layoutManager
         itemLayoutBinding.rcRewardSegment.adapter = segmentRewardAdapter
-        segmentRewardAdapter.differ.submitList(driverRewardSegments)
+        segmentRewardAdapter.updateData(driverRewardSegments)
     }
 
     private fun setRewardProgress(holder: ViewHolder, rewardItem: CourierRewardItemUiState?) {
