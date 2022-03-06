@@ -564,13 +564,13 @@
     <string name="welcome_reward_popup">" اهلا بك في برنامج مكافآت شقردي"</string>
     <string name="rewards">المكافآت</string>
     <string name="more_info">تفاصيل </string>
-    <string name="welcome_reward">مكافئة ترحيبية</string>
-    <string name="daily_reward">مكافئة يومية</string>
+    <string name="welcome_reward">المكافأه الترحيبيه</string>
+    <string name="daily_reward">مكافأه اليوم</string>
     <string name="reward_congratulations">تهانينا  \n سوف يتم تحويل مكافأتك في اسرع وقت </string>
     <string name="expired">انتهت</string>
     <string name="transferred">تم الارسال</string>
-    <string name="achieved">تمت (سيتم التحويل بنهايه اليوم)</string>
-    <string name="valid_to"> متاح الي :  </string>
+    <string name="achieved">سيتم التحويل بنهايه اليوم</string>
+    <string name="valid_to"> صالحه حتى </string>
     <string name="completed_order">تم  \n %1$s / %2$s </string>
     <string name="completed_reward_order_progress">تم : %1$s / %2$s </string>
     <string name="order_reward_message_title">اتم  %1$s طلبات خلال %2$s يوم واكسب   %3$s  ريال  مكافأه البرنامج عندما تحقق  </string>
@@ -589,8 +589,11 @@
     <string name="apply_pouch">تقدم لطلب الحقيبه</string>
     <string name="no_reward_found">لا يوجد اي مكافأت لديك</string>
     <string name="wallet_charge_hint">أو أدخل قيمة جديدة </string>
+    <string name="achieved_money">حققت</string>
+    <string name="active_rewards">المكافأة النشطة</string>
+    <string name="previous_reward">المكافأة السابقة</string>
     <string name="your_rate">تقيمك</string>
     <string name="no_rate">لا يوجد تقيم</string>
-
     <string name="unread_inbox_message_format">لديك %1$d رسالة جديدة</string>
+    <string name="slash">/</string>
 </resources>
