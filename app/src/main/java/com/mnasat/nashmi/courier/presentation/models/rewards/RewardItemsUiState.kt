@@ -1,5 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.models.rewards
 
+import android.content.Context
+import android.view.View
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItemDto
 import com.mnasat.nashmi.courier.presentation.reward.RewardStatues
@@ -29,8 +31,53 @@ data class CourierRewardItemUiState(
     var showNewRewardPopup: Boolean? = false,
     var statuesText: Int? = null,
     var statuesTextColor: Int? = null,
+    var statuesTransferVisible: Int = View.GONE,
     var driverRewardSegments: List<RewardSegmentUiState>? = null
-)
+) {
+
+    fun getRewardStatuesText(context: Context): String {
+        return when (status) {
+            RewardStatues.EXPIRED.value -> context.getString(R.string.expired)
+            (RewardStatues.ACHIEVED.value) -> {
+                return if (policyTypeId == RewardTypes.WELCOME.value)
+                    context.getString(R.string.achieved_money).plus(" ").plus(amount)
+                        .plus(" ").plus(context.getString(R.string.SAR))
+                else
+                    context.getString(R.string.achieved_money)
+            }
+            RewardStatues.IN_PROGRESS.value -> {
+                return if (policyTypeId == RewardTypes.WELCOME.value)
+                    context.getString(R.string.achieved_money).plus(" ").plus(amount)
+                        .plus(" ").plus(context.getString(R.string.SAR))
+                else
+                    context.getString(R.string.achieved_money)
+            }
+            RewardStatues.TRANSFERRED.value -> context.getString(R.string.transferred)
+            else -> context.getString(R.string.rejected)
+        }
+    }
+
+    fun getRewardStatusVisible(): Int {
+        return when (status) {
+            RewardStatues.IN_PROGRESS.value -> {
+                if (policyTypeId == RewardTypes.WELCOME.value)
+                    return View.GONE
+                else
+                    View.VISIBLE
+            }
+            RewardStatues.ACHIEVED.value -> View.VISIBLE
+            else -> View.VISIBLE
+        }
+    }
+
+    fun getRemainTimeVisible(): Int {
+        return when (status) {
+            RewardStatues.EXPIRED.value -> View.GONE
+            else -> View.VISIBLE
+        }
+    }
+
+}
 
 
 data class RewardSegmentUiState(
@@ -58,14 +105,12 @@ fun CourierRewardItemDto.mapToRewardUiState(): CourierRewardItemUiState {
         backGroundColor = getRewardBackground(this),
         rewardTitleText =
         if (this.policyTypeId == RewardTypes.WELCOME.value) R.string.welcome_reward else R.string.daily_reward,
-        rewardFormattedDate = DateUtils.extractDateToNewFormatWithoutMilliSecond(
+        rewardFormattedDate = DateUtils.convertDateWithDayMonth(
             this.rewardsDate ?: ""
         ),
         policyTypeId = this.policyTypeId,
         amount = this.amount,
         rewardsDate = this.rewardsDate,
-        rewardReminderTime = DateUtils.convertTo24TimeFormat(this.rewardsDate!!),
-        statuesText = getRewardStatuesText(this),
         statuesTextColor = checkRewardStatuesColor(this),
         driverRewardSegments = this.driverRewardSegments?.map {
             RewardSegmentUiState(
@@ -83,16 +128,17 @@ fun CourierRewardItemDto.mapToRewardUiState(): CourierRewardItemUiState {
 private fun getRewardBackground(courierRewardItem: CourierRewardItemDto): Int {
     return if (courierRewardItem.status == RewardStatues.IN_PROGRESS.value) {
         if (courierRewardItem.policyTypeId == RewardTypes.WELCOME.value) R.color.reward_blue
-        else R.color.deimed_orange
+        else R.color.ruddy_pink
     } else R.color.deimed_gray
 }
 
-fun getRewardStatuesText(courierRewardItem: CourierRewardItemDto): Int {
-    return when (courierRewardItem.status) {
-        RewardStatues.EXPIRED.value -> R.string.expired
-        RewardStatues.ACHIEVED.value -> R.string.achieved
-        RewardStatues.TRANSFERRED.value -> R.string.transferred
-        else -> R.string.active
+
+fun getRewardStatusTransferVisible(status: Int?): Int {
+    return when (status) {
+        RewardStatues.EXPIRED.value -> View.GONE
+        RewardStatues.ACHIEVED.value -> View.VISIBLE
+        RewardStatues.TRANSFERRED.value -> View.VISIBLE
+        else -> View.GONE
     }
 }
 

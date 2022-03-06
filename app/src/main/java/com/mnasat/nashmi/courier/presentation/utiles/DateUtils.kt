@@ -98,6 +98,17 @@ object DateUtils {
         return date
     }
 
+    fun convertDateWithDayMonth(currentDate: String): String {
+        var date = currentDate
+        var spf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale("en"))
+        spf.timeZone = TimeZone.getTimeZone("UTC")
+        val newDate = spf.parse(date)
+        spf = SimpleDateFormat("dd MMM", Locale("en"))
+        spf.timeZone = TimeZone.getDefault()
+        date = spf.format(newDate)
+        return date
+    }
+
     fun extractDateFinal(): String {
         val todayDate = Calendar.getInstance().time
         val formatter = SimpleDateFormat("dd/MM/yyyy")
