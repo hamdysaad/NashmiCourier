@@ -598,4 +598,5 @@
     <string name="no_rate">لا يوجد تقيم</string>
     <string name="unread_inbox_message_format">لديك %1$d رسالة جديدة</string>
     <string name="slash">/</string>
+    <string name="premium_program">Premium Program</string>
 </resources>

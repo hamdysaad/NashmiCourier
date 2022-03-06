@@ -569,5 +569,6 @@ Ask the customer to confirm receiving the order</string>
     <string name="no_rate">No rate</string>
     <string name="unread_inbox_message_format">You have new %1$d message</string>
     <string name="slash">/</string>
+    <string name="premium_program">Premium Program</string>
 </resources>
 
