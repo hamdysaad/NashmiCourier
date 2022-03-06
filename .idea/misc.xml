@@ -7,6 +7,9 @@
         <entry key="../../.gradle/caches/transforms-2/files-2.1/b210a83fca753a6c5e9d8eee4e7293b2/jetified-shgardibase-v5.6.8/res/layout/default_empty_data_layout.xml" value="0.34322916666666664" />
         <entry key="../../.gradle/caches/transforms-2/files-2.1/e714715379eec237fb7fbe29bc1c3d0c/jetified-intercom-sdk-base-10.6.0/res/drawable/intercom_solid_circle.xml" value="0.26" />
         <entry key="../../.gradle/caches/transforms-2/files-2.1/e714715379eec237fb7fbe29bc1c3d0c/jetified-intercom-sdk-base-10.6.0/res/layout/intercom_empty_screen.xml" value="0.34322916666666664" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/layout/fragment_order_panel.xml" value="0.23846153846153847" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/layout/fragment_running_orders.xml" value="0.19322916666666667" />
+        <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/layout/main_reward_item.xml" value="0.19322916666666667" />
         <entry key="app/src/main/res/drawable/bottom_cornered_grey.xml" value="0.345" />
         <entry key="app/src/main/res/drawable/calendar.xml" value="0.345" />
         <entry key="app/src/main/res/drawable/circle_bg.xml" value="0.26" />

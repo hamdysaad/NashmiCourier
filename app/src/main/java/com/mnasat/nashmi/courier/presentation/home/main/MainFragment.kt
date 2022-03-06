@@ -87,6 +87,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
     }
 
     private fun setUpTabsWithViewPager2() {
+        binding.viewPagerMain.isUserInputEnabled = false
         val adapter = MainViewPagerAdapter(childFragmentManager, lifecycle)
         binding.viewPagerMain.adapter = adapter
 
