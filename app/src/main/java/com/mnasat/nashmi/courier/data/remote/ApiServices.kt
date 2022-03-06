@@ -2,8 +2,10 @@ package com.mnasat.nashmi.courier.data.remote
 
 import androidx.lifecycle.LiveData
 import base.shgardi.basestructure.base.authentication.login.UserType
+import base.shgardi.basestructure.data.service.response.BaseApiResponse
 import base.shgardi.basestructure.data_layer.ApiResponse
 import base.shgardi.basestructure.polygons.PolygonsResponse
+import com.mnasat.nashmi.courier.data.models.responses.HistoryOrderDetails
 import com.mnasat.nashmi.courier.data.orders.order_history.OrderHistoryDTO
 import com.mnasat.nashmi.courier.domain.models.compensation.create.request.CreateCompensationRequest
 import com.mnasat.nashmi.courier.domain.models.compensation.create.response.CreateCompensationResponse
@@ -252,6 +254,8 @@ interface ApiServices {
     @GET(ApiUrlsConstants.DRIVER_STATE)
     fun getRunningOrderDetailsAsync(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): LiveData<ApiResponse<FinalOrderDet?>>
 
+    @GET(ApiUrlsConstants.OLD_ORDER_DETAILS)
+    suspend fun getOrderHistoryDetails(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): Response<BaseApiResponse<HistoryOrderDetails>>
 
     @Headers("Accept: multipart/form-data")
     @PUT(ApiUrlsConstants.COURIER_DOCUMENTS)

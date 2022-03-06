@@ -12,6 +12,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentMyOrdersBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment
 import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsActivity
+import com.mnasat.nashmi.courier.presentation.invoiceorder.historyorderdetails.HistoryOrderDetailsActivity
 import com.mnasat.nashmi.courier.presentation.listeners.OnOrderListener
 import com.mnasat.nashmi.courier.presentation.orders.orders_history.adapters.MyOrdersRecyclerAdapter
 import com.mnasat.nashmi.courier.presentation.orders.orders_history.ui_state.OrderHistoryItemUiState
@@ -36,9 +37,14 @@ class MyOrdersFragment : CourierBaseBackFragment<FragmentMyOrdersBinding>(), OnO
     }
 
     private fun openOrderDetails(orderId: String?) {
-        startActivity(
+
+        orderId?.let {
+            HistoryOrderDetailsActivity.start(requireContext(), orderId)
+        }
+
+        /*startActivity(
             Intent(requireContext(), OrderDetailsActivity::class.java).putExtra(ORDER_ID, orderId)
-        )
+        )*/
     }
 
 

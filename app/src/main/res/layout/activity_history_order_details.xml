@@ -3,11 +3,18 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <data>
+
+        <variable
+            name="order"
+            type="com.mnasat.nashmi.courier.presentation.invoiceorder.historyorderdetails.OrderUiState" />
+    </data>
+
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/colorCardView"
-        tools:context=".presentation.invoiceorder.HistoryOrderDetailsActivity">
+        tools:context=".presentation.invoiceorder.historyorderdetails.HistoryOrderDetailsActivity">
 
         <include
             android:id="@+id/toolbar"
@@ -34,6 +41,8 @@
                 android:layout_height="@dimen/_45sdp"
                 android:layout_marginStart="8dp"
                 android:src="@drawable/ic_store"
+                android:visibility="@{order.store.imageVisibility}"
+                app:imageCompleteUrl="@{order.store.image}"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -47,8 +56,9 @@
                 android:gravity="center"
                 android:lines="1"
                 android:paddingHorizontal="@dimen/_4sdp"
+                android:text="@{order.store.name}"
                 android:textColor="@color/taupe"
-                android:textSize="@dimen/_25ssp"
+                android:textSize="@dimen/_20ssp"
                 app:autoSizeTextType="uniform"
                 app:layout_constraintBottom_toBottomOf="@id/iv_storePhoto"
                 app:layout_constraintEnd_toStartOf="@id/view_rate"
@@ -70,7 +80,8 @@
                     android:id="@+id/iv_star"
                     android:layout_width="@dimen/_16sdp"
                     android:layout_height="@dimen/_16sdp"
-                    android:src="@drawable/star" />
+                    android:src="@drawable/star"
+                    android:visibility="@{order.store.rateVisibility}" />
 
                 <TextView
                     android:id="@+id/tv_rate"
@@ -78,8 +89,10 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="4dp"
                     android:fontFamily="@font/lato_bold"
+                    android:text="@{order.store.rate}"
                     android:textColor="@color/colorDavyGrey"
                     android:textSize="@dimen/_13ssp"
+                    android:visibility="@{order.store.rateVisibility}"
                     tools:text="2.5" />
             </androidx.appcompat.widget.LinearLayoutCompat>
 
@@ -115,19 +128,20 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/lato"
-                    android:text="Date"
+                    android:text="@string/date"
                     android:textColor="@color/colorAshGrey"
                     android:textSize="@dimen/_11ssp" />
 
                 <androidx.appcompat.widget.AppCompatTextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/lato"
-                    android:maxLines="1"
-                    android:inputType="date"
+                    android:lines="1"
+                    android:text="@{order.date}"
                     android:textColor="@color/taupe"
                     android:textSize="@dimen/_13ssp"
-                    tools:text="28-03-2020" />
+                    app:autoSizeTextType="uniform"
+                    tools:text="03-06-2022" />
 
 
             </androidx.appcompat.widget.LinearLayoutCompat>
@@ -149,7 +163,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/lato"
-                    android:text="Time"
+                    android:text="@string/time"
                     android:textColor="@color/colorAshGrey"
                     android:textSize="@dimen/_11ssp" />
 
@@ -157,9 +171,11 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/lato"
+                    android:lines="1"
+                    android:text="@{order.time}"
                     android:textColor="@color/taupe"
                     android:textSize="@dimen/_13ssp"
-                    android:inputType="time"
+                    app:autoSizeTextType="uniform"
                     tools:text="12:15" />
 
 
@@ -182,7 +198,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/lato"
-                    android:text="Status"
+                    android:text="@string/status"
                     android:textColor="@color/colorAshGrey"
                     android:textSize="@dimen/_11ssp" />
 
@@ -190,8 +206,11 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/lato"
+                    android:lines="1"
+                    app:stringResId="@{order.status}"
                     android:textColor="@color/taupe"
                     android:textSize="@dimen/_13ssp"
+                    app:autoSizeTextType="uniform"
                     tools:text="Delivered" />
 
 
@@ -214,7 +233,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/lato"
-                    android:text="Payment"
+                    android:text="@string/payment"
                     android:textColor="@color/colorAshGrey"
                     android:textSize="@dimen/_11ssp" />
 
@@ -222,8 +241,11 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/lato"
+                    android:lines="1"
+                    app:stringResId="@{order.payment}"
                     android:textColor="@color/taupe"
                     android:textSize="@dimen/_13ssp"
+                    app:autoSizeTextType="uniform"
                     tools:text="Online" />
 
             </androidx.appcompat.widget.LinearLayoutCompat>
@@ -241,8 +263,8 @@
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
-                android:paddingBottom="@dimen/_24sdp"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:paddingBottom="@dimen/_24sdp">
 
 
                 <TextView
@@ -252,7 +274,7 @@
                     android:layout_marginHorizontal="@dimen/_24sdp"
                     android:layout_marginTop="@dimen/_24sdp"
                     android:fontFamily="@font/lato_bold"
-                    android:text="Delivery Address"
+                    android:text="@string/delivery_address"
                     android:textColor="@color/taupe"
                     android:textSize="@dimen/_16ssp"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -292,7 +314,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/_4sdp"
                             android:fontFamily="@font/lato"
-                            android:text="From"
+                            android:text="@string/from"
                             android:textSize="@dimen/_11ssp"
                             app:layout_constraintBottom_toBottomOf="@+id/view_fromCircle"
                             app:layout_constraintStart_toEndOf="@+id/view_fromCircle"
@@ -303,8 +325,11 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
+                            android:gravity="start"
+                            android:maxLines="2"
+                            android:ellipsize="end"
+                            android:text="@{order.address.from}"
                             android:textSize="@dimen/_11ssp"
-                            android:maxLines="1"
                             app:layout_constraintStart_toStartOf="@+id/tv_labelFrom"
                             app:layout_constraintTop_toBottomOf="@+id/tv_labelFrom"
                             tools:text="Baskin Robbins" />
@@ -326,7 +351,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/_4sdp"
                             android:fontFamily="@font/lato"
-                            android:text="To"
+                            android:text="@string/to"
                             android:textSize="@dimen/_11ssp"
                             app:layout_constraintBottom_toBottomOf="@+id/view_toCircle"
                             app:layout_constraintStart_toEndOf="@+id/view_toCircle"
@@ -337,11 +362,27 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:maxLines="1"
+                            android:gravity="start"
+                            android:maxLines="2"
+                            android:text="@{order.address.to}"
                             android:textSize="@dimen/_11ssp"
+                            android:ellipsize="end"
                             app:layout_constraintStart_toStartOf="@+id/tv_labelTo"
                             app:layout_constraintTop_toBottomOf="@+id/tv_labelTo"
-                            tools:text="Baskin Robbins" />
+                            tools:text="معادى الخبير اخر الشارع على يمينك" />
+
+
+                        <View
+                            android:layout_width="@dimen/_2sdp"
+                            android:layout_height="0dp"
+                            android:layout_marginVertical="@dimen/_2sdp"
+                            android:layout_marginStart="@dimen/_2sdp"
+                            android:layout_marginEnd="4dp"
+                            android:background="@drawable/dashed_line"
+                            app:layout_constraintBottom_toTopOf="@+id/view_toCircle"
+                            app:layout_constraintEnd_toEndOf="@+id/view_fromCircle"
+                            app:layout_constraintStart_toStartOf="@+id/view_fromCircle"
+                            app:layout_constraintTop_toBottomOf="@+id/view_fromCircle" />
 
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
@@ -357,7 +398,7 @@
                     android:layout_marginHorizontal="@dimen/_24sdp"
                     android:layout_marginTop="@dimen/_24sdp"
                     android:fontFamily="@font/lato_bold"
-                    android:text="Products"
+                    android:text="@string/products"
                     android:textColor="@color/taupe"
                     android:textSize="@dimen/_16ssp"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -369,9 +410,9 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_16sdp"
+                    android:background="@color/white"
                     app:cardCornerRadius="@dimen/_8sdp"
                     app:cardElevation="@dimen/_2sdp"
-                    android:background="@color/white"
                     app:layout_constraintEnd_toEndOf="@+id/tv_products_label"
                     app:layout_constraintStart_toStartOf="@id/tv_products_label"
                     app:layout_constraintTop_toBottomOf="@id/tv_products_label">
@@ -383,8 +424,9 @@
                         android:layout_height="match_parent"
                         android:orientation="vertical"
                         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                        tools:itemCount="4"
-                        tools:listitem="@layout/order_list_item" />
+                        tools:itemCount="2"
+                        android:paddingHorizontal="@dimen/_16sdp"
+                        tools:listitem="@layout/list_item_order_product" />
 
                 </androidx.cardview.widget.CardView>
 
@@ -393,11 +435,11 @@
                     android:id="@+id/view_userRating"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    app:cardCornerRadius="@dimen/_8sdp"
-                    app:cardElevation="@dimen/_2sdp"
                     android:layout_marginHorizontal="@dimen/_24sdp"
                     android:layout_marginTop="@dimen/_16sdp"
                     android:background="@drawable/cornered_white_bg"
+                    app:cardCornerRadius="@dimen/_8sdp"
+                    app:cardElevation="@dimen/_2sdp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/view_products">
@@ -408,16 +450,18 @@
                         android:layout_height="match_parent">
 
 
-                        <de.hdodenhof.circleimageview.CircleImageView
+                        <com.makeramen.roundedimageview.RoundedImageView
                             android:id="@+id/iv_userImage"
                             android:layout_width="@dimen/_48sdp"
                             android:layout_height="@dimen/_48sdp"
                             android:layout_margin="@dimen/_16sdp"
                             android:src="@drawable/ic_avatar_person"
                             app:circularflow_radiusInDP="1dp"
+                            app:imageCompleteUrl="@{order.user.image}"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent" />
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:riv_corner_radius="@dimen/_8sdp" />
 
                         <TextView
                             android:id="@+id/textView4"
@@ -429,7 +473,7 @@
                             android:fontFamily="@font/lato_black"
                             android:gravity="start"
                             android:lines="1"
-                            android:text="Shgardi User"
+                            android:text="@string/shgardi_user"
                             android:textColor="@color/colorAshGrey"
                             android:textSize="@dimen/_11ssp"
                             app:layout_constraintBottom_toTopOf="@+id/tv_userName"
@@ -447,6 +491,7 @@
                             android:fontFamily="@font/lato_bold"
                             android:gravity="start"
                             android:lines="1"
+                            android:text="@{order.user.name}"
                             android:textColor="@color/taupe"
                             android:textSize="@dimen/_13ssp"
                             app:layout_constraintBottom_toBottomOf="parent"
@@ -462,10 +507,11 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="@dimen/_16sdp"
-                            android:rating="2.5"
+                            android:rating="@{order.user.rate}"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintTop_toTopOf="parent" />
+                            app:layout_constraintTop_toTopOf="parent"
+                            tools:rating="2.5" />
 
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
@@ -481,7 +527,7 @@
                     android:layout_marginHorizontal="@dimen/_24sdp"
                     android:layout_marginTop="@dimen/_24sdp"
                     android:fontFamily="@font/lato_bold"
-                    android:text="Invoice"
+                    android:text="@string/bill"
                     android:textColor="@color/taupe"
                     android:textSize="@dimen/_16ssp"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -491,12 +537,12 @@
                 <androidx.cardview.widget.CardView
                     android:id="@+id/view_scannedInvoice"
                     android:layout_width="0dp"
-                    app:cardCornerRadius="@dimen/_8sdp"
-                    app:cardElevation="@dimen/_2sdp"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/_24sdp"
                     android:layout_marginTop="@dimen/_16sdp"
                     android:background="@drawable/cornered_white_bg"
+                    app:cardCornerRadius="@dimen/_8sdp"
+                    app:cardElevation="@dimen/_2sdp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tv_invoiceLabel">
@@ -505,14 +551,15 @@
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:padding="@dimen/_14sdp">
+                        android:padding="@dimen/_14sdp"
+                        android:visibility="@{order.viewInvoiceVisibility}">
 
 
                         <ImageView
                             android:id="@+id/imageView15"
                             android:layout_width="@dimen/_40sdp"
                             android:layout_height="@dimen/_40sdp"
-                            android:background="@drawable/ic_group_5551"
+                            android:background="@drawable/ic_invoice"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent" />
@@ -524,7 +571,7 @@
                             android:layout_marginHorizontal="@dimen/_8sdp"
                             android:fontFamily="@font/lato_bold"
                             android:gravity="start"
-                            android:text="View Scanned Invoice"
+                            android:text="@string/label_view_scanned_invoice"
                             android:textColor="@color/black"
                             android:textSize="@dimen/_15ssp"
                             app:layout_constraintBottom_toBottomOf="@+id/imageView15"
@@ -551,12 +598,12 @@
                 <androidx.cardview.widget.CardView
                     android:id="@+id/view_totalInvoice"
                     android:layout_width="0dp"
-                    app:cardCornerRadius="@dimen/_8sdp"
-                    app:cardElevation="@dimen/_2sdp"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/_24sdp"
                     android:layout_marginTop="@dimen/_12sdp"
                     android:background="@drawable/cornered_white_bg"
+                    app:cardCornerRadius="@dimen/_8sdp"
+                    app:cardElevation="@dimen/_2sdp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/view_scannedInvoice">
@@ -572,9 +619,9 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/lato_bold"
-                            android:text="Total invoice"
+                            android:text="@string/label_total_invoice"
                             android:textColor="@color/black"
-                            android:textSize="@dimen/_23ssp"
+                            android:textSize="@dimen/_20ssp"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent" />
 
@@ -585,8 +632,9 @@
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="@dimen/_4sdp"
                             android:fontFamily="@font/lato_bold"
+                            android:text="@{order.invoice.totalInvoiceStr}"
                             android:textColor="@color/black"
-                            android:textSize="@dimen/_23ssp"
+                            android:textSize="@dimen/_20ssp"
                             app:layout_constraintBottom_toBottomOf="@+id/tv_labelTotalInvoice"
                             app:layout_constraintEnd_toStartOf="@+id/tv_labelSAR"
                             app:layout_constraintTop_toTopOf="@+id/tv_labelTotalInvoice"
@@ -619,7 +667,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/_8sdp"
                             android:fontFamily="@font/lato"
-                            android:text="Total order Price"
+                            android:text="@string/label_total_order_price"
                             android:textColor="@color/black"
                             android:textSize="@dimen/_14sdp"
                             app:layout_constraintStart_toStartOf="@id/tv_labelTotalInvoice"
@@ -632,6 +680,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="@dimen/_4sdp"
                             android:fontFamily="@font/lato_bold"
+                            android:text="@{order.invoice.orderPriceStr}"
                             android:textColor="@color/black"
                             android:textSize="@dimen/_14ssp"
                             app:layout_constraintBottom_toBottomOf="@+id/tv_labelTotalPrice"
@@ -657,7 +706,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/_8sdp"
                             android:fontFamily="@font/lato"
-                            android:text="Delivery Fee"
+                            android:text="@string/label_delivery_fee"
                             android:textColor="@color/black"
                             android:textSize="@dimen/_14sdp"
                             app:layout_constraintStart_toStartOf="@id/tv_labelTotalInvoice"
@@ -670,6 +719,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="@dimen/_4sdp"
                             android:fontFamily="@font/lato_bold"
+                            android:text="@{order.invoice.deliveryFeesStr}"
                             android:textColor="@color/black"
                             android:textSize="@dimen/_14ssp"
                             app:layout_constraintBottom_toBottomOf="@+id/tv_labelDeliveryFees"
@@ -694,9 +744,10 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/_8sdp"
                             android:fontFamily="@font/lato"
-                            android:text="Shgardi tips"
+                            android:text="@string/label_shgardi_tips"
                             android:textColor="@color/black"
                             android:textSize="@dimen/_14sdp"
+                            android:visibility="@{order.invoice.tipVisibility}"
                             app:layout_constraintStart_toStartOf="@id/tv_labelTotalInvoice"
                             app:layout_constraintTop_toBottomOf="@id/tv_labelDeliveryFees" />
 
@@ -706,8 +757,10 @@
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="@dimen/_4sdp"
                             android:fontFamily="@font/lato_bold"
+                            android:text="@{order.invoice.tipsStr}"
                             android:textColor="@color/black"
                             android:textSize="@dimen/_14ssp"
+                            android:visibility="@{order.invoice.tipVisibility}"
                             app:layout_constraintBottom_toBottomOf="@+id/tv_labelShgardiTips"
                             app:layout_constraintEnd_toStartOf="@+id/textView7"
                             app:layout_constraintTop_toTopOf="@+id/tv_labelShgardiTips"
@@ -720,6 +773,7 @@
                             android:text="@string/SAR"
                             android:textColor="@color/colorDarkGrey"
                             android:textSize="@dimen/_11ssp"
+                            android:visibility="@{order.invoice.tipVisibility}"
                             app:layout_constraintBottom_toBottomOf="@+id/tv_labelShgardiTips"
                             app:layout_constraintEnd_toEndOf="@id/tv_labelSAR" />
 
