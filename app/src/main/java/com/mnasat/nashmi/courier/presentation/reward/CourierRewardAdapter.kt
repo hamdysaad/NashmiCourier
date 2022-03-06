@@ -38,7 +38,6 @@ class CourierRewardAdapter(val context: Context) :
         }
     }
     val differ = AsyncListDiffer(this, differCallback)
-    val segmentRewardAdapter = SegmentRewardAdapter()
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val view = LayoutInflater.from(context).inflate(R.layout.reward_item, parent, false)
@@ -54,6 +53,11 @@ class CourierRewardAdapter(val context: Context) :
                 rewardItem?.backGroundColor ?: R.color.ruddy_pink
             )
         )
+        if (rewardItem.status == RewardStatues.EXPIRED.value)
+            holder.itemView.reward_card.cardElevation = 4F
+        else
+            holder.itemView.reward_card.cardElevation = 0F
+
         holder.itemLayoutBinding.icTitle.setImageResource(rewardItem.rewardTitleDrawable)
 //        holder.itemView.reward_price.text = rewardItem?.amount.toString().plus(" ").plus(context.getString(R.string.sar))
 //        holder.itemView.tv_title.text = context.getString(rewardItem?.rewardTitleText?: R.string.welcome_reward)
@@ -98,10 +102,12 @@ class CourierRewardAdapter(val context: Context) :
         driverRewardSegments: List<RewardSegmentUiState>?,
         itemLayoutBinding: RewardItemBinding
     ) {
+        val segmentRewardAdapter = SegmentRewardAdapter()
         val layoutManager = GridLayoutManager(
             context,
             driverRewardSegments!!.size
         )
+        Log.e("updateRewardSegments", "updateRewardSegments: " + layoutManager.spanCount)
         itemLayoutBinding.rcRewardSegment.layoutManager = layoutManager
         itemLayoutBinding.rcRewardSegment.adapter = segmentRewardAdapter
         segmentRewardAdapter.updateData(driverRewardSegments)

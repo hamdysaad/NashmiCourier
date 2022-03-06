@@ -19,9 +19,23 @@ class SegmentRewardAdapter : RecyclerView.Adapter<SegmentRewardAdapter.ViewHolde
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        setupProgress(position)
         val data = segmentList[position]
         holder.setUiModel(data)
 
+    }
+
+    private fun setupProgress(position: Int) {
+        var progress = 0.0
+        if (position == 0) {
+            progress =
+                (segmentList[position].achievedOrderCount.toDouble() / segmentList[position].orderCount.toDouble()) * 100
+        } else {
+            if (segmentList[position - 1].orderCount == segmentList[position - 1].achievedOrderCount)
+                progress =
+                    (segmentList[position].achievedOrderCount.toDouble() / segmentList[position].orderCount.toDouble()) * 100
+        }
+        segmentList[position].segmentProgress = progress.toInt()
     }
 
     override fun getItemCount(): Int {
@@ -39,7 +53,6 @@ class SegmentRewardAdapter : RecyclerView.Adapter<SegmentRewardAdapter.ViewHolde
     }
 
     fun updateData(data: List<RewardSegmentUiState>) {
-        Log.e("updateData", "updateData: "+data)
         segmentList.clear()
         segmentList.addAll(data)
         notifyDataSetChanged()
@@ -62,6 +75,7 @@ class SegmentRewardAdapter : RecyclerView.Adapter<SegmentRewardAdapter.ViewHolde
         }
 
         fun setUiModel(rewardSegmentUiState: RewardSegmentUiState) {
+            Log.e("setUiModel", "setUiModel: " + rewardSegmentUiState.toString())
             itemLayoutBinding.itemUiModel = rewardSegmentUiState
         }
     }

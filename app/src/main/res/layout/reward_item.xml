@@ -106,14 +106,14 @@
                 android:id="@+id/flow1"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
+                android:layout_marginStart="27dp"
                 android:layout_marginTop="15dp"
-                android:layout_marginEnd="20dp"
+                android:layout_marginEnd="27dp"
                 app:constraint_referenced_ids="reward_valid_till,reward_price"
                 app:flow_horizontalStyle="spread_inside"
                 app:flow_wrapMode="chain"
-                app:layout_constraintEnd_toEndOf="@id/rc_reward_segment"
-                app:layout_constraintStart_toStartOf="@id/tv_title"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/rc_reward_segment" />
 
             <androidx.appcompat.widget.AppCompatTextView
@@ -146,15 +146,15 @@
                 android:id="@+id/flow2"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
+                android:layout_marginStart="27dp"
                 android:layout_marginTop="15dp"
-                android:layout_marginEnd="20dp"
+                android:layout_marginEnd="27dp"
                 app:constraint_referenced_ids="reward_achieved,reward_time"
                 app:flow_horizontalBias="0"
                 app:flow_horizontalGap="10dp"
                 app:flow_horizontalStyle="spread_inside"
-                app:layout_constraintEnd_toEndOf="@id/rc_reward_segment"
-                app:layout_constraintStart_toStartOf="@id/tv_title"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/flow1" />
 
             <androidx.appcompat.widget.AppCompatTextView

@@ -24,7 +24,6 @@
             android:textAlignment="center"
             android:textAppearance="@style/TextAppearance.AppCompat.Small"
             android:textColor="@color/taupe"
-            android:textDirection="locale"
             app:layout_constraintBottom_toTopOf="@id/reward_progress"
             app:layout_constraintEnd_toStartOf="@id/tv_segment_amount"
             app:layout_constraintStart_toStartOf="parent"
