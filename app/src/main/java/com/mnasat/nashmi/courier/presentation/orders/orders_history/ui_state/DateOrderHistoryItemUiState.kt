@@ -5,7 +5,7 @@ import android.view.View
 import androidx.databinding.DataBindingUtil
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.MyOrdersListItemDateBinding
-import com.mnasat.nashmi.courier.databinding.MyOrdersListItemDetailsBinding
+import com.mnasat.nashmi.courier.presentation.listeners.OnOrderListener
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
 
 class DateOrderHistoryItemUiState(private val date: String) : OrderHistoryItemUiState {
@@ -14,7 +14,7 @@ class DateOrderHistoryItemUiState(private val date: String) : OrderHistoryItemUi
         return R.layout.my_orders_list_item_date
     }
 
-    override fun bind(item: View?, position: Int, context: Context) {
+    override fun bind(item: View?, position: Int, context: Context, mListener: OnOrderListener) {
         item ?: return
 
         val binding = DataBindingUtil.bind<MyOrdersListItemDateBinding>(item)
@@ -22,7 +22,6 @@ class DateOrderHistoryItemUiState(private val date: String) : OrderHistoryItemUi
     }
 
     override fun getId() = DateUtils.convertDateWithDayName(date)
-    override fun getOrderStatus(): String? = null
 
 
 }

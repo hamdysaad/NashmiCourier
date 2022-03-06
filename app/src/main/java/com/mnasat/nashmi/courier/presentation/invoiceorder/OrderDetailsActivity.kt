@@ -70,7 +70,7 @@ class OrderDetailsActivity : BaseActivity<ActivityNewInvoiceBinding>() {
 
         orderViewModel.getOrderDetails.value = Pair(orderId ?: "", isRunning ?: false)
 
-        orderViewModel.orderDetails.observe(this@OrderDetailsActivity, {
+        orderViewModel.orderDetails.observe(this@OrderDetailsActivity) {
             when (it.status) {
                 Status.LOADING -> {
                 }
@@ -92,10 +92,10 @@ class OrderDetailsActivity : BaseActivity<ActivityNewInvoiceBinding>() {
                     finish()
                 }
             }
-        })
+        }
 
 
-       // ivBack?.setOnClickListener { onBackPressed() }
+        // ivBack?.setOnClickListener { onBackPressed() }
           iv_back_black.setOnClickListener { onBackPressed() }
 
     }
