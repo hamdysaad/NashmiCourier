@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.generalwebview
 
+import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.MenuItem
@@ -8,6 +9,7 @@ import base.shgardi.basestructure.app_base.toolbar.BackToolbarActivity
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityPouchBinding
+import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import org.koin.android.ext.android.inject
 
@@ -55,12 +57,17 @@ class PouchActivity : BackToolbarActivity<ActivityPouchBinding>() {
                 .appendQueryParameter("userId", req)
                 .build()
             ClickUtills.canClick {
-                if (getAppLanguage() == "en-US")
+                if (getAppLanguage() == "en-US" && NetworkingUtils.isNetworkConnected)
                 {
                     openWebViewActivity(myUri.toString(), getString(R.string.apply_pouch), this)
-                }else
+                }
+                if (getAppLanguage() == "ar-SA" && NetworkingUtils.isNetworkConnected)
                 {
                     openWebViewActivity(myUriAr.toString(), getString(R.string.apply_pouch), this)
+                }
+                else
+                {
+                    startActivity(Intent(this, NoInternetConnection::class.java))
                 }
             }
         }

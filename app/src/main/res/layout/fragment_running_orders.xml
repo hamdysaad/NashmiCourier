@@ -1,59 +1,64 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.swiperefreshlayout.widget.SwipeRefreshLayout
-    android:id="@+id/swipeRefreshLayout"
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    xmlns:tools="http://schemas.android.com/tools">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <data>
+
+    </data>
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipeRefreshLayout"
         android:layout_width="match_parent"
-        android:background="@color/white_smoke2"
         android:layout_height="match_parent">
 
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvRunningOrders"
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_marginTop="15dp"
-            android:padding="5dp"
             android:background="@color/white_smoke2"
-            android:visibility="visible"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:itemCount="3"
-            app:layout_constraintBottom_toTopOf="@+id/reward_item"
-            android:layout_marginBottom="20dp"
-            tools:listitem="@layout/item_running_oder"
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+            android:layout_height="match_parent">
 
 
-        <include
-            android:id="@+id/layoutNoRunningOrders"
-            layout="@layout/layout_no_running_orders"
-            android:visibility="gone"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <include
-            android:id="@+id/reward_item"
-            layout="@layout/main_reward_item"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent" />
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvRunningOrders"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="15dp"
+                android:padding="5dp"
+                android:background="@color/white_smoke2"
+                android:visibility="visible"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:itemCount="3"
+                app:layout_constraintBottom_toTopOf="@+id/reward_item"
+                android:layout_marginBottom="20dp"
+                tools:listitem="@layout/item_running_oder"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
 
-        <androidx.constraintlayout.widget.Group
-            android:id="@+id/orders_containers"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:visibility="gone"
-            app:constraint_referenced_ids="rvRunningOrders"
-            />
-    </androidx.constraintlayout.widget.ConstraintLayout>
+            <include
+                android:id="@+id/layoutNoRunningOrders"
+                layout="@layout/layout_no_running_orders"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
-</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+            <include
+                android:id="@+id/reward_item"
+                layout="@layout/main_reward_item"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+
+            <androidx.constraintlayout.widget.Group
+                android:id="@+id/orders_containers"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                app:constraint_referenced_ids="rvRunningOrders" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+</layout>

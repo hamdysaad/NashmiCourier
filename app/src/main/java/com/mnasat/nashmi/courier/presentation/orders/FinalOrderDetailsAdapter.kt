@@ -10,6 +10,9 @@ import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import base.shgardi.basestructure.image_url.imageCatalogUrl
+import base.shgardi.basestructure.image_url.imageIdentityURL
+import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.models.CustomOrderItemHandler
 import com.mnasat.nashmi.courier.presentation.utiles.setImage
@@ -37,7 +40,7 @@ class FinalOrderDetailsAdapter(
         val item = orderItems[position]
 
         holder.apply {
-            setImage(item.image, ivItemImage, mContext)
+            setImage(imageCatalogUrl.plus(item.image), ivItemImage, mContext)
 
             tvMainPrice.isVisible = isAccepted
             tvTotalPrice.isVisible = isAccepted

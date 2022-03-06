@@ -4,19 +4,21 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.core.view.isVisible
+import androidx.lifecycle.lifecycleScope
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentCourierRewardBinding
-import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItem
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment
+import com.mnasat.nashmi.courier.presentation.models.rewards.CourierRewardItemUiState
 import com.mnasat.nashmi.courier.presentation.utiles.showErrorToast
+import kotlinx.coroutines.flow.collect
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class CourierRewardsFragment : CourierBaseBackFragment<FragmentCourierRewardBinding>() {
 
-    private  var rewardsAdapter : CourierRewardAdapter?= null
+    private var rewardsAdapter: CourierRewardAdapter? = null
 
-    private val rewardViewModel : RewardViewModel by viewModel()
+    private val rewardViewModel: RewardViewModel by viewModel()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -25,32 +27,37 @@ class CourierRewardsFragment : CourierBaseBackFragment<FragmentCourierRewardBind
         rewardViewModel.getRewardsList()
         observeOnData()
     }
+
     private fun observeOnData() {
-        rewardViewModel.rewardsListLiveData.observe(viewLifecycleOwner,{
-            when(it.status){
-                Status.SUCCESS->{
-                    hideDialogLoading()
-                    bindData(it.data)
-                    binding.swipeRefreshLayout.isRefreshing  = false
-                }
+        lifecycleScope.launchWhenStarted {
+            rewardViewModel.rewardListFlowState.collect {
+                when (it.status) {
+                    Status.SUCCESS -> {
+                        hideDialogLoading()
+                        bindData(it.data)
+                        binding.swipeRefreshLayout.isRefreshing = false
+                    }
+                    Status.ERROR -> {
+                        hideDialogLoading()
+                        binding.swipeRefreshLayout.isRefreshing = false
+                        showErrorToast(
+                            requireActivity(),
+                            it.message ?: getString(R.string.anErrorOccured),
+                            Toast.LENGTH_LONG
+                        )
+                    }
 
-                Status.ERROR->{
-                    hideDialogLoading()
-                    binding.swipeRefreshLayout.isRefreshing  = false
-                    showErrorToast(requireActivity(),it.message?: getString(R.string.anErrorOccured),Toast.LENGTH_LONG)
+                    Status.LOADING -> showDialogLoading()
                 }
-
-                Status.LOADING->showDialogLoading()
             }
-        })
+        }
     }
 
-    private fun bindData(data: List<CourierRewardItem>?) {
+    private fun bindData(data: List<CourierRewardItemUiState>?) {
         if (data?.isEmpty() == true)
             binding.noRewards.isVisible = true
         else
-        data?.let { rewardsAdapter?.updateData(it) }
-
+            data?.let { rewardsAdapter?.updateData(it) }
     }
 
     override val title: String?
