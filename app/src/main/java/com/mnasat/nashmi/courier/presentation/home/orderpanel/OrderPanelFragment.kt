@@ -1,12 +1,10 @@
 package com.mnasat.nashmi.courier.presentation.home.orderpanel
 
 
-import android.animation.ObjectAnimator
 import android.content.Context
 import android.location.Location
 import android.os.Bundle
 import android.view.View
-import android.view.animation.DecelerateInterpolator
 import androidx.activity.addCallback
 import androidx.core.view.isVisible
 import androidx.lifecycle.LiveData
@@ -28,7 +26,6 @@ import com.mnasat.nashmi.courier.presentation.models.rewards.CourierRewardItemUi
 import com.mnasat.nashmi.courier.presentation.reward.RewardCompleteDialog
 import com.mnasat.nashmi.courier.presentation.reward.RewardFoundDialog
 import com.mnasat.nashmi.courier.presentation.reward.RewardViewModel
-import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
 import com.mnasat.nashmi.courier.presentation.utiles.ListItemsUtils
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.HIGHEST_PRICE
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.NEARBY
@@ -285,15 +282,15 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 //        anime.start()
 //
 //
-//        // check popup
-//         if (progress?.showAchievedRewardPopup == true)
-//         {    RewardCompleteDialog.showDialog(requireContext(),progress)
-//             progress.showAchievedRewardPopup = false
-//         }
-//         if (progress?.showNewRewardPopup == true) {
-//             RewardFoundDialog.showDialog(requireContext(), progress)
-//             progress.showNewRewardPopup = false
-//         }
+        // check popup
+         if (progress?.showAchievedRewardPopup == true)
+         {    RewardCompleteDialog.showDialog(requireContext())
+             progress.showAchievedRewardPopup = false
+         }
+         if (progress?.showNewRewardPopup == true) {
+             RewardFoundDialog.showDialog(requireContext(), progress)
+             progress.showNewRewardPopup = false
+         }
     }
 
     private fun hideSwipeToRefresh() {

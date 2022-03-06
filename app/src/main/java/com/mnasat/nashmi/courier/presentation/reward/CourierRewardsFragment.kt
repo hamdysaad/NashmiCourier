@@ -27,6 +27,7 @@ class CourierRewardsFragment : CourierBaseBackFragment<FragmentCourierRewardBind
         rewardViewModel.getRewardsList()
         observeOnData()
     }
+
     private fun observeOnData() {
         lifecycleScope.launchWhenStarted {
             rewardViewModel.rewardListFlowState.collect {

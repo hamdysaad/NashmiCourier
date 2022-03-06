@@ -8,14 +8,14 @@ import android.view.Gravity
 import android.view.ViewGroup
 import android.view.Window
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItem
+import com.mnasat.nashmi.courier.presentation.models.rewards.CourierRewardItemUiState
 import kotlinx.android.synthetic.main.dialog_reward_complete.*
 
 object RewardCompleteDialog {
 
     var dialog: Dialog? = null
 
-    fun showDialog(context: Context, courierRewardItem: CourierRewardItem?) {
+    fun showDialog(context: Context) {
 
         try {
             if(dialog == null){

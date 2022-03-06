@@ -17,7 +17,7 @@ data class CourierRewardItemDto(
 
     @SerializedName("id") var id: String? = null,
     @SerializedName("rewardsDate") var rewardsDate: String? = null,
-    @SerializedName("amount") var amount: Float? = null,
+    @SerializedName("amount") var amount: Float? = 0f,
     @SerializedName("orderCountPerDay") var orderCountPerDay: Int? = null,
     @SerializedName("achievedOrderCount") var achievedOrderCount: Int? = null,
     @SerializedName("policyTypeId") var policyTypeId: Int? = null,

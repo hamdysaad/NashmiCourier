@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.models.rewards
 
+import android.util.Log
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItemDto
 import com.mnasat.nashmi.courier.presentation.reward.RewardStatues
@@ -65,15 +66,18 @@ fun CourierRewardItemDto.mapToRewardUiState(): CourierRewardItemUiState {
         rewardsDate = this.rewardsDate,
         statuesText = getRewardStatuesText(this),
         statuesTextColor = checkRewardStatuesColor(this),
-        driverRewardSegments = this.driverRewardSegments?.map {
+        driverRewardSegments = this.driverRewardSegments?.map { segment->
+            amount  = amount!! +  (segment.amount?.toFloat() ?: 0f )
+            Log.d("amount is",amount.toString())
             RewardSegmentUiState(
-                amount = it.amount,
-                orderCount = it.orderCount?:0,
-                achievedOrderCount = it.achievedOrderCount?:0,
-                status = it.status,
-                segmentProgress = ((achievedOrderCount?:0.toDouble() / (it.orderCount?:1).toDouble()).toDouble()*100).roundToInt()
+                amount = segment.amount,
+                orderCount = segment.orderCount?:0,
+                achievedOrderCount = segment.achievedOrderCount?:0,
+                status = segment.status,
+                segmentProgress = ((achievedOrderCount?:0.toDouble() / (segment.orderCount?:1).toDouble()).toDouble()*100).roundToInt()
             )
-        }
+        },
+        amount = driverRewardSegments?.map { it.amount?.toFloat() }?.sumByDouble { (it?:0.0).toDouble() }?.toFloat()
     )
 }
 
