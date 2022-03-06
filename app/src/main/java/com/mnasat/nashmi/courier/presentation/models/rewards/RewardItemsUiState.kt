@@ -1,12 +1,16 @@
 package com.mnasat.nashmi.courier.presentation.models.rewards
 
 import android.content.Context
+import android.util.Log
 import android.view.View
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItemDto
 import com.mnasat.nashmi.courier.presentation.reward.RewardStatues
 import com.mnasat.nashmi.courier.presentation.reward.RewardTypes
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
+import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
+import java.util.*
+import kotlin.collections.ArrayList
 import kotlin.math.roundToInt
 
 class RewardItemsUiState() {
@@ -96,9 +100,12 @@ data class RewardSegmentUiState(
     var status: Int? = null,
 ) {
     fun getAchieved(context: Context): String {
-
-        return achievedOrderCount.toString()
-            .plus(context.getString(R.string.slash).plus(orderCount))
+        return if (Locale.getDefault().language == "en")
+            achievedOrderCount.toString()
+                .plus(context.getString(R.string.slash).plus(orderCount))
+        else
+            orderCount.toString()
+                .plus(context.getString(R.string.slash).plus(achievedOrderCount))
     }
 }
 
@@ -147,7 +154,7 @@ private fun getRewardBackground(courierRewardItem: CourierRewardItemDto): Int {
     return if (courierRewardItem.status == RewardStatues.IN_PROGRESS.value) {
         if (courierRewardItem.policyTypeId == RewardTypes.WELCOME.value) R.color.reward_blue
         else R.color.ruddy_pink
-    } else R.color.deimed_gray
+    } else R.color.white
 }
 
 

@@ -20,6 +20,7 @@ class SegmentRewardAdapter : RecyclerView.Adapter<SegmentRewardAdapter.ViewHolde
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val data = segmentList[position]
+        Log.e("onBindViewHolder", "onBindViewHolder: " + data.toString())
         holder.setUiModel(data)
 
     }
@@ -39,7 +40,7 @@ class SegmentRewardAdapter : RecyclerView.Adapter<SegmentRewardAdapter.ViewHolde
     }
 
     fun updateData(data: List<RewardSegmentUiState>) {
-        Log.e("updateData", "updateData: "+data)
+        Log.e("updateData", "updateData: " + data)
         segmentList.clear()
         segmentList.addAll(data)
         notifyDataSetChanged()
@@ -62,6 +63,7 @@ class SegmentRewardAdapter : RecyclerView.Adapter<SegmentRewardAdapter.ViewHolde
         }
 
         fun setUiModel(rewardSegmentUiState: RewardSegmentUiState) {
+            Log.e("setUiModel", "setUiModel: "+rewardSegmentUiState.toString())
             itemLayoutBinding.itemUiModel = rewardSegmentUiState
         }
     }
