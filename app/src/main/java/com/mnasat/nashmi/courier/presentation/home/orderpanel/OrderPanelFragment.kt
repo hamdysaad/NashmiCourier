@@ -9,7 +9,6 @@ import androidx.activity.addCallback
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
-import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -274,17 +273,6 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         }
     }
 
-    private fun bindRewardProgress(progress: CourierRewardItem?) {
-        binding.rewardItem.rewardCompletedOrders.text = String.format(context?.getString(R.string.completed_reward_order_progress)!!,progress?.achievedOrderCount,progress?.orderCountPerDay)
-        binding.rewardItem.rewardPrice.text = progress?.amount.toString().plus(" ").plus(requireContext().getString(R.string.sar))
-        binding.rewardItem.rewardTime.text = DateUtils.getReminderTime(progress?.rewardsDate,requireContext(),progress?.policyTypeId)
-        binding.rewardItem.tvTitle.text =  getString(progress?.rewardTitleText ?: R.string.welcome_reward)
-        val anime = ObjectAnimator.ofInt(binding.rewardItem.rewardProgress, "progress", progress?.rewardProgressValue?:0)
-        anime.duration = 800
-        anime.interpolator = DecelerateInterpolator()
-        anime.start()
-
-
     private fun bindRewardProgress(courierRewardItemUiState: CourierRewardItemUiState?) {
         binding.rewardItem.rewardUiState = courierRewardItemUiState
         binding.rewardItem.tvTitle.text = getString(courierRewardItemUiState?.rewardTitleText!!)
@@ -407,21 +395,4 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         binding.toggleSwitch.isEnabled = false
     }
 
-    override fun onResume() {
-        super.onResume()
-        context?.registerReceiver(orderFinishBroadCastReceiver, IntentFilter(ORDER_FINISHED))
-    }
-
-    override fun onDestroyView() {
-        super.onDestroyView()
-        LocalBroadcastManager.getInstance(requireContext()).unregisterReceiver(orderFinishBroadCastReceiver)
-    }
-
-    private val orderFinishBroadCastReceiver =  object : BroadcastReceiver() {
-        override fun onReceive(context: Context?, intent: Intent?) {
-            rewardViewModel.getRewardProgress()
-            refresh()
-
-        }
-    }
 }
