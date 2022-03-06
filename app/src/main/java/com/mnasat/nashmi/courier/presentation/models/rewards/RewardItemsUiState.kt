@@ -131,18 +131,16 @@ fun CourierRewardItemDto.mapToRewardUiState(): CourierRewardItemUiState {
         rewardFormattedDate = DateUtils.convertDateWithDayMonth(
             this.rewardsDate ?: ""
         ),
-        amount = this.driverRewardSegments?.last()?.amount?.toFloat() ?:0f,
+        amount = this.driverRewardSegments?.last()?.amount?.toFloat() ?: 0f,
         policyTypeId = this.policyTypeId,
         rewardsDate = this.rewardsDate,
         statuesTextColor = checkRewardStatuesColor(this),
         driverRewardSegments = this.driverRewardSegments?.map { segment ->
-            val progress = (segment.achievedOrderCount!!.toDouble() / segment.orderCount!!.toDouble())*100
             RewardSegmentUiState(
                 amount = segment.amount,
                 orderCount = segment.orderCount ?: 0,
                 achievedOrderCount = segment.achievedOrderCount ?: 0,
-                status = segment.status,
-                segmentProgress = progress.toInt()
+                status = segment.status
             )
         },
     )
