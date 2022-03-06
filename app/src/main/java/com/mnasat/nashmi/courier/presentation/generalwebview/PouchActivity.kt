@@ -1,0 +1,76 @@
+package com.mnasat.nashmi.courier.presentation.generalwebview
+
+import android.content.Intent
+import android.net.Uri
+import android.os.Bundle
+import android.view.MenuItem
+import android.webkit.*
+import base.shgardi.basestructure.app_base.toolbar.BackToolbarActivity
+import base.shgardi.basestructure.base.authentication.ProfilePref
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.databinding.ActivityPouchBinding
+import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
+import com.mnasat.nashmi.courier.presentation.utiles.*
+import org.koin.android.ext.android.inject
+
+
+class PouchActivity : BackToolbarActivity<ActivityPouchBinding>() {
+    override val layoutRes: Int
+        get() = R.layout.activity_pouch
+    val profilePref by inject<ProfilePref>()
+
+   // lateinit var fullScreen : View
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return when (item.itemId) {
+            android.R.id.home -> {
+                onBackPressed()
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
+    }
+
+    override fun initUI(savedInstanceState: Bundle?) {
+
+        //set title
+        this.title = getString(R.string.pouch)
+
+        binding?.ivWebView?.setOnClickListener {
+            ClickUtills.canClick {
+                if (NetworkingUtils.isNetworkConnected){
+                    openWebViewActivity(VIDEO_SHGARDI_POUCH,
+                        getString(R.string.pouch),
+                    activity = this)
+                }
+            }
+        }
+
+        binding?.btnApplyHere?.setOnClickListener {
+            val req = profilePref.getUserInfo().id
+            val myUri = Uri.parse(OPEN_EN_APPLY_POUCH)
+                .buildUpon()
+                .appendQueryParameter("userId", req)
+                .build()
+            val myUriAr = Uri.parse(OPEN_AR_APPLY_POUCH)
+                .buildUpon()
+                .appendQueryParameter("userId", req)
+                .build()
+            ClickUtills.canClick {
+                if (getAppLanguage() == "en-US" && NetworkingUtils.isNetworkConnected)
+                {
+                    openWebViewActivity(myUri.toString(), getString(R.string.apply_pouch), this)
+                }
+                if (getAppLanguage() == "ar-SA" && NetworkingUtils.isNetworkConnected)
+                {
+                    openWebViewActivity(myUriAr.toString(), getString(R.string.apply_pouch), this)
+                }
+                else
+                {
+                    startActivity(Intent(this, NoInternetConnection::class.java))
+                }
+            }
+        }
+    }
+
+}

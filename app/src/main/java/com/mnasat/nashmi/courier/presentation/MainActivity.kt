@@ -155,7 +155,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     var clNameHeader: ConstraintLayout? = null
     var badge_update: ImageBadgeView? = null
 
-
     private var startForResult: ActivityResultLauncher<Intent>? = null
 
 
@@ -165,7 +164,9 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         user = profilePref.getUserInfo()
         val window = this.window
         window.statusBarColor = ContextCompat.getColor(this, R.color.white)
-        window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+        setContentView(R.layout.courier_activity_main)
+
+        navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
 
         loadInitialAPI()
         checkIfUserActivated()
@@ -179,7 +180,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                 courierSignalRService.connectToSocket()
         })
 
-        setContentView(R.layout.courier_activity_main)
         instance = this
 
         job = Job()
@@ -224,8 +224,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
                 //refreshCurrentOrders()
             }
-
-        navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
 
         initCallUs()
     }
@@ -818,11 +816,13 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
     fun navigateToMapOrderDetailsFragment(orderId: String, integrationDeliveryFee: Double?) {
 //        navController?.popBackStack()
-        navController.navigate(R.id.acceptOrder, Bundle().apply {
-            putString(ORDER_ID_LIST_QUEUE, orderId)
-            putDouble(DELIVERY_FEE_ORDER_INTEGRATION, integrationDeliveryFee ?: 0.0)
-            putBoolean(ORDER_IS_FROM_QUEUE, true)
-        })
+        if (this::navController.isInitialized) {
+            navController.navigate(R.id.acceptOrder, Bundle().apply {
+                putString(ORDER_ID_LIST_QUEUE, orderId)
+                putDouble(DELIVERY_FEE_ORDER_INTEGRATION, integrationDeliveryFee ?: 0.0)
+                putBoolean(ORDER_IS_FROM_QUEUE, true)
+            })
+        }
     }
 
     fun showDialogRating(order: OrderModel?) {

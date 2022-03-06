@@ -1,22 +1,17 @@
 package com.mnasat.nashmi.courier.presentation.home.orderpanel
 
 
-import android.animation.ObjectAnimator
-import android.content.BroadcastReceiver
 import android.content.Context
-import android.content.Intent
-import android.content.IntentFilter
 import android.location.Location
 import android.os.Bundle
 import android.view.View
-import android.view.animation.DecelerateInterpolator
 import androidx.activity.addCallback
-import androidx.core.view.isVisible
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Resource
@@ -24,17 +19,16 @@ import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentOrderPanelBinding
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
-import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItem
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
+import com.mnasat.nashmi.courier.presentation.home.adapters.SegmentRewardAdapter
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
+import com.mnasat.nashmi.courier.presentation.models.rewards.CourierRewardItemUiState
 import com.mnasat.nashmi.courier.presentation.reward.RewardCompleteDialog
 import com.mnasat.nashmi.courier.presentation.reward.RewardFoundDialog
 import com.mnasat.nashmi.courier.presentation.reward.RewardViewModel
-import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
 import com.mnasat.nashmi.courier.presentation.utiles.ListItemsUtils
-import com.mnasat.nashmi.courier.presentation.utiles.ORDER_FINISHED
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.HIGHEST_PRICE
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.NEARBY
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
@@ -42,9 +36,11 @@ import com.mnasat.nashmi.courier.presentation.waitforreview.WaitingForReviewDial
 import com.mnasat.nashmi.courier.ui.multiple.other.setActiveAndDimmedViewBackgroundDrawable
 import kotlinx.android.synthetic.main.fragment_order_panel.*
 import kotlinx.android.synthetic.main.main_reward_item.*
+import kotlinx.android.synthetic.main.main_reward_item.view.*
 import kotlinx.android.synthetic.main.reward_item.view.*
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
@@ -115,17 +111,17 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
             }
         })
 
-        orderPanelVM.statusLiveDate.observe(viewLifecycleOwner, {
+        orderPanelVM.statusLiveDate.observe(viewLifecycleOwner) {
             it.data?.let { binding.toggleSwitch.isOn = it }
-        })
+        }
 
 
-        profilePref.profileDataLD.observe(viewLifecycleOwner, {
+        profilePref.profileDataLD.observe(viewLifecycleOwner) {
             if (it.isActivated == false) {
                 binding.toggleSwitch.isOn = false
                 changeDriverStatus(false)
             }
-        })
+        }
 
         binding.toggleSwitch.setOnToggledListener { _, isOn ->
             if (profilePref.getUserInfo().isActivated == false) {
@@ -239,14 +235,14 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
             it ?: return@Observer
         })
 
-        runningOrderVM.runningOrdersLiveData.observe(viewLifecycleOwner, {
+        runningOrderVM.runningOrdersLiveData.observe(viewLifecycleOwner) {
             val runningOrdersCount = it.data?.size
             val canChangeState = !(runningOrdersCount == null || runningOrdersCount > 0)
             binding.toggleSwitch.isEnabled = canChangeState
             if (canChangeState)
                 binding.toggleSwitch.isOn = canChangeState
             updateNotConnectedText()
-        })
+        }
 
         orderPanelVM.addOrderToQueueFromSocket.observe(viewLifecycleOwner, Observer {
             Timber.e("$it")
@@ -268,10 +264,13 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
             orderPanelVM.refresh()
         }
 
-        rewardViewModel.rewardProgressLiveData.observe(viewLifecycleOwner) {
-            it ?: return@observe
-            binding.rewardItem.mainContainer.isVisible = true
-            bindRewardProgress(it)
+        lifecycleScope.launchWhenStarted {
+            rewardViewModel.rewardProgressFlowState.collect {
+                if (it.data != null) {
+                    bindRewardProgress(it.data)
+                    binding.rewardItem.mainContainer.visibility = View.VISIBLE
+                }
+            }
         }
     }
 
@@ -286,15 +285,26 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         anime.start()
 
 
-        // check popup
-         if (progress?.showAchievedRewardPopup == true)
-         {    RewardCompleteDialog.showDialog(requireContext(),progress)
-             progress.showAchievedRewardPopup = false
-         }
-         if (progress?.showNewRewardPopup == true) {
-             RewardFoundDialog.showDialog(requireContext(), progress)
-             progress.showAchievedRewardPopup = false
-         }
+    private fun bindRewardProgress(courierRewardItemUiState: CourierRewardItemUiState?) {
+        binding.rewardItem.rewardUiState = courierRewardItemUiState
+        binding.rewardItem.tvTitle.text = getString(courierRewardItemUiState?.rewardTitleText!!)
+        val segmentRewardAdapter = SegmentRewardAdapter()
+        segmentRewardAdapter.differ.submitList(courierRewardItemUiState.driverRewardSegments)
+        val layoutManager = GridLayoutManager(
+            requireActivity(),
+            courierRewardItemUiState.driverRewardSegments!!.size
+        )
+        binding.rewardItem.mainContainer.rc_segment.layoutManager = layoutManager
+        binding.rewardItem.mainContainer.rc_segment.adapter = segmentRewardAdapter
+//        // check popup
+        if (courierRewardItemUiState.showAchievedRewardPopup == true) {
+            RewardCompleteDialog.showDialog(requireContext(), courierRewardItemUiState)
+            courierRewardItemUiState.showAchievedRewardPopup = false
+        }
+        if (courierRewardItemUiState.showNewRewardPopup == true) {
+            RewardFoundDialog.showDialog(requireContext(), courierRewardItemUiState)
+            courierRewardItemUiState.showNewRewardPopup = false
+        }
     }
 
     private fun hideSwipeToRefresh() {

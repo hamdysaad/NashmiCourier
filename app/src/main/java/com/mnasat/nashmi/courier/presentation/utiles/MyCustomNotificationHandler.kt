@@ -15,6 +15,7 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavDeepLinkBuilder
 import base.shgardi.basestructure.app_base.auth.Auth
 import base.shgardi.basestructure.base.authentication.ProfilePref
+import base.shgardi.basestructure.data_layer.getNotificationType
 import base.shgardi.basestructure.huawei.push_notification.PushNotificationHandler
 import base.shgardi.basestructure.huawei.push_notification.ShgardiRemoteMessages
 import base.shgardi.basestructure.intercom.handlePush
@@ -34,6 +35,7 @@ import com.mnasat.nashmi.courier.presentation.assigning.AssigningSound
 import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
 import com.mnasat.nashmi.courier.presentation.models.FloatingButtonObserver
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
+import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivity
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
 import org.koin.core.inject
@@ -60,6 +62,12 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
         var remoteMessage = shgardiRemoteMessages
         super.handleNotification(context, remoteMessage)
         Timber.e("onMessageReceived ${remoteMessage.data}")
+
+        NotificationsActivity.sendRefreshUnreadCountBroadCast(
+            context,
+            remoteMessage.getNotificationType()
+        )
+
         handlePush(
             (NashmiApplication.context) as Application,
             ShgardiRemoteMessages(

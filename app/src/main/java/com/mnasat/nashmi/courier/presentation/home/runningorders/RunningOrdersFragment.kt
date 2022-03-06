@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.presentation.home.runningorders
 
-import android.animation.ObjectAnimator
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -9,32 +8,38 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.animation.DecelerateInterpolator
-import androidx.activity.result.ActivityResultLauncher
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.isVisible
 import androidx.lifecycle.Observer
 import androidx.lifecycle.asLiveData
+import androidx.lifecycle.lifecycleScope
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.GridLayoutManager
 import base.shgardi.basestructure.data_layer.Status
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItem
+import com.mnasat.nashmi.courier.databinding.FragmentOrderPanelBinding
+import com.mnasat.nashmi.courier.databinding.FragmentRunningOrdersBinding
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
+import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
+import com.mnasat.nashmi.courier.presentation.home.adapters.SegmentRewardAdapter
+import com.mnasat.nashmi.courier.presentation.models.rewards.CourierRewardItemUiState
 import com.mnasat.nashmi.courier.presentation.reward.RewardViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.fragment_running_orders.*
+import kotlinx.android.synthetic.main.layout_no_running_orders.*
 import kotlinx.android.synthetic.main.main_reward_item.*
-import org.koin.android.ext.android.inject
+import kotlinx.android.synthetic.main.main_reward_item.view.*
+import kotlinx.coroutines.flow.collect
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import timber.log.Timber
 
 
-class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
+class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBinding>(),
+    RunningOrderClickListener {
 
 
     private val runningOrderViewModel by sharedViewModel<RunningOrderViewModel>()
@@ -42,13 +47,8 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
 
     private lateinit var adapter: RunningOrdersAdapter
 
-
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        return inflater.inflate(R.layout.fragment_running_orders, container, false)
-    }
+    override val layoutRes: Int
+        get() = R.layout.fragment_running_orders
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -60,20 +60,34 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
     }
 
 
-    private fun bindRewardProgress(progress: CourierRewardItem?) {
-        reward_completed_orders.text = String.format(context?.getString(R.string.completed_reward_order_progress)!!,progress?.achievedOrderCount,progress?.orderCountPerDay)
-        reward_price.text = progress?.amount.toString().plus(" ").plus(requireContext().getString(R.string.sar))
-        reward_time.text = DateUtils.getReminderTime(
-            progress?.rewardsDate,
-            requireContext(),
-            progress?.policyTypeId
+    private fun bindRewardProgress(courierRewardItemUiState: CourierRewardItemUiState) {
+        binding.rewardItem.rewardUiState = courierRewardItemUiState
+        binding.rewardItem.tvTitle.text = getString(courierRewardItemUiState?.rewardTitleText!!)
+        val segmentRewardAdapter = SegmentRewardAdapter()
+        segmentRewardAdapter.differ.submitList(courierRewardItemUiState.driverRewardSegments)
+        val layoutManager = GridLayoutManager(
+            requireActivity(),
+            courierRewardItemUiState.driverRewardSegments!!.size
         )
-        tv_title.text =  getString(progress?.rewardTitleText ?: R.string.welcome_reward)
-        val anime = ObjectAnimator.ofInt(reward_progress, "progress", progress?.rewardProgressValue?:0)
-        anime.duration = 800
-        anime.interpolator = DecelerateInterpolator()
-        anime.start()
+        binding.rewardItem.mainContainer.rc_segment.layoutManager = layoutManager
+        binding.rewardItem.mainContainer.rc_segment.adapter = segmentRewardAdapter
+
+
+//        reward_completed_orders.text = String.format(context?.getString(R.string.completed_reward_order_progress)!!,progress?.achievedOrderCount,progress?.orderCountPerDay)
+//        reward_price.text = progress?.amount.toString().plus(" ").plus(requireContext().getString(R.string.sar))
+//        reward_time.text = DateUtils.getReminderTime(
+//            progress?.rewardsDate,
+//            requireContext(),
+//            progress?.policyTypeId
+//        )
+//        tv_title.text =  getString(progress?.rewardTitleText ?: R.string.welcome_reward)
+//        val anime = ObjectAnimator.ofInt(reward_progress, "progress", progress?.rewardProgressValue?:0)
+//        anime.duration = 800
+//        anime.interpolator = DecelerateInterpolator()
+//        anime.start()
+
     }
+
 
     private fun initClickListener() {
         more_info.setOnClickListener {
@@ -141,11 +155,15 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
             }
         })
 
-        rewardViewModel.rewardProgressLiveData.observe(viewLifecycleOwner) {
-            it ?: return@observe
-            reward_item.isVisible = true
-            bindRewardProgress(it)
+        lifecycleScope.launchWhenStarted {
+            rewardViewModel.rewardProgressFlowState.collect {
+                if (it.data != null) {
+                    reward_item.isVisible = true
+                    bindRewardProgress(it.data!!)
+                }
+            }
         }
+
     }
 
 
@@ -247,6 +265,10 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
                 NotificationType.CHAT_MESSAGE
             )
         )
+    }
+
+    override fun initUI(savedInstanceState: Bundle?) {
+
     }
 
 

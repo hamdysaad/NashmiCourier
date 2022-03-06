@@ -74,6 +74,8 @@ class GeneralConfig {
     @SerializedName(alternate = ["hotlineAppearance"],value = "HotlineAppearance")
     var hotlineAppearance: Boolean = true
 
+    var isPouchEnabled: Boolean = false
+
     @SerializedName(alternate = ["orderCancellation"],value = "OrderCancellation")
     var orderCancellation: Boolean? = true
 

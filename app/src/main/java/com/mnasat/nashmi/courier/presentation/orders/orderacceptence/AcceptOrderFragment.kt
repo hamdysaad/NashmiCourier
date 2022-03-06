@@ -37,6 +37,8 @@ import kotlinx.android.synthetic.main.accept_order_details.*
 import kotlinx.android.synthetic.main.fragment_accept_order.*
 import kotlinx.android.synthetic.main.order_payment_info.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import timber.log.Timber
+import java.util.*
 
 
 open class AcceptOrderFragment : BaseFragment() {
@@ -223,14 +225,31 @@ open class AcceptOrderFragment : BaseFragment() {
         //// bind user ifo
         tvUserName.text = orderModel.buyerInfo?.fullName ?: getText(R.string.user_name)
         val clientProfilePic = imageIdentityURL + orderModel.buyerInfo?.profilePictureUrl
-        Glide.with(requireContext()).load(clientProfilePic).error(R.drawable.user_default)
-            .into(iv_user)
+        Timber.d("Full profilePictureUrl $clientProfilePic")
+        clientProfilePic.apply {
+            if (isNullOrEmpty()) {
+                iv_userPlaceHolder.visibility = View.VISIBLE
+            } else {
+                iv_user.visibility = View.VISIBLE
+                Glide.with(requireContext()).load(clientProfilePic)
+                    .error(R.drawable.ic_shgardi_user)
+                    .into(iv_user)
+            }
+        }
 
         //// bind store ifo
         tvStoreName.text = orderModel.store?.fullName ?: getText(R.string.store)
         val storeProfilePic = imageIdentityURL + orderModel.store?.profilePictureUrl
-        Glide.with(requireContext()).load(storeProfilePic).error(R.drawable.user_default)
-            .into(civStoreImage)
+        storeProfilePic.apply {
+            if (isNullOrEmpty()) {
+                civStoreImagePlaceHolder.visibility = View.VISIBLE
+            } else {
+                civStoreImage.visibility = View.VISIBLE
+                Glide.with(requireContext()).load(storeProfilePic)
+                    .error(R.drawable.bitmap_store_new_2)
+                    .into(civStoreImage)
+            }
+        }
 
         shgardi_partner.text = orderModel.getOrderTitle(orderModel.orderType ?: 0, requireContext())
             ?: orderModel.pickupGeoLocation
@@ -399,7 +418,7 @@ open class AcceptOrderFragment : BaseFragment() {
         addMarker(
             currentLatLng!!,
             getString(R.string.you),
-            R.drawable.ic_shgardi_delivery
+            R.drawable.ic_shgardi_delivery_new
         )
         map?.animateCamera(
             ShgardiLatLng(
@@ -413,7 +432,7 @@ open class AcceptOrderFragment : BaseFragment() {
             orderModel.pickupLocation?.latitude ?: 0.0,
             orderModel.pickupLocation?.longitude ?: 0.0
         )
-        addMarker(storeLocation, getString(R.string.store), R.drawable.bitmap_store_new)
+        addMarker(storeLocation, getString(R.string.store), R.drawable.bitmap_store_new_2)
 
         //client marker
         val clientLocation = ShgardiLatLng(
@@ -421,7 +440,7 @@ open class AcceptOrderFragment : BaseFragment() {
             orderModel.dropOffLocation?.longitude ?: 0.0
         )
 
-        addMarker(clientLocation, getString(R.string.client), R.drawable.bitmap_user)
+        addMarker(clientLocation, getString(R.string.client), R.drawable.ic_shgardi_user)
     }
 
 
