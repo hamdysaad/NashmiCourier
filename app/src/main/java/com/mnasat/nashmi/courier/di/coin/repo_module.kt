@@ -9,6 +9,7 @@ import com.mnasat.nashmi.courier.data.remote.repositries.OrdersDataRepository
 import com.mnasat.nashmi.courier.data.repositries.FinanceDataRepository
 import com.mnasat.nashmi.courier.data.source.repositries.*
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.CourierUpdateProfileRepo
+import com.mnasat.nashmi.courier.presentation.premiumProgram.PremiumProgramRepo
 import org.koin.dsl.module
 
 
@@ -19,6 +20,7 @@ val repoModule = module {
     single { OrderProcessRepo() }
     single { FAQRepository() }
     single { CurrencyRepo() }
+    single { PremiumProgramRepo() }
     single { SupportChatSessionsRepo(get()) }
     single { SuggestAndComplainRepo(get()) }
     single { AuthRepository(get()) }
