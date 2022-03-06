@@ -18,8 +18,8 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class HistoryOrderDetailsActivity : AppBaseActivity<ActivityHistoryOrderDetailsBinding>() {
 
-    val viewModel: HistoryOrderDetailsViewModel by viewModel()
-    val productsAdapter = ProductsAdapter()
+    private val viewModel: HistoryOrderDetailsViewModel by viewModel()
+    private val productsAdapter = ProductsAdapter()
 
     override val layoutRes: Int
         get() = R.layout.activity_history_order_details

@@ -36,6 +36,8 @@ const val USER_CURRENT_LOCATION_TYPE = 1
 const val PICKUP_LOCATION_MARKER = 2
 const val DROP_OFF_LOCATION_MARKER = 3
 
+
+@Deprecated("Use #HistoryOrderDetailsActivity instead")
 class OrderDetailsActivity : BaseActivity<ActivityNewInvoiceBinding>() {
 
     val orderViewModel: InvoiceOrderViewModel by viewModel()
