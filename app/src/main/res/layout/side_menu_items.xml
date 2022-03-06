@@ -59,7 +59,7 @@
 
                 <ImageView
                     android:id="@+id/iv_premium_program"
-                    android:src="@drawable/ic_time_circle"
+                    android:src="@drawable/garantee_program"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     app:layout_constraintBottom_toBottomOf="parent"
