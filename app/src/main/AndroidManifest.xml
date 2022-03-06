@@ -59,6 +59,12 @@
         tools:replace="android:allowBackup,android:label"
         tools:targetApi="n">
         <activity
+            android:name=".presentation.premiumProgram.BasePremiumProgramActivity"
+            android:exported="false" />
+        <activity
+            android:name=".presentation.premiumProgram.PremiumProgramApplyActivity"
+            android:exported="false" />
+        <activity
             android:name=".presentation.generalwebview.PouchActivity"
             android:exported="true" />
         <activity
@@ -77,10 +83,9 @@
             android:name=".presentation.rate.RateActivity"
             android:exported="true" />
         <activity android:name=".presentation.invoiceorder.OrderDetailsRunningActivity" />
-
-        <activity android:name=".clean.presentation.chat.CourierChatActivity"
-            android:hardwareAccelerated="true"
-            />
+        <activity
+            android:name=".clean.presentation.chat.CourierChatActivity"
+            android:hardwareAccelerated="true" />
         <activity
             android:name=".presentation.wallet.chargewallet.CourierChargeWalletActivity"
             android:launchMode="singleTask"
@@ -136,8 +141,8 @@
         <activity
             android:name=".presentation.generalwebview.WebViewActivity"
             android:exported="false"
-            android:label="WebView"
-            android:hardwareAccelerated="true">
+            android:hardwareAccelerated="true"
+            android:label="WebView">
             <meta-data
                 android:name="android.webkit.WebView.EnableSafeBrowsing"
                 android:value="true" />
