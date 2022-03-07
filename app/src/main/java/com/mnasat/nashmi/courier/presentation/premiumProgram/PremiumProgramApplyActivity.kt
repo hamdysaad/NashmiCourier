@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.data_layer.Status.*
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityPremiumProgramApplyBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumRegionSelection
@@ -38,36 +39,44 @@ class PremiumProgramApplyActivity :
     }
 
     override fun onClickGovernment() {
+        showDialogLoading()
         vm.getGovernment {
+            hideDialogLoading()
             when (it.status) {
-                Status.SUCCESS -> {
+                SUCCESS -> {
                     DialogPremiumRegionSelection().showDialog(this, it.data?.response) {
-                        uiState.government = it
-                        updateUI()
+                        onGovernmentSelected(it)
                     }
                 }
-                Status.ERROR -> {
-                }
-                else -> {
+                ERROR, LOADING, EMPTY -> {
                 }
             }
         }
     }
 
     override fun onClickCities() {
+        showDialogLoading()
         vm.getCities(uiState.government?.id ?: return) {
+            hideDialogLoading()
             when (it.status) {
-                Status.SUCCESS -> {
+                SUCCESS -> {
                     DialogPremiumRegionSelection().showDialog(this, it.data?.response) {
-                        uiState.city = it
-                        updateUI()
+                        onCitySelected(it)
                     }
                 }
-                Status.ERROR -> {
-                }
-                else -> {
+                ERROR, LOADING, EMPTY -> {
                 }
             }
         }
+    }
+
+    override fun onGovernmentSelected(government: BaseRegion) {
+        uiState.government = government
+        updateUI()
+    }
+
+    override fun onCitySelected(city: BaseRegion) {
+        uiState.city = city
+        updateUI()
     }
 }
