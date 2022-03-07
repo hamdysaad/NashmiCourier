@@ -55,7 +55,7 @@
         <entry key="app/src/main/res/layout/activity_new_order_process.xml" value="0.2595108695652174" />
         <entry key="app/src/main/res/layout/activity_pending.xml" value="0.14" />
         <entry key="app/src/main/res/layout/activity_premium_apply.xml" value="0.14316239316239315" />
-        <entry key="app/src/main/res/layout/activity_premium_program_apply.xml" value="0.22" />
+        <entry key="app/src/main/res/layout/activity_premium_program_apply.xml" value="0.25" />
         <entry key="app/src/main/res/layout/activity_rate.xml" value="0.196875" />
         <entry key="app/src/main/res/layout/bottom_confirmation_layout.xml" value="0.34270833333333334" />
         <entry key="app/src/main/res/layout/close_order_toolbar.xml" value="0.36464088397790057" />
@@ -85,6 +85,7 @@
         <entry key="app/src/main/res/layout/layout_premium_apply_header.xml" value="0.33" />
         <entry key="app/src/main/res/layout/layout_premium_program_apply_header.xml" value="0.22" />
         <entry key="app/src/main/res/layout/layout_premium_program_drop_down.xml" value="0.25" />
+        <entry key="app/src/main/res/layout/layout_premium_program_shifts.xml" value="0.25" />
         <entry key="app/src/main/res/layout/layout_rate_card.xml" value="0.196875" />
         <entry key="app/src/main/res/layout/normal_order_proccess_layout.xml" value="0.25226449275362317" />
         <entry key="app/src/main/res/layout/order_payment_info.xml" value="0.33" />

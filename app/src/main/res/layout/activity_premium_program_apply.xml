@@ -16,19 +16,19 @@
         android:background="@color/white"
         android:orientation="vertical">
 
+        <include
+            android:id="@+id/header"
+            layout="@layout/layout_premium_program_apply_header"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:activity="@{activity}" />
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/white"
             android:orientation="vertical"
             android:padding="20dp">
-
-            <include
-                android:id="@+id/header"
-                layout="@layout/layout_premium_program_apply_header"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:activity="@{activity}" />
 
             <include
                 android:id="@+id/Government"
@@ -53,6 +53,13 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 app:title="@{@string/zone}" />
+
+            <include
+                android:id="@+id/shifts"
+                layout="@layout/layout_premium_program_shifts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp" />
 
             <TextView
                 android:layout_width="wrap_content"
