@@ -59,6 +59,9 @@
         tools:replace="android:allowBackup,android:label"
         tools:targetApi="n">
         <activity
+            android:name=".presentation.invoiceorder.historyorderdetails.HistoryOrderDetailsActivity"
+            android:exported="false" />
+        <activity
             android:name=".presentation.generalwebview.PouchActivity"
             android:exported="true" />
         <activity
@@ -77,10 +80,9 @@
             android:name=".presentation.rate.RateActivity"
             android:exported="true" />
         <activity android:name=".presentation.invoiceorder.OrderDetailsRunningActivity" />
-
-        <activity android:name=".clean.presentation.chat.CourierChatActivity"
-            android:hardwareAccelerated="true"
-            />
+        <activity
+            android:name=".clean.presentation.chat.CourierChatActivity"
+            android:hardwareAccelerated="true" />
         <activity
             android:name=".presentation.wallet.chargewallet.CourierChargeWalletActivity"
             android:launchMode="singleTask"
@@ -136,8 +138,8 @@
         <activity
             android:name=".presentation.generalwebview.WebViewActivity"
             android:exported="false"
-            android:label="WebView"
-            android:hardwareAccelerated="true">
+            android:hardwareAccelerated="true"
+            android:label="WebView">
             <meta-data
                 android:name="android.webkit.WebView.EnableSafeBrowsing"
                 android:value="true" />
@@ -168,6 +170,9 @@
         <meta-data
             android:name="io.fabric.ApiKey"
             android:value="14051b2659fa1ccdb8421e95efcb4af044b4ce85" />
+        <meta-data
+            android:name="preloaded_fonts"
+            android:resource="@array/preloaded_fonts" />
 
         <service
             android:name=".notifications.huawei.FCMService"

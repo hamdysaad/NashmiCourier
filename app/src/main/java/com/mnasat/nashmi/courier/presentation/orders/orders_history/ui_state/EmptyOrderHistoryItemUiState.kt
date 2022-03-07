@@ -6,7 +6,7 @@ import android.view.View
 import androidx.databinding.DataBindingUtil
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.EmptyOrdersBinding
-import com.mnasat.nashmi.courier.databinding.MyOrdersListItemDetailsBinding
+import com.mnasat.nashmi.courier.presentation.listeners.OnOrderListener
 
 class EmptyOrderHistoryItemUiState() : OrderHistoryItemUiState {
 
@@ -15,16 +15,9 @@ class EmptyOrderHistoryItemUiState() : OrderHistoryItemUiState {
         return R.layout.empty_orders
     }
 
-
     override fun getId(): String = ""
-    override fun getOrderStatus(): String? = null
 
-    override fun bind(item: View?, position: Int, context: Context) {
-        Log.e("bind", "bind: ")
-        item ?: return
-        val binding = DataBindingUtil.bind<EmptyOrdersBinding>(item)
-
-    }
+    override fun bind(item: View?, position: Int, context: Context, mListener: OnOrderListener) {}
 
 
 }

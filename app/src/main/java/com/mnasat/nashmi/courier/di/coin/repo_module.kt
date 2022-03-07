@@ -9,6 +9,7 @@ import com.mnasat.nashmi.courier.data.remote.repositries.OrdersDataRepository
 import com.mnasat.nashmi.courier.data.repositries.FinanceDataRepository
 import com.mnasat.nashmi.courier.data.source.repositries.*
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.CourierUpdateProfileRepo
+import kotlinx.coroutines.Dispatchers
 import org.koin.dsl.module
 
 
@@ -44,5 +45,7 @@ val repoModule = module {
     factory<OrdersRepository> {
         return@factory OrdersRepositoryImpl(get())
     }
+
+    single<com.mnasat.nashmi.courier.data.repositories.orders.OrdersRepository> { com.mnasat.nashmi.courier.data.repositories.orders.OrdersRepositoryImpl(get(),Dispatchers.IO) }
 
 }

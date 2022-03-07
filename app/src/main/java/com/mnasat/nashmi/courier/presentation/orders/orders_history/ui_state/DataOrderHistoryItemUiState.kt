@@ -8,29 +8,35 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.orders.order_history.OrderHistoryApiModel
 import com.mnasat.nashmi.courier.databinding.MyOrdersListItemDetailsBinding
 import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
+import com.mnasat.nashmi.courier.presentation.listeners.OnOrderListener
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.utiles.*
 
-class DataOrderHistoryItemUiState(private val item: OrderHistoryApiModel?) :
-    OrderHistoryItemUiState {
+class DataOrderHistoryItemUiState(private val item: OrderHistoryApiModel?) : OrderHistoryItemUiState {
+
     override fun getLayoutRes(): Int {
         return R.layout.my_orders_list_item_details
     }
 
-    override fun bind(item: View?, position: Int, context: Context) {
+    override fun bind(item: View?, position: Int, context: Context, mListener: OnOrderListener) {
         item ?: return
         val binding = DataBindingUtil.bind<MyOrdersListItemDetailsBinding>(item)
         binding?.dataUiState = this
         binding?.ivStatusIcon?.setImageResource(orderStatusDrawable())
         orderTheme(binding, context)
+
+        binding?.root?.setOnClickListener {
+            mListener.onMyOrderItemClick(this)
+        }
     }
 
-    override fun getOrderStatus(): String = item?.orderStatus.toString()
+    fun getOrderStatus(): String = item?.orderStatus.toString()
+
     override fun getId(): String {
-        return item?.orderNumber ?: ""
+        return item?.id ?: ""
     }
 
-    fun getOrderTime() = DateUtils.convertTo24TimeFormat(item?.createdAt ?: "")
+    fun getOrderTime() = DateUtils.convertDateWithDayName(item?.createdAt ?: "")
     fun getPickUpDetails(): String = item?.pickupDetails ?: ""
     fun getDropOffDetails(): String = item?.dropOffAddress ?: ""
     fun getFinalTotal(): String = item?.finalTotal.toString()
@@ -62,7 +68,7 @@ class DataOrderHistoryItemUiState(private val item: OrderHistoryApiModel?) :
         ORDER_CANCELLED_BY_SUPPORT ->
             context.getString(R.string.order_cancelled_by_support)
         else ->
-            ""
+            context.getString(R.string.order_cancelled)
     }
 
     fun orderTheme(binding: MyOrdersListItemDetailsBinding?, context: Context) {
@@ -80,8 +86,6 @@ class DataOrderHistoryItemUiState(private val item: OrderHistoryApiModel?) :
 
     }
 
-//    fun orderTypeBackground(): Int = OrderTypeTheme(item?.orderType ?: OrderType.FOOD).backGround
-//    fun orderTypeText(): Int = OrderTypeTheme(item?.orderType ?: OrderType.FOOD).stringText
-//    fun orderTypeDrawable(): Int = OrderTypeTheme(item?.orderType ?: OrderType.FOOD).drawableStart
+    fun getOrderId(): String? = item?.id
 
 }

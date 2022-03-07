@@ -11,11 +11,10 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentMyOrdersBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment
-import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsActivity
+import com.mnasat.nashmi.courier.presentation.invoiceorder.historyorderdetails.HistoryOrderDetailsActivity
 import com.mnasat.nashmi.courier.presentation.listeners.OnOrderListener
 import com.mnasat.nashmi.courier.presentation.orders.orders_history.adapters.MyOrdersRecyclerAdapter
-import com.mnasat.nashmi.courier.presentation.orders.orders_history.ui_state.OrderHistoryItemUiState
-import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID
+import com.mnasat.nashmi.courier.presentation.orders.orders_history.ui_state.DataOrderHistoryItemUiState
 import kotlinx.android.synthetic.main.fragment_my_orders.*
 import kotlinx.coroutines.flow.collect
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -27,18 +26,15 @@ class MyOrdersFragment : CourierBaseBackFragment<FragmentMyOrdersBinding>(), OnO
     val viewModel by viewModel<OrdersHistoryViewModel>()
 
 
-    override fun onMyOrderItemClick(orderOrderItem: OrderHistoryItemUiState) {
-        if (orderOrderItem.getOrderStatus() != null && !orderOrderItem.getOrderStatus()
-                .equals("0")
-        ) {
-            openOrderDetails(orderOrderItem.getId())
-        }
+    override fun onMyOrderItemClick(orderOrderItem: DataOrderHistoryItemUiState) {
+            openOrderDetails(orderOrderItem.getOrderId())
     }
 
     private fun openOrderDetails(orderId: String?) {
-        startActivity(
-            Intent(requireContext(), OrderDetailsActivity::class.java).putExtra(ORDER_ID, orderId)
-        )
+
+        orderId?.let {
+            HistoryOrderDetailsActivity.start(requireContext(), orderId)
+        }
     }
 
 
@@ -85,7 +81,6 @@ class MyOrdersFragment : CourierBaseBackFragment<FragmentMyOrdersBinding>(), OnO
                 }
             }
         }
-
 
         lifecycleScope.launchWhenResumed {
             viewModel.ordersHistory.collect {

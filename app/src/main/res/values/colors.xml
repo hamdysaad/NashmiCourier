@@ -135,6 +135,9 @@
   <color name="order_type_color_service">#1aae6b98</color>
   <color name="deimed_orange">#ffa97e</color>
   <color name="deimed_gray">#ffc4c4c4</color>
-
+  <color name="colorDavyGrey">#ff5d5d5d</color>
+  <color name="colorAshGrey">#ffb2b2b2</color>
+  <color name="colorDarkGrey">#ffafafaf</color>
+  <color name="colorMediumJungleGreen">#ff242a38</color>
 </resources>
 
