@@ -35,7 +35,7 @@ data class CourierRewardItemUiState(
     var showNewRewardPopup: Boolean? = false,
     var statuesText: Int? = null,
     var statuesTextColor: Int? = null,
-    var statuesTransferVisible: Int = View.GONE,
+    var statuesTransferVisible: Int = getRewardStatusTransferVisible(status, achievedamount),
     var driverRewardSegments: List<RewardSegmentUiState>? = null
 ) {
 
@@ -103,8 +103,6 @@ data class RewardSegmentUiState(
             orderCount.toString()
                 .plus(context.getString(R.string.slash).plus(achievedOrderCount))
     }
-
-
 }
 
 
@@ -142,8 +140,8 @@ fun CourierRewardItemDto.mapToRewardUiState(): CourierRewardItemUiState {
 fun getSegmentsUiState(driverRewardSegments: List<RewardSegmentItem>?): List<RewardSegmentUiState>? {
     return driverRewardSegments?.mapIndexed { index, segment ->
         var progress = 0
-            progress =
-                ((segment.achievedOrderCount!!.toDouble() / segment.orderCount!!.toDouble()) * 100).toInt()
+        progress =
+            ((segment.achievedOrderCount!!.toDouble() / segment.orderCount!!.toDouble()) * 100).toInt()
         RewardSegmentUiState(
             amount = segment.amount,
             orderCount = segment.orderCount ?: 0,
@@ -167,12 +165,14 @@ private fun getRewardBackground(courierRewardItem: CourierRewardItemDto): Int {
 }
 
 
-fun getRewardStatusTransferVisible(status: Int?): Int {
-    return when (status) {
-        RewardStatues.EXPIRED.value -> View.GONE
-        RewardStatues.ACHIEVED.value -> View.VISIBLE
-        RewardStatues.TRANSFERRED.value -> View.VISIBLE
-        else -> View.GONE
+fun getRewardStatusTransferVisible(status: Int?, achievedamount: Double?): Int {
+    return if (status == RewardStatues.EXPIRED.value || status == RewardStatues.TRANSFERRED.value || status == RewardStatues.REJECTED.value)
+        View.GONE
+    else {
+        if (achievedamount != 0.0)
+            View.VISIBLE
+        else
+            View.GONE
     }
 }
 

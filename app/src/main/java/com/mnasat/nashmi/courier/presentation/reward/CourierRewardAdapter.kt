@@ -59,7 +59,6 @@ class CourierRewardAdapter(val context: Context) :
             holder.itemView.reward_card.cardElevation = 0F
 
         holder.itemLayoutBinding.icTitle.setImageResource(rewardItem.rewardTitleDrawable)
-
         rewardItem.rewardReminderTime = DateUtils.getReminderTime(
             rewardItem.rewardsDate,
             context,
@@ -79,11 +78,11 @@ class CourierRewardAdapter(val context: Context) :
             context,
             driverRewardSegments!!.size
         )
-        Log.e("updateRewardSegments", "updateRewardSegments: " + layoutManager.spanCount)
         itemLayoutBinding.rcRewardSegment.layoutManager = layoutManager
         itemLayoutBinding.rcRewardSegment.adapter = segmentRewardAdapter
         segmentRewardAdapter.updateData(driverRewardSegments)
     }
+
 
     override fun getItemCount(): Int {
         return differ.currentList.size
