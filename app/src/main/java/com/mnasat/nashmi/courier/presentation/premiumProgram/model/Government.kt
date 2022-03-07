@@ -7,5 +7,7 @@ class GetGovernmentResponse(
     val response: List<Government>
 ) : AppBaseResponse()
 
-class Government : BaseRegion()
+class Government : BaseRegion(){
+
+}
 

@@ -23,7 +23,7 @@ class DialogPremiumRegionSelection {
 
     fun showDialog(
         context: Context,
-        list: List<BaseRegion>,
+        list: List<BaseRegion>? = emptyList(),
         mCallback: ((BaseRegion) -> Unit)? = null
     ) {
 
@@ -39,7 +39,7 @@ class DialogPremiumRegionSelection {
         dialog?.setContentView(binding?.root!!)
 
 
-        adapterRegions = PremiumRegionAdapter(list) {
+        adapterRegions = PremiumRegionAdapter(list ?: emptyList()) {
             mCallback?.invoke(it)
             dialog?.dismiss()
         }

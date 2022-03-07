@@ -8,6 +8,14 @@
         <variable
             name="activity"
             type="com.mnasat.nashmi.courier.presentation.premiumProgram.PremiumProgramApplyActivity" />
+
+        <variable
+            name="uiState"
+            type="com.mnasat.nashmi.courier.presentation.premiumProgram.model.PremiumProgramState" />
+
+        <variable
+            name="listener"
+            type="com.mnasat.nashmi.courier.presentation.premiumProgram.ApplyActivityListener" />
     </data>
 
     <LinearLayout
@@ -36,8 +44,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:onClick="@{(v)-> activity.openGovernmentDialog()}"
-                app:title="@{@string/government}" />
+                android:onClick="@{(v)-> listener.onClickGovernment()}"
+                app:title="@{uiState.getGovernmentName(context)}" />
 
             <include
                 android:id="@+id/city"

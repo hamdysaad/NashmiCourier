@@ -8,10 +8,12 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityPremiumProgramApplyBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumRegionSelection
 import com.mnasat.nashmi.courier.presentation.premiumProgram.model.BaseRegion
-import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import com.mnasat.nashmi.courier.presentation.premiumProgram.model.PremiumProgramState
 
 class PremiumProgramApplyActivity :
-    BasePremiumProgramActivity<ActivityPremiumProgramApplyBinding>() {
+    BasePremiumProgramActivity<ActivityPremiumProgramApplyBinding>(), ApplyActivityListener {
+
+    val uiState = PremiumProgramState()
 
     override val layoutRes: Int
         get() = R.layout.activity_premium_program_apply
@@ -20,43 +22,12 @@ class PremiumProgramApplyActivity :
 
         updateUI()
 
-        getGovernment()
-
-        getCities()
-    }
-
-    private fun getGovernment() {
-        vm.getGovernment {
-            when (it.status) {
-                Status.SUCCESS -> {
-                }
-                Status.ERROR -> {
-                }
-                else -> {
-                }
-            }
-        }
-    }
-
-    private fun getCities(governmentId: Int = 3) {
-        vm.getCities(governmentId) {
-            when (it.status) {
-                Status.SUCCESS -> {
-                }
-                Status.ERROR -> {
-                }
-                else -> {
-                }
-            }
-        }
-    }
-
-    fun openGovernmentDialog() {
-        DialogPremiumRegionSelection().showDialog(this, BaseRegion.getList())
     }
 
     private fun updateUI() {
+        binding?.uiState = uiState
         binding?.activity = this
+        binding?.listener = this
     }
 
     companion object {
@@ -64,5 +35,26 @@ class PremiumProgramApplyActivity :
         fun start(context: Context) {
             context.startActivity(Intent(context, PremiumProgramApplyActivity::class.java))
         }
+    }
+
+    override fun onClickGovernment() {
+        vm.getGovernment {
+            when (it.status) {
+                Status.SUCCESS -> {
+                    DialogPremiumRegionSelection().showDialog(this, it.data?.response) {
+                        uiState.government = it
+                        updateUI()
+                    }
+                }
+                Status.ERROR -> {
+                }
+                else -> {
+                }
+            }
+        }
+    }
+
+    override fun onClickCities() {
+
     }
 }

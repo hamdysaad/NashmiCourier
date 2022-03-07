@@ -11,7 +11,7 @@ import kotlinx.coroutines.launch
 
 class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
 
-    fun getGovernment(callback: (Resource<Any>) -> Unit) {
+    fun getGovernment(callback: (Resource<GetGovernmentResponse>) -> Unit) {
         viewModelScope.launch {
             callback.invoke(repo.getGovernment())
         }
