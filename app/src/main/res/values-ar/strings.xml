@@ -19,6 +19,9 @@
     <string name="male">ذكر</string>
     <string name="female">انثي</string>
     <string name="government">Government</string>
+    <string name="city">City</string>
+    <string name="zone">Zone</string>
+    <string name="guaranteed_amount">Guaranteed amount</string>
     <string name="skip_now">تخطي الان</string>
     <string name="skip">تخطي</string>
     <string name="need_open_location">نحتاج لتفعيل مكانك لكي تتمكن من مشاهدة المتاجر القريبة منك</string>
@@ -589,6 +592,7 @@
     <string name="wallet_range">الرجاء إدخال قيمة المبلغ بين %1$s إلى  %2$s ريال سعودي</string>
     <string name="pouch">شنطة شقردي</string>
     <string name="apply">قدم هنا</string>
+    <string name="apply_">قدم</string>
     <string name="apply_pouch">تقدم لطلب الحقيبه</string>
     <string name="no_reward_found">لا يوجد اي مكافأت لديك</string>
     <string name="wallet_charge_hint">أو أدخل قيمة جديدة </string>

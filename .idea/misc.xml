@@ -21,7 +21,10 @@
         <entry key="..\:/Users/PC/StudioProjects/Nashmi-courier-android/app/src/main/res/layout/order_user_info.xml" value="0.2296875" />
         <entry key="app/src/main/res/drawable/arrow_down_2.xml" value="0.1535" />
         <entry key="app/src/main/res/drawable/bg_border_rounded.xml" value="0.1535" />
+        <entry key="app/src/main/res/drawable/bg_manatee_10.xml" value="0.1535" />
         <entry key="app/src/main/res/drawable/bg_outrageous_orange_10.xml" value="1.23125" />
+        <entry key="app/src/main/res/drawable/bg_rounded_green.xml" value="0.1535" />
+        <entry key="app/src/main/res/drawable/bg_sharmork_10.xml" value="0.1535" />
         <entry key="app/src/main/res/drawable/btn_cancel_disabled_bg_10_grey.xml" value="0.35185185185185186" />
         <entry key="app/src/main/res/drawable/btn_cancel_selector.xml" value="0.35185185185185186" />
         <entry key="app/src/main/res/drawable/button_disabled_rounded_corner.xml" value="0.35185185185185186" />
@@ -52,7 +55,7 @@
         <entry key="app/src/main/res/layout/activity_new_order_process.xml" value="0.2595108695652174" />
         <entry key="app/src/main/res/layout/activity_pending.xml" value="0.14" />
         <entry key="app/src/main/res/layout/activity_premium_apply.xml" value="0.14316239316239315" />
-        <entry key="app/src/main/res/layout/activity_premium_program_apply.xml" value="0.1264957264957265" />
+        <entry key="app/src/main/res/layout/activity_premium_program_apply.xml" value="0.22" />
         <entry key="app/src/main/res/layout/activity_rate.xml" value="0.196875" />
         <entry key="app/src/main/res/layout/bottom_confirmation_layout.xml" value="0.34270833333333334" />
         <entry key="app/src/main/res/layout/close_order_toolbar.xml" value="0.36464088397790057" />
