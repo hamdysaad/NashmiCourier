@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.widget.ArrayAdapter
+import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityTermsAndConditionsBinding
 import kotlinx.android.synthetic.main.activity_terms_and_conditions.*
@@ -16,6 +17,7 @@ class TermsAndConditionsActivity : BasePremiumProgramActivity<ActivityTermsAndCo
 
     override fun initUI(savedInstanceState: Bundle?) {
 
+        getGuaranteeConfiguration()
         updateUI()
     }
 
@@ -35,6 +37,19 @@ class TermsAndConditionsActivity : BasePremiumProgramActivity<ActivityTermsAndCo
 
     fun next() {
         VerifyGuaranteedActivity.start(this)
+    }
+
+    private fun getGuaranteeConfiguration() {
+        vm.getGuaranteeConfiguration {
+            when (it.status) {
+                Status.SUCCESS -> {
+                }
+                Status.ERROR -> {
+                }
+                else -> {
+                }
+            }
+        }
     }
 
     companion object {

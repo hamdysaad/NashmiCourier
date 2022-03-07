@@ -20,8 +20,7 @@
             android:id="@+id/header"
             layout="@layout/layout_premium_program_apply_header"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:activity="@{activity}" />
+            android:layout_height="wrap_content" />
 
         <LinearLayout
             android:layout_width="match_parent"

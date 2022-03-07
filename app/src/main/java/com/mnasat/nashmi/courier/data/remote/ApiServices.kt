@@ -15,6 +15,7 @@ import com.mnasat.nashmi.courier.domain.models.compensation.questions.GetCompens
 import com.mnasat.nashmi.courier.domain.models.requests.*
 import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.presentation.models.FinalOrderDet
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.GuaranteeConfigurationResponse
 import com.mnasat.nashmi.courier.presentation.premiumProgram.model.GetGovernmentResponse
 import kotlinx.coroutines.Deferred
 import okhttp3.MultipartBody
@@ -22,7 +23,6 @@ import okhttp3.RequestBody
 import retrofit2.Call
 import retrofit2.Response
 import retrofit2.http.*
-import java.util.*
 
 interface ApiServices {
 
@@ -286,6 +286,9 @@ interface ApiServices {
 
     @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getGovernmentByCountry))
     fun getGovernmentByCountryAsync(): Deferred<Response<GetGovernmentResponse>>
+
+    @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getGuaranteeConfiguration))
+    fun getGuaranteeConfiguration(): Deferred<Response<GuaranteeConfigurationResponse>>
 
 
 }

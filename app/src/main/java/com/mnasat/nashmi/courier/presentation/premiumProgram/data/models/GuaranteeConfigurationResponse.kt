@@ -2,12 +2,10 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.data.models
 
 
 import com.google.gson.annotations.SerializedName
+import com.mnasat.nashmi.courier.data.remote.configrations.AppBaseResponse
 
 data class GuaranteeConfigurationResponse(
-    @SerializedName("message")
-    var message: String?,
+
     @SerializedName("response")
-    var guaranteeConfigurationItem: List<GuaranteeConfigurationItem>?,
-    @SerializedName("status")
-    var status: String?
-)
+    var guaranteeConfigurationItem: List<GuaranteeConfigurationItem>?
+) : AppBaseResponse()
