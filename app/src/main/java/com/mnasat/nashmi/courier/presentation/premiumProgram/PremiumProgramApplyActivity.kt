@@ -5,6 +5,8 @@ import android.content.Intent
 import android.os.Bundle
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.data_layer.Status.*
+import com.daimajia.androidanimations.library.Techniques
+import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityPremiumProgramApplyBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumRegionSelection
@@ -55,6 +57,11 @@ class PremiumProgramApplyActivity :
     }
 
     override fun onClickCities() {
+        if (uiState.government == null) {
+            YoYo.with(Techniques.Shake).duration(500).playOn(binding?.Government?.root)
+            return
+        }
+
         showDialogLoading()
         vm.getCities(uiState.government?.id ?: return) {
             hideDialogLoading()
