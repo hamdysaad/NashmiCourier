@@ -1,17 +1,14 @@
 package com.mnasat.nashmi.courier.presentation.models.rewards
 
 import android.content.Context
-import android.util.Log
 import android.view.View
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItemDto
 import com.mnasat.nashmi.courier.presentation.reward.RewardStatues
 import com.mnasat.nashmi.courier.presentation.reward.RewardTypes
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
-import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 import java.util.*
 import kotlin.collections.ArrayList
-import kotlin.math.roundToInt
 
 class RewardItemsUiState() {
     val rewardsList: ArrayList<CourierRewardItemUiState> = ArrayList()
@@ -21,6 +18,7 @@ data class CourierRewardItemUiState(
     var id: String? = null,
     var rewardsDate: String? = null,
     var amount: Float? = 0f,
+    var achievedamount: Double? = 0.0,
     var orderCountPerDay: Int? = null,
     var achievedOrderCount: Int? = null,
     var policyTypeId: Int? = null,
@@ -45,17 +43,14 @@ data class CourierRewardItemUiState(
             RewardStatues.EXPIRED.value -> context.getString(R.string.expired)
             (RewardStatues.ACHIEVED.value) -> {
                 return if (policyTypeId == RewardTypes.WELCOME.value)
-                    context.getString(R.string.achieved_money).plus(" ").plus(amount)
+                    context.getString(R.string.achieved_money).plus(" ").plus(achievedamount)
                         .plus(" ").plus(context.getString(R.string.SAR))
                 else
                     context.getString(R.string.achieved_money)
             }
             RewardStatues.IN_PROGRESS.value -> {
-                return if (policyTypeId == RewardTypes.WELCOME.value)
-                    context.getString(R.string.achieved_money).plus(" ").plus(amount)
-                        .plus(" ").plus(context.getString(R.string.SAR))
-                else
-                    context.getString(R.string.achieved_money)
+                context.getString(R.string.achieved_money).plus(" ").plus(achievedamount)
+                    .plus(" ").plus(context.getString(R.string.SAR))
             }
             RewardStatues.TRANSFERRED.value -> context.getString(R.string.transferred)
             else -> context.getString(R.string.rejected)
@@ -107,6 +102,10 @@ data class RewardSegmentUiState(
             orderCount.toString()
                 .plus(context.getString(R.string.slash).plus(achievedOrderCount))
     }
+
+    fun setUpSegment(position: Int) {
+
+    }
 }
 
 
@@ -132,6 +131,8 @@ fun CourierRewardItemDto.mapToRewardUiState(): CourierRewardItemUiState {
             this.rewardsDate ?: ""
         ),
         amount = this.driverRewardSegments?.last()?.amount?.toFloat() ?: 0f,
+        achievedamount = this.driverRewardSegments?.filter { it.status == RewardStatues.ACHIEVED.value }
+            ?.sumByDouble { it.amount?.toDouble()!! },
         policyTypeId = this.policyTypeId,
         rewardsDate = this.rewardsDate,
         statuesTextColor = checkRewardStatuesColor(this),
