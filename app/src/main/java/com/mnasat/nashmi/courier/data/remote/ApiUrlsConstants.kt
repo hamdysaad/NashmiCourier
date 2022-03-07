@@ -93,4 +93,10 @@ object ApiUrlsConstants {
    const val NPAY_SERVICE = "npay/api/1/"
    const val WALLET_CONFIGURATIONS = "WalletChargingConfigurations/UserType"
 
+
+    ///////// logistics    ////
+    const val LOGISTICS_SERVICE = "logistics/api/1/"
+    const val getGovernmentByCountry = "Governorate/GetByCountry"
+
+
 }

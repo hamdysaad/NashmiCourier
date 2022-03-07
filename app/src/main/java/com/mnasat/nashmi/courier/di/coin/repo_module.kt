@@ -20,7 +20,7 @@ val repoModule = module {
     single { OrderProcessRepo() }
     single { FAQRepository() }
     single { CurrencyRepo() }
-    single { PremiumProgramRepo() }
+    single { PremiumProgramRepo(get()) }
     single { SupportChatSessionsRepo(get()) }
     single { SuggestAndComplainRepo(get()) }
     single { AuthRepository(get()) }
@@ -41,7 +41,7 @@ val repoModule = module {
         )
     }
     single { OrdersDataRepository(get()) }
-    single { FinanceDataRepository(get(),get()) }
+    single { FinanceDataRepository(get(), get()) }
     single { CourierProfileDataRepository(get()) }
     factory<OrdersRepository> {
         return@factory OrdersRepositoryImpl(get())

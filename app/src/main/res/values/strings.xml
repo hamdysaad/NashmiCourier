@@ -18,6 +18,10 @@
     <string name="email">Email</string>
     <string name="male">Male</string>
     <string name="female">Female</string>
+    <string name="government">Government</string>
+    <string name="city">City</string>
+    <string name="zone">zone</string>
+    <string name="guaranteed_amount">Guaranteed amount</string>
     <string name="skip_now">Skip now</string>
     <string name="skip">Skip</string>
     <string name="need_open_location">need open your location to can see the nearst places from you</string>
@@ -562,6 +566,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="previous_reward">" Previous Reward "</string>
     <string name="pouch">Shgardi Pouch</string>
     <string name="apply">Apply here</string>
+    <string name="apply_">Apply</string>
     <string name="apply_pouch">Courier pouch request</string>
     <string name="no_reward_found">No Reward Available</string>
     <string name="wallet_charge_hint">or enter new amount </string>
