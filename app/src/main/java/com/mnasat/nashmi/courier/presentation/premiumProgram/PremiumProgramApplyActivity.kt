@@ -55,6 +55,19 @@ class PremiumProgramApplyActivity :
     }
 
     override fun onClickCities() {
-
+        vm.getCities(uiState.government?.id ?: return) {
+            when (it.status) {
+                Status.SUCCESS -> {
+                    DialogPremiumRegionSelection().showDialog(this, it.data?.response) {
+                        uiState.city = it
+                        updateUI()
+                    }
+                }
+                Status.ERROR -> {
+                }
+                else -> {
+                }
+            }
+        }
     }
 }

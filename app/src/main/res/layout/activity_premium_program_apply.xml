@@ -45,6 +45,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:onClick="@{(v)-> listener.onClickGovernment()}"
+                app:color="@{uiState.getGovernmentColor(context)}"
                 app:title="@{uiState.getGovernmentName(context)}" />
 
             <include
@@ -53,7 +54,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                app:title="@{@string/city}" />
+                android:onClick="@{(v)-> listener.onClickCities()}"
+                app:color="@{uiState.getCityColor(context)}"
+                app:title="@{uiState.getCityName(context)}" />
 
             <include
                 android:id="@+id/zone"
