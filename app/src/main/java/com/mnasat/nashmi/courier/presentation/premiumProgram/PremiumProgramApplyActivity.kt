@@ -3,10 +3,12 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityPremiumProgramApplyBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumRegionSelection
 import com.mnasat.nashmi.courier.presentation.premiumProgram.model.BaseRegion
+import com.mnasat.nashmi.courier.presentation.utiles.doToast
 
 class PremiumProgramApplyActivity :
     BasePremiumProgramActivity<ActivityPremiumProgramApplyBinding>() {
@@ -15,7 +17,23 @@ class PremiumProgramApplyActivity :
         get() = R.layout.activity_premium_program_apply
 
     override fun initUI(savedInstanceState: Bundle?) {
+
         updateUI()
+
+        getGovernment()
+    }
+
+    private fun getGovernment() {
+        vm.getGovernment {
+            when (it.status) {
+                Status.SUCCESS -> {
+                }
+                Status.ERROR -> {
+                }
+                else -> {
+                }
+            }
+        }
     }
 
     fun openGovernmentDialog() {
