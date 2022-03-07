@@ -26,7 +26,16 @@ class SegmentRewardAdapter : RecyclerView.Adapter<SegmentRewardAdapter.ViewHolde
     }
 
     private fun setupProgress(position: Int) {
-        segmentList[position].segmentProgress = segmentList[position].segmentProgress
+        var progress = 0.0
+        if (position == 0) {
+            progress =
+                (segmentList[position].achievedOrderCount.toDouble() / segmentList[position].orderCount.toDouble()) * 100
+        } else {
+            if (segmentList[position - 1].orderCount == segmentList[position - 1].achievedOrderCount)
+                progress =
+                    (segmentList[position].achievedOrderCount.toDouble() / segmentList[position].orderCount.toDouble()) * 100
+        }
+        segmentList[position].segmentProgress = progress.toInt()
     }
 
     override fun getItemCount(): Int {
