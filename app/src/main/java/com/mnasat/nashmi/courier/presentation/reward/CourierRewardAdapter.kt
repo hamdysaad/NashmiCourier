@@ -54,7 +54,7 @@ class CourierRewardAdapter(val context: Context) :
             )
         )
         if (rewardItem.status == RewardStatues.EXPIRED.value)
-            holder.itemView.reward_card.cardElevation = 10F
+            holder.itemView.reward_card.cardElevation = 30F
         else
             holder.itemView.reward_card.cardElevation = 0F
 

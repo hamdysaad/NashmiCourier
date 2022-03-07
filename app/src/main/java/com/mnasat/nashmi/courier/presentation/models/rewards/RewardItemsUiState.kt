@@ -4,6 +4,7 @@ import android.content.Context
 import android.view.View
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItemDto
+import com.mnasat.nashmi.courier.domain.models.responses.RewardSegmentItem
 import com.mnasat.nashmi.courier.presentation.reward.RewardStatues
 import com.mnasat.nashmi.courier.presentation.reward.RewardTypes
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
@@ -130,23 +131,32 @@ fun CourierRewardItemDto.mapToRewardUiState(): CourierRewardItemUiState {
         ),
         amount = this.driverRewardSegments?.last()?.amount?.toFloat() ?: 0f,
         achievedamount = this.driverRewardSegments?.filter { it.status == RewardStatues.ACHIEVED.value }
-            ?.sumByDouble { it.amount?.toDouble()!! },
+            ?.sumByDouble { it.amount?.toDouble() ?: 0.0 },
         policyTypeId = this.policyTypeId,
         rewardsDate = this.rewardsDate,
         statuesTextColor = checkRewardStatuesColor(this),
-        driverRewardSegments = this.driverRewardSegments?.map { segment ->
-            var progress = 0
-            if (segment.status == RewardStatues.IN_PROGRESS.value)
-              progress = ((segment.achievedOrderCount!!.toDouble() / segment.orderCount!!.toDouble())*100).toInt()
-            RewardSegmentUiState(
-                amount = segment.amount,
-                orderCount = segment.orderCount ?: 0,
-                achievedOrderCount = segment.achievedOrderCount ?: 0,
-                status = segment.status,
-                segmentProgress = progress.toInt()
-            )
-        },
+        driverRewardSegments = getSegmentsUiState(this.driverRewardSegments),
     )
+}
+
+fun getSegmentsUiState(driverRewardSegments: List<RewardSegmentItem>?): List<RewardSegmentUiState>? {
+    return driverRewardSegments?.mapIndexed { index, segment ->
+        var progress = 0
+            progress =
+                ((segment.achievedOrderCount!!.toDouble() / segment.orderCount!!.toDouble()) * 100).toInt()
+        RewardSegmentUiState(
+            amount = segment.amount,
+            orderCount = segment.orderCount ?: 0,
+            achievedOrderCount = segment.achievedOrderCount ?: 0,
+            status = segment.status,
+            segmentProgress = if (index == 0) progress
+            else {
+                if (driverRewardSegments[index - 1].orderCount == driverRewardSegments[index - 1].achievedOrderCount)
+                    progress
+                else 0
+            }
+        )
+    }
 }
 
 private fun getRewardBackground(courierRewardItem: CourierRewardItemDto): Int {
