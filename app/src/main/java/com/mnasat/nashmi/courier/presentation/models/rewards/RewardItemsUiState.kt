@@ -103,9 +103,7 @@ data class RewardSegmentUiState(
                 .plus(context.getString(R.string.slash).plus(achievedOrderCount))
     }
 
-    fun setUpSegment(position: Int) {
 
-    }
 }
 
 
