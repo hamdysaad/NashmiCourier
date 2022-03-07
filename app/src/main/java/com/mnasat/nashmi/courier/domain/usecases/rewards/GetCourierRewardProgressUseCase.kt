@@ -6,6 +6,7 @@ import com.mnasat.nashmi.courier.domain.repositries.FinanceRepository
 import com.mnasat.nashmi.courier.presentation.models.rewards.CourierRewardItemUiState
 import com.mnasat.nashmi.courier.presentation.models.rewards.mapToRewardUiState
 import com.mnasat.nashmi.courier.presentation.reward.RewardStatues
+import com.mnasat.nashmi.courier.presentation.reward.RewardTypes
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -25,7 +26,7 @@ class GetCourierRewardProgressUseCase(
                 Resource(
                     status = Status.SUCCESS,
                     data = result.response?.mapToRewardUiState().also {
-                        if (it?.status == RewardStatues.IN_PROGRESS.value)
+                        if (it?.status == RewardStatues.IN_PROGRESS.value&& it.policyTypeId == RewardTypes.WELCOME.value)
                             it.showNewRewardPopup =
                                 rewardPopupVisibilityUseCase.invoke(it, dispatcher)
                         if (it?.status == RewardStatues.ACHIEVED.value)

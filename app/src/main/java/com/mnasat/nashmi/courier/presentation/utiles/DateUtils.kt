@@ -100,10 +100,11 @@ object DateUtils {
 
     fun convertDateWithDayMonth(currentDate: String): String {
         var date = currentDate
-        var spf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale("en"))
+        var spf =
+            SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale("en"))
         spf.timeZone = TimeZone.getTimeZone("UTC")
         val newDate = spf.parse(date)
-        spf = SimpleDateFormat("dd MMM", Locale("en"))
+        spf = SimpleDateFormat("dd MMM", Locale(getAppLanguage().substring(0, 2)))
         spf.timeZone = TimeZone.getDefault()
         date = spf.format(newDate)
         return date

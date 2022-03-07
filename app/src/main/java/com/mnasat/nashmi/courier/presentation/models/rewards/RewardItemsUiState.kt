@@ -4,6 +4,7 @@ import android.content.Context
 import android.view.View
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItemDto
+import com.mnasat.nashmi.courier.domain.models.responses.RewardSegmentItem
 import com.mnasat.nashmi.courier.presentation.reward.RewardStatues
 import com.mnasat.nashmi.courier.presentation.reward.RewardTypes
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
@@ -34,7 +35,7 @@ data class CourierRewardItemUiState(
     var showNewRewardPopup: Boolean? = false,
     var statuesText: Int? = null,
     var statuesTextColor: Int? = null,
-    var statuesTransferVisible: Int = View.GONE,
+    var statuesTransferVisible: Int = getRewardStatusTransferVisible(status, achievedamount),
     var driverRewardSegments: List<RewardSegmentUiState>? = null
 ) {
 
@@ -102,8 +103,6 @@ data class RewardSegmentUiState(
             orderCount.toString()
                 .plus(context.getString(R.string.slash).plus(achievedOrderCount))
     }
-
-
 }
 
 
@@ -130,27 +129,32 @@ fun CourierRewardItemDto.mapToRewardUiState(): CourierRewardItemUiState {
         ),
         amount = this.driverRewardSegments?.last()?.amount?.toFloat() ?: 0f,
         achievedamount = this.driverRewardSegments?.filter { it.status == RewardStatues.ACHIEVED.value }
-            ?.sumByDouble { it.amount?.toDouble()!! },
+            ?.sumByDouble { it.amount?.toDouble() ?: 0.0 },
         policyTypeId = this.policyTypeId,
         rewardsDate = this.rewardsDate,
         statuesTextColor = checkRewardStatuesColor(this),
-        driverRewardSegments = this.driverRewardSegments?.mapIndexed { index, segment ->
-            var progress = 0.0
-            if (index == 0)
-                progress =
-                    (segment.achievedOrderCount!!.toDouble() / segment.orderCount!!.toDouble()) * 100
-            else {
-                if ()
-            }
-            RewardSegmentUiState(
-                amount = segment.amount,
-                orderCount = segment.orderCount ?: 0,
-                achievedOrderCount = segment.achievedOrderCount ?: 0,
-                status = segment.status,
-                segmentProgress = progress.toInt()
-            )
-        },
+        driverRewardSegments = getSegmentsUiState(this.driverRewardSegments),
     )
+}
+
+fun getSegmentsUiState(driverRewardSegments: List<RewardSegmentItem>?): List<RewardSegmentUiState>? {
+    return driverRewardSegments?.mapIndexed { index, segment ->
+        var progress = 0
+        progress =
+            ((segment.achievedOrderCount!!.toDouble() / segment.orderCount!!.toDouble()) * 100).toInt()
+        RewardSegmentUiState(
+            amount = segment.amount,
+            orderCount = segment.orderCount ?: 0,
+            achievedOrderCount = segment.achievedOrderCount ?: 0,
+            status = segment.status,
+            segmentProgress = if (index == 0) progress
+            else {
+                if (driverRewardSegments[index - 1].orderCount == driverRewardSegments[index - 1].achievedOrderCount)
+                    progress
+                else 0
+            }
+        )
+    }
 }
 
 private fun getRewardBackground(courierRewardItem: CourierRewardItemDto): Int {
@@ -161,12 +165,14 @@ private fun getRewardBackground(courierRewardItem: CourierRewardItemDto): Int {
 }
 
 
-fun getRewardStatusTransferVisible(status: Int?): Int {
-    return when (status) {
-        RewardStatues.EXPIRED.value -> View.GONE
-        RewardStatues.ACHIEVED.value -> View.VISIBLE
-        RewardStatues.TRANSFERRED.value -> View.VISIBLE
-        else -> View.GONE
+fun getRewardStatusTransferVisible(status: Int?, achievedamount: Double?): Int {
+    return if (status == RewardStatues.EXPIRED.value || status == RewardStatues.TRANSFERRED.value || status == RewardStatues.REJECTED.value)
+        View.GONE
+    else {
+        if (achievedamount != 0.0)
+            View.VISIBLE
+        else
+            View.GONE
     }
 }
 

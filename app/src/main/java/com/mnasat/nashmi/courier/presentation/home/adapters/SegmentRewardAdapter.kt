@@ -19,7 +19,7 @@ class SegmentRewardAdapter : RecyclerView.Adapter<SegmentRewardAdapter.ViewHolde
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        setupProgress(position)
+//        setupProgress(position)
         val data = segmentList[position]
         holder.setUiModel(data)
 
@@ -36,6 +36,7 @@ class SegmentRewardAdapter : RecyclerView.Adapter<SegmentRewardAdapter.ViewHolde
                     (segmentList[position].achievedOrderCount.toDouble() / segmentList[position].orderCount.toDouble()) * 100
         }
         segmentList[position].segmentProgress = progress.toInt()
+
     }
 
     override fun getItemCount(): Int {
