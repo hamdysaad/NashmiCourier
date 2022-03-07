@@ -17,4 +17,10 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
         }
     }
 
+    fun getCities(governmentId: Int,callback: (Resource<Any>) -> Unit) {
+        viewModelScope.launch {
+            callback.invoke(repo.getCities(governmentId))
+        }
+    }
+
 }

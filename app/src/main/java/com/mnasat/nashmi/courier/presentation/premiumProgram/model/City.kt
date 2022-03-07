@@ -3,6 +3,9 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.model
 import com.mnasat.nashmi.courier.data.remote.configrations.AppBaseResponse
 
 
-class GetGovernmentResponse(
-    val response: List<BaseRegion>
+class GetCityResponse(
+    val response: List<City>
 ) : AppBaseResponse()
+
+class City : BaseRegion()
+

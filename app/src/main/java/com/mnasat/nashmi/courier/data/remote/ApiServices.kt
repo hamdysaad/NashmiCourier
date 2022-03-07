@@ -15,6 +15,7 @@ import com.mnasat.nashmi.courier.domain.models.compensation.questions.GetCompens
 import com.mnasat.nashmi.courier.domain.models.requests.*
 import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.presentation.models.FinalOrderDet
+import com.mnasat.nashmi.courier.presentation.premiumProgram.model.GetCityResponse
 import com.mnasat.nashmi.courier.presentation.premiumProgram.model.GetGovernmentResponse
 import kotlinx.coroutines.Deferred
 import okhttp3.MultipartBody
@@ -284,8 +285,11 @@ interface ApiServices {
     fun getWalletChargingConfigurationsAsync(): Deferred<Response<GetWalletConfigurationResponse>>
 
 
-    @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getGovernmentByCountry))
-    fun getGovernmentByCountryAsync(): Deferred<Response<GetGovernmentResponse>>
+    @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getGovernments))
+    fun getGovernmentsAsync(): Deferred<Response<GetGovernmentResponse>>
+
+    @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getCites))
+    fun getCitiesAsync(@Query("governorateId") governorateId: Int): Deferred<Response<GetCityResponse>>
 
 
 }

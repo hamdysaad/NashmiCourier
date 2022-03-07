@@ -34,7 +34,7 @@ class PremiumRegionAdapter(
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = items[position]
-        holder.itemView.tvRegionName.text = item.name.getLocalizedName()
+        holder.itemView.tvRegionName.text = item.name?.getLocalizedName()
         holder.itemView.setOnClickListener {
             mCallback?.invoke(item)
         }

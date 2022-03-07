@@ -21,10 +21,25 @@ class PremiumProgramApplyActivity :
         updateUI()
 
         getGovernment()
+
+        getCities()
     }
 
     private fun getGovernment() {
         vm.getGovernment {
+            when (it.status) {
+                Status.SUCCESS -> {
+                }
+                Status.ERROR -> {
+                }
+                else -> {
+                }
+            }
+        }
+    }
+
+    private fun getCities(governmentId: Int = 3) {
+        vm.getCities(governmentId) {
             when (it.status) {
                 Status.SUCCESS -> {
                 }
