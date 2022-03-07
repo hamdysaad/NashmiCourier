@@ -19,6 +19,8 @@
         <entry key="..\:/Users/PC/StudioProjects/Nashmi-courier-android/app/src/main/res/layout/layout_order_controllers.xml" value="0.264" />
         <entry key="..\:/Users/PC/StudioProjects/Nashmi-courier-android/app/src/main/res/layout/layout_order_help.xml" value="0.16847826086956522" />
         <entry key="..\:/Users/PC/StudioProjects/Nashmi-courier-android/app/src/main/res/layout/order_user_info.xml" value="0.2296875" />
+        <entry key="app/src/main/res/drawable/arrow_down_2.xml" value="0.1535" />
+        <entry key="app/src/main/res/drawable/bg_border_rounded.xml" value="0.1535" />
         <entry key="app/src/main/res/drawable/bg_outrageous_orange_10.xml" value="1.23125" />
         <entry key="app/src/main/res/drawable/btn_cancel_disabled_bg_10_grey.xml" value="0.35185185185185186" />
         <entry key="app/src/main/res/drawable/btn_cancel_selector.xml" value="0.35185185185185186" />
@@ -26,7 +28,9 @@
         <entry key="app/src/main/res/drawable/button_selector_confirm_location.xml" value="0.35185185185185186" />
         <entry key="app/src/main/res/drawable/button_selector_confirm_location_extra_rounded.xml" value="0.35185185185185186" />
         <entry key="app/src/main/res/drawable/corened_white_bg.xml" value="0.35333333333333333" />
+        <entry key="app/src/main/res/drawable/curved_gray_strock_bg.xml" value="0.1535" />
         <entry key="app/src/main/res/drawable/curved_orange_yellow_bg.xml" value="0.23854166666666668" />
+        <entry key="app/src/main/res/drawable/curved_white_border_platinum.xml" value="0.1535" />
         <entry key="app/src/main/res/drawable/curved_yellow_bg.xml" value="0.23854166666666668" />
         <entry key="app/src/main/res/drawable/custom_selector_button_yellow.xml" value="0.35185185185185186" />
         <entry key="app/src/main/res/drawable/gainsboro_curved_borders.xml" value="0.23854166666666668" />
@@ -48,6 +52,7 @@
         <entry key="app/src/main/res/layout/activity_new_order_process.xml" value="0.2595108695652174" />
         <entry key="app/src/main/res/layout/activity_pending.xml" value="0.14" />
         <entry key="app/src/main/res/layout/activity_premium_apply.xml" value="0.14316239316239315" />
+        <entry key="app/src/main/res/layout/activity_premium_program_apply.xml" value="0.1264957264957265" />
         <entry key="app/src/main/res/layout/activity_rate.xml" value="0.196875" />
         <entry key="app/src/main/res/layout/bottom_confirmation_layout.xml" value="0.34270833333333334" />
         <entry key="app/src/main/res/layout/close_order_toolbar.xml" value="0.36464088397790057" />
@@ -76,6 +81,7 @@
         <entry key="app/src/main/res/layout/layout_order_paid_wallet_process_status.xml" value="0.16666666666666666" />
         <entry key="app/src/main/res/layout/layout_premium_apply_header.xml" value="0.33" />
         <entry key="app/src/main/res/layout/layout_premium_program_apply_header.xml" value="0.22" />
+        <entry key="app/src/main/res/layout/layout_premium_program_drop_down.xml" value="0.25" />
         <entry key="app/src/main/res/layout/layout_rate_card.xml" value="0.196875" />
         <entry key="app/src/main/res/layout/normal_order_proccess_layout.xml" value="0.25226449275362317" />
         <entry key="app/src/main/res/layout/order_payment_info.xml" value="0.33" />

@@ -12,7 +12,9 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:orientation="vertical">
 
         <include
             android:id="@+id/header"
@@ -20,5 +22,14 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:activity="@{activity}" />
+
+        <include
+            android:id="@+id/Government"
+            layout="@layout/layout_premium_program_drop_down"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:title="@{@string/government}" />
+
+
     </LinearLayout>
 </layout>

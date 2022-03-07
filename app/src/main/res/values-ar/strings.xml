@@ -18,6 +18,7 @@
     <string name="email">البريد الالكتروني</string>
     <string name="male">ذكر</string>
     <string name="female">انثي</string>
+    <string name="government">Government</string>
     <string name="skip_now">تخطي الان</string>
     <string name="skip">تخطي</string>
     <string name="need_open_location">نحتاج لتفعيل مكانك لكي تتمكن من مشاهدة المتاجر القريبة منك</string>
