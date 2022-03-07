@@ -285,11 +285,11 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         binding.rewardItem.mainContainer.rc_segment.layoutManager = layoutManager
         binding.rewardItem.mainContainer.rc_segment.adapter = segmentRewardAdapter
 //        // check popup
-        if (courierRewardItemUiState?.showAchievedRewardPopup == true) {
+        if (courierRewardItemUiState.showAchievedRewardPopup == true) {
             RewardCompleteDialog.showDialog(requireContext())
             courierRewardItemUiState.showAchievedRewardPopup = false
         }
-        if (courierRewardItemUiState?.showNewRewardPopup == true) {
+        if (courierRewardItemUiState.showNewRewardPopup == true) {
             RewardFoundDialog.showDialog(requireContext(), courierRewardItemUiState)
             courierRewardItemUiState.showNewRewardPopup = false
         }
