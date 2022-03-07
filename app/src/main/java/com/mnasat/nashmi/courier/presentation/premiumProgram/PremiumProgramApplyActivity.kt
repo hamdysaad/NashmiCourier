@@ -6,7 +6,8 @@ import android.os.Bundle
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityPremiumProgramApplyBinding
 
-class PremiumProgramApplyActivity : BasePremiumProgramActivity<ActivityPremiumProgramApplyBinding>() {
+class PremiumProgramApplyActivity :
+    BasePremiumProgramActivity<ActivityPremiumProgramApplyBinding>() {
 
     override val layoutRes: Int
         get() = R.layout.activity_premium_program_apply
@@ -18,6 +19,7 @@ class PremiumProgramApplyActivity : BasePremiumProgramActivity<ActivityPremiumPr
 
     private fun updateUI() {
         binding?.activity = this
+        binding?.header?.activity = this
     }
 
     companion object {

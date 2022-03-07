@@ -25,6 +25,7 @@
         <entry key="icon_ionic_ios_camera-1" value="icon_ionic_ios_camera_1" />
         <entry key="icon_ionic_ios_camera-2" value="icon_ionic_ios_camera_2" />
         <entry key="icon_ionic_ios_camera-3" value="icon_ionic_ios_camera_3" />
+        <entry key="star" value="ic_star_premium" />
         <entry key="undefined" value="reward_image" />
       </map>
     </option>
