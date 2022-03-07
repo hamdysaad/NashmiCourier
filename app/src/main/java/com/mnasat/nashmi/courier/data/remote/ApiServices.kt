@@ -283,4 +283,12 @@ interface ApiServices {
     fun getWalletChargingConfigurationsAsync():  Deferred<Response<GetWalletConfigurationResponse>>
 
 
+
+    @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getGovernmentByCountry))
+    fun getGovernmentByCountryAsync():  Deferred<Response<GetWalletConfigurationResponse>>
+
+
+
+
+
 }
