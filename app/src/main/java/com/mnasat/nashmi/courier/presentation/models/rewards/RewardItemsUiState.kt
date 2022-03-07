@@ -18,7 +18,7 @@ class RewardItemsUiState() {
 data class CourierRewardItemUiState(
     var id: String? = null,
     var rewardsDate: String? = null,
-    var amount: Float? = 0f,
+    var amount: Double? = 0.0,
     var achievedamount: Double? = 0.0,
     var orderCountPerDay: Int? = null,
     var achievedOrderCount: Int? = null,
@@ -43,7 +43,7 @@ data class CourierRewardItemUiState(
         return when (status) {
             RewardStatues.EXPIRED.value -> context.getString(R.string.expired)
             (RewardStatues.ACHIEVED.value) -> {
-                return if (policyTypeId == RewardTypes.WELCOME.value)
+                return if (policyTypeId == RewardTypes.DAILY.value && achievedamount != amount)
                     context.getString(R.string.achieved_money).plus(" ").plus(achievedamount)
                         .plus(" ").plus(context.getString(R.string.SAR))
                 else
@@ -61,10 +61,12 @@ data class CourierRewardItemUiState(
     fun getRewardStatusVisible(): Int {
         return when (status) {
             RewardStatues.IN_PROGRESS.value -> {
-                if (policyTypeId == RewardTypes.WELCOME.value)
-                    return View.GONE
-                else
+                if (policyTypeId == RewardTypes.WELCOME.value && achievedamount == amount)
+                    return View.VISIBLE
+                else if (policyTypeId == RewardTypes.DAILY.value && achievedamount != null && achievedamount != 0.0)
                     View.VISIBLE
+                else
+                    View.GONE
             }
             RewardStatues.ACHIEVED.value -> View.VISIBLE
             else -> View.VISIBLE
@@ -74,6 +76,7 @@ data class CourierRewardItemUiState(
     fun getRemainTimeVisible(): Int {
         return when (status) {
             RewardStatues.EXPIRED.value -> View.GONE
+            RewardStatues.ACHIEVED.value -> if (policyTypeId == RewardTypes.WELCOME.value) View.GONE else View.VISIBLE
             else -> View.VISIBLE
         }
     }
@@ -127,9 +130,10 @@ fun CourierRewardItemDto.mapToRewardUiState(): CourierRewardItemUiState {
         rewardFormattedDate = DateUtils.convertDateWithDayMonth(
             this.rewardsDate ?: ""
         ),
-        amount = this.driverRewardSegments?.last()?.amount?.toFloat() ?: 0f,
+        amount = this.driverRewardSegments?.last()?.amount?.toDouble() ?: 0.0,
         achievedamount = this.driverRewardSegments?.filter { it.status == RewardStatues.ACHIEVED.value }
-            ?.sumByDouble { it.amount?.toDouble() ?: 0.0 },
+            .takeIf { !it.isNullOrEmpty() }
+            ?.last()?.amount?.toDouble(),
         policyTypeId = this.policyTypeId,
         rewardsDate = this.rewardsDate,
         statuesTextColor = checkRewardStatuesColor(this),
@@ -170,7 +174,7 @@ fun getRewardStatusTransferVisible(status: Int?, achievedamount: Double?): Int {
     return if (status == RewardStatues.EXPIRED.value || status == RewardStatues.TRANSFERRED.value || status == RewardStatues.REJECTED.value)
         View.GONE
     else {
-        if (achievedamount != 0.0)
+        if (achievedamount != null && achievedamount != 0.0)
             View.VISIBLE
         else
             View.GONE
