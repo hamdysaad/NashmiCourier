@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.presentation.premiumProgram
+package com.mnasat.nashmi.courier.presentation.premiumProgram.apply
 
 import com.mnasat.nashmi.courier.presentation.premiumProgram.model.BaseRegion
 import com.mnasat.nashmi.courier.presentation.premiumProgram.model.Government

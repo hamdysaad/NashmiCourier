@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.presentation.premiumProgram
+package com.mnasat.nashmi.courier.presentation.premiumProgram.apply
 
 import android.content.Context
 import android.content.Intent
@@ -7,9 +7,9 @@ import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityPremiumProgramApplyBinding
+import com.mnasat.nashmi.courier.presentation.premiumProgram.BasePremiumProgramActivity
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumRegionSelection
 import com.mnasat.nashmi.courier.presentation.premiumProgram.model.BaseRegion
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.PremiumProgramState
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 
 class PremiumProgramApplyActivity :

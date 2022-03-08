@@ -1,8 +1,9 @@
-package com.mnasat.nashmi.courier.presentation.premiumProgram.model
+package com.mnasat.nashmi.courier.presentation.premiumProgram.apply
 
 import android.content.Context
 import androidx.core.content.ContextCompat
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.presentation.premiumProgram.model.BaseRegion
 
 class PremiumProgramState {
     var government: BaseRegion? = null

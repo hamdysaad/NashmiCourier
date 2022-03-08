@@ -7,15 +7,15 @@
 
         <variable
             name="activity"
-            type="com.mnasat.nashmi.courier.presentation.premiumProgram.PremiumProgramApplyActivity" />
+            type="com.mnasat.nashmi.courier.presentation.premiumProgram.apply.PremiumProgramApplyActivity" />
 
         <variable
             name="uiState"
-            type="com.mnasat.nashmi.courier.presentation.premiumProgram.model.PremiumProgramState" />
+            type="com.mnasat.nashmi.courier.presentation.premiumProgram.apply.PremiumProgramState" />
 
         <variable
             name="listener"
-            type="com.mnasat.nashmi.courier.presentation.premiumProgram.ApplyActivityListener" />
+            type="com.mnasat.nashmi.courier.presentation.premiumProgram.apply.ApplyActivityListener" />
     </data>
 
     <LinearLayout
