@@ -55,7 +55,8 @@ class PremiumProgramState {
     }
 
     private fun getGuaranteedAmount(): Double {
-        return 0.0
+        if (toShift == null) return 0.0
+        return getSelectedShifts().sumOf { it.price }
     }
 
     fun getGuaranteedAmountStr(context: Context): String {
@@ -115,9 +116,16 @@ class PremiumProgramState {
     }
 
     fun getAvailableEnds(): List<String> {
-        val startIndex = getEnds().indexOf(fromShift?.timeTo).plus(zone?.minHours ?: 0)
-        val endIndex = startIndex.plus(zone?.maxHours ?: 0).minus(zone?.minHours ?: 0)
+        val startIndex = getEnds().indexOf(fromShift?.timeTo).plus(zone?.minHours ?: 0)-1
+        val endIndex = startIndex.plus(zone?.maxHours ?: 0).minus(zone?.minHours ?: 0)+1
         return getEnds().subList(validateIndex(startIndex), validateIndex(endIndex))
+    }
+
+    fun getSelectedShifts(): List<GuaranteeShift> {
+        return guaranteeShifts.subList(
+            guaranteeShifts.indexOf(fromShift),
+            validateIndex(guaranteeShifts.indexOf(toShift)+1)
+        )
     }
 
     fun validateIndex(index: Int): Int {
