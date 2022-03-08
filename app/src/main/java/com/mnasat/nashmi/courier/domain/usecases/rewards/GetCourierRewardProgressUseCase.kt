@@ -2,16 +2,15 @@ package com.mnasat.nashmi.courier.domain.usecases.rewards
 
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
+import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.repositries.FinanceRepository
-import com.mnasat.nashmi.courier.presentation.models.rewards.CourierRewardItemUiState
-import com.mnasat.nashmi.courier.presentation.models.rewards.mapToRewardUiState
+import com.mnasat.nashmi.courier.presentation.models.rewards.*
 import com.mnasat.nashmi.courier.presentation.reward.RewardStatues
 import com.mnasat.nashmi.courier.presentation.reward.RewardTypes
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.flow.flowOn
 
 class GetCourierRewardProgressUseCase(
     private val repository: FinanceRepository,
@@ -39,4 +38,17 @@ class GetCourierRewardProgressUseCase(
         }.flowOn(dispatcher)
     }
 
+
+    //// fake reward to test
+    fun getUIStat() :CourierRewardItemUiState =   CourierRewardItemUiState(
+        id = "dddddddddddd1447",
+        status = RewardStatues.ACHIEVED.value,
+        rewardTitleText = R.string.daily_reward,
+        rewardTitleDrawable = R.drawable.ic_daily_reward_title,
+        rewardFormattedDate = "11/12/2022",
+        amount =  15.0,
+        achievedamount = 5.0,
+        policyTypeId = 1,
+        rewardsDate = "11/12/2022"
+    )
 }

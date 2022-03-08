@@ -82,11 +82,15 @@ data class CourierRewardItemUiState(
     }
 
     fun getRemainTime(context: Context): String =
-        DateUtils.getReminderTime(
-            rewardsDate,
-            context,
-            policyTypeId
-        )
+        try {
+            DateUtils.getReminderTime(
+                rewardsDate,
+                context,
+                policyTypeId
+            )
+        } catch (e: Exception) {
+            ""
+        }
 
 }
 
@@ -154,9 +158,12 @@ fun getSegmentsUiState(driverRewardSegments: List<RewardSegmentItem>?): List<Rew
             status = segment.status,
             segmentProgress = if (index == 0) progress
             else {
-                if (driverRewardSegments[index - 1].orderCount == driverRewardSegments[index - 1].achievedOrderCount)
-                    progress
-                else 0
+                when (driverRewardSegments[index - 1].orderCount) {
+                    driverRewardSegments[index].achievedOrderCount -> 0
+                    driverRewardSegments[index - 1].achievedOrderCount -> (((segment.achievedOrderCount!! - driverRewardSegments[index - 1].achievedOrderCount!!).toFloat()
+                            / (segment.orderCount!! - driverRewardSegments[index - 1].orderCount!!).toFloat()) * 100).toInt()  /// get progress
+                    else -> 0
+                }
             }
         )
     }
@@ -170,11 +177,11 @@ private fun getRewardBackground(courierRewardItem: CourierRewardItemDto): Int {
 }
 
 
-fun getRewardStatusTransferVisible(status: Int?, achievedamount: Double?): Int {
+fun getRewardStatusTransferVisible(status: Int?, achievedAmount: Double?): Int {
     return if (status == RewardStatues.EXPIRED.value || status == RewardStatues.TRANSFERRED.value || status == RewardStatues.REJECTED.value)
         View.GONE
     else {
-        if (achievedamount != null && achievedamount != 0.0)
+        if (achievedAmount != null && achievedAmount != 0.0)
             View.VISIBLE
         else
             View.GONE
