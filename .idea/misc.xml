@@ -15,16 +15,53 @@
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/bg_outrageous_orange_10.xml" value="0.224" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/bg_rounded_gray.xml" value="0.224" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/bg_rounded_green.xml" value="0.224" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/ic_premium_done.xml" value="0.1195" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/new_rounded_grey.xml" value="0.1125" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/rounded_grey.xml" value="0.1125" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/user_dialog_title_bg.xml" value="0.1195" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/vector.xml" value="0.1195" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/activity_premium_program_apply.xml" value="0.1" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/activity_terms_and_conditions.xml" value="0.2421875" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/activity_verify_guaranteed.xml" value="0.2421875" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/activity_verify_guarntee.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/banks_list_item.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/banks_list_layout.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/bottom_confirmation_layout.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/change_language_dialog.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/claim_reponse_dialog.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/close_order_toolbar.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/courier_activity_main.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/courier_document_item.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/custom_tab_layout.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/custom_toast_layout.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/delete_bank_account_dialog.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/dialog_cancel_order.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/dialog_cant_compensate.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/dialog_compensation_order_number.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/dialog_compensation_policy.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/dialog_compensation_success.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/dialog_confirm_base.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/dialog_confirm_client_finish_order.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/dialog_final_regions.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/dialog_location_determined_later.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/dialog_national_id_not_available.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/dialog_not_allowed_receive_orders_now.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/dialog_payment_alert.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/dialog_premium_application_popup.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/dialog_premium_region_selection.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/dialog_review_success.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/dialog_reward_complete.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/dialog_reward_found.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/dialog_select_currency.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/dialog_update_profile.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/dialog_waiting_for_review.xml" value="0.2421875" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/fragment_side_menu.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/identity_layout.xml" value="0.2421875" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/item_premium_program.xml" value="0.25" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/item_terms_and_conditions.xml" value="0.2421875" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/layout_premium_program_apply_header.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/premium_application_popup_dialog.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/rb_view_item.xml" value="0.2421875" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/side_menu_items.xml" value="0.2421875" />
         <entry key="app/src/main/res/drawable/bottom_cornered_grey.xml" value="0.345" />
         <entry key="app/src/main/res/drawable/calendar.xml" value="0.345" />

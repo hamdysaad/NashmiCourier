@@ -9,6 +9,7 @@ import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityTermsAndConditionsBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.GuaranteeConfigurationResponse
+import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumDone
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 import kotlinx.android.synthetic.main.activity_terms_and_conditions.*
 

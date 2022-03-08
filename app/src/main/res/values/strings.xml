@@ -584,5 +584,6 @@ Ask the customer to confirm receiving the order</string>
     <string name="failed_word">Failed</string>
     <string name="sorry_you_not_meet_the_requirements">sorry you not meet the requirements</string>
     <string name="apply_word">Apply</string>
+    <string name="premium_program_done_content">You have been applied successfully one from our customer care will contact you as soon as possible</string>
 </resources>
 

@@ -3,6 +3,7 @@
   <component name="assetNames">
     <option name="mapping">
       <map>
+        <entry key="completed" value="ic_premium_done" />
         <entry key="download-1" value="download_1" />
         <entry key="download-2" value="download_2" />
         <entry key="download-3" value="download_3" />
