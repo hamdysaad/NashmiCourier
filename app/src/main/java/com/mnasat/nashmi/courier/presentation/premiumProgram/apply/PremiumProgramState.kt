@@ -1,7 +1,9 @@
 package com.mnasat.nashmi.courier.presentation.premiumProgram.apply
 
 import android.content.Context
+import android.graphics.drawable.Drawable
 import androidx.core.content.ContextCompat
+import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.premiumProgram.model.BaseRegion
 
@@ -30,4 +32,41 @@ class PremiumProgramState {
 
     private fun getColor(context: Context, isSelected: Boolean) =
         ContextCompat.getColor(context, if (isSelected) R.color.black else R.color.manatee)
+
+    fun canApply(): Boolean {
+        return true
+    }
+
+    fun getGuaranteedAmount(): Double {
+        return 0.0
+    }
+
+    fun getGuaranteedAmountStr(context: Context): String {
+        return getGuaranteedAmount().toString().plus(" ")
+            .plus(context.getString(R.string.currency_unit))
+    }
+
+    fun hasGuaranteedAmount() = getGuaranteedAmount() > 0
+
+    fun getGuaranteedAmountBG(context: Context): Drawable? {
+        return context.resources?.let {
+            VectorDrawableCompat.create(
+                it,
+                if (hasGuaranteedAmount()) R.drawable.bg_sharmork_10 else R.drawable.bg_manatee_10,
+                null
+            )
+        }
+    }
+
+    fun getApplyBtnBG(context: Context): Drawable? {
+        return context.resources?.let {
+            VectorDrawableCompat.create(
+                it,
+                if (canApply()) R.drawable.bg_outrageous_orange_10 else R.drawable.bg_manatee_10,
+                null
+            )
+        }
+    }
+
+
 }
