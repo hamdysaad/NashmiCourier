@@ -72,11 +72,6 @@ class PremiumProgramApplyActivity :
     }
 
     override fun onClickZones() {
-        if (uiState.government == null) {
-            YoYo.with(Techniques.Shake).duration(500).playOn(binding?.Government?.root)
-            return
-        }
-
         if (uiState.city == null) {
             YoYo.with(Techniques.Shake).duration(500).playOn(binding?.city?.root)
             return
@@ -120,12 +115,22 @@ class PremiumProgramApplyActivity :
     }
 
     override fun onClickFrom() {
+        if (uiState.zone == null) {
+            YoYo.with(Techniques.Shake).duration(500).playOn(binding?.zone?.root)
+            return
+        }
+
         DialogShiftsSelection(this).showDialog(uiState.getAvailableStarts()) {
             onFromSelected(it)
         }
     }
 
     override fun onClickTo() {
+        if (uiState.fromShift == null) {
+            YoYo.with(Techniques.Shake).duration(500).playOn(binding?.shifts?.from?.root)
+            return
+        }
+
         DialogShiftsSelection(this).showDialog(uiState.getAvailableEnds()) {
             onToSelected(it)
         }
