@@ -43,7 +43,7 @@ class PremiumProgramApplyActivity :
         showDialogLoading()
         vm.getGovernment { governments ->
             hideDialogLoading()
-            DialogPremiumRegionSelection().showDialog(this, governments) {
+            DialogPremiumRegionSelection(this).showDialog(governments) {
                 (it as? Government)?.let { it1 -> onGovernmentSelected(it1) }
             }
         }
@@ -64,7 +64,7 @@ class PremiumProgramApplyActivity :
                 return@getCities
             }
 
-            DialogPremiumRegionSelection().showDialog(this, cities) {
+            DialogPremiumRegionSelection(this).showDialog(cities) {
                 onCitySelected(it as City)
             }
         }
@@ -88,7 +88,7 @@ class PremiumProgramApplyActivity :
                 doToast(this, getString(R.string.no_result_found))
                 return@getZones
             }
-            DialogPremiumRegionSelection().showDialog(this, zones) {
+            DialogPremiumRegionSelection(this).showDialog(zones) {
                 (it as? Zone)?.let { it1 -> onZoneSelected(it1) }
             }
         }
