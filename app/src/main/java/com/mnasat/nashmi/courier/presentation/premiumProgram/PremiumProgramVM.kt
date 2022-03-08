@@ -7,8 +7,10 @@ import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.domain.models.responses.LoginResponse
 import com.mnasat.nashmi.courier.presentation.models.CompensationItem
+import com.mnasat.nashmi.courier.presentation.premiumProgram.apply.PremiumProgramState
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumRegionSelection
 import com.mnasat.nashmi.courier.presentation.premiumProgram.model.*
+import io.intercom.android.sdk.state.UiState
 import kotlinx.coroutines.launch
 
 class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
@@ -59,6 +61,20 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
             when (res.status) {
                 Status.SUCCESS -> {
                     callback.invoke(res.data?.response ?: emptyList())
+                }
+                Status.ERROR, Status.LOADING, Status.EMPTY -> {
+                }
+            }
+        }
+    }
+
+    fun applyGuaranteeShifts(body: ApplyShiftBody?, callback: (Boolean) -> Unit) {
+        body ?: return
+        viewModelScope.launch {
+            val res = repo.applyGetGuaranteeShifts(body)
+            when (res.status) {
+                Status.SUCCESS -> {
+                    callback.invoke(true)
                 }
                 Status.ERROR, Status.LOADING, Status.EMPTY -> {
                 }

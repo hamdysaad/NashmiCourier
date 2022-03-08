@@ -11,6 +11,7 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.BasePremiumProgramA
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumRegionSelection
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogShiftsSelection
 import com.mnasat.nashmi.courier.presentation.premiumProgram.model.*
+import com.mnasat.nashmi.courier.presentation.premiumProgram.toBody
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 
 class PremiumProgramApplyActivity :
@@ -150,5 +151,11 @@ class PremiumProgramApplyActivity :
 
     private fun callCalculationAPI() {
 
+    }
+
+    override fun onApply() {
+        vm.applyGuaranteeShifts(uiState.toBody()) {
+
+        }
     }
 }

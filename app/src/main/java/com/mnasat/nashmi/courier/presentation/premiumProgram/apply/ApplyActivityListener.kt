@@ -16,5 +16,7 @@ interface ApplyActivityListener {
     fun onFromSelected(shiftStr: String)
     fun onToSelected(shiftStr: String)
 
+    fun onApply()
+
 
 }

@@ -51,7 +51,7 @@ class PremiumProgramState {
         ContextCompat.getColor(context, if (isSelected) R.color.black else R.color.manatee)
 
     fun canApply(): Boolean {
-        return true
+        return toShift != null
     }
 
     private fun getGuaranteedAmount(): Double {

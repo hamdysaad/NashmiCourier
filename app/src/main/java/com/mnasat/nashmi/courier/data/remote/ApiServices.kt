@@ -15,10 +15,7 @@ import com.mnasat.nashmi.courier.domain.models.compensation.questions.GetCompens
 import com.mnasat.nashmi.courier.domain.models.requests.*
 import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.presentation.models.FinalOrderDet
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.GetCityResponse
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.GetGovernmentResponse
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.GetGuaranteeShiftResponse
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.GetZonesResponse
+import com.mnasat.nashmi.courier.presentation.premiumProgram.model.*
 import kotlinx.coroutines.Deferred
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
@@ -298,6 +295,9 @@ interface ApiServices {
 
     @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getGuaranteeShifts))
     fun getGuaranteeShiftsAsync(@Query("zoneId") zoneId: Int): Deferred<Response<GetGuaranteeShiftResponse>>
+
+    @PUT(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.applyShift))
+    fun applyGuaranteeShiftsAsync(@Body body: ApplyShiftBody): Deferred<Response<ApplyShiftResponse>>
 
 
 }

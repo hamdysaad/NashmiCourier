@@ -5,10 +5,7 @@ import base.shgardi.basestructure.data_layer.ErrorString
 import base.shgardi.basestructure.data_layer.Resource
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.data.remote.BaseRepository
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.GetCityResponse
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.GetGovernmentResponse
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.GetGuaranteeShiftResponse
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.GetZonesResponse
+import com.mnasat.nashmi.courier.presentation.premiumProgram.model.*
 import kotlin.coroutines.resume
 import kotlin.coroutines.suspendCoroutine
 
@@ -54,6 +51,18 @@ class PremiumProgramRepo(val apiServices: ApiServices) : BaseRepository() {
         return suspendCoroutine { continuation ->
             DataLayerFactory.withDeferred {
                 apiServices.getGuaranteeShiftsAsync(zoneId)
+            }.addOnSuccess {
+                continuation.resume(Resource.success(it))
+            }.addOnError {
+                continuation.resume(Resource.error(it ?: ErrorString(null)))
+            }.run()
+        }
+    }
+
+    suspend fun applyGetGuaranteeShifts(body: ApplyShiftBody): Resource<ApplyShiftResponse> {
+        return suspendCoroutine { continuation ->
+            DataLayerFactory.withDeferred {
+                apiServices.applyGuaranteeShiftsAsync(body )
             }.addOnSuccess {
                 continuation.resume(Resource.success(it))
             }.addOnError {

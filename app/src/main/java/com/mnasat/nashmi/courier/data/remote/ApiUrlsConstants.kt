@@ -100,6 +100,7 @@ object ApiUrlsConstants {
     const val getCites = "City/GetByGovernorate"
     const val getZones = "Zone/GetByCity"
     const val getGuaranteeShifts = "GuaranteeShift/ShiftsByZone"
+    const val applyShift = "DriverShift/CreateDriverSelectShiftsDto"
 
 
 }
