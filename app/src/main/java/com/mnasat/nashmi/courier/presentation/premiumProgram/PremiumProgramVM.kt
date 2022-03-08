@@ -4,23 +4,41 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.data_layer.Resource
+import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.domain.models.responses.LoginResponse
 import com.mnasat.nashmi.courier.presentation.models.CompensationItem
+import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumRegionSelection
+import com.mnasat.nashmi.courier.presentation.premiumProgram.model.City
 import com.mnasat.nashmi.courier.presentation.premiumProgram.model.GetCityResponse
 import com.mnasat.nashmi.courier.presentation.premiumProgram.model.GetGovernmentResponse
+import com.mnasat.nashmi.courier.presentation.premiumProgram.model.Government
 import kotlinx.coroutines.launch
 
 class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
 
-    fun getGovernment(callback: (Resource<GetGovernmentResponse>) -> Unit) {
+    fun getGovernment(callback: (List<Government>) -> Unit) {
         viewModelScope.launch {
-            callback.invoke(repo.getGovernment())
+            val res = repo.getGovernment()
+            when (res.status) {
+                Status.SUCCESS -> {
+                    callback.invoke(res.data?.response ?: emptyList())
+                }
+                Status.ERROR, Status.LOADING, Status.EMPTY -> {
+                }
+            }
         }
     }
 
-    fun getCities(governmentId: Int,callback: (Resource<GetCityResponse>) -> Unit) {
+    fun getCities(governmentId: Int, callback: (List<City>) -> Unit) {
         viewModelScope.launch {
-            callback.invoke(repo.getCities(governmentId))
+            val res = repo.getCities(governmentId)
+            when (res.status) {
+                Status.SUCCESS -> {
+                    callback.invoke(res.data?.response ?: emptyList())
+                }
+                Status.ERROR, Status.LOADING, Status.EMPTY -> {
+                }
+            }
         }
     }
 

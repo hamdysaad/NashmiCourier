@@ -3,8 +3,6 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.data_layer.Status.*
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
@@ -42,16 +40,10 @@ class PremiumProgramApplyActivity :
 
     override fun onClickGovernment() {
         showDialogLoading()
-        vm.getGovernment {
+        vm.getGovernment { governments ->
             hideDialogLoading()
-            when (it.status) {
-                SUCCESS -> {
-                    DialogPremiumRegionSelection().showDialog(this, it.data?.response) {
-                        onGovernmentSelected(it)
-                    }
-                }
-                ERROR, LOADING, EMPTY -> {
-                }
+            DialogPremiumRegionSelection().showDialog(this, governments) {
+                onGovernmentSelected(it)
             }
         }
     }
@@ -63,16 +55,10 @@ class PremiumProgramApplyActivity :
         }
 
         showDialogLoading()
-        vm.getCities(uiState.government?.id ?: return) {
+        vm.getCities(uiState.government?.id ?: return) { cities ->
             hideDialogLoading()
-            when (it.status) {
-                SUCCESS -> {
-                    DialogPremiumRegionSelection().showDialog(this, it.data?.response) {
-                        onCitySelected(it)
-                    }
-                }
-                ERROR, LOADING, EMPTY -> {
-                }
+            DialogPremiumRegionSelection().showDialog(this, cities) {
+                onCitySelected(it)
             }
         }
     }
