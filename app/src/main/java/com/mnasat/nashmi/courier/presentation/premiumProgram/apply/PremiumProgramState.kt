@@ -25,6 +25,14 @@ class PremiumProgramState {
         return city?.name?.getLocalizedName() ?: context.getString(R.string.city)
     }
 
+    fun getFromShiftTitle(context: Context): String {
+        return fromShift?.timeFrom ?: context.getString(R.string.from)
+    }
+
+    fun getToShiftTitle(context: Context): String {
+        return toShift?.timeTo ?: context.getString(R.string.to)
+    }
+
     fun getZoneName(context: Context): String {
         return zone?.name?.getLocalizedName() ?: context.getString(R.string.zone)
     }
@@ -34,6 +42,10 @@ class PremiumProgramState {
     fun getCityColor(context: Context) = getColor(context, city != null)
 
     fun getZoneColor(context: Context) = getColor(context, zone != null)
+
+    fun getFromColor(context: Context) = getColor(context, fromShift != null)
+
+    fun getToColor(context: Context) = getColor(context, toShift != null)
 
     private fun getColor(context: Context, isSelected: Boolean) =
         ContextCompat.getColor(context, if (isSelected) R.color.black else R.color.manatee)
