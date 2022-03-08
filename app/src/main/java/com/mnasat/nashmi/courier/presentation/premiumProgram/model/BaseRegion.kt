@@ -6,7 +6,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 
 abstract class BaseRegion(
     val id: Int? = 0,
-    val name: Name? = Name(),
+    val name: Name = Name(),
 ) {
     abstract val titleRes: Int
 
