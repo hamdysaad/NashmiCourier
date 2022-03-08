@@ -9,6 +9,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityPremiumProgramApplyBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.BasePremiumProgramActivity
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumRegionSelection
+import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogShiftsSelection
 import com.mnasat.nashmi.courier.presentation.premiumProgram.model.*
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 
@@ -114,7 +115,9 @@ class PremiumProgramApplyActivity :
     }
 
     override fun onClickFrom() {
-
+        DialogShiftsSelection(this).showDialog(uiState.guaranteeShifts){
+            onFromSelected(it)
+        }
     }
 
     override fun onClickTo() {
