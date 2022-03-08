@@ -10,14 +10,14 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.DialogPremiumRegionSelectionBinding
-import com.mnasat.nashmi.courier.presentation.premiumProgram.adapter.PremiumRegionAdapter
+import com.mnasat.nashmi.courier.presentation.premiumProgram.adapter.GenericSelectionAdapter
 import com.mnasat.nashmi.courier.presentation.premiumProgram.model.BaseRegion
 import kotlinx.android.synthetic.main.dialog_premium_region_selection.*
 
 class DialogPremiumRegionSelection {
 
     var dialog: BottomSheetDialog? = null
-    var adapterRegions: PremiumRegionAdapter? = null
+    var adapterRegions: GenericSelectionAdapter? = null
     var binding: DialogPremiumRegionSelectionBinding? = null
 
 
@@ -39,10 +39,13 @@ class DialogPremiumRegionSelection {
         dialog?.setContentView(binding?.root!!)
 
 
-        adapterRegions = PremiumRegionAdapter(list ?: emptyList()) {
-            mCallback?.invoke(it)
-            dialog?.dismiss()
-        }
+        adapterRegions =
+            GenericSelectionAdapter(list?.map { it.toItemSelection() }
+                ?: emptyList()) { itemSelection ->
+                list?.firstOrNull { it.id == itemSelection.id.toIntOrNull() }
+                    ?.let { mCallback?.invoke(it) }
+                dialog?.dismiss()
+            }
 
         binding?.rvRegions?.layoutManager = LinearLayoutManager(context)
         dialog?.rvRegions?.adapter = adapterRegions
@@ -60,4 +63,5 @@ class DialogPremiumRegionSelection {
             dialog?.show()
 
     }
+
 }
