@@ -38,13 +38,18 @@ class PouchActivity : BackToolbarActivity<ActivityPouchBinding>() {
         this.title = getString(R.string.pouch)
         val url = GeneralConfig.instance?.pouchVideoUrl
 
+        val uri = Uri.parse(url)
+        val vid = uri.getQueryParameter("v")
+
+
         binding?.ivWebView?.setOnClickListener {
             ClickUtills.canClick {
                 if (NetworkingUtils.isNetworkConnected){
-                    openWebViewActivity(url?: "",
+                    openWebViewActivity(
+                        "https://www.youtube.com/embed/$vid",
                         getString(R.string.pouch),
                     activity = this)
-                }
+                }else{startActivity(Intent(this, NoInternetConnection::class.java))}
             }
         }
 
