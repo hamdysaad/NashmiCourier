@@ -85,5 +85,24 @@ class PremiumProgramState {
         }
     }
 
+    fun clearShiftTo() {
+        toShift = null
+    }
+
+    fun clearShiftFrom() {
+        clearShiftTo()
+        fromShift = null
+    }
+
+    fun clearZone() {
+        clearShiftFrom()
+        zone = null
+    }
+
+    fun clearCity() {
+        city = null
+        clearZone()
+    }
+
 
 }

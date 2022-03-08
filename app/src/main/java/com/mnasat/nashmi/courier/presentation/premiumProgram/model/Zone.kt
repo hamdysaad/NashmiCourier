@@ -13,15 +13,17 @@ class Zone : BaseRegion() {
     override val titleRes: Int
         get() = R.string.zone
 
-    val maxHours: Int = 0
-    val minHours: Int = 0
+    val maxHours: Int? = null
+    val minHours: Int? = null
 
     fun getMinStr(context: Context): String {
+        if (minHours == null) return ""
         return context.getString(R.string.minimum_hours).plus(" ").plus(minHours)
     }
 
     fun getMaxStr(context: Context): String {
-        return context.getString(R.string.minimum_hours).plus(" ").plus(maxHours)
+        if (maxHours == null) return ""
+        return context.getString(R.string.maximum_hours).plus(" ").plus(maxHours)
     }
 
 }

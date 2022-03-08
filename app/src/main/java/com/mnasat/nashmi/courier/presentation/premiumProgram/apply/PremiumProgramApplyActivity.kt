@@ -97,17 +97,22 @@ class PremiumProgramApplyActivity :
 
 
     override fun onGovernmentSelected(government: Government) {
-        uiState.government = government
+        uiState.apply {
+            this.government = government
+            clearCity()
+        }
         updateUI()
     }
 
     override fun onCitySelected(city: City) {
         uiState.city = city
+        uiState.clearZone()
         updateUI()
     }
 
     override fun onZoneSelected(zone: Zone) {
         uiState.zone = zone
+        uiState.clearShiftFrom()
         updateUI()
         vm.getGetGuaranteeShifts(zone.id) {
             uiState.guaranteeShifts = it
@@ -128,11 +133,17 @@ class PremiumProgramApplyActivity :
 
     override fun onFromSelected(shiftStr: String) {
         uiState.fromShift = uiState.guaranteeShifts.first { it.timeFrom == shiftStr }
+        uiState.clearShiftTo()
         updateUI()
     }
 
     override fun onToSelected(shiftStr: String) {
         uiState.toShift = uiState.guaranteeShifts.first { it.timeTo == shiftStr }
         updateUI()
+        callCalculationAPI()
+    }
+
+    private fun callCalculationAPI() {
+
     }
 }

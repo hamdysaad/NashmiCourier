@@ -605,4 +605,6 @@
     <string name="slash">/</string>
     <string name="premium_program">Premium Program</string>
     <string name="minimum_hours">Minimum Hours</string>
+    <string name="maximum_hours">Maximum Hours</string>
+
 </resources>
