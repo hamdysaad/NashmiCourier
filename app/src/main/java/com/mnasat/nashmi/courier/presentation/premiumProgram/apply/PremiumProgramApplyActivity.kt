@@ -115,22 +115,24 @@ class PremiumProgramApplyActivity :
     }
 
     override fun onClickFrom() {
-        DialogShiftsSelection(this).showDialog(uiState.guaranteeShifts){
+        DialogShiftsSelection(this).showDialog(uiState.guaranteeShifts.map { it.timeFrom }) {
             onFromSelected(it)
         }
     }
 
     override fun onClickTo() {
-
+        DialogShiftsSelection(this).showDialog(uiState.guaranteeShifts.map { it.timeTo }) {
+            onToSelected(it)
+        }
     }
 
-    override fun onFromSelected(shift: GuaranteeShift) {
-        uiState.fromShift = shift
+    override fun onFromSelected(shiftStr: String) {
+        uiState.fromShift = uiState.guaranteeShifts.first { it.timeFrom == shiftStr }
         updateUI()
     }
 
-    override fun onToSelected(shift: GuaranteeShift) {
-        uiState.toShift = shift
+    override fun onToSelected(shiftStr: String) {
+        uiState.toShift = uiState.guaranteeShifts.first { it.timeTo == shiftStr }
         updateUI()
     }
 }

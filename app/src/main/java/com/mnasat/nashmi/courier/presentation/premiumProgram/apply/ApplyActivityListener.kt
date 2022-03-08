@@ -20,7 +20,7 @@ interface ApplyActivityListener {
 
     fun onClickTo()
 
-    fun onFromSelected(shift: GuaranteeShift)
+    fun onFromSelected(shiftStr: String)
 
-    fun onToSelected(shift: GuaranteeShift)
+    fun onToSelected(shiftStr: String)
 }
