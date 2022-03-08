@@ -5,6 +5,10 @@
 
     <data>
 
+        <variable
+            name="zone"
+            type="com.mnasat.nashmi.courier.presentation.premiumProgram.model.Zone" />
+
     </data>
 
     <LinearLayout
@@ -22,10 +26,11 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Minimum Hours 2"
+                android:text="@{zone.getMinStr(context)}"
                 android:textColor="@color/medium_jungle_green"
                 android:textSize="12sp"
-                tools:ignore="HardcodedText" />
+                tools:ignore="HardcodedText"
+                tools:text="Minimum Hours 2" />
 
             <include
                 android:id="@+id/from"
@@ -47,7 +52,8 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Minimum Hours 2"
+                tools:text="Minimum Hours 2"
+                android:text="@{zone.getMaxStr(context)}"
                 android:textColor="@color/medium_jungle_green"
                 android:textSize="12sp"
                 tools:ignore="HardcodedText" />

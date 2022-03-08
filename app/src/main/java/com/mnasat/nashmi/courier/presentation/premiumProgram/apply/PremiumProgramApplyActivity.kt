@@ -10,6 +10,8 @@ import com.mnasat.nashmi.courier.databinding.ActivityPremiumProgramApplyBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.BasePremiumProgramActivity
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumRegionSelection
 import com.mnasat.nashmi.courier.presentation.premiumProgram.model.BaseRegion
+import com.mnasat.nashmi.courier.presentation.premiumProgram.model.City
+import com.mnasat.nashmi.courier.presentation.premiumProgram.model.Government
 import com.mnasat.nashmi.courier.presentation.premiumProgram.model.Zone
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 
@@ -45,7 +47,7 @@ class PremiumProgramApplyActivity :
         vm.getGovernment { governments ->
             hideDialogLoading()
             DialogPremiumRegionSelection().showDialog(this, governments) {
-                onGovernmentSelected(it)
+                (it as? Government)?.let { it1 -> onGovernmentSelected(it1) }
             }
         }
     }
@@ -66,7 +68,7 @@ class PremiumProgramApplyActivity :
             }
 
             DialogPremiumRegionSelection().showDialog(this, cities) {
-                onCitySelected(it)
+                onCitySelected(it as City)
             }
         }
     }
@@ -96,12 +98,12 @@ class PremiumProgramApplyActivity :
     }
 
 
-    override fun onGovernmentSelected(government: BaseRegion) {
+    override fun onGovernmentSelected(government: Government) {
         uiState.government = government
         updateUI()
     }
 
-    override fun onCitySelected(city: BaseRegion) {
+    override fun onCitySelected(city: City) {
         uiState.city = city
         updateUI()
     }
