@@ -120,13 +120,13 @@ class PremiumProgramApplyActivity :
     }
 
     override fun onClickFrom() {
-        DialogShiftsSelection(this).showDialog(uiState.guaranteeShifts.map { it.timeFrom }) {
+        DialogShiftsSelection(this).showDialog(uiState.getAvailableStarts()) {
             onFromSelected(it)
         }
     }
 
     override fun onClickTo() {
-        DialogShiftsSelection(this).showDialog(uiState.guaranteeShifts.map { it.timeTo }) {
+        DialogShiftsSelection(this).showDialog(uiState.getAvailableEnds()) {
             onToSelected(it)
         }
     }

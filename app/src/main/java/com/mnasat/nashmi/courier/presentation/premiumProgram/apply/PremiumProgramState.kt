@@ -104,5 +104,26 @@ class PremiumProgramState {
         clearZone()
     }
 
+    private fun getStarts() = guaranteeShifts.map { it.timeFrom }
+
+    private fun getEnds() = guaranteeShifts.map { it.timeTo }
+
+    fun getAvailableStarts(): List<String> {
+        val startIndex = 0
+        val endIndex = getStarts().size.minus(zone?.minHours ?: 0)
+        return getStarts().subList(validateIndex(startIndex), validateIndex(endIndex))
+    }
+
+    fun getAvailableEnds(): List<String> {
+        val startIndex = getEnds().indexOf(fromShift?.timeTo).plus(zone?.minHours ?: 0)
+        val endIndex = startIndex.plus(zone?.maxHours ?: 0).minus(zone?.minHours ?: 0)
+        return getEnds().subList(validateIndex(startIndex), validateIndex(endIndex))
+    }
+
+    fun validateIndex(index: Int): Int {
+        if (index > guaranteeShifts.size - 1)
+            return guaranteeShifts.size
+        return index
+    }
 
 }
