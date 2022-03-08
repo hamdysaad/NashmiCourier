@@ -10,6 +10,7 @@ import com.mnasat.nashmi.courier.databinding.ActivityPremiumProgramApplyBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.BasePremiumProgramActivity
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumRegionSelection
 import com.mnasat.nashmi.courier.presentation.premiumProgram.model.BaseRegion
+import com.mnasat.nashmi.courier.presentation.premiumProgram.model.Zone
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 
 class PremiumProgramApplyActivity :
@@ -89,7 +90,7 @@ class PremiumProgramApplyActivity :
                 return@getZones
             }
             DialogPremiumRegionSelection().showDialog(this, zones) {
-                onZoneSelected(it)
+                (it as? Zone)?.let { it1 -> onZoneSelected(it1) }
             }
         }
     }
@@ -105,9 +106,9 @@ class PremiumProgramApplyActivity :
         updateUI()
     }
 
-    override fun onZoneSelected(zone: BaseRegion) {
+    override fun onZoneSelected(zone: Zone) {
         uiState.zone = zone
         updateUI()
-        vm.getGetGuaranteeShifts(zone.id){}
+        vm.getGetGuaranteeShifts(zone.id) {}
     }
 }

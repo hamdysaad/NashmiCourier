@@ -6,11 +6,12 @@ import androidx.core.content.ContextCompat
 import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.premiumProgram.model.BaseRegion
+import com.mnasat.nashmi.courier.presentation.premiumProgram.model.Zone
 
 class PremiumProgramState {
     var government: BaseRegion? = null
     var city: BaseRegion? = null
-    var zone: BaseRegion? = null
+    var zone: Zone? = null
 
     fun getGovernmentName(context: Context): String {
         return government?.name?.getLocalizedName() ?: context.getString(R.string.government)

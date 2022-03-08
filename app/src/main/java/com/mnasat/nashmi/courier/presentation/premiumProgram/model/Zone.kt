@@ -11,5 +11,9 @@ class GetZonesResponse(
 class Zone : BaseRegion() {
     override val titleRes: Int
         get() = R.string.zone
+
+    val maxHours: Int = 0
+    val minHours: Int = 0
+
 }
 

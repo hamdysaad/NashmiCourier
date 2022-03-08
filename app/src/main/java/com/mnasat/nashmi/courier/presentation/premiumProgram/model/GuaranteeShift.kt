@@ -9,6 +9,8 @@ class GetGuaranteeShiftResponse(
 ) : AppBaseResponse()
 
 class GuaranteeShift {
-
+    val timeFrom: String = ""
+    val timeTo: String = ""
+    val price: Double = 0.0
 }
 

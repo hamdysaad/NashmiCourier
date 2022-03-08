@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.apply
 
 import com.mnasat.nashmi.courier.presentation.premiumProgram.model.BaseRegion
 import com.mnasat.nashmi.courier.presentation.premiumProgram.model.Government
+import com.mnasat.nashmi.courier.presentation.premiumProgram.model.Zone
 
 interface ApplyActivityListener {
 
@@ -15,5 +16,5 @@ interface ApplyActivityListener {
 
     fun onCitySelected(city: BaseRegion)
 
-    fun onZoneSelected(zone: BaseRegion)
+    fun onZoneSelected(zone: Zone)
 }
