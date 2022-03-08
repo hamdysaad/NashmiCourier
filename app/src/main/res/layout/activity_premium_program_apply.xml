@@ -64,7 +64,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                app:title="@{@string/zone}" />
+                android:onClick="@{(v)-> listener.onClickZones()}"
+                app:color="@{uiState.getZoneColor(context)}"
+                app:title="@{uiState.getZoneName(context)}" />
 
             <include
                 android:id="@+id/shifts"

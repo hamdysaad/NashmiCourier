@@ -9,7 +9,11 @@ interface ApplyActivityListener {
 
     fun onClickCities()
 
+    fun onClickZones()
+
     fun onGovernmentSelected(government: BaseRegion)
 
     fun onCitySelected(city: BaseRegion)
+
+    fun onZoneSelected(zone: BaseRegion)
 }

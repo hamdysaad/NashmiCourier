@@ -10,6 +10,7 @@ import com.mnasat.nashmi.courier.databinding.ActivityPremiumProgramApplyBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumRegionSelection
 import com.mnasat.nashmi.courier.presentation.premiumProgram.model.BaseRegion
 import com.mnasat.nashmi.courier.presentation.premiumProgram.model.PremiumProgramState
+import com.mnasat.nashmi.courier.presentation.utiles.doToast
 
 class PremiumProgramApplyActivity :
     BasePremiumProgramActivity<ActivityPremiumProgramApplyBinding>(), ApplyActivityListener {
@@ -57,11 +58,42 @@ class PremiumProgramApplyActivity :
         showDialogLoading()
         vm.getCities(uiState.government?.id ?: return) { cities ->
             hideDialogLoading()
+
+            if (cities.isEmpty()) {
+                doToast(this, getString(R.string.no_result_found))
+                return@getCities
+            }
+
             DialogPremiumRegionSelection().showDialog(this, cities) {
                 onCitySelected(it)
             }
         }
     }
+
+    override fun onClickZones() {
+        if (uiState.government == null) {
+            YoYo.with(Techniques.Shake).duration(500).playOn(binding?.Government?.root)
+            return
+        }
+
+        if (uiState.city == null) {
+            YoYo.with(Techniques.Shake).duration(500).playOn(binding?.city?.root)
+            return
+        }
+
+        showDialogLoading()
+        vm.getZones(uiState.city?.id ?: return) { zones ->
+            hideDialogLoading()
+            if (zones.isEmpty()) {
+                doToast(this, getString(R.string.no_result_found))
+                return@getZones
+            }
+            DialogPremiumRegionSelection().showDialog(this, zones) {
+                onZoneSelected(it)
+            }
+        }
+    }
+
 
     override fun onGovernmentSelected(government: BaseRegion) {
         uiState.government = government
@@ -70,6 +102,11 @@ class PremiumProgramApplyActivity :
 
     override fun onCitySelected(city: BaseRegion) {
         uiState.city = city
+        updateUI()
+    }
+
+    override fun onZoneSelected(zone: BaseRegion) {
+        uiState.zone = zone
         updateUI()
     }
 }

@@ -8,10 +8,7 @@ import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.domain.models.responses.LoginResponse
 import com.mnasat.nashmi.courier.presentation.models.CompensationItem
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumRegionSelection
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.City
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.GetCityResponse
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.GetGovernmentResponse
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.Government
+import com.mnasat.nashmi.courier.presentation.premiumProgram.model.*
 import kotlinx.coroutines.launch
 
 class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
@@ -32,6 +29,19 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
     fun getCities(governmentId: Int, callback: (List<City>) -> Unit) {
         viewModelScope.launch {
             val res = repo.getCities(governmentId)
+            when (res.status) {
+                Status.SUCCESS -> {
+                    callback.invoke(res.data?.response ?: emptyList())
+                }
+                Status.ERROR, Status.LOADING, Status.EMPTY -> {
+                }
+            }
+        }
+    }
+
+    fun getZones(cityId: Int, callback: (List<Zone>) -> Unit) {
+        viewModelScope.launch {
+            val res = repo.getZones(cityId)
             when (res.status) {
                 Status.SUCCESS -> {
                     callback.invoke(res.data?.response ?: emptyList())

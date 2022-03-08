@@ -7,6 +7,7 @@ import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.data.remote.BaseRepository
 import com.mnasat.nashmi.courier.presentation.premiumProgram.model.GetCityResponse
 import com.mnasat.nashmi.courier.presentation.premiumProgram.model.GetGovernmentResponse
+import com.mnasat.nashmi.courier.presentation.premiumProgram.model.GetZonesResponse
 import kotlin.coroutines.resume
 import kotlin.coroutines.suspendCoroutine
 
@@ -28,6 +29,18 @@ class PremiumProgramRepo(val apiServices: ApiServices) : BaseRepository() {
         return suspendCoroutine { continuation ->
             DataLayerFactory.withDeferred {
                 apiServices.getCitiesAsync(governmentId)
+            }.addOnSuccess {
+                continuation.resume(Resource.success(it))
+            }.addOnError {
+                continuation.resume(Resource.error(it ?: ErrorString(null)))
+            }.run()
+        }
+    }
+
+    suspend fun getZones(cityId: Int): Resource<GetZonesResponse> {
+        return suspendCoroutine { continuation ->
+            DataLayerFactory.withDeferred {
+                apiServices.getZonesAsync(cityId)
             }.addOnSuccess {
                 continuation.resume(Resource.success(it))
             }.addOnError {

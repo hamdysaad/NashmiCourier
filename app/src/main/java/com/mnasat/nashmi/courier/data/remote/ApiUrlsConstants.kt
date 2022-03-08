@@ -98,6 +98,7 @@ object ApiUrlsConstants {
     const val LOGISTICS_SERVICE = "logistics/api/1/"
     const val getGovernments = "Governorate/GetByCountry"
     const val getCites = "City/GetByGovernorate"
+    const val getZones = "Zone/GetByCity"
 
 
 }
