@@ -11,12 +11,3 @@ abstract class BaseRegion(
     abstract val titleRes: Int
 
 }
-
-data class Name(
-    val ar: String = "",
-    val en: String = ""
-) {
-    fun getLocalizedName(): String {
-        return if (getAppLanguage() == ARABIC_SAUDIA) ar else en
-    }
-}
