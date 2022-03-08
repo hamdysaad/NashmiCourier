@@ -75,9 +75,8 @@ data class CourierRewardItemUiState(
 
     fun getRemainTimeVisible(): Int {
         return when (status) {
-            RewardStatues.EXPIRED.value -> View.GONE
-            RewardStatues.ACHIEVED.value -> if (policyTypeId == RewardTypes.WELCOME.value) View.GONE else View.VISIBLE
-            else -> View.VISIBLE
+            RewardStatues.IN_PROGRESS.value -> View.VISIBLE
+            else -> View.GONE
         }
     }
 
