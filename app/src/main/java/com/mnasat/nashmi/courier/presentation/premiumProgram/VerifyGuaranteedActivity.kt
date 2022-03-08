@@ -24,20 +24,12 @@ class VerifyGuaranteedActivity : BasePremiumProgramActivity<ActivityVerifyGuaran
     private fun updateUI() {
         binding?.activity = this
         binding?.header?.activity = this
-        val guaranteeConfigurationItem = vm.repo.response?.guaranteeConfigurationItem
-        var isApplied = true
-        guaranteeConfigurationItem?.forEach {
-            if (it.meetRequired == false) {
-                btnApplyDisabled.visibility = View.VISIBLE
-                isApplied = false
-                return@forEach
-            }
-        }
+        val response = vm.repo.response
 
-        if (isApplied) btnApply.visibility = View.VISIBLE
+        if (response?.isMeetRequired() == true) btnApply.visibility =
+            View.VISIBLE else btnApplyDisabled.visibility = View.VISIBLE
 
-        showGuarantees(guaranteeConfigurationItem)
-
+        showGuarantees(response?.guaranteeConfigurationItemList)
 
     }
 
@@ -48,10 +40,12 @@ class VerifyGuaranteedActivity : BasePremiumProgramActivity<ActivityVerifyGuaran
     private fun showGuarantees(items: List<GuaranteeConfigurationItem>?) {
         val adapter = VerifyGuaranteedAdapter(this, items)
         val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
+
         binding?.rv.apply {
             this?.layoutManager = layoutManager
             this?.adapter = adapter
         }
+
     }
 
     companion object {

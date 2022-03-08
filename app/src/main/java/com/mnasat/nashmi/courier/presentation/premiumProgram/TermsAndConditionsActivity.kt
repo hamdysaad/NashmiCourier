@@ -9,8 +9,6 @@ import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityTermsAndConditionsBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.GuaranteeConfigurationResponse
-import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumDone
-import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 import kotlinx.android.synthetic.main.activity_terms_and_conditions.*
 
 
@@ -30,11 +28,11 @@ class TermsAndConditionsActivity : BasePremiumProgramActivity<ActivityTermsAndCo
         binding?.header?.activity = this
 
         vm.guaranteesConfigs.observe(this, Observer {
-            showList(it)
+            showTermsList(it)
         })
     }
 
-    private fun showList(items: List<String>) {
+    private fun showTermsList(items: List<String>) {
         val arrayAdapter =
             ArrayAdapter(this, R.layout.item_terms_and_conditions, R.id.tv, items)
         lv.adapter = arrayAdapter
@@ -45,21 +43,13 @@ class TermsAndConditionsActivity : BasePremiumProgramActivity<ActivityTermsAndCo
     }
 
     private fun getGuaranteeConfiguration() {
-        val listConfigs = mutableListOf<String>()
         showDialogLoading()
         vm.getGuaranteeConfiguration { resource ->
             hideDialogLoading()
             when (resource.status) {
                 Status.SUCCESS -> {
                     val response = resource.data as GuaranteeConfigurationResponse
-                    response.guaranteeConfigurationItem?.forEach {
-                        //set GuaranteeConfigurations
-                        if (getAppLanguage() == "en")
-                            it.name?.en?.let { it1 -> listConfigs.add("- ".plus(it1)) }
-                        else
-                            it.name?.ar?.let { it1 -> listConfigs.add("- ".plus(it1)) }
-                    }
-                    vm.guaranteesConfigs.value = listConfigs
+                    vm.guaranteesConfigs.value = response.getGguaranteeConfigurationTerms()
                 }
                 Status.ERROR -> {
                 }

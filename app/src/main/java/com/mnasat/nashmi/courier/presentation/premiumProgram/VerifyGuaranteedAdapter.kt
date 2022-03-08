@@ -6,11 +6,13 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ItemPremiumProgramBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.GuaranteeConfigurationType
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.GuaranteeConfigurationItem
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
+import com.mnasat.nashmi.courier.presentation.utiles.identityURL
 import com.mnasat.nashmi.courier.presentation.utiles.setImage
 
 class VerifyGuaranteedAdapter(
@@ -43,29 +45,27 @@ class VerifyGuaranteedAdapter(
             } else
                 btnFailed.visibility = View.VISIBLE
 
-            if (getAppLanguage() == "en") {
-                tvTitle.text = item?.name?.en
-                tvDescription.text = item?.description?.en
-            } else {
-                tvTitle.text = item?.name?.ar
-                tvDescription.text = item?.description?.ar
-            }
+            tvTitle.text = item?.getName()
+            tvDescription.text = item?.getDescription()
 
             when (item?.guaranteeConfigurationType) {
                 GuaranteeConfigurationType.CompletedOrder.type ->
-                    setImage(
-                        item.iconUrl,
-                        ivIcon,
-                        context!!,
-                        GuaranteeConfigurationType.CompletedOrder.placeHolder
-                    )
+                    context?.let {
+                        Glide
+                            .with(it)
+                            .load(item.iconUrl)
+                            .placeholder(GuaranteeConfigurationType.CompletedOrder.placeHolder)
+                            .into(ivIcon)
+                    }
+
                 GuaranteeConfigurationType.ORDER.type ->
-                    setImage(
-                        item.iconUrl,
-                        ivIcon,
-                        context!!,
-                        GuaranteeConfigurationType.ORDER.placeHolder
-                    )
+                    context?.let {
+                        Glide
+                            .with(it)
+                            .load(item.iconUrl)
+                            .placeholder(GuaranteeConfigurationType.ORDER.placeHolder)
+                            .into(ivIcon)
+                    }
             }
         }
     }
