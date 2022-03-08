@@ -6,9 +6,13 @@
     <data>
 
         <variable
-            name="zone"
-            type="com.mnasat.nashmi.courier.presentation.premiumProgram.model.Zone" />
+            name="uiState"
+            type="com.mnasat.nashmi.courier.presentation.premiumProgram.apply.PremiumProgramState" />
 
+
+        <variable
+            name="listener"
+            type="com.mnasat.nashmi.courier.presentation.premiumProgram.apply.ApplyActivityListener" />
     </data>
 
     <LinearLayout
@@ -26,7 +30,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@{zone.getMinStr(context)}"
+                android:text="@{uiState.zone.getMinStr(context)}"
                 android:textColor="@color/medium_jungle_green"
                 android:textSize="12sp"
                 tools:ignore="HardcodedText"
@@ -38,6 +42,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
+                android:onClick="@{(v)-> listener.onClickFrom()}"
                 app:title="@{@string/from}" />
 
         </LinearLayout>
@@ -53,7 +58,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 tools:text="Minimum Hours 2"
-                android:text="@{zone.getMaxStr(context)}"
+                android:text="@{uiState.zone.getMaxStr(context)}"
                 android:textColor="@color/medium_jungle_green"
                 android:textSize="12sp"
                 tools:ignore="HardcodedText" />
@@ -63,6 +68,7 @@
                 layout="@layout/layout_premium_program_drop_down"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:onClick="@{(v)-> listener.onClickTo()}"
                 android:layout_marginTop="10dp"
                 app:title="@{@string/to}" />
 

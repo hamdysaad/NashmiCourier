@@ -9,10 +9,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityPremiumProgramApplyBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.BasePremiumProgramActivity
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumRegionSelection
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.BaseRegion
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.City
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.Government
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.Zone
+import com.mnasat.nashmi.courier.presentation.premiumProgram.model.*
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 
 class PremiumProgramApplyActivity :
@@ -111,6 +108,26 @@ class PremiumProgramApplyActivity :
     override fun onZoneSelected(zone: Zone) {
         uiState.zone = zone
         updateUI()
-        vm.getGetGuaranteeShifts(zone.id) {}
+        vm.getGetGuaranteeShifts(zone.id) {
+            uiState.guaranteeShifts = it
+        }
+    }
+
+    override fun onClickFrom() {
+
+    }
+
+    override fun onClickTo() {
+
+    }
+
+    override fun onFromSelected(shift: GuaranteeShift) {
+        uiState.fromShift = shift
+        updateUI()
+    }
+
+    override fun onToSelected(shift: GuaranteeShift) {
+        uiState.toShift = shift
+        updateUI()
     }
 }

@@ -1,9 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.premiumProgram.apply
 
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.BaseRegion
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.City
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.Government
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.Zone
+import com.mnasat.nashmi.courier.presentation.premiumProgram.model.*
 
 interface ApplyActivityListener {
 
@@ -18,4 +15,12 @@ interface ApplyActivityListener {
     fun onCitySelected(city: City)
 
     fun onZoneSelected(zone: Zone)
+
+    fun onClickFrom()
+
+    fun onClickTo()
+
+    fun onFromSelected(shift: GuaranteeShift)
+
+    fun onToSelected(shift: GuaranteeShift)
 }
