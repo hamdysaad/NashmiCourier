@@ -3,22 +3,11 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.model
 import com.mnasat.nashmi.courier.presentation.utiles.ARABIC_SAUDIA
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 
-open class BaseRegion(
+abstract class BaseRegion(
     val id: Int? = 0,
-    val name: Name? = Name()
-) {
-    companion object {
-        fun getList(): MutableList<BaseRegion> {
-            val regions = mutableListOf<BaseRegion>()
-            repeat(10)
-            {
-                regions.add(BaseRegion(1, Name("area", "منطقة")))
-            }
-            return regions
-        }
-    }
-}
-
+    val name: Name? = Name(),
+    val title: String? = null,
+)
 
 data class Name(
     val ar: String = "",
