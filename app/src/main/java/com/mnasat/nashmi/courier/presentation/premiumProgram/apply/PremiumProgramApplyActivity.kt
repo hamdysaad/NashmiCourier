@@ -155,7 +155,8 @@ class PremiumProgramApplyActivity :
 
     override fun onApply() {
         vm.applyGuaranteeShifts(uiState.toBody()) {
-
+            doToast(this, "Success")
+            finish()
         }
     }
 }
