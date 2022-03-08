@@ -89,13 +89,13 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:background="@{uiState.getGuaranteedAmountBG(context)}"
-                tools:background="@drawable/bg_sharmork_10"
                 android:gravity="center"
                 android:padding="10dp"
-                android:text="@string/_100_sar"
+                android:text="@{uiState.getGuaranteedAmountStr(context)}"
                 android:textColor="@color/white"
                 android:textSize="40sp"
                 android:textStyle="normal"
+                tools:background="@drawable/bg_sharmork_10"
                 tools:text="@string/_100_sar" />
 
             <TextView
@@ -103,13 +103,14 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:background="@{uiState.getApplyBtnBG(context)}"
-                tools:background="@drawable/bg_outrageous_orange_10"
+                android:clickable="@{uiState.canApply()}"
                 android:gravity="center"
                 android:padding="10dp"
                 android:text="@string/apply_"
                 android:textColor="@color/white"
                 android:textSize="20sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                tools:background="@drawable/bg_outrageous_orange_10" />
 
 
         </LinearLayout>

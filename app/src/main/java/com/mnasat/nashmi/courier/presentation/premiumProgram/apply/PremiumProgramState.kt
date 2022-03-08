@@ -37,7 +37,7 @@ class PremiumProgramState {
         return true
     }
 
-    fun getGuaranteedAmount(): Double {
+    private fun getGuaranteedAmount(): Double {
         return 0.0
     }
 
@@ -46,7 +46,7 @@ class PremiumProgramState {
             .plus(context.getString(R.string.currency_unit))
     }
 
-    fun hasGuaranteedAmount() = getGuaranteedAmount() > 0
+    private fun hasGuaranteedAmount() = getGuaranteedAmount() > 0
 
     fun getGuaranteedAmountBG(context: Context): Drawable? {
         return context.resources?.let {
