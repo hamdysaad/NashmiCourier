@@ -108,5 +108,6 @@ class PremiumProgramApplyActivity :
     override fun onZoneSelected(zone: BaseRegion) {
         uiState.zone = zone
         updateUI()
+        vm.getGetGuaranteeShifts(zone.id){}
     }
 }

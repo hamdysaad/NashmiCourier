@@ -52,4 +52,18 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
         }
     }
 
+    fun getGetGuaranteeShifts(zoneId: Int?, callback: (List<GuaranteeShift>) -> Unit) {
+        zoneId ?: return
+        viewModelScope.launch {
+            val res = repo.getGetGuaranteeShifts(zoneId)
+            when (res.status) {
+                Status.SUCCESS -> {
+                    callback.invoke(res.data?.response ?: emptyList())
+                }
+                Status.ERROR, Status.LOADING, Status.EMPTY -> {
+                }
+            }
+        }
+    }
+
 }

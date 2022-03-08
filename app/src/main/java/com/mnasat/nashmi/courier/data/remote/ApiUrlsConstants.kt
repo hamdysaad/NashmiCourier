@@ -99,6 +99,7 @@ object ApiUrlsConstants {
     const val getGovernments = "Governorate/GetByCountry"
     const val getCites = "City/GetByGovernorate"
     const val getZones = "Zone/GetByCity"
+    const val getGuaranteeShifts = "GuaranteeShift/ShiftsByZone"
 
 
 }
