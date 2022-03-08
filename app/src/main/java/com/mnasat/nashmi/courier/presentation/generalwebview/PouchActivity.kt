@@ -9,6 +9,7 @@ import base.shgardi.basestructure.app_base.toolbar.BackToolbarActivity
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityPouchBinding
+import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import org.koin.android.ext.android.inject
@@ -35,14 +36,20 @@ class PouchActivity : BackToolbarActivity<ActivityPouchBinding>() {
 
         //set title
         this.title = getString(R.string.pouch)
+        val url = GeneralConfig.instance?.pouchVideoUrl
+
+        val uri = Uri.parse(url)
+        val vid = uri.getQueryParameter("v")
+
 
         binding?.ivWebView?.setOnClickListener {
             ClickUtills.canClick {
                 if (NetworkingUtils.isNetworkConnected){
-                    openWebViewActivity(VIDEO_SHGARDI_POUCH,
+                    openWebViewActivity(
+                        "https://www.youtube.com/embed/$vid",
                         getString(R.string.pouch),
                     activity = this)
-                }
+                }else{startActivity(Intent(this, NoInternetConnection::class.java))}
             }
         }
 
@@ -57,18 +64,18 @@ class PouchActivity : BackToolbarActivity<ActivityPouchBinding>() {
                 .appendQueryParameter("userId", req)
                 .build()
             ClickUtills.canClick {
-                if (getAppLanguage() == "en-US" && NetworkingUtils.isNetworkConnected)
-                {
-                    openWebViewActivity(myUri.toString(), getString(R.string.apply_pouch), this)
-                }
-                if (getAppLanguage() == "ar-SA" && NetworkingUtils.isNetworkConnected)
-                {
-                    openWebViewActivity(myUriAr.toString(), getString(R.string.apply_pouch), this)
-                }
-                else
+                if (NetworkingUtils.isNetworkConnected){
+                    if (getAppLanguage() == "en-US"){
+                        openWebViewActivity(myUri.toString(), getString(R.string.apply_pouch), this)
+                    }
+                    if (getAppLanguage() == "ar-SA"){
+                        openWebViewActivity(myUriAr.toString(), getString(R.string.apply_pouch), this)
+                    }
+                }else
                 {
                     startActivity(Intent(this, NoInternetConnection::class.java))
                 }
+
             }
         }
     }

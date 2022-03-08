@@ -72,6 +72,7 @@ class GeneralConfig {
     var hotlineAppearance: Boolean = true
 
     var isPouchEnabled: Boolean = false
+    var pouchVideoUrl: String? = null
 
     @SerializedName(alternate = ["orderCancellation"],value = "OrderCancellation")
     var orderCancellation: Boolean? = true
