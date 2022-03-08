@@ -137,6 +137,7 @@ fun CourierRewardItemDto.mapToRewardUiState(): CourierRewardItemUiState {
         rewardsDate = this.rewardsDate,
         statuesTextColor = checkRewardStatuesColor(this),
         driverRewardSegments = getSegmentsUiState(this.driverRewardSegments),
+        validPeriod = this.validPeriod
     )
 }
 
