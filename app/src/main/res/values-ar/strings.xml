@@ -603,5 +603,14 @@
     <string name="no_rate">لا يوجد تقيم</string>
     <string name="unread_inbox_message_format">لديك %1$d رسالة جديدة</string>
     <string name="slash">/</string>
-    <string name="premium_program">Premium Program</string>
+    <string name="premium_program">برنامج ممتاز</string>
+    <string name="terms_and_conditions2">شروط واحكام</string>
+    <string name="terms_and_conditions_content">نقدم لشركائنا السائقين مجموعة متنوعة من العروض لزيادة دخلهم. حيث يمكنك التقديم من خلال التطبيق بخطوات سهلة.</string>
+    <string name="continu">تابع</string>
+    <string name="terms_and_conditions_content_2">للاستفادة من أي من عروضنا ، قد تحتاج إلى تلبية متطلبات معينة.</string>
+    <string name="terms_and_conditions_content_3">سيتم تحصيل المبلغ المضمون خلال اليوم</string>
+    <string name="achieved_word">تحقق</string>
+    <string name="failed_word">فشل</string>
+    <string name="sorry_you_not_meet_the_requirements">آسف لأنك لا تلبي المتطلبات</string>
+    <string name="apply_word">تطبيق</string>
 </resources>

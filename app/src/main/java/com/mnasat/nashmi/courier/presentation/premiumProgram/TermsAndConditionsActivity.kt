@@ -4,9 +4,12 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.widget.ArrayAdapter
+import androidx.lifecycle.Observer
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityTermsAndConditionsBinding
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.GuaranteeConfigurationResponse
+import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 import kotlinx.android.synthetic.main.activity_terms_and_conditions.*
 
 
@@ -25,8 +28,9 @@ class TermsAndConditionsActivity : BasePremiumProgramActivity<ActivityTermsAndCo
         binding?.activity = this
         binding?.header?.activity = this
 
-        val from = listOf("- php_key", "- c_key", "- android_key", "- hacking_key")
-        showList(from)
+        vm.guaranteesConfigs.observe(this, Observer {
+            showList(it)
+        })
     }
 
     private fun showList(items: List<String>) {
@@ -40,9 +44,21 @@ class TermsAndConditionsActivity : BasePremiumProgramActivity<ActivityTermsAndCo
     }
 
     private fun getGuaranteeConfiguration() {
-        vm.getGuaranteeConfiguration {
-            when (it.status) {
+        val listConfigs = mutableListOf<String>()
+        showDialogLoading()
+        vm.getGuaranteeConfiguration { resource ->
+            hideDialogLoading()
+            when (resource.status) {
                 Status.SUCCESS -> {
+                    val response = resource.data as GuaranteeConfigurationResponse
+                    response.guaranteeConfigurationItem?.forEach {
+                        //set GuaranteeConfigurations
+                        if (getAppLanguage() == "en")
+                            it.name?.en?.let { it1 -> listConfigs.add("- ".plus(it1)) }
+                        else
+                            it.name?.ar?.let { it1 -> listConfigs.add("- ".plus(it1)) }
+                    }
+                    vm.guaranteesConfigs.value = listConfigs
                 }
                 Status.ERROR -> {
                 }

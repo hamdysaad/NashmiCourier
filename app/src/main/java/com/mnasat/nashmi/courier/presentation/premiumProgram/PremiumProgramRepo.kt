@@ -13,6 +13,8 @@ import kotlin.coroutines.suspendCoroutine
 
 class PremiumProgramRepo(val apiServices: ApiServices) : BaseRepository() {
 
+    var response:GuaranteeConfigurationResponse? = null
+
     suspend fun getGovernment(): Resource<GetGovernmentResponse> {
         return suspendCoroutine { continuation ->
             DataLayerFactory.withDeferred {
@@ -30,6 +32,7 @@ class PremiumProgramRepo(val apiServices: ApiServices) : BaseRepository() {
             DataLayerFactory.withDeferred {
                 apiServices.getGuaranteeConfiguration()
             }.addOnSuccess {
+                response = it
                 continuation.resume(Resource.success(it))
             }.addOnError {
                 continuation.resume(Resource.error(it ?: ErrorString(null)))
