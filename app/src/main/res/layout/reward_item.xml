@@ -16,7 +16,7 @@
         android:layout_height="wrap_content"
         android:layout_margin="10dp"
         android:stateListAnimator="@null"
-        app:cardBackgroundColor="@color/ruddy_pink"
+        app:cardBackgroundColor="@color/Shamrock"
         app:cardCornerRadius="10dp"
         >
 
@@ -36,7 +36,7 @@
                 app:layout_constraintBottom_toBottomOf="@id/tv_title"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="@id/tv_title"
-                tools:src="@drawable/ic_welcome_reward_title" />
+                tools:src="@drawable/ic_daily_reward_title" />
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/tv_title"
