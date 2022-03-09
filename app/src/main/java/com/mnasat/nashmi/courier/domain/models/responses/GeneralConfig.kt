@@ -73,6 +73,8 @@ class GeneralConfig {
 
     var isPouchEnabled: Boolean = false
     var pouchVideoUrl: String? = null
+    var applyPouchUrlForm: String? = null
+    var applyPouchUrlFormAr: String? = null
 
     @SerializedName(alternate = ["orderCancellation"],value = "OrderCancellation")
     var orderCancellation: Boolean? = true

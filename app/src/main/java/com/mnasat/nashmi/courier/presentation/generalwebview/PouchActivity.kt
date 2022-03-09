@@ -41,6 +41,8 @@ class PouchActivity : BackToolbarActivity<ActivityPouchBinding>() {
         val uri = Uri.parse(url)
         val vid = uri.getQueryParameter("v")
 
+        val urlForm = GeneralConfig.instance?.applyPouchUrlForm
+        val urlFormAr = GeneralConfig.instance?.applyPouchUrlFormAr
 
         binding?.ivWebView?.setOnClickListener {
             ClickUtills.canClick {
@@ -55,11 +57,11 @@ class PouchActivity : BackToolbarActivity<ActivityPouchBinding>() {
 
         binding?.btnApplyHere?.setOnClickListener {
             val req = profilePref.getUserInfo().id
-            val myUri = Uri.parse(OPEN_EN_APPLY_POUCH)
+            val myUri = Uri.parse(urlForm)
                 .buildUpon()
                 .appendQueryParameter("userId", req)
                 .build()
-            val myUriAr = Uri.parse(OPEN_AR_APPLY_POUCH)
+            val myUriAr = Uri.parse(urlFormAr)
                 .buildUpon()
                 .appendQueryParameter("userId", req)
                 .build()
