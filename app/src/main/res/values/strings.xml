@@ -18,6 +18,10 @@
     <string name="email">Email</string>
     <string name="male">Male</string>
     <string name="female">Female</string>
+    <string name="government">Government</string>
+    <string name="city">City</string>
+    <string name="zone">zone</string>
+    <string name="guaranteed_amount">Guaranteed amount</string>
     <string name="skip_now">Skip now</string>
     <string name="skip">Skip</string>
     <string name="need_open_location">need open your location to can see the nearst places from you</string>
@@ -534,6 +538,8 @@ Ask the customer to confirm receiving the order</string>
     <string name="_package">package</string>
     <string name="shgardi_partner_txt">Shgardi Partner</string>
     <string name="_store">Store</string>
+    <string name="seconds_to_accept">Seconds to accept</string>
+
     <string name="money">Financial transactions</string>
     <string name="_support">Support</string>
     <string name="side_support">Support</string>
@@ -562,6 +568,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="previous_reward">" Previous Reward "</string>
     <string name="pouch">Shgardi Pouch</string>
     <string name="apply">Apply here</string>
+    <string name="apply_">Apply</string>
     <string name="apply_pouch">Courier pouch request</string>
     <string name="no_reward_found">No Reward Available</string>
     <string name="wallet_charge_hint">or enter new amount </string>
@@ -592,5 +599,8 @@ Ask the customer to confirm receiving the order</string>
     <string name="order_type_anything_string_value">Anything</string>
 
 
+    <string name="premium_program">Premium Program</string>
+    <string name="minimum_hours">Minimum Hours</string>
+    <string name="maximum_hours">Maximum Hours</string>
 </resources>
 

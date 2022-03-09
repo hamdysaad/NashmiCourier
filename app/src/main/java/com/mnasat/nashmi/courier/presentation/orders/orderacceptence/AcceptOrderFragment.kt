@@ -21,7 +21,6 @@ import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.disableacceptorder.DisallowedToAcceptOrderDialog
-import com.mnasat.nashmi.courier.presentation.home.map.MapOrderDetailsViewModel
 import com.mnasat.nashmi.courier.presentation.models.CustomOrderItemHandler
 import com.mnasat.nashmi.courier.presentation.models.OrderItemModel
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
@@ -29,38 +28,40 @@ import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.orderdetails.OrderDetailsViewModel
 import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderDetailsAdapter
-import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID_LIST_QUEUE
+import com.mnasat.nashmi.courier.presentation.utiles.checkInternet
+import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import com.mnasat.nashmi.courier.presentation.utiles.showErrorToast
 import com.mnasat.nashmi.courier.presentation.wallet.chargewallet.CourierChargeWalletActivity
 import kotlinx.android.synthetic.main.accept_order_details.*
 import kotlinx.android.synthetic.main.fragment_accept_order.*
-import kotlinx.android.synthetic.main.item_queue_order.view.*
 import kotlinx.android.synthetic.main.order_payment_info.*
-import kotlinx.android.synthetic.main.order_payment_info.view.*
-import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 import java.util.*
 
 
-class AcceptOrderFragment : BaseFragment() {
+open class AcceptOrderFragment : BaseFragment() {
 
     private var map: IShgardiMap? = null
     private var currentLatLng: ShgardiLatLng? = null
     val orderDetailsViewModel: OrderDetailsViewModel by viewModel()
-    lateinit var acceptBinding: FragmentAcceptOrderBinding
+    protected lateinit var acceptBinding: FragmentAcceptOrderBinding
     private var sheetBehavior: BottomSheetBehavior<*>? = null
+    protected var orderId: String? = null
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         getCourierCurrentLocation()
-        val orderId = arguments?.getString(ORDER_ID_LIST_QUEUE)
+        orderId = arguments?.getString(ORDER_ID_LIST_QUEUE)
         orderId?.let { orderDetailsViewModel.getOrderDetails(it) }
         detectCurrentLocation()
         initMap()
         listenObserver()
         listenClicksListeners()
     }
+
 
     private fun getCourierCurrentLocation() {
         getLocationBuilder()?.addOnError {
@@ -98,7 +99,9 @@ class AcceptOrderFragment : BaseFragment() {
         return acceptBinding.root
     }
 
+
     private fun listenObserver() {
+
 
         orderDetailsViewModel.orderDetailsResult.observe(viewLifecycleOwner) { result ->
             when (result.status) {
@@ -361,7 +364,7 @@ class AcceptOrderFragment : BaseFragment() {
         }?.getLocation()
     }
 
-    private fun acceptOrder() {
+    open fun acceptOrder() {
         orderDetailsViewModel.onAcceptOrder()
     }
 
@@ -402,7 +405,7 @@ class AcceptOrderFragment : BaseFragment() {
         }
     }
 
-    private fun dismissOrderView() {
+    open fun dismissOrderView() {
         if (isAdded.not()) return
         findNavController().popBackStack()
     }

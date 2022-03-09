@@ -62,6 +62,12 @@
             android:name=".presentation.invoiceorder.historyorderdetails.HistoryOrderDetailsActivity"
             android:exported="false" />
         <activity
+            android:name=".presentation.premiumProgram.BasePremiumProgramActivity"
+            android:exported="false" />
+        <activity
+            android:name=".presentation.premiumProgram.apply.PremiumProgramApplyActivity"
+            android:exported="false" />
+        <activity
             android:name=".presentation.generalwebview.PouchActivity"
             android:exported="true" />
         <activity

@@ -93,4 +93,14 @@ object ApiUrlsConstants {
    const val NPAY_SERVICE = "npay/api/1/"
    const val WALLET_CONFIGURATIONS = "WalletChargingConfigurations/UserType"
 
+
+    ///////// logistics    ////
+    const val LOGISTICS_SERVICE = "logistics/api/1/"
+    const val getGovernments = "Governorate/GetByCountry"
+    const val getCites = "City/GetByGovernorate"
+    const val getZones = "Zone/GetByCity"
+    const val getGuaranteeShifts = "GuaranteeShift/ShiftsByZone"
+    const val applyShift = "DriverShift/CreateDriverSelectShiftsDto"
+
+
 }

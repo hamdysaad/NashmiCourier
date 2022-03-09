@@ -5,8 +5,6 @@ import android.app.Application
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import base.shgardi.basestructure.app_base.AppBaseActivity
-import com.mnasat.nashmi.courier.presentation.MainActivity
 import org.koin.android.ext.android.inject
 import timber.log.Timber
 import java.util.concurrent.atomic.AtomicBoolean
@@ -15,6 +13,7 @@ open class LifecycleApp : AppBase(), Application.ActivityLifecycleCallbacks {
 
     val eventLiveDataSingle by inject<EventLiveDataSingle>()
     var mCurrentActivity: Activity? = null
+    var isApplicationActive: Boolean? = null
 
     private val applicationBackgrounded: AtomicBoolean = AtomicBoolean(true)
 
@@ -62,14 +61,15 @@ open class LifecycleApp : AppBase(), Application.ActivityLifecycleCallbacks {
     override fun onActivityPaused(activity: Activity) {
 
         try {
-            mCurrentActivity = null
+           mCurrentActivity = null
+
             determineBackgroundStatus()
         }catch (ex : Exception){}
 
     }
 
     override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {
-
+        isApplicationActive = true
     }
 
     override fun onActivityStarted(activity: Activity) {
