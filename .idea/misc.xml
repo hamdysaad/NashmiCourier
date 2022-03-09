@@ -44,6 +44,7 @@
         <entry key="app/src/main/res/drawable/order_process_orange_header.xml" value="0.35333333333333333" />
         <entry key="app/src/main/res/drawable/order_process_yellow_10.xml" value="0.35333333333333333" />
         <entry key="app/src/main/res/drawable/placeholder_order_image.xml" value="0.35333333333333333" />
+        <entry key="app/src/main/res/drawable/rounded_grey.xml" value="0.1845" />
         <entry key="app/src/main/res/drawable/stroke_orange_10.xml" value="0.35333333333333333" />
         <entry key="app/src/main/res/drawable/stroke_white.xml" value="0.3490740740740741" />
         <entry key="app/src/main/res/layout/accept_order_details.xml" value="0.1717948717948718" />
@@ -78,6 +79,7 @@
         <entry key="app/src/main/res/layout/fragment_side_menu.xml" value="0.20042735042735044" />
         <entry key="app/src/main/res/layout/item_bank_accounts.xml" value="0.33" />
         <entry key="app/src/main/res/layout/item_final_regions.xml" value="0.18846153846153846" />
+        <entry key="app/src/main/res/layout/item_premium_program.xml" value="0.1717948717948718" />
         <entry key="app/src/main/res/layout/item_premium_region.xml" value="0.1594017094017094" />
         <entry key="app/src/main/res/layout/item_reason_cancel_order.xml" value="0.1594017094017094" />
         <entry key="app/src/main/res/layout/item_reason_cancel_order_other.xml" value="0.25" />

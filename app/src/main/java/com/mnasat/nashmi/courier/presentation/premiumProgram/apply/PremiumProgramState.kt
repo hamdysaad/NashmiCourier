@@ -58,8 +58,8 @@ class PremiumProgramState {
     private fun getGuaranteedAmount(): Double {
         if (toShift == null) return 0.0
 
-        return amount
-        //return getAmountCalculatedLocal()
+        //return amount
+        return getAmountCalculatedLocal()
     }
 
     private fun getAmountCalculatedLocal(): Double {
