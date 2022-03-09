@@ -76,7 +76,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         initQueueAdapter()
 
         bindUI()
-        rewardViewModel.getRewardProgress()
+        ///rewardViewModel.getRewardProgress()
 
     }
 

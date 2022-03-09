@@ -11,6 +11,7 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
 
 class GetCourierRewardProgressUseCase(
     private val repository: FinanceRepository,
@@ -24,7 +25,7 @@ class GetCourierRewardProgressUseCase(
             emit(
                 Resource(
                     status = Status.SUCCESS,
-                    data = result.response?.mapToRewardUiState().also {
+                    data = getUIStat().also {
                         if (it?.status == RewardStatues.IN_PROGRESS.value&& it.policyTypeId == RewardTypes.WELCOME.value)
                             it.showNewRewardPopup =
                                 rewardPopupVisibilityUseCase.invoke(it, dispatcher)
@@ -41,11 +42,11 @@ class GetCourierRewardProgressUseCase(
 
     //// fake reward to test
     fun getUIStat() :CourierRewardItemUiState =   CourierRewardItemUiState(
-        id = "dddddddddddd1447",
+        id = "98d6559b-357e-40f7-abd9-0459d9511cdabc",
         status = RewardStatues.ACHIEVED.value,
         rewardTitleText = R.string.daily_reward,
         rewardTitleDrawable = R.drawable.ic_daily_reward_title,
-        rewardFormattedDate = "11/12/2022",
+        rewardFormattedDate = "2022-03-09T03:00:00",
         amount =  15.0,
         achievedamount = 5.0,
         policyTypeId = 1,
