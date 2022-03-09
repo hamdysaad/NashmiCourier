@@ -7,7 +7,9 @@ import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityPremiumProgramApplyBinding
+import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.premiumProgram.BasePremiumProgramActivity
+import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumDone
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumRegionSelection
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogShiftsSelection
 import com.mnasat.nashmi.courier.presentation.premiumProgram.model.*
@@ -154,9 +156,12 @@ class PremiumProgramApplyActivity :
     }
 
     override fun onApply() {
+        showDialogLoading()
         vm.applyGuaranteeShifts(uiState.toBody()) {
-            doToast(this, "Success")
-            finish()
+            hideDialogLoading()
+            DialogPremiumDone().showDialog(this) {
+                MainActivity.start(this)
+            }
         }
     }
 }
