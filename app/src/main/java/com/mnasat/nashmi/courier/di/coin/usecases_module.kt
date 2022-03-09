@@ -10,7 +10,6 @@ import com.mnasat.nashmi.courier.domain.usecases.courierprofile.UpdateProfileDoc
 import com.mnasat.nashmi.courier.domain.usecases.orders.GetOrderDetails
 import com.mnasat.nashmi.courier.domain.usecases.orders.GetOrderHistoryUseCase
 import com.mnasat.nashmi.courier.domain.usecases.orders.historyOrder.GetHistoryOrderDetailsUseCase
-import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewardProgress
 import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewardProgressUseCase
 import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewardsUseCase
 import com.mnasat.nashmi.courier.domain.usecases.rewards.RewardPopupVisibilityUseCase
