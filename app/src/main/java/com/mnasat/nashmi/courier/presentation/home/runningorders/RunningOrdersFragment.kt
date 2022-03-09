@@ -15,6 +15,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.data_layer.Status
 import com.google.gson.Gson
 import com.google.gson.JsonObject
@@ -65,9 +66,13 @@ class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBindi
         binding.rewardItem.tvTitle.text = getString(courierRewardItemUiState.rewardTitleText!!)
         val segmentRewardAdapter = SegmentRewardAdapter()
         courierRewardItemUiState.driverRewardSegments?.let { segmentRewardAdapter.updateData(it) }
-        val layoutManager = GridLayoutManager(
-            requireActivity(),
-            courierRewardItemUiState.driverRewardSegments?.size?:1
+//        val layoutManager = GridLayoutManager(
+//            requireActivity(),
+//            courierRewardItemUiState.driverRewardSegments?.size?:1
+//        )
+        val layoutManager = LinearLayoutManager(
+            context,
+            LinearLayoutManager.HORIZONTAL, false
         )
         binding.rewardItem.mainContainer.rc_segment.layoutManager = layoutManager
         binding.rewardItem.mainContainer.rc_segment.adapter = segmentRewardAdapter

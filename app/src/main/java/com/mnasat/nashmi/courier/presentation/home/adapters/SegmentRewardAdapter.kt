@@ -1,5 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.home.adapters
 
+import android.content.Context
+import android.util.DisplayMetrics
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -8,34 +10,28 @@ import androidx.databinding.DataBindingUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ItemRewardSegmentBinding
+import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.rewards.RewardSegmentUiState
+import com.mnasat.nashmi.courier.presentation.utiles.convertDpToPixel
+import kotlin.math.ceil
 
 class SegmentRewardAdapter : RecyclerView.Adapter<SegmentRewardAdapter.ViewHolder>() {
     val segmentList = ArrayList<RewardSegmentUiState>()
+    lateinit var context: Context
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val view =
             LayoutInflater.from(parent.context).inflate(R.layout.item_reward_segment, parent, false)
+        val itemWidth =
+            parent.measuredWidth / if (segmentList.size >= 4) 4 else segmentList.size
+        view.layoutParams = ViewGroup.LayoutParams((itemWidth), ViewGroup.LayoutParams.WRAP_CONTENT)
+
         return ViewHolder(view)
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-//        setupProgress(position)
         val data = segmentList[position]
+
         holder.setUiModel(data)
-
-    }
-
-    private fun setupProgress(position: Int) {
-        var progress = 0.0
-        if (position == 0) {
-            progress =
-                (segmentList[position].achievedOrderCount.toDouble() / segmentList[position].orderCount.toDouble()) * 100
-        } else {
-            if (segmentList[position - 1].orderCount == segmentList[position - 1].achievedOrderCount)
-                progress =
-                    (segmentList[position].achievedOrderCount.toDouble() / segmentList[position].orderCount.toDouble()) * 100
-        }
-        segmentList[position].segmentProgress = progress.toInt()
 
     }
 
@@ -76,7 +72,6 @@ class SegmentRewardAdapter : RecyclerView.Adapter<SegmentRewardAdapter.ViewHolde
         }
 
         fun setUiModel(rewardSegmentUiState: RewardSegmentUiState) {
-            Log.e("setUiModel", "setUiModel: " + rewardSegmentUiState.toString())
             itemLayoutBinding.itemUiModel = rewardSegmentUiState
         }
     }

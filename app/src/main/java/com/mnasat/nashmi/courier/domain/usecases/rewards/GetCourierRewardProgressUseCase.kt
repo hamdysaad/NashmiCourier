@@ -11,21 +11,22 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
 
 class GetCourierRewardProgressUseCase(
     private val repository: FinanceRepository,
     private val rewardPopupVisibilityUseCase: RewardPopupVisibilityUseCase
 ) {
 
-    fun invoke(dispatcher: CoroutineDispatcher = Dispatchers.Default): Flow<Resource<CourierRewardItemUiState>> {
-        return flow {
+    fun invoke(dispatcher: CoroutineDispatcher = Dispatchers.Default): Flow<Resource<CourierRewardItemUiState>> =
+        flow {
             emit(Resource.loading())
             val result = repository.getCourierRewardProgress()
             emit(
                 Resource(
                     status = Status.SUCCESS,
                     data = result.response?.mapToRewardUiState().also {
-                        if (it?.status == RewardStatues.IN_PROGRESS.value&& it.policyTypeId == RewardTypes.WELCOME.value)
+                        if (it?.status == RewardStatues.IN_PROGRESS.value && it.policyTypeId == RewardTypes.WELCOME.value)
                             it.showNewRewardPopup =
                                 rewardPopupVisibilityUseCase.invoke(it, dispatcher)
                         if (it?.status == RewardStatues.ACHIEVED.value)
@@ -36,17 +37,16 @@ class GetCourierRewardProgressUseCase(
                 )
             )
         }.flowOn(dispatcher)
-    }
 
 
     //// fake reward to test
-    fun getUIStat() :CourierRewardItemUiState =   CourierRewardItemUiState(
+    fun getUIStat(): CourierRewardItemUiState = CourierRewardItemUiState(
         id = "dddddddddddd1447",
         status = RewardStatues.ACHIEVED.value,
         rewardTitleText = R.string.daily_reward,
         rewardTitleDrawable = R.drawable.ic_daily_reward_title,
         rewardFormattedDate = "11/12/2022",
-        amount =  15.0,
+        amount = 15.0,
         achievedamount = 5.0,
         policyTypeId = 1,
         rewardsDate = "11/12/2022"

@@ -278,9 +278,13 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         binding.rewardItem.tvTitle.text = getString(courierRewardItemUiState?.rewardTitleText!!)
         val segmentRewardAdapter = SegmentRewardAdapter()
         courierRewardItemUiState.driverRewardSegments?.let { segmentRewardAdapter.updateData(it) }
-        val layoutManager = GridLayoutManager(
-            requireActivity(),
-            courierRewardItemUiState.driverRewardSegments?.size?:1
+//        val layoutManager = GridLayoutManager(
+//            requireActivity(),
+//            courierRewardItemUiState.driverRewardSegments?.size?:1
+//        )
+        val layoutManager = LinearLayoutManager(
+            context,
+            LinearLayoutManager.HORIZONTAL, false
         )
         binding.rewardItem.mainContainer.rc_segment.layoutManager = layoutManager
         binding.rewardItem.mainContainer.rc_segment.adapter = segmentRewardAdapter

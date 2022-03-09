@@ -7,10 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.databinding.DataBindingUtil
-import androidx.recyclerview.widget.AsyncListDiffer
-import androidx.recyclerview.widget.DiffUtil
-import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.RecyclerView
+import androidx.recyclerview.widget.*
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.RewardItemBinding
 import com.mnasat.nashmi.courier.presentation.home.adapters.SegmentRewardAdapter
@@ -74,13 +71,13 @@ class CourierRewardAdapter(val context: Context) :
         itemLayoutBinding: RewardItemBinding
     ) {
         val segmentRewardAdapter = SegmentRewardAdapter()
-        val layoutManager = GridLayoutManager(
+        val layoutManager = LinearLayoutManager(
             context,
-            driverRewardSegments!!.size
+            LinearLayoutManager.HORIZONTAL, false
         )
         itemLayoutBinding.rcRewardSegment.layoutManager = layoutManager
         itemLayoutBinding.rcRewardSegment.adapter = segmentRewardAdapter
-        segmentRewardAdapter.updateData(driverRewardSegments)
+        driverRewardSegments?.let { segmentRewardAdapter.updateData(it) }
     }
 
 
