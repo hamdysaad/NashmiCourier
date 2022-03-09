@@ -83,10 +83,15 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
         super.onViewCreated(view, savedInstanceState)
         listenSocketMethods()
         setUpTabsWithViewPager2()
+    }
+
+    override fun onStart() {
+        super.onStart()
         homeViewModel.loadUnreadNotificationsCount()
     }
 
     private fun setUpTabsWithViewPager2() {
+        binding.viewPagerMain.isUserInputEnabled = false
         val adapter = MainViewPagerAdapter(childFragmentManager, lifecycle)
         binding.viewPagerMain.adapter = adapter
 

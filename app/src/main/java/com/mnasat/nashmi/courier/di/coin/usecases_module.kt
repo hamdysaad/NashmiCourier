@@ -9,10 +9,12 @@ import com.mnasat.nashmi.courier.data.repositries.FinanceDataRepository
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.UpdateProfileDocuments
 import com.mnasat.nashmi.courier.domain.usecases.orders.GetOrderDetails
 import com.mnasat.nashmi.courier.domain.usecases.orders.GetOrderHistoryUseCase
+import com.mnasat.nashmi.courier.domain.usecases.orders.historyOrder.GetHistoryOrderDetailsUseCase
 import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewardProgressUseCase
 import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewardsUseCase
 import com.mnasat.nashmi.courier.domain.usecases.rewards.RewardPopupVisibilityUseCase
 import com.mnasat.nashmi.courier.domain.usecases.wallet.GetChargeWalletConfiguration
+import kotlinx.coroutines.Dispatchers
 import org.koin.dsl.module
 
 
@@ -31,4 +33,5 @@ val useCasesModule = module {
     single { GetUserReviewsUseCase(get()) }
     single { GetChargeWalletConfiguration(get()) }
     factory { GetOrderHistoryUseCase(get()) }
+    factory { GetHistoryOrderDetailsUseCase(get(),get(),Dispatchers.IO) }
 }

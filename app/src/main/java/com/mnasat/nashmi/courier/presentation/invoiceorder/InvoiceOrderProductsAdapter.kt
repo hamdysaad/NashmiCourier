@@ -17,6 +17,7 @@ import com.mnasat.nashmi.courier.presentation.models.Item
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.presentation.utiles.PHOTO_URL
+import com.mnasat.nashmi.courier.presentation.utiles.extentions.isHasDecimal
 import com.squareup.picasso.Picasso
 import kotlinx.android.synthetic.main.order_list_item.view.*
 import java.util.*
@@ -100,31 +101,33 @@ class InvoiceOrderProductsAdapter(
                 item.itemDetailsModel?.getName() else item.name
 
         holder.tvQuantity.text = items[position].quantity.toString()
-        val imageUrl = if (items[position].imageUrl?.contains("OrderItemsImages") == true)
-            imageOrderingURL + items[position].imageUrl
-        else if (items[position].imageUrl?.contains("ProductImages") == true)
-            imageCatalogUrl + items[position].imageUrl
+        val imageUrl = if (item.imageUrl?.contains("OrderItemsImages") == true)
+            imageOrderingURL + item.imageUrl
+//        else if (items[position].imageUrl?.contains("ProductImages") == true)
+//            imageCatalogUrl + items[position].imageUrl
         else
-            items[position].imageUrl
+           imageCatalogUrl + item.imageUrl
 
-        if (!imageUrl.isNullOrBlank())
+//        if (!imageUrl.isNullOrBlank())
+//            Glide.with(mContext).load(imageUrl).into(holder.ivOrderImage)
+        if (!item.imageUrl.isNullOrEmpty())
             Glide.with(mContext).load(imageUrl).into(holder.ivOrderImage)
 
         if (orderType == OrderType.MERCHANT) {
             holder.tvQuantity.visibility = View.GONE
         }
 
-        holder.ivOrderImage.setOnClickListener {
-            mContext.startActivity(
-                Intent(mContext, PhotoViewActivity::class.java)
-                    .putExtra(PHOTO_URL, imageUrl)
-            )
-        }
+//        holder.ivOrderImage.setOnClickListener {
+//            mContext.startActivity(
+//                Intent(mContext, PhotoViewActivity::class.java)
+//                    .putExtra(PHOTO_URL, imageUrl)
+//            )
+//        }
 
         //disabling the imagePreviewing if the endPoint is null
-        if (imageUrl.isNullOrEmpty()) {
-            holder.ivOrderImage.setOnClickListener(null)
-        }
+//        if (imageUrl.isNullOrEmpty()) {
+//            holder.ivOrderImage.setOnClickListener(null)
+//        }
 
         holder.itemView.setOnClickListener {
             /*  if (mListener == null)

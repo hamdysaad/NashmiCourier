@@ -26,6 +26,7 @@ import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
 import com.mnasat.nashmi.courier.presentation.generalwebview.PouchActivity
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
+import com.mnasat.nashmi.courier.presentation.premiumProgram.apply.PremiumProgramApplyActivity
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
@@ -39,6 +40,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
     private var isFinanceCollapsed: Boolean = true
     private var isSupportCollapsed: Boolean = true
+
     //shgardi pouch flag
     private var isPouchVisible: Boolean = true
 
@@ -54,8 +56,8 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        isFinanceCollapsed = savedInstanceState?.getBoolean("isFinanceCollapsed" , true) ?: true
-        isSupportCollapsed = savedInstanceState?.getBoolean("isSupportCollapsed" ,  true) ?: true
+        isFinanceCollapsed = savedInstanceState?.getBoolean("isFinanceCollapsed", true) ?: true
+        isSupportCollapsed = savedInstanceState?.getBoolean("isSupportCollapsed", true) ?: true
     }
 
     override fun initUI(savedInstanceState: Bundle?) {
@@ -67,10 +69,12 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
     }
 
-    private fun badgeVisibility(){
-        if(profilePref.getUserInfo().isActivated == true){
+    private fun badgeVisibility() {
+        if (profilePref.getUserInfo().isActivated == true) {
             binding.ivBadge.visibility = View.VISIBLE
-        }else{binding.ivBadge.visibility = View.GONE}
+        } else {
+            binding.ivBadge.visibility = View.GONE
+        }
     }
 
 
@@ -79,20 +83,21 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         logoutFromIntercom()
         base.shgardi.basestructure.intercom.registerIntercomUser("${USER_TYPE}_${user?.phoneNumber}_2")
         base.shgardi.basestructure.intercom.initIntercomUserData(
-                userId = user.id.orEmpty(),
-                name = user.name,
-                email = user.email,
-                phoneNumber = user.phoneNumber,
-                orderId = "",
-                userType = USER_TYPE
+            userId = user.id.orEmpty(),
+            name = user.name,
+            email = user.email,
+            phoneNumber = user.phoneNumber,
+            orderId = "",
+            userType = USER_TYPE
         )
 
         context?.let {
             FCMManager.prepareFCMToken(it) {
                 activity?.application?.let { it1 ->
-                    sendTokenToServer(it1, if (it.contains("fcmTokenProvider"))
-                        it.removeSuffix("/fcmTokenProvider_2")
-                    else it
+                    sendTokenToServer(
+                        it1, if (it.contains("fcmTokenProvider"))
+                            it.removeSuffix("/fcmTokenProvider_2")
+                        else it
                     )
                 }
             }
@@ -143,7 +148,11 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
                     }
 
                     Status.ERROR -> {
-                        doToast(requireContext(), getText(R.string.server_error).toString(), Toast.LENGTH_SHORT)
+                        doToast(
+                            requireContext(),
+                            getText(R.string.server_error).toString(),
+                            Toast.LENGTH_SHORT
+                        )
                     }
 
                     else -> {
@@ -165,9 +174,9 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         binding.tvCourierName.text = profilePref.getUserInfo().name
 
         setImage(
-                imageIdentityURL + profilePref.getUserInfo().profilePictureUrl,
-                binding.ciCourierBorder,
-                requireContext()
+            imageIdentityURL + profilePref.getUserInfo().profilePictureUrl,
+            binding.ciCourierBorder,
+            requireContext()
         )
 
         //edit courier profile
@@ -192,8 +201,8 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         super.onSaveInstanceState(outState)
         Timber.e("onSaveInstanceState , isSupportCollapsed $isSupportCollapsed")
         Timber.e("onSaveInstanceState , isFinanceCollapsed $isFinanceCollapsed")
-        outState.putBoolean("isFinanceCollapsed" , isFinanceCollapsed)
-        outState.putBoolean("isSupportCollapsed" , isSupportCollapsed)
+        outState.putBoolean("isFinanceCollapsed", isFinanceCollapsed)
+        outState.putBoolean("isSupportCollapsed", isSupportCollapsed)
 
     }
 
@@ -241,6 +250,14 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
                 startActivity(Intent(activity, NoInternetConnection::class.java))
             }
         }
+        // Premium Program
+        binding.flFrag.clPremiumProgram.setOnClickListener {
+            if (NetworkingUtils.isNetworkConnected) {
+                PremiumProgramApplyActivity.start(requireContext())
+            } else {
+                startActivity(Intent(activity, NoInternetConnection::class.java))
+            }
+        }
         // finance fragments
         binding.flFrag.clFinance.setOnClickListener {
             if (isFinanceCollapsed) {
@@ -270,24 +287,32 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         binding.flFrag.tvBankTutorial.setOnClickListener {
 
             ClickUtills.canClick {
-                openWebViewActivity(VIDEO_OPEN_AHLY_BANK_ACCOUNT_TUTORIAL, getString(R.string.how_open_bank_account), requireActivity())
+                openWebViewActivity(
+                    VIDEO_OPEN_AHLY_BANK_ACCOUNT_TUTORIAL,
+                    getString(R.string.how_open_bank_account),
+                    requireActivity()
+                )
             }
         }
         binding.flFrag.tvOpenBank.setOnClickListener {
 
             ClickUtills.canClick {
-                openWebViewActivity(CREATE_AHLY_BANK_ACCOUNT_ONLINE, getString(R.string.open_bank_account), requireActivity())
+                openWebViewActivity(
+                    CREATE_AHLY_BANK_ACCOUNT_ONLINE,
+                    getString(R.string.open_bank_account),
+                    requireActivity()
+                )
             }
 
         }
 
         // shgardi pouch
-            binding.flFrag.clPouch.setOnClickListener {
-                ClickUtills.canClick {
-                    //openWebViewPouchActivity(VIDEO_SHGARDI_POUCH, getString(R.string.pouch), requireActivity())
-                    startActivity(Intent(activity, PouchActivity::class.java))
-                }
+        binding.flFrag.clPouch.setOnClickListener {
+            ClickUtills.canClick {
+                //openWebViewPouchActivity(VIDEO_SHGARDI_POUCH, getString(R.string.pouch), requireActivity())
+                startActivity(Intent(activity, PouchActivity::class.java))
             }
+        }
 
 
         binding.flFrag.tvSideSupportt.setOnClickListener {
@@ -319,8 +344,16 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         binding.flFrag.clVideo.setOnClickListener {
             when {
                 NetworkingUtils.isNetworkConnected ->
-                    openWebViewActivity(VIDEO_TUTORIAL_URL, getString(R.string.video_tutorial), requireActivity())
-                else -> doToast(requireContext(), getString(R.string.no_internet), Toast.LENGTH_SHORT)
+                    openWebViewActivity(
+                        VIDEO_TUTORIAL_URL,
+                        getString(R.string.video_tutorial),
+                        requireActivity()
+                    )
+                else -> doToast(
+                    requireContext(),
+                    getString(R.string.no_internet),
+                    Toast.LENGTH_SHORT
+                )
             }
         }
 
@@ -331,7 +364,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
     private fun callUs() {
         val activity = activity
-        if(activity is MainActivity)
+        if (activity is MainActivity)
             activity.callUs()
     }
 

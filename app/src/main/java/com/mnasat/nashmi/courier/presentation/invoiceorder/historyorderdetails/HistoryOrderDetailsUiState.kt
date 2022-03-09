@@ -1,0 +1,90 @@
+package com.mnasat.nashmi.courier.presentation.invoiceorder.historyorderdetails
+
+import android.view.View
+import androidx.annotation.StringRes
+import com.mnasat.nashmi.courier.presentation.utiles.OrderType
+
+data class HistoryOrderDetailsUiState(
+    val order: OrderUiState? = null,
+    val isLoading: Boolean = false,
+    val isError: Boolean = false,
+    val errorMessage: String? = null
+)
+
+data class OrderUiState(
+    val store: StoreUiState = StoreUiState(),
+    val user: UserUiState = UserUiState(),
+    val invoice: InvoiceUiState = InvoiceUiState(),
+    val address: AddressUiState = AddressUiState(),
+    val date: String = "",
+    val time: String = "",
+    @StringRes val status: Int? = null,
+    @StringRes val payment: Int? = null,
+    val orderType: OrderType = OrderType.FOOD,
+    val products: List<ProductUiState> = emptyList()
+) {
+    val viewInvoiceVisibility =
+        if (orderType == OrderType.FOOD || invoice.invoiceImage == null) View.GONE else View.VISIBLE
+}
+
+data class StoreUiState(
+    val name: String? = "",
+    val image: String? = null,
+    val rate: String = "",
+    val isRealStore: Boolean = true
+) {
+    val imageVisibility
+        get() = if (isRealStore && image != null) View.VISIBLE else View.INVISIBLE
+
+    val rateVisibility
+        get() = if (isRealStore) View.VISIBLE else View.INVISIBLE
+}
+
+data class UserUiState(
+    val id: String = "",
+    val name: String? = "",
+    val image: String? = null,
+    val rate: Float = 0F,
+    val isRated: Boolean = false
+)
+
+data class InvoiceUiState(
+    val invoiceImage: String? = null,
+    val totalInvoice: Int = 0,
+    val orderPrice: Int = 0,
+    val deliveryFees: Int = 0,
+    val tips: Int = 0
+) {
+    val orderPriceStr
+        get() = orderPrice.toString()
+    val deliveryFeesStr
+        get() = deliveryFees.toString()
+    val tipsStr
+        get() = tips.toString()
+    val totalInvoiceStr
+        get() = totalInvoice.toString()
+    val tipVisibility
+        get() = if (tips > 0) View.VISIBLE else View.GONE
+}
+
+data class AddressUiState(
+    val from: String = "",
+    val to: String = ""
+)
+
+data class ProductUiState(
+    val id: Long,
+    val image: String? = null,
+    val quantity: Int = 0,
+    val name: String = "",
+    val description: String = "",
+    val totalPrice: Int = 0
+) {
+
+    val quantityStr
+        get() = quantity.toString()
+    val totalPriceStr
+        get() = if (totalPrice > 0) "$totalPrice SAR" else ""
+    val detailsVisibility
+        get() = if (description.isEmpty()) View.GONE else View.VISIBLE
+}

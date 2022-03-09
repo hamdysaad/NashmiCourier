@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation.home.main
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.asLiveData
 import androidx.lifecycle.viewModelScope
 import com.google.gson.JsonObject
 import com.microsoft.signalr.Action1
@@ -38,7 +39,7 @@ class MainFragmentViewModel(
     val socketErrorLiveData = MutableLiveData<String>()
 
 
-    val orderReceivedLiveData = MutableLiveData<DriverOrderResponse>()
+    val orderReceivedLiveData = courierSignalRService.receivedOrder.asLiveData()
 
     val orderStatusResponse = MutableLiveData<JsonObject>()
     var isOrderCanceled = MutableLiveData<Boolean>()

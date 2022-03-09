@@ -62,6 +62,8 @@ import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.NewestCourierUpdateProfileActivity
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
+import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
+import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
 import com.mnasat.nashmi.courier.presentation.authentications.AuthViewModel
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.base.EventLiveDataSingle
@@ -814,11 +816,13 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
     fun navigateToMapOrderDetailsFragment(orderId: String, integrationDeliveryFee: Double?) {
 //        navController?.popBackStack()
-        navController.navigate(R.id.acceptOrder, Bundle().apply {
-            putString(ORDER_ID_LIST_QUEUE, orderId)
-            putDouble(DELIVERY_FEE_ORDER_INTEGRATION, integrationDeliveryFee ?: 0.0)
-            putBoolean(ORDER_IS_FROM_QUEUE, true)
-        })
+        if (this::navController.isInitialized) {
+            navController.navigate(R.id.acceptOrder, Bundle().apply {
+                putString(ORDER_ID_LIST_QUEUE, orderId)
+                putDouble(DELIVERY_FEE_ORDER_INTEGRATION, integrationDeliveryFee ?: 0.0)
+                putBoolean(ORDER_IS_FROM_QUEUE, true)
+            })
+        }
     }
 
     fun showDialogRating(order: OrderModel?) {
@@ -1019,7 +1023,28 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
+        mainFragmentModel.orderReceivedLiveData.observe(this@MainActivity, Observer { orderModel ->
+            AssigningLog.e("orderReceivedLiveData")
+            AssigningSingle.addOrder(orderModel?.id)
+        })
+
+        AssigningSingle.newOrderLD.observe(this@MainActivity, Observer {
+            AssigningLog.e("newOrderLD"+" has order="+AssigningSingle.hasOrder(it))
+
+            if (!AssigningSingle.hasOrder(it))
+                return@Observer
+            navigateAssigningFragment(it)
+        })
+
     }
+
+    private fun navigateAssigningFragment(orderId: String?) {
+        navController.navigate(R.id.assigningFragment, Bundle().apply {
+            putString(ORDER_ID_LIST_QUEUE, orderId)
+            putBoolean(ORDER_IS_FROM_QUEUE, true)
+        })
+    }
+
 
     companion object {
 
