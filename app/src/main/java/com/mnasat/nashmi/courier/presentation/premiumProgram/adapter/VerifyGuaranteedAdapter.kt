@@ -34,34 +34,6 @@ class VerifyGuaranteedAdapter(
 
         viewHolder.binding.apply {
             item = items?.get(position)
-//            val item = items?.get(position)
-//            if (item?.meetRequired == true) {
-//                btnAchieved.visibility = View.VISIBLE
-//            } else
-//                btnFailed.visibility = View.VISIBLE
-//
-//            tvTitle.text = item?.getName()
-//            tvDescription.text = item?.getDescription()
-//
-//            when (item?.guaranteeConfigurationType) {
-//                GuaranteeConfigurationType.CompletedOrder.type ->
-//                    context?.let {
-//                        Glide
-//                            .with(it)
-//                            .load(item.iconUrl)
-//                            .placeholder(GuaranteeConfigurationType.CompletedOrder.placeHolder)
-//                            .into(ivIcon)
-//                    }
-//
-//                GuaranteeConfigurationType.ORDER.type ->
-//                    context?.let {
-//                        Glide
-//                            .with(it)
-//                            .load(item.iconUrl)
-//                            .placeholder(GuaranteeConfigurationType.ORDER.placeHolder)
-//                            .into(ivIcon)
-//                    }
-//            }
         }
     }
 

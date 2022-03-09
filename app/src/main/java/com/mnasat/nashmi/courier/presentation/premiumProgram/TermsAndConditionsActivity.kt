@@ -5,9 +5,12 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.ArrayAdapter
 import androidx.lifecycle.Observer
+import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityTermsAndConditionsBinding
+import com.mnasat.nashmi.courier.presentation.premiumProgram.adapter.TermsAndConditionsAdapter
+import com.mnasat.nashmi.courier.presentation.premiumProgram.adapter.VerifyGuaranteedAdapter
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.GuaranteeConfigurationResponse
 import kotlinx.android.synthetic.main.activity_terms_and_conditions.*
 
@@ -33,9 +36,13 @@ class TermsAndConditionsActivity : BasePremiumProgramActivity<ActivityTermsAndCo
     }
 
     private fun showTermsList(items: List<String>) {
-        val arrayAdapter =
-            ArrayAdapter(this, R.layout.item_terms_and_conditions, R.id.tv, items)
-        lv.adapter = arrayAdapter
+        val adapter = TermsAndConditionsAdapter(this, items)
+        val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
+
+        binding?.rv.apply {
+            this?.layoutManager = layoutManager
+            this?.adapter = adapter
+        }
     }
 
     fun next() {
