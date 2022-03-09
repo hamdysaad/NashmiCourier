@@ -7,12 +7,20 @@
 
         <variable
             name="activity"
-            type="com.mnasat.nashmi.courier.presentation.premiumProgram.PremiumProgramApplyActivity" />
+            type="com.mnasat.nashmi.courier.presentation.premiumProgram.apply.PremiumProgramApplyActivity" />
+
+        <variable
+            name="uiState"
+            type="com.mnasat.nashmi.courier.presentation.premiumProgram.apply.PremiumProgramState" />
+
+        <variable
+            name="listener"
+            type="com.mnasat.nashmi.courier.presentation.premiumProgram.apply.ApplyActivityListener" />
     </data>
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:background="@color/white"
         android:orientation="vertical">
 
@@ -35,8 +43,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:onClick="@{(v)-> activity.openGovernmentDialog()}"
-                app:title="@{@string/government}" />
+                android:onClick="@{(v)-> listener.onClickGovernment()}"
+                app:color="@{uiState.getGovernmentColor(context)}"
+                app:title="@{uiState.getGovernmentName(context)}" />
 
             <include
                 android:id="@+id/city"
@@ -44,7 +53,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                app:title="@{@string/city}" />
+                android:onClick="@{(v)-> listener.onClickCities()}"
+                app:color="@{uiState.getCityColor(context)}"
+                app:title="@{uiState.getCityName(context)}" />
 
             <include
                 android:id="@+id/zone"
@@ -52,12 +63,16 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                app:title="@{@string/zone}" />
+                android:onClick="@{(v)-> listener.onClickZones()}"
+                app:color="@{uiState.getZoneColor(context)}"
+                app:title="@{uiState.getZoneName(context)}" />
 
             <include
                 android:id="@+id/shifts"
                 layout="@layout/layout_premium_program_shifts"
                 android:layout_width="match_parent"
+                app:uiState="@{uiState}"
+                app:listener="@{listener}"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp" />
 
@@ -74,26 +89,30 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:background="@drawable/bg_sharmork_10"
+                android:background="@{uiState.getGuaranteedAmountBG(context)}"
                 android:gravity="center"
                 android:padding="10dp"
-                android:text="@string/_100_sar"
+                android:text="@{uiState.getGuaranteedAmountStr(context)}"
                 android:textColor="@color/white"
                 android:textSize="40sp"
                 android:textStyle="normal"
+                tools:background="@drawable/bg_sharmork_10"
                 tools:text="@string/_100_sar" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:background="@drawable/bg_outrageous_orange_10"
+                android:background="@{uiState.getApplyBtnBG(context)}"
+                android:clickable="@{uiState.canApply()}"
+                android:onClick="@{(v)-> listener.onApply()}"
                 android:gravity="center"
                 android:padding="10dp"
                 android:text="@string/apply_"
                 android:textColor="@color/white"
                 android:textSize="20sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                tools:background="@drawable/bg_outrageous_orange_10" />
 
 
         </LinearLayout>

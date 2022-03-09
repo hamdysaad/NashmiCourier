@@ -5,18 +5,17 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.BaseRegion
 import kotlinx.android.synthetic.main.item_final_regions.view.*
 
 
-class PremiumRegionAdapter(
-    var items: List<BaseRegion> = listOf(),
-    var mCallback: ((BaseRegion) -> Unit)? = null
+class GenericSelectionAdapter(
+    var items: List<ItemSelection> = listOf(),
+    var mCallback: ((ItemSelection) -> Unit)? = null
 ) :
-    RecyclerView.Adapter<PremiumRegionAdapter.ViewHolder>() {
+    RecyclerView.Adapter<GenericSelectionAdapter.ViewHolder>() {
 
 
-    fun setCallback(mCallback: ((BaseRegion) -> Unit)? = null) {
+    fun setCallback(mCallback: ((ItemSelection) -> Unit)? = null) {
         this.mCallback = mCallback
     }
 
@@ -34,7 +33,7 @@ class PremiumRegionAdapter(
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = items[position]
-        holder.itemView.tvRegionName.text = item.name.getLocalizedName()
+        holder.itemView.tvRegionName.text = item.name
         holder.itemView.setOnClickListener {
             mCallback?.invoke(item)
         }

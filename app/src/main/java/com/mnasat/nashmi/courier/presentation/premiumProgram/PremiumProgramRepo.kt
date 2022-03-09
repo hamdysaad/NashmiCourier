@@ -8,6 +8,7 @@ import com.mnasat.nashmi.courier.data.remote.BaseRepository
 import com.mnasat.nashmi.courier.domain.models.responses.GetGeneralConfigurationResponse
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.GuaranteeConfigurationResponse
 import com.mnasat.nashmi.courier.presentation.premiumProgram.model.GetGovernmentResponse
+import com.mnasat.nashmi.courier.presentation.premiumProgram.model.*
 import kotlin.coroutines.resume
 import kotlin.coroutines.suspendCoroutine
 
@@ -18,7 +19,55 @@ class PremiumProgramRepo(val apiServices: ApiServices) : BaseRepository() {
     suspend fun getGovernment(): Resource<GetGovernmentResponse> {
         return suspendCoroutine { continuation ->
             DataLayerFactory.withDeferred {
-                apiServices.getGovernmentByCountryAsync()
+                apiServices.getGovernmentsAsync()
+            }.addOnSuccess {
+                continuation.resume(Resource.success(it))
+            }.addOnError {
+                continuation.resume(Resource.error(it ?: ErrorString(null)))
+            }.run()
+        }
+    }
+
+    suspend fun getCities(governmentId: Int): Resource<GetCityResponse> {
+        return suspendCoroutine { continuation ->
+            DataLayerFactory.withDeferred {
+                apiServices.getCitiesAsync(governmentId)
+            }.addOnSuccess {
+                continuation.resume(Resource.success(it))
+            }.addOnError {
+                continuation.resume(Resource.error(it ?: ErrorString(null)))
+            }.run()
+        }
+    }
+
+    suspend fun getZones(cityId: Int): Resource<GetZonesResponse> {
+        return suspendCoroutine { continuation ->
+            DataLayerFactory.withDeferred {
+                apiServices.getZonesAsync(cityId)
+            }.addOnSuccess {
+                continuation.resume(Resource.success(it))
+            }.addOnError {
+                continuation.resume(Resource.error(it ?: ErrorString(null)))
+            }.run()
+        }
+    }
+
+    suspend fun getGetGuaranteeShifts(zoneId: Int): Resource<GetGuaranteeShiftResponse> {
+        return suspendCoroutine { continuation ->
+            DataLayerFactory.withDeferred {
+                apiServices.getGuaranteeShiftsAsync(zoneId)
+            }.addOnSuccess {
+                continuation.resume(Resource.success(it))
+            }.addOnError {
+                continuation.resume(Resource.error(it ?: ErrorString(null)))
+            }.run()
+        }
+    }
+
+    suspend fun applyGetGuaranteeShifts(body: ApplyShiftBody): Resource<ApplyShiftResponse> {
+        return suspendCoroutine { continuation ->
+            DataLayerFactory.withDeferred {
+                apiServices.applyGuaranteeShiftsAsync(body )
             }.addOnSuccess {
                 continuation.resume(Resource.success(it))
             }.addOnError {

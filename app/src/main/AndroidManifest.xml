@@ -62,7 +62,7 @@
             android:name=".presentation.premiumProgram.BasePremiumProgramActivity"
             android:exported="false" />
         <activity
-            android:name=".presentation.premiumProgram.PremiumProgramApplyActivity"
+            android:name=".presentation.premiumProgram.apply.PremiumProgramApplyActivity"
             android:exported="false" />
         <activity
             android:name=".presentation.generalwebview.PouchActivity"

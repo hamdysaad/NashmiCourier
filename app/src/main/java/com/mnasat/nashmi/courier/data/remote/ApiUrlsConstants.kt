@@ -98,6 +98,11 @@ object ApiUrlsConstants {
     const val LOGISTICS_SERVICE = "logistics/api/1/"
     const val getGovernmentByCountry = "Governorate/GetByCountry"
     const val getGuaranteeConfiguration = "GuaranteeConfiguration/GetGuaranteeConfiguration"
+    const val getGovernments = "Governorate/GetByCountry"
+    const val getCites = "City/GetByGovernorate"
+    const val getZones = "Zone/GetByCity"
+    const val getGuaranteeShifts = "GuaranteeShift/ShiftsByZone"
+    const val applyShift = "DriverShift/CreateDriverSelectShiftsDto"
 
 
 }
