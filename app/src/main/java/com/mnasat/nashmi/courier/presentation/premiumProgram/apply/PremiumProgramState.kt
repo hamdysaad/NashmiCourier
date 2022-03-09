@@ -116,21 +116,23 @@ class PremiumProgramState {
     }
 
     fun getAvailableEnds(): List<String> {
-        val startIndex = getEnds().indexOf(fromShift?.timeTo).plus(zone?.minHours ?: 0)-1
-        val endIndex = startIndex.plus(zone?.maxHours ?: 0).minus(zone?.minHours ?: 0)+1
+        val startIndex = getEnds().indexOf(fromShift?.timeTo).plus(zone?.minHours ?: 0) - 1
+        val endIndex = startIndex.plus(zone?.maxHours ?: 0).minus(zone?.minHours ?: 0) + 1
         return getEnds().subList(validateIndex(startIndex), validateIndex(endIndex))
     }
 
     fun getSelectedShifts(): List<GuaranteeShift> {
         return guaranteeShifts.subList(
             guaranteeShifts.indexOf(fromShift),
-            validateIndex(guaranteeShifts.indexOf(toShift)+1)
+            validateIndex(guaranteeShifts.indexOf(toShift) + 1)
         )
     }
 
     fun validateIndex(index: Int): Int {
         if (index > guaranteeShifts.size - 1)
             return guaranteeShifts.size
+        if (index < 0)
+            return 0
         return index
     }
 
