@@ -603,7 +603,7 @@
     <string name="no_rate">لا يوجد تقيم</string>
     <string name="unread_inbox_message_format">لديك %1$d رسالة جديدة</string>
     <string name="slash">/</string>
-    <string name="premium_program">برنامج ممتاز</string>
+    <string name="premium_program">البرنامج المميز</string>
     <string name="terms_and_conditions2">شروط واحكام</string>
     <string name="terms_and_conditions_content">نقدم للشركاء السائقين مجموعة متنوعة من العروض لزيادة دخلهم. حيث يمكنم التقديم عن طريق التطبيق بخطوات سهلة.</string>
     <string name="continu">تابع</string>
@@ -614,4 +614,7 @@
     <string name="sorry_you_not_meet_the_requirements">ناسف لعدم توافق الشروط</string>
     <string name="apply_word">تطبيق</string>
     <string name="premium_program_done_content">لقد تم التسجيل بنجاح. ستتصل بك خدمة العملاء لدينا في أقرب وقت ممكن</string>
+    <string name="minimum_hours">الحد الأدنى من الساعات</string>
+    <string name="maximum_hours">الحد الأقصى من الساعات</string>
+
 </resources>
