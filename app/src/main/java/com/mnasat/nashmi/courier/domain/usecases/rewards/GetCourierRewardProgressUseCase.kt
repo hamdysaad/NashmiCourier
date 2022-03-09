@@ -41,7 +41,7 @@ class GetCourierRewardProgressUseCase(
 
     //// fake reward to test
     fun getUIStat() :CourierRewardItemUiState =   CourierRewardItemUiState(
-        id = "98d6559b-357e-40f7-abd9-0459d9511cdabc",
+        id = "98d6559b-357e-40f7-abd9-0459d93511cdabc",
         status = RewardStatues.ACHIEVED.value,
         rewardTitleText = R.string.daily_reward,
         rewardTitleDrawable = R.drawable.ic_daily_reward_title,
