@@ -18,8 +18,8 @@ class GetCourierRewardProgressUseCase(
     private val rewardPopupVisibilityUseCase: RewardPopupVisibilityUseCase
 ) {
 
-    fun invoke(dispatcher: CoroutineDispatcher = Dispatchers.Default): Flow<Resource<CourierRewardItemUiState>> {
-        return flow {
+    fun invoke(dispatcher: CoroutineDispatcher = Dispatchers.Default): Flow<Resource<CourierRewardItemUiState>> =
+        flow {
             emit(Resource.loading())
             val result = repository.getCourierRewardProgress()
             emit(
@@ -37,7 +37,6 @@ class GetCourierRewardProgressUseCase(
                 )
             )
         }.flowOn(dispatcher)
-    }
 
 
     //// fake reward to test
