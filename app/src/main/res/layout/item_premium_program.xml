@@ -35,16 +35,21 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:layout_marginTop="@dimen/_2sdp"
-                android:src="@drawable/ic_send_green" />
+                android:src="@drawable/ic_send_green"
+                app:error="@{item.getPlaceHolder(context)}"
+                app:imageUrl="@{item.icon}"
+                app:isProgress="@{false}"
+                app:placeholder="@{item.getPlaceHolder(context)}" />
 
             <TextView
                 android:id="@+id/tvTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_13sdp"
-                android:text="title"
+                android:text="@{item.name.name}"
                 android:textColor="@color/black"
-                android:textSize="@dimen/_16sdp" />
+                android:textSize="@dimen/_16sdp"
+                tools:text="name" />
 
         </LinearLayout>
 
@@ -54,7 +59,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_13sdp"
             android:layout_marginTop="@dimen/_11sdp"
-            android:text="@tools:sample/backgrounds/scenic"
+            android:text="@{item.description.description}"
             android:textColor="@color/black"
             android:textSize="@dimen/_14sdp"
             tools:text="@tools:sample/backgrounds/scenic" />
@@ -73,9 +78,10 @@
             android:textAllCaps="false"
             android:textColor="@color/white"
             android:theme="@style/Theme.MaterialComponents.Light.NoActionBar"
-            android:visibility="gone"
+            android:visibility="@{item.meetRequired == true ? View.VISIBLE  :View.GONE }"
             app:icon="@drawable/ic_vachived"
-            app:iconTint="@color/white" />
+            app:iconTint="@color/white"
+            tools:visibility="visible" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnFailed"
@@ -91,8 +97,9 @@
             android:textAllCaps="false"
             android:textColor="@color/white"
             android:theme="@style/Theme.MaterialComponents.Light.NoActionBar"
-            android:visibility="gone"
+            android:visibility="@{item.meetRequired == false ? View.VISIBLE  :View.GONE }"
             app:icon="@drawable/ic_vachived"
-            app:iconTint="@color/white" />
+            app:iconTint="@color/white"
+            tools:visibility="gone" />
     </LinearLayout>
 </layout>

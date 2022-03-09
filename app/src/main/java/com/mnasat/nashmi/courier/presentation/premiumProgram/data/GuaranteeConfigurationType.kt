@@ -3,6 +3,6 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.data
 import com.mnasat.nashmi.courier.R
 
 enum class GuaranteeConfigurationType(val type: Int, val placeHolder: Int) {
-    CompletedOrder(0, R.drawable.ic_star_premium),
-    ORDER(1, R.drawable.ic_send_green)
+    CompletedOrder(1, R.drawable.ic_star_premium),
+    ORDER(2, R.drawable.ic_send_green)
 }

@@ -1,7 +1,13 @@
 package com.mnasat.nashmi.courier.presentation.premiumProgram.data.models
 
 
+import android.content.Context
+import android.graphics.drawable.Drawable
+import androidx.core.content.ContextCompat
+import base.shgardi.basestructure.image_url.imageIdentityURL
 import com.google.gson.annotations.SerializedName
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.GuaranteeConfigurationType
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 
 data class GuaranteeConfigurationItem(
@@ -20,7 +26,26 @@ data class GuaranteeConfigurationItem(
     @SerializedName("value")
     var value: String?
 ) {
-    fun getName(): String? = if (getAppLanguage() == "en") description?.en else name?.ar
-    fun getDescription(): String? = if (getAppLanguage() == "en") description?.en else name?.ar
+
+    fun getIcon() = imageIdentityURL.plus(iconUrl)
+
+    fun getPlaceHolder(context: Context): Drawable? =
+        when (guaranteeConfigurationType) {
+            GuaranteeConfigurationType.CompletedOrder.type ->
+                ContextCompat.getDrawable(
+                    context,
+                    GuaranteeConfigurationType.CompletedOrder.placeHolder
+                )
+
+            GuaranteeConfigurationType.ORDER.type ->
+                ContextCompat.getDrawable(
+                    context,
+                    GuaranteeConfigurationType.ORDER.placeHolder
+                )
+
+            else ->
+                ContextCompat.getDrawable(context, R.drawable.ic_star_premium)
+
+        }
 
 }
