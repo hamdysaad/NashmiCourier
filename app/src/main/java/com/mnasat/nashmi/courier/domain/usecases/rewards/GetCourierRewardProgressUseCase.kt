@@ -25,7 +25,7 @@ class GetCourierRewardProgressUseCase(
             emit(
                 Resource(
                     status = Status.SUCCESS,
-                    data = getUIStat().also {
+                    data = result.response?.mapToRewardUiState().also {
                         if (it?.status == RewardStatues.IN_PROGRESS.value&& it.policyTypeId == RewardTypes.WELCOME.value)
                             it.showNewRewardPopup =
                                 rewardPopupVisibilityUseCase.invoke(it, dispatcher)
