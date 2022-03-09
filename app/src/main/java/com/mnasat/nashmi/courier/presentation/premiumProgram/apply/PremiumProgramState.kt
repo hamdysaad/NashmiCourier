@@ -16,6 +16,7 @@ class PremiumProgramState {
     var guaranteeShifts: List<GuaranteeShift> = emptyList()
     var fromShift: GuaranteeShift? = null
     var toShift: GuaranteeShift? = null
+    var amount: Double = 0.0
 
     fun getGovernmentName(context: Context): String {
         return government?.name?.getLocalizedName() ?: context.getString(R.string.government)
@@ -56,6 +57,12 @@ class PremiumProgramState {
 
     private fun getGuaranteedAmount(): Double {
         if (toShift == null) return 0.0
+
+        return amount
+        //return getAmountCalculatedLocal()
+    }
+
+    private fun getAmountCalculatedLocal(): Double {
         return getSelectedShifts().sumOf { it.price }
     }
 

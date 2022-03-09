@@ -153,7 +153,12 @@ class PremiumProgramApplyActivity :
     }
 
     private fun callCalculationAPI() {
-
+        showDialogLoading()
+        vm.calculateShiftPrice(uiState.toBody()) {
+            uiState.amount = it
+            hideDialogLoading()
+            updateUI()
+        }
     }
 
     override fun onApply() {

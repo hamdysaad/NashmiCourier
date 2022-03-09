@@ -85,6 +85,20 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
         }
     }
 
+    fun calculateShiftPrice(body: ApplyShiftBody?, callback: (Double) -> Unit) {
+        body ?: return
+        viewModelScope.launch {
+            val res = repo.calculateShiftPrice(body)
+            when (res.status) {
+                Status.SUCCESS -> {
+                    callback.invoke(res.data?.response ?: 0.0)
+                }
+                Status.ERROR, Status.LOADING, Status.EMPTY -> {
+                }
+            }
+        }
+    }
+
     fun getGuaranteeConfiguration(callback: (Resource<Any>) -> Unit) {
         viewModelScope.launch {
             callback.invoke(repo.getGuaranteeConfiguration())

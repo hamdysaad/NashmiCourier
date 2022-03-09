@@ -297,6 +297,9 @@ interface ApiServices {
     @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getGuaranteeShifts))
     fun getGuaranteeShiftsAsync(@Query("zoneId") zoneId: Int): Deferred<Response<GetGuaranteeShiftResponse>>
 
+    @POST(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.calculateShiftPrice))
+    fun calculateShiftPriceAsync(@Body body: ApplyShiftBody): Deferred<Response<CalculateShiftResponse>>
+
     @POST(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.applyShift))
     fun applyGuaranteeShiftsAsync(@Body body: ApplyShiftBody): Deferred<Response<ApplyShiftResponse>>
 
