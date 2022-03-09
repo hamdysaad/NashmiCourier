@@ -5,30 +5,13 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
-import androidx.recyclerview.widget.AsyncListDiffer
-import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ItemRewardSegmentBinding
 import com.mnasat.nashmi.courier.presentation.models.rewards.RewardSegmentUiState
 
 class SegmentRewardAdapter : RecyclerView.Adapter<SegmentRewardAdapter.ViewHolder>() {
-    private val differCallback = object : DiffUtil.ItemCallback<RewardSegmentUiState>() {
-        override fun areItemsTheSame(
-            oldItem: RewardSegmentUiState,
-            newItem: RewardSegmentUiState
-        ): Boolean {
-            return oldItem.amount == newItem.amount
-        }
-
-        override fun areContentsTheSame(
-            oldItem: RewardSegmentUiState,
-            newItem: RewardSegmentUiState
-        ): Boolean {
-            return oldItem == newItem
-        }
-    }
-    val differ = AsyncListDiffer(this, differCallback)
+    val segmentList = ArrayList<RewardSegmentUiState>()
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val view =
             LayoutInflater.from(parent.context).inflate(R.layout.item_reward_segment, parent, false)
@@ -36,14 +19,28 @@ class SegmentRewardAdapter : RecyclerView.Adapter<SegmentRewardAdapter.ViewHolde
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        val data = differ.currentList[position]
-        Log.e("onBindViewHolder", "onBindViewHolder: " + data.orderCount)
+//        setupProgress(position)
+        val data = segmentList[position]
         holder.setUiModel(data)
 
     }
 
+    private fun setupProgress(position: Int) {
+        var progress = 0.0
+        if (position == 0) {
+            progress =
+                (segmentList[position].achievedOrderCount.toDouble() / segmentList[position].orderCount.toDouble()) * 100
+        } else {
+            if (segmentList[position - 1].orderCount == segmentList[position - 1].achievedOrderCount)
+                progress =
+                    (segmentList[position].achievedOrderCount.toDouble() / segmentList[position].orderCount.toDouble()) * 100
+        }
+        segmentList[position].segmentProgress = progress.toInt()
+
+    }
+
     override fun getItemCount(): Int {
-        return differ.currentList.size
+        return segmentList.size
     }
 
     override fun onViewAttachedToWindow(holder: ViewHolder) {
@@ -54,6 +51,12 @@ class SegmentRewardAdapter : RecyclerView.Adapter<SegmentRewardAdapter.ViewHolde
     override fun onViewDetachedFromWindow(holder: ViewHolder) {
         super.onViewDetachedFromWindow(holder)
         holder.unBind()
+    }
+
+    fun updateData(data: List<RewardSegmentUiState>) {
+        segmentList.clear()
+        segmentList.addAll(data)
+        notifyDataSetChanged()
     }
 
     inner class ViewHolder(itemView: View) :
@@ -73,6 +76,7 @@ class SegmentRewardAdapter : RecyclerView.Adapter<SegmentRewardAdapter.ViewHolde
         }
 
         fun setUiModel(rewardSegmentUiState: RewardSegmentUiState) {
+            Log.e("setUiModel", "setUiModel: " + rewardSegmentUiState.toString())
             itemLayoutBinding.itemUiModel = rewardSegmentUiState
         }
     }

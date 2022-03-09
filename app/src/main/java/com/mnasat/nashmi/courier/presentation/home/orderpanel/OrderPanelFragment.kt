@@ -277,16 +277,16 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         binding.rewardItem.rewardUiState = courierRewardItemUiState
         binding.rewardItem.tvTitle.text = getString(courierRewardItemUiState?.rewardTitleText!!)
         val segmentRewardAdapter = SegmentRewardAdapter()
-        segmentRewardAdapter.differ.submitList(courierRewardItemUiState.driverRewardSegments)
+        courierRewardItemUiState.driverRewardSegments?.let { segmentRewardAdapter.updateData(it) }
         val layoutManager = GridLayoutManager(
             requireActivity(),
-            courierRewardItemUiState.driverRewardSegments!!.size
+            courierRewardItemUiState.driverRewardSegments?.size?:1
         )
         binding.rewardItem.mainContainer.rc_segment.layoutManager = layoutManager
         binding.rewardItem.mainContainer.rc_segment.adapter = segmentRewardAdapter
 //        // check popup
         if (courierRewardItemUiState.showAchievedRewardPopup == true) {
-            RewardCompleteDialog.showDialog(requireContext(), courierRewardItemUiState)
+            RewardCompleteDialog.showDialog(requireContext())
             courierRewardItemUiState.showAchievedRewardPopup = false
         }
         if (courierRewardItemUiState.showNewRewardPopup == true) {

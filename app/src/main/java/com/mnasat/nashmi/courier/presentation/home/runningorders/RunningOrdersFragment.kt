@@ -62,29 +62,15 @@ class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBindi
 
     private fun bindRewardProgress(courierRewardItemUiState: CourierRewardItemUiState) {
         binding.rewardItem.rewardUiState = courierRewardItemUiState
-        binding.rewardItem.tvTitle.text = getString(courierRewardItemUiState?.rewardTitleText!!)
+        binding.rewardItem.tvTitle.text = getString(courierRewardItemUiState.rewardTitleText!!)
         val segmentRewardAdapter = SegmentRewardAdapter()
-        segmentRewardAdapter.differ.submitList(courierRewardItemUiState.driverRewardSegments)
+        courierRewardItemUiState.driverRewardSegments?.let { segmentRewardAdapter.updateData(it) }
         val layoutManager = GridLayoutManager(
             requireActivity(),
-            courierRewardItemUiState.driverRewardSegments!!.size
+            courierRewardItemUiState.driverRewardSegments?.size?:1
         )
         binding.rewardItem.mainContainer.rc_segment.layoutManager = layoutManager
         binding.rewardItem.mainContainer.rc_segment.adapter = segmentRewardAdapter
-
-
-//        reward_completed_orders.text = String.format(context?.getString(R.string.completed_reward_order_progress)!!,progress?.achievedOrderCount,progress?.orderCountPerDay)
-//        reward_price.text = progress?.amount.toString().plus(" ").plus(requireContext().getString(R.string.sar))
-//        reward_time.text = DateUtils.getReminderTime(
-//            progress?.rewardsDate,
-//            requireContext(),
-//            progress?.policyTypeId
-//        )
-//        tv_title.text =  getString(progress?.rewardTitleText ?: R.string.welcome_reward)
-//        val anime = ObjectAnimator.ofInt(reward_progress, "progress", progress?.rewardProgressValue?:0)
-//        anime.duration = 800
-//        anime.interpolator = DecelerateInterpolator()
-//        anime.start()
 
     }
 

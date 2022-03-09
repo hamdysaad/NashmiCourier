@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.domain.repositries
 
 import com.mnasat.nashmi.courier.domain.models.responses.GetRewardProgressDto
 import com.mnasat.nashmi.courier.domain.models.responses.GetRewardsListDto
+import kotlinx.coroutines.flow.Flow
 
 interface FinanceRepository {
 
@@ -9,6 +10,8 @@ interface FinanceRepository {
 
     suspend fun getCourierRewardProgress(): GetRewardProgressDto
 
-    suspend fun rewardPopupVisibility(rewardId :String): Boolean
+    suspend fun retrieveSavedRewards(): Flow<Set<String>>
+
+    suspend fun savedRewards(rewards : Set<String>)
 
 }

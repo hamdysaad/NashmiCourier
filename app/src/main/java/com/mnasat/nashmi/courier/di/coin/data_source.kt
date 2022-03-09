@@ -8,7 +8,7 @@ import org.koin.dsl.module
 
 val dataSourceModule = module {
     factory { OrdersRemoteDataSource(get()) }
-    factory {  FinanceLocalPreferencesDataSource() }
+    factory {  FinanceLocalPreferencesDataSource(get()) }
 
     single<OrderDataSource> { RemoteOrderDataSource(get()) }
 
