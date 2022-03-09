@@ -26,12 +26,12 @@ data class GuaranteeConfigurationResponse(
 
     fun isMeetRequired(): Boolean {
         var isMeetRequired = true
-        guaranteeConfigurationItemList?.forEach {
-            if (it.meetRequired == false) {
-                isMeetRequired = false
-                return@forEach
-            }
-        }
+//        guaranteeConfigurationItemList?.forEach {
+//            if (it.meetRequired == false) {
+//                isMeetRequired = false
+//                return@forEach
+//            }
+//        }
         return isMeetRequired
     }
 }

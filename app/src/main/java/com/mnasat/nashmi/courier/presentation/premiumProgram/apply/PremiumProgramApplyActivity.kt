@@ -31,6 +31,7 @@ class PremiumProgramApplyActivity :
     private fun updateUI() {
         binding?.uiState = uiState
         binding?.activity = this
+        binding?.header?.activity = this
         binding?.listener = this
     }
 
