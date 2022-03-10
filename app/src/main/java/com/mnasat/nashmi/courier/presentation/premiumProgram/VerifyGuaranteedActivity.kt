@@ -24,12 +24,10 @@ class VerifyGuaranteedActivity : BasePremiumProgramActivity<ActivityVerifyGuaran
     }
 
     private fun updateUI() {
+        val response = vm.repo.response
         binding?.activity = this
         binding?.header?.activity = this
-        val response = vm.repo.response
-
-        if (response?.isMeetRequired() == true) btnApply.visibility =
-            View.VISIBLE else btnApplyDisabled.visibility = View.VISIBLE
+        binding?.item = response
 
         showGuarantees(response?.guaranteeConfigurationItemList)
 

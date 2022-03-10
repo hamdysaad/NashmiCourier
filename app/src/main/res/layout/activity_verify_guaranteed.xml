@@ -5,9 +5,15 @@
 
     <data>
 
+        <import type="android.view.View" />
+
         <variable
             name="activity"
             type="com.mnasat.nashmi.courier.presentation.premiumProgram.VerifyGuaranteedActivity" />
+
+        <variable
+            name="item"
+            type="com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.GuaranteeConfigurationResponse" />
     </data>
 
 
@@ -55,7 +61,7 @@
                     android:textColor="@color/white"
                     android:textSize="@dimen/_13sdp"
                     android:theme="@style/Theme.MaterialComponents.Light.NoActionBar"
-                    android:visibility="gone"
+                    android:visibility="@{item.isMeetRequired() == false? View.VISIBLE: View.GONE}"
                     app:backgroundTint="@color/manatee_premium"
                     app:cornerRadius="@dimen/_8sdp" />
 
@@ -75,7 +81,7 @@
                     android:textColor="@color/white"
                     android:textSize="@dimen/_16sdp"
                     android:theme="@style/Theme.MaterialComponents.Light.NoActionBar"
-                    android:visibility="gone"
+                    android:visibility="@{item.isMeetRequired() == true? View.VISIBLE: View.GONE}"
                     app:backgroundTint="@color/outrageous_orange"
                     app:cornerRadius="@dimen/_8sdp" />
             </LinearLayout>
