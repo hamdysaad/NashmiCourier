@@ -11,7 +11,6 @@ import com.mnasat.nashmi.courier.data.source.repositries.*
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.CourierUpdateProfileRepo
 import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.PremiumProgramRepo
 import kotlinx.coroutines.Dispatchers
-import com.mnasat.nashmi.courier.presentation.premiumProgram.PremiumProgramRepo
 import org.koin.dsl.module
 
 
