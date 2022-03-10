@@ -7,7 +7,7 @@
 
         <variable
             name="uiState"
-            type="com.mnasat.nashmi.courier.presentation.premiumProgram.apply.PremiumProgramState" />
+            type="com.mnasat.nashmi.courier.presentation.premiumProgram.model.PremiumProgramState" />
 
 
         <variable

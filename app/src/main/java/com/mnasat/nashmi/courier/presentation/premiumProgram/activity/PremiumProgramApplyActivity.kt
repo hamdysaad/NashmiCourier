@@ -9,7 +9,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityPremiumProgramApplyBinding
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.premiumProgram.apply.ApplyActivityListener
-import com.mnasat.nashmi.courier.presentation.premiumProgram.apply.PremiumProgramState
+import com.mnasat.nashmi.courier.presentation.premiumProgram.model.PremiumProgramState
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumDone
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumRegionSelection
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogShiftsSelection

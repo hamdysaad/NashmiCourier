@@ -1,13 +1,10 @@
-package com.mnasat.nashmi.courier.presentation.premiumProgram.apply
+package com.mnasat.nashmi.courier.presentation.premiumProgram.model
 
 import android.content.Context
 import android.graphics.drawable.Drawable
 import androidx.core.content.ContextCompat
 import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.BaseRegion
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.GuaranteeShift
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.Zone
 
 class PremiumProgramState {
     var government: BaseRegion? = null
