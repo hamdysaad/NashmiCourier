@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.presentation.premiumProgram.apply
+package com.mnasat.nashmi.courier.presentation.premiumProgram.interfaces
 
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.City
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Government
