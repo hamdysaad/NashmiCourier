@@ -7,12 +7,12 @@
 
         <variable
             name="uiState"
-            type="com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.PremiumProgramState" />
+            type="com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumProgramState" />
 
 
         <variable
             name="listener"
-            type="com.mnasat.nashmi.courier.presentation.premiumProgram.apply.ApplyActivityListener" />
+            type="com.mnasat.nashmi.courier.presentation.premiumProgram.interfaces.ApplyActivityListener" />
     </data>
 
     <LinearLayout

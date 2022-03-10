@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.premiumProgram
 
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.PremiumProgramState
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumProgramState
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ApplyShiftBody
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ApplyShiftBodyItem
 

@@ -8,10 +8,10 @@ import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityPremiumProgramApplyBinding
 import com.mnasat.nashmi.courier.presentation.MainActivity
-import com.mnasat.nashmi.courier.presentation.premiumProgram.apply.ApplyActivityListener
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.City
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.Government
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.PremiumProgramState
+import com.mnasat.nashmi.courier.presentation.premiumProgram.interfaces.ApplyActivityListener
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.City
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Government
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumProgramState
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Zone
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumDone
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumRegionSelection
