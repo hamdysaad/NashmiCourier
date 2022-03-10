@@ -9,6 +9,7 @@ import com.mnasat.nashmi.courier.presentation.models.BuyerInfoModel
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.ORDER_DETAILS
 
+@Deprecated("")
 class LastUnratedOrderActivity : RateActivity() {
 
     var lastUnRatedOrder: LastUnratedOrder? = null

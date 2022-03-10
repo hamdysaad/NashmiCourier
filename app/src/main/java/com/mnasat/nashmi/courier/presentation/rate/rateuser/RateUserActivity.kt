@@ -1,0 +1,46 @@
+package com.mnasat.nashmi.courier.presentation.rate.rateuser
+
+import android.content.Context
+import android.content.Intent
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import base.shgardi.basestructure.app_base.AppBaseActivity
+import base.shgardi.basestructure.presentation.rate.RateOrderBottomSheetFragment
+import base.shgardi.basestructure.presentation.rate.UnratedOrderModel
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.databinding.ActivityRateBinding
+
+class RateUserActivity : AppBaseActivity<ActivityRateBinding>() {
+    override val layoutRes: Int
+        get() = R.layout.activity_rate_user
+
+    private var order: UnratedOrderModel? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        order = intent.getParcelableExtra(ORDER)
+        super.onCreate(savedInstanceState)
+    }
+
+    override fun initUI(savedInstanceState: Bundle?) {
+        val fragment = RateOrderBottomSheetFragment.show(supportFragmentManager, true, order!!)
+        Handler(Looper.getMainLooper()).postDelayed(Runnable {
+            fragment.dialog?.setOnDismissListener {
+                finish()
+            }
+        }, 1000)
+    }
+
+
+    companion object {
+        private const val ORDER = "order"
+
+        fun start(context: Context, order: UnratedOrderModel) {
+            context.startActivity(
+                Intent(context, RateUserActivity::class.java).apply {
+                    putExtra(ORDER, order)
+                }
+            )
+        }
+    }
+}
