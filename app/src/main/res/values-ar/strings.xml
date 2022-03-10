@@ -167,6 +167,8 @@
     <string name="order_delivering">في الطريق</string>
     <string name="order_delivered">تم التوصيل</string>
     <string name="order_cancelled">تم الإلغاء</string>
+    <string name="order_assigned">Assigned</string>
+    <string name="order_no_driver_found">لا يوجد سواق</string>
     <string name="order_cancelled_by_system">لا يوجد شقردى</string>
     <string name="order_cancelled_by_support">اغلق بواسطة الدعم الفني</string>
     <string name="notes">ملاحظات</string>
@@ -599,8 +601,15 @@
     <string name="achieved_money">حققت</string>
     <string name="active_rewards">المكافأة النشطة</string>
     <string name="previous_reward">المكافأة السابقة</string>
+    <string name="time">الوقت</string>
+    <string name="payment">الدفع</string>
     <string name="your_rate">تقيمك</string>
     <string name="no_rate">لا يوجد تقيم</string>
+    <string name="shgardi_driver">كابتن شقردي</string>
+    <string name="driver_rate">تقييمك</string>
+    <string name="delivery_address">عنوان التوصيل</string>
+    <string name="shgardi_user">اسم العميل</string>
+
     <string name="unread_inbox_message_format">لديك %1$d رسالة جديدة</string>
     <string name="slash">/</string>
     <string name="premium_program">البرنامج المميز</string>
@@ -616,5 +625,20 @@
     <string name="premium_program_done_content">لقد تم التسجيل بنجاح. ستتصل بك خدمة العملاء لدينا في أقرب وقت ممكن</string>
     <string name="minimum_hours">الحد الأدنى من الساعات</string>
     <string name="maximum_hours">الحد الأقصى من الساعات</string>
+
+    <string name="label_view_scanned_invoice"> صورة الفاتورة</string>
+    <string name="label_total_invoice">الفاتورة</string>
+    <string name="label_total_order_price">سعر الطلب</string>
+    <string name="label_delivery_fee">قيمة التوصيل</string>
+    <string name="label_shgardi_tips">الاكرميات</string>
+
+    <string name="order_type_food_string_value">مطعم</string>
+    <string name="order_type_normal_string_value">خدمة</string>
+    <string name="order_type_supermarket_string_value">بقالة</string>
+    <string name="order_type_pharmacy_string_value">صيدلية</string>
+    <string name="order_type_package_string_value">ارسل غرض</string>
+    <string name="order_type_serve_string_value">فزعة</string>
+    <string name="order_type_anything_string_value">اي غرض</string>
+
 
 </resources>

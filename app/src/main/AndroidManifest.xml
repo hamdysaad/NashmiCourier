@@ -59,7 +59,10 @@
         tools:replace="android:allowBackup,android:label"
         tools:targetApi="n">
         <activity
-            android:name=".presentation.premiumProgram.activity.BasePremiumProgramActivity"
+            android:name=".presentation.invoiceorder.historyorderdetails.HistoryOrderDetailsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".presentation.premiumProgram.BasePremiumProgramActivity"
             android:exported="false" />
         <activity
             android:name=".presentation.premiumProgram.activity.PremiumProgramApplyActivity"
@@ -173,6 +176,9 @@
         <meta-data
             android:name="io.fabric.ApiKey"
             android:value="14051b2659fa1ccdb8421e95efcb4af044b4ce85" />
+        <meta-data
+            android:name="preloaded_fonts"
+            android:resource="@array/preloaded_fonts" />
 
         <service
             android:name=".notifications.huawei.FCMService"

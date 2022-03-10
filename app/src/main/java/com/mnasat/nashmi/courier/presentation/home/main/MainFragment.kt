@@ -83,6 +83,10 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
         super.onViewCreated(view, savedInstanceState)
         listenSocketMethods()
         setUpTabsWithViewPager2()
+    }
+
+    override fun onStart() {
+        super.onStart()
         homeViewModel.loadUnreadNotificationsCount()
     }
 

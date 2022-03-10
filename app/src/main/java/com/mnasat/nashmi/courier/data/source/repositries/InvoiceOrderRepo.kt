@@ -62,6 +62,8 @@ class InvoiceOrderRepo(
         val oldOrder = old?.order
         val oldUser = old?.user
         val oldStore = old?.store
+        //driver data
+        val oldDriver = old?.driver
 
         new.response?.order = Order(
             orderType = oldOrder?.orderType ?: 0,
@@ -113,7 +115,15 @@ class InvoiceOrderRepo(
                 oldStore?.profilePictureUrl ?: "",
                 oldStore?.rate ?: 0.0
             ),
-            items = oldOrder?.items ?: listOf()
+            items = oldOrder?.items ?: listOf(),
+            createdAt = oldOrder?.date ?: "",
+            driverInfo = BuyerInfo(
+                oldDriver?.fullName ?: "",
+                oldDriver?.id ?: "",
+                oldDriver?.phoneNumber ?: "",
+                oldDriver?.profilePictureUrl ?: "",
+                oldDriver?.rate ?: 0.0
+            )
         )
 
         return new

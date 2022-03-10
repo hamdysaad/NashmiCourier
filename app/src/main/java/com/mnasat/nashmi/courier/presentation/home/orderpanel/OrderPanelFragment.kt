@@ -10,7 +10,6 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
-import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Resource
@@ -277,21 +276,24 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         binding.rewardItem.rewardUiState = courierRewardItemUiState
         binding.rewardItem.tvTitle.text = getString(courierRewardItemUiState?.rewardTitleText!!)
         val segmentRewardAdapter = SegmentRewardAdapter()
-        segmentRewardAdapter.differ.submitList(courierRewardItemUiState.driverRewardSegments)
-        val layoutManager = GridLayoutManager(
-            requireActivity(),
-            courierRewardItemUiState.driverRewardSegments!!.size
+        courierRewardItemUiState.driverRewardSegments?.let { segmentRewardAdapter.updateData(it) }
+//        val layoutManager = GridLayoutManager(
+//            requireActivity(),
+//            courierRewardItemUiState.driverRewardSegments?.size?:1
+//        )
+        val layoutManager = LinearLayoutManager(
+            context,
+            LinearLayoutManager.HORIZONTAL, false
         )
         binding.rewardItem.mainContainer.rc_segment.layoutManager = layoutManager
         binding.rewardItem.mainContainer.rc_segment.adapter = segmentRewardAdapter
 //        // check popup
         if (courierRewardItemUiState.showAchievedRewardPopup == true) {
             RewardCompleteDialog.showDialog(requireContext(), courierRewardItemUiState)
-            courierRewardItemUiState.showAchievedRewardPopup = false
         }
         if (courierRewardItemUiState.showNewRewardPopup == true) {
             RewardFoundDialog.showDialog(requireContext(), courierRewardItemUiState)
-            courierRewardItemUiState.showNewRewardPopup = false
+           // courierRewardItemUiState.showNewRewardPopup = false
         }
     }
 

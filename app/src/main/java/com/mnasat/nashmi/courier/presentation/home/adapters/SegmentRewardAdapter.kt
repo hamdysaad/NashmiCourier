@@ -1,49 +1,42 @@
 package com.mnasat.nashmi.courier.presentation.home.adapters
 
+import android.content.Context
+import android.util.DisplayMetrics
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
-import androidx.recyclerview.widget.AsyncListDiffer
-import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ItemRewardSegmentBinding
+import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.rewards.RewardSegmentUiState
+import com.mnasat.nashmi.courier.presentation.utiles.convertDpToPixel
+import kotlin.math.ceil
 
 class SegmentRewardAdapter : RecyclerView.Adapter<SegmentRewardAdapter.ViewHolder>() {
-    private val differCallback = object : DiffUtil.ItemCallback<RewardSegmentUiState>() {
-        override fun areItemsTheSame(
-            oldItem: RewardSegmentUiState,
-            newItem: RewardSegmentUiState
-        ): Boolean {
-            return oldItem.amount == newItem.amount
-        }
-
-        override fun areContentsTheSame(
-            oldItem: RewardSegmentUiState,
-            newItem: RewardSegmentUiState
-        ): Boolean {
-            return oldItem == newItem
-        }
-    }
-    val differ = AsyncListDiffer(this, differCallback)
+    val segmentList = ArrayList<RewardSegmentUiState>()
+    lateinit var context: Context
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val view =
             LayoutInflater.from(parent.context).inflate(R.layout.item_reward_segment, parent, false)
+        val itemWidth =
+            parent.measuredWidth / if (segmentList.size >= 4) 4 else segmentList.size
+        view.layoutParams = ViewGroup.LayoutParams((itemWidth), ViewGroup.LayoutParams.WRAP_CONTENT)
+
         return ViewHolder(view)
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        val data = differ.currentList[position]
-        Log.e("onBindViewHolder", "onBindViewHolder: " + data.orderCount)
+        val data = segmentList[position]
+
         holder.setUiModel(data)
 
     }
 
     override fun getItemCount(): Int {
-        return differ.currentList.size
+        return segmentList.size
     }
 
     override fun onViewAttachedToWindow(holder: ViewHolder) {
@@ -54,6 +47,12 @@ class SegmentRewardAdapter : RecyclerView.Adapter<SegmentRewardAdapter.ViewHolde
     override fun onViewDetachedFromWindow(holder: ViewHolder) {
         super.onViewDetachedFromWindow(holder)
         holder.unBind()
+    }
+
+    fun updateData(data: List<RewardSegmentUiState>) {
+        segmentList.clear()
+        segmentList.addAll(data)
+        notifyDataSetChanged()
     }
 
     inner class ViewHolder(itemView: View) :
