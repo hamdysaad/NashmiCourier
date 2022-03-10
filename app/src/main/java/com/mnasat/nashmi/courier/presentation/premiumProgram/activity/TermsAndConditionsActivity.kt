@@ -1,18 +1,15 @@
-package com.mnasat.nashmi.courier.presentation.premiumProgram
+package com.mnasat.nashmi.courier.presentation.premiumProgram.activity
 
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.widget.ArrayAdapter
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityTermsAndConditionsBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.adapter.TermsAndConditionsAdapter
-import com.mnasat.nashmi.courier.presentation.premiumProgram.adapter.VerifyGuaranteedAdapter
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.GuaranteeConfigurationResponse
-import kotlinx.android.synthetic.main.activity_terms_and_conditions.*
 
 
 class TermsAndConditionsActivity : BasePremiumProgramActivity<ActivityTermsAndConditionsBinding>() {

@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.presentation.premiumProgram
+package com.mnasat.nashmi.courier.presentation.premiumProgram.repo
 
 import base.shgardi.basestructure.data_layer.DataLayerFactory
 import base.shgardi.basestructure.data_layer.ErrorString

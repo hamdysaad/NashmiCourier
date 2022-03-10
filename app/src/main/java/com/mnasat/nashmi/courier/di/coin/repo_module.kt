@@ -9,7 +9,7 @@ import com.mnasat.nashmi.courier.data.remote.repositries.OrdersDataRepository
 import com.mnasat.nashmi.courier.data.repositries.FinanceDataRepository
 import com.mnasat.nashmi.courier.data.source.repositries.*
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.CourierUpdateProfileRepo
-import com.mnasat.nashmi.courier.presentation.premiumProgram.PremiumProgramRepo
+import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.PremiumProgramRepo
 import org.koin.dsl.module
 
 

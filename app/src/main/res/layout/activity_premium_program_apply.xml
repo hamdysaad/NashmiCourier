@@ -7,7 +7,7 @@
 
         <variable
             name="activity"
-            type="com.mnasat.nashmi.courier.presentation.premiumProgram.apply.PremiumProgramApplyActivity" />
+            type="com.mnasat.nashmi.courier.presentation.premiumProgram.activity.PremiumProgramApplyActivity" />
 
         <variable
             name="uiState"

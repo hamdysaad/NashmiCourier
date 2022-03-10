@@ -1,17 +1,12 @@
-package com.mnasat.nashmi.courier.presentation.premiumProgram
+package com.mnasat.nashmi.courier.presentation.premiumProgram.vm
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.data_layer.Resource
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.GuaranteeConfigurationItem
 import base.shgardi.basestructure.data_layer.Status
-import com.mnasat.nashmi.courier.domain.models.responses.LoginResponse
-import com.mnasat.nashmi.courier.presentation.models.CompensationItem
-import com.mnasat.nashmi.courier.presentation.premiumProgram.apply.PremiumProgramState
-import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumRegionSelection
+import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.PremiumProgramRepo
 import com.mnasat.nashmi.courier.presentation.premiumProgram.model.*
-import io.intercom.android.sdk.state.UiState
 import kotlinx.coroutines.launch
 
 class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {

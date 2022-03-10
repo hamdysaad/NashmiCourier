@@ -9,7 +9,7 @@
 
         <variable
             name="activity"
-            type="com.mnasat.nashmi.courier.presentation.premiumProgram.VerifyGuaranteedActivity" />
+            type="com.mnasat.nashmi.courier.presentation.premiumProgram.activity.VerifyGuaranteedActivity" />
 
         <variable
             name="item"
