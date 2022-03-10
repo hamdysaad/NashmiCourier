@@ -613,7 +613,7 @@
     <string name="failed_word">فشل</string>
     <string name="sorry_you_not_meet_the_requirements">ناسف لعدم توافق الشروط</string>
     <string name="apply_word">تطبيق</string>
-    <string name="premium_program_done_content">لقد تم التسجيل بنجاح. ستتصل بك خدمة العملاء لدينا في أقرب وقت ممكن</string>
+    <string name="premium_program_done_content">تم إرسال طلبك بالفعل وهو معلق لإجراء فريق الدعم</string>
     <string name="minimum_hours">الحد الأدنى من الساعات</string>
     <string name="maximum_hours">الحد الأقصى من الساعات</string>
 
