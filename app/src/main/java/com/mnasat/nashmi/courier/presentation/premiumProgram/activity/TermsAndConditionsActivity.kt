@@ -53,7 +53,7 @@ class TermsAndConditionsActivity : BasePremiumProgramActivity<ActivityTermsAndCo
             when (resource.status) {
                 Status.SUCCESS -> {
                     val response = resource.data as GuaranteeConfigurationResponse
-                    vm.guaranteesConfigs.value = response.getGguaranteeConfigurationTerms()
+                    vm.guaranteesConfigs.value = response.guaranteeConfigurationItemList?.map { it.getUiStr() }
                 }
                 Status.ERROR -> {
                 }

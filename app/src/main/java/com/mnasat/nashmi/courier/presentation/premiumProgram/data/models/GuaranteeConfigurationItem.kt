@@ -48,4 +48,5 @@ data class GuaranteeConfigurationItem(
 
         }
 
+    fun getUiStr() = "- ".plus(name?.getLocalizedName())
 }
