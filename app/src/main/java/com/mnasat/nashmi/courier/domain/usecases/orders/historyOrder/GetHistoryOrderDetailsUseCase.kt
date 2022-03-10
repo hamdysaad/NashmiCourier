@@ -5,6 +5,7 @@ import base.shgardi.basestructure.data_layer.wrappers.resourceswrapper.Resources
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.image_url.imageOrderingURL
 import base.shgardi.basestructure.online_payment.PaymentTypeEnum
+import base.shgardi.basestructure.presentation.rate.OrderType
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.mnasat.nashmi.courier.R
@@ -14,7 +15,6 @@ import com.mnasat.nashmi.courier.presentation.invoiceorder.historyorderdetails.*
 import com.mnasat.nashmi.courier.presentation.models.ItemDetailsModel
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTime
 import com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum
-import com.mnasat.nashmi.courier.presentation.utiles.OrderType
 import com.mnasat.nashmi.courier.presentation.utiles.handleImageUrl
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -38,7 +38,9 @@ class GetHistoryOrderDetailsUseCase(
             it.map { order ->
                 with(order.order) {
                     OrderUiState(
-                        orderType = OrderType.fromType(orderType) ?: OrderType.FOOD,
+                        orderId = id,
+                        orderNumber = orderNumber,
+                        orderType = OrderType.Type.fromType(orderType) ?: OrderType.Type.FOOD,
                         status = (OrderStateEnum.fromStatus(orderStatus)
                             ?: OrderStateEnum.SUBMITTED).resId,
                         payment = mapPaymentType(paymentType),
@@ -83,8 +85,8 @@ class GetHistoryOrderDetailsUseCase(
     }
 
     private fun mapStore(order: HistoryOrderDetails): StoreUiState {
-        val orderType = OrderType.fromType(order.order.orderType) ?: OrderType.FOOD
-        return if (orderType == OrderType.FOOD && order.store != null)
+        val orderType = OrderType.Type.fromType(order.order.orderType) ?: OrderType.Type.FOOD
+        return if (orderType == OrderType.Type.FOOD && order.store != null)
             with(order.store) {
                 StoreUiState(
                     name = fullName,
@@ -100,9 +102,9 @@ class GetHistoryOrderDetailsUseCase(
     }
 
     private fun mapAddress(order: HistoryOrderDetails): AddressUiState {
-        val orderType = OrderType.fromType(order.order.orderType) ?: OrderType.FOOD
+        val orderType = OrderType.Type.fromType(order.order.orderType) ?: OrderType.Type.FOOD
         return AddressUiState(
-            from = if (orderType in arrayOf(OrderType.FOOD, OrderType.PACKAGE)) {
+            from = if (orderType in arrayOf(OrderType.Type.FOOD, OrderType.Type.PACKAGE)) {
                 order.order.pickupGeoLocation
             } else {
                 wrapper.getString(orderType.nameResId)

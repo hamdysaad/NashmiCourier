@@ -41,6 +41,9 @@ import base.shgardi.basestructure.data_layer.Status.LOADING
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.domain.entities.OtherSideLocation
 import base.shgardi.basestructure.image_url.imageIdentityURL
+import base.shgardi.basestructure.presentation.rate.OrderType
+import base.shgardi.basestructure.presentation.rate.RateOrderBottomSheetFragment
+import base.shgardi.basestructure.presentation.rate.UnratedOrderModel
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.PolygonUtils
 import base.shgardi.basestructure.wallet.WalletVM
@@ -826,8 +829,25 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     }
 
     fun showDialogRating(order: OrderModel?) {
-
-        RateActivity.start(this, order)
+        order?.run {
+            RateOrderBottomSheetFragment.show(
+                supportFragmentManager,
+                true,
+                UnratedOrderModel(
+                    orderId = id ?: "",
+                    orderNumber = orderNumber ?: "",
+                    orderType = OrderType.Type.fromType(orderType ?: 0) ?: OrderType.Type.FOOD,
+                    raterUserType = UserType.DRIVER,
+                    user = UnratedOrderModel.User(
+                        id = buyerInfo?.id ?: "",
+                        name = buyerInfo?.fullName ?: "",
+                        userType = UserType.USER,
+                        raterUserType = UserType.DRIVER,
+                        image = buyerInfo?.profilePictureUrl
+                    )
+                )
+            )
+        }
     }
 
     fun navigateToChat(order: RunningOrdersResponse) {
