@@ -12,6 +12,7 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Guarant
 class VerifyGuaranteedActivity : BasePremiumProgramActivity<ActivityVerifyGuaranteedBinding>() {
 
 
+    var isMeetReuired = true
     override val layoutRes: Int
         get() = R.layout.activity_verify_guaranteed
 
@@ -25,7 +26,12 @@ class VerifyGuaranteedActivity : BasePremiumProgramActivity<ActivityVerifyGuaran
         binding?.activity = this
         binding?.header?.activity = this
         binding?.item = response
-
+        response?.guaranteeConfigurationItemList?.forEach {
+            if (it.meetRequired == false) {
+//                isMeetReuired = false
+                return@forEach
+            }
+        }
         showGuarantees(response?.guaranteeConfigurationItemList)
 
     }

@@ -39,6 +39,7 @@
         <entry key="app/src/main/res/drawable/curved_white_border_platinum.xml" value="0.1535" />
         <entry key="app/src/main/res/drawable/curved_yellow_bg.xml" value="0.23854166666666668" />
         <entry key="app/src/main/res/drawable/custom_selector_button_yellow.xml" value="0.35185185185185186" />
+        <entry key="app/src/main/res/drawable/daily_reward_card_corner.xml" value="0.1635" />
         <entry key="app/src/main/res/drawable/gainsboro_curved_borders.xml" value="0.23854166666666668" />
         <entry key="app/src/main/res/drawable/gainsboro_curved_borders_25.xml" value="0.23854166666666668" />
         <entry key="app/src/main/res/drawable/gray_border_cornered_bg.xml" value="0.18461538461538463" />
@@ -47,6 +48,7 @@
         <entry key="app/src/main/res/drawable/order_process_orange_header.xml" value="0.35333333333333333" />
         <entry key="app/src/main/res/drawable/order_process_yellow_10.xml" value="0.35333333333333333" />
         <entry key="app/src/main/res/drawable/placeholder_order_image.xml" value="0.35333333333333333" />
+        <entry key="app/src/main/res/drawable/reward_progress_back.xml" value="0.1845" />
         <entry key="app/src/main/res/drawable/rounded_grey.xml" value="0.1845" />
         <entry key="app/src/main/res/drawable/stroke_orange_10.xml" value="0.35333333333333333" />
         <entry key="app/src/main/res/drawable/stroke_white.xml" value="0.3490740740740741" />

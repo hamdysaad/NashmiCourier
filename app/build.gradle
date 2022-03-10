@@ -18,13 +18,11 @@ android {
         applicationId "com.mnasat.nashmi.courier"
         minSdkVersion 21
         targetSdkVersion 30
-        versionCode  22
-        versionName  "2.55"
+        versionCode  30
+        versionName  "2.57"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-
         resConfigs "en", "ar"
-
     }
 
 
@@ -104,8 +102,8 @@ dependencies {
     implementation 'androidx.constraintlayout:constraintlayout:2.1.0'
     implementation 'androidx.legacy:legacy-support-v4:1.0.0'
     implementation 'com.google.android.gms:play-services-maps:17.0.1'
-    implementation 'com.android.support:appcompat-v7:28.0.0'
-    implementation 'com.android.support.constraint:constraint-layout:2.0.4'
+//    implementation 'com.android.support:appcompat-v7:28.0.0'
+//    implementation 'com.android.support.constraint:constraint-layout:2.0.4'
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test:runner:1.4.0'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.4.0'
@@ -306,7 +304,7 @@ dependencies {
     implementation 'com.jakewharton.timber:timber:4.7.1'
 
     //base
-    def coreModule = "com.github.Shgardi:ShgardiBase:5.6.21"
+    def coreModule = "com.github.Shgardi:ShgardiBase:5.6.25"
     implementation "$coreModule"
 
     //multidex
@@ -340,6 +338,13 @@ dependencies {
 
     //viewpager2
     implementation("com.google.android.material:material:1.1.0-beta01")
+
+    //// data store
+   // implementation "androidx.datastore:datastore:1.0.0"
+    implementation "androidx.datastore:datastore-preferences:1.0.0"
+    implementation "androidx.datastore:datastore-core:1.0.0"
+    implementation("androidx.datastore:datastore:1.0.0")
+
 
 }
 

@@ -50,12 +50,13 @@ object DateUtils {
 //    + ", " + dateDay
     }
 
+
     fun String.toTimeDate(): String {
         val splitDateArr = this.split("+")
         val dateDay = extractDate(splitDateArr[0])
         return convertDateToHour(splitDateArr[0]) + ", " + dateDay
     }
-
+    // time only
     fun String.toTime(): String {
         val splitDateArr = this.split("+")
         return convertDateToHour(splitDateArr[0])
@@ -92,7 +93,19 @@ object DateUtils {
         var spf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale("en"))
         spf.timeZone = TimeZone.getTimeZone("UTC")
         val newDate = spf.parse(date)
-        spf = SimpleDateFormat("MMM dd , yyyy", Locale("en"))
+        spf = SimpleDateFormat("MMM dd , yyyy HH:mm", Locale("en"))
+        spf.timeZone = TimeZone.getDefault()
+        date = spf.format(newDate)
+        return date
+    }
+
+    fun convertDateWithDayMonth(currentDate: String): String {
+        var date = currentDate
+        var spf =
+            SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale("en"))
+        spf.timeZone = TimeZone.getTimeZone("UTC")
+        val newDate = spf.parse(date)
+        spf = SimpleDateFormat("dd MMM", Locale(getAppLanguage().substring(0, 2)))
         spf.timeZone = TimeZone.getDefault()
         date = spf.format(newDate)
         return date
@@ -283,13 +296,13 @@ object DateUtils {
         val elapsedSeconds: Long = different / secondsInMilli
 
         return if (elapsedDays > 0)
-            "$elapsedDays${context.getString(R.string._day)} :  $elapsedHours${context.getString(R.string._hour)} : $elapsedMinutes${
+            "$elapsedDays${context.getString(R.string._day)} : $elapsedHours${context.getString(R.string._hour)} : $elapsedMinutes${
                 context.getString(
                     R.string._mints
                 )
             } "
         else if (elapsedHours > 0)
-            "$elapsedHours${context.getString(R.string._hour)}  : $elapsedMinutes${
+            "$elapsedHours${context.getString(R.string._hour)} : $elapsedMinutes${
                 context.getString(
                     R.string._mints
                 )
@@ -297,6 +310,14 @@ object DateUtils {
         else
             "$elapsedMinutes${context.getString(R.string._mints)}"
 
+    }
+
+    //date only
+    fun String.toLocalizedDate(): String {
+        val dateStr = this.split("T").first().toString()
+        val date = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).parse(dateStr)
+        val dateFormat = SimpleDateFormat("dd-MM-yyyy", Locale.getDefault())
+        return dateFormat.format(date)
     }
 
 

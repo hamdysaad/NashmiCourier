@@ -5,6 +5,9 @@
     <color name="colorAccent">#faaf3b</color>
     <color name="white">#ffffff</color>
     <color name="black">#000000</color>
+    <color name="ruddy_pink">#80E88E8E</color>
+    <color name="Shamrock">#BFF5CA5D</color>
+    <color name="Platinum_e6">#e6e6e6</color>
     <color name="transparent_black_header">#E6000000</color>
     <color name="trolleygrey">#7f7f7f</color>
     <color name="junglegreen">#303030</color>
@@ -140,5 +143,9 @@
     <color name="manatee_premium">#9f9f9f</color>
     <color name="isabelline2">#ebebeb</color>
 
+  <color name="colorDavyGrey">#ff5d5d5d</color>
+  <color name="colorAshGrey">#ffb2b2b2</color>
+  <color name="colorDarkGrey">#ffafafaf</color>
+  <color name="colorMediumJungleGreen">#ff242a38</color>
 </resources>
 

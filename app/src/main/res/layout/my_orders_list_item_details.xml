@@ -19,6 +19,7 @@
         android:layout_marginEnd="13dp"
         app:cardCornerRadius="10dp"
         app:cardElevation="4dp"
+        android:layoutDirection="locale"
         app:cardUseCompatPadding="true">
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -56,6 +57,7 @@
                 android:layout_marginEnd="6dp"
                 android:ellipsize="end"
                 android:maxLines="1"
+                android:textAlignment="viewStart"
                 android:text="@{dataUiState.id}"
                 android:textAppearance="@style/TextAppearance.AppCompat.Small"
                 android:textColor="@color/liver"
@@ -125,26 +127,41 @@
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/tvPickUp"
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:layout_marginEnd="20dp"
                 android:layout_marginBottom="8dp"
                 android:ellipsize="end"
                 android:maxLines="1"
+                android:text="@string/from"
+                android:textAlignment="viewStart"
+                android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                app:layout_constraintBottom_toBottomOf="@+id/imageView10"
+                app:layout_constraintStart_toEndOf="@+id/imageView10"
+                app:layout_constraintTop_toTopOf="@+id/imageView10" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvPickUpValue"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="20dp"
+                android:ellipsize="end"
+                android:maxLines="1"
                 android:text="@{dataUiState.pickUpDetails}"
                 android:textAlignment="viewStart"
-                app:layout_constraintBottom_toBottomOf="@+id/imageView10"
+                android:textAppearance="@style/TextAppearance.AppCompat.Small"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@+id/imageView10"
-                app:layout_constraintTop_toTopOf="@+id/imageView10"
+                app:layout_constraintStart_toStartOf="@+id/tvPickUp"
+                app:layout_constraintTop_toBottomOf="@+id/tvPickUp"
                 tools:text="ماكدونالدز الرياض" />
 
             <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/ic_line_dashed"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="0dp"
                 android:background="@drawable/line_dash"
+                app:layout_constraintBottom_toTopOf="@id/tvDistination"
                 app:layout_constraintEnd_toEndOf="@+id/imageView10"
                 app:layout_constraintStart_toStartOf="@id/imageView10"
                 app:layout_constraintTop_toBottomOf="@id/imageView10" />
@@ -155,24 +172,37 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
                 android:src="@drawable/oval_dark"
+                app:layout_constraintBottom_toBottomOf="@id/tvDistination"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/ic_line_dashed" />
+                app:layout_constraintTop_toTopOf="@+id/tvDistination" />
 
             <TextView
                 android:id="@+id/tvDistination"
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="8dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/to"
+                android:textAlignment="viewStart"
+                android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                app:layout_constraintStart_toEndOf="@+id/imageView11"
+                app:layout_constraintTop_toBottomOf="@+id/tvPickUpValue" />
+
+            <TextView
+                android:id="@+id/tvDistinationValue"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:text="@{dataUiState.dropOffDetails}"
                 android:textAlignment="viewStart"
-                app:layout_constraintBottom_toBottomOf="@+id/imageView11"
-                app:layout_constraintEnd_toEndOf="@+id/tvPickUp"
-                app:layout_constraintStart_toEndOf="@+id/imageView11"
-                app:layout_constraintTop_toTopOf="@+id/imageView11"
-                tools:text="البيت" />
+                app:layout_constraintEnd_toEndOf="@+id/tvPickUpValue"
+                app:layout_constraintStart_toStartOf="@id/tvDistination"
+                app:layout_constraintTop_toBottomOf="@+id/tvDistination" />
 
             <Button
                 android:id="@+id/btnReOrder"
@@ -190,7 +220,7 @@
                 android:visibility="gone"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tvDistination" />
+                app:layout_constraintTop_toBottomOf="@+id/tvDistinationValue" />
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="0dp"
@@ -200,7 +230,7 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tvDistination">
+                app:layout_constraintTop_toBottomOf="@+id/tvDistinationValue">
 
                 <androidx.constraintlayout.widget.Guideline
                     android:id="@+id/guideline"

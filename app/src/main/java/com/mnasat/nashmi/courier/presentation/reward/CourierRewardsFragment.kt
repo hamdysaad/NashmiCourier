@@ -57,7 +57,7 @@ class CourierRewardsFragment : CourierBaseBackFragment<FragmentCourierRewardBind
         if (data?.isEmpty() == true)
             binding.noRewards.isVisible = true
         else
-            data?.let { rewardsAdapter?.updateData(it) }
+            data?.let { rewardsAdapter?.differ?.submitList(it) }
     }
 
     override val title: String?

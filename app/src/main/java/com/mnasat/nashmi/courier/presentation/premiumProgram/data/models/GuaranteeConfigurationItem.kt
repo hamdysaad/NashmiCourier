@@ -48,4 +48,15 @@ data class GuaranteeConfigurationItem(
         }
 
     fun getUiStr() = "- ".plus(name?.getLocalizedName())
+
+    fun isMeetRequired(): Boolean? {
+//        var isMeetRequired = true
+//        guaranteeConfigurationItemList?.forEach {
+//            if (it.meetRequired == false) {
+//                isMeetRequired = false
+//                return@forEach
+//            }
+//        }
+        return meetRequired
+    }
 }

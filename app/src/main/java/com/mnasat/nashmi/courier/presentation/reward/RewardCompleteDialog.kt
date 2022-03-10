@@ -8,7 +8,7 @@ import android.view.Gravity
 import android.view.ViewGroup
 import android.view.Window
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItem
+import com.mnasat.nashmi.courier.presentation.completeprofile.NationalIdAvailabilityDialog
 import com.mnasat.nashmi.courier.presentation.models.rewards.CourierRewardItemUiState
 import kotlinx.android.synthetic.main.dialog_reward_complete.*
 
@@ -16,15 +16,18 @@ object RewardCompleteDialog {
 
     var dialog: Dialog? = null
 
-    fun showDialog(context: Context, courierRewardItem: CourierRewardItemUiState?) {
+
+    fun showDialog(context: Context, courierRewardItemUiState: CourierRewardItemUiState) {
 
         try {
             if(dialog == null){
                 dialog = Dialog(context)
                 dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
                 dialog?.setContentView(R.layout.dialog_reward_complete)
+                dialog?.setCancelable(false)
 
                 dialog?.btnConfirm?.setOnClickListener {
+                    courierRewardItemUiState.showAchievedRewardPopup = false
                     dialog?.dismiss()
                 }
 
