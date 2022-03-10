@@ -30,4 +30,5 @@ class GetCourierRewardsUseCase(
                 )
             )
         }.flowOn(dispatcher)
+
 }
