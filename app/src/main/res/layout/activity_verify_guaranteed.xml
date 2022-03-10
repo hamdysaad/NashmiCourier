@@ -13,7 +13,7 @@
 
         <variable
             name="item"
-            type="com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.GuaranteeConfigurationResponse" />
+            type="com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.GuaranteeConfigurationResponse" />
     </data>
 
 
@@ -61,7 +61,7 @@
                     android:textColor="@color/white"
                     android:textSize="@dimen/_13sdp"
                     android:theme="@style/Theme.MaterialComponents.Light.NoActionBar"
-                    android:visibility="@{item.isMeetRequired() == false? View.VISIBLE: View.GONE}"
+                    android:visibility="@{activity.isMeetReuired == false? View.VISIBLE: View.GONE}"
                     app:backgroundTint="@color/manatee_premium"
                     app:cornerRadius="@dimen/_8sdp" />
 
@@ -81,7 +81,7 @@
                     android:textColor="@color/white"
                     android:textSize="@dimen/_16sdp"
                     android:theme="@style/Theme.MaterialComponents.Light.NoActionBar"
-                    android:visibility="@{item.isMeetRequired() == true? View.VISIBLE: View.GONE}"
+                    android:visibility="@{activity.isMeetReuired == true? View.VISIBLE: View.GONE}"
                     app:backgroundTint="@color/outrageous_orange"
                     app:cornerRadius="@dimen/_8sdp" />
             </LinearLayout>
