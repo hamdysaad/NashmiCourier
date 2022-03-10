@@ -3,6 +3,7 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
+<<<<<<< HEAD
         <entry key="..\:/android_projects/Nashmi-courier-android/app/src/main/res/layout/item_reward_segment.xml" value="0.14427083333333332" />
         <entry key="app/src/main/res/drawable/bg_border_courier.xml" value="0.2495" />
         <entry key="app/src/main/res/drawable/bottom_corner_gray.xml" value="0.2495" />
@@ -24,6 +25,9 @@
         <entry key="app/src/main/res/layout/main_reward_item.xml" value="0.5" />
         <entry key="app/src/main/res/layout/my_orders_list_item_details.xml" value="0.34322916666666664" />
         <entry key="app/src/main/res/layout/reward_item.xml" value="0.33" />
+=======
+        <entry key="..\:/android projects/Nashmi-courier-android/app/src/main/res/layout/main_reward_item.xml" value="0.17760416666666667" />
+>>>>>>> 1f7994c03c32641a14a9ead0452eeeca474d41b4
       </map>
     </option>
   </component>

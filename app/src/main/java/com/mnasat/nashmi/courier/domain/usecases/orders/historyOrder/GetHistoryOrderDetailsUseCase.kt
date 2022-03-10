@@ -1,0 +1,196 @@
+package com.mnasat.nashmi.courier.domain.usecases.orders.historyOrder
+
+import base.shgardi.basestructure.data_layer.Resource
+import base.shgardi.basestructure.data_layer.wrappers.resourceswrapper.ResourcesWrapper
+import base.shgardi.basestructure.image_url.imageIdentityURL
+import base.shgardi.basestructure.image_url.imageOrderingURL
+import base.shgardi.basestructure.online_payment.PaymentTypeEnum
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.data.models.responses.HistoryOrderDetails
+import com.mnasat.nashmi.courier.data.repositories.orders.OrdersRepository
+import com.mnasat.nashmi.courier.presentation.invoiceorder.historyorderdetails.*
+import com.mnasat.nashmi.courier.presentation.models.ItemDetailsModel
+import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTime
+import com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum
+import com.mnasat.nashmi.courier.presentation.utiles.OrderType
+import com.mnasat.nashmi.courier.presentation.utiles.handleImageUrl
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
+import java.lang.reflect.Type
+import java.text.SimpleDateFormat
+import java.util.*
+import kotlin.math.roundToInt
+
+
+class GetHistoryOrderDetailsUseCase(
+    private val ordersRepository: OrdersRepository,
+    private val wrapper: ResourcesWrapper,
+    private val dispatcher: CoroutineDispatcher = Dispatchers.IO
+) {
+
+    suspend operator fun invoke(orderId: String): Flow<Resource<OrderUiState>> {
+        return ordersRepository.getHistoryOrderDetails(orderId).map {
+            it.map { order ->
+                with(order.order) {
+                    OrderUiState(
+                        orderType = OrderType.fromType(orderType) ?: OrderType.FOOD,
+                        status = (OrderStateEnum.fromStatus(orderStatus)
+                            ?: OrderStateEnum.SUBMITTED).resId,
+                        payment = mapPaymentType(paymentType),
+                        date = parseDate(date),
+                        time = date.toTime(),
+                        address = mapAddress(order),
+                        invoice = InvoiceUiState(
+                            invoiceImage = invoiceImageURL?.let { url -> imageOrderingURL.plus(url) },
+                            totalInvoice = finalTotal.roundToInt(),
+                            orderPrice = price.roundToInt(),
+                            deliveryFees = deliveryFee.roundToInt(),
+                            tips = extraFee.roundToInt()
+                        ),
+                        user = with(order.user) {
+                            UserUiState(
+                                id = id,
+                                name = fullName,
+                                image = profilePictureURL?.let { url -> imageIdentityURL.plus(url) },
+                                rate = order.orderRate?.orderUserRate?.toFloat() ?: 0F,
+                                isRated = order.orderRate?.orderUserRate != null
+                            )
+                        },
+                        store = mapStore(order),
+                        products = with(order.order) {
+                            items.map { item ->
+                                val details =
+                                    item.itemDetail?.let { parseItemDetails(item.itemDetail) }
+                                ProductUiState(
+                                    id = item.id,
+                                    name = item.name,
+                                    image = handleImageUrl(item.imageURL),
+                                    quantity = item.quantity,
+                                    totalPrice = details?.price?.roundToInt() ?: 0,
+                                    description = getDescriptionFromDetails(details) ?: ""
+                                )
+                            }
+                        }
+                    )
+                }
+            }
+        }.flowOn(dispatcher)
+    }
+
+    private fun mapStore(order: HistoryOrderDetails): StoreUiState {
+        val orderType = OrderType.fromType(order.order.orderType) ?: OrderType.FOOD
+        return if (orderType == OrderType.FOOD && order.store != null)
+            with(order.store) {
+                StoreUiState(
+                    name = fullName,
+                    rate = rate.toString(),
+                    image = profilePictureURL?.let { url -> imageIdentityURL.plus(url) }
+                )
+            }
+        else StoreUiState(
+            name = wrapper.getString(orderType.nameResId),
+            isRealStore = false
+        )
+
+    }
+
+    private fun mapAddress(order: HistoryOrderDetails): AddressUiState {
+        val orderType = OrderType.fromType(order.order.orderType) ?: OrderType.FOOD
+        return AddressUiState(
+            from = if (orderType in arrayOf(OrderType.FOOD, OrderType.PACKAGE)) {
+                order.order.pickupGeoLocation
+            } else {
+                wrapper.getString(orderType.nameResId)
+            },
+            to = order.order.dropOffGeoLocation
+        )
+    }
+
+    private fun getDescriptionFromDetails(detailsModel: ItemDetailsModel?): String? {
+        return detailsModel?.let { details ->
+            var result = ""
+
+            //Attach note, then new line
+            details.note?.let { result = result.plus(it).plus("\n") }
+
+            //calculate additions as strings separated by commas
+            val additionsResult = if (!details.additions.isNullOrEmpty()) {
+                var additions = ""
+                details.additions!!.forEach {
+                    additions += it.localizedName?.getName()?.plus(",")
+                }
+                additions.drop(1)
+            } else null
+
+            //Then if there is any additions, add them to details result then attach new line.
+            if (!additionsResult.isNullOrEmpty()) {
+                result = result.plus(additionsResult).plus("\n")
+            }
+
+
+            //calculate options as strings separated by commas
+            val optionsResult = if (!details.options.isNullOrEmpty()) {
+                var options = ""
+                details.options!!.forEach {
+                    options += it.localizedName?.getName()?.plus(",")
+                }
+                options.drop(1)
+            } else null
+            //Then if there is any options, add them to details result then attach new line.
+            if (!optionsResult.isNullOrEmpty()) {
+                result = result.plus(optionsResult).plus("\n")
+            }
+
+
+            //calculate removes as strings separated by commas
+            val removedResult = if (!details.removes.isNullOrEmpty()) {
+                var removes = ""
+                details.removes!!.forEach {
+                    removes += it.localizedName?.getName()?.plus(",")
+                }
+                removes.drop(1)
+            } else null
+
+            //Then if there is any removes, add them to details result.
+            if (!removedResult.isNullOrEmpty()) {
+                result = result.plus(removedResult)
+            }
+
+            //trim any over lines
+            result.trim()
+        }
+    }
+
+
+    private fun mapPaymentType(type: Int): Int {
+        val paymentType = (PaymentTypeEnum.values().associateBy(PaymentTypeEnum::value)[type]
+            ?: PaymentTypeEnum.Cash)
+
+        return if (paymentType == PaymentTypeEnum.Cash) {
+            R.string.paid_with_cash2
+        } else R.string.electronic
+
+    }
+
+    private fun parseItemDetails(itemDetail: String): ItemDetailsModel? {
+        val type: Type = object : TypeToken<ItemDetailsModel>() {}.type
+        return try {
+            Gson().fromJson(itemDetail, type)
+        } catch (e: Exception) {
+            ItemDetailsModel()
+        }
+    }
+
+
+    private fun parseDate(serverDate: String): String {
+        val dateStr = serverDate.split("T").first().toString()
+        val date = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).parse(dateStr)
+        val dateFormat = SimpleDateFormat("dd MMM yyyy", Locale.getDefault())
+        return dateFormat.format(date)
+    }
+}

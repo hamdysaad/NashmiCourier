@@ -22,8 +22,10 @@ object RewardFoundDialog {
                 dialog = Dialog(context)
                 dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
                 dialog?.setContentView(R.layout.dialog_reward_found)
+                dialog?.setCancelable(false)
 
                 dialog?.btnConfirm?.setOnClickListener {
+                    rewardItem?.showAchievedRewardPopup = false
                     dialog?.dismiss()
                 }
 

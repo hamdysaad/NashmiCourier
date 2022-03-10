@@ -5,8 +5,6 @@ import androidx.paging.PagingConfig
 import com.mnasat.nashmi.courier.data.orders.OrdersRepository
 import com.mnasat.nashmi.courier.domain.AbstractPagingSource
 import com.mnasat.nashmi.courier.presentation.orders.orders_history.ui_state.DataOrderHistoryItemUiState
-import com.mnasat.nashmi.courier.presentation.orders.orders_history.ui_state.DateOrderHistoryItemUiState
-import com.mnasat.nashmi.courier.presentation.orders.orders_history.ui_state.EmptyOrderHistoryItemUiState
 import com.mnasat.nashmi.courier.presentation.orders.orders_history.ui_state.OrderHistoryItemUiState
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -31,18 +29,18 @@ class GetOrderHistoryUseCase(private val repoistory: OrdersRepository) {
                         val response = repoistory.getOrdersHistory(PageIndex, PageSize)
                         val items = mutableListOf<OrderHistoryItemUiState>()
                         val data = response.data
-                        if (data.isNullOrEmpty() && PageIndex == 1) {
-                            items.add(EmptyOrderHistoryItemUiState())
-                            return items
-                        }
+//                        if (data.isNullOrEmpty() && PageIndex == 1) {
+//                            items.add(EmptyOrderHistoryItemUiState())
+//                            return items
+//                        }
 
                         //group by date
                         data?.groupBy { it.createdAt }
                             ?.forEach {
 
                                 //Add Date item
-                                it.key?.let { it1 -> DateOrderHistoryItemUiState(it1) }
-                                    ?.let { it2 -> items.add(it2) }
+//                                it.key?.let { it1 -> DateOrderHistoryItemUiState(it1) }
+//                                    ?.let { it2 -> items.add(it2) }
 
                                 //add items
                                 items.addAll(it.value.map { DataOrderHistoryItemUiState(it) })

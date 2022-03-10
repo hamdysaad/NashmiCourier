@@ -10,7 +10,6 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
-import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Resource
@@ -290,12 +289,11 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         binding.rewardItem.mainContainer.rc_segment.adapter = segmentRewardAdapter
 //        // check popup
         if (courierRewardItemUiState.showAchievedRewardPopup == true) {
-            RewardCompleteDialog.showDialog(requireContext())
-            courierRewardItemUiState.showAchievedRewardPopup = false
+            RewardCompleteDialog.showDialog(requireContext(), courierRewardItemUiState)
         }
         if (courierRewardItemUiState.showNewRewardPopup == true) {
             RewardFoundDialog.showDialog(requireContext(), courierRewardItemUiState)
-            courierRewardItemUiState.showNewRewardPopup = false
+           // courierRewardItemUiState.showNewRewardPopup = false
         }
     }
 

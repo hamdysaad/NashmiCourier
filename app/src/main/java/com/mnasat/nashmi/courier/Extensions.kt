@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier
 
+import android.view.View
 import timber.log.Timber
 import java.util.*
 
@@ -162,4 +163,20 @@ fun isHasDecimal(n: String) : Boolean {
 //        Timber.e("factor10 n : $n , it : $it")
 //        it
 //    }
+}
+
+fun View.visible() {
+    visibility = View.VISIBLE
+}
+
+fun View.invisible() {
+    visibility = View.INVISIBLE
+}
+
+fun View.gone() {
+    visibility = View.GONE
+}
+
+infix fun View.visibleIf(boolean: Boolean) {
+    visibility = if (boolean) View.VISIBLE else View.GONE
 }

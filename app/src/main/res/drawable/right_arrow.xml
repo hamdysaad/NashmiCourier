@@ -9,6 +9,6 @@
       android:strokeLineJoin="round"
       android:strokeWidth="1.5"
       android:fillColor="#00000000"
-      android:strokeColor="#d6d6d6"
+      android:strokeColor="@color/yellow_orange"
       android:strokeLineCap="round"/>
 </vector>

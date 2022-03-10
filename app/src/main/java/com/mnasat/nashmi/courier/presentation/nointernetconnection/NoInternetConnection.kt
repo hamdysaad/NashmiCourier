@@ -58,7 +58,7 @@ class NoInternetConnection : BaseActivity() ,View.OnClickListener{
 
 
     override fun onBackPressed() {
-//        super.onBackPressed()
+        super.onBackPressed()
         Log.d(TAG,"onBackPressed")
     }
 

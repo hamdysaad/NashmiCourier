@@ -45,10 +45,7 @@ class MyOrdersRecyclerAdapter(var mContext: Context, var mListener: OnOrderListe
     }
 
     override fun onBindViewHolder(holder: MyOrdersViewHolder, position: Int) {
-        holder.bindItem(getItem(position), position)
-        holder.itemView.setOnClickListener {
-            getItem(position)?.let { it1 -> mListener.onMyOrderItemClick(it1) }
-        }
+        holder.bindItem(getItem(position), position , mListener)
     }
 
 
@@ -56,8 +53,8 @@ class MyOrdersRecyclerAdapter(var mContext: Context, var mListener: OnOrderListe
         val context = itemView.context
         private lateinit var order: OrderItem
 
-        fun bindItem(item: OrderHistoryItemUiState?, position: Int) {
-            item?.bind(itemView, position, context)
+        fun bindItem(item: OrderHistoryItemUiState?, position: Int, mListener: OnOrderListener) {
+            item?.bind(itemView, position, context , mListener)
 
         }
     }

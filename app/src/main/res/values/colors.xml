@@ -11,6 +11,7 @@
   <color name="paynegrey">#535d7e</color>
   <color name="liver">#4a4a4a</color>
   <color name="platinum">#e1e1e1</color>
+  <color name="shamrock">#5fc394</color>
   <color name="outer_space">#4a4a4a</color>
   <color name="outer_space_2">#464646</color>
   <color name="davy_grey">#5c5c5c</color>
@@ -140,5 +141,9 @@
   <color name="Shamrock">#BFF5CA5D</color>
   <color name="Platinum_e6">#e6e6e6</color>
 
+  <color name="colorDavyGrey">#ff5d5d5d</color>
+  <color name="colorAshGrey">#ffb2b2b2</color>
+  <color name="colorDarkGrey">#ffafafaf</color>
+  <color name="colorMediumJungleGreen">#ff242a38</color>
 </resources>
 

@@ -18,6 +18,10 @@
     <string name="email">البريد الالكتروني</string>
     <string name="male">ذكر</string>
     <string name="female">انثي</string>
+    <string name="government">Government</string>
+    <string name="city">City</string>
+    <string name="zone">Zone</string>
+    <string name="guaranteed_amount">Guaranteed amount</string>
     <string name="skip_now">تخطي الان</string>
     <string name="skip">تخطي</string>
     <string name="need_open_location">نحتاج لتفعيل مكانك لكي تتمكن من مشاهدة المتاجر القريبة منك</string>
@@ -163,6 +167,8 @@
     <string name="order_delivering">في الطريق</string>
     <string name="order_delivered">تم التوصيل</string>
     <string name="order_cancelled">تم الإلغاء</string>
+    <string name="order_assigned">Assigned</string>
+    <string name="order_no_driver_found">لا يوجد سواق</string>
     <string name="order_cancelled_by_system">لا يوجد شقردى</string>
     <string name="order_cancelled_by_support">اغلق بواسطة الدعم الفني</string>
     <string name="notes">ملاحظات</string>
@@ -561,6 +567,8 @@
     <string name="app_language">لغة التطبيق</string>
     <string name="_package">شحنة</string>
     <string name="shgardi_partner_txt">شريك شقردي </string>
+    <string name="seconds_to_accept">ثانية لاستلام الطلب</string>
+
     <string name="welcome_reward_popup">" اهلا بك في برنامج مكافآت شقردي"</string>
     <string name="rewards">المكافآت</string>
     <string name="more_info">تفاصيل </string>
@@ -586,14 +594,41 @@
     <string name="wallet_range">الرجاء إدخال قيمة المبلغ بين %1$s إلى  %2$s ريال سعودي</string>
     <string name="pouch">شنطة شقردي</string>
     <string name="apply">قدم هنا</string>
+    <string name="apply_">قدم</string>
     <string name="apply_pouch">تقدم لطلب الحقيبه</string>
     <string name="no_reward_found">لا يوجد اي مكافأت لديك</string>
     <string name="wallet_charge_hint">أو أدخل قيمة جديدة </string>
     <string name="achieved_money">حققت</string>
     <string name="active_rewards">المكافأة النشطة</string>
     <string name="previous_reward">المكافأة السابقة</string>
+    <string name="time">الوقت</string>
+    <string name="payment">الدفع</string>
     <string name="your_rate">تقيمك</string>
     <string name="no_rate">لا يوجد تقيم</string>
+    <string name="shgardi_driver">كابتن شقردي</string>
+    <string name="driver_rate">تقييمك</string>
+    <string name="delivery_address">عنوان التوصيل</string>
+    <string name="shgardi_user">اسم العميل</string>
+
     <string name="unread_inbox_message_format">لديك %1$d رسالة جديدة</string>
     <string name="slash">/</string>
+    <string name="premium_program">Premium Program</string>
+    <string name="minimum_hours">Minimum Hours</string>
+    <string name="maximum_hours">Maximum Hours</string>
+
+    <string name="label_view_scanned_invoice"> صورة الفاتورة</string>
+    <string name="label_total_invoice">الفاتورة</string>
+    <string name="label_total_order_price">سعر الطلب</string>
+    <string name="label_delivery_fee">قيمة التوصيل</string>
+    <string name="label_shgardi_tips">الاكرميات</string>
+
+    <string name="order_type_food_string_value">مطعم</string>
+    <string name="order_type_normal_string_value">خدمة</string>
+    <string name="order_type_supermarket_string_value">بقالة</string>
+    <string name="order_type_pharmacy_string_value">صيدلية</string>
+    <string name="order_type_package_string_value">ارسل غرض</string>
+    <string name="order_type_serve_string_value">فزعة</string>
+    <string name="order_type_anything_string_value">اي غرض</string>
+
+
 </resources>
