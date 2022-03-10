@@ -1,8 +1,8 @@
 package com.mnasat.nashmi.courier.presentation.premiumProgram
 
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.PremiumProgramState
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.ApplyShiftBody
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.ApplyShiftBodyItem
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.PremiumProgramState
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ApplyShiftBody
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ApplyShiftBodyItem
 
 fun PremiumProgramState.toBody(): ApplyShiftBody {
     val shift = ApplyShiftBodyItem().apply {

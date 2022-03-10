@@ -1,6 +1,8 @@
 package com.mnasat.nashmi.courier.presentation.premiumProgram.apply
 
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.*
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.City
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.Government
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Zone
 
 interface ApplyActivityListener {
 

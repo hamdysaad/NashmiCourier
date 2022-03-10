@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.presentation.premiumProgram.model
+package com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto
 
 import com.mnasat.nashmi.courier.presentation.utiles.ARABIC_SAUDIA
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage

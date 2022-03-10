@@ -1,13 +1,8 @@
-package com.mnasat.nashmi.courier.presentation.premiumProgram.model
+package com.mnasat.nashmi.courier.presentation.premiumProgram.data.models
 
 import android.content.Context
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.data.remote.configrations.AppBaseResponse
-
-
-class GetZonesResponse(
-    val response: List<Zone>
-) : AppBaseResponse()
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.BaseRegion
 
 class Zone : BaseRegion() {
     override val titleRes: Int
@@ -27,4 +22,3 @@ class Zone : BaseRegion() {
     }
 
 }
-

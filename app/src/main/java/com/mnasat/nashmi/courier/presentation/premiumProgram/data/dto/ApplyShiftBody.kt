@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.presentation.premiumProgram.model
+package com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto
 
 
 class ApplyShiftBody : ArrayList<ApplyShiftBodyItem>()

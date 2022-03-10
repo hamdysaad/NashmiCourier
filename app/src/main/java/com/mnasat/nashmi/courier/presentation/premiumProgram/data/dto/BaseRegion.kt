@@ -1,9 +1,6 @@
-package com.mnasat.nashmi.courier.presentation.premiumProgram.model
+package com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto
 
-import android.content.Context
 import com.mnasat.nashmi.courier.presentation.premiumProgram.adapter.ItemSelection
-import com.mnasat.nashmi.courier.presentation.utiles.ARABIC_SAUDIA
-import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 
 abstract class BaseRegion(
     val id: Int? = 0,

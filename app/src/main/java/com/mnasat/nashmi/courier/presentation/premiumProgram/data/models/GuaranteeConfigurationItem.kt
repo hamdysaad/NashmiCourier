@@ -7,9 +7,8 @@ import androidx.core.content.ContextCompat
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import com.google.gson.annotations.SerializedName
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.GuaranteeConfigurationType
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.Name
-import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.GuaranteeConfigurationType
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.Name
 
 data class GuaranteeConfigurationItem(
     @SerializedName("description")

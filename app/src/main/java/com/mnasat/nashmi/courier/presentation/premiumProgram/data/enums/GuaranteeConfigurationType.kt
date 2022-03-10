@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.presentation.premiumProgram.data
+package com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums
 
 import com.mnasat.nashmi.courier.R
 

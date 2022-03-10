@@ -5,8 +5,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.*
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Zone
 import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.PremiumProgramRepo
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.*
 import kotlinx.coroutines.launch
 
 class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {

@@ -5,10 +5,9 @@ import base.shgardi.basestructure.data_layer.ErrorString
 import base.shgardi.basestructure.data_layer.Resource
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.data.remote.BaseRepository
-import com.mnasat.nashmi.courier.domain.models.responses.GetGeneralConfigurationResponse
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.*
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.GuaranteeConfigurationResponse
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.GetGovernmentResponse
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.*
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.GetGovernmentResponse
 import kotlin.coroutines.resume
 import kotlin.coroutines.suspendCoroutine
 
