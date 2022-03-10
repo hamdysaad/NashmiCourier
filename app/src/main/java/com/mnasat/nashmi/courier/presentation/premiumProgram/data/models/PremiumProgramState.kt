@@ -1,11 +1,10 @@
-package com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto
+package com.mnasat.nashmi.courier.presentation.premiumProgram.data.models
 
 import android.content.Context
 import android.graphics.drawable.Drawable
 import androidx.core.content.ContextCompat
 import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Zone
 
 class PremiumProgramState {
     var government: BaseRegion? = null

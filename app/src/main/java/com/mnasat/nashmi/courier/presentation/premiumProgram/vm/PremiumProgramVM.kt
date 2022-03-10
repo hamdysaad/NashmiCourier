@@ -6,6 +6,9 @@ import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.*
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.City
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Government
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.GuaranteeShift
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Zone
 import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.PremiumProgramRepo
 import kotlinx.coroutines.launch
