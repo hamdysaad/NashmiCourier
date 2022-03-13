@@ -47,8 +47,13 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
     }
 
     private fun getPremiumPolygon() {
-        premiumProgramVM.getZoneDetails {
-
+        premiumProgramVM.getZoneDetails { zoneDetails ->
+            zoneDetails.forEach { zoneDetail ->
+                zoneDetail.polygon?.geometry?.coordinates?.forEach {
+                    val list = it.map { point -> ShgardiLatLng(point[0], point[1]) }.toMutableList()
+                    map?.addPolyline(list)
+                }
+            }
         }
     }
 
@@ -57,7 +62,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
             childFragmentManager.findFragmentById(R.id.fragmentMapHomeFragment) as? ShgardiMapFragment
         mapFragment?.getMapAsync(object : ShgardiOnMapReadyCallback {
             override fun onMapReady(iMyMap: IShgardiMap) {
-                if(isAdded.not()) return
+                if (isAdded.not()) return
 
                 map = iMyMap
                 map?.uiSettingsIsRotateGesturesEnabled = false
@@ -123,7 +128,10 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
 
     @SuppressLint("ClickableViewAccessibility")
     private fun addListeners() {
-        btn_detect_location.setOnClickListener { detectCurrentLocation() }
+        btn_detect_location.setOnClickListener {
+            detectCurrentLocation()
+            getPremiumPolygon()
+        }
     }
 
     private fun addObservers() {
@@ -136,9 +144,9 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
                     hideDialogLoading()
                     ordersPoints = nearestHeatPoints.data!!
                     addMarker(
-                            currentLatLng,
-                            getText(R.string.you).toString(),
-                            R.drawable.ic_shgardi_delivery
+                        currentLatLng,
+                        getText(R.string.you).toString(),
+                        R.drawable.ic_shgardi_delivery
                     )
                     drawHeatMap(ordersPoints)
                 }
@@ -146,8 +154,8 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
                     hideDialogLoading()
                     nearestHeatPoints.dataLayerError?.getMessage(context)?.let {
                         doToast(
-                                requireContext(),
-                                it
+                            requireContext(),
+                            it
                         )
                     }
                 }
