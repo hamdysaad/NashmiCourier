@@ -143,9 +143,13 @@
     <color name="manatee_premium">#9f9f9f</color>
     <color name="isabelline2">#ebebeb</color>
 
-  <color name="colorDavyGrey">#ff5d5d5d</color>
-  <color name="colorAshGrey">#ffb2b2b2</color>
-  <color name="colorDarkGrey">#ffafafaf</color>
-  <color name="colorMediumJungleGreen">#ff242a38</color>
+    <color name="colorDavyGrey">#ff5d5d5d</color>
+    <color name="colorAshGrey">#ffb2b2b2</color>
+    <color name="colorDarkGrey">#ffafafaf</color>
+    <color name="colorMediumJungleGreen">#ff242a38</color>
+    <color name="orange_yellow_light">#57F5CB5E</color>
+    <color name="orange_yellow">#C3F5CB5E</color>
+    <color name="manatee_bold">#999999</color>
+    <color name="light_coral">#fd8087</color>
 </resources>
 

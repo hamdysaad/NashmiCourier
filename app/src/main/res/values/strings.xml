@@ -612,5 +612,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="premium_program_done_content">You have been applied successfully. Our customer care will contact you as soon as possible</string>
     <string name="minimum_hours">Minimum Hours</string>
     <string name="maximum_hours">Maximum Hours</string>
+    <string name="zone_capital">Zone</string>
+
 </resources>
 

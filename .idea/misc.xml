@@ -19,9 +19,25 @@
         <entry key="..\:/Users/PC/StudioProjects/Nashmi-courier-android/app/src/main/res/layout/layout_order_controllers.xml" value="0.264" />
         <entry key="..\:/Users/PC/StudioProjects/Nashmi-courier-android/app/src/main/res/layout/layout_order_help.xml" value="0.16847826086956522" />
         <entry key="..\:/Users/PC/StudioProjects/Nashmi-courier-android/app/src/main/res/layout/order_user_info.xml" value="0.2296875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/bg_border_change_lang.xml" value="0.248" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/bg_border_courier.xml" value="0.248" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/bg_border_courier_image.xml" value="0.248" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/bg_border_merchant.xml" value="0.248" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/bg_border_rounded.xml" value="0.248" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/bg_border_rounded_status.xml" value="0.248" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/bg_border_user.xml" value="0.248" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/bg_btn_confirm.xml" value="0.248" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/bg_determined_later.xml" value="0.248" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/bg_identity_dialog.xml" value="0.248" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/bg_manatee_10.xml" value="0.248" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/bg_outrageous_orange_10.xml" value="0.248" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/bg_sharmork_10.xml" value="0.248" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/ic_error_red.xml" value="0.248" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/rounded_grey.xml" value="0.248" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/activity_premium_program_apply.xml" value="0.15" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/activity_verify_guaranteed.xml" value="0.15" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/item_premium_program.xml" value="0.15" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/item_premium_shift.xml" value="0.2421875" />
         <entry key="app/src/main/res/drawable/arrow_down_2.xml" value="0.1535" />
         <entry key="app/src/main/res/drawable/bg_border_rounded.xml" value="0.1535" />
         <entry key="app/src/main/res/drawable/bg_manatee_10.xml" value="0.1535" />

@@ -28,7 +28,7 @@ class VerifyGuaranteedActivity : BasePremiumProgramActivity<ActivityVerifyGuaran
         binding?.item = response
         response?.guaranteeConfigurationItemList?.forEach {
             if (it.meetRequired == false) {
-//                isMeetReuired = false
+                isMeetReuired = false
                 return@forEach
             }
         }
