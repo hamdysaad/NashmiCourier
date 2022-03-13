@@ -6,10 +6,7 @@ import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.*
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.City
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Government
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.GuaranteeShift
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Zone
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.*
 import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.PremiumProgramRepo
 import kotlinx.coroutines.launch
 
@@ -91,6 +88,19 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
             when (res.status) {
                 Status.SUCCESS -> {
                     callback.invoke(res.data?.response ?: 0.0)
+                }
+                Status.ERROR, Status.LOADING, Status.EMPTY -> {
+                }
+            }
+        }
+    }
+
+    fun getPremiumShifts(callback: (List<PremiumShift>) -> Unit) {
+        viewModelScope.launch {
+            val res = repo.getPremiumShifts()
+            when (res.status) {
+                Status.SUCCESS -> {
+                    callback.invoke(res.data?.response ?: emptyList())
                 }
                 Status.ERROR, Status.LOADING, Status.EMPTY -> {
                 }

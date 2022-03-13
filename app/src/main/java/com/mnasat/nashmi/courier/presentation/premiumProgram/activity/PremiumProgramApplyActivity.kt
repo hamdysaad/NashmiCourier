@@ -31,6 +31,8 @@ class PremiumProgramApplyActivity :
 
         updateUI()
 
+        vm.getPremiumShifts {  }
+
     }
 
     private fun updateUI() {
