@@ -36,8 +36,6 @@ class PremiumProgramApplyActivity :
         addObservers()
 
         vm.getPremiumShifts { }
-        vm.getZoneDetails { }
-
     }
 
     private fun addObservers() {
