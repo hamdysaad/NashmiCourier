@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
+import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.*
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.*
 import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.PremiumProgramRepo
@@ -13,6 +14,7 @@ import kotlinx.coroutines.launch
 class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
 
     val guaranteesConfigs = MutableLiveData<List<String>>()
+    val errorMsgLD = MutableLiveData<String>()
 
     fun getGovernment(callback: (List<Government>) -> Unit) {
         viewModelScope.launch {
@@ -89,7 +91,10 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
                 Status.SUCCESS -> {
                     callback.invoke(res.data?.response ?: 0.0)
                 }
-                Status.ERROR, Status.LOADING, Status.EMPTY -> {
+                Status.ERROR -> {
+                    errorMsgLD.postValue(res.data?.message ?: "")
+                }
+                Status.LOADING, Status.EMPTY -> {
                 }
             }
         }

@@ -31,9 +31,18 @@ class PremiumProgramApplyActivity :
 
         updateUI()
 
-        vm.getPremiumShifts {  }
-        vm.getZoneDetails {  }
+        addObservers()
 
+        vm.getPremiumShifts { }
+        vm.getZoneDetails { }
+
+    }
+
+    private fun addObservers() {
+        vm.errorMsgLD.observe(this) {
+            hideDialogLoading()
+            doToast(this, it)
+        }
     }
 
     private fun updateUI() {
