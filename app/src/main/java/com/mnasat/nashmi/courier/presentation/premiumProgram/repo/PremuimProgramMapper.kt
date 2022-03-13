@@ -1,8 +1,10 @@
 package com.mnasat.nashmi.courier.presentation.premiumProgram
 
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumProgramState
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ApplyShiftBody
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ApplyShiftBodyItem
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumProgramState
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumShift
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumShiftUIState
 
 fun PremiumProgramState.toBody(): ApplyShiftBody {
     val shift = ApplyShiftBodyItem().apply {
@@ -11,4 +13,16 @@ fun PremiumProgramState.toBody(): ApplyShiftBody {
         timeTo = toShift?.timeTo
     }
     return ApplyShiftBody().apply { add(shift) }
+}
+
+fun PremiumShift.toUIState(): PremiumShiftUIState {
+    val uiState = PremiumShiftUIState()
+    uiState.driverStatus = this.driverStatus
+    uiState.id = this.id
+    uiState.pologon = this.pologon
+    uiState.rejectDescription = this.rejectDescription
+    uiState.rejectName = this.rejectName
+    uiState.timeFrom = this.timeFrom
+    uiState.timeTo = this.timeTo
+    return uiState
 }
