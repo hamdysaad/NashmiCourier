@@ -304,7 +304,7 @@ dependencies {
     implementation 'com.jakewharton.timber:timber:4.7.1'
 
     //base
-    def coreModule = "com.github.Shgardi:ShgardiBase:5.6.27"
+    def coreModule = "com.github.Shgardi:ShgardiBase:5.6.28"
     implementation "$coreModule"
 
     //multidex
