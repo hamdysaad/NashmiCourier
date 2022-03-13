@@ -591,6 +591,7 @@ Ask the customer to confirm receiving the order</string>
 
 
     <string name="premium_program">Premium Program</string>
+    <string name="side_menu_label_reviews">Reviews</string>
     <string name="minimum_hours">Minimum Hours</string>
     <string name="maximum_hours">Maximum Hours</string>
     <string name="label_rate_user">Rate User</string>
