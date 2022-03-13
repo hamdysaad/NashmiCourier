@@ -613,6 +613,7 @@
     <string name="unread_inbox_message_format">لديك %1$d رسالة جديدة</string>
     <string name="slash">/</string>
     <string name="premium_program">Premium Program</string>
+    <string name="side_menu_label_reviews">الاراء</string>
     <string name="minimum_hours">Minimum Hours</string>
     <string name="maximum_hours">Maximum Hours</string>
 

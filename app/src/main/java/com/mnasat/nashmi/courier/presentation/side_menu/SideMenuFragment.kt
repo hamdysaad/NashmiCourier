@@ -6,6 +6,7 @@ import android.view.View
 import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.lifecycle.Observer
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
@@ -14,6 +15,7 @@ import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.intercom.logoutFromIntercom
 import base.shgardi.basestructure.intercom.sendTokenToServer
 import base.shgardi.basestructure.intercom.startIntercom
+import base.shgardi.basestructure.presentation.reviews.UserReviewsActivity
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentSideMenuBinding
 import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
@@ -66,6 +68,23 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         initMenuItems()
         initProfile()
         badgeVisibility()
+        setReviewsConfigurations()
+    }
+
+    private fun setReviewsConfigurations() {
+        viewLifecycleOwner.lifecycleScope.launchWhenResumed {
+            val result = profileViewModel.getUserRateUiState()
+
+            if (result.status == Status.SUCCESS && result.data != null /*&& result.data!!.commentsCount > 0*/) {
+                binding.flFrag.clReviews.isVisible = true
+                binding.flFrag.clReviews.setOnClickListener {
+                    UserReviewsActivity.start(requireContext(), result.data!!.rate)
+                }
+            } else {
+                //No error handling needed here
+                binding.flFrag.clReviews.isVisible = false
+            }
+        }
 
     }
 
@@ -113,7 +132,6 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
                 Status.SUCCESS -> {
                     initIntercom(it.data)
                     courierInfo(it.data)
-
                 }
                 else -> {
                 }
