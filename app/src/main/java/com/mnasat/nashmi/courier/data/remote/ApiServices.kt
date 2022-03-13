@@ -313,5 +313,8 @@ interface ApiServices {
     @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getShifts))
     fun getPremiumShiftsAsync(): Deferred<Response<GetPremiumShiftsResponse>>
 
+    @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getZoneDetails))
+    fun getZoneDetailsAsync(): Deferred<Response<GetZoneDetailsResponse>>
+
 
 }

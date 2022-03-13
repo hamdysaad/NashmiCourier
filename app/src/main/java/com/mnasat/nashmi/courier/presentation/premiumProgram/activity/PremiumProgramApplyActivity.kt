@@ -32,6 +32,7 @@ class PremiumProgramApplyActivity :
         updateUI()
 
         vm.getPremiumShifts {  }
+        vm.getZoneDetails {  }
 
     }
 

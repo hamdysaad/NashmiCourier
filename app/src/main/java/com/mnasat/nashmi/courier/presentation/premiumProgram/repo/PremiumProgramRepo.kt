@@ -111,4 +111,16 @@ class PremiumProgramRepo(val apiServices: ApiServices) : BaseRepository() {
             }.run()
         }
     }
+
+    suspend fun getZoneDetails(): Resource<GetZoneDetailsResponse> {
+        return suspendCoroutine { continuation ->
+            DataLayerFactory.withDeferred {
+                apiServices.getZoneDetailsAsync()
+            }.addOnSuccess {
+                continuation.resume(Resource.success(it))
+            }.addOnError {
+                continuation.resume(Resource.error(it ?: ErrorString(null)))
+            }.run()
+        }
+    }
 }

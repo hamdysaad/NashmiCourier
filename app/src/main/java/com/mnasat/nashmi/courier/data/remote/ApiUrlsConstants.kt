@@ -105,6 +105,7 @@ object ApiUrlsConstants {
     const val calculateShiftPrice = "GuaranteeShift/CalculateShiftPrice"
     const val applyShift = "DriverShift/CreateDriverSelectShiftsDto"
     const val getShifts = "DriverShift/AllDriverShift"
+    const val getZoneDetails = "Zone/ZoneDetails"
 
 
 }

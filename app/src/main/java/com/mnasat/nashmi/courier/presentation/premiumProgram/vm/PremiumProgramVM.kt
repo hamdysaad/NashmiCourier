@@ -108,6 +108,19 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
         }
     }
 
+    fun getZoneDetails(callback: (List<ZoneDetail>) -> Unit) {
+        viewModelScope.launch {
+            val res = repo.getZoneDetails()
+            when (res.status) {
+                Status.SUCCESS -> {
+                    callback.invoke(res.data?.response ?: emptyList())
+                }
+                Status.ERROR, Status.LOADING, Status.EMPTY -> {
+                }
+            }
+        }
+    }
+
     fun getGuaranteeConfiguration(callback: (Resource<Any>) -> Unit) {
         viewModelScope.launch {
             callback.invoke(repo.getGuaranteeConfiguration())
