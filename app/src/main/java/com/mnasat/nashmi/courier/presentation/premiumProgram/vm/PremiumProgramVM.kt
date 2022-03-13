@@ -3,19 +3,19 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.vm
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import base.shgardi.basestructure.data_layer.DataLayerError
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
+import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.*
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.City
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Government
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.GuaranteeShift
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Zone
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.*
 import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.PremiumProgramRepo
 import kotlinx.coroutines.launch
 
 class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
 
     val guaranteesConfigs = MutableLiveData<List<String>>()
+    val errorMsgLD = MutableLiveData<DataLayerError?>()
 
     fun getGovernment(callback: (List<Government>) -> Unit) {
         viewModelScope.launch {
@@ -78,19 +78,51 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
                 Status.SUCCESS -> {
                     callback.invoke(true)
                 }
-                Status.ERROR, Status.LOADING, Status.EMPTY -> {
+                Status.ERROR -> {
+                    errorMsgLD.postValue(res.dataLayerError)
+                }
+                Status.LOADING, Status.EMPTY -> {
                 }
             }
         }
     }
 
-    fun calculateShiftPrice(body: ApplyShiftBody?, callback: (Double) -> Unit) {
+    fun calculateShiftPrice(body: CalculateShiftBody?, callback: (Double) -> Unit) {
         body ?: return
         viewModelScope.launch {
             val res = repo.calculateShiftPrice(body)
             when (res.status) {
                 Status.SUCCESS -> {
                     callback.invoke(res.data?.response ?: 0.0)
+                }
+                Status.ERROR -> {
+                    errorMsgLD.postValue(res.dataLayerError)
+                }
+                Status.LOADING, Status.EMPTY -> {
+                }
+            }
+        }
+    }
+
+    fun getPremiumShifts(callback: (List<PremiumShift>) -> Unit) {
+        viewModelScope.launch {
+            val res = repo.getPremiumShifts()
+            when (res.status) {
+                Status.SUCCESS -> {
+                    callback.invoke(res.data?.response ?: emptyList())
+                }
+                Status.ERROR, Status.LOADING, Status.EMPTY -> {
+                }
+            }
+        }
+    }
+
+    fun getZoneDetails(callback: (List<ZoneDetail>) -> Unit) {
+        viewModelScope.launch {
+            val res = repo.getZoneDetails()
+            when (res.status) {
+                Status.SUCCESS -> {
+                    callback.invoke(res.data?.response ?: emptyList())
                 }
                 Status.ERROR, Status.LOADING, Status.EMPTY -> {
                 }

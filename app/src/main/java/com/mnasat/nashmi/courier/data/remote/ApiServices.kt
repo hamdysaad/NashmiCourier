@@ -302,13 +302,19 @@ interface ApiServices {
     fun getGuaranteeShiftsAsync(@Query("zoneId") zoneId: Int): Deferred<Response<GetGuaranteeShiftResponse>>
 
     @POST(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.calculateShiftPrice))
-    fun calculateShiftPriceAsync(@Body body: ApplyShiftBody): Deferred<Response<CalculateShiftResponse>>
+    fun calculateShiftPriceAsync(@Body body: CalculateShiftBody): Deferred<Response<CalculateShiftResponse>>
 
     @POST(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.applyShift))
     fun applyGuaranteeShiftsAsync(@Body body: ApplyShiftBody): Deferred<Response<ApplyShiftResponse>>
 
     @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getGuaranteeConfiguration))
     fun getGuaranteeConfiguration(): Deferred<Response<GuaranteeConfigurationResponse>>
+
+    @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getShifts))
+    fun getPremiumShiftsAsync(): Deferred<Response<GetPremiumShiftsResponse>>
+
+    @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getZoneDetails))
+    fun getZoneDetailsAsync(): Deferred<Response<GetZoneDetailsResponse>>
 
 
 }

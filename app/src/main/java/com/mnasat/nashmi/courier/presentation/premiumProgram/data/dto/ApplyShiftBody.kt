@@ -1,7 +1,9 @@
 package com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto
 
 
-class ApplyShiftBody : ArrayList<ApplyShiftBodyItem>()
+class ApplyShiftBody {
+    var driverSelectShiftsList: List<ApplyShiftBodyItem>? = null
+}
 
 data class ApplyShiftBodyItem(
     var timeFrom: String? = null,

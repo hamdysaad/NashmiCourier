@@ -66,7 +66,7 @@ class PremiumProgramRepo(val apiServices: ApiServices) : BaseRepository() {
     suspend fun applyGetGuaranteeShifts(body: ApplyShiftBody): Resource<ApplyShiftResponse> {
         return suspendCoroutine { continuation ->
             DataLayerFactory.withDeferred {
-                apiServices.applyGuaranteeShiftsAsync(body )
+                apiServices.applyGuaranteeShiftsAsync(body)
             }.addOnSuccess {
                 continuation.resume(Resource.success(it))
             }.addOnError {
@@ -75,10 +75,10 @@ class PremiumProgramRepo(val apiServices: ApiServices) : BaseRepository() {
         }
     }
 
-    suspend fun calculateShiftPrice(body: ApplyShiftBody): Resource<CalculateShiftResponse> {
+    suspend fun calculateShiftPrice(body: CalculateShiftBody): Resource<CalculateShiftResponse> {
         return suspendCoroutine { continuation ->
             DataLayerFactory.withDeferred {
-                apiServices.calculateShiftPriceAsync(body )
+                apiServices.calculateShiftPriceAsync(body)
             }.addOnSuccess {
                 continuation.resume(Resource.success(it))
             }.addOnError {
@@ -93,6 +93,30 @@ class PremiumProgramRepo(val apiServices: ApiServices) : BaseRepository() {
                 apiServices.getGuaranteeConfiguration()
             }.addOnSuccess {
                 response = it
+                continuation.resume(Resource.success(it))
+            }.addOnError {
+                continuation.resume(Resource.error(it ?: ErrorString(null)))
+            }.run()
+        }
+    }
+
+    suspend fun getPremiumShifts(): Resource<GetPremiumShiftsResponse> {
+        return suspendCoroutine { continuation ->
+            DataLayerFactory.withDeferred {
+                apiServices.getPremiumShiftsAsync()
+            }.addOnSuccess {
+                continuation.resume(Resource.success(it))
+            }.addOnError {
+                continuation.resume(Resource.error(it ?: ErrorString(null)))
+            }.run()
+        }
+    }
+
+    suspend fun getZoneDetails(): Resource<GetZoneDetailsResponse> {
+        return suspendCoroutine { continuation ->
+            DataLayerFactory.withDeferred {
+                apiServices.getZoneDetailsAsync()
+            }.addOnSuccess {
                 continuation.resume(Resource.success(it))
             }.addOnError {
                 continuation.resume(Resource.error(it ?: ErrorString(null)))

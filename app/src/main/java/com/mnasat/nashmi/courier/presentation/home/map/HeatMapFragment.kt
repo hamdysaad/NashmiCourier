@@ -10,11 +10,13 @@ import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentHeatMapBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
+import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import kotlinx.android.synthetic.main.fragment_heat_map.*
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
+import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 import java.util.*
 
@@ -26,6 +28,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
     private var ordersPoints = mutableMapOf<String, ShgardiLatLng>()
     private var map: IShgardiMap? = null
     private var currentLatLng: ShgardiLatLng? = null
+    private val premiumProgramVM: PremiumProgramVM by viewModel()
 
     val orderDetailsViewModel by sharedViewModel<MapOrderDetailsViewModel>()
 
@@ -40,6 +43,13 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
         initMap()
         addListeners()
         addObservers()
+        getPremiumPolygon()
+    }
+
+    private fun getPremiumPolygon() {
+        premiumProgramVM.getZoneDetails {
+
+        }
     }
 
     private fun initMap() {
