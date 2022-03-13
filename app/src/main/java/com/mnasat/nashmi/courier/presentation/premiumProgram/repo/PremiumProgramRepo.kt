@@ -75,7 +75,7 @@ class PremiumProgramRepo(val apiServices: ApiServices) : BaseRepository() {
         }
     }
 
-    suspend fun calculateShiftPrice(body: ApplyShiftBody): Resource<CalculateShiftResponse> {
+    suspend fun calculateShiftPrice(body: CalculateShiftBody): Resource<CalculateShiftResponse> {
         return suspendCoroutine { continuation ->
             DataLayerFactory.withDeferred {
                 apiServices.calculateShiftPriceAsync(body)

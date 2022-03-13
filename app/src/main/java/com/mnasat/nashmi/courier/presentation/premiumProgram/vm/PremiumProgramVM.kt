@@ -83,7 +83,7 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
         }
     }
 
-    fun calculateShiftPrice(body: ApplyShiftBody?, callback: (Double) -> Unit) {
+    fun calculateShiftPrice(body: CalculateShiftBody?, callback: (Double) -> Unit) {
         body ?: return
         viewModelScope.launch {
             val res = repo.calculateShiftPrice(body)
