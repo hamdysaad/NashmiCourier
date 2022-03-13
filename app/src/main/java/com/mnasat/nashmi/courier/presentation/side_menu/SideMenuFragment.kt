@@ -71,11 +71,12 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         setReviewsConfigurations()
     }
 
+
     private fun setReviewsConfigurations() {
         viewLifecycleOwner.lifecycleScope.launchWhenResumed {
             val result = profileViewModel.getUserRateUiState()
 
-            if (result.status == Status.SUCCESS && result.data != null /*&& result.data!!.commentsCount > 0*/) {
+            if (result.status == Status.SUCCESS && result.data != null) {
                 binding.flFrag.clReviews.isVisible = true
                 binding.flFrag.clReviews.setOnClickListener {
                     UserReviewsActivity.start(requireContext(), result.data!!.rate)
