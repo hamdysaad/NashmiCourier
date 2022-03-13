@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import base.shgardi.basestructure.utils.ToastUtils
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
@@ -40,9 +41,12 @@ class PremiumProgramApplyActivity :
     }
 
     private fun addObservers() {
-        vm.errorMsgLD.observe(this) {
+        vm.errorMsgLD.observe(this) { dataLayerError ->
             hideDialogLoading()
-            doToast(this, it)
+
+            dataLayerError?.getMessage(this)?.let { message ->
+                ToastUtils.showErrorToast(this, message)
+            }
         }
     }
 

@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.vm
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import base.shgardi.basestructure.data_layer.DataLayerError
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.base.NashmiApplication
@@ -14,7 +15,7 @@ import kotlinx.coroutines.launch
 class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
 
     val guaranteesConfigs = MutableLiveData<List<String>>()
-    val errorMsgLD = MutableLiveData<String>()
+    val errorMsgLD = MutableLiveData<DataLayerError?>()
 
     fun getGovernment(callback: (List<Government>) -> Unit) {
         viewModelScope.launch {
@@ -77,7 +78,10 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
                 Status.SUCCESS -> {
                     callback.invoke(true)
                 }
-                Status.ERROR, Status.LOADING, Status.EMPTY -> {
+                Status.ERROR -> {
+                    errorMsgLD.postValue(res.dataLayerError)
+                }
+                Status.LOADING, Status.EMPTY -> {
                 }
             }
         }
@@ -92,7 +96,7 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
                     callback.invoke(res.data?.response ?: 0.0)
                 }
                 Status.ERROR -> {
-                    errorMsgLD.postValue(res.data?.message ?: "")
+                    errorMsgLD.postValue(res.dataLayerError)
                 }
                 Status.LOADING, Status.EMPTY -> {
                 }
