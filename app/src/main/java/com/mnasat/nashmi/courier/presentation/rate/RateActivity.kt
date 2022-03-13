@@ -20,6 +20,7 @@ import com.mnasat.nashmi.courier.presentation.models.ShgardiUserType
 import com.mnasat.nashmi.courier.presentation.utiles.ORDER_DETAILS
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
+@Deprecated("")
 open class RateActivity : CourierAppBaseActivity<ActivityRateBinding>() {
 
     val mainActivityViewModel: MainActivityViewModel by viewModel()

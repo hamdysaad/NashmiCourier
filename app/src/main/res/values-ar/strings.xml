@@ -613,6 +613,7 @@
     <string name="unread_inbox_message_format">لديك %1$d رسالة جديدة</string>
     <string name="slash">/</string>
     <string name="premium_program">Premium Program</string>
+    <string name="side_menu_label_reviews">الاراء</string>
     <string name="minimum_hours">Minimum Hours</string>
     <string name="maximum_hours">Maximum Hours</string>
 
@@ -622,13 +623,8 @@
     <string name="label_delivery_fee">قيمة التوصيل</string>
     <string name="label_shgardi_tips">الاكرميات</string>
 
-    <string name="order_type_food_string_value">مطعم</string>
-    <string name="order_type_normal_string_value">خدمة</string>
-    <string name="order_type_supermarket_string_value">بقالة</string>
-    <string name="order_type_pharmacy_string_value">صيدلية</string>
-    <string name="order_type_package_string_value">ارسل غرض</string>
-    <string name="order_type_serve_string_value">فزعة</string>
-    <string name="order_type_anything_string_value">اي غرض</string>
+
+    <string name="label_rate_user">قيم العميل</string>
 
 
 </resources>

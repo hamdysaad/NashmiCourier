@@ -2,7 +2,8 @@ package com.mnasat.nashmi.courier.presentation.invoiceorder.historyorderdetails
 
 import android.view.View
 import androidx.annotation.StringRes
-import com.mnasat.nashmi.courier.presentation.utiles.OrderType
+import base.shgardi.basestructure.presentation.rate.OrderType
+import base.shgardi.basestructure.presentation.rate.UnratedOrderModel
 
 data class HistoryOrderDetailsUiState(
     val order: OrderUiState? = null,
@@ -12,6 +13,8 @@ data class HistoryOrderDetailsUiState(
 )
 
 data class OrderUiState(
+    val orderId: String,
+    val orderNumber: String = "0",
     val store: StoreUiState = StoreUiState(),
     val user: UserUiState = UserUiState(),
     val invoice: InvoiceUiState = InvoiceUiState(),
@@ -20,11 +23,11 @@ data class OrderUiState(
     val time: String = "",
     @StringRes val status: Int? = null,
     @StringRes val payment: Int? = null,
-    val orderType: OrderType = OrderType.FOOD,
+    val orderType: OrderType.Type = OrderType.Type.FOOD,
     val products: List<ProductUiState> = emptyList()
 ) {
     val viewInvoiceVisibility =
-        if (orderType == OrderType.FOOD || invoice.invoiceImage == null) View.GONE else View.VISIBLE
+        if (orderType == OrderType.Type.FOOD || invoice.invoiceImage == null) View.GONE else View.VISIBLE
 }
 
 data class StoreUiState(
@@ -45,8 +48,12 @@ data class UserUiState(
     val name: String? = "",
     val image: String? = null,
     val rate: Float = 0F,
-    val isRated: Boolean = false
-)
+    val isRated: Boolean = false,
+) {
+
+    val canRateUserVisibility
+        get() = if (isRated) View.INVISIBLE else View.VISIBLE
+}
 
 data class InvoiceUiState(
     val invoiceImage: String? = null,

@@ -590,17 +590,10 @@ Ask the customer to confirm receiving the order</string>
     <string name="label_shgardi_tips">Shgardi tips</string>
 
 
-    <string name="order_type_food_string_value">Food order</string>
-    <string name="order_type_normal_string_value">Normal order</string>
-    <string name="order_type_supermarket_string_value">Supermarket order</string>
-    <string name="order_type_pharmacy_string_value">Pharmacy order</string>
-    <string name="order_type_package_string_value">Send a package</string>
-    <string name="order_type_serve_string_value">Serve you</string>
-    <string name="order_type_anything_string_value">Anything</string>
-
-
     <string name="premium_program">Premium Program</string>
+    <string name="side_menu_label_reviews">Reviews</string>
     <string name="minimum_hours">Minimum Hours</string>
     <string name="maximum_hours">Maximum Hours</string>
+    <string name="label_rate_user">Rate User</string>
 </resources>
 

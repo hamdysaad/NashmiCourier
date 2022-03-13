@@ -10,6 +10,7 @@ import com.mnasat.nashmi.courier.domain.usecases.courierprofile.UpdateProfileDoc
 import com.mnasat.nashmi.courier.domain.usecases.orders.GetOrderDetails
 import com.mnasat.nashmi.courier.domain.usecases.orders.GetOrderHistoryUseCase
 import com.mnasat.nashmi.courier.domain.usecases.orders.historyOrder.GetHistoryOrderDetailsUseCase
+import com.mnasat.nashmi.courier.domain.usecases.ratesandreviews.GetUserRatingUseCase
 import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewardProgressUseCase
 import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewardsUseCase
 import com.mnasat.nashmi.courier.domain.usecases.rewards.RewardPopupVisibilityUseCase
@@ -34,4 +35,5 @@ val useCasesModule = module {
     single { GetChargeWalletConfiguration(get()) }
     factory { GetOrderHistoryUseCase(get()) }
     factory { GetHistoryOrderDetailsUseCase(get(),get(),Dispatchers.IO) }
+    factory { GetUserRatingUseCase(get(),get(),Dispatchers.IO) }
 }
