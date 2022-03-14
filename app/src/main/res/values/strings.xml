@@ -151,6 +151,7 @@
     <string name="order_no_driver_found">No driver found</string>
     <string name="order_cancelled_by_system">Cancelled By System</string>
     <string name="order_cancelled_by_support">Cancelled By Support</string>
+    <string name="order_cancelled_by_partner">Cancelled By Partner</string>
     <string name="notes">Notes</string>
     <string name="note">Note</string>
     <string name="delivery_value">Delivery value</string>

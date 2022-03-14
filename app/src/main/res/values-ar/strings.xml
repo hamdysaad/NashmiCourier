@@ -171,6 +171,7 @@
     <string name="order_no_driver_found">لا يوجد سواق</string>
     <string name="order_cancelled_by_system">لا يوجد شقردى</string>
     <string name="order_cancelled_by_support">اغلق بواسطة الدعم الفني</string>
+    <string name="order_cancelled_by_partner">اغلق بواسطة المطعم</string>
     <string name="notes">ملاحظات</string>
     <string name="note">ملاحظة</string>
     <string name="delivery_value">قيمة التوصيل</string>

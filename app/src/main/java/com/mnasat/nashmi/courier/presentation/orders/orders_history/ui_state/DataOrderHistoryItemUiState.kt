@@ -12,7 +12,8 @@ import com.mnasat.nashmi.courier.presentation.listeners.OnOrderListener
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.utiles.*
 
-class DataOrderHistoryItemUiState(private val item: OrderHistoryApiModel?) : OrderHistoryItemUiState {
+class DataOrderHistoryItemUiState(private val item: OrderHistoryApiModel?) :
+    OrderHistoryItemUiState {
 
     override fun getLayoutRes(): Int {
         return R.layout.my_orders_list_item_details
@@ -36,8 +37,8 @@ class DataOrderHistoryItemUiState(private val item: OrderHistoryApiModel?) : Ord
         return item?.id ?: ""
     }
 
-    fun getOrderNumber(): String{
-        return item?.orderNumber?: ""
+    fun getOrderNumber(): String {
+        return item?.orderNumber ?: ""
     }
 
     fun getOrderTime() = DateUtils.convertDateWithDayName(item?.createdAt ?: "")
@@ -47,7 +48,13 @@ class DataOrderHistoryItemUiState(private val item: OrderHistoryApiModel?) : Ord
     fun getBuyerRate(): String = item?.buyerRateCourierValue ?: ""
     fun isCourierRated(): Boolean = item?.buyerRateOrder ?: false
     private fun orderStatusDrawable(): Int =
-        if (item?.orderStatus == ORDER_STATUS_CANCELLED || item?.orderStatus == ORDER_CANCELLED_BY_SYSTEM || item?.orderStatus == ORDER_CANCELLED_BY_SUPPORT)
+        if (item?.orderStatus in arrayOf(
+                ORDER_STATUS_CANCELLED,
+                ORDER_CANCELLED_BY_SYSTEM,
+                ORDER_CANCELLED_BY_SUPPORT,
+                ORDER_CANCELLED_BY_PARTNER
+            )
+        )
             R.drawable.ic_cancel
         else
             R.drawable.ic_recived
@@ -71,6 +78,7 @@ class DataOrderHistoryItemUiState(private val item: OrderHistoryApiModel?) : Ord
             context.getString(R.string.order_cancelled_by_system)
         ORDER_CANCELLED_BY_SUPPORT ->
             context.getString(R.string.order_cancelled_by_support)
+        ORDER_CANCELLED_BY_PARTNER -> context.getString(R.string.order_cancelled_by_partner)
         else ->
             context.getString(R.string.order_cancelled)
     }
