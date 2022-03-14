@@ -575,8 +575,8 @@
     <string name="welcome_reward">المكافأه الترحيبيه</string>
     <string name="daily_reward">مكافأه اليوم</string>
     <string name="reward_congratulations">تهانينا  \n سوف يتم تحويل مكافأتك في اسرع وقت </string>
-    <string name="expired">انتهت</string>
-    <string name="transferred">تم الارسال</string>
+    <string name="expired">منتهي الصلاحيه </string>
+    <string name="transferred">تم التحويل</string>
     <string name="achieved">سيتم التحويل بنهايه اليوم</string>
     <string name="valid_to"> صالحه حتى </string>
     <string name="completed_order">تم  \n %1$s / %2$s </string>

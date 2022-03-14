@@ -33,10 +33,10 @@ class LastUnratedOrderActivity : RateActivity() {
 
         fun start(context: Context?, order: LastUnratedOrder) {
 
-            context?.startActivity(
-                Intent(context, LastUnratedOrderActivity::class.java).apply {
-                    putExtra(ORDER_DETAILS, order)
-                })
+//            context?.startActivity(
+//                Intent(context, LastUnratedOrderActivity::class.java).apply {
+//                    putExtra(ORDER_DETAILS, order)
+//                })
         }
     }
 }

@@ -26,12 +26,17 @@ class GetCourierRewardProgressUseCase(
                 Resource(
                     status = Status.SUCCESS,
                     data = result.response?.mapToRewardUiState().also {
-                        if (it?.status == RewardStatues.IN_PROGRESS.value&& it.policyTypeId == RewardTypes.WELCOME.value)
+                        if (it?.status == RewardStatues.IN_PROGRESS.value && it.policyTypeId == RewardTypes.WELCOME.value)
                             it.showNewRewardPopup =
-                                rewardPopupVisibilityUseCase.invoke(it, dispatcher)
+                                rewardPopupVisibilityUseCase.invoke(result.response, dispatcher)
                         if (it?.status == RewardStatues.ACHIEVED.value)
                             it.showAchievedRewardPopup =
-                                rewardPopupVisibilityUseCase.invoke(it, dispatcher)
+                                rewardPopupVisibilityUseCase.invoke(result.response, dispatcher)
+                        else if (result.response?.welcomedRewardStatus == RewardStatues.ACHIEVED.value)
+                            it?.showAchievedRewardPopup = rewardPopupVisibilityUseCase.invoke(result.response.also { dto->
+                                dto.id = result.response.welcomedRewardId
+                                dto.status = RewardStatues.ACHIEVED.value
+                            }, dispatcher)
                     },
                     message = result.getMessageError()
                 )
@@ -40,13 +45,13 @@ class GetCourierRewardProgressUseCase(
 
 
     //// fake reward to test
-    fun getUIStat() :CourierRewardItemUiState =   CourierRewardItemUiState(
+    fun getUIStat(): CourierRewardItemUiState = CourierRewardItemUiState(
         id = "98d6559b-357e-40f7-abd9-0459d93511cdabc",
         status = RewardStatues.ACHIEVED.value,
         rewardTitleText = R.string.daily_reward,
         rewardTitleDrawable = R.drawable.ic_daily_reward_title,
         rewardFormattedDate = "2022-03-09T03:00:00",
-        amount =  15.0,
+        amount = 15.0,
         achievedamount = 5.0,
         policyTypeId = 1,
         rewardsDate = "11/12/2022"
