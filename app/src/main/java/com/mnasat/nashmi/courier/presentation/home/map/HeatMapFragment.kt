@@ -49,11 +49,11 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
         premiumProgramVM.getZoneDetails { zoneDetails ->
             zoneDetails.forEach { zoneDetail ->
                 zoneDetail.polygon?.geometry?.coordinates?.forEach {
-                    val list = it.map { point -> ShgardiLatLng(point[0], point[1]) }
+                    val list = it.map { point -> ShgardiLatLng(point[1], point[0]) }
 
                     map?.let {
                         PolygonFactory.getPolygonInstance(requireContext())
-                            .drawPolyLine(it, list, color = R.color.red_new)
+                            .drawPolyLine(it, list,R.color.red_new,10f)
                     }
                 }
             }
@@ -133,6 +133,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
     private fun addListeners() {
         btn_detect_location.setOnClickListener {
             detectCurrentLocation()
+            getPremiumPolygon()
         }
     }
 
