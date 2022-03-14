@@ -18,7 +18,6 @@ import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
-import java.util.*
 
 
 open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
@@ -50,8 +49,12 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
         premiumProgramVM.getZoneDetails { zoneDetails ->
             zoneDetails.forEach { zoneDetail ->
                 zoneDetail.polygon?.geometry?.coordinates?.forEach {
-                    val list = it.map { point -> ShgardiLatLng(point[0], point[1]) }.toMutableList()
-                    map?.addPolyline(list)
+                    val list = it.map { point -> ShgardiLatLng(point[0], point[1]) }
+
+                    map?.let {
+                        PolygonFactory.getPolygonInstance(requireContext())
+                            .drawPolyLine(it, list, color = R.color.red_new)
+                    }
                 }
             }
         }
@@ -106,7 +109,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
         marker.title(title)
         marker.icon(icon, requireActivity())
         try {
-            map?.clear()
+            //   map?.clear()
             map?.addMarker(marker)
         } catch (e: Exception) {
         }
@@ -130,7 +133,6 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
     private fun addListeners() {
         btn_detect_location.setOnClickListener {
             detectCurrentLocation()
-            getPremiumPolygon()
         }
     }
 
@@ -179,7 +181,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
 
     private fun updateMap() {
         try {
-            map?.clear()
+            // map?.clear()
             base.shgardi.basestructure.utils.PolygonUtils.drawPolygonsGeometryMap(
                 requireContext(),
                 map ?: return,
