@@ -45,8 +45,9 @@ class DataOrderHistoryItemUiState(private val item: OrderHistoryApiModel?) :
     fun getPickUpDetails(): String = item?.pickupDetails ?: ""
     fun getDropOffDetails(): String = item?.dropOffAddress ?: ""
     fun getFinalTotal(): String = item?.finalTotal.toString()
-    fun getBuyerRate(): String = item?.buyerRateCourierValue ?: ""
-    fun isCourierRated(): Boolean = item?.buyerRateOrder ?: false
+    fun getCourierRate(): String = item?.buyerRateCourierValue?.toString() ?: ""
+    fun isCourierRated(): Boolean = item?.buyerRateCourierValue != null
+
     private fun orderStatusDrawable(): Int =
         if (item?.orderStatus in arrayOf(
                 ORDER_STATUS_CANCELLED,
