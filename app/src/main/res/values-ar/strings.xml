@@ -630,5 +630,6 @@
     <string name="order_type_serve_string_value">فزعة</string>
     <string name="order_type_anything_string_value">اي غرض</string>
 
+    <string name="title_order_history_fragment">سجل الطلبات</string>
 
 </resources>

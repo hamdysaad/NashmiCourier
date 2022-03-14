@@ -97,7 +97,7 @@ class MyOrdersFragment : CourierBaseBackFragment<FragmentMyOrdersBinding>(), OnO
     }
 
     override val title: String?
-        get() = context?.getString(R.string.my_orders)
+        get() = context?.getString(R.string.title_order_history_fragment)
 
     override val layoutRes: Int
         get() = R.layout.fragment_my_orders
