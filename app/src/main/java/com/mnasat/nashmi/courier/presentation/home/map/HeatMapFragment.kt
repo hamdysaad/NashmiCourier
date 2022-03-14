@@ -10,6 +10,7 @@ import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentHeatMapBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.ZoneDetail
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
@@ -27,6 +28,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
     private var ordersPoints = mutableMapOf<String, ShgardiLatLng>()
     private var map: IShgardiMap? = null
     private var currentLatLng: ShgardiLatLng? = null
+    private var zoneDetails: List<ZoneDetail>? = null
     private val premiumProgramVM: PremiumProgramVM by viewModel()
 
     val orderDetailsViewModel by sharedViewModel<MapOrderDetailsViewModel>()
@@ -42,19 +44,24 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
         initMap()
         addListeners()
         addObservers()
-        getPremiumPolygon()
+        getPremiumZone()
     }
 
-    private fun getPremiumPolygon() {
-        premiumProgramVM.getZoneDetails { zoneDetails ->
-            zoneDetails.forEach { zoneDetail ->
-                zoneDetail.polygon?.geometry?.coordinates?.forEach {
-                    val list = it.map { point -> ShgardiLatLng(point[1], point[0]) }
+    private fun getPremiumZone() {
+        premiumProgramVM.getZoneDetails {
+            zoneDetails = it
+            drawPremiumZone()
+        }
+    }
 
-                    map?.let {
-                        PolygonFactory.getPolygonInstance(requireContext())
-                            .drawPolyLine(it, list,R.color.red_new,10f)
-                    }
+    private fun drawPremiumZone() {
+        zoneDetails?.forEach { zoneDetail ->
+            zoneDetail.polygon?.geometry?.coordinates?.forEach {
+                val list = it.map { point -> ShgardiLatLng(point[1], point[0]) }
+
+                map?.let {
+                    PolygonFactory.getPolygonInstance(requireContext())
+                        .drawPolyLine(it, list, R.color.red_new, 10f)
                 }
             }
         }
@@ -133,7 +140,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
     private fun addListeners() {
         btn_detect_location.setOnClickListener {
             detectCurrentLocation()
-            getPremiumPolygon()
+            getPremiumZone()
         }
     }
 
