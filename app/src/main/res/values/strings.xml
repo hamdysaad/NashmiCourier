@@ -605,5 +605,6 @@ Ask the customer to confirm receiving the order</string>
     <string name="maximum_hours">Maximum Hours</string>
 
     <string name="title_order_history_fragment">Orders History</string>
+    <string name="label_rate_now">Rate now</string>
 </resources>
 

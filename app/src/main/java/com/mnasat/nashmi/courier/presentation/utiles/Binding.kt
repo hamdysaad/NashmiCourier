@@ -1,13 +1,16 @@
 package com.mnasat.nashmi.courier.presentation.utiles
 
+import android.graphics.drawable.Drawable
 import android.view.View
 import android.widget.ImageView
 import android.widget.RadioButton
 import android.widget.TextView
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
 import androidx.databinding.BindingAdapter
 import com.bumptech.glide.Glide
+import com.bumptech.glide.request.RequestOptions
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.context
 import com.shuhart.stepview.StepView
@@ -38,18 +41,23 @@ fun loadImage(view: ImageView, url: String?) {
     }
 }
 
-@BindingAdapter("app:imageCompleteUrl")
-fun setImageUrl(image: ImageView, completeUrl: String?) {
+@BindingAdapter(value = ["app:imageCompleteUrl", "app:placeHolder"], requireAll = false)
+fun setImageUrl(image: ImageView, completeUrl: String?,  placeHolder: Drawable?) {
+
+    val requestOptions = RequestOptions()
+    placeHolder?.let { requestOptions.placeholder(it) }
+
     completeUrl?.let {
         Glide.with(image.context)
             .load(it)
+            .apply(requestOptions)
             .into(image)
     }
 }
 
 
 @BindingAdapter("app:stringResId")
-fun setTextRes(textView: TextView, @StringRes resId: Int?){
+fun setTextRes(textView: TextView, @StringRes resId: Int?) {
     resId?.let { textView.setText(it) }
 }
 

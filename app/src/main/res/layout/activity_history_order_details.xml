@@ -136,7 +136,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/lato"
-                    android:lines="1"
+                    android:maxLines="1"
+                    android:gravity="center"
                     android:text="@{order.date}"
                     android:textColor="@color/taupe"
                     android:textSize="@dimen/_13ssp"
@@ -171,7 +172,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/lato"
-                    android:lines="1"
+                    android:maxLines="1"
+                    android:gravity="center"
                     android:text="@{order.time}"
                     android:textColor="@color/taupe"
                     android:textSize="@dimen/_13ssp"
@@ -206,12 +208,13 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/lato"
-                    android:lines="1"
-                    app:stringResId="@{order.status}"
+                    android:maxLines="1"
+                    android:gravity="center"
                     android:textColor="@color/taupe"
                     android:textSize="@dimen/_13ssp"
                     app:autoSizeTextType="uniform"
-                    tools:text="Delivered" />
+                    app:stringResId="@{order.status}"
+                    tools:text="No driver found" />
 
 
             </androidx.appcompat.widget.LinearLayoutCompat>
@@ -241,11 +244,12 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/lato"
-                    android:lines="1"
-                    app:stringResId="@{order.payment}"
+                    android:maxLines="1"
+                    android:gravity="center"
                     android:textColor="@color/taupe"
                     android:textSize="@dimen/_13ssp"
                     app:autoSizeTextType="uniform"
+                    app:stringResId="@{order.payment}"
                     tools:text="Online" />
 
             </androidx.appcompat.widget.LinearLayoutCompat>
@@ -325,9 +329,9 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
+                            android:ellipsize="end"
                             android:gravity="start"
                             android:maxLines="2"
-                            android:ellipsize="end"
                             android:text="@{order.address.from}"
                             android:textSize="@dimen/_11ssp"
                             app:layout_constraintStart_toStartOf="@+id/tv_labelFrom"
@@ -362,11 +366,11 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
+                            android:ellipsize="end"
                             android:gravity="start"
                             android:maxLines="2"
                             android:text="@{order.address.to}"
                             android:textSize="@dimen/_11ssp"
-                            android:ellipsize="end"
                             app:layout_constraintStart_toStartOf="@+id/tv_labelTo"
                             app:layout_constraintTop_toBottomOf="@+id/tv_labelTo"
                             tools:text="معادى الخبير اخر الشارع على يمينك" />
@@ -423,9 +427,9 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:orientation="vertical"
+                        android:paddingHorizontal="@dimen/_16sdp"
                         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                         tools:itemCount="2"
-                        android:paddingHorizontal="@dimen/_16sdp"
                         tools:listitem="@layout/list_item_order_product" />
 
                 </androidx.cardview.widget.CardView>
@@ -458,6 +462,7 @@
                             android:src="@drawable/ic_avatar_person"
                             app:circularflow_radiusInDP="1dp"
                             app:imageCompleteUrl="@{order.user.image}"
+                            app:placeHolder='@{@drawable/ic_avatar_person}'
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
@@ -506,13 +511,35 @@
                             style="@style/Widget.AppCompat.RatingBar.Small"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginEnd="@dimen/_16sdp"
+                            android:layout_marginEnd="@dimen/_8sdp"
                             android:rating="@{order.user.rate}"
                             app:layout_constraintBottom_toBottomOf="parent"
-                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintEnd_toStartOf="@id/btnRateUser2"
                             app:layout_constraintTop_toTopOf="parent"
-                            tools:rating="2.5" />
+                            tools:rating="0" />
 
+                        <TextView
+                            android:id="@+id/btnRateUser"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/label_rate_now"
+                            android:textColor="@color/red_new"
+                            android:visibility="@{order.user.canRateUserVisibility}"
+                            app:layout_constraintEnd_toEndOf="@+id/ratingBar"
+                            app:layout_constraintStart_toStartOf="@id/ratingBar"
+                            app:layout_constraintTop_toBottomOf="@id/ratingBar" />
+
+                        <ImageView
+                            android:id="@+id/btnRateUser2"
+                            android:layout_width="@dimen/_16ssp"
+                            android:layout_height="@dimen/_24sdp"
+                            android:layout_marginEnd="14dp"
+                            android:padding="@dimen/_4sdp"
+                            android:src="@drawable/ic_next"
+                            android:visibility="@{order.user.canRateUserVisibility}"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
 

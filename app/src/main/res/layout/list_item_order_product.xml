@@ -87,6 +87,7 @@
             android:layout_height="@dimen/_34sdp"
             android:layout_marginStart="@dimen/_10sdp"
             app:imageCompleteUrl="@{product.image}"
+            app:placeHolder='@{@drawable/placeholder_order_image}'
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toEndOf="@+id/txt_labelX"
             app:layout_constraintTop_toTopOf="parent"

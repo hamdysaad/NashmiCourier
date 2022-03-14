@@ -632,5 +632,5 @@
     <string name="order_type_anything_string_value">اي غرض</string>
 
     <string name="title_order_history_fragment">سجل الطلبات</string>
-
+    <string name="label_rate_now">قيم الأن</string>
 </resources>
