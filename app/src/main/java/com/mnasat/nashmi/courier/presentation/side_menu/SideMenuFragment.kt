@@ -216,6 +216,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
                 sideContact.isVisible = config.hotlineAppearance
                 tvContact.isVisible = config.hotlineAppearance
+                clPremiumProgram.isVisible = config.isPremiumProgramAvailable
 
                 // shgardi pouch visibility
                 clPouch.isVisible = config.isPouchEnabled
