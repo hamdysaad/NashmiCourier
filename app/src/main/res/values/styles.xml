@@ -10,7 +10,7 @@
         <item name="android:includeFontPadding">false</item>
         <item name="android:actionOverflowButtonStyle">@style/MyActionButtonOverflow</item>
         <item name="bottomSheetDialogTheme">@style/AppBottomSheetDialogTheme</item>
-
+        <item name="android:statusBarColor">@color/colorPrimary</item>
     </style>
 
     <style name="Theme_AppCompat_Translucent" parent="AppTheme">
