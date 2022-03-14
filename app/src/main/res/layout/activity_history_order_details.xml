@@ -26,276 +26,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/view_storeContainer"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:background="@color/white"
-            android:paddingHorizontal="32dp"
-            android:paddingVertical="16dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/toolbar">
-
-            <de.hdodenhof.circleimageview.CircleImageView
-                android:id="@+id/iv_storePhoto"
-                android:layout_width="@dimen/_45sdp"
-                android:layout_height="@dimen/_45sdp"
-                android:layout_marginStart="8dp"
-                android:src="@drawable/ic_store"
-                android:visibility="@{order.store.imageVisibility}"
-                app:imageCompleteUrl="@{order.store.image}"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <TextView
-                android:id="@+id/tv_storeName"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:fontFamily="@font/lato_bold"
-                android:gravity="center"
-                android:lines="1"
-                android:paddingHorizontal="@dimen/_4sdp"
-                android:text="@{order.store.name}"
-                android:textColor="@color/taupe"
-                android:textSize="@dimen/_20ssp"
-                app:autoSizeTextType="uniform"
-                app:layout_constraintBottom_toBottomOf="@id/iv_storePhoto"
-                app:layout_constraintEnd_toStartOf="@id/view_rate"
-                app:layout_constraintStart_toEndOf="@+id/iv_storePhoto"
-                app:layout_constraintTop_toTopOf="@id/iv_storePhoto"
-                tools:text="Baskin Robbins" />
-
-            <androidx.appcompat.widget.LinearLayoutCompat
-                android:id="@+id/view_rate"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="8dp"
-                android:orientation="horizontal"
-                app:layout_constraintBottom_toBottomOf="@id/iv_storePhoto"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="@id/iv_storePhoto">
-
-                <ImageView
-                    android:id="@+id/iv_star"
-                    android:layout_width="@dimen/_16sdp"
-                    android:layout_height="@dimen/_16sdp"
-                    android:src="@drawable/star"
-                    android:visibility="@{order.store.rateVisibility}" />
-
-                <TextView
-                    android:id="@+id/tv_rate"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="4dp"
-                    android:fontFamily="@font/lato_bold"
-                    android:text="@{order.store.rate}"
-                    android:textColor="@color/colorDavyGrey"
-                    android:textSize="@dimen/_13ssp"
-                    android:visibility="@{order.store.rateVisibility}"
-                    tools:text="2.5" />
-            </androidx.appcompat.widget.LinearLayoutCompat>
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/view_statusContainer"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:background="@color/white"
-            android:paddingHorizontal="@dimen/_24sdp"
-            android:paddingVertical="@dimen/_16sdp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_chainStyle="spread_inside"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/view_storeContainer">
-
-            <androidx.appcompat.widget.LinearLayoutCompat
-                android:id="@+id/view_date"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingHorizontal="@dimen/_2sdp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toStartOf="@+id/divider1"
-                app:layout_constraintHorizontal_weight="1"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
-
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/lato"
-                    android:text="@string/date"
-                    android:textColor="@color/colorAshGrey"
-                    android:textSize="@dimen/_11ssp" />
-
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/lato"
-                    android:gravity="center"
-                    android:maxLines="1"
-                    android:text="@{order.date}"
-                    android:textColor="@color/taupe"
-                    android:textSize="@dimen/_13ssp"
-                    app:autoSizeTextType="uniform"
-                    tools:text="03-06-2022" />
-
-
-            </androidx.appcompat.widget.LinearLayoutCompat>
-
-
-            <View
-                android:id="@+id/divider1"
-                android:layout_width="1dp"
-                android:layout_height="0dp"
-                android:layout_marginHorizontal="@dimen/_2sdp"
-                android:layout_marginVertical="@dimen/_4sdp"
-                android:background="@color/colorAshGrey"
-                app:layout_constraintBottom_toBottomOf="@+id/view_date"
-                app:layout_constraintEnd_toStartOf="@id/view_time"
-                app:layout_constraintStart_toEndOf="@id/view_date"
-                app:layout_constraintTop_toTopOf="@+id/view_date" />
-
-            <androidx.appcompat.widget.LinearLayoutCompat
-                android:id="@+id/view_time"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingHorizontal="@dimen/_2sdp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toStartOf="@+id/divider2"
-                app:layout_constraintHorizontal_weight="1"
-                app:layout_constraintStart_toEndOf="@+id/divider1"
-                app:layout_constraintTop_toTopOf="parent">
-
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/lato"
-                    android:text="@string/time"
-                    android:textColor="@color/colorAshGrey"
-                    android:textSize="@dimen/_11ssp" />
-
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/lato"
-                    android:gravity="center"
-                    android:maxLines="1"
-                    android:text="@{order.time}"
-                    android:textColor="@color/taupe"
-                    android:textSize="@dimen/_13ssp"
-                    app:autoSizeTextType="uniform"
-                    tools:text="12:15" />
-
-
-            </androidx.appcompat.widget.LinearLayoutCompat>
-
-            <View
-                android:id="@+id/divider2"
-                android:layout_width="1dp"
-                android:layout_height="0dp"
-                android:layout_marginHorizontal="@dimen/_2sdp"
-                android:layout_marginVertical="@dimen/_4sdp"
-                android:background="@color/colorAshGrey"
-                app:layout_constraintBottom_toBottomOf="@+id/view_date"
-                app:layout_constraintEnd_toStartOf="@id/view_status"
-                app:layout_constraintStart_toEndOf="@id/view_time"
-                app:layout_constraintTop_toTopOf="@+id/view_date" />
-
-            <androidx.appcompat.widget.LinearLayoutCompat
-                android:id="@+id/view_status"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingHorizontal="@dimen/_2sdp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toStartOf="@+id/divider3"
-                app:layout_constraintHorizontal_weight="1"
-                app:layout_constraintStart_toEndOf="@+id/divider2"
-                app:layout_constraintTop_toTopOf="parent">
-
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/lato"
-                    android:text="@string/status"
-                    android:textColor="@color/colorAshGrey"
-                    android:textSize="@dimen/_11ssp" />
-
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/lato"
-                    android:gravity="center"
-                    android:maxLines="1"
-                    android:textColor="@color/taupe"
-                    android:textSize="@dimen/_13ssp"
-                    app:autoSizeTextType="uniform"
-                    app:stringResId="@{order.status}"
-                    tools:text="No driver found" />
-
-
-            </androidx.appcompat.widget.LinearLayoutCompat>
-
-            <View
-                android:id="@+id/divider3"
-                android:layout_width="1dp"
-                android:layout_height="0dp"
-                android:layout_marginHorizontal="@dimen/_2sdp"
-                android:layout_marginVertical="@dimen/_4sdp"
-                android:background="@color/colorAshGrey"
-                app:layout_constraintBottom_toBottomOf="@+id/view_date"
-                app:layout_constraintEnd_toStartOf="@id/view_payment"
-                app:layout_constraintStart_toEndOf="@id/view_status"
-                app:layout_constraintTop_toTopOf="@+id/view_date" />
-
-            <androidx.appcompat.widget.LinearLayoutCompat
-                android:id="@+id/view_payment"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingHorizontal="@dimen/_2sdp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_weight="1"
-                app:layout_constraintStart_toEndOf="@+id/divider3"
-                app:layout_constraintTop_toTopOf="parent">
-
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/lato"
-                    android:text="@string/payment"
-                    android:textColor="@color/colorAshGrey"
-                    android:textSize="@dimen/_11ssp" />
-
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/lato"
-                    android:gravity="center"
-                    android:maxLines="1"
-                    android:textColor="@color/taupe"
-                    android:textSize="@dimen/_13ssp"
-                    app:autoSizeTextType="uniform"
-                    app:stringResId="@{order.payment}"
-                    tools:text="Online" />
-
-            </androidx.appcompat.widget.LinearLayoutCompat>
-
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
 
         <ScrollView
             android:layout_width="0dp"
@@ -303,11 +33,283 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/view_statusContainer">
+            app:layout_constraintTop_toBottomOf="@id/toolbar">
+
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/view_storeContainer"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:background="@color/white"
+                    android:paddingHorizontal="32dp"
+                    android:paddingVertical="16dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <de.hdodenhof.circleimageview.CircleImageView
+                        android:id="@+id/iv_storePhoto"
+                        android:layout_width="@dimen/_45sdp"
+                        android:layout_height="@dimen/_45sdp"
+                        android:layout_marginStart="8dp"
+                        android:src="@drawable/ic_store"
+                        android:visibility="@{order.store.imageVisibility}"
+                        app:imageCompleteUrl="@{order.store.image}"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tv_storeName"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/lato_bold"
+                        android:gravity="center"
+                        android:lines="1"
+                        android:paddingHorizontal="@dimen/_4sdp"
+                        android:text="@{order.store.name}"
+                        android:textColor="@color/taupe"
+                        android:textSize="@dimen/_20ssp"
+                        app:autoSizeTextType="uniform"
+                        app:layout_constraintBottom_toBottomOf="@id/iv_storePhoto"
+                        app:layout_constraintEnd_toStartOf="@id/view_rate"
+                        app:layout_constraintStart_toEndOf="@+id/iv_storePhoto"
+                        app:layout_constraintTop_toTopOf="@id/iv_storePhoto"
+                        tools:text="Baskin Robbins" />
+
+                    <androidx.appcompat.widget.LinearLayoutCompat
+                        android:id="@+id/view_rate"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:orientation="horizontal"
+                        app:layout_constraintBottom_toBottomOf="@id/iv_storePhoto"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="@id/iv_storePhoto">
+
+                        <ImageView
+                            android:id="@+id/iv_star"
+                            android:layout_width="@dimen/_16sdp"
+                            android:layout_height="@dimen/_16sdp"
+                            android:src="@drawable/star"
+                            android:visibility="@{order.store.rateVisibility}" />
+
+                        <TextView
+                            android:id="@+id/tv_rate"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:fontFamily="@font/lato_bold"
+                            android:text="@{order.store.rate}"
+                            android:textColor="@color/colorDavyGrey"
+                            android:textSize="@dimen/_13ssp"
+                            android:visibility="@{order.store.rateVisibility}"
+                            tools:text="2.5" />
+                    </androidx.appcompat.widget.LinearLayoutCompat>
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/view_statusContainer"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:background="@color/white"
+                    android:paddingHorizontal="@dimen/_16sdp"
+                    android:paddingVertical="@dimen/_16sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_chainStyle="spread_inside"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/view_storeContainer">
+
+                    <androidx.appcompat.widget.LinearLayoutCompat
+                        android:id="@+id/view_date"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="@dimen/_2sdp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@+id/divider1"
+                        app:layout_constraintHorizontal_weight="1"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/lato"
+                            android:text="@string/date"
+                            android:textColor="@color/colorAshGrey"
+                            android:textSize="@dimen/_11ssp" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/lato"
+                            android:gravity="center"
+                            android:maxLines="1"
+                            android:text="@{order.date}"
+                            android:textColor="@color/taupe"
+                            android:textSize="@dimen/_13ssp"
+                            app:autoSizeTextType="uniform"
+                            tools:text="03-06-2022" />
+
+
+                    </androidx.appcompat.widget.LinearLayoutCompat>
+
+
+                    <View
+                        android:id="@+id/divider1"
+                        android:layout_width="1dp"
+                        android:layout_height="0dp"
+                        android:layout_marginHorizontal="@dimen/_2sdp"
+                        android:layout_marginVertical="@dimen/_4sdp"
+                        android:background="@color/colorAshGrey"
+                        app:layout_constraintBottom_toBottomOf="@+id/view_date"
+                        app:layout_constraintEnd_toStartOf="@id/view_time"
+                        app:layout_constraintStart_toEndOf="@id/view_date"
+                        app:layout_constraintTop_toTopOf="@+id/view_date" />
+
+                    <androidx.appcompat.widget.LinearLayoutCompat
+                        android:id="@+id/view_time"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="@dimen/_2sdp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@+id/divider2"
+                        app:layout_constraintHorizontal_weight="1"
+                        app:layout_constraintStart_toEndOf="@+id/divider1"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/lato"
+                            android:text="@string/time"
+                            android:textColor="@color/colorAshGrey"
+                            android:textSize="@dimen/_11ssp" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/lato"
+                            android:gravity="center"
+                            android:maxLines="1"
+                            android:text="@{order.time}"
+                            android:textColor="@color/taupe"
+                            android:textSize="@dimen/_13ssp"
+                            app:autoSizeTextType="uniform"
+                            tools:text="12:15" />
+
+
+                    </androidx.appcompat.widget.LinearLayoutCompat>
+
+                    <View
+                        android:id="@+id/divider2"
+                        android:layout_width="1dp"
+                        android:layout_height="0dp"
+                        android:layout_marginHorizontal="@dimen/_2sdp"
+                        android:layout_marginVertical="@dimen/_4sdp"
+                        android:background="@color/colorAshGrey"
+                        app:layout_constraintBottom_toBottomOf="@+id/view_date"
+                        app:layout_constraintEnd_toStartOf="@id/view_status"
+                        app:layout_constraintStart_toEndOf="@id/view_time"
+                        app:layout_constraintTop_toTopOf="@+id/view_date" />
+
+                    <androidx.appcompat.widget.LinearLayoutCompat
+                        android:id="@+id/view_status"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="@dimen/_2sdp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@+id/divider3"
+                        app:layout_constraintHorizontal_weight="1"
+                        app:layout_constraintStart_toEndOf="@+id/divider2"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/lato"
+                            android:text="@string/status"
+                            android:textColor="@color/colorAshGrey"
+                            android:textSize="@dimen/_11ssp" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/lato"
+                            android:gravity="center"
+                            android:maxLines="1"
+                            android:textColor="@color/taupe"
+                            android:textSize="@dimen/_13ssp"
+                            app:autoSizeTextType="uniform"
+                            app:stringResId="@{order.status}"
+                            tools:text="No driver found" />
+
+
+                    </androidx.appcompat.widget.LinearLayoutCompat>
+
+                    <View
+                        android:id="@+id/divider3"
+                        android:layout_width="1dp"
+                        android:layout_height="0dp"
+                        android:layout_marginHorizontal="@dimen/_2sdp"
+                        android:layout_marginVertical="@dimen/_4sdp"
+                        android:background="@color/colorAshGrey"
+                        app:layout_constraintBottom_toBottomOf="@+id/view_date"
+                        app:layout_constraintEnd_toStartOf="@id/view_payment"
+                        app:layout_constraintStart_toEndOf="@id/view_status"
+                        app:layout_constraintTop_toTopOf="@+id/view_date" />
+
+                    <androidx.appcompat.widget.LinearLayoutCompat
+                        android:id="@+id/view_payment"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="@dimen/_2sdp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_weight="1"
+                        app:layout_constraintStart_toEndOf="@+id/divider3"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/lato"
+                            android:text="@string/payment"
+                            android:textColor="@color/colorAshGrey"
+                            android:textSize="@dimen/_11ssp" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/lato"
+                            android:gravity="center"
+                            android:maxLines="1"
+                            android:textColor="@color/taupe"
+                            android:textSize="@dimen/_13ssp"
+                            app:autoSizeTextType="uniform"
+                            app:stringResId="@{order.payment}"
+                            tools:text="Online" />
+
+                    </androidx.appcompat.widget.LinearLayoutCompat>
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <TextView
                     android:id="@+id/tv_address_label"
@@ -321,7 +323,7 @@
                     android:textSize="@dimen/_16ssp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toBottomOf="@id/view_statusContainer" />
 
                 <androidx.cardview.widget.CardView
                     android:id="@+id/view_address"
