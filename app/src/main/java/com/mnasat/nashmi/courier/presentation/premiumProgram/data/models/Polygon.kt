@@ -1,6 +1,9 @@
 package com.mnasat.nashmi.courier.presentation.premiumProgram.data.models
 
+import android.content.Context
+import base.shgardi.basestructure.huawei.map_handler.PolygonFactory
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
+import com.mnasat.nashmi.courier.R
 
 data class Polygon(
     val geometry: Geometry? = null,
@@ -10,6 +13,13 @@ data class Polygon(
     fun getPoints(): List<ShgardiLatLng> {
         return geometry?.coordinates?.map { it.map { point -> ShgardiLatLng(point[1], point[0]) } }
             ?.firstOrNull() ?: emptyList()
+    }
+
+    fun getBorderColor(currentLatLng: ShgardiLatLng?, context: Context): Int {
+        currentLatLng ?: return R.color.red_new
+        val inPolygon = PolygonFactory.getPolygonInstance(context)
+            .containsLocation(currentLatLng, getPoints(), true)
+        return if (inPolygon) R.color.red_new else R.color.green
     }
 }
 
