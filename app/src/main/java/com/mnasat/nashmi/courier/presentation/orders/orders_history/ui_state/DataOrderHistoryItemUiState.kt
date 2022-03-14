@@ -36,6 +36,10 @@ class DataOrderHistoryItemUiState(private val item: OrderHistoryApiModel?) : Ord
         return item?.id ?: ""
     }
 
+    fun getOrderNumber(): String{
+        return item?.orderNumber?: ""
+    }
+
     fun getOrderTime() = DateUtils.convertDateWithDayName(item?.createdAt ?: "")
     fun getPickUpDetails(): String = item?.pickupDetails ?: ""
     fun getDropOffDetails(): String = item?.dropOffAddress ?: ""
