@@ -293,7 +293,6 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         }
         if (courierRewardItemUiState.showNewRewardPopup == true) {
             RewardFoundDialog.showDialog(requireContext(), courierRewardItemUiState)
-           // courierRewardItemUiState.showNewRewardPopup = false
         }
     }
 
