@@ -8,6 +8,9 @@
         <variable
             name="order"
             type="com.mnasat.nashmi.courier.presentation.invoiceorder.historyorderdetails.OrderUiState" />
+
+        <import type="android.view.View" />
+
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -304,9 +307,7 @@
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingBottom="@dimen/_24sdp">
-
+                android:layout_height="wrap_content">
 
                 <TextView
                     android:id="@+id/tv_address_label"
@@ -543,17 +544,47 @@
                             tools:text="Mohamed Atef" />
 
 
-                        <RatingBar
+                        <com.willy.ratingbar.ScaleRatingBar
                             android:id="@+id/ratingBar"
-                            style="@style/Widget.AppCompat.RatingBar.Small"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="@dimen/_8sdp"
                             android:rating="@{order.user.rate}"
+                            android:visibility='@{order.user.rated? View.VISIBLE : View.INVISIBLE}'
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toStartOf="@id/btnRateUser2"
                             app:layout_constraintTop_toTopOf="parent"
-                            tools:rating="0" />
+                            app:srb_drawableEmpty="@drawable/star_empty"
+                            app:srb_drawableFilled="@drawable/star"
+                            app:srb_isIndicator="true"
+                            app:srb_minimumStars="0"
+                            app:srb_numStars="5"
+                            app:srb_starHeight="12dp"
+                            app:srb_starPadding="2dp"
+                            app:srb_starWidth="12dp"
+                            app:srb_stepSize="1" />
+
+                        <!--Not the best thing to do, but the no rating design is different from the rating one-->
+                        <com.willy.ratingbar.ScaleRatingBar
+                            android:id="@+id/norating"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="@dimen/_8sdp"
+                            android:rating="@{order.user.rate}"
+                            android:visibility='@{order.user.rated? View.INVISIBLE : View.VISIBLE}'
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toStartOf="@id/btnRateUser2"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:srb_drawableEmpty="@drawable/ic_star_gray"
+                            app:srb_drawableFilled="@drawable/ic_star_gray"
+                            app:srb_isIndicator="true"
+                            app:srb_minimumStars="0"
+                            app:srb_numStars="5"
+                            app:srb_rating="0"
+                            app:srb_starHeight="12dp"
+                            app:srb_starPadding="2dp"
+                            app:srb_starWidth="12dp"
+                            app:srb_stepSize="1" />
 
                         <TextView
                             android:id="@+id/btnRateUser"
@@ -561,7 +592,7 @@
                             android:layout_height="wrap_content"
                             android:text="@string/label_rate_now"
                             android:textColor="@color/red_new"
-                            android:visibility="@{order.user.canRateUserVisibility}"
+                            android:visibility='@{order.user.rated? View.INVISIBLE : View.VISIBLE}'
                             app:layout_constraintEnd_toEndOf="@+id/ratingBar"
                             app:layout_constraintStart_toStartOf="@id/ratingBar"
                             app:layout_constraintTop_toBottomOf="@id/ratingBar" />
@@ -573,10 +604,11 @@
                             android:layout_marginEnd="14dp"
                             android:padding="@dimen/_4sdp"
                             android:src="@drawable/ic_next"
-                            android:visibility="@{order.user.canRateUserVisibility}"
+                            android:visibility='@{order.user.rated? View.GONE : View.VISIBLE}'
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintTop_toTopOf="parent" />
+                            app:layout_constraintTop_toTopOf="parent"
+                            tools:visibility="gone" />
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -847,6 +879,15 @@
 
                 </androidx.cardview.widget.CardView>
 
+                <View
+                    android:id="@+id/space"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:layout_marginTop="@dimen/_16sdp"
+                    android:background="@android:color/transparent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/view_totalInvoice" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 

@@ -108,6 +108,7 @@ class HistoryOrderDetailsActivity : AppBaseActivity<ActivityHistoryOrderDetailsB
 
         binding?.btnRateUser?.setOnClickListener(onRateUserClicked)
         binding?.btnRateUser2?.setOnClickListener(onRateUserClicked)
+        binding?.norating?.setOnClickListener(onRateUserClicked)
     }
 
     companion object {
