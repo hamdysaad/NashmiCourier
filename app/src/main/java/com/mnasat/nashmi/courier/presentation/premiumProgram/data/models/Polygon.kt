@@ -18,8 +18,8 @@ data class Polygon(
     fun getBorderColor(currentLatLng: ShgardiLatLng?, context: Context): Int {
         currentLatLng ?: return R.color.red_new
         val inPolygon = PolygonFactory.getPolygonInstance(context)
-            .containsLocation(currentLatLng, getPoints(), true)
-        return if (inPolygon) R.color.red_new else R.color.green
+            .containsLocation(currentLatLng, getPoints(), false)
+        return if (inPolygon) R.color.green else R.color.red_new
     }
 }
 
