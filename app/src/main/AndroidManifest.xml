@@ -59,10 +59,13 @@
         tools:replace="android:allowBackup,android:label"
         tools:targetApi="n">
         <activity
+            android:name=".presentation.premiumProgram.activity.AllShiftsPremiumActivity"
+            android:exported="false" />
+        <activity
             android:name=".presentation.invoiceorder.historyorderdetails.HistoryOrderDetailsActivity"
             android:exported="false" />
         <activity
-            android:name=".presentation.premiumProgram.BasePremiumProgramActivity"
+            android:name=".presentation.premiumProgram.activity.BasePremiumProgramActivity"
             android:exported="false" />
         <activity
             android:name=".presentation.premiumProgram.activity.PremiumProgramApplyActivity"
