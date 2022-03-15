@@ -25,6 +25,9 @@
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/bg_border_merchant.xml" value="0.248" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/bg_border_rounded.xml" value="0.248" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/bg_border_rounded_status.xml" value="0.248" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/bg_border_rounded_status_approved.xml" value="0.2285" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/bg_border_rounded_status_pending.xml" value="0.2285" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/bg_border_rounded_status_rejected.xml" value="0.2285" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/bg_border_user.xml" value="0.248" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/bg_btn_confirm.xml" value="0.248" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/bg_determined_later.xml" value="0.248" />
@@ -33,6 +36,9 @@
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/bg_outrageous_orange_10.xml" value="0.248" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/bg_rounded_green.xml" value="0.248" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/bg_rounded_top.xml" value="0.248" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/bg_rounded_top_status_approved.xml" value="0.2285" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/bg_rounded_top_status_pending.xml" value="0.248" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/bg_rounded_top_status_rejected.xml" value="0.2285" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/bg_sharmork_10.xml" value="0.248" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/ic_error_red.xml" value="0.248" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/rounded_grey.xml" value="0.248" />

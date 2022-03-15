@@ -8,12 +8,15 @@ import com.mnasat.nashmi.courier.data.remote.BaseRepository
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.*
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.GuaranteeConfigurationResponse
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.GetGovernmentResponse
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumShiftUIState
+import com.mnasat.nashmi.courier.presentation.premiumProgram.toUIState
 import kotlin.coroutines.resume
 import kotlin.coroutines.suspendCoroutine
 
 class PremiumProgramRepo(val apiServices: ApiServices) : BaseRepository() {
 
     var response: GuaranteeConfigurationResponse? = null
+    var premiumShiftsList: List<PremiumShiftUIState>? = emptyList()
 
     suspend fun getGovernment(): Resource<GetGovernmentResponse> {
         return suspendCoroutine { continuation ->
@@ -105,6 +108,9 @@ class PremiumProgramRepo(val apiServices: ApiServices) : BaseRepository() {
             DataLayerFactory.withDeferred {
                 apiServices.getPremiumShiftsAsync()
             }.addOnSuccess {
+                premiumShiftsList = it?.response?.map { shift ->
+                    shift.toUIState()
+                }
                 continuation.resume(Resource.success(it))
             }.addOnError {
                 continuation.resume(Resource.error(it ?: ErrorString(null)))

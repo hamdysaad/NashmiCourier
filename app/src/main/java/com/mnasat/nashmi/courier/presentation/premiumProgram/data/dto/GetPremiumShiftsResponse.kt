@@ -7,7 +7,7 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Premium
 
 
 class GetPremiumShiftsResponse(
-    val response: List<PremiumShift>
+    val response: List<PremiumShift>?
 ) : AppBaseResponse()
 
 

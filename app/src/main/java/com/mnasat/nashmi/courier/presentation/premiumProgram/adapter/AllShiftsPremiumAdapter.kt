@@ -32,14 +32,13 @@ class AllShiftsPremiumAdapter(
 
     override fun onBindViewHolder(viewHolder: ViewHolder, position: Int) {
 
-//        viewHolder.binding.apply {
-//            item = items?.get(position)
-//        }
+        viewHolder.binding.apply {
+            item = items?.get(position)
+        }
     }
 
     override fun getItemCount(): Int {
-//        return items?.size ?: 5
-        return  5
+        return items?.size ?: 0
     }
 
 

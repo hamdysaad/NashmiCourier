@@ -60,7 +60,8 @@
         tools:targetApi="n">
         <activity
             android:name=".presentation.premiumProgram.activity.AllShiftsPremiumActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:hardwareAccelerated="true" />
         <activity
             android:name=".presentation.invoiceorder.historyorderdetails.HistoryOrderDetailsActivity"
             android:exported="false" />
