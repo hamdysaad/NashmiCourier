@@ -7,6 +7,7 @@ import androidx.databinding.DataBindingUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ItemPremiumShiftBinding
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftStatus
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumShiftUIState
 
 class AllShiftsPremiumAdapter(
@@ -34,6 +35,40 @@ class AllShiftsPremiumAdapter(
 
         viewHolder.binding.apply {
             item = items?.get(position)
+            when (item?.driverStatus) {
+                DriverShiftStatus.Approved.type -> {
+                    llStatusContainer.setBackgroundResource(
+                        DriverShiftStatus.Approved.bg_top_status
+                    )
+                    tvStatus.setBackgroundResource(
+                        DriverShiftStatus.Approved.bg_border_status
+                    )
+                }
+           DriverShiftStatus.Pending.type -> {
+                    llStatusContainer.setBackgroundResource(
+                        DriverShiftStatus.Pending.bg_top_status
+                    )
+                    tvStatus.setBackgroundResource(
+                        DriverShiftStatus.Pending.bg_border_status
+                    )
+                }
+           DriverShiftStatus.Reject.type -> {
+                    llStatusContainer.setBackgroundResource(
+                        DriverShiftStatus.Reject.bg_top_status
+                    )
+                    tvStatus.setBackgroundResource(
+                        DriverShiftStatus.Reject.bg_border_status
+                    )
+                }
+           DriverShiftStatus.Blocked.type -> {
+                    llStatusContainer.setBackgroundResource(
+                        DriverShiftStatus.Blocked.bg_top_status
+                    )
+                    tvStatus.setBackgroundResource(
+                        DriverShiftStatus.Blocked.bg_border_status
+                    )
+                }
+            }
         }
     }
 
