@@ -56,7 +56,7 @@ class PremiumProgramState {
         if (toShift == null) return 0.0
 
         return amount
-       // return getAmountCalculatedLocal()
+        // return getAmountCalculatedLocal()
     }
 
     private fun getAmountCalculatedLocal(): Double {
@@ -122,6 +122,9 @@ class PremiumProgramState {
     fun getAvailableEnds(): List<String> {
         val startIndex = getEnds().indexOf(fromShift?.timeTo).plus(zone?.minHours ?: 0) - 1
         val endIndex = startIndex.plus(zone?.maxHours ?: 0).minus(zone?.minHours ?: 0) + 1
+
+        if (startIndex > endIndex)
+            return emptyList()
         return getEnds().subList(validateIndex(startIndex), validateIndex(endIndex))
     }
 
