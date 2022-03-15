@@ -2,8 +2,11 @@ package com.mnasat.nashmi.courier.data.remote
 
 import androidx.lifecycle.LiveData
 import base.shgardi.basestructure.base.authentication.login.UserType
+import base.shgardi.basestructure.data.service.response.BaseApiResponse
 import base.shgardi.basestructure.data_layer.ApiResponse
 import base.shgardi.basestructure.polygons.PolygonsResponse
+import com.mnasat.nashmi.courier.data.models.responses.HistoryOrderDetails
+import com.mnasat.nashmi.courier.data.orders.order_history.OrderHistoryDTO
 import com.mnasat.nashmi.courier.domain.models.compensation.create.request.CreateCompensationRequest
 import com.mnasat.nashmi.courier.domain.models.compensation.create.response.CreateCompensationResponse
 import com.mnasat.nashmi.courier.domain.models.compensation.details.CompensationDetailsResponse
@@ -14,6 +17,7 @@ import com.mnasat.nashmi.courier.domain.models.compensation.questions.GetCompens
 import com.mnasat.nashmi.courier.domain.models.requests.*
 import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.presentation.models.FinalOrderDet
+import com.mnasat.nashmi.courier.presentation.premiumProgram.model.*
 import kotlinx.coroutines.Deferred
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
@@ -70,6 +74,13 @@ interface ApiServices {
         @Query("PageIndex") pageIndex: Int,
         @Query("PageSize") pageSize: Int
     ): Deferred<BaseResponse<MyOrdersResponse>>
+
+    @GET(ApiUrlsConstants.MY_ORDERS)
+    fun getMyOrdersPagined(
+        @Query("PageIndex") pageIndex: Int,
+        @Query("PageSize") pageSize: Int,
+        @Query("IsHistory") IsHistory: Boolean,
+    ): Deferred<Response<OrderHistoryDTO?>>
 
 
     @GET(ApiUrlsConstants.PROFILE)
@@ -218,10 +229,10 @@ interface ApiServices {
     @GET(ApiUrlsConstants.DRIVER_AREA_CITY)
     fun getDriverAreaCity(): LiveData<ApiResponse<DriverAreaCityResponse?>>
 
-    @GET(base.shgardi.basestructure.App_base.data.ApiUrls.REGIONS)
+    @GET(base.shgardi.basestructure.app_base.data.ApiUrls.REGIONS)
     fun getFinalRegions(): LiveData<ApiResponse<FinalRegionsResponse?>>
 
-    @GET(base.shgardi.basestructure.App_base.data.ApiUrls.VALIDATE_NATIONAL_ID)
+    @GET(base.shgardi.basestructure.app_base.data.ApiUrls.VALIDATE_NATIONAL_ID)
     fun validateNationalID(
         @Query("NationalId") NationalId: String? = null,
         @Query("UserTypeId") UserTypeId: Int = UserType.DRIVER
@@ -245,6 +256,8 @@ interface ApiServices {
     @GET(ApiUrlsConstants.DRIVER_STATE)
     fun getRunningOrderDetailsAsync(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): LiveData<ApiResponse<FinalOrderDet?>>
 
+    @GET(ApiUrlsConstants.OLD_ORDER_DETAILS)
+    suspend fun getOrderHistoryDetails(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): Response<BaseApiResponse<HistoryOrderDetails>>
 
     @Headers("Accept: multipart/form-data")
     @PUT(ApiUrlsConstants.COURIER_DOCUMENTS)
@@ -273,7 +286,23 @@ interface ApiServices {
 
     /// get available wallet range
     @GET(ApiUrlsConstants.NPAY_SERVICE.plus(ApiUrlsConstants.WALLET_CONFIGURATIONS))
-    fun getWalletChargingConfigurationsAsync():  Deferred<Response<GetWalletConfigurationResponse>>
+    fun getWalletChargingConfigurationsAsync(): Deferred<Response<GetWalletConfigurationResponse>>
+
+
+    @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getGovernments))
+    fun getGovernmentsAsync(): Deferred<Response<GetGovernmentResponse>>
+
+    @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getCites))
+    fun getCitiesAsync(@Query("governorateId") governorateId: Int): Deferred<Response<GetCityResponse>>
+
+    @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getZones))
+    fun getZonesAsync(@Query("cityId") cityId: Int): Deferred<Response<GetZonesResponse>>
+
+    @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getGuaranteeShifts))
+    fun getGuaranteeShiftsAsync(@Query("zoneId") zoneId: Int): Deferred<Response<GetGuaranteeShiftResponse>>
+
+    @POST(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.applyShift))
+    fun applyGuaranteeShiftsAsync(@Body body: ApplyShiftBody): Deferred<Response<ApplyShiftResponse>>
 
 
 }

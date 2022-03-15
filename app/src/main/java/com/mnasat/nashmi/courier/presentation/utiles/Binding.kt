@@ -1,11 +1,15 @@
 package com.mnasat.nashmi.courier.presentation.utiles
 
+import android.graphics.drawable.Drawable
 import android.view.View
 import android.widget.ImageView
 import android.widget.RadioButton
 import android.widget.TextView
+import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
 import androidx.databinding.BindingAdapter
+import com.bumptech.glide.Glide
+import com.bumptech.glide.request.RequestOptions
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.context
 import com.shuhart.stepview.StepView
@@ -36,6 +40,34 @@ fun loadImage(view: ImageView, url: String?) {
     }
 }
 
+@BindingAdapter(value = ["app:imageCompleteUrl", "app:placeHolder"], requireAll = false)
+fun setImageUrl(image: ImageView, completeUrl: String?, placeHolder: Drawable?) {
+
+    val requestOptions = RequestOptions()
+    placeHolder?.let { requestOptions.placeholder(it) }
+
+    completeUrl?.let {
+        Glide.with(image.context)
+            .load(it)
+            .apply(requestOptions)
+            .into(image)
+    }
+}
+
+
+@BindingAdapter("app:stringResId")
+fun setTextRes(textView: TextView, @StringRes resId: Int?) {
+    resId?.let { textView.setText(it) }
+}
+
+@BindingAdapter(value = ["app:textString", "app:textStringRes"], requireAll = false)
+fun setTextWithDefault(textView: TextView, text: String?, @StringRes resId: Int?) {
+    if (!text.isNullOrEmpty())
+        textView.text = text
+    else if (resId != null)
+        textView.setText(resId)
+}
+
 @BindingAdapter("setTextColor")
 fun setTextColor(textView: TextView, color: Int) {
     textView.setTextColor(color)
@@ -50,5 +82,5 @@ fun handleOrderSteps(view: StepView, step: Int?) {
 
 @BindingAdapter("handleOrderStepCount")
 fun handleOrderStepCount(view: StepView, count: Int?) {
-    view.setStepsNumber(count?:0)
+    view.setStepsNumber(count ?: 0)
 }

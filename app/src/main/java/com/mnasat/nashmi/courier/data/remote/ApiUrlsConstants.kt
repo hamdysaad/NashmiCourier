@@ -7,10 +7,7 @@ import base.shgardi.basestructure.NetworkConstants
 
 object ApiUrlsConstants {
 
-
-   const val LOYALITY_URL = "loyalty/api/1/Rewards/User"
-    val SOCKET_URL = NetworkConstants.getBaseUrl() + "socket"
-    val SUPPORT_SOCKET_URL = NetworkConstants.getBaseUrl() + "chat"
+    const val LOYALITY_URL = "loyalty/api/1"
     const val COMPLETE_PROFILE = "identity/api/2.0/Account/Driver/Profile"
     const val FAQ = "common/api/1.0/Faq/driver/faqs"
     const val DRIVER_STATUS = "ordering/api/1.0/Drivers/status"
@@ -35,7 +32,7 @@ object ApiUrlsConstants {
     const val CANCELLATION_REASONS = "ordering/api/1.0/CancellationReason/CancelationReasons"
     const val RATE = "rating/api/1.1/OrderRating/orderrate"
     const val ORDER_RATE = "rating/api/1/OrderRating/rating"
-    const val LAST_UNRATED_ORDER = "rating/api/1.2/OrderRating/LastUnratedOrder"
+    const val LAST_UNRATED_ORDER = "rating/api/1.3/OrderRating/LastUnratedOrder"
     const val CHAT = "ordering/api/1.1/Chat/GetChats"
     const val ORDERS_PER_YEAR = "ordering/api/1/Orders/ListOrdersPerYear"
     const val ORDERS_PER_WEEK = "ordering/api/1/Orders/ListOrdersPerWeek"
@@ -88,12 +85,22 @@ object ApiUrlsConstants {
 
 
     ///////////// loyalty   /////////////
-    const val GET_REWARD_LIST = "/RewardList"
-    const val GET_REWARD_PROGRESS = "/ProgressReward"
+    const val GET_REWARD_LIST = "/Rewards/RewardList"
+    const val GET_REWARD_PROGRESS = "/Rewards/ProgressReward"
 
 
    ///////// nPay    ////
    const val NPAY_SERVICE = "npay/api/1/"
    const val WALLET_CONFIGURATIONS = "WalletChargingConfigurations/UserType"
+
+
+    ///////// logistics    ////
+    const val LOGISTICS_SERVICE = "logistics/api/1/"
+    const val getGovernments = "Governorate/GetByCountry"
+    const val getCites = "City/GetByGovernorate"
+    const val getZones = "Zone/GetByCity"
+    const val getGuaranteeShifts = "GuaranteeShift/ShiftsByZone"
+    const val applyShift = "DriverShift/CreateDriverSelectShiftsDto"
+
 
 }

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="itemUiModel"
+            type="com.mnasat.nashmi.courier.presentation.models.rewards.RewardSegmentUiState" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:layout_width="wrap_content"
+        android:id="@+id/segment_container"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="11dp">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tv_progress_count"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{itemUiModel.getAchieved(context)}"
+            android:textAlignment="center"
+            android:textAppearance="@style/TextAppearance.AppCompat.Small"
+            android:textColor="@color/taupe"
+            app:layout_constraintBottom_toTopOf="@id/reward_progress"
+            app:layout_constraintEnd_toStartOf="@id/tv_segment_amount"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:text="3/5" />
+
+        <ProgressBar
+            android:id="@+id/reward_progress"
+            style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="-1dp"
+            android:layout_marginEnd="-2dp"
+            android:progress="@{itemUiModel.segmentProgress}"
+            android:progressDrawable="@drawable/reward_progress_back"
+            app:layout_constraintBottom_toBottomOf="@id/tv_segment_amount"
+            app:layout_constraintEnd_toStartOf="@id/tv_segment_amount"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/tv_segment_amount"
+            tools:progress="70" />
+
+        <LinearLayout
+            android:id="@+id/tv_segment_amount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/ic_circle_segment"
+            android:gravity="center"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tv_segment_value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="@{itemUiModel.amount}"
+                android:textColor="@color/black"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:visibility="@{itemUiModel.segmentProgress==100?View.GONE:View.VISIBLE}"
+                tools:text="200" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tv_segment_currency"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:text="@string/sar"
+                android:textColor="@color/black"
+                android:textSize="7sp"
+                android:visibility="@{itemUiModel.segmentProgress==100?View.GONE:View.VISIBLE}"
+                tools:ignore="SmallSp"
+                tools:text="@string/sar" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/ic_check"
+                android:visibility="@{itemUiModel.segmentProgress &lt; 100?View.GONE:View.VISIBLE}" />
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

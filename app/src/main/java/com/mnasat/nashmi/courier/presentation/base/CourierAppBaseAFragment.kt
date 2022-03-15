@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.base
 
 import androidx.databinding.ViewDataBinding
-import base.shgardi.basestructure.App_base.AppBaseFragment
+import base.shgardi.basestructure.app_base.AppBaseFragment
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import timber.log.Timber

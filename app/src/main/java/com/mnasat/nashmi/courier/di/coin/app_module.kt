@@ -1,15 +1,14 @@
 package com.mnasat.nashmi.courier.di.coin
 
 import base.shgardi.basestructure.data_layer.ApiServiceFactory
-import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
+import com.mnasat.nashmi.courier.base.socket.SupportCourierSignalRService
 import com.mnasat.nashmi.courier.clean.data.mapper.OrderModelMapper
-import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.data.remote.ApiUrlsConstants.NEW_RUNNING_ORDERS
 import com.mnasat.nashmi.courier.data.remote.ApiUrlsConstants.ORDER_QUEUE
 import com.mnasat.nashmi.courier.data.remote.LimitApiInterceptor
 import com.mnasat.nashmi.courier.data.remote.LimitModel
-import com.mnasat.nashmi.courier.data.remote.configrations.EndPointApiConfig
-import com.mnasat.nashmi.courier.presentation.models.ChatUnreadMessagesEventSingle
+import com.mnasat.nashmi.courier.data.remote.configrations.CourierAppAPIConfig
+import com.mnasat.nashmi.courier.data.remote.configrations.FinanceAPIConfig
 import com.mnasat.nashmi.courier.presentation.utiles.LogoutUtils
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
@@ -22,7 +21,13 @@ import org.koin.dsl.module
 
 fun getCourierAppModule(appBase: AppBase): Module {
 
-    return  module {
+    return module {
+
+        single { ApiServiceFactory.getService(CourierAppAPIConfig(get(), get(), get())) }
+
+        single { ApiServiceFactory.getService(FinanceAPIConfig(get(), get(), get())) }
+
+        single { SupportCourierSignalRService.getInstance(get()) }
 
         single {
             LimitApiInterceptor(
@@ -38,59 +43,22 @@ fun getCourierAppModule(appBase: AppBase): Module {
         //SignalRService
         single { appBase.getCourierSocket() }
 
-        single { ChatUnreadMessagesEventSingle(get()) }
         single { CourierSuspendEventSingle(get(),get()) }
         single { MyCustomNotificationHandler() }
 
         //EventLiveDataSingle
         single { EventLiveDataSingle.getInstance(get(), get()) }
 
-        single { UpdateDriverLocationSingle(get() , get()) } // UpdateDriverLocationSingle
+        single { UpdateDriverLocationSingle(get(), get()) } // UpdateDriverLocationSingle
 
 
         //OrderProcess
         single { OrderProcess(get(), get()) }
 
 
-        single {
-            ApiServiceFactory.getService<ApiServices>(
-                    EndPointApiConfig(
-                            get(),
-                            get(),
-                            get(),
-                            get(),
-                            get(),
-                            get()
-                    )
-            )
-        }//ApiEndpointInterface
-
-
-        single {
-            NetworkModule.retrofit(
-                    get(), //OKHttpClient
-                    get(), //Json
-                    get(), //Firebase Remote config
-                    get() //cheExpiration
-            )
-        }//Retrofit
-
-        single {
-            NetworkModule.okHttpClient(
-                    get(), //UnAuthorizeIntercepter
-                    get(), //HttpLoggingInterceptor
-                    get() //Dispatcher
-            )
-        }//okHttpClient
-
-        single { NetworkModule.remoteConfig() }//FirebaseRemoteConfig
-
-        single { NetworkModule.cheExpiration(get()) }//cheExpiration
-
         single { LogoutUtils(get()) }//LogoutUtils
 
-        single{ OrderModelMapper()}
-
+        single { OrderModelMapper() }
 
     }
 }

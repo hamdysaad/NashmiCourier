@@ -10,7 +10,7 @@ import androidx.core.os.bundleOf
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.FragmentManager
 import androidx.lifecycle.Observer
-import base.shgardi.basestructure.App_base.AppBaseActivity
+import base.shgardi.basestructure.app_base.AppBaseActivity
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.ImageHandlerSelection
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment

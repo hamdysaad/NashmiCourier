@@ -1,62 +1,80 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <androidx.cardview.widget.CardView xmlns:app="http://schemas.android.com/apk/res-auto"
+    <data>
+
+        <variable
+            name="rewardUiState"
+            type="com.mnasat.nashmi.courier.presentation.models.rewards.CourierRewardItemUiState" />
+    </data>
+
+    <androidx.cardview.widget.CardView
         android:id="@+id/reward_card"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="10dp"
-        android:layout_marginBottom="15dp"
-        app:cardBackgroundColor="@color/outrageous_orange"
-        app:cardCornerRadius="10dp">
+        android:stateListAnimator="@null"
+        app:cardBackgroundColor="@color/Shamrock"
+        app:cardCornerRadius="10dp"
+        >
 
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:paddingStart="10dp"
             android:paddingTop="15dp"
             android:paddingEnd="10dp"
-            android:paddingStart="10dp"
             android:paddingBottom="15dp">
 
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ic_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintBottom_toBottomOf="@id/tv_title"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/tv_title"
+                tools:src="@drawable/ic_daily_reward_title" />
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/tv_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/welcome_reward"
-                android:textColor="@color/white"
-                android:textSize="20sp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+                android:layout_marginStart="8dp"
+                android:text="@{rewardUiState.rewardTitleText}"
+                android:textAppearance="@style/TextAppearance.AppCompat.Title"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                app:layout_constraintStart_toEndOf="@+id/ic_title"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="@string/welcome_reward" />
 
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rc_reward_segment"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginStart="8dp"
+                app:layout_constraintTop_toBottomOf="@+id/tv_title"
+                app:spanCount="3"
+                tools:itemCount="3"
+                android:orientation="horizontal"
+                tools:listitem="@layout/item_reward_segment" />
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/reward_price"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="15dp"
-                android:drawableTint="@color/white"
                 android:drawableStart="@drawable/reward_valid_price"
                 android:drawablePadding="5dp"
-                android:textColor="@color/white"
-                app:layout_constraintStart_toStartOf="@+id/tv_title"
-                app:layout_constraintTop_toBottomOf="@+id/tv_title"
-                tools:text="10 SAR" />
-
-
-            <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/reward_time"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:drawableStart="@drawable/reward_valid_time"
-                android:drawablePadding="5dp"
-                android:drawableTint="@color/white"
-                android:textColor="@color/white"
-                app:layout_constraintStart_toStartOf="@+id/reward_price"
-                app:layout_constraintTop_toBottomOf="@+id/reward_price"
+                android:text="@{String.valueOf(rewardUiState.amount).concat(` `).concat(@string/sar)}"
+                android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                android:textColor="@color/taupe"
+                app:drawableTint="@color/taupe"
                 tools:text="10 SAR" />
 
 
@@ -64,31 +82,105 @@
                 android:id="@+id/reward_valid_till"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:drawableStart="@drawable/calendar"
                 android:drawablePadding="5dp"
-                android:textColor="@color/white"
-                app:layout_constraintStart_toStartOf="@+id/reward_time"
-                app:layout_constraintTop_toBottomOf="@+id/orders_progress"
-                android:text="@string/valid_to" />
+                android:text="@{@string/valid_to.concat(` `).concat(rewardUiState.rewardFormattedDate)}"
+                android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                android:textColor="@color/taupe"
+                tools:text="@string/valid_to" />
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/reward_valid_till_date"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:drawablePadding="5dp"
                 android:layout_marginStart="3dp"
+                android:drawablePadding="5dp"
                 android:textColor="@color/white"
-                android:textStyle="bold"
                 android:textDirection="locale"
-                app:layout_constraintTop_toTopOf="@+id/reward_valid_till"
+                android:textStyle="bold"
+                android:visibility="gone"
                 app:layout_constraintStart_toEndOf="@+id/reward_valid_till"
+                app:layout_constraintTop_toTopOf="@+id/reward_valid_till"
                 tools:text="25/3/2020" />
 
+            <androidx.constraintlayout.helper.widget.Flow
+                android:id="@+id/flow1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="27dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="27dp"
+                app:constraint_referenced_ids="reward_valid_till,reward_price"
+                app:flow_horizontalStyle="spread_inside"
+                app:flow_wrapMode="chain"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/rc_reward_segment" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/reward_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawableStart="@drawable/reward_valid_time"
+                android:drawablePadding="5dp"
+                android:text="@{rewardUiState.getRemainTime(context)}"
+                android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                android:textColor="@color/taupe"
+                android:visibility="@{rewardUiState.remainTimeVisible}"
+                app:drawableTint="@color/taupe"
+                tools:text="15:32" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/reward_achieved"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawableStart="@drawable/tick_square"
+                android:drawablePadding="5dp"
+                android:text="@{rewardUiState.getRewardStatuesText(context)}"
+                android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                android:textColor="@color/taupe"
+                android:visibility="@{rewardUiState.rewardStatusVisible}"
+                app:drawableTint="@color/taupe"
+                tools:text="Achieved 50 SAR" />
+
+            <androidx.constraintlayout.helper.widget.Flow
+                android:id="@+id/flow2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="27dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="27dp"
+                app:constraint_referenced_ids="reward_achieved,reward_time"
+                app:flow_horizontalBias="0"
+                app:flow_horizontalGap="10dp"
+                app:flow_horizontalStyle="spread_inside"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/flow1" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/reward_transaction_time"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="15dp"
+                android:layout_marginEnd="15dp"
+                android:text="@string/achieved"
+                android:textAlignment="viewStart"
+                android:textColor="@color/taupe"
+                android:textSize="9sp"
+                android:visibility="@{rewardUiState.statuesTransferVisible}"
+                app:drawableTint="@color/taupe"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@id/flow2"
+                app:layout_constraintTop_toBottomOf="@id/flow2"
+                tools:ignore="SmallSp" />
 
             <com.google.android.material.progressindicator.CircularProgressIndicator
                 android:id="@+id/orders_progress"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:animateLayoutChanges="true"
+                android:visibility="gone"
                 app:indeterminateAnimationType="disjoint"
                 app:indicatorColor="@color/color_orange1"
                 app:indicatorSize="100dp"
@@ -102,6 +194,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:orientation="vertical"
+                android:visibility="gone"
                 app:layout_constraintBottom_toBottomOf="@+id/orders_progress"
                 app:layout_constraintEnd_toEndOf="@+id/orders_progress"
                 app:layout_constraintStart_toStartOf="@+id/orders_progress"

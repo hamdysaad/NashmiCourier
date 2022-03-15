@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
 import android.os.Parcelable
-import base.shgardi.basestructure.App_base.data.AppBaseResponse
+import base.shgardi.basestructure.app_base.data.AppBaseResponse
 import kotlinx.android.parcel.Parcelize
 
 class LastUnratedResponse : AppBaseResponse() {

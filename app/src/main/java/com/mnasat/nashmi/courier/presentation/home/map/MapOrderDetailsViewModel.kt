@@ -2,7 +2,7 @@ package com.mnasat.nashmi.courier.presentation.home.map
 
 import android.location.Location
 import androidx.lifecycle.*
-import base.shgardi.basestructure.App_base.WalletValueRes
+import base.shgardi.basestructure.app_base.WalletValueRes
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import base.shgardi.basestructure.wallet.WalletRepo

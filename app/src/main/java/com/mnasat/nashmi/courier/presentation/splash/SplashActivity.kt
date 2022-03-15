@@ -36,7 +36,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
 
     private fun getConfigThenPrepareApp() {
 
-        viewModel.getGeneralConfig().observe(this@SplashActivity) {
+        viewModel.getGeneralConfig().observe(this) {
             when (it.status) {
                 Status.LOADING -> {
                 }

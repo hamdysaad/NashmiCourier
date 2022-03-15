@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
-import base.shgardi.basestructure.App_base.data.AppBaseResponse
+import base.shgardi.basestructure.app_base.data.AppBaseResponse
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import com.google.gson.annotations.SerializedName
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils

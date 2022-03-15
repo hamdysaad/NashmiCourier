@@ -11,6 +11,8 @@ import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.base.BaseActivity
 import base.shgardi.basestructure.base.authentication.loginWithPassword.AbstractLoginWithPasswordActivity
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.image_url.imageCatalogUrl
+import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.image_url.imageOrderingURL
 import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
@@ -380,7 +382,7 @@ class OrderDetailsRunningActivity : BaseActivity<ActivityOrderDetailsRunningBind
                                     quantity = item.quantity,
                                     sandwichPrice = itemsModel.skus?.get(0)?.priceAfterDiscount,
                                     totalPrice = itemsModel.price,
-                                    image = handleImageUrl(item.imageUrl),
+                                    image = item.imageUrl,
                                     sandSize = itemsModel.skus?.get(0)?.localizedName?.getName()
                                 )
                             )

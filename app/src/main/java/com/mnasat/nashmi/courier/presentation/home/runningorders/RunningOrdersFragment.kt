@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.presentation.home.runningorders
 
-import android.animation.ObjectAnimator
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -9,57 +8,48 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.animation.DecelerateInterpolator
-import androidx.activity.result.ActivityResultLauncher
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.isVisible
 import androidx.lifecycle.Observer
 import androidx.lifecycle.asLiveData
+import androidx.lifecycle.lifecycleScope
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.data_layer.Status
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItem
+import com.mnasat.nashmi.courier.databinding.FragmentOrderPanelBinding
+import com.mnasat.nashmi.courier.databinding.FragmentRunningOrdersBinding
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
-import com.mnasat.nashmi.courier.presentation.models.ChatUnreadMessagesEventSingle
+import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
+import com.mnasat.nashmi.courier.presentation.home.adapters.SegmentRewardAdapter
+import com.mnasat.nashmi.courier.presentation.models.rewards.CourierRewardItemUiState
 import com.mnasat.nashmi.courier.presentation.reward.RewardViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.fragment_running_orders.*
+import kotlinx.android.synthetic.main.layout_no_running_orders.*
 import kotlinx.android.synthetic.main.main_reward_item.*
 import kotlinx.android.synthetic.main.main_reward_item.view.*
-import org.koin.android.ext.android.inject
+import kotlinx.coroutines.flow.collect
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import timber.log.Timber
 
 
-class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
+class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBinding>(),
+    RunningOrderClickListener {
 
-
-    val chatUnreadMessagesEventSingle by inject<ChatUnreadMessagesEventSingle>()
-
-    private var startForResult: ActivityResultLauncher<Intent>? = null
-
-    private var orders = mutableListOf<RunningOrdersResponse>()
 
     private val runningOrderViewModel by sharedViewModel<RunningOrderViewModel>()
     private val rewardViewModel by sharedViewModel<RewardViewModel>()
 
     private lateinit var adapter: RunningOrdersAdapter
 
-
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        startForResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-                getRunningOrders()
-            }
-        return inflater.inflate(R.layout.fragment_running_orders, container, false)
-    }
+    override val layoutRes: Int
+        get() = R.layout.fragment_running_orders
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -71,20 +61,24 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
     }
 
 
-    private fun bindRewardProgress(progress: CourierRewardItem?) {
-        reward_completed_orders.text = String.format(context?.getString(R.string.completed_reward_order_progress)!!,progress?.achievedOrderCount,progress?.orderCountPerDay)
-        reward_price.text = progress?.amount.toString().plus(" ").plus(requireContext().getString(R.string.sar))
-        reward_time.text = DateUtils.getReminderTime(
-            progress?.rewardsDate,
-            requireContext(),
-            progress?.policyTypeId
+    private fun bindRewardProgress(courierRewardItemUiState: CourierRewardItemUiState) {
+        binding.rewardItem.rewardUiState = courierRewardItemUiState
+        binding.rewardItem.tvTitle.text = getString(courierRewardItemUiState.rewardTitleText!!)
+        val segmentRewardAdapter = SegmentRewardAdapter()
+        courierRewardItemUiState.driverRewardSegments?.let { segmentRewardAdapter.updateData(it) }
+//        val layoutManager = GridLayoutManager(
+//            requireActivity(),
+//            courierRewardItemUiState.driverRewardSegments?.size?:1
+//        )
+        val layoutManager = LinearLayoutManager(
+            context,
+            LinearLayoutManager.HORIZONTAL, false
         )
-        tv_title.text =  getString(progress?.rewardTitleText ?: R.string.welcome_reward)
-        val anime = ObjectAnimator.ofInt(reward_progress, "progress", progress?.rewardProgressValue?:0)
-        anime.duration = 800
-        anime.interpolator = DecelerateInterpolator()
-        anime.start()
+        binding.rewardItem.mainContainer.rc_segment.layoutManager = layoutManager
+        binding.rewardItem.mainContainer.rc_segment.adapter = segmentRewardAdapter
+
     }
+
 
     private fun initClickListener() {
         more_info.setOnClickListener {
@@ -97,36 +91,42 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
     }
 
     fun refresh() {
-        getRunningOrders()
+        getRunningOrders(true)
     }
 
     private fun addObservers() {
 
-        runningOrderViewModel.courierSignalRService.closeOrderBySystem.asLiveData().observe(viewLifecycleOwner, Observer {
-            getRunningOrders()
-        })
+        runningOrderViewModel.courierSignalRService.closeOrderBySystem.asLiveData()
+            .observe(viewLifecycleOwner, Observer {
+                getRunningOrders()
+            })
 
-        runningOrderViewModel.courierSignalRService.orderDropOffUpdated.asLiveData().observe(viewLifecycleOwner, Observer {
-            getRunningOrders()
-        })
+        runningOrderViewModel.courierSignalRService.orderDropOffUpdated.asLiveData()
+            .observe(viewLifecycleOwner, Observer {
+                getRunningOrders()
+            })
 
-        runningOrderViewModel.courierSignalRService.userOrderPaidConfirmation.asLiveData().observe(viewLifecycleOwner, Observer {
-            getRunningOrders()
-        })
-        runningOrderViewModel.courierSignalRService.orderStatusUpdated.asLiveData().observe(viewLifecycleOwner, Observer {
-           getRunningOrders()
-        })
+        runningOrderViewModel.courierSignalRService.userOrderPaidConfirmation.asLiveData()
+            .observe(viewLifecycleOwner, Observer {
+                getRunningOrders()
+            })
+        runningOrderViewModel.courierSignalRService.orderStatusUpdated.asLiveData()
+            .observe(viewLifecycleOwner, Observer {
+                getRunningOrders()
+            })
 
-        runningOrderViewModel.courierSignalRService.orderedCanceled.asLiveData().observe(viewLifecycleOwner, Observer {
-            doToast(requireContext(), getString(R.string.order_cancelled))
-            getRunningOrders()
+        runningOrderViewModel.courierSignalRService.orderedCanceled.asLiveData()
+            .observe(viewLifecycleOwner, Observer {
+                doToast(requireContext(), getString(R.string.order_cancelled))
+                getRunningOrders()
 
-        })
+            })
 
-        runningOrderViewModel.courierSignalRService.driverChanged.asLiveData().observe(viewLifecycleOwner, Observer {
-            doToast(requireContext(), getString(R.string.driver_changed))
-            getRunningOrders()
-        })
+        runningOrderViewModel.courierSignalRService.driverChanged.asLiveData()
+            .observe(viewLifecycleOwner, Observer {
+                doToast(requireContext(), getString(R.string.driver_changed))
+                getRunningOrders()
+            })
 
         runningOrderViewModel.errorMessage.observe(viewLifecycleOwner, Observer {
             swipeRefreshLayout.isRefreshing = false
@@ -146,11 +146,15 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
             }
         })
 
-        rewardViewModel.rewardProgressLiveData.observe(viewLifecycleOwner, {
-            it?: return@observe
-            reward_item.isVisible = true
-            bindRewardProgress(it)
-        })
+        lifecycleScope.launchWhenStarted {
+            rewardViewModel.rewardProgressFlowState.collect {
+                if (it.data != null) {
+                    reward_item.isVisible = true
+                    bindRewardProgress(it.data!!)
+                }
+            }
+        }
+
     }
 
 
@@ -159,14 +163,12 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
             displayNoRunningOrders(true)
             return
         }
-        orders.clear()
         displayNoRunningOrders(false)
-        orders.addAll(currentOrders?.toMutableList() ?: emptyList())
-        initAdapter()
+        adapter.submitList(currentOrders)
     }
 
-    private fun getRunningOrders() {
-        runningOrderViewModel.getRunningOrders()
+    private fun getRunningOrders(refreshChatCount: Boolean = false) {
+        runningOrderViewModel.getRunningOrders(refreshChatCount)
     }
 
     private fun displayNoRunningOrders(isNoOrders: Boolean) {
@@ -177,10 +179,7 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
     private fun initAdapter() {
         try {
             adapter = RunningOrdersAdapter(
-                orders,
                 requireContext(),
-                chatUnreadMessagesEventSingle,
-                viewLifecycleOwner,
                 this
             )
             val rvRecent = rvRunningOrders
@@ -202,9 +201,9 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
 
     override fun onClick(pos: Int) {
         try {
-            if (orders.isNotEmpty()) {
+            if (adapter.itemCount > 0) {
                 runningOrderViewModel.clearMessageChat()
-                navigateToOrderProcess(orders.get(pos).id ?: "")
+                navigateToOrderProcess(adapter.currentList[pos].id ?: "")
             }
         } catch (ex: IndexOutOfBoundsException) {
             ex.printStackTrace()
@@ -220,18 +219,18 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
     }
 
     override fun onClickCall(pos: Int) {
-        val phone = orders[pos].phoneNumber
+        val phone = adapter.currentList[pos].phoneNumber
         if (phone.isNullOrEmpty())
             return
         makeCall(requireActivity(), phone)
     }
 
     override fun onClickChat(pos: Int) {
-        (activity as MainActivity).navigateToChat(orders[pos])
+        (activity as MainActivity).navigateToChat(adapter.currentList[pos])
     }
 
     override fun onClickWhatsApp(pos: Int) {
-        goToWhatsappIfNotInContacts(requireContext(), orders.get(pos).phoneNumber)
+        goToWhatsappIfNotInContacts(requireContext(), adapter.currentList[pos].phoneNumber)
     }
 
 
@@ -257,6 +256,10 @@ class RunningOrdersFragment : BaseFragment(), RunningOrderClickListener {
                 NotificationType.CHAT_MESSAGE
             )
         )
+    }
+
+    override fun initUI(savedInstanceState: Bundle?) {
+
     }
 
 
