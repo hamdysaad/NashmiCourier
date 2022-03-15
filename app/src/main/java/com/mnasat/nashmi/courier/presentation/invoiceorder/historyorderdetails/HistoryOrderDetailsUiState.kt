@@ -31,12 +31,13 @@ data class OrderUiState(
 
 data class StoreUiState(
     val name: String? = "",
+    @StringRes val nameRes: Int? = null,
     val image: String? = null,
     val rate: String = "",
     val isRealStore: Boolean = true
 ) {
     val imageVisibility
-        get() = if (isRealStore && image != null) View.VISIBLE else View.INVISIBLE
+        get() = if (isRealStore && image != null) View.VISIBLE else View.GONE
 
     val rateVisibility
         get() = if (isRealStore) View.VISIBLE else View.INVISIBLE
@@ -48,7 +49,7 @@ data class UserUiState(
     val image: String? = null,
     val rate: Float = 0F,
     val isRated: Boolean = false
-){
+) {
     val canRateUserVisibility
         get() = if (isRated) View.INVISIBLE else View.VISIBLE
 }

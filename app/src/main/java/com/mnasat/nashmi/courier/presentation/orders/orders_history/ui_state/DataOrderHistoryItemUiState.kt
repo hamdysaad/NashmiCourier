@@ -11,6 +11,8 @@ import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
 import com.mnasat.nashmi.courier.presentation.listeners.OnOrderListener
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.DATE_WITH_DASHES_AND_TIME_24_FORMAT
+import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.simpleDateFormat
 
 class DataOrderHistoryItemUiState(private val item: OrderHistoryApiModel?) :
     OrderHistoryItemUiState {
@@ -23,7 +25,13 @@ class DataOrderHistoryItemUiState(private val item: OrderHistoryApiModel?) :
         item ?: return
         val binding = DataBindingUtil.bind<MyOrdersListItemDetailsBinding>(item)
         binding?.dataUiState = this
-        binding?.ivStatusIcon?.setImageResource(orderStatusDrawable())
+        binding?.tvRecived?.setCompoundDrawablesRelativeWithIntrinsicBounds(
+            orderStatusDrawable(),
+            0,
+            0,
+            0
+        )
+        //binding?.ivStatusIcon?.setImageResource(orderStatusDrawable())
         orderTheme(binding, context)
 
         binding?.root?.setOnClickListener {
@@ -41,7 +49,14 @@ class DataOrderHistoryItemUiState(private val item: OrderHistoryApiModel?) :
         return item?.orderNumber ?: ""
     }
 
-    fun getOrderTime() = DateUtils.convertDateWithDayName(item?.createdAt ?: "")
+    fun getOrderTime() =
+        item?.createdAt?.let {
+            DateUtils.convertServerDateWithFormat(
+                it,
+                simpleDateFormat(DATE_WITH_DASHES_AND_TIME_24_FORMAT)
+            )
+        } ?: ""
+
     fun getPickUpDetails(): String = item?.pickupDetails ?: ""
     fun getDropOffDetails(): String = item?.dropOffAddress ?: ""
     fun getFinalTotal(): String = item?.finalTotal.toString()

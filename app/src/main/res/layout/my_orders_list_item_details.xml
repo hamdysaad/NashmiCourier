@@ -246,31 +246,34 @@
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/tvRecived"
-                    android:layout_width="0dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="2dp"
+                    android:layout_marginHorizontal="@dimen/_4sdp"
                     android:layout_marginTop="8dp"
-                    android:layout_marginEnd="10dp"
                     android:layout_marginBottom="8dp"
+                    android:gravity="center"
+                    android:drawablePadding="@dimen/_4sdp"
+                    android:drawableStart="@drawable/ic_cancel"
                     android:maxLines="1"
                     android:text="@{dataUiState.orderStatusText(context)}"
                     android:textColor="@color/manatee"
                     app:autoSizeTextType="uniform"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toStartOf="@id/guideline"
-                    app:layout_constraintStart_toEndOf="@id/ivStatusIcon"
+                    app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    tools:text="Cancelled by shgardi partner" />
+                    tools:text="@string/order_cancelled_by_partner" />
 
-                <androidx.appcompat.widget.AppCompatImageView
+                <!--<androidx.appcompat.widget.AppCompatImageView
                     android:id="@+id/ivStatusIcon"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="25dp"
+                    tools:src="@drawable/ic_cancel"
                     app:layout_constraintBottom_toBottomOf="@id/tvRecived"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="@id/tvRecived" />
-
+-->
                 <View
                     android:id="@+id/v3"
                     android:layout_width="2dp"
