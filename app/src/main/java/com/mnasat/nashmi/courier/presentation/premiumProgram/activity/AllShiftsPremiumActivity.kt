@@ -14,7 +14,7 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.ShiftsFilter
 
 class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPremiumBinding>() {
     var selectedFilter: Int? = null
-
+    var isEnableAdd = false
     override val layoutRes: Int
         get() = R.layout.activity_all_shifts_premium
 
@@ -49,12 +49,15 @@ class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPre
         block.governorate = Name("GisaAR", "Giza")
 
         val list = arrayListOf(
-            accepted,
+           block, accepted,
             pending,
             rejected,
-            block
-        )
+        accepted)
 
+        if (list.lastOrNull()?.driverStatus == DriverShiftStatus.Reject.type
+            || list.lastOrNull()?.driverStatus == DriverShiftStatus.Blocked.type
+        )
+            isEnableAdd = true
 //        showAllShifts(vm.repo.premiumShiftsList)
         showAllShifts(list)
 
@@ -77,7 +80,7 @@ class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPre
     }
 
     fun onClickFilter() {
-        ShiftsFilterDialog(this,selectedFilter).showDialog {
+        ShiftsFilterDialog(this, selectedFilter).showDialog {
             selectedFilter = it?.type
         }
     }
