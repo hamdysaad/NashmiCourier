@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
-class RunningOrdersResponse(
+data class RunningOrdersResponse(
     var createdAt: String? = "",
     var dropOffLocation: PickupLocation? = PickupLocation(),
     var dropOff_Details: String? = "",
@@ -25,5 +25,6 @@ class RunningOrdersResponse(
     var extraFee: Float? = 0f,
     var estimatingOrderPrice: Int = 0,
     var orderPaymentInfo: OrderPaymentInfo,
-    var orderUserInfo: OrderUserInfo
+    var orderUserInfo: OrderUserInfo,
+    val unReadMessageCount: Int
 )

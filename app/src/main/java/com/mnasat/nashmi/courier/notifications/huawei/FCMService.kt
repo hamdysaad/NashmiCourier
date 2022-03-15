@@ -22,7 +22,7 @@ class FCMService : FirebaseMessagingService() {
         Timber.e("onMessageReceived FCM = %s",remoteMessage.notification)
         Timber.e("onMessageReceived FCM = %s",remoteMessage.notification.toString())
         Timber.e("onMessageReceived FCM = %s", Gson().toJson(remoteMessage.notification))
-        notificationHandler.handleNotification(this, remoteMessage.toShgardiRemoteMessage())
+        notificationHandler.handleNotification(applicationContext, remoteMessage.toShgardiRemoteMessage())
     }
 
 }

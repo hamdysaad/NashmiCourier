@@ -36,11 +36,11 @@ import base.shgardi.basestructure.base.authentication.completeProfile.User
 import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.data_layer.Status.*
+import base.shgardi.basestructure.data_layer.Status.ERROR
+import base.shgardi.basestructure.data_layer.Status.LOADING
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.domain.entities.OtherSideLocation
 import base.shgardi.basestructure.image_url.imageIdentityURL
-import base.shgardi.basestructure.presentation.chat.ChatActivity
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.PolygonUtils
 import base.shgardi.basestructure.wallet.WalletVM
@@ -52,8 +52,8 @@ import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.isAppInForegro
 import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.base.socket.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.base.socket.recievers.ConnectivityReceiver
+import com.mnasat.nashmi.courier.clean.presentation.chat.CourierChatActivity
 import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity
-import com.mnasat.nashmi.courier.data.local.prefrences.MultipleOrderPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
@@ -62,6 +62,8 @@ import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.NewestCourierUpdateProfileActivity
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
+import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
+import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
 import com.mnasat.nashmi.courier.presentation.authentications.AuthViewModel
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.base.EventLiveDataSingle
@@ -76,7 +78,9 @@ import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelFragment
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelViewModel
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsRunningActivity
-import com.mnasat.nashmi.courier.presentation.models.*
+import com.mnasat.nashmi.courier.presentation.models.LauncherType
+import com.mnasat.nashmi.courier.presentation.models.OrderModel
+import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.rate.CheckUnratedOrdersService
 import com.mnasat.nashmi.courier.presentation.rate.RateActivity
@@ -86,6 +90,7 @@ import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActi
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.Config.GENERAL_CONFIG_TIME
+import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler.Companion.REFRESH_UNREAD_MESSAGES_COUNT_ACTION
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
 import com.mnasat.nashmi.courier.presentation.waitforreview.WaitingForReviewDialog
 import io.intercom.android.sdk.Intercom
@@ -103,8 +108,8 @@ import kotlin.coroutines.CoroutineContext
 open class MainActivity : BaseActivity(), CoroutineScope {
 
     private var callUsHandler: CallHandler? = null
-    val courierSignalRService  by inject<CourierSignalRService>()
-    val updateDriverLocationSingle  by inject<UpdateDriverLocationSingle>()
+    val courierSignalRService by inject<CourierSignalRService>()
+    val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
     private var fusedLocation: FusedLocation? = null
     var orderPanelFragment: OrderPanelFragment? = null
     val model by viewModel<HomeViewModel>()
@@ -152,12 +157,11 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
     private var startForResult: ActivityResultLauncher<Intent>? = null
 
+
     @RequiresApi(Build.VERSION_CODES.M)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         user = profilePref.getUserInfo()
-        val window = this.window
-        window.statusBarColor = ContextCompat.getColor(this, R.color.white)
         setContentView(R.layout.courier_activity_main)
 
         navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
@@ -200,10 +204,10 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
         try {
             LocalBroadcastManager
-                    .getInstance(this)
-                    .registerReceiver(
-                            userActivatedReceived, IntentFilter(NotificationType.USER_ACTIVATED)
-                    )
+                .getInstance(this)
+                .registerReceiver(
+                    userActivatedReceived, IntentFilter(NotificationType.USER_ACTIVATED)
+                )
         } catch (e: Exception) {
 
         }
@@ -212,25 +216,28 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         addSideMenuListeners()
         addObserve()
 
-        refreshCurrentOrders()
-
         checkLastUnratedOrder()
 
         startForResult =
-                registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-                    refreshCurrentOrders()
-                }
+            registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+                //refreshCurrentOrders()
+            }
 
         initCallUs()
     }
 
+    override fun onStart() {
+        super.onStart()
+        refreshCurrentOrders()
+    }
+
     private fun initCallUs() {
-        callUsHandler = CallHandler(activity = this , phone = callUs )
+        callUsHandler = CallHandler(activity = this, phone = callUs)
         cacheExpiration?.let { remoteConfig?.fetch(it) }
         remoteConfig?.activate()
     }
 
-    fun callUs(){
+    fun callUs() {
         callUsHandler?.makeCall()
     }
 
@@ -271,10 +278,10 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     private fun checkNotification() {
         Timber.e("checkNotification ${intent?.getStringExtra(orderId)} ${intent?.getStringExtra("notificationType")}")
 
-       val notificationType = intent?.getStringExtra("notificationType")
+        val notificationType = intent?.getStringExtra("notificationType")
 
         if (notificationType == NotificationType.CHAT_SUPPORT_MESSAGE
-                && SupportChatPrefs.isLaunchFromNotification()
+            && SupportChatPrefs.isLaunchFromNotification()
         ) {
             startSupportChat(this, LauncherType.NOTIFICATION)
             return
@@ -287,11 +294,9 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
         if (notificationType == NotificationType.CHAT_MESSAGE) {
             val orderId = intent?.getStringExtra(orderId)
-
             if (!orderId.isNullOrEmpty()) {
                 isNotificationChat = true
-                MultipleOrderPrefs.removeItemFromMap(orderId)
-                ChatActivity.start(this, orderId, ChatOtherSideInfo())
+                CourierChatActivity.start(this, orderId, ChatOtherSideInfo())
             }
             return
         }
@@ -323,35 +328,35 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
 
         getLocationBuilder()
-                ?.addOnSuccess { currentLatLng ->
+            ?.addOnSuccess { currentLatLng ->
 
-                    Timber.e("getCurrentLocation onSuccess : ${currentLatLng.toString()}")
+                Timber.e("getCurrentLocation onSuccess : ${currentLatLng.toString()}")
 
-                    mapOrderDetailsViewModel.currentLocation.postValue(currentLatLng)
-                    orderPanelVM.currentLocation.postValue(currentLatLng)
+                mapOrderDetailsViewModel.currentLocation.postValue(currentLatLng)
+                orderPanelVM.currentLocation.postValue(currentLatLng)
 
-                    if (profilePref.newUserWaitForReview == true) {
-                        showWaitingForReviewDialog()
-                        orderPanelVM.statusLiveDate.postValue(Resource.success(false))
-                        return@addOnSuccess
+                if (profilePref.newUserWaitForReview == true) {
+                    showWaitingForReviewDialog()
+                    orderPanelVM.statusLiveDate.postValue(Resource.success(false))
+                    return@addOnSuccess
+                }
+
+                orderPanelVM.getDriverStatusLD().observe(this) {
+
+                    orderPanelVM.statusLiveDate.postValue(it)
+
+                    if (it.status != LOADING && it.data == false && profilePref.getUserInfo().isActivated == true && profilePref.newUserWaitForReview == false) {
+
+                        orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
+                            isOnline = it.data
+                            latitude = currentLatLng?.latitude
+                            longitude = currentLatLng?.longitude
+                        })
                     }
+                }
 
-                    orderPanelVM.getDriverStatusLD().observe(this) {
-
-                        orderPanelVM.statusLiveDate.postValue(it)
-
-                        if (it.status != LOADING && it.data == false && profilePref.getUserInfo().isActivated == true && profilePref.newUserWaitForReview == false) {
-
-                            orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
-                                isOnline = it.data
-                                latitude = currentLatLng?.latitude
-                                longitude = currentLatLng?.longitude
-                            })
-                        }
-                    }
-
-                    fetchOrderQueue()
-                }?.getLocation()
+                fetchOrderQueue()
+            }?.getLocation()
 
 
         if (profilePref.oldUserNeedUpdate == false && profilePref.newUserWaitForReview == false && !CompleteProfilePrefs.getStatus().isSeen) {
@@ -363,8 +368,8 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         try {
             dismissDialogs()
             ReviewSuccessDialog.showDialog(
-                    this, name = profilePref.getUserInfo().name,
-                    image = profilePref.getUserInfo().profilePictureUrl
+                this, name = profilePref.getUserInfo().name,
+                image = profilePref.getUserInfo().profilePictureUrl
             )
         } catch (ex: Exception) {
             ex.printStackTrace()
@@ -374,14 +379,14 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     private fun showUpdateProfileDialog() {
         dismissDialogs()
         UpdateProfileDialog.showDialog(
-                this@MainActivity,
-                GeneralConfig.instance?.forceUpdateDriverProfile
+            this@MainActivity,
+            GeneralConfig.instance?.forceUpdateDriverProfile
         ) {
             startActivity(
-                    Intent(
-                            this@MainActivity,
-                            NewestCourierUpdateProfileActivity::class.java
-                    )
+                Intent(
+                    this@MainActivity,
+                    NewestCourierUpdateProfileActivity::class.java
+                )
             )
         }
     }
@@ -402,15 +407,15 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         Timber.e("fetchOrderQueue")
 
         getLocationBuilder()
-                ?.addOnSuccess {
-                    Timber.e("fetchOrderQueue addOnSuccess")
-                    if (it == null) {
-                        doToast(this, getString(R.string.need_open_location))
-                    }
-                    orderPanelVM.currentLocaton = it
-                    val latLng = it.let { it?.latitude?.let { it1 -> LatLng(it1, it.longitude) } }
-                    orderPanelVM.getOrderQueue(latLng, filter)
-                }?.getLocation()
+            ?.addOnSuccess {
+                Timber.e("fetchOrderQueue addOnSuccess")
+                if (it == null) {
+                    doToast(this, getString(R.string.need_open_location))
+                }
+                orderPanelVM.currentLocaton = it
+                val latLng = it.let { it?.latitude?.let { it1 -> LatLng(it1, it.longitude) } }
+                orderPanelVM.getOrderQueue(latLng, filter)
+            }?.getLocation()
     }
 
     private fun addObserve() {
@@ -428,11 +433,11 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             if (it == null)
                 return@Observer
             Toast.makeText(this, getString(R.string.thank_you_for_rating), Toast.LENGTH_SHORT)
-                    .show()
+                .show()
 
         })
 
-        mainActivityViewModel.isSuspended.observe(this, Observer {isCourierSuspended->
+        mainActivityViewModel.isSuspended.observe(this, Observer { isCourierSuspended ->
             if (isCourierSuspended?.isSuspend == true) {
                 val intent = Intent(NashmiApplication.context, PendingActivity::class.java)
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
@@ -464,9 +469,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 //            it.response.compensationFeature = true
 
 
-
-
-
         })
         //polygon points
         homeViewModel.getPolygonsGeometry()
@@ -477,10 +479,12 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
     }
 
-    private fun changeLangIntercom(){
+    private fun changeLangIntercom() {
         Intercom.client().updateUser(
             UserAttributes.Builder().withLanguageOverride(
-                getAppLanguage()).build())
+                getAppLanguage()
+            ).build()
+        )
     }
 
     private fun addSideMenuListeners() {
@@ -501,9 +505,9 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                     }
                     ERROR -> {
                         doToast(
-                                baseContext,
-                                getText(R.string.server_error).toString(),
-                                Toast.LENGTH_SHORT
+                            baseContext,
+                            getText(R.string.server_error).toString(),
+                            Toast.LENGTH_SHORT
                         )
                     }
                     else -> {
@@ -539,18 +543,23 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             isAppInForeground = true
 
             LocalBroadcastManager
-                    .getInstance(this)
-                    .registerReceiver(
-                            mSocketOrderReceived, IntentFilter(ORDER_DETAILS)
-                    )
+                .getInstance(this)
+                .registerReceiver(
+                    mSocketOrderReceived, IntentFilter(ORDER_DETAILS)
+                )
 
             LocalBroadcastManager
-                    .getInstance(this)
-                    .registerReceiver(
-                            mSocketLocationUpdated, IntentFilter(UPDATE_LOCATION)
-                    )
+                .getInstance(this)
+                .registerReceiver(
+                    mSocketLocationUpdated, IntentFilter(UPDATE_LOCATION)
+                )
 
             requestLocationUpdate()
+
+            registerReceiver(
+                runningOrderVM.refreshUnreadMessagesCountReceiver,
+                IntentFilter(REFRESH_UNREAD_MESSAGES_COUNT_ACTION)
+            )
 
         } catch (ex: Exception) {
             ex.printStackTrace()
@@ -592,8 +601,8 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             locationLat?.let {
                 locationLng?.let { it1 ->
                     sharedViewModel.locationUpdated(
-                            it,
-                            it1
+                        it,
+                        it1
                     )
                 }
             }
@@ -624,8 +633,8 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                     WaitingForReviewDialog.isShowingDismiss()
                     if (ReviewSuccessDialog.dialog?.isShowing != true)
                         ReviewSuccessDialog.showDialog(
-                                this@MainActivity, name = profilePref.getUserInfo().name,
-                                image = profilePref.getUserInfo().profilePictureUrl
+                            this@MainActivity, name = profilePref.getUserInfo().name,
+                            image = profilePref.getUserInfo().profilePictureUrl
                         )
                 } else
                     showWaitingForReviewDialog()
@@ -663,6 +672,9 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         registerRefreshOrderPanelBroadcast(false)
         registerCurrentOrdersBroadcast(false)
         registerBroadcastUpdateWallet(false)
+
+        unregisterReceiver(runningOrderVM.refreshUnreadMessagesCountReceiver)
+
         try {
             rateDialog = null
             if (mSocketOrderReceived.isOrderedBroadcast)
@@ -681,15 +693,13 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     }
 
 
-
-
     private fun initNavOptions() {
         navOptions = NavOptions.Builder()
-                .setEnterAnim(R.anim.nothing)
-                .setExitAnim(R.anim.nothing)
-                .setPopEnterAnim(R.anim.nothing)
-                .setPopExitAnim(R.anim.nothing)
-                .build()
+            .setEnterAnim(R.anim.nothing)
+            .setExitAnim(R.anim.nothing)
+            .setPopEnterAnim(R.anim.nothing)
+            .setPopExitAnim(R.anim.nothing)
+            .build()
     }
 
     fun navigateToHome() {
@@ -711,7 +721,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         args.putSerializable(ORDER_TYPE, orderType)
         args.putSerializable(PHONE_NUMBER, callUs)
         Navigation.findNavController(this, R.id.my_nav_host_fragment)
-                .navigate(R.id.complainRunningOrderFragment, args, navOptions)
+            .navigate(R.id.complainRunningOrderFragment, args, navOptions)
     }
 
 
@@ -722,9 +732,9 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         }
 
         LocalBroadcastManager.getInstance(this)
-                .registerReceiver(
-                        mFCMWalletUpdated, IntentFilter(PAYMENT)
-                )
+            .registerReceiver(
+                mFCMWalletUpdated, IntentFilter(PAYMENT)
+            )
     }
 
 
@@ -760,10 +770,9 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     }
 
 
-    fun setDelimiterLineVisibility(isVisible : Boolean) {
+    fun setDelimiterLineVisibility(isVisible: Boolean) {
         line.isVisible = isVisible
     }
-
 
 
     override fun onDestroy() {
@@ -805,11 +814,13 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
     fun navigateToMapOrderDetailsFragment(orderId: String, integrationDeliveryFee: Double?) {
 //        navController?.popBackStack()
-        navController.navigate(R.id.acceptOrder, Bundle().apply {
-            putString(ORDER_ID_LIST_QUEUE, orderId)
-            putDouble(DELIVERY_FEE_ORDER_INTEGRATION, integrationDeliveryFee ?: 0.0)
-            putBoolean(ORDER_IS_FROM_QUEUE, true)
-        })
+        if (this::navController.isInitialized) {
+            navController.navigate(R.id.acceptOrder, Bundle().apply {
+                putString(ORDER_ID_LIST_QUEUE, orderId)
+                putDouble(DELIVERY_FEE_ORDER_INTEGRATION, integrationDeliveryFee ?: 0.0)
+                putBoolean(ORDER_IS_FROM_QUEUE, true)
+            })
+        }
     }
 
     fun showDialogRating(order: OrderModel?) {
@@ -823,11 +834,12 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             name = profilePref.getUserInfo().name ?: "",
             phone = profilePref.getUserInfo().phoneNumber ?: "",
             userType = UserType.DRIVER,
-            otherSideLocation = OtherSideLocation(order.dropOffLocation?.latitude?:0.0,order.dropOffLocation?.longitude?:0.0)
+            otherSideLocation = OtherSideLocation(
+                order.dropOffLocation?.latitude ?: 0.0,
+                order.dropOffLocation?.longitude ?: 0.0
+            )
         )
-        MultipleOrderPrefs.removeItemFromMap(order.id?:"")
-        ChatActivity.start(this, order.id?:"", chatOtherSideInfo)
-
+        CourierChatActivity.start(this, order.id ?: "", chatOtherSideInfo)
     }
 
 //    override fun onNavigationItemSelected(item: MenuItem): Boolean {
@@ -958,7 +970,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         override fun onReceive(p0: Context?, p1: Intent?) {
             Timber.e("onReceive ${p1?.getIntExtra(EXTRA_ORDER_FILTER, OrdersFilter.NEARBY)}")
             val filter = p1?.getIntExtra(EXTRA_ORDER_FILTER, OrdersFilter.NEARBY)
-                    ?: OrdersFilter.NEARBY
+                ?: OrdersFilter.NEARBY
             fetchOrderQueue(filter)
         }
     }
@@ -976,7 +988,8 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     }
 
     private fun refreshCurrentOrders() {
-        runningOrderVM.refreshRunningOrders()
+        //Every time we will refresh the orders from main activity we need to refresh the orders count
+        runningOrderVM.refreshRunningOrders(true)
     }
 
     private fun registerRefreshOrderPanelBroadcast(b: Boolean) {
@@ -999,8 +1012,8 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         try {
             if (b)
                 registerReceiver(
-                        refreshCurrentOrdersBroadcast,
-                        IntentFilter(refreshCurrentOrdersAction)
+                    refreshCurrentOrdersBroadcast,
+                    IntentFilter(refreshCurrentOrdersAction)
                 )
             else
                 unregisterReceiver(refreshCurrentOrdersBroadcast)
@@ -1008,7 +1021,28 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
+        mainFragmentModel.orderReceivedLiveData.observe(this@MainActivity, Observer { orderModel ->
+            AssigningLog.e("orderReceivedLiveData")
+            AssigningSingle.addOrder(orderModel?.id)
+        })
+
+        AssigningSingle.newOrderLD.observe(this@MainActivity, Observer {
+            AssigningLog.e("newOrderLD"+" has order="+AssigningSingle.hasOrder(it))
+
+            if (!AssigningSingle.hasOrder(it))
+                return@Observer
+            navigateAssigningFragment(it)
+        })
+
     }
+
+    private fun navigateAssigningFragment(orderId: String?) {
+        navController.navigate(R.id.assigningFragment, Bundle().apply {
+            putString(ORDER_ID_LIST_QUEUE, orderId)
+            putBoolean(ORDER_IS_FROM_QUEUE, true)
+        })
+    }
+
 
     companion object {
 
@@ -1025,8 +1059,8 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         const val EXTRA_ORDER_FILTER = "extra_order_filter"
 
         fun sendRefreshOrderPanelBoradCast(
-                context: Context?,
-                orderFilter: Int = OrdersFilter.NEARBY
+            context: Context?,
+            orderFilter: Int = OrdersFilter.NEARBY
         ) {
             context?.sendBroadcast(Intent(refreshOrderPanelAction).apply {
                 putExtra(EXTRA_ORDER_FILTER, orderFilter)
@@ -1034,8 +1068,8 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         }
 
         fun sendShowDialogRatingAction(
-                context: Context?,
-                order: OrderModel?
+            context: Context?,
+            order: OrderModel?
         ) {
             context?.sendBroadcast(Intent(showDialogRatingAction).apply {
                 putExtras(bundleOf(orderModel to order))

@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Bundle
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.observe
+import base.shgardi.basestructure.App
 import base.shgardi.basestructure.NetworkConstants
 import base.shgardi.basestructure.base.BaseFragment
 import base.shgardi.basestructure.base.authentication.ProfilePref
@@ -24,6 +25,8 @@ class PhotoWithIdFragment : BaseFragment<FragmentPhotoWithIdBinding>() {
     private var iDImageHandlerSelection: ImageHandlerSelection? = null
 
     val profilePref by inject<ProfilePref>()
+    private val app by inject<App>()
+
 
     override val layoutRes: Int
         get() = R.layout.fragment_photo_with_id
@@ -43,7 +46,7 @@ class PhotoWithIdFragment : BaseFragment<FragmentPhotoWithIdBinding>() {
                 setImage(
                     if (courierRequest?.natilonalityWithProfileImage != null) {
                         if (courierRequest?.natilonalityWithProfileImage?.toString()?.contains("com.mnasat.nashmi.courier") == false)
-                            NetworkConstants.getBaseUrl() + courierRequest?.natilonalityWithProfileImage.toString()
+                            app.getBaseUrl() + courierRequest?.natilonalityWithProfileImage.toString()
                         else
                             courierRequest?.natilonalityWithProfileImage.toString()
                     } else
@@ -58,7 +61,7 @@ class PhotoWithIdFragment : BaseFragment<FragmentPhotoWithIdBinding>() {
                 setImage(
                     if (courierRequest?.nationalityImage != null) {
                         if (courierRequest?.nationalityImage?.toString()?.contains("com.mnasat.nashmi.courier") == false)
-                            NetworkConstants.getBaseUrl() + courierRequest?.nationalityImage.toString()
+                            app.getBaseUrl() + courierRequest?.nationalityImage.toString()
                         else
                             courierRequest?.nationalityImage.toString()
                     } else

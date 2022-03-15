@@ -18,13 +18,11 @@ android {
         applicationId "com.mnasat.nashmi.courier"
         minSdkVersion 21
         targetSdkVersion 30
-        versionCode  120
-        versionName  "3.84"
+        versionCode  30
+        versionName  "2.63"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-
         resConfigs "en", "ar"
-
     }
 
 
@@ -304,7 +302,7 @@ dependencies {
     implementation 'com.jakewharton.timber:timber:4.7.1'
 
     //base
-    def coreModule = "com.github.shgardi:shgardibase:v5.6.22-fix-receive-message-issue"
+    def coreModule = "com.github.Shgardi:ShgardiBase:v5.6.31"
     implementation "$coreModule"
 
     //multidex
@@ -335,6 +333,16 @@ dependencies {
 
     //intercom
     implementation 'io.intercom.android:intercom-sdk-base:10.6.0'
+
+    //viewpager2
+    implementation("com.google.android.material:material:1.1.0-beta01")
+
+    //// data store
+   // implementation "androidx.datastore:datastore:1.0.0"
+    implementation "androidx.datastore:datastore-preferences:1.0.0"
+    implementation "androidx.datastore:datastore-core:1.0.0"
+    implementation("androidx.datastore:datastore:1.0.0")
+
 
 }
 

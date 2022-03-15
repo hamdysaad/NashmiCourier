@@ -18,6 +18,10 @@
     <string name="email">البريد الالكتروني</string>
     <string name="male">ذكر</string>
     <string name="female">انثي</string>
+    <string name="government">Government</string>
+    <string name="city">City</string>
+    <string name="zone">Zone</string>
+    <string name="guaranteed_amount">Guaranteed amount</string>
     <string name="skip_now">تخطي الان</string>
     <string name="skip">تخطي</string>
     <string name="need_open_location">نحتاج لتفعيل مكانك لكي تتمكن من مشاهدة المتاجر القريبة منك</string>
@@ -49,7 +53,7 @@
     <string name="not_connected">غير متصل</string>
     <!--    <string name="km">Km</string>-->
 
-    <string name="menu_my_orders">طلباتي</string>
+    <string name="menu_my_orders">سجل طلباتي</string>
     <string name="menu_settings">الاعدادات</string>
 
     <string name="hello_blank_fragment">Hello blank fragment</string>
@@ -64,7 +68,7 @@
     <string name="server_error">حدث خطا ما</string>
     <string name="something_went_wrong">حدث خطا ما</string>
     <string name="settings">الأعدادات</string>
-    <string name="my_orders">طلباتى</string>
+    <string name="my_orders">سجل طلباتى</string>
     <string name="personal_profile">الملف الشخصى</string>
     <string name="accept">قبول</string>
     <string name="reject">رفض</string>
@@ -94,7 +98,7 @@
     <string name="please_update">توجد نسخة جديدة للتطبيق , من فضلك قم بتحديث التطبيق عن طريق زيارتك لمتجر التطبيقات</string>
     <string name="update_btn">تحديث</string>
     <string name="region">المنطقه</string>
-    <string name="account_suspended">الحساب معلق</string>
+    <string name="account_suspended">الحساب مغلق</string>
     <string name="suspended">معلق</string>
     <string name="make_sure_account_is_activated">تأكد من تفعيل الحساب</string>
     <string name="retry">اعادة المحاولة</string>
@@ -163,8 +167,11 @@
     <string name="order_delivering">في الطريق</string>
     <string name="order_delivered">تم التوصيل</string>
     <string name="order_cancelled">تم الإلغاء</string>
+    <string name="order_assigned">Assigned</string>
+    <string name="order_no_driver_found">لا يوجد سواق</string>
     <string name="order_cancelled_by_system">لا يوجد شقردى</string>
     <string name="order_cancelled_by_support">اغلق بواسطة الدعم الفني</string>
+    <string name="order_cancelled_by_partner">اغلق بواسطة المطعم</string>
     <string name="notes">ملاحظات</string>
     <string name="note">ملاحظة</string>
     <string name="delivery_value">قيمة التوصيل</string>
@@ -467,7 +474,6 @@
     <string name="final_withdrawal_amount">اجمالي قيمة السحب من المحفظة</string>
     <string name="stc_wallet_no">رقم محفظة stc</string>
     <string name="confirm_withdrawal">تأكيد السحب</string>
-    <string name="there_are_no_notification">لا يوجد اشعارات</string>
     <string name="how_open_bank_account"> طريقة فتح حساب في البنك الأهلي  </string>
     <string name="open_bank_account"> فتح حساب في البنك الأهلي</string>
     <string name="excellent">ممتاز</string>
@@ -562,16 +568,18 @@
     <string name="app_language">لغة التطبيق</string>
     <string name="_package">شحنة</string>
     <string name="shgardi_partner_txt">شريك شقردي </string>
+    <string name="seconds_to_accept">ثانية لاستلام الطلب</string>
+
     <string name="welcome_reward_popup">" اهلا بك في برنامج مكافآت شقردي"</string>
     <string name="rewards">المكافآت</string>
     <string name="more_info">تفاصيل </string>
-    <string name="welcome_reward">مكافئة ترحيبية</string>
-    <string name="daily_reward">مكافئة يومية</string>
+    <string name="welcome_reward">المكافأه الترحيبيه</string>
+    <string name="daily_reward">مكافأه اليوم</string>
     <string name="reward_congratulations">تهانينا  \n سوف يتم تحويل مكافأتك في اسرع وقت </string>
-    <string name="expired">انتهت</string>
-    <string name="transferred">تم الارسال</string>
-    <string name="achieved">تمت (سيتم التحويل بنهايه اليوم)</string>
-    <string name="valid_to"> متاح الي :  </string>
+    <string name="expired">منتهي الصلاحيه </string>
+    <string name="transferred">تم التحويل</string>
+    <string name="achieved">سيتم التحويل بنهايه اليوم</string>
+    <string name="valid_to"> صالحه حتى </string>
     <string name="completed_order">تم  \n %1$s / %2$s </string>
     <string name="completed_reward_order_progress">تم : %1$s / %2$s </string>
     <string name="order_reward_message_title">اتم  %1$s طلبات خلال %2$s يوم واكسب   %3$s  ريال  مكافأه البرنامج عندما تحقق  </string>
@@ -585,7 +593,44 @@
     <string name="welcome_to">مرحبا بك في</string>
     <string name="shgardi_welcome_reward">(مكافأة ترحيب شقردي)</string>
     <string name="wallet_range">الرجاء إدخال قيمة المبلغ بين %1$s إلى  %2$s ريال سعودي</string>
+    <string name="pouch">شنطة شقردي</string>
+    <string name="apply">قدم هنا</string>
+    <string name="apply_">قدم</string>
+    <string name="apply_pouch">تقدم لطلب الحقيبه</string>
     <string name="no_reward_found">لا يوجد اي مكافأت لديك</string>
     <string name="wallet_charge_hint">أو أدخل قيمة جديدة </string>
+    <string name="achieved_money">حققت</string>
+    <string name="active_rewards">المكافأة النشطة</string>
+    <string name="previous_reward">المكافأة السابقة</string>
+    <string name="time">الوقت</string>
+    <string name="payment">الدفع</string>
+    <string name="your_rate">تقيمك</string>
+    <string name="no_rate">لا يوجد تقيم</string>
+    <string name="shgardi_driver">كابتن شقردي</string>
+    <string name="driver_rate">تقييمك</string>
+    <string name="delivery_address">عنوان التوصيل</string>
+    <string name="shgardi_user">اسم العميل</string>
 
+    <string name="unread_inbox_message_format">لديك %1$d رسالة جديدة</string>
+    <string name="slash">/</string>
+    <string name="premium_program">Premium Program</string>
+    <string name="minimum_hours">Minimum Hours</string>
+    <string name="maximum_hours">Maximum Hours</string>
+
+    <string name="label_view_scanned_invoice"> صورة الفاتورة</string>
+    <string name="label_total_invoice">الفاتورة</string>
+    <string name="label_total_order_price">سعر الطلب</string>
+    <string name="label_delivery_fee">قيمة التوصيل</string>
+    <string name="label_shgardi_tips">الاكرميات</string>
+
+    <string name="order_type_food_string_value">مطعم</string>
+    <string name="order_type_normal_string_value">خدمة</string>
+    <string name="order_type_supermarket_string_value">بقالة</string>
+    <string name="order_type_pharmacy_string_value">صيدلية</string>
+    <string name="order_type_package_string_value">ارسل غرض</string>
+    <string name="order_type_serve_string_value">فزعة</string>
+    <string name="order_type_anything_string_value">اي غرض</string>
+
+    <string name="title_order_history_fragment">سجل الطلبات</string>
+    <string name="label_rate_now">قيم الأن</string>
 </resources>

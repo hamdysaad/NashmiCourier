@@ -11,11 +11,10 @@ import com.mnasat.nashmi.courier.domain.models.responses.FinalRegionsResponse
 import java.io.File
 import java.net.URI
 
-open class CourierCompleteProfileViewModel(val mRepo: CourierCompleteProfileRepo) :
-    BaseCompleteProfileViewModel(mRepo) {
+open class CourierCompleteProfileViewModel(val mRepo: CourierCompleteProfileRepo) : BaseCompleteProfileViewModel(mRepo) {
 
     val request = MutableLiveData<CourierCompleteProfileRequest?>()
-    val profilePref: ProfilePref = mRepo.profilePref
+    val profilePref  = mRepo.profilePref
 
     init {
         initRequest()

@@ -83,7 +83,7 @@ class OrderDetailsViewModel(
                 orderDetailsResult.postValue(Resource.success(data = order))
             }
 
-            override fun onError(messageError: DataLayerError?) {
+            override fun onError(messageError: DataLayerError) {
             }
 
             override fun onFetchErrorFromBody(errorBody: String?): String? {

@@ -21,6 +21,7 @@ object NotificationType {
     const val CLOSED_BY_SUPPORT = "11"
     const val USER_CHANGE_COURIER = "25"
     const val COURIER_DOCUMENTS_UPDATED = "31"
+    const val FORCE_ORDER_REQUESTED = "38"
 
 
     // store

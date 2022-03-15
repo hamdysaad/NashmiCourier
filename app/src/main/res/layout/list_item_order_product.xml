@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+
+    <data>
+
+        <variable
+            name="product"
+            type="com.mnasat.nashmi.courier.presentation.invoiceorder.historyorderdetails.ProductUiState" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginVertical="@dimen/_8sdp"
+        android:background="@color/white">
+
+
+        <TextView
+            android:id="@+id/txt_count"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/lato_bold"
+            android:text="@{product.quantityStr}"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_16ssp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/iv_product"
+            tools:text="3" />
+
+        <TextView
+            android:id="@+id/txt_labelX"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:fontFamily="@font/lato_light"
+            android:text="X"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_11ssp"
+            app:layout_constraintBottom_toBottomOf="@+id/txt_count"
+            app:layout_constraintStart_toEndOf="@id/txt_count"
+            app:layout_constraintTop_toTopOf="@+id/txt_count" />
+
+
+        <TextView
+            android:id="@+id/txt_productName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/_8sdp"
+            android:fontFamily="@font/lato_bold"
+            android:gravity="start"
+            android:lines="1"
+            android:textDirection="locale"
+            android:text="@{product.name}"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_12ssp"
+            app:autoSizeTextType="uniform"
+            app:layout_constraintBottom_toTopOf="@id/txt_productDescription"
+            app:layout_constraintEnd_toStartOf="@+id/txt_price"
+            app:layout_constraintStart_toEndOf="@+id/iv_product"
+            app:layout_constraintTop_toTopOf="@+id/iv_product"
+            tools:text="200gm Sandwich" />
+
+        <TextView
+            android:id="@+id/txt_productDescription"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/lato"
+            android:gravity="start"
+            android:lines="1"
+            android:textDirection="locale"
+            android:text="@{product.description}"
+            android:visibility="@{product.detailsVisibility}"
+            android:textColor="@color/colorAshGrey"
+            android:textSize="@dimen/_12ssp"
+            app:autoSizeTextType="uniform"
+            app:layout_constraintBottom_toBottomOf="@id/iv_product"
+            app:layout_constraintEnd_toEndOf="@id/txt_productName"
+            app:layout_constraintStart_toStartOf="@id/txt_productName"
+            app:layout_constraintTop_toBottomOf="@id/txt_productName"
+            tools:text="200gm Sandwich" />
+
+
+        <com.makeramen.roundedimageview.RoundedImageView
+            android:id="@+id/iv_product"
+            android:layout_width="@dimen/_34sdp"
+            android:layout_height="@dimen/_34sdp"
+            android:layout_marginStart="@dimen/_10sdp"
+            app:imageCompleteUrl="@{product.image}"
+            app:placeHolder='@{@drawable/placeholder_order_image}'
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/txt_labelX"
+            app:layout_constraintTop_toTopOf="parent"
+            app:riv_corner_radius="@dimen/_4sdp"
+            tools:src="@drawable/placeholder_order_image" />
+
+
+        <TextView
+            android:id="@+id/txt_price"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/lato_bold"
+            android:text='@{product.totalPriceStr}'
+            android:textColor="@color/colorMediumJungleGreen"
+            android:textSize="@dimen/_14ssp"
+            app:layout_constraintBottom_toBottomOf="@+id/iv_product"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/iv_product"
+            tools:text="200 SAR" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

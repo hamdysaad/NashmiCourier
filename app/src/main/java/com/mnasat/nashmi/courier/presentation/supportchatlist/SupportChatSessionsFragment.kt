@@ -38,14 +38,14 @@ class SupportChatSessionsFragment : BaseFragment(),
     private var chatSessionAdapter = GroupAdapter<ViewHolder>()
     private val viewModel by viewModel<SupportChatSessionsViewModel>()
 
-    lateinit var socketViewModel: SupportSocketViewModel
+     val socketViewModel: SupportSocketViewModel by viewModel()
+
     private var chatSessionList = ArrayList<ChatSessionsResponse>()
 
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View {
         rootView = inflater.inflate(R.layout.fragment_support_chat_sessions, container, false)
-        socketViewModel = ViewModelProviders.of(this).get(SupportSocketViewModel::class.java)
         return rootView
     }
 

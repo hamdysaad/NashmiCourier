@@ -11,7 +11,7 @@ import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.lifecycle.observe
 import androidx.navigation.fragment.findNavController
-import base.shgardi.basestructure.App_base.toolbar.BackToolbarFragment
+import base.shgardi.basestructure.app_base.toolbar.BackToolbarFragment
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
@@ -211,25 +211,13 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
 
                 Status.LOADING -> showDialogLoading()
 
-                Status.SUCCESS -> {
-                    val isLoggedOut = it.data ?: false
-
-                    if (isLoggedOut) {
+                else -> activity?.let { it1 ->
                         hideDialogLoading()
                         FirebaseAuth.getInstance().signOut()
                         profilePref.clear()
                         CompleteProfilePrefs.clear()
                         CourierLoginWithPhoneActivity.start(context)
                         activity?.finish()
-
-                    } else {
-                        hideDialogLoading()
-                        doToast(requireContext(), getString(R.string.failed_to_logout))
-                    }
-                }
-
-                else -> activity?.let { it1 ->
-                    ToastUtils.showErrorToast(it1, it.message ?: getString(R.string.anErrorOccured))
                 }
             }
         }

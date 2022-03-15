@@ -102,7 +102,7 @@ class WalletViewModel(
                 return getChargeWalletConfiguration.invoke()
             }
 
-            override fun onError(messageError: DataLayerError?) {
+            override fun onError(messageError: DataLayerError) {
                 chargeWalletLimitLiveData.postValue(Resource.Companion.error(null))
             }
 

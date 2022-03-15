@@ -34,7 +34,7 @@ class OrderTypeTheme(val orderType : Int = OrderType.FOOD,var backGround :Int=0,
             }
 
             OrderType.GROCERY->{
-                drawableStart = R.drawable.order_type_supermarket
+                drawableStart = R.drawable.order_type_store
                 stringText = R.string.supermarket
                 backGround = R.drawable.order_type_back_supermarket
                 backGroundColor = R.color.order_type_color_supermarket

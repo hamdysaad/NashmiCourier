@@ -1,20 +1,33 @@
 package com.mnasat.nashmi.courier.presentation.home.runningorders
 
-import androidx.lifecycle.*
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.data_layer.Resource
+import base.shgardi.basestructure.domain.usecaes.GetUnreadMessagesUseCase
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.data.remote.APICallResult
 import com.mnasat.nashmi.courier.data.remote.toErrorMessage
 import com.mnasat.nashmi.courier.data.source.repositries.MainFragmentRepo
 import com.mnasat.nashmi.courier.domain.models.responses.*
+import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 import kotlinx.android.synthetic.main.fragment_main.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlin.collections.set
 
-class RunningOrderViewModel(val courierSignalRService: CourierSignalRService, val repo: MainFragmentRepo) : ViewModel() {
+class RunningOrderViewModel(
+    val courierSignalRService: CourierSignalRService,
+    val repo: MainFragmentRepo,
+    private val unreadMessageUsecase: GetUnreadMessagesUseCase
+) : ViewModel() {
 
     val messagesChatMap = HashMap<String, ArrayList<MessageResponse>>()
     val messageBadgesCount = MutableLiveData<HashMap<String, ArrayList<MessageResponse>>>()
@@ -35,28 +48,34 @@ class RunningOrderViewModel(val courierSignalRService: CourierSignalRService, va
 
     }
 
-    fun getRunningOrders() {
+    val refreshUnreadMessagesCountReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (intent.action == MyCustomNotificationHandler.REFRESH_UNREAD_MESSAGES_COUNT_ACTION) {
+                refreshUnreadMessagesCount()
+            }
+        }
+    }
+
+    fun getRunningOrders(refreshUnreadCount: Boolean = false) {
         clearMessageChat()
         viewModelScope.launch(Dispatchers.IO) {
             when (val response = repo.getNewRunningOrders()) {
                 is APICallResult.Success<*> -> {
-                    viewModelScope.launch {
-                        val data = response.data
-                        if (data is GetRunningOrdersResponse) {
-                            val currentRunningOrders = checkOrdersData(data.response) as MutableList<RunningOrdersResponse>
-                            runningOrdersLiveData.setValue(Resource.success(currentRunningOrders))
-                        } else
-                            runningOrdersLiveData.setValue(Resource.success(null))
+                    viewModelScope.launch {val data = response.data
+                    if (data is GetRunningOrdersResponse) {
+                        val currentRunningOrders =
+                            checkOrdersData(data.response) as MutableList<RunningOrdersResponse>
+                        runningOrdersLiveData.setValue(Resource.success(currentRunningOrders))
+                        if (refreshUnreadCount && currentRunningOrders.isNotEmpty())
+                            getUnreadMessages(currentRunningOrders)
+                    } else
+                        runningOrdersLiveData.setValue(Resource.success(null))
 
 
                         //Handle Selected tab
                         val it = runningOrdersLiveData.value?.data ?: emptyList()
                         if (it.isNullOrEmpty()) {
-                            if (getAppLanguage() == "en-US") {
-                                setSelectedPosition(0)
-                            } else {
-                                setSelectedPosition(2)
-                            }
+                            setSelectedPosition(0)
                         } else
                             setSelectedPosition(1)
                     }
@@ -75,8 +94,35 @@ class RunningOrderViewModel(val courierSignalRService: CourierSignalRService, va
     }
 
 
-    fun refreshRunningOrders() {
-        getRunningOrders()
+    @Synchronized
+    private suspend fun getUnreadMessages(ordersList: List<RunningOrdersResponse>) {
+        withContext(Dispatchers.IO) {
+            val ids = ordersList.filter { !it.id.isNullOrEmpty() }.map { it.id!! }
+            unreadMessageUsecase.getListOfOrdersUnreadMessagesCount(ids) { countList ->
+                if (countList.isNotEmpty()) {
+                    val updatedList = ordersList.map { order ->
+                        order.copy(
+                            unReadMessageCount = countList.find { it.orderId == order.id }
+                                ?.unReadedMessageCount ?: 0
+                        )
+                    }
+                    runningOrdersLiveData.postValue(Resource.success(updatedList))
+                }
+            }
+        }
+    }
+
+    fun refreshUnreadMessagesCount() {
+        viewModelScope.launch {
+            runningOrdersLiveData.value?.data?.let {
+                getUnreadMessages(it)
+            }
+        }
+    }
+
+
+    fun refreshRunningOrders(refreshUnreadCount: Boolean = false) {
+        getRunningOrders(refreshUnreadCount)
     }
 
     fun clearMessageChat() {
@@ -106,17 +152,17 @@ class RunningOrderViewModel(val courierSignalRService: CourierSignalRService, va
     private fun checkOrdersData(data: List<RunningOrdersResponse>?): List<RunningOrdersResponse>? {
         data?.map {
             it.orderPaymentInfo =
-                    OrderPaymentInfo(
-                            it.paymentType,
-                            it.orderType,
-                            it.estimatingOrderPrice,
-                            it.deliveryFee,
-                            it.extraFee ?: 0f,
-                            it.isPaid!!,
-                            it.finalTotal?.toFloat(),
-                            it.cashFromCustomer,
-                            it.cashToStore
-                    )
+                OrderPaymentInfo(
+                    it.paymentType,
+                    it.orderType,
+                    it.estimatingOrderPrice,
+                    it.deliveryFee,
+                    it.extraFee ?: 0f,
+                    it.isPaid!!,
+                    it.finalTotal?.toFloat(),
+                    it.cashFromCustomer,
+                    it.cashToStore
+                )
 
             it.orderUserInfo = OrderUserInfo(it.id, it.name, it.phoneNumber, it.profileImageURL)
         }

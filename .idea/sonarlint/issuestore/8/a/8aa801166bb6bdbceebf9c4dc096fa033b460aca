@@ -1,24 +1,0 @@
-
-7kotlin:S125Œ
-"Remove this commented out code.(ôæ¸ 
-Gkotlin:S1066é".Merge this "if" statement with the nested one.(äÖÇî
-<kotlin:S125
-"Remove this commented out code.(½É¼—ùÿÿÿÿ
-pkotlin:S3776Û"RRefactor this method to reduce its Cognitive Complexity from 32 to the 15 allowed.(¤¬¿¬ûÿÿÿÿ
-Lkotlin:S1066‘".Merge this "if" statement with the nested one.(¥´Áüÿÿÿÿ
-Qkotlin:S1172¦	"3Remove this unused function parameter "orderItems".(ßðåÕøÿÿÿÿ
-_kotlin:S1192"IDefine a constant instead of duplicating this literal "orderId " 3 times.(óÄðñ
-mkotlin:S3776"RRefactor this method to reduce its Cognitive Complexity from 75 to the 15 allowed.(‚®ë ÿÿÿÿÿ
-4kotlin:S125"Remove this commented out code.(à©¢Ó
-pkotlin:S3776—"RRefactor this method to reduce its Cognitive Complexity from 57 to the 15 allowed.(ƒÏÚ³ÿÿÿÿÿ
-pkotlin:S1186"ZAdd a nested comment explaining why this function is empty or complete the implementation.(ðÕÿŠ
-ukotlin:S1186"ZAdd a nested comment explaining why this function is empty or complete the implementation.(¬Ïóøÿÿÿÿ
-pkotlin:S3776ç	"RRefactor this method to reduce its Cognitive Complexity from 23 to the 15 allowed.(°ôº¶ûÿÿÿÿ
-7kotlin:S125”"Remove this commented out code.(úª ý
-^kotlin:S1192"HDefine a constant instead of duplicating this literal "Status " 3 times.(ØŠ÷¬
-Gkotlin:S1066ƒ".Merge this "if" statement with the nested one.(¼Ô÷Ë
-Gkotlin:S1066ß".Merge this "if" statement with the nested one.(Ã°Öò
-pkotlin:S3776å"RRefactor this method to reduce its Cognitive Complexity from 16 to the 15 allowed.(ãç€Õþÿÿÿÿ
-<kotlin:S125Ü"Remove this commented out code.(àÙÔ’üÿÿÿÿ
-pkotlin:S1186"ZAdd a nested comment explaining why this function is empty or complete the implementation.(„ãÀø
-hkotlin:S3776"RRefactor this method to reduce its Cognitive Complexity from 98 to the 15 allowed.(ÇÍÝ

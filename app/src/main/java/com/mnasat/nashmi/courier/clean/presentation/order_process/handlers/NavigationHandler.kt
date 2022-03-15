@@ -7,6 +7,7 @@ import androidx.activity.result.ActivityResultLauncher
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.intercom.startIntercom
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.clean.presentation.chat.CourierChatActivity
 import com.mnasat.nashmi.courier.clean.presentation.complaint.ComplaintActivity
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.customerProfile.CustomerProfileActivity
@@ -33,9 +34,15 @@ object NavigationHandler {
         OrderDetailsRunningActivity.start(activity ?: return, orderId.orEmpty(), true)
     }
 
-    fun navigateToChat(activity: Activity, orderId: String, chatOtherSideInfo: ChatOtherSideInfo) {
-        base.shgardi.basestructure.presentation.chat.ChatActivity.start(
-            activity,
+    fun navigateToChat(
+        context: Context,
+        resultLauncher: ActivityResultLauncher<Intent>,
+        orderId: String,
+        chatOtherSideInfo: ChatOtherSideInfo
+    ) {
+        CourierChatActivity.startWithActivityLauncherResult(
+            context,
+            resultLauncher,
             orderId,
             chatOtherSideInfo
         )

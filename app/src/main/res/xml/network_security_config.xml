@@ -14,4 +14,8 @@
         <domain includeSubdomains="true">api-dev.shgardi.app</domain>
     </domain-config>
 
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">www.youtube.com</domain>
+    </domain-config>
+
 </network-security-config>

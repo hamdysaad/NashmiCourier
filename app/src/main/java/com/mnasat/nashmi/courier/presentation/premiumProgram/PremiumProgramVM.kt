@@ -1,0 +1,85 @@
+package com.mnasat.nashmi.courier.presentation.premiumProgram
+
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import base.shgardi.basestructure.data_layer.Resource
+import base.shgardi.basestructure.data_layer.Status
+import com.mnasat.nashmi.courier.domain.models.responses.LoginResponse
+import com.mnasat.nashmi.courier.presentation.models.CompensationItem
+import com.mnasat.nashmi.courier.presentation.premiumProgram.apply.PremiumProgramState
+import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumRegionSelection
+import com.mnasat.nashmi.courier.presentation.premiumProgram.model.*
+import io.intercom.android.sdk.state.UiState
+import kotlinx.coroutines.launch
+
+class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
+
+    fun getGovernment(callback: (List<Government>) -> Unit) {
+        viewModelScope.launch {
+            val res = repo.getGovernment()
+            when (res.status) {
+                Status.SUCCESS -> {
+                    callback.invoke(res.data?.response ?: emptyList())
+                }
+                Status.ERROR, Status.LOADING, Status.EMPTY -> {
+                }
+            }
+        }
+    }
+
+    fun getCities(governmentId: Int, callback: (List<City>) -> Unit) {
+        viewModelScope.launch {
+            val res = repo.getCities(governmentId)
+            when (res.status) {
+                Status.SUCCESS -> {
+                    callback.invoke(res.data?.response ?: emptyList())
+                }
+                Status.ERROR, Status.LOADING, Status.EMPTY -> {
+                }
+            }
+        }
+    }
+
+    fun getZones(cityId: Int, callback: (List<Zone>) -> Unit) {
+        viewModelScope.launch {
+            val res = repo.getZones(cityId)
+            when (res.status) {
+                Status.SUCCESS -> {
+                    callback.invoke(res.data?.response ?: emptyList())
+                }
+                Status.ERROR, Status.LOADING, Status.EMPTY -> {
+                }
+            }
+        }
+    }
+
+    fun getGetGuaranteeShifts(zoneId: Int?, callback: (List<GuaranteeShift>) -> Unit) {
+        zoneId ?: return
+        viewModelScope.launch {
+            val res = repo.getGetGuaranteeShifts(zoneId)
+            when (res.status) {
+                Status.SUCCESS -> {
+                    callback.invoke(res.data?.response ?: emptyList())
+                }
+                Status.ERROR, Status.LOADING, Status.EMPTY -> {
+                }
+            }
+        }
+    }
+
+    fun applyGuaranteeShifts(body: ApplyShiftBody?, callback: (Boolean) -> Unit) {
+        body ?: return
+        viewModelScope.launch {
+            val res = repo.applyGetGuaranteeShifts(body)
+            when (res.status) {
+                Status.SUCCESS -> {
+                    callback.invoke(true)
+                }
+                Status.ERROR, Status.LOADING, Status.EMPTY -> {
+                }
+            }
+        }
+    }
+
+}
