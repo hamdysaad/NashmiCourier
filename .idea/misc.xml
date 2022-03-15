@@ -44,6 +44,8 @@
         <entry key="app/src/main/res/drawable/gainsboro_curved_borders_25.xml" value="0.23854166666666668" />
         <entry key="app/src/main/res/drawable/gray_border_cornered_bg.xml" value="0.18461538461538463" />
         <entry key="app/src/main/res/drawable/gray_border_cornered_bg_11.xml" value="0.18461538461538463" />
+        <entry key="app/src/main/res/drawable/iv_info.xml" value="0.1845" />
+        <entry key="app/src/main/res/drawable/iv_info_gray.xml" value="0.1845" />
         <entry key="app/src/main/res/drawable/menu_support.xml" value="0.1" />
         <entry key="app/src/main/res/drawable/order_process_orange_header.xml" value="0.35333333333333333" />
         <entry key="app/src/main/res/drawable/order_process_yellow_10.xml" value="0.35333333333333333" />
@@ -64,7 +66,9 @@
         <entry key="app/src/main/res/layout/activity_premium_apply.xml" value="0.14316239316239315" />
         <entry key="app/src/main/res/layout/activity_premium_program_apply.xml" value="0.25" />
         <entry key="app/src/main/res/layout/activity_rate.xml" value="0.196875" />
+        <entry key="app/src/main/res/layout/activity_tutorial.xml" value="0.17863247863247864" />
         <entry key="app/src/main/res/layout/activity_verify_guaranteed.xml" value="0.14145299145299145" />
+        <entry key="app/src/main/res/layout/bank_accounts_toolbar.xml" value="0.17863247863247864" />
         <entry key="app/src/main/res/layout/bottom_confirmation_layout.xml" value="0.34270833333333334" />
         <entry key="app/src/main/res/layout/close_order_toolbar.xml" value="0.36464088397790057" />
         <entry key="app/src/main/res/layout/custom_order_details_item.xml" value="0.34270833333333334" />
@@ -100,6 +104,7 @@
         <entry key="app/src/main/res/layout/layout_premium_program_apply_header.xml" value="0.22" />
         <entry key="app/src/main/res/layout/layout_premium_program_drop_down.xml" value="0.25" />
         <entry key="app/src/main/res/layout/layout_premium_program_shifts.xml" value="0.25" />
+        <entry key="app/src/main/res/layout/layout_premium_verify_guarantee_header.xml" value="0.18034188034188034" />
         <entry key="app/src/main/res/layout/layout_rate_card.xml" value="0.196875" />
         <entry key="app/src/main/res/layout/normal_order_proccess_layout.xml" value="0.25226449275362317" />
         <entry key="app/src/main/res/layout/order_payment_info.xml" value="0.33" />

@@ -51,6 +51,10 @@ class VerifyGuaranteedActivity : BasePremiumProgramActivity<ActivityVerifyGuaran
 
     }
 
+    fun onClickInfo() {
+
+    }
+
     companion object {
 
         fun start(context: Context) {
