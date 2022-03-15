@@ -32,7 +32,6 @@
                 android:id="@+id/llStatusContainer"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@{item.getBgTopStatus() }"
                 android:orientation="horizontal"
                 android:paddingStart="@dimen/_16sdp"
                 android:paddingTop="@dimen/_8sdp"
@@ -53,7 +52,6 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_9sdp"
-                    android:background="@{item.getBgBorderStatus()}"
                     android:gravity="center"
                     android:text="@{item.getStatusName()}"
                     android:textColor="@color/taupe"
@@ -277,7 +275,7 @@
                 android:paddingTop="11dp"
                 android:paddingEnd="16dp"
                 android:paddingBottom="10dp"
-                android:visibility="@{item.isShowAmountGuaranteed()?View.VISIBLE : View.GONE}"
+                android:visibility="@{item.isShowAmountGuaranteed() == true?View.VISIBLE : View.GONE}"
                 tools:visibility="visible">
 
                 <TextView
@@ -308,7 +306,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="8dp"
-                    android:text="@{item.amount}"
+                    android:text="@{item.amount.toString()}"
                     android:textColor="@color/white"
                     android:textSize="@dimen/_24sdp"
                     app:layout_constraintBottom_toBottomOf="parent"
@@ -326,7 +324,7 @@
                 android:layout_marginTop="14dp"
                 android:layout_marginEnd="16dp"
                 android:layout_marginBottom="17dp"
-                android:visibility="@{item.isRejectedMessage()?View.VISIBLE : View.GONE}"
+                android:visibility="@{item.isRejectedMessage() == true ?View.VISIBLE : View.GONE}"
                 tools:visibility="visible">
 
                 <ImageView

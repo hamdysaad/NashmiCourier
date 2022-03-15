@@ -27,7 +27,8 @@ import com.mnasat.nashmi.courier.presentation.generalwebview.PouchActivity
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.premiumProgram.activity.AllShiftsPremiumActivity
-import com.mnasat.nashmi.courier.presentation.premiumProgram.activity.TermsAndConditionsActivity
+import com.mnasat.nashmi.courier.presentation.premiumProgram.activity.TermsAndConditionsPremiumActivity
+import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
@@ -51,6 +52,9 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
     //change lang
     private val settingViewModel: SettingViewModel by viewModel()
+
+    //premium shifts
+    private val premiumProgramVM: PremiumProgramVM by viewModel()
 
     override val layoutRes: Int
         get() = R.layout.fragment_side_menu
@@ -207,6 +211,22 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
     }
 
+    private fun openPremiumProgram() {
+        if (NetworkingUtils.isNetworkConnected) {
+            showDialogLoading()
+            premiumProgramVM.getPremiumShifts {
+                hideDialogLoading()
+                if (it.isEmpty())
+                    TermsAndConditionsPremiumActivity.start(requireContext())
+                else
+                    AllShiftsPremiumActivity.start(requireContext())
+            }
+        } else {
+            startActivity(Intent(activity, NoInternetConnection::class.java))
+        }
+
+    }
+
     private fun initMenuItems() {
 
         GeneralConfig.instance?.let { config ->
@@ -254,11 +274,8 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         }
         // Premium Program
         binding.flFrag.clPremiumProgram.setOnClickListener {
-            if (NetworkingUtils.isNetworkConnected) {
-                AllShiftsPremiumActivity.start(requireContext())
-            } else {
-                startActivity(Intent(activity, NoInternetConnection::class.java))
-            }
+//            openPremiumProgram()
+            AllShiftsPremiumActivity.start(requireContext())
         }
         // finance fragments
         binding.flFrag.clFinance.setOnClickListener {

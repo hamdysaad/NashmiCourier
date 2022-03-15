@@ -41,13 +41,18 @@
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/bg_rounded_top_status_rejected.xml" value="0.2285" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/bg_sharmork_10.xml" value="0.248" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/ic_error_red.xml" value="0.248" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/ic_send_green.xml" value="0.186" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/rounded_grey.xml" value="0.248" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/activity_all_shifts_premium.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/activity_courier_no_internet_connection.xml" value="0.2421875" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/activity_premium_program_apply.xml" value="0.15" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/activity_terms_and_conditions.xml" value="0.1425925925925926" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/activity_verify_guaranteed.xml" value="0.15" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/fragment_heat_map.xml" value="0.2421875" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/item_premium_program.xml" value="0.15" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/item_premium_shift.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/layout_premium_program_apply_header.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/side_menu_items.xml" value="0.10260416666666666" />
         <entry key="app/src/main/res/drawable/arrow_down_2.xml" value="0.1535" />
         <entry key="app/src/main/res/drawable/bg_border_rounded.xml" value="0.1535" />
         <entry key="app/src/main/res/drawable/bg_manatee_10.xml" value="0.1535" />

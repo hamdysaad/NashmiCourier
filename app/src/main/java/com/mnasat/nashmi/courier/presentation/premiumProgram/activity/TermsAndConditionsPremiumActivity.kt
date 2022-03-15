@@ -12,7 +12,7 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.adapter.TermsAndCon
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.GuaranteeConfigurationResponse
 
 
-class TermsAndConditionsActivity : BasePremiumProgramActivity<ActivityTermsAndConditionsBinding>() {
+class TermsAndConditionsPremiumActivity : BasePremiumProgramActivity<ActivityTermsAndConditionsBinding>() {
 
     override val layoutRes: Int
         get() = R.layout.activity_terms_and_conditions
@@ -66,7 +66,7 @@ class TermsAndConditionsActivity : BasePremiumProgramActivity<ActivityTermsAndCo
     companion object {
 
         fun start(context: Context) {
-            context.startActivity(Intent(context, TermsAndConditionsActivity::class.java))
+            context.startActivity(Intent(context, TermsAndConditionsPremiumActivity::class.java))
         }
     }
 

@@ -6,14 +6,14 @@ class PremiumShiftUIState {
     var driverStatus: Int? = 0
     var id: Int? = 0
     var polygon: Polygon? = null
-    var rejectDescription: String? = ""
+    var rejectDescription: String? = "test"
     var rejectName: Name? = Name()
     var city: Name? = Name()
     var zone: Name? = Name()
     var governorate: Name? = Name()
-    var timeFrom: String? = ""
-    var timeTo: String? = ""
-    var amount: Int? = 0
+    var timeFrom: String? = "1:00 PM"
+    var timeTo: String? = "2:00 PM"
+    var amount: Int? = 100
 
     fun getStatusName(): Int = when (driverStatus) {
         DriverShiftStatus.Approved.type -> DriverShiftStatus.Approved.nameStatus

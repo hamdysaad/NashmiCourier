@@ -7,6 +7,10 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityAllShiftsPremiumBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.adapter.AllShiftsPremiumAdapter
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftStatus
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.City
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Name
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Polygon
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumShiftUIState
 
 class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPremiumBinding>() {
@@ -19,11 +23,39 @@ class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPre
     }
 
     private fun updateUI() {
-        val response = vm.repo.response
         binding?.activity = this
         binding?.header?.activity = this
 
-        showAllShifts(emptyList())
+        val accepted = PremiumShiftUIState()
+        accepted.driverStatus = DriverShiftStatus.Approved.type
+        accepted.city = Name("GisaAR", "Giza")
+        accepted.zone = Name("GisaAR", "Giza")
+        accepted.governorate = Name("GisaAR", "Giza")
+        val pending = PremiumShiftUIState()
+        pending.driverStatus = DriverShiftStatus.Pending.type
+        pending.city = Name("GisaAR", "Giza")
+        pending.zone = Name("GisaAR", "Giza")
+        pending.governorate = Name("GisaAR", "Giza")
+        val rejected = PremiumShiftUIState()
+        rejected.driverStatus = DriverShiftStatus.Reject.type
+        rejected.city = Name("GisaAR", "Giza")
+        rejected.zone = Name("GisaAR", "Giza")
+        rejected.governorate = Name("GisaAR", "Giza")
+        val block = PremiumShiftUIState()
+        block.driverStatus = DriverShiftStatus.Blocked.type
+        block.city = Name("GisaAR", "Giza")
+        block.zone = Name("GisaAR", "Giza")
+        block.governorate = Name("GisaAR", "Giza")
+
+        val list = arrayListOf(
+            accepted,
+            pending,
+            rejected,
+            block
+        )
+
+//        showAllShifts(vm.repo.premiumShiftsList)
+        showAllShifts(list)
 
     }
 
