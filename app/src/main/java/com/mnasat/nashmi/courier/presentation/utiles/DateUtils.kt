@@ -2,9 +2,10 @@ package com.mnasat.nashmi.courier.presentation.utiles
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.os.Build
 import android.util.Log
+import androidx.annotation.RequiresApi
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.reward.RewardStatues
 import com.mnasat.nashmi.courier.presentation.reward.RewardTypes
 import java.text.DateFormat
 import java.text.DateFormatSymbols
@@ -38,6 +39,29 @@ object DateUtils {
         return month
     }
 
+    @SuppressLint("SimpleDateFormat")
+    fun convertDateToMonthNum(currentDate: String): String {
+        val validDate = extractDate(currentDate)
+        val format1 = SimpleDateFormat("yyyy-MM-dd")
+        format1.timeZone = TimeZone.getTimeZone("GMT")
+        val date = format1.parse(validDate)
+        val formated = SimpleDateFormat("MM").format(date)
+        val month = formated
+        return month
+    }
+
+    @RequiresApi(Build.VERSION_CODES.N)
+    @SuppressLint("SimpleDateFormat", "NewApi")
+    fun convertDateToYear(currentDate: String): String {
+        val validDate = extractDate(currentDate)
+        val format1 = SimpleDateFormat("yyyy-MM-dd")
+        format1.timeZone = TimeZone.getTimeZone("GMT")
+        val date = format1.parse(validDate)
+        val formated = SimpleDateFormat("YYYY").format(date)
+        val month = formated
+        return month
+    }
+
 
     fun Int.getMonthName(): String {
         return DateFormatSymbols().months[this - 1]
@@ -56,6 +80,7 @@ object DateUtils {
         val dateDay = extractDate(splitDateArr[0])
         return convertDateToHour(splitDateArr[0]) + ", " + dateDay
     }
+
     // time only
     fun String.toTime(): String {
         val splitDateArr = this.split("+")
@@ -320,5 +345,20 @@ object DateUtils {
         return dateFormat.format(date)
     }
 
+    fun convert24Hto12H(time: String): String {
+        val localZone = TimeZone.getDefault()
+        val inputFormat: DateFormat = SimpleDateFormat(
+            "HH:mm",
+            Locale.ENGLISH
+        )
+        inputFormat.timeZone = localZone
+        val outputFormat: DateFormat = SimpleDateFormat(
+            "hh:mm aa",
+            Locale.ENGLISH
+        )
+        outputFormat.timeZone = TimeZone.getDefault()
+        val dateInput = inputFormat.parse(time)
 
+        return outputFormat.format(dateInput!!)
+    }
 }

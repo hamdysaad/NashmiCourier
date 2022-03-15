@@ -2,9 +2,15 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.data.models
 
 import android.content.Context
 import android.graphics.drawable.Drawable
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftStatus
+import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
+import java.text.DateFormat
+import java.text.SimpleDateFormat
+import java.util.*
 
 class PremiumShiftUIState {
     var driverStatus: Int? = 0
@@ -15,8 +21,8 @@ class PremiumShiftUIState {
     var city: Name? = Name()
     var zone: Name? = Name()
     var governorate: Name? = Name()
-    var timeFrom: String? = "1:00 PM"
-    var timeTo: String? = "2:00 PM"
+    var timeFrom: String? = "13:00"
+    var timeTo: String? = "18:00"
     var amount: Int? = 100
     var createdAt: String? = "2022-03-15T14:45:50.014Z"
 
@@ -122,4 +128,17 @@ class PremiumShiftUIState {
             DriverShiftStatus.Reject.type, DriverShiftStatus.Blocked.type -> true
             else -> false
         }
+
+    @RequiresApi(Build.VERSION_CODES.N)
+    fun getCreatedDate(): String {
+        var result = ""
+        val day = createdAt?.let { DateUtils.convertDateToDay(it) }
+        val month = createdAt?.let { DateUtils.convertDateToMonthNum(it) }
+        val year = createdAt?.let { DateUtils.convertDateToYear(it) }
+        result = day.plus(".").plus(month).plus(".").plus(year)
+        return result
+    }
+
+    fun getFrom(): String? = timeFrom?.let { DateUtils.convert24Hto12H(it) }
+    fun getTimeTO(): String? = timeTo?.let { DateUtils.convert24Hto12H(it) }
 }
