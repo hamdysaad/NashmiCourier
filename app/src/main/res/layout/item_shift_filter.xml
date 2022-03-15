@@ -20,15 +20,16 @@
             android:id="@+id/accepted"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_margin="5dp"
+            android:layout_margin="6dp"
             android:layout_weight="1"
-            android:background="@drawable/bg_outrageous_orange_10"
+            android:background="@{item.getBG(context)}"
             android:gravity="center"
             android:padding="18dp"
             android:text="@{item.name}"
             android:textColor="@color/white"
             android:textSize="16sp"
             android:textStyle="bold"
+            app:setTextColor="@{item.getTxtColor(context)}"
             tools:ignore="HardcodedText"
             tools:text="Accepted" />
     </LinearLayout>
