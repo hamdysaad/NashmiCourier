@@ -34,7 +34,7 @@ fun PremiumShift.toUIState(): PremiumShiftUIState {
     val uiState = PremiumShiftUIState()
     uiState.driverStatus = this.driverStatus
     uiState.id = this.id
-    uiState.pologon = this.pologon
+    uiState.polygon = this.pologon
     uiState.rejectDescription = this.rejectDescription
     uiState.rejectName = this.rejectName
     uiState.timeFrom = this.timeFrom
