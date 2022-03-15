@@ -10,6 +10,7 @@ import com.mnasat.nashmi.courier.databinding.ActivityVerifyGuaranteedBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.adapter.VerifyGuaranteedAdapter
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.GuaranteeConfigurationResponse
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.GuaranteeConfigurationItem
+import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumTerms
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.ShiftsFilterDialog
 
 class VerifyGuaranteedActivity : BasePremiumProgramActivity<ActivityVerifyGuaranteedBinding>() {
@@ -76,12 +77,11 @@ class VerifyGuaranteedActivity : BasePremiumProgramActivity<ActivityVerifyGuaran
     }
 
     fun onClickInfo() {
-//        DialogPremiumTerms().showDialog(
-//            this,
-//            response?.guaranteeConfigurationItemList?.map { it.getUiStr() }) {}
+        DialogPremiumTerms().showDialog(
+            this,
+            response?.guaranteeConfigurationItemList?.map { it.getUiStr() }) {}
 
-        ShiftsFilterDialog(this).showDialog {
-        }
+        //ShiftsFilterDialog(this).showDialog {}
     }
 
     companion object {
