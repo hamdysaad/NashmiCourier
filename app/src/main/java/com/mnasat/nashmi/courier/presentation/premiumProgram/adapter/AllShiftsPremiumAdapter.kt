@@ -35,40 +35,6 @@ class AllShiftsPremiumAdapter(
 
         viewHolder.binding.apply {
             item = items?.get(position)
-            when (item?.driverStatus) {
-                DriverShiftStatus.Approved.type -> {
-                    llStatusContainer.setBackgroundResource(
-                        DriverShiftStatus.Approved.bg_top_status
-                    )
-                    tvStatus.setBackgroundResource(
-                        DriverShiftStatus.Approved.bg_border_status
-                    )
-                }
-           DriverShiftStatus.Pending.type -> {
-                    llStatusContainer.setBackgroundResource(
-                        DriverShiftStatus.Pending.bg_top_status
-                    )
-                    tvStatus.setBackgroundResource(
-                        DriverShiftStatus.Pending.bg_border_status
-                    )
-                }
-           DriverShiftStatus.Reject.type -> {
-                    llStatusContainer.setBackgroundResource(
-                        DriverShiftStatus.Reject.bg_top_status
-                    )
-                    tvStatus.setBackgroundResource(
-                        DriverShiftStatus.Reject.bg_border_status
-                    )
-                }
-           DriverShiftStatus.Blocked.type -> {
-                    llStatusContainer.setBackgroundResource(
-                        DriverShiftStatus.Blocked.bg_top_status
-                    )
-                    tvStatus.setBackgroundResource(
-                        DriverShiftStatus.Blocked.bg_border_status
-                    )
-                }
-            }
         }
     }
 

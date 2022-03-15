@@ -1,5 +1,9 @@
 package com.mnasat.nashmi.courier.presentation.premiumProgram.data.models
 
+import android.content.Context
+import android.graphics.drawable.Drawable
+import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat
+import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftStatus
 
 class PremiumShiftUIState {
@@ -14,6 +18,7 @@ class PremiumShiftUIState {
     var timeFrom: String? = "1:00 PM"
     var timeTo: String? = "2:00 PM"
     var amount: Int? = 100
+    var createdAt: String? = "2022-03-15T14:45:50.014Z"
 
     fun getStatusName(): Int = when (driverStatus) {
         DriverShiftStatus.Approved.type -> DriverShiftStatus.Approved.nameStatus
@@ -25,23 +30,84 @@ class PremiumShiftUIState {
         }
     }
 
-    fun getBgBorderStatus(): Int = when (driverStatus) {
-        DriverShiftStatus.Approved.type -> DriverShiftStatus.Approved.bg_border_status
-        DriverShiftStatus.Reject.type -> DriverShiftStatus.Reject.bg_border_status
-        DriverShiftStatus.Pending.type -> DriverShiftStatus.Pending.bg_border_status
-        DriverShiftStatus.Blocked.type -> DriverShiftStatus.Blocked.bg_border_status
+    fun getBgBorderStatus(context: Context): Drawable? = when (driverStatus) {
+        DriverShiftStatus.Approved.type -> context.resources?.let {
+            VectorDrawableCompat.create(
+                it,
+                DriverShiftStatus.Approved.bg_border_status,
+                null
+            )
+        }
+
+        DriverShiftStatus.Reject.type -> context.resources?.let {
+            VectorDrawableCompat.create(
+                it,
+                DriverShiftStatus.Reject.bg_border_status,
+                null
+            )
+        }
+        DriverShiftStatus.Pending.type -> context.resources?.let {
+            VectorDrawableCompat.create(
+                it,
+                DriverShiftStatus.Pending.bg_border_status,
+                null
+            )
+        }
+        DriverShiftStatus.Blocked.type -> context.resources?.let {
+            VectorDrawableCompat.create(
+                it,
+                DriverShiftStatus.Blocked.bg_border_status,
+                null
+            )
+        }
         else -> {
-            DriverShiftStatus.Pending.bg_border_status
+            context.resources?.let {
+                VectorDrawableCompat.create(
+                    it,
+                    DriverShiftStatus.Pending.bg_border_status,
+                    null
+                )
+            }
         }
     }
 
-    fun getBgTopStatus(): Int = when (driverStatus) {
-        DriverShiftStatus.Approved.type -> DriverShiftStatus.Approved.bg_top_status
-        DriverShiftStatus.Reject.type -> DriverShiftStatus.Reject.bg_top_status
-        DriverShiftStatus.Pending.type -> DriverShiftStatus.Pending.bg_top_status
-        DriverShiftStatus.Blocked.type -> DriverShiftStatus.Blocked.bg_top_status
+    fun getBgTopStatus(context: Context): Drawable? = when (driverStatus) {
+        DriverShiftStatus.Approved.type -> context.resources?.let {
+            VectorDrawableCompat.create(
+                it,
+                DriverShiftStatus.Approved.bg_top_status,
+                null
+            )
+        }
+        DriverShiftStatus.Reject.type -> context.resources?.let {
+            VectorDrawableCompat.create(
+                it,
+                DriverShiftStatus.Reject.bg_top_status,
+                null
+            )
+        }
+        DriverShiftStatus.Pending.type -> context.resources?.let {
+            VectorDrawableCompat.create(
+                it,
+                DriverShiftStatus.Pending.bg_top_status,
+                null
+            )
+        }
+        DriverShiftStatus.Blocked.type -> context.resources?.let {
+            VectorDrawableCompat.create(
+                it,
+                DriverShiftStatus.Blocked.bg_top_status,
+                null
+            )
+        }
         else -> {
-            DriverShiftStatus.Pending.bg_top_status
+            context.resources?.let {
+                VectorDrawableCompat.create(
+                    it,
+                    DriverShiftStatus.Pending.bg_top_status,
+                    null
+                )
+            }
         }
     }
 

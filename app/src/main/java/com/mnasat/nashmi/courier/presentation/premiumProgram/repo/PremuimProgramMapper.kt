@@ -34,7 +34,7 @@ fun PremiumShift.toUIState(): PremiumShiftUIState {
     val uiState = PremiumShiftUIState()
     uiState.driverStatus = this.driverStatus
     uiState.id = this.id
-    uiState.polygon = this.pologon
+    uiState.polygon = this.polygon
     uiState.rejectDescription = this.rejectDescription
     uiState.rejectName = this.rejectName
     uiState.timeFrom = this.timeFrom
@@ -43,5 +43,6 @@ fun PremiumShift.toUIState(): PremiumShiftUIState {
     uiState.city = city
     uiState.zone = zone
     uiState.governorate = governorate
+    uiState.createdAt = createdAt
     return uiState
 }

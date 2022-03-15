@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.data.models
 data class PremiumShift(
     val driverStatus: Int?,
     val id: Int?,
-    val pologon: Polygon? = null,
+    val polygon: Polygon? = null,
     val rejectDescription: String?,
     val rejectName: Name?,
     val city: Name?,
@@ -11,5 +11,6 @@ data class PremiumShift(
     val governorate: Name?,
     val timeFrom: String?,
     val timeTo: String?,
-    val amount: Int?
+    val amount: Int?,
+    val createdAt: String?
 )
