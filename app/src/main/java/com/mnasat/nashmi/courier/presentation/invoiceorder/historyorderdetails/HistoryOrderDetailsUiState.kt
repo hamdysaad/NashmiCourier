@@ -37,10 +37,10 @@ data class StoreUiState(
     val isRealStore: Boolean = true
 ) {
     val imageVisibility
-        get() = if (isRealStore && image != null) View.VISIBLE else View.GONE
+        get() = if (isRealStore) View.VISIBLE else View.GONE
 
     val rateVisibility
-        get() = if (isRealStore) View.VISIBLE else View.INVISIBLE
+        get() = if (isRealStore) View.VISIBLE else View.GONE
 }
 
 data class UserUiState(

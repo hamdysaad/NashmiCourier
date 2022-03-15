@@ -60,6 +60,7 @@
                         android:src="@drawable/ic_store"
                         android:visibility="@{order.store.imageVisibility}"
                         app:imageCompleteUrl="@{order.store.image}"
+                        app:placeHolder='@{@drawable/ic_store}'
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
@@ -88,8 +89,9 @@
                         android:id="@+id/view_rate"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginEnd="8dp"
+                        android:layout_marginEnd="6dp"
                         android:orientation="horizontal"
+                        android:visibility="@{order.store.rateVisibility}"
                         app:layout_constraintBottom_toBottomOf="@id/iv_storePhoto"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="@id/iv_storePhoto">
@@ -99,7 +101,7 @@
                             android:layout_width="@dimen/_16sdp"
                             android:layout_height="@dimen/_16sdp"
                             android:src="@drawable/star"
-                            android:visibility="@{order.store.rateVisibility}" />
+                             />
 
                         <TextView
                             android:id="@+id/tv_rate"
@@ -110,7 +112,6 @@
                             android:text="@{order.store.rate}"
                             android:textColor="@color/colorDavyGrey"
                             android:textSize="@dimen/_13ssp"
-                            android:visibility="@{order.store.rateVisibility}"
                             tools:text="2.5" />
                     </androidx.appcompat.widget.LinearLayoutCompat>
 
