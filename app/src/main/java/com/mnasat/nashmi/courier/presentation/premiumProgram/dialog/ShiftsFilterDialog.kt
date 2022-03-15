@@ -11,6 +11,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.DialogShiftsFilterBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.adapter.ShiftFilterAdapter
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.ShiftFilter
 
 class ShiftsFilterDialog(val context: Context) {
 
@@ -18,7 +19,7 @@ class ShiftsFilterDialog(val context: Context) {
     protected var binding: DialogShiftsFilterBinding? = null
 
 
-    fun showDialog(mCallback: (() -> Unit)? =null) {
+    fun showDialog(mCallback: ((ShiftFilter?) -> Unit)? =null) {
         dialog = BottomSheetDialog(context)
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
 
@@ -32,8 +33,8 @@ class ShiftsFilterDialog(val context: Context) {
 
         binding?.rv.apply {
             this?.layoutManager = GridLayoutManager(context, 2)
-            this?.adapter = ShiftFilterAdapter(context, listOf("accepted", "rejected", "blocked")) {
-                mCallback?.invoke()
+            this?.adapter = ShiftFilterAdapter(context, ShiftFilter.getFilters(context)) {
+                mCallback?.invoke(it)
                 dialog?.dismiss()
             }
         }

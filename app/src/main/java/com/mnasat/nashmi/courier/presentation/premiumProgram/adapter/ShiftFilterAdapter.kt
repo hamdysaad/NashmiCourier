@@ -7,11 +7,12 @@ import androidx.databinding.DataBindingUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ItemShiftFilterBinding
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.ShiftFilter
 
 class ShiftFilterAdapter(
     private val context: Context?,
-    private val items: List<String>?,
-    private val mCallback: (() -> Unit)? = null,
+    private val items: List<ShiftFilter>?,
+    private val mCallback: ((ShiftFilter?) -> Unit)? = null,
 ) : RecyclerView.Adapter<ShiftFilterAdapter.ViewHolder>() {
 
     override fun onCreateViewHolder(
@@ -33,12 +34,11 @@ class ShiftFilterAdapter(
     override fun onBindViewHolder(viewHolder: ViewHolder, position: Int) {
 
         viewHolder.binding.apply {
-            name = items?.get(position)
-            isSelected = true
+            item=items?.get(position)
         }
 
         viewHolder.binding.root.setOnClickListener {
-            mCallback?.invoke()
+            mCallback?.invoke(items?.get(position))
         }
     }
 
