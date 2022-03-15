@@ -641,7 +641,7 @@
     <string name="order_type_anything_string_value">اي غرض</string>
     <string name="zone_capital">المنطقة</string>
     <string name="blocked">محظور</string>
-    <string name="filter_by">Filter by</string>
+    <string name="filter_by">تصفية بواسطة</string>
 
 
 </resources>

@@ -8,12 +8,13 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityAllShiftsPremiumBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.adapter.AllShiftsPremiumAdapter
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftStatus
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.City
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Name
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Polygon
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumShiftUIState
+import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.ShiftsFilterDialog
 
 class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPremiumBinding>() {
+    var selectedFilter: Int? = null
+
     override val layoutRes: Int
         get() = R.layout.activity_all_shifts_premium
 
@@ -72,7 +73,13 @@ class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPre
     }
 
     fun add() {
+        PremiumProgramApplyActivity.start(this)
+    }
 
+    fun onClickFilter() {
+        ShiftsFilterDialog(this,selectedFilter).showDialog {
+            selectedFilter = it?.type
+        }
     }
 
     companion object {

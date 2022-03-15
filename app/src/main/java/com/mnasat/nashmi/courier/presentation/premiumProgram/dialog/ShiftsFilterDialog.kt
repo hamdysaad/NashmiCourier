@@ -13,10 +13,10 @@ import com.mnasat.nashmi.courier.databinding.DialogShiftsFilterBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.adapter.ShiftFilterAdapter
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.ShiftFilter
 
-class ShiftsFilterDialog(val context: Context) {
+class ShiftsFilterDialog(val context: Context,val  selectedFilter: Int?) {
 
-    protected var dialog: BottomSheetDialog? = null
-    protected var binding: DialogShiftsFilterBinding? = null
+    private var dialog: BottomSheetDialog? = null
+    private var binding: DialogShiftsFilterBinding? = null
 
 
     fun showDialog(mCallback: ((ShiftFilter?) -> Unit)? =null) {
@@ -33,7 +33,7 @@ class ShiftsFilterDialog(val context: Context) {
 
         binding?.rv.apply {
             this?.layoutManager = GridLayoutManager(context, 2)
-            this?.adapter = ShiftFilterAdapter(context, ShiftFilter.getFilters(context)) {
+            this?.adapter = ShiftFilterAdapter(context, ShiftFilter.getFilters(context,selectedFilter)) {
                 mCallback?.invoke(it)
                 dialog?.dismiss()
             }
