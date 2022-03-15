@@ -639,6 +639,7 @@
     <string name="order_type_package_string_value">ارسل غرض</string>
     <string name="order_type_serve_string_value">فزعة</string>
     <string name="order_type_anything_string_value">اي غرض</string>
+    <string name="filter_by">Filter by</string>
 
 
 </resources>
