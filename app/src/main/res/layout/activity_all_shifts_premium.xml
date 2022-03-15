@@ -21,7 +21,7 @@
 
         <include
             android:id="@+id/header"
-            layout="@layout/layout_premium_program_apply_header"
+            layout="@layout/layout_premium_all_shifts_header"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:layout_constraintTop_toTopOf="parent" />

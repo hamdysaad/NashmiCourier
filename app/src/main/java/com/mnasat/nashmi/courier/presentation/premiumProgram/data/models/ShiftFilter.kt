@@ -26,12 +26,28 @@ class ShiftFilter(
         ContextCompat.getColor(context, if (isSelected) R.color.white else R.color.taupe_gray)
 
     companion object {
-        fun getFilters(context: Context): List<ShiftFilter> {
+        fun getFilters(context: Context, selectedFilter: Int?): List<ShiftFilter> {
             return listOf(
-                ShiftFilter(DriverShiftStatus.Approved.type, "approved", true),
-                ShiftFilter(DriverShiftStatus.Reject.type, "reject", false),
-                ShiftFilter(DriverShiftStatus.Pending.type, "pending", false),
-                ShiftFilter(DriverShiftStatus.Blocked.type, "blocked", false),
+                ShiftFilter(
+                    DriverShiftStatus.Approved.type,
+                    context.getString(DriverShiftStatus.Approved.nameStatus),
+                    selectedFilter == DriverShiftStatus.Approved.type
+                ),
+                ShiftFilter(
+                    DriverShiftStatus.Reject.type,
+                    context.getString(DriverShiftStatus.Reject.nameStatus),
+                    selectedFilter == DriverShiftStatus.Reject.type
+                ),
+                ShiftFilter(
+                    DriverShiftStatus.Pending.type,
+                    context.getString(DriverShiftStatus.Pending.nameStatus),
+                    selectedFilter == DriverShiftStatus.Pending.type
+                ),
+                ShiftFilter(
+                    DriverShiftStatus.Blocked.type,
+                    context.getString(DriverShiftStatus.Blocked.nameStatus),
+                    selectedFilter == DriverShiftStatus.Blocked.type
+                ),
             )
         }
     }

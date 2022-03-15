@@ -81,7 +81,6 @@ class VerifyGuaranteedActivity : BasePremiumProgramActivity<ActivityVerifyGuaran
             this,
             response?.guaranteeConfigurationItemList?.map { it.getUiStr() }) {}
 
-        //ShiftsFilterDialog(this).showDialog {}
     }
 
     companion object {
