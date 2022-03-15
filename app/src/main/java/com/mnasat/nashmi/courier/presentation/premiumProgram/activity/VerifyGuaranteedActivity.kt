@@ -4,14 +4,18 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.recyclerview.widget.LinearLayoutManager
+import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityVerifyGuaranteedBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.adapter.VerifyGuaranteedAdapter
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.GuaranteeConfigurationResponse
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.GuaranteeConfigurationItem
+import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumTerms
 
 class VerifyGuaranteedActivity : BasePremiumProgramActivity<ActivityVerifyGuaranteedBinding>() {
 
 
+    private var response: GuaranteeConfigurationResponse? = null
     var isMeetReuired = true
     override val layoutRes: Int
         get() = R.layout.activity_verify_guaranteed
@@ -19,10 +23,11 @@ class VerifyGuaranteedActivity : BasePremiumProgramActivity<ActivityVerifyGuaran
     override fun initUI(savedInstanceState: Bundle?) {
 
         updateUI()
+
+        getGuaranteeConfiguration()
     }
 
     private fun updateUI() {
-        val response = vm.repo.response
         binding?.activity = this
         binding?.header?.activity = this
         binding?.item = response
@@ -40,6 +45,25 @@ class VerifyGuaranteedActivity : BasePremiumProgramActivity<ActivityVerifyGuaran
         PremiumProgramApplyActivity.start(this)
     }
 
+    private fun getGuaranteeConfiguration() {
+        showDialogLoading()
+        vm.getGuaranteeConfiguration { resource ->
+            hideDialogLoading()
+            when (resource.status) {
+                Status.SUCCESS -> {
+                    response = resource.data as GuaranteeConfigurationResponse
+                    vm.guaranteesConfigs.value =
+                        response?.guaranteeConfigurationItemList?.map { it.getUiStr() }
+                    updateUI()
+                }
+                Status.ERROR -> {
+                }
+                else -> {
+                }
+            }
+        }
+    }
+
     private fun showGuarantees(items: List<GuaranteeConfigurationItem>?) {
         val adapter = VerifyGuaranteedAdapter(this, items)
         val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
@@ -52,7 +76,9 @@ class VerifyGuaranteedActivity : BasePremiumProgramActivity<ActivityVerifyGuaran
     }
 
     fun onClickInfo() {
-
+        DialogPremiumTerms().showDialog(
+            this,
+            response?.guaranteeConfigurationItemList?.map { it.getUiStr() }) {}
     }
 
     companion object {

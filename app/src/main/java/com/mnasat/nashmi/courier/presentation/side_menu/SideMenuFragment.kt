@@ -27,6 +27,7 @@ import com.mnasat.nashmi.courier.presentation.generalwebview.PouchActivity
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.premiumProgram.activity.TermsAndConditionsActivity
+import com.mnasat.nashmi.courier.presentation.premiumProgram.activity.VerifyGuaranteedActivity
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
@@ -254,7 +255,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         // Premium Program
         binding.flFrag.clPremiumProgram.setOnClickListener {
             if (NetworkingUtils.isNetworkConnected) {
-                TermsAndConditionsActivity.start(requireContext())
+                VerifyGuaranteedActivity.start(requireContext())
             } else {
                 startActivity(Intent(activity, NoInternetConnection::class.java))
             }
