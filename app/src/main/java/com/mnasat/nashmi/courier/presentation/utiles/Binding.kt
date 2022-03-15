@@ -5,7 +5,6 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.RadioButton
 import android.widget.TextView
-import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
 import androidx.databinding.BindingAdapter
@@ -42,7 +41,7 @@ fun loadImage(view: ImageView, url: String?) {
 }
 
 @BindingAdapter(value = ["app:imageCompleteUrl", "app:placeHolder"], requireAll = false)
-fun setImageUrl(image: ImageView, completeUrl: String?,  placeHolder: Drawable?) {
+fun setImageUrl(image: ImageView, completeUrl: String?, placeHolder: Drawable?) {
 
     val requestOptions = RequestOptions()
     placeHolder?.let { requestOptions.placeholder(it) }
@@ -59,6 +58,14 @@ fun setImageUrl(image: ImageView, completeUrl: String?,  placeHolder: Drawable?)
 @BindingAdapter("app:stringResId")
 fun setTextRes(textView: TextView, @StringRes resId: Int?) {
     resId?.let { textView.setText(it) }
+}
+
+@BindingAdapter(value = ["app:textString", "app:textStringRes"], requireAll = false)
+fun setTextWithDefault(textView: TextView, text: String?, @StringRes resId: Int?) {
+    if (!text.isNullOrEmpty())
+        textView.text = text
+    else if (resId != null)
+        textView.setText(resId)
 }
 
 @BindingAdapter("setTextColor")

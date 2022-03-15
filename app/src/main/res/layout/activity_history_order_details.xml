@@ -60,6 +60,7 @@
                         android:src="@drawable/ic_store"
                         android:visibility="@{order.store.imageVisibility}"
                         app:imageCompleteUrl="@{order.store.image}"
+                        app:placeHolder='@{@drawable/ic_store}'
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
@@ -73,7 +74,8 @@
                         android:gravity="center"
                         android:lines="1"
                         android:paddingHorizontal="@dimen/_4sdp"
-                        android:text="@{order.store.name}"
+                        app:textString="@{order.store.name}"
+                        app:textStringRes="@{order.store.nameRes}"
                         android:textColor="@color/taupe"
                         android:textSize="@dimen/_20ssp"
                         app:autoSizeTextType="uniform"
@@ -87,8 +89,9 @@
                         android:id="@+id/view_rate"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginEnd="8dp"
+                        android:layout_marginEnd="6dp"
                         android:orientation="horizontal"
+                        android:visibility="@{order.store.rateVisibility}"
                         app:layout_constraintBottom_toBottomOf="@id/iv_storePhoto"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="@id/iv_storePhoto">
@@ -98,7 +101,7 @@
                             android:layout_width="@dimen/_16sdp"
                             android:layout_height="@dimen/_16sdp"
                             android:src="@drawable/star"
-                            android:visibility="@{order.store.rateVisibility}" />
+                             />
 
                         <TextView
                             android:id="@+id/tv_rate"
@@ -109,7 +112,6 @@
                             android:text="@{order.store.rate}"
                             android:textColor="@color/colorDavyGrey"
                             android:textSize="@dimen/_13ssp"
-                            android:visibility="@{order.store.rateVisibility}"
                             tools:text="2.5" />
                     </androidx.appcompat.widget.LinearLayoutCompat>
 
@@ -316,7 +318,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/_24sdp"
-                    android:layout_marginTop="@dimen/_24sdp"
+                    android:layout_marginTop="@dimen/_16sdp"
                     android:fontFamily="@font/lato_bold"
                     android:text="@string/delivery_address"
                     android:textColor="@color/taupe"
@@ -329,7 +331,7 @@
                     android:id="@+id/view_address"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/_16sdp"
+                    android:layout_marginTop="@dimen/_12sdp"
                     android:background="@color/white"
                     app:cardCornerRadius="@dimen/_8sdp"
                     app:cardElevation="@dimen/_2sdp"
@@ -403,17 +405,19 @@
 
                         <TextView
                             android:id="@+id/tv_toAddress"
-                            android:layout_width="wrap_content"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
                             android:ellipsize="end"
                             android:gravity="start"
+                            android:textDirection="locale"
                             android:maxLines="2"
                             android:text="@{order.address.to}"
                             android:textSize="@dimen/_11ssp"
+                            app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="@+id/tv_labelTo"
                             app:layout_constraintTop_toBottomOf="@+id/tv_labelTo"
-                            tools:text="معادى الخبير اخر الشارع على يمينك" />
+                            tools:text="67 Masr - Helwan Agriculture Rd, Maadi Al Khabiri Al Gharbeyah, Maadi, Cairo Governorate, Egypt" />
 
 
                         <View
@@ -440,7 +444,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/_24sdp"
-                    android:layout_marginTop="@dimen/_24sdp"
+                    android:layout_marginTop="@dimen/_16sdp"
                     android:fontFamily="@font/lato_bold"
                     android:text="@string/products"
                     android:textColor="@color/taupe"
@@ -453,7 +457,7 @@
                     android:id="@+id/view_products"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/_16sdp"
+                    android:layout_marginTop="@dimen/_12sdp"
                     android:background="@color/white"
                     app:cardCornerRadius="@dimen/_8sdp"
                     app:cardElevation="@dimen/_2sdp"
@@ -520,6 +524,7 @@
                             android:lines="1"
                             android:text="@string/shgardi_user"
                             android:textColor="@color/colorAshGrey"
+                            android:textDirection="locale"
                             android:textSize="@dimen/_11ssp"
                             app:layout_constraintBottom_toTopOf="@+id/tv_userName"
                             app:layout_constraintEnd_toStartOf="@+id/ratingBar"
@@ -538,6 +543,7 @@
                             android:lines="1"
                             android:text="@{order.user.name}"
                             android:textColor="@color/taupe"
+                            android:textDirection="locale"
                             android:textSize="@dimen/_13ssp"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="@+id/textView4"
@@ -561,11 +567,11 @@
                             app:srb_isIndicator="true"
                             app:srb_minimumStars="0"
                             app:srb_numStars="5"
-                            tools:visibility="visible"
                             app:srb_starHeight="12dp"
                             app:srb_starPadding="2dp"
                             app:srb_starWidth="12dp"
-                            app:srb_stepSize="1" />
+                            app:srb_stepSize="1"
+                            tools:visibility="gone" />
 
                         <!--Not the best thing to do, but the no rating design is different from the rating one-->
                         <com.willy.ratingbar.ScaleRatingBar
@@ -588,7 +594,7 @@
                             app:srb_starPadding="2dp"
                             app:srb_starWidth="12dp"
                             app:srb_stepSize="1"
-                            tools:visibility="gone" />
+                            tools:visibility="visible" />
 
                         <TextView
                             android:id="@+id/btnRateUser"
@@ -612,7 +618,7 @@
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
-                            tools:visibility="invisible" />
+                            tools:visibility="visible" />
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -625,7 +631,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/_24sdp"
-                    android:layout_marginTop="@dimen/_24sdp"
+                    android:layout_marginTop="@dimen/_16sdp"
                     android:fontFamily="@font/lato_bold"
                     android:text="@string/bill"
                     android:textColor="@color/taupe"
@@ -639,7 +645,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/_24sdp"
-                    android:layout_marginTop="@dimen/_16sdp"
+                    android:layout_marginTop="@dimen/_12sdp"
                     android:background="@drawable/cornered_white_bg"
                     app:cardCornerRadius="@dimen/_8sdp"
                     app:cardElevation="@dimen/_2sdp"

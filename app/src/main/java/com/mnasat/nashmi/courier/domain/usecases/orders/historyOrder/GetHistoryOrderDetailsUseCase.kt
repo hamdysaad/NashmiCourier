@@ -13,6 +13,9 @@ import com.mnasat.nashmi.courier.data.models.responses.HistoryOrderDetails
 import com.mnasat.nashmi.courier.data.repositories.orders.OrdersRepository
 import com.mnasat.nashmi.courier.presentation.invoiceorder.historyorderdetails.*
 import com.mnasat.nashmi.courier.presentation.models.ItemDetailsModel
+import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
+import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.DATE_WITH_DASHES_FORMAT
+import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.TIME_24_FORMAT
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTime
 import com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum
 import com.mnasat.nashmi.courier.presentation.utiles.handleImageUrl
@@ -44,8 +47,14 @@ class GetHistoryOrderDetailsUseCase(
                         status = (OrderStateEnum.fromStatus(orderStatus)
                             ?: OrderStateEnum.SUBMITTED).resId,
                         payment = mapPaymentType(paymentType),
-                        date = parseDate(date),
-                        time = date.toTime(),
+                        date = DateUtils.convertServerDateWithFormat(
+                            date,
+                            DateUtils.simpleDateFormat(DATE_WITH_DASHES_FORMAT)
+                        ),
+                        time = DateUtils.convertServerDateWithFormat(
+                            date,
+                            DateUtils.simpleDateFormat(TIME_24_FORMAT)
+                        ),
                         address = mapAddress(order),
                         invoice = InvoiceUiState(
                             invoiceImage = invoiceImageURL?.let { url -> imageOrderingURL.plus(url) },
@@ -95,7 +104,7 @@ class GetHistoryOrderDetailsUseCase(
                 )
             }
         else StoreUiState(
-            name = wrapper.getString(orderType.nameResId),
+            nameRes = orderType.nameResId,
             isRealStore = false
         )
 
@@ -187,12 +196,5 @@ class GetHistoryOrderDetailsUseCase(
             ItemDetailsModel()
         }
     }
-
-
-    private fun parseDate(serverDate: String): String {
-        val dateStr = serverDate.split("T").first().toString()
-        val date = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).parse(dateStr)
-        val dateFormat = SimpleDateFormat("dd MMM yyyy", Locale.getDefault())
-        return dateFormat.format(date)
-    }
+    
 }
