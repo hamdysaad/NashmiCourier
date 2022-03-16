@@ -21,6 +21,7 @@
         android:layout_marginEnd="@dimen/_16sdp"
         android:layout_marginBottom="@dimen/_1sdp"
         app:cardCornerRadius="@dimen/_10sdp"
+        app:cardElevation="0dp"
         app:layout_constraintTop_toTopOf="parent">
 
         <LinearLayout
@@ -358,10 +359,10 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
                     android:layout_marginEnd="64dp"
+                    android:includeFontPadding="false"
                     android:text="@{item.rejectDescription}"
                     android:textColor="@color/coral"
                     android:textSize="14sp"
-                    android:includeFontPadding="false"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@id/ivError"
