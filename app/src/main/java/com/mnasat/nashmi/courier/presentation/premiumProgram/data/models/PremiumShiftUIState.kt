@@ -25,7 +25,8 @@ class PremiumShiftUIState {
     var timeTo: String? = "18:00"
     var amount: Int? = 100
     var createdAt: String? = "2022-03-15T14:45:50.014Z"
-    var mapImage: String? = ""
+    var mapImage: String? =
+        "ZoneMapImage/e9ec88b5-dc24-4303-9e0b-8b4de65da79a_2022-03-16_04-23-48-PM.jpg"
 
     fun getStatusName(): Int = when (driverStatus) {
         DriverShiftStatus.Approved.type -> DriverShiftStatus.Approved.nameStatus
@@ -38,9 +39,7 @@ class PremiumShiftUIState {
     }
 
     fun getStaticMapImg(): String {
-        return "https://dev.cdn.shgardi.app/logistics/ZoneMapImage/e9ec88b5-dc24-4303-9e0b-8b4de65da79a_2022-03-16_04-23-48-PM.jpg"
-        //return "https://dev.cdn.shgardi.app/logistics/".plus(mapImage)
-        //return imageLogisticsUrl.plus(mapImage)
+        return imageLogisticsUrl.plus(mapImage)
     }
 
     fun getStaticMapVisibility() =

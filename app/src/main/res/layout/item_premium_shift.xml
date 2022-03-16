@@ -181,9 +181,10 @@
             <ImageView
                 android:id="@+id/ivMapIcon"
                 android:layout_width="match_parent"
-                android:layout_height="80dp"
+                android:layout_height="120dp"
                 android:visibility="@{item.getStaticMapVisibility}"
                 app:error="@{null}"
+                android:scaleType="centerCrop"
                 app:imageUrl="@{item.getStaticMapImg()}"
                 app:isProgress="@{false}"
                 app:placeholder="@{null}" />
