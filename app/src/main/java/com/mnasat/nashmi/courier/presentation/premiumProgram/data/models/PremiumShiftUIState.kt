@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.data.models
 import android.content.Context
 import android.graphics.drawable.Drawable
 import android.os.Build
+import android.view.View
 import androidx.annotation.RequiresApi
 import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat
 import base.shgardi.basestructure.image_url.imageCatalogUrl
@@ -41,6 +42,9 @@ class PremiumShiftUIState {
         //return "https://dev.cdn.shgardi.app/logistics/".plus(mapImage)
         //return imageLogisticsUrl.plus(mapImage)
     }
+
+    fun getStaticMapVisibility() =
+        if (driverStatus == DriverShiftStatus.Approved.type) View.VISIBLE else View.GONE
 
     fun getBgBorderStatus(context: Context): Drawable? = when (driverStatus) {
         DriverShiftStatus.Approved.type -> context.resources?.let {
