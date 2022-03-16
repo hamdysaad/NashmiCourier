@@ -29,6 +29,7 @@ import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.premiumProgram.activity.AllShiftsPremiumActivity
 import com.mnasat.nashmi.courier.presentation.premiumProgram.activity.TermsAndConditionsPremiumActivity
+import com.mnasat.nashmi.courier.presentation.premiumProgram.activity.VerifyGuaranteedActivity
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
@@ -219,7 +220,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
             premiumProgramVM.getPremiumShifts {
                 hideDialogLoading()
                 if (it.isEmpty())
-                    TermsAndConditionsPremiumActivity.start(requireContext())
+                    VerifyGuaranteedActivity.start(requireContext())
                 else
                     AllShiftsPremiumActivity.start(requireContext())
             }
@@ -286,8 +287,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         }
         // Premium Program
         binding.flFrag.clPremiumProgram.setOnClickListener {
-//            openPremiumProgram()
-            AllShiftsPremiumActivity.start(requireContext())
+            openPremiumProgram()
         }
         // finance fragments
         binding.flFrag.clFinance.setOnClickListener {
