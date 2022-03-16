@@ -89,12 +89,12 @@
             android:layout_height="@dimen/_34sdp"
             android:layout_marginStart="@dimen/_10sdp"
             app:imageCompleteUrl="@{product.image}"
-            app:placeHolder='@{@drawable/ic_empty_dish}'
+            app:placeHolder='@{@drawable/ic_shgardi_plcaeholder}'
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toEndOf="@+id/txt_labelX"
             app:layout_constraintTop_toTopOf="parent"
             app:riv_corner_radius="@dimen/_4sdp"
-            tools:src="@drawable/ic_empty_dish" />
+            tools:src="@drawable/ic_shgardi_plcaeholder" />
 
 
         <TextView
