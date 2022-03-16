@@ -4,7 +4,6 @@ import android.content.Context
 import android.graphics.drawable.Drawable
 import android.view.View
 import androidx.appcompat.content.res.AppCompatResources
-import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.image_url.imageOrderingURL
 import com.google.gson.Gson
 import com.mnasat.nashmi.courier.R
@@ -23,7 +22,7 @@ class AttachInvoiceModel : IssueInvoiceModel() {
 
 
     fun getOrderNumberStr(context: Context): String {
-        return context.getString(R.string.order_number_).plus(orderNumber)
+        return context.getString(R.string.order_number__).plus(orderNumber)
     }
 
     fun getBtnTxt(context: Context): String {

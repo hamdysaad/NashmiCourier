@@ -4,7 +4,6 @@ import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.wrappers.resourceswrapper.ResourcesWrapper
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.image_url.imageOrderingURL
-import base.shgardi.basestructure.online_payment.PaymentTypeEnum
 import base.shgardi.basestructure.presentation.rate.OrderType
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
@@ -13,10 +12,10 @@ import com.mnasat.nashmi.courier.data.models.responses.HistoryOrderDetails
 import com.mnasat.nashmi.courier.data.repositories.orders.OrdersRepository
 import com.mnasat.nashmi.courier.presentation.invoiceorder.historyorderdetails.*
 import com.mnasat.nashmi.courier.presentation.models.ItemDetailsModel
+import com.mnasat.nashmi.courier.presentation.models.PaymentType
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.DATE_WITH_DASHES_FORMAT
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.TIME_24_FORMAT
-import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTime
 import com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum
 import com.mnasat.nashmi.courier.presentation.utiles.handleImageUrl
 import kotlinx.coroutines.CoroutineDispatcher
@@ -25,8 +24,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import java.lang.reflect.Type
-import java.text.SimpleDateFormat
-import java.util.*
 import kotlin.math.roundToInt
 
 
@@ -179,13 +176,7 @@ class GetHistoryOrderDetailsUseCase(
 
 
     private fun mapPaymentType(type: Int): Int {
-        val paymentType = (PaymentTypeEnum.values().associateBy(PaymentTypeEnum::value)[type]
-            ?: PaymentTypeEnum.Cash)
-
-        return if (paymentType == PaymentTypeEnum.Cash) {
-            R.string.paid_with_cash2
-        } else R.string.electronic
-
+        return if (type == PaymentType.Cash) R.string.paid_with_cash2 else R.string.electronic
     }
 
     private fun parseItemDetails(itemDetail: String): ItemDetailsModel? {
@@ -196,5 +187,5 @@ class GetHistoryOrderDetailsUseCase(
             ItemDetailsModel()
         }
     }
-    
+
 }
