@@ -616,5 +616,6 @@ Ask the customer to confirm receiving the order</string>
     <string name="blocked">Blocked</string>
 
     <string name="filter_by">Filter by</string>
+    <string name="accept_order">Accept order</string>
 </resources>
 

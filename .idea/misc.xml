@@ -19,6 +19,13 @@
         <entry key="..\:/Users/PC/StudioProjects/Nashmi-courier-android/app/src/main/res/layout/layout_order_controllers.xml" value="0.264" />
         <entry key="..\:/Users/PC/StudioProjects/Nashmi-courier-android/app/src/main/res/layout/layout_order_help.xml" value="0.16847826086956522" />
         <entry key="..\:/Users/PC/StudioProjects/Nashmi-courier-android/app/src/main/res/layout/order_user_info.xml" value="0.2296875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/garantee_program.xml" value="0.2175" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/premium_progress_bar.xml" value="0.248" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/reward_progress_back.xml" value="0.248" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/rounded_bg_seashell.xml" value="0.248" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/rounded_white.xml" value="0.248" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/rounded_white_10_dp.xml" value="0.248" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/taupe_order_process_10.xml" value="0.2175" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/activity_all_shifts_premium.xml" value="0.2421875" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/activity_premium_program_apply.xml" value="0.15" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/activity_verify_guaranteed.xml" value="0.15" />
@@ -26,6 +33,7 @@
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/item_premium_program.xml" value="0.15" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/item_shift_filter.xml" value="0.2421875" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/layout_premium_all_shifts_header.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/premium_progress_layout.xml" value="0.4" />
         <entry key="app/src/main/res/drawable/arrow_down_2.xml" value="0.1535" />
         <entry key="app/src/main/res/drawable/bg_border_rounded.xml" value="0.1535" />
         <entry key="app/src/main/res/drawable/bg_isabelline_orange_10.xml" value="0.1845" />

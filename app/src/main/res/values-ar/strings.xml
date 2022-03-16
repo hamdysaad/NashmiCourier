@@ -642,6 +642,7 @@
     <string name="zone_capital">المنطقة</string>
     <string name="blocked">محظور</string>
     <string name="filter_by">تصفية بواسطة</string>
+    <string name="accept_order">قبول الطلب</string>
 
 
 </resources>
