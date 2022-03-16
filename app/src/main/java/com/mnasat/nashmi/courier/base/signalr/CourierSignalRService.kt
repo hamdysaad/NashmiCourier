@@ -17,7 +17,7 @@ import kotlinx.coroutines.launch
 import org.koin.core.KoinComponent
 import timber.log.Timber
 
-open class CourierSignalRService(val app : App) : SignalRService(), KoinComponent {
+open class CourierSignalRService(val app : App?) : SignalRService(), KoinComponent {
 
 
     var onSocketErrorHandler: ((JsonObject) -> Unit)? = null
@@ -126,7 +126,7 @@ open class CourierSignalRService(val app : App) : SignalRService(), KoinComponen
     }
 
     override fun getSocketUrl(): String {
-        return app.getBaseUrl()+"socket"
+        return app?.getSocketUrl() ?: ""
     }
 
     companion object {
