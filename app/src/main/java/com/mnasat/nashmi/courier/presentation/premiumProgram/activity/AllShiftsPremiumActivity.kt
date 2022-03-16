@@ -25,7 +25,9 @@ class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPre
     }
 
     private fun callApi() {
+        showDialogLoading()
         vm.getPremiumShifts {
+            hideDialogLoading()
             vm.repo.premiumShiftsList = it.map { it.toUIState() }
             initAdapter(vm.repo.premiumShiftsList)
             updateUI()
