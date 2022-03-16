@@ -14,6 +14,7 @@ import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.intercom.logoutFromIntercom
 import base.shgardi.basestructure.intercom.sendTokenToServer
 import base.shgardi.basestructure.intercom.startIntercom
+import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentSideMenuBinding
 import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
@@ -71,6 +72,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         initMenuItems()
         initProfile()
         badgeVisibility()
+        addObservers()
 
     }
 
@@ -225,6 +227,16 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
             startActivity(Intent(activity, NoInternetConnection::class.java))
         }
 
+    }
+
+    fun addObservers() {
+        premiumProgramVM.errorMsgLD.observe(this) { dataLayerError ->
+            hideDialogLoading()
+
+            dataLayerError?.getMessage(requireActivity())?.let { message ->
+                ToastUtils.showErrorToast(requireActivity(), message)
+            }
+        }
     }
 
     private fun initMenuItems() {

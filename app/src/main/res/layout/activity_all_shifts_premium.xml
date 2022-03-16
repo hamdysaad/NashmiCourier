@@ -11,6 +11,10 @@
             name="activity"
             type="com.mnasat.nashmi.courier.presentation.premiumProgram.activity.AllShiftsPremiumActivity" />
 
+        <variable
+            name="vm"
+            type="com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM" />
+
     </data>
 
 
@@ -50,7 +54,7 @@
             android:textColor="@color/white"
             android:textSize="@dimen/_16sdp"
             android:theme="@style/Theme.MaterialComponents.Light.NoActionBar"
-            android:visibility="@{activity.isEnableAdd == true? View.VISIBLE: View.GONE}"
+            android:visibility="@{vm.isEnableAddBtn() == true? View.VISIBLE: View.GONE}"
             app:backgroundTint="@color/outrageous_orange"
             app:cornerRadius="@dimen/_8sdp"
             app:layout_constraintBottom_toBottomOf="parent" />
@@ -71,7 +75,7 @@
             android:textColor="@color/white"
             android:textSize="@dimen/_16sdp"
             android:theme="@style/Theme.MaterialComponents.Light.NoActionBar"
-            android:visibility="@{activity.isEnableAdd == false? View.VISIBLE: View.GONE}"
+            android:visibility="@{vm.isEnableAddBtn() == false? View.VISIBLE: View.GONE}"
             app:cornerRadius="@dimen/_8sdp"
             app:layout_constraintBottom_toBottomOf="parent" />
 

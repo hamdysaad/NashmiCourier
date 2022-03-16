@@ -6,8 +6,9 @@ import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.data_layer.DataLayerError
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
-import com.mnasat.nashmi.courier.base.NashmiApplication
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.*
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ApplyShiftBody
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.CalculateShiftBody
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftStatus
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.*
 import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.PremiumProgramRepo
 import kotlinx.coroutines.launch
@@ -111,7 +112,10 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
                 Status.SUCCESS -> {
                     callback.invoke(res.data?.response ?: emptyList())
                 }
-                Status.ERROR, Status.LOADING, Status.EMPTY -> {
+                Status.ERROR -> {
+                    errorMsgLD.postValue(res.dataLayerError)
+                }
+                Status.LOADING, Status.EMPTY -> {
                 }
             }
         }
@@ -137,4 +141,12 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
     }
 
 
+    fun filterAllShifts(status: Int?): List<PremiumShiftUIState>? {
+        return repo.premiumShiftsList?.filter { status == it.driverStatus }
+    }
+
+    fun isEnableAddBtn(): Boolean {
+        return repo.premiumShiftsList?.lastOrNull()?.driverStatus == DriverShiftStatus.Reject.type
+                || repo.premiumShiftsList?.lastOrNull()?.driverStatus == DriverShiftStatus.Blocked.type
+    }
 }

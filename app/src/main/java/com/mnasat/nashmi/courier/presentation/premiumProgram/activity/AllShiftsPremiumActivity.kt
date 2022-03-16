@@ -13,8 +13,8 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Premium
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.ShiftsFilterDialog
 
 class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPremiumBinding>() {
+    private var adapter: AllShiftsPremiumAdapter? = null
     var selectedFilter: Int? = null
-    var isEnableAdd = false
     override val layoutRes: Int
         get() = R.layout.activity_all_shifts_premium
 
@@ -26,6 +26,7 @@ class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPre
     private fun updateUI() {
         binding?.activity = this
         binding?.header?.activity = this
+        binding?.vm = vm
 
         val accepted = PremiumShiftUIState()
         accepted.driverStatus = DriverShiftStatus.Approved.type
@@ -49,23 +50,18 @@ class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPre
         block.governorate = Name("GisaAR", "Giza")
 
         val list = arrayListOf(
-           block, accepted,
+            block, accepted,
             pending,
             rejected,
-        accepted)
-
-        if (list.lastOrNull()?.driverStatus == DriverShiftStatus.Reject.type
-            || list.lastOrNull()?.driverStatus == DriverShiftStatus.Blocked.type
+            accepted
         )
-            isEnableAdd = true
-//        showAllShifts(vm.repo.premiumShiftsList)
-        showAllShifts(list)
-
+        vm.repo.premiumShiftsList = list
+        showAllShifts(vm.repo.premiumShiftsList)
     }
 
     private fun showAllShifts(items: List<PremiumShiftUIState>?) {
 
-        val adapter = AllShiftsPremiumAdapter(this, items)
+        adapter = AllShiftsPremiumAdapter(this, items)
         val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
 
         binding?.rv.apply {
@@ -82,8 +78,10 @@ class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPre
     fun onClickFilter() {
         ShiftsFilterDialog(this, selectedFilter).showDialog {
             selectedFilter = it?.type
+            adapter?.filter(vm.filterAllShifts(selectedFilter))
         }
     }
+
 
     companion object {
 

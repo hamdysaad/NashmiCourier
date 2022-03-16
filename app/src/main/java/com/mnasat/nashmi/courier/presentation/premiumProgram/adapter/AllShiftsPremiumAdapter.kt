@@ -7,12 +7,11 @@ import androidx.databinding.DataBindingUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ItemPremiumShiftBinding
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftStatus
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumShiftUIState
 
 class AllShiftsPremiumAdapter(
     private val context: Context?,
-    private val items: List<PremiumShiftUIState>? = emptyList(),
+    private var items: List<PremiumShiftUIState>? = emptyList(),
 ) : RecyclerView.Adapter<AllShiftsPremiumAdapter.ViewHolder>() {
 
     override fun onCreateViewHolder(
@@ -30,6 +29,11 @@ class AllShiftsPremiumAdapter(
         )
     }
 
+
+    fun filter(newList: List<PremiumShiftUIState>?) {
+        items = newList
+        notifyDataSetChanged()
+    }
 
     override fun onBindViewHolder(viewHolder: ViewHolder, position: Int) {
 
