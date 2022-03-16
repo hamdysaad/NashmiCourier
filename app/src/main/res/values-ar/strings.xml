@@ -643,6 +643,8 @@
     <string name="blocked">محظور</string>
     <string name="filter_by">تصفية بواسطة</string>
     <string name="reset">إعادة تعيين</string>
+    <string name="newest_first">الاحدث</string>
+    <string name="oldest_fisrt">الاقدم</string>
 
 
 </resources>
