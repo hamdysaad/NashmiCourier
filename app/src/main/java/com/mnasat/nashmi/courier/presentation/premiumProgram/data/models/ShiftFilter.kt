@@ -5,6 +5,7 @@ import android.graphics.drawable.Drawable
 import androidx.core.content.ContextCompat
 import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftSort
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftStatus
 
 class ShiftFilter(
@@ -47,6 +48,16 @@ class ShiftFilter(
                     DriverShiftStatus.Blocked.type,
                     context.getString(DriverShiftStatus.Blocked.nameStatus),
                     selectedFilter == DriverShiftStatus.Blocked.type
+                ),
+                ShiftFilter(
+                    DriverShiftSort.NEWEST.type,
+                    context.getString(DriverShiftSort.NEWEST.nameSort),
+                    selectedFilter == DriverShiftSort.NEWEST.type
+                ),
+                ShiftFilter(
+                    DriverShiftSort.OLDEST.type,
+                    context.getString(DriverShiftSort.OLDEST.nameSort),
+                    selectedFilter == DriverShiftSort.OLDEST.type
                 ),
             )
         }

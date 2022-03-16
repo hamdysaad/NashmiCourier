@@ -8,6 +8,7 @@ import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ApplyShiftBody
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.CalculateShiftBody
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftSort
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftStatus
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.*
 import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.PremiumProgramRepo
@@ -17,6 +18,7 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
 
     val guaranteesConfigs = MutableLiveData<List<String>>()
     val errorMsgLD = MutableLiveData<DataLayerError?>()
+    val emptyShiftsLD = MutableLiveData<Boolean>()
 
     fun getGovernment(callback: (List<Government>) -> Unit) {
         viewModelScope.launch {
@@ -115,7 +117,10 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
                 Status.ERROR -> {
                     errorMsgLD.postValue(res.dataLayerError)
                 }
-                Status.LOADING, Status.EMPTY -> {
+                Status.EMPTY -> {
+                    emptyShiftsLD.postValue(true)
+                }
+                Status.LOADING -> {
                 }
             }
         }
@@ -142,6 +147,14 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
 
 
     fun filterAllShifts(status: Int?): List<PremiumShiftUIState>? {
+        status ?: return repo.premiumShiftsList
+
+        if (status == DriverShiftSort.NEWEST.type)
+            return repo.premiumShiftsList?.sortedByDescending { it.createdAt }
+
+        if (status == DriverShiftSort.OLDEST.type)
+            return repo.premiumShiftsList?.sortedBy { it.createdAt }
+
         return repo.premiumShiftsList?.filter { status == it.driverStatus }
     }
 

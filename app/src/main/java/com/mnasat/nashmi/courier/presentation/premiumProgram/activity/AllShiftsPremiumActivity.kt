@@ -7,10 +7,9 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityAllShiftsPremiumBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.adapter.AllShiftsPremiumAdapter
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftStatus
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Name
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumShiftUIState
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.ShiftsFilterDialog
+import com.mnasat.nashmi.courier.presentation.premiumProgram.toUIState
 
 class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPremiumBinding>() {
     private var adapter: AllShiftsPremiumAdapter? = null
@@ -21,45 +20,31 @@ class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPre
     override fun initUI(savedInstanceState: Bundle?) {
 
         updateUI()
+
+        callApi()
+    }
+
+    private fun callApi() {
+        showDialogLoading()
+        vm.getPremiumShifts {
+            hideDialogLoading()
+            vm.repo.premiumShiftsList = it.map { it.toUIState() }
+            initAdapter(vm.repo.premiumShiftsList)
+            updateUI()
+        }
+
+        vm.emptyShiftsLD.observe(this) {
+            VerifyGuaranteedActivity.start(this)
+        }
     }
 
     private fun updateUI() {
         binding?.activity = this
         binding?.header?.activity = this
         binding?.vm = vm
-
-        val accepted = PremiumShiftUIState()
-        accepted.driverStatus = DriverShiftStatus.Approved.type
-        accepted.city = Name("GisaAR", "Giza")
-        accepted.zone = Name("GisaAR", "Giza")
-        accepted.governorate = Name("GisaAR", "Giza")
-        val pending = PremiumShiftUIState()
-        pending.driverStatus = DriverShiftStatus.Pending.type
-        pending.city = Name("GisaAR", "Giza")
-        pending.zone = Name("GisaAR", "Giza")
-        pending.governorate = Name("GisaAR", "Giza")
-        val rejected = PremiumShiftUIState()
-        rejected.driverStatus = DriverShiftStatus.Reject.type
-        rejected.city = Name("GisaAR", "Giza")
-        rejected.zone = Name("GisaAR", "Giza")
-        rejected.governorate = Name("GisaAR", "Giza")
-        val block = PremiumShiftUIState()
-        block.driverStatus = DriverShiftStatus.Blocked.type
-        block.city = Name("GisaAR", "Giza")
-        block.zone = Name("GisaAR", "Giza")
-        block.governorate = Name("GisaAR", "Giza")
-
-        val list = arrayListOf(
-            block, accepted,
-            pending,
-            rejected,
-            accepted
-        )
-        vm.repo.premiumShiftsList = list
-        showAllShifts(vm.repo.premiumShiftsList)
     }
 
-    private fun showAllShifts(items: List<PremiumShiftUIState>?) {
+    private fun initAdapter(items: List<PremiumShiftUIState>?) {
 
         adapter = AllShiftsPremiumAdapter(this, items)
         val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
@@ -71,13 +56,13 @@ class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPre
 
     }
 
-    fun add() {
+    fun onAddShift() {
         PremiumProgramApplyActivity.start(this)
     }
 
     fun onClickFilter() {
         ShiftsFilterDialog(this, selectedFilter).showDialog {
-            selectedFilter = it?.type
+            selectedFilter = it
             adapter?.filter(vm.filterAllShifts(selectedFilter))
         }
     }

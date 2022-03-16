@@ -617,5 +617,8 @@ Ask the customer to confirm receiving the order</string>
 
     <string name="filter_by">Filter by</string>
     <string name="accept_order">Accept order</string>
+    <string name="reset">reset</string>
+    <string name="newest_first">Newest</string>
+    <string name="oldest_fisrt">Oldest</string>
 </resources>
 

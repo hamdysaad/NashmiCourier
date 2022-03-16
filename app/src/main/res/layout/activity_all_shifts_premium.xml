@@ -36,6 +36,8 @@
             android:layout_height="0dp"
             android:layout_marginTop="@dimen/_8sdp"
             android:layout_weight="1"
+            tools:itemCount="3"
+            tools:listitem="@layout/item_premium_shift"
             app:layout_constraintTop_toBottomOf="@id/header" />
 
         <com.google.android.material.button.MaterialButton
@@ -46,7 +48,7 @@
             android:layout_marginStart="@dimen/_16sdp"
             android:layout_marginTop="@dimen/_16sdp"
             android:layout_marginEnd="@dimen/_16sdp"
-            android:onClick="@{(v) ->activity.add()}"
+            android:onClick="@{(v) ->activity.onAddShift()}"
             android:paddingTop="@dimen/_10sdp"
             android:paddingBottom="@dimen/_10sdp"
             android:text="@string/add"
@@ -67,7 +69,7 @@
             android:layout_marginTop="@dimen/_16sdp"
             android:layout_marginEnd="@dimen/_16sdp"
             android:enabled="false"
-            android:onClick="@{(v) ->activity.add()}"
+            android:onClick="@{(v) ->activity.onAddShift()}"
             android:paddingTop="@dimen/_10sdp"
             android:paddingBottom="@dimen/_10sdp"
             android:text="@string/add"
