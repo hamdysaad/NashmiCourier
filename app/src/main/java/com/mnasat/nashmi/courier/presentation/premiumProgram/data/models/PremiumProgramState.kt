@@ -115,7 +115,7 @@ class PremiumProgramState {
 
     fun getAvailableStarts(): List<String> {
         val startIndex = 0
-        val endIndex = getStarts().size.minus(zone?.minHours ?: 0)
+        val endIndex = getStarts().size.minus(zone?.minHours ?: 0) + 1
         return getStarts().subList(validateIndex(startIndex), validateIndex(endIndex))
     }
 
