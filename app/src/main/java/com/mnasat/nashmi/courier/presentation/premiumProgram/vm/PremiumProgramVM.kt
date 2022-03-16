@@ -146,6 +146,7 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
 
 
     fun filterAllShifts(status: Int?): List<PremiumShiftUIState>? {
+        status ?: return repo.premiumShiftsList
         return repo.premiumShiftsList?.filter { status == it.driverStatus }
     }
 

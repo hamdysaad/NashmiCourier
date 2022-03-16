@@ -62,7 +62,7 @@ class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPre
 
     fun onClickFilter() {
         ShiftsFilterDialog(this, selectedFilter).showDialog {
-            selectedFilter = it?.type
+            selectedFilter = it
             adapter?.filter(vm.filterAllShifts(selectedFilter))
         }
     }

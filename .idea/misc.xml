@@ -87,7 +87,7 @@
         <entry key="app/src/main/res/layout/dialog_premium_area_selection.xml" value="0.18846153846153846" />
         <entry key="app/src/main/res/layout/dialog_premium_region_selection.xml" value="0.16880341880341881" />
         <entry key="app/src/main/res/layout/dialog_premium_terms.xml" value="0.1717948717948718" />
-        <entry key="app/src/main/res/layout/dialog_shifts_filter.xml" value="0.21" />
+        <entry key="app/src/main/res/layout/dialog_shifts_filter.xml" value="0.33" />
         <entry key="app/src/main/res/layout/driver_new_order_cell.xml" value="0.1952991452991453" />
         <entry key="app/src/main/res/layout/final_activity_new_order_process.xml" value="0.25" />
         <entry key="app/src/main/res/layout/fragment_accept_order.xml" value="0.25" />
