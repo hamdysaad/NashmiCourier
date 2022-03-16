@@ -65,6 +65,7 @@ class GetHistoryOrderDetailsUseCase(
                                 id = id,
                                 name = fullName,
                                 image = profilePictureURL?.let { url -> imageIdentityURL.plus(url) },
+                                imageName = profilePictureURL,
                                 rate = order.orderRate?.orderUserRate?.toFloat() ?: 0F,
                                 isRated = order.orderRate?.orderUserRate != null
                             )

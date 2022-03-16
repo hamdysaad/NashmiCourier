@@ -47,6 +47,7 @@ data class UserUiState(
     val id: String = "",
     val name: String? = "",
     val image: String? = null,
+    val imageName: String? = null,//we using image name to pass it to unrated model as it expects image name not url.
     val rate: Float = 0F,
     val isRated: Boolean = false
 ) {
