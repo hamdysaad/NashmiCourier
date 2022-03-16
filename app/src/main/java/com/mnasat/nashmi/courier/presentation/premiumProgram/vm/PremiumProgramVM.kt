@@ -17,6 +17,7 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
 
     val guaranteesConfigs = MutableLiveData<List<String>>()
     val errorMsgLD = MutableLiveData<DataLayerError?>()
+    val emptyShiftsLD = MutableLiveData<Boolean>()
 
     fun getGovernment(callback: (List<Government>) -> Unit) {
         viewModelScope.launch {
@@ -115,7 +116,10 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
                 Status.ERROR -> {
                     errorMsgLD.postValue(res.dataLayerError)
                 }
-                Status.LOADING, Status.EMPTY -> {
+                Status.EMPTY -> {
+                    emptyShiftsLD.postValue(true)
+                }
+                Status.LOADING -> {
                 }
             }
         }

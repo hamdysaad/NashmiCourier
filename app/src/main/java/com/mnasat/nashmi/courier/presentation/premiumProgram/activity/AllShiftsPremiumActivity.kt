@@ -32,6 +32,10 @@ class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPre
             initAdapter(vm.repo.premiumShiftsList)
             updateUI()
         }
+
+        vm.emptyShiftsLD.observe(this) {
+            onAddShift()
+        }
     }
 
     private fun updateUI() {
@@ -52,7 +56,7 @@ class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPre
 
     }
 
-    fun add() {
+    fun onAddShift() {
         PremiumProgramApplyActivity.start(this)
     }
 
