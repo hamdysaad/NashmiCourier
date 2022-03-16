@@ -645,6 +645,7 @@
     <string name="reset">إعادة تعيين</string>
     <string name="newest_first">الأجدد</string>
     <string name="oldest_fisrt">الأقدم</string>
+    <string name="undefined">غير محدد</string>
 
 
 </resources>

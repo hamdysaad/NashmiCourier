@@ -8,9 +8,6 @@ import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftStatus
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
-import java.text.DateFormat
-import java.text.SimpleDateFormat
-import java.util.*
 
 class PremiumShiftUIState {
     var driverStatus: Int? = 0
@@ -32,7 +29,7 @@ class PremiumShiftUIState {
         DriverShiftStatus.Pending.type -> DriverShiftStatus.Pending.nameStatus
         DriverShiftStatus.Blocked.type -> DriverShiftStatus.Blocked.nameStatus
         else -> {
-            DriverShiftStatus.Pending.nameStatus
+            R.string.undefined
         }
     }
 
