@@ -213,22 +213,6 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
     }
 
-    private fun openPremiumProgram() {
-        if (NetworkingUtils.isNetworkConnected) {
-            showDialogLoading()
-            premiumProgramVM.getPremiumShifts {
-                hideDialogLoading()
-                if (it.isEmpty())
-                    TermsAndConditionsPremiumActivity.start(requireContext())
-                else
-                    AllShiftsPremiumActivity.start(requireContext())
-            }
-        } else {
-            startActivity(Intent(activity, NoInternetConnection::class.java))
-        }
-
-    }
-
     fun addObservers() {
         premiumProgramVM.errorMsgLD.observe(this) { dataLayerError ->
             hideDialogLoading()
@@ -286,7 +270,6 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         }
         // Premium Program
         binding.flFrag.clPremiumProgram.setOnClickListener {
-//            openPremiumProgram()
             AllShiftsPremiumActivity.start(requireContext())
         }
         // finance fragments

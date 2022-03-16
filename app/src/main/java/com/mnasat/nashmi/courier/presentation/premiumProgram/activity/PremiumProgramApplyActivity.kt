@@ -32,9 +32,6 @@ class PremiumProgramApplyActivity :
     override fun initUI(savedInstanceState: Bundle?) {
         super.initUI(savedInstanceState)
         updateUI()
-
-
-        vm.getPremiumShifts { }
     }
 
 
