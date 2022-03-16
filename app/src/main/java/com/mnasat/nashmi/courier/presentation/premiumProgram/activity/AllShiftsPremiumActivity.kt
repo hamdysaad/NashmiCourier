@@ -34,7 +34,7 @@ class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPre
         }
 
         vm.emptyShiftsLD.observe(this) {
-            onAddShift()
+            VerifyGuaranteedActivity.start(this)
         }
     }
 
