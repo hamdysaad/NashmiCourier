@@ -30,23 +30,13 @@ class PremiumProgramApplyActivity :
         get() = R.layout.activity_premium_program_apply
 
     override fun initUI(savedInstanceState: Bundle?) {
-
+        super.initUI(savedInstanceState)
         updateUI()
 
-        addObservers()
 
         vm.getPremiumShifts { }
     }
 
-    private fun addObservers() {
-        vm.errorMsgLD.observe(this) { dataLayerError ->
-            hideDialogLoading()
-
-            dataLayerError?.getMessage(this)?.let { message ->
-                ToastUtils.showErrorToast(this, message)
-            }
-        }
-    }
 
     private fun updateUI() {
         binding?.uiState = uiState
