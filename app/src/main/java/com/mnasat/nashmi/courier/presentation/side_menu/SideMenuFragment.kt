@@ -29,7 +29,6 @@ import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.premiumProgram.activity.AllShiftsPremiumActivity
 import com.mnasat.nashmi.courier.presentation.premiumProgram.activity.TermsAndConditionsPremiumActivity
-import com.mnasat.nashmi.courier.presentation.premiumProgram.activity.VerifyGuaranteedActivity
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
@@ -214,22 +213,6 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
     }
 
-    private fun openPremiumProgram() {
-        if (NetworkingUtils.isNetworkConnected) {
-            showDialogLoading()
-            premiumProgramVM.getPremiumShifts {
-                hideDialogLoading()
-                if (it.isEmpty())
-                    VerifyGuaranteedActivity.start(requireContext())
-                else
-                    AllShiftsPremiumActivity.start(requireContext())
-            }
-        } else {
-            startActivity(Intent(activity, NoInternetConnection::class.java))
-        }
-
-    }
-
     fun addObservers() {
         premiumProgramVM.errorMsgLD.observe(this) { dataLayerError ->
             hideDialogLoading()
@@ -287,7 +270,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         }
         // Premium Program
         binding.flFrag.clPremiumProgram.setOnClickListener {
-            openPremiumProgram()
+            AllShiftsPremiumActivity.start(requireContext())
         }
         // finance fragments
         binding.flFrag.clFinance.setOnClickListener {
