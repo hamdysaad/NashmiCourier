@@ -359,7 +359,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
-                    android:layout_marginEnd="64dp"
+                    android:layout_marginEnd="5dp"
                     android:includeFontPadding="false"
                     android:text="@{item.rejectDescription}"
                     android:textColor="@color/coral"

@@ -290,7 +290,7 @@ interface ApiServices {
 
 
     @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getGovernments))
-    fun getGovernmentsAsync(): Deferred<Response<GetGovernmentResponse>>
+    fun getGovernmentsAsync(@Query("countryId") countryId: Int=1): Deferred<Response<GetGovernmentResponse>>
 
     @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getCites))
     fun getCitiesAsync(@Query("governorateId") governorateId: Int): Deferred<Response<GetCityResponse>>

@@ -164,19 +164,22 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
 
 
     fun filterAllShifts(status: Int?): List<PremiumShiftUIState>? {
-        status ?: return repo.premiumShiftsList
+        status ?: return getAllShifts()
 
         if (status == DriverShiftSort.NEWEST.type)
-            return repo.premiumShiftsList?.sortedByDescending { it.createdAt }
+            return getAllShifts()?.sortedByDescending { it.createdAt }
 
         if (status == DriverShiftSort.OLDEST.type)
-            return repo.premiumShiftsList?.sortedBy { it.createdAt }
+            return getAllShifts()?.sortedBy { it.createdAt }
 
-        return repo.premiumShiftsList?.filter { status == it.driverStatus }
+        return getAllShifts()?.filter { status == it.driverStatus }
     }
 
+    fun getAllShifts() = repo.premiumShiftsList?.sortedByDescending { it.createdAt }
+
     fun isEnableAddBtn(): Boolean {
-        return repo.premiumShiftsList?.lastOrNull()?.driverStatus == DriverShiftStatus.Reject.type
-                || repo.premiumShiftsList?.lastOrNull()?.driverStatus == DriverShiftStatus.Blocked.type
+        return getAllShifts()?.maxByOrNull {
+            it.createdAt ?: ""
+        }?.driverStatus == DriverShiftStatus.Reject.type
     }
 }
