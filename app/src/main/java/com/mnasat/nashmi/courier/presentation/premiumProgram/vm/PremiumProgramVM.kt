@@ -159,7 +159,6 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
     }
 
     fun isEnableAddBtn(): Boolean {
-        return repo.premiumShiftsList?.lastOrNull()?.driverStatus == DriverShiftStatus.Reject.type
-                || repo.premiumShiftsList?.lastOrNull()?.driverStatus == DriverShiftStatus.Blocked.type
+        return repo.premiumShiftsList?.maxByOrNull { it.createdAt?:"" }?.driverStatus == DriverShiftStatus.Reject.type
     }
 }
