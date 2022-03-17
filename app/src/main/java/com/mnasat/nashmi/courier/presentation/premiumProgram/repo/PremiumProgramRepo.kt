@@ -129,4 +129,16 @@ class PremiumProgramRepo(val apiServices: ApiServices) : BaseRepository() {
             }.run()
         }
     }
+
+    suspend fun getRunningShift(): Resource<GetRunningShiftResponse> {
+        return suspendCoroutine { continuation ->
+            DataLayerFactory.withDeferred {
+                apiServices.getRunningShift()
+            }.addOnSuccess {
+                continuation.resume(Resource.success(it))
+            }.addOnError {
+                continuation.resume(Resource.error(it ?: ErrorString(null)))
+            }.run()
+        }
+    }
 }

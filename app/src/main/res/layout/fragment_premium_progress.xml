@@ -11,6 +11,7 @@
     </data>
 
     <LinearLayout
+        android:id="@+id/premiumProgramContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/rounded_white_10_dp"
@@ -41,7 +42,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_3sdp"
                 android:background="@drawable/rounded_bg_seashell"
-                android:text="@{premiumProgress.city.getLocalizedName}"
+                android:text="@{premiumProgress.getZoneString}"
                 android:textColor="@color/trolley_grey"
                 android:textSize="@dimen/_12sdp"
                 app:layout_constraintStart_toStartOf="parent"
@@ -52,7 +53,7 @@
                 android:id="@+id/tvTimer"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@{premiumProgress.timersHours}"
+                android:text="03:30:02"
                 android:textColor="@color/outrageous_orange"
                 android:textSize="@dimen/_27sdp"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -95,8 +96,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:max="100"
-            android:progress="@{premiumProgress.percentage}"
-            android:progressDrawable="@{premiumProgress.percentage > 50? @drawable/premium_progress_bar_green : @drawable/premium_progress_bar_red}"
+            android:progress="@{premiumProgress.percentageAcceptedOrder}"
+            android:progressDrawable="@{premiumProgress.percentageAcceptedOrder > 50? @drawable/premium_progress_bar_green : @drawable/premium_progress_bar_red}"
             tools:progress="20" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -131,6 +132,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="3dp"
                 android:text="@{premiumProgress.getAcceptedOrdersString()}"
+                android:textColor="@{50 > premiumProgress.percentageAcceptedOrder ? @color/outrageous_orange : @color/taupe}"
                 android:textSize="@dimen/_12sdp"
                 app:layout_constraintEnd_toStartOf="@id/tvAllOrders"
                 app:layout_constraintTop_toTopOf="parent"

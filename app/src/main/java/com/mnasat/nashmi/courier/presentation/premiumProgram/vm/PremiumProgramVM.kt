@@ -8,10 +8,12 @@ import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ApplyShiftBody
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.CalculateShiftBody
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.GetRunningShiftResponse
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftSort
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftStatus
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.*
 import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.PremiumProgramRepo
+import com.mnasat.nashmi.courier.presentation.premiumProgram.toPremiumProgressUiState
 import kotlinx.coroutines.launch
 
 class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
@@ -142,6 +144,21 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
     fun getGuaranteeConfiguration(callback: (Resource<Any>) -> Unit) {
         viewModelScope.launch {
             callback.invoke(repo.getGuaranteeConfiguration())
+        }
+    }
+
+    @JvmName("getRunningShift1")
+    fun getRunningShift(callback: (PremiumProgressUiState?) -> Unit) {
+        viewModelScope.launch {
+            val res = repo.getRunningShift()
+            when (res.status) {
+                Status.SUCCESS -> {
+                    callback.invoke(res.data?.response?.toPremiumProgressUiState())
+                }
+                Status.ERROR -> errorMsgLD.postValue(res.dataLayerError)
+                Status.LOADING, Status.EMPTY -> {
+                }
+            }
         }
     }
 
