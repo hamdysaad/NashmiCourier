@@ -52,7 +52,7 @@ class HistoryOrderDetailsViewModel(
                 userType = UserType.USER,
                 raterUserType = UserType.DRIVER,
                 name = orderState.order.user.name ?: "",
-                image = orderState.order.user.image
+                image = orderState.order.user.imageName
             )
         )
     }
