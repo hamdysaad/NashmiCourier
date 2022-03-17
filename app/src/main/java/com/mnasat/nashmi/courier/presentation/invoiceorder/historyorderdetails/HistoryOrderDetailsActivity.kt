@@ -9,9 +9,7 @@ import android.view.View
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.DividerItemDecoration
 import base.shgardi.basestructure.app_base.AppBaseActivity
-import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.presentation.rate.RateOrderBottomSheetFragment
-import base.shgardi.basestructure.presentation.rate.UnratedOrderModel
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityHistoryOrderDetailsBinding
 import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
@@ -93,36 +91,23 @@ class HistoryOrderDetailsActivity : AppBaseActivity<ActivityHistoryOrderDetailsB
             })
         }
 
-        //TODO this mapping should occur in VM
+
         val onRateUserClicked = View.OnClickListener {
-            val orderState = viewModel.state.value
-            val unratedOrderModel = UnratedOrderModel(
-                orderId = orderState.order!!.orderId,
-                orderNumber = orderState.order.orderNumber,
-                orderType = orderState.order.orderType,
-                raterUserType = UserType.DRIVER,
-                user = UnratedOrderModel.User(
-                    id = orderState.order.user.id,
-                    userType = UserType.USER,
-                    raterUserType = UserType.DRIVER,
-                    name = orderState.order.user.name ?: "",
-                    image = orderState.order.user.image
-                )
-            )
-
-
+            val unratedOrderModel = viewModel.prepareUnRatedOrderModel()
             val fragment =
                 RateOrderBottomSheetFragment.show(supportFragmentManager, true, unratedOrderModel)
 
             Handler(Looper.getMainLooper()).postDelayed({
                 Timber.i("handleClicks: setListener")
                 fragment.dismissListener = {
-                    viewModel.getOrderDetails(orderState.order.orderId) }
+                    viewModel.getOrderDetails(unratedOrderModel.orderId)
+                }
             }, 1000)
         }
 
         binding?.btnRateUser?.setOnClickListener(onRateUserClicked)
         binding?.btnRateUser2?.setOnClickListener(onRateUserClicked)
+        binding?.norating?.setOnClickListener(onRateUserClicked)
     }
 
     companion object {

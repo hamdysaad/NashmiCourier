@@ -151,6 +151,7 @@
     <string name="order_no_driver_found">No driver found</string>
     <string name="order_cancelled_by_system">Cancelled By System</string>
     <string name="order_cancelled_by_support">Cancelled By Support</string>
+    <string name="order_cancelled_by_partner">Cancelled By Partner</string>
     <string name="notes">Notes</string>
     <string name="note">Note</string>
     <string name="delivery_value">Delivery value</string>
@@ -465,7 +466,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="ready_for_receive_orders">Ready for receiving orders</string>
     <string name="you_cant_receive_orders">You can\'t receive orders</string>
     <string name="your_rate_sent">Your rate sent successfully</string>
-    <string name="order_number_">Order No.#</string>
+    <string name="order_number__">Order No.#</string>
     <string name="rate_your_order_from">Rate Your Order From</string>
     <string name="enjoyed_your_order_please_let_us_know_how_your_experience_was_by_sharing_your_feedback">Enjoyed your Order! please let us know how your experience was by sharing your feedback.</string>
     <string name="rate_shgardi_user">Rate the customer</string>
@@ -533,7 +534,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="select_bank_currency">Select Currency</string>
     <string name="pharmacy">Pharmacy</string>
     <string name="service">Service</string>
-    <string name="supermarket">SuperMarcket</string>
+    <string name="supermarket">SuperMarket</string>
     <string name="app_language">Application Language</string>
     <string name="_package">package</string>
     <string name="shgardi_partner_txt">Shgardi Partner</string>
@@ -574,7 +575,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="wallet_charge_hint">or enter new amount </string>
     <string name="time">Time</string>
     <string name="payment">Payment</string>
-    <string name="your_rate">Your_rating</string>
+    <string name="your_rate">Your Rating</string>
     <string name="no_rate">No rate</string>
     <string name="shgardi_driver">Shgardi Driver</string>
     <string name="driver_rate">Your rating</string>
@@ -594,6 +595,9 @@ Ask the customer to confirm receiving the order</string>
     <string name="side_menu_label_reviews">Reviews</string>
     <string name="minimum_hours">Minimum Hours</string>
     <string name="maximum_hours">Maximum Hours</string>
+
+    <string name="title_order_history_fragment">Orders History</string>
+    <string name="label_rate_now">Rate now</string>
     <string name="label_rate_user">Rate User</string>
 </resources>
 

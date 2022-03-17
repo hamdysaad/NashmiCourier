@@ -165,8 +165,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         user = profilePref.getUserInfo()
-        val window = this.window
-        window.statusBarColor = ContextCompat.getColor(this, R.color.white)
         setContentView(R.layout.courier_activity_main)
 
         navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)

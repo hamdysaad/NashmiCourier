@@ -78,7 +78,8 @@ interface ApiServices {
     @GET(ApiUrlsConstants.MY_ORDERS)
     fun getMyOrdersPagined(
         @Query("PageIndex") pageIndex: Int,
-        @Query("PageSize") pageSize: Int
+        @Query("PageSize") pageSize: Int,
+        @Query("IsHistory") IsHistory: Boolean,
     ): Deferred<Response<OrderHistoryDTO?>>
 
 

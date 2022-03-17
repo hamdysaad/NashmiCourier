@@ -15,7 +15,7 @@ class OrdersRemoteDataSource(private val apiServices: ApiServices) {
         return suspendCoroutine { continuation ->
 
             DataLayerFactory.withDeferred {
-                apiServices.getMyOrdersPagined(pageIndex, pageSize)
+                apiServices.getMyOrdersPagined(pageIndex, pageSize , true)
             }.addOnSuccess {
                 continuation.resume(Resource.success(it))
             }.addOnError {
