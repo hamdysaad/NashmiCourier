@@ -41,7 +41,7 @@ class CheckUnratedOrdersService(val context: AppCompatActivity) :
 
         RateOrderBottomSheetFragment.show(
             context.supportFragmentManager,
-            true,
+            false,
             UnratedOrderModel(
                 orderId = order.orderId ?: "",
                 orderNumber = order.orderNumber ?: "",
