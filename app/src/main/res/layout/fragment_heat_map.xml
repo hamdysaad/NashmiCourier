@@ -19,6 +19,7 @@
             android:id="@+id/btn_detect_location"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_margin="20dp"
             android:layout_marginStart="8dp"
             android:layout_marginBottom="5dp"
             android:background="@color/fui_transparent"
@@ -26,7 +27,6 @@
             android:visibility="visible"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            android:layout_margin="20dp"
             tools:ignore="ContentDescription" />
 
         <TextView
@@ -58,6 +58,17 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0.45" />
+
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/premium_program_progress"
+            android:name="com.mnasat.nashmi.courier.presentation.premiumProgram.fragment.PremiumProgressFragment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_7sdp"
+            android:layout_marginEnd="@dimen/_7sdp"
+            android:layout_marginBottom="@dimen/_11sdp"
+            android:background="@android:color/transparent"
+            app:layout_constraintBottom_toBottomOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>
