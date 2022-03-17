@@ -3,8 +3,11 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.data.models
 import android.content.Context
 import android.graphics.drawable.Drawable
 import android.os.Build
+import android.view.View
 import androidx.annotation.RequiresApi
 import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat
+import base.shgardi.basestructure.image_url.imageCatalogUrl
+import base.shgardi.basestructure.image_url.imageLogisticsUrl
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftStatus
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
@@ -22,6 +25,8 @@ class PremiumShiftUIState {
     var timeTo: String? = "18:00"
     var amount: Int? = 100
     var createdAt: String? = "2022-03-15T14:45:50.014Z"
+    var mapImage: String? =
+        "ZoneMapImage/e9ec88b5-dc24-4303-9e0b-8b4de65da79a_2022-03-16_04-23-48-PM.jpg"
 
     fun getStatusName(): Int = when (driverStatus) {
         DriverShiftStatus.Approved.type -> DriverShiftStatus.Approved.nameStatus
@@ -32,6 +37,13 @@ class PremiumShiftUIState {
             R.string.undefined
         }
     }
+
+    fun getStaticMapImg(): String {
+        return imageLogisticsUrl.plus(mapImage)
+    }
+
+    fun getStaticMapVisibility() =
+        if (driverStatus == DriverShiftStatus.Approved.type) View.VISIBLE else View.GONE
 
     fun getBgBorderStatus(context: Context): Drawable? = when (driverStatus) {
         DriverShiftStatus.Approved.type -> context.resources?.let {

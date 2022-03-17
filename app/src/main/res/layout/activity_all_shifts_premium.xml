@@ -36,9 +36,10 @@
             android:layout_height="0dp"
             android:layout_marginTop="@dimen/_8sdp"
             android:layout_weight="1"
+            android:background="@color/white_smoke"
+            app:layout_constraintTop_toBottomOf="@id/header"
             tools:itemCount="3"
-            tools:listitem="@layout/item_premium_shift"
-            app:layout_constraintTop_toBottomOf="@id/header" />
+            tools:listitem="@layout/item_premium_shift" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnAdd"
