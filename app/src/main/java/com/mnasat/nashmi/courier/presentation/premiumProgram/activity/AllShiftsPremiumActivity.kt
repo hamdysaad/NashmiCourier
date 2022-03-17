@@ -34,8 +34,7 @@ class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPre
             }
 
             hideDialogLoading()
-            vm.repo.premiumShiftsList = it.map { it.toUIState() }
-            initAdapter(vm.repo.premiumShiftsList)
+            initAdapter(vm.getAllShifts())
             updateUI()
         }
 
