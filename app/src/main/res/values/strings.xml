@@ -466,7 +466,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="ready_for_receive_orders">Ready for receiving orders</string>
     <string name="you_cant_receive_orders">You can\'t receive orders</string>
     <string name="your_rate_sent">Your rate sent successfully</string>
-    <string name="order_number_">Order No.#</string>
+    <string name="order_number__">Order No.#</string>
     <string name="rate_your_order_from">Rate Your Order From</string>
     <string name="enjoyed_your_order_please_let_us_know_how_your_experience_was_by_sharing_your_feedback">Enjoyed your Order! please let us know how your experience was by sharing your feedback.</string>
     <string name="rate_shgardi_user">Rate the customer</string>
