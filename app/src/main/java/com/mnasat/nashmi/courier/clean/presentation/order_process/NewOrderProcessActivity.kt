@@ -17,7 +17,6 @@ import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.huawei.map_handler.IShgardiMap
 import base.shgardi.basestructure.huawei.map_handler.ShgardiMapFragment
 import base.shgardi.basestructure.huawei.map_handler.ShgardiOnMapReadyCallback
-import base.shgardi.basestructure.presentation.rate.RateOrderBottomSheetFragment
 import base.shgardi.basestructure.presentation.rate.UnratedOrderModel
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
@@ -33,9 +32,7 @@ import com.mnasat.nashmi.courier.presentation.changedriverstatus.ChangeDriverSta
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.models.OrderType
-import com.mnasat.nashmi.courier.presentation.rate.RateActivity
 import com.mnasat.nashmi.courier.presentation.rate.rateuser.RateUserActivity
-import com.mnasat.nashmi.courier.presentation.reward.RewardViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.fragment_accept_order.*
 import kotlinx.coroutines.flow.collectLatest
@@ -57,7 +54,8 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
     private var startForResult: ActivityResultLauncher<Intent>? = null
     private var startForCancelResult: ActivityResultLauncher<Intent>? = null
-    private val chatActivityResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+    private val chatActivityResult =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
             orderProcessViewModel.clearUnreadMessagesCount()
         }
 
@@ -97,7 +95,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                 orderProcessViewModel.refreshUnreadMessagesCountReceiver,
                 IntentFilter(MyCustomNotificationHandler.REFRESH_UNREAD_MESSAGES_COUNT_ACTION)
             )
-        }catch (ex : Exception){
+        } catch (ex: Exception) {
             ex.printStackTrace()
         }
     }
@@ -106,7 +104,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         super.onPause()
         try {
             unregisterReceiver(orderProcessViewModel.refreshUnreadMessagesCountReceiver)
-        }catch (ex : Exception) {
+        } catch (ex: Exception) {
             ex.printStackTrace()
         }
     }
@@ -257,13 +255,17 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         this.sendBroadcast(Intent(ORDER_FINISHED))
     }
 
-    private fun goToRateUserScreen(){
+    private fun goToRateUserScreen() {
         orderModel?.run {
-            RateUserActivity.start(this@NewOrderProcessActivity,
+            //Here we created RateUserActivity as holder for RateOrderBottomSheet fragment, because this activity will be closed.
+            RateUserActivity.start(
+                this@NewOrderProcessActivity,
                 UnratedOrderModel(
                     orderId = id ?: "",
                     orderNumber = orderNumber ?: "",
-                    orderType = base.shgardi.basestructure.presentation.rate.OrderType.Type.fromType(orderType ?: 0) ?: base.shgardi.basestructure.presentation.rate.OrderType.Type.FOOD,
+                    orderType = base.shgardi.basestructure.presentation.rate.OrderType.Type.fromType(
+                        orderType ?: 0
+                    ) ?: base.shgardi.basestructure.presentation.rate.OrderType.Type.FOOD,
                     raterUserType = UserType.DRIVER,
                     user = UnratedOrderModel.User(
                         id = buyerInfo?.id ?: "",

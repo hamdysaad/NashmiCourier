@@ -12,7 +12,6 @@ import base.shgardi.basestructure.presentation.rate.UnratedOrderModel
 import com.google.gson.Gson
 import com.mnasat.nashmi.courier.data.remote.ApiManager
 import com.mnasat.nashmi.courier.domain.models.responses.LastUnratedOrder
-import com.mnasat.nashmi.courier.presentation.rate.rateuser.RateUserActivity
 import org.koin.core.KoinComponent
 
 class CheckUnratedOrdersService(val context: AppCompatActivity) :

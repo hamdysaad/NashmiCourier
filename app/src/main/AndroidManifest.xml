@@ -72,9 +72,7 @@
         <activity
             android:name=".presentation.generalwebview.PouchActivity"
             android:exported="true" />
-        <activity
-            android:name=".presentation.rate.LastUnratedOrderActivity"
-            android:exported="true" />
+
         <activity android:name=".presentation.invoiceorder.OrderDetailsActivity" />
         <activity
             android:name=".presentation.customerProfile.CustomerProfileActivity"
@@ -84,9 +82,7 @@
             android:exported="true"
             android:launchMode="singleTop"
             android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".presentation.rate.RateActivity"
-            android:exported="true" />
+
         <activity android:name=".presentation.invoiceorder.OrderDetailsRunningActivity" />
         <activity
             android:name=".clean.presentation.chat.CourierChatActivity"

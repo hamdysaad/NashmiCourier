@@ -9,9 +9,9 @@ import base.shgardi.basestructure.app_base.AppBaseActivity
 import base.shgardi.basestructure.presentation.rate.RateOrderBottomSheetFragment
 import base.shgardi.basestructure.presentation.rate.UnratedOrderModel
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.databinding.ActivityRateBinding
+import com.mnasat.nashmi.courier.databinding.ActivityRateUserBinding
 
-class RateUserActivity : AppBaseActivity<ActivityRateBinding>() {
+class RateUserActivity : AppBaseActivity<ActivityRateUserBinding>() {
     override val layoutRes: Int
         get() = R.layout.activity_rate_user
 
