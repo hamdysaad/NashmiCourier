@@ -218,7 +218,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
                 tvContact.isVisible = config.hotlineAppearance
 
                 // shgardi pouch visibility
-                clPouch.isVisible = config.isPouchEnabled
+                clPouch.isVisible = config.isPouchEnabled ?: false
             }
         }
 

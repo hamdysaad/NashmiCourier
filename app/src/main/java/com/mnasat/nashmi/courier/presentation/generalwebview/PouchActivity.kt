@@ -4,9 +4,9 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.MenuItem
-import android.webkit.*
 import base.shgardi.basestructure.app_base.toolbar.BackToolbarActivity
 import base.shgardi.basestructure.base.authentication.ProfilePref
+import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityPouchBinding
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
@@ -38,14 +38,20 @@ class PouchActivity : BackToolbarActivity<ActivityPouchBinding>() {
         this.title = getString(R.string.pouch)
         val url = GeneralConfig.instance?.pouchVideoUrl
 
-        val uri = Uri.parse(url)
-        val vid = uri.getQueryParameter("v")
-
         val urlForm = GeneralConfig.instance?.applyPouchUrlForm
         val urlFormAr = GeneralConfig.instance?.applyPouchUrlFormAr
 
         binding?.ivWebView?.setOnClickListener {
             ClickUtills.canClick {
+
+                if(url.isNullOrEmpty()) {
+                    ToastUtils.showErrorToast(this , getString(R.string.the_video_not_available_now))
+                    return@canClick
+                }
+
+                val uri = Uri.parse(url)
+                val vid = uri.getQueryParameter("v")
+
                 if (NetworkingUtils.isNetworkConnected){
                     openWebViewActivity(
                         "https://www.youtube.com/embed/$vid",
@@ -56,16 +62,25 @@ class PouchActivity : BackToolbarActivity<ActivityPouchBinding>() {
         }
 
         binding?.btnApplyHere?.setOnClickListener {
-            val req = profilePref.getUserInfo().id
-            val myUri = Uri.parse(urlForm)
-                .buildUpon()
-                .appendQueryParameter("userId", req)
-                .build()
-            val myUriAr = Uri.parse(urlFormAr)
-                .buildUpon()
-                .appendQueryParameter("userId", req)
-                .build()
+
             ClickUtills.canClick {
+
+                if(urlForm.isNullOrEmpty() || urlFormAr.isNullOrEmpty()) {
+                    ToastUtils.showErrorToast(this , getString(R.string.cant_apply_now))
+                    return@canClick
+                }
+
+                val req = profilePref.getUserInfo().id
+                val myUri = Uri.parse(urlForm)
+                    .buildUpon()
+                    .appendQueryParameter("userId", req)
+                    .build()
+                val myUriAr = Uri.parse(urlFormAr)
+                    .buildUpon()
+                    .appendQueryParameter("userId", req)
+                    .build()
+
+
                 if (NetworkingUtils.isNetworkConnected){
                     if (getAppLanguage() == "en-US"){
                         openWebViewActivity(myUri.toString(), getString(R.string.apply_pouch), this)

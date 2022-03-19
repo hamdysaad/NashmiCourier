@@ -92,7 +92,6 @@ class HistoryOrderDetailsActivity : AppBaseActivity<ActivityHistoryOrderDetailsB
         }
 
 
-        //TODO this mapping should occur in VM
         val onRateUserClicked = View.OnClickListener {
             val unratedOrderModel = viewModel.prepareUnRatedOrderModel()
             val fragment =

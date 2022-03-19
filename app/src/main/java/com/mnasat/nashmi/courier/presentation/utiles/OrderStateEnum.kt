@@ -11,12 +11,12 @@ enum class OrderStateEnum(val status: Int, @StringRes val resId: Int) {
     PICKUP(4, R.string.order_picking_up),
     DELIVERING(5, R.string.order_delivering),
     DELIVERED(6, R.string.order_delivered),
-    Canceled(7, R.string.order_canceled),
+    Canceled(7, R.string.order_cancelled),
     NoDriverFound(8, R.string.order_no_driver_found),
     CanceledBySystem(9, R.string.order_cancelled_by_system);
 
     companion object {
-        private val map = OrderStateEnum.values().associateBy(OrderStateEnum::status)
+        private val map = values().associateBy(OrderStateEnum::status)
         fun fromStatus(type: Int) = map[type]
     }
 }
