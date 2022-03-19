@@ -633,4 +633,6 @@
 
     <string name="title_order_history_fragment">سجل الطلبات</string>
     <string name="label_rate_now">قيم الأن</string>
+    <string name="the_video_not_available_now">هذا الفيديو غير متوفر الآن</string>
+    <string name="cant_apply_now">عذرا ، لا يمكن التقديم الآن</string>
 </resources>
