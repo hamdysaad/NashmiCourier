@@ -361,4 +361,13 @@ object DateUtils {
 
         return outputFormat.format(dateInput!!)
     }
+
+    fun convert12HTo24(inputTime: String?): String {
+        val displayFormat = SimpleDateFormat("HH:mm", Locale.ENGLISH)
+        val parseFormat = SimpleDateFormat("hh:mm a", Locale.ENGLISH)
+        val date = parseFormat.parse(inputTime)
+        return displayFormat.format(date)
+    }
+
+
 }

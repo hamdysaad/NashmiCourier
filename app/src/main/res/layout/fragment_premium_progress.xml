@@ -5,9 +5,16 @@
 
     <data>
 
+        <import type="android.view.View" />
+
         <variable
             name="premiumProgress"
             type="com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumProgressUiState" />
+
+
+        <variable
+            name="viewModel"
+            type="com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM" />
     </data>
 
     <LinearLayout
@@ -20,7 +27,8 @@
         android:paddingStart="@dimen/_17sdp"
         android:paddingTop="@dimen/_12sdp"
         android:paddingEnd="@dimen/_17sdp"
-        android:paddingBottom="@dimen/_7sdp">
+        android:paddingBottom="@dimen/_7sdp"
+        android:visibility="@{viewModel.premiumProgressVisible?View.VISIBLE : View.GONE}">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -53,7 +61,7 @@
                 android:id="@+id/tvTimer"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="03:30:02"
+                android:text="@{viewModel.timerValue}"
                 android:textColor="@color/outrageous_orange"
                 android:textSize="@dimen/_27sdp"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -83,7 +91,8 @@
         <TextView
             android:id="@+id/tvPercentage"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="22dp"
+            android:layout_marginStart="10dp"
             android:layout_marginTop="16dp"
             android:text="@{premiumProgress.percentageString}"
             android:textColor="@color/taupe"
@@ -96,7 +105,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:max="100"
-            android:progress="@{premiumProgress.percentageAcceptedOrder}"
+            android:progress="@{premiumProgress.calcPercentage()}"
             android:progressDrawable="@{premiumProgress.percentageAcceptedOrder > 50? @drawable/premium_progress_bar_green : @drawable/premium_progress_bar_red}"
             tools:progress="20" />
 

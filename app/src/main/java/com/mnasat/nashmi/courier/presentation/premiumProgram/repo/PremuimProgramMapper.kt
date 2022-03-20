@@ -48,7 +48,7 @@ fun PremiumShift.toUIState(): PremiumShiftUIState {
 fun RunningShift.toPremiumProgressUiState(): PremiumProgressUiState {
     val uiState = PremiumProgressUiState()
     uiState.timeFrom = timeFrom
-    uiState.timeFrom = timeFrom
+    uiState.timeTo = timeTo
     uiState.city = city
     uiState.governorate = governorate
     uiState.zone = zone

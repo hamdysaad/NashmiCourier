@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.premiumProgram.vm
 
+import android.os.CountDownTimer
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -8,19 +9,26 @@ import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ApplyShiftBody
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.CalculateShiftBody
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.GetRunningShiftResponse
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftSort
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftStatus
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.*
 import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.PremiumProgramRepo
 import com.mnasat.nashmi.courier.presentation.premiumProgram.toPremiumProgressUiState
+import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
 import kotlinx.coroutines.launch
+import java.util.*
+import java.util.concurrent.TimeUnit
 
 class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
 
     val guaranteesConfigs = MutableLiveData<List<String>>()
     val errorMsgLD = MutableLiveData<DataLayerError?>()
     val emptyShiftsLD = MutableLiveData<Boolean>()
+    private val _timerFlow = MutableLiveData<String?>(null)
+    val timerValue = _timerFlow
+    private val _premiumProgressVisible = MutableLiveData(true)
+    val premiumProgressVisible = _premiumProgressVisible
+    val isFirstShowTimer = MutableLiveData(true)
 
     fun getGovernment(callback: (List<Government>) -> Unit) {
         viewModelScope.launch {
@@ -153,9 +161,17 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
             val res = repo.getRunningShift()
             when (res.status) {
                 Status.SUCCESS -> {
-                    callback.invoke(res.data?.response?.toPremiumProgressUiState())
+                    if (res.data?.response != null) {
+                        premiumProgressVisible.value = true
+                        callback.invoke(res.data?.response?.toPremiumProgressUiState())
+                    } else {
+                        premiumProgressVisible.value = false
+                    }
                 }
-                Status.ERROR -> errorMsgLD.postValue(res.dataLayerError)
+                Status.ERROR -> {
+                    errorMsgLD.postValue(res.dataLayerError)
+                    premiumProgressVisible.value = false
+                }
                 Status.LOADING, Status.EMPTY -> {
                 }
             }
@@ -182,4 +198,54 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
             it.createdAt ?: ""
         }?.driverStatus == DriverShiftStatus.Reject.type
     }
+
+    fun calcShiftProgressTimer(start: Int, end: Int) {
+        val calendar = Calendar.getInstance()
+        val currentHour = calendar.get(Calendar.HOUR_OF_DAY)
+        val currentMin = calendar.get(Calendar.MINUTE) + 14
+        var shiftHours = end - start
+        if ((currentHour in start until end + 1).not()) {
+            if (currentHour < 10) _timerFlow.value = "0$shiftHours:00:00"
+            else _timerFlow.value = "$shiftHours:00:00"
+            return
+        }
+
+        shiftHours = (end + 1) - (currentHour + 1)
+
+        val shiftMinutes = 60 - currentMin
+
+        val totalShiftInMinutes = (shiftHours * 60) + shiftMinutes
+
+
+        val timer = object : CountDownTimer((totalShiftInMinutes * 60 * 1000).toLong(), 1000) {
+            override fun onTick(p0: Long) {
+                val millis: Long = p0
+                val hms = String.format(
+                    Locale.ENGLISH,
+                    "%02d:%02d:%02d",
+                    (TimeUnit.MILLISECONDS.toHours(millis) - TimeUnit.DAYS.toHours(
+                        TimeUnit.MILLISECONDS.toDays(
+                            millis
+                        )
+                    )),
+                    (TimeUnit.MILLISECONDS.toMinutes(millis) -
+                            TimeUnit.HOURS.toMinutes(TimeUnit.MILLISECONDS.toHours(millis))),
+                    (TimeUnit.MILLISECONDS.toSeconds(millis) - TimeUnit.MINUTES.toSeconds(
+                        TimeUnit.MILLISECONDS.toMinutes(millis)
+                    ))
+                )
+
+                println("PremiumTimer : $hms")
+                _timerFlow.value = hms
+
+            }
+
+            override fun onFinish() {
+                _timerFlow.value = "Done"
+                println("PremiumTimer Time up")
+            }
+        }
+        timer.start()
+    }
+
 }

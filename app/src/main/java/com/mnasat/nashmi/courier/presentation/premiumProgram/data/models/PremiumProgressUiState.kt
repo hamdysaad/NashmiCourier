@@ -6,14 +6,18 @@ class PremiumProgressUiState {
     var city: Name? = Name()
     var governorate: Name? = Name()
     var zone: Name? = Name()
-    var timeFrom: String? = "05:00"
-    var timeTo: String? = "18:00"
-    var shfitHour: Int? = 3
-    var totalOrders: Int? = 10
-    var acceptedOrders: Int? = 4
+    var timeFrom: String? = "05:00 PM"
+    var timeTo: String? = "10:00 PM"
+    var shfitHour: Int? = 10
+    var totalOrders: Int? = 11
+    var acceptedOrders: Int? = 5
     var percentageAcceptedOrder: Int? = 40
 
-    fun getPercentageString() = percentageAcceptedOrder.toString().plus("%")
+    fun getPercentageString() = if (totalOrders == 0) "0%"
+    else totalOrders?.let { (acceptedOrders?.times(100))?.div(it) }.toString().plus("%")
+
+    fun calcPercentage() = if (totalOrders == 0) 0
+    else totalOrders?.let { (acceptedOrders?.times(100))?.div(it) }
 
     fun getTotalOrdersString() = "/".plus(totalOrders)
 
@@ -22,5 +26,13 @@ class PremiumProgressUiState {
     fun getZoneString() = city?.getLocalizedName()?.plus(", ").plus(zone?.getLocalizedName())
 
     fun showTimeFromTO() =
-        timeFrom.plus(" - ").plus(timeTo)
+        "$timeFrom - $timeTo"
+
+    fun getTimeFromHourInt() = DateUtils.convert12HTo24(timeFrom).let {
+        it.substring(0, it.indexOf(":")).toInt()
+    }
+
+    fun getTimeToHourInt() = DateUtils.convert12HTo24(timeTo).let {
+        it.substring(0, it.indexOf(":")).toInt()
+    }
 }
