@@ -1,6 +1,9 @@
 package com.mnasat.nashmi.courier.presentation.premiumProgram.data.models
 
 import android.content.Context
+import android.graphics.Color
+import android.os.Build
+import androidx.annotation.RequiresApi
 import base.shgardi.basestructure.huawei.map_handler.PolygonFactory
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.mnasat.nashmi.courier.R
@@ -15,11 +18,20 @@ data class Polygon(
             ?.firstOrNull() ?: emptyList()
     }
 
-    fun getBorderColor(currentLatLng: ShgardiLatLng?, context: Context): Int {
-        currentLatLng ?: return R.color.red_new
+    fun getStrokeColor(currentLatLng: ShgardiLatLng?, context: Context): Int {
+        currentLatLng ?: return Color.RED
         val inPolygon = PolygonFactory.getPolygonInstance(context)
             .containsLocation(currentLatLng, getPoints(), false)
-        return if (inPolygon) R.color.green else R.color.red_new
+        return if (inPolygon) Color.GREEN else Color.RED
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    fun getFillColor(currentLatLng: ShgardiLatLng?, context: Context): Int {
+        currentLatLng ?: return Color.parseColor("#3C006C32")
+        val inPolygon = PolygonFactory.getPolygonInstance(context)
+            .containsLocation(currentLatLng, getPoints(), false)
+        return if (inPolygon) Color.parseColor("#3C006C32")
+        else Color.parseColor("#23D90000")
     }
 }
 

@@ -12,5 +12,6 @@ data class PremiumShift(
     val timeFrom: String?,
     val timeTo: String?,
     val amount: Int?,
-    val createdAt: String?
+    val createdAt: String?,
+    val mapImage: String?
 )

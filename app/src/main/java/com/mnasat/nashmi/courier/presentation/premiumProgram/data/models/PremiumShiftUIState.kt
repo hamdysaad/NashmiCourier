@@ -25,8 +25,7 @@ class PremiumShiftUIState {
     var timeTo: String? = "18:00"
     var amount: Int? = 100
     var createdAt: String? = "2022-03-15T14:45:50.014Z"
-    var mapImage: String? =
-        "ZoneMapImage/e9ec88b5-dc24-4303-9e0b-8b4de65da79a_2022-03-16_04-23-48-PM.jpg"
+    var mapImage: String? = ""//""ZoneMapImage/e9ec88b5-dc24-4303-9e0b-8b4de65da79a_2022-03-16_04-23-48-PM.jpg"
 
     fun getStatusName(): Int = when (driverStatus) {
         DriverShiftStatus.Approved.type -> DriverShiftStatus.Approved.nameStatus
