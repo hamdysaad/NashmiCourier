@@ -62,7 +62,7 @@ class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPre
     }
 
     fun onAddShift() {
-        PremiumProgramApplyActivity.start(this)
+        VerifyGuaranteedActivity.start(this)
     }
 
     fun onClickFilter() {
