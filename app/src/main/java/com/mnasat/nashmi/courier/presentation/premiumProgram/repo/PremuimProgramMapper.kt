@@ -37,11 +37,12 @@ fun PremiumShift.toUIState(): PremiumShiftUIState {
     uiState.rejectName = this.rejectName
     uiState.timeFrom = this.timeFrom
     uiState.timeTo = this.timeTo
-    uiState.amount = amount
-    uiState.city = city
-    uiState.zone = zone
-    uiState.governorate = governorate
-    uiState.createdAt = createdAt
+    uiState.amount = this.amount
+    uiState.city = this.city
+    uiState.zone = this.zone
+    uiState.governorate = this.governorate
+    uiState.createdAt = this.createdAt
+    uiState.mapImage = this.mapImage
     return uiState
 }
 
