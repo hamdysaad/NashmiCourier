@@ -30,7 +30,7 @@ class SupportChatFragmentViewModel : ViewModel() {
             return
 
         try {
-            GlobalScope.launch(Dispatchers.Main) {
+            CoroutineScope(Dispatchers.Main).launch {
                 val response = withTimeout(TIMEOUT) {
                     ApiManager().networkInterface.getSupportChatAsync(chatSessionId.id).await()
                 }

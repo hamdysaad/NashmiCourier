@@ -499,19 +499,12 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             settingViewModel.changeServerLanguage(LanguageRequest(getAppLanguage()))
             settingViewModel.changeLanguageLiveData.observe(this, androidx.lifecycle.Observer {
                 when (it.status) {
-                    Status.SUCCESS -> {
+                    Status.LOADING -> {
+                    }
+
+                    else -> {
                         FCMManager.subscribeMainTopic()
                         restartApp(this)
-                    }
-                    ERROR -> {
-                        doToast(
-                            baseContext,
-                            getText(R.string.server_error).toString(),
-                            Toast.LENGTH_SHORT
-                        )
-                    }
-                    else -> {
-                        // TODO: 6/23/2021  add loading
                     }
                 }
 
