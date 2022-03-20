@@ -316,8 +316,8 @@ interface ApiServices {
     @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getZoneDetails))
     fun getZoneDetailsAsync(): Deferred<Response<GetZoneDetailsResponse>>
 
-    @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getRunningShift))
-    fun getRunningShift(): Deferred<Response<GetRunningShiftResponse>>
+    @GET("logistics/api/DriverHistory/GetRunningShift")
+    fun getRunningShiftAsync(): Deferred<Response<GetRunningShiftResponse>>
 
 
 }
