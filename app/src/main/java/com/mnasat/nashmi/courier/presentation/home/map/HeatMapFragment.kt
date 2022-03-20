@@ -12,18 +12,14 @@ import com.mnasat.nashmi.courier.databinding.FragmentHeatMapBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.ZoneDetail
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
-import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import kotlinx.android.synthetic.main.fragment_heat_map.*
-import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 
 
 open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
-
-    val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
 
     private var ordersPoints = mutableMapOf<String, ShgardiLatLng>()
     private var map: IShgardiMap? = null

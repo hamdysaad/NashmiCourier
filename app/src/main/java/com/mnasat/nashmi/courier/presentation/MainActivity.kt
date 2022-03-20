@@ -573,7 +573,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             requestLocationUpdate()
         }?.addOnSuccess {
             updateDriverLocationSingle.onDriverLocationChange(it)
-        }?.requestUpdateLocation(30 * 1000)
+        }?.requestUpdateLocation(10 * 1000)
     }
 
     private fun registerShowDialogRating(b: Boolean) {
