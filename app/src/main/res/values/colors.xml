@@ -154,5 +154,8 @@
     <color name="manatee_bold">#999999</color>
     <color name="coral">#C1FD8087</color>
     <color name="light_coral">#57FD8087</color>
+    <color name="seashell">#fff1ed</color>
+    <color name="dimgray_4">#48707070</color>
+
 </resources>
 
