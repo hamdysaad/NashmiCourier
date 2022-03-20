@@ -33,10 +33,8 @@ class WalletViewModel(
     val errorMessage = MutableLiveData<String>()
 
     fun getTransactionHistory() {
-        GlobalScope.launch(Dispatchers.Main) {
-            val response =
-                    withTimeout(TIMEOUT) { ApiManager().networkInterface.getTransactionHistoryAsync().await() }
-
+        CoroutineScope(Dispatchers.Main).launch() {
+            val response = withTimeout(TIMEOUT) { ApiManager().networkInterface.getTransactionHistoryAsync().await() }
 
             if (!response.isSuccessful) {
                 errorMessage.postValue("No Wallet Found For This User")
@@ -58,13 +56,17 @@ class WalletViewModel(
 
     suspend fun claimMoney(request: UserClaimRequest) {
         viewModelScope.launch(Dispatchers.IO) {
-            val response = repo.claimMoney(request)
-            if (response.isSuccessful)
-                claimResponse.postValue(response.body())
-            else {
-                claimError.postValue(Parser.extractError(response.errorBody()?.string()))
-            }
 
+            try {
+                val response = repo.claimMoney(request)
+                if (response.isSuccessful)
+                    claimResponse.postValue(response.body())
+                else {
+                    claimError.postValue(Parser.extractError(response.errorBody()?.string()))
+                }
+            }catch (ex : Exception){
+                ex.printStackTrace()
+            }
         }
     }
 
