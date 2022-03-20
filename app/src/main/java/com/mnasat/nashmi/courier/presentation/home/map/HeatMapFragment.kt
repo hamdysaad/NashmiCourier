@@ -53,10 +53,11 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
     private fun drawPremiumZone() {
         zoneDetails?.mapNotNull { it.polygon }?.forEach { polygon ->
             PolygonFactory.getPolygonInstance(requireContext())
-                .drawPolyLine(
+                .drawPolygon(
                     map ?: return,
                     polygon.getPoints(),
-                    polygon.getBorderColor(currentLatLng, requireContext()),
+                    polygon.getStrokeColor(currentLatLng, requireContext()),
+                    polygon.getFillColor(currentLatLng, requireContext()),
                     4f
                 )
         }
