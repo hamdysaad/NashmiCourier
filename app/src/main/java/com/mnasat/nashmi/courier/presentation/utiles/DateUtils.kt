@@ -370,4 +370,25 @@ object DateUtils {
     }
 
 
+    // return diff in milliseconds
+    fun getDiffTowTimes(start: String?, end: String?): Long {
+        val timeStart = SimpleDateFormat("HH:mm aa", Locale.ENGLISH).parse(start)
+        val calendarStart = Calendar.getInstance()
+        calendarStart.time = timeStart
+
+        val timeEnd = SimpleDateFormat("HH:mm aa", Locale.ENGLISH).parse(end)
+        val calendarEnd = Calendar.getInstance()
+        calendarEnd.time = timeEnd
+        calendarEnd.add(Calendar.DATE, 1)
+
+        val diff = (calendarEnd.time).time - (calendarStart.time).time
+
+        return diff
+    }
+
+    fun getCurrentTimeAm(): String {
+        val df = SimpleDateFormat("HH:mm a", Locale.ENGLISH)
+        val currentTime = df.format(Calendar.getInstance().time)
+        return currentTime
+    }
 }

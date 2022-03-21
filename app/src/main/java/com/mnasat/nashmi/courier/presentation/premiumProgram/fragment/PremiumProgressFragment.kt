@@ -8,12 +8,10 @@ import android.os.Looper
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentPremiumProgressBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Name
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumProgressUiState
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 import org.koin.androidx.viewmodel.ext.android.viewModel
-
 
 class PremiumProgressFragment : CourierAppBaseAFragment<FragmentPremiumProgressBinding>() {
     private val vm: PremiumProgramVM by viewModel()
@@ -55,7 +53,7 @@ class PremiumProgressFragment : CourierAppBaseAFragment<FragmentPremiumProgressB
             binding.premiumProgress = it
             setPositionProgressValue(it?.calcPercentage())
             if (vm.isFirstShowTimer.value == true) {
-                vm.calcShiftProgressTimer(it?.getTimeFromHourInt()!!, it.getTimeToHourInt())
+                vm.calcShiftProgressTimer(it?.timeTo)
                 vm.isFirstShowTimer.value = false
             }
         }

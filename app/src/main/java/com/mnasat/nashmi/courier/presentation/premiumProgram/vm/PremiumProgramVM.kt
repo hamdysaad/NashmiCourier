@@ -199,25 +199,10 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
         }?.driverStatus == DriverShiftStatus.Reject.type
     }
 
-    fun calcShiftProgressTimer(start: Int, end: Int) {
-        val calendar = Calendar.getInstance()
-        val currentHour = calendar.get(Calendar.HOUR_OF_DAY)
-        val currentMin = calendar.get(Calendar.MINUTE) + 14
-        var shiftHours = end - start
-        if ((currentHour in start until end + 1).not()) {
-            if (currentHour < 10) _timerFlow.value = "0$shiftHours:00:00"
-            else _timerFlow.value = "$shiftHours:00:00"
-            return
-        }
-
-        shiftHours = (end + 1) - (currentHour + 1)
-
-        val shiftMinutes = 60 - currentMin
-
-        val totalShiftInMinutes = (shiftHours * 60) + shiftMinutes
-
-
-        val timer = object : CountDownTimer((totalShiftInMinutes * 60 * 1000).toLong(), 1000) {
+    fun calcShiftProgressTimer(end: String?) {
+        val currentTime = DateUtils.getCurrentTimeAm()
+        val timer = object :
+            CountDownTimer(DateUtils.getDiffTowTimes(currentTime, end), 1000) {
             override fun onTick(p0: Long) {
                 val millis: Long = p0
                 val hms = String.format(
