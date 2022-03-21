@@ -22,5 +22,7 @@ data class RunningShift(
     @SerializedName("totalOrder")
     var totalOrder: Int?,
     @SerializedName("zone")
-    var zone: Name?
+    var zone: Name?,
+    @SerializedName("zoneId")
+    var zoneId: Int?
 )
