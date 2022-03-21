@@ -58,7 +58,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
                     polygon.getPoints(),
                     polygon.getStrokeColor(currentLatLng, requireContext()),
                     polygon.getFillColor(currentLatLng, requireContext()),
-                    4f
+                    2f
                 )
         }
     }
