@@ -10,6 +10,7 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.adapter.AllShiftsPr
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumShiftUIState
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.ShiftsFilterDialog
 import com.mnasat.nashmi.courier.presentation.premiumProgram.toUIState
+import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 
 class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPremiumBinding>() {
     private var adapter: AllShiftsPremiumAdapter? = null
@@ -62,13 +63,19 @@ class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPre
     }
 
     fun onAddShift() {
-        VerifyGuaranteedActivity.start(this)
+        ClickUtills.canClick {
+            VerifyGuaranteedActivity.start(this)
+        }
+
     }
 
     fun onClickFilter() {
-        ShiftsFilterDialog(this, selectedFilter).showDialog {
-            selectedFilter = it
-            adapter?.filter(vm.filterAllShifts(selectedFilter))
+
+        ClickUtills.canClick {
+            ShiftsFilterDialog(this, selectedFilter).showDialog {
+                selectedFilter = it
+                adapter?.filter(vm.filterAllShifts(selectedFilter))
+            }
         }
     }
 
