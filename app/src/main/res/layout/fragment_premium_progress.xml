@@ -92,12 +92,37 @@
             android:id="@+id/tvPercentage"
             android:layout_width="wrap_content"
             android:layout_height="22dp"
-            android:layout_marginStart="10dp"
             android:layout_marginTop="16dp"
             android:text="@{premiumProgress.percentageString}"
             android:textColor="@color/taupe"
             android:textSize="@dimen/_12sdp"
+            android:visibility="@{premiumProgress.calcPercentage() > 0 &amp;&amp;  premiumProgress.calcPercentage() &lt; 100 ? View.VISIBLE : View.GONE }"
             tools:text="50%" />
+
+        <TextView
+            android:id="@+id/tvPercentage0"
+            android:layout_width="wrap_content"
+            android:layout_height="22dp"
+            android:layout_marginTop="16dp"
+            android:text="@{premiumProgress.percentageString}"
+            android:textColor="@color/taupe"
+            android:textSize="@dimen/_12sdp"
+            android:visibility="@{premiumProgress.calcPercentage() ==0 ? View.VISIBLE : View.GONE}"
+            tools:text="50%"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/tvPercentage100"
+            android:layout_width="wrap_content"
+            android:layout_height="22dp"
+            android:layout_gravity="end"
+            android:layout_marginTop="16dp"
+            android:text="@{premiumProgress.percentageString}"
+            android:textColor="@color/taupe"
+            android:textSize="@dimen/_12sdp"
+            android:visibility="@{premiumProgress.calcPercentage() ==100 ? View.VISIBLE : View.GONE}"
+            tools:text="50%"
+            tools:visibility="visible" />
 
         <ProgressBar
             android:id="@+id/premium_progressbar"
@@ -106,7 +131,7 @@
             android:layout_height="wrap_content"
             android:max="100"
             android:progress="@{premiumProgress.calcPercentage()}"
-            android:progressDrawable="@{premiumProgress.percentageAcceptedOrder > 50? @drawable/premium_progress_bar_green : @drawable/premium_progress_bar_red}"
+            android:progressDrawable="@{premiumProgress.calcPercentage() > 50? @drawable/premium_progress_bar_green : @drawable/premium_progress_bar_red}"
             tools:progress="20" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -141,7 +166,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="3dp"
                 android:text="@{premiumProgress.getAcceptedOrdersString()}"
-                android:textColor="@{50 > premiumProgress.percentageAcceptedOrder ? @color/outrageous_orange : @color/taupe}"
+                android:textColor="@{50 > premiumProgress.calcPercentage() ? @color/outrageous_orange : @color/taupe}"
                 android:textSize="@dimen/_12sdp"
                 app:layout_constraintEnd_toStartOf="@id/tvAllOrders"
                 app:layout_constraintTop_toTopOf="parent"

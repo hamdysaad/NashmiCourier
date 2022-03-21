@@ -386,7 +386,7 @@ object DateUtils {
         return diff
     }
 
-    fun getCurrentTimeAm(): String {
+    fun getCurrentTime24(): String {
         val df = SimpleDateFormat("HH:mm", Locale.ENGLISH)
         val currentTime = df.format(Calendar.getInstance().time)
         return currentTime
