@@ -11,7 +11,7 @@ class PremiumProgressUiState {
     var shfitHour: Int? = 10
     var totalOrders: Int? = 11
     var acceptedOrders: Int? = 5
-    var percentageAcceptedOrder: Int? = 40
+    var percentageAcceptedOrder: Double? = 40.0
 
     fun getPercentageString() = if (totalOrders == 0) "0%"
     else totalOrders?.let { (acceptedOrders?.times(100))?.div(it) }.toString().plus("%")
