@@ -25,7 +25,6 @@ data class Polygon(
         return if (inPolygon) Color.GREEN else Color.RED
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
     fun getFillColor(currentLatLng: ShgardiLatLng?, context: Context): Int {
         currentLatLng ?: return Color.parseColor("#3C006C32")
         val inPolygon = PolygonFactory.getPolygonInstance(context)

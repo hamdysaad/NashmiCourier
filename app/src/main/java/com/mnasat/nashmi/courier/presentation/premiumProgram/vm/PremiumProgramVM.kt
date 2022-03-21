@@ -13,6 +13,7 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverSh
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftStatus
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.*
 import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.PremiumProgramRepo
+import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.premiumProgram.toPremiumProgressUiState
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
 import kotlinx.coroutines.launch
@@ -163,7 +164,10 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
                 Status.SUCCESS -> {
                     if (res.data?.response != null) {
                         premiumProgressVisible.value = true
-                        callback.invoke(res.data?.response?.toPremiumProgressUiState())
+                        res.data?.response?.let {
+                            callback.invoke(it.toPremiumProgressUiState())
+                            RunningShiftSingle.runningShiftLD.postValue(it)
+                        }
                     } else {
                         premiumProgressVisible.value = false
                     }

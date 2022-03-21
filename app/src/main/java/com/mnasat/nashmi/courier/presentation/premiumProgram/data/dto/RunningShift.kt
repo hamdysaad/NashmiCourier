@@ -10,7 +10,7 @@ data class RunningShift(
     @SerializedName("governorate")
     var governorate: Name?,
     @SerializedName("percentageAcceptedOrder")
-    var percentageAcceptedOrder: Int?,
+    var percentageAcceptedOrder: Double?,
     @SerializedName("shfitHour")
     var shfitHour: Int?,
     @SerializedName("timeFrom")
@@ -22,5 +22,7 @@ data class RunningShift(
     @SerializedName("totalOrder")
     var totalOrder: Int?,
     @SerializedName("zone")
-    var zone: Name?
+    var zone: Name?,
+    @SerializedName("zoneId")
+    var zoneId: Int?
 )
