@@ -362,7 +362,7 @@ object DateUtils {
         return outputFormat.format(dateInput!!)
     }
 
-    fun convert12HTo24(inputTime: String?): String {
+    fun convertTo24Format(inputTime: String?): String {
         val displayFormat = SimpleDateFormat("HH:mm", Locale.ENGLISH)
         val parseFormat = SimpleDateFormat("hh:mm a", Locale.ENGLISH)
         val date = parseFormat.parse(inputTime)
@@ -372,11 +372,11 @@ object DateUtils {
 
     // return diff in milliseconds
     fun getDiffTowTimes(start: String?, end: String?): Long {
-        val timeStart = SimpleDateFormat("HH:mm aa", Locale.ENGLISH).parse(start)
+        val timeStart = SimpleDateFormat("HH:mm", Locale.ENGLISH).parse(start)
         val calendarStart = Calendar.getInstance()
         calendarStart.time = timeStart
 
-        val timeEnd = SimpleDateFormat("HH:mm aa", Locale.ENGLISH).parse(end)
+        val timeEnd = SimpleDateFormat("HH:mm", Locale.ENGLISH).parse(end)
         val calendarEnd = Calendar.getInstance()
         calendarEnd.time = timeEnd
         calendarEnd.add(Calendar.DATE, 1)
@@ -387,7 +387,7 @@ object DateUtils {
     }
 
     fun getCurrentTimeAm(): String {
-        val df = SimpleDateFormat("HH:mm a", Locale.ENGLISH)
+        val df = SimpleDateFormat("HH:mm", Locale.ENGLISH)
         val currentTime = df.format(Calendar.getInstance().time)
         return currentTime
     }

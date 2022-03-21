@@ -53,7 +53,7 @@ class PremiumProgressFragment : CourierAppBaseAFragment<FragmentPremiumProgressB
             binding.premiumProgress = it
             setPositionProgressValue(it?.calcPercentage())
             if (vm.isFirstShowTimer.value == true) {
-                vm.calcShiftProgressTimer(it?.timeTo)
+                vm.calcShiftProgressTimer(it?.getTimeTo24Format())
                 vm.isFirstShowTimer.value = false
             }
         }

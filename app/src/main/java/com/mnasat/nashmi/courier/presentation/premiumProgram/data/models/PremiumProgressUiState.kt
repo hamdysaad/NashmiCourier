@@ -28,11 +28,8 @@ class PremiumProgressUiState {
     fun showTimeFromTO() =
         "$timeFrom - $timeTo"
 
-    fun getTimeFromHourInt() = DateUtils.convert12HTo24(timeFrom).let {
-        it.substring(0, it.indexOf(":")).toInt()
-    }
+    fun getTimeFrom24Format() = DateUtils.convertTo24Format(timeFrom)
 
-    fun getTimeToHourInt() = DateUtils.convert12HTo24(timeTo).let {
-        it.substring(0, it.indexOf(":")).toInt()
-    }
+    fun getTimeTo24Format() = DateUtils.convertTo24Format(timeTo)
+
 }
