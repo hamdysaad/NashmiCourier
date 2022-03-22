@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation.utiles
 import android.content.Context
 import android.location.Location
 import base.shgardi.basestructure.base.BasePreferenceStorage
+import base.shgardi.basestructure.huawei.map_handler.PolygonFactory
 import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.domain.models.requests.LocationLatLng
 import com.mnasat.nashmi.courier.domain.models.requests.SendDriverLocationModel
@@ -52,6 +53,13 @@ class UpdateDriverLocationSingle(
         getOrderId()?.let { requestParam.orderId = it }
         location?.let {
             requestParam.location = LocationLatLng(location.latitude, location.longitude)
+        }
+
+        RunningShiftSingle.polygonLD.value?.let { polygon ->
+            location?.toShgardiLatLng()?.let { currentLocation ->
+                requestParam.isInBoundingGeofencing = PolygonFactory.getPolygonInstance(context)
+                    .containsLocation(currentLocation, polygon, false)
+            }
         }
 
         AssigningLog.e(requestParam)
