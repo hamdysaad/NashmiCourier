@@ -36,6 +36,7 @@ class PremiumProgressFragment : CourierAppBaseAFragment<FragmentPremiumProgressB
             hideDialogLoading()
             it ?: return@observe
             val uiState = it.toPremiumProgressUiState()
+            vm.premiumProgressVisible.postValue(true)
             binding.premiumProgress = uiState
             setPositionProgressValue(uiState.calcPercentage())
             if (vm.isFirstShowTimer.value == true) {

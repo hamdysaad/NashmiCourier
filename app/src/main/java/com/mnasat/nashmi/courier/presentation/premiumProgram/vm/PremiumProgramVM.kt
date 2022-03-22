@@ -28,7 +28,7 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
     val emptyShiftsLD = MutableLiveData<Boolean>()
     private val _timerFlow = MutableLiveData<String?>(null)
     val timerValue = _timerFlow
-    private val _premiumProgressVisible = MutableLiveData(true)
+    private val _premiumProgressVisible = MutableLiveData(false)
     val premiumProgressVisible = _premiumProgressVisible
     val isFirstShowTimer = MutableLiveData(true)
 
