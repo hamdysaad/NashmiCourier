@@ -129,7 +129,7 @@
   <color name="darkgray_2">#adadad</color>
   <color name="order_type_color_partner">#1AFF9999</color>
   <color name="order_type_color_pharmacy">#1A7cd3e9</color>
-  <color name="order_type_color_supermarket">#1afe9a81</color>
+  <color name="order_type_color_supermarket">#1afedb80</color>
   <color name="order_type_color_package">#1aab93d2</color>
   <color name="order_type_color_store">#1afedb80</color>
   <color name="order_type_color_food">#1afedb80</color>

@@ -57,8 +57,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
     private var startForResult: ActivityResultLauncher<Intent>? = null
     private var startForCancelResult: ActivityResultLauncher<Intent>? = null
-    private val chatActivityResult =
-        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+    private val chatActivityResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
             orderProcessViewModel.clearUnreadMessagesCount()
         }
 
@@ -93,16 +92,23 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         super.onResume()
         initUpadteLocation()
 
-        registerReceiver(
-            orderProcessViewModel.refreshUnreadMessagesCountReceiver,
-            IntentFilter(MyCustomNotificationHandler.REFRESH_UNREAD_MESSAGES_COUNT_ACTION)
-        )
-
+        try {
+            registerReceiver(
+                orderProcessViewModel.refreshUnreadMessagesCountReceiver,
+                IntentFilter(MyCustomNotificationHandler.REFRESH_UNREAD_MESSAGES_COUNT_ACTION)
+            )
+        }catch (ex : Exception){
+            ex.printStackTrace()
+        }
     }
 
     override fun onPause() {
         super.onPause()
-        unregisterReceiver(orderProcessViewModel.refreshUnreadMessagesCountReceiver)
+        try {
+            unregisterReceiver(orderProcessViewModel.refreshUnreadMessagesCountReceiver)
+        }catch (ex : Exception) {
+            ex.printStackTrace()
+        }
     }
 
     private fun initUpadteLocation() {

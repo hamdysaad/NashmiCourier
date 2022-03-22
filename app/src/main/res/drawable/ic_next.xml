@@ -2,6 +2,7 @@
     android:width="7.904dp"
     android:height="14.635dp"
     android:viewportWidth="7.904"
+    android:autoMirrored="true"
     android:viewportHeight="14.635">
   <path
       android:fillColor="#FF000000"

@@ -3,7 +3,6 @@ package com.mnasat.nashmi.courier.presentation.invoiceorder.historyorderdetails
 import android.view.View
 import androidx.annotation.StringRes
 import base.shgardi.basestructure.presentation.rate.OrderType
-import base.shgardi.basestructure.presentation.rate.UnratedOrderModel
 
 data class HistoryOrderDetailsUiState(
     val order: OrderUiState? = null,
@@ -32,25 +31,26 @@ data class OrderUiState(
 
 data class StoreUiState(
     val name: String? = "",
+    @StringRes val nameRes: Int? = null,
     val image: String? = null,
     val rate: String = "",
     val isRealStore: Boolean = true
 ) {
     val imageVisibility
-        get() = if (isRealStore && image != null) View.VISIBLE else View.INVISIBLE
+        get() = if (isRealStore) View.VISIBLE else View.GONE
 
     val rateVisibility
-        get() = if (isRealStore) View.VISIBLE else View.INVISIBLE
+        get() = if (isRealStore) View.VISIBLE else View.GONE
 }
 
 data class UserUiState(
     val id: String = "",
     val name: String? = "",
     val image: String? = null,
+    val imageName: String? = null,//we using image name to pass it to unrated model as it expects image name not url.
     val rate: Float = 0F,
-    val isRated: Boolean = false,
+    val isRated: Boolean = false
 ) {
-
     val canRateUserVisibility
         get() = if (isRated) View.INVISIBLE else View.VISIBLE
 }

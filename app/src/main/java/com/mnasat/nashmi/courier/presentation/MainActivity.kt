@@ -165,8 +165,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         user = profilePref.getUserInfo()
-        val window = this.window
-        window.statusBarColor = ContextCompat.getColor(this, R.color.white)
         setContentView(R.layout.courier_activity_main)
 
         navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
@@ -504,19 +502,12 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             settingViewModel.changeServerLanguage(LanguageRequest(getAppLanguage()))
             settingViewModel.changeLanguageLiveData.observe(this, androidx.lifecycle.Observer {
                 when (it.status) {
-                    Status.SUCCESS -> {
+                    Status.LOADING -> {
+                    }
+
+                    else -> {
                         FCMManager.subscribeMainTopic()
                         restartApp(this)
-                    }
-                    ERROR -> {
-                        doToast(
-                            baseContext,
-                            getText(R.string.server_error).toString(),
-                            Toast.LENGTH_SHORT
-                        )
-                    }
-                    else -> {
-                        // TODO: 6/23/2021  add loading
                     }
                 }
 

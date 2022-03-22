@@ -28,10 +28,7 @@ class SuggestAndComplainRepo(private val apiService : ApiServices) {
     suspend fun sendComplain(complainsRequest: ComplainsRequest, responseListener: ResponseListener) {
         try {
             withTimeout(TIMEOUT) {
-                val result =
-                        ApiManager().networkInterface.complainsAsync(complainsRequest).await()
-
-
+                val result = ApiManager().networkInterface.complainsAsync(complainsRequest).await()
                 when {
                     result.code() == 200 -> responseListener.onSuccess(result)
                     result.code() == 500 || result.code() == 400 -> responseListener.onFailure()

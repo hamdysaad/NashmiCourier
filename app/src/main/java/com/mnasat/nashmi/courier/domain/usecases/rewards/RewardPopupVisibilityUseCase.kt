@@ -2,39 +2,54 @@ package com.mnasat.nashmi.courier.domain.usecases.rewards
 
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.utils.Timber
+import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItemDto
 import com.mnasat.nashmi.courier.domain.repositries.FinanceRepository
-import com.mnasat.nashmi.courier.presentation.models.rewards.CourierRewardItemUiState
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.runBlocking
 
 class RewardPopupVisibilityUseCase(
     private val financeRepository: FinanceRepository,
     val profile: ProfilePref
 ) {
 
-    var phone =""
-    init {
-         phone = profile.getUserInfo().id?:""
-    }
-   suspend fun invoke(reward: CourierRewardItemUiState?,dispatcher: CoroutineDispatcher = Dispatchers.Default): Boolean {
+    var phone = ""
 
+    suspend fun invoke(
+        reward: CourierRewardItemDto?,
+        dispatcher: CoroutineDispatcher = Dispatchers.Default
+    ): Boolean {
+
+        phone = profile.getUserInfo().phoneNumber ?: ""
         val rewardId = phone.plus(reward?.id).plus(reward?.status)
-       Timber.d("rewardId is $reward")
-       Timber.d("userId is $phone")
-        val existingRewards =
-            runBlocking(dispatcher) { financeRepository.retrieveSavedRewards().first() }.toMutableSet()
-       Timber.d("rewardlist  is $existingRewards")
-       Timber.d("isExists  ${existingRewards.contains(rewardId)}")
+        Timber.d("rewardId is $rewardId")
+        Timber.d("userId is $phone")
 
-       return if (existingRewards.contains(rewardId))
+        val existingRewards = withContext(CoroutineScope(dispatcher).coroutineContext) {
+            financeRepository.retrieveSavedRewards().first()
+        }.toMutableSet()
+
+        return if (existingRewards.contains(rewardId))
+        {
+            Timber.d("reward exists false")
             false
+        }
+
         else {
-             existingRewards.add(rewardId)
-            runBlocking(dispatcher) {financeRepository.savedRewards(existingRewards) }
+            existingRewards.add(rewardId)
+            withContext(CoroutineScope(dispatcher).coroutineContext){
+                financeRepository.savedRewards(existingRewards)
+            }
+            Timber.d("reward exists true")
+            Timber.d("rewardlist2  is $existingRewards")
             true
         }
     }
-
 }
+
+
+//        Timber.d("rewardlist  is $existingRewards")
+//        Timber.d("isExists  ${existingRewards.contains(rewardId)}")
+//
+//
+
+

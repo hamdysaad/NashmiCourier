@@ -78,7 +78,8 @@ interface ApiServices {
     @GET(ApiUrlsConstants.MY_ORDERS)
     fun getMyOrdersPagined(
         @Query("PageIndex") pageIndex: Int,
-        @Query("PageSize") pageSize: Int
+        @Query("PageSize") pageSize: Int,
+        @Query("IsHistory") IsHistory: Boolean,
     ): Deferred<Response<OrderHistoryDTO?>>
 
 
@@ -115,10 +116,6 @@ interface ApiServices {
 
     @GET("/location/api/1.1/SupportedLocation/AllPolygonsGeometry")
     fun getPolygonsGeometryAsync(): Deferred<Response<PolygonsResponse>>
-
-
-    @POST("/identity/api/2.0/Account/CheckSession")
-    fun checkSessionAsync(@Body request: CheckSessionRequest): Deferred<Response<GetCheckSessionResponse>>
 
 
     @GET("/nwallet/api/1/NWallet/TransactionsByYearMonth")
@@ -165,9 +162,6 @@ interface ApiServices {
     @POST("/complaint/api/1/ChatSupport/markasreaded")
     fun markAsReadAsync(@Body requestMessage: MarkMessageAsReadRequest): Deferred<Response<MarkMessageAsReadResponse>>
 
-
-    @POST(ApiUrlsConstants.CHECK_PHONE_NUMBER_WITH_PASSWORD)
-    fun checkPhoneNumberWithPasswordAsync(@Body request: CheckPhoneNumberWithPasswordModel): Deferred<BaseResponse<CheckPhoneNumberWithPasswordResponse>>
 
 
     @GET(ApiUrlsConstants.ORDERS_HIT_MAP)

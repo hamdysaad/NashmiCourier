@@ -32,25 +32,21 @@ class PendingActivityViewModel(val splashRepo: SplashScreenRepository) : ViewMod
     fun getDriverActivationState() {
         driverActivateResponse.postValue(Resource(status = Status.LOADING))
         viewModelScope.launch(Dispatchers.IO) {
-            val activateStatuesResponse = splashRepo.getDriverActivationStateAsync().await()
-            if (activateStatuesResponse.status.equals(STATUS_SUCCESS, true))
-                driverActivateResponse.postValue(
-                    Resource(
-                        status = Status.SUCCESS,
-                        data = activateStatuesResponse.response
+
+            try {
+                val activateStatuesResponse = splashRepo.getDriverActivationStateAsync().await()
+                if (activateStatuesResponse.status.equals(STATUS_SUCCESS, true))
+                    driverActivateResponse.postValue(
+                        Resource(
+                            status = Status.SUCCESS,
+                            data = activateStatuesResponse.response
+                        )
                     )
-                )
-
+            }catch (ex : Exception){
+                ex.printStackTrace()
+            }
         }
     }
 
-
-    suspend fun checkSession(): Response<GetCheckSessionResponse> {
-        val request = CheckSessionRequest()
-        request.refreshToken = auth.getRefreshToken() ?: ""
-        return withTimeout(TIMEOUT) {
-            ApiManager().networkInterface.checkSessionAsync(request).await()
-        }
-    }
 
 }

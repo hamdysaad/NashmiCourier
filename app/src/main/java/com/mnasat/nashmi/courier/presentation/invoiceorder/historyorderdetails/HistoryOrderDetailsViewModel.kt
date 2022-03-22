@@ -2,8 +2,10 @@ package com.mnasat.nashmi.courier.presentation.invoiceorder.historyorderdetails
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.data_layer.wrappers.resourceswrapper.ResourcesWrapper
+import base.shgardi.basestructure.presentation.rate.UnratedOrderModel
 import com.mnasat.nashmi.courier.domain.usecases.orders.historyOrder.GetHistoryOrderDetailsUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -36,6 +38,23 @@ class HistoryOrderDetailsViewModel(
                 }
             }
         }
+    }
+
+    fun prepareUnRatedOrderModel(): UnratedOrderModel {
+        val orderState = state.value
+        return UnratedOrderModel(
+            orderId = orderState.order!!.orderId,
+            orderNumber = orderState.order.orderNumber,
+            orderType = orderState.order.orderType,
+            raterUserType = UserType.DRIVER,
+            user = UnratedOrderModel.User(
+                id = orderState.order.user.id,
+                userType = UserType.USER,
+                raterUserType = UserType.DRIVER,
+                name = orderState.order.user.name ?: "",
+                image = orderState.order.user.imageName
+            )
+        )
     }
 
 }
