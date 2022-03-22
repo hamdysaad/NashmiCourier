@@ -34,6 +34,7 @@ class PremiumProgressFragment : CourierAppBaseAFragment<FragmentPremiumProgressB
         showDialogLoading()
         RunningShiftSingle.runningShiftLD.observe(this) {
             hideDialogLoading()
+            it ?: return@observe
             val uiState = it.toPremiumProgressUiState()
             binding.premiumProgress = uiState
             setPositionProgressValue(uiState.calcPercentage())

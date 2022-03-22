@@ -9,12 +9,12 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 
 object RunningShiftSingle {
 
-    val runningShiftLD = MutableLiveData<RunningShift>()
+    val runningShiftLD = MutableLiveData<RunningShift?>()
     val polygonLD = MutableLiveData<List<ShgardiLatLng>>()
 
     fun getActiveShifts(premiumProgramVM: PremiumProgramVM) {
         premiumProgramVM.getActiveShift {
-            runningShiftLD.postValue(it.first { it.isRunning == true })
+            runningShiftLD.postValue(it.firstOrNull { it.isRunning == true })
         }
     }
 
