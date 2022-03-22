@@ -137,6 +137,7 @@ open class CourierSignalRService(val app : App?) : SignalRService(), KoinCompone
             if (isConnected()) {
                 /*ON CONNECTION CLOSED*/
                 hubConnection?.onClosed {
+                    conntectingOpening = false
                     Timber.e("connection closed")
                     it?.printStackTrace()
                     Timber.e("Exception message  ${it?.message}")
