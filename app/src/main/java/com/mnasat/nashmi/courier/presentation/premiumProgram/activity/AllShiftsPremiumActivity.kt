@@ -24,7 +24,6 @@ class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPre
 
         callApi()
 
-        PremiumShiftNotification.push()
     }
 
     private fun callApi() {

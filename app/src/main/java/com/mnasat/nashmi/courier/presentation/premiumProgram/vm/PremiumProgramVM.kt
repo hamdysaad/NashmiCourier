@@ -198,6 +198,7 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
     fun getAllShifts() = repo.premiumShiftsList?.sortedByDescending { it.createdAt }
 
     fun isEnableAddBtn(): Boolean {
+        return true
         return getAllShifts()?.maxByOrNull {
             it.createdAt ?: ""
         }?.driverStatus == DriverShiftStatus.Reject.type
