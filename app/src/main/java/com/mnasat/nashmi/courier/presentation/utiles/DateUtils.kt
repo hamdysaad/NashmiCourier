@@ -363,10 +363,15 @@ object DateUtils {
     }
 
     fun convertTo24Format(inputTime: String?): String {
-        val displayFormat = SimpleDateFormat("HH:mm", Locale.ENGLISH)
-        val parseFormat = SimpleDateFormat("hh:mm a", Locale.ENGLISH)
-        val date = parseFormat.parse(inputTime)
-        return displayFormat.format(date)
+        try {
+            val displayFormat = SimpleDateFormat("HH:mm", Locale.ENGLISH)
+            val parseFormat = SimpleDateFormat("hh:mm a", Locale.ENGLISH)
+            val date = parseFormat.parse(inputTime)
+            return displayFormat.format(date)
+        }catch (e:java.lang.Exception){
+            return "05:00 PM"
+        }
+
     }
 
 

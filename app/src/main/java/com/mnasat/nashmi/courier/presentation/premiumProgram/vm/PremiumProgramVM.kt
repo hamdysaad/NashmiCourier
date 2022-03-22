@@ -186,7 +186,7 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
         }
     }
 
-    fun getActiveShift(callback: (PremiumProgressUiState?) -> Unit) {
+    fun getActiveShift(callback: (List<RunningShift>) -> Unit) {
         viewModelScope.launch {
             val res = repo.getActiveShifts()
             when (res.status) {
@@ -194,9 +194,7 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
                     if (res.data?.response != null) {
                         premiumProgressVisible.value = true
                         res.data?.response?.let {
-                            val runningShift = it.first { it.isRunning == true }
-                            callback.invoke(runningShift.toPremiumProgressUiState())
-                            RunningShiftSingle.runningShiftLD.postValue(runningShift)
+                            callback.invoke(it)
                         }
                     } else {
                         premiumProgressVisible.value = false
