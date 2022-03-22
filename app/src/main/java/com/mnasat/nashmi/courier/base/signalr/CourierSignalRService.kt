@@ -249,6 +249,7 @@ open class CourierSignalRService(val app : App?) : SignalRService(), KoinCompone
 
     override fun stopSocket() {
         Timber.e("stopSocket")
+        conntectingOpening = false
         super.stopSocket()
     }
 
