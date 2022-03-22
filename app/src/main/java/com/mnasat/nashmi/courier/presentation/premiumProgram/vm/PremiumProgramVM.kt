@@ -142,7 +142,10 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
             val res = repo.getZoneDetails()
             when (res.status) {
                 Status.SUCCESS -> {
-                    callback.invoke(res.data?.response ?: emptyList())
+                    res.data?.response?.let {
+                        callback.invoke(it)
+                        RunningShiftSingle.polygonLD.postValue(it.firstOrNull()?.polygon?.getPoints())
+                    }
                 }
                 Status.ERROR, Status.LOADING, Status.EMPTY -> {
                 }
@@ -198,6 +201,7 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
     fun getAllShifts() = repo.premiumShiftsList?.sortedByDescending { it.createdAt }
 
     fun isEnableAddBtn(): Boolean {
+        return true
         return getAllShifts()?.maxByOrNull {
             it.createdAt ?: ""
         }?.driverStatus == DriverShiftStatus.Reject.type

@@ -9,7 +9,7 @@ import com.mnasat.nashmi.courier.databinding.ActivityAllShiftsPremiumBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.adapter.AllShiftsPremiumAdapter
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumShiftUIState
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.ShiftsFilterDialog
-import com.mnasat.nashmi.courier.presentation.premiumProgram.toUIState
+import com.mnasat.nashmi.courier.presentation.premiumProgram.single.PremiumShiftNotification
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 
 class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPremiumBinding>() {
@@ -23,6 +23,7 @@ class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPre
         updateUI()
 
         callApi()
+
     }
 
     private fun callApi() {
