@@ -184,7 +184,7 @@ open class CourierSignalRService(val app : App?) : SignalRService(), KoinCompone
 
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                hubConnection?.invoke(event, parameters)
+                hubConnection!!.invoke(event, parameters)
                     ?.doOnComplete {
 
                         if (isObjectNotReference(socketError)) {
