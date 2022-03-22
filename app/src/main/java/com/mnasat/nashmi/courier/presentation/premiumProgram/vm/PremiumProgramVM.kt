@@ -9,6 +9,7 @@ import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ApplyShiftBody
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.CalculateShiftBody
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftSort
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftStatus
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.*
@@ -170,6 +171,32 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
                         res.data?.response?.let {
                             callback.invoke(it.toPremiumProgressUiState())
                             RunningShiftSingle.runningShiftLD.postValue(it)
+                        }
+                    } else {
+                        premiumProgressVisible.value = false
+                    }
+                }
+                Status.ERROR -> {
+                    errorMsgLD.postValue(res.dataLayerError)
+                    premiumProgressVisible.value = false
+                }
+                Status.LOADING, Status.EMPTY -> {
+                }
+            }
+        }
+    }
+
+    fun getActiveShift(callback: (PremiumProgressUiState?) -> Unit) {
+        viewModelScope.launch {
+            val res = repo.getActiveShifts()
+            when (res.status) {
+                Status.SUCCESS -> {
+                    if (res.data?.response != null) {
+                        premiumProgressVisible.value = true
+                        res.data?.response?.let {
+                            val runningShift = it.first { it.isRunning == true }
+                            callback.invoke(runningShift.toPremiumProgressUiState())
+                            RunningShiftSingle.runningShiftLD.postValue(runningShift)
                         }
                     } else {
                         premiumProgressVisible.value = false

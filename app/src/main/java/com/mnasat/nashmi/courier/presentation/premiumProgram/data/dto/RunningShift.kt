@@ -24,5 +24,7 @@ data class RunningShift(
     @SerializedName("zone")
     var zone: Name?,
     @SerializedName("zoneId")
-    var zoneId: Int?
+    var zoneId: Int?,
+    @SerializedName("isRunning")
+    var isRunning: Boolean?
 )

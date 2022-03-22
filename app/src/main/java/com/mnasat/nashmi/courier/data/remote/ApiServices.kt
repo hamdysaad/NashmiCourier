@@ -319,5 +319,8 @@ interface ApiServices {
     @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getRunningShift))
     fun getRunningShiftAsync(): Deferred<Response<GetRunningShiftResponse>>
 
+    @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.activeShifts))
+    fun getActiveShiftsAsync(): Deferred<Response<GetActiveShiftResponse>>
+
 
 }
