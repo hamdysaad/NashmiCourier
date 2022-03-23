@@ -5,6 +5,7 @@ import android.graphics.Point
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import androidx.core.view.isVisible
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentPremiumProgressBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
@@ -28,6 +29,9 @@ class PremiumProgressFragment : CourierAppBaseAFragment<FragmentPremiumProgressB
     private fun bindingUI() {
         binding.viewModel = vm
         binding.lifecycleOwner = this
+        vm.premiumProgressVisible.observe(this) {
+            binding.premiumProgramContainer.isVisible = true
+        }
     }
 
     private fun addObserver() {

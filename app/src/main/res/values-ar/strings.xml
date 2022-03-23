@@ -647,6 +647,7 @@
     <string name="newest_first">الأجدد</string>
     <string name="oldest_fisrt">الأقدم</string>
     <string name="undefined">غير محدد</string>
+    <string name="no_programs_to_show">ا توجد برامج لعرضها</string>
 
 
 </resources>

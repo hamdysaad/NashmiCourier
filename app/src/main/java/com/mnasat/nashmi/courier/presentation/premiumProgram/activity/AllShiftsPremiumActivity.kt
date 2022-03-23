@@ -3,6 +3,8 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import androidx.core.view.isVisible
+import androidx.lifecycle.MutableLiveData
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityAllShiftsPremiumBinding
@@ -14,6 +16,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 
 class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPremiumBinding>() {
     private var adapter: AllShiftsPremiumAdapter? = null
+    var emptyFilterShowing = MutableLiveData(false)
     var selectedFilter: Int? = null
     override val layoutRes: Int
         get() = R.layout.activity_all_shifts_premium
@@ -49,6 +52,7 @@ class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPre
         binding?.activity = this
         binding?.header?.activity = this
         binding?.vm = vm
+        binding?.lifecycleOwner = this
     }
 
     private fun initAdapter(items: List<PremiumShiftUIState>?) {
@@ -76,6 +80,7 @@ class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPre
             ShiftsFilterDialog(this, selectedFilter).showDialog {
                 selectedFilter = it
                 adapter?.filter(vm.filterAllShifts(selectedFilter))
+                emptyFilterShowing.value = vm.filterAllShifts(selectedFilter)?.isEmpty()!!
             }
         }
     }
