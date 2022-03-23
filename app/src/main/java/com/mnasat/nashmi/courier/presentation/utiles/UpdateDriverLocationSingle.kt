@@ -62,7 +62,7 @@ class UpdateDriverLocationSingle(
             }
         }
 
-        AssigningLog.e(requestParam)
+        //    AssigningLog.e(requestParam)
 
         courierSignalRService.invokeMethod(UPDATE_DRIVER_LOCATION, requestParam, {}, {})
 

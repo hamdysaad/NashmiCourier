@@ -11,4 +11,9 @@ object AssigningLog {
     fun e(any: Any?) {
         Log.e(tag, Gson().toJson(any) ?: "")
     }
+
+    @SuppressLint("LogNotTimber")
+    fun str(str: String?) {
+        Log.e(tag, str ?: "")
+    }
 }

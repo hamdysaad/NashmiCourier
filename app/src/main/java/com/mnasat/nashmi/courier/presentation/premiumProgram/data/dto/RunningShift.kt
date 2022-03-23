@@ -14,7 +14,7 @@ data class RunningShift(
     @SerializedName("shfitHour")
     var shfitHour: Int?,
     @SerializedName("timeFrom")
-    var timeFrom: String?,
+    var timeFrom: String? = "",
     @SerializedName("timeTo")
     var timeTo: String?,
     @SerializedName("totalAcceptedOrder")
