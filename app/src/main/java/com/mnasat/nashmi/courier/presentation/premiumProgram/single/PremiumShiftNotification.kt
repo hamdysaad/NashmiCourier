@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.premiumProgram.single
 
+import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
@@ -17,7 +18,12 @@ object PremiumShiftNotification {
         val builder = NotificationCompat.Builder(getContext(), CHANNEL_ID)
             .setSmallIcon(R.drawable.garantee_program)
             .setContentTitle("premium Shift")
+            .setDefaults(Notification.DEFAULT_SOUND and Notification.DEFAULT_VIBRATE and Notification.DEFAULT_LIGHTS)
             .setContentText(getBody())
+            .setAutoCancel(true)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(getBody()))
+            .setSmallIcon(R.mipmap.ic_launcher)
+            .setVibrate(longArrayOf(1000, 1000, 1000, 1000, 1000))
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
 
 
@@ -43,8 +49,8 @@ object PremiumShiftNotification {
     private fun getContext() = NashmiApplication.context
 
     private fun getBody() =
-        "There is an upcoming premium shift starting from"
+        "There is an upcoming premium shift starting from\n"
             .plus(RunningShiftSingle.getNextShift()?.timeFrom)
-            .plus("till")
+            .plus(" till ")
             .plus(RunningShiftSingle.getNextShift()?.timeTo)
 }

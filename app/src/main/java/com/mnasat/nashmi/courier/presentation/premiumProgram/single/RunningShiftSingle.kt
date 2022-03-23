@@ -7,7 +7,7 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShi
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 
 object RunningShiftSingle {
-    const val notificationDelay = 60
+    const val notificationDelay = 36
     val runningShiftLD = MutableLiveData<RunningShift?>()
     val polygonLD = MutableLiveData<List<ShgardiLatLng>>()
     var allActiveShifts: List<RunningShift> = emptyList()
