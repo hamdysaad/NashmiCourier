@@ -8,6 +8,8 @@ import android.os.Looper
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentPremiumProgressBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
+import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
+import com.mnasat.nashmi.courier.presentation.premiumProgram.toPremiumProgressUiState
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -30,12 +32,15 @@ class PremiumProgressFragment : CourierAppBaseAFragment<FragmentPremiumProgressB
 
     private fun addObserver() {
         showDialogLoading()
-        vm.getRunningShift {
+        RunningShiftSingle.runningShiftLD.observe(this) {
             hideDialogLoading()
-            binding.premiumProgress = it
-            setPositionProgressValue(it?.calcPercentage())
+            it ?: return@observe
+            val uiState = it.toPremiumProgressUiState()
+            vm.premiumProgressVisible.postValue(true)
+            binding.premiumProgress = uiState
+            setPositionProgressValue(uiState.calcPercentage())
             if (vm.isFirstShowTimer.value == true) {
-                vm.calcShiftProgressTimer(it?.getTimeTo24Format())
+                vm.calcShiftProgressTimer(uiState.getTimeTo24Format())
                 vm.isFirstShowTimer.value = false
             }
         }
