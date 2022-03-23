@@ -2,7 +2,6 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.single
 
 import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
-import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
@@ -28,19 +27,20 @@ object RunningShiftSingle {
     }
 
     private fun scheduleNextShifts() {
-        allActiveShifts.forEach {
+        getUpcomingShifts().forEach {
             ShiftScheduleWorker.schedule(getTimeToShiftStart(it))
         }
+    }
+
+    private fun getUpcomingShifts(): List<RunningShift> {
+        return allActiveShifts.filter { it.isUpcoming() }
+
     }
 
     private fun getTimeToShiftStart(shift: RunningShift): Long {
         val currentTime = DateUtils.getCurrentTime24()
         val startShift = DateUtils.convertTo24Format(shift.timeFrom)
-        val time = DateUtils.getDiffTowTimes(startShift, currentTime)
-        AssigningLog.str(currentTime)
-        AssigningLog.str(startShift)
-        AssigningLog.str(time.toString())
-        return time
+        return DateUtils.getDiffTowTimes(startShift, currentTime)
     }
 
 }
