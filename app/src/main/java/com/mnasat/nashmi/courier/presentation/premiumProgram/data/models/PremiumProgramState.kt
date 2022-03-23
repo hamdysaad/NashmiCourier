@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.data.models
 
 import android.content.Context
 import android.graphics.drawable.Drawable
+import android.view.View
 import androidx.core.content.ContextCompat
 import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat
 import com.mnasat.nashmi.courier.R
@@ -107,6 +108,10 @@ class PremiumProgramState {
     fun clearCity() {
         city = null
         clearZone()
+    }
+
+    fun getStaticMapImgVisibility(): Int {
+        return if (zone == null) View.GONE else View.VISIBLE
     }
 
     private fun getStarts() = guaranteeShifts.map { it.timeFrom }
