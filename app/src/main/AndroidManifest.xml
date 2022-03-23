@@ -94,7 +94,8 @@
         <activity
             android:name=".presentation.wallet.chargewallet.CourierChargeWalletActivity"
             android:launchMode="singleTask"
-            android:windowSoftInputMode="adjustResize">
+            android:windowSoftInputMode="adjustResize"
+            android:exported="true">
             <intent-filter>
                 <data android:scheme="@string/courierSchemaCallback" />
 
@@ -123,7 +124,8 @@
             android:name="org.apache.http.legacy"
             android:required="false" />
 
-        <activity android:name=".presentation.splash.SplashActivity">
+        <activity android:name=".presentation.splash.SplashActivity"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -206,7 +208,9 @@
         <activity android:name=".presentation.wallettransactions.TransactionDetailsActivity" />
         <activity android:name=".presentation.supportchat.SupportChatActivity" />
         <activity android:name=".presentation.authentications.ChangePasswordActivity" />
-        <activity android:name=".presentation.completeprofile.NewestCourierCompleteProfileActivity">
+        <activity android:name=".presentation.completeprofile.NewestCourierCompleteProfileActivity"
+            android:exported="false"
+            >
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
 
@@ -247,7 +251,9 @@
         <activity android:name=".presentation.premiumProgram.activity.TermsAndConditionsPremiumActivity" />
         <activity android:name=".presentation.premiumProgram.activity.VerifyGuaranteedActivity" />
 
-        <receiver android:name=".base.socket.recievers.BatteryReceiver">
+        <receiver
+            android:exported="true"
+            android:name=".base.socket.recievers.BatteryReceiver">
             <intent-filter>
                 <action android:name="android.intent.action.BATTERY_LOW" />
             </intent-filter>
