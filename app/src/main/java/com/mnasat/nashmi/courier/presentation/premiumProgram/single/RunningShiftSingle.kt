@@ -6,6 +6,8 @@ import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
+import java.text.SimpleDateFormat
+import java.util.*
 
 object RunningShiftSingle {
 
@@ -30,18 +32,22 @@ object RunningShiftSingle {
 
     private fun scheduleUpcomingShifts() {
         getUpcomingShifts().forEach {
-            ShiftScheduleWorker.schedule(it.getTimeToStart())
+            val time = it.getTimeToStart()
+            AssigningLog.str(time.toString())
+            ShiftScheduleWorker.schedule(time)
         }
     }
 
     fun getNextShift(): RunningShift? {
-        return getUpcomingShifts().minByOrNull { it.getTimeToStart() }
+        return getUpcomingShifts().minByOrNull { it.getStartTimeAsInt() }
     }
 
     private fun getUpcomingShifts(): List<RunningShift> {
         return allActiveShifts.filter { it.isUpcoming() }
 
     }
+
+
 
 
 }

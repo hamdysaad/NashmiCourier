@@ -5,6 +5,8 @@ import com.google.gson.annotations.SerializedName
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Name
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
+import java.text.SimpleDateFormat
+import java.util.*
 
 data class RunningShift(
     @SerializedName("city")
@@ -39,6 +41,30 @@ data class RunningShift(
     fun getTimeToStart(): Long {
         val currentTime = DateUtils.getCurrentTime24()
         val startShift = DateUtils.convertTo24Format(timeFrom)
-        return DateUtils.getDiffTowTimes(startShift, currentTime)
+        return getDiffTowTimes(startShift, currentTime)
+    }
+
+    private fun getDiffTowTimes(start: String?, end: String?): Long {
+        val timeStart = SimpleDateFormat("HH:mm", Locale.ENGLISH).parse(start)
+        val calendarStart = Calendar.getInstance()
+        calendarStart.time = timeStart
+        //calendarStart.add(Calendar.MINUTE, -30)
+
+
+        val timeEnd = SimpleDateFormat("HH:mm", Locale.ENGLISH).parse(end)
+        val calendarEnd = Calendar.getInstance()
+        calendarEnd.time = timeEnd
+        calendarEnd.add(Calendar.DATE, 1)
+
+
+
+        val diff = (calendarEnd.time).time - (calendarStart.time).time
+
+        return diff
+    }
+
+    fun getStartTimeAsInt(): Int {
+        return DateUtils.convertTo24Format(timeFrom).replace(":", "").toIntOrNull() ?: 0
+
     }
 }

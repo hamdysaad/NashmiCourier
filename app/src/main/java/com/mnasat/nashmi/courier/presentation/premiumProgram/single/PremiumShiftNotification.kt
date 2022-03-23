@@ -17,7 +17,7 @@ object PremiumShiftNotification {
         val builder = NotificationCompat.Builder(getContext(), CHANNEL_ID)
             .setSmallIcon(R.drawable.garantee_program)
             .setContentTitle("premium Shift")
-            .setContentText("your premium shift will start after 15 minute")
+            .setContentText(getBody())
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
 
 
@@ -41,4 +41,10 @@ object PremiumShiftNotification {
     }
 
     private fun getContext() = NashmiApplication.context
+
+    private fun getBody() =
+        "There is an upcoming premium shift starting from"
+            .plus(RunningShiftSingle.getNextShift()?.timeFrom)
+            .plus("till")
+            .plus(RunningShiftSingle.getNextShift()?.timeTo)
 }
