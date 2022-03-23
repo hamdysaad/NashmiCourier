@@ -15,6 +15,7 @@ import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.models.responses.GetGeneralConfigurationResponse
 import com.mnasat.nashmi.courier.presentation.home.main.NotificationsCountUiState
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 
@@ -69,13 +70,16 @@ class HomeViewModel(
                     errorMessage.postValue(response.toErrorMessage().toString())
                 }
             }
-
         }
     }
 
     fun loadUnreadNotificationsCount() {
         viewModelScope.launch {
-            unreadCountUseCase().collect {
+            unreadCountUseCase()
+                .catch {
+                    //ignore
+                }
+                .collect {
                 when (it.status) {
                     Status.SUCCESS -> {
                         it.data?.let { count ->

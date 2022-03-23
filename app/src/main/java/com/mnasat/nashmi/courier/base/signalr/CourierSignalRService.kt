@@ -23,6 +23,8 @@ import timber.log.Timber
 
 open class CourierSignalRService(val app : App?) : SignalRService(), KoinComponent {
 
+    override val tryCount: Int
+        get() = 5
 
     var conntectingOpening = false
     var onSocketErrorHandler: ((JsonObject) -> Unit)? = null
@@ -197,7 +199,7 @@ open class CourierSignalRService(val app : App?) : SignalRService(), KoinCompone
                             return@doOnComplete
                         }
 
-                        if (!isConnected() || isUnauthorized(socketError)) {
+                        if (isUnauthorized(socketError)) {
                             refreshToken(
                                 onSuccess = {
                                     CoroutineScope(Dispatchers.IO).launch {
@@ -243,8 +245,42 @@ open class CourierSignalRService(val app : App?) : SignalRService(), KoinCompone
 
     override fun onExceptionConnection(it: Exception?, count: Int, onError: (() -> Unit)?, onConnected: (() -> Unit)?) {
         Timber.e("onExceptionConnection count : $count")
-//        if (count > tryCount) return
-        super.onExceptionConnection(it, count, onError, onConnected)
+
+        try {
+            if (it?.message?.contains("401 Unauthorized") == true /*|| it?.message?.contains("transport") == true*/) {
+                Timber.e("401")
+                refreshToken(
+                    onSuccess = {
+                        CoroutineScope(Dispatchers.IO).launch {
+                            openSocket(
+                                count + 1,
+                                onError,
+                                onConnected
+                            )
+                        }
+                    },
+                    onFailed = {
+                        CoroutineScope(Dispatchers.IO).launch {
+                            openSocket(
+                                count + 1,
+                                onError,
+                                onConnected
+                            )
+                        }
+                    })
+            } else
+                CoroutineScope(Dispatchers.IO).launch {
+                    openSocket(
+                        count + 1,
+                        onError,
+                        onConnected
+                    )
+                }
+        }
+        catch (ex: java.lang.Exception) {
+            ex.printStackTrace()
+            CoroutineScope(Dispatchers.IO).launch { openSocket(count + 1, onError, onConnected) }
+        }
     }
 
     override fun stopSocket() {

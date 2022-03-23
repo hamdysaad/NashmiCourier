@@ -30,50 +30,12 @@ class MainFragmentRepo : BaseRepository() , KoinComponent{
 
 
 
-
-     fun getNewRunningOrdersLD(): LiveData<Resource<GetRunningOrdersResponse?>> {
-
-
-         return  object : NetworkBoundResource<GetRunningOrdersResponse? , GetRunningOrdersResponse?>(contextProviders){
-             override fun createCall(): LiveData<ApiResponse<GetRunningOrdersResponse?>> {
-                 return  ApiManager().networkInterface.getNewRunningOrdersLD()
-
-             }
-
-             override fun getResult(): GetRunningOrdersResponse? {
-                 return  itemsData
-             }
-
-             override fun saveCallResult(item: GetRunningOrdersResponse?) {
-                itemsData = item
-             }
-         }.asLiveData()
-    }
-
-
     suspend fun getNewRunningOrders(): Any {
         return callApi(call = {
             ApiManager().networkInterface.getNewRunningOrdersAsync().await()
         })
     }
 
-    suspend fun getNewRunningOrdersCount(): Int {
-
-        return when (val response = callApi(call = { ApiManager().networkInterface.getNewRunningOrdersAsync().await() })) {
-
-           is APICallResult.Success<*> -> {
-
-                val data = response.data
-                if( data is GetRunningOrdersResponse){
-                    data.response?.size ?: 0
-                }
-                else
-                    0
-            }
-
-            else -> 0
-        }
-    }
     suspend fun changeDriverStatus(request: ChangeDriverStatusModel): Any {
         return callApi(call = {
             ApiManager().networkInterface.postDriverStatusAsync(request).await()
