@@ -10,22 +10,22 @@ import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentHeatMapBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
-import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.ZoneDetail
+import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import kotlinx.android.synthetic.main.fragment_heat_map.*
-import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
+import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
-import java.util.*
 
 
 open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
 
-    val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
-
     private var ordersPoints = mutableMapOf<String, ShgardiLatLng>()
     private var map: IShgardiMap? = null
     private var currentLatLng: ShgardiLatLng? = null
+    private var zoneDetails: List<ZoneDetail>? = null
+    private val premiumProgramVM: PremiumProgramVM by viewModel()
 
     val orderDetailsViewModel by sharedViewModel<MapOrderDetailsViewModel>()
 
@@ -40,6 +40,27 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
         initMap()
         addListeners()
         addObservers()
+        getPremiumZone()
+    }
+
+    private fun getPremiumZone() {
+        premiumProgramVM.getZoneDetails {
+            zoneDetails = it
+            drawPremiumZone()
+        }
+    }
+
+    private fun drawPremiumZone() {
+        zoneDetails?.mapNotNull { it.polygon }?.forEach { polygon ->
+            PolygonFactory.getPolygonInstance(requireContext())
+                .drawPolygon(
+                    map ?: return,
+                    polygon.getPoints(),
+                    polygon.getStrokeColor(currentLatLng, requireContext()),
+                    polygon.getFillColor(currentLatLng, requireContext()),
+                    2f
+                )
+        }
     }
 
     private fun initMap() {
@@ -47,7 +68,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
             childFragmentManager.findFragmentById(R.id.fragmentMapHomeFragment) as? ShgardiMapFragment
         mapFragment?.getMapAsync(object : ShgardiOnMapReadyCallback {
             override fun onMapReady(iMyMap: IShgardiMap) {
-                if(isAdded.not()) return
+                if (isAdded.not()) return
 
                 map = iMyMap
                 map?.uiSettingsIsRotateGesturesEnabled = false
@@ -91,7 +112,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
         marker.title(title)
         marker.icon(icon, requireActivity())
         try {
-            map?.clear()
+            //   map?.clear()
             map?.addMarker(marker)
         } catch (e: Exception) {
         }
@@ -113,7 +134,10 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
 
     @SuppressLint("ClickableViewAccessibility")
     private fun addListeners() {
-        btn_detect_location.setOnClickListener { detectCurrentLocation() }
+        btn_detect_location.setOnClickListener {
+            detectCurrentLocation()
+            getPremiumZone()
+        }
     }
 
     private fun addObservers() {
@@ -126,9 +150,9 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
                     hideDialogLoading()
                     ordersPoints = nearestHeatPoints.data!!
                     addMarker(
-                            currentLatLng,
-                            getText(R.string.you).toString(),
-                            R.drawable.ic_shgardi_delivery
+                        currentLatLng,
+                        getText(R.string.you).toString(),
+                        R.drawable.ic_shgardi_delivery
                     )
                     drawHeatMap(ordersPoints)
                 }
@@ -136,8 +160,8 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
                     hideDialogLoading()
                     nearestHeatPoints.dataLayerError?.getMessage(context)?.let {
                         doToast(
-                                requireContext(),
-                                it
+                            requireContext(),
+                            it
                         )
                     }
                 }
@@ -161,7 +185,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
 
     private fun updateMap() {
         try {
-            map?.clear()
+            // map?.clear()
             base.shgardi.basestructure.utils.PolygonUtils.drawPolygonsGeometryMap(
                 requireContext(),
                 map ?: return,

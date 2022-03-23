@@ -18,8 +18,8 @@ android {
         applicationId "com.mnasat.nashmi.courier"
         minSdkVersion 21
         targetSdkVersion 30
-        versionCode  129
-        versionName  "2.93"
+        versionCode  30
+        versionName  "2.68"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         resConfigs "en", "ar"
@@ -302,7 +302,7 @@ dependencies {
     implementation 'com.jakewharton.timber:timber:4.7.1'
 
     //base
-    def coreModule = "com.github.Shgardi:ShgardiBase:v5.6.38"
+    def coreModule = "com.github.Shgardi:ShgardiBase:v5.6.39"
     implementation "$coreModule"
 
     //multidex
@@ -342,6 +342,10 @@ dependencies {
     implementation "androidx.datastore:datastore-preferences:1.0.0"
     implementation "androidx.datastore:datastore-core:1.0.0"
     implementation("androidx.datastore:datastore:1.0.0")
+
+    implementation "androidx.work:work-runtime-ktx:2.6.0"
+
+
 
 }
 

@@ -8,70 +8,76 @@ import kotlin.math.absoluteValue
 
 class GeneralConfig {
 
-    @SerializedName(alternate = ["CourierBalanceLimitToAcceptOrder"],value = "courierBalanceLimitToAcceptOrder")
+    @SerializedName(
+        alternate = ["CourierBalanceLimitToAcceptOrder"],
+        value = "courierBalanceLimitToAcceptOrder"
+    )
     var courierBalanceLimitToAcceptOrder: String? = null
 
-    @SerializedName(alternate = ["MaxAcceptDistance"],value = "maxAcceptDistance")
+    @SerializedName(alternate = ["MaxAcceptDistance"], value = "maxAcceptDistance")
     var maxAcceptDistance: Int = 0
 
-    @SerializedName(alternate = ["GroceryFee"],value = "groceryFee")
+    @SerializedName(alternate = ["GroceryFee"], value = "groceryFee")
     var groceryFee: Int = 0
 
-    @SerializedName(alternate = ["PharmacyFee"],value = "pharmacyFee")
+    @SerializedName(alternate = ["PharmacyFee"], value = "pharmacyFee")
     var pharmacyFee: Int = 0
 
-    @SerializedName(alternate = ["FemaleFee"],value = "femaleFee")
+    @SerializedName(alternate = ["FemaleFee"], value = "femaleFee")
     var femaleFee: Int = 0
 
-    @SerializedName(alternate = ["UnderMaintenance"],value = "underMaintenance")
+    @SerializedName(alternate = ["UnderMaintenance"], value = "underMaintenance")
     var underMaintenance: Boolean = false;
 
-    @SerializedName(alternate = ["ShowHomeCategories"],value = "showHomeCategories")
+    @SerializedName(alternate = ["ShowHomeCategories"], value = "showHomeCategories")
     var showHomeCategories: Boolean = false
 
-    @SerializedName(alternate = ["ShowAllAutoCompleteResult"],value = "showAllAutoCompleteResult")
+    @SerializedName(alternate = ["ShowAllAutoCompleteResult"], value = "showAllAutoCompleteResult")
     var showAllAutoCompleteResult: Boolean = false
 
-    @SerializedName(alternate = ["FemaleFeature"],value = "femaleFeature")
+    @SerializedName(alternate = ["FemaleFeature"], value = "femaleFeature")
     var femaleFeature: Boolean = false
 
-    @SerializedName(alternate = ["compensationFeature"],value = "CompensationFeature")
+    @SerializedName(alternate = ["compensationFeature"], value = "CompensationFeature")
     var compensationFeature: Boolean = false
 
 
-    @SerializedName(alternate = ["ComplainFeature"],value = "complainFeature")
+    @SerializedName(alternate = ["ComplainFeature"], value = "complainFeature")
     var complainFeature: Boolean = false
 
-    @SerializedName(alternate = ["ShowQuquePaymentMethod"],value = "showQuquePaymentMethod")
+    @SerializedName(alternate = ["ShowQuquePaymentMethod"], value = "showQuquePaymentMethod")
     var showPaymentType: Boolean = false
 
-    @SerializedName(alternate = ["useIntercomeChat"],value = "UseIntercomeChat")
+    @SerializedName(alternate = ["useIntercomeChat"], value = "UseIntercomeChat")
     var useIntercomeChat: Boolean = false
 
-    @SerializedName(alternate = ["ForceUpdateDriverProfile"],value = "forceUpdateDriverProfile")
+    @SerializedName(alternate = ["ForceUpdateDriverProfile"], value = "forceUpdateDriverProfile")
     var forceUpdateDriverProfile: Boolean = false
 
-    @SerializedName(alternate = ["CourierAppSlogan"],value = "courierAppSlogan")
+    @SerializedName(alternate = ["CourierAppSlogan"], value = "courierAppSlogan")
     var courierAppSlogan: String? = ""
 
-    @SerializedName(alternate = ["distanceRaneg"],value = "DistanceRaneg")
-    var distanceRange: Int? =  1000
+    @SerializedName(alternate = ["distanceRaneg"], value = "DistanceRaneg")
+    var distanceRange: Int? = 1000
 
-    @SerializedName(alternate = ["oneToOneTimerAcceptance"],value = "OneToOneTimerAcceptance")
-    var oneToOneTimerAcceptance: Int? =  0
+    @SerializedName(alternate = ["oneToOneTimerAcceptance"], value = "OneToOneTimerAcceptance")
+    var oneToOneTimerAcceptance: Int? = 0
 
-    @SerializedName(alternate = ["foodRestriction"],value = "FoodRestriction")
-    var foodRestriction: Boolean? =  false
-
-
-    @SerializedName(alternate = ["editDocuments"],value = "EditDocuments")
-    var editDocuments: Boolean? =  false
+    @SerializedName(alternate = ["foodRestriction"], value = "FoodRestriction")
+    var foodRestriction: Boolean? = false
 
 
-   /* @SerializedName("EnableOrderCancelationForUser")
-    var enableCancel: Boolean? =  false*/
+    @SerializedName(alternate = ["editDocuments"], value = "EditDocuments")
+    var editDocuments: Boolean? = false
 
-    @SerializedName(alternate = ["hotlineAppearance"],value = "HotlineAppearance")
+    @SerializedName(alternate = ["isPremiumProgramAvailable"], value = "IsPremiumProgramAvailable")
+    var isPremiumProgramAvailable: Boolean = true
+
+
+    /* @SerializedName("EnableOrderCancelationForUser")
+     var enableCancel: Boolean? =  false*/
+
+    @SerializedName(alternate = ["hotlineAppearance"], value = "HotlineAppearance")
     var hotlineAppearance: Boolean = true
 
     var isPouchEnabled: Boolean? = false
@@ -79,7 +85,7 @@ class GeneralConfig {
     var applyPouchUrlForm: String? = null
     var applyPouchUrlFormAr: String? = null
 
-    @SerializedName(alternate = ["orderCancellation"],value = "OrderCancellation")
+    @SerializedName(alternate = ["orderCancellation"], value = "OrderCancellation")
     var orderCancellation: Boolean? = true
 
     val slogan: String?
@@ -88,12 +94,12 @@ class GeneralConfig {
             object : TypeToken<LocalizedName>() {}.type
         ) as? LocalizedName)?.getConcatenatedString()
 
-    @SerializedName(alternate = ["SquareSecrets"],value = "squareSecrets")
+    @SerializedName(alternate = ["SquareSecrets"], value = "squareSecrets")
     var squareSecrets: List<SquareSecret> = mutableListOf()
 
 
-    fun getCourierBalanceLimitToAcceptOrder() : Float{
-        return  courierBalanceLimitToAcceptOrder?.toFloat()?:0f
+    fun getCourierBalanceLimitToAcceptOrder(): Float {
+        return courierBalanceLimitToAcceptOrder?.toFloat() ?: 0f
     }
 
     companion object {

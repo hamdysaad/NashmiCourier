@@ -2,7 +2,7 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.dialog
 
 import android.content.Context
 import com.mnasat.nashmi.courier.presentation.premiumProgram.adapter.GenericSelectionAdapter
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.BaseRegion
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.BaseRegion
 
 class DialogPremiumRegionSelection(context: Context) : BaseDialogSelection(context) {
 

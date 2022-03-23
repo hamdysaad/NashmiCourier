@@ -8,6 +8,18 @@ class SendDriverLocationModel(
     @Expose
     var orderId: String? = null,
 
+    @SerializedName("zoneId")
+    @Expose
+    var zoneId: Int? = null,
+
+    @SerializedName("isInGuaranteeShift")
+    @Expose
+    var isInGuaranteeShift: Boolean? = null,
+
+    @SerializedName("isInBoundingGeofencing")
+    @Expose
+    var isInBoundingGeofencing: Boolean? = null,
+
     @SerializedName("location")
     @Expose
     var location: LocationLatLng? = null

@@ -1,0 +1,156 @@
+package com.mnasat.nashmi.courier.presentation.premiumProgram.repo
+
+import base.shgardi.basestructure.data_layer.DataLayerFactory
+import base.shgardi.basestructure.data_layer.ErrorString
+import base.shgardi.basestructure.data_layer.Resource
+import com.mnasat.nashmi.courier.data.remote.ApiServices
+import com.mnasat.nashmi.courier.data.remote.BaseRepository
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.*
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.GuaranteeConfigurationResponse
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.GetGovernmentResponse
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumShiftUIState
+import com.mnasat.nashmi.courier.presentation.premiumProgram.toUIState
+import kotlin.coroutines.resume
+import kotlin.coroutines.suspendCoroutine
+
+class PremiumProgramRepo(val apiServices: ApiServices) : BaseRepository() {
+
+    var response: GuaranteeConfigurationResponse? = null
+    var premiumShiftsList: List<PremiumShiftUIState>? = emptyList()
+
+    suspend fun getGovernment(): Resource<GetGovernmentResponse> {
+        return suspendCoroutine { continuation ->
+            DataLayerFactory.withDeferred {
+                apiServices.getGovernmentsAsync()
+            }.addOnSuccess {
+                continuation.resume(Resource.success(it))
+            }.addOnError {
+                continuation.resume(Resource.error(it ?: ErrorString(null)))
+            }.run()
+        }
+    }
+
+    suspend fun getCities(governmentId: Int): Resource<GetCityResponse> {
+        return suspendCoroutine { continuation ->
+            DataLayerFactory.withDeferred {
+                apiServices.getCitiesAsync(governmentId)
+            }.addOnSuccess {
+                continuation.resume(Resource.success(it))
+            }.addOnError {
+                continuation.resume(Resource.error(it ?: ErrorString(null)))
+            }.run()
+        }
+    }
+
+    suspend fun getZones(cityId: Int): Resource<GetZonesResponse> {
+        return suspendCoroutine { continuation ->
+            DataLayerFactory.withDeferred {
+                apiServices.getZonesAsync(cityId)
+            }.addOnSuccess {
+                continuation.resume(Resource.success(it))
+            }.addOnError {
+                continuation.resume(Resource.error(it ?: ErrorString(null)))
+            }.run()
+        }
+    }
+
+    suspend fun getGetGuaranteeShifts(zoneId: Int): Resource<GetGuaranteeShiftResponse> {
+        return suspendCoroutine { continuation ->
+            DataLayerFactory.withDeferred {
+                apiServices.getGuaranteeShiftsAsync(zoneId)
+            }.addOnSuccess {
+                continuation.resume(Resource.success(it))
+            }.addOnError {
+                continuation.resume(Resource.error(it ?: ErrorString(null)))
+            }.run()
+        }
+    }
+
+    suspend fun applyGetGuaranteeShifts(body: ApplyShiftBody): Resource<ApplyShiftResponse> {
+        return suspendCoroutine { continuation ->
+            DataLayerFactory.withDeferred {
+                apiServices.applyGuaranteeShiftsAsync(body)
+            }.addOnSuccess {
+                continuation.resume(Resource.success(it))
+            }.addOnError {
+                continuation.resume(Resource.error(it ?: ErrorString(null)))
+            }.run()
+        }
+    }
+
+    suspend fun calculateShiftPrice(body: CalculateShiftBody): Resource<CalculateShiftResponse> {
+        return suspendCoroutine { continuation ->
+            DataLayerFactory.withDeferred {
+                apiServices.calculateShiftPriceAsync(body)
+            }.addOnSuccess {
+                continuation.resume(Resource.success(it))
+            }.addOnError {
+                continuation.resume(Resource.error(it ?: ErrorString(null)))
+            }.run()
+        }
+    }
+
+    suspend fun getGuaranteeConfiguration(): Resource<GuaranteeConfigurationResponse> {
+        return suspendCoroutine { continuation ->
+            DataLayerFactory.withDeferred {
+                apiServices.getGuaranteeConfiguration()
+            }.addOnSuccess {
+                response = it
+                continuation.resume(Resource.success(it))
+            }.addOnError {
+                continuation.resume(Resource.error(it ?: ErrorString(null)))
+            }.run()
+        }
+    }
+
+    suspend fun getPremiumShifts(): Resource<GetPremiumShiftsResponse> {
+        return suspendCoroutine { continuation ->
+            DataLayerFactory.withDeferred {
+                apiServices.getPremiumShiftsAsync()
+            }.addOnSuccess {
+                premiumShiftsList = it?.response?.map { shift ->
+                    shift.toUIState()
+                }
+                continuation.resume(Resource.success(it))
+            }.addOnError {
+                continuation.resume(Resource.error(it ?: ErrorString(null)))
+            }.run()
+        }
+    }
+
+    suspend fun getZoneDetails(): Resource<GetZoneDetailsResponse> {
+        return suspendCoroutine { continuation ->
+            DataLayerFactory.withDeferred {
+                apiServices.getZoneDetailsAsync()
+            }.addOnSuccess {
+                continuation.resume(Resource.success(it))
+            }.addOnError {
+                continuation.resume(Resource.error(it ?: ErrorString(null)))
+            }.run()
+        }
+    }
+
+    suspend fun getRunningShift(): Resource<GetRunningShiftResponse> {
+        return suspendCoroutine { continuation ->
+            DataLayerFactory.withDeferred {
+                apiServices.getRunningShiftAsync()
+            }.addOnSuccess {
+                continuation.resume(Resource.success(it))
+            }.addOnError {
+                continuation.resume(Resource.error(it ?: ErrorString(null)))
+            }.run()
+        }
+    }
+
+    suspend fun getActiveShifts(): Resource<GetActiveShiftResponse> {
+        return suspendCoroutine { continuation ->
+            DataLayerFactory.withDeferred {
+                apiServices.getActiveShiftsAsync()
+            }.addOnSuccess {
+                continuation.resume(Resource.success(it))
+            }.addOnError {
+                continuation.resume(Resource.error(it ?: ErrorString(null)))
+            }.run()
+        }
+    }
+}

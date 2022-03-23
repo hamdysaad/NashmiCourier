@@ -23,7 +23,7 @@ import com.mnasat.nashmi.courier.presentation.issueinvoice.IssueInvoiceViewModel
 import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
 import com.mnasat.nashmi.courier.presentation.orderdetails.OrderDetailsViewModel
 import com.mnasat.nashmi.courier.presentation.orders.orders_history.OrdersHistoryViewModel
-import com.mnasat.nashmi.courier.presentation.premiumProgram.PremiumProgramVM
+import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.reward.RewardViewModel
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivityViewModel

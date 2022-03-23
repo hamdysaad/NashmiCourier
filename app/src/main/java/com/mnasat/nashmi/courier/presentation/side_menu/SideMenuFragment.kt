@@ -16,6 +16,7 @@ import base.shgardi.basestructure.intercom.logoutFromIntercom
 import base.shgardi.basestructure.intercom.sendTokenToServer
 import base.shgardi.basestructure.intercom.startIntercom
 import base.shgardi.basestructure.presentation.reviews.UserReviewsActivity
+import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentSideMenuBinding
 import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
@@ -28,7 +29,9 @@ import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
 import com.mnasat.nashmi.courier.presentation.generalwebview.PouchActivity
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
-import com.mnasat.nashmi.courier.presentation.premiumProgram.apply.PremiumProgramApplyActivity
+import com.mnasat.nashmi.courier.presentation.premiumProgram.activity.AllShiftsPremiumActivity
+import com.mnasat.nashmi.courier.presentation.premiumProgram.activity.TermsAndConditionsPremiumActivity
+import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
@@ -53,6 +56,9 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
     //change lang
     private val settingViewModel: SettingViewModel by viewModel()
 
+    //premium shifts
+    private val premiumProgramVM: PremiumProgramVM by viewModel()
+
     override val layoutRes: Int
         get() = R.layout.fragment_side_menu
 
@@ -68,6 +74,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         initMenuItems()
         initProfile()
         badgeVisibility()
+        addObservers()
         setReviewsConfigurations()
     }
 
@@ -228,6 +235,16 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
     }
 
+    fun addObservers() {
+        premiumProgramVM.errorMsgLD.observe(this) { dataLayerError ->
+            hideDialogLoading()
+
+            dataLayerError?.getMessage(requireActivity())?.let { message ->
+                ToastUtils.showErrorToast(requireActivity(), message)
+            }
+        }
+    }
+
     private fun initMenuItems() {
 
         GeneralConfig.instance?.let { config ->
@@ -238,6 +255,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
                 sideContact.isVisible = config.hotlineAppearance
                 tvContact.isVisible = config.hotlineAppearance
+                clPremiumProgram.isVisible = config.isPremiumProgramAvailable
 
                 // shgardi pouch visibility
                 clPouch.isVisible = config.isPouchEnabled ?: false
@@ -274,11 +292,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         }
         // Premium Program
         binding.flFrag.clPremiumProgram.setOnClickListener {
-            if (NetworkingUtils.isNetworkConnected) {
-                PremiumProgramApplyActivity.start(requireContext())
-            } else {
-                startActivity(Intent(activity, NoInternetConnection::class.java))
-            }
+            AllShiftsPremiumActivity.start(requireContext())
         }
         // finance fragments
         binding.flFrag.clFinance.setOnClickListener {

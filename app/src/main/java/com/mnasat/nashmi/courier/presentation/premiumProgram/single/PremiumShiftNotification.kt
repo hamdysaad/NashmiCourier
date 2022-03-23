@@ -1,0 +1,44 @@
+package com.mnasat.nashmi.courier.presentation.premiumProgram.single
+
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.content.Context
+import android.os.Build
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.base.NashmiApplication
+
+object PremiumShiftNotification {
+    private const val CHANNEL_ID = "premiumShiftStart"
+    private const val notificationId = 377353232
+
+    fun push() {
+        val builder = NotificationCompat.Builder(getContext(), CHANNEL_ID)
+            .setSmallIcon(R.drawable.garantee_program)
+            .setContentTitle("premium Shift")
+            .setContentText("your premium shift will start after 15 minute")
+            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val name = "premiumShiftChannel"
+            val descriptionText = "premiumShiftDesc"
+            val importance = NotificationManager.IMPORTANCE_DEFAULT
+            val channel = NotificationChannel(CHANNEL_ID, name, importance).apply {
+                description = descriptionText
+            }
+
+            val notificationManager: NotificationManager =
+                getContext().getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            notificationManager.createNotificationChannel(channel)
+        }
+
+
+        with(NotificationManagerCompat.from(getContext())) {
+            notify(notificationId, builder.build())
+        }
+    }
+
+    private fun getContext() = NashmiApplication.context
+}
