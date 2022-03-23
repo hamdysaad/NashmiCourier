@@ -17,7 +17,7 @@ object PremiumShiftNotification {
     fun push() {
         val builder = NotificationCompat.Builder(getContext(), CHANNEL_ID)
             .setSmallIcon(R.drawable.garantee_program)
-            .setContentTitle("premium Shift")
+            .setContentTitle(getTitle())
             .setDefaults(Notification.DEFAULT_SOUND and Notification.DEFAULT_VIBRATE and Notification.DEFAULT_LIGHTS)
             .setContentText(getBody())
             .setAutoCancel(true)
@@ -46,11 +46,14 @@ object PremiumShiftNotification {
         }
     }
 
+    private fun getTitle() = getContext().getString(R.string.premium_program)
+
     private fun getContext() = NashmiApplication.context
 
     private fun getBody() =
-        "There is an upcoming premium shift starting from\n"
-            .plus(RunningShiftSingle.getNextShift()?.timeFrom)
-            .plus(" till ")
+        getContext().getString(R.string.there_is_an_upcoming_shift)
+            .plus(" ")
+            .plus(RunningShiftSingle.getNextShift()?.timeFrom).plus(" ")
+            .plus(getContext().getString(R.string.till)).plus(" ")
             .plus(RunningShiftSingle.getNextShift()?.timeTo)
 }
