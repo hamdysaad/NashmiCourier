@@ -38,33 +38,17 @@ data class RunningShift(
         return startShift ?: 0 > currentTime ?: 0
     }
 
-    fun getTimeToStart(): Long {
-        val currentTime = DateUtils.getCurrentTime24()
-        val startShift = DateUtils.convertTo24Format(timeFrom)
-        return getDiffTowTimes(startShift, currentTime)
-    }
-
-    private fun getDiffTowTimes(start: String?, end: String?): Long {
-        val timeStart = SimpleDateFormat("HH:mm", Locale.ENGLISH).parse(start)
-        val calendarStart = Calendar.getInstance()
-        calendarStart.time = timeStart
-        //calendarStart.add(Calendar.MINUTE, -30)
-
-
-        val timeEnd = SimpleDateFormat("HH:mm", Locale.ENGLISH).parse(end)
-        val calendarEnd = Calendar.getInstance()
-        calendarEnd.time = timeEnd
-        calendarEnd.add(Calendar.DATE, 1)
-
-
-
-        val diff = (calendarEnd.time).time - (calendarStart.time).time
-
-        return diff
-    }
-
     fun getStartTimeAsInt(): Int {
         return DateUtils.convertTo24Format(timeFrom).replace(":", "").toIntOrNull() ?: 0
-
     }
+
+    fun getTimeToStartInMinutes(): Long {
+        val currentTime = DateUtils.getCurrentTime24().split(":")
+        val startShift = DateUtils.convertTo24Format(timeFrom).split(":")
+        val numberOfHours = (startShift[0].toIntOrNull() ?: 0) - (currentTime[0].toIntOrNull() ?: 0)
+        val numberOfMinutes = 60 - (currentTime[1].toIntOrNull() ?: 0)
+        val totalMinutes = (numberOfHours - 1) * 60 + numberOfMinutes
+        return (totalMinutes).toLong()
+    }
+
 }

@@ -5,12 +5,9 @@ import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
-import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
-import java.text.SimpleDateFormat
-import java.util.*
 
 object RunningShiftSingle {
-
+    const val notificationDelay = 60
     val runningShiftLD = MutableLiveData<RunningShift?>()
     val polygonLD = MutableLiveData<List<ShgardiLatLng>>()
     var allActiveShifts: List<RunningShift> = emptyList()
@@ -32,8 +29,7 @@ object RunningShiftSingle {
 
     private fun scheduleUpcomingShifts() {
         getUpcomingShifts().forEach {
-            val time = it.getTimeToStart()
-            AssigningLog.str(time.toString())
+            val time = (it.getTimeToStartInMinutes() - notificationDelay) * 60 * 1000
             ShiftScheduleWorker.schedule(time)
         }
     }
@@ -46,8 +42,6 @@ object RunningShiftSingle {
         return allActiveShifts.filter { it.isUpcoming() }
 
     }
-
-
 
 
 }
