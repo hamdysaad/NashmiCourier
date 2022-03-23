@@ -2,7 +2,9 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto
 
 
 import com.google.gson.annotations.SerializedName
+import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Name
+import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
 
 data class RunningShift(
     @SerializedName("city")
@@ -27,4 +29,16 @@ data class RunningShift(
     var zoneId: Int?,
     @SerializedName("isRunning")
     var isRunning: Boolean?
-)
+) {
+    fun isUpcoming(): Boolean {
+        val currentTime = DateUtils.getCurrentTime24().replace(":", "").toIntOrNull()
+        val startShift = DateUtils.convertTo24Format(timeFrom).replace(":", "").toIntOrNull()
+        return startShift ?: 0 > currentTime ?: 0
+    }
+
+    fun getTimeToStart(): Long {
+        val currentTime = DateUtils.getCurrentTime24()
+        val startShift = DateUtils.convertTo24Format(timeFrom)
+        return DateUtils.getDiffTowTimes(startShift, currentTime)
+    }
+}

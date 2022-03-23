@@ -17,7 +17,8 @@ object RunningShiftSingle {
         premiumProgramVM.getActiveShift { activeShifts ->
             allActiveShifts = activeShifts
             notifyRunningShift()
-            scheduleNextShifts()
+            scheduleUpcomingShifts()
+            AssigningLog.e(getNextShift())
         }
     }
 
@@ -27,20 +28,20 @@ object RunningShiftSingle {
         }
     }
 
-    private fun scheduleNextShifts() {
-        allActiveShifts.forEach {
-            ShiftScheduleWorker.schedule(getTimeToShiftStart(it))
+    private fun scheduleUpcomingShifts() {
+        getUpcomingShifts().forEach {
+            ShiftScheduleWorker.schedule(it.getTimeToStart())
         }
     }
 
-    private fun getTimeToShiftStart(shift: RunningShift): Long {
-        val currentTime = DateUtils.getCurrentTime24()
-        val startShift = DateUtils.convertTo24Format(shift.timeFrom)
-        val time = DateUtils.getDiffTowTimes(startShift, currentTime)
-        AssigningLog.str(currentTime)
-        AssigningLog.str(startShift)
-        AssigningLog.str(time.toString())
-        return time
+    fun getNextShift(): RunningShift? {
+        return getUpcomingShifts().minByOrNull { it.getTimeToStart() }
     }
+
+    private fun getUpcomingShifts(): List<RunningShift> {
+        return allActiveShifts.filter { it.isUpcoming() }
+
+    }
+
 
 }
