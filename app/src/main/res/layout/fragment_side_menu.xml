@@ -91,12 +91,12 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 android:background="@drawable/bg_border_rounded"
                 app:riv_mutate_background="true"
-                android:src="@color/grey"
+                android:src="@drawable/ic_auth_pp_avatar"
                app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:imageUrl="@{sideMenuProfile.profileImageUrl}"
-                app:placeholder="@{@color/grey}"
-                app:error="@{@color/grey}"
+                app:placeholder="@{@drawable/ic_auth_pp_avatar}"
+                app:error="@{@drawable/ic_auth_pp_avatar}"
                 app:isProgress="@{false}"
                 android:layout_marginBottom="10dp"/>
 
