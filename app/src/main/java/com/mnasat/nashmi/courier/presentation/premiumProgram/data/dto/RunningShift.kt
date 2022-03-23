@@ -35,4 +35,10 @@ data class RunningShift(
         val startShift = DateUtils.convertTo24Format(timeFrom).replace(":", "").toIntOrNull()
         return startShift ?: 0 > currentTime ?: 0
     }
+
+    fun getTimeToStart(): Long {
+        val currentTime = DateUtils.getCurrentTime24()
+        val startShift = DateUtils.convertTo24Format(timeFrom)
+        return DateUtils.getDiffTowTimes(startShift, currentTime)
+    }
 }
