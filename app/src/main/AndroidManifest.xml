@@ -204,11 +204,20 @@
         <activity
             android:name=".presentation.tutorial.TutorialActivity"
             android:theme="@style/activityTheme" />
-        <activity android:name=".presentation.forceupdate.ForceUpdateActivity" />
-        <activity android:name=".presentation.wallettransactions.TransactionDetailsActivity" />
-        <activity android:name=".presentation.supportchat.SupportChatActivity" />
-        <activity android:name=".presentation.authentications.ChangePasswordActivity" />
-        <activity android:name=".presentation.completeprofile.NewestCourierCompleteProfileActivity"
+        <activity
+            android:exported = "true"
+            android:name=".presentation.forceupdate.ForceUpdateActivity" />
+        <activity
+            android:exported = "true"
+            android:name=".presentation.wallettransactions.TransactionDetailsActivity" />
+        <activity
+            android:exported = "true"
+            android:name=".presentation.supportchat.SupportChatActivity" />
+        <activity
+            android:exported = "true"
+            android:name=".presentation.authentications.ChangePasswordActivity" />
+        <activity
+            android:name=".presentation.completeprofile.NewestCourierCompleteProfileActivity"
             android:exported="false"
             >
             <intent-filter>
@@ -217,26 +226,79 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
-        <activity android:name=".presentation.authentications.login.CourierLoginWithPhoneActivity" />
-        <activity android:name=".presentation.authentications.CourierCreatePasswordActivity" />
-        <activity android:name=".presentation.authentications.forgetpassword.CourierForgetPasswordActivity" />
-        <activity android:name=".presentation.authentications.forgetpassword.CourierVerifyForgetPassword" />
-        <activity android:name=".clean.presentation.order_process.CancellationOrderActivity" />
+
         <activity
+            android:exported = "true"
+            android:name=".presentation.authentications.login.CourierLoginWithPhoneActivity" />
+
+        <activity
+            android:exported = "true"
+            android:name=".presentation.authentications.CourierCreatePasswordActivity" />
+
+        <activity
+            android:exported = "true"
+            android:name=".presentation.authentications.forgetpassword.CourierForgetPasswordActivity" />
+
+        <activity
+            android:exported = "true"
+            android:name=".presentation.authentications.forgetpassword.CourierVerifyForgetPassword" />
+
+        <activity
+            android:exported = "true"
+            android:name=".clean.presentation.order_process.CancellationOrderActivity" />
+
+        <activity
+            android:exported = "true"
             android:name=".presentation.authentications.login.CourierLoginWithPasswordActivity"
             android:windowSoftInputMode="adjustResize" />
-        <activity android:name=".presentation.base.CourierBaseLoginActivity" />
-        <activity android:name=".presentation.authentications.createaccount.CourierCreateAccountVerificationActivity" />
-        <activity android:name=".enhance_auth.auth.courierCompleteProfile.update_profile.NewestCourierUpdateProfileActivity" />
-        <activity android:name=".sms_login.StcChangePhoneActivity" />
-        <activity android:name=".sms_login.StcForgetPasswordActivity" />
-        <activity android:name=".sms_login.StcVerifyAccountActivity" />
-        <activity android:name=".sms_login.VerifyChangePhoneActivity" />
-        <activity android:name=".sms_login.final_change_phone.FinalChangePhoneActivity" />
-        <activity android:name=".clean.presentation.order_process.NewOrderProcessActivity" />
-        <activity android:name=".clean.presentation.complaint.ComplaintActivity" />
-        <activity android:name=".presentation.notifications.NotificationsActivity" />
-        <activity android:name=".presentation.authentications.login.HamdyCourierLoginWithPassword" >
+
+        <activity
+            android:exported = "true"
+            android:name=".presentation.base.CourierBaseLoginActivity" />
+
+        <activity
+            android:exported = "true"
+            android:name=".presentation.authentications.createaccount.CourierCreateAccountVerificationActivity" />
+
+        <activity
+            android:exported = "true"
+            android:name=".enhance_auth.auth.courierCompleteProfile.update_profile.NewestCourierUpdateProfileActivity" />
+
+        <activity
+            android:exported = "true"
+            android:name=".sms_login.StcChangePhoneActivity" />
+
+        <activity
+            android:exported = "true"
+            android:name=".sms_login.StcForgetPasswordActivity" />
+
+        <activity
+            android:exported = "true"
+            android:name=".sms_login.StcVerifyAccountActivity" />
+
+        <activity
+            android:exported = "true"
+            android:name=".sms_login.VerifyChangePhoneActivity" />
+
+        <activity
+            android:exported = "true"
+            android:name=".sms_login.final_change_phone.FinalChangePhoneActivity" />
+
+        <activity
+            android:exported = "true"
+            android:name=".clean.presentation.order_process.NewOrderProcessActivity" />
+
+        <activity
+            android:exported = "true"
+            android:name=".clean.presentation.complaint.ComplaintActivity" />
+
+        <activity
+            android:exported = "true"
+            android:name=".presentation.notifications.NotificationsActivity" />
+
+        <activity
+            android:exported = "true"
+            android:name=".presentation.authentications.login.HamdyCourierLoginWithPassword" >
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
 
@@ -244,12 +306,18 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".presentation.rate.rateuser.RateUserActivity"
-            android:theme="@style/Theme_AppCompat_Translucent"
-            />
+        <activity
+            android:exported = "true"
+            android:name=".presentation.rate.rateuser.RateUserActivity"
+            android:theme="@style/Theme_AppCompat_Translucent" />
 
-        <activity android:name=".presentation.premiumProgram.activity.TermsAndConditionsPremiumActivity" />
-        <activity android:name=".presentation.premiumProgram.activity.VerifyGuaranteedActivity" />
+        <activity
+            android:exported = "true"
+            android:name=".presentation.premiumProgram.activity.TermsAndConditionsPremiumActivity" />
+
+        <activity
+            android:exported = "true"
+            android:name=".presentation.premiumProgram.activity.VerifyGuaranteedActivity" />
 
         <receiver
             android:exported="true"
@@ -258,6 +326,7 @@
                 <action android:name="android.intent.action.BATTERY_LOW" />
             </intent-filter>
         </receiver> <!-- Define your service -->
+
         <service
             android:name=".base.signalr.connectivity.NetworkSchedulerService"
             android:exported="true"
@@ -272,6 +341,7 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+
     </application>
 
 </manifest>
