@@ -621,5 +621,6 @@ Ask the customer to confirm receiving the order</string>
     <string name="newest_first">Newest</string>
     <string name="oldest_fisrt">Oldest</string>
     <string name="undefined">undefined</string>
+    <string name="no_programs_to_show">No Programs to show</string>
 </resources>
 
