@@ -300,7 +300,8 @@ open class AcceptOrderFragment : BaseFragment() {
     }
 
     private fun setOrderItemsAdapters(orderModel: OrderModel?) {
-        if (orderModel?.isOrderFood() == true) {
+        orderModel ?: return
+        if (orderModel.isOrderFood()) {
             rvOrderItems?.adapter =
                 orderModel.orderItemWithAdditionsList?.let {
                     FinalOrderDetailsAdapter(
@@ -310,10 +311,9 @@ open class AcceptOrderFragment : BaseFragment() {
                 }
         } else {
             val orderDetailsAdapter = OrderDetailsAdapter(
-                orderModel?.items as ArrayList<OrderItemModel>,
+                (orderModel.items as? ArrayList<OrderItemModel>) ?: ArrayList(),
                 requireContext(),
-                orderType = orderModel.orderType
-                    ?: OrderType.NORMAL
+                orderType = orderModel.orderType ?: OrderType.NORMAL
             )
             rvOrderItems?.adapter = orderDetailsAdapter
         }

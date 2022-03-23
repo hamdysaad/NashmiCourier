@@ -228,6 +228,13 @@
         <activity android:name=".clean.presentation.order_process.NewOrderProcessActivity" />
         <activity android:name=".clean.presentation.complaint.ComplaintActivity" />
         <activity android:name=".presentation.notifications.NotificationsActivity" />
+        <activity android:name=".presentation.authentications.login.HamdyCourierLoginWithPassword" >
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
 
         <activity android:name=".presentation.rate.rateuser.RateUserActivity"
             android:theme="@style/Theme_AppCompat_Translucent"
