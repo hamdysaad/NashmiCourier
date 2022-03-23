@@ -33,6 +33,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:animateLayoutChanges="true"
             android:background="@color/white"
             android:orientation="vertical"
             android:padding="20dp">
@@ -67,14 +68,27 @@
                 app:color="@{uiState.getZoneColor(context)}"
                 app:title="@{uiState.getZoneName(context)}" />
 
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:layout_marginTop="10dp"
+                android:scaleType="centerCrop"
+                android:src="@drawable/bg_outrageous_orange_10"
+                android:visibility="@{uiState.getStaticMapImgVisibility()}"
+                app:error="@{null}"
+                app:imageUrl="@{uiState.zone.getStaticMapImg()}"
+                app:isProgress="@{false}"
+                app:placeholder="@{null}"
+                tools:visibility="gone" />
+
             <include
                 android:id="@+id/shifts"
                 layout="@layout/layout_premium_program_shifts"
                 android:layout_width="match_parent"
-                app:uiState="@{uiState}"
-                app:listener="@{listener}"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp" />
+                android:layout_marginTop="10dp"
+                app:listener="@{listener}"
+                app:uiState="@{uiState}" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -105,8 +119,8 @@
                 android:layout_marginTop="10dp"
                 android:background="@{uiState.getApplyBtnBG(context)}"
                 android:clickable="@{uiState.canApply()}"
-                android:onClick="@{(v)-> listener.onApply()}"
                 android:gravity="center"
+                android:onClick="@{(v)-> listener.onApply()}"
                 android:padding="10dp"
                 android:text="@string/apply_"
                 android:textColor="@color/white"
