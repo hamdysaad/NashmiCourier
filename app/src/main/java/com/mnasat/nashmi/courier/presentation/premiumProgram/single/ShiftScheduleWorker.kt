@@ -40,17 +40,20 @@ class ShiftScheduleWorker(
     companion object {
         private const val WORK_TAG: String = "workTag"
         fun schedule(initialDelay: Long) {
-            AssigningLog.str("schedule after ${initialDelay/1000} second")
+            AssigningLog.str("schedule after ${initialDelay / 1000} second")
             if (initialDelay < 0)
                 return
 
             val work =
                 OneTimeWorkRequestBuilder<ShiftScheduleWorker>()
-                    .setInitialDelay(initialDelay, TimeUnit.MILLISECONDS)
+                    .setInitialDelay(0, TimeUnit.MILLISECONDS)
                     .addTag(WORK_TAG)
                     .build()
 
-            WorkManager.getInstance(NashmiApplication.context).enqueue(work)
+            WorkManager.getInstance(NashmiApplication.context).apply {
+                cancelAllWork()
+                enqueue(work)
+            }
         }
     }
 
