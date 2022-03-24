@@ -82,6 +82,8 @@ import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
+import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
+import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.rate.CheckUnratedOrdersService
 import com.mnasat.nashmi.courier.presentation.rate.RateActivity
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
@@ -120,6 +122,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     val walletVM by viewModel<WalletVM>()
     val homeViewModel by viewModel<HomeViewModel>()
     val profileViewModel by viewModel<ProfileViewModel>()
+    private val premiumProgramVM: PremiumProgramVM by viewModel()
 
     private val runningOrderVM by viewModel<RunningOrderViewModel>()
     private val orderPanelVM by viewModel<OrderPanelViewModel>()
@@ -226,6 +229,11 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             }
 
         initCallUs()
+        callActivePremiumShifts()
+    }
+
+    private fun callActivePremiumShifts() {
+        RunningShiftSingle.getActiveShifts(premiumProgramVM)
     }
 
     override fun onStart() {
@@ -573,7 +581,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             requestLocationUpdate()
         }?.addOnSuccess {
             updateDriverLocationSingle.onDriverLocationChange(it)
-        }?.requestUpdateLocation(30 * 1000)
+        }?.requestUpdateLocation(10 * 1000)
     }
 
     private fun registerShowDialogRating(b: Boolean) {

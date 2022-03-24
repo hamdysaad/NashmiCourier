@@ -97,5 +97,7 @@ fun isLatLngEmptyOrNull(latLng: LatLng?): Boolean {
 fun isShgardiLatLngEmpty(latLng: ShgardiLatLng?): Boolean {
     return latLng == null || latLng.latitude == 0.0 || latLng.longitude == 0.0
 }
-
+fun Location.toShgardiLatLng(): ShgardiLatLng {
+    return ShgardiLatLng(this.latitude, this.longitude)
+}
 

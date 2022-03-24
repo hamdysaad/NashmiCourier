@@ -17,14 +17,15 @@ import com.mnasat.nashmi.courier.domain.models.compensation.questions.GetCompens
 import com.mnasat.nashmi.courier.domain.models.requests.*
 import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.presentation.models.FinalOrderDet
-import com.mnasat.nashmi.courier.presentation.premiumProgram.model.*
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.*
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.GuaranteeConfigurationResponse
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.GetGovernmentResponse
 import kotlinx.coroutines.Deferred
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
 import retrofit2.Call
 import retrofit2.Response
 import retrofit2.http.*
-import java.util.*
 
 interface ApiServices {
 
@@ -289,7 +290,7 @@ interface ApiServices {
 
 
     @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getGovernments))
-    fun getGovernmentsAsync(): Deferred<Response<GetGovernmentResponse>>
+    fun getGovernmentsAsync(@Query("countryId") countryId: Int=1): Deferred<Response<GetGovernmentResponse>>
 
     @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getCites))
     fun getCitiesAsync(@Query("governorateId") governorateId: Int): Deferred<Response<GetCityResponse>>
@@ -300,8 +301,26 @@ interface ApiServices {
     @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getGuaranteeShifts))
     fun getGuaranteeShiftsAsync(@Query("zoneId") zoneId: Int): Deferred<Response<GetGuaranteeShiftResponse>>
 
+    @POST(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.calculateShiftPrice))
+    fun calculateShiftPriceAsync(@Body body: CalculateShiftBody): Deferred<Response<CalculateShiftResponse>>
+
     @POST(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.applyShift))
     fun applyGuaranteeShiftsAsync(@Body body: ApplyShiftBody): Deferred<Response<ApplyShiftResponse>>
+
+    @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getGuaranteeConfiguration))
+    fun getGuaranteeConfiguration(): Deferred<Response<GuaranteeConfigurationResponse>>
+
+    @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getShifts))
+    fun getPremiumShiftsAsync(): Deferred<Response<GetPremiumShiftsResponse>>
+
+    @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getZoneDetails))
+    fun getZoneDetailsAsync(): Deferred<Response<GetZoneDetailsResponse>>
+
+    @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getRunningShift))
+    fun getRunningShiftAsync(): Deferred<Response<GetRunningShiftResponse>>
+
+    @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.activeShifts))
+    fun getActiveShiftsAsync(): Deferred<Response<GetActiveShiftResponse>>
 
 
 }

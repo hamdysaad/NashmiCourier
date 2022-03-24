@@ -59,13 +59,17 @@
         tools:replace="android:allowBackup,android:label"
         tools:targetApi="n">
         <activity
+            android:name=".presentation.premiumProgram.activity.AllShiftsPremiumActivity"
+            android:exported="false"
+            android:hardwareAccelerated="true" />
+        <activity
             android:name=".presentation.invoiceorder.historyorderdetails.HistoryOrderDetailsActivity"
             android:exported="false" />
         <activity
-            android:name=".presentation.premiumProgram.BasePremiumProgramActivity"
+            android:name=".presentation.premiumProgram.activity.BasePremiumProgramActivity"
             android:exported="false" />
         <activity
-            android:name=".presentation.premiumProgram.apply.PremiumProgramApplyActivity"
+            android:name=".presentation.premiumProgram.activity.PremiumProgramApplyActivity"
             android:exported="false" />
         <activity
             android:name=".presentation.generalwebview.PouchActivity"
@@ -229,6 +233,8 @@
         <activity android:name=".clean.presentation.order_process.NewOrderProcessActivity" />
         <activity android:name=".clean.presentation.complaint.ComplaintActivity" />
         <activity android:name=".presentation.notifications.NotificationsActivity" />
+        <activity android:name=".presentation.premiumProgram.activity.TermsAndConditionsPremiumActivity" />
+        <activity android:name=".presentation.premiumProgram.activity.VerifyGuaranteedActivity" />
 
         <receiver android:name=".base.socket.recievers.BatteryReceiver">
             <intent-filter>
