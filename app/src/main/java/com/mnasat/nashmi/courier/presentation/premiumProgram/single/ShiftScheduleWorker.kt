@@ -5,26 +5,45 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.Worker
 import androidx.work.WorkerParameters
+import com.google.gson.Gson
 import com.mnasat.nashmi.courier.base.NashmiApplication
+import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.launch
+import org.koin.core.KoinComponent
+import org.koin.core.inject
 import java.util.concurrent.TimeUnit
 
 
 class ShiftScheduleWorker(
     val context: Context,
-    workerParams: WorkerParameters
-) : Worker(context, workerParams) {
+    workerParams: WorkerParameters,
+) : Worker(context, workerParams), KoinComponent {
 
+    private val preferenceData by inject<RunningShiftDataSource>()
 
     override fun doWork(): Result {
-
-        PremiumShiftNotification.push()
-
+        AssigningLog.str("doWork()")
+        CoroutineScope(Dispatchers.IO).launch {
+            preferenceData.read().collect {
+                val runningShift = Gson().fromJson(it, RunningShift::class.java)
+                PremiumShiftNotification.withShift(runningShift).push()
+                AssigningLog.e(runningShift)
+            }
+        }
         return Result.success()
     }
 
     companion object {
         private const val WORK_TAG: String = "workTag"
         fun schedule(initialDelay: Long) {
+            AssigningLog.str("schedule after $initialDelay")
+            if (initialDelay < 0)
+                return
+
             val work =
                 OneTimeWorkRequestBuilder<ShiftScheduleWorker>()
                     .setInitialDelay(initialDelay, TimeUnit.MILLISECONDS)

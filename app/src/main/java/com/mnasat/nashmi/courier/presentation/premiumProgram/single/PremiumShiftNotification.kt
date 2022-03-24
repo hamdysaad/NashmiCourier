@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.premiumProgram.single
 
+import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
@@ -8,16 +9,29 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.NashmiApplication
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
 
 object PremiumShiftNotification {
     private const val CHANNEL_ID = "premiumShiftStart"
     private const val notificationId = 377353232
+    private var nextShift: RunningShift? = null
+
+    fun withShift(shift: RunningShift): PremiumShiftNotification {
+        nextShift = shift
+        return this
+    }
 
     fun push() {
+        nextShift ?: return
         val builder = NotificationCompat.Builder(getContext(), CHANNEL_ID)
             .setSmallIcon(R.drawable.garantee_program)
-            .setContentTitle("premium Shift")
-            .setContentText("your premium shift will start after 15 minute")
+            .setContentTitle(getTitle())
+            .setDefaults(Notification.DEFAULT_SOUND and Notification.DEFAULT_VIBRATE and Notification.DEFAULT_LIGHTS)
+            .setContentText(getBody())
+            .setAutoCancel(true)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(getBody()))
+            .setSmallIcon(R.mipmap.ic_launcher)
+            .setVibrate(longArrayOf(1000, 1000, 1000, 1000, 1000))
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
 
 
@@ -40,5 +54,14 @@ object PremiumShiftNotification {
         }
     }
 
+    private fun getTitle() = getContext().getString(R.string.premium_program)
+
     private fun getContext() = NashmiApplication.context
+
+    private fun getBody() =
+        getContext().getString(R.string.there_is_an_upcoming_shift)
+            .plus(" ")
+            .plus(nextShift?.timeFrom).plus(" ")
+            .plus(getContext().getString(R.string.till)).plus(" ")
+            .plus(nextShift?.timeTo)
 }
