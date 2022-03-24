@@ -5,21 +5,28 @@ import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
-import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
+import org.koin.core.KoinComponent
+import org.koin.core.inject
 
-object RunningShiftSingle {
-
+object RunningShiftSingle : KoinComponent {
+    const val notificationDelay = 38
     val runningShiftLD = MutableLiveData<RunningShift?>()
     val polygonLD = MutableLiveData<List<ShgardiLatLng>>()
     var allActiveShifts: List<RunningShift> = emptyList()
+    private val preferenceData by inject<RunningShiftDataSource>()
 
     fun getActiveShifts(premiumProgramVM: PremiumProgramVM) {
         premiumProgramVM.getActiveShift { activeShifts ->
             allActiveShifts = activeShifts
             notifyRunningShift()
-            scheduleUpcomingShifts()
-            AssigningLog.e(getNextShift())
+            scheduleNextShift()
+            saveNextShift()
         }
+    }
+
+    private fun saveNextShift() {
+        AssigningLog.e(getNextShift())
+        preferenceData.save(getNextShift())
     }
 
     private fun notifyRunningShift() {
@@ -28,14 +35,15 @@ object RunningShiftSingle {
         }
     }
 
-    private fun scheduleUpcomingShifts() {
-        getUpcomingShifts().forEach {
-            ShiftScheduleWorker.schedule(it.getTimeToStart())
+    private fun scheduleNextShift() {
+        getNextShift()?.let {
+            val time = (it.getTimeToStartInMinutes() - notificationDelay) * 60 * 1000
+            ShiftScheduleWorker.schedule(time)
         }
     }
 
-    fun getNextShift(): RunningShift? {
-        return getUpcomingShifts().minByOrNull { it.getTimeToStart() }
+    private fun getNextShift(): RunningShift? {
+        return getUpcomingShifts().minByOrNull { it.getStartTimeAsInt() }
     }
 
     private fun getUpcomingShifts(): List<RunningShift> {
