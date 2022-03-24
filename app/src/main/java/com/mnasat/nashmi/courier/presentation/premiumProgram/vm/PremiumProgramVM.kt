@@ -32,6 +32,7 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
     val premiumProgressVisible = _premiumProgressVisible
     val isFirstShowTimer = MutableLiveData(true)
 
+
     fun getGovernment(callback: (List<Government>) -> Unit) {
         viewModelScope.launch {
             val res = repo.getGovernment()
@@ -253,14 +254,21 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
                     ))
                 )
 
-                println("PremiumTimer : $hms")
+                println("PremiumTimerText : $hms")
+                println("PremiumTimerDigits : $millis")
                 _timerFlow.value = hms
 
+                if (hms == "00:00:00") {
+                    cancel()
+                    RunningShiftSingle.getActiveShifts(this@PremiumProgramVM)
+                    isFirstShowTimer.value = true
+                    println("PremiumTimer Time up")
+
+                }
             }
 
             override fun onFinish() {
                 _timerFlow.value = "Done"
-                println("PremiumTimer Time up")
             }
         }
         timer.start()
