@@ -28,7 +28,6 @@ import com.mnasat.nashmi.courier.presentation.generalwebview.PouchActivity
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.premiumProgram.activity.AllShiftsPremiumActivity
-import com.mnasat.nashmi.courier.presentation.premiumProgram.activity.TermsAndConditionsPremiumActivity
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
