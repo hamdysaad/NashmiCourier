@@ -1,15 +1,16 @@
 package com.mnasat.nashmi.courier.presentation.premiumProgram.single
 
-import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
+import android.media.RingtoneManager
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
+
 
 object PremiumShiftNotification {
     private const val CHANNEL_ID = "premiumShiftStart"
@@ -23,26 +24,24 @@ object PremiumShiftNotification {
 
     fun push() {
         nextShift ?: return
+
         val builder = NotificationCompat.Builder(getContext(), CHANNEL_ID)
             .setSmallIcon(R.drawable.garantee_program)
             .setContentTitle(getTitle())
-            .setDefaults(Notification.DEFAULT_SOUND and Notification.DEFAULT_VIBRATE and Notification.DEFAULT_LIGHTS)
             .setContentText(getBody())
             .setAutoCancel(true)
             .setStyle(NotificationCompat.BigTextStyle().bigText(getBody()))
             .setSmallIcon(R.mipmap.ic_launcher)
             .setVibrate(longArrayOf(1000, 1000, 1000, 1000, 1000))
-            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
-
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val name = "premiumShiftChannel"
-            val descriptionText = "premiumShiftDesc"
+            val name = getContext().getString(R.string.premium_program)
+            val descriptionText = getContext().getString(R.string.premium_program)
             val importance = NotificationManager.IMPORTANCE_DEFAULT
             val channel = NotificationChannel(CHANNEL_ID, name, importance).apply {
                 description = descriptionText
             }
-
             val notificationManager: NotificationManager =
                 getContext().getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             notificationManager.createNotificationChannel(channel)
@@ -52,6 +51,14 @@ object PremiumShiftNotification {
         with(NotificationManagerCompat.from(getContext())) {
             notify(notificationId, builder.build())
         }
+
+        playSound()
+    }
+
+    private fun playSound() {
+        val notification = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+        val r = RingtoneManager.getRingtone(getContext(), notification)
+        r.play()
     }
 
     private fun getTitle() = getContext().getString(R.string.premium_program)

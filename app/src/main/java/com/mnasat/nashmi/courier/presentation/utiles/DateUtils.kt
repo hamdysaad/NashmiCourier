@@ -368,7 +368,7 @@ object DateUtils {
             val parseFormat = SimpleDateFormat("hh:mm a", Locale.ENGLISH)
             val date = parseFormat.parse(inputTime)
             return displayFormat.format(date)
-        }catch (e:java.lang.Exception){
+        } catch (e: java.lang.Exception) {
             return "05:00 PM"
         }
 
@@ -395,5 +395,9 @@ object DateUtils {
         val df = SimpleDateFormat("HH:mm", Locale.ENGLISH)
         val currentTime = df.format(Calendar.getInstance().time)
         return currentTime
+    }
+
+    fun getCurrentTimeAsInt(): Int {
+        return getCurrentTime24().replace(":", "").toIntOrNull() ?: 0
     }
 }
