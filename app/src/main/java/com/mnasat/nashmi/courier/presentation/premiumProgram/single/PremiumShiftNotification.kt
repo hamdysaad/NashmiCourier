@@ -9,12 +9,20 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.NashmiApplication
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
 
 object PremiumShiftNotification {
     private const val CHANNEL_ID = "premiumShiftStart"
     private const val notificationId = 377353232
+    private var nextShift: RunningShift? = null
+
+    fun withShift(shift: RunningShift): PremiumShiftNotification {
+        nextShift = shift
+        return this
+    }
 
     fun push() {
+        nextShift ?: return
         val builder = NotificationCompat.Builder(getContext(), CHANNEL_ID)
             .setSmallIcon(R.drawable.garantee_program)
             .setContentTitle(getTitle())
@@ -53,7 +61,7 @@ object PremiumShiftNotification {
     private fun getBody() =
         getContext().getString(R.string.there_is_an_upcoming_shift)
             .plus(" ")
-            .plus(RunningShiftSingle.getNextShift()?.timeFrom).plus(" ")
+            .plus(nextShift?.timeFrom).plus(" ")
             .plus(getContext().getString(R.string.till)).plus(" ")
-            .plus(RunningShiftSingle.getNextShift()?.timeTo)
+            .plus(nextShift?.timeTo)
 }
