@@ -156,6 +156,7 @@
     <color name="light_coral">#57FD8087</color>
     <color name="seashell">#fff1ed</color>
     <color name="dimgray_4">#48707070</color>
+    <color name="dimmed_gray">#B9B2B2B2</color>
 
 </resources>
 

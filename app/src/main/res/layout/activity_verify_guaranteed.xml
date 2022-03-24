@@ -26,9 +26,9 @@
         <include
             android:id="@+id/header"
             layout="@layout/layout_premium_verify_guarantee_header"
-            app:activity="@{activity}"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            app:activity="@{activity}" />
 
         <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
@@ -47,26 +47,6 @@
                     android:layout_marginEnd="@dimen/_16sdp" />
 
                 <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnApplyDisabled"
-                    style="@style/Widget.MaterialComponents.Button"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/_16sdp"
-                    android:layout_marginTop="@dimen/_16sdp"
-                    android:layout_marginEnd="@dimen/_16sdp"
-                    android:enabled="false"
-                    android:paddingTop="@dimen/_10sdp"
-                    android:paddingBottom="@dimen/_10sdp"
-                    android:text="@string/sorry_you_not_meet_the_requirements"
-                    android:textAllCaps="false"
-                    android:textColor="@color/white"
-                    android:textSize="@dimen/_13sdp"
-                    android:theme="@style/Theme.MaterialComponents.Light.NoActionBar"
-                    android:visibility="@{activity.isMeetReuired == false? View.VISIBLE: View.GONE}"
-                    app:backgroundTint="@color/manatee_premium"
-                    app:cornerRadius="@dimen/_8sdp" />
-
-                <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnApply"
                     style="@style/Widget.MaterialComponents.Button"
                     android:layout_width="match_parent"
@@ -74,16 +54,15 @@
                     android:layout_marginStart="@dimen/_16sdp"
                     android:layout_marginTop="@dimen/_16sdp"
                     android:layout_marginEnd="@dimen/_16sdp"
+                    android:enabled="@{activity.isMeetReuired}"
                     android:onClick="@{(v) ->activity.next()}"
                     android:paddingTop="@dimen/_10sdp"
                     android:paddingBottom="@dimen/_10sdp"
-                    android:text="@string/apply_word"
+                    android:text="@{activity.isMeetReuired == true?@string/apply_word : @string/sorry_you_not_meet_the_requirements }"
                     android:textAllCaps="false"
                     android:textColor="@color/white"
-                    android:textSize="@dimen/_16sdp"
+                    android:textSize="16sp"
                     android:theme="@style/Theme.MaterialComponents.Light.NoActionBar"
-                    android:visibility="@{activity.isMeetReuired == true? View.VISIBLE: View.GONE}"
-                    app:backgroundTint="@color/outrageous_orange"
                     app:cornerRadius="@dimen/_8sdp" />
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>

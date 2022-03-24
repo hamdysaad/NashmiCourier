@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
@@ -11,9 +12,8 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.adapter.VerifyGuara
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.GuaranteeConfigurationResponse
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.GuaranteeConfigurationItem
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumTerms
-import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.ShiftsFilterDialog
 
-class VerifyGuaranteedActivity : BasePremiumProgramActivity<ActivityVerifyGuaranteedBinding>() {
+class  VerifyGuaranteedActivity : BasePremiumProgramActivity<ActivityVerifyGuaranteedBinding>() {
 
 
     private var response: GuaranteeConfigurationResponse? = null
@@ -38,7 +38,19 @@ class VerifyGuaranteedActivity : BasePremiumProgramActivity<ActivityVerifyGuaran
                 return@forEach
             }
         }
+
         showGuarantees(response?.guaranteeConfigurationItemList)
+
+        if (isMeetReuired)
+            binding?.btnApply?.backgroundTintList =
+                AppCompatResources.getColorStateList(
+                    this,
+                    R.color.outrageous_orange
+                ) else binding?.btnApply?.backgroundTintList =
+            AppCompatResources.getColorStateList(
+                this,
+                R.color.dimmed_gray
+            )
 
     }
 

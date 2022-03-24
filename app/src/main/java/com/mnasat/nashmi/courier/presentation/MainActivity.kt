@@ -233,7 +233,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     }
 
     private fun callActivePremiumShifts() {
-        RunningShiftSingle.getActiveShifts(premiumProgramVM)
+        RunningShiftSingle.getActiveShifts()
     }
 
     override fun onStart() {
@@ -1047,7 +1047,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         })
 
         AssigningSingle.newOrderLD.observe(this@MainActivity, Observer {
-            AssigningLog.e("newOrderLD"+" has order="+AssigningSingle.hasOrder(it))
+            AssigningLog.e("newOrderLD" + " has order=" + AssigningSingle.hasOrder(it))
 
             if (!AssigningSingle.hasOrder(it))
                 return@Observer
