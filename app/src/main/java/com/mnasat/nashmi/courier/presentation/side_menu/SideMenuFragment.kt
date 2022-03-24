@@ -6,10 +6,10 @@ import android.view.View
 import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.lifecycle.Observer
-import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
+import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.intercom.logoutFromIntercom
@@ -79,22 +79,22 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
 
     private fun setReviewsConfigurations() {
-       /* viewLifecycleOwner.lifecycleScope.launchWhenResumed {
-            val result = profileViewModel.getUserRateUiState()
+        /* viewLifecycleOwner.lifecycleScope.launchWhenResumed {
+             val result = profileViewModel.getUserRateUiState()
 
-            if (result.status == Status.SUCCESS && result.data != null) {
-                binding.flFrag.clReviews.isVisible = true
-                binding.flFrag.clReviews.setOnClickListener {
-                    UserReviewsActivity.start(requireContext())
-                }
-            } else {
-                //No error handling needed here
-                binding.flFrag.clReviews.isVisible = false
-            }
-        }*/
+             if (result.status == Status.SUCCESS && result.data != null) {
+                 binding.flFrag.clReviews.isVisible = true
+                 binding.flFrag.clReviews.setOnClickListener {
+                     UserReviewsActivity.start(requireContext())
+                 }
+             } else {
+                 //No error handling needed here
+                 binding.flFrag.clReviews.isVisible = false
+             }
+         }*/
 
         binding.flFrag.clReviews.setOnClickListener {
-            UserReviewsActivity.start(requireContext())
+            UserReviewsActivity.start(requireContext(), UserType.DRIVER)
         }
     }
 
