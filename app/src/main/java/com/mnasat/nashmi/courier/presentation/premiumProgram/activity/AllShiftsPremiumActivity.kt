@@ -3,6 +3,8 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import androidx.appcompat.content.res.AppCompatResources
+import androidx.core.view.ViewCompat.setBackgroundTintList
 import androidx.core.view.isVisible
 import androidx.lifecycle.MutableLiveData
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -53,6 +55,17 @@ class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPre
         binding?.header?.activity = this
         binding?.vm = vm
         binding?.lifecycleOwner = this
+
+        if (vm.isEnableAddBtn()) binding?.btnAdd?.backgroundTintList =
+            AppCompatResources.getColorStateList(
+                this,
+                R.color.outrageous_orange
+            ) else binding?.btnAdd?.backgroundTintList =
+            AppCompatResources.getColorStateList(
+                this,
+                R.color.dimmed_gray
+            )
+
     }
 
     private fun initAdapter(items: List<PremiumShiftUIState>?) {

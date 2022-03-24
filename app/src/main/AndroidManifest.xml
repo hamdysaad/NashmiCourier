@@ -233,7 +233,6 @@
         <activity android:name=".clean.presentation.order_process.NewOrderProcessActivity" />
         <activity android:name=".clean.presentation.complaint.ComplaintActivity" />
         <activity android:name=".presentation.notifications.NotificationsActivity" />
-        <activity android:name=".presentation.premiumProgram.activity.TermsAndConditionsPremiumActivity" />
         <activity android:name=".presentation.premiumProgram.activity.VerifyGuaranteedActivity" />
 
         <receiver android:name=".base.socket.recievers.BatteryReceiver">
