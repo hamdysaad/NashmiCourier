@@ -36,6 +36,7 @@ import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLogin
 import com.mnasat.nashmi.courier.presentation.models.FloatingButtonObserver
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivity
+import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
 import org.koin.core.inject
@@ -77,6 +78,13 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
                 sound = remoteMessage.sound
             )
         )
+
+        //premium shift
+        if (remoteMessage.data["notificationType"] == NotificationType.PREMIUM_SHIFT) {
+            sendNotification(context, remoteMessage, true)
+            RunningShiftSingle.getActiveShifts()
+            return
+        }
 
         //NEW ORDER
         if (remoteMessage.data["notificationType"] == NotificationType.NEW_ORDER) {

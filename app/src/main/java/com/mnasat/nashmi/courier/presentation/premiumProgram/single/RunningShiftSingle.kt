@@ -14,8 +14,9 @@ object RunningShiftSingle : KoinComponent {
     val polygonLD = MutableLiveData<List<ShgardiLatLng>>()
     var allActiveShifts: List<RunningShift> = emptyList()
     private val preferenceData by inject<RunningShiftDataSource>()
+    private val premiumProgramVM by inject<PremiumProgramVM>()
 
-    fun getActiveShifts(premiumProgramVM: PremiumProgramVM) {
+    fun getActiveShifts() {
         premiumProgramVM.getActiveShift { activeShifts ->
             allActiveShifts = activeShifts
             notifyRunningShift()
