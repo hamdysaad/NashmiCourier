@@ -2,11 +2,8 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto
 
 
 import com.google.gson.annotations.SerializedName
-import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Name
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
-import java.text.SimpleDateFormat
-import java.util.*
 
 data class RunningShift(
     @SerializedName("city")
@@ -33,22 +30,20 @@ data class RunningShift(
     var isRunning: Boolean?
 ) {
     fun isUpcoming(): Boolean {
-        val currentTime = DateUtils.getCurrentTime24().replace(":", "").toIntOrNull()
-        val startShift = DateUtils.convertTo24Format(timeFrom).replace(":", "").toIntOrNull()
-        return startShift ?: 0 > currentTime ?: 0
+        return getStartTimeAsInt() > DateUtils.getCurrentTimeAsInt()
     }
 
     fun getStartTimeAsInt(): Int {
         return DateUtils.convertTo24Format(timeFrom).replace(":", "").toIntOrNull() ?: 0
     }
 
-    fun getTimeToStartInMinutes(): Long {
+    fun getRemainingMinutesToShiftStarting(): Long {
         val currentTime = DateUtils.getCurrentTime24().split(":")
-        val startShift = DateUtils.convertTo24Format(timeFrom).split(":")
-        val numberOfHours = (startShift[0].toIntOrNull() ?: 0) - (currentTime[0].toIntOrNull() ?: 0)
-        val numberOfMinutes = 60 - (currentTime[1].toIntOrNull() ?: 0)
-        val totalMinutes = (numberOfHours - 1) * 60 + numberOfMinutes
-        return (totalMinutes).toLong()
+        val startShiftTime = DateUtils.convertTo24Format(timeFrom).split(":")
+        val remainingHours = (startShiftTime[0].toIntOrNull() ?: 0) - (currentTime[0].toIntOrNull() ?: 0)
+        val remainingMinutes = 60 - (currentTime[1].toIntOrNull() ?: 0)
+        val totalRemainingMinutes = (remainingHours - 1) * 60 + remainingMinutes
+        return (totalRemainingMinutes).toLong()
     }
 
 }

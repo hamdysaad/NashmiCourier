@@ -9,7 +9,7 @@ import org.koin.core.KoinComponent
 import org.koin.core.inject
 
 object RunningShiftSingle : KoinComponent {
-    private const val notificationDelayInMinutes = 10
+    private const val BEFORE_START_SHIFT_MINUTES = 10
     val runningShiftLD = MutableLiveData<RunningShift?>()
     val polygonLD = MutableLiveData<List<ShgardiLatLng>>()
     var allActiveShifts: List<RunningShift> = emptyList()
@@ -38,7 +38,7 @@ object RunningShiftSingle : KoinComponent {
 
     private fun scheduleNextShift() {
         getNextShift()?.let {
-            val time = (it.getTimeToStartInMinutes() - notificationDelayInMinutes) * 60 * 1000
+            val time = (it.getRemainingMinutesToShiftStarting() - BEFORE_START_SHIFT_MINUTES) * 60 * 1000
             ShiftScheduleWorker.schedule(time)
         }
     }
