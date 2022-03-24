@@ -61,8 +61,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
     ) {
         var remoteMessage = shgardiRemoteMessages
         super.handleNotification(context, remoteMessage)
-        Timber.e("onMessageReceived ${remoteMessage.data}")
-
+        AssigningLog.e(remoteMessage.data)
         NotificationsActivity.sendRefreshUnreadCountBroadCast(
             context,
             remoteMessage.getNotificationType()

@@ -46,7 +46,7 @@ class ShiftScheduleWorker(
 
             val work =
                 OneTimeWorkRequestBuilder<ShiftScheduleWorker>()
-                    .setInitialDelay(0, TimeUnit.MILLISECONDS)
+                    .setInitialDelay(initialDelay, TimeUnit.MILLISECONDS)
                     .addTag(WORK_TAG)
                     .build()
 
