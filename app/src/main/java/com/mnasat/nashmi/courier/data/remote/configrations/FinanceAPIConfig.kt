@@ -7,7 +7,6 @@ import base.shgardi.basestructure.data_layer.APIConfig
 import base.shgardi.basestructure.interfaces.NetworkErrorHandler
 import com.jakewharton.retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory
 import com.mnasat.nashmi.courier.data.apiservices.FinanceApiServices
-import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.data.remote.LimitApiInterceptor
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit

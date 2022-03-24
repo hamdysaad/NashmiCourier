@@ -52,7 +52,6 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
     private var currentLatLng: Location? = null
     private val runningOrderVM by sharedViewModel<RunningOrderViewModel>()
     private val orderPanelVM by sharedViewModel<OrderPanelViewModel>()
-    private val rewardViewModel by sharedViewModel<RewardViewModel>()
     private var queueUtils: ListItemsUtils? = null
     private lateinit var mAdapter: OrderPanelAdapter
     private var filterType = NEARBY
@@ -75,7 +74,6 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         initQueueAdapter()
 
         bindUI()
-        rewardViewModel.getRewardProgress()
 
     }
 
@@ -91,11 +89,8 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
 
     private fun initSwitchBtn() {
-
         orderPanelVM.statusLiveDate.observe(viewLifecycleOwner, Observer {
-
             it ?: return@Observer
-
             when (it.status) {
 
                 Status.SUCCESS -> {
@@ -262,39 +257,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
             orderPanelVM.refresh()
         }
 
-        lifecycleScope.launchWhenStarted {
-            rewardViewModel.rewardProgressFlowState.collect {
-                if (it.data != null) {
-                    bindRewardProgress(it.data)
-                    binding.rewardItem.mainContainer.visibility = View.VISIBLE
-                }
-            }
-        }
-    }
 
-    private fun bindRewardProgress(courierRewardItemUiState: CourierRewardItemUiState?) {
-        binding.rewardItem.rewardUiState = courierRewardItemUiState
-        binding.rewardItem.tvTitle.text = getString(courierRewardItemUiState?.rewardTitleText!!)
-        val segmentRewardAdapter = SegmentRewardAdapter()
-        courierRewardItemUiState.driverRewardSegments?.let { segmentRewardAdapter.updateData(it) }
-//        val layoutManager = GridLayoutManager(
-//            requireActivity(),
-//            courierRewardItemUiState.driverRewardSegments?.size?:1
-//        )
-        val layoutManager = LinearLayoutManager(
-            context,
-            LinearLayoutManager.HORIZONTAL, false
-        )
-        binding.rewardItem.mainContainer.rc_segment.layoutManager = layoutManager
-        binding.rewardItem.mainContainer.rc_segment.adapter = segmentRewardAdapter
-//        // check popup
-        if (courierRewardItemUiState.showAchievedRewardPopup == true) {
-            RewardCompleteDialog.showDialog(requireContext(), courierRewardItemUiState)
-        }
-        if (courierRewardItemUiState.showNewRewardPopup == true) {
-            RewardFoundDialog.showDialog(requireContext(), courierRewardItemUiState)
-           // courierRewardItemUiState.showNewRewardPopup = false
-        }
     }
 
     private fun hideSwipeToRefresh() {
@@ -366,10 +329,6 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
                 )
                 refresh()
             }
-        }
-
-        more_info.setOnClickListener {
-            findNavController().navigate(R.id.courierRewards)
         }
 
     }

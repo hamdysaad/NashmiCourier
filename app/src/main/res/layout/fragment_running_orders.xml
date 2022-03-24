@@ -46,7 +46,7 @@
                 android:id="@+id/horizontal_scroll"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-
+                android:scrollbars="none"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent">
@@ -69,9 +69,9 @@
                         app:layout_constraintHorizontal_bias="0.5"
                         app:layout_constraintStart_toStartOf="parent" />
 
-                    <include
+                    <androidx.fragment.app.FragmentContainerView
                         android:id="@+id/reward_item"
-                        layout="@layout/main_reward_item"
+                        android:name="com.mnasat.nashmi.courier.presentation.finance.MainRewardFragment"
                         android:layout_width="@dimen/_260sdp"
                         android:layout_height="@dimen/_119sdp"
                         android:layout_marginStart="8dp"
