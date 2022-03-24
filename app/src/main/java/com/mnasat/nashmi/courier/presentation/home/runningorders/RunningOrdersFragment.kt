@@ -44,7 +44,6 @@ class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBindi
 
 
     private val runningOrderViewModel by sharedViewModel<RunningOrderViewModel>()
-    private val rewardViewModel by sharedViewModel<RewardViewModel>()
 
     private lateinit var adapter: RunningOrdersAdapter
 
@@ -57,33 +56,6 @@ class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBindi
         initAdapter()
         addObservers()
         initSwipeToRefresh()
-        initClickListener()
-    }
-
-
-    private fun bindRewardProgress(courierRewardItemUiState: CourierRewardItemUiState) {
-        binding.rewardItem.rewardUiState = courierRewardItemUiState
-        binding.rewardItem.tvTitle.text = getString(courierRewardItemUiState.rewardTitleText!!)
-        val segmentRewardAdapter = SegmentRewardAdapter()
-        courierRewardItemUiState.driverRewardSegments?.let { segmentRewardAdapter.updateData(it) }
-//        val layoutManager = GridLayoutManager(
-//            requireActivity(),
-//            courierRewardItemUiState.driverRewardSegments?.size?:1
-//        )
-        val layoutManager = LinearLayoutManager(
-            context,
-            LinearLayoutManager.HORIZONTAL, false
-        )
-        binding.rewardItem.mainContainer.rc_segment.layoutManager = layoutManager
-        binding.rewardItem.mainContainer.rc_segment.adapter = segmentRewardAdapter
-
-    }
-
-
-    private fun initClickListener() {
-        more_info.setOnClickListener {
-            findNavController().navigate(R.id.courierRewards)
-        }
     }
 
     private fun initSwipeToRefresh() {
@@ -145,16 +117,6 @@ class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBindi
                 }
             }
         })
-
-        lifecycleScope.launchWhenStarted {
-            rewardViewModel.rewardProgressFlowState.collect {
-                if (it.data != null) {
-                    reward_item.isVisible = true
-                    bindRewardProgress(it.data!!)
-                }
-            }
-        }
-
     }
 
 
