@@ -19,12 +19,15 @@ class FaqViewModel(val repo: FAQRepository) : ViewModel() {
 
     fun faqData() {
         viewModelScope.launch(Dispatchers.Main) {
-            val response = repo.getFAQAsync().await()
-            if (response.status.equals("success", true))
-                faqListLivedata.postValue(repairDataToView(response.response))
-            else
-                message.postValue(response.message)
-
+            try {
+                val response = repo.getFAQAsync().await()
+                if (response.status.equals("success", true))
+                    faqListLivedata.postValue(repairDataToView(response.response))
+                else
+                    message.postValue(response.message)
+            } catch (ex: Exception) {
+                ex.printStackTrace()
+            }
         }
     }
 

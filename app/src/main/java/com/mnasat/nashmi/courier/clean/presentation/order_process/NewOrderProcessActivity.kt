@@ -13,9 +13,11 @@ import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
+import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.huawei.map_handler.IShgardiMap
 import base.shgardi.basestructure.huawei.map_handler.ShgardiMapFragment
 import base.shgardi.basestructure.huawei.map_handler.ShgardiOnMapReadyCallback
+import base.shgardi.basestructure.presentation.rate.UnratedOrderModel
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.DialogHandler
@@ -30,8 +32,7 @@ import com.mnasat.nashmi.courier.presentation.changedriverstatus.ChangeDriverSta
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.models.OrderType
-import com.mnasat.nashmi.courier.presentation.rate.RateActivity
-import com.mnasat.nashmi.courier.presentation.reward.RewardViewModel
+import com.mnasat.nashmi.courier.presentation.rate.rateuser.RateUserActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.fragment_accept_order.*
 import kotlinx.coroutines.flow.collectLatest
@@ -89,16 +90,23 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         super.onResume()
         initUpadteLocation()
 
-        registerReceiver(
-            orderProcessViewModel.refreshUnreadMessagesCountReceiver,
-            IntentFilter(MyCustomNotificationHandler.REFRESH_UNREAD_MESSAGES_COUNT_ACTION)
-        )
-
+        try {
+            registerReceiver(
+                orderProcessViewModel.refreshUnreadMessagesCountReceiver,
+                IntentFilter(MyCustomNotificationHandler.REFRESH_UNREAD_MESSAGES_COUNT_ACTION)
+            )
+        } catch (ex: Exception) {
+            ex.printStackTrace()
+        }
     }
 
     override fun onPause() {
         super.onPause()
-        unregisterReceiver(orderProcessViewModel.refreshUnreadMessagesCountReceiver)
+        try {
+            unregisterReceiver(orderProcessViewModel.refreshUnreadMessagesCountReceiver)
+        } catch (ex: Exception) {
+            ex.printStackTrace()
+        }
     }
 
     private fun initUpadteLocation() {
@@ -243,9 +251,34 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         hideDialogLoading()
         onBackPressed()
         updateDriverLocationSingle.setOrderId(null)
-        RateActivity.start(this, orderModel)
+        goToRateUserScreen()
         this.sendBroadcast(Intent(ORDER_FINISHED))
     }
+
+    private fun goToRateUserScreen() {
+        orderModel?.run {
+            //Here we created RateUserActivity as holder for RateOrderBottomSheet fragment, because this activity will be closed.
+            RateUserActivity.start(
+                this@NewOrderProcessActivity,
+                UnratedOrderModel(
+                    orderId = id ?: "",
+                    orderNumber = orderNumber ?: "",
+                    orderType = base.shgardi.basestructure.presentation.rate.OrderType.Type.fromType(
+                        orderType ?: 0
+                    ) ?: base.shgardi.basestructure.presentation.rate.OrderType.Type.FOOD,
+                    raterUserType = UserType.DRIVER,
+                    user = UnratedOrderModel.User(
+                        id = buyerInfo?.id ?: "",
+                        name = buyerInfo?.fullName ?: "",
+                        userType = UserType.USER,
+                        raterUserType = UserType.DRIVER,
+                        image = buyerInfo?.profilePictureUrl
+                    )
+                )
+            )
+        }
+    }
+
 
     private fun initMap() {
         val mapFragment =

@@ -490,7 +490,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
                 context,
                 0,
                 intent,
-                PendingIntent.FLAG_UPDATE_CURRENT/*Flag indicating that this PendingIntent can be used only once.*/
+                getPendingIntentFlag()
             )
         }
 
@@ -685,6 +685,16 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
         }
 
         return ""
+    }
+
+
+
+    private fun getPendingIntentFlag(): Int {
+        return when {
+            android.os.Build.VERSION.SDK_INT >= 31 -> PendingIntent.FLAG_IMMUTABLE
+            android.os.Build.VERSION.SDK_INT >= 23 -> PendingIntent.FLAG_UPDATE_CURRENT
+            else -> PendingIntent.FLAG_CANCEL_CURRENT
+        }
     }
 
 }

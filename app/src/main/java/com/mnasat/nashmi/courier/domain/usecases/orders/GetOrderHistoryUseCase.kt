@@ -5,6 +5,7 @@ import androidx.paging.PagingConfig
 import com.mnasat.nashmi.courier.data.orders.OrdersRepository
 import com.mnasat.nashmi.courier.domain.AbstractPagingSource
 import com.mnasat.nashmi.courier.presentation.orders.orders_history.ui_state.DataOrderHistoryItemUiState
+import com.mnasat.nashmi.courier.presentation.orders.orders_history.ui_state.DateOrderHistoryItemUiState
 import com.mnasat.nashmi.courier.presentation.orders.orders_history.ui_state.OrderHistoryItemUiState
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -39,8 +40,8 @@ class GetOrderHistoryUseCase(private val repoistory: OrdersRepository) {
                             ?.forEach {
 
                                 //Add Date item
-//                                it.key?.let { it1 -> DateOrderHistoryItemUiState(it1) }
-//                                    ?.let { it2 -> items.add(it2) }
+                                it.key?.let { it1 -> DateOrderHistoryItemUiState(it1) }
+                                    ?.let { it2 -> items.add(it2) }
 
                                 //add items
                                 items.addAll(it.value.map { DataOrderHistoryItemUiState(it) })

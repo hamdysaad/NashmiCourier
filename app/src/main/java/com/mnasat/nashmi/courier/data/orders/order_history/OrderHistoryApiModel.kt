@@ -48,7 +48,7 @@ class OrderHistoryApiModel {
 
     @SerializedName("buyerRateCourierValue")
     @Expose
-    var buyerRateCourierValue: String? = null
+    var buyerRateCourierValue: Float? = null
 
     @SerializedName("buyerRateOrder")
     @Expose

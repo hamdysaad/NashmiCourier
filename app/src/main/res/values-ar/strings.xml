@@ -171,6 +171,7 @@
     <string name="order_no_driver_found">لا يوجد سواق</string>
     <string name="order_cancelled_by_system">لا يوجد شقردى</string>
     <string name="order_cancelled_by_support">اغلق بواسطة الدعم الفني</string>
+    <string name="order_cancelled_by_partner">اغلق بواسطة المطعم</string>
     <string name="notes">ملاحظات</string>
     <string name="note">ملاحظة</string>
     <string name="delivery_value">قيمة التوصيل</string>
@@ -513,7 +514,7 @@
     <string name="ready_for_receive_orders">جاهز لاستقبال الطلبات</string>
     <string name="you_cant_receive_orders">لا يمكنك استقبال الطلبات</string>
     <string name="your_rate_sent">تم ارسال تقييمك بنجاح</string>
-    <string name="order_number_">رقم الطلب.#</string>
+    <string name="order_number__">رقم الطلب.#</string>
     <string name="rate_your_order_from">قيم طلبك من</string>
     <string name="enjoyed_your_order_please_let_us_know_how_your_experience_was_by_sharing_your_feedback"> أستمتع بطلبك أنقل لنا خبرتك بمشاركتنا رأيك</string>
     <string name="rate_shgardi_user">قيم العميل</string>
@@ -575,8 +576,8 @@
     <string name="welcome_reward">المكافأه الترحيبيه</string>
     <string name="daily_reward">مكافأه اليوم</string>
     <string name="reward_congratulations">تهانينا  \n سوف يتم تحويل مكافأتك في اسرع وقت </string>
-    <string name="expired">انتهت</string>
-    <string name="transferred">تم الارسال</string>
+    <string name="expired">منتهي الصلاحيه </string>
+    <string name="transferred">تم التحويل</string>
     <string name="achieved">سيتم التحويل بنهايه اليوم</string>
     <string name="valid_to"> صالحه حتى </string>
     <string name="completed_order">تم  \n %1$s / %2$s </string>
@@ -612,6 +613,7 @@
 
     <string name="unread_inbox_message_format">لديك %1$d رسالة جديدة</string>
     <string name="slash">/</string>
+    <string name="side_menu_label_reviews">الاراء</string>
     <string name="premium_program">البرنامج المميز</string>
     <string name="terms_and_conditions2">شروط واحكام</string>
     <string name="terms_and_conditions_content">نقدم للشركاء السائقين مجموعة متنوعة من العروض لزيادة دخلهم. حيث يمكنهم التقديم عن طريق التطبيق بخطوات سهلة.</string>
@@ -651,5 +653,10 @@
     <string name="there_is_an_upcoming_shift">هناك وردية مضمون قادمة تبدأ من</string>
     <string name="till">حتى</string>
 
+    <string name="label_rate_user">قيم العميل</string>
 
+    <string name="title_order_history_fragment">سجل الطلبات</string>
+    <string name="label_rate_now">قيم الأن</string>
+    <string name="the_video_not_available_now">هذا الفيديو غير متوفر الآن</string>
+    <string name="cant_apply_now">عذرا ، لا يمكن التقديم الآن</string>
 </resources>

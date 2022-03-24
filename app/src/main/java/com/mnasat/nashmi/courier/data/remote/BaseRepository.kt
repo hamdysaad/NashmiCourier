@@ -36,6 +36,7 @@ open class BaseRepository {
             }
 
         } catch (exception: Exception) {
+            exception.printStackTrace()
             return when (exception) {
                 is UnknownHostException -> APICallResult.Error(
                     unknownHostException

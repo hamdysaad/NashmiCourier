@@ -7,11 +7,7 @@ import kotlinx.coroutines.Job
 
 
 class AuthViewModel(val authRepository:AuthRepository ) : ViewModel() {
-    private var myJob: Job? = null
 
-    fun checkPhoneNumberWithPassword(request: CheckPhoneNumberWithPasswordModel) {
-        authRepository.checkPhoneNumberWithPasswordAsync(request)
-    }
 
 
 }

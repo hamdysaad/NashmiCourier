@@ -27,7 +27,7 @@
     <fragment
         android:id="@+id/myOrdersFragment"
         android:name="com.mnasat.nashmi.courier.presentation.orders.orders_history.MyOrdersFragment"
-        android:label="@string/my_orders"
+        android:label="@string/title_order_history_fragment"
         tools:layout="@layout/fragment_my_orders" />
 
 

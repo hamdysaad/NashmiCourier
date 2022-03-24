@@ -10,8 +10,6 @@ import org.koin.core.KoinComponent
 
 class AuthRepository(val apiServices: ApiServices) : KoinComponent {
 
-    fun checkPhoneNumberWithPasswordAsync(request: CheckPhoneNumberWithPasswordModel): Deferred<BaseResponse<CheckPhoneNumberWithPasswordResponse>> {
-        return apiServices.checkPhoneNumberWithPasswordAsync(request)
-    }
+
 
 }

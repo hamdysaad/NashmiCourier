@@ -23,6 +23,8 @@ data class CourierRewardItemDto(
     @SerializedName("policyTypeId") var policyTypeId: Int? = null,
     @SerializedName("status") var status: Int? = null,
     @SerializedName("validPeriod") var validPeriod: Int? = null,
+    @SerializedName("welcomedRewardStatus") var welcomedRewardStatus: Int? = null,
+    @SerializedName("welcomedRewardId") var welcomedRewardId: String? = null,
     @SerializedName("driverRewardSegments") var driverRewardSegments: List<RewardSegmentItem>? = null,
 )
 

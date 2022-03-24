@@ -17,9 +17,9 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="13dp"
         android:layout_marginEnd="13dp"
+        android:layoutDirection="locale"
         app:cardCornerRadius="10dp"
         app:cardElevation="4dp"
-        android:layoutDirection="locale"
         app:cardUseCompatPadding="true">
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -57,8 +57,8 @@
                 android:layout_marginEnd="6dp"
                 android:ellipsize="end"
                 android:maxLines="1"
+                android:text="@{dataUiState.orderNumber}"
                 android:textAlignment="viewStart"
-                android:text="@{dataUiState.id}"
                 android:textAppearance="@style/TextAppearance.AppCompat.Small"
                 android:textColor="@color/liver"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -156,15 +156,20 @@
                 app:layout_constraintTop_toBottomOf="@+id/tvPickUp"
                 tools:text="ماكدونالدز الرياض" />
 
-            <androidx.appcompat.widget.AppCompatImageView
+
+            <View
                 android:id="@+id/ic_line_dashed"
-                android:layout_width="wrap_content"
+                android:layout_width="@dimen/_2sdp"
                 android:layout_height="0dp"
-                android:background="@drawable/line_dash"
-                app:layout_constraintBottom_toTopOf="@id/tvDistination"
+                android:layout_marginVertical="@dimen/_2sdp"
+                android:layout_marginStart="@dimen/_2sdp"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/dashed_line"
+                app:layout_constraintBottom_toTopOf="@+id/imageView11"
                 app:layout_constraintEnd_toEndOf="@+id/imageView10"
                 app:layout_constraintStart_toStartOf="@id/imageView10"
                 app:layout_constraintTop_toBottomOf="@id/imageView10" />
+
 
             <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/imageView11"
@@ -237,32 +242,38 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    app:layout_constraintGuide_percent=".5" />
+                    app:layout_constraintGuide_percent="0.5013477" />
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/tvRecived"
-                    android:layout_width="0dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="2dp"
+                    android:layout_marginHorizontal="@dimen/_4sdp"
                     android:layout_marginTop="8dp"
-                    android:layout_marginEnd="10dp"
                     android:layout_marginBottom="8dp"
+                    android:gravity="center"
+                    android:drawablePadding="@dimen/_4sdp"
+                    android:drawableStart="@drawable/ic_cancel"
+                    android:maxLines="1"
                     android:text="@{dataUiState.orderStatusText(context)}"
                     android:textColor="@color/manatee"
+                    app:autoSizeTextType="uniform"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toStartOf="@id/guideline"
-                    app:layout_constraintStart_toEndOf="@id/ivStatusIcon"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:text="@string/order_cancelled_by_partner" />
 
-                <androidx.appcompat.widget.AppCompatImageView
+                <!--<androidx.appcompat.widget.AppCompatImageView
                     android:id="@+id/ivStatusIcon"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="25dp"
+                    tools:src="@drawable/ic_cancel"
                     app:layout_constraintBottom_toBottomOf="@id/tvRecived"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="@id/tvRecived" />
-
+-->
                 <View
                     android:id="@+id/v3"
                     android:layout_width="2dp"
@@ -293,7 +304,7 @@
                     android:id="@+id/your_rating_value"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@{dataUiState.buyerRate}"
+                    android:text="@{dataUiState.courierRate}"
                     android:textAppearance="@style/TextAppearance.AppCompat.Small"
                     android:textColor="@color/black"
                     tools:text="4.5" />
@@ -310,7 +321,8 @@
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@id/v3"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:visibility="visible" />
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/no_rate"
@@ -323,7 +335,8 @@
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@id/v3"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:visibility="gone" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 

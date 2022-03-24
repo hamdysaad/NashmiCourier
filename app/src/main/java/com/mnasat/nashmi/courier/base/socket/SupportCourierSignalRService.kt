@@ -11,7 +11,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.SOCKET_TAG
 import io.reactivex.subjects.PublishSubject
 import timber.log.Timber
 
-class SupportCourierSignalRService private constructor(app: App) : CourierSignalRService(app) {
+class SupportCourierSignalRService private constructor(app: App?) : CourierSignalRService(app) {
 
     val supportReceiveMessage by lazy { PublishSubject.create<JsonObject>() }
     val closedMessage by lazy { PublishSubject.create<JsonObject>() }

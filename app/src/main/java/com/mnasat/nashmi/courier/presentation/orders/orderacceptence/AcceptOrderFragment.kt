@@ -38,7 +38,7 @@ import kotlinx.android.synthetic.main.fragment_accept_order.*
 import kotlinx.android.synthetic.main.order_payment_info.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
-import java.util.*
+import kotlin.collections.ArrayList
 
 
 open class AcceptOrderFragment : BaseFragment() {
@@ -300,7 +300,8 @@ open class AcceptOrderFragment : BaseFragment() {
     }
 
     private fun setOrderItemsAdapters(orderModel: OrderModel?) {
-        if (orderModel?.isOrderFood() == true) {
+        orderModel ?: return
+        if (orderModel.isOrderFood()) {
             rvOrderItems?.adapter =
                 orderModel.orderItemWithAdditionsList?.let {
                     FinalOrderDetailsAdapter(
@@ -310,17 +311,16 @@ open class AcceptOrderFragment : BaseFragment() {
                 }
         } else {
             val orderDetailsAdapter = OrderDetailsAdapter(
-                orderModel?.items as ArrayList<OrderItemModel>,
+                (orderModel.items as? ArrayList<OrderItemModel>) ?: ArrayList(),
                 requireContext(),
-                orderType = orderModel.orderType
-                    ?: OrderType.NORMAL
+                orderType = orderModel.orderType ?: OrderType.NORMAL
             )
             rvOrderItems?.adapter = orderDetailsAdapter
         }
 
         if (!orderModel.extraItems.isNullOrEmpty()) {
             val extraStoreOrderDetailsAdapter = OrderDetailsAdapter(
-                orderModel.extraItems as ArrayList<OrderItemModel>, requireContext(),
+                (orderModel.extraItems as? ArrayList<OrderItemModel>) ?: ArrayList(), requireContext(),
                 orderType = orderModel.orderType ?: OrderType.NORMAL
             )
             rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter

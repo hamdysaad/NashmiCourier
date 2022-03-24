@@ -6,6 +6,7 @@ import android.view.View
 import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.lifecycle.Observer
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
@@ -14,6 +15,7 @@ import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.intercom.logoutFromIntercom
 import base.shgardi.basestructure.intercom.sendTokenToServer
 import base.shgardi.basestructure.intercom.startIntercom
+import base.shgardi.basestructure.presentation.reviews.UserReviewsActivity
 import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentSideMenuBinding
@@ -72,7 +74,28 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         initProfile()
         badgeVisibility()
         addObservers()
+        setReviewsConfigurations()
+    }
 
+
+    private fun setReviewsConfigurations() {
+       /* viewLifecycleOwner.lifecycleScope.launchWhenResumed {
+            val result = profileViewModel.getUserRateUiState()
+
+            if (result.status == Status.SUCCESS && result.data != null) {
+                binding.flFrag.clReviews.isVisible = true
+                binding.flFrag.clReviews.setOnClickListener {
+                    UserReviewsActivity.start(requireContext())
+                }
+            } else {
+                //No error handling needed here
+                binding.flFrag.clReviews.isVisible = false
+            }
+        }*/
+
+        binding.flFrag.clReviews.setOnClickListener {
+            UserReviewsActivity.start(requireContext())
+        }
     }
 
     private fun badgeVisibility() {
@@ -119,7 +142,6 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
                 Status.SUCCESS -> {
                     initIntercom(it.data)
                     courierInfo(it.data)
-
                 }
                 else -> {
                 }
@@ -235,7 +257,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
                 clPremiumProgram.isVisible = config.isPremiumProgramAvailable
 
                 // shgardi pouch visibility
-                clPouch.isVisible = config.isPouchEnabled
+                clPouch.isVisible = config.isPouchEnabled ?: false
             }
         }
 

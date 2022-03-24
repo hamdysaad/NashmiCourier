@@ -41,6 +41,9 @@ import base.shgardi.basestructure.data_layer.Status.LOADING
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.domain.entities.OtherSideLocation
 import base.shgardi.basestructure.image_url.imageIdentityURL
+import base.shgardi.basestructure.presentation.rate.OrderType
+import base.shgardi.basestructure.presentation.rate.RateOrderBottomSheetFragment
+import base.shgardi.basestructure.presentation.rate.UnratedOrderModel
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.PolygonUtils
 import base.shgardi.basestructure.wallet.WalletVM
@@ -85,7 +88,6 @@ import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetCon
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.rate.CheckUnratedOrdersService
-import com.mnasat.nashmi.courier.presentation.rate.RateActivity
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
@@ -165,8 +167,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         user = profilePref.getUserInfo()
-        val window = this.window
-        window.statusBarColor = ContextCompat.getColor(this, R.color.white)
         setContentView(R.layout.courier_activity_main)
 
         navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
@@ -509,19 +509,12 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             settingViewModel.changeServerLanguage(LanguageRequest(getAppLanguage()))
             settingViewModel.changeLanguageLiveData.observe(this, androidx.lifecycle.Observer {
                 when (it.status) {
-                    Status.SUCCESS -> {
+                    Status.LOADING -> {
+                    }
+
+                    else -> {
                         FCMManager.subscribeMainTopic()
                         restartApp(this)
-                    }
-                    ERROR -> {
-                        doToast(
-                            baseContext,
-                            getText(R.string.server_error).toString(),
-                            Toast.LENGTH_SHORT
-                        )
-                    }
-                    else -> {
-                        // TODO: 6/23/2021  add loading
                     }
                 }
 
@@ -834,8 +827,25 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     }
 
     fun showDialogRating(order: OrderModel?) {
-
-        RateActivity.start(this, order)
+        order?.run {
+            RateOrderBottomSheetFragment.show(
+                supportFragmentManager,
+                true,
+                UnratedOrderModel(
+                    orderId = id ?: "",
+                    orderNumber = orderNumber ?: "",
+                    orderType = OrderType.Type.fromType(orderType ?: 0) ?: OrderType.Type.FOOD,
+                    raterUserType = UserType.DRIVER,
+                    user = UnratedOrderModel.User(
+                        id = buyerInfo?.id ?: "",
+                        name = buyerInfo?.fullName ?: "",
+                        userType = UserType.USER,
+                        raterUserType = UserType.DRIVER,
+                        image = buyerInfo?.profilePictureUrl
+                    )
+                )
+            )
+        }
     }
 
     fun navigateToChat(order: RunningOrdersResponse) {

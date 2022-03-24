@@ -80,7 +80,7 @@ class GeneralConfig {
     @SerializedName(alternate = ["hotlineAppearance"], value = "HotlineAppearance")
     var hotlineAppearance: Boolean = true
 
-    var isPouchEnabled: Boolean = false
+    var isPouchEnabled: Boolean? = false
     var pouchVideoUrl: String? = null
     var applyPouchUrlForm: String? = null
     var applyPouchUrlFormAr: String? = null

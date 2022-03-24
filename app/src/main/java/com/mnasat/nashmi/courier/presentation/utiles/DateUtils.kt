@@ -15,7 +15,6 @@ import java.util.*
 
 object DateUtils {
 
-
     @SuppressLint("SimpleDateFormat")
     fun convertDateToDay(currentDate: String): String {
         var date = currentDate
@@ -82,19 +81,19 @@ object DateUtils {
     }
 
     // time only
-    fun String.toTime(): String {
+    fun String.toTime(withLocale: Locale = Locale.getDefault()): String {
         val splitDateArr = this.split("+")
-        return convertDateToHour(splitDateArr[0])
+        return convertDateToHour(splitDateArr[0], withLocale)
     }
 
     // 2022-02-03T00:00:00
-    fun convertDateToHour(currentDate: String): String {
+    fun convertDateToHour(currentDate: String, withLocale: Locale = Locale.getDefault()): String {
         var date = currentDate
         var spf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.getDefault())
         spf.timeZone = TimeZone.getTimeZone("UTC")
         val newDate = spf.parse(date)
 
-        spf = SimpleDateFormat("hh:mm", Locale.getDefault())
+        spf = SimpleDateFormat("hh:mm", withLocale)
         spf.timeZone = TimeZone.getDefault()
         date = spf.format(newDate)
         return date
@@ -368,7 +367,7 @@ object DateUtils {
             val parseFormat = SimpleDateFormat("hh:mm a", Locale.ENGLISH)
             val date = parseFormat.parse(inputTime)
             return displayFormat.format(date)
-        } catch (e: java.lang.Exception) {
+        }catch (e:java.lang.Exception){
             return "05:00 PM"
         }
 
@@ -396,6 +395,41 @@ object DateUtils {
         val currentTime = df.format(Calendar.getInstance().time)
         return currentTime
     }
+    //TODO to move next part to base module
+    const val SERVER_FORMAT = "yyyy-MM-dd'T'HH:mm:ss"
+    const val DATE_WITH_DASHES_FORMAT = "dd-MM-yyyy"
+    const val TIME_24_FORMAT = "HH:mm"
+    const val DATE_WITH_DASHES_AND_TIME_24_FORMAT = "dd-MM-yyyy HH:mm"
+    const val DATE_WITH_SPLASHED_FORMAT = "dd-MM-yyyy"
+
+
+    fun convertServerDateWithFormat(
+        serverDateStr: String,
+        format: SimpleDateFormat,
+        timeZone: TimeZone = TimeZone.getDefault(),
+        whenParserErrorReturn: String = ""
+    ): String {
+        return try {
+
+            val serverFormat = simpleDateFormat(SERVER_FORMAT)
+            serverFormat.timeZone = TimeZone.getTimeZone("UTC")
+
+            val parsedServerDate = serverFormat.parse(serverDateStr)
+
+            format.timeZone = timeZone
+
+            format.format(parsedServerDate!!)
+        } catch (e: Exception) {
+            e.printStackTrace()
+            whenParserErrorReturn
+        }
+
+    }
+
+    fun simpleDateFormat(format: String, locale: Locale = Locale.ENGLISH): SimpleDateFormat =
+        SimpleDateFormat(format, locale)
+
+
 
     fun getCurrentTimeAsInt(): Int {
         return getCurrentTime24().replace(":", "").toIntOrNull() ?: 0
