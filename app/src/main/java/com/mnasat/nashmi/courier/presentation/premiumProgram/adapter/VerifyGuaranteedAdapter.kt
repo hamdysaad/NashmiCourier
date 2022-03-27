@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
 import androidx.recyclerview.widget.RecyclerView
+import base.shgardi.basestructure.utils.Timber
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ItemPremiumProgramBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.GuaranteeConfigurationItem
@@ -34,6 +35,7 @@ class VerifyGuaranteedAdapter(
 
         viewHolder.binding.apply {
             item = items?.get(position)
+            Timber.d("ImagePremIcon ${item?.getIcon()}")
         }
     }
 

@@ -4,7 +4,7 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.data.models
 import android.content.Context
 import android.graphics.drawable.Drawable
 import androidx.core.content.ContextCompat
-import base.shgardi.basestructure.image_url.imageIdentityURL
+import base.shgardi.basestructure.image_url.imageLogisticsUrl
 import com.google.gson.annotations.SerializedName
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.GuaranteeConfigurationType
@@ -14,19 +14,19 @@ data class GuaranteeConfigurationItem(
     var description: Description?,
     @SerializedName("guaranteeConfigurationType")
     var guaranteeConfigurationType: Int?,
-    @SerializedName("iconUrl")
-    var iconUrl: String?,
     @SerializedName("id")
     var id: Int?,
     @SerializedName("meetRequired")
     var meetRequired: Boolean?,
     @SerializedName("name")
     var name: Name?,
+    @SerializedName("image")
+    var image: Name?,
     @SerializedName("value")
     var value: String?
 ) {
 
-    fun getIcon() = imageIdentityURL.plus(iconUrl)
+    fun getIcon() = imageLogisticsUrl.plus(image?.getLocalizedName())
 
     fun getPlaceHolder(context: Context): Drawable? =
         when (guaranteeConfigurationType) {
