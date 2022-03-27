@@ -13,11 +13,9 @@ class PremiumProgressUiState {
     var acceptedOrders: Int? = 5
     var percentageAcceptedOrder: Double? = 40.0
 
-    fun getPercentageString() = if (totalOrders == 0) "0%"
-    else totalOrders?.let { (acceptedOrders?.times(100))?.div(it) }.toString().plus("%")
+    fun getPercentageString() = percentageAcceptedOrder?.toInt().toString().plus("%")
 
-    fun calcPercentage() = if (totalOrders == 0) 0
-    else totalOrders?.let { (acceptedOrders?.times(100))?.div(it) }
+    fun calcPercentage() = percentageAcceptedOrder?.toInt()
 
     fun getTotalOrdersString() = "/".plus(totalOrders)
 
