@@ -19,10 +19,12 @@
         <entry key="..\:/Users/PC/StudioProjects/Nashmi-courier-android/app/src/main/res/layout/layout_order_controllers.xml" value="0.264" />
         <entry key="..\:/Users/PC/StudioProjects/Nashmi-courier-android/app/src/main/res/layout/layout_order_help.xml" value="0.16847826086956522" />
         <entry key="..\:/Users/PC/StudioProjects/Nashmi-courier-android/app/src/main/res/layout/order_user_info.xml" value="0.2296875" />
-        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/activity_all_shifts_premium.xml" value="0.21203703703703702" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/activity_all_shifts_premium.xml" value="0.1" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/activity_premium_program_apply.xml" value="0.15" />
-        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/activity_verify_guaranteed.xml" value="0.15" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/activity_verify_guaranteed.xml" value="0.1" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/courier_activity_main.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/dialog_premium_region_selection.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/dialog_premium_terms.xml" value="0.2421875" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/fragment_heat_map.xml" value="0.2421875" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/fragment_order_panel.xml" value="0.2421875" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/fragment_premium_progress.xml" value="0.23846153846153847" />
