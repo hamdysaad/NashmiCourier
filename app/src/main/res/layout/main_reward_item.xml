@@ -13,7 +13,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/main_container"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="@dimen/_119sdp"
         android:background="@drawable/top_cornered_white"
         android:paddingStart="10dp"
         android:paddingTop="5dp"

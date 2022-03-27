@@ -50,7 +50,7 @@ class GetCourierRewardProgressUseCase(
             status = 1
         )
 
-        val list = mutableListOf(rewardSegmentUiState, rewardSegmentUiState, rewardSegmentUiState, rewardSegmentUiState)
+        val list = mutableListOf(rewardSegmentUiState, rewardSegmentUiState, rewardSegmentUiState, rewardSegmentUiState, rewardSegmentUiState, rewardSegmentUiState, rewardSegmentUiState, rewardSegmentUiState, rewardSegmentUiState, rewardSegmentUiState, rewardSegmentUiState, rewardSegmentUiState, rewardSegmentUiState)
         val courierRewardItemUiState = CourierRewardItemUiState(
             id = "98d6559b-357e-40f7-abd9-0459d93511cdabc",
             status = RewardStatues.ACHIEVED.value,
