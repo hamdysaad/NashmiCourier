@@ -10,6 +10,7 @@ import base.shgardi.basestructure.presentation.rate.RateOrderBottomSheetFragment
 import base.shgardi.basestructure.presentation.rate.UnratedOrderModel
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityRateUserBinding
+import timber.log.Timber
 
 class RateUserActivity : AppBaseActivity<ActivityRateUserBinding>() {
     override val layoutRes: Int
@@ -24,11 +25,18 @@ class RateUserActivity : AppBaseActivity<ActivityRateUserBinding>() {
 
     override fun initUI(savedInstanceState: Bundle?) {
         val fragment = RateOrderBottomSheetFragment.show(supportFragmentManager, true, order!!)
-        Handler(Looper.getMainLooper()).postDelayed(Runnable {
-            fragment.dialog?.setOnDismissListener {
+        Handler(Looper.getMainLooper()).postDelayed({
+            fragment.dismissListener = {
+                Timber.i("Call finish")
                 finish()
             }
         }, 1000)
+    }
+
+
+    override fun onDestroy() {
+        super.onDestroy()
+        Timber.i("On Destroy")
     }
 
 
