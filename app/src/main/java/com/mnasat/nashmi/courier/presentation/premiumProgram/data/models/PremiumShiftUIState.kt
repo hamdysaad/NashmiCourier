@@ -23,7 +23,7 @@ class PremiumShiftUIState {
     var governorate: Name? = Name()
     var timeFrom: String? = "13:00"
     var timeTo: String? = "18:00"
-    var amount: Int? = 100
+    var amount: Double? = 100.0
     var createdAt: String? = "2022-03-15T14:45:50.014Z"
     var mapImage: String? = ""
 
