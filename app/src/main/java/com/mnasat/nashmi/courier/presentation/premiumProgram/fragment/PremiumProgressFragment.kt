@@ -17,7 +17,6 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class PremiumProgressFragment : CourierAppBaseAFragment<FragmentPremiumProgressBinding>() {
     private val vm: PremiumProgramVM by viewModel()
-    var premiumProgramContainerVisibility = true
     override val layoutRes: Int
         get() = R.layout.fragment_premium_progress
 

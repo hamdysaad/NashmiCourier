@@ -59,9 +59,8 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0.45" />
 
-        <androidx.fragment.app.FragmentContainerView
-            android:id="@+id/premium_program_progress"
-            android:name="com.mnasat.nashmi.courier.presentation.premiumProgram.fragment.PremiumProgressFragment"
+        <FrameLayout
+            android:id="@+id/progress_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_7sdp"

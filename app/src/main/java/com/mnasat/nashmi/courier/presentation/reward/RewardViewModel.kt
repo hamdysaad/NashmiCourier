@@ -9,6 +9,7 @@ import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewardsUseCas
 import com.mnasat.nashmi.courier.presentation.base.BaseViewModel
 import com.mnasat.nashmi.courier.presentation.models.rewards.CourierRewardItemUiState
 import com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum
+import com.mnasat.nashmi.courier.presentation.utiles.SingleLiveEvent
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
@@ -25,6 +26,7 @@ class RewardViewModel(
     val rewardProgressFlowState =
         MutableStateFlow<Resource<CourierRewardItemUiState>>(Resource.empty())
 
+    val addRewardProgress = SingleLiveEvent<Boolean>()
 
     init {
         viewModelScope.launch {

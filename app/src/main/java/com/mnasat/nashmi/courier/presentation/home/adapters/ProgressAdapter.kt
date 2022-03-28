@@ -34,30 +34,35 @@ class ProgressAdapter(
     override fun onBindViewHolder(viewHolder: ViewHolder, position: Int) {
         val item = items?.get(position)
 
-        // Delete old fragment
-        val containerId: Int = viewHolder.binding.progressFrameLayout.id // Get container id
-
-        val oldFragment: Fragment? = context?.childFragmentManager?.findFragmentById(containerId)
-        if (oldFragment != null) {
-            context?.childFragmentManager?.beginTransaction()?.remove(oldFragment)?.commit()
-        }
         val newContainerId: Int = View.generateViewId() // Generate unique container id
         viewHolder.binding.apply {
-            progressFrameLayout.id = newContainerId // Set container id
-            if (items?.size!! == 1) {
-                val params = LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT,
-                    LinearLayout.LayoutParams.MATCH_PARENT
-                )
-                params.marginStart = 16
-                progressContainer.layoutParams = params
-            }
+            try {
+                progressFrameLayout.id = newContainerId // Set container id
+                if (items?.size!! == 1) {
+                    val params = LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        LinearLayout.LayoutParams.MATCH_PARENT
+                    )
+                    params.marginStart = 16
+                    progressContainer.layoutParams = params
+                } else {
+                    val scale = context?.resources?.displayMetrics?.density
+                    val width = (325 * scale!! + 0.5f).toInt()
+                    val params =
+                        LinearLayout.LayoutParams(width, LinearLayout.LayoutParams.MATCH_PARENT)
+                    params.marginStart = 16
+                    progressContainer.layoutParams = params
+                }
 
-            item?.let {
-                context?.childFragmentManager?.beginTransaction()?.add(
-                    newContainerId,
-                    it
-                )?.commit()
+
+                item?.let {
+                    context?.childFragmentManager?.beginTransaction()?.replace(
+                        newContainerId,
+                        it
+                    )?.commit()
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
             }
         }
     }

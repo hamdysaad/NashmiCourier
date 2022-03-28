@@ -7,12 +7,9 @@ import android.content.IntentFilter
 import android.os.Bundle
 import android.view.View
 import androidx.core.view.isVisible
-import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.lifecycle.asLiveData
-import androidx.lifecycle.lifecycleScope
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
-import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.data_layer.Status
 import com.google.gson.Gson
 import com.google.gson.JsonObject
@@ -21,22 +18,12 @@ import com.mnasat.nashmi.courier.databinding.FragmentRunningOrdersBinding
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
-import com.mnasat.nashmi.courier.presentation.finance.MainRewardFragment
-import com.mnasat.nashmi.courier.presentation.home.adapters.ProgressAdapter
-import com.mnasat.nashmi.courier.presentation.home.main.MainFragment
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
-import com.mnasat.nashmi.courier.presentation.premiumProgram.fragment.PremiumProgressFragment
-import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
-import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
-import com.mnasat.nashmi.courier.presentation.reward.RewardViewModel
+import com.mnasat.nashmi.courier.presentation.home.progress.ProgressContainerFragment
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.presentation.utiles.goToWhatsappIfNotInContacts
 import com.mnasat.nashmi.courier.presentation.utiles.makeCall
 import kotlinx.android.synthetic.main.fragment_running_orders.*
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import timber.log.Timber
 
@@ -45,8 +32,6 @@ class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBindi
 
 
     private val runningOrderViewModel by sharedViewModel<RunningOrderViewModel>()
-    private val rewardViewModel by sharedViewModel<RewardViewModel>()
-    private val premiumViewModel by sharedViewModel<PremiumProgramVM>()
 
     private lateinit var adapter: RunningOrdersAdapter
 
@@ -59,25 +44,13 @@ class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBindi
         initAdapter()
         addObservers()
         initSwipeToRefresh()
-        initProgressAdapter()
+//        ProgressContainerFragment.start(this)
+        replaceFragment(ProgressContainerFragment.newInstance(), R.id.progress_container, false)
+//        childFragmentManager.beginTransaction()
+//            .add(R.id.progress_container, ProgressContainerFragment.fragmentInstance, "uniqueTag").commit()
+
     }
 
-    private fun initProgressAdapter() {
-        val fragments = mutableListOf<Fragment>()
-        val adapter = ProgressAdapter(this, fragments)
-        childFragmentManager
-        val layoutManager =
-            LinearLayoutManager(requireActivity(), LinearLayoutManager.HORIZONTAL, false)
-        binding.rvProgress.apply {
-            this.layoutManager = layoutManager
-            this.adapter = adapter
-        }
-
-        fragments.add(PremiumProgressFragment())
-        adapter.setItems(fragments)
-        fragments.add(MainRewardFragment())
-        adapter.setItems(fragments)
-    }
 
     private fun initSwipeToRefresh() {
         swipeRefreshLayout.setOnRefreshListener { refresh() }

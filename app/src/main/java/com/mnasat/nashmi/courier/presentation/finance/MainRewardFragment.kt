@@ -34,7 +34,7 @@ class MainRewardFragment : CourierAppBaseAFragment<MainRewardItemBinding>() {
     }
 
     private fun bindRewardProgress(courierRewardItemUiState: CourierRewardItemUiState) {
-        binding.mainContainer.visibility=View.VISIBLE
+        binding.mainContainer.visibility = View.VISIBLE
         binding.rewardUiState = courierRewardItemUiState
         binding.tvTitle.text = courierRewardItemUiState.rewardTitleText?.let { getString(it) }
         val segmentRewardAdapter = SegmentRewardAdapter()
@@ -60,6 +60,7 @@ class MainRewardFragment : CourierAppBaseAFragment<MainRewardItemBinding>() {
             rewardViewModel.rewardProgressFlowState.collect {
                 Log.e("addObservers", "addObservers: " + it.data.toString())
                 if (it.data != null) {
+                    rewardViewModel.addRewardProgress.value = true
 //                    panel_reward_item.isVisible = true
                     bindRewardProgress(it.data!!)
                 }
