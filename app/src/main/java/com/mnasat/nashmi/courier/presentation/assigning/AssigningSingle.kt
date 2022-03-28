@@ -12,8 +12,7 @@ object AssigningSingle {
     fun addOrder(orderId: String?) {
         orderId ?: return
 
-        if (orders.containsKey(orderId))
-            return
+        orders.clear()
 
         orders[orderId] = AssigningCounter()
 
@@ -31,6 +30,7 @@ object AssigningSingle {
 
     fun rejectOrder(orderId: String?) {
         AssigningLog.e("rejectOrder=$orderId")
+        orders.clear()
         orders[orderId]?.stopCounter()
     }
 }
