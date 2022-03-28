@@ -47,9 +47,6 @@ class ProgressContainerFragment :
             this.adapter = this@ProgressContainerFragment.adapter
         }
 
-        fragments.add(PremiumProgressFragment())
-        fragments.add(MainRewardFragment())
-        adapter.setItems(fragments)
         binding.rvProgress.adapter = adapter
         RunningShiftSingle.runningShiftLD.observe(this) {
             if (it != null) {

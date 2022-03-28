@@ -71,7 +71,6 @@ class ProgressAdapter(
 
     fun setItems(items: List<Fragment>) {
         this.items = items
-        notifyDataSetChanged()
     }
 
     override fun getItemCount(): Int {
