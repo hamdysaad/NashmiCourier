@@ -12,7 +12,8 @@ object AssigningSingle {
     fun addOrder(orderId: String?) {
         orderId ?: return
 
-        orders.clear()
+        if (hasOrder(orderId))
+            return
 
         orders[orderId] = AssigningCounter()
 

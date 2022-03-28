@@ -1057,6 +1057,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     }
 
     private fun navigateAssigningFragment(orderId: String?) {
+        AssigningLog.str("navigateAssigningFragment()")
         navController.navigate(R.id.assigningFragment, Bundle().apply {
             putString(ORDER_ID_LIST_QUEUE, orderId)
             putBoolean(ORDER_IS_FROM_QUEUE, true)
