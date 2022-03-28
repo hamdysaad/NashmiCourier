@@ -438,7 +438,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
     private fun forceOrderRequested(remoteMessage: ShgardiRemoteMessages) {
         Timber.e("forceOrderRequested ${remoteMessage.data}")
         try {
-            courierSignalRService.receivedOrder.tryEmit(
+            courierSignalRService.forceAssigned.tryEmit(
                 Gson().fromJson(
                     remoteMessage.data["order"],
                     OrderModel::class.java

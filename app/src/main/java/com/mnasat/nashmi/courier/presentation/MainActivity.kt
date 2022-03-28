@@ -574,7 +574,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             requestLocationUpdate()
         }?.addOnSuccess {
             updateDriverLocationSingle.onDriverLocationChange(it)
-        }?.requestUpdateLocation(10 * 1000)
+        }?.requestUpdateLocation(10 * 1000L)
     }
 
     private fun registerShowDialogRating(b: Boolean) {
@@ -1041,8 +1041,8 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
-        mainFragmentModel.orderReceivedLiveData.observe(this@MainActivity, Observer { orderModel ->
-            AssigningLog.e("orderReceivedLiveData")
+        mainFragmentModel.forceAssignedLiveData.observe(this@MainActivity, Observer { orderModel ->
+            AssigningLog.e("forceAssignedLiveData")
             AssigningSingle.addOrder(orderModel?.id)
         })
 

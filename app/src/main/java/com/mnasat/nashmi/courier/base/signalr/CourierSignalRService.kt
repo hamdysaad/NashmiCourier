@@ -30,6 +30,7 @@ open class CourierSignalRService(val app : App?) : SignalRService(), KoinCompone
     var onSocketErrorHandler: ((JsonObject) -> Unit)? = null
     var soketError: JsonObject? = null
     val receivedOrder by lazy { MutableSharedFlow<OrderModel?>(0, extraBufferCapacity = 10) }
+    val forceAssigned by lazy { MutableSharedFlow<OrderModel?>(0, extraBufferCapacity = 10) }
     val storePickupConfirmation by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
     val StoreNotConfirmedPickup by lazy {
         MutableSharedFlow<JsonObject?>(

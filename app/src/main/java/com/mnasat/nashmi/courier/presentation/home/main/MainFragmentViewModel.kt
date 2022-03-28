@@ -41,6 +41,8 @@ class MainFragmentViewModel(
 
     val orderReceivedLiveData = courierSignalRService.receivedOrder.asLiveData()
 
+    val forceAssignedLiveData = courierSignalRService.forceAssigned.asLiveData()
+
     val orderStatusResponse = MutableLiveData<JsonObject>()
     var isOrderCanceled = MutableLiveData<Boolean>()
 
