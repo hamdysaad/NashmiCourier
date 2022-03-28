@@ -18,7 +18,6 @@ import com.mnasat.nashmi.courier.databinding.FragmentRunningOrdersBinding
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
-import com.mnasat.nashmi.courier.presentation.home.progress.ProgressContainerFragment
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.presentation.utiles.goToWhatsappIfNotInContacts
@@ -44,11 +43,6 @@ class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBindi
         initAdapter()
         addObservers()
         initSwipeToRefresh()
-//        ProgressContainerFragment.start(this)
-        replaceFragment(ProgressContainerFragment.newInstance(), R.id.progress_container, false)
-//        childFragmentManager.beginTransaction()
-//            .add(R.id.progress_container, ProgressContainerFragment.fragmentInstance, "uniqueTag").commit()
-
     }
 
 

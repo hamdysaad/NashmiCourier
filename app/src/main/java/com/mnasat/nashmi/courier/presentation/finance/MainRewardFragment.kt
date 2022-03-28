@@ -29,7 +29,6 @@ class MainRewardFragment : CourierAppBaseAFragment<MainRewardItemBinding>() {
         get() = R.layout.main_reward_item
 
     override fun initUI(savedInstanceState: Bundle?) {
-        rewardViewModel.getRewardProgress()
         addObservers()
     }
 
@@ -60,7 +59,6 @@ class MainRewardFragment : CourierAppBaseAFragment<MainRewardItemBinding>() {
             rewardViewModel.rewardProgressFlowState.collect {
                 Log.e("addObservers", "addObservers: " + it.data.toString())
                 if (it.data != null) {
-                    rewardViewModel.addRewardProgress.value = true
 //                    panel_reward_item.isVisible = true
                     bindRewardProgress(it.data!!)
                 }

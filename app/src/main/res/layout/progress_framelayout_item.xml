@@ -12,9 +12,10 @@
         android:layout_marginStart="8dp"
         android:orientation="horizontal">
 
-        <FrameLayout
+        <androidx.fragment.app.FragmentContainerView
             android:id="@+id/progress_frame_layout"
             android:layout_width="match_parent"
-            android:layout_height="match_parent" />
+            android:layout_height="match_parent"
+            android:name="com.mnasat.nashmi.courier.presentation.premiumProgram.fragment.PremiumProgressFragment"/>
     </LinearLayout>
 </layout>

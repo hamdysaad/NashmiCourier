@@ -4,8 +4,6 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.content.res.AppCompatResources
-import androidx.core.view.ViewCompat.setBackgroundTintList
-import androidx.core.view.isVisible
 import androidx.lifecycle.MutableLiveData
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.mnasat.nashmi.courier.R
@@ -13,7 +11,6 @@ import com.mnasat.nashmi.courier.databinding.ActivityAllShiftsPremiumBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.adapter.AllShiftsPremiumAdapter
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumShiftUIState
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.ShiftsFilterDialog
-import com.mnasat.nashmi.courier.presentation.premiumProgram.single.PremiumShiftNotification
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 
 class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPremiumBinding>() {
@@ -75,7 +72,7 @@ class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPre
 
         binding?.rv.apply {
             this?.layoutManager = layoutManager
-            this?.adapter = adapter
+            this?.adapter = this@AllShiftsPremiumActivity.adapter
         }
 
     }

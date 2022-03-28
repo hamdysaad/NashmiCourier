@@ -26,9 +26,8 @@ class RewardViewModel(
     val rewardProgressFlowState =
         MutableStateFlow<Resource<CourierRewardItemUiState>>(Resource.empty())
 
-    val addRewardProgress = SingleLiveEvent<Boolean>()
-
     init {
+        getRewardProgress()
         viewModelScope.launch {
             signalRService.orderStatusUpdated.asSharedFlow().collect {
                 if (it.data?.orderStatus == OrderStateEnum.DELIVERED.status)
