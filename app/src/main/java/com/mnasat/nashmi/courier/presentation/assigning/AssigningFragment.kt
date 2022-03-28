@@ -7,6 +7,7 @@ import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.gone
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.orders.orderacceptence.AcceptOrderFragment
+import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.visible
 
 class AssigningFragment : AcceptOrderFragment() {
@@ -37,6 +38,7 @@ class AssigningFragment : AcceptOrderFragment() {
     }
 
     private fun back() {
+        RunningShiftSingle.getActiveShifts()
         (activity as MainActivity).navController.popBackStack()
     }
 

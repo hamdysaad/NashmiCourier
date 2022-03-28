@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.assigning
 
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
+import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 
 object AssigningSingle {
     private val orders = mutableMapOf<String, AssigningCounter>()
@@ -29,6 +30,7 @@ object AssigningSingle {
     }
 
     fun rejectOrder(orderId: String?) {
+        RunningShiftSingle.getActiveShifts()
         AssigningLog.e("rejectOrder=$orderId")
         orders[orderId]?.stopCounter()
     }
