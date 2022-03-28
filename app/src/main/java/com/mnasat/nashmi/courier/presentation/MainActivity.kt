@@ -1049,8 +1049,10 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         AssigningSingle.newOrderLD.observe(this@MainActivity, Observer {
             AssigningLog.e("newOrderLD" + " has order=" + AssigningSingle.hasOrder(it))
 
-            if (!AssigningSingle.hasOrder(it))
+            if (AssigningSingle.isOrderDisplayed(it))
                 return@Observer
+
+            AssigningSingle.setOrderDisplayed(it)
             navigateAssigningFragment(it)
         })
 

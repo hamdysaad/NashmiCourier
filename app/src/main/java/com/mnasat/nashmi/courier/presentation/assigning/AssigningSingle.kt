@@ -5,7 +5,7 @@ import androidx.lifecycle.MutableLiveData
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 
 object AssigningSingle {
-    private val orders = mutableMapOf<String, AssigningCounter>()
+    private val orders: MutableList<AssigningOrder> = mutableListOf()
 
     val newOrderLD = MutableLiveData<String?>()
 
@@ -15,23 +15,40 @@ object AssigningSingle {
         if (hasOrder(orderId))
             return
 
-        orders[orderId] = AssigningCounter()
+        orders.add(AssigningOrder().apply {
+            this.orderId = orderId
+            this.counter = AssigningCounter()
+            this.isDisplayed = false
+        })
 
         AssigningLog.e("order=$orderId")
         newOrderLD.postValue(orderId)
     }
 
-    fun getOrder(orderId: String?): AssigningCounter? {
-        return orders[orderId]
+    fun getOrder(orderId: String?): AssigningOrder? {
+        return orders.firstOrNull { it.orderId == orderId }
     }
 
     fun hasOrder(orderId: String?): Boolean {
-        return orders.containsKey(orderId)
+        return orders.any { it.orderId == orderId }
+    }
+
+    fun setOrderDisplayed(orderId: String?) {
+        orders.firstOrNull { it.orderId == orderId }?.apply {
+            isDisplayed = true
+        }
+    }
+
+    fun isOrderDisplayed(orderId: String?): Boolean {
+        return orders.firstOrNull { it.orderId == orderId }?.isDisplayed ?: false
+
     }
 
     fun rejectOrder(orderId: String?) {
         AssigningLog.e("rejectOrder=$orderId")
-        orders.clear()
-        orders[orderId]?.stopCounter()
+        orders.firstOrNull()?.apply {
+            isDisplayed = true
+            counter?.stopCounter()
+        }
     }
 }

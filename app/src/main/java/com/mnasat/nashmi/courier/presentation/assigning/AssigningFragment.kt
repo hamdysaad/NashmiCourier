@@ -51,7 +51,7 @@ class AssigningFragment : AcceptOrderFragment() {
             count.text = oneToOneCount.toString()
             root.visible()
 
-            AssigningSingle.getOrder(orderId)?.counterLD?.observe(
+            AssigningSingle.getOrder(orderId)?.counter?.counterLD?.observe(
                 viewLifecycleOwner
             ) { acceptCount ->
                 if (acceptCount == 0) {
