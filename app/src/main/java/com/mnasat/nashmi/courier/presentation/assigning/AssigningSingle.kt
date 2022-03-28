@@ -30,7 +30,6 @@ object AssigningSingle {
     }
 
     fun rejectOrder(orderId: String?) {
-        RunningShiftSingle.getActiveShifts()
         AssigningLog.e("rejectOrder=$orderId")
         orders[orderId]?.stopCounter()
     }
