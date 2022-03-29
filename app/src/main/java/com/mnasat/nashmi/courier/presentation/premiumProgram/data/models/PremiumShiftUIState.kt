@@ -172,13 +172,7 @@ class PremiumShiftUIState {
         return result
     }
 
-    fun getFrom(): String? = timeFrom?.let {
-        if (getAppLanguage() == "ar" || getAppLanguage() == "ar-SA") DateUtils.convert24Hto12HAr(it)
-        else DateUtils.convert24Hto12H(it)
-    }
+    fun getFrom(): String? = timeFrom?.let { DateUtils.convert24Hto12H(it) }
 
-    fun getTimeTO(): String? = timeTo?.let {
-        if (getAppLanguage() == "ar" || getAppLanguage() == "ar-SA") DateUtils.convert24Hto12HAr(it)
-        else DateUtils.convert24Hto12H(it)
-    }
+    fun getTimeTO(): String? = timeTo?.let { DateUtils.convert24Hto12H(it) }
 }

@@ -346,15 +346,29 @@ object DateUtils {
 
     fun convert24Hto12H(time: String): String {
         val localZone = TimeZone.getDefault()
-        val inputFormat: DateFormat = SimpleDateFormat(
+        var inputFormat: DateFormat = SimpleDateFormat(
             "HH:mm",
             Locale.ENGLISH
         )
-        inputFormat.timeZone = localZone
-        val outputFormat: DateFormat = SimpleDateFormat(
+
+        var outputFormat: DateFormat = SimpleDateFormat(
             "hh:mm aa",
             Locale.ENGLISH
         )
+
+        if (getAppLanguage() == "ar" || getAppLanguage() == "ar-SA") {
+            inputFormat = SimpleDateFormat(
+                "HH:mm",
+                Locale("ar")
+            )
+
+            outputFormat = SimpleDateFormat(
+                "hh:mm aa",
+                Locale("ar")
+            )
+        }
+
+        inputFormat.timeZone = localZone
         outputFormat.timeZone = TimeZone.getDefault()
         val dateInput = inputFormat.parse(time)
 
