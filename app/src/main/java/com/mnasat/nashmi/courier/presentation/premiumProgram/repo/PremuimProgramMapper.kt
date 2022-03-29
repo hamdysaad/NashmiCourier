@@ -55,6 +55,8 @@ fun RunningShift.toPremiumProgressUiState(): PremiumProgressUiState {
     uiState.zone = zone
     uiState.totalOrders = totalOrder
     uiState.acceptedOrders = totalAcceptedOrder
+    uiState.currentRunningDay = currentRunningDay
+    uiState.guaranteeDays = guaranteeDays
     uiState.shfitHour = shfitHour
     uiState.percentageAcceptedOrder = percentageAcceptedOrder
 

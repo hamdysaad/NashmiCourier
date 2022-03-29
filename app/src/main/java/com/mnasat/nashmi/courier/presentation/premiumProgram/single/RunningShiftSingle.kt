@@ -31,9 +31,10 @@ object RunningShiftSingle : KoinComponent {
     }
 
     private fun notifyRunningShift() {
-        allActiveShifts.firstOrNull { it.isRunning == true }?.let { runningShift ->
-            runningShiftLD.value = runningShift
-        }
+        allActiveShifts.firstOrNull { it.isRunning == true }
+            .let { runningShift ->
+                runningShiftLD.value = runningShift
+            }
     }
 
     private fun scheduleNextShift() {
