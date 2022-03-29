@@ -18,7 +18,7 @@
     <string name="email">Email</string>
     <string name="male">Male</string>
     <string name="female">Female</string>
-    <string name="government">Government</string>
+    <string name="government">Region</string>
     <string name="city">City</string>
     <string name="zone">zone</string>
     <string name="guaranteed_amount">Guaranteed amount</string>

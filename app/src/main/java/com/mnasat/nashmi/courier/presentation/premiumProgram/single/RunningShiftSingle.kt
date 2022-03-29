@@ -9,7 +9,7 @@ import org.koin.core.KoinComponent
 import org.koin.core.inject
 
 object RunningShiftSingle : KoinComponent {
-    private const val BEFORE_START_SHIFT_MINUTES = 10
+    private const val BEFORE_START_SHIFT_MINUTES = 40
     val runningShiftLD = MutableLiveData<RunningShift?>()
     val polygonLD = MutableLiveData<List<ShgardiLatLng>>()
     var allActiveShifts: List<RunningShift> = emptyList()
