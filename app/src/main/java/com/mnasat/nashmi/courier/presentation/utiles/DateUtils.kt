@@ -361,13 +361,30 @@ object DateUtils {
         return outputFormat.format(dateInput!!)
     }
 
+    fun convert24Hto12HAr(time: String): String {
+        val localZone = TimeZone.getDefault()
+        val inputFormat: DateFormat = SimpleDateFormat(
+            "HH:mm",
+            Locale("ar")
+        )
+        inputFormat.timeZone = localZone
+        val outputFormat: DateFormat = SimpleDateFormat(
+            "hh:mm aa",
+            Locale("ar")
+        )
+        outputFormat.timeZone = TimeZone.getDefault()
+        val dateInput = inputFormat.parse(time)
+
+        return outputFormat.format(dateInput!!)
+    }
+
     fun convertTo24Format(inputTime: String?): String {
         try {
             val displayFormat = SimpleDateFormat("HH:mm", Locale.ENGLISH)
             val parseFormat = SimpleDateFormat("hh:mm a", Locale.ENGLISH)
             val date = parseFormat.parse(inputTime)
             return displayFormat.format(date)
-        }catch (e:java.lang.Exception){
+        } catch (e: java.lang.Exception) {
             return "05:00 PM"
         }
 
@@ -395,6 +412,7 @@ object DateUtils {
         val currentTime = df.format(Calendar.getInstance().time)
         return currentTime
     }
+
     //TODO to move next part to base module
     const val SERVER_FORMAT = "yyyy-MM-dd'T'HH:mm:ss"
     const val DATE_WITH_DASHES_FORMAT = "dd-MM-yyyy"
@@ -428,7 +446,6 @@ object DateUtils {
 
     fun simpleDateFormat(format: String, locale: Locale = Locale.ENGLISH): SimpleDateFormat =
         SimpleDateFormat(format, locale)
-
 
 
     fun getCurrentTimeAsInt(): Int {
