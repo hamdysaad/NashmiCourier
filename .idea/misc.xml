@@ -36,10 +36,14 @@
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/main_reward_item.xml" value="0.2421875" />
         <entry key="app/src/main/res/drawable/arrow_down_2.xml" value="0.1535" />
         <entry key="app/src/main/res/drawable/bg_border_rounded.xml" value="0.1535" />
+        <entry key="app/src/main/res/drawable/bg_border_rounded_status_approved.xml" value="0.203" />
+        <entry key="app/src/main/res/drawable/bg_border_rounded_status_copmpleted.xml" value="0.203" />
         <entry key="app/src/main/res/drawable/bg_isabelline_orange_10.xml" value="0.1845" />
         <entry key="app/src/main/res/drawable/bg_manatee_10.xml" value="0.1535" />
         <entry key="app/src/main/res/drawable/bg_outrageous_orange_10.xml" value="1.23125" />
         <entry key="app/src/main/res/drawable/bg_rounded_green.xml" value="0.1535" />
+        <entry key="app/src/main/res/drawable/bg_rounded_top_status_approved.xml" value="0.203" />
+        <entry key="app/src/main/res/drawable/bg_rounded_top_status_completed.xml" value="0.203" />
         <entry key="app/src/main/res/drawable/bg_sharmork_10.xml" value="0.1535" />
         <entry key="app/src/main/res/drawable/bg_sharmork_5.xml" value="0.1845" />
         <entry key="app/src/main/res/drawable/btn_cancel_disabled_bg_10_grey.xml" value="0.35185185185185186" />
