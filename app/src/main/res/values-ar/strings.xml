@@ -647,6 +647,7 @@
     <string name="blocked">محظور</string>
     <string name="filter_by">تصفية بواسطة</string>
     <string name="accept_order">قبول الطلب</string>
+    <string name="accepted_orders">الطلبات المقبولة</string>
     <string name="reset">إعادة تعيين</string>
     <string name="newest_first">من الأجدد</string>
     <string name="oldest_fisrt">من الأقدم</string>
