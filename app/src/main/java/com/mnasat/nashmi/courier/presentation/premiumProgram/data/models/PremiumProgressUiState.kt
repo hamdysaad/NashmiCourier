@@ -21,6 +21,10 @@ class PremiumProgressUiState {
 
     fun getTotalOrdersString() = "/".plus(totalOrders)
 
+    fun getNumberOfDays()= "${currentRunningDay}/${guaranteeDays}"
+
+    fun getAcceptOrder()= "${acceptedOrders}/${totalOrders}"
+
     fun getAcceptedOrdersString() = acceptedOrders.toString()
 
     fun getZoneString() = city?.getLocalizedName()?.plus(", ").plus(zone?.getLocalizedName())
