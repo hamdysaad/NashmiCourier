@@ -8,11 +8,13 @@ import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewbinding.ViewBinding
+import base.shgardi.basestructure.base.BaseActivity
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ProgressFramelayoutItemBinding
+import com.mnasat.nashmi.courier.presentation.home.progress.ProgressContainerFragment
 
 class ProgressAdapter(
-    private val context: Fragment?,
+    private val context: ProgressContainerFragment?,
     private var items: List<Fragment>? = emptyList(),
 ) : RecyclerView.Adapter<ProgressAdapter.ViewHolder>() {
 
@@ -36,35 +38,27 @@ class ProgressAdapter(
     override fun onBindViewHolder(viewHolder: ViewHolder, position: Int) {
         val item = items?.get(position)
 
+        val newContainerId: Int = View.generateViewId() // Generate unique container id
         viewHolder.binding.apply {
-            val newContainerId: Int =
-                progressFrameLayout.id + position// Generate unique container id
-            try {
-                progressFrameLayout.id = newContainerId // Set container id
-                if (items?.size!! == 1) {
-                    val params = LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT,
-                        LinearLayout.LayoutParams.MATCH_PARENT
-                    )
-                    params.marginStart = 16
-                    progressContainer.layoutParams = params
-                } else {
-                    val scale = context?.resources?.displayMetrics?.density
-                    val width = (325 * scale!! + 0.5f).toInt()
-                    val params =
-                        LinearLayout.LayoutParams(width, LinearLayout.LayoutParams.MATCH_PARENT)
-                    params.marginStart = 16
-                    progressContainer.layoutParams = params
-                }
+            progressFrameLayout.id = newContainerId // Set container id
+            if (items?.size!! == 1) {
+                val params = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.MATCH_PARENT
+                )
+                params.marginStart = 16
+                progressContainer.layoutParams = params
+            } else {
+                val scale = context?.resources?.displayMetrics?.density
+                val width = (325 * scale!! + 0.5f).toInt()
+                val params =
+                    LinearLayout.LayoutParams(width, LinearLayout.LayoutParams.MATCH_PARENT)
+                params.marginStart = 16
+                progressContainer.layoutParams = params
+            }
 
-                item?.let {
-                    context?.childFragmentManager?.beginTransaction()?.replace(
-                        newContainerId,
-                        it
-                    )?.commit()
-                }
-            } catch (e: Exception) {
-                e.printStackTrace()
+            item?.let {
+                context?.replaceFragment(it, newContainerId, false)
             }
         }
     }

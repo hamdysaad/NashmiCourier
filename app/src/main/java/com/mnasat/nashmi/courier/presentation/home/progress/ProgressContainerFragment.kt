@@ -24,8 +24,8 @@ class ProgressContainerFragment :
 
     private val rewardViewModel by sharedViewModel<RewardViewModel>()
 
-    val fragments = mutableListOf<Fragment>()
-    val adapter = ProgressAdapter(this, fragments)
+    var fragments = mutableListOf<Fragment>(PremiumProgressFragment(), MainRewardFragment())
+    var adapter = ProgressAdapter(this, fragments)
     var firstObservePremium: Boolean? = null
     var firstObserveReward: Boolean? = null
 
@@ -47,24 +47,23 @@ class ProgressContainerFragment :
             this.adapter = this@ProgressContainerFragment.adapter
         }
 
-        binding.rvProgress.adapter = adapter
-        RunningShiftSingle.runningShiftLD.observe(this) {
-            if (it != null) {
-                firstObservePremium = true
-                fragments.add(PremiumProgressFragment())
-            } else firstObservePremium = false
-            updateAdapter()
-        }
-
-        lifecycleScope.launch() {
-            rewardViewModel.rewardProgressFlowState.collect {
-                if (it.data != null) {
-                    firstObserveReward = true
-                    fragments.add(MainRewardFragment())
-                } else firstObserveReward = false
-                updateAdapter()
-            }
-        }
+//        RunningShiftSingle.runningShiftLD.observe(this) {
+//            if (it != null) {
+//                firstObservePremium = true
+//                fragments.add(PremiumProgressFragment())
+//            } else firstObservePremium = false
+//            updateAdapter()
+//        }
+//
+//        lifecycleScope.launch() {
+//            rewardViewModel.rewardProgressFlowState.collect {
+//                if (it.data != null) {
+//                    firstObserveReward = true
+//                    fragments.add(MainRewardFragment())
+//                } else firstObserveReward = false
+//                updateAdapter()
+//            }
+//        }
     }
 
     fun updateAdapter() {
@@ -79,6 +78,13 @@ class ProgressContainerFragment :
         binding.rvProgress.adapter = adapter
 
     }
+
+//    override fun onResume() {
+//        fragments = mutableListOf(PremiumProgressFragment())
+//        adapter = ProgressAdapter(this, fragments)
+//        initProgressAdapter()
+//        super.onResume()
+//    }
 
     companion object INSTANCE {
         fun newInstance(): Fragment {
