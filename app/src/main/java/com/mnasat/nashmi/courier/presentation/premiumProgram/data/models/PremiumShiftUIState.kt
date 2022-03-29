@@ -136,6 +136,12 @@ class PremiumShiftUIState {
             else -> false
         }
 
+    fun isShowDate(): Boolean =
+        when (driverStatus) {
+            DriverShiftStatus.Approved.type, DriverShiftStatus.Completed.type -> true
+            else -> false
+        }
+
     fun isRejectedMessage(): Boolean =
         when (driverStatus) {
             DriverShiftStatus.Reject.type, DriverShiftStatus.Blocked.type -> true
