@@ -156,7 +156,7 @@
             android:gravity="center"
             android:onClick="@{(v)-> listener.onApply()}"
             android:padding="10dp"
-            android:text="@string/apply_"
+            android:text="@string/apply_program"
             android:textColor="@color/white"
             android:textSize="20sp"
             android:textStyle="bold"
