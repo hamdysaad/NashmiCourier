@@ -11,14 +11,13 @@ import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 import org.koin.core.KoinComponent
 import org.koin.core.inject
 import java.util.concurrent.TimeUnit
 
 
-class ShiftScheduleWorker(
+class ShiftNotificationWorker(
     val context: Context,
     workerParams: WorkerParameters,
 ) : Worker(context, workerParams), KoinComponent {
@@ -45,7 +44,7 @@ class ShiftScheduleWorker(
                 return
 
             val work =
-                OneTimeWorkRequestBuilder<ShiftScheduleWorker>()
+                OneTimeWorkRequestBuilder<ShiftNotificationWorker>()
                     .setInitialDelay(initialDelay, TimeUnit.MILLISECONDS)
                     .addTag(WORK_TAG)
                     .build()
