@@ -33,7 +33,7 @@ class ShiftStartWorker(
     }
 
     companion object {
-        private const val WORK_TAG: String = "workTag"
+        private const val WORK_TAG: String = "ShiftStartWorker"
         fun schedule(initialDelay: Long) {
             AssigningLog.str("schedule after ${initialDelay / 1000} second")
             if (initialDelay < 0)
@@ -46,7 +46,7 @@ class ShiftStartWorker(
                     .build()
 
             WorkManager.getInstance(NashmiApplication.context).apply {
-                cancelAllWork()
+                cancelAllWorkByTag(WORK_TAG)
                 enqueue(work)
             }
         }

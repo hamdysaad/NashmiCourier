@@ -25,7 +25,7 @@ class ShiftNotificationWorker(
     private val preferenceData by inject<RunningShiftDataSource>()
 
     override fun doWork(): Result {
-        AssigningLog.str("doWork()")
+        AssigningLog.str("doWork() ShiftNotificationWorker")
         CoroutineScope(Dispatchers.IO).launch {
             preferenceData.read().collect {
                 val runningShift = Gson().fromJson(it, RunningShift::class.java)
@@ -37,7 +37,7 @@ class ShiftNotificationWorker(
     }
 
     companion object {
-        private const val WORK_TAG: String = "workTag"
+        private const val WORK_TAG: String = "ShiftNotificationWorker"
         fun schedule(initialDelay: Long) {
             AssigningLog.str("schedule after ${initialDelay / 1000} second")
             if (initialDelay < 0)
@@ -50,7 +50,7 @@ class ShiftNotificationWorker(
                     .build()
 
             WorkManager.getInstance(NashmiApplication.context).apply {
-                cancelAllWork()
+                cancelAllWorkByTag(WORK_TAG)
                 enqueue(work)
             }
         }
