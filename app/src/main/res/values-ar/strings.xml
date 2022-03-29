@@ -669,6 +669,12 @@
     <string name="city_2">المدينة</string>
     <string name="start_day">يوم البداية</string>
     <string name="end_day">يوم النهاية</string>
-    <string name="shift_info_content_1">"\u2022 سعر كل ساعة من ساعات الوردية. "</string>
+    <string name="shift_info_content_1">سعر كل ساعة من ساعات الوردية.</string>
+    <string name="shift_info_content_2">الشروط المطلوبة للحصول على المبلغ المضمون كاملا.</string>
+    <string name="shift_info_content_3">التواجد متاحاً بنسبة 90% على الأقل.</string>
+    <string name="shift_info_content_4">قبول الطلبات يجب ان تكون بنسبة 90% على الأقل.</string>
+    <string name="shift_info_content_5">التواجد بداخل المنطقة بنسبة 90% على الأقل.</string>
+    <string name="shift_info_content_6">تم الحصول على جميع الأرقام المئوية من الاعددات العامه.</string>
+    <string name="shift_info_content_7"> سيتم عرض معلومات الوردية في حالة الطلبات <b><i>المعلقة و الموافقة</i></b> عليها فقط.</string>
 
 </resources>

@@ -201,7 +201,7 @@
                 android:paddingTop="8dp"
                 android:paddingEnd="@dimen/_9sdp"
                 android:paddingBottom="8dp"
-                android:visibility="@{item.isShowAmountGuaranteed() == true?View.VISIBLE : View.GONE}">
+                android:visibility="@{item.isActiveOrPending() == true?View.VISIBLE : View.GONE}">
 
                 <ImageView
                     android:id="@+id/ivStartDay"
@@ -380,7 +380,7 @@
                 android:paddingTop="11dp"
                 android:paddingEnd="16dp"
                 android:paddingBottom="10dp"
-                android:visibility="@{item.isShowAmountGuaranteed() == true?View.VISIBLE : View.GONE}"
+                android:visibility="@{item.isActiveOrPending() == true?View.VISIBLE : View.GONE}"
                 tools:visibility="visible">
 
                 <TextView
@@ -466,7 +466,7 @@
                 android:layout_marginStart="16dp"
                 android:layout_marginTop="13dp"
                 android:layout_marginEnd="16dp"
-                android:visibility="@{item.isShowAmountGuaranteed() == true?View.VISIBLE : View.GONE}">
+                android:visibility="@{item.isActiveOrPending() == true?View.VISIBLE : View.GONE}">
 
                 <ImageView
                     android:id="@+id/ivInfo"
