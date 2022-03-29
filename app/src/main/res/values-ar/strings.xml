@@ -295,6 +295,7 @@
     <string name="this_app_is_authorized">تطبيق شقردي احد التطبيقات المرخصة من هيئة الاتصالات وتقنية المعلومات السعودية</string>
     <string name="show_id">ابرز هويتك الرقمية لرجل الامن عند نقاط التفتيش</string>
     <string name="active">نشط</string>
+    <string name="active_2">فعال</string>
     <string name="update_national_id">برجاء تجديد رقم الهوية من الملف الشخصي</string>
     <string name="order_in_rest_is_ready_receive_it">الطلب مؤكد وتم تجهيزه من قبل المتجر توجه للمتجر لاستلام الطلب</string>
     <string name="map">الخريطة</string>
@@ -662,5 +663,10 @@
     <string name="completed">المنتهية</string>
     <string name="number_of_days_info">عدد الايام لهذه الوردية (%1$s) يوم</string>
     <string name="days">ايام</string>
+    <string name="shift_info">معلومات الوردية</string>
+    <string name="city_2">المدينة</string>
+    <string name="start_day">يوم البداية</string>
+    <string name="end_day">يوم النهاية</string>
+    <string name="shift_info_content_1">"\u2022 سعر كل ساعة من ساعات الوردية. "</string>
 
 </resources>

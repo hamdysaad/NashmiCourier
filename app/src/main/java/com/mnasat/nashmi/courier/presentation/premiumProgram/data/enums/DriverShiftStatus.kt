@@ -13,7 +13,7 @@ enum class DriverShiftStatus(
         1,
         R.drawable.bg_border_rounded_status_approved,
         R.drawable.bg_rounded_top_status_approved,
-        R.string.accepted
+        R.string.active_2
     ),
     Reject(
         2,

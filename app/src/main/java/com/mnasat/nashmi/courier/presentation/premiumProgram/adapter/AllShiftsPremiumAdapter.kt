@@ -12,6 +12,7 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Premium
 class AllShiftsPremiumAdapter(
     private val context: Context?,
     private var items: List<PremiumShiftUIState>? = emptyList(),
+    var mCallback: ((PremiumShiftUIState?) -> Unit)? = null
 ) : RecyclerView.Adapter<AllShiftsPremiumAdapter.ViewHolder>() {
 
     override fun onCreateViewHolder(
@@ -39,6 +40,7 @@ class AllShiftsPremiumAdapter(
 
         viewHolder.binding.apply {
             item = items?.get(position)
+            ivInfo.setOnClickListener { mCallback?.invoke(item) }
         }
     }
 
