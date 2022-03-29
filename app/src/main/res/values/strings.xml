@@ -569,7 +569,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="previous_reward">" Previous Reward "</string>
     <string name="pouch">Shgardi Pouch</string>
     <string name="apply">Apply here</string>
-    <string name="apply_">Apply</string>
+    <string name="apply_program">Apply</string>
     <string name="apply_pouch">Courier pouch request</string>
     <string name="no_reward_found">No Reward Available</string>
     <string name="wallet_charge_hint">or enter new amount </string>

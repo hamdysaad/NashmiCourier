@@ -21,7 +21,7 @@
     <string name="government">محافظة</string>
     <string name="city">مدينة</string>
     <string name="zone">منطقة</string>
-    <string name="guaranteed_amount">قيمة الضمان</string>
+    <string name="guaranteed_amount">الدخل المضمون</string>
     <string name="skip_now">تخطي الان</string>
     <string name="skip">تخطي</string>
     <string name="need_open_location">نحتاج لتفعيل مكانك لكي تتمكن من مشاهدة المتاجر القريبة منك</string>
@@ -97,7 +97,7 @@
     <string name="update">تحديث جديد متاح</string>
     <string name="please_update">توجد نسخة جديدة للتطبيق , من فضلك قم بتحديث التطبيق عن طريق زيارتك لمتجر التطبيقات</string>
     <string name="update_btn">تحديث</string>
-    <string name="region">المنطقه</string>
+    <string name="region">المنطقة الإدارية</string>
     <string name="account_suspended">الحساب مغلق</string>
     <string name="suspended">معلق</string>
     <string name="make_sure_account_is_activated">تأكد من تفعيل الحساب</string>
@@ -595,7 +595,7 @@
     <string name="wallet_range">الرجاء إدخال قيمة المبلغ بين %1$s إلى  %2$s ريال سعودي</string>
     <string name="pouch">شنطة شقردي</string>
     <string name="apply">قدم هنا</string>
-    <string name="apply_">تطبيق</string>
+    <string name="apply_program">قدم على البرنامج</string>
     <string name="apply_pouch">تقدم لطلب الحقيبه</string>
     <string name="no_reward_found">لا يوجد اي مكافأت لديك</string>
     <string name="wallet_charge_hint">أو أدخل قيمة جديدة </string>
