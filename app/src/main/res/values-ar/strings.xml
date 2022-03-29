@@ -622,8 +622,8 @@
     <string name="continu">تابع</string>
     <string name="terms_and_conditions_content_2">وعلشان تستفيد لازم تلبى متطلبات معينة.</string>
     <string name="terms_and_conditions_content_3">وخلال يوم ينضاف لك مبلغ التميز فوراً</string>
-    <string name="achieved_word">تحقق</string>
-    <string name="failed_word">فشل</string>
+    <string name="achieved_word">تم الاستكمال</string>
+    <string name="failed_word">باءت بالفشل</string>
     <string name="sorry_you_not_meet_the_requirements">ناسف لعدم توافق الشروط</string>
     <string name="apply_word">تطبيق</string>
     <string name="premium_program_done_content">تم إرسال طلبك بالفعل وجارى الإطلاع عليه من قبل فريق الدعم</string>
