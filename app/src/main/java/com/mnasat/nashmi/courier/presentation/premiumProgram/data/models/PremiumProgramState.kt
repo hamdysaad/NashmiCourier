@@ -15,6 +15,7 @@ class PremiumProgramState {
     var fromShift: GuaranteeShift? = null
     var toShift: GuaranteeShift? = null
     var amount: Double = 0.0
+    var numberOfDays: String = ""
 
     fun getGovernmentName(context: Context): String {
         return government?.name?.getLocalizedName() ?: context.getString(R.string.government)

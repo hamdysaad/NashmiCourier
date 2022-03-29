@@ -10,10 +10,11 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityVerifyGuaranteedBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.adapter.VerifyGuaranteedAdapter
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.GuaranteeConfigurationResponse
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.GuaranteeConfigurationType
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.GuaranteeConfigurationItem
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumTerms
 
-class  VerifyGuaranteedActivity : BasePremiumProgramActivity<ActivityVerifyGuaranteedBinding>() {
+class VerifyGuaranteedActivity : BasePremiumProgramActivity<ActivityVerifyGuaranteedBinding>() {
 
 
     private var response: GuaranteeConfigurationResponse? = null
@@ -55,7 +56,11 @@ class  VerifyGuaranteedActivity : BasePremiumProgramActivity<ActivityVerifyGuara
     }
 
     fun next() {
-        PremiumProgramApplyActivity.start(this)
+        val numberOfDays =
+            response?.guaranteeConfigurationItemList?.firstOrNull {
+                it.guaranteeConfigurationType == GuaranteeConfigurationType.NUMBER_OF_DAYS.type
+            }?.value
+        PremiumProgramApplyActivity.start(this, numberOfDays)
     }
 
     private fun getGuaranteeConfiguration() {
