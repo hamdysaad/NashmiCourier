@@ -45,6 +45,11 @@ class ShiftFilter(
                     selectedFilter == DriverShiftStatus.Pending.type
                 ),
                 ShiftFilter(
+                    DriverShiftStatus.Completed.type,
+                    context.getString(DriverShiftStatus.Completed.nameStatus),
+                    selectedFilter == DriverShiftStatus.Completed.type
+                ),
+                ShiftFilter(
                     DriverShiftStatus.Blocked.type,
                     context.getString(DriverShiftStatus.Blocked.nameStatus),
                     selectedFilter == DriverShiftStatus.Blocked.type
