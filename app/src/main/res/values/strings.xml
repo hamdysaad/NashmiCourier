@@ -269,6 +269,7 @@
     <string name="this_app_is_authorized">Shgardi app is licensed by Saudi Communications Authority</string>
     <string name="show_id">Show digital ID to the security at checkpoints</string>
     <string name="active">Active</string>
+    <string name="active2">Active</string>
     <string name="update_national_id">Please update your National ID from Profile</string>
     <string name="order_in_rest_is_ready_receive_it">Order is confirmed, go to the store to collect it.</string>
     <string name="map">Map</string>
@@ -600,7 +601,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="terms_and_conditions_content_3">Guaranteed amount will be collected during the day</string>
     <string name="achieved_word">Achieved</string>
     <string name="failed_word">Failed</string>
-    <string name="sorry_you_not_meet_the_requirements">sorry you not meet the requirements</string>
+    <string name="sorry_you_not_meet_the_requirements">Sorry you do not meet the requirements</string>
     <string name="apply_word">Apply</string>
     <string name="premium_program_done_content">Your application has already submitted and pending for support team action</string>
     <string name="minimum_hours">Minimum Hours</string>
@@ -614,6 +615,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="blocked">Blocked</string>
     <string name="filter_by">Filter by</string>
     <string name="accept_order">Accept order</string>
+    <string name="accepted_orders">Accepted Orders</string>
     <string name="reset">reset</string>
     <string name="newest_first">Newest</string>
     <string name="oldest_fisrt">Oldest</string>

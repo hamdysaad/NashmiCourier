@@ -165,7 +165,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="5dp"
-                android:text="@string/accept_order"
+                android:text="@string/accepted_orders"
                 android:textColor="@color/taupe"
                 android:textSize="12sp" />
 
