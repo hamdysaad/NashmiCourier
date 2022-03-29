@@ -130,7 +130,7 @@ class PremiumShiftUIState {
         }
     }
 
-    fun isActiveOrPending(): Boolean =
+    fun isShowAmountGuaranteed(): Boolean =
         when (driverStatus) {
             DriverShiftStatus.Approved.type, DriverShiftStatus.Pending.type -> true
             else -> false
