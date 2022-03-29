@@ -295,6 +295,7 @@
     <string name="this_app_is_authorized">تطبيق شقردي احد التطبيقات المرخصة من هيئة الاتصالات وتقنية المعلومات السعودية</string>
     <string name="show_id">ابرز هويتك الرقمية لرجل الامن عند نقاط التفتيش</string>
     <string name="active">نشط</string>
+    <string name="active2">فعال</string>
     <string name="update_national_id">برجاء تجديد رقم الهوية من الملف الشخصي</string>
     <string name="order_in_rest_is_ready_receive_it">الطلب مؤكد وتم تجهيزه من قبل المتجر توجه للمتجر لاستلام الطلب</string>
     <string name="map">الخريطة</string>
@@ -615,11 +616,12 @@
     <string name="slash">/</string>
     <string name="side_menu_label_reviews">الاراء</string>
     <string name="premium_program">برنامج مضمون</string>
-    <string name="terms_and_conditions2">شروط واحكام</string>
-    <string name="terms_and_conditions_content">نقدم للشركاء السائقين مجموعة متنوعة من العروض لزيادة دخلهم. حيث يمكنهم التقديم عن طريق التطبيق بخطوات سهلة.</string>
+    <string name="terms_and_conditions2">شروط الإنضمام</string>
+    <string name="terms_and_conditions_content">نقدم مجموعة متنوعة من العروض للشقردية المتميزين تزيد من دخلهم !
+كل اللى عليك تقدم على البرنامج من خلال التطبيق بخطوات سهلة</string>
     <string name="continu">تابع</string>
-    <string name="terms_and_conditions_content_2">ملاحظة: للاستفادة من أي عرض من عروضنا، قد تحتاج إلى تلبية متطلبات معينة. ، أن تكون قيَم :</string>
-    <string name="terms_and_conditions_content_3">سيتم تحصيل المبلغ المضمون خلال اليوم</string>
+    <string name="terms_and_conditions_content_2">وعلشان تستفيد لازم تلبى متطلبات معينة.</string>
+    <string name="terms_and_conditions_content_3">وخلال يوم ينضاف لك مبلغ التميز فوراً</string>
     <string name="achieved_word">تحقق</string>
     <string name="failed_word">فشل</string>
     <string name="sorry_you_not_meet_the_requirements">ناسف لعدم توافق الشروط</string>
@@ -646,8 +648,8 @@
     <string name="filter_by">تصفية بواسطة</string>
     <string name="accept_order">قبول الطلب</string>
     <string name="reset">إعادة تعيين</string>
-    <string name="newest_first">الأجدد</string>
-    <string name="oldest_fisrt">الأقدم</string>
+    <string name="newest_first">من الأجدد</string>
+    <string name="oldest_fisrt">من الأقدم</string>
     <string name="undefined">غير محدد</string>
     <string name="no_programs_to_show">ا توجد برامج لعرضها</string>
     <string name="there_is_an_upcoming_shift">هناك وردية مضمون قادمة تبدأ من</string>
@@ -659,7 +661,7 @@
     <string name="label_rate_now">قيم الأن</string>
     <string name="the_video_not_available_now">هذا الفيديو غير متوفر الآن</string>
     <string name="cant_apply_now">عذرا ، لا يمكن التقديم الآن</string>
-    <string name="completed">المنتهية</string>
+    <string name="completed">مكتملة</string>
     <string name="number_of_days_info">عدد الايام لهذه الوردية (%1$s) يوم</string>
     <string name="days">ايام</string>
 
