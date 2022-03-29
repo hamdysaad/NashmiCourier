@@ -659,5 +659,5 @@
     <string name="label_rate_now">قيم الأن</string>
     <string name="the_video_not_available_now">هذا الفيديو غير متوفر الآن</string>
     <string name="cant_apply_now">عذرا ، لا يمكن التقديم الآن</string>
-    <string name="completed">completed</string>
+    <string name="completed">المنتهية</string>
 </resources>
