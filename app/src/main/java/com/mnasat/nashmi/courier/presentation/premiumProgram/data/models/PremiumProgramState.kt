@@ -70,6 +70,13 @@ class PremiumProgramState {
             .plus(context.getString(R.string.currency_unit))
     }
 
+    fun getNumberOfDaysTxt(context: Context):String{
+        return String.format(
+            context.getString(R.string.number_of_days_info),
+            numberOfDays
+        )
+    }
+
     private fun hasGuaranteedAmount() = getGuaranteedAmount() > 0
 
     fun getGuaranteedAmountBG(context: Context): Drawable? {

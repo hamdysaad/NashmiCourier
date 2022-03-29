@@ -660,4 +660,6 @@
     <string name="the_video_not_available_now">هذا الفيديو غير متوفر الآن</string>
     <string name="cant_apply_now">عذرا ، لا يمكن التقديم الآن</string>
     <string name="completed">المنتهية</string>
+    <string name="number_of_days_info">عدد الايام لهذه الوردية (%1$s) يوم</string>
+
 </resources>

@@ -18,117 +18,150 @@
             type="com.mnasat.nashmi.courier.presentation.premiumProgram.interfaces.ApplyActivityListener" />
     </data>
 
-    <LinearLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@color/white"
-        android:orientation="vertical">
-
-        <include
-            android:id="@+id/header"
-            layout="@layout/layout_premium_program_apply_header"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+        android:layout_height="match_parent">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:animateLayoutChanges="true"
-            android:background="@color/white"
+            android:background="@color/white_smoke"
             android:orientation="vertical"
-            android:padding="20dp">
+            app:layout_constraintTop_toTopOf="parent">
 
             <include
-                android:id="@+id/Government"
-                layout="@layout/layout_premium_program_drop_down"
+                android:id="@+id/header"
+                layout="@layout/layout_premium_program_apply_header"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:onClick="@{(v)-> listener.onClickGovernment()}"
-                app:color="@{uiState.getGovernmentColor(context)}"
-                app:title="@{uiState.getGovernmentName(context)}" />
+                android:animateLayoutChanges="true"
+                android:background="@color/white_smoke"
+                android:orientation="vertical"
+                android:padding="20dp">
 
-            <include
-                android:id="@+id/city"
-                layout="@layout/layout_premium_program_drop_down"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:onClick="@{(v)-> listener.onClickCities()}"
-                app:color="@{uiState.getCityColor(context)}"
-                app:title="@{uiState.getCityName(context)}" />
+                <include
+                    android:id="@+id/Government"
+                    layout="@layout/layout_premium_program_drop_down"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:onClick="@{(v)-> listener.onClickGovernment()}"
+                    app:color="@{uiState.getGovernmentColor(context)}"
+                    app:title="@{uiState.getGovernmentName(context)}" />
 
-            <include
-                android:id="@+id/zone"
-                layout="@layout/layout_premium_program_drop_down"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:onClick="@{(v)-> listener.onClickZones()}"
-                app:color="@{uiState.getZoneColor(context)}"
-                app:title="@{uiState.getZoneName(context)}" />
+                <include
+                    android:id="@+id/city"
+                    layout="@layout/layout_premium_program_drop_down"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:onClick="@{(v)-> listener.onClickCities()}"
+                    app:color="@{uiState.getCityColor(context)}"
+                    app:title="@{uiState.getCityName(context)}" />
 
-            <ImageView
-                android:layout_width="match_parent"
-                android:layout_height="120dp"
-                android:layout_marginTop="10dp"
-                android:scaleType="centerCrop"
-                android:src="@drawable/bg_outrageous_orange_10"
-                android:visibility="@{uiState.getStaticMapImgVisibility()}"
-                app:error="@{null}"
-                app:imageUrl="@{uiState.zone.getStaticMapImg()}"
-                app:isProgress="@{false}"
-                app:placeholder="@{null}"
-                tools:visibility="gone" />
+                <include
+                    android:id="@+id/zone"
+                    layout="@layout/layout_premium_program_drop_down"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:onClick="@{(v)-> listener.onClickZones()}"
+                    app:color="@{uiState.getZoneColor(context)}"
+                    app:title="@{uiState.getZoneName(context)}" />
 
-            <include
-                android:id="@+id/shifts"
-                layout="@layout/layout_premium_program_shifts"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                app:listener="@{listener}"
-                app:uiState="@{uiState}" />
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="120dp"
+                    android:layout_marginTop="10dp"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/bg_outrageous_orange_10"
+                    android:visibility="@{uiState.getStaticMapImgVisibility()}"
+                    app:error="@{null}"
+                    app:imageUrl="@{uiState.zone.getStaticMapImg()}"
+                    app:isProgress="@{false}"
+                    app:placeholder="@{null}"
+                    tools:visibility="gone" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:text="@string/guaranteed_amount"
-                android:textColor="@color/dark_jungle_green"
-                android:textSize="20sp"
-                android:textStyle="normal" />
+                <include
+                    android:id="@+id/shifts"
+                    layout="@layout/layout_premium_program_shifts"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    app:listener="@{listener}"
+                    app:uiState="@{uiState}" />
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:background="@{uiState.getGuaranteedAmountBG(context)}"
-                android:gravity="center"
-                android:padding="10dp"
-                android:text="@{uiState.getGuaranteedAmountStr(context)}"
-                android:textColor="@color/white"
-                android:textSize="40sp"
-                android:textStyle="normal"
-                tools:background="@drawable/bg_sharmork_10"
-                tools:text="@string/_100_sar" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="@string/guaranteed_amount"
+                    android:textColor="@color/dark_jungle_green"
+                    android:textSize="20sp"
+                    android:textStyle="normal" />
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:background="@{uiState.getApplyBtnBG(context)}"
-                android:clickable="@{uiState.canApply()}"
-                android:gravity="center"
-                android:onClick="@{(v)-> listener.onApply()}"
-                android:padding="10dp"
-                android:text="@string/apply_"
-                android:textColor="@color/white"
-                android:textSize="20sp"
-                android:textStyle="bold"
-                tools:background="@drawable/bg_outrageous_orange_10" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@{uiState.getGuaranteedAmountBG(context)}"
+                    android:gravity="center"
+                    android:padding="10dp"
+                    android:text="@{uiState.getGuaranteedAmountStr(context)}"
+                    android:textColor="@color/white"
+                    android:textSize="40sp"
+                    android:textStyle="normal"
+                    tools:background="@drawable/bg_sharmork_10"
+                    tools:text="@string/_100_sar" />
 
 
+            </LinearLayout>
         </LinearLayout>
-    </LinearLayout>
+
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/bg_isabelline_10"
+            android:drawableStart="@drawable/iv_info_gray"
+            android:drawablePadding="10dp"
+            android:gravity="start"
+            android:padding="15dp"
+            android:text="@{uiState.getNumberOfDaysTxt(context)}"
+            android:textColor="@color/dimgray"
+            android:textDirection="inherit"
+            android:textSize="13sp"
+            android:textStyle="normal"
+            app:layout_constraintBottom_toTopOf="@id/apply"
+            tools:background="@drawable/bg_isabelline_10"
+            tools:ignore="RtlSymmetry,UseCompatTextViewDrawableXml"
+            tools:text="@string/number_of_days_info" />
+
+        <TextView
+            android:id="@+id/apply"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:layout_marginBottom="20dp"
+            android:background="@{uiState.getApplyBtnBG(context)}"
+            android:clickable="@{uiState.canApply()}"
+            android:gravity="center"
+            android:onClick="@{(v)-> listener.onApply()}"
+            android:padding="10dp"
+            android:text="@string/apply_"
+            android:textColor="@color/white"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            tools:background="@drawable/bg_outrageous_orange_10" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
 </layout>

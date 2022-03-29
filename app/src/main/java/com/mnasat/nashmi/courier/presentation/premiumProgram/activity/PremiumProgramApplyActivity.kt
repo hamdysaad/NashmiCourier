@@ -40,8 +40,7 @@ class PremiumProgramApplyActivity :
 
     private fun getPassedArgs() {
         intent.getStringExtra(numberOfDaysArg)?.let {
-            uiState.numberOfDays=it
-            doToast(this,it)
+            uiState.numberOfDays = it
         }
     }
 
