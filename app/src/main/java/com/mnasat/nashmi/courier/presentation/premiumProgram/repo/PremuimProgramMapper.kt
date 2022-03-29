@@ -42,6 +42,8 @@ fun PremiumShift.toUIState(): PremiumShiftUIState {
     uiState.zone = this.zone
     uiState.governorate = this.governorate
     uiState.createdAt = this.createdAt
+    uiState.startDate = this.startDate
+    uiState.endDate = this.endDate
     uiState.mapImage = this.mapImage
     return uiState
 }

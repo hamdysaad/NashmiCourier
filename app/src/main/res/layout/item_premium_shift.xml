@@ -182,12 +182,100 @@
                 android:id="@+id/ivMapIcon"
                 android:layout_width="match_parent"
                 android:layout_height="120dp"
+                android:scaleType="centerCrop"
                 android:visibility="@{item.getStaticMapVisibility}"
                 app:error="@{null}"
-                android:scaleType="centerCrop"
                 app:imageUrl="@{item.getStaticMapImg()}"
                 app:isProgress="@{false}"
                 app:placeholder="@{null}" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_16sdp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="@dimen/_16sdp"
+                android:background="@drawable/rounded_grey"
+                android:paddingStart="@dimen/_9sdp"
+                android:paddingTop="8dp"
+                android:paddingEnd="@dimen/_9sdp"
+                android:paddingBottom="8dp">
+
+                <ImageView
+                    android:id="@+id/ivStartDay"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_time_icon"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.19999999" />
+
+                <TextView
+                    android:id="@+id/startDateText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:gravity="top"
+                    android:text="@string/from"
+                    android:textColor="@color/manatee"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintEnd_toStartOf="@id/dashesStartText"
+                    app:layout_constraintStart_toEndOf="@id/ivStartDay"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/dashesStartText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="42dp"
+                    android:gravity="center"
+                    android:text="-----------"
+                    android:textColor="@color/manatee"
+                    app:layout_constraintEnd_toStartOf="@id/endDateText"
+                    app:layout_constraintStart_toEndOf="@id/startDateText"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/endDateText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="15dp"
+                    android:text="@string/to"
+                    android:textColor="@color/manatee"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/dashesStartText"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tvStartDate"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:includeFontPadding="false"
+                    android:text="@{item.getStartDateP()}"
+                    android:textColor="@color/liver"
+                    android:textDirection="locale"
+                    android:textSize="@dimen/_16sdp"
+                    app:layout_constraintEnd_toStartOf="@id/tvEndDate"
+                    app:layout_constraintStart_toEndOf="@id/ivStartDay"
+                    app:layout_constraintTop_toBottomOf="@id/startDateText"
+                    tools:text="01March, 2022" />
+
+                <TextView
+                    android:id="@+id/tvEndDate"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:includeFontPadding="false"
+                    android:text="@{item.getEndDateP()}"
+                    android:textColor="@color/liver"
+                    android:textDirection="locale"
+                    android:textSize="@dimen/_16sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="@+id/endDateText"
+                    app:layout_constraintTop_toBottomOf="@id/startDateText"
+                    tools:text="01March, 2022" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
