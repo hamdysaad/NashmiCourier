@@ -142,6 +142,12 @@ class PremiumShiftUIState {
             else -> false
         }
 
+    fun isShowInfo(): Boolean =
+        when (driverStatus) {
+            DriverShiftStatus.Pending.type, DriverShiftStatus.Approved.type -> true
+            else -> false
+        }
+
     fun isRejectedMessage(): Boolean =
         when (driverStatus) {
             DriverShiftStatus.Reject.type, DriverShiftStatus.Blocked.type -> true

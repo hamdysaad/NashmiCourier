@@ -485,10 +485,12 @@
                     android:text="@string/shift_info"
                     android:textColor="@color/liver"
                     android:textSize="14sp"
+                    android:visibility="@{item.isShowInfo() == true?View.VISIBLE : View.GONE}"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@id/ivInfo"
                     app:layout_constraintTop_toTopOf="parent" />
+
             </androidx.constraintlayout.widget.ConstraintLayout>
 
 

@@ -121,7 +121,7 @@
         <entry key="app/src/main/res/layout/item_final_regions.xml" value="0.18846153846153846" />
         <entry key="app/src/main/res/layout/item_premium_program.xml" value="0.1717948717948718" />
         <entry key="app/src/main/res/layout/item_premium_region.xml" value="0.1594017094017094" />
-        <entry key="app/src/main/res/layout/item_premium_shift.xml" value="0.22" />
+        <entry key="app/src/main/res/layout/item_premium_shift.xml" value="0.25" />
         <entry key="app/src/main/res/layout/item_reason_cancel_order.xml" value="0.1594017094017094" />
         <entry key="app/src/main/res/layout/item_reason_cancel_order_other.xml" value="0.25" />
         <entry key="app/src/main/res/layout/item_running_oder.xml" value="0.11851851851851852" />
