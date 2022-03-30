@@ -163,7 +163,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                         }
 
                         is NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled -> {
-                            RunningShiftSingle.getActiveShifts(2)
                             MainActivity.sendRefreshCurrentOrdersBoradCast(this@NewOrderProcessActivity)
                             // doToast(this@NewOrderProcessActivity, getString(R.string.order_cancelled))
                             hideDialogLoading()
