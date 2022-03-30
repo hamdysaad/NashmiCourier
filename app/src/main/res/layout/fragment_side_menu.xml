@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
 
@@ -66,56 +65,52 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-
-
         <!--Profile image layout-->
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/ci_courier_border_cl"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            app:layout_constraintTop_toBottomOf="@+id/iv_close"
-            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginTop="20dp"
             app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginTop="20dp">
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/iv_close">
 
             <com.makeramen.roundedimageview.RoundedImageView
                 android:id="@+id/ci_courier_border"
                 android:layout_width="80dp"
                 android:layout_height="80dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_border_rounded"
                 android:contentDescription="@null"
                 android:scaleType="centerCrop"
-                app:riv_corner_radius="10dip"
+                android:src="@drawable/ic_auth_pp_avatar"
+                app:error="@{@drawable/ic_auth_pp_avatar}"
+                app:imageUrl="@{sideMenuProfile.profileImageUrl}"
+                app:isProgress="@{false}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:placeholder="@{@drawable/ic_auth_pp_avatar}"
                 app:riv_border_color="#f5cb5e"
                 app:riv_border_width="2dip"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                android:background="@drawable/bg_border_rounded"
-                app:riv_mutate_background="true"
-                android:src="@drawable/ic_auth_pp_avatar"
-               app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:imageUrl="@{sideMenuProfile.profileImageUrl}"
-                app:placeholder="@{@drawable/ic_auth_pp_avatar}"
-                app:error="@{@drawable/ic_auth_pp_avatar}"
-                app:isProgress="@{false}"
-                android:layout_marginBottom="10dp"/>
+                app:riv_corner_radius="10dip"
+                app:riv_mutate_background="true" />
 
             <ImageView
                 android:id="@+id/iv_badge"
                 android:layout_width="30dp"
                 android:layout_height="30dp"
                 android:scaleType="fitXY"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:srcCompat="@drawable/ic_shgardi_badge"
                 android:visibility="gone"
-                tools:visibility="visible"
-                />
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:srcCompat="@drawable/ic_shgardi_badge"
+                tools:visibility="visible" />
 
 
         </androidx.constraintlayout.widget.ConstraintLayout>
-
 
 
         <!--Username -->
@@ -123,38 +118,33 @@
             android:id="@+id/usernameCL"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/ci_courier_border_cl"
-            android:orientation="horizontal"
+            android:layout_marginTop="0dp"
             android:gravity="center"
-            android:layout_marginTop="0dp">
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/ci_courier_border_cl">
 
             <TextView
                 android:id="@+id/tv_courier_name"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                tools:text="Karim hassan"
+                android:text="@{sideMenuProfile.userName}"
                 android:textAlignment="viewStart"
                 android:textColor="@color/outer_space"
                 android:textSize="18sp"
                 android:textStyle="bold"
-                android:text="@{sideMenuProfile.userName}"
-                />
+                tools:text="Karim hassan" />
 
             <ImageView
                 android:id="@+id/iv_edit"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:src="@drawable/ic_edit_courier"
-                android:layout_marginStart="10dp"/>
-
-
-
+                android:layout_marginStart="10dp"
+                android:src="@drawable/ic_edit_courier" />
 
 
         </LinearLayout>
-
 
 
         <View
@@ -165,13 +155,22 @@
             android:background="@color/grey_200"
             app:layout_constraintTop_toBottomOf="@+id/usernameCL" />
 
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/donation_container"
+            android:name="base.shgardi.basestructure.presentation.base_donation.BaseDonationFragment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/_6sdp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/line_separator" />
 
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_marginTop="20dp"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/line_separator">
+            app:layout_constraintTop_toBottomOf="@+id/donation_container">
 
             <include
                 android:id="@+id/fl_frag"
@@ -180,10 +179,7 @@
         </FrameLayout>
 
 
-
-
     </androidx.constraintlayout.widget.ConstraintLayout>
-
 
 
 </layout>
