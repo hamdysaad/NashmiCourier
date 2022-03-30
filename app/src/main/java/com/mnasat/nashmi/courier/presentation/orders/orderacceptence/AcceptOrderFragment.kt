@@ -460,10 +460,9 @@ open class AcceptOrderFragment : BaseFragment() {
     }
 
 
-    private fun navigateToOrderProcess(orderId: String?) {
+    open fun navigateToOrderProcess(orderId: String?) {
         val activity = requireActivity()
-        if (activity is MainActivity)
-            activity.popStackThenNavigateToNewOrderProcess(orderId)
+        (activity as? MainActivity)?.popStackThenNavigateToNewOrderProcess(orderId)
     }
 
     private fun initMap() {

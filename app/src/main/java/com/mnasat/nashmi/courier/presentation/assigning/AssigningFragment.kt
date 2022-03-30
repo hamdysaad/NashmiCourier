@@ -3,9 +3,9 @@ package com.mnasat.nashmi.courier.presentation.assigning
 import android.os.Bundle
 import android.view.View
 import androidx.activity.addCallback
+import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.gone
-import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.orders.orderacceptence.AcceptOrderFragment
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.visible
@@ -27,6 +27,12 @@ class AssigningFragment : AcceptOrderFragment() {
         })
     }
 
+    override fun navigateToOrderProcess(orderId: String?) {
+        super.navigateToOrderProcess(orderId)
+        requireActivity().finish()
+        NewOrderProcessActivity.start(requireContext(), orderId)
+    }
+
     override fun acceptOrder() {
         AssigningSound.stop(orderId)
         super.acceptOrder()
@@ -35,11 +41,12 @@ class AssigningFragment : AcceptOrderFragment() {
     override fun dismissOrderView() {
         AssigningSound.stop(orderId)
         AssigningSingle.rejectOrder(orderId)
+        back()
     }
 
     private fun back() {
         RunningShiftSingle.getActiveShifts()
-        (activity as MainActivity).navController.popBackStack()
+        requireActivity().finish()
     }
 
     private fun checkOneToOneAssigning() {

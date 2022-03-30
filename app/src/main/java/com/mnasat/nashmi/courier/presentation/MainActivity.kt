@@ -19,7 +19,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.IdRes
 import androidx.annotation.RequiresApi
 import androidx.constraintlayout.widget.ConstraintLayout
-import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.lifecycle.MutableLiveData
@@ -36,7 +35,6 @@ import base.shgardi.basestructure.base.authentication.completeProfile.User
 import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.data_layer.Status.ERROR
 import base.shgardi.basestructure.data_layer.Status.LOADING
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.domain.entities.OtherSideLocation
@@ -65,6 +63,7 @@ import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.NewestCourierUpdateProfileActivity
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
+import com.mnasat.nashmi.courier.presentation.assigning.AssigningActivity
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
 import com.mnasat.nashmi.courier.presentation.authentications.AuthViewModel
@@ -1046,14 +1045,16 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             AssigningSingle.addOrder(orderModel?.id)
         })
 
-        AssigningSingle.newOrderLD.observe(this@MainActivity, Observer {
+        AssigningSingle.newOrderLD.observe(this@MainActivity, Observer { it ->
             AssigningLog.e("newOrderLD" + " has order=" + AssigningSingle.hasOrder(it))
 
             if (AssigningSingle.isOrderDisplayed(it))
                 return@Observer
 
             AssigningSingle.setOrderDisplayed(it)
-            navigateAssigningFragment(it)
+
+            AssigningActivity.start(this,it)
+            //navigateAssigningFragment(it)
         })
 
     }
