@@ -11,6 +11,8 @@ class PremiumProgressUiState {
     var shfitHour: Int? = 10
     var totalOrders: Int? = 11
     var acceptedOrders: Int? = 5
+    var currentRunningDay: Int? = 5
+    var guaranteeDays: Int? = 5
     var percentageAcceptedOrder: Double? = 40.0
 
     fun getPercentageString() = percentageAcceptedOrder?.toInt().toString().plus("%")
@@ -18,6 +20,10 @@ class PremiumProgressUiState {
     fun calcPercentage() = percentageAcceptedOrder?.toInt()
 
     fun getTotalOrdersString() = "/".plus(totalOrders)
+
+    fun getNumberOfDays()= "${currentRunningDay}/${guaranteeDays}"
+
+    fun getAcceptOrder()= "${acceptedOrders}/${totalOrders}"
 
     fun getAcceptedOrdersString() = acceptedOrders.toString()
 

@@ -11,7 +11,7 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.Guarante
 
 data class GuaranteeConfigurationItem(
     @SerializedName("description")
-    var description: Description?,
+    var description: Name?,
     @SerializedName("guaranteeConfigurationType")
     var guaranteeConfigurationType: Int?,
     @SerializedName("id")

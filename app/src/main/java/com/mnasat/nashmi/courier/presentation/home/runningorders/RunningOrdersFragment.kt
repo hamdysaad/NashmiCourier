@@ -5,39 +5,26 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.lifecycle.Observer
 import androidx.lifecycle.asLiveData
-import androidx.lifecycle.lifecycleScope
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
-import androidx.navigation.fragment.findNavController
-import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.data_layer.Status
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.databinding.FragmentOrderPanelBinding
 import com.mnasat.nashmi.courier.databinding.FragmentRunningOrdersBinding
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.presentation.MainActivity
-import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
-import com.mnasat.nashmi.courier.presentation.home.adapters.SegmentRewardAdapter
-import com.mnasat.nashmi.courier.presentation.models.rewards.CourierRewardItemUiState
-import com.mnasat.nashmi.courier.presentation.reward.RewardViewModel
-import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.mnasat.nashmi.courier.presentation.utiles.NotificationType
+import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import com.mnasat.nashmi.courier.presentation.utiles.goToWhatsappIfNotInContacts
+import com.mnasat.nashmi.courier.presentation.utiles.makeCall
 import kotlinx.android.synthetic.main.fragment_running_orders.*
-import kotlinx.android.synthetic.main.layout_no_running_orders.*
-import kotlinx.android.synthetic.main.main_reward_item.*
-import kotlinx.android.synthetic.main.main_reward_item.view.*
-import kotlinx.coroutines.flow.collect
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import timber.log.Timber
-
 
 class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBinding>(),
     RunningOrderClickListener {
@@ -57,6 +44,7 @@ class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBindi
         addObservers()
         initSwipeToRefresh()
     }
+
 
     private fun initSwipeToRefresh() {
         swipeRefreshLayout.setOnRefreshListener { refresh() }
@@ -200,7 +188,12 @@ class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBindi
         override fun onReceive(context: Context?, intent: Intent?) {
             Timber.e("${intent?.getStringExtra("argChatMessage")}")
             intent?.getStringExtra("argChatMessage")?.let {
-                runningOrderViewModel.onReceiveMessage(Gson().fromJson(it, JsonObject::class.java))
+                runningOrderViewModel.onReceiveMessage(
+                    Gson().fromJson(
+                        it,
+                        JsonObject::class.java
+                    )
+                )
             }
         }
     }

@@ -16,9 +16,9 @@
         android:id="@+id/card_view"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginStart="16sp"
         android:layout_marginTop="@dimen/_8sdp"
-        android:layout_marginEnd="@dimen/_16sdp"
+        android:layout_marginEnd="16sp"
         android:layout_marginBottom="@dimen/_1sdp"
         app:cardCornerRadius="@dimen/_10sdp"
         app:cardElevation="0dp"
@@ -27,6 +27,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
             android:orientation="vertical"
             android:paddingBottom="5dp">
 
@@ -36,7 +37,7 @@
                 android:layout_height="wrap_content"
                 android:background="@{item.getBgTopStatus(context)}"
                 android:orientation="horizontal"
-                android:paddingStart="@dimen/_16sdp"
+                android:paddingStart="16sp"
                 android:paddingTop="@dimen/_8sdp"
                 android:paddingEnd="@dimen/_13sdp"
                 android:paddingBottom="@dimen/_5sdp"
@@ -88,7 +89,7 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingStart="@dimen/_16sdp"
+                android:paddingStart="16sp"
                 android:paddingEnd="@dimen/_13sdp"
                 app:layout_constraintTop_toBottomOf="@id/space">
 
@@ -96,7 +97,7 @@
                     android:id="@+id/governmentText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/government"
+                    android:text="@string/region"
                     android:textColor="@color/manatee_bold"
                     android:textSize="@dimen/_14sdp"
                     app:layout_constraintStart_toStartOf="parent"
@@ -107,7 +108,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="33dp"
-                    android:text="@string/city"
+                    android:text="@string/city_2"
                     android:textColor="@color/manatee_bold"
                     android:textSize="@dimen/_14sdp"
                     app:layout_constraintStart_toEndOf="@id/governmentText"
@@ -129,11 +130,10 @@
                     android:id="@+id/tvGovernment"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
                     android:text="@{item.governorate.getLocalizedName()}"
                     android:textColor="@color/black"
                     android:textDirection="locale"
-                    android:textSize="@dimen/_16sdp"
+                    android:textSize="16sp"
                     app:layout_constraintEnd_toStartOf="@id/tvCity"
                     app:layout_constraintHorizontal_chainStyle="spread"
                     app:layout_constraintStart_toStartOf="parent"
@@ -144,12 +144,11 @@
                     android:id="@+id/tvCity"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
                     android:layout_marginEnd="8dp"
                     android:text="@{item.city.getLocalizedName()}"
                     android:textColor="@color/black"
                     android:textDirection="locale"
-                    android:textSize="@dimen/_16sdp"
+                    android:textSize="16sp"
                     app:layout_constraintEnd_toStartOf="@id/tvZone"
                     app:layout_constraintHorizontal_chainStyle="spread"
                     app:layout_constraintStart_toStartOf="@+id/cityText"
@@ -160,11 +159,10 @@
                     android:id="@+id/tvZone"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
                     android:text="@{item.zone.getLocalizedName()}"
                     android:textColor="@color/black"
                     android:textDirection="locale"
-                    android:textSize="@dimen/_16sdp"
+                    android:textSize="16sp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintHorizontal_chainStyle="spread"
                     app:layout_constraintStart_toStartOf="@+id/zoneText"
@@ -182,9 +180,9 @@
                 android:id="@+id/ivMapIcon"
                 android:layout_width="match_parent"
                 android:layout_height="120dp"
+                android:scaleType="centerCrop"
                 android:visibility="@{item.getStaticMapVisibility}"
                 app:error="@{null}"
-                android:scaleType="centerCrop"
                 app:imageUrl="@{item.getStaticMapImg()}"
                 app:isProgress="@{false}"
                 app:placeholder="@{null}" />
@@ -192,9 +190,98 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/_16sdp"
+                android:layout_marginStart="16sp"
                 android:layout_marginTop="8dp"
-                android:layout_marginEnd="@dimen/_16sdp"
+                android:layout_marginEnd="16sp"
+                android:background="@drawable/rounded_grey"
+                android:paddingStart="@dimen/_9sdp"
+                android:paddingTop="8dp"
+                android:paddingEnd="@dimen/_9sdp"
+                android:paddingBottom="8dp"
+                android:visibility="@{item.isShowDate() == true?View.VISIBLE : View.GONE}">
+
+                <ImageView
+                    android:id="@+id/ivStartDay"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_time_icon"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.19999999" />
+
+                <TextView
+                    android:id="@+id/startDateText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:gravity="top"
+                    android:text="@string/start_day"
+                    android:textColor="@color/manatee"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintEnd_toStartOf="@id/dashesStartText"
+                    app:layout_constraintStart_toEndOf="@id/ivStartDay"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/dashesStartText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="42dp"
+                    android:gravity="center"
+                    android:text="-----------"
+                    android:textColor="@color/manatee"
+                    app:layout_constraintEnd_toStartOf="@id/endDateText"
+                    app:layout_constraintStart_toEndOf="@id/startDateText"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/endDateText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="15dp"
+                    android:text="@string/end_day"
+                    android:textColor="@color/manatee"
+                    android:textSize="@dimen/_12sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/dashesStartText"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tvStartDate"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:includeFontPadding="false"
+                    android:text="@{item.getStartDateP()}"
+                    android:textColor="@color/liver"
+                    android:textDirection="locale"
+                    android:textSize="16sp"
+                    app:layout_constraintEnd_toStartOf="@id/tvEndDate"
+                    app:layout_constraintStart_toEndOf="@id/ivStartDay"
+                    app:layout_constraintTop_toBottomOf="@id/startDateText"
+                    tools:text="01March, 2022" />
+
+                <TextView
+                    android:id="@+id/tvEndDate"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:includeFontPadding="false"
+                    android:text="@{item.getEndDateP()}"
+                    android:textColor="@color/liver"
+                    android:textDirection="locale"
+                    android:textSize="16sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="@+id/endDateText"
+                    app:layout_constraintTop_toBottomOf="@id/startDateText"
+                    tools:text="01March, 2022" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16sp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="16sp"
                 android:background="@drawable/rounded_grey"
                 android:paddingStart="@dimen/_9sdp"
                 android:paddingTop="8dp"
@@ -256,7 +343,7 @@
                     android:text="@{item.getFrom()}"
                     android:textColor="@color/liver"
                     android:textDirection="locale"
-                    android:textSize="@dimen/_16sdp"
+                    android:textSize="16sp"
                     app:layout_constraintEnd_toStartOf="@id/tvTo"
                     app:layout_constraintStart_toEndOf="@id/ivTime"
                     app:layout_constraintTop_toBottomOf="@id/fromText"
@@ -270,7 +357,7 @@
                     android:text="@{item.getTimeTO()}"
                     android:textColor="@color/liver"
                     android:textDirection="locale"
-                    android:textSize="@dimen/_16sdp"
+                    android:textSize="16sp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="@+id/toText"
                     app:layout_constraintTop_toBottomOf="@id/fromText"
@@ -311,7 +398,7 @@
                     android:paddingBottom="3dp"
                     android:text="@string/sar"
                     android:textColor="@color/white"
-                    android:textSize="@dimen/_16sdp"
+                    android:textSize="16sp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
@@ -340,7 +427,6 @@
                 android:layout_marginStart="16dp"
                 android:layout_marginTop="14dp"
                 android:layout_marginEnd="16dp"
-                android:layout_marginBottom="10dp"
                 android:visibility="@{item.isRejectedMessage() == true ?View.VISIBLE : View.GONE}"
                 tools:visibility="visible">
 
@@ -368,8 +454,45 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@id/ivError"
                     app:layout_constraintTop_toTopOf="parent"
-                    tools:text="evwjhejkwenwjejksdbsdjknsdjnsdldjskbhjwevjhwksd" />
+                    tools:text="evwjhjnsdldjskbhjwevjhwksd" />
             </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="13dp"
+                android:layout_marginEnd="16dp"
+                android:visibility="@{item.isShowAmountGuaranteed() == true?View.VISIBLE : View.GONE}">
+
+                <ImageView
+                    android:id="@+id/ivInfo"
+                    android:layout_width="12dp"
+                    android:layout_height="13dp"
+                    android:src="@drawable/ic_info_black"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/tvShiftInfo"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tvShiftInfo"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_marginEnd="5dp"
+                    android:includeFontPadding="false"
+                    android:text="@string/shift_info"
+                    android:textColor="@color/liver"
+                    android:textSize="14sp"
+                    android:visibility="@{item.isShowInfo() == true?View.VISIBLE : View.GONE}"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/ivInfo"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
 
         </LinearLayout>
     </androidx.cardview.widget.CardView>

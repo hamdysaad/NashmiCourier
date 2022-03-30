@@ -29,12 +29,11 @@ class MainRewardFragment : CourierAppBaseAFragment<MainRewardItemBinding>() {
         get() = R.layout.main_reward_item
 
     override fun initUI(savedInstanceState: Bundle?) {
-        rewardViewModel.getRewardProgress()
         addObservers()
     }
 
     private fun bindRewardProgress(courierRewardItemUiState: CourierRewardItemUiState) {
-        binding.mainContainer.visibility=View.VISIBLE
+        binding.mainContainer.visibility = View.VISIBLE
         binding.rewardUiState = courierRewardItemUiState
         binding.tvTitle.text = courierRewardItemUiState.rewardTitleText?.let { getString(it) }
         val segmentRewardAdapter = SegmentRewardAdapter()

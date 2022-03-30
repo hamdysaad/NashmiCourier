@@ -56,7 +56,7 @@
                 android:onClick="@{(v) ->activity.next()}"
                 android:paddingTop="@dimen/_10sdp"
                 android:paddingBottom="@dimen/_10sdp"
-                android:text="@{activity.isMeetReuired == true?@string/apply_word : @string/sorry_you_not_meet_the_requirements }"
+                android:text="@{activity.isMeetReuired == true?@string/apply_program : @string/sorry_you_not_meet_the_requirements }"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
                 android:textSize="16sp"

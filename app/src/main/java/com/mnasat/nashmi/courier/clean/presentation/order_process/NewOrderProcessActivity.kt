@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.clean.presentation.order_process
 
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.Build
@@ -305,6 +306,13 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         get() = R.layout.activity_final_order_process
 
     companion object {
+
+        fun start(context: Context?, orderId: String?) {
+            context?.startActivity(Intent(context, NewOrderProcessActivity::class.java).apply {
+                putExtra(EXTRA_ORDER_ID, orderId)
+            })
+        }
+
         fun start(
             activity: Activity,
             startForResult: ActivityResultLauncher<Intent>?,

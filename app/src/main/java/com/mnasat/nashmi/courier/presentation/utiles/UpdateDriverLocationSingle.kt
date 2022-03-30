@@ -34,7 +34,7 @@ class UpdateDriverLocationSingle(
 
     private fun observerRunningShift() {
         RunningShiftSingle.runningShiftLD.observeForever {
-            requestParam.isInGuaranteeShift = true
+            requestParam.isInGuaranteeShift = it != null
             requestParam.zoneId = it?.zoneId
         }
     }

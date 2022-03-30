@@ -26,6 +26,7 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/orderPanelContent"
                 android:layout_width="match_parent"
+                android:background="@color/white_smoke2"
                 android:layout_height="match_parent"
                 android:layout_marginTop="0dp">
 
@@ -103,7 +104,7 @@
                     android:layout_marginBottom="10dp"
                     android:background="@color/white_smoke2"
                     android:paddingTop="10dp"
-                    app:layout_constraintBottom_toTopOf="@+id/panel_reward_item"
+                    app:layout_constraintBottom_toTopOf="@+id/progress_container"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/tvSortBy">
@@ -131,29 +132,16 @@
                 </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
                 <androidx.fragment.app.FragmentContainerView
-                    android:id="@+id/panel_reward_item"
-                    android:name="com.mnasat.nashmi.courier.presentation.finance.MainRewardFragment"
+                    android:id="@+id/progress_container"
+                    android:name="com.mnasat.nashmi.courier.presentation.home.progress.ProgressContainerFragment"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:layout_constraintBottom_toBottomOf="parent" />
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
         </FrameLayout>
-
-
-        <androidx.fragment.app.FragmentContainerView
-            android:id="@+id/premium_program_progress"
-            android:name="com.mnasat.nashmi.courier.presentation.premiumProgram.fragment.PremiumProgressFragment"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/_7sdp"
-            android:layout_marginEnd="@dimen/_7sdp"
-            android:layout_marginBottom="@dimen/_11sdp"
-            android:background="@android:color/transparent"
-            app:layout_constraintBottom_toTopOf="@+id/frameLayout"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toStartOf="parent" />
 
         <!--Connected Switch btn layout-->
         <FrameLayout

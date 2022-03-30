@@ -26,20 +26,21 @@ object RunningShiftSingle : KoinComponent {
     }
 
     private fun saveNextShift() {
-        AssigningLog.e(getNextShift())
+        AssigningLog.e("getNextShift=", getNextShift())
         preferenceData.save(getNextShift())
     }
 
     private fun notifyRunningShift() {
-        allActiveShifts.firstOrNull { it.isRunning == true }?.let { runningShift ->
-            runningShiftLD.value = runningShift
-        }
+        allActiveShifts.firstOrNull { it.isRunning == true }
+            .let { runningShift ->
+                runningShiftLD.value = runningShift
+            }
     }
 
     private fun scheduleNextShift() {
         getNextShift()?.let {
-            val time = (it.getRemainingMinutesToShiftStarting() - BEFORE_START_SHIFT_MINUTES) * 60 * 1000
-            ShiftScheduleWorker.schedule(time)
+            ShiftNotificationWorker.schedule((it.getRemainingMinutesToShiftStarting() - BEFORE_START_SHIFT_MINUTES) * 60 * 1000)
+            ShiftStartWorker.schedule(it.getRemainingMinutesToShiftStarting() * 60 * 1000)
         }
     }
 

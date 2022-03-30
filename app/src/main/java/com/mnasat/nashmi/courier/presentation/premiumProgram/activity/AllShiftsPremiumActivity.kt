@@ -10,6 +10,8 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityAllShiftsPremiumBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.adapter.AllShiftsPremiumAdapter
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumShiftUIState
+import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumTerms
+import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogShiftInfo
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.ShiftsFilterDialog
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 
@@ -67,7 +69,13 @@ class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPre
 
     private fun initAdapter(items: List<PremiumShiftUIState>?) {
 
-        shiftsPremiumAdapter = AllShiftsPremiumAdapter(this, items)
+        shiftsPremiumAdapter = AllShiftsPremiumAdapter(this, items) {
+            DialogShiftInfo().showDialog(
+                this,
+                it
+            )
+
+        }
         val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
 
         binding?.rv.apply {

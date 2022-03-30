@@ -59,7 +59,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_13sdp"
             android:layout_marginTop="@dimen/_11sdp"
-            android:text="@{item.description.description}"
+            android:text="@{item.description.localizedName}"
             android:textColor="@color/black"
             android:textSize="@dimen/_14sdp"
             tools:text="@tools:sample/backgrounds/scenic" />

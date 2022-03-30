@@ -6,11 +6,11 @@ import android.os.Build
 import android.view.View
 import androidx.annotation.RequiresApi
 import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat
-import base.shgardi.basestructure.image_url.imageCatalogUrl
 import base.shgardi.basestructure.image_url.imageLogisticsUrl
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftStatus
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
+import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 
 class PremiumShiftUIState {
     var driverStatus: Int? = 0
@@ -26,6 +26,8 @@ class PremiumShiftUIState {
     var amount: Double? = 100.0
     var createdAt: String? = "2022-03-15T14:45:50.014Z"
     var mapImage: String? = ""
+    var startDate: String? = ""
+    var endDate: String? = ""
 
     fun getStatusName(): Int = when (driverStatus) {
         DriverShiftStatus.Approved.type -> DriverShiftStatus.Approved.nameStatus
@@ -134,6 +136,18 @@ class PremiumShiftUIState {
             else -> false
         }
 
+    fun isShowDate(): Boolean =
+        when (driverStatus) {
+            DriverShiftStatus.Approved.type, DriverShiftStatus.Completed.type -> true
+            else -> false
+        }
+
+    fun isShowInfo(): Boolean =
+        when (driverStatus) {
+            DriverShiftStatus.Pending.type, DriverShiftStatus.Approved.type -> true
+            else -> false
+        }
+
     fun isRejectedMessage(): Boolean =
         when (driverStatus) {
             DriverShiftStatus.Reject.type, DriverShiftStatus.Blocked.type -> true
@@ -150,6 +164,27 @@ class PremiumShiftUIState {
         return result
     }
 
+    @RequiresApi(Build.VERSION_CODES.N)
+    fun getStartDateP(): String {
+        var result = ""
+        val day = startDate?.let { DateUtils.convertDateToDay(it) }
+        val month = startDate?.let { DateUtils.convertDateToMonth(it) }
+        val year = startDate?.let { DateUtils.convertDateToYear(it) }
+        result = day.plus(month).plus(",").plus(year)
+        return result
+    }
+
+    @RequiresApi(Build.VERSION_CODES.N)
+    fun getEndDateP(): String {
+        var result = ""
+        val day = endDate?.let { DateUtils.convertDateToDay(it) }
+        val month = endDate?.let { DateUtils.convertDateToMonth(it) }
+        val year = endDate?.let { DateUtils.convertDateToYear(it) }
+        result = day.plus(month).plus(",").plus(year)
+        return result
+    }
+
     fun getFrom(): String? = timeFrom?.let { DateUtils.convert24Hto12H(it) }
+
     fun getTimeTO(): String? = timeTo?.let { DateUtils.convert24Hto12H(it) }
 }

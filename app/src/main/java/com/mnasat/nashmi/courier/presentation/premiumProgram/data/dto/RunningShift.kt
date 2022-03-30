@@ -22,6 +22,10 @@ data class RunningShift(
     var totalAcceptedOrder: Int?,
     @SerializedName("totalOrder")
     var totalOrder: Int?,
+    @SerializedName("guaranteeDays")
+    var guaranteeDays: Int?,
+    @SerializedName("currentRunningDay")
+    var currentRunningDay: Int?,
     @SerializedName("zone")
     var zone: Name?,
     @SerializedName("zoneId")
