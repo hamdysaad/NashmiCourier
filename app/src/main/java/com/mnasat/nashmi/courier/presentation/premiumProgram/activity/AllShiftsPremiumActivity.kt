@@ -10,11 +10,13 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityAllShiftsPremiumBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.adapter.AllShiftsPremiumAdapter
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumShiftUIState
+import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumTerms
+import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogShiftInfo
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.ShiftsFilterDialog
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 
 class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPremiumBinding>() {
-    private var adapter: AllShiftsPremiumAdapter? = null
+    private var shiftsPremiumAdapter: AllShiftsPremiumAdapter? = null
     var emptyFilterShowing = MutableLiveData(false)
     var selectedFilter: Int? = null
     override val layoutRes: Int
@@ -67,12 +69,18 @@ class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPre
 
     private fun initAdapter(items: List<PremiumShiftUIState>?) {
 
-        adapter = AllShiftsPremiumAdapter(this, items)
+        shiftsPremiumAdapter = AllShiftsPremiumAdapter(this, items) {
+            DialogShiftInfo().showDialog(
+                this,
+                it
+            )
+
+        }
         val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
 
         binding?.rv.apply {
             this?.layoutManager = layoutManager
-            this?.adapter = this@AllShiftsPremiumActivity.adapter
+            this?.adapter = shiftsPremiumAdapter
         }
 
     }
@@ -89,7 +97,7 @@ class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPre
         ClickUtills.canClick {
             ShiftsFilterDialog(this, selectedFilter).showDialog {
                 selectedFilter = it
-                adapter?.filter(vm.filterAllShifts(selectedFilter))
+                shiftsPremiumAdapter?.filter(vm.filterAllShifts(selectedFilter))
                 emptyFilterShowing.value = vm.filterAllShifts(selectedFilter)?.isEmpty()!!
             }
         }

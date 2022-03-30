@@ -11,14 +11,13 @@ import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 import org.koin.core.KoinComponent
 import org.koin.core.inject
 import java.util.concurrent.TimeUnit
 
 
-class ShiftScheduleWorker(
+class ShiftNotificationWorker(
     val context: Context,
     workerParams: WorkerParameters,
 ) : Worker(context, workerParams), KoinComponent {
@@ -26,7 +25,7 @@ class ShiftScheduleWorker(
     private val preferenceData by inject<RunningShiftDataSource>()
 
     override fun doWork(): Result {
-        AssigningLog.str("doWork()")
+        AssigningLog.str("doWork() ShiftNotificationWorker")
         CoroutineScope(Dispatchers.IO).launch {
             preferenceData.read().collect {
                 val runningShift = Gson().fromJson(it, RunningShift::class.java)
@@ -38,20 +37,20 @@ class ShiftScheduleWorker(
     }
 
     companion object {
-        private const val WORK_TAG: String = "workTag"
+        private const val WORK_TAG: String = "ShiftNotificationWorker"
         fun schedule(initialDelay: Long) {
             AssigningLog.str("schedule after ${initialDelay / 1000} second")
             if (initialDelay < 0)
                 return
 
             val work =
-                OneTimeWorkRequestBuilder<ShiftScheduleWorker>()
+                OneTimeWorkRequestBuilder<ShiftNotificationWorker>()
                     .setInitialDelay(initialDelay, TimeUnit.MILLISECONDS)
                     .addTag(WORK_TAG)
                     .build()
 
             WorkManager.getInstance(NashmiApplication.context).apply {
-                cancelAllWork()
+                cancelAllWorkByTag(WORK_TAG)
                 enqueue(work)
             }
         }

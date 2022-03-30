@@ -28,6 +28,7 @@ import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.orderdetails.OrderDetailsViewModel
 import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderDetailsAdapter
+import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID_LIST_QUEUE
 import com.mnasat.nashmi.courier.presentation.utiles.checkInternet
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
@@ -127,6 +128,7 @@ open class AcceptOrderFragment : BaseFragment() {
         orderDetailsViewModel.orderedCanceled.observe(viewLifecycleOwner) {
             it ?: return@observe
             if (it == orderDetailsViewModel.orderDetails?.id) {
+                RunningShiftSingle.getActiveShifts()
                 dismissOrderView()
                 doToast(
                     requireContext(),
@@ -366,6 +368,7 @@ open class AcceptOrderFragment : BaseFragment() {
 
     open fun acceptOrder() {
         orderDetailsViewModel.onAcceptOrder()
+        RunningShiftSingle.getActiveShifts()
     }
 
     val acceptObserver: androidx.lifecycle.Observer<Resource<String>> =
@@ -457,10 +460,9 @@ open class AcceptOrderFragment : BaseFragment() {
     }
 
 
-    private fun navigateToOrderProcess(orderId: String?) {
+    open fun navigateToOrderProcess(orderId: String?) {
         val activity = requireActivity()
-        if (activity is MainActivity)
-            activity.popStackThenNavigateToNewOrderProcess(orderId)
+        (activity as? MainActivity)?.popStackThenNavigateToNewOrderProcess(orderId)
     }
 
     private fun initMap() {

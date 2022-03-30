@@ -15,6 +15,7 @@ class PremiumProgramState {
     var fromShift: GuaranteeShift? = null
     var toShift: GuaranteeShift? = null
     var amount: Double = 0.0
+    var numberOfDays: String = ""
 
     fun getGovernmentName(context: Context): String {
         return government?.name?.getLocalizedName() ?: context.getString(R.string.government)
@@ -67,6 +68,13 @@ class PremiumProgramState {
     fun getGuaranteedAmountStr(context: Context): String {
         return getGuaranteedAmount().toString().plus(" ")
             .plus(context.getString(R.string.currency_unit))
+    }
+
+    fun getNumberOfDaysTxt(context: Context):String{
+        return String.format(
+            context.getString(R.string.number_of_days_info),
+            numberOfDays
+        )
     }
 
     private fun hasGuaranteedAmount() = getGuaranteedAmount() > 0

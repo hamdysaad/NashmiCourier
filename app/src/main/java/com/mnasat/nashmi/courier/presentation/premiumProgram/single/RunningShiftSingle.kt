@@ -5,7 +5,6 @@ import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
-import com.mnasat.nashmi.courier.presentation.utiles.SingleLiveEvent
 import org.koin.core.KoinComponent
 import org.koin.core.inject
 
@@ -27,7 +26,7 @@ object RunningShiftSingle : KoinComponent {
     }
 
     private fun saveNextShift() {
-        AssigningLog.e(getNextShift())
+        AssigningLog.e("getNextShift=", getNextShift())
         preferenceData.save(getNextShift())
     }
 
@@ -40,9 +39,8 @@ object RunningShiftSingle : KoinComponent {
 
     private fun scheduleNextShift() {
         getNextShift()?.let {
-            val time =
-                (it.getRemainingMinutesToShiftStarting() - BEFORE_START_SHIFT_MINUTES) * 60 * 1000
-            ShiftScheduleWorker.schedule(time)
+            ShiftNotificationWorker.schedule((it.getRemainingMinutesToShiftStarting() - BEFORE_START_SHIFT_MINUTES) * 60 * 1000)
+            ShiftStartWorker.schedule(it.getRemainingMinutesToShiftStarting() * 60 * 1000)
         }
     }
 

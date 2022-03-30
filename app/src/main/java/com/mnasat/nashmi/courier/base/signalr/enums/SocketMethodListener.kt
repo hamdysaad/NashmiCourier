@@ -4,6 +4,7 @@ enum class SocketMethodListener(var method: String) {
     BroadcastDriverLocationMobile("BroadcastDriverLocationMobile"),
     OrderRequested("OrderRequested"),
     RECEIVED_ORDER("RecievedOrder"),
+    FORCE_ASSIGNED("ForceAssigned"),
     RECEIVE_MESSAGE("ReceiveMessage"),
     STORE_PICKUP_CONFIRMATION("StorePickupConfirmation"),
     StoreNotConfirmedPickup("StoreNotConfirmedPickup"),

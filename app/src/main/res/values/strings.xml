@@ -18,7 +18,7 @@
     <string name="email">Email</string>
     <string name="male">Male</string>
     <string name="female">Female</string>
-    <string name="government">Government</string>
+    <string name="government">Region</string>
     <string name="city">City</string>
     <string name="zone">zone</string>
     <string name="guaranteed_amount">Guaranteed amount</string>
@@ -569,7 +569,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="previous_reward">" Previous Reward "</string>
     <string name="pouch">Shgardi Pouch</string>
     <string name="apply">Apply here</string>
-    <string name="apply_">Apply</string>
+    <string name="apply_program">Apply</string>
     <string name="apply_pouch">Courier pouch request</string>
     <string name="no_reward_found">No Reward Available</string>
     <string name="wallet_charge_hint">or enter new amount </string>
@@ -591,7 +591,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="label_shgardi_tips">Shgardi tips</string>
 
 
-    <string name="premium_program">Premium Program</string>
+    <string name="premium_program">Madmon Program</string>
     <string name="side_menu_label_reviews">Reviews</string>
     <string name="terms_and_conditions2"><![CDATA[Terms & Conditions]]></string>
     <string name="terms_and_conditions_content">"We offer our driver partners a variety of offers to increase their income. Where you can apply through the application in easy steps. "</string>
@@ -600,7 +600,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="terms_and_conditions_content_3">Guaranteed amount will be collected during the day</string>
     <string name="achieved_word">Achieved</string>
     <string name="failed_word">Failed</string>
-    <string name="sorry_you_not_meet_the_requirements">sorry you not meet the requirements</string>
+    <string name="sorry_you_not_meet_the_requirements">Sorry you do not meet the requirements</string>
     <string name="apply_word">Apply</string>
     <string name="premium_program_done_content">Your application has already submitted and pending for support team action</string>
     <string name="minimum_hours">Minimum Hours</string>
@@ -614,6 +614,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="blocked">Blocked</string>
     <string name="filter_by">Filter by</string>
     <string name="accept_order">Accept order</string>
+    <string name="accepted_orders">Accepted Orders</string>
     <string name="reset">reset</string>
     <string name="newest_first">Newest</string>
     <string name="oldest_fisrt">Oldest</string>
@@ -621,5 +622,20 @@ Ask the customer to confirm receiving the order</string>
     <string name="no_programs_to_show">No Programs to show</string>
     <string name="there_is_an_upcoming_shift">There is an upcoming premium shift starting from</string>
     <string name="till">till</string>
+    <string name="completed">completed</string>
+    <string name="number_of_days_info">The number of days for this shift are (%1$s) days</string>
+    <string name="days">days</string>
+    <string name="shift_info">Shift info</string>
+    <string name="city_2">City</string>
+    <string name="start_day">Start day</string>
+    <string name="end_day">End day</string>
+    <string name="active_2">Active</string>
+    <string name="shift_info_content_1">The price for each shift hour.</string>
+    <string name="shift_info_content_2">The conditions to get the full guarantee amount.</string>
+    <string name="shift_info_content_3">You must be online at least 90% of shift time.</string>
+    <string name="shift_info_content_4">You must accept at least 90% of received orders.</string>
+    <string name="shift_info_content_5">You must be inside your zone at least 90% of the shift time.</string>
+    <string name="shift_info_content_6">All percentage numbers got from general function configuration</string>
+    <string name="shift_info_content_7">Shift info will be shown in case of <b>pending &amp; approved</b> requests only.</string>
 </resources>
 
