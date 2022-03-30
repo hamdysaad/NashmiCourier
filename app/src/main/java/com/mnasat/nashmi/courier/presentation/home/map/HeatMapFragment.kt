@@ -9,6 +9,7 @@ import base.shgardi.basestructure.huawei.map_handler.*
 import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentHeatMapBinding
+import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.ZoneDetail
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
@@ -51,16 +52,22 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
     }
 
     private fun drawPremiumZone() {
-        zoneDetails?.mapNotNull { it.polygon }?.forEach { polygon ->
-            PolygonFactory.getPolygonInstance(requireContext())
-                .drawPolygon(
-                    map ?: return,
-                    polygon.getPoints(),
-                    polygon.getStrokeColor(currentLatLng, requireContext()),
-                    polygon.getFillColor(currentLatLng, requireContext()),
-                    2f
-                )
+        if (!isAdded) return
+        currentLatLng ?: return
+        try {
+            zoneDetails?.mapNotNull { it.polygon }?.forEach { polygon ->
+                PolygonFactory.getPolygonInstance(requireContext())
+                    .drawPolygon(
+                        map ?: return,
+                        polygon.getPoints(),
+                        polygon.getStrokeColor(currentLatLng, requireContext()),
+                        polygon.getFillColor(currentLatLng, requireContext()),
+                        2f
+                    )
+            }
+        } catch (e: java.lang.Exception) {
         }
+
     }
 
     private fun initMap() {
