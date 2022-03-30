@@ -24,6 +24,7 @@ class ProgressContainerFragment :
     var fragmentTypes = mutableListOf<String>()
     var progressAdapter = ProgressAdapter(this, fragmentTypes)
 
+
     //make sure all observers observed
     var isObservePremium: Boolean? = null
     var isObserveReward: Boolean? = null
@@ -72,8 +73,25 @@ class ProgressContainerFragment :
         isObservePremium ?: return
         isObserveReward ?: return
 
+        //update adapter when other changes happened
+        if (!isObservePremium!! && fragmentTypes.contains(ProgressContainerEnum.PREMIUM.type)) {
+            for (index in 0 until fragmentTypes.size - 1) {
+                if (fragmentTypes[index] == ProgressContainerEnum.PREMIUM.type) fragmentTypes.remove(
+                    fragmentTypes[index]
+                )
+            }
+        }
+
+        if (!isObserveReward!! && fragmentTypes.contains(ProgressContainerEnum.REWARD.type)) {
+            for (index in 0 until fragmentTypes.size - 1) {
+                if (fragmentTypes[index] == ProgressContainerEnum.REWARD.type) fragmentTypes.remove(
+                    fragmentTypes[index]
+                )
+            }
+        }
+
         fragmentTypes.sortBy { it }
-        val distinctFragments = fragmentTypes.distinct()
+        val distinctFragments = fragmentTypes.distinct() // make sure add unique types
 
         progressAdapter.setItems(distinctFragments)
         binding.rvProgress.adapter = progressAdapter
