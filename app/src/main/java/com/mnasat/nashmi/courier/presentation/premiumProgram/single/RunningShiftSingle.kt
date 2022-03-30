@@ -5,6 +5,7 @@ import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
+import kotlinx.coroutines.*
 import org.koin.core.KoinComponent
 import org.koin.core.inject
 
@@ -16,12 +17,15 @@ object RunningShiftSingle : KoinComponent {
     private val preferenceData by inject<RunningShiftDataSource>()
     private val premiumProgramVM by inject<PremiumProgramVM>()
 
-    fun getActiveShifts() {
-        premiumProgramVM.getActiveShift { activeShifts ->
-            allActiveShifts = activeShifts
-            notifyRunningShift()
-            scheduleNextShift()
-            saveNextShift()
+    fun getActiveShifts(delay: Long? = 0) {
+        CoroutineScope(Dispatchers.IO).launch {
+            delay(delay ?: 0)
+            premiumProgramVM.getActiveShift { activeShifts ->
+                allActiveShifts = activeShifts
+                notifyRunningShift()
+                scheduleNextShift()
+                saveNextShift()
+            }
         }
     }
 

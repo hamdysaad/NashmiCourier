@@ -41,11 +41,7 @@ class AssigningFragment : AcceptOrderFragment() {
     override fun dismissOrderView() {
         AssigningSound.stop(orderId)
         AssigningSingle.rejectOrder(orderId)
-        back()
-    }
-
-    private fun back() {
-        RunningShiftSingle.getActiveShifts()
+        RunningShiftSingle.getActiveShifts(GeneralConfig.instance?.oneToOneTimerAcceptance?.toLong() ?: 0L)
         requireActivity().finish()
     }
 
@@ -62,7 +58,8 @@ class AssigningFragment : AcceptOrderFragment() {
                 viewLifecycleOwner
             ) { acceptCount ->
                 if (acceptCount == 0) {
-                    back()
+                    RunningShiftSingle.getActiveShifts(2)
+                    requireActivity().finish()
                     return@observe
                 }
 
