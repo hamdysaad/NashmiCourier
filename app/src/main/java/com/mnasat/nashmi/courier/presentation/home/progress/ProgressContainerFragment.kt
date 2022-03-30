@@ -1,15 +1,12 @@
 package com.mnasat.nashmi.courier.presentation.home.progress
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentProgressContainerBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
-import com.mnasat.nashmi.courier.presentation.finance.MainRewardFragment
 import com.mnasat.nashmi.courier.presentation.home.adapters.ProgressAdapter
-import com.mnasat.nashmi.courier.presentation.premiumProgram.fragment.PremiumProgressFragment
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.reward.RewardViewModel
 import kotlinx.coroutines.launch
@@ -24,10 +21,12 @@ class ProgressContainerFragment :
 
     private val rewardViewModel by sharedViewModel<RewardViewModel>()
 
-    var fragments = mutableListOf<Fragment>(PremiumProgressFragment(), MainRewardFragment())
-    var adapter = ProgressAdapter(this, fragments)
-    var firstObservePremium: Boolean? = null
-    var firstObserveReward: Boolean? = null
+    var fragmentTypes = mutableListOf<String>()
+    var progressAdapter = ProgressAdapter(this, fragmentTypes)
+
+    //make sure all observers observed
+    var isObservePremium: Boolean? = null
+    var isObserveReward: Boolean? = null
 
     override fun initUI(savedInstanceState: Bundle?) {
         initProgressAdapter()
@@ -36,59 +35,50 @@ class ProgressContainerFragment :
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Timber.d("ProgressContainerFragment INIt")
-
     }
 
     private fun initProgressAdapter() {
+        // clean adapter when back again
+        fragmentTypes.clear()
+
         val layoutManager =
             LinearLayoutManager(requireActivity(), LinearLayoutManager.HORIZONTAL, false)
         binding.rvProgress.apply {
             this.layoutManager = layoutManager
-            this.adapter = this@ProgressContainerFragment.adapter
+            this.adapter = progressAdapter
         }
 
-//        RunningShiftSingle.runningShiftLD.observe(this) {
-//            if (it != null) {
-//                firstObservePremium = true
-//                fragments.add(PremiumProgressFragment())
-//            } else firstObservePremium = false
-//            updateAdapter()
-//        }
-//
-//        lifecycleScope.launch() {
-//            rewardViewModel.rewardProgressFlowState.collect {
-//                if (it.data != null) {
-//                    firstObserveReward = true
-//                    fragments.add(MainRewardFragment())
-//                } else firstObserveReward = false
-//                updateAdapter()
-//            }
-//        }
+        RunningShiftSingle.runningShiftLD.observe(this) {
+            if (it != null) {
+                isObservePremium = true
+                fragmentTypes.add(ProgressContainerEnum.PREMIUM.type)
+            } else isObservePremium = false
+            updateAdapter()
+        }
+
+        lifecycleScope.launch() {
+            rewardViewModel.rewardProgressFlowState.collect {
+                if (it.data != null) {
+                    isObserveReward = true
+                    fragmentTypes.add(ProgressContainerEnum.REWARD.type)
+                } else isObserveReward = false
+                updateAdapter()
+            }
+        }
     }
+
 
     fun updateAdapter() {
-        firstObservePremium ?: return
-        firstObserveReward ?: return
-        if (fragments.size >= 2) {
-            fragments.clear()
-            fragments.add(PremiumProgressFragment())
-            fragments.add(MainRewardFragment())
+        isObservePremium ?: return
+        isObserveReward ?: return
+
+        // arrangement
+        if (fragmentTypes.size >= 2) {
+            fragmentTypes.clear()
+            fragmentTypes.add(ProgressContainerEnum.PREMIUM.type)
+            fragmentTypes.add(ProgressContainerEnum.REWARD.type)
         }
-        adapter.setItems(fragments)
-        binding.rvProgress.adapter = adapter
-
-    }
-
-//    override fun onResume() {
-//        fragments = mutableListOf(PremiumProgressFragment())
-//        adapter = ProgressAdapter(this, fragments)
-//        initProgressAdapter()
-//        super.onResume()
-//    }
-
-    companion object INSTANCE {
-        fun newInstance(): Fragment {
-            return ProgressContainerFragment()
-        }
+        progressAdapter.setItems(fragmentTypes)
+        binding.rvProgress.adapter = progressAdapter
     }
 }
