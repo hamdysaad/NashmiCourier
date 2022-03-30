@@ -1040,31 +1040,8 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
-        mainFragmentModel.forceAssignedLiveData.observe(this@MainActivity, Observer { orderModel ->
-            AssigningLog.e("forceAssignedLiveData")
-            AssigningSingle.addOrder(orderModel?.id)
-        })
 
-        AssigningSingle.newOrderLD.observe(this@MainActivity, Observer { it ->
-            AssigningLog.e("newOrderLD" + " has order=" + AssigningSingle.hasOrder(it))
 
-            if (AssigningSingle.isOrderDisplayed(it))
-                return@Observer
-
-            AssigningSingle.setOrderDisplayed(it)
-
-            AssigningActivity.start(this,it)
-            //navigateAssigningFragment(it)
-        })
-
-    }
-
-    private fun navigateAssigningFragment(orderId: String?) {
-        AssigningLog.str("navigateAssigningFragment()")
-        navController.navigate(R.id.assigningFragment, Bundle().apply {
-            putString(ORDER_ID_LIST_QUEUE, orderId)
-            putBoolean(ORDER_IS_FROM_QUEUE, true)
-        })
     }
 
 
