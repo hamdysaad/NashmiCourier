@@ -1,9 +1,10 @@
 package com.mnasat.nashmi.courier.presentation.splash
 
+import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
-import androidx.lifecycle.observe
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import base.shgardi.basestructure.base.BaseActivity
 import base.shgardi.basestructure.base.FlavorType
 import base.shgardi.basestructure.data_layer.Status
@@ -11,28 +12,27 @@ import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivitySplashBinding
-import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.NewestCourierUpdateProfileActivity
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.authentications.CourierCreatePasswordActivity
 import com.mnasat.nashmi.courier.presentation.authentications.forgetpassword.CourierForgetPasswordActivity
 import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
 import com.mnasat.nashmi.courier.presentation.completeprofile.NewestCourierCompleteProfileActivity
 import com.mnasat.nashmi.courier.presentation.forceupdate.ForceUpdateActivity
-import com.mnasat.nashmi.courier.presentation.generalsocketlistener.CourierSuspendEventSingle
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
-import com.mnasat.nashmi.courier.presentation.utiles.LogoutUtils
 import com.mnasat.nashmi.courier.presentation.utiles.isInternetConnected
 import com.mnasat.nashmi.courier.presentation.utiles.orderId
-import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 
+@SuppressLint("CustomSplashScreen")
 class SplashActivity : BaseActivity<ActivitySplashBinding>() {
 
     private val viewModel: SplashActivityViewModel by viewModel()
-    private val logoutUtils by inject<LogoutUtils>()
-    private val courierSuspendEventSingle by inject<CourierSuspendEventSingle>()
 
+    override fun onCreate(savedInstanceState: Bundle?) {
+        installSplashScreen()
+        super.onCreate(savedInstanceState)
+    }
 
     private fun getConfigThenPrepareApp() {
 
@@ -119,8 +119,8 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
         val notificationType = intent?.getStringExtra("notificationType")
         Timber.e("checkNotificaiton $notificationType $id")
         startActivity(Intent(this@SplashActivity, MainActivity::class.java).apply {
-            putExtra(orderId ,id)
-            putExtra("notificationType" ,notificationType)
+            putExtra(orderId, id)
+            putExtra("notificationType", notificationType)
         })
         finish()
     }
@@ -141,7 +141,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
         get() = R.layout.activity_splash
 
     override fun initUI(savedInstanceState: Bundle?) {
-        binding?.slogan = CommonPrefs.getSlogan()
+        binding.slogan = CommonPrefs.getSlogan()
 
         getConfigThenPrepareApp()
     }

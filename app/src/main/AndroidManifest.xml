@@ -125,6 +125,7 @@
             android:required="false" />
 
         <activity
+            android:theme="@style/Theme.App.Starting"
             android:name=".presentation.splash.SplashActivity"
             android:exported="true">
             <intent-filter>

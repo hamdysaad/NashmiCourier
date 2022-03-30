@@ -293,6 +293,7 @@ dependencies {
     implementation("androidx.datastore:datastore:1.0.0")
 
     implementation "androidx.work:work-runtime-ktx:2.7.1"
+    implementation 'androidx.core:core-splashscreen:1.0.0-beta02'
 }
 
 
