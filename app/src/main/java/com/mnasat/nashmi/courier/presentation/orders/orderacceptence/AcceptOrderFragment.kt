@@ -128,7 +128,7 @@ open class AcceptOrderFragment : BaseFragment() {
         orderDetailsViewModel.orderedCanceled.observe(viewLifecycleOwner) {
             it ?: return@observe
             if (it == orderDetailsViewModel.orderDetails?.id) {
-                RunningShiftSingle.getActiveShifts()
+                RunningShiftSingle.getActiveShifts(2)
                 dismissOrderView()
                 doToast(
                     requireContext(),
@@ -368,7 +368,6 @@ open class AcceptOrderFragment : BaseFragment() {
 
     open fun acceptOrder() {
         orderDetailsViewModel.onAcceptOrder()
-        RunningShiftSingle.getActiveShifts()
     }
 
     val acceptObserver: androidx.lifecycle.Observer<Resource<String>> =
