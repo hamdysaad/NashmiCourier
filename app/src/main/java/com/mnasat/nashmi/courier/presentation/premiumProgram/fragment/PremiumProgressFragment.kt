@@ -13,10 +13,10 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShift
 import com.mnasat.nashmi.courier.presentation.premiumProgram.toPremiumProgressUiState
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
-import org.koin.androidx.viewmodel.ext.android.viewModel
+import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 
 class PremiumProgressFragment : CourierAppBaseAFragment<FragmentPremiumProgressBinding>() {
-    private val vm: PremiumProgramVM by viewModel()
+    private val vm: PremiumProgramVM by sharedViewModel()
     override val layoutRes: Int
         get() = R.layout.fragment_premium_progress
 

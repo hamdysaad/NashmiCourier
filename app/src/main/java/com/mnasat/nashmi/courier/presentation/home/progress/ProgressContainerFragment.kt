@@ -72,13 +72,10 @@ class ProgressContainerFragment :
         isObservePremium ?: return
         isObserveReward ?: return
 
-        // arrangement
-        if (fragmentTypes.size >= 2) {
-            fragmentTypes.clear()
-            fragmentTypes.add(ProgressContainerEnum.PREMIUM.type)
-            fragmentTypes.add(ProgressContainerEnum.REWARD.type)
-        }
-        progressAdapter.setItems(fragmentTypes)
+        fragmentTypes.sortBy { it }
+        val distinctFragments = fragmentTypes.distinct()
+
+        progressAdapter.setItems(distinctFragments)
         binding.rvProgress.adapter = progressAdapter
     }
 }
