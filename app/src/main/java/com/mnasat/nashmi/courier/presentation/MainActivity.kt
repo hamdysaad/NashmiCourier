@@ -175,6 +175,8 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         //intercom
         changeLangIntercom()
 
+        updateDriverLocationSingle.requestLocationUpdate(this)
+
         ConnectivityLiveData(this).observe(this, Observer {
             if (!it.isConnected) {
                 startActivity(Intent(this, NoInternetConnection::class.java))
@@ -556,7 +558,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                     mSocketLocationUpdated, IntentFilter(UPDATE_LOCATION)
                 )
 
-            requestLocationUpdate()
 
             registerReceiver(
                 runningOrderVM.refreshUnreadMessagesCountReceiver,
@@ -568,13 +569,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         }
     }
 
-    private fun requestLocationUpdate() {
-        getLocationBuilder()?.addOnPermissionDeny {
-            requestLocationUpdate()
-        }?.addOnSuccess {
-            updateDriverLocationSingle.onDriverLocationChange(it)
-        }?.requestUpdateLocation(10 * 1000L)
-    }
+
 
     private fun registerShowDialogRating(b: Boolean) {
 
