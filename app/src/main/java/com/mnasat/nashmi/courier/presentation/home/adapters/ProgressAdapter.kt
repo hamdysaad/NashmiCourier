@@ -64,8 +64,8 @@ class ProgressAdapter(
                 params.marginEnd = 26
                 progressContainer.layoutParams = params
             } else {  // edit width if more than one item
-                val scale = context?.resources?.displayMetrics?.density
-                val width = (335 * scale!! + 0.5f).toInt()
+                val scale = context?.resources?.displayMetrics?.scaledDensity
+                val width = (320 * scale!!).toInt()
                 val params =
                     LinearLayout.LayoutParams(width, LinearLayout.LayoutParams.MATCH_PARENT)
                 params.marginStart = 16

@@ -2,13 +2,17 @@ package com.mnasat.nashmi.courier.presentation.utiles
 
 import android.content.Context
 import android.location.Location
+import base.shgardi.basestructure.app_base.AppBaseActivity
 import base.shgardi.basestructure.base.BasePreferenceStorage
 import base.shgardi.basestructure.huawei.map_handler.PolygonFactory
 import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.domain.models.requests.LocationLatLng
 import com.mnasat.nashmi.courier.domain.models.requests.SendDriverLocationModel
-import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import timber.log.Timber
 import kotlin.math.absoluteValue
 
@@ -31,6 +35,21 @@ class UpdateDriverLocationSingle(
         orderId = getString("orderId", "")
         observerRunningShift()
     }
+
+    fun requestLocationUpdate(activity: AppBaseActivity<*>) {
+        CoroutineScope(Dispatchers.IO).launch {
+            while (true) {
+                delay(10L * 1000)
+                activity.getLocationBuilder()?.addOnPermissionDeny {
+                    requestLocationUpdate(activity)
+                }?.addOnSuccess {
+                    onDriverLocationChange(it)
+                }?.getCurrentLocation()
+            }
+        }
+
+    }
+
 
     private fun observerRunningShift() {
         RunningShiftSingle.runningShiftLD.observeForever {
