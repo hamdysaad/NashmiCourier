@@ -19,7 +19,7 @@ object RunningShiftSingle : KoinComponent {
 
     fun getActiveShifts(delay: Long? = 0) {
         CoroutineScope(Dispatchers.IO).launch {
-            delay(delay ?: 0)
+            delay(delay?.times(1000) ?: 0)
             premiumProgramVM.getActiveShift { activeShifts ->
                 allActiveShifts = activeShifts
                 notifyRunningShift()

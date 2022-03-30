@@ -29,6 +29,7 @@ class AssigningFragment : AcceptOrderFragment() {
 
     override fun navigateToOrderProcess(orderId: String?) {
         super.navigateToOrderProcess(orderId)
+        RunningShiftSingle.getActiveShifts()
         requireActivity().finish()
         NewOrderProcessActivity.start(requireContext(), orderId)
     }
@@ -41,7 +42,9 @@ class AssigningFragment : AcceptOrderFragment() {
     override fun dismissOrderView() {
         AssigningSound.stop(orderId)
         AssigningSingle.rejectOrder(orderId)
-        RunningShiftSingle.getActiveShifts(GeneralConfig.instance?.oneToOneTimerAcceptance?.toLong() ?: 0L)
+        RunningShiftSingle.getActiveShifts(
+            AssigningSingle.getOrder(orderId)?.counter?.counterLD?.value?.plus(2)?.toLong() ?: 0L
+        )
         requireActivity().finish()
     }
 
@@ -58,7 +61,7 @@ class AssigningFragment : AcceptOrderFragment() {
                 viewLifecycleOwner
             ) { acceptCount ->
                 if (acceptCount == 0) {
-                    RunningShiftSingle.getActiveShifts(2)
+                    RunningShiftSingle.getActiveShifts(3)
                     requireActivity().finish()
                     return@observe
                 }

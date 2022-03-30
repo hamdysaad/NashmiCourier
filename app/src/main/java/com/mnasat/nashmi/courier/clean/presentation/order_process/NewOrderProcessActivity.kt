@@ -33,6 +33,7 @@ import com.mnasat.nashmi.courier.presentation.changedriverstatus.ChangeDriverSta
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.models.OrderType
+import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.rate.rateuser.RateUserActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.fragment_accept_order.*
@@ -162,6 +163,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                         }
 
                         is NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled -> {
+                            RunningShiftSingle.getActiveShifts(2)
                             MainActivity.sendRefreshCurrentOrdersBoradCast(this@NewOrderProcessActivity)
                             // doToast(this@NewOrderProcessActivity, getString(R.string.order_cancelled))
                             hideDialogLoading()
