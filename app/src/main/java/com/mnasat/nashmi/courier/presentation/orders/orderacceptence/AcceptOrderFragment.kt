@@ -461,6 +461,7 @@ open class AcceptOrderFragment : BaseFragment() {
 
 
     open fun navigateToOrderProcess(orderId: String?) {
+        RunningShiftSingle.getActiveShifts()
         val activity = requireActivity()
         (activity as? MainActivity)?.popStackThenNavigateToNewOrderProcess(orderId)
     }
