@@ -98,8 +98,8 @@
             android:textColor="@color/white"
             android:theme="@style/Theme.MaterialComponents.Light.NoActionBar"
             android:visibility="@{item.meetRequired == false ? View.VISIBLE  :View.GONE }"
-            app:icon="@drawable/ic_vachived"
+            app:icon="@drawable/ic_failed"
             app:iconTint="@color/white"
-            tools:visibility="gone" />
+            tools:visibility="visible" />
     </LinearLayout>
 </layout>
