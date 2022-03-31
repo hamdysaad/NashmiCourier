@@ -234,7 +234,11 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     }
 
     private fun callActivePremiumShifts() {
-        RunningShiftSingle.getActiveShifts()
+        RunningShiftSingle.apply {
+            getActiveShifts {
+                scheduleNextShift()
+            }
+        }
     }
 
     override fun onStart() {
@@ -568,7 +572,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             ex.printStackTrace()
         }
     }
-
 
 
     private fun registerShowDialogRating(b: Boolean) {

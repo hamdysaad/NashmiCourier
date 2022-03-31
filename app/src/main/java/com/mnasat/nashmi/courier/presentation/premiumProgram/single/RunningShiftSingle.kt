@@ -17,14 +17,14 @@ object RunningShiftSingle : KoinComponent {
     private val preferenceData by inject<RunningShiftDataSource>()
     private val premiumProgramVM by inject<PremiumProgramVM>()
 
-    fun getActiveShifts(delay: Long? = 0) {
+    fun getActiveShifts(delay: Long? = 0, onSuccess: (() -> Unit)? = null) {
         CoroutineScope(Dispatchers.IO).launch {
             delay(delay?.times(1000) ?: 0)
             premiumProgramVM.getActiveShift { activeShifts ->
                 allActiveShifts = activeShifts
                 notifyRunningShift()
-                scheduleNextShift()
                 saveNextShift()
+                onSuccess?.invoke()
             }
         }
     }
@@ -41,7 +41,7 @@ object RunningShiftSingle : KoinComponent {
             }
     }
 
-    private fun scheduleNextShift() {
+    fun scheduleNextShift() {
         getNextShift()?.let {
             ShiftNotificationWorker.schedule((it.getRemainingMinutesToShiftStarting() - BEFORE_START_SHIFT_MINUTES) * 60 * 1000)
             ShiftStartWorker.schedule(it.getRemainingMinutesToShiftStarting() * 60 * 1000)
