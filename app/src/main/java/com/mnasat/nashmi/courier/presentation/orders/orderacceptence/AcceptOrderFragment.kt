@@ -16,30 +16,25 @@ import base.shgardi.basestructure.image_url.imageIdentityURL
 import com.bumptech.glide.Glide
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.databinding.FragmentAcceptOrderBinding
 import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.disableacceptorder.DisallowedToAcceptOrderDialog
-import com.mnasat.nashmi.courier.presentation.models.CustomOrderItemHandler
-import com.mnasat.nashmi.courier.presentation.models.OrderItemModel
-import com.mnasat.nashmi.courier.presentation.models.OrderModel
+import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.orderdetails.OrderDetailsViewModel
 import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderDetailsAdapter
-import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
-import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID_LIST_QUEUE
-import com.mnasat.nashmi.courier.presentation.utiles.checkInternet
-import com.mnasat.nashmi.courier.presentation.utiles.doToast
-import com.mnasat.nashmi.courier.presentation.utiles.showErrorToast
+import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.wallet.chargewallet.CourierChargeWalletActivity
 import kotlinx.android.synthetic.main.accept_order_details.*
 import kotlinx.android.synthetic.main.fragment_accept_order.*
 import kotlinx.android.synthetic.main.order_payment_info.*
+import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
-import kotlin.collections.ArrayList
 
 
 open class AcceptOrderFragment : BaseFragment() {
@@ -50,6 +45,7 @@ open class AcceptOrderFragment : BaseFragment() {
     protected lateinit var acceptBinding: FragmentAcceptOrderBinding
     private var sheetBehavior: BottomSheetBehavior<*>? = null
     protected var orderId: String? = null
+    protected val courierSignalRService by inject<CourierSignalRService>()
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -81,7 +77,7 @@ open class AcceptOrderFragment : BaseFragment() {
         }
 
         btnReject.setOnClickListener {
-            dismissOrderView()
+            doDismissOrder()
         }
 
         back.setOnClickListener {
@@ -98,6 +94,23 @@ open class AcceptOrderFragment : BaseFragment() {
         initLocation()
         acceptBinding = FragmentAcceptOrderBinding.inflate(layoutInflater)
         return acceptBinding.root
+    }
+
+    open fun onOrderDismissed() {
+        dismissOrderView()
+    }
+
+    private fun doDismissOrder() {
+        courierSignalRService.invokeMethod(
+            event = DECLINE_ORDER
+            ,
+            parameters = DeclineOrderModel(orderId),
+            onSuccess = {
+                onOrderDismissed()
+            },
+            onError = {
+                Resource.error(it, null)
+            })
     }
 
 
@@ -321,7 +334,8 @@ open class AcceptOrderFragment : BaseFragment() {
 
         if (!orderModel.extraItems.isNullOrEmpty()) {
             val extraStoreOrderDetailsAdapter = OrderDetailsAdapter(
-                (orderModel.extraItems as? ArrayList<OrderItemModel>) ?: ArrayList(), requireContext(),
+                (orderModel.extraItems as? ArrayList<OrderItemModel>) ?: ArrayList(),
+                requireContext(),
                 orderType = orderModel.orderType ?: OrderType.NORMAL
             )
             rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter
