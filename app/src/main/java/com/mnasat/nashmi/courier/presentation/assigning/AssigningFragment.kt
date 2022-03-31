@@ -29,7 +29,6 @@ class AssigningFragment : AcceptOrderFragment() {
 
     override fun navigateToOrderProcess(orderId: String?) {
         super.navigateToOrderProcess(orderId)
-        RunningShiftSingle.getActiveShifts()
         requireActivity().finish()
         NewOrderProcessActivity.start(requireContext(), orderId)
     }
