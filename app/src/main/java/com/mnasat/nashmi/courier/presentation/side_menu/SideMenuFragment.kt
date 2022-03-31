@@ -85,10 +85,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
     private fun initDonationVisibility() {
         lifecycleScope.launch {
-            while (true) {
-                homeViewModel.getGeneralConfiguration()
-                delay(Config.GENERAL_CONFIG_TIME)
-            }
+            homeViewModel.getGeneralConfiguration()
         }
         homeViewModel.getGeneralConfigLiveData.observe(this, Observer {
             handleDonationSection(it.response?.showDonationSection ?: false)
