@@ -6,6 +6,7 @@ import android.view.View
 import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.lifecycle.Observer
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
@@ -22,6 +23,7 @@ import com.mnasat.nashmi.courier.databinding.FragmentSideMenuBinding
 import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
+import com.mnasat.nashmi.courier.presentation.HomeViewModel
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
@@ -34,6 +36,8 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -54,6 +58,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
     //change lang
     private val settingViewModel: SettingViewModel by viewModel()
+    private val homeViewModel: HomeViewModel by viewModel()
 
     //premium shifts
     private val premiumProgramVM: PremiumProgramVM by viewModel()
@@ -75,8 +80,23 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         badgeVisibility()
         addObservers()
         setReviewsConfigurations()
+        initDonationVisibility()
     }
 
+    private fun initDonationVisibility() {
+        lifecycleScope.launch {
+            homeViewModel.getGeneralConfiguration()
+        }
+        homeViewModel.getGeneralConfigLiveData.observe(this, Observer {
+            handleDonationSection(it.response?.showDonationSection ?: false)
+        })
+
+    }
+
+    private fun handleDonationSection(show: Boolean) {
+        if (show)
+            binding.donationContainer.visibility = View.VISIBLE
+    }
 
     private fun setReviewsConfigurations() {
         /* viewLifecycleOwner.lifecycleScope.launchWhenResumed {
