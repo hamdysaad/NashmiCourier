@@ -3,14 +3,21 @@ package com.mnasat.nashmi.courier.presentation.assigning
 import android.os.Bundle
 import android.view.View
 import androidx.activity.addCallback
+import base.shgardi.basestructure.data_layer.Resource
+import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
+import com.mnasat.nashmi.courier.base.signalr.enums.SocketMethodListener
 import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.gone
 import com.mnasat.nashmi.courier.presentation.orders.orderacceptence.AcceptOrderFragment
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
+import com.mnasat.nashmi.courier.presentation.utiles.DRIVER_CANCEL_ORDER
 import com.mnasat.nashmi.courier.visible
+import org.koin.android.ext.android.inject
+import org.koin.core.inject
 
 class AssigningFragment : AcceptOrderFragment() {
+
     private var oneToOneCount: Int = 0
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -29,7 +36,6 @@ class AssigningFragment : AcceptOrderFragment() {
 
     override fun navigateToOrderProcess(orderId: String?) {
         super.navigateToOrderProcess(orderId)
-        RunningShiftSingle.getActiveShifts()
         requireActivity().finish()
         NewOrderProcessActivity.start(requireContext(), orderId)
     }
@@ -39,12 +45,11 @@ class AssigningFragment : AcceptOrderFragment() {
         super.acceptOrder()
     }
 
-    override fun dismissOrderView() {
+    override fun onOrderDismissed() {
         AssigningSound.stop(orderId)
         AssigningSingle.rejectOrder(orderId)
-        RunningShiftSingle.getActiveShifts(
-            AssigningSingle.getOrder(orderId)?.counter?.counterLD?.value?.plus(2)?.toLong() ?: 0L
-        )
+        AssigningLog.str("order dismissed")
+        RunningShiftSingle.refreshActiveShifts()
         requireActivity().finish()
     }
 

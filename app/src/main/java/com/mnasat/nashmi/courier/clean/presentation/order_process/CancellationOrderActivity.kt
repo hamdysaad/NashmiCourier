@@ -97,7 +97,7 @@ class CancellationOrderActivity : CourierAppBaseActivity<ActivityCancelOrderBind
 
                     NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled -> {
                         MainActivity.sendRefreshCurrentOrdersBoradCast(this@CancellationOrderActivity)
-                        RunningShiftSingle.getActiveShifts(2)
+                        RunningShiftSingle.refreshActiveShifts()
                         doToast(this@CancellationOrderActivity, getString(R.string.order_cancelled))
                         hideDialogLoading()
                         setResult(RESULT_OK)

@@ -56,7 +56,7 @@ object RunningShiftSingle : KoinComponent {
         }
     }
 
-    private fun refreshActiveShifts() {
+    fun refreshActiveShifts() {
         getActiveShifts(1)
     }
 
