@@ -1,14 +1,19 @@
 package com.mnasat.nashmi.courier.presentation.assigning
 
-import android.util.Log
-import androidx.lifecycle.MutableLiveData
 import com.mnasat.nashmi.courier.base.NashmiApplication
-import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 
 object AssigningSingle {
     private val orders: MutableList<AssigningOrder> = mutableListOf()
+
+
+    fun initObservers() {
+        observerForegroundStatus()
+    }
+
     fun addOrder(orderId: String?) {
         orderId ?: return
+
+        orders.clear()
 
         if (hasOrder(orderId))
             return
@@ -16,26 +21,46 @@ object AssigningSingle {
         orders.add(AssigningOrder().apply {
             this.orderId = orderId
             this.counter = AssigningCounter()
-            this.isDisplayed = false
+            this.status = AssigningOrderStatus.NOT_DISPLAYED
         })
 
-        AssigningLog.e("order=$orderId")
-        onOrderAdded(orderId)
+        launchOrder(orderId)
     }
 
-    private fun onOrderAdded(orderId: String) {
-        AssigningLog.e("newOrderLD" + " has order=" + hasOrder(orderId))
 
-        if (isOrderDisplayed(orderId))
-            return
+    private fun observerForegroundStatus() {
+        NashmiApplication.getAppInstance()?.inForegroundLD?.observeForever {
+            if (it == false)
+                return@observeForever
 
-        setOrderDisplayed(orderId)
-
-        NashmiApplication.getAppInstance()?.mCurrentActivity?.let {
-            AssigningLog.str(" AssigningActivity.start()")
-            AssigningActivity.start(it, orderId)
+            launchCountingOrder()
         }
     }
+
+    private fun launchCountingOrder() {
+        orders.forEach {
+            if (it.status == AssigningOrderStatus.NOT_DISPLAYED)
+                it.orderId?.let { it1 -> launchOrder(it1) }
+        }
+    }
+
+    private fun launchOrder(orderId: String) {
+        AssigningLog.str("newOrderLD" + " has order=" + hasOrder(orderId))
+
+        if (getOrderStatus(orderId) == AssigningOrderStatus.DISPLAYED)
+            return
+
+
+        if (getOrderStatus(orderId) == AssigningOrderStatus.TIME_OUT)
+            return
+
+
+        NashmiApplication.getAppInstance()?.mCurrentActivity?.let {
+            AssigningActivity.start(it, orderId)
+            updateOrderStatus(orderId, AssigningOrderStatus.DISPLAYED)
+        }
+    }
+
 
     fun getOrder(orderId: String?): AssigningOrder? {
         return orders.firstOrNull { it.orderId == orderId }
@@ -45,21 +70,20 @@ object AssigningSingle {
         return orders.any { it.orderId == orderId }
     }
 
-    private fun setOrderDisplayed(orderId: String?) {
+    private fun updateOrderStatus(orderId: String?, mStatus: AssigningOrderStatus) {
         orders.firstOrNull { it.orderId == orderId }?.apply {
-            isDisplayed = true
+            status = mStatus
         }
     }
 
-    private fun isOrderDisplayed(orderId: String?): Boolean {
-        return orders.firstOrNull { it.orderId == orderId }?.isDisplayed ?: false
+    private fun getOrderStatus(orderId: String?): AssigningOrderStatus {
+        return orders.firstOrNull { it.orderId == orderId }?.status ?: AssigningOrderStatus.TIME_OUT
 
     }
 
     fun rejectOrder(orderId: String?) {
-        AssigningLog.e("rejectOrder=$orderId")
-        orders.firstOrNull()?.apply {
-            isDisplayed = true
+        orders.firstOrNull { it.orderId == orderId }?.apply {
+            status = AssigningOrderStatus.TIME_OUT
             counter?.stopCounter()
         }
     }
