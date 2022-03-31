@@ -157,10 +157,9 @@
 
         <androidx.fragment.app.FragmentContainerView
             android:id="@+id/donation_container"
-            android:name="base.shgardi.basestructure.presentation.base_donation.BaseDonationFragment"
+            android:name="com.mnasat.nashmi.courier.presentation.side_menu.donation.DonationBarFragment"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="@dimen/_6sdp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/line_separator" />

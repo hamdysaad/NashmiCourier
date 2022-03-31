@@ -92,6 +92,10 @@
             android:name=".clean.presentation.chat.CourierChatActivity"
             android:hardwareAccelerated="true" />
         <activity
+            android:name=".presentation.side_menu.donation.DonationActivity"
+            android:hardwareAccelerated="true" />
+
+        <activity
             android:name=".presentation.wallet.chargewallet.CourierChargeWalletActivity"
             android:exported="true"
             android:launchMode="singleTask"
