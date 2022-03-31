@@ -624,7 +624,7 @@
     <string name="terms_and_conditions_content_3">وخلال يوم ينضاف لك مبلغ التميز فوراً</string>
     <string name="achieved_word">تم الاستكمال</string>
     <string name="failed_word">باءت بالفشل</string>
-    <string name="sorry_you_not_meet_the_requirements">ناسف لعدم توافق الشروط</string>
+    <string name="sorry_you_not_meet_the_requirements">نأسف لعدم توافق الشروط</string>
     <string name="apply_word">تطبيق</string>
     <string name="premium_program_done_content">تم إرسال طلبك بالفعل وجارى الإطلاع عليه من قبل فريق الدعم</string>
     <string name="minimum_hours">الحد الأدنى من الساعات</string>
@@ -643,9 +643,9 @@
     <string name="order_type_package_string_value">ارسل غرض</string>
     <string name="order_type_serve_string_value">فزعة</string>
     <string name="order_type_anything_string_value">اي غرض</string>
-    <string name="zone_capital">المنطقة</string>
+    <string name="zone_capital">قطاع</string>
     <string name="blocked">محظور</string>
-    <string name="filter_by">تصفية بواسطة</string>
+    <string name="filter_by">تصنيف</string>
     <string name="accept_order">قبول الطلب</string>
     <string name="accepted_orders">الطلبات المقبولة</string>
     <string name="reset">إعادة تعيين</string>
@@ -662,7 +662,7 @@
     <string name="label_rate_now">قيم الأن</string>
     <string name="the_video_not_available_now">هذا الفيديو غير متوفر الآن</string>
     <string name="cant_apply_now">عذرا ، لا يمكن التقديم الآن</string>
-    <string name="completed">مكتملة</string>
+    <string name="completed">مكتمل</string>
     <string name="number_of_days_info">عدد الايام لهذه الوردية (%1$s) يوم</string>
     <string name="days">ايام</string>
     <string name="shift_info">معلومات الوردية</string>
