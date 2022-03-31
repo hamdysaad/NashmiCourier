@@ -2,10 +2,12 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.single
 
 import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
+import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.collectLatest
 import org.koin.core.KoinComponent
 import org.koin.core.inject
 
@@ -16,6 +18,11 @@ object RunningShiftSingle : KoinComponent {
     var allActiveShifts: List<RunningShift> = emptyList()
     private val preferenceData by inject<RunningShiftDataSource>()
     private val premiumProgramVM by inject<PremiumProgramVM>()
+    private val courierSignalRService by inject<CourierSignalRService>()
+
+    init {
+        addSocketObservers()
+    }
 
     fun getActiveShifts(delay: Long? = 0, onSuccess: (() -> Unit)? = null) {
         CoroutineScope(Dispatchers.IO).launch {
@@ -39,6 +46,18 @@ object RunningShiftSingle : KoinComponent {
             .let { runningShift ->
                 runningShiftLD.value = runningShift
             }
+    }
+
+    private fun addSocketObservers() {
+        CoroutineScope(Dispatchers.IO).launch {
+            courierSignalRService.driverAcceptedOrder.collectLatest {
+                refreshActiveShifts()
+            }
+        }
+    }
+
+    private fun refreshActiveShifts() {
+        getActiveShifts(1)
     }
 
     fun scheduleNextShift() {

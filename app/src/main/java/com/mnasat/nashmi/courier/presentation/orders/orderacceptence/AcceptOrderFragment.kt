@@ -128,7 +128,6 @@ open class AcceptOrderFragment : BaseFragment() {
         orderDetailsViewModel.orderedCanceled.observe(viewLifecycleOwner) {
             it ?: return@observe
             if (it == orderDetailsViewModel.orderDetails?.id) {
-                RunningShiftSingle.getActiveShifts(2)
                 dismissOrderView()
                 doToast(
                     requireContext(),
@@ -460,7 +459,6 @@ open class AcceptOrderFragment : BaseFragment() {
 
 
     open fun navigateToOrderProcess(orderId: String?) {
-        RunningShiftSingle.getActiveShifts()
         val activity = requireActivity()
         (activity as? MainActivity)?.popStackThenNavigateToNewOrderProcess(orderId)
     }
