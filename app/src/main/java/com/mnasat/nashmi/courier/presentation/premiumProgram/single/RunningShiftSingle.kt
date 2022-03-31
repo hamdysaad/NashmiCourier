@@ -2,10 +2,12 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.single
 
 import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
+import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.collectLatest
 import org.koin.core.KoinComponent
 import org.koin.core.inject
 
@@ -16,15 +18,20 @@ object RunningShiftSingle : KoinComponent {
     var allActiveShifts: List<RunningShift> = emptyList()
     private val preferenceData by inject<RunningShiftDataSource>()
     private val premiumProgramVM by inject<PremiumProgramVM>()
+    private val courierSignalRService by inject<CourierSignalRService>()
 
-    fun getActiveShifts(delay: Long? = 0) {
+    init {
+        addSocketObservers()
+    }
+
+    fun getActiveShifts(delay: Long? = 0, onSuccess: (() -> Unit)? = null) {
         CoroutineScope(Dispatchers.IO).launch {
             delay(delay?.times(1000) ?: 0)
             premiumProgramVM.getActiveShift { activeShifts ->
                 allActiveShifts = activeShifts
                 notifyRunningShift()
-                scheduleNextShift()
                 saveNextShift()
+                onSuccess?.invoke()
             }
         }
     }
@@ -41,7 +48,19 @@ object RunningShiftSingle : KoinComponent {
             }
     }
 
-    private fun scheduleNextShift() {
+    private fun addSocketObservers() {
+        CoroutineScope(Dispatchers.IO).launch {
+            courierSignalRService.driverAcceptedOrder.collectLatest {
+                refreshActiveShifts()
+            }
+        }
+    }
+
+    fun refreshActiveShifts() {
+        getActiveShifts(1)
+    }
+
+    fun scheduleNextShift() {
         getNextShift()?.let {
             ShiftNotificationWorker.schedule((it.getRemainingMinutesToShiftStarting() - BEFORE_START_SHIFT_MINUTES) * 60 * 1000)
             ShiftStartWorker.schedule(it.getRemainingMinutesToShiftStarting() * 60 * 1000)

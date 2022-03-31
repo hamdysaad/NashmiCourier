@@ -82,7 +82,11 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
         //premium shift
         if (remoteMessage.data["notificationType"] == NotificationType.PREMIUM_SHIFT) {
             sendNotification(context, remoteMessage, true)
-            RunningShiftSingle.getActiveShifts()
+            RunningShiftSingle.apply {
+                getActiveShifts {
+                    scheduleNextShift()
+                }
+            }
             return
         }
 
@@ -686,7 +690,6 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
         return ""
     }
-
 
 
     private fun getPendingIntentFlag(): Int {
