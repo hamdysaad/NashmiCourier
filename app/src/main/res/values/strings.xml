@@ -624,7 +624,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="till">till</string>
     <string name="completed">Completed</string>
     <string name="number_of_days_info">The number of days for this shift are (%1$s) days</string>
-    <string name="days">days</string>
+    <string name="days">Days</string>
     <string name="shift_info">Shift Info</string>
     <string name="city_2">City</string>
     <string name="start_day">Start Day</string>
