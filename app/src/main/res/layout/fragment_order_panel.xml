@@ -26,9 +26,9 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/orderPanelContent"
                 android:layout_width="match_parent"
-                android:background="@color/white_smoke2"
                 android:layout_height="match_parent"
-                android:layout_marginTop="0dp">
+                android:layout_marginTop="0dp"
+                android:background="@color/white_smoke2">
 
                 <TextView
                     android:id="@+id/tvSortBy"
@@ -136,6 +136,7 @@
                     android:name="com.mnasat.nashmi.courier.presentation.home.progress.ProgressContainerFragment"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginBottom="11dp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent" />
