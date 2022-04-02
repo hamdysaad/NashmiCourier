@@ -37,55 +37,59 @@ class ProgressAdapter(
     }
 
     override fun onBindViewHolder(viewHolder: ViewHolder, position: Int) {
-        val item = items?.get(position)
+        try {
+            val item = items?.get(position)
+            viewHolder.binding.apply {
 
-        viewHolder.binding.apply {
+                //Delete Old Fragment
+                val containerId = progressFrameLayout.id
+                val oldFragment =
+                    context?.requireActivity()?.supportFragmentManager?.findFragmentById(containerId)
 
-            //Delete Old Fragment
-            val containerId = progressFrameLayout.id
-            val oldFragment =
-                context?.requireActivity()?.supportFragmentManager?.findFragmentById(containerId)
-
-            if (oldFragment != null) {
-                context?.requireActivity()?.supportFragmentManager?.beginTransaction()
-                    ?.remove(oldFragment)?.commit()
-            }
-
-            val newContainerId: Int = View.generateViewId() // Generate unique container id
-            progressFrameLayout.id = newContainerId // Set container id
-
-
-            if (items?.size!! == 1) {
-                val params = LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT,
-                    LinearLayout.LayoutParams.MATCH_PARENT
-                )
-                params.marginStart = 26
-                params.marginEnd = 26
-                progressContainer.layoutParams = params
-            } else {  // edit width if more than one item
-                val scale = context?.resources?.displayMetrics?.scaledDensity
-                val width = (320 * scale!!).toInt()
-                val params =
-                    LinearLayout.LayoutParams(width, LinearLayout.LayoutParams.MATCH_PARENT)
-                params.marginStart = 16
-                //edit margin for first and last item
-                if (position == 0) {
-                    params.marginStart = 30
-                } else if (position == items?.size!! - 1) {
-                    params.marginEnd = 30
+                if (oldFragment != null) {
+                    context?.requireActivity()?.supportFragmentManager?.beginTransaction()
+                        ?.remove(oldFragment)?.commit()
                 }
-                progressContainer.layoutParams = params
-            }
 
-            var fragment: Fragment? = null
-            when (item) {
-                ProgressContainerEnum.PREMIUM.type -> fragment = PremiumProgressFragment()
-                ProgressContainerEnum.REWARD.type -> fragment = MainRewardFragment()
-            }
+                val newContainerId: Int = View.generateViewId() // Generate unique container id
+                progressFrameLayout.id = newContainerId // Set container id
 
-            fragment?.let { context?.replaceFragment(it, newContainerId, false) }
+
+                if (items?.size!! == 1) {
+                    val params = LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        LinearLayout.LayoutParams.MATCH_PARENT
+                    )
+                    params.marginStart = 26
+                    params.marginEnd = 26
+                    progressContainer.layoutParams = params
+                } else {  // edit width if more than one item
+                    val scale = context?.resources?.displayMetrics?.scaledDensity
+                    val width = (320 * scale!!).toInt()
+                    val params =
+                        LinearLayout.LayoutParams(width, LinearLayout.LayoutParams.MATCH_PARENT)
+                    params.marginStart = 16
+                    //edit margin for first and last item
+                    if (position == 0) {
+                        params.marginStart = 30
+                    } else if (position == items?.size!! - 1) {
+                        params.marginEnd = 30
+                    }
+                    progressContainer.layoutParams = params
+                }
+
+                var fragment: Fragment? = null
+                when (item) {
+                    ProgressContainerEnum.PREMIUM.type -> fragment = PremiumProgressFragment()
+                    ProgressContainerEnum.REWARD.type -> fragment = MainRewardFragment()
+                }
+
+                fragment?.let { context?.replaceFragment(it, newContainerId, false) }
+            }
+        }catch (ex : Exception){
+            ex.printStackTrace()
         }
+
     }
 
     fun setItems(items: List<String>) {
