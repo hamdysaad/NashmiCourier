@@ -75,7 +75,7 @@ class ProgressContainerFragment :
 
         //update adapter when other changes happened
         if (!isObservePremium!! && fragmentTypes.contains(ProgressContainerEnum.PREMIUM.type)) {
-            for (index in 0 until fragmentTypes.size - 1) {
+            for (index in 0 until fragmentTypes.size) {
                 if (fragmentTypes[index] == ProgressContainerEnum.PREMIUM.type) fragmentTypes.remove(
                     fragmentTypes[index]
                 )
@@ -83,7 +83,7 @@ class ProgressContainerFragment :
         }
 
         if (!isObserveReward!! && fragmentTypes.contains(ProgressContainerEnum.REWARD.type)) {
-            for (index in 0 until fragmentTypes.size - 1) {
+            for (index in 0 until fragmentTypes.size) {
                 if (fragmentTypes[index] == ProgressContainerEnum.REWARD.type) fragmentTypes.remove(
                     fragmentTypes[index]
                 )
