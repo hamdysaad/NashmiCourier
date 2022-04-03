@@ -42,7 +42,6 @@ class AssigningFragment : AcceptOrderFragment() {
     override fun onOrderDismissed() {
         AssigningSound.stop(orderId)
         AssigningSingle.rejectOrder(orderId)
-        AssigningLog.str("order dismissed")
         RunningShiftSingle.refreshActiveShifts()
         requireActivity().finish()
     }
