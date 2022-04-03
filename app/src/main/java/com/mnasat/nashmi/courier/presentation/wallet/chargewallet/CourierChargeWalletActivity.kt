@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
+import androidx.activity.result.ActivityResultLauncher
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.doToast
 import base.shgardi.basestructure.wallet.charge_wallet.AbstractChargeWalletActivity
@@ -61,23 +62,26 @@ class CourierChargeWalletActivity : AbstractChargeWalletActivity() {
 
     companion object {
 
-
         fun startChargeWallet(context: Context?) {
-
             context?.startActivity(Intent(context, CourierChargeWalletActivity::class.java))
-
+        }
+        fun startActivityForResult(
+            context: Context?,
+            startForResult: ActivityResultLauncher<Intent>?
+        ) {
+            startForResult?.launch(Intent(context, CourierChargeWalletActivity::class.java))
         }
     }
 
     override fun initUI(savedInstanceState: Bundle?) {
-        walletViewModel.getWalletConfigurations().observe(this, {
+        walletViewModel.getWalletConfigurations().observe(this) {
             if (it.status == Status.SUCCESS)
                 binding?.amountET?.hint = String.format(
                     getString(R.string.wallet_range),
                     it.data?.minimumAmount,
                     it.data?.maximumAmount
                 )
-        })
+        }
         super.initUI(savedInstanceState)
     }
 

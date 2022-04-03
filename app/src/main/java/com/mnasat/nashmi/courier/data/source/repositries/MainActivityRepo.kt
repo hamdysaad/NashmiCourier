@@ -10,7 +10,7 @@ import java.net.UnknownHostException
 import javax.net.ssl.SSLException
 import javax.net.ssl.SSLHandshakeException
 
-class MainActivityRepo {
+class MainActivityRepo{
 
 
     suspend fun getDriverStates(orderId: String, responseListener: ResponseListener) {

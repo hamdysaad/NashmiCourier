@@ -14,6 +14,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.koin.core.KoinComponent
 import org.koin.core.inject
+import java.lang.Exception
 import java.util.concurrent.TimeUnit
 
 
@@ -28,9 +29,13 @@ class ShiftNotificationWorker(
         AssigningLog.str("doWork() ShiftNotificationWorker")
         CoroutineScope(Dispatchers.IO).launch {
             preferenceData.read().collect {
-                val runningShift = Gson().fromJson(it, RunningShift::class.java)
-                PremiumShiftNotification.withShift(runningShift).push()
-                AssigningLog.e(runningShift)
+                try {
+                    val runningShift = Gson().fromJson(it, RunningShift::class.java)
+                    PremiumShiftNotification.withShift(runningShift).push()
+                    AssigningLog.e(runningShift)
+                }catch (ex : Exception){
+                    ex.printStackTrace()
+                }
             }
         }
         return Result.success()
