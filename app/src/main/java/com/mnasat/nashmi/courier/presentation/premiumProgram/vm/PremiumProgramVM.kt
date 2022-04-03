@@ -139,14 +139,13 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
         }
     }
 
-    fun getZoneDetails(callback: (List<ZoneDetail>) -> Unit) {
+    fun getZoneDetails() {
         viewModelScope.launch {
             val res = repo.getZoneDetails()
             when (res.status) {
                 Status.SUCCESS -> {
                     res.data?.response?.let {
-                        callback.invoke(it)
-                        RunningShiftSingle.polygonLD.postValue(it.firstOrNull()?.polygon?.getPoints())
+                        RunningShiftSingle.polygonLD.postValue(it.firstOrNull()?.polygon)
                     }
                 }
                 Status.ERROR, Status.LOADING, Status.EMPTY -> {

@@ -5,6 +5,7 @@ import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Polygon
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.collectLatest
@@ -14,7 +15,7 @@ import org.koin.core.inject
 object RunningShiftSingle : KoinComponent {
     private const val BEFORE_START_SHIFT_MINUTES = 10
     val runningShiftLD = MutableLiveData<RunningShift?>()
-    val polygonLD = MutableLiveData<List<ShgardiLatLng>>()
+    val polygonLD = MutableLiveData<Polygon>()
     var allActiveShifts: List<RunningShift> = emptyList()
     private val preferenceData by inject<RunningShiftDataSource>()
     private val premiumProgramVM by inject<PremiumProgramVM>()
@@ -34,6 +35,10 @@ object RunningShiftSingle : KoinComponent {
                 onSuccess?.invoke()
             }
         }
+    }
+
+    fun getZoneDetails() {
+        premiumProgramVM.getZoneDetails()
     }
 
     private fun saveNextShift() {

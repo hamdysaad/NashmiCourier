@@ -85,6 +85,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
             RunningShiftSingle.apply {
                 getActiveShifts {
                     scheduleNextShift()
+                    getZoneDetails()
                 }
             }
             return
