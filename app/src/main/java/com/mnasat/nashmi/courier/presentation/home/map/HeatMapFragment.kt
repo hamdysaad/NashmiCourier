@@ -11,6 +11,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentHeatMapBinding
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
+import com.mnasat.nashmi.courier.presentation.home.progress.ProgressContainerFragment
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.ZoneDetail
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
@@ -42,6 +43,14 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
         addListeners()
         addObservers()
         getPremiumZone()
+        addProgressBarContainerFragment()
+    }
+
+    private fun addProgressBarContainerFragment() {
+        childFragmentManager
+            .beginTransaction()
+            .replace(R.id.heat_map_progress_container , ProgressContainerFragment() , javaClass.simpleName)
+            .commitNow()
     }
 
     private fun getPremiumZone() {

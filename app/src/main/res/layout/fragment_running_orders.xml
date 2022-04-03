@@ -28,7 +28,7 @@
                 android:padding="5dp"
                 android:visibility="visible"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                app:layout_constraintBottom_toTopOf="@+id/progress_container"
+                app:layout_constraintBottom_toTopOf="@+id/running_order_progress_container"
                 app:layout_constraintTop_toTopOf="parent"
                 tools:itemCount="3"
                 tools:listitem="@layout/item_running_oder" />
@@ -42,9 +42,8 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <androidx.fragment.app.FragmentContainerView
-                android:id="@+id/progress_container"
-                android:name="com.mnasat.nashmi.courier.presentation.home.progress.ProgressContainerFragment"
+            <FrameLayout
+                android:id="@+id/running_order_progress_container"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"

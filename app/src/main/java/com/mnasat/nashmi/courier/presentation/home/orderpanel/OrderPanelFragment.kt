@@ -18,6 +18,7 @@ import com.mnasat.nashmi.courier.databinding.FragmentOrderPanelBinding
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
+import com.mnasat.nashmi.courier.presentation.home.progress.ProgressContainerFragment
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.ListItemsUtils
@@ -58,6 +59,14 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         addObservers()
         initQueueAdapter()
         bindUI()
+        addProgressBarContainerFragment()
+    }
+
+    private fun addProgressBarContainerFragment() {
+        childFragmentManager
+            .beginTransaction()
+            .replace(R.id.order_panel_progress_container , ProgressContainerFragment() , javaClass.simpleName)
+            .commitNow()
     }
 
     private fun bindUI() {
