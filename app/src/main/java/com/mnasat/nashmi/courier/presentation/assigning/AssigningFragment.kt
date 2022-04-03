@@ -59,7 +59,7 @@ class AssigningFragment : AcceptOrderFragment() {
                 viewLifecycleOwner
             ) { acceptCount ->
                 if (acceptCount == 0) {
-                    RunningShiftSingle.getActiveShifts(3)
+                    RunningShiftSingle.refreshActiveShifts()
                     requireActivity().finish()
                     return@observe
                 }
