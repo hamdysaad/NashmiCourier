@@ -238,6 +238,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         RunningShiftSingle.apply {
             getActiveShifts {
                 scheduleNextShift()
+                getZoneDetails()
             }
         }
     }
