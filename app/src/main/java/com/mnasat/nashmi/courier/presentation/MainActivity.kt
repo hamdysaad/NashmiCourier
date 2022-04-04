@@ -464,10 +464,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
         //general config
         lifecycleScope.launch {
-            while (true) {
-                homeViewModel.getGeneralConfiguration()
-                delay(GENERAL_CONFIG_TIME)
-            }
+            homeViewModel.getGeneralConfiguration()
         }
 
         homeViewModel.getGeneralConfigLiveData.observe(this, Observer {
@@ -821,25 +818,33 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     }
 
     fun showDialogRating(order: OrderModel?) {
-        order?.run {
-            RateOrderBottomSheetFragment.show(
-                supportFragmentManager,
-                true,
-                UnratedOrderModel(
-                    orderId = id ?: "",
-                    orderNumber = orderNumber ?: "",
-                    orderType = OrderType.Type.fromType(orderType ?: 0) ?: OrderType.Type.FOOD,
-                    raterUserType = UserType.DRIVER,
-                    user = UnratedOrderModel.User(
-                        id = buyerInfo?.id ?: "",
-                        name = buyerInfo?.fullName ?: "",
-                        userType = UserType.USER,
+
+        try {
+            order?.run {
+                supportFragmentManager.executePendingTransactions()
+                RateOrderBottomSheetFragment.show(
+                    supportFragmentManager,
+                    true,
+                    UnratedOrderModel(
+                        orderId = id ?: "",
+                        orderNumber = orderNumber ?: "",
+                        orderType = OrderType.Type.fromType(orderType ?: 0) ?: OrderType.Type.FOOD,
                         raterUserType = UserType.DRIVER,
-                        image = buyerInfo?.profilePictureUrl
+                        user = UnratedOrderModel.User(
+                            id = buyerInfo?.id ?: "",
+                            name = buyerInfo?.fullName ?: "",
+                            userType = UserType.USER,
+                            raterUserType = UserType.DRIVER,
+                            image = buyerInfo?.profilePictureUrl
+                        )
                     )
                 )
-            )
+            }
+
+        }catch (ex :  Exception){
+            ex.printStackTrace()
         }
+
     }
 
     fun navigateToChat(order: RunningOrdersResponse) {

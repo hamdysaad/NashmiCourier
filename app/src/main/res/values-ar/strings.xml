@@ -20,7 +20,7 @@
     <string name="female">انثي</string>
     <string name="government">المنطقة الإدارية</string>
     <string name="city">مدينة</string>
-    <string name="zone">القطاع</string>
+    <string name="zone">الموقع</string>
     <string name="guaranteed_amount">الدخل المضمون</string>
     <string name="skip_now">تخطي الان</string>
     <string name="skip">تخطي</string>
@@ -642,7 +642,7 @@
     <string name="order_type_package_string_value">ارسل غرض</string>
     <string name="order_type_serve_string_value">فزعة</string>
     <string name="order_type_anything_string_value">اي غرض</string>
-    <string name="zone_capital">القطاع</string>
+    <string name="zone_capital">الموقع</string>
     <string name="blocked">محظور</string>
     <string name="filter_by">تصنيف</string>
     <string name="accept_order">قبول الطلب</string>

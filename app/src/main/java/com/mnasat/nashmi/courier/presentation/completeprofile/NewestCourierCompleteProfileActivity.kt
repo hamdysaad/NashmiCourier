@@ -5,8 +5,6 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.Observer
-import androidx.lifecycle.observe
 import base.shgardi.basestructure.base.authentication.completeProfile.base.AbstractCompleteProfileActivity
 import base.shgardi.basestructure.base.authentication.completeProfile.base.BaseCompleteProfileViewModel
 import base.shgardi.basestructure.base.authentication.loginWithPassword.AbstractLoginWithPasswordActivity.Companion.EXTRA_PHONE
@@ -29,7 +27,6 @@ open class NewestCourierCompleteProfileActivity : AbstractCompleteProfileActivit
 
 
     private  val viewModel : CourierCompleteProfileViewModel by viewModel()
-
     var courierRequest  = CourierCompleteProfileRequest()
 
 
@@ -52,7 +49,6 @@ open class NewestCourierCompleteProfileActivity : AbstractCompleteProfileActivit
 
     override fun initUI(savedInstanceState: Bundle?) {
         super.initUI(savedInstanceState)
-
         getCompleteProfileViewModel()?.request?.observe(this@NewestCourierCompleteProfileActivity) {
             it ?: return@observe
             courierRequest = it
@@ -155,8 +151,9 @@ open class NewestCourierCompleteProfileActivity : AbstractCompleteProfileActivit
 
 
     override fun setStep(i: Int) {
+        if(isBindingInitialized().not()) return
         setStepView(i)
-        binding?.imageCloseScreen?.isVisible = i != 0
+        binding.imageCloseScreen.isVisible = i != 0
 
     }
 

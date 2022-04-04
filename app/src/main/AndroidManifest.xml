@@ -91,6 +91,23 @@
         <activity
             android:name=".clean.presentation.chat.CourierChatActivity"
             android:hardwareAccelerated="true" />
+
+        <activity
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:name=".presentation.side_menu.donation.DonationActivity"
+            android:launchMode="singleTask"
+            android:theme="@style/AppTheme"
+            android:windowSoftInputMode="adjustResize"
+            android:hardwareAccelerated="true">
+            <intent-filter>
+                <data android:scheme="@string/courierDonationSchemaCallback" />
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+            </intent-filter>
+        </activity>
+
         <activity
             android:name=".presentation.wallet.chargewallet.CourierChargeWalletActivity"
             android:exported="true"
@@ -291,9 +308,7 @@
             android:name=".presentation.rate.rateuser.RateUserActivity"
             android:exported="true"
             android:theme="@style/Theme_AppCompat_Translucent" />
-        <activity
-            android:name=".presentation.premiumProgram.activity.TermsAndConditionsPremiumActivity"
-            android:exported="true" />
+
         <activity
             android:name=".presentation.premiumProgram.activity.VerifyGuaranteedActivity"
             android:exported="true" />

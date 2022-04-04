@@ -19,29 +19,18 @@
         <entry key="..\:/Users/PC/StudioProjects/Nashmi-courier-android/app/src/main/res/layout/layout_order_controllers.xml" value="0.264" />
         <entry key="..\:/Users/PC/StudioProjects/Nashmi-courier-android/app/src/main/res/layout/layout_order_help.xml" value="0.16847826086956522" />
         <entry key="..\:/Users/PC/StudioProjects/Nashmi-courier-android/app/src/main/res/layout/order_user_info.xml" value="0.2296875" />
-        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/ic_failed.xml" value="0.248" />
-        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/ic_send_green.xml" value="0.248" />
-        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/ic_star_premium.xml" value="0.248" />
-        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/rounded_white_10_dp.xml" value="0.248" />
-        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/activity_all_shifts_premium.xml" value="0.1" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/activity_all_shifts_premium.xml" value="0.21203703703703702" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/activity_premium_program_apply.xml" value="0.15" />
-        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/activity_verify_guaranteed.xml" value="0.1" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/activity_verify_guaranteed.xml" value="0.15" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/courier_activity_main.xml" value="0.2421875" />
-        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/dialog_premium_region_selection.xml" value="0.2421875" />
-        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/dialog_premium_terms.xml" value="0.2421875" />
-        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/dialog_rate.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/fragment_complete_profile.xml" value="0.2421875" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/fragment_heat_map.xml" value="0.2421875" />
-        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/fragment_main.xml" value="0.2421875" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/fragment_order_panel.xml" value="0.2421875" />
-        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/fragment_premium_progress.xml" value="0.23846153846153847" />
-        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/fragment_progress_container.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/fragment_premium_progress.xml" value="0.2421875" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/fragment_running_orders.xml" value="0.2421875" />
-        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/fragment_side_menu.xml" value="0.2421875" />
-        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/item_premium_program.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/item_premium_program.xml" value="0.15" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/item_reward_segment.xml" value="0.4" />
-        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/main_reward_item.xml" value="0.4" />
-        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/progress_framelayout_item.xml" value="0.2421875" />
-        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/progress_framelayout_item_2.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/main_reward_item.xml" value="0.2421875" />
         <entry key="app/src/main/res/drawable/arrow_down_2.xml" value="0.1535" />
         <entry key="app/src/main/res/drawable/bg_border_rounded.xml" value="0.1535" />
         <entry key="app/src/main/res/drawable/bg_isabelline_orange_10.xml" value="0.1845" />
@@ -120,7 +109,7 @@
         <entry key="app/src/main/res/layout/fragment_premium_progress.xml" value="0.25" />
         <entry key="app/src/main/res/layout/fragment_running_orders.xml" value="0.2574074074074074" />
         <entry key="app/src/main/res/layout/fragment_select_account.xml" value="0.17136752136752137" />
-        <entry key="app/src/main/res/layout/fragment_side_menu.xml" value="0.20042735042735044" />
+        <entry key="app/src/main/res/layout/fragment_side_menu.xml" value="0.33" />
         <entry key="app/src/main/res/layout/item_bank_accounts.xml" value="0.33" />
         <entry key="app/src/main/res/layout/item_final_regions.xml" value="0.18846153846153846" />
         <entry key="app/src/main/res/layout/item_premium_program.xml" value="0.1717948717948718" />
