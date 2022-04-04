@@ -259,7 +259,7 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
 
                 if (hms == "00:00:00") {
                     cancel()
-                    RunningShiftSingle.getActiveShifts()
+                    RunningShiftSingle.refreshActiveShifts()
                     isFirstShowTimer.value = true
                     println("PremiumTimer Time up")
 

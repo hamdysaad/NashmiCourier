@@ -26,7 +26,7 @@ class ShiftStartWorker(
         AssigningLog.str("doWork()")
         CoroutineScope(Dispatchers.IO).launch {
             preferenceData.read().collect {
-                RunningShiftSingle.getActiveShifts()
+                RunningShiftSingle.refreshActiveShifts()
             }
         }
         return Result.success()
