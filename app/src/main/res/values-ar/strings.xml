@@ -617,11 +617,10 @@
     <string name="side_menu_label_reviews">الاراء</string>
     <string name="premium_program">برنامج مضمون</string>
     <string name="terms_and_conditions2">شروط الإنضمام</string>
-    <string name="terms_and_conditions_content">نقدم مجموعة متنوعة من العروض للشقردية المتميزين تزيد من دخلهم !
-كل اللى عليك تقدم على البرنامج من خلال التطبيق بخطوات سهلة</string>
+    <string name="terms_and_conditions_content">شقردينا العزيز، قدم على برنامج مضمون واضمن لنفسك داخل ثابت يوميا</string>
     <string name="continu">تابع</string>
-    <string name="terms_and_conditions_content_2">وعلشان تستفيد لازم تلبى متطلبات معينة.</string>
-    <string name="terms_and_conditions_content_3">وخلال يوم ينضاف لك مبلغ التميز فوراً</string>
+    <string name="terms_and_conditions_content_2">للاستفادة من أي عرض من عروضنا، قد تحتاج إلى تلبية متطلبات معينة.</string>
+    <string name="terms_and_conditions_content_3">سيتم ايداع مكافأة برنامج مضمون في نهاية اليوم</string>
     <string name="achieved_word">تم الاستكمال</string>
     <string name="failed_word">باءت بالفشل</string>
     <string name="sorry_you_not_meet_the_requirements">نأسف لعدم توافق الشروط</string>
