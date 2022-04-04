@@ -58,7 +58,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
     //change lang
     private val settingViewModel: SettingViewModel by viewModel()
-    private val homeViewModel: HomeViewModel by viewModel()
+    private val homeViewModel: HomeViewModel by sharedViewModel()
 
     //premium shifts
     private val premiumProgramVM: PremiumProgramVM by viewModel()
@@ -84,13 +84,9 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
     }
 
     private fun initDonationVisibility() {
-        lifecycleScope.launch {
-            homeViewModel.getGeneralConfiguration()
-        }
         homeViewModel.getGeneralConfigLiveData.observe(this, Observer {
             handleDonationSection(it.response?.showDonationSection ?: false)
         })
-
     }
 
     private fun handleDonationSection(show: Boolean) {

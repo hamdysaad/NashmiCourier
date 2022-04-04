@@ -454,8 +454,10 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
     }
 
     private fun refresh() {
-        mAdapter!!.notifyItemInserted(mMessages.size - 1)
-        recyclerView.smoothScrollToPosition(recyclerView.adapter!!.itemCount - 1)
+        recyclerView.adapter?.itemCount?.let {
+            mAdapter?.notifyItemInserted(mMessages.size - 1)
+            recyclerView.smoothScrollToPosition(it - 1)
+        }
     }
 
     private fun listenCloseSession() {

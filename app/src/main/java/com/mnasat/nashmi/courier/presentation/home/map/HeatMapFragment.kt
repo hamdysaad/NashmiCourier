@@ -12,6 +12,9 @@ import com.mnasat.nashmi.courier.databinding.FragmentHeatMapBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Polygon
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
+import com.mnasat.nashmi.courier.presentation.home.progress.ProgressContainerFragment
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.ZoneDetail
+import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import kotlinx.android.synthetic.main.fragment_heat_map.*
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
@@ -37,8 +40,15 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
         initMap()
         addListeners()
         addObservers()
+        addProgressBarContainerFragment()
     }
 
+    private fun addProgressBarContainerFragment() {
+        childFragmentManager
+            .beginTransaction()
+            .replace(R.id.heat_map_progress_container , ProgressContainerFragment() , javaClass.simpleName)
+            .commitNow()
+    }
 
     private fun drawPremiumZone(polygon: Polygon) {
         if (!isAdded) return

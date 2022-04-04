@@ -7,17 +7,16 @@ import android.widget.LinearLayout
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.RecyclerView
-import androidx.viewbinding.ViewBinding
-import base.shgardi.basestructure.base.BaseActivity
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ProgressFramelayoutItemBinding
 import com.mnasat.nashmi.courier.presentation.finance.MainRewardFragment
 import com.mnasat.nashmi.courier.presentation.home.progress.ProgressContainerEnum
 import com.mnasat.nashmi.courier.presentation.home.progress.ProgressContainerFragment
 import com.mnasat.nashmi.courier.presentation.premiumProgram.fragment.PremiumProgressFragment
+import timber.log.Timber
 
 class ProgressAdapter(
-    private val context: ProgressContainerFragment?,
+    private val progressContainerFragment: ProgressContainerFragment?,
     private var items: List<String>? = emptyList(),
 ) : RecyclerView.Adapter<ProgressAdapter.ViewHolder>() {
 
@@ -26,6 +25,7 @@ class ProgressAdapter(
         viewType: Int
     ): ViewHolder {
 
+        Timber.e("onCreateViewHolder")
         return ViewHolder(
             DataBindingUtil.inflate(
                 LayoutInflater.from(parent.context),
@@ -36,24 +36,36 @@ class ProgressAdapter(
         )
     }
 
-    override fun onBindViewHolder(viewHolder: ViewHolder, position: Int) {
+    override fun onBindViewHolder(holder: ViewHolder, position: Int, payloads: MutableList<Any>) {
+        bind(holder , position)
+    }
+
+    private fun bind(viewHolder: ViewHolder, position: Int) {
+
+        Timber.e("bind pos : $position")
+
+
         try {
             val item = items?.get(position)
+
             viewHolder.binding.apply {
 
                 //Delete Old Fragment
-                val containerId = progressFrameLayout.id
-                val oldFragment =
-                    context?.requireActivity()?.supportFragmentManager?.findFragmentById(containerId)
-
+                val fm = progressContainerFragment?.childFragmentManager
+                val tag = item
+                Timber.e("tag $tag")
+                fm?.fragments?.forEach {
+                    Timber.e("it , $it")
+                }
+                val oldFragment = fm?.findFragmentByTag(tag)
+                Timber.e("oldFragment $oldFragment")
                 if (oldFragment != null) {
-                    context?.requireActivity()?.supportFragmentManager?.beginTransaction()
-                        ?.remove(oldFragment)?.commit()
+                    fm.beginTransaction().remove(oldFragment).commit()
                 }
 
                 val newContainerId: Int = View.generateViewId() // Generate unique container id
+//                val newContainerId: Int = progressFrameLayout.id + position  // Generate unique container id
                 progressFrameLayout.id = newContainerId // Set container id
-
 
                 if (items?.size!! == 1) {
                     val params = LinearLayout.LayoutParams(
@@ -63,8 +75,9 @@ class ProgressAdapter(
                     params.marginStart = 26
                     params.marginEnd = 26
                     progressContainer.layoutParams = params
-                } else {  // edit width if more than one item
-                    val scale = context?.resources?.displayMetrics?.scaledDensity
+                }
+                else {  // edit width if more than one item
+                    val scale = progressContainerFragment?.resources?.displayMetrics?.scaledDensity
                     val width = (320 * scale!!).toInt()
                     val params =
                         LinearLayout.LayoutParams(width, LinearLayout.LayoutParams.MATCH_PARENT)
@@ -84,12 +97,19 @@ class ProgressAdapter(
                     ProgressContainerEnum.REWARD.type -> fragment = MainRewardFragment()
                 }
 
-                fragment?.let { context?.replaceFragment(it, newContainerId, false) }
+                fragment?.let {
+                    fm?.beginTransaction()
+                        ?.replace(progressFrameLayout.id, it , it.javaClass.simpleName)
+                        ?.commit()
+                }
             }
-        }catch (ex : Exception){
-            ex.printStackTrace()
         }
+        catch (ex: Exception) {
+            ex.printStackTrace()
+        }    }
 
+    override fun onBindViewHolder(viewHolder: ViewHolder, position: Int) {
+       bind(viewHolder , position)
     }
 
     fun setItems(items: List<String>) {

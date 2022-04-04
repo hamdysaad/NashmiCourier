@@ -5,10 +5,24 @@ import android.content.Intent
 import androidx.activity.result.ActivityResultLauncher
 import base.shgardi.basestructure.app_base.CHAT_OTHER_SIDE_INFO
 import base.shgardi.basestructure.app_base.ORDER_ID
+import base.shgardi.basestructure.app_base.PHOTO_URL
+import base.shgardi.basestructure.domain.entities.ChatMessage
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
+import base.shgardi.basestructure.image_url.imageOrderingURL
 import base.shgardi.basestructure.presentation.chat.ChatActivity
 
 class CourierChatActivity : ChatActivity() {
+
+    override fun onItemClick(position: Int, chatMessage: ChatMessage) {
+        if (chatMessage.type == ChatMessage.TYPE_IMAGE) {
+            startActivity(
+                Intent(this, CourierOpenPhotoViewActivity::class.java)
+                    .putExtra(PHOTO_URL, imageOrderingURL + chatMessage.message as String)
+            )
+            return
+        }
+        super.onItemClick(position, chatMessage)
+    }
 
     companion object {
         fun startWithActivityLauncherResult(
@@ -39,8 +53,8 @@ class CourierChatActivity : ChatActivity() {
             )
         }
 
-        fun sendNewMessagesFromNotificationBroadcast(context: Context,body: String){
-            sendNewMessageFromNotification(context,body)
+        fun sendNewMessagesFromNotificationBroadcast(context: Context, body: String) {
+            sendNewMessageFromNotification(context, body)
         }
 
     }
