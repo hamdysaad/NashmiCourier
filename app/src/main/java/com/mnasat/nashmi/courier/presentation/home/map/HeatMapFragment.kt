@@ -11,8 +11,6 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentHeatMapBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.home.progress.ProgressContainerFragment
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.ZoneDetail
-import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Polygon
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
