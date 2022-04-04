@@ -22,7 +22,7 @@ class ProgressContainerFragment :
     private val rewardViewModel by sharedViewModel<RewardViewModel>()
 
     var fragmentTypes = mutableListOf<String>()
-    private var progressAdapter: ProgressAdapter? = null
+    var progressAdapter = ProgressAdapter(this, fragmentTypes)
 
 
     //make sure all observers observed
@@ -31,6 +31,11 @@ class ProgressContainerFragment :
 
     override fun initUI(savedInstanceState: Bundle?) {
         initProgressAdapter()
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        Timber.d("ProgressContainerFragment INIt")
     }
 
     private fun initProgressAdapter() {
@@ -52,7 +57,7 @@ class ProgressContainerFragment :
             updateAdapter()
         }
 
-        lifecycleScope.launch {
+        lifecycleScope.launch() {
             rewardViewModel.rewardProgressFlowState.collect {
                 if (it.data != null) {
                     isObserveReward = true
@@ -64,7 +69,7 @@ class ProgressContainerFragment :
     }
 
 
-    private fun updateAdapter() {
+    fun updateAdapter() {
         isObservePremium ?: return
         isObserveReward ?: return
 
@@ -88,7 +93,7 @@ class ProgressContainerFragment :
         fragmentTypes.sortBy { it }
         val distinctFragments = fragmentTypes.distinct() // make sure add unique types
 
-        progressAdapter?.setItems(distinctFragments)
+        progressAdapter.setItems(distinctFragments)
         binding.rvProgress.adapter = progressAdapter
     }
 }
