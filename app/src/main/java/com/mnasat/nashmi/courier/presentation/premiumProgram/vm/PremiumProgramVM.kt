@@ -235,7 +235,7 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
     fun calcShiftProgressTimer(end: String?) {
         val currentTime = DateUtils.getCurrentTime24()
         val timer = object :
-            CountDownTimer(DateUtils.getDiffTowTimes(currentTime, end) + (61 * 1000), 1000) {
+            CountDownTimer(DateUtils.getDiffTowTimes(currentTime, end) + (2 * 1000), 1000) {
             override fun onTick(p0: Long) {
                 val millis: Long = p0
                 val hms = String.format(
