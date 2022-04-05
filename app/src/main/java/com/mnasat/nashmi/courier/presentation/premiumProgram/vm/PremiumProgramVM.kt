@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.data_layer.DataLayerError
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
+import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ApplyShiftBody
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.CalculateShiftBody
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
@@ -226,7 +227,9 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
     fun getAllShifts() = repo.premiumShiftsList?.sortedByDescending { it.createdAt }
 
     fun isEnableAddBtn(): Boolean {
-        return true
+        if (NashmiApplication.getAppInstance()?.getIsDebugBuild() == true)
+            return true
+
         return getAllShifts()?.maxByOrNull {
             it.createdAt ?: ""
         }?.driverStatus == DriverShiftStatus.Reject.type
