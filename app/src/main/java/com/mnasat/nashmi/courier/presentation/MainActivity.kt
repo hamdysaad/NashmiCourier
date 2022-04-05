@@ -178,10 +178,10 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         updateDriverLocationSingle.requestLocationUpdate(this)
 
         ConnectivityLiveData(this).observe(this, Observer {
-            if (!it.isConnected) {
-                startActivity(Intent(this, NoInternetConnection::class.java))
-            } else
-                courierSignalRService.connectToSocket()
+//            if (!it.isConnected) {
+//                startActivity(Intent(this, NoInternetConnection::class.java))
+//            } else
+//                courierSignalRService.connectToSocket()
         })
 
         instance = this

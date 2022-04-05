@@ -10,6 +10,7 @@ import com.mnasat.nashmi.courier.presentation.models.rewards.fromRewardDto
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 
@@ -29,6 +30,8 @@ class GetCourierRewardsUseCase(
                     message = result.getMessageError()
                 )
             )
+        }.catch {
+            emit(Resource.error(null))
         }.flowOn(dispatcher)
 
 }
