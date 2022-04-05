@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation.home.progress
 import android.os.Bundle
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
+import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentProgressContainerBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
@@ -14,15 +15,15 @@ import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import timber.log.Timber
 
 
-class ProgressContainerFragment :
-    CourierAppBaseAFragment<FragmentProgressContainerBinding>() {
+class ProgressContainerFragment : CourierAppBaseAFragment<FragmentProgressContainerBinding>() {
+
     override val layoutRes: Int
         get() = R.layout.fragment_progress_container
 
     private val rewardViewModel by sharedViewModel<RewardViewModel>()
 
     var fragmentTypes = mutableListOf<String>()
-    var progressAdapter = ProgressAdapter(this, fragmentTypes)
+    private var progressAdapter: ProgressAdapter? = null
 
 
     //make sure all observers observed
@@ -30,39 +31,30 @@ class ProgressContainerFragment :
     var isObserveReward: Boolean? = null
 
     override fun initUI(savedInstanceState: Bundle?) {
+        Timber.e("initUI")
         initProgressAdapter()
     }
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        Timber.d("ProgressContainerFragment INIt")
-    }
-
     private fun initProgressAdapter() {
-        // clean adapter when back again
-        fragmentTypes.clear()
+        Timber.e("initProgressAdapter")
 
+        // clean adapter when back again
+        progressAdapter = ProgressAdapter(this, fragmentTypes)
         val layoutManager =
             LinearLayoutManager(requireActivity(), LinearLayoutManager.HORIZONTAL, false)
         binding.rvProgress.apply {
             this.layoutManager = layoutManager
-            this.adapter = progressAdapter
         }
 
         RunningShiftSingle.runningShiftLD.observe(this) {
-            if (it != null) {
-                isObservePremium = true
-                fragmentTypes.add(ProgressContainerEnum.PREMIUM.type)
-            } else isObservePremium = false
+            isObservePremium = it != null
             updateAdapter()
         }
 
         lifecycleScope.launch() {
             rewardViewModel.rewardProgressFlowState.collect {
-                if (it.data != null) {
-                    isObserveReward = true
-                    fragmentTypes.add(ProgressContainerEnum.REWARD.type)
-                } else isObserveReward = false
+                if (it.status != Status.SUCCESS) return@collect
+                isObserveReward = it.data != null
                 updateAdapter()
             }
         }
