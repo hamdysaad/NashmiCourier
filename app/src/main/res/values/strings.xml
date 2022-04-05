@@ -630,7 +630,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="start_day">Start Day</string>
     <string name="end_day">End Day</string>
     <string name="active_2">Active</string>
-    <string name="shift_info_content_1">The price for each shift hour.</string>
+    <string name="shift_info_content_1">The price for each shift hour is different.</string>
     <string name="shift_info_content_2">The conditions to get the full guarantee amount.</string>
     <string name="shift_info_content_3">You must be online at least 90% of shift time.</string>
     <string name="shift_info_content_4">You must accept at least 90% of received orders.</string>

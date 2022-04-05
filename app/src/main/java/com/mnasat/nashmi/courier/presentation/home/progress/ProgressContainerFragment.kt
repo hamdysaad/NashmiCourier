@@ -69,31 +69,37 @@ class ProgressContainerFragment :
     }
 
 
-    fun updateAdapter() {
-        isObservePremium ?: return
-        isObserveReward ?: return
+    private fun updateAdapter() {
+        Timber.e("updateAdapter")
 
-        //update adapter when other changes happened
-        if (!isObservePremium!! && fragmentTypes.contains(ProgressContainerEnum.PREMIUM.type)) {
-            for (index in 0 until fragmentTypes.size) {
-                if (fragmentTypes[index] == ProgressContainerEnum.PREMIUM.type) fragmentTypes.remove(
-                    fragmentTypes[index]
-                )
+        try {
+            val isObservePremium = isObservePremium ?: return
+            val isObserveReward = isObserveReward ?: return
+            fragmentTypes.clear()
+            val fragments = childFragmentManager.fragments
+            val bt = childFragmentManager.beginTransaction()
+            Timber.e("fragments : $fragments")
+            fragments.forEach {
+                val f = childFragmentManager.findFragmentByTag(it.javaClass.simpleName)
+                f?.let { it1 -> bt.remove(it1) }
+                bt.commitNow()
             }
+            if (isObservePremium)
+                fragmentTypes.add(ProgressContainerEnum.PREMIUM.type)
+
+            if (isObserveReward)
+                fragmentTypes.add(ProgressContainerEnum.REWARD.type)
+
+            fragmentTypes.sortBy { it }
+            val distinctFragments = fragmentTypes.distinct() // make sure add unique types
+
+            Timber.e("updateAdapter setItems")
+
+            progressAdapter?.setItems(distinctFragments)
+            binding.rvProgress.adapter = progressAdapter
+        } catch (ex: Exception) {
+            ex.printStackTrace()
         }
 
-        if (!isObserveReward!! && fragmentTypes.contains(ProgressContainerEnum.REWARD.type)) {
-            for (index in 0 until fragmentTypes.size) {
-                if (fragmentTypes[index] == ProgressContainerEnum.REWARD.type) fragmentTypes.remove(
-                    fragmentTypes[index]
-                )
-            }
-        }
-
-        fragmentTypes.sortBy { it }
-        val distinctFragments = fragmentTypes.distinct() // make sure add unique types
-
-        progressAdapter.setItems(distinctFragments)
-        binding.rvProgress.adapter = progressAdapter
     }
 }
