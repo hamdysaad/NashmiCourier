@@ -651,7 +651,7 @@
     <string name="newest_first">من الأجدد</string>
     <string name="oldest_fisrt">من الأقدم</string>
     <string name="undefined">غير محدد</string>
-    <string name="no_programs_to_show">ا توجد برامج لعرضها</string>
+    <string name="no_programs_to_show">لا توجد برامج لعرضها</string>
     <string name="there_is_an_upcoming_shift">هناك وردية مضمون قادمة تبدأ من</string>
     <string name="till">حتى</string>
 
@@ -668,7 +668,7 @@
     <string name="city_2">المدينة</string>
     <string name="start_day">يوم البداية</string>
     <string name="end_day">يوم النهاية</string>
-    <string name="shift_info_content_1">سعر كل ساعة من ساعات الوردية.</string>
+    <string name="shift_info_content_1">سعر كل ساعة من ساعات الوردية مختلف.</string>
     <string name="shift_info_content_2">الشروط المطلوبة للحصول على المبلغ المضمون كاملا.</string>
     <string name="shift_info_content_3">التواجد متاحاً بنسبة 90% على الأقل.</string>
     <string name="shift_info_content_4">قبول الطلبات يجب ان تكون بنسبة 90% على الأقل.</string>
