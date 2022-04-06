@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.models.rewards
 
 import android.content.Context
+import android.util.Log
 import android.view.View
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItemDto
@@ -53,7 +54,13 @@ data class CourierRewardItemUiState(
                 context.getString(R.string.achieved_money).plus(" ").plus(achievedamount)
                     .plus(" ").plus(context.getString(R.string.SAR))
             }
-            RewardStatues.TRANSFERRED.value -> context.getString(R.string.transferred)
+            RewardStatues.TRANSFERRED.value -> {
+                return if (policyTypeId == RewardTypes.DAILY.value)
+                    context.getString(R.string.transferred).plus(" ").plus(achievedamount)
+                        .plus(" ").plus(context.getString(R.string.SAR))
+                else
+                    context.getString(R.string.transferred)
+            }
             else -> context.getString(R.string.rejected)
         }
     }
@@ -134,7 +141,7 @@ fun CourierRewardItemDto.mapToRewardUiState(): CourierRewardItemUiState {
             this.rewardsDate ?: ""
         ),
         amount = this.driverRewardSegments?.last()?.amount?.toDouble() ?: 0.0,
-        achievedamount = this.driverRewardSegments?.filter { it.status == RewardStatues.ACHIEVED.value }
+        achievedamount = this.driverRewardSegments?.filter { it.status == RewardStatues.ACHIEVED.value || it.status == RewardStatues.TRANSFERRED.value }
             .takeIf { !it.isNullOrEmpty() }
             ?.last()?.amount?.toDouble(),
         policyTypeId = this.policyTypeId,

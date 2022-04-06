@@ -33,17 +33,22 @@ class NashmiApplication : LifecycleApp() {
 
 
     companion object {
-        // var instance: NashmiApplication? = null
+         var instance: NashmiApplication? = null
         var isAppInForeground = true
         var accessToken: String = ""
         var refreshToken: String = ""
 
         @SuppressLint("StaticFieldLeak")
         lateinit var context: Context
+
+        fun getAppInstance(): NashmiApplication? {
+            return instance
+        }
     }
 
     override fun onCreate() {
         super.onCreate()
+        instance = this
         FastSave.init(applicationContext)
         NotificationPrefs.init(applicationContext)
         SupportChatPrefs.init(applicationContext)

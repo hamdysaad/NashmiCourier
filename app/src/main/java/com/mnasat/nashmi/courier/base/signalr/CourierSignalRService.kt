@@ -2,13 +2,17 @@ package com.mnasat.nashmi.courier.base.signalr
 
 import base.shgardi.basestructure.App
 import base.shgardi.basestructure.base.utiles.signalr.SignalRService
+import base.shgardi.basestructure.base.utiles.signalr.SocketErrorHandler
 import base.shgardi.basestructure.data_layer.Resource
 import com.google.android.gms.maps.model.LatLng
+import com.google.gson.Gson
 import com.google.gson.JsonObject
+import com.microsoft.signalr.HubConnectionBuilder
 import com.mnasat.nashmi.courier.base.signalr.extenstions.initialListener
 import com.mnasat.nashmi.courier.domain.models.responses.IsCourierSuspended
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.SingleLiveEvent
+import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -17,12 +21,16 @@ import kotlinx.coroutines.launch
 import org.koin.core.KoinComponent
 import timber.log.Timber
 
-open class CourierSignalRService(val app : App) : SignalRService(), KoinComponent {
+open class CourierSignalRService(val app : App?) : SignalRService(), KoinComponent {
 
+    override val tryCount: Int
+        get() = 5
 
+    var conntectingOpening = false
     var onSocketErrorHandler: ((JsonObject) -> Unit)? = null
     var soketError: JsonObject? = null
     val receivedOrder by lazy { MutableSharedFlow<OrderModel?>(0, extraBufferCapacity = 10) }
+    val forceAssigned by lazy { MutableSharedFlow<OrderModel?>(0, extraBufferCapacity = 10) }
     val storePickupConfirmation by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
     val StoreNotConfirmedPickup by lazy {
         MutableSharedFlow<JsonObject?>(
@@ -93,8 +101,69 @@ open class CourierSignalRService(val app : App) : SignalRService(), KoinComponen
     override suspend fun openSocket(count: Int, onError: (() -> Unit)?, onConnected: (() -> Unit)?) {
         Timber.e("openSocket count : $count")
         Timber.e("openSocket auth.isLoggedIn().not() : ${auth.isLoggedIn().not()}")
+        val url = getSocketUrl()
 
-        super.openSocket(count, onError, onConnected)
+        Timber.e("openSocket url : $url")
+
+        if (count > tryCount) {
+            onError?.invoke()
+            conntecting = false
+            conntectingOpening = false
+            return
+        }
+
+        if (isLoggedIn().not()) {
+            onError?.invoke()
+            conntecting = false
+            conntectingOpening = false
+            return
+        }
+
+        if(conntectingOpening) return
+
+        conntectingOpening = true
+
+        Timber.e("openSocket")
+
+        try {
+            hubConnection = HubConnectionBuilder.create(getSocketUrl())
+                .withAccessTokenProvider(Single.just(auth.getAccessToken()))
+                .shouldSkipNegotiate(true)
+                .build()
+
+
+            listenMethods()
+
+            Timber.e("connecting...")
+            hubConnection?.start()?.blockingAwait()
+
+            if (isConnected()) {
+                /*ON CONNECTION CLOSED*/
+                hubConnection?.onClosed {
+                    conntectingOpening = false
+                    Timber.e("connection closed")
+                    it?.printStackTrace()
+                    Timber.e("Exception message  ${it?.message}")
+                    Timber.e("Exception ${Gson().toJson(it)}")
+                    onExceptionConnection(it, count, onError, onConnected)
+                }
+
+                Timber.e("connected")
+                onConnected?.invoke()
+                conntecting = false
+                conntectingOpening = false
+            } else if (count < tryCount) {
+                conntectingOpening = false
+                openSocket(count + 1, onConnected)
+            }
+
+        } catch (e: Exception) {
+            e.printStackTrace()
+            Timber.e("Exception message  ${e.message}")
+            Timber.e("Exception ${Gson().toJson(e)}")
+            conntectingOpening = false
+            onExceptionConnection(e, count, onError, onConnected)
+        }
     }
 
     fun reconnect() {
@@ -105,17 +174,119 @@ open class CourierSignalRService(val app : App) : SignalRService(), KoinComponen
 
     override fun invokeMethod(event: String, parameters: Any, onSuccess: () -> Unit, onError: (String?) -> Unit , count: Int) {
         Timber.e("invokeMethod event : $event")
-        super.invokeMethod(event, parameters, onSuccess, onError , count)
+        Timber.e("invokeing... $count , Method $event parameter : ${Gson().toJson(parameters)}")
+        isSoketError = false
+        socketError = null
+
+        if (count > tryCount) {
+            onError("Can't invoke")
+            return
+        }
+
+        if(conntectingOpening) return
+
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                hubConnection!!.invoke(event, parameters)
+                    ?.doOnComplete {
+
+                        if (isObjectNotReference(socketError)) {
+                            onError.invoke(
+                                Gson().fromJson(
+                                    socketError,
+                                    SocketErrorHandler::class.java
+                                )?.message
+                            )
+                            return@doOnComplete
+                        }
+
+                        if (isUnauthorized(socketError)) {
+                            refreshToken(
+                                onSuccess = {
+                                    CoroutineScope(Dispatchers.IO).launch {
+                                        openSocket(0) {
+                                            invokeMethod(event, parameters, onSuccess, onError)
+                                        }
+                                    }
+                                },
+                                onFailed = {
+                                    onError.invoke(
+                                        Gson().fromJson(
+                                            socketError,
+                                            SocketErrorHandler::class.java
+                                        )?.message
+                                    )
+                                }
+                            )
+                            return@doOnComplete
+                        }
+
+                        onSuccess.invoke()
+                        Timber.e("invokeing success Method $event parameter : ${Gson().toJson(parameters)}")
+                    }
+                    ?.doOnError {
+                        Timber.e("invokeing error $it Method $event parameter : ${Gson().toJson(parameters)}")
+                        onError.invoke(Gson().fromJson(socketError, SocketErrorHandler::class.java)?.message)
+                    }
+                    ?.subscribe()
+
+
+            } catch (ex: Exception) {
+                ex.printStackTrace()
+                openSocket(
+                    count = count+1,
+                    onConnected = {
+                        invokeMethod(event, parameters, onSuccess, onError, count+1)
+                    },
+                    onError = { onError.invoke("Can't connect to socket") }
+                )
+            }
+        }
     }
 
     override fun onExceptionConnection(it: Exception?, count: Int, onError: (() -> Unit)?, onConnected: (() -> Unit)?) {
         Timber.e("onExceptionConnection count : $count")
-//        if (count > tryCount) return
-        super.onExceptionConnection(it, count, onError, onConnected)
+
+        try {
+            if (it?.message?.contains("401 Unauthorized") == true /*|| it?.message?.contains("transport") == true*/) {
+                Timber.e("401")
+                refreshToken(
+                    onSuccess = {
+                        CoroutineScope(Dispatchers.IO).launch {
+                            openSocket(
+                                count + 1,
+                                onError,
+                                onConnected
+                            )
+                        }
+                    },
+                    onFailed = {
+                        CoroutineScope(Dispatchers.IO).launch {
+                            openSocket(
+                                count + 1,
+                                onError,
+                                onConnected
+                            )
+                        }
+                    })
+            } else
+                CoroutineScope(Dispatchers.IO).launch {
+                    openSocket(
+                        count + 1,
+                        onError,
+                        onConnected
+                    )
+                }
+        }
+        catch (ex: java.lang.Exception) {
+            ex.printStackTrace()
+            CoroutineScope(Dispatchers.IO).launch { openSocket(count + 1, onError, onConnected) }
+        }
     }
 
     override fun stopSocket() {
         Timber.e("stopSocket")
+        conntectingOpening = false
         super.stopSocket()
     }
 
@@ -126,7 +297,7 @@ open class CourierSignalRService(val app : App) : SignalRService(), KoinComponen
     }
 
     override fun getSocketUrl(): String {
-        return app.getBaseUrl()+"socket"
+        return app?.getSocketUrl() ?: ""
     }
 
     companion object {

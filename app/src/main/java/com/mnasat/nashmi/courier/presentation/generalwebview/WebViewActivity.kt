@@ -1,20 +1,15 @@
 package com.mnasat.nashmi.courier.presentation.generalwebview
 
 
-import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.MenuItem
-import android.view.View
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import base.shgardi.basestructure.app_base.toolbar.BackToolbarActivity
+import base.shgardi.basestructure.databinding.WebviewPolicyBinding
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.databinding.WebviewPolicyBinding
-import com.mnasat.nashmi.courier.presentation.base.BaseActivity
-import kotlinx.android.synthetic.main.main_toolbar.*
-import kotlinx.android.synthetic.main.webview_policy.*
 import timber.log.Timber
 
 /**
@@ -50,15 +45,15 @@ class WebViewActivity : BackToolbarActivity<WebviewPolicyBinding>() {
         this.title = title
 
 
-        wv_policy.settings.javaScriptEnabled = true
-        wv_policy.settings.allowFileAccess = false
-        wv_policy.settings.domStorageEnabled = true
+        binding.wvPolicy.settings.javaScriptEnabled = true
+        binding.wvPolicy.settings.allowFileAccess = false
+        binding.wvPolicy.settings.domStorageEnabled = true
 
         //load url
-        wv_policy.loadUrl("about:blank");// Avoid the default error interface
-        url?.let { wv_policy!!.loadUrl(it) }
+        binding.wvPolicy.loadUrl("about:blank");// Avoid the default error interface
+        url?.let { binding.wvPolicy.loadUrl(it) }
 
-        wv_policy.webViewClient = object : WebViewClient() {
+        binding.wvPolicy.webViewClient = object : WebViewClient() {
             override fun onPageFinished(view: WebView?, url: String?) {
                 super.onPageFinished(view, url)
                 hideDialogLoading()

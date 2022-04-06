@@ -18,10 +18,10 @@
     <string name="email">Email</string>
     <string name="male">Male</string>
     <string name="female">Female</string>
-    <string name="government">Government</string>
+    <string name="government">Region</string>
     <string name="city">City</string>
     <string name="zone">zone</string>
-    <string name="guaranteed_amount">Guaranteed amount</string>
+    <string name="guaranteed_amount">Guarantee Amount</string>
     <string name="skip_now">Skip now</string>
     <string name="skip">Skip</string>
     <string name="need_open_location">need open your location to can see the nearst places from you</string>
@@ -151,6 +151,7 @@
     <string name="order_no_driver_found">No driver found</string>
     <string name="order_cancelled_by_system">Cancelled By System</string>
     <string name="order_cancelled_by_support">Cancelled By Support</string>
+    <string name="order_cancelled_by_partner">Cancelled By Partner</string>
     <string name="notes">Notes</string>
     <string name="note">Note</string>
     <string name="delivery_value">Delivery value</string>
@@ -465,7 +466,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="ready_for_receive_orders">Ready for receiving orders</string>
     <string name="you_cant_receive_orders">You can\'t receive orders</string>
     <string name="your_rate_sent">Your rate sent successfully</string>
-    <string name="order_number_">Order No.#</string>
+    <string name="order_number__">Order No.#</string>
     <string name="rate_your_order_from">Rate Your Order From</string>
     <string name="enjoyed_your_order_please_let_us_know_how_your_experience_was_by_sharing_your_feedback">Enjoyed your Order! please let us know how your experience was by sharing your feedback.</string>
     <string name="rate_shgardi_user">Rate the customer</string>
@@ -533,7 +534,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="select_bank_currency">Select Currency</string>
     <string name="pharmacy">Pharmacy</string>
     <string name="service">Service</string>
-    <string name="supermarket">SuperMarcket</string>
+    <string name="supermarket">SuperMarket</string>
     <string name="app_language">Application Language</string>
     <string name="_package">package</string>
     <string name="shgardi_partner_txt">Shgardi Partner</string>
@@ -568,13 +569,13 @@ Ask the customer to confirm receiving the order</string>
     <string name="previous_reward">" Previous Reward "</string>
     <string name="pouch">Shgardi Pouch</string>
     <string name="apply">Apply here</string>
-    <string name="apply_">Apply</string>
+    <string name="apply_program">Apply</string>
     <string name="apply_pouch">Courier pouch request</string>
     <string name="no_reward_found">No Reward Available</string>
     <string name="wallet_charge_hint">or enter new amount </string>
     <string name="time">Time</string>
     <string name="payment">Payment</string>
-    <string name="your_rate">Your_rating</string>
+    <string name="your_rate">Your Rating</string>
     <string name="no_rate">No rate</string>
     <string name="shgardi_driver">Shgardi Driver</string>
     <string name="driver_rate">Your rating</string>
@@ -590,27 +591,52 @@ Ask the customer to confirm receiving the order</string>
     <string name="label_shgardi_tips">Shgardi tips</string>
 
 
-    <string name="order_type_food_string_value">Food order</string>
-    <string name="order_type_normal_string_value">Normal order</string>
-    <string name="order_type_supermarket_string_value">Supermarket order</string>
-    <string name="order_type_pharmacy_string_value">Pharmacy order</string>
-    <string name="order_type_package_string_value">Send a package</string>
-    <string name="order_type_serve_string_value">Serve you</string>
-    <string name="order_type_anything_string_value">Anything</string>
-
-
-    <string name="premium_program">Premium Program</string>
+    <string name="premium_program">Madmon Program</string>
+    <string name="side_menu_label_reviews">Reviews</string>
     <string name="terms_and_conditions2"><![CDATA[Terms & Conditions]]></string>
-    <string name="terms_and_conditions_content">"We offer our driver partners a variety of offers to increase their income. Where you can apply through the application in easy steps. "</string>
+    <string name="terms_and_conditions_content">Dear Couriers, Apply for a Madmon program and guarantee yourself a constant daily income.</string>
     <string name="continu">Continue</string>
     <string name="terms_and_conditions_content_2">To take advantage of any of our offers, you may need to meet certain requirements.</string>
-    <string name="terms_and_conditions_content_3">Guaranteed amount will be collected during the day</string>
+    <string name="terms_and_conditions_content_3">The guaranteed Madmon program reward will be deposited at the end of the day</string>
     <string name="achieved_word">Achieved</string>
     <string name="failed_word">Failed</string>
-    <string name="sorry_you_not_meet_the_requirements">sorry you not meet the requirements</string>
+    <string name="sorry_you_not_meet_the_requirements">Sorry you do not meet the requirements</string>
     <string name="apply_word">Apply</string>
     <string name="premium_program_done_content">Your application has already submitted and pending for support team action</string>
     <string name="minimum_hours">Minimum Hours</string>
     <string name="maximum_hours">Maximum Hours</string>
+    <string name="title_order_history_fragment">Orders History</string>
+    <string name="label_rate_now">Rate now</string>
+    <string name="label_rate_user">Rate User</string>
+    <string name="the_video_not_available_now">This video not available now</string>
+    <string name="cant_apply_now">Sorry, Can\'t  apply now</string>
+    <string name="zone_capital">Zone</string>
+    <string name="blocked">Blocked</string>
+    <string name="filter_by">Filter By</string>
+    <string name="accept_order">Accept order</string>
+    <string name="accepted_orders">Accepted Orders</string>
+    <string name="reset">Reset</string>
+    <string name="newest_first">Newest</string>
+    <string name="oldest_fisrt">Oldest</string>
+    <string name="undefined">undefined</string>
+    <string name="no_programs_to_show">No Programs to show</string>
+    <string name="there_is_an_upcoming_shift">There is an upcoming premium shift starting from</string>
+    <string name="till">till</string>
+    <string name="completed">Completed</string>
+    <string name="number_of_days_info">The number of days for this shift are (%1$s) days</string>
+    <string name="days">Days</string>
+    <string name="shift_info">Shift Info</string>
+    <string name="city_2">City</string>
+    <string name="start_day">Start Day</string>
+    <string name="end_day">End Day</string>
+    <string name="active_2">Active</string>
+    <string name="shift_info_content_1">The price for each shift hour is different.</string>
+    <string name="shift_info_content_2">The conditions to get the full guarantee amount.</string>
+    <string name="shift_info_content_3">You must be online at least 90% of shift time.</string>
+    <string name="shift_info_content_4">You must accept at least 90% of received orders.</string>
+    <string name="shift_info_content_5">You must be inside your zone at least 90% of the shift time.</string>
+    <string name="shift_info_content_6">All percentage numbers got from general function configuration</string>
+    <string name="shift_info_content_7">Shift Info will be shown in case of <b>pending &amp; approved</b> requests only.</string>
+    <string name="courierDonationSchemaCallback" translatable="false">courierdonationschema</string>
 </resources>
 

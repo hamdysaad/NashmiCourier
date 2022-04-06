@@ -10,7 +10,7 @@ import android.os.Build
 import android.provider.Settings
 
 
-object NotificationUtils {
+object  NotificationUtils {
 
     fun openSetting(activity: Activity) {
         val intent = Intent()

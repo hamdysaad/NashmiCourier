@@ -62,7 +62,7 @@ class LimitApiInterceptor  constructor(val array  : Array<LimitModel>) : Interce
 
                 cd = object : CountDownTimer(limitModel.duration , 1 * 1000){
                     override fun onTick(p0: Long) {
-                        Timber.e("onTick p0 = $p0")
+                       // Timber.e("onTick p0 = $p0")
                     }
 
                     override fun onFinish() {

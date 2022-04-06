@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.data.models
 
 import android.content.Context
 import android.graphics.drawable.Drawable
+import android.view.View
 import androidx.core.content.ContextCompat
 import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat
 import com.mnasat.nashmi.courier.R
@@ -14,6 +15,7 @@ class PremiumProgramState {
     var fromShift: GuaranteeShift? = null
     var toShift: GuaranteeShift? = null
     var amount: Double = 0.0
+    var numberOfDays: String = ""
 
     fun getGovernmentName(context: Context): String {
         return government?.name?.getLocalizedName() ?: context.getString(R.string.government)
@@ -55,8 +57,8 @@ class PremiumProgramState {
     private fun getGuaranteedAmount(): Double {
         if (toShift == null) return 0.0
 
-        //return amount
-        return getAmountCalculatedLocal()
+        return amount
+        // return getAmountCalculatedLocal()
     }
 
     private fun getAmountCalculatedLocal(): Double {
@@ -66,6 +68,13 @@ class PremiumProgramState {
     fun getGuaranteedAmountStr(context: Context): String {
         return getGuaranteedAmount().toString().plus(" ")
             .plus(context.getString(R.string.currency_unit))
+    }
+
+    fun getNumberOfDaysTxt(context: Context):String{
+        return String.format(
+            context.getString(R.string.number_of_days_info),
+            numberOfDays
+        )
     }
 
     private fun hasGuaranteedAmount() = getGuaranteedAmount() > 0
@@ -109,19 +118,26 @@ class PremiumProgramState {
         clearZone()
     }
 
+    fun getStaticMapImgVisibility(): Int {
+        return if (zone == null) View.GONE else View.VISIBLE
+    }
+
     private fun getStarts() = guaranteeShifts.map { it.timeFrom }
 
     private fun getEnds() = guaranteeShifts.map { it.timeTo }
 
     fun getAvailableStarts(): List<String> {
         val startIndex = 0
-        val endIndex = getStarts().size.minus(zone?.minHours ?: 0)
+        val endIndex = getStarts().size.minus(zone?.minHours ?: 0) + 1
         return getStarts().subList(validateIndex(startIndex), validateIndex(endIndex))
     }
 
     fun getAvailableEnds(): List<String> {
         val startIndex = getEnds().indexOf(fromShift?.timeTo).plus(zone?.minHours ?: 0) - 1
         val endIndex = startIndex.plus(zone?.maxHours ?: 0).minus(zone?.minHours ?: 0) + 1
+
+        if (startIndex > endIndex)
+            return emptyList()
         return getEnds().subList(validateIndex(startIndex), validateIndex(endIndex))
     }
 

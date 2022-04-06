@@ -36,6 +36,7 @@ import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLogin
 import com.mnasat.nashmi.courier.presentation.models.FloatingButtonObserver
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivity
+import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
 import org.koin.core.inject
@@ -61,8 +62,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
     ) {
         var remoteMessage = shgardiRemoteMessages
         super.handleNotification(context, remoteMessage)
-        Timber.e("onMessageReceived ${remoteMessage.data}")
-
+        AssigningLog.e(remoteMessage.data)
         NotificationsActivity.sendRefreshUnreadCountBroadCast(
             context,
             remoteMessage.getNotificationType()
@@ -78,6 +78,13 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
                 sound = remoteMessage.sound
             )
         )
+
+        //premium shift
+        if (remoteMessage.data["notificationType"] == NotificationType.PREMIUM_SHIFT) {
+            sendNotification(context, remoteMessage, true)
+            RunningShiftSingle.loadActiveShifts()
+            return
+        }
 
         //NEW ORDER
         if (remoteMessage.data["notificationType"] == NotificationType.NEW_ORDER) {
@@ -431,7 +438,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
     private fun forceOrderRequested(remoteMessage: ShgardiRemoteMessages) {
         Timber.e("forceOrderRequested ${remoteMessage.data}")
         try {
-            courierSignalRService.receivedOrder.tryEmit(
+            courierSignalRService.forceAssigned.tryEmit(
                 Gson().fromJson(
                     remoteMessage.data["order"],
                     OrderModel::class.java
@@ -483,7 +490,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
                 context,
                 0,
                 intent,
-                PendingIntent.FLAG_UPDATE_CURRENT/*Flag indicating that this PendingIntent can be used only once.*/
+                getPendingIntentFlag()
             )
         }
 
@@ -678,6 +685,15 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
         }
 
         return ""
+    }
+
+
+    private fun getPendingIntentFlag(): Int {
+        return when {
+            android.os.Build.VERSION.SDK_INT >= 31 -> PendingIntent.FLAG_IMMUTABLE
+            android.os.Build.VERSION.SDK_INT >= 23 -> PendingIntent.FLAG_UPDATE_CURRENT
+            else -> PendingIntent.FLAG_CANCEL_CURRENT
+        }
     }
 
 }

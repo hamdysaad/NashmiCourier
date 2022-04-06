@@ -18,10 +18,10 @@
     <string name="email">البريد الالكتروني</string>
     <string name="male">ذكر</string>
     <string name="female">انثي</string>
-    <string name="government">محافظة</string>
+    <string name="government">المنطقة الإدارية</string>
     <string name="city">مدينة</string>
-    <string name="zone">منطقة</string>
-    <string name="guaranteed_amount">قيمة الضمان</string>
+    <string name="zone">الموقع</string>
+    <string name="guaranteed_amount">الدخل المضمون</string>
     <string name="skip_now">تخطي الان</string>
     <string name="skip">تخطي</string>
     <string name="need_open_location">نحتاج لتفعيل مكانك لكي تتمكن من مشاهدة المتاجر القريبة منك</string>
@@ -97,7 +97,7 @@
     <string name="update">تحديث جديد متاح</string>
     <string name="please_update">توجد نسخة جديدة للتطبيق , من فضلك قم بتحديث التطبيق عن طريق زيارتك لمتجر التطبيقات</string>
     <string name="update_btn">تحديث</string>
-    <string name="region">المنطقه</string>
+    <string name="region">المنطقة الإدارية</string>
     <string name="account_suspended">الحساب مغلق</string>
     <string name="suspended">معلق</string>
     <string name="make_sure_account_is_activated">تأكد من تفعيل الحساب</string>
@@ -171,6 +171,7 @@
     <string name="order_no_driver_found">لا يوجد سواق</string>
     <string name="order_cancelled_by_system">لا يوجد شقردى</string>
     <string name="order_cancelled_by_support">اغلق بواسطة الدعم الفني</string>
+    <string name="order_cancelled_by_partner">اغلق بواسطة المطعم</string>
     <string name="notes">ملاحظات</string>
     <string name="note">ملاحظة</string>
     <string name="delivery_value">قيمة التوصيل</string>
@@ -241,9 +242,9 @@
     <string name="compensation">التعويضات</string>
     <string name="add_request">اضافة طلب</string>
     <string name="no_compensation_requests">لا يوجد اى طلبات تعويض</string>
-    <string name="accepted">تم القبول</string>
-    <string name="pending">قيد الانتظار</string>
-    <string name="rejected">تم الرفض</string>
+    <string name="accepted">مقبول</string>
+    <string name="pending">معلق</string>
+    <string name="rejected">مرفوض</string>
     <string name="other">اخري</string>
     <string name="with_delivery_fee">بقيمة التوصيل</string>
     <string name="with_order_amount">بقيمة الطلب</string>
@@ -294,6 +295,7 @@
     <string name="this_app_is_authorized">تطبيق شقردي احد التطبيقات المرخصة من هيئة الاتصالات وتقنية المعلومات السعودية</string>
     <string name="show_id">ابرز هويتك الرقمية لرجل الامن عند نقاط التفتيش</string>
     <string name="active">نشط</string>
+    <string name="active_2">فعال</string>
     <string name="update_national_id">برجاء تجديد رقم الهوية من الملف الشخصي</string>
     <string name="order_in_rest_is_ready_receive_it">الطلب مؤكد وتم تجهيزه من قبل المتجر توجه للمتجر لاستلام الطلب</string>
     <string name="map">الخريطة</string>
@@ -513,7 +515,7 @@
     <string name="ready_for_receive_orders">جاهز لاستقبال الطلبات</string>
     <string name="you_cant_receive_orders">لا يمكنك استقبال الطلبات</string>
     <string name="your_rate_sent">تم ارسال تقييمك بنجاح</string>
-    <string name="order_number_">رقم الطلب.#</string>
+    <string name="order_number__">رقم الطلب.#</string>
     <string name="rate_your_order_from">قيم طلبك من</string>
     <string name="enjoyed_your_order_please_let_us_know_how_your_experience_was_by_sharing_your_feedback"> أستمتع بطلبك أنقل لنا خبرتك بمشاركتنا رأيك</string>
     <string name="rate_shgardi_user">قيم العميل</string>
@@ -575,8 +577,8 @@
     <string name="welcome_reward">المكافأه الترحيبيه</string>
     <string name="daily_reward">مكافأه اليوم</string>
     <string name="reward_congratulations">تهانينا  \n سوف يتم تحويل مكافأتك في اسرع وقت </string>
-    <string name="expired">انتهت</string>
-    <string name="transferred">تم الارسال</string>
+    <string name="expired">منتهي الصلاحيه </string>
+    <string name="transferred">تم التحويل</string>
     <string name="achieved">سيتم التحويل بنهايه اليوم</string>
     <string name="valid_to"> صالحه حتى </string>
     <string name="completed_order">تم  \n %1$s / %2$s </string>
@@ -594,7 +596,7 @@
     <string name="wallet_range">الرجاء إدخال قيمة المبلغ بين %1$s إلى  %2$s ريال سعودي</string>
     <string name="pouch">شنطة شقردي</string>
     <string name="apply">قدم هنا</string>
-    <string name="apply_">تطبيق</string>
+    <string name="apply_program">قدم على البرنامج</string>
     <string name="apply_pouch">تقدم لطلب الحقيبه</string>
     <string name="no_reward_found">لا يوجد اي مكافأت لديك</string>
     <string name="wallet_charge_hint">أو أدخل قيمة جديدة </string>
@@ -612,17 +614,18 @@
 
     <string name="unread_inbox_message_format">لديك %1$d رسالة جديدة</string>
     <string name="slash">/</string>
-    <string name="premium_program">البرنامج المميز</string>
-    <string name="terms_and_conditions2">شروط واحكام</string>
-    <string name="terms_and_conditions_content">نقدم للشركاء السائقين مجموعة متنوعة من العروض لزيادة دخلهم. حيث يمكنم التقديم عن طريق التطبيق بخطوات سهلة.</string>
+    <string name="side_menu_label_reviews">الاراء</string>
+    <string name="premium_program">برنامج مضمون</string>
+    <string name="terms_and_conditions2">شروط الإنضمام</string>
+    <string name="terms_and_conditions_content">شقردينا العزيز، قدم على برنامج مضمون واضمن لنفسك داخل ثابت يوميا</string>
     <string name="continu">تابع</string>
-    <string name="terms_and_conditions_content_2">ملاحظة: للاستفادة من أي عرض من عروضنا، قد تحتاج إلى تلبية متطلبات معينة. ، أن تكون قيَم :</string>
-    <string name="terms_and_conditions_content_3">سيتم تحصيل المبلغ المضمون خلال اليوم</string>
-    <string name="achieved_word">تحقق</string>
-    <string name="failed_word">فشل</string>
-    <string name="sorry_you_not_meet_the_requirements">ناسف لعدم توافق الشروط</string>
+    <string name="terms_and_conditions_content_2">للاستفادة من أي عرض من عروضنا، قد تحتاج إلى تلبية متطلبات معينة.</string>
+    <string name="terms_and_conditions_content_3">سيتم ايداع مكافأة برنامج مضمون في نهاية اليوم</string>
+    <string name="achieved_word">تم الاستكمال</string>
+    <string name="failed_word">باءت بالفشل</string>
+    <string name="sorry_you_not_meet_the_requirements">نأسف لعدم توافق الشروط</string>
     <string name="apply_word">تطبيق</string>
-    <string name="premium_program_done_content">تم إرسال طلبك بالفعل وهو معلق لإجراء فريق الدعم</string>
+    <string name="premium_program_done_content">تم إرسال طلبك بالفعل وجارى الإطلاع عليه من قبل فريق الدعم</string>
     <string name="minimum_hours">الحد الأدنى من الساعات</string>
     <string name="maximum_hours">الحد الأقصى من الساعات</string>
 
@@ -639,6 +642,38 @@
     <string name="order_type_package_string_value">ارسل غرض</string>
     <string name="order_type_serve_string_value">فزعة</string>
     <string name="order_type_anything_string_value">اي غرض</string>
+    <string name="zone_capital">الموقع</string>
+    <string name="blocked">محظور</string>
+    <string name="filter_by">تصنيف</string>
+    <string name="accept_order">قبول الطلب</string>
+    <string name="accepted_orders">الطلبات المقبولة</string>
+    <string name="reset">إعادة تعيين</string>
+    <string name="newest_first">من الأجدد</string>
+    <string name="oldest_fisrt">من الأقدم</string>
+    <string name="undefined">غير محدد</string>
+    <string name="no_programs_to_show">لا توجد برامج لعرضها</string>
+    <string name="there_is_an_upcoming_shift">هناك وردية مضمون قادمة تبدأ من</string>
+    <string name="till">حتى</string>
 
+    <string name="label_rate_user">قيم العميل</string>
+
+    <string name="title_order_history_fragment">سجل الطلبات</string>
+    <string name="label_rate_now">قيم الأن</string>
+    <string name="the_video_not_available_now">هذا الفيديو غير متوفر الآن</string>
+    <string name="cant_apply_now">عذرا ، لا يمكن التقديم الآن</string>
+    <string name="completed">مكتمل</string>
+    <string name="number_of_days_info">عدد الايام لهذه الوردية (%1$s) يوم</string>
+    <string name="days">ايام</string>
+    <string name="shift_info">معلومات الوردية</string>
+    <string name="city_2">المدينة</string>
+    <string name="start_day">يوم البداية</string>
+    <string name="end_day">يوم النهاية</string>
+    <string name="shift_info_content_1">سعر كل ساعة من ساعات الوردية مختلف.</string>
+    <string name="shift_info_content_2">الشروط المطلوبة للحصول على المبلغ المضمون كاملا.</string>
+    <string name="shift_info_content_3">التواجد متاحاً بنسبة 90% على الأقل.</string>
+    <string name="shift_info_content_4">قبول الطلبات يجب ان تكون بنسبة 90% على الأقل.</string>
+    <string name="shift_info_content_5">التواجد بداخل المنطقة بنسبة 90% على الأقل.</string>
+    <string name="shift_info_content_6">تم الحصول على جميع الأرقام المئوية من الاعددات العامه.</string>
+    <string name="shift_info_content_7"> سيتم عرض معلومات الوردية في حالة الطلبات <b><i>المعلقة و الموافقة</i></b> عليها فقط.</string>
 
 </resources>

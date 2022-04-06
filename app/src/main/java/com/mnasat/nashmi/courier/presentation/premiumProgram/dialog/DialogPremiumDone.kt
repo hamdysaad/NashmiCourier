@@ -2,6 +2,9 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.dialog
 
 import android.app.Dialog
 import android.content.Context
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
+import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.view.Window
@@ -18,7 +21,7 @@ class DialogPremiumDone {
         context: Context,
         mCallback: (() -> Unit)? = null
     ) {
-        dialog = Dialog(context, android.R.style.Theme_Black_NoTitleBar_Fullscreen)
+        dialog = Dialog(context)
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog?.setContentView(R.layout.dialog_premium_region_selection)
         dialog?.setCancelable(false)
@@ -35,6 +38,9 @@ class DialogPremiumDone {
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.MATCH_PARENT
         )
+        window?.setGravity(Gravity.CENTER)
+        window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        window?.setWindowAnimations(R.style.DialogAnimationPopUp)
 
         if (dialog?.isShowing == false)
             dialog?.show()

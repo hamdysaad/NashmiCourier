@@ -1,21 +1,38 @@
 package com.mnasat.nashmi.courier.presentation.premiumProgram.vm
 
+import android.os.CountDownTimer
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import base.shgardi.basestructure.data_layer.DataLayerError
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.*
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.City
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Government
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.GuaranteeShift
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Zone
+import com.mnasat.nashmi.courier.base.NashmiApplication
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ApplyShiftBody
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.CalculateShiftBody
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftSort
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftStatus
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.*
 import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.PremiumProgramRepo
+import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
+import com.mnasat.nashmi.courier.presentation.premiumProgram.toPremiumProgressUiState
+import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
 import kotlinx.coroutines.launch
+import java.util.*
+import java.util.concurrent.TimeUnit
 
 class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
 
     val guaranteesConfigs = MutableLiveData<List<String>>()
+    val errorMsgLD = MutableLiveData<DataLayerError?>()
+    val emptyShiftsLD = MutableLiveData<Boolean>()
+    private val _timerFlow = MutableLiveData<String?>(null)
+    val timerValue = _timerFlow
+    private val _premiumProgressVisible = MutableLiveData(false)
+    val premiumProgressVisible = _premiumProgressVisible
+    val isFirstShowTimer = MutableLiveData(true)
+
 
     fun getGovernment(callback: (List<Government>) -> Unit) {
         viewModelScope.launch {
@@ -78,19 +95,59 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
                 Status.SUCCESS -> {
                     callback.invoke(true)
                 }
-                Status.ERROR, Status.LOADING, Status.EMPTY -> {
+                Status.ERROR -> {
+                    errorMsgLD.postValue(res.dataLayerError)
+                }
+                Status.LOADING, Status.EMPTY -> {
                 }
             }
         }
     }
 
-    fun calculateShiftPrice(body: ApplyShiftBody?, callback: (Double) -> Unit) {
+    fun calculateShiftPrice(body: CalculateShiftBody?, callback: (Double) -> Unit) {
         body ?: return
         viewModelScope.launch {
             val res = repo.calculateShiftPrice(body)
             when (res.status) {
                 Status.SUCCESS -> {
                     callback.invoke(res.data?.response ?: 0.0)
+                }
+                Status.ERROR -> {
+                    errorMsgLD.postValue(res.dataLayerError)
+                }
+                Status.LOADING, Status.EMPTY -> {
+                }
+            }
+        }
+    }
+
+    fun getPremiumShifts(callback: (List<PremiumShift>) -> Unit) {
+        viewModelScope.launch {
+            val res = repo.getPremiumShifts()
+            when (res.status) {
+                Status.SUCCESS -> {
+                    callback.invoke(res.data?.response ?: emptyList())
+                }
+                Status.ERROR -> {
+                    errorMsgLD.postValue(res.dataLayerError)
+                }
+                Status.EMPTY -> {
+                    emptyShiftsLD.postValue(true)
+                }
+                Status.LOADING -> {
+                }
+            }
+        }
+    }
+
+    fun getZoneDetails() {
+        viewModelScope.launch {
+            val res = repo.getZoneDetails()
+            when (res.status) {
+                Status.SUCCESS -> {
+                    res.data?.response?.let {
+                        RunningShiftSingle.polygonLD.postValue(it.firstOrNull()?.polygon)
+                    }
                 }
                 Status.ERROR, Status.LOADING, Status.EMPTY -> {
                 }
@@ -104,5 +161,119 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
         }
     }
 
+    @JvmName("getRunningShift1")
+    fun getRunningShift(callback: (PremiumProgressUiState?) -> Unit) {
+        viewModelScope.launch {
+            val res = repo.getRunningShift()
+            when (res.status) {
+                Status.SUCCESS -> {
+                    if (res.data?.response != null) {
+                        premiumProgressVisible.value = true
+                        res.data?.response?.let {
+                            callback.invoke(it.toPremiumProgressUiState())
+                            RunningShiftSingle.runningShiftLD.postValue(it)
+                        }
+                    } else {
+                        premiumProgressVisible.value = false
+                    }
+                }
+                Status.ERROR -> {
+                    errorMsgLD.postValue(res.dataLayerError)
+                    premiumProgressVisible.value = false
+                }
+                Status.LOADING, Status.EMPTY -> {
+                }
+            }
+        }
+    }
+
+    fun getActiveShift(callback: (List<RunningShift>) -> Unit) {
+        viewModelScope.launch {
+            val res = repo.getActiveShifts()
+            when (res.status) {
+                Status.SUCCESS -> {
+                    if (res.data?.response != null) {
+                        premiumProgressVisible.value = true
+                        res.data?.response?.let {
+                            callback.invoke(it)
+                        }
+                    } else {
+                        premiumProgressVisible.value = false
+                    }
+                }
+                Status.ERROR -> {
+                    errorMsgLD.postValue(res.dataLayerError)
+                    premiumProgressVisible.value = false
+                }
+                Status.LOADING, Status.EMPTY -> {
+                }
+            }
+        }
+    }
+
+
+    fun filterAllShifts(status: Int?): List<PremiumShiftUIState>? {
+        status ?: return getAllShifts()
+
+        if (status == DriverShiftSort.NEWEST.type)
+            return getAllShifts()?.sortedByDescending { it.createdAt }
+
+        if (status == DriverShiftSort.OLDEST.type)
+            return getAllShifts()?.sortedBy { it.createdAt }
+
+        return getAllShifts()?.filter { status == it.driverStatus }
+    }
+
+    fun getAllShifts() = repo.premiumShiftsList?.sortedByDescending { it.createdAt }
+
+    fun isEnableAddBtn(): Boolean {
+        if (NashmiApplication.getAppInstance()?.getIsDebugBuild() == true)
+            return true
+
+        return getAllShifts()?.maxByOrNull {
+            it.createdAt ?: ""
+        }?.driverStatus == DriverShiftStatus.Reject.type
+    }
+
+    fun calcShiftProgressTimer(end: String?) {
+        val currentTime = DateUtils.getCurrentTime24()
+        val timer = object :
+            CountDownTimer(DateUtils.getDiffTowTimes(currentTime, end) + (60 * 1000), 1000) {
+            override fun onTick(p0: Long) {
+                val millis: Long = p0
+                val hms = String.format(
+                    Locale.ENGLISH,
+                    "%02d:%02d:%02d",
+                    (TimeUnit.MILLISECONDS.toHours(millis) - TimeUnit.DAYS.toHours(
+                        TimeUnit.MILLISECONDS.toDays(
+                            millis
+                        )
+                    )),
+                    (TimeUnit.MILLISECONDS.toMinutes(millis) -
+                            TimeUnit.HOURS.toMinutes(TimeUnit.MILLISECONDS.toHours(millis))),
+                    (TimeUnit.MILLISECONDS.toSeconds(millis) - TimeUnit.MINUTES.toSeconds(
+                        TimeUnit.MILLISECONDS.toMinutes(millis)
+                    ))
+                )
+
+                println("PremiumTimerText : $hms")
+                println("PremiumTimerDigits : $millis")
+                _timerFlow.value = hms
+
+                if (hms == "00:00:00") {
+                    cancel()
+                    RunningShiftSingle.refreshActiveShifts()
+                    isFirstShowTimer.value = true
+                    println("PremiumTimer Time up")
+
+                }
+            }
+
+            override fun onFinish() {
+                _timerFlow.value = "Done"
+            }
+        }
+        timer.start()
+    }
 
 }

@@ -18,6 +18,7 @@ import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.cancelorder.NewCancelOrderAdapter
 import com.mnasat.nashmi.courier.presentation.models.*
+import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.activity_cancel_order.*
 import kotlinx.android.synthetic.main.activity_cancel_order.btn_cancel_dialog_reasons
@@ -96,6 +97,7 @@ class CancellationOrderActivity : CourierAppBaseActivity<ActivityCancelOrderBind
 
                     NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled -> {
                         MainActivity.sendRefreshCurrentOrdersBoradCast(this@CancellationOrderActivity)
+                        RunningShiftSingle.refreshActiveShifts()
                         doToast(this@CancellationOrderActivity, getString(R.string.order_cancelled))
                         hideDialogLoading()
                         setResult(RESULT_OK)

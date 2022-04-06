@@ -56,6 +56,7 @@ import kotlinx.android.synthetic.main.layout_chat_record_voice_note.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.io.File
 import java.util.*
 import kotlin.coroutines.CoroutineContext
@@ -69,7 +70,7 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
     private var mAdapter: MessageAdapter? = null
     private lateinit var mMessages: MutableList<Message>
     val model by viewModels<SupportChatFragmentViewModel>()
-    lateinit var socketViewModel: SupportSocketViewModel
+    val socketViewModel: SupportSocketViewModel by viewModel()
     lateinit var dialog: com.google.android.material.bottomsheet.BottomSheetDialog
     lateinit var rootView: View
     private lateinit var mJob: Job
@@ -96,7 +97,6 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
 
         mMessages = mutableListOf()
         mJob = Job()
-        socketViewModel = ViewModelProviders.of(this).get(SupportSocketViewModel::class.java)
         rootView = inflater.inflate(R.layout.fragment_support_chat, container, false)
         recyclerView = rootView.findViewById(R.id.recyclerSupportChat) as RecyclerView
         recyclerView.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(activity)
@@ -454,8 +454,10 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
     }
 
     private fun refresh() {
-        mAdapter!!.notifyItemInserted(mMessages.size - 1)
-        recyclerView.smoothScrollToPosition(recyclerView.adapter!!.itemCount - 1)
+        recyclerView.adapter?.itemCount?.let {
+            mAdapter?.notifyItemInserted(mMessages.size - 1)
+            recyclerView.smoothScrollToPosition(it - 1)
+        }
     }
 
     private fun listenCloseSession() {

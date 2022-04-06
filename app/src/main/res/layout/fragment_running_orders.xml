@@ -14,8 +14,8 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:background="@color/white_smoke2"
-            android:layout_height="match_parent">
+            android:layout_height="match_parent"
+            android:background="@color/white_smoke2">
 
 
             <androidx.recyclerview.widget.RecyclerView
@@ -23,15 +23,15 @@
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_marginTop="15dp"
-                android:padding="5dp"
+                android:layout_marginBottom="20dp"
                 android:background="@color/white_smoke2"
+                android:padding="5dp"
                 android:visibility="visible"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintBottom_toTopOf="@+id/running_order_progress_container"
                 app:layout_constraintTop_toTopOf="parent"
                 tools:itemCount="3"
-                app:layout_constraintBottom_toTopOf="@+id/reward_item"
-                android:layout_marginBottom="20dp"
-                tools:listitem="@layout/item_running_oder"
-                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+                tools:listitem="@layout/item_running_oder" />
 
 
             <include
@@ -42,15 +42,14 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <include
-                android:id="@+id/reward_item"
-                layout="@layout/main_reward_item"
+            <FrameLayout
+                android:id="@+id/running_order_progress_container"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginBottom="16dp"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent" />
-
+                app:layout_constraintStart_toStartOf="parent" />
 
             <androidx.constraintlayout.widget.Group
                 android:id="@+id/orders_containers"

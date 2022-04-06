@@ -79,7 +79,8 @@ interface ApiServices {
     @GET(ApiUrlsConstants.MY_ORDERS)
     fun getMyOrdersPagined(
         @Query("PageIndex") pageIndex: Int,
-        @Query("PageSize") pageSize: Int
+        @Query("PageSize") pageSize: Int,
+        @Query("IsHistory") IsHistory: Boolean,
     ): Deferred<Response<OrderHistoryDTO?>>
 
 
@@ -116,10 +117,6 @@ interface ApiServices {
 
     @GET("/location/api/1.1/SupportedLocation/AllPolygonsGeometry")
     fun getPolygonsGeometryAsync(): Deferred<Response<PolygonsResponse>>
-
-
-    @POST("/identity/api/2.0/Account/CheckSession")
-    fun checkSessionAsync(@Body request: CheckSessionRequest): Deferred<Response<GetCheckSessionResponse>>
 
 
     @GET("/nwallet/api/1/NWallet/TransactionsByYearMonth")
@@ -166,9 +163,6 @@ interface ApiServices {
     @POST("/complaint/api/1/ChatSupport/markasreaded")
     fun markAsReadAsync(@Body requestMessage: MarkMessageAsReadRequest): Deferred<Response<MarkMessageAsReadResponse>>
 
-
-    @POST(ApiUrlsConstants.CHECK_PHONE_NUMBER_WITH_PASSWORD)
-    fun checkPhoneNumberWithPasswordAsync(@Body request: CheckPhoneNumberWithPasswordModel): Deferred<BaseResponse<CheckPhoneNumberWithPasswordResponse>>
 
 
     @GET(ApiUrlsConstants.ORDERS_HIT_MAP)
@@ -221,10 +215,6 @@ interface ApiServices {
 
     @GET(ApiUrlsConstants.NEW_RUNNING_ORDERS)
     fun getNewRunningOrdersAsync(): Deferred<Response<GetRunningOrdersResponse>>
-
-
-    @GET(ApiUrlsConstants.NEW_RUNNING_ORDERS)
-    fun getNewRunningOrdersLD(): LiveData<ApiResponse<GetRunningOrdersResponse?>>
 
     @GET(ApiUrlsConstants.DRIVER_AREA_CITY)
     fun getDriverAreaCity(): LiveData<ApiResponse<DriverAreaCityResponse?>>
@@ -290,7 +280,7 @@ interface ApiServices {
 
 
     @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getGovernments))
-    fun getGovernmentsAsync(): Deferred<Response<GetGovernmentResponse>>
+    fun getGovernmentsAsync(@Query("countryId") countryId: Int=1): Deferred<Response<GetGovernmentResponse>>
 
     @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getCites))
     fun getCitiesAsync(@Query("governorateId") governorateId: Int): Deferred<Response<GetCityResponse>>
@@ -302,13 +292,25 @@ interface ApiServices {
     fun getGuaranteeShiftsAsync(@Query("zoneId") zoneId: Int): Deferred<Response<GetGuaranteeShiftResponse>>
 
     @POST(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.calculateShiftPrice))
-    fun calculateShiftPriceAsync(@Body body: ApplyShiftBody): Deferred<Response<CalculateShiftResponse>>
+    fun calculateShiftPriceAsync(@Body body: CalculateShiftBody): Deferred<Response<CalculateShiftResponse>>
 
     @POST(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.applyShift))
     fun applyGuaranteeShiftsAsync(@Body body: ApplyShiftBody): Deferred<Response<ApplyShiftResponse>>
 
     @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getGuaranteeConfiguration))
     fun getGuaranteeConfiguration(): Deferred<Response<GuaranteeConfigurationResponse>>
+
+    @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getShifts))
+    fun getPremiumShiftsAsync(): Deferred<Response<GetPremiumShiftsResponse>>
+
+    @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getZoneDetails))
+    fun getZoneDetailsAsync(): Deferred<Response<GetZoneDetailsResponse>>
+
+    @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getRunningShift))
+    fun getRunningShiftAsync(): Deferred<Response<GetRunningShiftResponse>>
+
+    @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.activeShifts))
+    fun getActiveShiftsAsync(): Deferred<Response<GetActiveShiftResponse>>
 
 
 }

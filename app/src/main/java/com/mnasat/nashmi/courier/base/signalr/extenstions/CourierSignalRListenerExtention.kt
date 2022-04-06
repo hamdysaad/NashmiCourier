@@ -16,6 +16,7 @@ import timber.log.Timber
 
 fun CourierSignalRService.initialListener() {
     orderReceived()
+    forceAssigned()
     storePickupConfirmation()
     storeNotConfirmedPickup()
     driverAcceptedOrder()
@@ -64,6 +65,19 @@ private fun CourierSignalRService.orderReceived() {
         try {
             Gson().fromJson(it, OrderModel::class.java)?.let { orderModel ->
                 receivedOrder.tryEmit(orderModel)
+            }
+        } catch (ex: Exception) {
+            ex.printStackTrace()
+        }
+    })
+}
+
+private fun CourierSignalRService.forceAssigned() {
+    subscribe<JsonObject>(SocketMethodListener.FORCE_ASSIGNED.method, Action1 {
+        Timber.e("$SOCKET_TAG FORCE_ASSIGNED listener=$it")
+        try {
+            Gson().fromJson(it, OrderModel::class.java)?.let { orderModel ->
+                forceAssigned.tryEmit(orderModel)
             }
         } catch (ex: Exception) {
             ex.printStackTrace()

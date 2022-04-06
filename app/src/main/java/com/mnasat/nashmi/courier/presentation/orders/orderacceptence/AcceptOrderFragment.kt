@@ -16,29 +16,26 @@ import base.shgardi.basestructure.image_url.imageIdentityURL
 import com.bumptech.glide.Glide
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.databinding.FragmentAcceptOrderBinding
 import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.disableacceptorder.DisallowedToAcceptOrderDialog
-import com.mnasat.nashmi.courier.presentation.models.CustomOrderItemHandler
-import com.mnasat.nashmi.courier.presentation.models.OrderItemModel
-import com.mnasat.nashmi.courier.presentation.models.OrderModel
+import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.orderdetails.OrderDetailsViewModel
 import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderDetailsAdapter
-import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID_LIST_QUEUE
-import com.mnasat.nashmi.courier.presentation.utiles.checkInternet
-import com.mnasat.nashmi.courier.presentation.utiles.doToast
-import com.mnasat.nashmi.courier.presentation.utiles.showErrorToast
+import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
+import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.wallet.chargewallet.CourierChargeWalletActivity
 import kotlinx.android.synthetic.main.accept_order_details.*
 import kotlinx.android.synthetic.main.fragment_accept_order.*
 import kotlinx.android.synthetic.main.order_payment_info.*
+import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
-import java.util.*
 
 
 open class AcceptOrderFragment : BaseFragment() {
@@ -49,6 +46,7 @@ open class AcceptOrderFragment : BaseFragment() {
     protected lateinit var acceptBinding: FragmentAcceptOrderBinding
     private var sheetBehavior: BottomSheetBehavior<*>? = null
     protected var orderId: String? = null
+    protected val courierSignalRService by inject<CourierSignalRService>()
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -80,7 +78,7 @@ open class AcceptOrderFragment : BaseFragment() {
         }
 
         btnReject.setOnClickListener {
-            dismissOrderView()
+            doDismissOrder()
         }
 
         back.setOnClickListener {
@@ -97,6 +95,23 @@ open class AcceptOrderFragment : BaseFragment() {
         initLocation()
         acceptBinding = FragmentAcceptOrderBinding.inflate(layoutInflater)
         return acceptBinding.root
+    }
+
+    open fun onOrderDismissed() {
+        RunningShiftSingle.refreshActiveShifts()
+        dismissOrderView()
+    }
+
+    private fun doDismissOrder() {
+        courierSignalRService.invokeMethod(
+            event = DECLINE_ORDER,
+            parameters = DeclineOrderModel(orderId),
+            onSuccess = {
+                onOrderDismissed()
+            },
+            onError = {
+                Resource.error(it, null)
+            })
     }
 
 
@@ -300,7 +315,8 @@ open class AcceptOrderFragment : BaseFragment() {
     }
 
     private fun setOrderItemsAdapters(orderModel: OrderModel?) {
-        if (orderModel?.isOrderFood() == true) {
+        orderModel ?: return
+        if (orderModel.isOrderFood()) {
             rvOrderItems?.adapter =
                 orderModel.orderItemWithAdditionsList?.let {
                     FinalOrderDetailsAdapter(
@@ -310,17 +326,17 @@ open class AcceptOrderFragment : BaseFragment() {
                 }
         } else {
             val orderDetailsAdapter = OrderDetailsAdapter(
-                orderModel?.items as ArrayList<OrderItemModel>,
+                (orderModel.items as? ArrayList<OrderItemModel>) ?: ArrayList(),
                 requireContext(),
-                orderType = orderModel.orderType
-                    ?: OrderType.NORMAL
+                orderType = orderModel.orderType ?: OrderType.NORMAL
             )
             rvOrderItems?.adapter = orderDetailsAdapter
         }
 
         if (!orderModel.extraItems.isNullOrEmpty()) {
             val extraStoreOrderDetailsAdapter = OrderDetailsAdapter(
-                orderModel.extraItems as ArrayList<OrderItemModel>, requireContext(),
+                (orderModel.extraItems as? ArrayList<OrderItemModel>) ?: ArrayList(),
+                requireContext(),
                 orderType = orderModel.orderType ?: OrderType.NORMAL
             )
             rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter
@@ -457,10 +473,9 @@ open class AcceptOrderFragment : BaseFragment() {
     }
 
 
-    private fun navigateToOrderProcess(orderId: String?) {
+    open fun navigateToOrderProcess(orderId: String?) {
         val activity = requireActivity()
-        if (activity is MainActivity)
-            activity.popStackThenNavigateToNewOrderProcess(orderId)
+        (activity as? MainActivity)?.popStackThenNavigateToNewOrderProcess(orderId)
     }
 
     private fun initMap() {

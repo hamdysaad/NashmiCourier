@@ -31,11 +31,9 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import com.appizona.yehiahd.fastsave.FastSave
-import com.firebase.ui.auth.AuthUI
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.auth.PhoneAuthProvider
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
-import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
 import com.mnasat.nashmi.courier.presentation.MainActivity
@@ -164,27 +162,6 @@ fun customTextView(
     }, spanTxt.length - txt4.length, spanTxt.length, 0)
     view.movementMethod = LinkMovementMethod.getInstance()
     view.setText(spanTxt, TextView.BufferType.SPANNABLE)
-}
-
-/*Use firebaseUI to Authenticate with phone*/
-fun loginWithFirebaseUI(fragmentActivity: androidx.fragment.app.FragmentActivity) {
-
-    //Choose authentication providers
-    val providers = arrayListOf(
-        AuthUI.IdpConfig.PhoneBuilder().build()
-    )
-
-    // login by mobile number
-    fragmentActivity.startActivityForResult(
-        AuthUI.getInstance()
-            .createSignInIntentBuilder()
-            .setTheme(R.style.AppTheme)
-            .setIsSmartLockEnabled(!BuildConfig.DEBUG /* credentials */, true /* hints */)
-            .setAvailableProviders(providers)
-            .build(),
-        RC_FIREBASE_SIGN_IN
-    )
-
 }
 
 

@@ -8,7 +8,7 @@ import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.authentications.forgetpassword.CourierVerifyForgetPassword
 import com.mnasat.nashmi.courier.sms_login.StcForgetPasswordActivity
 
-class CourierLoginWithPasswordActivity : AbstractLoginWithPasswordActivity() {
+open class CourierLoginWithPasswordActivity : AbstractLoginWithPasswordActivity() {
 
     override val userType: Int
         get() = UserType.DRIVER

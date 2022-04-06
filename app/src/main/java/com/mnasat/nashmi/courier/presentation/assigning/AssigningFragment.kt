@@ -3,13 +3,15 @@ package com.mnasat.nashmi.courier.presentation.assigning
 import android.os.Bundle
 import android.view.View
 import androidx.activity.addCallback
+import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.gone
-import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.orders.orderacceptence.AcceptOrderFragment
+import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.visible
 
 class AssigningFragment : AcceptOrderFragment() {
+
     private var oneToOneCount: Int = 0
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -26,18 +28,22 @@ class AssigningFragment : AcceptOrderFragment() {
         })
     }
 
+    override fun navigateToOrderProcess(orderId: String?) {
+        super.navigateToOrderProcess(orderId)
+        requireActivity().finish()
+        NewOrderProcessActivity.start(requireContext(), orderId)
+    }
+
     override fun acceptOrder() {
         AssigningSound.stop(orderId)
         super.acceptOrder()
     }
 
-    override fun dismissOrderView() {
+    override fun onOrderDismissed() {
         AssigningSound.stop(orderId)
         AssigningSingle.rejectOrder(orderId)
-    }
-
-    private fun back() {
-        (activity as MainActivity).navController.popBackStack()
+        RunningShiftSingle.refreshActiveShifts()
+        requireActivity().finish()
     }
 
     private fun checkOneToOneAssigning() {
@@ -49,11 +55,12 @@ class AssigningFragment : AcceptOrderFragment() {
             count.text = oneToOneCount.toString()
             root.visible()
 
-            AssigningSingle.getOrder(orderId)?.counterLD?.observe(
+            AssigningSingle.getOrder(orderId)?.counter?.counterLD?.observe(
                 viewLifecycleOwner
             ) { acceptCount ->
                 if (acceptCount == 0) {
-                    back()
+                    RunningShiftSingle.refreshActiveShifts()
+                    requireActivity().finish()
                     return@observe
                 }
 

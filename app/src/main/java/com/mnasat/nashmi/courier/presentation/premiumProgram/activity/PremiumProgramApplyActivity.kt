@@ -3,12 +3,14 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import base.shgardi.basestructure.base.authentication.loginWithPassword.AbstractLoginWithPasswordActivity
+import base.shgardi.basestructure.utils.ToastUtils
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityPremiumProgramApplyBinding
+import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.NewestCourierUpdateProfileActivity
 import com.mnasat.nashmi.courier.presentation.MainActivity
-import com.mnasat.nashmi.courier.presentation.premiumProgram.interfaces.ApplyActivityListener
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.City
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Government
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumProgramState
@@ -16,7 +18,10 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Zone
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumDone
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiumRegionSelection
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogShiftsSelection
-import com.mnasat.nashmi.courier.presentation.premiumProgram.toBody
+import com.mnasat.nashmi.courier.presentation.premiumProgram.interfaces.ApplyActivityListener
+import com.mnasat.nashmi.courier.presentation.premiumProgram.toApplyBody
+import com.mnasat.nashmi.courier.presentation.premiumProgram.toCalculateBody
+import com.mnasat.nashmi.courier.presentation.utiles.ARG_ORDER_ID
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 
 class PremiumProgramApplyActivity :
@@ -28,10 +33,17 @@ class PremiumProgramApplyActivity :
         get() = R.layout.activity_premium_program_apply
 
     override fun initUI(savedInstanceState: Bundle?) {
-
+        super.initUI(savedInstanceState)
         updateUI()
-
+        getPassedArgs()
     }
+
+    private fun getPassedArgs() {
+        intent.getStringExtra(numberOfDaysArg)?.let {
+            uiState.numberOfDays = it
+        }
+    }
+
 
     private fun updateUI() {
         binding?.uiState = uiState
@@ -41,9 +53,12 @@ class PremiumProgramApplyActivity :
     }
 
     companion object {
+        const val numberOfDaysArg = "numberOfDays"
+        fun start(context: Context, numberOfDays: String?) {
+            context.startActivity(Intent(context, PremiumProgramApplyActivity::class.java).apply {
+                putExtra(numberOfDaysArg, numberOfDays)
 
-        fun start(context: Context) {
-            context.startActivity(Intent(context, PremiumProgramApplyActivity::class.java))
+            })
         }
     }
 
@@ -157,7 +172,7 @@ class PremiumProgramApplyActivity :
 
     private fun callCalculationAPI() {
         showDialogLoading()
-        vm.calculateShiftPrice(uiState.toBody()) {
+        vm.calculateShiftPrice(uiState.toCalculateBody()) {
             uiState.amount = it
             hideDialogLoading()
             updateUI()
@@ -166,7 +181,7 @@ class PremiumProgramApplyActivity :
 
     override fun onApply() {
         showDialogLoading()
-        vm.applyGuaranteeShifts(uiState.toBody()) {
+        vm.applyGuaranteeShifts(uiState.toApplyBody()) {
             hideDialogLoading()
             DialogPremiumDone().showDialog(this) {
                 MainActivity.start(this)

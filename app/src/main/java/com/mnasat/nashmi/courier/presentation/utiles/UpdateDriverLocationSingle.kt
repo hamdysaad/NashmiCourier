@@ -2,32 +2,65 @@ package com.mnasat.nashmi.courier.presentation.utiles
 
 import android.content.Context
 import android.location.Location
+import base.shgardi.basestructure.app_base.AppBaseActivity
 import base.shgardi.basestructure.base.BasePreferenceStorage
+import base.shgardi.basestructure.huawei.map_handler.PolygonFactory
+import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.domain.models.requests.LocationLatLng
 import com.mnasat.nashmi.courier.domain.models.requests.SendDriverLocationModel
-import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
+import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import timber.log.Timber
 import kotlin.math.absoluteValue
 
-class UpdateDriverLocationSingle(val courierSignalRService: CourierSignalRService, context: Context) : BasePreferenceStorage(context){
+class UpdateDriverLocationSingle(
+    val courierSignalRService: CourierSignalRService,
+    context: Context
+) : BasePreferenceStorage(context) {
 
 
+    private var requestParam = SendDriverLocationModel()
     private var callback: ((Location?) -> Unit)? = null
 
     private var orderId: String? = null
-
     private fun getOrderId(): String? = orderId
-    private var lastLocation : Location ? = null
+    private var lastLocation: Location? = null
     private val rangeWithOrder = 20 //M
     private val rangeWithoutOrder = 500 //M
 
     init {
-        orderId = getString("orderId" , "")
+        orderId = getString("orderId", "")
+        observerRunningShift()
     }
 
-    fun setOrderId(value: String?){
+    fun requestLocationUpdate(activity: AppBaseActivity<*>) {
+        CoroutineScope(Dispatchers.IO).launch {
+            while (true) {
+                delay(10L * 1000)
+                activity.getLocationBuilder()?.addOnPermissionDeny {
+                    requestLocationUpdate(activity)
+                }?.addOnSuccess {
+                    onDriverLocationChange(it)
+                }?.getCurrentLocation()
+            }
+        }
+
+    }
+
+
+    private fun observerRunningShift() {
+        RunningShiftSingle.runningShiftLD.observeForever {
+            requestParam.isInGuaranteeShift = it != null
+            requestParam.zoneId = it?.zoneId
+        }
+    }
+
+    fun setOrderId(value: String?) {
         orderId = value
-        putString("orderId" , orderId)
+        putString("orderId", orderId)
     }
 
     fun setOnUpdateLocationCallback(callback: ((Location?) -> Unit)? = null) {
@@ -35,40 +68,36 @@ class UpdateDriverLocationSingle(val courierSignalRService: CourierSignalRServic
     }
 
 
-    fun onDriverLocationChange(it: Location?){
-
-        Timber.e("update driver location ${it.toString()}")
-
-        it ?: return
-
-        val orderId = getOrderId() ?: ""
-
-        if(orderId.isEmpty() && isLocationWithoutOrderInRange(it)) return
-
-        if(orderId.isEmpty().not() && isLocationWithOrderInRange(it)) return
-
-
-        val requestParam =  SendDriverLocationModel().apply {
-
-            this.orderId = orderId
-            location = LocationLatLng(it.latitude , it.longitude)
+    fun onDriverLocationChange(location: Location?) {
+        getOrderId()?.let { requestParam.orderId = it }
+        location?.let {
+            requestParam.location = LocationLatLng(location.latitude, location.longitude)
         }
 
-        courierSignalRService.invokeMethod(UPDATE_DRIVER_LOCATION,requestParam, {}, {})
+        RunningShiftSingle.polygonLD.value?.let { polygon ->
+            location?.toShgardiLatLng()?.let { currentLocation ->
+                requestParam.isInBoundingGeofencing = PolygonFactory.getPolygonInstance(context)
+                    .containsLocation(currentLocation, polygon.getPoints(), false)
+            }
+        }
 
-        callback?.invoke(it)
+        //    AssigningLog.e(requestParam)
 
-        lastLocation = it
+        courierSignalRService.invokeMethod(UPDATE_DRIVER_LOCATION, requestParam, {}, {})
+
+        callback?.invoke(location)
+
+        lastLocation = location
     }
 
     private fun isLocationWithOrderInRange(it: Location): Boolean {
         lastLocation ?: return false
-        return  calculateTheDiff(rangeWithOrder , it)
+        return calculateTheDiff(rangeWithOrder, it)
     }
 
     private fun isLocationWithoutOrderInRange(it: Location): Boolean {
         lastLocation ?: return false
-        return calculateTheDiff(rangeWithoutOrder , it)
+        return calculateTheDiff(rangeWithoutOrder, it)
 
     }
 
@@ -77,6 +106,6 @@ class UpdateDriverLocationSingle(val courierSignalRService: CourierSignalRServic
         Timber.e("distance : $distance")
         val b = distance < range
         Timber.e("calculateTheDiff , b : $b")
-        return  b
+        return b
     }
 }

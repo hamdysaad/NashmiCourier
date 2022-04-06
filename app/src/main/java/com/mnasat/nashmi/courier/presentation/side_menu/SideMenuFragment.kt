@@ -6,19 +6,24 @@ import android.view.View
 import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.lifecycle.Observer
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
+import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.intercom.logoutFromIntercom
 import base.shgardi.basestructure.intercom.sendTokenToServer
 import base.shgardi.basestructure.intercom.startIntercom
+import base.shgardi.basestructure.presentation.reviews.UserReviewsActivity
+import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentSideMenuBinding
 import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
+import com.mnasat.nashmi.courier.presentation.HomeViewModel
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
@@ -26,10 +31,13 @@ import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
 import com.mnasat.nashmi.courier.presentation.generalwebview.PouchActivity
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
-import com.mnasat.nashmi.courier.presentation.premiumProgram.activity.TermsAndConditionsActivity
+import com.mnasat.nashmi.courier.presentation.premiumProgram.activity.AllShiftsPremiumActivity
+import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -50,6 +58,10 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
     //change lang
     private val settingViewModel: SettingViewModel by viewModel()
+    private val homeViewModel: HomeViewModel by sharedViewModel()
+
+    //premium shifts
+    private val premiumProgramVM: PremiumProgramVM by viewModel()
 
     override val layoutRes: Int
         get() = R.layout.fragment_side_menu
@@ -66,7 +78,40 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         initMenuItems()
         initProfile()
         badgeVisibility()
+        addObservers()
+        setReviewsConfigurations()
+        initDonationVisibility()
+    }
 
+    private fun initDonationVisibility() {
+        homeViewModel.getGeneralConfigLiveData.observe(this, Observer {
+            handleDonationSection(it.response?.showDonationSection ?: false)
+        })
+    }
+
+    private fun handleDonationSection(show: Boolean) {
+        if (show)
+            binding.donationContainer.visibility = View.VISIBLE
+    }
+
+    private fun setReviewsConfigurations() {
+        /* viewLifecycleOwner.lifecycleScope.launchWhenResumed {
+             val result = profileViewModel.getUserRateUiState()
+
+             if (result.status == Status.SUCCESS && result.data != null) {
+                 binding.flFrag.clReviews.isVisible = true
+                 binding.flFrag.clReviews.setOnClickListener {
+                     UserReviewsActivity.start(requireContext())
+                 }
+             } else {
+                 //No error handling needed here
+                 binding.flFrag.clReviews.isVisible = false
+             }
+         }*/
+
+        binding.flFrag.clReviews.setOnClickListener {
+            UserReviewsActivity.start(requireContext(), UserType.DRIVER)
+        }
     }
 
     private fun badgeVisibility() {
@@ -113,7 +158,6 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
                 Status.SUCCESS -> {
                     initIntercom(it.data)
                     courierInfo(it.data)
-
                 }
                 else -> {
                 }
@@ -206,6 +250,16 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
     }
 
+    fun addObservers() {
+        premiumProgramVM.errorMsgLD.observe(this) { dataLayerError ->
+            hideDialogLoading()
+
+            dataLayerError?.getMessage(requireActivity())?.let { message ->
+                ToastUtils.showErrorToast(requireActivity(), message)
+            }
+        }
+    }
+
     private fun initMenuItems() {
 
         GeneralConfig.instance?.let { config ->
@@ -216,9 +270,10 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
                 sideContact.isVisible = config.hotlineAppearance
                 tvContact.isVisible = config.hotlineAppearance
+                clPremiumProgram.isVisible = config.isPremiumProgramAvailable
 
                 // shgardi pouch visibility
-                clPouch.isVisible = config.isPouchEnabled
+                clPouch.isVisible = config.isPouchEnabled ?: false
             }
         }
 
@@ -252,11 +307,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         }
         // Premium Program
         binding.flFrag.clPremiumProgram.setOnClickListener {
-            if (NetworkingUtils.isNetworkConnected) {
-                TermsAndConditionsActivity.start(requireContext())
-            } else {
-                startActivity(Intent(activity, NoInternetConnection::class.java))
-            }
+            AllShiftsPremiumActivity.start(requireContext())
         }
         // finance fragments
         binding.flFrag.clFinance.setOnClickListener {

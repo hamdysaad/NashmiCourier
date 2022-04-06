@@ -17,6 +17,7 @@
         <entry key="group_22252" value="order_type_service" />
         <entry key="group_24194" value="ic_shgardi_delivery" />
         <entry key="group_24419" value="ic_shgardi_delivery_new" />
+        <entry key="group_24825" value="ic_empty_filter_screen" />
         <entry key="group_2584" value="ic_shgardi_user" />
         <entry key="group_2598" value="bitmap_store_new_2" />
         <entry key="group_3124" value="ic_delete" />
@@ -26,8 +27,10 @@
         <entry key="icon_ionic_ios_camera-1" value="icon_ionic_ios_camera_1" />
         <entry key="icon_ionic_ios_camera-2" value="icon_ionic_ios_camera_2" />
         <entry key="icon_ionic_ios_camera-3" value="icon_ionic_ios_camera_3" />
+        <entry key="icon_ionic_md_time-2" value="ic_time_icon" />
         <entry key="send" value="ic_send_green" />
         <entry key="star" value="ic_star_premium" />
+        <entry key="svgexport_6_13_" value="ic_info_black" />
         <entry key="undefined" value="reward_image" />
       </map>
     </option>

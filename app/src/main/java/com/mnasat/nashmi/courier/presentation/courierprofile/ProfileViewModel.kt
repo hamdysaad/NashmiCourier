@@ -12,6 +12,7 @@ import base.shgardi.basestructure.image_url.imageIdentityURL
 import com.mnasat.nashmi.courier.data.source.repositries.NewPersonalProfileRepo
 import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.UpdateProfileDocuments
+import com.mnasat.nashmi.courier.domain.usecases.ratesandreviews.GetUserRatingUseCase
 import com.mnasat.nashmi.courier.presentation.base.BaseViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentEnum
 import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentStatuesEnum
@@ -25,7 +26,8 @@ import timber.log.Timber
 class ProfileViewModel(
     var repo: NewPersonalProfileRepo,
     val updateProfileDocuments: UpdateProfileDocuments,
-    val profilePref : ProfilePref
+    val profilePref: ProfilePref,
+    private val userRateUseCase: GetUserRatingUseCase
 ) : BaseViewModel() {
 
     fun getDriverCityArea(): LiveData<Resource<DriverAreaCityResponse?>> {
@@ -46,12 +48,10 @@ class ProfileViewModel(
 
     init {
 
-       val user =  profilePref.getUserInfo()
+        val user = profilePref.getUserInfo()
 
         profileDataLiveData.value = Resource.success(user)
     }
-
-
 
 
     fun getProfileDocuments() {
@@ -72,13 +72,16 @@ class ProfileViewModel(
                     getDocumentsLiveData.postValue(Resource.success(response?.response?.images))
 
                 //// check if contain reject or approve
-                checkEditDocumentsStatues(response,true)
+                checkEditDocumentsStatues(response, true)
             }
 
         }
     }
 
-    private fun checkEditDocumentsStatues(response: UpdateDocumentResponse?,isFromGet : Boolean = false) {
+    private fun checkEditDocumentsStatues(
+        response: UpdateDocumentResponse?,
+        isFromGet: Boolean = false
+    ) {
 
         saveApprovedImagesInLocal(response)
 
@@ -92,53 +95,57 @@ class ProfileViewModel(
 
         if (response?.response?.images?.any { it.status == EditDocumentStatuesEnum.Rejected.value } == true) {
             // in case of rejected extract reason
-            response.response.images.last { it.status == EditDocumentStatuesEnum.Rejected.value }.apply {
-                documentsChangeStatuesLiveData.postValue(
-                    Pair(
-                        first = EditDocumentStatuesEnum.Rejected.value,
-                        second = if (getAppLanguage() == "en-US")
-                            rejectReason.en
-                        else
-                            rejectReason.ar
+            response.response.images.last { it.status == EditDocumentStatuesEnum.Rejected.value }
+                .apply {
+                    documentsChangeStatuesLiveData.postValue(
+                        Pair(
+                            first = EditDocumentStatuesEnum.Rejected.value,
+                            second = if (getAppLanguage() == "en-US")
+                                rejectReason.en
+                            else
+                                rejectReason.ar
+                        )
                     )
-                )
-            }
+                }
 
         } else if (response?.response?.images?.all { it.status == EditDocumentStatuesEnum.Approved.value } == true)
-            documentsChangeStatuesLiveData.postValue(  Pair(
-                first = EditDocumentStatuesEnum.Approved.value,
-                second = ""
-            ))
+            documentsChangeStatuesLiveData.postValue(
+                Pair(
+                    first = EditDocumentStatuesEnum.Approved.value,
+                    second = ""
+                )
+            )
     }
 
     private fun changeCourierConfirmUpdateDocumentDialog(flag: Boolean) {
-        profilePref.setUserInfo(profilePref.getUserInfo().apply{
+        profilePref.setUserInfo(profilePref.getUserInfo().apply {
             this.courierConfirmUpdateDocumentDialog = flag
         })
     }
 
     private fun saveApprovedImagesInLocal(data: UpdateDocumentResponse?) {
 
-        data?.response?.images?.filter { it.status ==  EditDocumentStatuesEnum.Approved.value}.takeIf { !it.isNullOrEmpty() }
+        data?.response?.images?.filter { it.status == EditDocumentStatuesEnum.Approved.value }
+            .takeIf { !it.isNullOrEmpty() }
             ?.map {
-                    when(it.imageType){
-                        EditDocumentEnum.NatilonalityWithProfileImage.value->
-                            profilePref.setUserInfo(profilePref.getUserInfo().apply {
-                                natilonalityWithProfileImage = imageIdentityURL + it.url
-                            })
-                        EditDocumentEnum.LicenceImage.value->
-                            profilePref.setUserInfo(profilePref.getUserInfo().apply {
-                                licenseNumberPicture = imageIdentityURL + it.url
-                            })
-                        EditDocumentEnum.VehicleRegistrationImage.value->
-                            profilePref.setUserInfo(profilePref.getUserInfo().apply {
-                                vehicleRegistrationImageURL = imageIdentityURL + it.url
-                            })
-                        EditDocumentEnum.NationalityImage.value->
-                            profilePref.setUserInfo(profilePref.getUserInfo().apply {
-                                nationalIdImageUrl = imageIdentityURL + it.url
-                            })
-                    }
+                when (it.imageType) {
+                    EditDocumentEnum.NatilonalityWithProfileImage.value ->
+                        profilePref.setUserInfo(profilePref.getUserInfo().apply {
+                            natilonalityWithProfileImage = imageIdentityURL + it.url
+                        })
+                    EditDocumentEnum.LicenceImage.value ->
+                        profilePref.setUserInfo(profilePref.getUserInfo().apply {
+                            licenseNumberPicture = imageIdentityURL + it.url
+                        })
+                    EditDocumentEnum.VehicleRegistrationImage.value ->
+                        profilePref.setUserInfo(profilePref.getUserInfo().apply {
+                            vehicleRegistrationImageURL = imageIdentityURL + it.url
+                        })
+                    EditDocumentEnum.NationalityImage.value ->
+                        profilePref.setUserInfo(profilePref.getUserInfo().apply {
+                            nationalIdImageUrl = imageIdentityURL + it.url
+                        })
+                }
             }
     }
 
@@ -189,9 +196,9 @@ class ProfileViewModel(
 
     fun getUser() {
 
-        object : CallDeferedDataLayer<GetProfileResponse?>(){
+        object : CallDeferedDataLayer<GetProfileResponse?>() {
             override fun fetchData(): Deferred<Response<GetProfileResponse?>> {
-               return updateProfileDocuments.getUserProfile()
+                return updateProfileDocuments.getUserProfile()
             }
 
             override fun onError(messageError: DataLayerError) {
@@ -221,7 +228,7 @@ class ProfileViewModel(
     }
 
     private fun saveUserInLocal(profile: ProfileResponse?) {
-        profile?: return
+        profile ?: return
         profilePref.setUserInfo(profilePref.getUserInfo().apply {
             name = profile.fullName
             email = profile.email
@@ -238,5 +245,8 @@ class ProfileViewModel(
             vehicleRegistrationImageURL = imageIdentityURL + profile.vehicleRegistrationImageURL
         })
     }
+
+
+    suspend fun getUserRateUiState() = userRateUseCase.invoke()
 
 }

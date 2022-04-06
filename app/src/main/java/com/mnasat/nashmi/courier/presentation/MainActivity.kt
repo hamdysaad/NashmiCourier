@@ -19,7 +19,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.IdRes
 import androidx.annotation.RequiresApi
 import androidx.constraintlayout.widget.ConstraintLayout
-import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.lifecycle.MutableLiveData
@@ -36,11 +35,13 @@ import base.shgardi.basestructure.base.authentication.completeProfile.User
 import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.data_layer.Status.ERROR
 import base.shgardi.basestructure.data_layer.Status.LOADING
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.domain.entities.OtherSideLocation
 import base.shgardi.basestructure.image_url.imageIdentityURL
+import base.shgardi.basestructure.presentation.rate.OrderType
+import base.shgardi.basestructure.presentation.rate.RateOrderBottomSheetFragment
+import base.shgardi.basestructure.presentation.rate.UnratedOrderModel
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.PolygonUtils
 import base.shgardi.basestructure.wallet.WalletVM
@@ -62,6 +63,7 @@ import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.NewestCourierUpdateProfileActivity
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
+import com.mnasat.nashmi.courier.presentation.assigning.AssigningActivity
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
 import com.mnasat.nashmi.courier.presentation.authentications.AuthViewModel
@@ -82,8 +84,9 @@ import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
+import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
+import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.rate.CheckUnratedOrdersService
-import com.mnasat.nashmi.courier.presentation.rate.RateActivity
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
@@ -120,6 +123,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     val walletVM by viewModel<WalletVM>()
     val homeViewModel by viewModel<HomeViewModel>()
     val profileViewModel by viewModel<ProfileViewModel>()
+    private val premiumProgramVM: PremiumProgramVM by viewModel()
 
     private val runningOrderVM by viewModel<RunningOrderViewModel>()
     private val orderPanelVM by viewModel<OrderPanelViewModel>()
@@ -162,8 +166,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         user = profilePref.getUserInfo()
-        val window = this.window
-        window.statusBarColor = ContextCompat.getColor(this, R.color.white)
         setContentView(R.layout.courier_activity_main)
 
         navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
@@ -172,6 +174,8 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         checkIfUserActivated()
         //intercom
         changeLangIntercom()
+
+        updateDriverLocationSingle.requestLocationUpdate(this)
 
         ConnectivityLiveData(this).observe(this, Observer {
             if (!it.isConnected) {
@@ -226,6 +230,12 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             }
 
         initCallUs()
+        callActivePremiumShifts()
+    }
+
+    private fun callActivePremiumShifts() {
+        AssigningSingle.initObservers()
+        RunningShiftSingle.loadActiveShifts()
     }
 
     override fun onStart() {
@@ -454,10 +464,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
         //general config
         lifecycleScope.launch {
-            while (true) {
-                homeViewModel.getGeneralConfiguration()
-                delay(GENERAL_CONFIG_TIME)
-            }
+            homeViewModel.getGeneralConfiguration()
         }
 
         homeViewModel.getGeneralConfigLiveData.observe(this, Observer {
@@ -501,19 +508,12 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             settingViewModel.changeServerLanguage(LanguageRequest(getAppLanguage()))
             settingViewModel.changeLanguageLiveData.observe(this, androidx.lifecycle.Observer {
                 when (it.status) {
-                    Status.SUCCESS -> {
+                    Status.LOADING -> {
+                    }
+
+                    else -> {
                         FCMManager.subscribeMainTopic()
                         restartApp(this)
-                    }
-                    ERROR -> {
-                        doToast(
-                            baseContext,
-                            getText(R.string.server_error).toString(),
-                            Toast.LENGTH_SHORT
-                        )
-                    }
-                    else -> {
-                        // TODO: 6/23/2021  add loading
                     }
                 }
 
@@ -556,7 +556,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                     mSocketLocationUpdated, IntentFilter(UPDATE_LOCATION)
                 )
 
-            requestLocationUpdate()
 
             registerReceiver(
                 runningOrderVM.refreshUnreadMessagesCountReceiver,
@@ -568,13 +567,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         }
     }
 
-    private fun requestLocationUpdate() {
-        getLocationBuilder()?.addOnPermissionDeny {
-            requestLocationUpdate()
-        }?.addOnSuccess {
-            updateDriverLocationSingle.onDriverLocationChange(it)
-        }?.requestUpdateLocation(30 * 1000)
-    }
 
     private fun registerShowDialogRating(b: Boolean) {
 
@@ -827,7 +819,32 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
     fun showDialogRating(order: OrderModel?) {
 
-        RateActivity.start(this, order)
+        try {
+            order?.run {
+                supportFragmentManager.executePendingTransactions()
+                RateOrderBottomSheetFragment.show(
+                    supportFragmentManager,
+                    true,
+                    UnratedOrderModel(
+                        orderId = id ?: "",
+                        orderNumber = orderNumber ?: "",
+                        orderType = OrderType.Type.fromType(orderType ?: 0) ?: OrderType.Type.FOOD,
+                        raterUserType = UserType.DRIVER,
+                        user = UnratedOrderModel.User(
+                            id = buyerInfo?.id ?: "",
+                            name = buyerInfo?.fullName ?: "",
+                            userType = UserType.USER,
+                            raterUserType = UserType.DRIVER,
+                            image = buyerInfo?.profilePictureUrl
+                        )
+                    )
+                )
+            }
+
+        }catch (ex :  Exception){
+            ex.printStackTrace()
+        }
+
     }
 
     fun navigateToChat(order: RunningOrdersResponse) {
@@ -1023,26 +1040,8 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
-        mainFragmentModel.orderReceivedLiveData.observe(this@MainActivity, Observer { orderModel ->
-            AssigningLog.e("orderReceivedLiveData")
-            AssigningSingle.addOrder(orderModel?.id)
-        })
 
-        AssigningSingle.newOrderLD.observe(this@MainActivity, Observer {
-            AssigningLog.e("newOrderLD"+" has order="+AssigningSingle.hasOrder(it))
 
-            if (!AssigningSingle.hasOrder(it))
-                return@Observer
-            navigateAssigningFragment(it)
-        })
-
-    }
-
-    private fun navigateAssigningFragment(orderId: String?) {
-        navController.navigate(R.id.assigningFragment, Bundle().apply {
-            putString(ORDER_ID_LIST_QUEUE, orderId)
-            putBoolean(ORDER_IS_FROM_QUEUE, true)
-        })
     }
 
 

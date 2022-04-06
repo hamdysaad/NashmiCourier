@@ -34,7 +34,7 @@ class MyOrdersRepo {
                     override suspend fun fetchData(PageIndex: Int, PageSize: Int): List<OrderItem> {
                         val response =
                             ApiManager().networkInterface.getMyOrdersAsync(PageIndex, PageSize).await()
-                        return response.response?.orderItems!!
+                        return response.response?.orderItems ?: emptyList()
                     }
 
                 }.getPagingSource()

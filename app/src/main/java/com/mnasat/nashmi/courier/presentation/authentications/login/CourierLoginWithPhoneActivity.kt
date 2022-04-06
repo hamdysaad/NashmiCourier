@@ -2,11 +2,10 @@ package com.mnasat.nashmi.courier.presentation.authentications.login
 
 import android.content.Context
 import android.content.Intent
-import android.graphics.drawable.Drawable
-import androidx.core.content.ContextCompat
+import android.os.Bundle
+import android.os.Handler
 import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
-import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.authentications.CourierCreatePasswordActivity
 import com.mnasat.nashmi.courier.presentation.authentications.createaccount.CourierCreateAccountVerificationActivity
@@ -30,7 +29,6 @@ class CourierLoginWithPhoneActivity : CourierBaseLoginActivity() {
     override fun restartActivity() {
         startActivity(Intent(this, CourierLoginWithPhoneActivity::class.java))
         finish()
-
     }
 
     override fun openCreatePassword(mobileNumber: String) {
