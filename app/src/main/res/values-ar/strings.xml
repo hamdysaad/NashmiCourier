@@ -656,7 +656,8 @@
     <string name="till">حتى</string>
 
     <string name="label_rate_user">قيم العميل</string>
-
+    <string name="in_zone">داخل القطاع</string>
+    <string name="warning_out_of_zone">تحذير! خارج القطاع</string>
     <string name="title_order_history_fragment">سجل الطلبات</string>
     <string name="label_rate_now">قيم الأن</string>
     <string name="the_video_not_available_now">هذا الفيديو غير متوفر الآن</string>

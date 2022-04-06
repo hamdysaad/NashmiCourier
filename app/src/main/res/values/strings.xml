@@ -629,6 +629,8 @@ Ask the customer to confirm receiving the order</string>
     <string name="city_2">City</string>
     <string name="start_day">Start Day</string>
     <string name="end_day">End Day</string>
+    <string name="in_zone">In Zone</string>
+    <string name="warning_out_of_zone">Warning! Out of  Zone</string>
     <string name="active_2">Active</string>
     <string name="shift_info_content_1">The price for each shift hour is different.</string>
     <string name="shift_info_content_2">The conditions to get the full guarantee amount.</string>
