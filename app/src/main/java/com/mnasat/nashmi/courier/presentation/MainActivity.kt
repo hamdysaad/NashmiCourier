@@ -235,11 +235,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
     private fun callActivePremiumShifts() {
         AssigningSingle.initObservers()
-        RunningShiftSingle.apply {
-            getActiveShifts {
-                scheduleNextShift()
-            }
-        }
+        RunningShiftSingle.loadActiveShifts()
     }
 
     override fun onStart() {

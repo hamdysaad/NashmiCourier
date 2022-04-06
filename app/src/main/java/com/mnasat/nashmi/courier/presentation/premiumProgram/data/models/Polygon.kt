@@ -22,7 +22,7 @@ data class Polygon(
         currentLatLng ?: return Color.RED
         val inPolygon = PolygonFactory.getPolygonInstance(context)
             .containsLocation(currentLatLng, getPoints(), false)
-        return if (inPolygon) Color.GREEN else Color.RED
+        return if (inPolygon) Color.parseColor("#006c32") else Color.RED
     }
 
     fun getFillColor(currentLatLng: ShgardiLatLng?, context: Context): Int {
@@ -30,7 +30,7 @@ data class Polygon(
         val inPolygon = PolygonFactory.getPolygonInstance(context)
             .containsLocation(currentLatLng, getPoints(), false)
         return if (inPolygon) Color.parseColor("#3C006C32")
-        else Color.parseColor("#23D90000")
+        else Color.parseColor("#0A006c32")
     }
 }
 
