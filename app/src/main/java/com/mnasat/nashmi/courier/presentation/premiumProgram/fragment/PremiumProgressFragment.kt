@@ -65,8 +65,13 @@ class PremiumProgressFragment : CourierAppBaseAFragment<FragmentPremiumProgressB
         }
     }
 
+    fun navigateToMap() {
+
+    }
+
     private fun bindingUI() {
         binding.viewModel = vm
+        binding.fragment = this
         binding.lifecycleOwner = this
         vm.premiumProgressVisible.observe(this) {
             binding.premiumProgramContainer.isVisible = true

@@ -15,6 +15,10 @@
         <variable
             name="viewModel"
             type="com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM" />
+
+        <variable
+            name="fragment"
+            type="com.mnasat.nashmi.courier.presentation.premiumProgram.fragment.PremiumProgressFragment" />
     </data>
 
     <LinearLayout
@@ -76,6 +80,7 @@
                         android:maxLines="1"
                         android:gravity="start"
                         android:maxLength="22"
+                        android:onClick="@{()-> fragment.navigateToMap()}"
                         android:text="@{premiumProgress.getZoneString}"
                         android:textColor="@color/white"
                         android:textSize="14sp"
