@@ -12,7 +12,7 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverSh
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 
-class PremiumShiftUIState {
+open class PremiumShiftUIState {
     var driverStatus: Int? = 0
     var id: Int? = 0
     var polygon: Polygon? = null
@@ -33,6 +33,7 @@ class PremiumShiftUIState {
     var numberOfDay: Int? = 0
 
     fun getIdString() = "#".plus(id)
+    fun getIdString2() = "Shift #".plus(id)
     fun getDaysString() = numberOfDay.toString().plus("d")
     fun getStatusName(): Int = when (driverStatus) {
         DriverShiftStatus.Approved.type -> DriverShiftStatus.Approved.nameStatus
@@ -160,17 +161,19 @@ class PremiumShiftUIState {
         }
 
     @RequiresApi(Build.VERSION_CODES.N)
-    fun getCreatedDate(): String {
+    fun getCreatedDate(context: Context): String {
         var result = ""
         val day = createdAt?.let { DateUtils.convertDateToDay(it) }
         val month = createdAt?.let { DateUtils.convertDateToMonthNum(it) }
         val year = createdAt?.let { DateUtils.convertDateToYear(it) }
-        result = day.plus(".").plus(month).plus(".").plus(year)
+        result =
+            context.getString(R.string.date_applying).plus("     $day").plus(".").plus(month)
+                .plus(".").plus(year)
         return result
     }
 
     @RequiresApi(Build.VERSION_CODES.N)
-    fun getStartDateP(): String {
+    open fun getStartDateP(): String {
         var result = ""
         val day = startDate?.let { DateUtils.convertDateToDay(it) }
         val month = startDate?.let { DateUtils.convertDateToMonth(it) }

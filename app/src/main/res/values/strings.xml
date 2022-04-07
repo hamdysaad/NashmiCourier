@@ -640,5 +640,8 @@ Ask the customer to confirm receiving the order</string>
     <string name="courierDonationSchemaCallback" translatable="false">courierdonationschema</string>
     <string name="number_of_hours">Number of hours</string>
     <string name="details_word">Details</string>
+    <string name="shift_days">Shift days</string>
+    <string name="date_applying">Date Applying</string>
+    <string name="day_word">Day</string>
 </resources>
 

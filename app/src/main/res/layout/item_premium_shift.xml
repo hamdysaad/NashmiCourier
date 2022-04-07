@@ -75,7 +75,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:layout_marginEnd="@dimen/_6sdp"
-                    android:text="@{item.getCreatedDate()}"
+                    android:text="@{item.getCreatedDate(context)}"
                     android:textColor="@color/taupe"
                     android:textSize="@dimen/_12sdp"
                     android:visibility="gone"
