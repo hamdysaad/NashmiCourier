@@ -31,6 +31,9 @@ class PremiumProgressUiState {
 
     fun getAcceptOrder() = "${acceptedOrders}/${totalOrders}"
 
+    fun getAmountTxt(context: Context) =
+        "$guaranteeAmount ${context.getString(R.string.currency_unit)}"
+
     fun getAcceptedOrdersString() = acceptedOrders.toString()
 
     fun getZoneString() = city?.getLocalizedName()?.plus(", ").plus(zone?.getLocalizedName())

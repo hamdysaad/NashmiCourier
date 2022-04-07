@@ -676,5 +676,6 @@
     <string name="shift_info_content_5">التواجد بداخل المنطقة بنسبة 90% على الأقل.</string>
     <string name="shift_info_content_6">تم الحصول على جميع الأرقام المئوية من الاعددات العامه.</string>
     <string name="shift_info_content_7"> سيتم عرض معلومات الوردية في حالة الطلبات <b><i>المعلقة و الموافقة</i></b> عليها فقط.</string>
+    <string name="amount">المبلغ</string>
 
 </resources>

@@ -159,39 +159,10 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/linearDays"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/_17sdp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintVertical_bias="0.9"
-                tools:ignore="RtlSymmetry">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@{premiumProgress.getAcceptOrder()}"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
-                    tools:text="1/100"
-                    tools:textColor="@color/taupe" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
-                    android:text="@string/accepted_orders"
-                    android:textColor="@color/taupe"
-                    android:textSize="12sp" />
-
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/_17sdp"
+                android:layout_marginStart="16dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
@@ -205,6 +176,7 @@
                     android:textSize="14sp"
                     android:textStyle="bold"
                     tools:text="1/100"
+                    android:textColor="@color/taupe"
                     tools:textColor="@color/taupe" />
 
                 <TextView
@@ -218,6 +190,72 @@
 
 
             </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/linearOrders"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="10dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/linearAmount"
+                app:layout_constraintStart_toEndOf="@id/linearDays"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_bias="0.9"
+                tools:ignore="RtlSymmetry">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@{premiumProgress.getAcceptOrder()}"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    tools:text="1/100"
+                    android:textColor="@color/taupe"
+                    tools:textColor="@color/taupe" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:text="@string/accepted_orders"
+                    android:textColor="@color/taupe"
+                    android:textSize="12sp" />
+
+
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/linearAmount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="16dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_bias="0.9"
+                tools:ignore="RtlSymmetry">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="12sp"
+                    tools:text="@string/amount"
+                    android:text="@string/amount"
+                    android:textColor="@color/taupe"
+                    tools:textColor="@color/taupe" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:text="@{premiumProgress.getAmountTxt(context)}"
+                    tools:text="@string/_100_sar"
+                    android:textStyle="bold"
+                    android:textColor="@color/outrageous_orange"
+                    android:textSize="14sp" />
+
+
+            </LinearLayout>
+
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </LinearLayout>
