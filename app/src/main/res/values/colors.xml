@@ -15,7 +15,7 @@
     <color name="liver">#4a4a4a</color>
     <color name="platinum">#e1e1e1</color>
     <color name="shamrock">#5fc394</color>
-    <color name="outer_space">#4a4a4a</color>
+    <color name="outer_space">#BE4A4A4A</color>
     <color name="outer_space_2">#464646</color>
     <color name="davy_grey">#5c5c5c</color>
     <color name="gainsboro">#dadaed</color>
@@ -151,12 +151,14 @@
     <color name="orange_yellow">#C3F5CB5E</color>
    <color name="orange_green_light">#565FC394</color>
     <color name="orange_green">#C15FC394</color>
+    <color name="green">#BC067066</color>
     <color name="manatee_bold">#999999</color>
     <color name="coral">#C1FD8087</color>
     <color name="light_coral">#57FD8087</color>
     <color name="seashell">#fff1ed</color>
     <color name="dimgray_4">#48707070</color>
     <color name="dimmed_gray">#B9B2B2B2</color>
+    <color name="osama">#fafafa</color>
 
 </resources>
 

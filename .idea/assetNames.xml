@@ -3,6 +3,7 @@
   <component name="assetNames">
     <option name="mapping">
       <map>
+        <entry key="arrow_left_2-1" value="arrow_left_white" />
         <entry key="completed" value="ic_premium_done" />
         <entry key="download-1" value="download_1" />
         <entry key="download-2" value="download_2" />
@@ -27,10 +28,13 @@
         <entry key="icon_ionic_ios_camera-1" value="icon_ionic_ios_camera_1" />
         <entry key="icon_ionic_ios_camera-2" value="icon_ionic_ios_camera_2" />
         <entry key="icon_ionic_ios_camera-3" value="icon_ionic_ios_camera_3" />
+        <entry key="icon_ionic_md_time" value="ic_time_yellow" />
         <entry key="icon_ionic_md_time-2" value="ic_time_icon" />
         <entry key="send" value="ic_send_green" />
         <entry key="star" value="ic_star_premium" />
         <entry key="svgexport_6_13_" value="ic_info_black" />
+        <entry key="svgexport_6_43_" value="ic_dolar_sign_yellow" />
+        <entry key="svgexport_6_44_-1" value="ic_location_orang" />
         <entry key="undefined" value="reward_image" />
       </map>
     </option>

@@ -638,5 +638,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="shift_info_content_6">All percentage numbers got from general function configuration</string>
     <string name="shift_info_content_7">Shift Info will be shown in case of <b>pending &amp; approved</b> requests only.</string>
     <string name="courierDonationSchemaCallback" translatable="false">courierdonationschema</string>
+    <string name="number_of_hours">Number of hours</string>
+    <string name="details_word">Details</string>
 </resources>
 

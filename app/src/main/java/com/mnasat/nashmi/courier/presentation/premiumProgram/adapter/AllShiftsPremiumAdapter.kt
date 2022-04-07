@@ -7,6 +7,7 @@ import androidx.databinding.DataBindingUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ItemPremiumShiftBinding
+import com.mnasat.nashmi.courier.presentation.premiumProgram.activity.ShiftDetailsActivity
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumShiftUIState
 
 class AllShiftsPremiumAdapter(
@@ -41,6 +42,9 @@ class AllShiftsPremiumAdapter(
         viewHolder.binding.apply {
             item = items?.get(position)
             ivInfo.setOnClickListener { mCallback?.invoke(item) }
+            btnDetails.setOnClickListener {
+                ShiftDetailsActivity.start(context)
+            }
         }
     }
 

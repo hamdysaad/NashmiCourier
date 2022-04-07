@@ -28,7 +28,12 @@ class PremiumShiftUIState {
     var mapImage: String? = ""
     var startDate: String? = ""
     var endDate: String? = ""
+    var codeDriverShift: String? = ""
+    var days: Int? = 0
+    var numberOfDay: Int? = 0
 
+    fun getIdString() = "#".plus(id)
+    fun getDaysString() = numberOfDay.toString().plus("d")
     fun getStatusName(): Int = when (driverStatus) {
         DriverShiftStatus.Approved.type -> DriverShiftStatus.Approved.nameStatus
         DriverShiftStatus.Reject.type -> DriverShiftStatus.Reject.nameStatus
@@ -142,9 +147,9 @@ class PremiumShiftUIState {
             else -> false
         }
 
-    fun isShowInfo(): Boolean =
+    fun isShiftAccepted(): Boolean =
         when (driverStatus) {
-            DriverShiftStatus.Pending.type, DriverShiftStatus.Approved.type -> true
+            DriverShiftStatus.Approved.type -> true
             else -> false
         }
 
@@ -187,4 +192,12 @@ class PremiumShiftUIState {
     fun getFrom(): String? = timeFrom?.let { DateUtils.convert24Hto12H(it) }
 
     fun getTimeTO(): String? = timeTo?.let { DateUtils.convert24Hto12H(it) }
+
+    fun getTime(): String? = getFrom().plus(" - ").plus(getTimeTO())
+
+    fun getAmountString(): String = amount.toString().plus(" SAR")
+
+    fun getLocation(): String? =
+        governorate?.getLocalizedName()?.plus(", ")?.plus(city?.getLocalizedName())?.plus(", ")
+            ?.plus(zone?.getLocalizedName())
 }
