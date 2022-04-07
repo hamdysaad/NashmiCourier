@@ -14,6 +14,7 @@ import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentPremiumProgressBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
+import com.mnasat.nashmi.courier.presentation.home.main.MainFragment
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Polygon
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumProgressUiState
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
@@ -66,7 +67,7 @@ class PremiumProgressFragment : CourierAppBaseAFragment<FragmentPremiumProgressB
     }
 
     fun navigateToMap() {
-
+        MainFragment.getInstance()?.navigateToMap()
     }
 
     private fun bindingUI() {
