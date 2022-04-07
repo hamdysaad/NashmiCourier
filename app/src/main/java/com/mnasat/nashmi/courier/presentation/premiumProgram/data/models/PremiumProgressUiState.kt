@@ -18,6 +18,7 @@ class PremiumProgressUiState {
     var currentRunningDay: Int? = 5
     var guaranteeDays: Int? = 5
     var percentageAcceptedOrder: Double? = 40.0
+    var guaranteeAmount: Double? = 40.0
     var inZone: Boolean = false
 
     fun getPercentageString() = percentageAcceptedOrder?.toInt().toString().plus("%")

@@ -61,6 +61,7 @@ fun RunningShift.toPremiumProgressUiState(): PremiumProgressUiState {
     uiState.guaranteeDays = guaranteeDays
     uiState.shfitHour = shfitHour
     uiState.percentageAcceptedOrder = percentageAcceptedOrder
+    uiState.guaranteeAmount = guaranteeAmount
 
     return uiState
 }

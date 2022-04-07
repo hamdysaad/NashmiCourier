@@ -12,6 +12,8 @@ data class RunningShift(
     var governorate: Name?,
     @SerializedName("percentageAcceptedOrder")
     var percentageAcceptedOrder: Double?,
+    @SerializedName("guaranteeAmount")
+    var guaranteeAmount: Double?,
     @SerializedName("shfitHour")
     var shfitHour: Int?,
     @SerializedName("timeFrom")
