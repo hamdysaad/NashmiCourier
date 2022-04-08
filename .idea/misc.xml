@@ -6,6 +6,7 @@
         <entry key="../../../../.gradle/caches/transforms-2/files-2.1/0ae749fa4261687224d1cafc16c8d30c/jetified-shgardibase-v5.0.1/res/drawable-xxxhdpi-v4/white_dim_gray_stroke_rounded_bg.xml" value="0.21623931623931625" />
         <entry key="../../../../.gradle/caches/transforms-2/files-2.1/0ae749fa4261687224d1cafc16c8d30c/jetified-shgardibase-v5.0.1/res/drawable-xxxhdpi-v4/white_pink_stroke_rounded_bg.xml" value="0.21623931623931625" />
         <entry key="../../../../.gradle/caches/transforms-2/files-2.1/aec52f0adc12777bfd87f8b08706656d/jetified-ShgardiBase-5.6.21/res/drawable/arrow_black.xml" value="0.1535" />
+        <entry key="../../../../.gradle/caches/transforms-3/2205e0b8543bb4048b69b55cac1c8fed/transformed/jetified-ShgardiBase-v56.58/res/drawable/white_cornered_bg_10dp.xml" value="0.2205" />
         <entry key="../../.gradle/caches/transforms-2/files-2.1/71800ad9bab84f20cb9d85cdb3e0a66a/jetified-shgardibase-v4.7.13/res/drawable/white_cornered_bg_10dp.xml" value="0.35185185185185186" />
         <entry key="../../.gradle/caches/transforms-2/files-2.1/71800ad9bab84f20cb9d85cdb3e0a66a/jetified-shgardibase-v4.7.13/res/layout/activity_container.xml" value="0.34270833333333334" />
         <entry key="..\:/Users/PC/StudioProjects/Nashmi-courier-android/app/src/main/res/layout/activity_attach_invoice.xml" value="0.17980072463768115" />
@@ -45,6 +46,7 @@
         <entry key="app/src/main/res/drawable/bg_rounded_green.xml" value="0.1535" />
         <entry key="app/src/main/res/drawable/bg_sharmork_10.xml" value="0.1535" />
         <entry key="app/src/main/res/drawable/bg_sharmork_5.xml" value="0.1845" />
+        <entry key="app/src/main/res/drawable/bg_sharmork_light_10.xml" value="0.2205" />
         <entry key="app/src/main/res/drawable/btn_cancel_disabled_bg_10_grey.xml" value="0.35185185185185186" />
         <entry key="app/src/main/res/drawable/btn_cancel_selector.xml" value="0.35185185185185186" />
         <entry key="app/src/main/res/drawable/button_disabled_rounded_corner.xml" value="0.35185185185185186" />
@@ -72,6 +74,8 @@
         <entry key="app/src/main/res/drawable/rounded_grey.xml" value="0.1845" />
         <entry key="app/src/main/res/drawable/stroke_orange_10.xml" value="0.35333333333333333" />
         <entry key="app/src/main/res/drawable/stroke_white.xml" value="0.3490740740740741" />
+        <entry key="app/src/main/res/drawable/white_cornered_bg.xml" value="0.2205" />
+        <entry key="app/src/main/res/drawable/white_cornered_bottom_bg.xml" value="0.2205" />
         <entry key="app/src/main/res/layout/accept_order_details.xml" value="0.1717948717948718" />
         <entry key="app/src/main/res/layout/activity_all_shifts_premium.xml" value="0.25" />
         <entry key="app/src/main/res/layout/activity_auth_change_phone_number.xml" value="0.2816239316239316" />
@@ -96,7 +100,7 @@
         <entry key="app/src/main/res/layout/custom_order_payment_info.xml" value="0.34270833333333334" />
         <entry key="app/src/main/res/layout/custom_order_user_info.xml" value="0.5482014388489208" />
         <entry key="app/src/main/res/layout/day_shift_details_amount.xml" value="0.1752136752136752" />
-        <entry key="app/src/main/res/layout/day_shift_details_body.xml" value="0.1752136752136752" />
+        <entry key="app/src/main/res/layout/day_shift_details_body.xml" value="0.33" />
         <entry key="app/src/main/res/layout/day_shift_details_footer.xml" value="0.1752136752136752" />
         <entry key="app/src/main/res/layout/day_shift_details_header.xml" value="0.1752136752136752" />
         <entry key="app/src/main/res/layout/dialog_compensation_policy.xml" value="0.196875" />
