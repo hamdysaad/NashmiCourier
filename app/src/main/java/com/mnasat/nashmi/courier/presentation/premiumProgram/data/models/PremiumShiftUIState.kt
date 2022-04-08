@@ -34,7 +34,7 @@ open class PremiumShiftUIState {
 
     fun getIdString() = "#".plus(id)
     fun getIdString2() = "Shift #".plus(id)
-    fun getDaysString() = numberOfDay.toString().plus("d")
+    fun getDaysString(context: Context) = numberOfDay.toString().plus(context.getString(R.string._d))
     fun getStatusName(): Int = when (driverStatus) {
         DriverShiftStatus.Approved.type -> DriverShiftStatus.Approved.nameStatus
         DriverShiftStatus.Reject.type -> DriverShiftStatus.Reject.nameStatus

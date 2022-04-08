@@ -98,7 +98,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:background="@drawable/bg_rounded_green_light"
-                    android:text="@{item.getDaysString()}"
+                    android:text="@{item.getDaysString(context)}"
                     android:textColor="@color/osama"
                     android:textSize="@dimen/_12sdp"
                     android:visibility="@{item.isShiftAccepted() == true?View.VISIBLE : View.GONE}"

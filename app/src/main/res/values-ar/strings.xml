@@ -673,4 +673,6 @@
     <string name="shift_days">أيام الوردية</string>
     <string name="date_applying">تاريخ التقديم</string>
     <string name="day_word">اليوم</string>
+    <string name="_d">أيام</string>
+
 </resources>

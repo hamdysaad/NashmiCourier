@@ -643,5 +643,6 @@ Ask the customer to confirm receiving the order</string>
     <string name="shift_days">Shift days</string>
     <string name="date_applying">Date Applying</string>
     <string name="day_word">Day</string>
+    <string name="_d">d</string>
 </resources>
 
