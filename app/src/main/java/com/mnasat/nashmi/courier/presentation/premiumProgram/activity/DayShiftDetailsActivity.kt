@@ -2,6 +2,8 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.activity
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.Typeface
 import android.os.Bundle
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityDayShiftDetailsBinding
@@ -54,16 +56,24 @@ class DayShiftDetailsActivity : BasePremiumProgramActivity<ActivityDayShiftDetai
         val slicesList = listOf(
             PieChart.Slice(
                 dayShiftDetails.getMissedRatio(),
-                dayShiftDetails.getMissedColor(this)
+                dayShiftDetails.getMissedColor(this),
+                label = ""
             ),
             PieChart.Slice(
                 dayShiftDetails.getAcceptRatio(),
-                dayShiftDetails.getAcceptColor(this)
+                dayShiftDetails.getAcceptColor(this),
+                label = ""
             )
         )
 
         binding.body.pieChart.apply {
             slices = slicesList
+            this.holeRatio = 0.6f
+            this.centerLabel = dayShiftDetails.getPercentageRatio()
+            this.isCenterLabelEnabled = true
+            this.isAnimationEnabled = true
+            this.centerLabelFont = Typeface.DEFAULT_BOLD
+            this.centerLabelColor = Color.BLACK
         }
     }
 
