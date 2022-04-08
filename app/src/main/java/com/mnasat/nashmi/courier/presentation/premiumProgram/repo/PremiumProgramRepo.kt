@@ -154,7 +154,7 @@ class PremiumProgramRepo(val apiServices: ApiServices) : BaseRepository() {
         }
     }
 
-    suspend fun getShiftDetails(id:Int?): Resource<ShiftDetailsResponse> {
+    suspend fun getShiftDetails(id: Int?): Resource<ShiftDetailsResponse> {
         return suspendCoroutine { continuation ->
             DataLayerFactory.withDeferred {
                 apiServices.getShiftDetails(id)
@@ -169,8 +169,8 @@ class PremiumProgramRepo(val apiServices: ApiServices) : BaseRepository() {
     suspend fun getShiftDetailsForDate(request: ShiftDetailsForDateRequest): Resource<GetShiftDetailsForDateResponse> {
         return suspendCoroutine { continuation ->
             val map = HashMap<String, Any>()
-            map["shiftId"] = request.shiftId
-            map["date"] = request.date
+            request.shiftId?.let { map["shiftId"] = it }
+            request.date?.let { map["date"] = it }
             DataLayerFactory.withDeferred {
                 apiServices.getShiftDetailsForDateAsync(map)
             }.addOnSuccess {

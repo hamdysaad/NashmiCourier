@@ -8,6 +8,7 @@ import base.shgardi.basestructure.utils.Timber
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityShiftDetailsBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.adapter.AllShiftDaysAdapter
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ShiftDetailsForDateRequest
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.DayUiState
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogShiftInfo
 
@@ -50,6 +51,8 @@ class ShiftDetailsActivity : BasePremiumProgramActivity<ActivityShiftDetailsBind
         shiftDetailsAdapter = AllShiftDaysAdapter(this, items) {
             // todo create new object and navigate to DiaShiftDetailsActivity
             Timber.d("${ShiftDetailsActivity::class.java.simpleName}ShiftId $shiftId")
+            DayShiftDetailsActivity.start(this, ShiftDetailsForDateRequest  (shiftId))
+
         }
 
         val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
