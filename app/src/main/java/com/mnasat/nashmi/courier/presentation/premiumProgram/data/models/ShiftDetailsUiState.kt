@@ -16,6 +16,7 @@ class ShiftDetailsUiState(
 
 class DayUiState(
     var day: String? = null,
+    var dayName: String? = null,
     var isDisable: Boolean? = null,
     var dayNum: Int? = null
 ) : PremiumShiftUIState() {

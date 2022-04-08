@@ -51,7 +51,7 @@ class ShiftDetailsActivity : BasePremiumProgramActivity<ActivityShiftDetailsBind
         shiftDetailsAdapter = AllShiftDaysAdapter(this, items) {
             // todo create new object and navigate to DiaShiftDetailsActivity
             Timber.d("${ShiftDetailsActivity::class.java.simpleName}ShiftId $shiftId")
-            DayShiftDetailsActivity.start(this, ShiftDetailsForDateRequest  (shiftId))
+            DayShiftDetailsActivity.start(this, ShiftDetailsForDateRequest  (shiftId,it?.day,it?.dayName))
 
         }
 

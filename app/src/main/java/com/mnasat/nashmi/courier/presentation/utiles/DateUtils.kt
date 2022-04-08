@@ -26,6 +26,20 @@ object DateUtils {
         return date
     }
 
+    fun getDateName(date: String? = null): String {
+        var result = ""
+        val day = date?.let { convertDateToDay(it) }
+        val month = date?.let { convertDateToMonth(it) }
+        val year = date?.let {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                convertDateToYear(it)
+            } else {
+                return date.split("T").first()
+            }
+        }
+        result = day.plus(month).plus(",").plus(year)
+        return result
+    }
 
     @SuppressLint("SimpleDateFormat")
     fun convertDateToMonth(currentDate: String): String {

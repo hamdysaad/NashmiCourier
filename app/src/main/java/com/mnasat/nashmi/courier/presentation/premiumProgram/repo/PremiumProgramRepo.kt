@@ -170,7 +170,7 @@ class PremiumProgramRepo(val apiServices: ApiServices) : BaseRepository() {
         return suspendCoroutine { continuation ->
             val map = HashMap<String, Any>()
             request.shiftId?.let { map["shiftId"] = it }
-            request.date?.let { map["date"] = it }
+            request.date?.let { map["date"] = it.split("T").first() }
             DataLayerFactory.withDeferred {
                 apiServices.getShiftDetailsForDateAsync(map)
             }.addOnSuccess {
