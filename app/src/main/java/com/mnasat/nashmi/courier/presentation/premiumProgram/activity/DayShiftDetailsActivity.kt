@@ -2,12 +2,16 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.activity
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.Typeface
 import android.os.Bundle
+import androidx.core.content.ContextCompat
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityDayShiftDetailsBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ShiftDetailsForDateRequest
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.DayShiftDetails
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogShiftInfo
+import ir.mahozad.android.PieChart
 
 class DayShiftDetailsActivity : BasePremiumProgramActivity<ActivityDayShiftDetailsBinding>() {
 
@@ -49,8 +53,20 @@ class DayShiftDetailsActivity : BasePremiumProgramActivity<ActivityDayShiftDetai
         }
     }
 
+    private fun updatePieChart() {
+        val slicesList = listOf(
+            PieChart.Slice(0.5f, ContextCompat.getColor(this, R.color.gray)),
+            PieChart.Slice(0.5f, ContextCompat.getColor(this, R.color.outrageous_orange))
+        )
+
+        binding.body.pieChart.apply {
+            slices = slicesList
+        }
+    }
+
     private fun updateUI() {
         binding.activity = this
+        updatePieChart()
     }
 
     companion object {

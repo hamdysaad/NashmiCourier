@@ -33,6 +33,7 @@
             android:paddingBottom="14dp">
 
             <include
+                android:id="@+id/body"
                 layout="@layout/day_shift_details_body"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

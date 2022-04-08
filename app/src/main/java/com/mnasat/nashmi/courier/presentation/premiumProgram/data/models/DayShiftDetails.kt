@@ -20,4 +20,9 @@ data class DayShiftDetails(
     fun timeOutStr() = timeOutOrder.toString()
     fun completedStr() = "${acceptOrder}/${totalOrder}"
     fun dateStr() = "$startDate"
+    fun getPercentage(): String {
+        val percentage = acceptOrder?.div(totalOrder ?: 1)
+        return percentage.toString().plus(" ").plus("%")
+    }
+
 }
