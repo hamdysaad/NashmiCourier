@@ -25,7 +25,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Total amount"
+            android:text="@string/total_actual_amount"
             android:textColor="@color/white"
             android:textSize="14sp"
             android:textStyle="bold"
@@ -33,7 +33,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="@id/tvAmount"
             tools:ignore="HardcodedText"
-            tools:text="Total amount" />
+            tools:text="@string/total_actual_amount" />
 
         <TextView
             android:id="@+id/tvAmount"

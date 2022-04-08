@@ -74,7 +74,11 @@
     <string name="reject">رفض</string>
     <string name="from">من</string>
     <string name="to">الى</string>
-
+    <string name="complete_shift">المكتملة</string>
+    <string name="reject_shift">المرفوضة</string>
+    <string name="cancel_shift">الملغاة</string>
+    <string name="timeout_shift">نفذ الوقت</string>
+    <string name="total_actual_amount">المبلغ الفعلى الاجمالى</string>
     <string name="order_number">رقم الطلب</string>
     <string name="user_action_typing">is typing</string>
     <string name="delivery_cost_35">تكلفةالتوصيل 35 ريال</string>

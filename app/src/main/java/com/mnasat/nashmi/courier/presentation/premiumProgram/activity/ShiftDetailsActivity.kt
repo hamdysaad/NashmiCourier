@@ -49,9 +49,13 @@ class ShiftDetailsActivity : BasePremiumProgramActivity<ActivityShiftDetailsBind
     private fun initAdapter(items: List<DayUiState?>?) {
 
         shiftDetailsAdapter = AllShiftDaysAdapter(this, items) {
-            // todo create new object and navigate to DiaShiftDetailsActivity
-            Timber.d("${ShiftDetailsActivity::class.java.simpleName}ShiftId $shiftId")
-            DayShiftDetailsActivity.start(this, ShiftDetailsForDateRequest  (shiftId,it?.day,it?.dayName))
+            if (it?.isDisable == false)
+                return@AllShiftDaysAdapter
+
+            DayShiftDetailsActivity.start(
+                this,
+                ShiftDetailsForDateRequest(shiftId, it?.day, it?.dayName)
+            )
 
         }
 
