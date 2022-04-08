@@ -11,6 +11,7 @@ import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ApplyShiftBody
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.CalculateShiftBody
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ShiftDetailsForDateRequest
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftSort
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftStatus
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.*
@@ -140,9 +141,12 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
         }
     }
 
-    fun getShiftDetailsForDate(callback: (DayShiftDetails) -> Unit) {
+    fun getShiftDetailsForDate(
+        request: ShiftDetailsForDateRequest,
+        callback: (DayShiftDetails) -> Unit
+    ) {
         viewModelScope.launch {
-            val res = repo.getShiftDetailsForDate()
+            val res = repo.getShiftDetailsForDate(request)
             when (res.status) {
                 Status.SUCCESS -> {
                     callback.invoke(res.data?.response ?: DayShiftDetails())

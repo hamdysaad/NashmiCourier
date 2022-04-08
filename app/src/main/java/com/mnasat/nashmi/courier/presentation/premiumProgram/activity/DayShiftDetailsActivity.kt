@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityDayShiftDetailsBinding
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ShiftDetailsForDateRequest
 
 class DayShiftDetailsActivity : BasePremiumProgramActivity<ActivityDayShiftDetailsBinding>() {
 
@@ -21,7 +22,8 @@ class DayShiftDetailsActivity : BasePremiumProgramActivity<ActivityDayShiftDetai
     }
 
     private fun callApi() {
-        vm.getShiftDetailsForDate {
+        val request = ShiftDetailsForDateRequest()
+        vm.getShiftDetailsForDate(request) {
 
         }
     }
