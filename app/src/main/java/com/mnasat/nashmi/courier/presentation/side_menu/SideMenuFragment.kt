@@ -22,6 +22,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentSideMenuBinding
 import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
+import com.mnasat.nashmi.courier.domain.models.responses.GetOrdersPerDayResponse
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.presentation.HomeViewModel
 import com.mnasat.nashmi.courier.presentation.MainActivity
@@ -33,6 +34,7 @@ import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.premiumProgram.activity.AllShiftsPremiumActivity
 import com.mnasat.nashmi.courier.presentation.premiumProgram.activity.DayShiftDetailsActivity
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ShiftDetailsForDateRequest
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
@@ -308,8 +310,8 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         }
         // Premium Program
         binding.flFrag.clPremiumProgram.setOnClickListener {
-          //  AllShiftsPremiumActivity.start(requireContext())
-            DayShiftDetailsActivity.start(requireContext())
+            //  AllShiftsPremiumActivity.start(requireContext())
+            DayShiftDetailsActivity.start(requireContext(), ShiftDetailsForDateRequest())
         }
         // finance fragments
         binding.flFrag.clFinance.setOnClickListener {

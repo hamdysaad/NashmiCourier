@@ -42,14 +42,14 @@
                 layout="@layout/day_shift_details_footer"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="8dp"
                 app:activity="@{activity}" />
 
             <include
                 layout="@layout/day_shift_details_amount"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="40dp"
+                android:layout_marginTop="30dp"
                 app:activity="@{activity}" />
         </LinearLayout>
     </LinearLayout>
