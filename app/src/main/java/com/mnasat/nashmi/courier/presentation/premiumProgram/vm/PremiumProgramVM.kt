@@ -140,6 +140,24 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
         }
     }
 
+    fun getShiftDetailsForDate(callback: (DayShiftDetails) -> Unit) {
+        viewModelScope.launch {
+            val res = repo.getShiftDetailsForDate()
+            when (res.status) {
+                Status.SUCCESS -> {
+                    callback.invoke(res.data?.response ?: DayShiftDetails())
+                }
+                Status.ERROR -> {
+                    errorMsgLD.postValue(res.dataLayerError)
+                }
+                Status.EMPTY -> {
+                }
+                Status.LOADING -> {
+                }
+            }
+        }
+    }
+
     fun getZoneDetails() {
         viewModelScope.launch {
             val res = repo.getZoneDetails()

@@ -312,5 +312,8 @@ interface ApiServices {
     @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.activeShifts))
     fun getActiveShiftsAsync(): Deferred<Response<GetActiveShiftResponse>>
 
+    @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getShiftDetailsForDate))
+    fun getShiftDetailsForDateAsync(): Deferred<Response<GetShiftDetailsForDateResponse>>
+
 
 }

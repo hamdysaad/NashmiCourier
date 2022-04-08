@@ -21,7 +21,9 @@ class DayShiftDetailsActivity : BasePremiumProgramActivity<ActivityDayShiftDetai
     }
 
     private fun callApi() {
+        vm.getShiftDetailsForDate {
 
+        }
     }
 
     private fun updateUI() {

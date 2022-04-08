@@ -153,4 +153,16 @@ class PremiumProgramRepo(val apiServices: ApiServices) : BaseRepository() {
             }.run()
         }
     }
+
+    suspend fun getShiftDetailsForDate(): Resource<GetShiftDetailsForDateResponse> {
+        return suspendCoroutine { continuation ->
+            DataLayerFactory.withDeferred {
+                apiServices.getShiftDetailsForDateAsync()
+            }.addOnSuccess {
+                continuation.resume(Resource.success(it))
+            }.addOnError {
+                continuation.resume(Resource.error(it ?: ErrorString(null)))
+            }.run()
+        }
+    }
 }
