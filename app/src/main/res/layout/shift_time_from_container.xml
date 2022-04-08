@@ -36,7 +36,7 @@
             android:textSize="@dimen/_12sdp"
             android:textStyle="bold"
             app:layout_constraintEnd_toStartOf="@id/dashesStartText"
-            app:layout_constraintStart_toEndOf="@id/ivStartDay"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
@@ -68,7 +68,7 @@
             android:id="@+id/tvStartDate"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="2dp"
+            android:layout_marginStart="4dp"
             android:includeFontPadding="false"
             android:text="@{item.getStartDateP()}"
             android:textColor="@color/liver"
