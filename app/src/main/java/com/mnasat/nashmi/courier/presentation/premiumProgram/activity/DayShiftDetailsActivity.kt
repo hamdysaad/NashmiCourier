@@ -7,7 +7,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityDayShiftDetailsBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ShiftDetailsForDateRequest
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.DayShiftDetails
-import com.mnasat.nashmi.courier.presentation.utiles.ARG_BUYER_INFO
+import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogShiftInfo
 
 class DayShiftDetailsActivity : BasePremiumProgramActivity<ActivityDayShiftDetailsBinding>() {
 
@@ -26,6 +26,10 @@ class DayShiftDetailsActivity : BasePremiumProgramActivity<ActivityDayShiftDetai
 
         callApi()
 
+    }
+
+    fun openInfo() {
+        DialogShiftInfo().showDialog(this)
     }
 
     private fun getPassedArgs() {

@@ -13,4 +13,11 @@ data class DayShiftDetails(
     val timeTo: String? = "",
     val totalAmount: Double? = 0.0,
     val totalOrder: Int? = 0
-)
+) {
+    fun amountStr() = totalAmount.toString()
+    fun rejectedStr() = declinedOrder.toString()
+    fun canceledStr() = cancelOrder.toString()
+    fun timeOutStr() = timeOutOrder.toString()
+    fun completedStr() = "${acceptOrder}/${totalOrder}"
+    fun dateStr() = "$startDate"
+}
