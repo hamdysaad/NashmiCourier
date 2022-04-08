@@ -17,7 +17,7 @@ android {
         minSdkVersion 21
         targetSdkVersion 32
         versionCode  30
-        versionName  "2.79"
+        versionName  "2.81"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         resConfigs 'en', 'ar'
@@ -117,7 +117,7 @@ dependencies {
 
     //Navigation
     implementation "androidx.navigation:navigation-fragment-ktx:2.5.0-alpha03"// use -ktx for Kotlin
-    implementation "androidx.navigation:navigation-ui-ktx:2.5.0-alpha03" // use -ktx for Kotlin
+    implementation "androidx.navigation:navigupdateation-ui-ktx:2.5.0-alpha03" // use -ktx for Kotlin
 
     //maps
     implementation 'com.google.android.gms:play-services-location:19.0.1'
