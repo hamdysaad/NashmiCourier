@@ -310,8 +310,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         }
         // Premium Program
         binding.flFrag.clPremiumProgram.setOnClickListener {
-            //  AllShiftsPremiumActivity.start(requireContext())
-            DayShiftDetailsActivity.start(requireContext(), ShiftDetailsForDateRequest())
+            AllShiftsPremiumActivity.start(requireContext())
         }
         // finance fragments
         binding.flFrag.clFinance.setOnClickListener {
