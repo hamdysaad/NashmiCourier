@@ -38,6 +38,9 @@ class AllShiftDaysAdapter(
         viewHolder.binding.apply {
             item = items?.get(position)
             tvDayNum.text = context?.getString(R.string.day_word).plus("  ${position + 1}")
+            item?.dayNum = position + 1
+
+            root.setOnClickListener { mCallback?.invoke(item) }
         }
     }
 

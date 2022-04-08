@@ -173,21 +173,11 @@ open class PremiumShiftUIState {
     }
 
     @RequiresApi(Build.VERSION_CODES.N)
-    open fun getStartDateP(): String {
+    open fun getDateName(date: String? = null): String {
         var result = ""
-        val day = startDate?.let { DateUtils.convertDateToDay(it) }
-        val month = startDate?.let { DateUtils.convertDateToMonth(it) }
-        val year = startDate?.let { DateUtils.convertDateToYear(it) }
-        result = day.plus(month).plus(",").plus(year)
-        return result
-    }
-
-    @RequiresApi(Build.VERSION_CODES.N)
-    fun getEndDateP(): String {
-        var result = ""
-        val day = endDate?.let { DateUtils.convertDateToDay(it) }
-        val month = endDate?.let { DateUtils.convertDateToMonth(it) }
-        val year = endDate?.let { DateUtils.convertDateToYear(it) }
+        val day = date?.let { DateUtils.convertDateToDay(it) }
+        val month = date?.let { DateUtils.convertDateToMonth(it) }
+        val year = date?.let { DateUtils.convertDateToYear(it) }
         result = day.plus(month).plus(",").plus(year)
         return result
     }

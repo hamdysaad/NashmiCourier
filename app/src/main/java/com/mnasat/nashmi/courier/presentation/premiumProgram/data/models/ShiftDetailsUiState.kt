@@ -16,8 +16,9 @@ class ShiftDetailsUiState(
 
 class DayUiState(
     var day: String? = null,
-    var isDisable: Boolean? = null
-) {
+    var isDisable: Boolean? = null,
+    var dayNum: Int? = null
+) : PremiumShiftUIState() {
 
     fun getActiveIcon(context: Context): Drawable? {
         if (isDisable == true) {
@@ -39,13 +40,6 @@ class DayUiState(
         }
     }
 
-    @RequiresApi(Build.VERSION_CODES.N)
-    fun getStartDateP(date: String? = null): String {
-        var result = ""
-        val day = date?.let { DateUtils.convertDateToDay(it) }
-        val month = date?.let { DateUtils.convertDateToMonth(it) }
-        val year = date?.let { DateUtils.convertDateToYear(it) }
-        result = day.plus(month).plus(",").plus(year)
-        return result
-    }
+    fun getCustomDate() = day?.indexOfFirst { it == 'T' }?.let { day?.substring(0, it) }
+
 }

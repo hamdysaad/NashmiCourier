@@ -61,7 +61,7 @@
                     android:id="@+id/tvDate"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@{item.getStartDateP(item.day)}"
+                    android:text="@{item.getDateName(item.day)}"
                     android:textColor="@color/manatee"
                     android:textSize="12sp"
                     app:layout_constraintStart_toStartOf="parent"

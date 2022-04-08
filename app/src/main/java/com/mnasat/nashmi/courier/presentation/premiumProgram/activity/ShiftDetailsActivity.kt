@@ -3,19 +3,16 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import androidx.appcompat.content.res.AppCompatResources
 import androidx.recyclerview.widget.LinearLayoutManager
+import base.shgardi.basestructure.utils.Timber
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityShiftDetailsBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.adapter.AllShiftDaysAdapter
-import com.mnasat.nashmi.courier.presentation.premiumProgram.adapter.AllShiftsPremiumAdapter
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.DayUiState
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumShiftUIState
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogShiftInfo
-import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
-import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class ShiftDetailsActivity : BasePremiumProgramActivity<ActivityShiftDetailsBinding>() {
+    private var shiftId: Int? = 0
     override val layoutRes: Int
         get() = R.layout.activity_shift_details
 
@@ -37,7 +34,7 @@ class ShiftDetailsActivity : BasePremiumProgramActivity<ActivityShiftDetailsBind
     }
 
     private fun callApi() {
-        val shiftId = intent.getIntExtra(SHIFT_ID, 0)
+        shiftId = intent.getIntExtra(SHIFT_ID, 0)
         showDialogLoading()
         vm.getShiftDetails(shiftId) {
             hideDialogLoading()
@@ -50,7 +47,10 @@ class ShiftDetailsActivity : BasePremiumProgramActivity<ActivityShiftDetailsBind
 
     private fun initAdapter(items: List<DayUiState?>?) {
 
-        shiftDetailsAdapter = AllShiftDaysAdapter(this, items)
+        shiftDetailsAdapter = AllShiftDaysAdapter(this, items) {
+            // todo create new object and navigate to DiaShiftDetailsActivity
+            Timber.d("${ShiftDetailsActivity::class.java.simpleName}ShiftId $shiftId")
+        }
 
         val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
 
