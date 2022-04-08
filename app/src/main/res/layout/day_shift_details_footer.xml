@@ -16,6 +16,7 @@
         android:background="@drawable/white_cornered_bg_10dp"
         android:gravity="center"
         android:orientation="horizontal"
+        android:padding="5dp"
         android:weightSum="3">
 
         <LinearLayout

@@ -29,7 +29,8 @@
             android:orientation="vertical"
             android:paddingStart="18dp"
             android:paddingTop="14dp"
-            android:paddingEnd="18dp">
+            android:paddingEnd="18dp"
+            android:paddingBottom="14dp">
 
             <include
                 layout="@layout/day_shift_details_body"
