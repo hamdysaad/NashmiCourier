@@ -45,6 +45,8 @@ fun PremiumShift.toUIState(): PremiumShiftUIState {
     uiState.startDate = this.startDate
     uiState.endDate = this.endDate
     uiState.mapImage = this.mapImage
+    uiState.numberOfDay = this.numberOfDay
+    uiState.codeDriverShift = this.codeDriverShift
     return uiState
 }
 

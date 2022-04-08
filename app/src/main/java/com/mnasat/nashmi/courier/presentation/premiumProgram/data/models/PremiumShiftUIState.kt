@@ -12,7 +12,7 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverSh
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 
-class PremiumShiftUIState {
+open class PremiumShiftUIState {
     var driverStatus: Int? = 0
     var id: Int? = 0
     var polygon: Polygon? = null
@@ -28,7 +28,13 @@ class PremiumShiftUIState {
     var mapImage: String? = ""
     var startDate: String? = ""
     var endDate: String? = ""
+    var codeDriverShift: String? = ""
+    var days: Int? = 0
+    var numberOfDay: Int? = 0
 
+    fun getIdString() = "#".plus(id)
+    fun getIdString2() = "Shift #".plus(id)
+    fun getDaysString(context: Context) = numberOfDay.toString().plus(context.getString(R.string._d))
     fun getStatusName(): Int = when (driverStatus) {
         DriverShiftStatus.Approved.type -> DriverShiftStatus.Approved.nameStatus
         DriverShiftStatus.Reject.type -> DriverShiftStatus.Reject.nameStatus
@@ -142,9 +148,9 @@ class PremiumShiftUIState {
             else -> false
         }
 
-    fun isShowInfo(): Boolean =
+    fun isShiftAccepted(): Boolean =
         when (driverStatus) {
-            DriverShiftStatus.Pending.type, DriverShiftStatus.Approved.type -> true
+            DriverShiftStatus.Approved.type -> true
             else -> false
         }
 
@@ -155,31 +161,23 @@ class PremiumShiftUIState {
         }
 
     @RequiresApi(Build.VERSION_CODES.N)
-    fun getCreatedDate(): String {
+    fun getCreatedDate(context: Context): String {
         var result = ""
         val day = createdAt?.let { DateUtils.convertDateToDay(it) }
         val month = createdAt?.let { DateUtils.convertDateToMonthNum(it) }
         val year = createdAt?.let { DateUtils.convertDateToYear(it) }
-        result = day.plus(".").plus(month).plus(".").plus(year)
+        result =
+            context.getString(R.string.date_applying).plus("     $day").plus(".").plus(month)
+                .plus(".").plus(year)
         return result
     }
 
     @RequiresApi(Build.VERSION_CODES.N)
-    fun getStartDateP(): String {
+    open fun getDateName(date: String? = null): String {
         var result = ""
-        val day = startDate?.let { DateUtils.convertDateToDay(it) }
-        val month = startDate?.let { DateUtils.convertDateToMonth(it) }
-        val year = startDate?.let { DateUtils.convertDateToYear(it) }
-        result = day.plus(month).plus(",").plus(year)
-        return result
-    }
-
-    @RequiresApi(Build.VERSION_CODES.N)
-    fun getEndDateP(): String {
-        var result = ""
-        val day = endDate?.let { DateUtils.convertDateToDay(it) }
-        val month = endDate?.let { DateUtils.convertDateToMonth(it) }
-        val year = endDate?.let { DateUtils.convertDateToYear(it) }
+        val day = date?.let { DateUtils.convertDateToDay(it) }
+        val month = date?.let { DateUtils.convertDateToMonth(it) }
+        val year = date?.let { DateUtils.convertDateToYear(it) }
         result = day.plus(month).plus(",").plus(year)
         return result
     }
@@ -187,4 +185,12 @@ class PremiumShiftUIState {
     fun getFrom(): String? = timeFrom?.let { DateUtils.convert24Hto12H(it) }
 
     fun getTimeTO(): String? = timeTo?.let { DateUtils.convert24Hto12H(it) }
+
+    fun getTime(): String? = getFrom().plus(" - ").plus(getTimeTO())
+
+    fun getAmountString(): String = amount.toString().plus(" SAR")
+
+    fun getLocation(): String? =
+        governorate?.getLocalizedName()?.plus(", ")?.plus(city?.getLocalizedName())?.plus(", ")
+            ?.plus(zone?.getLocalizedName())
 }
