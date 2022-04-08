@@ -165,4 +165,19 @@ class PremiumProgramRepo(val apiServices: ApiServices) : BaseRepository() {
             }.run()
         }
     }
+
+    suspend fun getShiftDetailsForDate(request: ShiftDetailsForDateRequest): Resource<GetShiftDetailsForDateResponse> {
+        return suspendCoroutine { continuation ->
+            val map = HashMap<String, Any>()
+            map["shiftId"] = request.shiftId
+            map["date"] = request.date
+            DataLayerFactory.withDeferred {
+                apiServices.getShiftDetailsForDateAsync(map)
+            }.addOnSuccess {
+                continuation.resume(Resource.success(it))
+            }.addOnError {
+                continuation.resume(Resource.error(it ?: ErrorString(null)))
+            }.run()
+        }
+    }
 }
