@@ -33,8 +33,10 @@ open class PremiumShiftUIState {
     var numberOfDay: Int? = 0
 
     fun getIdString() = "#".plus(id)
-    fun getIdString2() = "Shift #".plus(id)
-    fun getDaysString(context: Context) = numberOfDay.toString().plus(context.getString(R.string._d))
+    fun getIdString2(context: Context) = context.getString(R.string.shift).plus(" #").plus(id)
+    fun getDaysString(context: Context) =
+        numberOfDay.toString().plus(context.getString(R.string._d))
+
     fun getStatusName(): Int = when (driverStatus) {
         DriverShiftStatus.Approved.type -> DriverShiftStatus.Approved.nameStatus
         DriverShiftStatus.Reject.type -> DriverShiftStatus.Reject.nameStatus
@@ -188,7 +190,8 @@ open class PremiumShiftUIState {
 
     fun getTime(): String? = getFrom().plus(" - ").plus(getTimeTO())
 
-    fun getAmountString(): String = amount.toString().plus(" SAR")
+    fun getAmountString(context: Context): String =
+        amount.toString().plus(" ").plus(context.getString(R.string.currency_unit))
 
     fun getLocation(): String? =
         governorate?.getLocalizedName()?.plus(", ")?.plus(city?.getLocalizedName())?.plus(", ")

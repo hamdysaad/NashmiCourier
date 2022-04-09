@@ -26,7 +26,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:activity="@{activity}"
-            app:id="@{item.idString2}" />
+            app:id="@{item.getIdString2(context)}" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"

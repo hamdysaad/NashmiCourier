@@ -108,6 +108,7 @@
         <entry key="app/src/main/res/layout/activity_premium_apply.xml" value="0.14316239316239315" />
         <entry key="app/src/main/res/layout/activity_premium_program_apply.xml" value="0.25" />
         <entry key="app/src/main/res/layout/activity_rate.xml" value="0.196875" />
+        <entry key="app/src/main/res/layout/activity_shift_details.xml" value="0.1752136752136752" />
         <entry key="app/src/main/res/layout/activity_terms_and_conditions.xml" value="0.1717948717948718" />
         <entry key="app/src/main/res/layout/activity_tutorial.xml" value="0.17863247863247864" />
         <entry key="app/src/main/res/layout/activity_verify_guaranteed.xml" value="0.16" />
@@ -175,6 +176,8 @@
         <entry key="app/src/main/res/layout/order_process_details.xml" value="0.36376210235131395" />
         <entry key="app/src/main/res/layout/order_process_direction.xml" value="0.25226449275362317" />
         <entry key="app/src/main/res/layout/order_user_info.xml" value="0.33" />
+        <entry key="app/src/main/res/layout/shift_details_header.xml" value="0.1752136752136752" />
+        <entry key="app/src/main/res/layout/shift_hours_container.xml" value="0.1752136752136752" />
         <entry key="app/src/main/res/layout/side_menu_items.xml" value="0.2" />
       </map>
     </option>
