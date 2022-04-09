@@ -38,7 +38,7 @@ data class DayShiftDetails(
         return getAcceptRatio().toDouble().times(100).roundToInt().toString().plus("% ")
     }
 
-    fun getMissedColor(context: Context) = ContextCompat.getColor(context, R.color.gray)
+    fun getMissedColor(context: Context) = ContextCompat.getColor(context, R.color.white_smoke)
     fun getAcceptColor(context: Context) =
         ContextCompat.getColor(context, R.color.outrageous_orange)
 

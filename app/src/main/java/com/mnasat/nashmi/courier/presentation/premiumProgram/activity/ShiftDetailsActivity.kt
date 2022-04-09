@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.recyclerview.widget.LinearLayoutManager
-import base.shgardi.basestructure.utils.Timber
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityShiftDetailsBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.adapter.AllShiftDaysAdapter
@@ -49,7 +48,7 @@ class ShiftDetailsActivity : BasePremiumProgramActivity<ActivityShiftDetailsBind
     private fun initAdapter(items: List<DayUiState?>?) {
 
         shiftDetailsAdapter = AllShiftDaysAdapter(this, items) {
-            if (it?.isDisable == false)
+            if (it?.isActive == false)
                 return@AllShiftDaysAdapter
 
             DayShiftDetailsActivity.start(
