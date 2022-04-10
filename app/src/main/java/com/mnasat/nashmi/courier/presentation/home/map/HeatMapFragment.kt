@@ -46,21 +46,27 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
     private fun addProgressBarContainerFragment() {
         childFragmentManager
             .beginTransaction()
-            .replace(R.id.heat_map_progress_container , ProgressContainerFragment() , javaClass.simpleName)
+            .replace(
+                R.id.heat_map_progress_container,
+                ProgressContainerFragment(),
+                javaClass.simpleName
+            )
             .commitNow()
     }
 
     private fun drawPremiumZone(polygon: Polygon) {
         if (!isAdded) return
-        currentLatLng ?: return
+
+        val inPolygon = PolygonFactory.getPolygonInstance(context)
+            .containsLocation(currentLatLng ?: return, polygon.getPoints(), false)
         try {
 
             PolygonFactory.getPolygonInstance(requireContext())
                 .drawPolygon(
                     map ?: return,
                     polygon.getPoints(),
-                    polygon.getStrokeColor(currentLatLng, requireContext()),
-                    polygon.getFillColor(currentLatLng, requireContext()),
+                    polygon.getStrokeColor(inPolygon, requireContext()),
+                    polygon.getFillColor(inPolygon, requireContext()),
                     2f
                 )
 
