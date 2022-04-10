@@ -2,15 +2,18 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.activity
 
 import android.content.Context
 import android.content.Intent
+import android.content.res.Resources
 import android.graphics.Color
 import android.graphics.Typeface
 import android.os.Bundle
+import androidx.core.content.ContextCompat
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityDayShiftDetailsBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ShiftDetailsForDateRequest
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.DayShiftDetails
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogShiftInfo
 import ir.mahozad.android.PieChart
+import ir.mahozad.android.unit.Dimension
 
 class DayShiftDetailsActivity : BasePremiumProgramActivity<ActivityDayShiftDetailsBinding>() {
 
@@ -46,7 +49,7 @@ class DayShiftDetailsActivity : BasePremiumProgramActivity<ActivityDayShiftDetai
     private fun callApi() {
         showDialogLoading()
         vm.getShiftDetailsForDate(request) {
-            dayShiftDetails = it
+            //dayShiftDetails = it
             updateUI()
             hideDialogLoading()
         }
@@ -66,6 +69,7 @@ class DayShiftDetailsActivity : BasePremiumProgramActivity<ActivityDayShiftDetai
             )
         )
 
+
         binding.body.pieChart.apply {
             slices = slicesList
             this.holeRatio = 0.6f
@@ -73,9 +77,12 @@ class DayShiftDetailsActivity : BasePremiumProgramActivity<ActivityDayShiftDetai
             this.isCenterLabelEnabled = true
             this.isAnimationEnabled = true
             this.centerLabelFont = Typeface.DEFAULT_BOLD
-            this.centerLabelColor = Color.BLACK
+            this.centerLabelSize = Dimension.PX(80f)
+            this.centerLabelColor = ContextCompat.getColor(context, R.color.outer_space)
         }
     }
+
+    val Float.toSp get() = this * Resources.getSystem().displayMetrics.scaledDensity
 
     private fun updateUI() {
         binding.activity = this
