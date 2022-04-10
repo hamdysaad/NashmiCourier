@@ -681,5 +681,6 @@
     <string name="_d">أيام</string>
     <string name="amount">المبلغ</string>
     <string name="shift">وردية</string>
+    <string name="suspended_shift">موقوف</string>
 
 </resources>

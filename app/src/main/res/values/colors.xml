@@ -36,6 +36,7 @@
     <color name="dark_jungle_green">#1a1a1a</color>
     <color name="quantum_vanillaredA700">#d50000</color>
     <color name="outerspace_2">#505050</color>
+    <color name="outerspace_opacity_10">#1a505050</color>
     <color name="dimgray">#666666</color>
     <color name="taupe">#333333</color>
     <color name="taupe_2">#3c3c3c</color>
