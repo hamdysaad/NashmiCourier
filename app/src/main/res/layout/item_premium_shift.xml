@@ -234,24 +234,25 @@
 
                 <ImageView
                     android:id="@+id/ivInfo"
-                    android:layout_width="12dp"
-                    android:layout_height="13dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="8dp"
                     android:src="@drawable/ic_info_black"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toStartOf="@id/tvShiftInfo"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.57" />
 
                 <TextView
                     android:id="@+id/tvShiftInfo"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
                     android:layout_marginEnd="5dp"
                     android:includeFontPadding="false"
                     android:text="@string/shift_info"
                     android:textColor="@color/liver"
-                    android:textSize="14sp"
+                    android:textSize="15sp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toStartOf="@id/btnDetails"
                     app:layout_constraintStart_toEndOf="@id/ivInfo"
