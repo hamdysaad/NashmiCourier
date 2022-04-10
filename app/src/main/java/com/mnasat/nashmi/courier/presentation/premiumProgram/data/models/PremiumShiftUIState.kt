@@ -47,15 +47,10 @@ open class PremiumShiftUIState {
     fun getDaysString(context: Context) =
         numberOfDay.toString().plus(context.getString(R.string._d))
 
-    fun getStatusName(): Int = when (driverStatus) {
-        DriverShiftStatus.Approved.type -> DriverShiftStatus.Approved.nameStatus
-        DriverShiftStatus.Reject.type -> DriverShiftStatus.Reject.nameStatus
-        DriverShiftStatus.Pending.type -> DriverShiftStatus.Pending.nameStatus
-        DriverShiftStatus.Blocked.type -> DriverShiftStatus.Blocked.nameStatus
-        else -> {
-            R.string.undefined
-        }
-    }
+    fun getStatusName(): Int =
+        DriverShiftStatus.values().firstOrNull { it.type == driverStatus }?.nameStatus
+            ?: R.string.undefined
+
 
     fun getStaticMapImg(): String {
         if (mapImage.isNullOrEmpty())
@@ -67,86 +62,21 @@ open class PremiumShiftUIState {
     fun getStaticMapVisibility() =
         if (driverStatus == DriverShiftStatus.Approved.type) View.VISIBLE else View.GONE
 
-    fun getBgBorderStatus(context: Context): Drawable? = when (driverStatus) {
-        DriverShiftStatus.Approved.type -> context.resources?.let {
-            VectorDrawableCompat.create(
-                it,
-                DriverShiftStatus.Approved.bg_border_status,
-                null
-            )
-        }
+    fun getBgBorderStatus(context: Context) =
+        VectorDrawableCompat.create(
+            context.resources,
+            DriverShiftStatus.values().firstOrNull { it.type == driverStatus }?.bg_border_status
+                ?: R.drawable.bg_border_rounded_status_pending,
+            null
+        )
 
-        DriverShiftStatus.Reject.type -> context.resources?.let {
-            VectorDrawableCompat.create(
-                it,
-                DriverShiftStatus.Reject.bg_border_status,
-                null
-            )
-        }
-        DriverShiftStatus.Pending.type -> context.resources?.let {
-            VectorDrawableCompat.create(
-                it,
-                DriverShiftStatus.Pending.bg_border_status,
-                null
-            )
-        }
-        DriverShiftStatus.Blocked.type -> context.resources?.let {
-            VectorDrawableCompat.create(
-                it,
-                DriverShiftStatus.Blocked.bg_border_status,
-                null
-            )
-        }
-        else -> {
-            context.resources?.let {
-                VectorDrawableCompat.create(
-                    it,
-                    DriverShiftStatus.Pending.bg_border_status,
-                    null
-                )
-            }
-        }
-    }
-
-    fun getBgTopStatus(context: Context): Drawable? = when (driverStatus) {
-        DriverShiftStatus.Approved.type -> context.resources?.let {
-            VectorDrawableCompat.create(
-                it,
-                DriverShiftStatus.Approved.bg_top_status,
-                null
-            )
-        }
-        DriverShiftStatus.Reject.type -> context.resources?.let {
-            VectorDrawableCompat.create(
-                it,
-                DriverShiftStatus.Reject.bg_top_status,
-                null
-            )
-        }
-        DriverShiftStatus.Pending.type -> context.resources?.let {
-            VectorDrawableCompat.create(
-                it,
-                DriverShiftStatus.Pending.bg_top_status,
-                null
-            )
-        }
-        DriverShiftStatus.Blocked.type -> context.resources?.let {
-            VectorDrawableCompat.create(
-                it,
-                DriverShiftStatus.Blocked.bg_top_status,
-                null
-            )
-        }
-        else -> {
-            context.resources?.let {
-                VectorDrawableCompat.create(
-                    it,
-                    DriverShiftStatus.Pending.bg_top_status,
-                    null
-                )
-            }
-        }
-    }
+    fun getBgTopStatus(context: Context) =
+        VectorDrawableCompat.create(
+            context.resources,
+            DriverShiftStatus.values().firstOrNull { it.type == driverStatus }?.bg_top_status
+                ?: R.drawable.bg_rounded_top_status_pending,
+            null
+        )
 
     fun isShowAmountGuaranteed(): Boolean =
         when (driverStatus) {
