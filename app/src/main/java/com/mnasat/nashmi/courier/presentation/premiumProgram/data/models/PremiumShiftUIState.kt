@@ -32,8 +32,18 @@ open class PremiumShiftUIState {
     var days: Int? = 0
     var numberOfDay: Int? = 0
 
-    fun getIdString() = "#".plus(id)
-    fun getIdString2(context: Context) = context.getString(R.string.shift).plus(" #").plus(id)
+    fun getIdString(): String {
+        if (codeDriverShift == null)
+            return ""
+        return "#".plus(codeDriverShift)
+    }
+
+    fun getIdString2(context: Context): String {
+        if (codeDriverShift.isNullOrEmpty())
+            return context.getString(R.string.shift)
+        return context.getString(R.string.shift).plus(" #").plus(codeDriverShift)
+    }
+
     fun getDaysString(context: Context) =
         numberOfDay.toString().plus(context.getString(R.string._d))
 
