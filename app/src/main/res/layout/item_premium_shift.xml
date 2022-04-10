@@ -131,7 +131,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="12dp"
                 android:layout_marginEnd="16dp">
 
                 <TextView
@@ -146,13 +146,12 @@
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="0dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/_26sdp"
+                    android:layout_marginStart="9dp"
                     android:background="@drawable/rounded_bg_seashell"
                     android:orientation="horizontal"
                     app:layout_constraintBottom_toBottomOf="@id/locationText"
-                    app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@id/locationText"
                     app:layout_constraintTop_toTopOf="@id/locationText">
 
@@ -168,11 +167,12 @@
 
                     <TextView
                         android:id="@+id/tvLocation"
-                        android:layout_width="0dp"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="center"
                         android:layout_marginStart="4dp"
                         android:ellipsize="end"
+                        android:maxLength="30"
                         android:maxLines="1"
                         android:text="@{item.getLocation()}"
                         android:textColor="@color/outer_space"
@@ -182,7 +182,7 @@
                         app:layout_constraintStart_toEndOf="@id/locationIv"
                         app:layout_constraintTop_toTopOf="@id/locationIv"
                         app:layout_constraintVertical_bias="0.7"
-                        tools:text="skldmsdklmsdklsdknaslnlasnlasklnaslknas" />
+                        tools:text="skldmsdklmsdklsdknasldaAdADdaDAnlasnlasklnaslknas" />
                 </androidx.constraintlayout.widget.ConstraintLayout>
             </androidx.constraintlayout.widget.ConstraintLayout>
 
