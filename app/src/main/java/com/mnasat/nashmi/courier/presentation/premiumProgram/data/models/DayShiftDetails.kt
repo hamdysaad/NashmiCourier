@@ -35,7 +35,7 @@ data class DayShiftDetails(
 
     fun getMissedRatio() = 1f - getAcceptRatio()
     fun getPercentageRatio(): String {
-        return getAcceptRatio().toDouble().times(100).roundToInt().toString().plus("%     ")
+        return getAcceptRatio().toDouble().times(100).roundToInt().toString().plus("%   ")
     }
 
     fun getMissedColor(context: Context) = ContextCompat.getColor(context, R.color.white_smoke)

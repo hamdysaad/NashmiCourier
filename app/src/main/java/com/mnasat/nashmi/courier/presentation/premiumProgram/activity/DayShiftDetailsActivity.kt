@@ -49,7 +49,7 @@ class DayShiftDetailsActivity : BasePremiumProgramActivity<ActivityDayShiftDetai
     private fun callApi() {
         showDialogLoading()
         vm.getShiftDetailsForDate(request) {
-            //dayShiftDetails = it
+            dayShiftDetails = it
             updateUI()
             hideDialogLoading()
         }
@@ -77,7 +77,7 @@ class DayShiftDetailsActivity : BasePremiumProgramActivity<ActivityDayShiftDetai
             this.isCenterLabelEnabled = true
             this.isAnimationEnabled = true
             this.centerLabelFont = Typeface.DEFAULT_BOLD
-            this.centerLabelSize = Dimension.PX(80f)
+            this.centerLabelSize = Dimension.PX(70f)
             this.centerLabelColor = ContextCompat.getColor(context, R.color.outer_space)
         }
     }
