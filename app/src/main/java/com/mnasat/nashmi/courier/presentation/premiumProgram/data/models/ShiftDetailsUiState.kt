@@ -38,6 +38,4 @@ class DayUiState(
         }
     }
 
-    fun getCustomDate() = day?.indexOfFirst { it == 'T' }?.let { day?.substring(0, it) }
-
 }
