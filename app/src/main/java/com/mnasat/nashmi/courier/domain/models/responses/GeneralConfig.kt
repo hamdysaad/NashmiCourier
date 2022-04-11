@@ -66,6 +66,8 @@ class GeneralConfig {
     @SerializedName(alternate = ["foodRestriction"], value = "FoodRestriction")
     var foodRestriction: Boolean? = false
 
+    @SerializedName(alternate = ["ShowDonationSection"], value = "showDonationSection")
+    var showDonationSection: Boolean? = false
 
     @SerializedName(alternate = ["editDocuments"], value = "EditDocuments")
     var editDocuments: Boolean? = false

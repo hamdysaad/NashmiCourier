@@ -6,6 +6,10 @@ data class ShowUserConfirmedModel(
         var buyerId: String? = ""
 )
 
+data class DeclineOrderModel(
+        var orderId: String? = "",
+)
+
 data class ShowPartnerConfirmedModel(
         var orderId: String? = "",
         var orderNumber: String? = "",

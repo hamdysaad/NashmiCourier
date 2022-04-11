@@ -11,6 +11,7 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShift
 import com.mnasat.nashmi.courier.visible
 
 class AssigningFragment : AcceptOrderFragment() {
+
     private var oneToOneCount: Int = 0
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -29,7 +30,6 @@ class AssigningFragment : AcceptOrderFragment() {
 
     override fun navigateToOrderProcess(orderId: String?) {
         super.navigateToOrderProcess(orderId)
-        RunningShiftSingle.getActiveShifts()
         requireActivity().finish()
         NewOrderProcessActivity.start(requireContext(), orderId)
     }
@@ -39,12 +39,11 @@ class AssigningFragment : AcceptOrderFragment() {
         super.acceptOrder()
     }
 
-    override fun dismissOrderView() {
+    override fun onOrderDismissed() {
         AssigningSound.stop(orderId)
         AssigningSingle.rejectOrder(orderId)
-        RunningShiftSingle.getActiveShifts(
-            AssigningSingle.getOrder(orderId)?.counter?.counterLD?.value?.plus(2)?.toLong() ?: 0L
-        )
+        AssigningLog.str("order dismissed")
+        RunningShiftSingle.refreshActiveShifts()
         requireActivity().finish()
     }
 

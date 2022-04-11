@@ -234,7 +234,12 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     }
 
     private fun callActivePremiumShifts() {
-        RunningShiftSingle.getActiveShifts()
+        AssigningSingle.initObservers()
+        RunningShiftSingle.apply {
+            getActiveShifts {
+                scheduleNextShift()
+            }
+        }
     }
 
     override fun onStart() {
@@ -463,10 +468,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
         //general config
         lifecycleScope.launch {
-            while (true) {
-                homeViewModel.getGeneralConfiguration()
-                delay(GENERAL_CONFIG_TIME)
-            }
+            homeViewModel.getGeneralConfiguration()
         }
 
         homeViewModel.getGeneralConfigLiveData.observe(this, Observer {
@@ -568,7 +570,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             ex.printStackTrace()
         }
     }
-
 
 
     private fun registerShowDialogRating(b: Boolean) {
