@@ -106,7 +106,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
                 }
 
                 sendNotification(context, remoteMessage, false)
-//                SoundUtils.playNewOrder()
+                SoundUtils.playNewOrder()
                 //  NotificationPrefs.setNotificationType(NotificationType.NEW_ORDER)
                 NewOrder(remoteMessage)
             } catch (e: Exception) {

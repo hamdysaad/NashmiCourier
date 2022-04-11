@@ -61,6 +61,11 @@
     <string name="personal_profile">Profile</string>
     <string name="accept">Accept</string>
     <string name="reject">Reject</string>
+    <string name="complete_shift">Complete</string>
+    <string name="reject_shift">Reject</string>
+    <string name="cancel_shift">Cancel</string>
+    <string name="timeout_shift">Time Out</string>
+    <string name="total_actual_amount">Total Actual Amount</string>
     <string name="from">From</string>
     <string name="to">To</string>
     <string name="order_number">Order number</string>
@@ -629,6 +634,8 @@ Ask the customer to confirm receiving the order</string>
     <string name="city_2">City</string>
     <string name="start_day">Start Day</string>
     <string name="end_day">End Day</string>
+    <string name="in_zone">In Zone</string>
+    <string name="warning_out_of_zone">Warning! Out of  Zone</string>
     <string name="active_2">Active</string>
     <string name="shift_info_content_1">The price for each shift hour is different.</string>
     <string name="shift_info_content_2">The conditions to get the full guarantee amount.</string>
@@ -638,5 +645,14 @@ Ask the customer to confirm receiving the order</string>
     <string name="shift_info_content_6">All percentage numbers got from general function configuration</string>
     <string name="shift_info_content_7">Shift Info will be shown in case of <b>pending &amp; approved</b> requests only.</string>
     <string name="courierDonationSchemaCallback" translatable="false">courierdonationschema</string>
+    <string name="number_of_hours">Number of hours</string>
+    <string name="details_word">Details</string>
+    <string name="shift_days">Shift days</string>
+    <string name="date_applying">Date Applying</string>
+    <string name="day_word">Day</string>
+    <string name="_d">d</string>
+    <string name="amount">Amount</string>
+    <string name="shift">Shift</string>
+    <string name="suspended_shift">Suspend</string>
 </resources>
 

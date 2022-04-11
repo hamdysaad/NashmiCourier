@@ -39,10 +39,8 @@ class UpdateDriverLocationSingle(
     fun requestLocationUpdate(activity: AppBaseActivity<*>) {
         CoroutineScope(Dispatchers.IO).launch {
             while (true) {
-                delay(10L * 1000)
-                activity.getLocationBuilder()?.addOnPermissionDeny {
-                    requestLocationUpdate(activity)
-                }?.addOnSuccess {
+                delay(30L * 1000)
+                activity.getLocationBuilder()?.addOnSuccess {
                     onDriverLocationChange(it)
                 }?.getCurrentLocation()
             }

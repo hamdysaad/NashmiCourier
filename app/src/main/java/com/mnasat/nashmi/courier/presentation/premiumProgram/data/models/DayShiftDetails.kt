@@ -1,0 +1,45 @@
+package com.mnasat.nashmi.courier.presentation.premiumProgram.data.models
+
+import android.content.Context
+import androidx.core.content.ContextCompat
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.presentation.utiles.roundDecimal
+import kotlin.math.roundToInt
+import kotlin.time.times
+
+data class DayShiftDetails(
+    val acceptOrder: Int = 0,
+    val actualAmount: Double? = 0.0,
+    val cancelOrder: Int = 0,
+    val declinedOrder: Int = 0,
+    val endDate: String? = "",
+    val shiftHours: Int = 0,
+    val startDate: String? = "",
+    val timeFrom: String? = "",
+    val timeOutOrder: Int = 0,
+    val timeTo: String? = "",
+    val totalAmount: Double? = 0.0,
+    val totalOrder: Int = 0
+) {
+    fun amountStr() = actualAmount.toString()
+    fun rejectedStr() = declinedOrder.toString()
+    fun canceledStr() = cancelOrder.toString()
+    fun timeOutStr() = timeOutOrder.toString()
+    fun completedStr() = "${acceptOrder}/${totalOrder}"
+
+    fun getAcceptRatio(): Float {
+        if (totalOrder == 0)
+            return 1f
+        return (acceptOrder.toFloat() / totalOrder.toFloat())
+    }
+
+    fun getMissedRatio() = 1f - getAcceptRatio()
+    fun getPercentageRatio(): String {
+        return getAcceptRatio().toDouble().times(100).roundToInt().toString().plus("%   ")
+    }
+
+    fun getMissedColor(context: Context) = ContextCompat.getColor(context, R.color.white_smoke)
+    fun getAcceptColor(context: Context) =
+        ContextCompat.getColor(context, R.color.outrageous_orange)
+
+}

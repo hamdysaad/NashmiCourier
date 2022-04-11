@@ -190,6 +190,11 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
         runningOrderViewModel.setSelectedPosition(position)
     }
 
+    fun navigateToMap() {
+        binding.tabLayout.getTabAt(2)?.select()
+    }
+
+
     override fun createToolbarView(): View {
         return MainToolbarBinding.inflate(layoutInflater).let {
             initToolbar(it)
@@ -307,7 +312,14 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
     override val layoutRes: Int
         get() = R.layout.fragment_main
 
-    override fun initUI(savedInstanceState: Bundle?) {}
+    override fun initUI(savedInstanceState: Bundle?) {
+        instance = this
+    }
 
-
+    companion object {
+        private var instance: MainFragment? = null
+        fun getInstance(): MainFragment? {
+            return instance
+        }
+    }
 }

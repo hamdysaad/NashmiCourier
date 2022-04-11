@@ -59,6 +59,12 @@
         tools:replace="android:allowBackup,android:label"
         tools:targetApi="n">
         <activity
+            android:name=".presentation.premiumProgram.activity.ShiftDetailsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".presentation.premiumProgram.activity.DayShiftDetailsActivity"
+            android:exported="false" />
+        <activity
             android:name=".clean.presentation.chat.CourierOpenPhotoViewActivity"
             android:exported="false" />
 

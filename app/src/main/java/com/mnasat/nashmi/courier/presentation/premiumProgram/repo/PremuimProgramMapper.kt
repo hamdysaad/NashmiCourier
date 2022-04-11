@@ -45,6 +45,8 @@ fun PremiumShift.toUIState(): PremiumShiftUIState {
     uiState.startDate = this.startDate
     uiState.endDate = this.endDate
     uiState.mapImage = this.mapImage
+    uiState.numberOfDay = this.numberOfDay
+    uiState.codeDriverShift = this.codeDriverShift
     return uiState
 }
 
@@ -61,6 +63,7 @@ fun RunningShift.toPremiumProgressUiState(): PremiumProgressUiState {
     uiState.guaranteeDays = guaranteeDays
     uiState.shfitHour = shfitHour
     uiState.percentageAcceptedOrder = percentageAcceptedOrder
+    uiState.guaranteeAmount = guaranteeAmount
 
     return uiState
 }

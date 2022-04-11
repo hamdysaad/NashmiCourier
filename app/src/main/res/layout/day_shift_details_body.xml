@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="activity"
+            type="com.mnasat.nashmi.courier.presentation.premiumProgram.activity.DayShiftDetailsActivity" />
+
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_sharmork_light_10"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="5dp"
+            android:text="@{activity.request.getDateName()}"
+            android:textColor="@color/outer_space"
+            android:textSize="17sp"
+            tools:ignore="HardcodedText"
+            tools:text="01March, 2022" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/white_cornered_bottom_bg"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="30dp">
+
+
+            <ir.mahozad.android.PieChart
+                android:id="@+id/pieChart"
+                android:layout_width="200dp"
+                android:layout_height="200dp" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@{activity.dayShiftDetails.completedStr()}"
+                    android:textColor="@color/outrageous_orange"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    tools:ignore="HardcodedText"
+                    tools:text="10/20" />
+
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/complete_shift"
+                    android:textColor="@color/outrageous_orange"
+                    android:textSize="16sp"
+                    android:textStyle="normal"
+                    tools:ignore="HardcodedText"
+                    tools:text="@string/completed" />
+
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</layout>
