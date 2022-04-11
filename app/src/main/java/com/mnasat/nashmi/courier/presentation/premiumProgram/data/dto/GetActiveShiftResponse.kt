@@ -25,7 +25,9 @@ data class GetActiveShiftResponse(
                 zoneId = 3,
                 totalAcceptedOrder = 3,
                 currentRunningDay = 2,
-                guaranteeDays = 2
+                guaranteeDays = 2,
+                guaranteeAmount = 50.0,
+
             )
         )
 
