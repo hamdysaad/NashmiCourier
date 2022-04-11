@@ -118,16 +118,6 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(), Transac
             displayAllTransactionHistory()
         })
 
-//        requireActivity().onBackPressedDispatcher.addCallback(this, onBackPressed = {
-//            if (sliding_layout.panelState == SlidingUpPanelLayout.PanelState.EXPANDED) {
-//                sliding_layout.panelState = SlidingUpPanelLayout.PanelState.COLLAPSED
-//                return@addCallback
-//            }
-//            (activity as MainActivity).navController.popBackStack()
-//            (activity as MainActivity).navController.navigate(R.id.mainFragment)
-//        })
-
-
         sliding_layout.addPanelSlideListener(object : SlidingUpPanelLayout.PanelSlideListener {
             override fun onPanelSlide(panel: View?, slideOffset: Float) {}
 
