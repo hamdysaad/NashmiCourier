@@ -235,11 +235,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
     private fun callActivePremiumShifts() {
         AssigningSingle.initObservers()
-        RunningShiftSingle.apply {
-            getActiveShifts {
-                scheduleNextShift()
-            }
-        }
+        RunningShiftSingle.loadActiveShifts()
     }
 
     override fun onStart() {
@@ -822,25 +818,33 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     }
 
     fun showDialogRating(order: OrderModel?) {
-        order?.run {
-            RateOrderBottomSheetFragment.show(
-                supportFragmentManager,
-                true,
-                UnratedOrderModel(
-                    orderId = id ?: "",
-                    orderNumber = orderNumber ?: "",
-                    orderType = OrderType.Type.fromType(orderType ?: 0) ?: OrderType.Type.FOOD,
-                    raterUserType = UserType.DRIVER,
-                    user = UnratedOrderModel.User(
-                        id = buyerInfo?.id ?: "",
-                        name = buyerInfo?.fullName ?: "",
-                        userType = UserType.USER,
+
+        try {
+            order?.run {
+                supportFragmentManager.executePendingTransactions()
+                RateOrderBottomSheetFragment.show(
+                    supportFragmentManager,
+                    true,
+                    UnratedOrderModel(
+                        orderId = id ?: "",
+                        orderNumber = orderNumber ?: "",
+                        orderType = OrderType.Type.fromType(orderType ?: 0) ?: OrderType.Type.FOOD,
                         raterUserType = UserType.DRIVER,
-                        image = buyerInfo?.profilePictureUrl
+                        user = UnratedOrderModel.User(
+                            id = buyerInfo?.id ?: "",
+                            name = buyerInfo?.fullName ?: "",
+                            userType = UserType.USER,
+                            raterUserType = UserType.DRIVER,
+                            image = buyerInfo?.profilePictureUrl
+                        )
                     )
                 )
-            )
+            }
+
+        }catch (ex :  Exception){
+            ex.printStackTrace()
         }
+
     }
 
     fun navigateToChat(order: RunningOrdersResponse) {

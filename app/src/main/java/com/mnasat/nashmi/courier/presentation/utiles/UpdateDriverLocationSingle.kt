@@ -77,7 +77,7 @@ class UpdateDriverLocationSingle(
         RunningShiftSingle.polygonLD.value?.let { polygon ->
             location?.toShgardiLatLng()?.let { currentLocation ->
                 requestParam.isInBoundingGeofencing = PolygonFactory.getPolygonInstance(context)
-                    .containsLocation(currentLocation, polygon, false)
+                    .containsLocation(currentLocation, polygon.getPoints(), false)
             }
         }
 

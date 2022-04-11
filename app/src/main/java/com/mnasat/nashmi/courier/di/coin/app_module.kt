@@ -31,11 +31,11 @@ fun getCourierAppModule(appBase: AppBase): Module {
 
         single {
             LimitApiInterceptor(
-                    arrayOf(
-                            LimitModel(NEW_RUNNING_ORDERS, 10, 20 * 1000),
-                            LimitModel("ordering/api/1/Orders/Driver/State", 30, 60 * 1000),
-                            LimitModel(ORDER_QUEUE, 5, 10 * 1000)
-                    )
+                arrayOf(
+                    LimitModel(NEW_RUNNING_ORDERS, 10, 20 * 1000L),
+                    LimitModel("ordering/api/1/Orders/Driver/State", 30, 60 * 1000L),
+                    LimitModel(ORDER_QUEUE, 5, 10 * 1000L)
+                )
             )
         }
 
@@ -43,7 +43,7 @@ fun getCourierAppModule(appBase: AppBase): Module {
         //SignalRService
         single { appBase.getCourierSocket() }
 
-        single { CourierSuspendEventSingle(get(),get()) }
+        single { CourierSuspendEventSingle(get(), get()) }
         single { MyCustomNotificationHandler() }
 
         //EventLiveDataSingle

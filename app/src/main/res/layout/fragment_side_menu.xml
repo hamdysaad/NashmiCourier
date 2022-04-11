@@ -157,7 +157,6 @@
 
         <androidx.fragment.app.FragmentContainerView
             android:id="@+id/donation_container"
-            android:name="com.mnasat.nashmi.courier.presentation.side_menu.donation.DonationBarFragment"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:visibility="gone"

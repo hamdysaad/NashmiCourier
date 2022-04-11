@@ -59,6 +59,10 @@
         tools:replace="android:allowBackup,android:label"
         tools:targetApi="n">
         <activity
+            android:name=".clean.presentation.chat.CourierOpenPhotoViewActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".presentation.assigning.AssigningActivity"
             android:exported="false" />
         <activity

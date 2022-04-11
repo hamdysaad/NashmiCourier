@@ -26,7 +26,6 @@ open class CourierAppAPIConfig(
     override fun addRetrofitConfig(retrofitBuilder: Retrofit.Builder) {
         super.addRetrofitConfig(retrofitBuilder)
         retrofitBuilder.addCallAdapterFactory(RxJava2CallAdapterFactory.create())
-
     }
 
     override fun  getApiService(): Class<ApiServices> {

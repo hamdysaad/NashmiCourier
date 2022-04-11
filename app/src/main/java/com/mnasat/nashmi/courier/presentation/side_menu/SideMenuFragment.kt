@@ -34,6 +34,7 @@ import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetCon
 import com.mnasat.nashmi.courier.presentation.premiumProgram.activity.AllShiftsPremiumActivity
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
+import com.mnasat.nashmi.courier.presentation.side_menu.donation.DonationBarFragment
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.coroutines.delay
@@ -58,7 +59,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
     //change lang
     private val settingViewModel: SettingViewModel by viewModel()
-    private val homeViewModel: HomeViewModel by viewModel()
+    private val homeViewModel: HomeViewModel by sharedViewModel()
 
     //premium shifts
     private val premiumProgramVM: PremiumProgramVM by viewModel()
@@ -84,18 +85,17 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
     }
 
     private fun initDonationVisibility() {
-        lifecycleScope.launch {
-            homeViewModel.getGeneralConfiguration()
-        }
         homeViewModel.getGeneralConfigLiveData.observe(this, Observer {
-            handleDonationSection(it.response?.showDonationSection ?: false)
+            handleDonationSection(it.response?.showDonationSectionForCourier ?: false)
         })
-
     }
 
     private fun handleDonationSection(show: Boolean) {
-        if (show)
+        if (show) {
             binding.donationContainer.visibility = View.VISIBLE
+            val id =  binding.donationContainer.id
+            replaceFragment(DonationBarFragment() , id , false)
+        }
     }
 
     private fun setReviewsConfigurations() {
