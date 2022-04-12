@@ -7,11 +7,11 @@ import java.io.Serializable
 class DayData : Serializable {
     @SerializedName("description")
     @Expose
-    var description: String? = null
+    var description: String = ""
 
     @SerializedName("amount")
     @Expose
-    var amount: Double? = null
+    var amount: Double = 0.0
 
     @SerializedName("orderId")
     @Expose
@@ -23,18 +23,18 @@ class DayData : Serializable {
 
     @SerializedName("createdAt")
     @Expose
-    var createdAt: String? = null
+    var createdAt: String = ""
 
     @SerializedName("transactionType")
     @Expose
-    var transactionType: String? = null
+    var transactionType: String = ""
 
     @SerializedName("transactionTypeId")
     @Expose
-    var transactionTypeId: Int? = null
+    var transactionTypeId: Int = 0
 
     @SerializedName("transactionNumber")
     @Expose
-    var transactionNumber: Any? = null
+    var transactionNumber: String = ""
 
 }

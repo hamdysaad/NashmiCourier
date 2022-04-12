@@ -19,8 +19,8 @@ data class TransactionDayItem(
 ) : Serializable
 
 data class TransactionMonthItem(
-        var monthName: String = "July,",
-        var yearName: String = "2019"
+    var monthName: String = "July,",
+    var yearName: String = "2019"
 ) : Serializable
 
 object TransactionItemType {
