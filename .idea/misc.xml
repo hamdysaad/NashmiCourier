@@ -30,6 +30,11 @@
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/item_premium_program.xml" value="0.15" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/item_reward_segment.xml" value="0.4" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/main_reward_item.xml" value="0.2421875" />
+        <entry key="..\:/workspace/Nashmi-courier-android/BaseStructure/src/main/res/drawable/ic_auth_pp_avatar.xml" value="0.1945" />
+        <entry key="..\:/workspace/Nashmi-courier-android/app/src/main/res/drawable/claim_error.xml" value="0.1535" />
+        <entry key="..\:/workspace/Nashmi-courier-android/app/src/main/res/drawable/ic_success.xml" value="0.1355" />
+        <entry key="..\:/workspace/Nashmi-courier-android/app/src/main/res/layout/fragment_edit_documents.xml" value="0.2159042325780248" />
+        <entry key="..\:/workspace/Nashmi-courier-android/app/src/main/res/layout/fragment_personal_profile_new.xml" value="0.264" />
         <entry key="app/src/main/res/drawable/arrow_down_2.xml" value="0.1535" />
         <entry key="app/src/main/res/drawable/bg_border_rounded.xml" value="0.1535" />
         <entry key="app/src/main/res/drawable/bg_isabelline_orange_10.xml" value="0.1845" />

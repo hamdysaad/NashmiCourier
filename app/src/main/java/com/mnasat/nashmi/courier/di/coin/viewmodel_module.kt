@@ -9,6 +9,7 @@ import com.mnasat.nashmi.courier.presentation.addbankaccount.BankAccountViewMode
 import com.mnasat.nashmi.courier.presentation.authentications.AuthViewModel
 import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginViewModel
 import com.mnasat.nashmi.courier.presentation.completeprofile.CourierCompleteProfileViewModel
+import com.mnasat.nashmi.courier.presentation.courierprofile.CourierProfileViewModel
 import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
 import com.mnasat.nashmi.courier.presentation.currency.CurrencyViewModel
 import com.mnasat.nashmi.courier.presentation.customerProfile.RateViewModel
@@ -58,7 +59,8 @@ val viewModelModule = module {
     viewModel { BankAccountViewModel(get()) }
     viewModel { MapOrderDetailsViewModel(get(), get(), get(), get()) }
     viewModel { InvoiceOrderViewModel(get()) }
-    viewModel { ProfileViewModel(get(), get(), get(),get()) }
+    viewModel { ProfileViewModel(get(), get()) }
+    viewModel { CourierProfileViewModel(get()) }
     viewModel { CourierCompleteProfileViewModel(get()) }
     viewModel { CourierLoginViewModel(get(), get()) }
     viewModel { SettingViewModel(get()) }

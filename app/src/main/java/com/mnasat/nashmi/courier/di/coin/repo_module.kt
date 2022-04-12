@@ -1,11 +1,14 @@
 package com.mnasat.nashmi.courier.di.coin
 
 
+import base.shgardi.basestructure.app_base.koin.io
 import com.mnasat.nashmi.courier.clean.data.repositories.OrderProcessRepoImpl
 import com.mnasat.nashmi.courier.data.orders.OrdersRepository
 import com.mnasat.nashmi.courier.data.orders.OrdersRepositoryImpl
 import com.mnasat.nashmi.courier.data.remote.repositries.CourierProfileDataRepository
 import com.mnasat.nashmi.courier.data.remote.repositries.OrdersDataRepository
+import com.mnasat.nashmi.courier.data.repositories.profile.CourierProfileRelatedRepository
+import com.mnasat.nashmi.courier.data.repositories.profile.CourierProfileRelatedRepositoryImpl
 import com.mnasat.nashmi.courier.data.repositries.FinanceDataRepository
 import com.mnasat.nashmi.courier.data.source.repositries.*
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.CourierUpdateProfileRepo
@@ -29,7 +32,6 @@ val repoModule = module {
     single { SplashScreenRepository() }
     single { OrderRepo(get(), get(), get()) }
     single { InvoiceOrderRepo(get(), get()) }
-    single { NewPersonalProfileRepo() }
     single { CourierCompleteProfileRepo(get(), get(), get(), get(), get(), get()) }
     single { CourierLoginRepo(get(), get(), get(), get(), get()) }
     single { CourierUpdateProfileRepo(get(), get(), get(), get(), get(), get()) }
@@ -49,5 +51,5 @@ val repoModule = module {
     }
 
     single<com.mnasat.nashmi.courier.data.repositories.orders.OrdersRepository> { com.mnasat.nashmi.courier.data.repositories.orders.OrdersRepositoryImpl(get(),Dispatchers.IO) }
-
+    single<CourierProfileRelatedRepository> { CourierProfileRelatedRepositoryImpl(get(),io()) }
 }

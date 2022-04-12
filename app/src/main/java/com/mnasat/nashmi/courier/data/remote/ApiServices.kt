@@ -217,7 +217,7 @@ interface ApiServices {
     fun getNewRunningOrdersAsync(): Deferred<Response<GetRunningOrdersResponse>>
 
     @GET(ApiUrlsConstants.DRIVER_AREA_CITY)
-    fun getDriverAreaCity(): LiveData<ApiResponse<DriverAreaCityResponse?>>
+    suspend fun getDriverAreaCity(): DriverAreaCityResponse
 
     @GET(base.shgardi.basestructure.app_base.data.ApiUrls.REGIONS)
     fun getFinalRegions(): LiveData<ApiResponse<FinalRegionsResponse?>>

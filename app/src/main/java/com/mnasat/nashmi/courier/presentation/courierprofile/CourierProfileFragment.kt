@@ -1,111 +1,98 @@
 package com.mnasat.nashmi.courier.presentation.courierprofile
 
 
-import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.lifecycle.Observer
-import base.shgardi.basestructure.app_base.toolbar.BackToolbarFragment
-import base.shgardi.basestructure.base.BaseFragment
-import base.shgardi.basestructure.base.authentication.ProfilePref
-import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.image_url.imageIdentityURL
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import base.shgardi.basestructure.presentation.verificationemail.verifyemail.VerifyEmailActivity
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentPersonalProfileNewBinding
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.authentications.ChangePasswordActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment
-import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 import com.mnasat.nashmi.courier.presentation.utiles.setAppViewDirection
-import com.mnasat.nashmi.courier.presentation.utiles.setImage
 import com.mnasat.nashmi.courier.sms_login.final_change_phone.FinalChangePhoneActivity
-import org.koin.android.ext.android.inject
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.distinctUntilChangedBy
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 
-class CourierProfileFragment : CourierBaseBackFragment<FragmentPersonalProfileNewBinding>() {
+class CourierProfileFragment : CourierBaseBackFragment<FragmentPersonalProfileNewBinding>(),
+    CourierProfileInterface {
 
 
-    val profilePref by inject<ProfilePref>()
-
-    val viewModel by viewModel<ProfileViewModel>()
+    val viewModel by viewModel<CourierProfileViewModel>()
 
     override val layoutRes: Int
         get() = R.layout.fragment_personal_profile_new
 
     override fun initUI(savedInstanceState: Bundle?) {
+        observeUiState()
 
         binding.root.layoutDirection = setAppViewDirection()
 
-        binding.courierProfileFragment = this@CourierProfileFragment
-        binding.profilePref = this@CourierProfileFragment.profilePref
-        binding.lifecycleOwner = this@CourierProfileFragment.viewLifecycleOwner
-        bindViews()
-
-        binding.containerPhoneProfile.setOnClickListener {
-            startActivity(Intent(requireActivity(), FinalChangePhoneActivity::class.java))
-        }
-        binding.containerPasswordProfile.setOnClickListener {
-            startActivity(Intent(requireActivity(), ChangePasswordActivity::class.java))
-        }
-        /*binding.imageCloseScreen.setOnClickListener {
-            requireActivity().onBackPressed()
-        }*/
-
-        viewModel.getDriverCityArea().observe(viewLifecycleOwner, Observer {
-            hideDialogLoading()
-            when (it.status) {
-                Status.SUCCESS -> {
-                    binding.tvAddress.text =
-                        "${getString(R.string.ksa)}, ${it.data?.driverAreaCity?.city}, ${it.data?.driverAreaCity?.area}"
-                }
-                Status.LOADING -> {
-                    showDialogLoading()
-                }
-                else -> {
-                }
-            }
-        })
-
-
-        binding.cardImagesValid.setOnClickListener {
-            MainActivity.instance?.navController?.navigate(R.id.editDocumentsFragment)
-        }
-
-
+        binding.lifecycleOwner = viewLifecycleOwner
+        binding.viewInterface = this
     }
 
-    private fun bindViews() {
-        val user = profilePref.getUserInfo()
-        binding.user = user
-
-        binding.etFullName.text = user.name
-        binding.etEmail.text = user.email
-        binding.tvIdNumber.text = user.nationalId
-        binding.tvLicenceNo.text = user.licenseNumber
-        binding.tvGenderType.text = user.gender?.let { getTranslatedGender(it) }
-        setImage(imageIdentityURL + user.profilePictureUrl, binding.ivProfilePicture, requireContext())
-
-        binding.tvPhoneNumberChange.text = user.phoneNumber
+    override fun onEditPhoneNumberClicked() {
+        startActivity(Intent(requireActivity(), FinalChangePhoneActivity::class.java))
     }
 
-    val startForResult =
-        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-            if (it.resultCode == Activity.RESULT_OK) {
-                bindViews()
+    override fun onEditPasswordClicked() {
+        startActivity(Intent(requireActivity(), ChangePasswordActivity::class.java))
+    }
+
+    override fun onEditDocumentClicked() {
+        MainActivity.instance?.navController?.navigate(R.id.editDocumentsFragment)
+    }
+
+    override fun onEditEmailClicked() {
+        VerifyEmailActivity.start(requireContext())
+    }
+
+    private fun observeUiState() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.state.map { it.isLoading }.distinctUntilChanged().collectLatest {
+                    if (it) showDialogLoading()
+                    else hideDialogLoading()
+                }
             }
         }
 
-    private fun getTranslatedGender(gender: String): String {
-        return if (getAppLanguage().contains("ar")) {
-            if (gender.equals("male", true))
-                "ذكر"
-            else
-                "أنثي"
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.state.collectLatest {
+                    binding.user = it.user
+                    val areaInfoStr = "${getString(R.string.ksa)}, ${it.area.city}, ${it.area.area}"
+                    binding.tvAddress.text = areaInfoStr
+                }
+            }
+        }
 
-        } else
-            gender
+
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.state.distinctUntilChangedBy { it.isError }.collectLatest {
+                    if (it.isError) {
+                        it.errorMessage?.let { msg -> toast(msg) }
+                            ?: toast(getString(it.errorId))
+                    }
+                }
+            }
+        }
+
+    }
+
+    override fun onStart() {
+        super.onStart()
+        viewModel.refreshUserProfile()
     }
 
 
