@@ -1,21 +1,25 @@
 package com.mnasat.nashmi.courier.presentation.premiumProgram.single
 
 import androidx.lifecycle.MutableLiveData
-import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Polygon
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
-import kotlinx.coroutines.*
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import org.koin.core.KoinComponent
 import org.koin.core.inject
 
 object RunningShiftSingle : KoinComponent {
-    private const val BEFORE_START_SHIFT_MINUTES = 10
+
     val runningShiftLD = MutableLiveData<RunningShift?>()
-    val polygonLD = MutableLiveData<List<ShgardiLatLng>>()
-    var allActiveShifts: List<RunningShift> = emptyList()
+    val polygonLD = MutableLiveData<Polygon>()
+    private const val BEFORE_START_SHIFT_MINUTES = 10
+    private var allActiveShifts: List<RunningShift> = emptyList()
     private val preferenceData by inject<RunningShiftDataSource>()
     private val premiumProgramVM by inject<PremiumProgramVM>()
     private val courierSignalRService by inject<CourierSignalRService>()
@@ -24,7 +28,14 @@ object RunningShiftSingle : KoinComponent {
         addSocketObservers()
     }
 
-    fun getActiveShifts(delay: Long? = 0, onSuccess: (() -> Unit)? = null) {
+    fun loadActiveShifts() {
+        getActiveShifts {
+            scheduleNextShift()
+            getZoneDetails()
+        }
+    }
+
+    private fun getActiveShifts(delay: Long? = 0, onSuccess: (() -> Unit)? = null) {
         CoroutineScope(Dispatchers.IO).launch {
             delay(delay?.times(1000) ?: 0)
             premiumProgramVM.getActiveShift { activeShifts ->
@@ -34,6 +45,10 @@ object RunningShiftSingle : KoinComponent {
                 onSuccess?.invoke()
             }
         }
+    }
+
+    private fun getZoneDetails() {
+        premiumProgramVM.getZoneDetails()
     }
 
     private fun saveNextShift() {
@@ -60,10 +75,10 @@ object RunningShiftSingle : KoinComponent {
         getActiveShifts(1)
     }
 
-    fun scheduleNextShift() {
+    private fun scheduleNextShift() {
         getNextShift()?.let {
-            ShiftNotificationWorker.schedule((it.getRemainingMinutesToShiftStarting() - BEFORE_START_SHIFT_MINUTES) * 60 * 1000)
-            ShiftStartWorker.schedule(it.getRemainingMinutesToShiftStarting() * 60 * 1000)
+            ShiftNotificationWorker.schedule((it.getRemainingMinutesToShiftStart() - BEFORE_START_SHIFT_MINUTES) * 60 * 1000)
+            ShiftStartWorker.schedule(it.getRemainingMinutesToShiftStart() * 60 * 1000)
         }
     }
 

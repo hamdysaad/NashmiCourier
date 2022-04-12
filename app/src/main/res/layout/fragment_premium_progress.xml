@@ -50,16 +50,20 @@
 
                 <TextView
                     android:id="@+id/tvCity"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_1sdp"
+                    android:layout_marginEnd="@dimen/_6sdp"
                     android:background="@drawable/rounded_bg_seashell"
+                    android:ellipsize="end"
+                    android:maxLines="1"
                     android:text="@{premiumProgress.getZoneString}"
                     android:textColor="@color/trolley_grey"
                     android:textSize="@dimen/_12sdp"
+                    app:layout_constraintEnd_toStartOf="@id/tvTimeShift"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/premiumText"
-                    tools:text="Sharkia, Dammam" />
+                    tools:text="Sharkia, Dammam,ajknajknajknacascascsaasnasa" />
 
                 <TextView
                     android:id="@+id/tvTimer"
@@ -81,6 +85,7 @@
                     android:textColor="@color/trolley_grey"
                     android:textSize="@dimen/_12sdp"
                     app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/tvCity"
                     app:layout_constraintTop_toTopOf="@id/tvCity"
                     tools:text="05:00PM - 09:00PM" />
 
