@@ -49,6 +49,8 @@ data class GuaranteeConfigurationItem(
 
     fun getUiStr() = "- ".plus(name?.getLocalizedName())
 
+    fun getDescUiStr() = "- ".plus(description?.getLocalizedName())
+
     //todo uncomment when deployment
     fun isMeetRequired(): Boolean? {
 //        var isMeetRequired = true
