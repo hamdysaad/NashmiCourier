@@ -6,11 +6,11 @@ import android.os.Bundle
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import base.shgardi.basestructure.presentation.verificationemail.verifyemail.VerifyEmailActivity
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentPersonalProfileNewBinding
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.authentications.ChangePasswordActivity
+import com.mnasat.nashmi.courier.presentation.authentications.verifyemail.CourierVerifyEmailActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment
 import com.mnasat.nashmi.courier.presentation.utiles.setAppViewDirection
 import com.mnasat.nashmi.courier.sms_login.final_change_phone.FinalChangePhoneActivity
@@ -52,8 +52,9 @@ class CourierProfileFragment : CourierBaseBackFragment<FragmentPersonalProfileNe
         MainActivity.instance?.navController?.navigate(R.id.editDocumentsFragment)
     }
 
-    override fun onEditEmailClicked() {
-        VerifyEmailActivity.start(requireContext())
+    override fun onEditEmailClicked(isEmailConfirmed: Boolean) {
+        if (!isEmailConfirmed)
+            CourierVerifyEmailActivity.start(requireContext())
     }
 
     private fun observeUiState() {

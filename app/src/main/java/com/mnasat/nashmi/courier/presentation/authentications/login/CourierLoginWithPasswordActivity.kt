@@ -6,6 +6,7 @@ import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.base.authentication.loginWithPassword.AbstractLoginWithPasswordActivity
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.authentications.forgetpassword.CourierVerifyForgetPassword
+import com.mnasat.nashmi.courier.presentation.authentications.verifyemail.CourierVerifyEmailActivity
 import com.mnasat.nashmi.courier.sms_login.StcForgetPasswordActivity
 
 open class CourierLoginWithPasswordActivity : AbstractLoginWithPasswordActivity() {
@@ -23,7 +24,11 @@ open class CourierLoginWithPasswordActivity : AbstractLoginWithPasswordActivity(
 
 
     override fun openMainActivity() {
-        MainActivity.start(this)
+        if (profilePref.getUserInfo().shouldShowVerifyEmailScreen) {
+            CourierVerifyEmailActivity.start(this, true)
+        } else {
+            MainActivity.start(this)
+        }
         finish()
     }
 
