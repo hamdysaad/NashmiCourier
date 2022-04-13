@@ -1,23 +1,22 @@
 package com.mnasat.nashmi.courier.presentation.authentications.verifyemail
 
 import android.content.Context
-import android.content.Intent
 import android.os.Bundle
-import base.shgardi.basestructure.presentation.verificationemail.verifyemail.VerifyEmailActivity
+import base.shgardi.basestructure.presentation.authentication.emailverification.VerifyEmailActivity
 import com.mnasat.nashmi.courier.presentation.MainActivity
 
 class CourierVerifyEmailActivity : VerifyEmailActivity() {
 
-    private var isComingFromHome = false
+    private var openHomeWhenClose = false
 
     override fun initUI(savedInstanceState: Bundle?) {
         super.initUI(savedInstanceState)
 
-        isComingFromHome = intent.getBooleanExtra(IS_COMING_FROM_HOME, false)
+        openHomeWhenClose = intent.getBooleanExtra(OPEN_HOME_WHEN_CLOSE, false)
     }
 
     override fun closeVerifyEmailActivity() {
-        if (isComingFromHome)
+        if (openHomeWhenClose)
             MainActivity.start(this)
 
         finish()
@@ -26,15 +25,20 @@ class CourierVerifyEmailActivity : VerifyEmailActivity() {
 
     companion object {
 
-        private const val IS_COMING_FROM_HOME = "isComingFromHome"
+        private const val OPEN_HOME_WHEN_CLOSE = "openHomeWhenClose"
 
-        fun start(context: Context, isComingFromHome: Boolean = false) {
+        fun start(
+            context: Context,
+            openHomeWhenClose: Boolean = false,
+            openOnEnterConfirmEmailScreen: Boolean = false
+        ) {
             context.startActivity(
-                Intent(
-                    context,
-                    CourierVerifyEmailActivity::class.java
+                startIntent(
+                    context = context,
+                    className = CourierVerifyEmailActivity::class.java,
+                    openOnEnterConfirmEmailScreen = openOnEnterConfirmEmailScreen
                 ).apply {
-                    putExtra(IS_COMING_FROM_HOME, isComingFromHome)
+                    putExtra(OPEN_HOME_WHEN_CLOSE, openHomeWhenClose)
                 }
             )
         }

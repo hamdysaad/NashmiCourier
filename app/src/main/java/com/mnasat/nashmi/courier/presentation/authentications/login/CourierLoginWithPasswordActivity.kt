@@ -25,7 +25,11 @@ open class CourierLoginWithPasswordActivity : AbstractLoginWithPasswordActivity(
 
     override fun openMainActivity() {
         if (profilePref.getUserInfo().shouldShowVerifyEmailScreen) {
-            CourierVerifyEmailActivity.start(this, true)
+            CourierVerifyEmailActivity.start(
+                context = this,
+                openHomeWhenClose = true,
+                openOnEnterConfirmEmailScreen = false
+            )
         } else {
             MainActivity.start(this)
         }
