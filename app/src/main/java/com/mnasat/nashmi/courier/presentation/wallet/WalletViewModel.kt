@@ -4,6 +4,7 @@ import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.paging.PagingData
 import base.shgardi.basestructure.data_layer.DataLayerError
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLayer
@@ -12,16 +13,29 @@ import com.mnasat.nashmi.courier.domain.models.requests.UserClaimRequest
 import com.mnasat.nashmi.courier.data.remote.ApiManager
 import com.mnasat.nashmi.courier.data.remote.APICallResult
 import com.mnasat.nashmi.courier.data.remote.toErrorMessage
+import com.mnasat.nashmi.courier.domain.finance.wallet.use_case.GetWalletTransactionsUseCase
 import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.domain.usecases.wallet.GetChargeWalletConfiguration
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import com.mnasat.nashmi.courier.presentation.utiles.TIMEOUT
+import com.mnasat.nashmi.courier.presentation.wallettransactions.ui_state.WalletTransactionsUiStateItem
 import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
 import retrofit2.Response
 
 class WalletViewModel(
-    val getChargeWalletConfiguration : GetChargeWalletConfiguration
-) : ViewModel() {
+    val getChargeWalletConfiguration: GetChargeWalletConfiguration,
+    private val walletUseCase: GetWalletTransactionsUseCase,
+
+    ) : ViewModel() {
+
+    val transactionsFlowState = MutableStateFlow<PagingData<WalletTransactionsUiStateItem>>(
+        PagingData.empty()
+    )
+    val recentTransactionsFlowState =
+        MutableStateFlow<Resource<MutableList<WalletTransactionsUiStateItem>>>(Resource.empty())
 
     companion object {
         var TAG = WalletViewModel::class.java.simpleName
@@ -33,21 +47,15 @@ class WalletViewModel(
     val errorMessage = MutableLiveData<String>()
 
     fun getTransactionHistory() {
-        CoroutineScope(Dispatchers.Main).launch() {
-            val response = withTimeout(TIMEOUT) { ApiManager().networkInterface.getTransactionHistoryAsync().await() }
+        walletUseCase.invoke(Dispatchers.IO).onEach {
+            transactionsFlowState.emit(it)
+        }.launchIn(viewModelScope)
+    }
 
-            if (!response.isSuccessful) {
-                errorMessage.postValue("No Wallet Found For This User")
-                return@launch
-            }
-
-            if (response.body()!!.transactionsList.isNullOrEmpty()) {
-                errorMessage.postValue(response.code().toString().plus(" No Transactions Found"))
-                return@launch
-            }
-
-            transactionHistoryResponse.postValue(response.body())
-        }
+    fun getRecentTransactionHistory() {
+        walletUseCase.getRecentTransactions(Dispatchers.IO).onEach {
+            recentTransactionsFlowState.emit(it)
+        }.launchIn(viewModelScope)
     }
 
 
@@ -64,12 +72,11 @@ class WalletViewModel(
                 else {
                     claimError.postValue(Parser.extractError(response.errorBody()?.string()))
                 }
-            }catch (ex : Exception){
+            } catch (ex: Exception) {
                 ex.printStackTrace()
             }
         }
     }
-
 
 
     internal val banksResponseError = MutableLiveData<Int>()
@@ -95,11 +102,11 @@ class WalletViewModel(
     }
 
 
-    fun getWalletConfigurations (): MutableLiveData<Resource<WalletConfigurationResponse>> {
+    fun getWalletConfigurations(): MutableLiveData<Resource<WalletConfigurationResponse>> {
         val chargeWalletLimitLiveData = MutableLiveData<Resource<WalletConfigurationResponse>>()
 
         chargeWalletLimitLiveData.postValue(Resource.loading(null))
-        object : CallDeferedDataLayer<GetWalletConfigurationResponse>(){
+        object : CallDeferedDataLayer<GetWalletConfigurationResponse>() {
             override fun fetchData(): Deferred<Response<GetWalletConfigurationResponse>> {
                 return getChargeWalletConfiguration.invoke()
             }

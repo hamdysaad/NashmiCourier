@@ -82,11 +82,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
         //premium shift
         if (remoteMessage.data["notificationType"] == NotificationType.PREMIUM_SHIFT) {
             sendNotification(context, remoteMessage, true)
-            RunningShiftSingle.apply {
-                getActiveShifts {
-                    scheduleNextShift()
-                }
-            }
+            RunningShiftSingle.loadActiveShifts()
             return
         }
 

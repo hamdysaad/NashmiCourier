@@ -27,6 +27,7 @@ import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.orderdetails.OrderDetailsViewModel
 import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.orders.orderprocess.OrderDetailsAdapter
+import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.wallet.chargewallet.CourierChargeWalletActivity
 import kotlinx.android.synthetic.main.accept_order_details.*
@@ -97,13 +98,13 @@ open class AcceptOrderFragment : BaseFragment() {
     }
 
     open fun onOrderDismissed() {
+        RunningShiftSingle.refreshActiveShifts()
         dismissOrderView()
     }
 
     private fun doDismissOrder() {
         courierSignalRService.invokeMethod(
-            event = DECLINE_ORDER
-            ,
+            event = DECLINE_ORDER,
             parameters = DeclineOrderModel(orderId),
             onSuccess = {
                 onOrderDismissed()
@@ -421,8 +422,12 @@ open class AcceptOrderFragment : BaseFragment() {
     }
 
     open fun dismissOrderView() {
-        if (isAdded.not()) return
-        findNavController().popBackStack()
+        try {
+            if (isAdded.not()) return
+            findNavController().popBackStack()
+        }catch (ex : Exception){
+            ex.printStackTrace()
+        }
     }
 
 

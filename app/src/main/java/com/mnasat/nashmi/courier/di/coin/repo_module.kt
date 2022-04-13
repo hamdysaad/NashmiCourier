@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.di.coin
 
 import base.shgardi.basestructure.app_base.koin.io
 import com.mnasat.nashmi.courier.clean.data.repositories.OrderProcessRepoImpl
+import com.mnasat.nashmi.courier.data.finance.wallet.repository.WalletRepositoryImpl
 import com.mnasat.nashmi.courier.data.orders.OrdersRepository
 import com.mnasat.nashmi.courier.data.orders.OrdersRepositoryImpl
 import com.mnasat.nashmi.courier.data.remote.repositries.CourierProfileDataRepository
@@ -11,6 +12,7 @@ import com.mnasat.nashmi.courier.data.repositories.profile.CourierProfileRelated
 import com.mnasat.nashmi.courier.data.repositories.profile.CourierProfileRelatedRepositoryImpl
 import com.mnasat.nashmi.courier.data.repositries.FinanceDataRepository
 import com.mnasat.nashmi.courier.data.source.repositries.*
+import com.mnasat.nashmi.courier.domain.finance.wallet.repository.WalletRepository
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.CourierUpdateProfileRepo
 import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.PremiumProgramRepo
 import kotlinx.coroutines.Dispatchers
@@ -51,5 +53,10 @@ val repoModule = module {
     }
 
     single<com.mnasat.nashmi.courier.data.repositories.orders.OrdersRepository> { com.mnasat.nashmi.courier.data.repositories.orders.OrdersRepositoryImpl(get(),Dispatchers.IO) }
+    //Finance
+    factory<WalletRepository> {
+        return@factory WalletRepositoryImpl(get())
+    }
+
     single<CourierProfileRelatedRepository> { CourierProfileRelatedRepositoryImpl(get(),io()) }
 }

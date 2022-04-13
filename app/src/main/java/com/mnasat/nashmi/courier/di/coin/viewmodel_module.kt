@@ -41,7 +41,7 @@ import org.koin.dsl.module
 val viewModelModule = module {
 
     viewModel { SupportSocketViewModel(get()) }
-    viewModel { WalletViewModel(get()) }
+    viewModel { WalletViewModel(get(), get()) }
     viewModel { RunningOrderViewModel(get(), get(), get()) }
     viewModel { SharedViewModel(get()) }
     viewModel { IssueInvoiceViewModel(get(), get()) }
@@ -59,6 +59,7 @@ val viewModelModule = module {
     viewModel { BankAccountViewModel(get()) }
     viewModel { MapOrderDetailsViewModel(get(), get(), get(), get()) }
     viewModel { InvoiceOrderViewModel(get()) }
+    viewModel { ProfileViewModel(get(), get(), get(), get()) }
     viewModel { ProfileViewModel(get(), get()) }
     viewModel { CourierProfileViewModel(get()) }
     viewModel { CourierCompleteProfileViewModel(get()) }
@@ -72,5 +73,5 @@ val viewModelModule = module {
     viewModel { RateViewModel(get()) }
     viewModel { RewardViewModel(get(), get(), get()) }
     viewModel { OrdersHistoryViewModel(get()) }
-    viewModel { HistoryOrderDetailsViewModel(get(),get()) }
+    viewModel { HistoryOrderDetailsViewModel(get(), get()) }
 }

@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.home.adapters
 
+import android.util.DisplayMetrics
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -20,12 +21,22 @@ class ProgressAdapter(
     private var items: List<String>? = emptyList(),
 ) : RecyclerView.Adapter<ProgressAdapter.ViewHolder>() {
 
+    // holds this device's screen width,
+    private var screenWidth = 0
+
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
     ): ViewHolder {
 
         Timber.e("onCreateViewHolder")
+        // get screen width
+        val displayMetrics = DisplayMetrics()
+        progressContainerFragment?.requireActivity()?.windowManager?.defaultDisplay?.getMetrics(
+            displayMetrics
+        )
+        screenWidth = displayMetrics.widthPixels
+
         return ViewHolder(
             DataBindingUtil.inflate(
                 LayoutInflater.from(parent.context),
@@ -37,7 +48,7 @@ class ProgressAdapter(
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int, payloads: MutableList<Any>) {
-        bind(holder , position)
+        bind(holder, position)
     }
 
     private fun bind(viewHolder: ViewHolder, position: Int) {
@@ -64,7 +75,6 @@ class ProgressAdapter(
                 }
 
                 val newContainerId: Int = View.generateViewId() // Generate unique container id
-//                val newContainerId: Int = progressFrameLayout.id + position  // Generate unique container id
                 progressFrameLayout.id = newContainerId // Set container id
 
                 if (items?.size!! == 1) {
@@ -75,12 +85,13 @@ class ProgressAdapter(
                     params.marginStart = 26
                     params.marginEnd = 26
                     progressContainer.layoutParams = params
-                }
-                else {  // edit width if more than one item
-                    val scale = progressContainerFragment?.resources?.displayMetrics?.scaledDensity
-                    val width = (320 * scale!!).toInt()
+                } else {  // edit width if more than one item
+                    val itemWidth = screenWidth / 1.14
                     val params =
-                        LinearLayout.LayoutParams(width, LinearLayout.LayoutParams.MATCH_PARENT)
+                        LinearLayout.LayoutParams(
+                            itemWidth.toInt(),
+                            LinearLayout.LayoutParams.MATCH_PARENT
+                        )
                     params.marginStart = 16
                     //edit margin for first and last item
                     if (position == 0) {
@@ -99,17 +110,17 @@ class ProgressAdapter(
 
                 fragment?.let {
                     fm?.beginTransaction()
-                        ?.replace(progressFrameLayout.id, it , it.javaClass.simpleName)
+                        ?.replace(progressFrameLayout.id, it, it.javaClass.simpleName)
                         ?.commit()
                 }
             }
-        }
-        catch (ex: Exception) {
+        } catch (ex: Exception) {
             ex.printStackTrace()
-        }    }
+        }
+    }
 
     override fun onBindViewHolder(viewHolder: ViewHolder, position: Int) {
-       bind(viewHolder , position)
+        bind(viewHolder, position)
     }
 
     fun setItems(items: List<String>) {
