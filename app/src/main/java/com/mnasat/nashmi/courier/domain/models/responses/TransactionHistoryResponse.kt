@@ -1,21 +1,12 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
+import base.shgardi.basestructure.app_base.data.AppBaseResponse
 import com.google.gson.annotations.Expose
 import com.google.gson.annotations.SerializedName
 import java.io.Serializable
 
-class TransactionHistoryResponse : Serializable {
-    @SerializedName("status")
-    @Expose
-    var status: String? = null
-
-    @SerializedName("message")
-    @Expose
-    var message: String? = null
-
+data class TransactionHistoryResponse(
     @SerializedName("response")
     @Expose
-    var transactionsList: List<TransactionsList>? = null
-
-
-}
+    var transactionsList: List<TransactionsList> = emptyList(),
+) : AppBaseResponse(), Serializable

@@ -12,6 +12,8 @@ data class RunningShift(
     var governorate: Name?,
     @SerializedName("percentageAcceptedOrder")
     var percentageAcceptedOrder: Double?,
+    @SerializedName("guaranteeAmount")
+    var guaranteeAmount: Double?,
     @SerializedName("shfitHour")
     var shfitHour: Int?,
     @SerializedName("timeFrom")
@@ -41,7 +43,7 @@ data class RunningShift(
         return DateUtils.convertTo24Format(timeFrom).replace(":", "").toIntOrNull() ?: 0
     }
 
-    fun getRemainingMinutesToShiftStarting(): Long {
+    fun getRemainingMinutesToShiftStart(): Long {
         val currentTime = DateUtils.getCurrentTime24().split(":")
         val startShiftTime = DateUtils.convertTo24Format(timeFrom).split(":")
         val remainingHours = (startShiftTime[0].toIntOrNull() ?: 0) - (currentTime[0].toIntOrNull() ?: 0)

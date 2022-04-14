@@ -1,10 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.premiumProgram.data.models
 
 import android.content.Context
-import android.graphics.Color
-import android.os.Build
-import androidx.annotation.RequiresApi
-import base.shgardi.basestructure.huawei.map_handler.PolygonFactory
+import androidx.core.content.ContextCompat
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.mnasat.nashmi.courier.R
 
@@ -18,19 +15,14 @@ data class Polygon(
             ?.firstOrNull() ?: emptyList()
     }
 
-    fun getStrokeColor(currentLatLng: ShgardiLatLng?, context: Context): Int {
-        currentLatLng ?: return Color.RED
-        val inPolygon = PolygonFactory.getPolygonInstance(context)
-            .containsLocation(currentLatLng, getPoints(), false)
-        return if (inPolygon) Color.GREEN else Color.RED
+    fun getStrokeColor(inPolygon: Boolean, context: Context): Int {
+        val color = if (inPolygon) R.color.shamrock else R.color.coral_red
+        return ContextCompat.getColor(context, color)
     }
 
-    fun getFillColor(currentLatLng: ShgardiLatLng?, context: Context): Int {
-        currentLatLng ?: return Color.parseColor("#3C006C32")
-        val inPolygon = PolygonFactory.getPolygonInstance(context)
-            .containsLocation(currentLatLng, getPoints(), false)
-        return if (inPolygon) Color.parseColor("#3C006C32")
-        else Color.parseColor("#23D90000")
+    fun getFillColor(inPolygon: Boolean, context: Context): Int {
+        val color = if (inPolygon) R.color.shamrock_light else R.color.light_coral
+        return ContextCompat.getColor(context, color)
     }
 }
 

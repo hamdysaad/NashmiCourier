@@ -26,6 +26,20 @@ object DateUtils {
         return date
     }
 
+    fun getDateName(date: String? = null): String {
+        var result = ""
+        val day = date?.let { convertDateToDay(it) }
+        val month = date?.let { convertDateToMonth(it) }
+        val year = date?.let {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                convertDateToYear(it)
+            } else {
+                return date.split("T").first()
+            }
+        }
+        result = day.plus(month).plus(",").plus(year)
+        return result
+    }
 
     @SuppressLint("SimpleDateFormat")
     fun convertDateToMonth(currentDate: String): String {
@@ -105,7 +119,7 @@ object DateUtils {
         spf.timeZone = TimeZone.getTimeZone("UTC")
         val newDate = spf.parse(date)
 
-        spf = SimpleDateFormat("HH:mm", Locale.getDefault())
+        spf = SimpleDateFormat("HH:mm:ss", Locale.getDefault())
         spf.timeZone = TimeZone.getDefault()
         date = spf.format(newDate)
         return date
@@ -394,7 +408,7 @@ object DateUtils {
 
     fun convertTo24Format(inputTime: String?): String {
         try {
-            val displayFormat = SimpleDateFormat("HH:mm", Locale.ENGLISH)
+            val displayFormat = SimpleDateFormat("HH:mm:ss", Locale.ENGLISH)
             val parseFormat = SimpleDateFormat("hh:mm a", Locale.ENGLISH)
             val date = parseFormat.parse(inputTime)
             return displayFormat.format(date)
@@ -407,11 +421,11 @@ object DateUtils {
 
     // return diff in milliseconds
     fun getDiffTowTimes(start: String?, end: String?): Long {
-        val timeStart = SimpleDateFormat("HH:mm", Locale.ENGLISH).parse(start)
+        val timeStart = SimpleDateFormat("HH:mm:ss", Locale.ENGLISH).parse(start)
         val calendarStart = Calendar.getInstance()
         calendarStart.time = timeStart
 
-        val timeEnd = SimpleDateFormat("HH:mm", Locale.ENGLISH).parse(end)
+        val timeEnd = SimpleDateFormat("HH:mm:ss", Locale.ENGLISH).parse(end)
         val calendarEnd = Calendar.getInstance()
         calendarEnd.time = timeEnd
         calendarEnd.add(Calendar.DATE, 1)
@@ -422,7 +436,7 @@ object DateUtils {
     }
 
     fun getCurrentTime24(): String {
-        val df = SimpleDateFormat("HH:mm", Locale.ENGLISH)
+        val df = SimpleDateFormat("HH:mm:ss", Locale.ENGLISH)
         val currentTime = df.format(Calendar.getInstance().time)
         return currentTime
     }

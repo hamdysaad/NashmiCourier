@@ -39,10 +39,8 @@ class UpdateDriverLocationSingle(
     fun requestLocationUpdate(activity: AppBaseActivity<*>) {
         CoroutineScope(Dispatchers.IO).launch {
             while (true) {
-                delay(10L * 1000)
-                activity.getLocationBuilder()?.addOnPermissionDeny {
-                    requestLocationUpdate(activity)
-                }?.addOnSuccess {
+                delay(30L * 1000)
+                activity.getLocationBuilder()?.addOnSuccess {
                     onDriverLocationChange(it)
                 }?.getCurrentLocation()
             }
@@ -77,7 +75,7 @@ class UpdateDriverLocationSingle(
         RunningShiftSingle.polygonLD.value?.let { polygon ->
             location?.toShgardiLatLng()?.let { currentLocation ->
                 requestParam.isInBoundingGeofencing = PolygonFactory.getPolygonInstance(context)
-                    .containsLocation(currentLocation, polygon, false)
+                    .containsLocation(currentLocation, polygon.getPoints(), false)
             }
         }
 

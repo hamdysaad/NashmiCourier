@@ -7,7 +7,9 @@ import androidx.databinding.DataBindingUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ItemPremiumShiftBinding
+import com.mnasat.nashmi.courier.presentation.premiumProgram.activity.ShiftDetailsActivity
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumShiftUIState
+import timber.log.Timber
 
 class AllShiftsPremiumAdapter(
     private val context: Context?,
@@ -41,6 +43,12 @@ class AllShiftsPremiumAdapter(
         viewHolder.binding.apply {
             item = items?.get(position)
             ivInfo.setOnClickListener { mCallback?.invoke(item) }
+            btnDetails.setOnClickListener {
+                items?.get(position)?.id?.let {
+                    Timber.d("ShiftId $it")
+                    ShiftDetailsActivity.start(context, it)
+                }
+            }
         }
     }
 

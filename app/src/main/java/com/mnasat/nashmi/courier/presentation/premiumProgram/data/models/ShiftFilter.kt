@@ -28,43 +28,22 @@ class ShiftFilter(
 
     companion object {
         fun getFilters(context: Context, selectedFilter: Int?): List<ShiftFilter> {
-            return listOf(
+            val filterList = DriverShiftStatus.values().map {
                 ShiftFilter(
-                    DriverShiftStatus.Approved.type,
-                    context.getString(DriverShiftStatus.Approved.nameStatus),
-                    selectedFilter == DriverShiftStatus.Approved.type
-                ),
+                    it.type,
+                    context.getString(it.nameStatus),
+                    selectedFilter == it.type
+                )
+            }
+            val sortList = DriverShiftSort.values().map {
                 ShiftFilter(
-                    DriverShiftStatus.Reject.type,
-                    context.getString(DriverShiftStatus.Reject.nameStatus),
-                    selectedFilter == DriverShiftStatus.Reject.type
-                ),
-                ShiftFilter(
-                    DriverShiftStatus.Pending.type,
-                    context.getString(DriverShiftStatus.Pending.nameStatus),
-                    selectedFilter == DriverShiftStatus.Pending.type
-                ),
-                ShiftFilter(
-                    DriverShiftStatus.Completed.type,
-                    context.getString(DriverShiftStatus.Completed.nameStatus),
-                    selectedFilter == DriverShiftStatus.Completed.type
-                ),
-                ShiftFilter(
-                    DriverShiftStatus.Blocked.type,
-                    context.getString(DriverShiftStatus.Blocked.nameStatus),
-                    selectedFilter == DriverShiftStatus.Blocked.type
-                ),
-                ShiftFilter(
-                    DriverShiftSort.NEWEST.type,
-                    context.getString(DriverShiftSort.NEWEST.nameSort),
-                    selectedFilter == DriverShiftSort.NEWEST.type
-                ),
-                ShiftFilter(
-                    DriverShiftSort.OLDEST.type,
-                    context.getString(DriverShiftSort.OLDEST.nameSort),
-                    selectedFilter == DriverShiftSort.OLDEST.type
-                ),
-            )
+                    it.type,
+                    context.getString(it.nameSort),
+                    selectedFilter == it.type
+                )
+            }
+
+            return filterList + sortList
         }
     }
 }

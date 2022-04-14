@@ -7,9 +7,12 @@ import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.data_layer.DataLayerError
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
+import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ApplyShiftBody
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.CalculateShiftBody
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.map
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ShiftDetailsForDateRequest
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftSort
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftStatus
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.*
@@ -139,14 +142,34 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
         }
     }
 
-    fun getZoneDetails(callback: (List<ZoneDetail>) -> Unit) {
+    fun getShiftDetailsForDate(
+        request: ShiftDetailsForDateRequest,
+        callback: (DayShiftDetails) -> Unit
+    ) {
+        viewModelScope.launch {
+            val res = repo.getShiftDetailsForDate(request)
+            when (res.status) {
+                Status.SUCCESS -> {
+                    callback.invoke(res.data?.response ?: DayShiftDetails())
+                }
+                Status.ERROR -> {
+                    errorMsgLD.postValue(res.dataLayerError)
+                }
+                Status.EMPTY -> {
+                }
+                Status.LOADING -> {
+                }
+            }
+        }
+    }
+
+    fun getZoneDetails() {
         viewModelScope.launch {
             val res = repo.getZoneDetails()
             when (res.status) {
                 Status.SUCCESS -> {
                     res.data?.response?.let {
-                        callback.invoke(it)
-                        RunningShiftSingle.polygonLD.postValue(it.firstOrNull()?.polygon?.getPoints())
+                        RunningShiftSingle.polygonLD.postValue(it.firstOrNull()?.polygon)
                     }
                 }
                 Status.ERROR, Status.LOADING, Status.EMPTY -> {
@@ -212,6 +235,24 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
         }
     }
 
+    fun getShiftDetails(id: Int?, callback: (ShiftDetailsUiState?) -> Unit) {
+        viewModelScope.launch {
+            val res = repo.getShiftDetails(id)
+            when (res.status) {
+                Status.SUCCESS -> {
+                    callback.invoke(res.data?.response?.map())
+                }
+                Status.ERROR -> {
+                    errorMsgLD.postValue(res.dataLayerError)
+                }
+                Status.EMPTY -> {
+                    emptyShiftsLD.postValue(true)
+                }
+                Status.LOADING -> {
+                }
+            }
+        }
+    }
 
     fun filterAllShifts(status: Int?): List<PremiumShiftUIState>? {
         status ?: return getAllShifts()
@@ -228,7 +269,9 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
     fun getAllShifts() = repo.premiumShiftsList?.sortedByDescending { it.createdAt }
 
     fun isEnableAddBtn(): Boolean {
-        return true
+        if (NashmiApplication.getAppInstance()?.getIsDebugBuild() == true)
+            return true
+
         return getAllShifts()?.maxByOrNull {
             it.createdAt ?: ""
         }?.driverStatus == DriverShiftStatus.Reject.type
@@ -237,7 +280,7 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
     fun calcShiftProgressTimer(end: String?) {
         val currentTime = DateUtils.getCurrentTime24()
         val timer = object :
-            CountDownTimer(DateUtils.getDiffTowTimes(currentTime, end) + (61 * 1000), 1000) {
+            CountDownTimer(DateUtils.getDiffTowTimes(currentTime, end) + (60 * 1000), 1000) {
             override fun onTick(p0: Long) {
                 val millis: Long = p0
                 val hms = String.format(
@@ -261,7 +304,7 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
 
                 if (hms == "00:00:00") {
                     cancel()
-                    RunningShiftSingle.getActiveShifts()
+                    RunningShiftSingle.refreshActiveShifts()
                     isFirstShowTimer.value = true
                     println("PremiumTimer Time up")
 

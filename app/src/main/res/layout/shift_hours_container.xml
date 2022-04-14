@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="item"
+            type="com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumShiftUIState" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:id="@+id/hoursText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/number_of_hours"
+            android:textColor="@color/manatee"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/timeIv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:src="@drawable/ic_time_yellow"
+            app:layout_constraintBottom_toBottomOf="@id/tvHours"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/hoursText"
+            app:layout_constraintTop_toTopOf="@id/tvHours" />
+
+        <TextView
+            android:id="@+id/tvHours"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_marginTop="6dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="@{item.getTime()}"
+            android:textColor="@color/outer_space"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toEndOf="@id/timeIv"
+            app:layout_constraintTop_toBottomOf="@id/hoursText"
+            tools:text="05:00 PM - 09:00" />
+
+        <View
+            android:id="@+id/view_height"
+            android:layout_width="1dp"
+            android:layout_height="0dp"
+            android:background="@color/snow_3"
+            app:layout_constraintBottom_toTopOf="@id/space"
+            app:layout_constraintEnd_toStartOf="@id/amountText"
+            app:layout_constraintStart_toEndOf="@id/tvHours"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/amountText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/guaranteed_amount"
+            android:textColor="@color/manatee"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/view_height"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/amountIv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:src="@drawable/ic_dolar_sign_yellow"
+            app:layout_constraintBottom_toBottomOf="@id/tvHours"
+            app:layout_constraintStart_toStartOf="@id/amountText"
+            app:layout_constraintTop_toTopOf="@id/tvHours" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:text="@{item.getAmountString(context)}"
+            android:textColor="@color/outrageous_orange"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@id/tvHours"
+            app:layout_constraintStart_toEndOf="@id/amountIv"
+            app:layout_constraintTop_toTopOf="@id/tvHours"
+            tools:text="1000000" />
+
+        <androidx.legacy.widget.Space
+            android:id="@+id/space"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_10sdp"
+            app:layout_constraintBottom_toTopOf="@id/view_width"
+            app:layout_constraintTop_toBottomOf="@id/tvHours" />
+
+        <View
+            android:id="@+id/view_width"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/snow_3"
+            app:layout_constraintBottom_toBottomOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

@@ -22,6 +22,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentSideMenuBinding
 import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
+import com.mnasat.nashmi.courier.domain.models.responses.GetOrdersPerDayResponse
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.presentation.HomeViewModel
 import com.mnasat.nashmi.courier.presentation.MainActivity
@@ -32,8 +33,11 @@ import com.mnasat.nashmi.courier.presentation.generalwebview.PouchActivity
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.premiumProgram.activity.AllShiftsPremiumActivity
+import com.mnasat.nashmi.courier.presentation.premiumProgram.activity.DayShiftDetailsActivity
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ShiftDetailsForDateRequest
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
+import com.mnasat.nashmi.courier.presentation.side_menu.donation.DonationBarFragment
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.coroutines.delay
@@ -85,13 +89,16 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
     private fun initDonationVisibility() {
         homeViewModel.getGeneralConfigLiveData.observe(this, Observer {
-            handleDonationSection(it.response?.showDonationSection ?: false)
+            handleDonationSection(it.response?.showDonationSectionForCourier ?: false)
         })
     }
 
     private fun handleDonationSection(show: Boolean) {
-        if (show)
+        if (show) {
             binding.donationContainer.visibility = View.VISIBLE
+            val id =  binding.donationContainer.id
+            replaceFragment(DonationBarFragment() , id , false)
+        }
     }
 
     private fun setReviewsConfigurations() {

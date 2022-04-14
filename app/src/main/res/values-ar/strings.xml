@@ -20,7 +20,7 @@
     <string name="female">انثي</string>
     <string name="government">المنطقة الإدارية</string>
     <string name="city">مدينة</string>
-    <string name="zone">القطاع</string>
+    <string name="zone">الموقع</string>
     <string name="guaranteed_amount">الدخل المضمون</string>
     <string name="skip_now">تخطي الان</string>
     <string name="skip">تخطي</string>
@@ -74,7 +74,11 @@
     <string name="reject">رفض</string>
     <string name="from">من</string>
     <string name="to">الى</string>
-
+    <string name="complete_shift">المكتملة</string>
+    <string name="reject_shift">المرفوضة</string>
+    <string name="cancel_shift">الملغاة</string>
+    <string name="timeout_shift">نفذ الوقت</string>
+    <string name="total_actual_amount">المبلغ الفعلى الاجمالى</string>
     <string name="order_number">رقم الطلب</string>
     <string name="user_action_typing">is typing</string>
     <string name="delivery_cost_35">تكلفةالتوصيل 35 ريال</string>
@@ -617,11 +621,10 @@
     <string name="side_menu_label_reviews">الاراء</string>
     <string name="premium_program">برنامج مضمون</string>
     <string name="terms_and_conditions2">شروط الإنضمام</string>
-    <string name="terms_and_conditions_content">نقدم مجموعة متنوعة من العروض للشقردية المتميزين تزيد من دخلهم !
-كل اللى عليك تقدم على البرنامج من خلال التطبيق بخطوات سهلة</string>
+    <string name="terms_and_conditions_content">شقردينا العزيز، قدم على برنامج مضمون واضمن لنفسك داخل ثابت يوميا</string>
     <string name="continu">تابع</string>
-    <string name="terms_and_conditions_content_2">وعلشان تستفيد لازم تلبى متطلبات معينة.</string>
-    <string name="terms_and_conditions_content_3">وخلال يوم ينضاف لك مبلغ التميز فوراً</string>
+    <string name="terms_and_conditions_content_2">للاستفادة من أي عرض من عروضنا، قد تحتاج إلى تلبية متطلبات معينة.</string>
+    <string name="terms_and_conditions_content_3">سيتم ايداع مكافأة برنامج مضمون في نهاية اليوم</string>
     <string name="achieved_word">تم الاستكمال</string>
     <string name="failed_word">باءت بالفشل</string>
     <string name="sorry_you_not_meet_the_requirements">نأسف لعدم توافق الشروط</string>
@@ -636,14 +639,7 @@
     <string name="label_delivery_fee">قيمة التوصيل</string>
     <string name="label_shgardi_tips">الاكرميات</string>
 
-    <string name="order_type_food_string_value">مطعم</string>
-    <string name="order_type_normal_string_value">خدمة</string>
-    <string name="order_type_supermarket_string_value">بقالة</string>
-    <string name="order_type_pharmacy_string_value">صيدلية</string>
-    <string name="order_type_package_string_value">ارسل غرض</string>
-    <string name="order_type_serve_string_value">فزعة</string>
-    <string name="order_type_anything_string_value">اي غرض</string>
-    <string name="zone_capital">القطاع</string>
+    <string name="zone_capital">الموقع</string>
     <string name="blocked">محظور</string>
     <string name="filter_by">تصنيف</string>
     <string name="accept_order">قبول الطلب</string>
@@ -652,12 +648,13 @@
     <string name="newest_first">من الأجدد</string>
     <string name="oldest_fisrt">من الأقدم</string>
     <string name="undefined">غير محدد</string>
-    <string name="no_programs_to_show">ا توجد برامج لعرضها</string>
+    <string name="no_programs_to_show">لا توجد برامج لعرضها</string>
     <string name="there_is_an_upcoming_shift">هناك وردية مضمون قادمة تبدأ من</string>
     <string name="till">حتى</string>
 
     <string name="label_rate_user">قيم العميل</string>
-
+    <string name="in_zone">داخل القطاع</string>
+    <string name="warning_out_of_zone">تحذير! خارج القطاع</string>
     <string name="title_order_history_fragment">سجل الطلبات</string>
     <string name="label_rate_now">قيم الأن</string>
     <string name="the_video_not_available_now">هذا الفيديو غير متوفر الآن</string>
@@ -669,12 +666,21 @@
     <string name="city_2">المدينة</string>
     <string name="start_day">يوم البداية</string>
     <string name="end_day">يوم النهاية</string>
-    <string name="shift_info_content_1">سعر كل ساعة من ساعات الوردية.</string>
+    <string name="shift_info_content_1">سعر كل ساعة من ساعات الوردية مختلف.</string>
     <string name="shift_info_content_2">الشروط المطلوبة للحصول على المبلغ المضمون كاملا.</string>
     <string name="shift_info_content_3">التواجد متاحاً بنسبة 90% على الأقل.</string>
     <string name="shift_info_content_4">قبول الطلبات يجب ان تكون بنسبة 90% على الأقل.</string>
     <string name="shift_info_content_5">التواجد بداخل المنطقة بنسبة 90% على الأقل.</string>
     <string name="shift_info_content_6">تم الحصول على جميع الأرقام المئوية من الاعددات العامه.</string>
     <string name="shift_info_content_7"> سيتم عرض معلومات الوردية في حالة الطلبات <b><i>المعلقة و الموافقة</i></b> عليها فقط.</string>
+    <string name="number_of_hours">عدد الساعات</string>
+    <string name="details_word">التفاصيل</string>
+    <string name="shift_days">أيام الوردية</string>
+    <string name="date_applying">تاريخ التقديم</string>
+    <string name="day_word">اليوم</string>
+    <string name="_d">أيام</string>
+    <string name="amount">المبلغ</string>
+    <string name="shift">وردية</string>
+    <string name="suspended_shift">موقوف</string>
 
 </resources>

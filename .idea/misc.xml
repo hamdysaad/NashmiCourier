@@ -23,12 +23,18 @@
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/activity_premium_program_apply.xml" value="0.15" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/activity_verify_guaranteed.xml" value="0.15" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/courier_activity_main.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/dialog_shift_info.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/fragment_complete_profile.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/fragment_courier_photo_view.xml" value="0.1" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/fragment_heat_map.xml" value="0.2421875" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/fragment_order_panel.xml" value="0.2421875" />
-        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/fragment_premium_progress.xml" value="0.23846153846153847" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/fragment_premium_progress.xml" value="0.2421875" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/fragment_running_orders.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/fragment_wallet.xml" value="0.2421875" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/item_premium_program.xml" value="0.15" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/item_reward_segment.xml" value="0.4" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/layout_wallet_main_content.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/layout_wallet_transaction_history.xml" value="0.2421875" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/main_reward_item.xml" value="0.2421875" />
         <entry key="app/src/main/res/drawable/arrow_down_2.xml" value="0.1535" />
         <entry key="app/src/main/res/drawable/bg_border_rounded.xml" value="0.1535" />
@@ -67,6 +73,7 @@
         <entry key="app/src/main/res/drawable/stroke_white.xml" value="0.3490740740740741" />
         <entry key="app/src/main/res/layout/accept_order_details.xml" value="0.1717948717948718" />
         <entry key="app/src/main/res/layout/activity_all_shifts_premium.xml" value="0.25" />
+        <entry key="app/src/main/res/layout/activity_attach_invoice.xml" value="0.34322916666666664" />
         <entry key="app/src/main/res/layout/activity_auth_change_phone_number.xml" value="0.2816239316239316" />
         <entry key="app/src/main/res/layout/activity_base_premium_program.xml" value="0.10512820512820513" />
         <entry key="app/src/main/res/layout/activity_cancel_order.xml" value="0.234375" />
@@ -79,6 +86,7 @@
         <entry key="app/src/main/res/layout/activity_premium_program_apply.xml" value="0.25" />
         <entry key="app/src/main/res/layout/activity_rate.xml" value="0.196875" />
         <entry key="app/src/main/res/layout/activity_terms_and_conditions.xml" value="0.1717948717948718" />
+        <entry key="app/src/main/res/layout/activity_transaction_details.xml" value="0.34322916666666664" />
         <entry key="app/src/main/res/layout/activity_tutorial.xml" value="0.17863247863247864" />
         <entry key="app/src/main/res/layout/activity_verify_guaranteed.xml" value="0.16" />
         <entry key="app/src/main/res/layout/bank_accounts_toolbar.xml" value="0.17863247863247864" />
@@ -100,17 +108,15 @@
         <entry key="app/src/main/res/layout/final_activity_new_order_process.xml" value="0.25" />
         <entry key="app/src/main/res/layout/fragment_accept_order.xml" value="0.25" />
         <entry key="app/src/main/res/layout/fragment_bank_accounts.xml" value="0.13333333333333333" />
-        <entry key="app/src/main/res/layout/fragment_courier_photo_view.xml" value="0.31567028985507245" />
         <entry key="app/src/main/res/layout/fragment_heat_map.xml" value="0.2780590717299578" />
         <entry key="app/src/main/res/layout/fragment_home.xml" value="0.13931623931623932" />
         <entry key="app/src/main/res/layout/fragment_order_panel.xml" value="0.2816239316239316" />
         <entry key="app/src/main/res/layout/fragment_order_process.xml" value="0.16666666666666666" />
-        <entry key="app/src/main/res/layout/fragment_photo_view.xml" value="0.14791666666666667" />
         <entry key="app/src/main/res/layout/fragment_premium_progress.xml" value="0.25" />
-        <entry key="app/src/main/res/layout/fragment_progress_container.xml" value="0.1" />
         <entry key="app/src/main/res/layout/fragment_running_orders.xml" value="0.2574074074074074" />
         <entry key="app/src/main/res/layout/fragment_select_account.xml" value="0.17136752136752137" />
         <entry key="app/src/main/res/layout/fragment_side_menu.xml" value="0.33" />
+        <entry key="app/src/main/res/layout/fragment_wallet.xml" value="0.34322916666666664" />
         <entry key="app/src/main/res/layout/item_bank_accounts.xml" value="0.33" />
         <entry key="app/src/main/res/layout/item_final_regions.xml" value="0.18846153846153846" />
         <entry key="app/src/main/res/layout/item_premium_program.xml" value="0.1717948717948718" />
@@ -121,6 +127,10 @@
         <entry key="app/src/main/res/layout/item_running_oder.xml" value="0.11851851851851852" />
         <entry key="app/src/main/res/layout/item_shift_filter.xml" value="0.19017094017094016" />
         <entry key="app/src/main/res/layout/item_terms_and_conditions.xml" value="0.14316239316239315" />
+        <entry key="app/src/main/res/layout/item_transaction_history.xml" value="0.34322916666666664" />
+        <entry key="app/src/main/res/layout/item_transaction_history_day.xml" value="0.34322916666666664" />
+        <entry key="app/src/main/res/layout/item_transaction_history_month.xml" value="0.34322916666666664" />
+        <entry key="app/src/main/res/layout/layout_attach_invoice_body.xml" value="0.34322916666666664" />
         <entry key="app/src/main/res/layout/layout_complain_order.xml" value="0.21105072463768115" />
         <entry key="app/src/main/res/layout/layout_final_order_details.xml" value="0.34270833333333334" />
         <entry key="app/src/main/res/layout/layout_one_to_one_counter.xml" value="0.33" />
@@ -134,15 +144,14 @@
         <entry key="app/src/main/res/layout/layout_premium_program_shifts.xml" value="0.25" />
         <entry key="app/src/main/res/layout/layout_premium_verify_guarantee_header.xml" value="0.18034188034188034" />
         <entry key="app/src/main/res/layout/layout_rate_card.xml" value="0.196875" />
+        <entry key="app/src/main/res/layout/layout_wallet_transaction_history.xml" value="0.34322916666666664" />
         <entry key="app/src/main/res/layout/normal_order_proccess_layout.xml" value="0.25226449275362317" />
         <entry key="app/src/main/res/layout/order_payment_info.xml" value="0.33" />
         <entry key="app/src/main/res/layout/order_process_courier_actions.xml" value="0.16666666666666666" />
         <entry key="app/src/main/res/layout/order_process_details.xml" value="0.36376210235131395" />
         <entry key="app/src/main/res/layout/order_process_direction.xml" value="0.25226449275362317" />
         <entry key="app/src/main/res/layout/order_user_info.xml" value="0.33" />
-        <entry key="app/src/main/res/layout/progress_framelayout_item.xml" value="0.21041666666666667" />
-        <entry key="app/src/main/res/layout/progress_framelayout_item_2.xml" value="0.31567028985507245" />
-        <entry key="app/src/main/res/layout/progress_framelayout_item_shifting.xml" value="0.31567028985507245" />
+        <entry key="app/src/main/res/layout/reward_item.xml" value="0.16875" />
         <entry key="app/src/main/res/layout/side_menu_items.xml" value="0.2" />
       </map>
     </option>

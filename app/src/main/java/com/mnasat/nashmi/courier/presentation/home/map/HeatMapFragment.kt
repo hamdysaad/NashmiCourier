@@ -9,15 +9,15 @@ import base.shgardi.basestructure.huawei.map_handler.*
 import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentHeatMapBinding
-import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.home.progress.ProgressContainerFragment
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Polygon
+import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.ZoneDetail
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import kotlinx.android.synthetic.main.fragment_heat_map.*
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
-import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 
 
@@ -26,8 +26,6 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
     private var ordersPoints = mutableMapOf<String, ShgardiLatLng>()
     private var map: IShgardiMap? = null
     private var currentLatLng: ShgardiLatLng? = null
-    private var zoneDetails: List<ZoneDetail>? = null
-    private val premiumProgramVM: PremiumProgramVM by viewModel()
 
     val orderDetailsViewModel by sharedViewModel<MapOrderDetailsViewModel>()
 
@@ -42,38 +40,36 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
         initMap()
         addListeners()
         addObservers()
-        getPremiumZone()
         addProgressBarContainerFragment()
     }
 
     private fun addProgressBarContainerFragment() {
         childFragmentManager
             .beginTransaction()
-            .replace(R.id.heat_map_progress_container , ProgressContainerFragment() , javaClass.simpleName)
+            .replace(
+                R.id.heat_map_progress_container,
+                ProgressContainerFragment(),
+                javaClass.simpleName
+            )
             .commitNow()
     }
 
-    private fun getPremiumZone() {
-        premiumProgramVM.getZoneDetails {
-            zoneDetails = it
-            drawPremiumZone()
-        }
-    }
-
-    private fun drawPremiumZone() {
+    private fun drawPremiumZone(polygon: Polygon) {
         if (!isAdded) return
-        currentLatLng ?: return
+
+        val inPolygon = PolygonFactory.getPolygonInstance(context)
+            .containsLocation(currentLatLng ?: return, polygon.getPoints(), false)
         try {
-            zoneDetails?.mapNotNull { it.polygon }?.forEach { polygon ->
-                PolygonFactory.getPolygonInstance(requireContext())
-                    .drawPolygon(
-                        map ?: return,
-                        polygon.getPoints(),
-                        polygon.getStrokeColor(currentLatLng, requireContext()),
-                        polygon.getFillColor(currentLatLng, requireContext()),
-                        2f
-                    )
-            }
+
+            PolygonFactory.getPolygonInstance(requireContext())
+                .drawPolygon(
+                    map ?: return,
+                    polygon.getPoints(),
+                    polygon.getStrokeColor(inPolygon, requireContext()),
+                    polygon.getFillColor(inPolygon, requireContext()),
+                    2f
+                )
+
         } catch (e: java.lang.Exception) {
         }
 
@@ -152,11 +148,14 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
     private fun addListeners() {
         btn_detect_location.setOnClickListener {
             detectCurrentLocation()
-            getPremiumZone()
         }
     }
 
     private fun addObservers() {
+        RunningShiftSingle.polygonLD.observe(this) {
+            drawPremiumZone(it ?: return@observe)
+        }
+
         orderDetailsViewModel.getHeatMapLiveData.observe(viewLifecycleOwner) { nearestHeatPoints ->
             when (nearestHeatPoints.status) {
                 LOADING -> {

@@ -147,6 +147,35 @@ class PremiumProgramRepo(val apiServices: ApiServices) : BaseRepository() {
             DataLayerFactory.withDeferred {
                 apiServices.getActiveShiftsAsync()
             }.addOnSuccess {
+//                if(it?.response?.isNullOrEmpty() == true)
+//                    it.setDummyData()
+                continuation.resume(Resource.success(it))
+            }.addOnError {
+                continuation.resume(Resource.error(it ?: ErrorString(null)))
+            }.run()
+        }
+    }
+
+    suspend fun getShiftDetails(id: Int?): Resource<ShiftDetailsResponse> {
+        return suspendCoroutine { continuation ->
+            DataLayerFactory.withDeferred {
+                apiServices.getShiftDetails(id)
+            }.addOnSuccess {
+                continuation.resume(Resource.success(it))
+            }.addOnError {
+                continuation.resume(Resource.error(it ?: ErrorString(null)))
+            }.run()
+        }
+    }
+
+    suspend fun getShiftDetailsForDate(request: ShiftDetailsForDateRequest): Resource<GetShiftDetailsForDateResponse> {
+        return suspendCoroutine { continuation ->
+            val map = HashMap<String, Any>()
+            request.shiftId?.let { map["shiftId"] = it }
+            request.date?.let { map["date"] = it.split("T").first() }
+            DataLayerFactory.withDeferred {
+                apiServices.getShiftDetailsForDateAsync(map)
+            }.addOnSuccess {
                 continuation.resume(Resource.success(it))
             }.addOnError {
                 continuation.resume(Resource.error(it ?: ErrorString(null)))
