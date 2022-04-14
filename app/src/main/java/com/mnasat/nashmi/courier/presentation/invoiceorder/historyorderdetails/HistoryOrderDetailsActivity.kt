@@ -105,6 +105,7 @@ class HistoryOrderDetailsActivity : AppBaseActivity<ActivityHistoryOrderDetailsB
                 }
             }, 1000)
         }
+            else toast(R.string.anErrorOccured.toString())
     }
 
         binding?.btnRateUser?.setOnClickListener(onRateUserClicked)

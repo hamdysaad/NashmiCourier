@@ -34,7 +34,7 @@ class CheckUnratedOrdersService(val context: AppCompatActivity) :
 
     private fun openLastRateOrderActivity(order: LastUnratedOrder) {
 
-        OrderMapper.mapLastUnratedOrderToLastUnratedOrderModel(order)?.let {
+        OrderMapper.mapLastUnratedOrderToUnratedOrderModel(order)?.let {
             RateOrderBottomSheetFragment.show(
                 context.supportFragmentManager,
                 false,

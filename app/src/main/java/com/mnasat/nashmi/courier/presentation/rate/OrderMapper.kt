@@ -10,7 +10,7 @@ import com.mnasat.nashmi.courier.presentation.models.OrderModel
 
 object OrderMapper {
 
-    fun mapLastUnratedOrderToLastUnratedOrderModel(order: LastUnratedOrder): UnratedOrderModel? {
+    fun mapLastUnratedOrderToUnratedOrderModel(order: LastUnratedOrder): UnratedOrderModel? {
         return if (order.userId.isNullOrEmpty()) return null
         else
             UnratedOrderModel(
@@ -50,7 +50,7 @@ object OrderMapper {
     }
 
     fun mapOrderStateToUnratedOrderModel(orderState: OrderUiState): UnratedOrderModel? {
-        return if (orderState.orderId.isEmpty()) return null
+        return if (orderState.user.id.isEmpty()) return null
         else
             UnratedOrderModel(
                 orderId = orderState.orderId,
