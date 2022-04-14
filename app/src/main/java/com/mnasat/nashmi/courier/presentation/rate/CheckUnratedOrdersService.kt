@@ -42,20 +42,7 @@ class CheckUnratedOrdersService(val context: AppCompatActivity) :
         RateOrderBottomSheetFragment.show(
             context.supportFragmentManager,
             false,
-            UnratedOrderModel(
-                orderId = order.orderId ?: "",
-                orderNumber = order.orderNumber ?: "",
-                orderType = OrderType.Type.fromType(order.orderType ?: 0) ?: OrderType.Type.FOOD,
-                raterUserType = UserType.DRIVER,
-                user = UnratedOrderModel.User(
-                    id = order.userId ?: "",
-                    name = order.userName ?: "",
-                    userType = UserType.USER,
-                    raterUserType = UserType.DRIVER,
-                    image = order.userProfilePictureUrl
-                )
-
-            )
+            OrderMapper.mapOrderStateToLastUnratedOrderModel(order)!!
         )
 
     }

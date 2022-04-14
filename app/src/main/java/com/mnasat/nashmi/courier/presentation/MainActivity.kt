@@ -87,6 +87,7 @@ import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetCon
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.rate.CheckUnratedOrdersService
+import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
@@ -825,19 +826,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                 RateOrderBottomSheetFragment.show(
                     supportFragmentManager,
                     true,
-                    UnratedOrderModel(
-                        orderId = id ?: "",
-                        orderNumber = orderNumber ?: "",
-                        orderType = OrderType.Type.fromType(orderType ?: 0) ?: OrderType.Type.FOOD,
-                        raterUserType = UserType.DRIVER,
-                        user = UnratedOrderModel.User(
-                            id = buyerInfo?.id ?: "",
-                            name = buyerInfo?.fullName ?: "",
-                            userType = UserType.USER,
-                            raterUserType = UserType.DRIVER,
-                            image = buyerInfo?.profilePictureUrl
-                        )
-                    )
+                    OrderMapper.mapOrderStateToUnratedOrderModel(order)!!
                 )
             }
 

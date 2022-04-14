@@ -7,6 +7,7 @@ import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.data_layer.wrappers.resourceswrapper.ResourcesWrapper
 import base.shgardi.basestructure.presentation.rate.UnratedOrderModel
 import com.mnasat.nashmi.courier.domain.usecases.orders.historyOrder.GetHistoryOrderDetailsUseCase
+import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -42,19 +43,7 @@ class HistoryOrderDetailsViewModel(
 
     fun prepareUnRatedOrderModel(): UnratedOrderModel {
         val orderState = state.value
-        return UnratedOrderModel(
-            orderId = orderState.order!!.orderId,
-            orderNumber = orderState.order.orderNumber,
-            orderType = orderState.order.orderType,
-            raterUserType = UserType.DRIVER,
-            user = UnratedOrderModel.User(
-                id = orderState.order.user.id,
-                userType = UserType.USER,
-                raterUserType = UserType.DRIVER,
-                name = orderState.order.user.name ?: "",
-                image = orderState.order.user.imageName
-            )
-        )
+        return OrderMapper.mapOrderStateToUnratedOrderState(orderState)!!
     }
 
 }

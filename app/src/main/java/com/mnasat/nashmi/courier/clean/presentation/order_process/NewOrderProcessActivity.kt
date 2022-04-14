@@ -34,6 +34,7 @@ import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
+import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.rate.rateuser.RateUserActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.fragment_accept_order.*
@@ -262,21 +263,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
             //Here we created RateUserActivity as holder for RateOrderBottomSheet fragment, because this activity will be closed.
             RateUserActivity.start(
                 this@NewOrderProcessActivity,
-                UnratedOrderModel(
-                    orderId = id ?: "",
-                    orderNumber = orderNumber ?: "",
-                    orderType = base.shgardi.basestructure.presentation.rate.OrderType.Type.fromType(
-                        orderType ?: 0
-                    ) ?: base.shgardi.basestructure.presentation.rate.OrderType.Type.FOOD,
-                    raterUserType = UserType.DRIVER,
-                    user = UnratedOrderModel.User(
-                        id = buyerInfo?.id ?: "",
-                        name = buyerInfo?.fullName ?: "",
-                        userType = UserType.USER,
-                        raterUserType = UserType.DRIVER,
-                        image = buyerInfo?.profilePictureUrl
-                    )
-                )
+                OrderMapper.mapOrderStateToUnratedOrderModel(orderModel!!)!!
             )
         }
     }
