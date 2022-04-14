@@ -651,6 +651,7 @@
     <string name="undefined">غير محدد</string>
     <string name="no_programs_to_show">لا توجد برامج لعرضها</string>
     <string name="there_is_an_upcoming_shift">هناك وردية مضمون قادمة تبدأ من</string>
+    <string name="out_of_zone_notification">انت الان خارج القطاع</string>
     <string name="till">حتى</string>
 
     <string name="label_rate_user">قيم العميل</string>
