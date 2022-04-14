@@ -38,7 +38,8 @@ class CheckUnratedOrdersService(val context: AppCompatActivity) :
             RateOrderBottomSheetFragment.show(
                 context.supportFragmentManager,
                 false,
-                it
+                it,
+                null
             )
         }
 

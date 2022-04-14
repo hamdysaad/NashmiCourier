@@ -10,6 +10,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.DividerItemDecoration
 import base.shgardi.basestructure.app_base.AppBaseActivity
 import base.shgardi.basestructure.presentation.rate.RateOrderBottomSheetFragment
+import base.shgardi.basestructure.presentation.rate.RateOrderListener
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityHistoryOrderDetailsBinding
 import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
@@ -95,15 +96,12 @@ class HistoryOrderDetailsActivity : AppBaseActivity<ActivityHistoryOrderDetailsB
         val onRateUserClicked = View.OnClickListener {
             val unratedOrderModel = viewModel.prepareUnRatedOrderModel()
             if (unratedOrderModel != null){
-            val fragment =
-                RateOrderBottomSheetFragment.show(supportFragmentManager, true, unratedOrderModel)
-
-            Handler(Looper.getMainLooper()).postDelayed({
-                Timber.i("handleClicks: setListener")
-                fragment.dismissListener = {
-                    viewModel.getOrderDetails(unratedOrderModel.orderId)
-                }
-            }, 1000)
+                RateOrderBottomSheetFragment.show(supportFragmentManager, true, unratedOrderModel, object :RateOrderListener {
+                    override fun onFragmentDismissed() {
+                        super.onFragmentDismissed()
+                        viewModel.getOrderDetails(unratedOrderModel.orderId)
+                    }
+                } )
         }
             else toast(R.string.anErrorOccured.toString())
     }

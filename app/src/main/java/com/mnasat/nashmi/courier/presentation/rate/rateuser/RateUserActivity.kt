@@ -7,6 +7,7 @@ import android.os.Handler
 import android.os.Looper
 import base.shgardi.basestructure.app_base.AppBaseActivity
 import base.shgardi.basestructure.presentation.rate.RateOrderBottomSheetFragment
+import base.shgardi.basestructure.presentation.rate.RateOrderListener
 import base.shgardi.basestructure.presentation.rate.UnratedOrderModel
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityRateUserBinding
@@ -24,13 +25,12 @@ class RateUserActivity : AppBaseActivity<ActivityRateUserBinding>() {
     }
 
     override fun initUI(savedInstanceState: Bundle?) {
-        val fragment = RateOrderBottomSheetFragment.show(supportFragmentManager, true, order!!)
-        Handler(Looper.getMainLooper()).postDelayed({
-            fragment.dismissListener = {
-                Timber.i("Call finish")
+        RateOrderBottomSheetFragment.show(supportFragmentManager, true, order!!, object :RateOrderListener{
+            override fun onOrderRated() {
+                super.onOrderRated()
                 finish()
             }
-        }, 1000)
+        })
     }
 
 
