@@ -2,7 +2,6 @@ package com.mnasat.nashmi.courier.presentation.invoiceorder.historyorderdetails
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.data_layer.wrappers.resourceswrapper.ResourcesWrapper
 import base.shgardi.basestructure.presentation.rate.UnratedOrderModel
@@ -11,7 +10,6 @@ import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 
 class HistoryOrderDetailsViewModel(
@@ -41,9 +39,12 @@ class HistoryOrderDetailsViewModel(
         }
     }
 
-    fun prepareUnRatedOrderModel(): UnratedOrderModel {
-        val orderState = state.value
-        return OrderMapper.mapOrderStateToUnratedOrderState(orderState)!!
+    fun prepareUnRatedOrderModel(): UnratedOrderModel? {
+        val orderState = state.value.order
+        return if (orderState!=null)
+            OrderMapper.mapOrderStateToUnratedOrderModel(orderState)
+        else
+            null
     }
 
 }

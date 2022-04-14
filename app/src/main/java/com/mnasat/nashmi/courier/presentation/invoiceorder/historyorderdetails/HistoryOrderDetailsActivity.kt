@@ -94,6 +94,7 @@ class HistoryOrderDetailsActivity : AppBaseActivity<ActivityHistoryOrderDetailsB
 
         val onRateUserClicked = View.OnClickListener {
             val unratedOrderModel = viewModel.prepareUnRatedOrderModel()
+            if (unratedOrderModel != null){
             val fragment =
                 RateOrderBottomSheetFragment.show(supportFragmentManager, true, unratedOrderModel)
 
@@ -104,6 +105,7 @@ class HistoryOrderDetailsActivity : AppBaseActivity<ActivityHistoryOrderDetailsB
                 }
             }, 1000)
         }
+    }
 
         binding?.btnRateUser?.setOnClickListener(onRateUserClicked)
         binding?.btnRateUser2?.setOnClickListener(onRateUserClicked)
