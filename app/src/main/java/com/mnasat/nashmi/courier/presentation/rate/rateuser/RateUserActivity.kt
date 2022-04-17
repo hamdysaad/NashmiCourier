@@ -30,6 +30,10 @@ class RateUserActivity : AppBaseActivity<ActivityRateUserBinding>() {
                 super.onOrderRated()
                 finish()
             }
+            override fun onFragmentDismissed() {
+                super.onFragmentDismissed()
+                finish()
+            }
         })
     }
 

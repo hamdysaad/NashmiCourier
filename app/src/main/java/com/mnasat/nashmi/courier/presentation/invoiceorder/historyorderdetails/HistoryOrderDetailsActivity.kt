@@ -97,8 +97,8 @@ class HistoryOrderDetailsActivity : AppBaseActivity<ActivityHistoryOrderDetailsB
             val unratedOrderModel = viewModel.prepareUnRatedOrderModel()
             if (unratedOrderModel != null){
                 RateOrderBottomSheetFragment.show(supportFragmentManager, true, unratedOrderModel, object :RateOrderListener {
-                    override fun onFragmentDismissed() {
-                        super.onFragmentDismissed()
+                    override fun onOrderRated() {
+                        super.onOrderRated()
                         viewModel.getOrderDetails(unratedOrderModel.orderId)
                     }
                 } )

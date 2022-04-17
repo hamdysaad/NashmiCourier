@@ -822,7 +822,8 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                     RateOrderBottomSheetFragment.show(
                         supportFragmentManager,
                         true,
-                        it
+                        it,
+                        null
                     )
                 }
             }
