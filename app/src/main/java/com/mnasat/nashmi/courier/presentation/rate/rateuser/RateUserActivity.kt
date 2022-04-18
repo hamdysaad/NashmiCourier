@@ -11,6 +11,7 @@ import base.shgardi.basestructure.presentation.rate.RateOrderListener
 import base.shgardi.basestructure.presentation.rate.UnratedOrderModel
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityRateUserBinding
+import kotlinx.coroutines.delay
 import timber.log.Timber
 
 class RateUserActivity : AppBaseActivity<ActivityRateUserBinding>() {
@@ -26,10 +27,6 @@ class RateUserActivity : AppBaseActivity<ActivityRateUserBinding>() {
 
     override fun initUI(savedInstanceState: Bundle?) {
         RateOrderBottomSheetFragment.show(supportFragmentManager, true, order!!, object :RateOrderListener{
-            override fun onOrderRated() {
-                super.onOrderRated()
-                finish()
-            }
             override fun onFragmentDismissed() {
                 super.onFragmentDismissed()
                 finish()
