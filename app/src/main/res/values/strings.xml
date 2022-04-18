@@ -603,6 +603,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="continu">Continue</string>
     <string name="terms_and_conditions_content_2">To take advantage of any of our offers, you may need to meet certain requirements.</string>
     <string name="terms_and_conditions_content_3">The guaranteed Madmon program reward will be deposited at the end of the day</string>
+    <string name="terms_and_conditions_content_4">If the courier meets the below criteria, he can join the program:</string>
     <string name="achieved_word">Achieved</string>
     <string name="failed_word">Failed</string>
     <string name="sorry_you_not_meet_the_requirements">Sorry you do not meet the requirements</string>
@@ -626,6 +627,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="undefined">undefined</string>
     <string name="no_programs_to_show">No Programs to show</string>
     <string name="there_is_an_upcoming_shift">There is an upcoming premium shift starting from</string>
+    <string name="out_of_zone_notification">You are out of zone</string>
     <string name="till">till</string>
     <string name="completed">Completed</string>
     <string name="number_of_days_info">The number of days for this shift are (%1$s) days</string>
