@@ -44,14 +44,11 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
     }
 
     private fun addProgressBarContainerFragment() {
-        childFragmentManager
-            .beginTransaction()
-            .replace(
-                R.id.heat_map_progress_container,
-                ProgressContainerFragment(),
-                javaClass.simpleName
-            )
-            .commitNow()
+        ProgressContainerFragment.startFragment(
+            childFragmentManager,
+            R.id.heat_map_progress_container,
+            javaClass.simpleName
+        )
     }
 
     private fun drawPremiumZone(polygon: Polygon) {
