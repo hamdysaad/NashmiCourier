@@ -3,8 +3,6 @@ package com.mnasat.nashmi.courier.presentation.invoiceorder.historyorderdetails
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.view.View
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.DividerItemDecoration
@@ -15,11 +13,9 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityHistoryOrderDetailsBinding
 import com.mnasat.nashmi.courier.presentation.photoviewer.PhotoViewActivity
 import com.mnasat.nashmi.courier.presentation.utiles.PHOTO_URL
-import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import org.koin.androidx.viewmodel.ext.android.viewModel
-import timber.log.Timber
 
 
 class HistoryOrderDetailsActivity : AppBaseActivity<ActivityHistoryOrderDetailsBinding>() {
@@ -43,7 +39,7 @@ class HistoryOrderDetailsActivity : AppBaseActivity<ActivityHistoryOrderDetailsB
             this,
             DividerItemDecoration.VERTICAL
         )
-        binding?.listProducts?.apply {
+        binding.listProducts.apply {
             adapter = productsAdapter
             addItemDecoration(itemDecoration)
         }
@@ -72,7 +68,7 @@ class HistoryOrderDetailsActivity : AppBaseActivity<ActivityHistoryOrderDetailsB
                 if (it.isError) {
                     toast(it.errorMessage)
                 } else if (it.order != null) {
-                    binding?.order = it.order
+                    binding.order = it.order
                     productsAdapter.submitList(it.order.products)
                 }
             }
@@ -82,33 +78,36 @@ class HistoryOrderDetailsActivity : AppBaseActivity<ActivityHistoryOrderDetailsB
 
     //TODO pass listener to xml as discussed
     private fun handleClicks() {
-        binding?.toolbar?.ivBackBlack?.setOnClickListener {
+        binding.toolbar.ivBackBlack.setOnClickListener {
             finish()
         }
 
-        binding?.viewScannedInvoice?.setOnClickListener {
+        binding.viewScannedInvoice.setOnClickListener {
             startActivity(Intent(this, PhotoViewActivity::class.java).apply {
-                putExtra(PHOTO_URL, binding?.order?.invoice?.invoiceImage)
+                putExtra(PHOTO_URL, binding.order?.invoice?.invoiceImage)
             })
         }
 
 
         val onRateUserClicked = View.OnClickListener {
             val unratedOrderModel = viewModel.prepareUnRatedOrderModel()
-            if (unratedOrderModel != null){
-                RateOrderBottomSheetFragment.show(supportFragmentManager, true, unratedOrderModel, object :RateOrderListener {
-                    override fun onOrderRated() {
-                        super.onOrderRated()
-                        viewModel.getOrderDetails(unratedOrderModel.orderId)
-                    }
-                } )
+            if (unratedOrderModel != null) {
+                RateOrderBottomSheetFragment.show(
+                    supportFragmentManager,
+                    true,
+                    unratedOrderModel,
+                    object : RateOrderListener {
+                        override fun onOrderRated() {
+                            super.onOrderRated()
+                            viewModel.getOrderDetails(unratedOrderModel.orderId)
+                        }
+                    })
+            } else toast(R.string.anErrorOccured.toString())
         }
-            else toast(R.string.anErrorOccured.toString())
-    }
 
-        binding?.btnRateUser?.setOnClickListener(onRateUserClicked)
-        binding?.btnRateUser2?.setOnClickListener(onRateUserClicked)
-        binding?.norating?.setOnClickListener(onRateUserClicked)
+        binding.btnRateUser.setOnClickListener(onRateUserClicked)
+        binding.btnRateUser2.setOnClickListener(onRateUserClicked)
+        binding.norating.setOnClickListener(onRateUserClicked)
     }
 
     companion object {
