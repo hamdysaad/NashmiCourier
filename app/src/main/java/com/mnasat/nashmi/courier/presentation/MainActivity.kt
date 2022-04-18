@@ -39,9 +39,7 @@ import base.shgardi.basestructure.data_layer.Status.LOADING
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.domain.entities.OtherSideLocation
 import base.shgardi.basestructure.image_url.imageIdentityURL
-import base.shgardi.basestructure.presentation.rate.OrderType
 import base.shgardi.basestructure.presentation.rate.RateOrderBottomSheetFragment
-import base.shgardi.basestructure.presentation.rate.UnratedOrderModel
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.PolygonUtils
 import base.shgardi.basestructure.wallet.WalletVM
@@ -63,8 +61,6 @@ import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.NewestCourierUpdateProfileActivity
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
-import com.mnasat.nashmi.courier.presentation.assigning.AssigningActivity
-import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
 import com.mnasat.nashmi.courier.presentation.authentications.AuthViewModel
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
@@ -87,12 +83,12 @@ import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetCon
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.rate.CheckUnratedOrdersService
+import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import com.mnasat.nashmi.courier.presentation.utiles.Config.GENERAL_CONFIG_TIME
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler.Companion.REFRESH_UNREAD_MESSAGES_COUNT_ACTION
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
 import com.mnasat.nashmi.courier.presentation.waitforreview.WaitingForReviewDialog
@@ -822,23 +818,14 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         try {
             order?.run {
                 supportFragmentManager.executePendingTransactions()
-                RateOrderBottomSheetFragment.show(
-                    supportFragmentManager,
-                    true,
-                    UnratedOrderModel(
-                        orderId = id ?: "",
-                        orderNumber = orderNumber ?: "",
-                        orderType = OrderType.Type.fromType(orderType ?: 0) ?: OrderType.Type.FOOD,
-                        raterUserType = UserType.DRIVER,
-                        user = UnratedOrderModel.User(
-                            id = buyerInfo?.id ?: "",
-                            name = buyerInfo?.fullName ?: "",
-                            userType = UserType.USER,
-                            raterUserType = UserType.DRIVER,
-                            image = buyerInfo?.profilePictureUrl
-                        )
+                OrderMapper.mapOrderModelToUnratedOrderModel(order)?.let {
+                    RateOrderBottomSheetFragment.show(
+                        supportFragmentManager,
+                        true,
+                        it,
+                        null
                     )
-                )
+                }
             }
 
         }catch (ex :  Exception){
