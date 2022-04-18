@@ -63,10 +63,11 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
     }
 
     private fun addProgressBarContainerFragment() {
-        childFragmentManager
-            .beginTransaction()
-            .replace(R.id.order_panel_progress_container , ProgressContainerFragment() , javaClass.simpleName)
-            .commitNow()
+        ProgressContainerFragment.startFragment(
+            childFragmentManager,
+            R.id.order_panel_progress_container,
+            javaClass.simpleName
+        )
     }
 
     private fun bindUI() {
