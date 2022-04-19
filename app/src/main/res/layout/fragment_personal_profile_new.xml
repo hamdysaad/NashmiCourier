@@ -1,21 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:base="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
         <variable
-            name="profilePref"
-            type="base.shgardi.basestructure.base.authentication.ProfilePref" />
-
-        <variable
             name="user"
-            type="base.shgardi.basestructure.base.authentication.completeProfile.User" />
+            type="com.mnasat.nashmi.courier.presentation.courierprofile.CourierProfileUiState.UserUiState" />
 
         <variable
-            name="courierProfileFragment"
-            type="com.mnasat.nashmi.courier.presentation.courierprofile.CourierProfileFragment" />
+            name="viewInterface"
+            type="com.mnasat.nashmi.courier.presentation.courierprofile.CourierProfileInterface" />
+
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -29,8 +27,8 @@
             android:id="@+id/scrollView4"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:paddingBottom="@dimen/_10sdp"
             android:background="@color/white_smoke2"
+            android:paddingBottom="@dimen/_10sdp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -48,22 +46,23 @@
                     android:id="@+id/layout_change_picture"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:elevation="@dimen/_10sdp"
                     android:background="@color/white"
-                    android:padding="@dimen/_15sdp"
-                    >
+                    android:elevation="@dimen/_10sdp"
+                    android:padding="@dimen/_15sdp">
 
                     <de.hdodenhof.circleimageview.CircleImageView
                         android:id="@+id/iv_profile_picture"
                         android:layout_width="120dp"
                         android:layout_height="120dp"
-                        android:visibility="visible"
                         android:layout_marginTop="@dimen/_10sdp"
                         android:background="@drawable/ic_auth_pp_avatar"
+                        android:visibility="visible"
                         app:civ_circle_background_color="@color/white"
+                        app:imageUrl="@{user.profilePictureUrl}"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:placeholder="@{@drawable/ic_auth_pp_avatar}" />
 
                     <ImageView
                         android:layout_width="wrap_content"
@@ -85,6 +84,7 @@
                     android:layout_marginTop="10dp"
                     android:layout_marginEnd="20dp"
                     android:layout_marginBottom="7dp"
+                    android:onClick="@{() -> viewInterface.onEditPhoneNumberClicked() }"
                     app:cardBackgroundColor="@color/color_card_food_item"
                     app:cardCornerRadius="8dp"
                     app:cardElevation="3dp"
@@ -120,6 +120,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="-6dp"
                                 android:background="@null"
+                                android:text="@{user.phoneNumber}"
                                 android:textAlignment="viewStart"
                                 android:textColor="@color/darkgray_3"
                                 android:textSize="15sp"
@@ -127,9 +128,6 @@
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
                                 app:layout_constraintTop_toTopOf="parent" />
-<!--                                android:text="@{profilePref.profileDataLD.phoneNumber}"-->
-
-
 
                         </LinearLayout>
 
@@ -156,8 +154,8 @@
                     android:layout_marginStart="20dp"
                     android:layout_marginEnd="20dp"
                     android:layout_marginBottom="7dp"
+                    android:onClick="@{() -> viewInterface.onEditPasswordClicked()}"
                     app:cardBackgroundColor="@color/color_card_food_item"
-
                     app:cardCornerRadius="8dp"
                     app:cardElevation="3dp"
                     app:cardUseCompatPadding="true"
@@ -192,15 +190,14 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="-6dp"
-                                android:text="**************"
                                 android:background="@null"
+                                android:text="**************"
                                 android:textColor="@color/darkgray_3"
                                 android:textSize="15sp"
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toTopOf="parent"
-                                />
+                                app:layout_constraintTop_toTopOf="parent" />
 
 
                         </LinearLayout>
@@ -262,19 +259,16 @@
                             android:id="@+id/et_full_name"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-
                             android:layout_marginEnd="10dp"
                             android:background="@null"
                             android:hint="@string/write_your_name"
                             android:paddingStart="10dp"
                             android:singleLine="true"
                             android:text="@{user.name}"
-
                             android:textAlignment="viewStart"
                             android:textColor="@color/taupe"
                             android:textColorHint="@color/order_anything_tips"
                             android:textSize="14sp"
-
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toStartOf="@+id/imageView33"
                             app:layout_constraintStart_toStartOf="@+id/tv_full_name"
@@ -303,14 +297,12 @@
                     android:layout_marginStart="20dp"
                     android:layout_marginEnd="20dp"
                     android:layout_marginBottom="7dp"
+                    android:onClick="@{() -> viewInterface.onEditEmailClicked(user.emailConfirmed)}"
                     app:cardBackgroundColor="@color/color_card_food_item"
                     app:cardCornerRadius="8dp"
-
                     app:cardElevation="3dp"
                     app:cardUseCompatPadding="true"
-                    app:contentPadding="15dp"
-
-                    >
+                    app:contentPadding="15dp">
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:layout_width="match_parent"
@@ -335,9 +327,6 @@
                             android:id="@+id/et_email"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginEnd="15dp"
-                            android:background="@null"
-                            android:hint="ex. john@domain.com"
                             android:paddingStart="10dp"
                             android:singleLine="true"
                             android:text="@{user.email}"
@@ -345,12 +334,24 @@
                             android:textColor="@color/taupe"
                             android:textColorHint="@color/order_anything_tips"
                             android:textSize="14sp"
-
                             app:layout_constraintBottom_toBottomOf="parent"
-                            app:layout_constraintEnd_toStartOf="@+id/imageView34"
                             app:layout_constraintStart_toStartOf="@+id/tv_email"
                             app:layout_constraintTop_toBottomOf="@+id/tv_email"
-                            tools:ignore="HardcodedText,RtlSymmetry" />
+                            tools:ignore="RtlSymmetry"
+                            tools:text="ex. john@domain.com" />
+
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginTop="4dp"
+                            app:layout_constraintBottom_toBottomOf="@id/et_email"
+                            app:layout_constraintStart_toEndOf="@id/et_email"
+                            app:layout_constraintTop_toTopOf="@id/et_email"
+                            base:imageResId='@{user.emailIcon}'
+                            base:imageTintColorId='@{user.emailIconTint}'
+                            tools:src="@drawable/ic_success"
+                            tools:tint="#ffaf00" />
 
                         <ImageView
                             android:id="@+id/imageView34"
@@ -366,6 +367,54 @@
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
                 </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="20dp"
+                    android:layout_marginBottom="7dp"
+                    android:visibility="@{user.warningVisibility}"
+                    app:cardBackgroundColor="@color/colorVerySoftYellow"
+                    app:cardCornerRadius="8dp"
+                    app:cardElevation="0dp"
+                    app:cardUseCompatPadding="true"
+                    tools:visibility="visible">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingHorizontal="20dp"
+                        android:paddingVertical="14dp">
+
+                        <ImageView
+                            android:id="@+id/warningIcon"
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/claim_error"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:tint="@color/colorMostlyPureOrange" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:fontFamily="@font/lato"
+                            android:lines="1"
+                            android:text="@string/message_plesse_verify_your_email"
+                            android:textColor="@color/colorVeryDarkDesaturatedBlue"
+                            android:textSize="16sp"
+                            app:autoSizeTextType="uniform"
+                            app:layout_constraintBottom_toBottomOf="@id/warningIcon"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toEndOf="@+id/warningIcon"
+                            app:layout_constraintTop_toTopOf="@id/warningIcon" />
+
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                </androidx.cardview.widget.CardView>
+
 
                 <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
@@ -407,7 +456,6 @@
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="15dp"
                             android:background="@null"
-
                             android:paddingStart="10dp"
                             android:singleLine="true"
                             android:text="@{user.nationalId}"
@@ -415,7 +463,6 @@
                             android:textColor="@color/taupe"
                             android:textColorHint="@color/order_anything_tips"
                             android:textSize="14sp"
-
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toStartOf="@+id/imageView35"
                             app:layout_constraintStart_toStartOf="@+id/tv_id_number_static"
@@ -479,7 +526,7 @@
                             android:background="@null"
                             android:paddingStart="10dp"
                             android:singleLine="true"
-                            android:text="@{user.nationalId}"
+                            android:text="@{user.licenceNumber}"
 
                             android:textAlignment="viewStart"
                             android:textColor="@color/taupe"
@@ -553,7 +600,10 @@
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toStartOf="@+id/imageView37"
                             app:layout_constraintStart_toStartOf="@+id/textView75"
-                            app:layout_constraintTop_toBottomOf="@+id/textView75" />
+                            app:layout_constraintTop_toBottomOf="@+id/textView75"
+                            app:textStringRes='@{user.translatedGender()}'
+                            tools:ignore="RtlSymmetry"
+                            tools:text="Male" />
 
                         <ImageView
                             android:id="@+id/imageView37"
@@ -632,6 +682,7 @@
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
                 </androidx.cardview.widget.CardView>
+
                 <androidx.cardview.widget.CardView
                     android:id="@+id/card_images_valid"
                     android:layout_width="match_parent"
@@ -639,6 +690,7 @@
                     android:layout_marginStart="20dp"
                     android:layout_marginEnd="20dp"
                     android:layout_marginBottom="7dp"
+                    android:onClick="@{() -> viewInterface.onEditDocumentClicked()}"
                     app:cardBackgroundColor="@color/color_card_food_item"
                     app:cardCornerRadius="8dp"
                     app:cardElevation="3dp"
@@ -686,13 +738,13 @@
                             android:id="@+id/imageView333"
                             android:layout_width="35dp"
                             android:layout_height="35dp"
-                            app:yAxis="@{null}"
                             android:background="@drawable/normak_cornered_bg"
                             android:src="@drawable/ic_next_arrow_red"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toEndOf="@+id/etImagesValid"
-                            app:layout_constraintTop_toTopOf="parent" />
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:yAxis="@{null}" />
 
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
@@ -703,28 +755,28 @@
         </ScrollView>
 
 
-<!--        <Button-->
-<!--            android:id="@+id/btn_confirm_changes"-->
-<!--            android:layout_width="match_parent"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:layout_marginStart="25dp"-->
-<!--            android:layout_marginEnd="25dp"-->
-<!--            android:layout_marginBottom="15dp"-->
-<!--            android:background="@drawable/button_selector_confirm_orange"-->
-<!--            android:gravity="center"-->
-<!--            android:padding="7dp"-->
-<!--            android:paddingStart="20dp"-->
-<!--            android:paddingEnd="20dp"-->
-<!--            android:text="@string/save"-->
-<!--            android:textAllCaps="false"-->
-<!--            android:textColor="@color/white"-->
-<!--            android:textSize="20sp"-->
-<!--            android:textStyle="bold"-->
-<!--            android:visibility="visible"-->
-<!--            app:layout_constraintBottom_toBottomOf="parent"-->
-<!--            app:layout_constraintEnd_toEndOf="parent"-->
-<!--            app:layout_constraintStart_toStartOf="parent"-->
-<!--            app:layout_constraintTop_toBottomOf="@+id/scrollView4" />-->
+        <!--        <Button-->
+        <!--            android:id="@+id/btn_confirm_changes"-->
+        <!--            android:layout_width="match_parent"-->
+        <!--            android:layout_height="wrap_content"-->
+        <!--            android:layout_marginStart="25dp"-->
+        <!--            android:layout_marginEnd="25dp"-->
+        <!--            android:layout_marginBottom="15dp"-->
+        <!--            android:background="@drawable/button_selector_confirm_orange"-->
+        <!--            android:gravity="center"-->
+        <!--            android:padding="7dp"-->
+        <!--            android:paddingStart="20dp"-->
+        <!--            android:paddingEnd="20dp"-->
+        <!--            android:text="@string/save"-->
+        <!--            android:textAllCaps="false"-->
+        <!--            android:textColor="@color/white"-->
+        <!--            android:textSize="20sp"-->
+        <!--            android:textStyle="bold"-->
+        <!--            android:visibility="visible"-->
+        <!--            app:layout_constraintBottom_toBottomOf="parent"-->
+        <!--            app:layout_constraintEnd_toEndOf="parent"-->
+        <!--            app:layout_constraintStart_toStartOf="parent"-->
+        <!--            app:layout_constraintTop_toBottomOf="@+id/scrollView4" />-->
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
+import base.shgardi.basestructure.app_base.data.AppBaseResponse
+
 class DriverAreaCityResponse(
-        var message: String? = "",
-        var driverAreaCity: DriverAreaCity? = DriverAreaCity(),
-        var status: String? = ""
-)
+        var response: DriverAreaCity? = DriverAreaCity(),
+): AppBaseResponse()
