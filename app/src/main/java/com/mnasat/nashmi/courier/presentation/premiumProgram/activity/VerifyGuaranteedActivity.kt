@@ -96,7 +96,7 @@ class VerifyGuaranteedActivity : BasePremiumProgramActivity<ActivityVerifyGuaran
     fun onClickInfo() {
         DialogPremiumTerms().showDialog(
             this,
-            response?.guaranteeConfigurationItemList?.map { it.getUiStr() }) {}
+            response?.guaranteeConfigurationItemList?: emptyList())
 
     }
 
