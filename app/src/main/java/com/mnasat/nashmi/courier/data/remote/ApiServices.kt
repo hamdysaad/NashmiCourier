@@ -164,7 +164,6 @@ interface ApiServices {
     fun markAsReadAsync(@Body requestMessage: MarkMessageAsReadRequest): Deferred<Response<MarkMessageAsReadResponse>>
 
 
-
     @GET(ApiUrlsConstants.ORDERS_HIT_MAP)
     fun getOrdersHitMapAsync(
         @Query("latitude") latitude: Double,
@@ -280,7 +279,7 @@ interface ApiServices {
 
 
     @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getGovernments))
-    fun getGovernmentsAsync(@Query("countryId") countryId: Int=1): Deferred<Response<GetGovernmentResponse>>
+    fun getGovernmentsAsync(@Query("countryId") countryId: Int = 1): Deferred<Response<GetGovernmentResponse>>
 
     @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getCites))
     fun getCitiesAsync(@Query("governorateId") governorateId: Int): Deferred<Response<GetCityResponse>>
@@ -311,6 +310,12 @@ interface ApiServices {
 
     @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.activeShifts))
     fun getActiveShiftsAsync(): Deferred<Response<GetActiveShiftResponse>>
+
+    @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.DriverShiftDetails))
+    fun getShiftDetails(@Path("id") id: Int?): Deferred<Response<ShiftDetailsResponse>>
+
+    @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getShiftDetailsForDate))
+    fun getShiftDetailsForDateAsync(@QueryMap map: HashMap<String, Any>): Deferred<Response<GetShiftDetailsForDateResponse>>
 
 
 }

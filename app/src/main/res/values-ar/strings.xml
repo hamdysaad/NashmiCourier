@@ -74,7 +74,11 @@
     <string name="reject">رفض</string>
     <string name="from">من</string>
     <string name="to">الى</string>
-
+    <string name="complete_shift">المكتملة</string>
+    <string name="reject_shift">المرفوضة</string>
+    <string name="cancel_shift">الملغاة</string>
+    <string name="timeout_shift">نفذ الوقت</string>
+    <string name="total_actual_amount">المبلغ الفعلى الاجمالى</string>
     <string name="order_number">رقم الطلب</string>
     <string name="user_action_typing">is typing</string>
     <string name="delivery_cost_35">تكلفةالتوصيل 35 ريال</string>
@@ -635,13 +639,6 @@
     <string name="label_delivery_fee">قيمة التوصيل</string>
     <string name="label_shgardi_tips">الاكرميات</string>
 
-    <string name="order_type_food_string_value">مطعم</string>
-    <string name="order_type_normal_string_value">خدمة</string>
-    <string name="order_type_supermarket_string_value">بقالة</string>
-    <string name="order_type_pharmacy_string_value">صيدلية</string>
-    <string name="order_type_package_string_value">ارسل غرض</string>
-    <string name="order_type_serve_string_value">فزعة</string>
-    <string name="order_type_anything_string_value">اي غرض</string>
     <string name="zone_capital">الموقع</string>
     <string name="blocked">محظور</string>
     <string name="filter_by">تصنيف</string>
@@ -656,7 +653,8 @@
     <string name="till">حتى</string>
 
     <string name="label_rate_user">قيم العميل</string>
-
+    <string name="in_zone">داخل القطاع</string>
+    <string name="warning_out_of_zone">تحذير! خارج القطاع</string>
     <string name="title_order_history_fragment">سجل الطلبات</string>
     <string name="label_rate_now">قيم الأن</string>
     <string name="the_video_not_available_now">هذا الفيديو غير متوفر الآن</string>
@@ -675,5 +673,14 @@
     <string name="shift_info_content_5">التواجد بداخل المنطقة بنسبة 90% على الأقل.</string>
     <string name="shift_info_content_6">تم الحصول على جميع الأرقام المئوية من الاعددات العامه.</string>
     <string name="shift_info_content_7"> سيتم عرض معلومات الوردية في حالة الطلبات <b><i>المعلقة و الموافقة</i></b> عليها فقط.</string>
+    <string name="number_of_hours">عدد الساعات</string>
+    <string name="details_word">التفاصيل</string>
+    <string name="shift_days">أيام الوردية</string>
+    <string name="date_applying">تاريخ التقديم</string>
+    <string name="day_word">اليوم</string>
+    <string name="_d">أيام</string>
+    <string name="amount">المبلغ</string>
+    <string name="shift">وردية</string>
+    <string name="suspended_shift">موقوف</string>
 
 </resources>

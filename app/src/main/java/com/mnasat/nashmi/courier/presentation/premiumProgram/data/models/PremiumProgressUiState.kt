@@ -1,5 +1,9 @@
 package com.mnasat.nashmi.courier.presentation.premiumProgram.data.models
 
+import android.content.Context
+import android.graphics.drawable.Drawable
+import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat
+import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
 
 class PremiumProgressUiState {
@@ -14,6 +18,8 @@ class PremiumProgressUiState {
     var currentRunningDay: Int? = 5
     var guaranteeDays: Int? = 5
     var percentageAcceptedOrder: Double? = 40.0
+    var guaranteeAmount: Double? = 40.0
+    var inZone: Boolean = false
 
     fun getPercentageString() = percentageAcceptedOrder?.toInt().toString().plus("%")
 
@@ -21,9 +27,12 @@ class PremiumProgressUiState {
 
     fun getTotalOrdersString() = "/".plus(totalOrders)
 
-    fun getNumberOfDays()= "${currentRunningDay}/${guaranteeDays}"
+    fun getNumberOfDays() = "${currentRunningDay}/${guaranteeDays}"
 
-    fun getAcceptOrder()= "${acceptedOrders}/${totalOrders}"
+    fun getAcceptOrder() = "${acceptedOrders}/${totalOrders}"
+
+    fun getAmountTxt(context: Context) =
+        "$guaranteeAmount ${context.getString(R.string.currency_unit)}"
 
     fun getAcceptedOrdersString() = acceptedOrders.toString()
 
@@ -35,5 +44,20 @@ class PremiumProgressUiState {
     fun getTimeFrom24Format() = DateUtils.convertTo24Format(timeFrom)
 
     fun getTimeTo24Format() = DateUtils.convertTo24Format(timeTo)
+
+
+    fun getHeaderBG(context: Context): Drawable? {
+        return context.resources?.let {
+            VectorDrawableCompat.create(
+                it,
+                if (inZone) R.drawable.bg_sharmork_10 else R.drawable.bg_red_orange_10,
+                null
+            )
+        }
+    }
+
+    fun getZoneStateText(context: Context): String {
+        return context.getString(if (inZone) R.string.in_zone else R.string.warning_out_of_zone)
+    }
 
 }

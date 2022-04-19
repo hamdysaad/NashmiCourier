@@ -53,7 +53,8 @@ object ApiUrlsConstants {
     const val GET_COMPENSATION_POLICIES = "complaint/api/1/CompensationPolicy/GetAll"
     const val GET_COMPENSATION_DETAILS = "/complaint/api/1/Compensation/{id}/"
     const val CREATE_COMPENSATION = "/complaint/api/1/Compensation/Create"
-    const val GENERAL_CONFIGURATION = "/common/api/1/GeneralConfiguration/GeneralConfigurationMobile"
+    const val GENERAL_CONFIGURATION =
+        "/common/api/1/GeneralConfiguration/GeneralConfigurationMobile"
     const val RUNNING_ORDERS = "commonquery/api/1/CommonQuery/Driver/CurrentOrders"
     const val ORDER_QUEUE = "ordering/api/1/Orders/OrderQueue"
     const val NEW_RUNNING_ORDERS = "ordering/api/1/Orders/Driver/CurrentOrders"
@@ -70,12 +71,12 @@ object ApiUrlsConstants {
     const val GET_BANKS_LIST = "payments/api/1/Bank/All"
 
 
-
     ////////////// IDENTITY   //////////////
     const val UPDATE_PERSONAL_PROFILE = "identity/api/2.0/Account/driver/profile"
     const val SET_USER_PASSWORD = "identity/api/2.0/Account/profile/SetUserPassword"
     const val VALIDATE_PHONE_NUMBER = "identity/api/2.0/Account/profile/validatephoneNumber"
-    const val CHECK_PHONE_NUMBER_WITH_PASSWORD = "identity/api/2.0/Account/profile/CheckPhoneNumberWithPassword"
+    const val CHECK_PHONE_NUMBER_WITH_PASSWORD =
+        "identity/api/2.0/Account/profile/CheckPhoneNumberWithPassword"
     const val HAS_PASSWORD = "identity/api/2.0/Account/profile/HasPassword"
     const val CHANGE_PASSWORD = "identity/api/2.0/Account/profile/ChangeUserPassword"
     const val LOGIN_WITH_PASSWORD = "identity/api/2.0/Account/LoginWithPassword"
@@ -89,9 +90,9 @@ object ApiUrlsConstants {
     const val GET_REWARD_PROGRESS = "/Rewards/ProgressReward"
 
 
-   ///////// nPay    ////
-   const val NPAY_SERVICE = "npay/api/1/"
-   const val WALLET_CONFIGURATIONS = "WalletChargingConfigurations/UserType"
+    ///////// nPay    ////
+    const val NPAY_SERVICE = "npay/api/1/"
+    const val WALLET_CONFIGURATIONS = "WalletChargingConfigurations/UserType"
 
 
     ///////// logistics    ////
@@ -108,6 +109,8 @@ object ApiUrlsConstants {
     const val getZoneDetails = "Zone/ZoneDetails"
     const val getRunningShift = "DriverHistory/GetRunningShift"
     const val activeShifts = "Drivers/GetActiveShifts"
+    const val DriverShiftDetails = "DriverShift/{id}/"
+    const val getShiftDetailsForDate = "Drivers/GetShiftDetailsForDate"
 
 
 }
