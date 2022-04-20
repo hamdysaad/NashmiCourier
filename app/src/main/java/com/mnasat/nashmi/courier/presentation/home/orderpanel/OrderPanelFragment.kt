@@ -222,8 +222,8 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
             val runningOrdersCount = it.data?.size
             val canChangeState = !(runningOrdersCount == null || runningOrdersCount > 0)
             binding.toggleSwitch.isEnabled = canChangeState
-            if (canChangeState)
-                binding.toggleSwitch.isOn = canChangeState
+            //if (canChangeState)
+              //  binding.toggleSwitch.isOn = canChangeState
             updateNotConnectedText()
         }
 
