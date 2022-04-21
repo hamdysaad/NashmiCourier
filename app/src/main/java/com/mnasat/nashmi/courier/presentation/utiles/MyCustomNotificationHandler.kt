@@ -605,7 +605,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
                 .setContentIntent(pendingIntent)
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                 .setPriority(NotificationCompat.PRIORITY_MAX)
-                .setStyle(androidx.media.app.NotificationCompat.MediaStyle())
+                .setStyle(NotificationCompat.BigTextStyle().bigText(remoteMessage?.body))
 
         } else {
             notificationBuilder = NotificationCompat.Builder(context, CHANNEL_ID2)
@@ -626,7 +626,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
                 .setContentIntent(pendingIntent)
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                 .setPriority(NotificationCompat.PRIORITY_MAX)
-                .setStyle(androidx.media.app.NotificationCompat.MediaStyle())
+                .setStyle(NotificationCompat.BigTextStyle().bigText(remoteMessage?.body))
 
         }
     }
