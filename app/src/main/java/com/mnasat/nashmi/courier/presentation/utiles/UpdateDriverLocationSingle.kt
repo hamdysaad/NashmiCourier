@@ -8,6 +8,7 @@ import base.shgardi.basestructure.huawei.map_handler.PolygonFactory
 import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.domain.models.requests.LocationLatLng
 import com.mnasat.nashmi.courier.domain.models.requests.SendDriverLocationModel
+import com.mnasat.nashmi.courier.presentation.premiumProgram.single.OutOfZoneNotification
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import kotlinx.coroutines.*
 import timber.log.Timber
@@ -92,7 +93,7 @@ class UpdateDriverLocationSingle(
             }
         }
 
-        //    AssigningLog.e(requestParam)
+        OutOfZoneNotification.check(requestParam)
 
         courierSignalRService.invokeMethod(UPDATE_DRIVER_LOCATION, requestParam, {}, {})
 

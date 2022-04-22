@@ -31,7 +31,7 @@ class ShiftNotificationWorker(
             preferenceData.read().collect {
                 try {
                     val runningShift = Gson().fromJson(it, RunningShift::class.java)
-                    PremiumShiftNotification.withShift(runningShift).push()
+                    PremiumShiftNotification().withShift(runningShift).push()
                     AssigningLog.e(runningShift)
                 }catch (ex : Exception){
                     ex.printStackTrace()
