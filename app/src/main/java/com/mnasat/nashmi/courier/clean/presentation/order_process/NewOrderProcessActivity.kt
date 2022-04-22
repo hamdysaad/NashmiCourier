@@ -33,7 +33,6 @@ import com.mnasat.nashmi.courier.presentation.changedriverstatus.ChangeDriverSta
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.models.OrderType
-import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.rate.rateuser.RateUserActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.fragment_accept_order.*
@@ -44,43 +43,27 @@ import timber.log.Timber
 
 class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcessBinding>() {
     private val changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
-
     private val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
     private var map: IShgardiMap? = null
-
-
-    var behavior: BottomSheetBehavior<*>? = null
-
-
+    private var behavior: BottomSheetBehavior<*>? = null
     private val orderProcessViewModel by viewModel<NewOrderProcessViewModel>()
-
     private var startForResult: ActivityResultLauncher<Intent>? = null
     private var startForCancelResult: ActivityResultLauncher<Intent>? = null
     private val chatActivityResult =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
             orderProcessViewModel.clearUnreadMessagesCount()
         }
+    val orderModel: OrderModel? get() = orderProcessViewModel.orderModelLD.value
 
-
-    val orderModel: OrderModel?
-        get() = orderProcessViewModel.orderModelLD.value
-
-    @RequiresApi(Build.VERSION_CODES.M)
     override fun initUI(savedInstanceState: Bundle?) {
-
         initLocation()
-
         initLayout()
-
         initMap()
-
         setUi()
-
         initVars()
-
         observeOrderDetails()
-
         collectChannelEvents()
+        setUpdateLocationDelay()
     }
 
     override fun onRestart() {
@@ -90,8 +73,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
     override fun onResume() {
         super.onResume()
-        initUpadteLocation()
-
         try {
             registerReceiver(
                 orderProcessViewModel.refreshUnreadMessagesCountReceiver,
@@ -111,12 +92,12 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         }
     }
 
-    private fun initUpadteLocation() {
-        getLocationBuilder()?.addOnPermissionDeny {
-            initUpadteLocation()
-        }?.addOnSuccess {
-            updateDriverLocationSingle.onDriverLocationChange(it)
-        }?.requestUpdateLocation(5 * 1000)
+    private fun setUpdateLocationDelay() {
+        updateDriverLocationSingle.setUpdateLocationDelay(5)
+    }
+
+    private fun resetUpdateLocationDelay() {
+        updateDriverLocationSingle.resetUpdateLocationDelay()
     }
 
     private fun initLayout() {
@@ -565,5 +546,10 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
             ex.printStackTrace()
             finish()
         }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        resetUpdateLocationDelay()
     }
 }
