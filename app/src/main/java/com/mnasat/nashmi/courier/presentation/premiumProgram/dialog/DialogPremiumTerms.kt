@@ -14,6 +14,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.DialogPremiumApplicationPopupBinding
 import com.mnasat.nashmi.courier.databinding.DialogPremiumTermsBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.adapter.TermsAndConditionsAdapter
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.GuaranteeConfigurationItem
 
 class DialogPremiumTerms {
 
@@ -22,7 +23,7 @@ class DialogPremiumTerms {
 
     fun showDialog(
         context: Context,
-        items: List<String>?,
+        items: List<GuaranteeConfigurationItem>,
         mCallback: (() -> Unit)? = null
     ) {
         dialog = Dialog(context)
@@ -37,12 +38,14 @@ class DialogPremiumTerms {
 
         dialog?.setContentView(binding?.root!!)
 
-        val adapter = TermsAndConditionsAdapter(context, items)
-        val layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
-
         binding?.rv.apply {
-            this?.layoutManager = layoutManager
-            this?.adapter = adapter
+            this?.layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
+            this?.adapter = TermsAndConditionsAdapter(context, items.map { it.getUiStr() })
+        }
+
+        binding?.rvCriteria.apply {
+            this?.layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
+            this?.adapter = TermsAndConditionsAdapter(context, items.map { it.getDescUiStr() })
         }
 
         val window = dialog?.window
