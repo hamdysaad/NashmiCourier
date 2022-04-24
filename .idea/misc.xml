@@ -36,11 +36,6 @@
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/layout_wallet_main_content.xml" value="0.2421875" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/layout_wallet_transaction_history.xml" value="0.2421875" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/main_reward_item.xml" value="0.2421875" />
-        <entry key="..\:/workspace/Nashmi-courier-android/BaseStructure/src/main/res/drawable/ic_auth_pp_avatar.xml" value="0.1945" />
-        <entry key="..\:/workspace/Nashmi-courier-android/app/src/main/res/drawable/claim_error.xml" value="0.1535" />
-        <entry key="..\:/workspace/Nashmi-courier-android/app/src/main/res/drawable/ic_success.xml" value="0.1355" />
-        <entry key="..\:/workspace/Nashmi-courier-android/app/src/main/res/layout/fragment_edit_documents.xml" value="0.2159042325780248" />
-        <entry key="..\:/workspace/Nashmi-courier-android/app/src/main/res/layout/fragment_personal_profile_new.xml" value="0.264" />
         <entry key="app/src/main/res/drawable/arrow_down_2.xml" value="0.1535" />
         <entry key="app/src/main/res/drawable/bg_border_rounded.xml" value="0.1535" />
         <entry key="app/src/main/res/drawable/bg_isabelline_orange_10.xml" value="0.1845" />
@@ -113,6 +108,7 @@
         <entry key="app/src/main/res/layout/final_activity_new_order_process.xml" value="0.25" />
         <entry key="app/src/main/res/layout/fragment_accept_order.xml" value="0.25" />
         <entry key="app/src/main/res/layout/fragment_bank_accounts.xml" value="0.13333333333333333" />
+        <entry key="app/src/main/res/layout/fragment_confirm_transaction.xml" value="0.5" />
         <entry key="app/src/main/res/layout/fragment_heat_map.xml" value="0.2780590717299578" />
         <entry key="app/src/main/res/layout/fragment_home.xml" value="0.13931623931623932" />
         <entry key="app/src/main/res/layout/fragment_order_panel.xml" value="0.2816239316239316" />
@@ -121,6 +117,7 @@
         <entry key="app/src/main/res/layout/fragment_running_orders.xml" value="0.2574074074074074" />
         <entry key="app/src/main/res/layout/fragment_select_account.xml" value="0.17136752136752137" />
         <entry key="app/src/main/res/layout/fragment_side_menu.xml" value="0.33" />
+        <entry key="app/src/main/res/layout/fragment_stc_transfer.xml" value="0.33" />
         <entry key="app/src/main/res/layout/fragment_wallet.xml" value="0.34322916666666664" />
         <entry key="app/src/main/res/layout/item_bank_accounts.xml" value="0.33" />
         <entry key="app/src/main/res/layout/item_final_regions.xml" value="0.18846153846153846" />
@@ -149,6 +146,7 @@
         <entry key="app/src/main/res/layout/layout_premium_program_shifts.xml" value="0.25" />
         <entry key="app/src/main/res/layout/layout_premium_verify_guarantee_header.xml" value="0.18034188034188034" />
         <entry key="app/src/main/res/layout/layout_rate_card.xml" value="0.196875" />
+        <entry key="app/src/main/res/layout/layout_wallet_main_content.xml" value="0.33" />
         <entry key="app/src/main/res/layout/layout_wallet_transaction_history.xml" value="0.34322916666666664" />
         <entry key="app/src/main/res/layout/normal_order_proccess_layout.xml" value="0.25226449275362317" />
         <entry key="app/src/main/res/layout/order_payment_info.xml" value="0.33" />
@@ -157,7 +155,7 @@
         <entry key="app/src/main/res/layout/order_process_direction.xml" value="0.25226449275362317" />
         <entry key="app/src/main/res/layout/order_user_info.xml" value="0.33" />
         <entry key="app/src/main/res/layout/reward_item.xml" value="0.16875" />
-        <entry key="app/src/main/res/layout/side_menu_items.xml" value="0.2" />
+        <entry key="app/src/main/res/layout/side_menu_items.xml" value="0.33" />
       </map>
     </option>
   </component>
