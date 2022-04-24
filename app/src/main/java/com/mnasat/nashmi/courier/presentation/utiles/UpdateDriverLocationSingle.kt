@@ -10,10 +10,7 @@ import com.mnasat.nashmi.courier.domain.models.requests.LocationLatLng
 import com.mnasat.nashmi.courier.domain.models.requests.SendDriverLocationModel
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.OutOfZoneNotification
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.*
 import timber.log.Timber
 import kotlin.math.absoluteValue
 
@@ -23,6 +20,11 @@ class UpdateDriverLocationSingle(
 ) : BasePreferenceStorage(context) {
 
 
+    private var activity : AppBaseActivity<*>?= null
+
+    private var updateLocationJob: Job? = null
+    private val updateLocationDelayDefault = 20
+    private var updateLcationDelay: Int = updateLocationDelayDefault
     private var requestParam = SendDriverLocationModel()
     private var callback: ((Location?) -> Unit)? = null
 
@@ -38,17 +40,28 @@ class UpdateDriverLocationSingle(
     }
 
     fun requestLocationUpdate(activity: AppBaseActivity<*>) {
-        CoroutineScope(Dispatchers.IO).launch {
-            while (true) {
-                delay(30L * 1000L)
-                activity.getLocationBuilder()?.addOnSuccess {
-                    onDriverLocationChange(it)
-                }?.getCurrentLocation()
-            }
-        }
-
+        Timber.e("requestLocationUpdate")
+        this.activity = activity
+        updateLcationDelay = updateLocationDelayDefault
+        updateLocation()
     }
 
+    private fun updateLocation() {
+        val activity = activity ?: return
+        updateLocationJob?.cancel()
+        updateLocationJob =  CoroutineScope(Dispatchers.IO).launch {
+            val locationBuilder = activity.getLocationBuilder()
+                ?.addOnSuccess {
+                    Timber.e("requestLocationUpdate  addOnSuccess $it")
+                    onDriverLocationChange(it)
+                }
+            while (true) {
+                delay(updateLcationDelay * 1000L)
+                Timber.e("requestLocationUpdate  while (true)")
+                locationBuilder?.getCurrentLocation()
+            }
+        }
+    }
 
     private fun observerRunningShift() {
         RunningShiftSingle.runningShiftLD.observeForever {
@@ -106,5 +119,15 @@ class UpdateDriverLocationSingle(
         val b = distance < range
         Timber.e("calculateTheDiff , b : $b")
         return b
+    }
+
+    fun setUpdateLocationDelay(delay: Int) {
+        updateLcationDelay = delay
+        updateLocation()
+    }
+
+    fun resetUpdateLocationDelay() {
+        updateLcationDelay = updateLocationDelayDefault
+        updateLocation()
     }
 }
