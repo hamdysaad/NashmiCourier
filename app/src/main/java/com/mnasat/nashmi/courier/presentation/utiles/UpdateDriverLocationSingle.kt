@@ -46,14 +46,19 @@ class UpdateDriverLocationSingle(
         updateLocation()
     }
 
-    private fun updateLocation() {
+    private fun updateLocation(count : Int = 1) {
         val activity = activity ?: return
+        if(count > 5) return
         updateLocationJob?.cancel()
         updateLocationJob =  CoroutineScope(Dispatchers.IO).launch {
             val locationBuilder = activity.getLocationBuilder()
                 ?.addOnSuccess {
                     Timber.e("requestLocationUpdate  addOnSuccess $it")
                     onDriverLocationChange(it)
+                }?.addOnError {
+                    updateLocation(count+1)
+                }?.addOnPermissionDeny {
+                    updateLocation(count+1)
                 }
             while (true) {
                 delay(updateLcationDelay * 1000L)
