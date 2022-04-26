@@ -18,14 +18,12 @@ import androidx.lifecycle.lifecycleScope
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.paging.LoadState
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.ToastUtils
 import base.shgardi.basestructure.wallet.WalletVM
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentWalletBinding
 import com.mnasat.nashmi.courier.domain.models.responses.ClaimResponse
-import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment
 import com.mnasat.nashmi.courier.presentation.dialog.AvailableServicesDialog
 import com.mnasat.nashmi.courier.presentation.wallettransactions.TransactionDetailsActivity
@@ -34,7 +32,6 @@ import com.mnasat.nashmi.courier.presentation.wallet.chargewallet.CourierChargeW
 import com.mnasat.nashmi.courier.presentation.wallettransactions.adapters.WalletTransactionAdapter
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.wallettransactions.adapters.RecentWalletTransactionAdapter
-import com.mnasat.nashmi.courier.utilis.*
 import com.mnasat.nashmi.courier.presentation.wallettransactions.listeners.WalletTransactionsListeners
 import com.mnasat.nashmi.courier.presentation.wallettransactions.ui_state.ItemTransactionHistory
 import com.mnasat.nashmi.courier.presentation.wallettransactions.ui_state.WalletTransactionsUiStateItem
@@ -53,17 +50,12 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
 
 
     private var availableServicesDialog: AvailableServicesDialog? = null
-    private lateinit var rvHistory: RecyclerView
     private val allTransactionAdapter = WalletTransactionAdapter(this)
     private val recentTransactionAdapter = RecentWalletTransactionAdapter(this)
 
-    private var transactions: MutableList<Any> = mutableListOf()
     private var isExpanded: Boolean = false
     private var walletValue: Double = 0.0
     private val model by viewModel<WalletViewModel>()
-    private var emptyView: View? = null
-    private val TAG = WalletFragment::class.java.simpleName
-    private val mainActivityViewModel by viewModel<MainActivityViewModel>()
     private val runningOrderViewModel: RunningOrderViewModel by viewModel()
 
     val walletVM by sharedViewModel<WalletVM>()
@@ -110,9 +102,9 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
 
         }
 
-        model.errorMessage.observe(viewLifecycleOwner, Observer { errorMessage ->
+        model.errorMessage.observe(viewLifecycleOwner) { errorMessage ->
             context?.let { doToast(it, errorMessage) }
-        })
+        }
         observeWalletTransaction()
 
         sliding_layout.addPanelSlideListener(object : SlidingUpPanelLayout.PanelSlideListener {
@@ -245,7 +237,7 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
 
     private fun observeWalletValueUpdate() {
 
-        walletVM.onWalletValueRes.observe(requireActivity(), Observer {
+        walletVM.onWalletValueRes.observe(requireActivity()) {
 
             hideDialogLoading()
 
@@ -265,7 +257,7 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
 
             }
 
-        })
+        }
     }
 
     private fun observeWalletTransaction() {

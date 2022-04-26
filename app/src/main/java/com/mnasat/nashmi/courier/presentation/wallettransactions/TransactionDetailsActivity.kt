@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.wallettransactions
 
 import android.os.Bundle
+import android.util.Log
 import base.shgardi.basestructure.app_base.AppBaseActivity
 import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
@@ -29,6 +30,7 @@ class TransactionDetailsActivity : AppBaseActivity<ActivityTransactionDetailsBin
                 return
             } else {
                 binding.itemUiState = transactionExtra
+                Log.e("initUI", "initUI: "+transactionExtra.getTransactionDesc())
                 binding.ivIconTransactionDetails.setImageResource(transactionExtra.getTransactionTypeIcon())
             }
             transaction = transactionExtra

@@ -14,8 +14,6 @@ import com.mnasat.nashmi.courier.presentation.completeprofile.NewestCourierCompl
 
 class CourierCreateAccountVerificationActivity : AbstractVerificationActivity() {
 
-
-
     companion object {
 
         fun start(

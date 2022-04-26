@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.home.progress
 
 import android.os.Bundle
+import androidx.fragment.app.FragmentManager
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.data_layer.Status
@@ -76,6 +77,9 @@ class ProgressContainerFragment : CourierAppBaseAFragment<FragmentProgressContai
                 f?.let { it1 -> bt.remove(it1) }
                 bt.commitNow()
             }
+
+            Timber.e("fragments after : ${childFragmentManager.fragments}")
+
             if (isObservePremium)
                 fragmentTypes.add(ProgressContainerEnum.PREMIUM.type)
 
@@ -92,6 +96,34 @@ class ProgressContainerFragment : CourierAppBaseAFragment<FragmentProgressContai
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
+    }
 
+
+    companion object {
+        fun startFragment(
+            childFragmentManager: FragmentManager,
+            id: Int,
+            tag: String
+        ) {
+            Timber.e("addProgressBarContainerFragment , tag : $tag")
+
+            val fragments = childFragmentManager.fragments
+            val bt = childFragmentManager.beginTransaction()
+            Timber.e("fragments : $fragments")
+            fragments.forEach {
+                val f = childFragmentManager.findFragmentByTag(tag)
+                f?.let { it1 -> bt.remove(it1) }
+                bt.commitNow()
+            }
+            Timber.e("fragments after : ${childFragmentManager.fragments}")
+
+            childFragmentManager
+                .beginTransaction()
+                .replace(
+                    id,
+                    ProgressContainerFragment(),
+                    tag
+                ).commit()
+        }
     }
 }

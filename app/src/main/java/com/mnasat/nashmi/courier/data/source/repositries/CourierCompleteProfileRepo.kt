@@ -142,22 +142,5 @@ open class CourierCompleteProfileRepo(
 
         }.asLiveData()
     }
-    fun getDriverAreaCity(): LiveData<Resource<DriverAreaCityResponse?>> {
-        return object : NetworkBoundResource<DriverAreaCityResponse?, DriverAreaCityResponse?>(contextProviders) {
-            override fun createCall(): LiveData<ApiResponse<DriverAreaCityResponse?>> {
-                return apiService.getDriverAreaCity()
-            }
 
-            override fun getResult(): DriverAreaCityResponse? {
-                return itemsData
-            }
-
-            override fun saveCallResult(item: DriverAreaCityResponse?) {
-                itemsData = item
-            }
-
-        }.asLiveData()
-
-
-    }
 }

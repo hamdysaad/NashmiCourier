@@ -5,8 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.view.View
 import androidx.core.view.isVisible
 import androidx.lifecycle.Observer
@@ -43,6 +41,7 @@ class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBindi
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        Timber.e("onViewCreated ${childFragmentManager.fragments}")
         initAdapter()
         addObservers()
         initSwipeToRefresh()
@@ -50,11 +49,11 @@ class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBindi
     }
 
     private fun addProgressBarContainerFragment() {
-        Timber.e("addProgressBarContainerFragment")
-                childFragmentManager
-                .beginTransaction()
-                .replace(R.id.running_order_progress_container , ProgressContainerFragment() , javaClass.simpleName)
-                .commit()
+        ProgressContainerFragment.startFragment(
+            childFragmentManager,
+            R.id.running_order_progress_container,
+            javaClass.simpleName
+        )
     }
 
 
