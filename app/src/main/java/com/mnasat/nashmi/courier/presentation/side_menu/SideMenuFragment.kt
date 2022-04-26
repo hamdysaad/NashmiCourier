@@ -96,14 +96,10 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
     private fun observeWalletValueUpdate() {
 
-        walletVM.onWalletValueRes.observe(requireActivity(), Observer {
-
+        walletVM.onWalletValueRes.observe(viewLifecycleOwner) {
             hideDialogLoading()
-
             when (it.status) {
-
                 Status.LOADING -> showDialogLoading()
-
                 Status.SUCCESS -> {
                     val walletValue = it.data?.response?.balance?.toDouble() ?: 0.0
                     binding.flFrag.tvSideWallet.text =
@@ -118,7 +114,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
             }
 
-        })
+        }
     }
 
     private fun updateWallet() {
