@@ -1,12 +1,11 @@
 package com.mnasat.nashmi.courier.presentation.premiumProgram.single
 
-import android.annotation.SuppressLint
-import android.app.*
+import android.app.Notification
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.app.TaskStackBuilder
 import android.content.Context
 import android.content.Intent
-import android.graphics.BitmapFactory
-import android.graphics.Color
-import android.media.AudioAttributes
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import base.shgardi.basestructure.huawei.push_notification.ShgardiRemoteMessages
@@ -31,13 +30,17 @@ class ApproveShiftNotification(
 
     private fun getPendingIntent(): PendingIntent? {
         val resultIntent = Intent(context, ShiftDetailsActivity::class.java).apply {
-            putExtra(ShiftDetailsActivity.SHIFT_ID, 360)
+            putExtra(ShiftDetailsActivity.SHIFT_ID, getShiftId())
         }
 
         return TaskStackBuilder.create(context).run {
             addNextIntentWithParentStack(resultIntent)
             getPendingIntent(0, getPendingIntentFlag())
         }
+    }
+
+    private fun getShiftId(): Int {
+        return remoteMessage?.data?.get("DriverShiftId")?.toIntOrNull() ?: 0
     }
 
     private fun getNotificationBuilder(): NotificationCompat.Builder {
