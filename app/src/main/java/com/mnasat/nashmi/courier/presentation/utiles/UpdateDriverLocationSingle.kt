@@ -23,7 +23,7 @@ class UpdateDriverLocationSingle(
     private var activity : AppBaseActivity<*>?= null
 
     private var updateLocationJob: Job? = null
-    private val updateLocationDelayDefault = 20
+    private val updateLocationDelayDefault = 10
     private var updateLcationDelay: Int = updateLocationDelayDefault
     private var requestParam = SendDriverLocationModel()
     private var callback: ((Location?) -> Unit)? = null
@@ -124,15 +124,5 @@ class UpdateDriverLocationSingle(
         val b = distance < range
         Timber.e("calculateTheDiff , b : $b")
         return b
-    }
-
-    fun setUpdateLocationDelay(delay: Int) {
-        updateLcationDelay = delay
-        updateLocation()
-    }
-
-    fun resetUpdateLocationDelay() {
-        updateLcationDelay = updateLocationDelayDefault
-        updateLocation()
     }
 }
