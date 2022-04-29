@@ -323,6 +323,10 @@
             android:name=".presentation.premiumProgram.activity.VerifyGuaranteedActivity"
             android:exported="true" />
 
+        <activity android:name=".presentation.authentications.verifyemail.CourierVerifyEmailActivity"
+            android:hardwareAccelerated="true"
+            />
+
         <receiver
             android:name=".base.socket.recievers.BatteryReceiver"
             android:exported="true">

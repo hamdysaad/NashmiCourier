@@ -7,7 +7,7 @@ import java.io.Serializable
 class TransactionsList : Serializable {
     @SerializedName("monthData")
     @Expose
-    var monthData: List<MonthData>? = null
+    var monthData: List<MonthData> = emptyList()
 
     @SerializedName("year")
     @Expose

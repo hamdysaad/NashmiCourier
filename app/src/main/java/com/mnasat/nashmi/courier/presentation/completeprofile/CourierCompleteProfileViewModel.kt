@@ -50,7 +50,6 @@ open class CourierCompleteProfileViewModel(val mRepo: CourierCompleteProfileRepo
     }
 
     fun validateNationalId(nationalId: String?) = mRepo.validateNationalId(nationalId)
-    fun getDriverAreaCity() = mRepo.getDriverAreaCity()
 
     fun updateRequest(mRequest: CourierCompleteProfileRequest?) {
         request.value = mRequest

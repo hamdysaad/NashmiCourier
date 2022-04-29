@@ -36,6 +36,7 @@ import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLogin
 import com.mnasat.nashmi.courier.presentation.models.FloatingButtonObserver
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivity
+import com.mnasat.nashmi.courier.presentation.premiumProgram.single.ApproveShiftNotification
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
@@ -81,7 +82,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
         //premium shift
         if (remoteMessage.data["notificationType"] == NotificationType.PREMIUM_SHIFT) {
-            sendNotification(context, remoteMessage, true)
+            ApproveShiftNotification(context, remoteMessage).sendNotification()
             RunningShiftSingle.loadActiveShifts()
             return
         }
@@ -605,7 +606,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
                 .setContentIntent(pendingIntent)
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                 .setPriority(NotificationCompat.PRIORITY_MAX)
-                .setStyle(androidx.media.app.NotificationCompat.MediaStyle())
+                .setStyle(NotificationCompat.BigTextStyle().bigText(remoteMessage?.body))
 
         } else {
             notificationBuilder = NotificationCompat.Builder(context, CHANNEL_ID2)
@@ -626,7 +627,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
                 .setContentIntent(pendingIntent)
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                 .setPriority(NotificationCompat.PRIORITY_MAX)
-                .setStyle(androidx.media.app.NotificationCompat.MediaStyle())
+                .setStyle(NotificationCompat.BigTextStyle().bigText(remoteMessage?.body))
 
         }
     }
