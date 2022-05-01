@@ -26,6 +26,10 @@ class RateUserActivity : AppBaseActivity<ActivityRateUserBinding>() {
     }
 
     override fun initUI(savedInstanceState: Bundle?) {
+        if(order == null) {
+            finish()
+            return
+        }
         RateOrderBottomSheetFragment.show(supportFragmentManager, true, order!!, object :RateOrderListener{
             override fun onFragmentDismissed() {
                 super.onFragmentDismissed()
