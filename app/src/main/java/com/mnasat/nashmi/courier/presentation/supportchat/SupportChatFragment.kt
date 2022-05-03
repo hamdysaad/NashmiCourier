@@ -454,9 +454,13 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
     }
 
     private fun refresh() {
-        recyclerView.adapter?.itemCount?.let {
-            mAdapter?.notifyItemInserted(mMessages.size - 1)
-            recyclerView.smoothScrollToPosition(it - 1)
+        try {
+            recyclerView.adapter?.itemCount?.let {
+                mAdapter?.notifyItemInserted(mMessages.size - 1)
+                recyclerView.smoothScrollToPosition(it - 1)
+            }
+        }catch (ex :  Exception){
+            ex.printStackTrace()
         }
     }
 
