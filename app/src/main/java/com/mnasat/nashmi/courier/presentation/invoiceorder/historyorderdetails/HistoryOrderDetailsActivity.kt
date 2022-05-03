@@ -32,6 +32,7 @@ class HistoryOrderDetailsActivity : AppBaseActivity<ActivityHistoryOrderDetailsB
         if (orderId == null) {
             toast(getString(R.string.anErrorOccured))
             finish()
+            return
         }
 
 
@@ -44,7 +45,7 @@ class HistoryOrderDetailsActivity : AppBaseActivity<ActivityHistoryOrderDetailsB
             addItemDecoration(itemDecoration)
         }
 
-        viewModel.getOrderDetails(orderId!!)
+        viewModel.getOrderDetails(orderId)
         observeOrder()
         handleClicks()
     }
