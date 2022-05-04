@@ -103,15 +103,15 @@ open class AcceptOrderFragment : BaseFragment() {
     }
 
     private fun doDismissOrder() {
-        courierSignalRService.invokeMethod(
-            event = DECLINE_ORDER,
-            parameters = DeclineOrderModel(orderId),
-            onSuccess = {
-                onOrderDismissed()
-            },
-            onError = {
-                Resource.error(it, null)
-            })
+        ClickUtills.canClick {
+            courierSignalRService.invokeMethod(
+                event = DECLINE_ORDER,
+                parameters = DeclineOrderModel(orderId),
+                onSuccess = {},
+                onError = {})
+            onOrderDismissed()
+        }
+
     }
 
 
@@ -425,7 +425,7 @@ open class AcceptOrderFragment : BaseFragment() {
         try {
             if (isAdded.not()) return
             findNavController().popBackStack()
-        }catch (ex : Exception){
+        } catch (ex: Exception) {
             ex.printStackTrace()
         }
     }
