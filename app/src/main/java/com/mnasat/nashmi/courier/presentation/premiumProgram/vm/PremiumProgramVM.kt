@@ -210,6 +210,7 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
         }
     }
 
+    @Synchronized
     fun getActiveShift(callback: (List<RunningShift>) -> Unit) {
         viewModelScope.launch {
             val res = repo.getActiveShifts()

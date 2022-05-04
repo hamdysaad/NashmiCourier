@@ -70,8 +70,8 @@
 
         <activity
             android:name=".presentation.assigning.AssigningActivity"
-            android:exported="false"
-            android:launchMode="singleInstance"/>
+            android:launchMode="singleInstance"
+            android:exported="false" />
         <activity
             android:name=".presentation.premiumProgram.activity.AllShiftsPremiumActivity"
             android:exported="false"

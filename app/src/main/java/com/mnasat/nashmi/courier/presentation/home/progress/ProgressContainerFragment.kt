@@ -1,6 +1,8 @@
 package com.mnasat.nashmi.courier.presentation.home.progress
 
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import androidx.fragment.app.FragmentManager
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -18,6 +20,7 @@ import timber.log.Timber
 
 class ProgressContainerFragment : CourierAppBaseAFragment<FragmentProgressContainerBinding>() {
 
+    private var progressDelay: Boolean = false
     override val layoutRes: Int
         get() = R.layout.fragment_progress_container
 
@@ -48,6 +51,7 @@ class ProgressContainerFragment : CourierAppBaseAFragment<FragmentProgressContai
         }
 
         RunningShiftSingle.runningShiftLD.observe(this) {
+            Timber.e(" RunningShiftSingle.runningShiftLD.observe $it")
             isObservePremium = it != null
             updateAdapter()
         }
@@ -64,8 +68,8 @@ class ProgressContainerFragment : CourierAppBaseAFragment<FragmentProgressContai
 
     private fun updateAdapter() {
         Timber.e("updateAdapter")
-
         try {
+            if(progressDelay) return
             val isObservePremium = isObservePremium ?: return
             val isObserveReward = isObserveReward ?: return
             fragmentTypes.clear()
@@ -88,11 +92,13 @@ class ProgressContainerFragment : CourierAppBaseAFragment<FragmentProgressContai
 
             fragmentTypes.sortBy { it }
             val distinctFragments = fragmentTypes.distinct() // make sure add unique types
-
             Timber.e("updateAdapter setItems")
-
             progressAdapter?.setItems(distinctFragments)
             binding.rvProgress.adapter = progressAdapter
+            progressDelay = true
+            Handler(Looper.getMainLooper()).postDelayed({
+                progressDelay = false
+            } , 3 *1000L)
         } catch (ex: Exception) {
             ex.printStackTrace()
         }

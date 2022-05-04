@@ -465,14 +465,12 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
     }
 
     private fun listenCloseSession() {
-        socketViewModel.closedSession.observe(
-            viewLifecycleOwner,
-            androidx.lifecycle.Observer { sessionId ->
-                if (sessionId == sessionInfo.id) {
-                    doToast(requireContext(), "session closed")
-                    closeSession()
-                }
-            })
+        socketViewModel.closedSession.observe(viewLifecycleOwner) { sessionId ->
+            if (sessionId == sessionInfo.id) {
+                doToast(requireContext(), "session closed")
+                closeSession()
+            }
+        }
 
 
     }
