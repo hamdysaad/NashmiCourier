@@ -147,6 +147,8 @@ class PremiumProgramRepo(val apiServices: ApiServices) : BaseRepository() {
             DataLayerFactory.withDeferred {
                 apiServices.getActiveShiftsAsync()
             }.addOnSuccess {
+//                if(it?.response?.isNullOrEmpty() == true)
+//                    it.setDummyData()
                 continuation.resume(Resource.success(it))
             }.addOnError {
                 continuation.resume(Resource.error(it ?: ErrorString(null)))

@@ -210,6 +210,7 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
         }
     }
 
+    @Synchronized
     fun getActiveShift(callback: (List<RunningShift>) -> Unit) {
         viewModelScope.launch {
             val res = repo.getActiveShifts()
@@ -226,6 +227,7 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
                 }
                 Status.ERROR -> {
                     errorMsgLD.postValue(res.dataLayerError)
+                    callback.invoke( emptyList())
                     premiumProgressVisible.value = false
                 }
                 Status.LOADING, Status.EMPTY -> {

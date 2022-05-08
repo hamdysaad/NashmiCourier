@@ -309,7 +309,7 @@
     <string name="money_withdraw">سحب الرصيد</string>
     <string name="available_balance">الرصيد المتاح للسحب</string>
     <string name="please_insert_the_amount_to_be_transferred">ادخل المبلغ المراد تحويلة</string>
-    <string name="example_50_sar">مثال 50 SAR</string>
+    <string name="example_50_sar">مثال 50 ريال</string>
     <string name="money_will_be_transferred_to_the_following_bank_account">سيتم التحويل الي الحساب الاتي</string>
     <string name="money_sent">تم ارسال المعامله للبنك بمبلغ</string>
     <string name="money_not_sent">ناسف تعذر تحويل المبلغ</string>

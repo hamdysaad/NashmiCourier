@@ -1,0 +1,10 @@
+package com.mnasat.nashmi.courier.data.repositories.profile
+
+import base.shgardi.basestructure.data_layer.Resource
+import com.mnasat.nashmi.courier.domain.models.responses.DriverAreaCity
+import com.mnasat.nashmi.courier.domain.models.responses.DriverAreaCityResponse
+
+interface CourierProfileRelatedRepository {
+
+    suspend fun getCourierCityArea(): Resource<DriverAreaCity>
+}
