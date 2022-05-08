@@ -8,6 +8,7 @@ import base.shgardi.basestructure.huawei.map_handler.PolygonFactory
 import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.domain.models.requests.LocationLatLng
 import com.mnasat.nashmi.courier.domain.models.requests.SendDriverLocationModel
+import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.OutOfZoneNotification
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import kotlinx.coroutines.*
@@ -20,7 +21,7 @@ class UpdateDriverLocationSingle(
 ) : BasePreferenceStorage(context) {
 
 
-    private var activity : AppBaseActivity<*>?= null
+    private var activity: AppBaseActivity<*>? = null
 
     private var updateLocationJob: Job? = null
     private val updateLocationDelayDefault = 10
@@ -46,23 +47,21 @@ class UpdateDriverLocationSingle(
         updateLocation()
     }
 
-    private fun updateLocation(count : Int = 1) {
+    private fun updateLocation(count: Int = 1) {
         val activity = activity ?: return
-        if(count > 5) return
+        if (count > 5) return
         updateLocationJob?.cancel()
-        updateLocationJob =  CoroutineScope(Dispatchers.IO).launch {
+        updateLocationJob = CoroutineScope(Dispatchers.IO).launch {
             val locationBuilder = activity.getLocationBuilder()
                 ?.addOnSuccess {
-                    Timber.e("requestLocationUpdate  addOnSuccess $it")
-                    onDriverLocationChange(it)
+                    invokeUpdateLocation(it)
                 }?.addOnError {
-                    updateLocation(count+1)
+                    updateLocation(count + 1)
                 }?.addOnPermissionDeny {
-                    updateLocation(count+1)
+                    updateLocation(count + 1)
                 }
             while (true) {
                 delay(updateLcationDelay * 1000L)
-                Timber.e("requestLocationUpdate  while (true)")
                 locationBuilder?.getCurrentLocation()
             }
         }
@@ -80,12 +79,26 @@ class UpdateDriverLocationSingle(
         putString("orderId", orderId)
     }
 
+    fun blockForceAssign() {
+        requestParam.hasAssigningOrder = true
+        invokeUpdateLocation()
+        releaseForceAssign(GeneralConfig.instance?.oneToOneTimerAcceptance ?: 0)
+    }
+
+    fun releaseForceAssign(timer: Int = 0) {
+        CoroutineScope(Dispatchers.IO).launch {
+            delay(1000 * timer.toLong())
+            requestParam.hasAssigningOrder = null
+            invokeUpdateLocation()
+        }
+    }
+
     fun setOnUpdateLocationCallback(callback: ((Location?) -> Unit)? = null) {
         this.callback = callback
     }
 
 
-    fun onDriverLocationChange(location: Location?) {
+    private fun invokeUpdateLocation(location: Location? = lastLocation) {
         getOrderId()?.let { requestParam.orderId = it }
         location?.let {
             requestParam.location = LocationLatLng(location.latitude, location.longitude)

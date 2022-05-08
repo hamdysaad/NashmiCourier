@@ -175,7 +175,6 @@ open class CourierSignalRService(val app : App?) : SignalRService(), KoinCompone
 
     override fun invokeMethod(event: String, parameters: Any, onSuccess: () -> Unit, onError: (String?) -> Unit , count: Int) {
         Timber.e("invokeMethod event : $event")
-        Timber.e("invokeing... $count , Method $event parameter : ${Gson().toJson(parameters)}")
         isSoketError = false
         socketError = null
 

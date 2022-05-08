@@ -53,8 +53,8 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
     val auth by inject<Auth>()
 
     val courierSignalRService: CourierSignalRService by inject()
-
     val logoutUtils by inject<LogoutUtils>()
+    val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
 
 
     override fun handleNotification(
@@ -119,6 +119,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
         //ForceOrderRequested
         if (remoteMessage.data["notificationType"] == NotificationType.FORCE_ORDER_REQUESTED) {
+            updateDriverLocationSingle.blockForceAssign()
             AssigningLog.e("notification = FORCE_ORDER_REQUESTED")
             try {
                 if (remoteMessage.isHasNotification.not()) {
