@@ -14,7 +14,7 @@ import base.shgardi.basestructure.utils.doToast
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityMainAuthBinding
 import com.mnasat.nashmi.courier.domain.models.requests.CourierCompleteProfileRequest
-import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.authentications.CourierCreatePasswordActivity
 import com.mnasat.nashmi.courier.presentation.authentications.createaccount.ProfileCreateSuccessfullyFragment
 import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity

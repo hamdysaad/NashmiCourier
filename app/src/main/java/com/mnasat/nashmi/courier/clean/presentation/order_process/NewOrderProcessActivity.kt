@@ -4,12 +4,10 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.os.Build
 import android.os.Bundle
 import android.view.View
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.annotation.RequiresApi
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
@@ -25,7 +23,7 @@ import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.Navig
 import com.mnasat.nashmi.courier.databinding.ActivityFinalOrderProcessBinding
 import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
-import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.changedriverstatus.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.presentation.models.OrderModel

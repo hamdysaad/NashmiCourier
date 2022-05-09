@@ -1,9 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.authentications
 
 import androidx.lifecycle.ViewModel
-import com.mnasat.nashmi.courier.data.source.repositries.AuthRepository
-import com.mnasat.nashmi.courier.domain.models.requests.CheckPhoneNumberWithPasswordModel
-import kotlinx.coroutines.Job
+import com.mnasat.nashmi.courier.data.repositories.repositries.AuthRepository
 
 
 class AuthViewModel(val authRepository:AuthRepository ) : ViewModel() {

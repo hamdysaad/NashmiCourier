@@ -8,7 +8,7 @@ import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.domain.entities.OtherSideLocation
-import base.shgardi.basestructure.domain.usecaes.GetUnreadMessagesUseCase
+import base.shgardi.basestructure.domain.usecaes.chat.GetUnreadMessagesUseCase
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService

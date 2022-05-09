@@ -21,8 +21,9 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
 import org.koin.core.KoinComponent
 import timber.log.Timber
+import javax.inject.Inject
 
-open class CourierSignalRService(val app : App?) : SignalRService(), KoinComponent {
+open class CourierSignalRService @Inject constructor(val app : App?) : SignalRService(), KoinComponent {
 
     override val tryCount: Int
         get() = 5

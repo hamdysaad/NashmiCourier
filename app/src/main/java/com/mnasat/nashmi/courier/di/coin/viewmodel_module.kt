@@ -3,8 +3,8 @@ package com.mnasat.nashmi.courier.di.coin
 
 import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessViewModel
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.UpdateProfileViewModel
-import com.mnasat.nashmi.courier.presentation.HomeViewModel
-import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
+import com.mnasat.nashmi.courier.presentation.home.main.HomeViewModel
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.presentation.addbankaccount.BankAccountViewModel
 import com.mnasat.nashmi.courier.presentation.authentications.AuthViewModel
 import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginViewModel
@@ -47,7 +47,6 @@ val viewModelModule = module {
     viewModel { IssueInvoiceViewModel(get(), get()) }
     viewModel { OrderPanelViewModel(get(), get(), get()) }
     viewModel { MainFragmentViewModel(get(), get()) }
-    viewModel { MainActivityViewModel(get(), get()) }
     viewModel { OrderDetailsViewModel(get(), get(), get(), get(), get()) }
     viewModel { HomeViewModel(get()) }
     viewModel { FaqViewModel(get()) }

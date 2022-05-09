@@ -14,7 +14,7 @@ import base.shgardi.basestructure.wallet.WalletRepo
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.base.signalr.SocketBoundResource
-import com.mnasat.nashmi.courier.data.source.repositries.OrderRepo
+import com.mnasat.nashmi.courier.data.repositories.repositries.OrderRepo
 import com.mnasat.nashmi.courier.domain.models.requests.AcceptOrderSocketReq
 import com.mnasat.nashmi.courier.domain.models.responses.AcceptOrderModel
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig

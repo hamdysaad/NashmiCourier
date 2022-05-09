@@ -20,7 +20,7 @@ import org.koin.core.module.Module
 import timber.log.Timber
 
 
-open class AppBase : App() {
+abstract class AppBase : App() {
 
 
     override fun generateFcmToken(context: Context, callback: (String?) -> Unit) =

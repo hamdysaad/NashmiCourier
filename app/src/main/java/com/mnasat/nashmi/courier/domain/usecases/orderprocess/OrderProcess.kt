@@ -7,7 +7,7 @@ import androidx.lifecycle.asLiveData
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
-import com.mnasat.nashmi.courier.data.source.repositries.OrderRepo
+import com.mnasat.nashmi.courier.data.repositories.repositries.OrderRepo
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.domain.models.requests.IssueInvoiceModel
 import com.mnasat.nashmi.courier.presentation.models.OrderModel

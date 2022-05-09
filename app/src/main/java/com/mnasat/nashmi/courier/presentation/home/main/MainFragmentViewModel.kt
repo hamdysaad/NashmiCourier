@@ -10,8 +10,7 @@ import com.microsoft.signalr.Action1
 import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.data.remote.APICallResult
 import com.mnasat.nashmi.courier.data.remote.toErrorMessage
-import com.mnasat.nashmi.courier.data.source.repositries.MainFragmentRepo
-import com.mnasat.nashmi.courier.domain.models.responses.DriverOrderResponse
+import com.mnasat.nashmi.courier.data.repositories.repositries.MainFragmentRepo
 import com.mnasat.nashmi.courier.domain.models.responses.GetIsActiveResponse
 import com.mnasat.nashmi.courier.presentation.models.SelectedTabModel
 import com.mnasat.nashmi.courier.presentation.utiles.SOCKET_ERROR

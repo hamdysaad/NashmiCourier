@@ -1,6 +1,9 @@
 package com.mnasat.nashmi.courier.di.coin
 
 import base.shgardi.basestructure.data_layer.ApiServiceFactory
+import base.shgardi.basestructure.socket.BaseSocket
+import base.shgardi.basestructure.socket.SocketService
+import base.shgardi.basestructure.socket.SocketServiceImpl
 import com.mnasat.nashmi.courier.base.socket.SupportCourierSignalRService
 import com.mnasat.nashmi.courier.clean.data.mapper.OrderModelMapper
 import com.mnasat.nashmi.courier.data.remote.ApiUrlsConstants.NEW_RUNNING_ORDERS
@@ -22,6 +25,8 @@ import org.koin.dsl.module
 fun getCourierAppModule(appBase: AppBase): Module {
 
     return module {
+
+        single { appBase.getSocketInstance() }
 
         single { ApiServiceFactory.getService(CourierAppAPIConfig(get(), get(), get())) }
 

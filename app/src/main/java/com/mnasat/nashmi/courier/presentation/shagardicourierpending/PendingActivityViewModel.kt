@@ -7,19 +7,13 @@ import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.app_base.auth.Auth
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
-import com.mnasat.nashmi.courier.data.remote.ApiManager
-import com.mnasat.nashmi.courier.data.source.repositries.SplashScreenRepository
-import com.mnasat.nashmi.courier.domain.models.requests.CheckSessionRequest
-import com.mnasat.nashmi.courier.domain.models.responses.GetCheckSessionResponse
+import com.mnasat.nashmi.courier.data.repositories.repositries.SplashScreenRepository
 import com.mnasat.nashmi.courier.domain.models.responses.LoginResponse
 import com.mnasat.nashmi.courier.presentation.utiles.STATUS_SUCCESS
-import com.mnasat.nashmi.courier.presentation.utiles.TIMEOUT
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withTimeout
 import org.koin.core.KoinComponent
 import org.koin.core.inject
-import retrofit2.Response
 
 class PendingActivityViewModel(val splashRepo: SplashScreenRepository) : ViewModel(),
     KoinComponent {

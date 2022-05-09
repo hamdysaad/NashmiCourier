@@ -8,16 +8,14 @@ import androidx.paging.PagingData
 import base.shgardi.basestructure.data_layer.DataLayerError
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLayer
-import com.mnasat.nashmi.courier.data.source.repositries.WalletRepo
+import com.mnasat.nashmi.courier.data.repositories.repositries.WalletRepo
 import com.mnasat.nashmi.courier.domain.models.requests.UserClaimRequest
-import com.mnasat.nashmi.courier.data.remote.ApiManager
 import com.mnasat.nashmi.courier.data.remote.APICallResult
 import com.mnasat.nashmi.courier.data.remote.toErrorMessage
 import com.mnasat.nashmi.courier.domain.finance.wallet.use_case.GetWalletTransactionsUseCase
 import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.domain.usecases.wallet.GetChargeWalletConfiguration
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
-import com.mnasat.nashmi.courier.presentation.utiles.TIMEOUT
 import com.mnasat.nashmi.courier.presentation.wallettransactions.ui_state.WalletTransactionsUiStateItem
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow

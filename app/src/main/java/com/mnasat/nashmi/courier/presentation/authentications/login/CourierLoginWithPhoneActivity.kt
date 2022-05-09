@@ -2,11 +2,9 @@ package com.mnasat.nashmi.courier.presentation.authentications.login
 
 import android.content.Context
 import android.content.Intent
-import android.os.Bundle
-import android.os.Handler
 import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
-import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.authentications.CourierCreatePasswordActivity
 import com.mnasat.nashmi.courier.presentation.authentications.createaccount.CourierCreateAccountVerificationActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseLoginActivity

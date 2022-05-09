@@ -4,6 +4,7 @@ package com.mnasat.nashmi.courier.presentation.shagardicourierpending
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import androidx.activity.viewModels
 import androidx.lifecycle.Observer
 import base.shgardi.basestructure.app_base.auth.Auth
 import base.shgardi.basestructure.base.authentication.ProfilePref
@@ -15,10 +16,9 @@ import com.google.firebase.auth.FirebaseAuth
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
-import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
-import com.mnasat.nashmi.courier.presentation.MainActivity
-import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
@@ -27,11 +27,12 @@ import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetCon
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.activity_pending.*
-import kotlinx.android.synthetic.main.main_toolbar.view.*
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
+@AndroidEntryPoint
 class PendingActivity : BaseActivity(), View.OnClickListener {
     private val logoutUtils by inject<LogoutUtils>()
 
@@ -43,7 +44,7 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
     private val settingViewModel: SettingViewModel by viewModel()
     private val profileViewModel by  viewModel<ProfileViewModel>()
 
-    val mainActivityViewModel: MainActivityViewModel by viewModel()
+    val mainActivityViewModel: MainActivityViewModel by viewModels()
     private val pendingActivityViewModel: PendingActivityViewModel by viewModel()
     var user: User = User()
 

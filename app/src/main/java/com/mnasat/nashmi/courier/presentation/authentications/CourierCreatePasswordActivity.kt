@@ -4,7 +4,7 @@ import android.content.Context
 import android.content.Intent
 import base.shgardi.basestructure.base.authentication.createPassword.base.AbstractCreatePasswordActivity
 import com.mnasat.nashmi.courier.data.local.prefrences.UserSettingPrefs
-import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 
 class CourierCreatePasswordActivity : AbstractCreatePasswordActivity() {
 
