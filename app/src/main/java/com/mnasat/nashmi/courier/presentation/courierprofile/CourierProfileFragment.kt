@@ -53,7 +53,7 @@ class CourierProfileFragment : CourierBaseBackFragment<FragmentPersonalProfileNe
     }
 
     override fun onEditEmailClicked(isEmailConfirmed: Boolean) {
-        if (!isEmailConfirmed)
+        if (isEmailConfirmed)
             CourierVerifyEmailActivity.start(
                 context = requireContext(),
                 openHomeWhenClose = false,
