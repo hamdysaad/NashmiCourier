@@ -656,5 +656,6 @@ Ask the customer to confirm receiving the order</string>
     <string name="amount">Amount</string>
     <string name="shift">Shift</string>
     <string name="suspended_shift">Suspend</string>
+    <string name="u_are_out_of_order_pickup_range">You are out of the order pickup range</string>
 </resources>
 

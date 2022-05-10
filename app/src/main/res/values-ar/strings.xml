@@ -684,5 +684,6 @@
     <string name="amount">المبلغ</string>
     <string name="shift">وردية</string>
     <string name="suspended_shift">موقوف</string>
+    <string name="u_are_out_of_order_pickup_range">أنت خارج نطاق استلام هذا الطلب</string>
 
 </resources>
