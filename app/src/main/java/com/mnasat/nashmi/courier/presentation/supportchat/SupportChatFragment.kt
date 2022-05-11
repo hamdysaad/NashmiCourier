@@ -454,21 +454,23 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
     }
 
     private fun refresh() {
-        recyclerView.adapter?.itemCount?.let {
-            mAdapter?.notifyItemInserted(mMessages.size - 1)
-            recyclerView.smoothScrollToPosition(it - 1)
+        try {
+            recyclerView.adapter?.itemCount?.let {
+                mAdapter?.notifyItemInserted(mMessages.size - 1)
+                recyclerView.smoothScrollToPosition(it - 1)
+            }
+        }catch (ex :  Exception){
+            ex.printStackTrace()
         }
     }
 
     private fun listenCloseSession() {
-        socketViewModel.closedSession.observe(
-            viewLifecycleOwner,
-            androidx.lifecycle.Observer { sessionId ->
-                if (sessionId == sessionInfo.id) {
-                    doToast(requireContext(), "session closed")
-                    closeSession()
-                }
-            })
+        socketViewModel.closedSession.observe(viewLifecycleOwner) { sessionId ->
+            if (sessionId == sessionInfo.id) {
+                doToast(requireContext(), "session closed")
+                closeSession()
+            }
+        }
 
 
     }

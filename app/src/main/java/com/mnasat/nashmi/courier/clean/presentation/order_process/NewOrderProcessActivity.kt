@@ -62,7 +62,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         initVars()
         observeOrderDetails()
         collectChannelEvents()
-        setUpdateLocationDelay()
     }
 
     override fun onRestart() {
@@ -91,13 +90,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         }
     }
 
-    private fun setUpdateLocationDelay() {
-        updateDriverLocationSingle.setUpdateLocationDelay(5)
-    }
-
-    private fun resetUpdateLocationDelay() {
-        updateDriverLocationSingle.resetUpdateLocationDelay()
-    }
 
     private fun initLayout() {
         val window = this.window
@@ -533,10 +525,5 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
             ex.printStackTrace()
             finish()
         }
-    }
-
-    override fun onDestroy() {
-        super.onDestroy()
-        resetUpdateLocationDelay()
     }
 }

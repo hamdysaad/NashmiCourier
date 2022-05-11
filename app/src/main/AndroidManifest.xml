@@ -70,6 +70,7 @@
 
         <activity
             android:name=".presentation.assigning.AssigningActivity"
+            android:launchMode="singleInstance"
             android:exported="false" />
         <activity
             android:name=".presentation.premiumProgram.activity.AllShiftsPremiumActivity"
@@ -272,9 +273,7 @@
             android:name=".presentation.authentications.login.CourierLoginWithPasswordActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".presentation.base.CourierBaseLoginActivity"
-            android:exported="true" />
+
         <activity
             android:name=".presentation.authentications.createaccount.CourierCreateAccountVerificationActivity"
             android:exported="true" />
@@ -334,10 +333,6 @@
                 <action android:name="android.intent.action.BATTERY_LOW" />
             </intent-filter>
         </receiver> <!-- Define your service -->
-        <service
-            android:name=".base.signalr.connectivity.NetworkSchedulerService"
-            android:exported="true"
-            android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

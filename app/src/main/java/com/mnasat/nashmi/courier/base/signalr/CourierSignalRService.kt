@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.base.signalr
 
 import base.shgardi.basestructure.App
+import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
 import base.shgardi.basestructure.base.utiles.signalr.SignalRService
 import base.shgardi.basestructure.base.utiles.signalr.SocketErrorHandler
 import base.shgardi.basestructure.data_layer.Resource
@@ -187,50 +188,38 @@ open class CourierSignalRService(val app : App?) : SignalRService(), KoinCompone
 
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                hubConnection!!.invoke(event, parameters)
-                    ?.doOnComplete {
-
-                        if (isObjectNotReference(socketError)) {
+                hubConnection!!.invoke(event, parameters).blockingAwait()
+                if (isObjectNotReference(socketError)) {
+                    onError.invoke(
+                        Gson().fromJson(
+                            socketError,
+                            SocketErrorHandler::class.java
+                        )?.message
+                    )
+                    return@launch
+                }
+                if (isUnauthorized(socketError)) {
+                    refreshToken(
+                        onSuccess = {
+                            CoroutineScope(Dispatchers.IO).launch {
+                                openSocket(0) {
+                                    invokeMethod(event, parameters, onSuccess, onError)
+                                }
+                            }
+                        },
+                        onFailed = {
                             onError.invoke(
                                 Gson().fromJson(
                                     socketError,
                                     SocketErrorHandler::class.java
                                 )?.message
                             )
-                            return@doOnComplete
                         }
-
-                        if (isUnauthorized(socketError)) {
-                            refreshToken(
-                                onSuccess = {
-                                    CoroutineScope(Dispatchers.IO).launch {
-                                        openSocket(0) {
-                                            invokeMethod(event, parameters, onSuccess, onError)
-                                        }
-                                    }
-                                },
-                                onFailed = {
-                                    onError.invoke(
-                                        Gson().fromJson(
-                                            socketError,
-                                            SocketErrorHandler::class.java
-                                        )?.message
-                                    )
-                                }
-                            )
-                            return@doOnComplete
-                        }
-
-                        onSuccess.invoke()
-                        Timber.e("invokeing success Method $event parameter : ${Gson().toJson(parameters)}")
-                    }
-                    ?.doOnError {
-                        Timber.e("invokeing error $it Method $event parameter : ${Gson().toJson(parameters)}")
-                        onError.invoke(Gson().fromJson(socketError, SocketErrorHandler::class.java)?.message)
-                    }
-                    ?.subscribe()
-
-
+                    )
+                    return@launch
+                }
+                onSuccess.invoke()
+                Timber.e("invokeing success Method $event parameter : ${Gson().toJson(parameters)}")
             } catch (ex: Exception) {
                 ex.printStackTrace()
                 openSocket(
@@ -269,7 +258,8 @@ open class CourierSignalRService(val app : App?) : SignalRService(), KoinCompone
                             )
                         }
                     })
-            } else
+            }
+            else
                 CoroutineScope(Dispatchers.IO).launch {
                     openSocket(
                         count + 1,
@@ -288,6 +278,15 @@ open class CourierSignalRService(val app : App?) : SignalRService(), KoinCompone
         Timber.e("stopSocket")
         conntectingOpening = false
         super.stopSocket()
+    }
+
+    override fun refreshToken(onSuccess: (ShgardiAuthenticate?) -> Unit, onFailed: (() -> Unit)?) {
+          try {
+              super.refreshToken(onSuccess, onFailed)
+          }  catch (ex : Exception){
+              Timber.e("refreshToken")
+              ex.printStackTrace()
+          }
     }
 
     override fun connectToSocket() {
