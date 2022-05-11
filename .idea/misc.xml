@@ -127,6 +127,7 @@
         <entry key="app/src/main/res/layout/day_shift_details_header.xml" value="0.1752136752136752" />
         <entry key="app/src/main/res/layout/day_shift_details_percentage_item.xml" value="0.4061054579093432" />
         <entry key="app/src/main/res/layout/day_shift_details_pie_item.xml" value="0.2816239316239316" />
+        <entry key="app/src/main/res/layout/day_shift_guarantee_amount.xml" value="0.33" />
         <entry key="app/src/main/res/layout/day_shift_orders.xml" value="0.2816239316239316" />
         <entry key="app/src/main/res/layout/day_shift_staying_item.xml" value="0.33" />
         <entry key="app/src/main/res/layout/dialog_compensation_policy.xml" value="0.196875" />
