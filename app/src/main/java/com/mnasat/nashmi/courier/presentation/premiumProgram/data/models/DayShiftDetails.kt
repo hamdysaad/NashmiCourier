@@ -58,4 +58,6 @@ data class DayShiftDetails(
             )
         }
     }
+
+    fun inZoneModel() = PieChartItem(R.color.red_orange, "10%", R.string.in_zone)
 }

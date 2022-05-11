@@ -60,6 +60,7 @@
         <entry key="app/src/main/res/drawable/bg_isabelline_orange_10.xml" value="0.1845" />
         <entry key="app/src/main/res/drawable/bg_manatee_10.xml" value="0.1535" />
         <entry key="app/src/main/res/drawable/bg_outrageous_orange_10.xml" value="1.23125" />
+        <entry key="app/src/main/res/drawable/bg_platium_10.xml" value="0.2395" />
         <entry key="app/src/main/res/drawable/bg_red_orange_10.xml" value="0.187" />
         <entry key="app/src/main/res/drawable/bg_rounded_green.xml" value="0.1535" />
         <entry key="app/src/main/res/drawable/bg_rounded_top_status_completed.xml" value="0.2205" />
@@ -89,6 +90,7 @@
         <entry key="app/src/main/res/drawable/order_process_orange_header.xml" value="0.35333333333333333" />
         <entry key="app/src/main/res/drawable/order_process_yellow_10.xml" value="0.35333333333333333" />
         <entry key="app/src/main/res/drawable/placeholder_order_image.xml" value="0.35333333333333333" />
+        <entry key="app/src/main/res/drawable/platinum_cornered_bg.xml" value="0.2395" />
         <entry key="app/src/main/res/drawable/reward_progress_back.xml" value="0.1845" />
         <entry key="app/src/main/res/drawable/rounded_grey.xml" value="0.1845" />
         <entry key="app/src/main/res/drawable/stroke_orange_10.xml" value="0.35333333333333333" />
@@ -124,6 +126,7 @@
         <entry key="app/src/main/res/layout/day_shift_details_footer.xml" value="0.5" />
         <entry key="app/src/main/res/layout/day_shift_details_header.xml" value="0.1752136752136752" />
         <entry key="app/src/main/res/layout/day_shift_details_percentage_item.xml" value="0.4061054579093432" />
+        <entry key="app/src/main/res/layout/day_shift_staying_item.xml" value="0.33" />
         <entry key="app/src/main/res/layout/dialog_compensation_policy.xml" value="0.196875" />
         <entry key="app/src/main/res/layout/dialog_compensation_success.xml" value="0.14316239316239315" />
         <entry key="app/src/main/res/layout/dialog_confirm_client_finish_order.xml" value="0.19615384615384615" />
@@ -138,6 +141,7 @@
         <entry key="app/src/main/res/layout/final_activity_new_order_process.xml" value="0.25" />
         <entry key="app/src/main/res/layout/fragment_accept_order.xml" value="0.25" />
         <entry key="app/src/main/res/layout/fragment_bank_accounts.xml" value="0.13333333333333333" />
+        <entry key="app/src/main/res/layout/fragment_edit_documents.xml" value="0.18034188034188034" />
         <entry key="app/src/main/res/layout/fragment_heat_map.xml" value="0.2780590717299578" />
         <entry key="app/src/main/res/layout/fragment_home.xml" value="0.13931623931623932" />
         <entry key="app/src/main/res/layout/fragment_order_panel.xml" value="0.2816239316239316" />
