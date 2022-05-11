@@ -48,8 +48,8 @@ class ShiftDetailsActivity : BasePremiumProgramActivity<ActivityShiftDetailsBind
     private fun initAdapter(items: List<DayUiState?>?) {
 
         shiftDetailsAdapter = AllShiftDaysAdapter(this, items) {
-            if (it?.isActive == false)
-                return@AllShiftDaysAdapter
+        //    if (it?.isActive == false)
+          //      return@AllShiftDaysAdapter
 
             DayShiftDetailsActivity.start(
                 this,

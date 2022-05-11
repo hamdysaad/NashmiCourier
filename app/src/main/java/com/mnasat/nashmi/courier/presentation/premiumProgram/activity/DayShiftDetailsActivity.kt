@@ -70,7 +70,7 @@ class DayShiftDetailsActivity : BasePremiumProgramActivity<ActivityDayShiftDetai
         )
 
 
-        binding.body.pieChart.apply {
+        binding.orders.pieChartOrders.apply {
             slices = slicesList
             this.holeRatio = 0.6f
             this.centerLabel = dayShiftDetails.getPercentageRatio()

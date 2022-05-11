@@ -32,25 +32,35 @@
             android:paddingEnd="18dp"
             android:paddingBottom="14dp">
 
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:src="@{activity.dayShiftDetails.getShiftStateBG(context)}"
+                tools:src="@drawable/premuim_shift_pending" />
+
             <include
-                android:id="@+id/body"
-                layout="@layout/day_shift_details_body"
+                android:id="@+id/amount"
+                layout="@layout/day_shift_guarantee_amount"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
                 app:activity="@{activity}" />
 
             <include
-                layout="@layout/day_shift_details_footer"
+                android:id="@+id/orders"
+                layout="@layout/day_shift_orders"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="10dp"
                 app:activity="@{activity}" />
 
             <include
-                layout="@layout/day_shift_details_amount"
+                android:id="@+id/staying"
+                layout="@layout/day_shift_staying"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="30dp"
+                android:layout_marginTop="5dp"
                 app:activity="@{activity}" />
         </LinearLayout>
     </LinearLayout>
