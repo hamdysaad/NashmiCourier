@@ -1,7 +1,9 @@
 package com.mnasat.nashmi.courier.presentation.premiumProgram.data.models
 
 import android.content.Context
+import android.graphics.drawable.Drawable
 import androidx.core.content.ContextCompat
+import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.utiles.roundDecimal
 import kotlin.math.roundToInt
@@ -47,4 +49,13 @@ data class DayShiftDetails(
     fun getAcceptColor(context: Context) =
         ContextCompat.getColor(context, R.color.outrageous_orange)
 
+    fun getShiftStateBG(context: Context): Drawable? {
+        return context.resources?.let {
+            VectorDrawableCompat.create(
+                it,
+                if (isGuarantee) R.drawable.premuim_shift_pending else R.drawable.premuim_shift_pending,
+                null
+            )
+        }
+    }
 }
