@@ -6,6 +6,7 @@ import androidx.core.content.ContextCompat
 import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.utiles.roundDecimal
+import ir.mahozad.android.PieChart
 import kotlin.math.roundToInt
 import kotlin.time.times
 
@@ -64,4 +65,17 @@ data class DayShiftDetails(
     fun getIsGuaranteeColor(context: Context) =
         ContextCompat.getColor(context, if (isGuarantee) R.color.white_smoke else R.color.shamrock)
 
+
+    fun getOrdersPieChartSlices(context: Context) = listOf(
+        PieChart.Slice(
+            getMissedRatio(),
+            getMissedColor(context),
+            label = ""
+        ),
+        PieChart.Slice(
+            getAcceptRatio(),
+            getAcceptColor(context),
+            label = ""
+        )
+    )
 }

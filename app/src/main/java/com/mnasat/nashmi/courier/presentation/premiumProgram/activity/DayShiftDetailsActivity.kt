@@ -56,22 +56,8 @@ class DayShiftDetailsActivity : BasePremiumProgramActivity<ActivityDayShiftDetai
     }
 
     private fun updatePieChart() {
-        val slicesList = listOf(
-            PieChart.Slice(
-                dayShiftDetails.getMissedRatio(),
-                dayShiftDetails.getMissedColor(this),
-                label = ""
-            ),
-            PieChart.Slice(
-                dayShiftDetails.getAcceptRatio(),
-                dayShiftDetails.getAcceptColor(this),
-                label = ""
-            )
-        )
-
-
         binding.orders.pieChartOrders.apply {
-            slices = slicesList
+            slices = dayShiftDetails.getOrdersPieChartSlices(this@DayShiftDetailsActivity)
             this.holeRatio = 0.7f
             this.centerLabel = dayShiftDetails.getPercentageRatio()
             this.isCenterLabelEnabled = true
