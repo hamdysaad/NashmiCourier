@@ -56,16 +56,7 @@ class DayShiftDetailsActivity : BasePremiumProgramActivity<ActivityDayShiftDetai
     }
 
     private fun updatePieChart() {
-        binding.orders.pieChartOrders.apply {
-            slices = dayShiftDetails.getOrdersPieChartSlices(this@DayShiftDetailsActivity)
-            this.holeRatio = 0.7f
-            this.centerLabel = dayShiftDetails.getPercentageRatio()
-            this.isCenterLabelEnabled = true
-            this.isAnimationEnabled = true
-            this.centerLabelFont = Typeface.DEFAULT_BOLD
-            this.centerLabelSize = Dimension.PX(20f)
-            this.centerLabelColor = ContextCompat.getColor(context, R.color.outer_space)
-        }
+        dayShiftDetails.preparePieChart(binding.orders.pieChartOrders, this)
     }
 
     private fun updateUI() {

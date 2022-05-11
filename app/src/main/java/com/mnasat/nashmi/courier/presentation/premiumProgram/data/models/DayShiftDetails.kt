@@ -1,12 +1,14 @@
 package com.mnasat.nashmi.courier.presentation.premiumProgram.data.models
 
 import android.content.Context
+import android.graphics.Typeface
 import android.graphics.drawable.Drawable
 import androidx.core.content.ContextCompat
 import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.utiles.roundDecimal
 import ir.mahozad.android.PieChart
+import ir.mahozad.android.unit.Dimension
 import kotlin.math.roundToInt
 import kotlin.time.times
 
@@ -78,4 +80,12 @@ data class DayShiftDetails(
             label = ""
         )
     )
+
+    fun preparePieChart(pieChart: PieChart, context: Context) {
+        pieChart.apply {
+            slices = getOrdersPieChartSlices(context)
+            this.centerLabel = getPercentageRatio()
+            this.centerLabelSize = Dimension.PX(20f)
+        }
+    }
 }

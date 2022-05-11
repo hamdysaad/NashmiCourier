@@ -41,6 +41,10 @@
             <ir.mahozad.android.PieChart
                 android:id="@+id/pieChartOrders"
                 android:layout_width="60dp"
+                app:holeRatio="0.7"
+                app:centerLabelStatus="enabled"
+                app:centerLabelColor="@color/outerspace"
+                app:animationStatus="enabled"
                 android:layout_height="60dp" />
 
             <LinearLayout
