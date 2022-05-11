@@ -19,7 +19,12 @@ data class DayShiftDetails(
     val timeOutOrder: Int = 0,
     val timeTo: String? = "",
     val totalAmount: Double? = 0.0,
-    val totalOrder: Int = 0
+    val totalOrder: Int = 0,
+    val isGuarantee: Boolean = false,
+    val isAchievedStayingInTime: Boolean = false,
+    val isAchievedStainingInZone: Boolean = false,
+    val percentageOffStainingTime: Double = 0.0,
+    val percentageOffStainingInZone: Double = 0.0,
 ) {
     fun amountStr() = actualAmount.toString()
     fun rejectedStr() = declinedOrder.toString()
