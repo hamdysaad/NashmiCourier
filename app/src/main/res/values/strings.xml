@@ -21,7 +21,8 @@
     <string name="government">Region</string>
     <string name="city">City</string>
     <string name="zone">zone</string>
-    <string name="guaranteed_amount">Guaranteed Amount Per Day</string>
+    <string name="guaranteed_amount">Guaranteed Amount</string>
+    <string name="guaranteed_amount_per_day">Guaranteed Amount Per Day</string>
     <string name="skip_now">Skip now</string>
     <string name="skip">Skip</string>
     <string name="need_open_location">need open your location to can see the nearst places from you</string>

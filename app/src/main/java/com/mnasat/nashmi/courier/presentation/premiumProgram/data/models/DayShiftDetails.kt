@@ -60,4 +60,8 @@ data class DayShiftDetails(
     }
 
     fun inZoneModel() = PieChartItem(R.color.red_orange, "10%", R.string.in_zone)
+
+    fun getIsGuaranteeColor(context: Context) =
+        ContextCompat.getColor(context, if (isGuarantee) R.color.white_smoke else R.color.shamrock)
+
 }

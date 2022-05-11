@@ -18,7 +18,7 @@
         android:background="@drawable/white_cornered_bg_10dp"
         android:gravity="center"
         android:orientation="vertical"
-        android:padding="10dp">
+        android:padding="15dp">
 
         <TextView
             android:layout_width="wrap_content"
@@ -34,7 +34,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="-15dp"
+            android:layout_marginTop="-20dp"
             android:gravity="center"
             android:orientation="horizontal">
 
@@ -43,11 +43,12 @@
                 android:layout_height="wrap_content"
                 android:includeFontPadding="false"
                 android:text="0.0"
-                android:textColor="@color/red_orange"
+                android:textColor="@{activity.dayShiftDetails.getIsGuaranteeColor(context)}"
                 android:textSize="50sp"
                 android:textStyle="bold"
                 tools:ignore="HardcodedText"
-                tools:text="0.0" />
+                tools:text="0.0"
+                tools:textColor="@color/red_orange" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -56,10 +57,11 @@
                 android:layout_marginStart="10dp"
                 android:layout_marginBottom="4dp"
                 android:text="@string/currency_unit"
-                android:textColor="@color/red_orange"
+                android:textColor="@{activity.dayShiftDetails.getIsGuaranteeColor(context)}"
                 android:textSize="28sp"
                 tools:ignore="HardcodedText"
-                tools:text="@string/currency_unit" />
+                tools:text="@string/currency_unit"
+                tools:textColor="@color/red_orange" />
 
         </LinearLayout>
 
@@ -67,6 +69,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
+            android:padding="5dp"
             android:orientation="horizontal">
 
             <ImageView

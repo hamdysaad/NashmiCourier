@@ -72,17 +72,15 @@ class DayShiftDetailsActivity : BasePremiumProgramActivity<ActivityDayShiftDetai
 
         binding.orders.pieChartOrders.apply {
             slices = slicesList
-            this.holeRatio = 0.6f
+            this.holeRatio = 0.7f
             this.centerLabel = dayShiftDetails.getPercentageRatio()
             this.isCenterLabelEnabled = true
             this.isAnimationEnabled = true
             this.centerLabelFont = Typeface.DEFAULT_BOLD
-            this.centerLabelSize = Dimension.PX(70f)
+            this.centerLabelSize = Dimension.PX(20f)
             this.centerLabelColor = ContextCompat.getColor(context, R.color.outer_space)
         }
     }
-
-    val Float.toSp get() = this * Resources.getSystem().displayMetrics.scaledDensity
 
     private fun updateUI() {
         binding.activity = this

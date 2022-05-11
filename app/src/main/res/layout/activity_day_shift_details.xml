@@ -36,6 +36,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
+                android:layout_marginTop="10dp"
                 android:src="@{activity.dayShiftDetails.getShiftStateBG(context)}"
                 tools:src="@drawable/premuim_shift_pending" />
 
@@ -44,7 +45,7 @@
                 layout="@layout/day_shift_guarantee_amount"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="30dp"
                 app:activity="@{activity}" />
 
             <include
@@ -60,7 +61,7 @@
                 layout="@layout/day_shift_staying"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
+                android:layout_marginTop="8dp"
                 app:activity="@{activity}" />
         </LinearLayout>
     </LinearLayout>

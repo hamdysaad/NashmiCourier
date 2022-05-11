@@ -20,28 +20,34 @@
         <View
             android:layout_width="10dp"
             android:layout_height="10dp"
-            android:background="@{item.getColor(context)}" />
+            android:layout_gravity="center"
+            android:layout_marginStart="5dp"
+            android:layout_marginTop="1.5dp"
+            android:background="@{item.getColor(context)}"
+            tools:background="@color/taupe" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="5dp"
-            tools:text="10%"
+            android:includeFontPadding="false"
             android:text="@{item.percentage}"
             android:textColor="@color/manatee"
-            android:textSize="13sp"
+            android:textSize="12sp"
             android:textStyle="bold"
-            tools:ignore="HardcodedText" />
+            tools:ignore="HardcodedText"
+            tools:text="10%" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="3dp"
+            android:includeFontPadding="false"
             android:text="@{item.getTitle(context)}"
             android:textColor="@color/manatee"
-            android:textSize="13sp"
-            tools:text="offline"
-            tools:ignore="HardcodedText" />
+            android:textSize="12sp"
+            tools:ignore="HardcodedText"
+            tools:text="offline" />
 
 
     </LinearLayout>
