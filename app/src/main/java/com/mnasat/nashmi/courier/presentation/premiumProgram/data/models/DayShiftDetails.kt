@@ -59,35 +59,40 @@ data class DayShiftDetails(
     }
 
     //staying in zone
-    fun inZoneModel() = PieChartItem(R.color.red_orange, "10%", R.string.in_zone)
-    fun outOfZoneModel() = PieChartItem(R.color.platinum, "90%", R.string.out_of_zone)
+    fun inZoneModel() =
+        PieChartItem().color(R.color.red_orange).percentage("10%")
+            .title(R.string.in_zone).textColor(R.color.taupe)
+
+    fun outOfZoneModel() = PieChartItem().color(R.color.platinum).percentage("90%")
+        .title(R.string.out_of_zone).textColor(R.color.manatee)
 
     //staying online
-    fun onlineModel() = PieChartItem(R.color.shamrock, "10%", R.string.online)
-    fun offlineModel() = PieChartItem(R.color.platinum, "90%", R.string.offline)
+    fun onlineModel() = PieChartItem().color(R.color.shamrock).percentage("10%")
+        .title(R.string.online).textColor(R.color.taupe)
+
+    fun offlineModel() = PieChartItem().color(R.color.red_orange).percentage("10%")
+        .title(R.string.offline).textColor(R.color.manatee)
 
     //orders pie chart
-    fun completedModel(context: Context) = PieChartItem(
-        if (isGuarantee) R.color.white_smoke else R.color.shamrock,
-        "${acceptOrder}/${totalOrder}",
-        R.string.complete_shift
-    )
+    fun completedModel(context: Context) =
+        PieChartItem().color(R.color.red_orange).percentage("${acceptOrder}/${totalOrder}")
+            .title(R.string.complete_shift).textColor(R.color.taupe)
 
-    fun rejectedModel() =
-        PieChartItem(R.color.platinum, "$declinedOrder", R.string.reject_shift)
+    fun rejectedModel() = PieChartItem().color(R.color.platinum).percentage("$declinedOrder")
+        .title(R.string.reject_shift).textColor(R.color.manatee)
 
-    fun canceledModel() =
-        PieChartItem(R.color.platinum, "$cancelOrder", R.string.cancel_shift)
+    fun canceledModel() = PieChartItem().color(R.color.platinum).percentage("$cancelOrder")
+        .title(R.string.cancel_shift).textColor(R.color.manatee)
 
-    fun timeoutModel() =
-        PieChartItem(R.color.platinum, "$timeOutOrder", R.string.timeout_shift)
+    fun timeoutModel() =PieChartItem().color(R.color.platinum).percentage("$timeOutOrder")
+        .title(R.string.timeout_shift).textColor(R.color.manatee)
 
     fun getIsGuaranteeColor(context: Context) =
         ContextCompat.getColor(context, if (isGuarantee) R.color.white_smoke else R.color.shamrock)
 
 
     fun setOrdersPieChart(pieChart: PieChart, context: Context) {
-        val slicesList=listOf(
+        val slicesList = listOf(
             PieChart.Slice(
                 getMissedRatio(),
                 getMissedColor(context),
@@ -112,8 +117,9 @@ data class DayShiftDetails(
 
         }
     }
+
     fun setStayingInZonePieChart(pieChart: PieChart, context: Context) {
-        val slicesList=listOf(
+        val slicesList = listOf(
             PieChart.Slice(
                 getMissedRatio(),
                 getMissedColor(context),
@@ -138,8 +144,9 @@ data class DayShiftDetails(
 
         }
     }
+
     fun setStayingOnlinePieChart(pieChart: PieChart, context: Context) {
-        val slicesList=listOf(
+        val slicesList = listOf(
             PieChart.Slice(
                 getMissedRatio(),
                 getMissedColor(context),

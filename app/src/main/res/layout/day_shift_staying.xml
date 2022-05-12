@@ -41,7 +41,7 @@
                 android:background="@drawable/white_cornered_bottom_bg"
                 android:gravity="start"
                 android:orientation="horizontal"
-                android:padding="10dp">
+                android:padding="12dp">
 
 
                 <ir.mahozad.android.PieChart
@@ -97,7 +97,7 @@
                 android:background="@drawable/white_cornered_bottom_bg"
                 android:gravity="start"
                 android:orientation="horizontal"
-                android:padding="10dp">
+                android:padding="12dp">
 
 
                 <ir.mahozad.android.PieChart
