@@ -86,24 +86,82 @@ data class DayShiftDetails(
         ContextCompat.getColor(context, if (isGuarantee) R.color.white_smoke else R.color.shamrock)
 
 
-    fun getOrdersPieChartSlices(context: Context) = listOf(
-        PieChart.Slice(
-            getMissedRatio(),
-            getMissedColor(context),
-            label = ""
-        ),
-        PieChart.Slice(
-            getAcceptRatio(),
-            getAcceptColor(context),
-            label = ""
+    fun setOrdersPieChart(pieChart: PieChart, context: Context) {
+        val slicesList=listOf(
+            PieChart.Slice(
+                getMissedRatio(),
+                getMissedColor(context),
+                label = String()
+            ),
+            PieChart.Slice(
+                getAcceptRatio(),
+                getAcceptColor(context),
+                label = String()
+            )
         )
-    )
-
-    fun preparePieChart(pieChart: PieChart, context: Context) {
         pieChart.apply {
-            slices = getOrdersPieChartSlices(context)
+            slices = slicesList
             this.centerLabel = getPercentageRatio()
             this.centerLabelSize = Dimension.PX(30f)
+            this.holeRatio = 0.7f
+            this.isCenterLabelEnabled = true
+            this.isAnimationEnabled = true
+            this.centerLabelFont = Typeface.DEFAULT_BOLD
+            this.centerLabelSize = Dimension.PX(20f)
+            this.centerLabelColor = ContextCompat.getColor(context, R.color.outer_space)
+
+        }
+    }
+    fun setStayingInZonePieChart(pieChart: PieChart, context: Context) {
+        val slicesList=listOf(
+            PieChart.Slice(
+                getMissedRatio(),
+                getMissedColor(context),
+                label = String()
+            ),
+            PieChart.Slice(
+                getAcceptRatio(),
+                getAcceptColor(context),
+                label = String()
+            )
+        )
+        pieChart.apply {
+            slices = slicesList
+            this.centerLabel = getPercentageRatio()
+            this.centerLabelSize = Dimension.PX(30f)
+            this.holeRatio = 0.7f
+            this.isCenterLabelEnabled = true
+            this.isAnimationEnabled = true
+            this.centerLabelFont = Typeface.DEFAULT_BOLD
+            this.centerLabelSize = Dimension.PX(20f)
+            this.centerLabelColor = ContextCompat.getColor(context, R.color.outer_space)
+
+        }
+    }
+    fun setStayingOnlinePieChart(pieChart: PieChart, context: Context) {
+        val slicesList=listOf(
+            PieChart.Slice(
+                getMissedRatio(),
+                getMissedColor(context),
+                label = String()
+            ),
+            PieChart.Slice(
+                getAcceptRatio(),
+                getAcceptColor(context),
+                label = String()
+            )
+        )
+        pieChart.apply {
+            slices = slicesList
+            this.centerLabel = getPercentageRatio()
+            this.centerLabelSize = Dimension.PX(30f)
+            this.holeRatio = 0.7f
+            this.isCenterLabelEnabled = true
+            this.isAnimationEnabled = true
+            this.centerLabelFont = Typeface.DEFAULT_BOLD
+            this.centerLabelSize = Dimension.PX(20f)
+            this.centerLabelColor = ContextCompat.getColor(context, R.color.outer_space)
+
         }
     }
 }

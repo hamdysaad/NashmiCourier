@@ -2,18 +2,12 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.activity
 
 import android.content.Context
 import android.content.Intent
-import android.content.res.Resources
-import android.graphics.Color
-import android.graphics.Typeface
 import android.os.Bundle
-import androidx.core.content.ContextCompat
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityDayShiftDetailsBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ShiftDetailsForDateRequest
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.DayShiftDetails
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogShiftInfo
-import ir.mahozad.android.PieChart
-import ir.mahozad.android.unit.Dimension
 
 class DayShiftDetailsActivity : BasePremiumProgramActivity<ActivityDayShiftDetailsBinding>() {
 
@@ -55,13 +49,15 @@ class DayShiftDetailsActivity : BasePremiumProgramActivity<ActivityDayShiftDetai
         }
     }
 
-    private fun updatePieChart() {
-        dayShiftDetails.preparePieChart(binding.orders.pieChartOrders, this)
+    private fun setPieChart() {
+        dayShiftDetails.setOrdersPieChart(binding.orders.pieChartOrders, this)
+        dayShiftDetails.setStayingInZonePieChart(binding.staying.pieChartInZone, this)
+        dayShiftDetails.setStayingOnlinePieChart(binding.staying.pieChartOnline, this)
     }
 
     private fun updateUI() {
         binding.activity = this
-        updatePieChart()
+        setPieChart()
     }
 
     companion object {
