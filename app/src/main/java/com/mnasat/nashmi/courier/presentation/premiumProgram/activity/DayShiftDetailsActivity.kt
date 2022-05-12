@@ -50,9 +50,9 @@ class DayShiftDetailsActivity : BasePremiumProgramActivity<ActivityDayShiftDetai
     }
 
     private fun setPieChart() {
-        dayShiftDetails.setOrdersPieChart(binding.orders.pieChartOrders, this)
-        dayShiftDetails.setStayingInZonePieChart(binding.staying.pieChartInZone, this)
-        dayShiftDetails.setStayingOnlinePieChart(binding.staying.pieChartOnline, this)
+        dayShiftDetails.setOrdersPieChart(binding.orders.ordersChart.pieChart, this)
+        dayShiftDetails.setStayingInZonePieChart(binding.staying.inZone.pieChart, this)
+        dayShiftDetails.setStayingOnlinePieChart(binding.staying.Online.pieChart, this)
     }
 
     private fun updateUI() {

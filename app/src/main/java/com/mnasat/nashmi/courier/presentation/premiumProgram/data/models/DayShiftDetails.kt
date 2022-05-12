@@ -82,7 +82,7 @@ data class DayShiftDetails(
     fun canceledModel() = PieChartItem().percentage("$cancelOrder")
         .title(R.string.cancel_shift)
 
-    fun timeoutModel() =PieChartItem().percentage("$timeOutOrder")
+    fun timeoutModel() = PieChartItem().percentage("$timeOutOrder")
         .title(R.string.timeout_shift)
 
     fun getIsGuaranteeColor(context: Context) =
@@ -104,15 +104,8 @@ data class DayShiftDetails(
         )
         pieChart.apply {
             slices = slicesList
-            this.centerLabel = getPercentageRatio()
-            this.centerLabelSize = Dimension.PX(30f)
             this.holeRatio = 0.7f
-            this.isCenterLabelEnabled = true
             this.isAnimationEnabled = true
-            this.centerLabelFont = Typeface.DEFAULT_BOLD
-            this.centerLabelSize = Dimension.PX(20f)
-            this.centerLabelColor = ContextCompat.getColor(context, R.color.outer_space)
-
         }
     }
 
@@ -131,14 +124,8 @@ data class DayShiftDetails(
         )
         pieChart.apply {
             slices = slicesList
-            this.centerLabel = getPercentageRatio()
-            this.centerLabelSize = Dimension.PX(30f)
             this.holeRatio = 0.7f
-            this.isCenterLabelEnabled = true
             this.isAnimationEnabled = true
-            this.centerLabelFont = Typeface.DEFAULT_BOLD
-            this.centerLabelSize = Dimension.PX(20f)
-            this.centerLabelColor = ContextCompat.getColor(context, R.color.outer_space)
 
         }
     }
@@ -158,14 +145,8 @@ data class DayShiftDetails(
         )
         pieChart.apply {
             slices = slicesList
-            this.centerLabel = getPercentageRatio()
-            this.centerLabelSize = Dimension.PX(30f)
             this.holeRatio = 0.7f
-            this.isCenterLabelEnabled = true
             this.isAnimationEnabled = true
-            this.centerLabelFont = Typeface.DEFAULT_BOLD
-            this.centerLabelSize = Dimension.PX(20f)
-            this.centerLabelColor = ContextCompat.getColor(context, R.color.outer_space)
 
         }
     }

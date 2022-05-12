@@ -129,7 +129,7 @@
         <entry key="app/src/main/res/layout/day_shift_details_pie_item.xml" value="0.5" />
         <entry key="app/src/main/res/layout/day_shift_guarantee_amount.xml" value="0.22" />
         <entry key="app/src/main/res/layout/day_shift_orders.xml" value="0.2816239316239316" />
-        <entry key="app/src/main/res/layout/day_shift_staying.xml" value="0.20555555555555555" />
+        <entry key="app/src/main/res/layout/day_shift_staying.xml" value="0.5" />
         <entry key="app/src/main/res/layout/day_shift_staying_item.xml" value="0.33" />
         <entry key="app/src/main/res/layout/dialog_compensation_policy.xml" value="0.196875" />
         <entry key="app/src/main/res/layout/dialog_compensation_success.xml" value="0.14316239316239315" />
@@ -167,6 +167,7 @@
         <entry key="app/src/main/res/layout/item_shift_filter.xml" value="0.19017094017094016" />
         <entry key="app/src/main/res/layout/item_terms_and_conditions.xml" value="0.14316239316239315" />
         <entry key="app/src/main/res/layout/layout_complain_order.xml" value="0.21105072463768115" />
+        <entry key="app/src/main/res/layout/layout_custom_pie_chart.xml" value="0.1658119658119658" />
         <entry key="app/src/main/res/layout/layout_final_order_details.xml" value="0.34270833333333334" />
         <entry key="app/src/main/res/layout/layout_one_to_one_counter.xml" value="0.33" />
         <entry key="app/src/main/res/layout/layout_order_controllers.xml" value="0.33" />

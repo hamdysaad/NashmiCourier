@@ -39,15 +39,16 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/white_cornered_bottom_bg"
-                android:gravity="start"
+                android:gravity="start|center"
                 android:orientation="horizontal"
                 android:padding="12dp">
 
-
-                <ir.mahozad.android.PieChart
-                    android:id="@+id/pieChartInZone"
+                <include
+                    android:id="@+id/inZone"
+                    layout="@layout/layout_custom_pie_chart"
                     android:layout_width="40dp"
-                    android:layout_height="40dp" />
+                    android:layout_height="40dp"
+                    />
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -95,15 +96,17 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/white_cornered_bottom_bg"
-                android:gravity="start"
+                android:gravity="start|center"
                 android:orientation="horizontal"
                 android:padding="12dp">
 
 
-                <ir.mahozad.android.PieChart
-                    android:id="@+id/pieChartOnline"
+                <include
+                    android:id="@+id/Online"
+                    layout="@layout/layout_custom_pie_chart"
                     android:layout_width="40dp"
-                    android:layout_height="40dp" />
+                    android:layout_height="40dp"
+                     />
 
                 <LinearLayout
                     android:layout_width="wrap_content"
