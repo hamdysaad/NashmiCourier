@@ -657,6 +657,9 @@
 
     <string name="label_rate_user">قيم العميل</string>
     <string name="in_zone">داخل القطاع</string>
+    <string name="online">متاح</string>
+    <string name="offline">غير متاح</string>
+    <string name="out_of_zone">خارج القطاع</string>
     <string name="warning_out_of_zone">تحذير! خارج القطاع</string>
     <string name="title_order_history_fragment">سجل الطلبات</string>
     <string name="label_rate_now">قيم الأن</string>

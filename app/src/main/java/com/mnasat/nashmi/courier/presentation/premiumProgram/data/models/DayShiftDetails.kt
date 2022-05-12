@@ -58,8 +58,13 @@ data class DayShiftDetails(
         }
     }
 
+    //staying in zone
     fun inZoneModel() = PieChartItem(R.color.red_orange, "10%", R.string.in_zone)
-    fun inZoneModel() = PieChartItem(R.color.red_orange, "10%", R.string.in_zone)
+    fun outOfZoneModel() = PieChartItem(R.color.platinum, "90%", R.string.out_of_zone)
+
+    //staying online
+    fun onlineModel() = PieChartItem(R.color.shamrock, "10%", R.string.online)
+    fun offlineModel() = PieChartItem(R.color.platinum, "90%", R.string.offline)
 
     //orders pie chart
     fun completedModel(context: Context) = PieChartItem(
