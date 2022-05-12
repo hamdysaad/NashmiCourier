@@ -3,59 +3,34 @@ package com.mnasat.nashmi.courier.data.repositories.repositries
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import base.shgardi.basestructure.data_layer.*
-import com.mnasat.nashmi.courier.presentation.models.ShowUserConfirmedModel
-import com.mnasat.nashmi.courier.domain.models.responses.AcceptOrderModel
-import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
-import com.mnasat.nashmi.courier.domain.models.requests.IssueInvoiceModel
+import base.shgardi.basestructure.data_layer.ContextProviders
+import base.shgardi.basestructure.data_layer.Resource
+import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.socket.SocketService
+import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.data.remote.BaseRepository
 import com.mnasat.nashmi.courier.data.remote.configrations.CourierBasicNetworkBoundResource
 import com.mnasat.nashmi.courier.domain.models.requests.AcceptOrderSocketReq
+import com.mnasat.nashmi.courier.domain.models.requests.IssueInvoiceModel
 import com.mnasat.nashmi.courier.domain.models.requests.OrderQueueRequest
+import com.mnasat.nashmi.courier.domain.models.responses.AcceptOrderModel
 import com.mnasat.nashmi.courier.domain.models.responses.OrderQueueResponse
-import com.mnasat.nashmi.courier.presentation.utiles.*
-import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
-import com.mnasat.nashmi.courier.base.signalr.SocketBoundResource
-import com.mnasat.nashmi.courier.data.remote.ApiServices
-import com.mnasat.nashmi.courier.domain.models.responses.OrderDetailsRes
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
-import com.mnasat.nashmi.courier.presentation.models.ShowPartnerConfirmedModel
 import com.mnasat.nashmi.courier.presentation.models.UpdateOrderStatusModel
+import com.mnasat.nashmi.courier.presentation.utiles.ACCEPT_ORDER_FROM_LIST_QUEUE
+import com.mnasat.nashmi.courier.presentation.utiles.ISSUE_INVOICE
+import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter
+import com.mnasat.nashmi.courier.presentation.utiles.UPDATE_ORDER_STATE
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import retrofit2.Call
-import timber.log.Timber
 
 class OrderRepo(
     val apiService: ApiServices,
     val contextProviders: ContextProviders,
-    val courierSignalRService: CourierSignalRService) : BaseRepository() {
-
-    fun callGerOrderDetails(it: String): LiveData<Resource<OrderModel?>> {
-
-        val liveData = MutableLiveData<Resource<OrderModel?>>()
-
-        val map = HashMap<String, Any>()
-
-        map["orderId"] = it
-
-        object  : CourierBasicNetworkBoundResource<OrderModel?, OrderDetailsRes?>(contextProviders){
-            override fun onResource(resource: Resource<OrderModel?>) {
-
-                liveData.postValue(resource)
-            }
-
-            override fun saveCallResult(item: OrderDetailsRes?) {
-                itemsData = item?.response?.order
-            }
-
-            override fun getResult(): OrderModel?  = itemsData
-
-            override fun createCall(): Call<OrderDetailsRes?> {
-                return apiService.getOrderDetailsCall(map)
-            }
-        }
-        return  liveData
-
-    }
+    val socketService: SocketService
+) : BaseRepository() {
 
 
     fun getOrderQueue(request: OrderQueueRequest): LiveData<Resource<MutableList<OrderModel?>?>> {
@@ -68,12 +43,14 @@ class OrderRepo(
         map["Location.Longitude"] = request.latLng?.longitude ?: 0.0
         map["HighestPrice"] = (request.filter == OrdersFilter.HIGHEST_PRICE)
 
-        object : CourierBasicNetworkBoundResource<MutableList<OrderModel?>?, OrderQueueResponse?>(contextProviders){
+        object : CourierBasicNetworkBoundResource<MutableList<OrderModel?>?, OrderQueueResponse?>(
+            contextProviders
+        ) {
             override fun onResource(resource: Resource<MutableList<OrderModel?>?>) {
 
                 var res = resource
 
-                if(resource.status == Status.ERROR)
+                if (resource.status == Status.ERROR)
                     res = Resource.success(null)
 
                 liveData.postValue(res)
@@ -83,153 +60,44 @@ class OrderRepo(
                 itemsData = item?.response
             }
 
-            override fun getResult(): MutableList<OrderModel?>?  = itemsData
+            override fun getResult(): MutableList<OrderModel?>? = itemsData
 
             override fun createCall(): Call<OrderQueueResponse?> {
-               return  apiService.getOrderQueueAsyncCall(map)
+                return apiService.getOrderQueueAsyncCall(map)
             }
         }
-        return  liveData
+        return liveData
 
     }
 
-    fun acceptOrderSocket(
-        req: AcceptOrderSocketReq,
-        onErrorCallBack :((String?) ->Unit)
-    ) {
-         object : SocketBoundResource<String?>(contextProviders, courierSignalRService) {
-            override fun onInvokeSuccess(data: String?) {
-                Timber.e("onInvokeSuccess ${getEvent()}")
+    fun acceptOrderSocket(req: AcceptOrderSocketReq, onErrorCallBack: ((String?) -> Unit)) {
+        CoroutineScope(Dispatchers.IO).launch {
+            socketService.invoke(
+                ACCEPT_ORDER_FROM_LIST_QUEUE,
+                AcceptOrderModel().apply {
+                    orderId = req.orderModel.id
+                }).let {
+                if (it.status == Status.ERROR)
+                    onErrorCallBack.invoke(it.message)
             }
-
-            override fun onInvokeError(it: String?) {
-                Timber.e("invoke response $it")
-                onErrorCallBack(it)
-            }
-
-            override fun getParameter(): Any = AcceptOrderModel().apply {
-                orderId = req.orderModel.id
-            }
-
-            override fun getEvent(): String = ACCEPT_ORDER_FROM_LIST_QUEUE
-         }
-
+        }
     }
 
     fun invokeOrderUpdateStatus(updateOrderStatusModel: UpdateOrderStatusModel): LiveData<Resource<OrderModel?>> {
-
-        return object : SocketBoundResource<OrderModel?>(contextProviders, courierSignalRService) {
-
-            override fun onInvokeSuccess(data: OrderModel?) {
-                Timber.e("onInvokeSuccess ${getEvent()}")
+        return MutableLiveData<Resource<OrderModel?>>().apply {
+            CoroutineScope(Dispatchers.IO).launch {
+                postValue(socketService.invoke(UPDATE_ORDER_STATE ,updateOrderStatusModel).map { null })
             }
-
-            override fun onInvokeError(it: String?) {
-                Timber.e("it")
-            }
-
-            override fun getParameter(): Any = updateOrderStatusModel
-
-            override fun getEvent(): String = UPDATE_ORDER_STATE
-
-
-        }.asLiveData()
-
+        }
     }
 
 
     fun invokeSendIssueInvoice(it: IssueInvoiceModel): LiveData<Resource<Boolean?>> {
-
-
-        return object : SocketBoundResource<Boolean?>(contextProviders, courierSignalRService) {
-
-            override fun onInvokeSuccess(data: Boolean?) {
-                Timber.e("onInvokeSuccess ${getEvent()}")
+        return MutableLiveData<Resource<Boolean?>>().apply {
+            CoroutineScope(Dispatchers.IO).launch {
+                postValue(socketService.invoke(ISSUE_INVOICE ,it))
             }
-
-            override fun onInvokeError(it: String?) {
-                Timber.e("it")
-            }
-
-            override fun getParameter(): Any = it
-
-            override fun getEvent(): String = ISSUE_INVOICE
-
-            override fun getSuccessData(): Boolean = true
-
-
-        }.asLiveData()
-    }
-
-    fun cancelOrderBySocket(it: CancelOrderModel): LiveData<Resource<Boolean?>> {
-
-        return object : SocketBoundResource<Boolean?>(contextProviders, courierSignalRService) {
-
-            override fun onInvokeSuccess(data: Boolean?) {
-                Timber.e("onInvokeSuccess ${getEvent()}")
-            }
-
-            override fun onInvokeError(it: String?) {
-                Timber.e("it")
-            }
-
-            override fun getParameter(): Any = it
-
-            override fun getEvent(): String = DRIVER_CANCEL_ORDER
-
-            override fun getSuccessData(): Boolean = true
-
-        }.asLiveData()
-    }
-
-
-
-    fun showUserConfirmedMode(it: ShowUserConfirmedModel): LiveData<Resource<Boolean?>> {
-
-        return object : SocketBoundResource<Boolean?>(contextProviders, courierSignalRService) {
-
-            override fun onInvokeSuccess(data: Boolean?) {
-                Timber.e("onInvokeSuccess ${getEvent()}")
-            }
-
-            override fun onInvokeError(it: String?) {
-                Timber.e("it")
-            }
-
-            override fun getParameter(): Any = it
-
-            override fun getEvent(): String = ShowUserConfirmed
-
-            override fun getSuccessData(): Boolean = true
-
-        }.asLiveData()
-
-
-    }
-
-    fun showPartnerConfirmedMode(it: ShowPartnerConfirmedModel): LiveData<Resource<Boolean?>> {
-        Timber.e("showPartnerConfirmedMode()")
-
-
-        return object : SocketBoundResource<Boolean?>(contextProviders, courierSignalRService) {
-
-            override fun onInvokeSuccess(data: Boolean?) {
-                Timber.e("onInvokeSuccess ${getEvent()}")
-            }
-
-            override fun onInvokeError(it: String?) {
-                Timber.e("it")
-            }
-
-            override fun getParameter(): Any = it
-
-            override fun getEvent(): String = ShowStorePickupConfirmed
-
-            override fun getSuccessData(): Boolean = true
-
-        }.asLiveData()
-
-
+        }
     }
 
 }

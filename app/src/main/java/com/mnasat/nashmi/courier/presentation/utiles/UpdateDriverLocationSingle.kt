@@ -3,9 +3,10 @@ package com.mnasat.nashmi.courier.presentation.utiles
 import android.content.Context
 import android.location.Location
 import base.shgardi.basestructure.app_base.AppBaseActivity
+import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
 import base.shgardi.basestructure.base.BasePreferenceStorage
 import base.shgardi.basestructure.huawei.map_handler.PolygonFactory
-import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
+import base.shgardi.basestructure.socket.SocketService
 import com.mnasat.nashmi.courier.domain.models.requests.LocationLatLng
 import com.mnasat.nashmi.courier.domain.models.requests.SendDriverLocationModel
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.OutOfZoneNotification
@@ -15,13 +16,12 @@ import timber.log.Timber
 import kotlin.math.absoluteValue
 
 class UpdateDriverLocationSingle(
-    val courierSignalRService: CourierSignalRService,
+    val socketService: SocketService,
+    val auth : ShgardiAuthenticate,
     context: Context
 ) : BasePreferenceStorage(context) {
 
-
-    private var activity : AppBaseActivity<*>?= null
-
+    private var activity: AppBaseActivity<*>? = null
     private var updateLocationJob: Job? = null
     private val updateLocationDelayDefault = 10
     private var updateLcationDelay: Int = updateLocationDelayDefault
@@ -37,6 +37,16 @@ class UpdateDriverLocationSingle(
     init {
         orderId = getString("orderId", "")
         observerRunningShift()
+        auth.getOnAuthenticatedAbservable().observeForever{
+            if(it.isLoggedIn)
+                updateLocation()
+            else
+                stopUpdateLocation()
+        }
+    }
+
+    private fun stopUpdateLocation() {
+        updateLocationJob?.cancel()
     }
 
     fun requestLocationUpdate(activity: AppBaseActivity<*>) {
@@ -46,19 +56,19 @@ class UpdateDriverLocationSingle(
         updateLocation()
     }
 
-    private fun updateLocation(count : Int = 1) {
+    private fun updateLocation(count: Int = 1) {
         val activity = activity ?: return
-        if(count > 5) return
+        if (count > 5) return
         updateLocationJob?.cancel()
-        updateLocationJob =  CoroutineScope(Dispatchers.IO).launch {
+        updateLocationJob = CoroutineScope(Dispatchers.IO).launch {
             val locationBuilder = activity.getLocationBuilder()
                 ?.addOnSuccess {
                     Timber.e("requestLocationUpdate  addOnSuccess $it")
                     onDriverLocationChange(it)
                 }?.addOnError {
-                    updateLocation(count+1)
+                    updateLocation(count + 1)
                 }?.addOnPermissionDeny {
-                    updateLocation(count+1)
+                    updateLocation(count + 1)
                 }
             while (true) {
                 delay(updateLcationDelay * 1000L)
@@ -86,25 +96,22 @@ class UpdateDriverLocationSingle(
 
 
     fun onDriverLocationChange(location: Location?) {
-        getOrderId()?.let { requestParam.orderId = it }
-        location?.let {
-            requestParam.location = LocationLatLng(location.latitude, location.longitude)
-        }
-
-        RunningShiftSingle.polygonLD.value?.let { polygon ->
-            location?.toShgardiLatLng()?.let { currentLocation ->
-                requestParam.isInBoundingGeofencing = PolygonFactory.getPolygonInstance(context)
-                    .containsLocation(currentLocation, polygon.getPoints(), false)
+        CoroutineScope(Dispatchers.IO).launch {
+            getOrderId()?.let { requestParam.orderId = it }
+            location?.let {
+                requestParam.location = LocationLatLng(location.latitude, location.longitude)
             }
+            RunningShiftSingle.polygonLD.value?.let { polygon ->
+                location?.toShgardiLatLng()?.let { currentLocation ->
+                    requestParam.isInBoundingGeofencing = PolygonFactory.getPolygonInstance(context)
+                        .containsLocation(currentLocation, polygon.getPoints(), false)
+                }
+            }
+            OutOfZoneNotification.check(requestParam)
+            socketService.invoke(UPDATE_DRIVER_LOCATION, requestParam)
+            callback?.invoke(location)
+            lastLocation = location
         }
-
-        OutOfZoneNotification.check(requestParam)
-
-        courierSignalRService.invokeMethod(UPDATE_DRIVER_LOCATION, requestParam, {}, {})
-
-        callback?.invoke(location)
-
-        lastLocation = location
     }
 
     private fun isLocationWithOrderInRange(it: Location): Boolean {

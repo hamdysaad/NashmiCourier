@@ -13,10 +13,9 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavDeepLinkBuilder
-import base.shgardi.basestructure.app_base.auth.Auth
+import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.getNotificationType
-import base.shgardi.basestructure.huawei.push_notification.PushNotificationHandler
 import base.shgardi.basestructure.huawei.push_notification.ShgardiRemoteMessages
 import base.shgardi.basestructure.intercom.handlePush
 import com.appizona.yehiahd.fastsave.FastSave
@@ -24,7 +23,6 @@ import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.NashmiApplication
-import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.clean.presentation.chat.CourierChatActivity
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
@@ -40,29 +38,28 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.single.ApproveShift
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
+import com.mnasat.nashmi.courier.socket.CourierSocket
+import org.koin.core.KoinComponent
 import org.koin.core.inject
 import timber.log.Timber
 
-class MyCustomNotificationHandler : PushNotificationHandler() {
+class MyCustomNotificationHandler() : KoinComponent{
+
     private var withSound: Boolean = false
     internal var mNotificationId = 0
-    var notificationBuilder: NotificationCompat.Builder? = null
+    private var notificationBuilder: NotificationCompat.Builder? = null
     private val TAG = "FCM Service"
-    val profilePref by inject<ProfilePref>()
-
-    val auth by inject<Auth>()
-
-    val courierSignalRService: CourierSignalRService by inject()
-
-    val logoutUtils by inject<LogoutUtils>()
+    private val profilePref by inject<ProfilePref>()
+    private val auth by inject<ShgardiAuthenticate>()
+    private val courierSignalRService: CourierSocket by inject()
+    private val logoutUtils by inject<LogoutUtils>()
 
 
-    override fun handleNotification(
+    fun handleNotification(
         context: Context,
         shgardiRemoteMessages: ShgardiRemoteMessages
     ) {
         var remoteMessage = shgardiRemoteMessages
-        super.handleNotification(context, remoteMessage)
         AssigningLog.e(remoteMessage.data)
         NotificationsActivity.sendRefreshUnreadCountBroadCast(
             context,
@@ -381,24 +378,14 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
 
     private fun onUserOrderRecieveConfirmation(orderId: String?) {
 //        val intent = Intent(USER_ORDER_DELIVERED_CONFIRMATION)
-        courierSignalRService.userOrderDeliveredConfirmation.tryEmit(JsonObject().apply {
-            addProperty(
-                "orderId",
-                orderId
-            )
-        })
+        courierSignalRService.userOrderDeliveredConfirmation.tryEmit(orderId)
 //        intent.putExtra(OrderContants.EXTRA_ORDER_ID , orderId)
 //        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(intent)
     }
 
     private fun onUserOrderPaid(orderId: String?) {
 //        val intent = Intent(USER_ORDER__PAID_CONFIRMATION)
-        courierSignalRService.userOrderPaidConfirmation.tryEmit(JsonObject().apply {
-            addProperty(
-                "orderId",
-                orderId
-            )
-        })
+        courierSignalRService.userOrderPaidConfirmation.tryEmit(orderId)
 //        intent.putExtra(OrderContants.EXTRA_ORDER_ID , orderId)
 //        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(intent)
     }

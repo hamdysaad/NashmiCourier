@@ -6,8 +6,9 @@ import com.mnasat.nashmi.courier.data.remote.BaseRepository
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
 import org.koin.core.KoinComponent
 import org.koin.core.inject
+import javax.inject.Inject
 
-class MainFragmentRepo : BaseRepository() , KoinComponent{
+class MainFragmentRepo @Inject constructor() : BaseRepository() , KoinComponent{
 
     val contextProviders : ContextProviders by inject()
 
@@ -21,8 +22,6 @@ class MainFragmentRepo : BaseRepository() , KoinComponent{
             ApiManager().networkInterface.isDriverActiveAsync().await()
         })
     }
-
-
 
     suspend fun getNewRunningOrders(): Any {
         return callApi(call = {

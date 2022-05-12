@@ -4,13 +4,13 @@ import android.content.Intent
 import androidx.lifecycle.asLiveData
 import base.shgardi.basestructure.app_base.auth.Auth
 import com.mnasat.nashmi.courier.base.NashmiApplication
-import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.domain.models.responses.IsCourierSuspended
-import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
+import com.mnasat.nashmi.courier.socket.CourierSocket
 
-class CourierSuspendEventSingle(val courierSignalRService: CourierSignalRService, val auth: Auth) {
+class CourierSuspendEventSingle(val courierSignalRService: CourierSocket, val auth: Auth) {
 
 
     init {

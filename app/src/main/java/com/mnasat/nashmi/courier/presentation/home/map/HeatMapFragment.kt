@@ -13,8 +13,6 @@ import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.home.progress.ProgressContainerFragment
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Polygon
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.ZoneDetail
-import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import kotlinx.android.synthetic.main.fragment_heat_map.*
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
@@ -187,9 +185,9 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
 
     }
 
-    private fun addPointToHeatMap(heatMapPoint: MutableMap<String, LatLng>?) {
+    private fun addPointToHeatMap(heatMapPoint: Map<String?, ShgardiLatLng>?) {
         heatMapPoint?.map {
-            ordersPoints.put(it.key, ShgardiLatLng(it.value.latitude, it.value.longitude))
+            it.key?.let { it1 -> ordersPoints.put(it1, it.value) }
         }
         drawHeatMap(ordersPoints)
     }

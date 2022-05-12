@@ -49,7 +49,6 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.isAppInForeground
-import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.base.socket.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.base.socket.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.clean.presentation.chat.CourierChatActivity
@@ -109,23 +108,18 @@ import kotlin.coroutines.CoroutineContext
 open class MainActivity : BaseActivity(), CoroutineScope {
 
     private var callUsHandler: CallHandler? = null
-    val courierSignalRService by inject<CourierSignalRService>()
     val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
-    private var fusedLocation: FusedLocation? = null
     var orderPanelFragment: OrderPanelFragment? = null
     val model by viewModel<HomeViewModel>()
     val sharedViewModel by viewModel<SharedViewModel>()
-    val authViewModel by viewModel<AuthViewModel>()
     val mainActivityViewModel: MainActivityViewModel by viewModels()
     val mainFragmentModel by viewModel<MainFragmentViewModel>()
     val walletVM by viewModel<WalletVM>()
     val homeViewModel by viewModel<HomeViewModel>()
-    val profileViewModel by viewModel<ProfileViewModel>()
-    private val premiumProgramVM: PremiumProgramVM by viewModel()
 
     private val runningOrderVM by viewModel<RunningOrderViewModel>()
     private val orderPanelVM by viewModel<OrderPanelViewModel>()
-    val mapOrderDetailsViewModel by viewModel<MapOrderDetailsViewModel>()
+    val mapOrderDetailsViewModel by viewModels<MapOrderDetailsViewModel>()
     val eventLiveDataSingle by inject<EventLiveDataSingle>()
     private val settingViewModel: SettingViewModel by viewModel()
 
@@ -178,8 +172,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         ConnectivityLiveData(this).observe(this, Observer {
             if (!it.isConnected) {
                 startActivity(Intent(this, NoInternetConnection::class.java))
-            } else
-                courierSignalRService.connectToSocket()
+            }
         })
 
         instance = this

@@ -29,8 +29,7 @@ open class CourierSignalRService @Inject constructor(val app : App?) : SignalRSe
         get() = 5
 
     var conntectingOpening = false
-    var onSocketErrorHandler: ((JsonObject) -> Unit)? = null
-    var soketError: JsonObject? = null
+
     val receivedOrder by lazy { MutableSharedFlow<OrderModel?>(0, extraBufferCapacity = 10) }
     val forceAssigned by lazy { MutableSharedFlow<OrderModel?>(0, extraBufferCapacity = 10) }
     val storePickupConfirmation by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
@@ -46,7 +45,6 @@ open class CourierSignalRService @Inject constructor(val app : App?) : SignalRSe
                 extraBufferCapacity = 10
         )
     }
-    val orderHitMap by lazy { PublishSubject.create<JsonObject?>() }
     val orderDecline by lazy { PublishSubject.create<JsonObject?>() }
     val isCourierSuspended by lazy { MutableSharedFlow<IsCourierSuspended?>(0, extraBufferCapacity = 10) }
     val orderDismissed by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
@@ -85,14 +83,12 @@ open class CourierSignalRService @Inject constructor(val app : App?) : SignalRSe
                 extraBufferCapacity = 10
         )
     }
-
     val userOrderPaymentTypeUpdated by lazy {
         MutableSharedFlow<JsonObject?>(
                 0,
                 extraBufferCapacity = 10
         )
     }
-
     val userOrderPaidConfirmation by lazy {
         MutableSharedFlow<JsonObject?>(
                 0,

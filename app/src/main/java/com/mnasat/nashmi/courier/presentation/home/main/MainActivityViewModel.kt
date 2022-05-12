@@ -5,12 +5,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.asLiveData
 import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.domain.usecaes.socket.SocketConnectionUseCase
-import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.data.repositories.repositries.MainActivityRepo
 import com.mnasat.nashmi.courier.data.repositories.repositries.OrderProcessRepo
 import com.mnasat.nashmi.courier.domain.models.requests.RateBody
 import com.mnasat.nashmi.courier.domain.models.responses.GetDriverOrderStatesResponse
 import com.mnasat.nashmi.courier.domain.models.responses.RateUserResponse
+import com.mnasat.nashmi.courier.socket.CourierSocket
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -21,7 +21,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class MainActivityViewModel @Inject constructor(
-        private val courierSignalRService: CourierSignalRService,
+        private val courierSignalRService: CourierSocket,
         private val orderProcessRepo: OrderProcessRepo,
         private val socketConnectionUseCase: SocketConnectionUseCase
 ) : ViewModel() {
@@ -31,7 +31,7 @@ class MainActivityViewModel @Inject constructor(
     var mLDDriverStateResponse = MutableLiveData<GetDriverOrderStatesResponse?>()
     var isDriverHasOrderLiveData = MutableLiveData<GetDriverOrderStatesResponse>()
     var rateStatusCode = MutableLiveData<Int>()
-    var observerRateResponse = MutableLiveData<RateUserResponse>()
+    var observerRateResponse = MutableLiveData<RateUserResponse?>()
     private var rateUserResponse: RateUserResponse? = null
     val error: MutableLiveData<String> = MutableLiveData()
 
@@ -44,7 +44,6 @@ class MainActivityViewModel @Inject constructor(
     }
 
     private fun reconnectSocket() {
-        courierSignalRService.reconnect()
         viewModelScope.launch {
             socketConnectionUseCase.connectSocket(Dispatchers.IO)
         }

@@ -4,8 +4,6 @@ package com.mnasat.nashmi.courier.di.coin
 import base.shgardi.basestructure.app_base.koin.io
 import base.shgardi.basestructure.data.chat.respositories.ChatDataRepositry
 import base.shgardi.basestructure.domain.repositories.ChatRepository
-import base.shgardi.basestructure.socket.SocketService
-import base.shgardi.basestructure.socket.SocketServiceImpl
 import com.mnasat.nashmi.courier.clean.data.repositories.OrderProcessRepoImpl
 import com.mnasat.nashmi.courier.data.finance.wallet.repository.WalletRepositoryImpl
 import com.mnasat.nashmi.courier.data.remote.repositries.CourierProfileDataRepository
@@ -13,8 +11,8 @@ import com.mnasat.nashmi.courier.data.repositories.orders.OrdersRepository
 import com.mnasat.nashmi.courier.data.repositories.orders.OrdersRepositoryImpl
 import com.mnasat.nashmi.courier.data.repositories.profile.CourierProfileRelatedRepository
 import com.mnasat.nashmi.courier.data.repositories.profile.CourierProfileRelatedRepositoryImpl
-import com.mnasat.nashmi.courier.data.repositries.FinanceDataRepository
 import com.mnasat.nashmi.courier.data.repositories.repositries.*
+import com.mnasat.nashmi.courier.data.repositries.FinanceDataRepository
 import com.mnasat.nashmi.courier.domain.finance.wallet.repository.WalletRepository
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.CourierUpdateProfileRepo
 import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.PremiumProgramRepo
@@ -23,10 +21,8 @@ import org.koin.dsl.module
 
 val repoModule = module {
 
-    factory<SocketService> { SocketServiceImpl(get(), get()) }
     factory { ChatDataRepositry(get(), get()) }
     factory<ChatRepository> { ChatDataRepositry(get(), get()) }
-    single { ChatFragmentRepo(get(), get()) }
     single { MainFragmentRepo() }
     single { OrderProcessRepo() }
     single { FAQRepository() }

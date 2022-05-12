@@ -1,9 +1,7 @@
 package com.mnasat.nashmi.courier.di.coin
 
+import base.shgardi.basestructure.app_base.auth.Auth
 import base.shgardi.basestructure.data_layer.ApiServiceFactory
-import base.shgardi.basestructure.socket.BaseSocket
-import base.shgardi.basestructure.socket.SocketService
-import base.shgardi.basestructure.socket.SocketServiceImpl
 import com.mnasat.nashmi.courier.base.socket.SupportCourierSignalRService
 import com.mnasat.nashmi.courier.clean.data.mapper.OrderModelMapper
 import com.mnasat.nashmi.courier.data.remote.ApiUrlsConstants.NEW_RUNNING_ORDERS
@@ -12,13 +10,14 @@ import com.mnasat.nashmi.courier.data.remote.LimitApiInterceptor
 import com.mnasat.nashmi.courier.data.remote.LimitModel
 import com.mnasat.nashmi.courier.data.remote.configrations.CourierAppAPIConfig
 import com.mnasat.nashmi.courier.data.remote.configrations.FinanceAPIConfig
+import com.mnasat.nashmi.courier.domain.usecases.orderprocess.OrderProcess
+import com.mnasat.nashmi.courier.domain.usecases.orders.ForceAssignedUseCase
+import com.mnasat.nashmi.courier.presentation.base.AppBase
+import com.mnasat.nashmi.courier.presentation.base.EventLiveDataSingle
+import com.mnasat.nashmi.courier.presentation.generalsocketlistener.CourierSuspendEventSingle
 import com.mnasat.nashmi.courier.presentation.utiles.LogoutUtils
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
-import com.mnasat.nashmi.courier.presentation.base.EventLiveDataSingle
-import com.mnasat.nashmi.courier.domain.usecases.orderprocess.OrderProcess
-import com.mnasat.nashmi.courier.presentation.base.AppBase
-import com.mnasat.nashmi.courier.presentation.generalsocketlistener.CourierSuspendEventSingle
 import org.koin.core.module.Module
 import org.koin.dsl.module
 
@@ -26,7 +25,9 @@ fun getCourierAppModule(appBase: AppBase): Module {
 
     return module {
 
-        single { appBase.getSocketInstance() }
+        single { Auth(get() , get()) }
+
+        single { appBase.getCourierSocketInstance() }
 
         single { ApiServiceFactory.getService(CourierAppAPIConfig(get(), get(), get())) }
 
@@ -45,25 +46,20 @@ fun getCourierAppModule(appBase: AppBase): Module {
         }
 
 
-        //SignalRService
-        single { appBase.getCourierSocket() }
-
         single { CourierSuspendEventSingle(get(), get()) }
         single { MyCustomNotificationHandler() }
 
         //EventLiveDataSingle
-        single { EventLiveDataSingle.getInstance(get(), get()) }
+        single { EventLiveDataSingle.getInstance(get()) }
 
-        single { UpdateDriverLocationSingle(get(), get()) } // UpdateDriverLocationSingle
+        single { UpdateDriverLocationSingle(get(), get() , get()) } // UpdateDriverLocationSingle
 
 
         //OrderProcess
         single { OrderProcess(get(), get()) }
 
-
         single { LogoutUtils(get()) }//LogoutUtils
-
         single { OrderModelMapper() }
-
+        single { ForceAssignedUseCase(get()) }
     }
 }

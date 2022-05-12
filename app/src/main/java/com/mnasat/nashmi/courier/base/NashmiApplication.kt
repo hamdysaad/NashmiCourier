@@ -9,7 +9,6 @@ import android.os.Build
 import base.shgardi.basestructure.base.FlavorType
 import base.shgardi.basestructure.base.authentication.config.DebugEnvPrefs
 import base.shgardi.basestructure.intercom.initIntercom
-import base.shgardi.basestructure.socket.BaseSocket
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.MapsInitializer
 import com.mnasat.nashmi.courier.CommonPrefs
@@ -20,14 +19,10 @@ import com.mnasat.nashmi.courier.data.local.prefrences.UserSettingPrefs
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager.subscribeMainTopic
 import com.mnasat.nashmi.courier.presentation.base.LifecycleApp
 import com.mnasat.nashmi.courier.presentation.utiles.CHANNEL_ID
-import com.mnasat.nashmi.courier.socket.CourierSocket
 import dagger.hilt.android.HiltAndroidApp
 
 @HiltAndroidApp
 class NashmiApplication : LifecycleApp() {
-
-    private val socketInstance = CourierSocket()
-
 
     companion object {
          var instance: NashmiApplication? = null
@@ -57,10 +52,6 @@ class NashmiApplication : LifecycleApp() {
         subscribeMainTopic()
         integrateWithInterCome()
     }
-
-    override fun getSocketInstance(): BaseSocket = getCourierSocketInstance()
-
-    fun getCourierSocketInstance() = socketInstance
 
     private fun integrateWithInterCome() {
 

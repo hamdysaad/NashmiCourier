@@ -143,7 +143,7 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
 
         }
         viewModel.isPaidConfirmation.observe(this@AttachInvoiceActivity) {
-            if (isSameOrder(it?.getAsJsonPrimitive("orderId")?.asString?.toString()))
+            if (isSameOrder(it))
                 finish()
         }
     }
