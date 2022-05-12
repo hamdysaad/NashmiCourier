@@ -5,14 +5,14 @@ import androidx.core.content.ContextCompat
 import com.mnasat.nashmi.courier.R
 
 class PieChartItem {
-    private var colorRes: Int = R.color.manatee
+    private var itemColor: Int = R.color.platinum
     private var percentageStr: String = "0%"
     private var titleRes: Int = R.string.undefined
     private var textColor: Int = R.color.manatee
     private var textSize: Float = 12f
 
-    fun color(colorRes: Int): PieChartItem {
-        this.colorRes = colorRes
+    fun itemColor(colorRes: Int): PieChartItem {
+        this.itemColor = colorRes
         return this
     }
 
@@ -37,7 +37,7 @@ class PieChartItem {
     }
 
 
-    fun getColor(context: Context) = ContextCompat.getColor(context, colorRes)
+    fun getColor(context: Context) = ContextCompat.getColor(context, itemColor)
 
     fun getTitle(context: Context) = context.getString(titleRes)
 

@@ -6,11 +6,9 @@ import android.graphics.drawable.Drawable
 import androidx.core.content.ContextCompat
 import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.utiles.roundDecimal
 import ir.mahozad.android.PieChart
 import ir.mahozad.android.unit.Dimension
 import kotlin.math.roundToInt
-import kotlin.time.times
 
 data class DayShiftDetails(
     val acceptOrder: Int = 0,
@@ -60,32 +58,32 @@ data class DayShiftDetails(
 
     //staying in zone
     fun inZoneModel() =
-        PieChartItem().color(R.color.red_orange).percentage("10%")
+        PieChartItem().itemColor(R.color.red_orange).percentage("10%")
             .title(R.string.in_zone).textColor(R.color.taupe)
 
-    fun outOfZoneModel() = PieChartItem().color(R.color.platinum).percentage("90%")
-        .title(R.string.out_of_zone).textColor(R.color.manatee)
+    fun outOfZoneModel() = PieChartItem().percentage("90%")
+        .title(R.string.out_of_zone)
 
     //staying online
-    fun onlineModel() = PieChartItem().color(R.color.shamrock).percentage("10%")
+    fun onlineModel() = PieChartItem().itemColor(R.color.shamrock).percentage("10%")
         .title(R.string.online).textColor(R.color.taupe)
 
-    fun offlineModel() = PieChartItem().color(R.color.red_orange).percentage("10%")
-        .title(R.string.offline).textColor(R.color.manatee)
+    fun offlineModel() = PieChartItem().itemColor(R.color.red_orange).percentage("10%")
+        .title(R.string.offline)
 
     //orders pie chart
     fun completedModel(context: Context) =
-        PieChartItem().color(R.color.red_orange).percentage("${acceptOrder}/${totalOrder}")
+        PieChartItem().itemColor(R.color.red_orange).percentage("${acceptOrder}/${totalOrder}")
             .title(R.string.complete_shift).textColor(R.color.taupe).textSize(14f)
 
-    fun rejectedModel() = PieChartItem().color(R.color.platinum).percentage("$declinedOrder")
-        .title(R.string.reject_shift).textColor(R.color.manatee)
+    fun rejectedModel() = PieChartItem().percentage("$declinedOrder")
+        .title(R.string.reject_shift)
 
-    fun canceledModel() = PieChartItem().color(R.color.platinum).percentage("$cancelOrder")
-        .title(R.string.cancel_shift).textColor(R.color.manatee)
+    fun canceledModel() = PieChartItem().percentage("$cancelOrder")
+        .title(R.string.cancel_shift)
 
-    fun timeoutModel() =PieChartItem().color(R.color.platinum).percentage("$timeOutOrder")
-        .title(R.string.timeout_shift).textColor(R.color.manatee)
+    fun timeoutModel() =PieChartItem().percentage("$timeOutOrder")
+        .title(R.string.timeout_shift)
 
     fun getIsGuaranteeColor(context: Context) =
         ContextCompat.getColor(context, if (isGuarantee) R.color.white_smoke else R.color.shamrock)
