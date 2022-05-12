@@ -58,7 +58,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="start"
-                    app:item="@{activity.dayShiftDetails.inZoneModel()}" />
+                    app:item="@{activity.dayShiftDetails.completedModel(context)}" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -70,21 +70,21 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        app:item="@{activity.dayShiftDetails.inZoneModel()}" />
+                        app:item="@{activity.dayShiftDetails.rejectedModel()}" />
 
                     <include
                         layout="@layout/day_shift_details_pie_item"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        app:item="@{activity.dayShiftDetails.inZoneModel()}" />
+                        app:item="@{activity.dayShiftDetails.canceledModel()}" />
 
                     <include
                         layout="@layout/day_shift_details_pie_item"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        app:item="@{activity.dayShiftDetails.inZoneModel()}" />
+                        app:item="@{activity.dayShiftDetails.timeoutModel()}" />
                 </LinearLayout>
 
 

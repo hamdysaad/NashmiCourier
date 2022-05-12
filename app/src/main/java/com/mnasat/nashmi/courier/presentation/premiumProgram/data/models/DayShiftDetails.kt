@@ -32,10 +32,6 @@ data class DayShiftDetails(
     val percentageOffStainingInZone: Double = 0.0,
 ) {
     fun amountStr() = actualAmount.toString()
-    fun rejectedStr() = declinedOrder.toString()
-    fun canceledStr() = cancelOrder.toString()
-    fun timeOutStr() = timeOutOrder.toString()
-    fun completedStr() = "${acceptOrder}/${totalOrder}"
 
     fun getAcceptRatio(): Float {
         if (totalOrder == 0)
@@ -63,6 +59,23 @@ data class DayShiftDetails(
     }
 
     fun inZoneModel() = PieChartItem(R.color.red_orange, "10%", R.string.in_zone)
+    fun inZoneModel() = PieChartItem(R.color.red_orange, "10%", R.string.in_zone)
+
+    //orders pie chart
+    fun completedModel(context: Context) = PieChartItem(
+        if (isGuarantee) R.color.white_smoke else R.color.shamrock,
+        "${acceptOrder}/${totalOrder}",
+        R.string.complete_shift
+    )
+
+    fun rejectedModel() =
+        PieChartItem(R.color.platinum, "$declinedOrder", R.string.reject_shift)
+
+    fun canceledModel() =
+        PieChartItem(R.color.platinum, "$cancelOrder", R.string.cancel_shift)
+
+    fun timeoutModel() =
+        PieChartItem(R.color.platinum, "$timeOutOrder", R.string.timeout_shift)
 
     fun getIsGuaranteeColor(context: Context) =
         ContextCompat.getColor(context, if (isGuarantee) R.color.white_smoke else R.color.shamrock)
