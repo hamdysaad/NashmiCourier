@@ -76,7 +76,7 @@ data class DayShiftDetails(
     //orders pie chart
     fun completedModel(context: Context) =
         PieChartItem().color(R.color.red_orange).percentage("${acceptOrder}/${totalOrder}")
-            .title(R.string.complete_shift).textColor(R.color.taupe)
+            .title(R.string.complete_shift).textColor(R.color.taupe).textSize(14f)
 
     fun rejectedModel() = PieChartItem().color(R.color.platinum).percentage("$declinedOrder")
         .title(R.string.reject_shift).textColor(R.color.manatee)

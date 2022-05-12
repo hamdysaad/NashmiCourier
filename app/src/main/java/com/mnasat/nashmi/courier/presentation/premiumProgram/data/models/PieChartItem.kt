@@ -9,6 +9,7 @@ class PieChartItem {
     private var percentageStr: String = "0%"
     private var titleRes: Int = R.string.undefined
     private var textColor: Int = R.color.manatee
+    private var textSize: Float = 12f
 
     fun color(colorRes: Int): PieChartItem {
         this.colorRes = colorRes
@@ -30,6 +31,11 @@ class PieChartItem {
         return this
     }
 
+    fun textSize(textSize: Float): PieChartItem {
+        this.textSize = textSize
+        return this
+    }
+
 
     fun getColor(context: Context) = ContextCompat.getColor(context, colorRes)
 
@@ -38,5 +44,9 @@ class PieChartItem {
     fun getPercentage() = percentageStr
 
     fun getTxtColor(context: Context) = ContextCompat.getColor(context, textColor)
+
+    fun getTitleSize() = textSize
+
+    fun getPercentageSize() = textSize + 2f
 
 }

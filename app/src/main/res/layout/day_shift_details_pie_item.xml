@@ -33,9 +33,9 @@
             android:includeFontPadding="false"
             android:text="@{item.getPercentage()}"
             android:textColor="@color/manatee"
-            android:textSize="13sp"
-            app:setTextColor="@{item.getTxtColor(context)}"
             android:textStyle="bold"
+            app:setTextColor="@{item.getTxtColor(context)}"
+            app:setTextSize="@{item.getPercentageSize()}"
             tools:ignore="HardcodedText"
             tools:text="10%" />
 
@@ -44,10 +44,10 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="3dp"
             android:includeFontPadding="false"
-            app:setTextColor="@{item.getTxtColor(context)}"
             android:text="@{item.getTitle(context)}"
             android:textColor="@color/manatee"
-            android:textSize="12sp"
+            app:setTextColor="@{item.getTxtColor(context)}"
+            app:setTextSize="@{item.getTitleSize()}"
             tools:ignore="HardcodedText"
             tools:text="offline" />
 
