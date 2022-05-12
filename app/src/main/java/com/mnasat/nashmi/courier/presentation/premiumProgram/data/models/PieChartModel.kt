@@ -3,14 +3,13 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.data.models
 import android.content.Context
 import androidx.core.content.ContextCompat
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.base.NashmiApplication
+import com.mnasat.nashmi.courier.toPercentageStr
 import ir.mahozad.android.PieChart
-import kotlin.math.roundToInt
 
 class PieChartModel {
     private var isAchieved: Boolean = true
-    private var percentageRatio: Float = 100f
-    private var textSize: Float = 9.5f
+    private var percentageRatio: Float = 1f
+    private var textSize: Float = 10f
 
     fun isAchieved(isAchieved: Boolean): PieChartModel {
         this.isAchieved = isAchieved
@@ -28,22 +27,22 @@ class PieChartModel {
     }
 
 
-    fun getAchievedColor(context: Context) =
+    private fun getAchievedColor(context: Context) =
         ContextCompat.getColor(context, if (isAchieved) R.color.shamrock else R.color.red_orange)
 
-    fun getMissedColor(context: Context) = ContextCompat.getColor(context, R.color.platinum)
+    private fun getMissedColor(context: Context) = ContextCompat.getColor(context, R.color.platinum)
 
     fun getCenterLabelTxtSize() = textSize
 
     fun getAchievedRatioStr(): String {
-        return percentageRatio.toDouble().roundToInt().toString().plus("%")
+        return percentageRatio.toPercentageStr()
     }
 
-    fun getMissedRatio() = 1f - percentageRatio
+    private fun getMissedRatio() = 1f - percentageRatio
 
-    fun getAchievedRatio() = percentageRatio
+    private fun getAchievedRatio() = percentageRatio
 
-    fun getSlices(context: Context)=listOf(
+    fun getSlices(context: Context) = listOf(
         PieChart.Slice(
             getMissedRatio(),
             getMissedColor(context),
