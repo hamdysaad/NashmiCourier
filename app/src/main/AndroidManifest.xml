@@ -59,6 +59,10 @@
         tools:replace="android:allowBackup,android:label"
         tools:targetApi="n">
         <activity
+            android:name=".presentation.authentication.CourierAuthenticationActivity"
+            android:exported="false"
+            android:hardwareAccelerated="true"/>
+        <activity
             android:name=".presentation.premiumProgram.activity.ShiftDetailsActivity"
             android:exported="false" />
         <activity
@@ -67,11 +71,10 @@
         <activity
             android:name=".clean.presentation.chat.CourierOpenPhotoViewActivity"
             android:exported="false" />
-
         <activity
             android:name=".presentation.assigning.AssigningActivity"
-            android:launchMode="singleInstance"
-            android:exported="false" />
+            android:exported="false"
+            android:launchMode="singleInstance" />
         <activity
             android:name=".presentation.premiumProgram.activity.AllShiftsPremiumActivity"
             android:exported="false"
@@ -102,23 +105,23 @@
         <activity
             android:name=".clean.presentation.chat.CourierChatActivity"
             android:hardwareAccelerated="true" />
-
         <activity
-            android:exported="true"
-            android:screenOrientation="portrait"
             android:name=".presentation.side_menu.donation.DonationActivity"
+            android:exported="true"
+            android:hardwareAccelerated="true"
             android:launchMode="singleTask"
+            android:screenOrientation="portrait"
             android:theme="@style/AppTheme"
-            android:windowSoftInputMode="adjustResize"
-            android:hardwareAccelerated="true">
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <data android:scheme="@string/courierDonationSchemaCallback" />
+
                 <action android:name="android.intent.action.VIEW" />
+
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
             </intent-filter>
         </activity>
-
         <activity
             android:name=".presentation.wallet.chargewallet.CourierChargeWalletActivity"
             android:exported="true"
@@ -153,9 +156,9 @@
             android:required="false" />
 
         <activity
-            android:theme="@style/Theme.App.Starting"
             android:name=".presentation.splash.SplashActivity"
-            android:exported="true">
+            android:exported="true"
+            android:theme="@style/Theme.App.Starting">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -273,7 +276,6 @@
             android:name=".presentation.authentications.login.CourierLoginWithPasswordActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize" />
-
         <activity
             android:name=".presentation.authentications.createaccount.CourierCreateAccountVerificationActivity"
             android:exported="true" />
@@ -317,14 +319,12 @@
             android:name=".presentation.rate.rateuser.RateUserActivity"
             android:exported="true"
             android:theme="@style/Theme_AppCompat_Translucent" />
-
         <activity
             android:name=".presentation.premiumProgram.activity.VerifyGuaranteedActivity"
             android:exported="true" />
-
-        <activity android:name=".presentation.authentications.verifyemail.CourierVerifyEmailActivity"
-            android:hardwareAccelerated="true"
-            />
+        <activity
+            android:name=".presentation.authentications.verifyemail.CourierVerifyEmailActivity"
+            android:hardwareAccelerated="true" />
 
         <receiver
             android:name=".base.socket.recievers.BatteryReceiver"
@@ -333,7 +333,6 @@
                 <action android:name="android.intent.action.BATTERY_LOW" />
             </intent-filter>
         </receiver> <!-- Define your service -->
-
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

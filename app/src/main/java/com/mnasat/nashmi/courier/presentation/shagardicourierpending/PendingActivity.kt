@@ -19,7 +19,7 @@ import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
-import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
+import com.mnasat.nashmi.courier.presentation.authentication.CourierAuthenticationActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
 import com.mnasat.nashmi.courier.presentation.logout.LogoutDialog
@@ -71,7 +71,8 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
                 } else {
                     val intent = Intent(
                         this,
-                        CourierLoginWithPhoneActivity::class.java
+                        //CourierLoginWithPhoneActivity::class.java
+                        CourierAuthenticationActivity::class.java
                     )
                     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
                     NashmiApplication.context.startActivity(intent)
@@ -173,7 +174,10 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
                 FastSave.getInstance().clearSession()
                 FirebaseAuth.getInstance().signOut()
                 FastSave.getInstance().saveString(IS_FIRST_LOGIN, FALSE)
-                val restartApp = Intent(this, CourierLoginWithPhoneActivity::class.java)
+                val restartApp = Intent(this,
+                  // CourierLoginWithPhoneActivity::class.java
+                     CourierAuthenticationActivity::class.java
+                )
                 restartApp.flags = Intent.FLAG_ACTIVITY_NEW_TASK
                 restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
                 restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK

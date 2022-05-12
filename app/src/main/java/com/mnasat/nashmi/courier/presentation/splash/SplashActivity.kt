@@ -13,10 +13,7 @@ import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivitySplashBinding
 import com.mnasat.nashmi.courier.presentation.MainActivity
-import com.mnasat.nashmi.courier.presentation.authentications.CourierCreatePasswordActivity
-import com.mnasat.nashmi.courier.presentation.authentications.forgetpassword.CourierForgetPasswordActivity
-import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
-import com.mnasat.nashmi.courier.presentation.completeprofile.NewestCourierCompleteProfileActivity
+import com.mnasat.nashmi.courier.presentation.authentication.CourierAuthenticationActivity
 import com.mnasat.nashmi.courier.presentation.forceupdate.ForceUpdateActivity
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
 import com.mnasat.nashmi.courier.presentation.utiles.isInternetConnected
@@ -93,7 +90,8 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     }
 
     private fun openResetPassword() {
-        CourierForgetPasswordActivity.start(this)
+       // CourierForgetPasswordActivity.start(this)
+        CourierAuthenticationActivity.start(this)
         finish()
     }
 
@@ -104,13 +102,18 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
 
     private fun logout(it: PrepareAppLogoutAction) {
 //        showSuccessMsgDialog("logout")
-        CourierLoginWithPhoneActivity.start(this)
+        //CourierLoginWithPhoneActivity.start(this)
+        CourierAuthenticationActivity.start(this)
         finish()
     }
 
     private fun openCreatePasswordActivity(it: PrepareAppCreatePasswordAction) {
 
-        startActivity(Intent(this@SplashActivity, CourierCreatePasswordActivity::class.java))
+        startActivity(Intent(this@SplashActivity,
+            //CourierCreatePasswordActivity::class.java
+              CourierAuthenticationActivity::class.java
+        ))
+        CourierAuthenticationActivity.start(this)
         finish()
     }
 
@@ -126,7 +129,8 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     }
 
     private fun openCompleteProfileActivity(it: PrepareAppCompleteProfileAction) {
-        NewestCourierCompleteProfileActivity.start(this, it.mobile)
+        //NewestCourierCompleteProfileActivity.start(this, it.mobile)
+        CourierAuthenticationActivity.start(this)
         finish()
     }
 

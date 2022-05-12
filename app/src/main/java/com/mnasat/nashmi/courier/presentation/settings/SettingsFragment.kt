@@ -25,7 +25,7 @@ import com.mnasat.nashmi.courier.AppStoreUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentSettingsBinding
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
-import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
+import com.mnasat.nashmi.courier.presentation.authentication.CourierAuthenticationActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment
 import com.mnasat.nashmi.courier.presentation.changelanguage.ChangeLanguageDialog
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
@@ -216,7 +216,8 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
                         FirebaseAuth.getInstance().signOut()
                         profilePref.clear()
                         CompleteProfilePrefs.clear()
-                        CourierLoginWithPhoneActivity.start(context)
+                        //CourierLoginWithPhoneActivity.start(context)
+                        CourierAuthenticationActivity.start(context!!)
                         activity?.finish()
                 }
             }

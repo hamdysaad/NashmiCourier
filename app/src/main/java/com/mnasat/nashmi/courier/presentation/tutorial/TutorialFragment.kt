@@ -12,7 +12,7 @@ import com.appizona.yehiahd.fastsave.FastSave
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
+import com.mnasat.nashmi.courier.presentation.authentication.CourierAuthenticationActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.utiles.ARG_SETTING_TUTORIAL
 import com.mnasat.nashmi.courier.presentation.utiles.DISPLAYED
@@ -113,7 +113,10 @@ class TutorialFragment : BaseFragment() {
         if (tutorialType == ARG_SETTING_TUTORIAL) {
             activity?.finish()
         } else {
-            startActivity(Intent(context, CourierLoginWithPhoneActivity::class.java))
+            startActivity(Intent(context,
+                //CourierLoginWithPhoneActivity::class.java
+                  CourierAuthenticationActivity::class.java
+            ))
             activity?.finish()
         }
 
