@@ -20,7 +20,7 @@
     <string name="female">انثي</string>
     <string name="government">المنطقة الإدارية</string>
     <string name="city">مدينة</string>
-    <string name="zone">الموقع</string>
+    <string name="zone">النطاق</string>
     <string name="guaranteed_amount">المبلغ اليومى</string>
     <string name="guaranteed_amount_per_day">المبلغ اليومى المضمون</string>
     <string name="skip_now">تخطي الان</string>
@@ -652,15 +652,15 @@
     <string name="undefined">غير محدد</string>
     <string name="no_programs_to_show">لا توجد برامج لعرضها</string>
     <string name="there_is_an_upcoming_shift">هناك وردية مضمون قادمة تبدأ من</string>
-    <string name="out_of_zone_notification">انت الان خارج القطاع</string>
+    <string name="out_of_zone_notification">انت الان خارج النطاق</string>
     <string name="till">حتى</string>
 
     <string name="label_rate_user">قيم العميل</string>
-    <string name="in_zone">داخل القطاع</string>
+    <string name="in_zone">داخل النطاق</string>
     <string name="online">متاح</string>
     <string name="offline">غير متاح</string>
-    <string name="out_of_zone">خارج القطاع</string>
-    <string name="warning_out_of_zone">تحذير! خارج القطاع</string>
+    <string name="out_of_zone">خارج النطاق</string>
+    <string name="warning_out_of_zone">تحذير! خارج النطاق</string>
     <string name="title_order_history_fragment">سجل الطلبات</string>
     <string name="label_rate_now">قيم الأن</string>
     <string name="the_video_not_available_now">هذا الفيديو غير متوفر الآن</string>
