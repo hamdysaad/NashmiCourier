@@ -42,7 +42,7 @@
                 layout="@layout/layout_custom_pie_chart"
                 android:layout_width="60dp"
                 android:layout_height="60dp"
-                />
+                app:model="@{activity.dayShiftDetails.getOrdersPieChartModel()}" />
 
             <LinearLayout
                 android:layout_width="match_parent"

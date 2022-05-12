@@ -26,8 +26,8 @@ data class DayShiftDetails(
     val isGuarantee: Boolean = false,
     val isAchievedStayingInTime: Boolean = false,
     val isAchievedStainingInZone: Boolean = false,
-    val percentageOffStainingTime: Double = 0.0,
-    val percentageOffStainingInZone: Double = 0.0,
+    val percentageOffStainingTime: Float = 0f,
+    val percentageOffStainingInZone: Float = 0f,
 ) {
     fun amountStr() = actualAmount.toString()
 
@@ -36,15 +36,6 @@ data class DayShiftDetails(
             return 1f
         return (acceptOrder.toFloat() / totalOrder.toFloat())
     }
-
-    fun getMissedRatio() = 1f - getAcceptRatio()
-    fun getPercentageRatio(): String {
-        return getAcceptRatio().toDouble().times(100).roundToInt().toString().plus("%    ")
-    }
-
-    fun getMissedColor(context: Context) = ContextCompat.getColor(context, R.color.white_smoke)
-    fun getAcceptColor(context: Context) =
-        ContextCompat.getColor(context, R.color.outrageous_orange)
 
     fun getShiftStateBG(context: Context): Drawable? {
         return context.resources?.let {
@@ -89,65 +80,15 @@ data class DayShiftDetails(
         ContextCompat.getColor(context, if (isGuarantee) R.color.white_smoke else R.color.shamrock)
 
 
-    fun setOrdersPieChart(pieChart: PieChart, context: Context) {
-        val slicesList = listOf(
-            PieChart.Slice(
-                getMissedRatio(),
-                getMissedColor(context),
-                label = String()
-            ),
-            PieChart.Slice(
-                getAcceptRatio(),
-                getAcceptColor(context),
-                label = String()
-            )
-        )
-        pieChart.apply {
-            slices = slicesList
-            this.holeRatio = 0.7f
-            this.isAnimationEnabled = true
-        }
-    }
+    fun getOrdersPieChartModel() =
+        PieChartModel().isAchieved(isGuarantee)
+            .percentageRatio(getAcceptRatio()).textSize(12f)
 
-    fun setStayingInZonePieChart(pieChart: PieChart, context: Context) {
-        val slicesList = listOf(
-            PieChart.Slice(
-                getMissedRatio(),
-                getMissedColor(context),
-                label = String()
-            ),
-            PieChart.Slice(
-                getAcceptRatio(),
-                getAcceptColor(context),
-                label = String()
-            )
-        )
-        pieChart.apply {
-            slices = slicesList
-            this.holeRatio = 0.7f
-            this.isAnimationEnabled = true
+    fun getInZonePieChartModel() =
+        PieChartModel().isAchieved(isAchievedStainingInZone)
+            .percentageRatio(percentageOffStainingInZone)
 
-        }
-    }
-
-    fun setStayingOnlinePieChart(pieChart: PieChart, context: Context) {
-        val slicesList = listOf(
-            PieChart.Slice(
-                getMissedRatio(),
-                getMissedColor(context),
-                label = String()
-            ),
-            PieChart.Slice(
-                getAcceptRatio(),
-                getAcceptColor(context),
-                label = String()
-            )
-        )
-        pieChart.apply {
-            slices = slicesList
-            this.holeRatio = 0.7f
-            this.isAnimationEnabled = true
-
-        }
-    }
+    fun getOnlinePieChartModel() =
+        PieChartModel().isAchieved(isAchievedStayingInTime)
+            .percentageRatio(percentageOffStainingTime)
 }

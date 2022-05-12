@@ -48,7 +48,7 @@
                     layout="@layout/layout_custom_pie_chart"
                     android:layout_width="40dp"
                     android:layout_height="40dp"
-                    />
+                    app:model="@{activity.dayShiftDetails.getInZonePieChartModel()}" />
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -106,7 +106,7 @@
                     layout="@layout/layout_custom_pie_chart"
                     android:layout_width="40dp"
                     android:layout_height="40dp"
-                     />
+                    app:model="@{activity.dayShiftDetails.getOnlinePieChartModel()}" />
 
                 <LinearLayout
                     android:layout_width="wrap_content"
