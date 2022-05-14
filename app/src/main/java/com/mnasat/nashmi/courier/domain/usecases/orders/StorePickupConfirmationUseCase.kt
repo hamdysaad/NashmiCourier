@@ -1,16 +1,20 @@
 package com.mnasat.nashmi.courier.domain.usecases.orders
 
 import base.shgardi.basestructure.socket.BaseSocketMethods
+import com.google.gson.Gson
 import com.google.gson.JsonObject
+import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.socket.CourierSocket
 import javax.inject.Inject
 
 class StorePickupConfirmationUseCase @Inject constructor(socket: CourierSocket) : BaseSocketMethods<String? , CourierSocket>(socket) {
 
 
-    override fun parseJsonToModel(it: JsonObject?): String? {
+    override fun parseJsonToModel(it: Any?): String? {
        return  try {
-           it?.get("orderId")?.asString
+           val gson = Gson()
+           val jsonObject =  gson.fromJson(gson.toJson(it), JsonObject::class.java)
+           jsonObject?.get("orderId")?.asString
        } catch (ex: Exception) {
            ex.printStackTrace()
            null
@@ -18,7 +22,7 @@ class StorePickupConfirmationUseCase @Inject constructor(socket: CourierSocket) 
     }
 
     override fun setSocketListener(
-        socketSocketListener: (JsonObject?) -> Unit,
+        socketSocketListener: (Any?) -> Unit,
         socket: CourierSocket
     ) {
         socket.storePickupConfirmationCallback = socketSocketListener

@@ -175,7 +175,6 @@ class MyCustomNotificationHandler() : KoinComponent{
                     sendNotification(context, remoteMessage)
                     context.sendBroadcast(
                         Intent(REFRESH_UNREAD_MESSAGES_COUNT_ACTION).apply {
-
                             putExtra(ORDER_ID_TAG, getRealOrderId(orderId))
                         }
                     )

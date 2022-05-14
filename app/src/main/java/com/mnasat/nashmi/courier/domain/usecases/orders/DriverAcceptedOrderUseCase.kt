@@ -8,9 +8,9 @@ import javax.inject.Inject
 class DriverAcceptedOrderUseCase @Inject constructor(socket: CourierSocket) : BaseSocketMethods<String? , CourierSocket>(socket) {
 
 
-    override fun parseJsonToModel(it: JsonObject?): String? {
+    override fun parseJsonToModel(it: Any?): String? {
        return  try {
-           it?.get("orderId")?.asString
+           it.toString()
        } catch (ex: Exception) {
            ex.printStackTrace()
            null
@@ -18,7 +18,7 @@ class DriverAcceptedOrderUseCase @Inject constructor(socket: CourierSocket) : Ba
     }
 
     override fun setSocketListener(
-        socketSocketListener: (JsonObject?) -> Unit,
+        socketSocketListener: (Any?) -> Unit,
         socket: CourierSocket
     ) {
         socket.driverAcceptedOrderCallback = socketSocketListener

@@ -14,6 +14,7 @@ import io.reactivex.subjects.PublishSubject
 import kotlinx.coroutines.flow.MutableSharedFlow
 import org.koin.core.KoinComponent
 import org.koin.core.inject
+import timber.log.Timber
 import javax.inject.Inject
 
 class CourierSocket @Inject constructor(): BaseSocket() {
@@ -83,32 +84,32 @@ class CourierSocket @Inject constructor(): BaseSocket() {
 
 
 
-    var receivedOrderCallback: ((JsonObject) -> Unit)? = null
-    var forceAssignedCallback: ((JsonObject) -> Unit)? = null
-    var storePickupConfirmationCallback: ((JsonObject) -> Unit)? = null
-    var StoreNotConfirmedPickupCallback: ((JsonObject) -> Unit)? = null
-    var orderStatusUpdatedCallback: ((JsonObject) -> Unit)? = null
-    var orderHitMapCallback: ((JsonObject) -> Unit)? = null
-    var orderDeclineCallback: ((JsonObject) -> Unit)? = null
-    var isCourierSuspendedCallback: ((JsonObject) -> Unit)? = null
-    var orderDismissedCallback: ((JsonObject) -> Unit)? = null
-    var orderedCanceledCallback: ((JsonObject) -> Unit)? = null
-    var driverChangedCallback: ((JsonObject) -> Unit)? = null
-    var storeOrderCanceledCallback: ((JsonObject) -> Unit)? = null
-    var orderDropOffUpdatedCallback: ((JsonObject) -> Unit)? = null
-    var invoiceIssuedCallback: ((JsonObject) -> Unit)? = null
-    var invoiceIssuedUpdatedCallback: ((JsonObject) -> Unit)? = null
-    var closeOrderBySystemCallback: ((JsonObject) -> Unit)? = null
-    var orderReassignedBySupportCallback: ((JsonObject) -> Unit)? = null
-    var receiveListQueueCallback: ((JsonObject) -> Unit)? = null
-    var removeOrderFromListQueueCallback: ((JsonObject) -> Unit)? = null
-    var itemAddedToListQueueCallback: ((JsonObject) -> Unit)? = null
-    var addToOrderQueueCallback: ((JsonObject) -> Unit)? = null
-    var addToHitMapCallback: ((JsonObject) -> Unit)? = null
-    var driverAcceptedOrderCallback: ((JsonObject) -> Unit)? = null
-    var userOrderDeliveredConfirmationCallback: ((JsonObject) -> Unit)? = null
-    var userOrderPaymentTypeUpdatedCallback: ((JsonObject) -> Unit)? = null
-    var userOrderPaidConfirmationCallback: ((JsonObject) -> Unit)? = null
+    var receivedOrderCallback: ((Any?) -> Unit)? = null
+    var forceAssignedCallback: ((Any?) -> Unit)? = null
+    var storePickupConfirmationCallback: ((Any?) -> Unit)? = null
+    var StoreNotConfirmedPickupCallback: ((Any?) -> Unit)? = null
+    var orderStatusUpdatedCallback: ((Any?) -> Unit)? = null
+    var orderHitMapCallback: ((Any?) -> Unit)? = null
+    var orderDeclineCallback: ((Any?) -> Unit)? = null
+    var isCourierSuspendedCallback: ((Any?) -> Unit)? = null
+    var orderDismissedCallback: ((Any?) -> Unit)? = null
+    var orderedCanceledCallback: ((Any?) -> Unit)? = null
+    var driverChangedCallback: ((Any?) -> Unit)? = null
+    var storeOrderCanceledCallback: ((Any?) -> Unit)? = null
+    var orderDropOffUpdatedCallback: ((Any?) -> Unit)? = null
+    var invoiceIssuedCallback: ((Any?) -> Unit)? = null
+    var invoiceIssuedUpdatedCallback: ((Any?) -> Unit)? = null
+    var closeOrderBySystemCallback: ((Any?) -> Unit)? = null
+    var orderReassignedBySupportCallback: ((Any?) -> Unit)? = null
+    var receiveListQueueCallback: ((Any?) -> Unit)? = null
+    var removeOrderFromListQueueCallback: ((Any?) -> Unit)? = null
+    var itemAddedToListQueueCallback: ((Any?) -> Unit)? = null
+    var addToOrderQueueCallback: ((Any?) -> Unit)? = null
+    var addToHitMapCallback: ((Any?) -> Unit)? = null
+    var driverAcceptedOrderCallback: ((Any?) -> Unit)? = null
+    var userOrderDeliveredConfirmationCallback: ((Any?) -> Unit)? = null
+    var userOrderPaymentTypeUpdatedCallback: ((Any?) -> Unit)? = null
+    var userOrderPaidConfirmationCallback: ((Any?) -> Unit)? = null
 
 
 //   private val  socketErrorListenerUseCase  : SocketErrorListenerUseCase by inject()
@@ -241,12 +242,11 @@ class CourierSocket @Inject constructor(): BaseSocket() {
         SocketMethodListener.USER_ORDER__PAID_CONFIRMATION          to {userOrderPaidConfirmationCallback},
     )
 
-    override fun getMethodsListeners(): MutableList<Pair<String, () -> ((JsonObject) -> Unit)?>> {
+    override fun getMethodsListeners(): MutableList<Pair<String, () -> ((Any?) -> Unit)?>> {
         val methods = super.getMethodsListeners()
         methods.addAll(methodsListeners.map { it.first.method to it.second })
         return methods
     }
-
 
 
 }

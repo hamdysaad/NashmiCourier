@@ -10,9 +10,10 @@ import javax.inject.Inject
 class ReceiveIsSuspendedUseCase @Inject constructor(socket: CourierSocket) : BaseSocketMethods<IsCourierSuspended? , CourierSocket>(socket) {
 
 
-    override fun parseJsonToModel(it: JsonObject?): IsCourierSuspended? {
+    override fun parseJsonToModel(it: Any?): IsCourierSuspended? {
        return try {
-            Gson().fromJson(it, IsCourierSuspended::class.java)
+           val gson = Gson()
+            gson.fromJson(gson.toJson(it), IsCourierSuspended::class.java)
         } catch (ex: Exception) {
             ex.printStackTrace()
            null
@@ -20,7 +21,7 @@ class ReceiveIsSuspendedUseCase @Inject constructor(socket: CourierSocket) : Bas
     }
 
     override fun setSocketListener(
-        socketSocketListener: (JsonObject?) -> Unit,
+        socketSocketListener: (Any?) -> Unit,
         socket: CourierSocket
     ) {
         socket.isCourierSuspendedCallback = socketSocketListener

@@ -10,9 +10,10 @@ import javax.inject.Inject
 class ReceiveOrderUseCase @Inject constructor(socket: CourierSocket) : BaseSocketMethods<OrderModel? , CourierSocket>(socket) {
 
 
-    override fun parseJsonToModel(it: JsonObject?): OrderModel? {
+    override fun parseJsonToModel(it: Any?): OrderModel? {
        return try {
-            Gson().fromJson(it, OrderModel::class.java)
+           val gson = Gson()
+           gson.fromJson(gson.toJson(it), OrderModel::class.java)
         } catch (ex: Exception) {
             ex.printStackTrace()
            null
@@ -20,7 +21,7 @@ class ReceiveOrderUseCase @Inject constructor(socket: CourierSocket) : BaseSocke
     }
 
     override fun setSocketListener(
-        socketSocketListener: (JsonObject?) -> Unit,
+        socketSocketListener: (Any?) -> Unit,
         socket: CourierSocket
     ) {
         socket.receivedOrderCallback = socketSocketListener
