@@ -24,6 +24,7 @@
         android:layout_marginBottom="@dimen/_1sdp"
         app:cardCornerRadius="@dimen/_10sdp"
         app:cardElevation="0dp"
+        android:alpha="@{item.alpha()}"
         app:layout_constraintTop_toTopOf="parent">
 
         <LinearLayout
@@ -83,6 +84,7 @@
                 android:layout_marginTop="@dimen/_4sdp"
                 android:layout_marginEnd="14dp"
                 android:gravity="center"
+                android:visibility="@{item.amountVisibility()}"
                 android:text="@{item.actualAmount()}"
                 android:textColor="@{ContextCompat.getColor(context,item.amountTextColor)}"
                 android:textSize="16sp"
@@ -93,6 +95,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:layout_marginTop="6dp"
+                android:visibility="@{item.amountVisibility()}"
                 android:src="@drawable/arrow_forward_black" />
         </LinearLayout>
     </androidx.cardview.widget.CardView>

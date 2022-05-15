@@ -74,10 +74,9 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center"
                 android:layout_marginTop="-5dp"
-                android:orientation="horizontal"
-                >
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <ImageView
                     android:layout_width="wrap_content"
@@ -88,11 +87,11 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
-                    android:text="Orders amount"
+                    android:text="@string/orders_amount"
                     android:textColor="@color/manatee"
                     android:textSize="12sp"
                     tools:ignore="HardcodedText"
-                    tools:text="Orders amount" />
+                    tools:text="@string/orders_amount" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -125,14 +124,14 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
+            android:layout_marginTop="-22dp"
             android:background="@{activity.dayShiftDetails.getTransferStateBG(context)}"
             android:gravity="center"
-            android:layout_marginTop="-22dp"
             android:orientation="horizontal"
-            android:paddingTop="7dp"
-            android:paddingBottom="7dp"
             android:paddingStart="12dp"
+            android:paddingTop="7dp"
             android:paddingEnd="15dp"
+            android:paddingBottom="7dp"
             android:visibility="@{activity.dayShiftDetails.transferVisibility}"
             tools:background="@drawable/corened_ufo_green_bg_20">
 
@@ -150,7 +149,7 @@
                 android:textColor="@color/white"
                 android:textSize="16sp"
                 tools:ignore="HardcodedText"
-                tools:text="Orders amount" />
+                tools:text="@string/orders_amount" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -166,10 +165,10 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="3dp"
+                android:layout_marginTop="2dp"
                 android:text="@string/currency_unit"
                 android:textColor="@color/white"
                 android:textSize="12sp"
-                android:layout_marginTop="2dp"
                 tools:ignore="HardcodedText"
                 tools:text="@string/currency_unit" />
 

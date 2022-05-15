@@ -5,6 +5,7 @@ import androidx.core.content.ContextCompat
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.toPercentageStr
 import ir.mahozad.android.PieChart
+import kotlin.math.roundToInt
 
 class PieChartModel {
     private var isAchieved: Boolean = true
@@ -35,7 +36,7 @@ class PieChartModel {
     fun getCenterLabelTxtSize() = textSize
 
     fun getAchievedRatioStr(): String {
-        return percentageRatio.toPercentageStr()
+        return percentageRatio.times(100).roundToInt().toString().plus("%")
     }
 
     private fun getMissedRatio() = 1f - percentageRatio

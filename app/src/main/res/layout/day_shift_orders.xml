@@ -23,11 +23,11 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:padding="5dp"
-            android:text="orders"
+            android:text="@string/orders"
             android:textColor="@color/outer_space"
             android:textSize="17sp"
             tools:ignore="HardcodedText"
-            tools:text="orders" />
+            tools:text="@string/orders" />
 
         <LinearLayout
             android:layout_width="match_parent"

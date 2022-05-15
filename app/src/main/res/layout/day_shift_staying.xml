@@ -29,11 +29,11 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:padding="5dp"
-                android:text="staying in zone"
+                android:text="@string/zone_percentage"
                 android:textColor="@color/outer_space"
                 android:textSize="17sp"
                 tools:ignore="HardcodedText"
-                tools:text="staying in zone" />
+                tools:text="@string/zone_percentage" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -41,7 +41,7 @@
                 android:background="@drawable/white_cornered_bottom_bg"
                 android:gravity="start|center"
                 android:orientation="horizontal"
-                android:padding="12dp">
+                android:padding="10dp">
 
                 <include
                     android:id="@+id/inZone"
@@ -85,12 +85,13 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:gravity="center"
                 android:padding="5dp"
-                android:text="staying online"
+                android:text="@string/availability_percentage"
                 android:textColor="@color/outer_space"
                 android:textSize="17sp"
                 tools:ignore="HardcodedText"
-                tools:text="staying online" />
+                tools:text="@string/availability_percentage" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -98,7 +99,7 @@
                 android:background="@drawable/white_cornered_bottom_bg"
                 android:gravity="start|center"
                 android:orientation="horizontal"
-                android:padding="12dp">
+                android:padding="10dp">
 
 
                 <include
