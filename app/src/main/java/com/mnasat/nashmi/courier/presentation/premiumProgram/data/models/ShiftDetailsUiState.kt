@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.data.models
 
 import android.content.Context
 import android.graphics.drawable.Drawable
+import android.view.View
 import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DayStatus
@@ -22,6 +23,14 @@ class DayUiState(
     var actualAmount: Double? = null,
     var amountTextColor: Int? = R.color.manatee
 ) : PremiumShiftUIState() {
+
+    fun isDisabled(): Boolean {
+        return status in listOf(DayStatus.Running.type, DayStatus.UpComing.type)
+    }
+
+    fun amountVisibility() = if (isDisabled()) View.GONE else View.VISIBLE
+
+    fun alpha() = if (isDisabled()) 0.5f else 1f
 
     init {
         when (status) {
