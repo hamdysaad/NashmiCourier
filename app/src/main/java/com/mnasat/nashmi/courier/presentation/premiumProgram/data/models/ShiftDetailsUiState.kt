@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.drawable.Drawable
 import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DayStatus
 
 class ShiftDetailsUiState(
     var shiftDays: List<DayUiState?>? = null,
@@ -47,9 +48,3 @@ class DayUiState(
     fun actualAmount() = actualAmount.toString().plus(" SAR")
 }
 
-enum class DayStatus(val type: Int, val icon: Int) {
-    Achieved(1, R.drawable.ic_day_achieved),
-    NotAchieved(2, R.drawable.ic_day_not_achieved),
-    Pending(3, R.drawable.ic_day_pending),
-    UpComing(4, R.drawable.ic_day_up_coming),
-}
