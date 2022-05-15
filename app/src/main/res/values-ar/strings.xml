@@ -64,8 +64,8 @@
     <string name="share_app">شارك التطبيق</string>
     <string name="about_us">عن التطبيق</string>
     <string name="privacy_policy">سياسة الخصوصية</string>
-    <string name="accepted_transfer">Accepted transfer</string>
-    <string name="pending_transfer">Transfer pending</string>
+    <string name="accepted_transfer">تم التحويل</string>
+    <string name="pending_transfer">التحويل قيد الانتظار</string>
     <string name="questions_and_answers">أسئلة واجوبة</string>
     <string name="language">لغة التطبيق</string>
     <string name="server_error">حدث خطا ما</string>
@@ -691,5 +691,10 @@
     <string name="shift">وردية</string>
     <string name="suspended_shift">موقوف</string>
     <string name="u_are_out_of_order_pickup_range">أنت خارج نطاق استلام هذا الطلب</string>
+    <string name="orders_amount">المحصل من الطلبات</string>
+    <string name="zone_percentage">نسبه التواجد فى القطاع</string>
+    <string name="availability_percentage">نسبة التواجد متاح</string>
+    <string name="orders">الطلبات</string>
+
 
 </resources>

@@ -663,5 +663,9 @@ Ask the customer to confirm receiving the order</string>
     <string name="shift">Shift</string>
     <string name="suspended_shift">Suspend</string>
     <string name="u_are_out_of_order_pickup_range">You are out of the order pickup range</string>
+    <string name="orders_amount">Orders amount</string>
+    <string name="zone_percentage">Zone Percentage</string>
+    <string name="availability_percentage">Availability Percentage</string>
+    <string name="orders">orders</string>
 </resources>
 
