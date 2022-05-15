@@ -41,7 +41,7 @@
                 android:background="@drawable/white_cornered_bottom_bg"
                 android:gravity="start|center"
                 android:orientation="horizontal"
-                android:padding="12dp">
+                android:padding="10dp">
 
                 <include
                     android:id="@+id/inZone"
@@ -85,6 +85,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:gravity="center"
                 android:padding="5dp"
                 android:text="@string/availability_percentage"
                 android:textColor="@color/outer_space"
@@ -98,7 +99,7 @@
                 android:background="@drawable/white_cornered_bottom_bg"
                 android:gravity="start|center"
                 android:orientation="horizontal"
-                android:padding="12dp">
+                android:padding="10dp">
 
 
                 <include

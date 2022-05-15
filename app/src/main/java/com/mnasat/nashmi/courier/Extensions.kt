@@ -101,7 +101,7 @@ fun Float.to2DigitFloat(): Float {
     }
 }
 
-fun Float.toPercentageStr() = this.toDouble().times(100).roundToInt().toString().plus("%")
+fun Float.toPercentageStr() = this.roundToInt().toString().plus("%")
 
 
 fun Float.to2DigitDouble(): Double {
