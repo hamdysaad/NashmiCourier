@@ -15,16 +15,13 @@ import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.huawei.map_handler.*
 import base.shgardi.basestructure.image_url.imageIdentityURL
-import base.shgardi.basestructure.utils.ToastUtils
 import base.shgardi.basestructure.socket.SocketService
+import base.shgardi.basestructure.utils.ToastUtils
 import com.bumptech.glide.Glide
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentAcceptOrderBinding
 import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
-import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
-import com.mnasat.nashmi.courier.presentation.MainActivity
-import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.disableacceptorder.DisallowedToAcceptOrderDialog
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
@@ -39,7 +36,6 @@ import com.mnasat.nashmi.courier.presentation.wallet.chargewallet.CourierChargeW
 import kotlinx.android.synthetic.main.accept_order_details.*
 import kotlinx.android.synthetic.main.fragment_accept_order.*
 import kotlinx.android.synthetic.main.order_payment_info.*
-import kotlinx.coroutines.Dispatchers
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber

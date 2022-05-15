@@ -18,7 +18,7 @@ import kotlin.math.absoluteValue
 
 class UpdateDriverLocationSingle(
     val socketService: SocketService,
-    val auth : ShgardiAuthenticate,
+    val auth: ShgardiAuthenticate,
     context: Context
 ) : BasePreferenceStorage(context) {
 
@@ -38,8 +38,8 @@ class UpdateDriverLocationSingle(
     init {
         orderId = getString("orderId", "")
         observerRunningShift()
-        auth.getOnAuthenticatedAbservable().observeForever{
-            if(it.isLoggedIn)
+        auth.getOnAuthenticatedAbservable().observeForever {
+            if (it.isLoggedIn)
                 updateLocation()
             else
                 stopUpdateLocation()
@@ -108,7 +108,7 @@ class UpdateDriverLocationSingle(
     }
 
 
-    fun invokeUpdateLocation(location: Location?) {
+    fun invokeUpdateLocation(location: Location? = lastLocation) {
         CoroutineScope(Dispatchers.IO).launch {
             getOrderId()?.let { requestParam.orderId = it }
             location?.let {
