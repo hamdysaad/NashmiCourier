@@ -607,6 +607,8 @@ Ask the customer to confirm receiving the order</string>
     <string name="terms_and_conditions_content_4">If the courier meets the below criteria, he can join the program:</string>
     <string name="achieved_word">Achieved</string>
     <string name="failed_word">Failed</string>
+    <string name="accepted_transfer">Accepted transfer</string>
+    <string name="pending_transfer">Transfer pending</string>
     <string name="sorry_you_not_meet_the_requirements">Sorry you do not meet the requirements</string>
     <string name="apply_word">Apply</string>
     <string name="premium_program_done_content">Your application has already submitted and pending for support team action</string>

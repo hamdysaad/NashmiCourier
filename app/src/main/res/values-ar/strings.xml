@@ -64,6 +64,8 @@
     <string name="share_app">شارك التطبيق</string>
     <string name="about_us">عن التطبيق</string>
     <string name="privacy_policy">سياسة الخصوصية</string>
+    <string name="accepted_transfer">Accepted transfer</string>
+    <string name="pending_transfer">Transfer pending</string>
     <string name="questions_and_answers">أسئلة واجوبة</string>
     <string name="language">لغة التطبيق</string>
     <string name="server_error">حدث خطا ما</string>
