@@ -6,6 +6,9 @@ import com.mnasat.nashmi.courier.clean.domain.useCases.reating.GetUserReviewsUse
 import com.mnasat.nashmi.courier.data.remote.repositries.CourierProfileDataRepository
 import com.mnasat.nashmi.courier.data.remote.repositries.OrdersDataRepository
 import com.mnasat.nashmi.courier.data.repositries.FinanceDataRepository
+import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetCourierProfileUseCase
+import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverCityAreaUseCase
+import com.mnasat.nashmi.courier.domain.finance.wallet.use_case.GetWalletTransactionsUseCase
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.UpdateProfileDocuments
 import com.mnasat.nashmi.courier.domain.usecases.orders.GetOrderDetails
 import com.mnasat.nashmi.courier.domain.usecases.orders.GetOrderHistoryUseCase
@@ -36,4 +39,8 @@ val useCasesModule = module {
     factory { GetOrderHistoryUseCase(get()) }
     factory { GetHistoryOrderDetailsUseCase(get(),get(),Dispatchers.IO) }
     factory { GetUserRatingUseCase(get(),get(),Dispatchers.IO) }
+    factory { GetWalletTransactionsUseCase(get()) }
+
+    factory { GetCourierProfileUseCase(get(),get(),Dispatchers.IO) }
+    factory { GetDriverCityAreaUseCase(get(),Dispatchers.IO) }
 }

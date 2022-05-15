@@ -1,12 +1,16 @@
 package com.mnasat.nashmi.courier.presentation.side_menu
 
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
@@ -18,6 +22,7 @@ import base.shgardi.basestructure.intercom.sendTokenToServer
 import base.shgardi.basestructure.intercom.startIntercom
 import base.shgardi.basestructure.presentation.reviews.UserReviewsActivity
 import base.shgardi.basestructure.utils.ToastUtils
+import base.shgardi.basestructure.wallet.WalletVM
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentSideMenuBinding
 import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
@@ -37,6 +42,7 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.activity.DayShiftDe
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ShiftDetailsForDateRequest
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
+import com.mnasat.nashmi.courier.presentation.side_menu.donation.DonationBarFragment
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.coroutines.delay
@@ -62,6 +68,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
     //change lang
     private val settingViewModel: SettingViewModel by viewModel()
     private val homeViewModel: HomeViewModel by sharedViewModel()
+    val walletVM by sharedViewModel<WalletVM>()
 
     //premium shifts
     private val premiumProgramVM: PremiumProgramVM by viewModel()
@@ -84,17 +91,88 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         addObservers()
         setReviewsConfigurations()
         initDonationVisibility()
+        observeWalletValueUpdate()
+    }
+
+    private fun observeWalletValueUpdate() {
+
+        walletVM.onWalletValueRes.observe(viewLifecycleOwner) {
+            hideDialogLoading()
+            when (it.status) {
+                Status.LOADING -> showDialogLoading()
+                Status.SUCCESS -> {
+                    val walletValue = it.data?.response?.balance?.toDouble() ?: 0.0
+                    binding.flFrag.tvSideWallet.text =
+                        getString(R.string.wallet).plus(" ( ").plus(walletValue).plus(" ")
+                            .plus(getString(R.string.sar)).plus(" )")
+                }
+
+                else -> showErrorMsgDialog(
+                    it.message
+                        ?: context?.getString(R.string.anErrorOccured)
+                )
+
+            }
+
+        }
+    }
+
+    private fun updateWallet() {
+        walletVM.updateWalletValue()
+    }
+
+    private fun registerBroadcastUpdateWallet(b: Boolean = true) {
+
+        if (!b) {
+            context?.let {
+                LocalBroadcastManager.getInstance(it).unregisterReceiver(mFCMWalletUpdated)
+            }
+            return
+        }
+
+        context?.let {
+            LocalBroadcastManager.getInstance(it)
+                .registerReceiver(
+                    mFCMWalletUpdated, IntentFilter(NotificationType.PAYMENT)
+                )
+        }
+
+    }
+
+    override fun onPause() {
+        super.onPause()
+
+        registerBroadcastUpdateWallet(true)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        try {
+            registerBroadcastUpdateWallet()
+            updateWallet()
+        } catch (ex: java.lang.Exception) {
+            ex.printStackTrace()
+        }
+    }
+
+    private val mFCMWalletUpdated = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            updateWallet()
+        }
     }
 
     private fun initDonationVisibility() {
         homeViewModel.getGeneralConfigLiveData.observe(this, Observer {
-            handleDonationSection(it.response?.showDonationSection ?: false)
+            handleDonationSection(it.response?.showDonationSectionForCourier ?: false)
         })
     }
 
     private fun handleDonationSection(show: Boolean) {
-        if (show)
+        if (show) {
             binding.donationContainer.visibility = View.VISIBLE
+            val id = binding.donationContainer.id
+            replaceFragment(DonationBarFragment(), id, false)
+        }
     }
 
     private fun setReviewsConfigurations() {

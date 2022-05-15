@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="item"
+            type="com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PieChartItem" />
+
+    </data>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="start"
+        android:orientation="horizontal">
+
+        <View
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:layout_gravity="center"
+            android:layout_marginStart="5dp"
+            android:layout_marginTop="1.5dp"
+            android:background="@{item.getColor(context)}"
+            tools:background="@color/taupe" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="5dp"
+            android:includeFontPadding="false"
+            android:text="@{item.getPercentage()}"
+            android:textColor="@color/manatee"
+            android:textStyle="bold"
+            app:setTextColor="@{item.getTxtColor(context)}"
+            app:setTextSize="@{item.getPercentageSize()}"
+            tools:ignore="HardcodedText"
+            tools:text="10%" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="3dp"
+            android:includeFontPadding="false"
+            android:text="@{item.getTitle(context)}"
+            android:textColor="@color/manatee"
+            app:setTextColor="@{item.getTxtColor(context)}"
+            app:setTextSize="@{item.getTitleSize()}"
+            tools:ignore="HardcodedText"
+            tools:text="offline" />
+
+
+    </LinearLayout>
+</layout>

@@ -18,7 +18,7 @@ object DateUtils {
     @SuppressLint("SimpleDateFormat")
     fun convertDateToDay(currentDate: String): String {
         var date = currentDate
-        var spf = SimpleDateFormat("yyyy-MM-DD'T'hh:mm:ss")
+        var spf = SimpleDateFormat("yyyy-MM-DD")
         spf.timeZone = TimeZone.getTimeZone("GMT")
         val newDate = spf.parse(date)
         spf = SimpleDateFormat("DD")

@@ -10,23 +10,30 @@ import kotlinx.coroutines.flow.Flow
 
 class GetUserReviewsUseCase(private val apiServices: ApiServices) {
 
-     fun getAllReviews(userId:String): Flow<PagingData<GetUserReviewsResponse.ReviewItemEntity>>{
-            return Pager(
-                config = PagingConfig(pageSize = 10, enablePlaceholders = false),
-                pagingSourceFactory = {
-                    object : AbstractPagingSource<GetUserReviewsResponse.ReviewItemEntity>() {
+    fun getAllReviews(userId: String): Flow<PagingData<GetUserReviewsResponse.ReviewItemEntity>> {
+        return Pager(
+            config = PagingConfig(pageSize = 10, enablePlaceholders = false),
+            pagingSourceFactory = {
+                object : AbstractPagingSource<GetUserReviewsResponse.ReviewItemEntity>() {
 
-                        override val startPageIndex: Int
-                            get() = 1
+                    override val startPageIndex: Int
+                        get() = 1
 
-                        override suspend fun fetchData(PageIndex: Int, PageSize: Int): List<GetUserReviewsResponse.ReviewItemEntity> {
-                            val response =
-                                apiServices.getUserReviewsAsync(PageIndex, PageSize,userId).await()
-                            return response.body()?.response?.items!!
-                        }
+                    override suspend fun fetchData(
+                        PageIndex: Int,
+                        PageSize: Int
+                    ): List<GetUserReviewsResponse.ReviewItemEntity> {
+                        val response =
+                            apiServices.getUserReviewsAsync(PageIndex, PageSize, userId).await()
+                        if (response.body()?.response?.items != null) nextPage = false
+                        return response.body()?.response?.items!!
+                    }
 
-                    }.getPagingSource()
-                }
-            ).flow
+                    override fun hasNextPages(): Boolean {
+                        return nextPage
+                    }
+                }.getPagingSource()
+            }
+        ).flow
     }
 }

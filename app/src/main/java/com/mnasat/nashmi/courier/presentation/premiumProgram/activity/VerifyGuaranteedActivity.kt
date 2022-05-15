@@ -6,6 +6,7 @@ import android.os.Bundle
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.data_layer.Status
+import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityVerifyGuaranteedBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.adapter.VerifyGuaranteedAdapter
@@ -33,10 +34,12 @@ class VerifyGuaranteedActivity : BasePremiumProgramActivity<ActivityVerifyGuaran
         binding?.activity = this
         binding?.header?.activity = this
         binding?.item = response
-        response?.guaranteeConfigurationItemList?.forEach {
-            if (it.meetRequired == false) {
-                isMeetReuired = false
-                return@forEach
+        if (!BuildConfig.DEBUG) {
+            response?.guaranteeConfigurationItemList?.forEach {
+                if (it.meetRequired == false) {
+                    isMeetReuired = false
+                    return@forEach
+                }
             }
         }
 
@@ -96,7 +99,8 @@ class VerifyGuaranteedActivity : BasePremiumProgramActivity<ActivityVerifyGuaran
     fun onClickInfo() {
         DialogPremiumTerms().showDialog(
             this,
-            response?.guaranteeConfigurationItemList?.map { it.getUiStr() }) {}
+            response?.guaranteeConfigurationItemList ?: emptyList()
+        )
 
     }
 

@@ -22,6 +22,10 @@ class SendDriverLocationModel(
 
     @SerializedName("location")
     @Expose
-    var location: LocationLatLng? = null
+    var location: LocationLatLng? = null,
+
+    @SerializedName("hasAssigningOrder")
+    @Expose
+    var hasAssigningOrder: Boolean? = null
 
 )
