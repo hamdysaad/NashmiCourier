@@ -6,6 +6,7 @@ import android.view.View
 import androidx.core.content.ContextCompat
 import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DayStatus
 import com.mnasat.nashmi.courier.toPercentageStr
 
 data class DayShiftDetails(
@@ -17,6 +18,7 @@ data class DayShiftDetails(
     val declinedOrder: Int = 2,
     val endDate: String? = "",
     val shiftHours: Int = 0,
+    val status: Int = DayStatus.NotAchieved.type,
     val startDate: String? = "",
     val timeFrom: String? = "",
     val timeOutOrder: Int = 1,
@@ -29,6 +31,7 @@ data class DayShiftDetails(
     val percentageOffStainingInZone: Float = 0.4f,
 ) {
 
+    private fun hasTransfer() = (status in listOf(DayStatus.Achieved.type, DayStatus.Pending.type))
 
     private fun getAcceptRatio(): Float {
         if (totalOrder == 0)
@@ -40,7 +43,12 @@ data class DayShiftDetails(
         return context.resources?.let {
             VectorDrawableCompat.create(
                 it,
-                if (isGuarantee) R.drawable.premuim_shift_pending else R.drawable.ic_premuim_shift_not_achieved,
+                when (status) {
+                    DayStatus.Pending.type -> R.drawable.premuim_shift_pending
+                    DayStatus.Achieved.type -> R.drawable.ic_premium_shift_achieved
+                    DayStatus.NotAchieved.type -> R.drawable.ic_premuim_shift_not_achieved
+                    else -> R.drawable.ic_premuim_shift_not_achieved
+                },
                 null
             )
         }
@@ -51,7 +59,10 @@ data class DayShiftDetails(
         return context.resources?.let {
             VectorDrawableCompat.create(
                 it,
-                if (isGuarantee) R.drawable.vuesax_bold_tick_circle_2 else R.drawable.group_24986,
+                when (status) {
+                    DayStatus.Pending.type -> R.drawable.group_24986
+                    else -> R.drawable.vuesax_bold_tick_circle_2
+                },
                 null
             )
         }
@@ -61,20 +72,27 @@ data class DayShiftDetails(
         return if (hasTransfer()) View.VISIBLE else View.GONE
     }
 
-    private fun hasTransfer() = true
 
     fun getTransferStateBG(context: Context): Drawable? {
         return context.resources?.let {
             VectorDrawableCompat.create(
                 it,
-                if (isGuarantee) R.drawable.corened_ufo_green_bg_20 else R.drawable.corened_orange_yellow_bg_20,
+                when (status) {
+                    DayStatus.Pending.type -> R.drawable.corened_orange_yellow_bg_20
+                    else -> R.drawable.corened_ufo_green_bg_20
+                },
                 null
             )
         }
     }
 
     fun getTransferTxt(context: Context): String {
-        return context.getString(if (isGuarantee) R.string.accepted_transfer else R.string.pending_transfer)
+        return context.getString(
+            when (status) {
+                DayStatus.Pending.type -> R.string.pending_transfer
+                else -> R.string.accepted_transfer
+            }
+        )
     }
 
 
