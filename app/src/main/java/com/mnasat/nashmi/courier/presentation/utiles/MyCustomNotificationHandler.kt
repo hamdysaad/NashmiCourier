@@ -53,6 +53,7 @@ class MyCustomNotificationHandler() : KoinComponent{
     private val auth by inject<ShgardiAuthenticate>()
     private val courierSignalRService: CourierSocket by inject()
     private val logoutUtils by inject<LogoutUtils>()
+    val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
 
 
     fun handleNotification(
@@ -116,6 +117,7 @@ class MyCustomNotificationHandler() : KoinComponent{
 
         //ForceOrderRequested
         if (remoteMessage.data["notificationType"] == NotificationType.FORCE_ORDER_REQUESTED) {
+            updateDriverLocationSingle.blockForceAssign()
             AssigningLog.e("notification = FORCE_ORDER_REQUESTED")
             try {
                 if (remoteMessage.isHasNotification.not()) {

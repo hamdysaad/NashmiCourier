@@ -150,7 +150,8 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
             val res = repo.getShiftDetailsForDate(request)
             when (res.status) {
                 Status.SUCCESS -> {
-                    callback.invoke(res.data?.response ?: DayShiftDetails())
+                   // callback.invoke(res.data?.response ?: DayShiftDetails())
+                    callback.invoke(DayShiftDetails())
                 }
                 Status.ERROR -> {
                     errorMsgLD.postValue(res.dataLayerError)

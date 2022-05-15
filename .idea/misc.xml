@@ -7,6 +7,7 @@
         <entry key="../../../../.gradle/caches/transforms-2/files-2.1/0ae749fa4261687224d1cafc16c8d30c/jetified-shgardibase-v5.0.1/res/drawable-xxxhdpi-v4/white_pink_stroke_rounded_bg.xml" value="0.21623931623931625" />
         <entry key="../../../../.gradle/caches/transforms-2/files-2.1/aec52f0adc12777bfd87f8b08706656d/jetified-ShgardiBase-5.6.21/res/drawable/arrow_black.xml" value="0.1535" />
         <entry key="../../../../.gradle/caches/transforms-3/2205e0b8543bb4048b69b55cac1c8fed/transformed/jetified-ShgardiBase-v56.58/res/drawable/white_cornered_bg_10dp.xml" value="0.2205" />
+        <entry key="../../../../.gradle/caches/transforms-3/474473a99e7feb0a05fdc5459c4015db/transformed/jetified-ShgardiBase-56.78/res/drawable/white_cornered_bg_10dp.xml" value="0.2095" />
         <entry key="../../.gradle/caches/transforms-2/files-2.1/71800ad9bab84f20cb9d85cdb3e0a66a/jetified-shgardibase-v4.7.13/res/drawable/white_cornered_bg_10dp.xml" value="0.35185185185185186" />
         <entry key="../../.gradle/caches/transforms-2/files-2.1/71800ad9bab84f20cb9d85cdb3e0a66a/jetified-shgardibase-v4.7.13/res/layout/activity_container.xml" value="0.34270833333333334" />
         <entry key="..\:/Users/PC/StudioProjects/Nashmi-courier-android/app/src/main/res/layout/activity_attach_invoice.xml" value="0.17980072463768115" />
@@ -60,6 +61,7 @@
         <entry key="app/src/main/res/drawable/bg_isabelline_orange_10.xml" value="0.1845" />
         <entry key="app/src/main/res/drawable/bg_manatee_10.xml" value="0.1535" />
         <entry key="app/src/main/res/drawable/bg_outrageous_orange_10.xml" value="1.23125" />
+        <entry key="app/src/main/res/drawable/bg_platium_10.xml" value="0.2395" />
         <entry key="app/src/main/res/drawable/bg_red_orange_10.xml" value="0.187" />
         <entry key="app/src/main/res/drawable/bg_rounded_green.xml" value="0.1535" />
         <entry key="app/src/main/res/drawable/bg_rounded_top_status_completed.xml" value="0.2205" />
@@ -72,6 +74,8 @@
         <entry key="app/src/main/res/drawable/button_selector_confirm_location.xml" value="0.35185185185185186" />
         <entry key="app/src/main/res/drawable/button_selector_confirm_location_extra_rounded.xml" value="0.35185185185185186" />
         <entry key="app/src/main/res/drawable/change_password_cornered_bg.xml" value="0.183" />
+        <entry key="app/src/main/res/drawable/corened_orange_yellow_bg_20.xml" value="0.2095" />
+        <entry key="app/src/main/res/drawable/corened_ufo_green_bg_20.xml" value="0.2095" />
         <entry key="app/src/main/res/drawable/corened_white_bg.xml" value="0.35333333333333333" />
         <entry key="app/src/main/res/drawable/curved_gray_strock_bg.xml" value="0.1535" />
         <entry key="app/src/main/res/drawable/curved_orange_yellow_bg.xml" value="0.23854166666666668" />
@@ -83,16 +87,22 @@
         <entry key="app/src/main/res/drawable/gainsboro_curved_borders_25.xml" value="0.23854166666666668" />
         <entry key="app/src/main/res/drawable/gray_border_cornered_bg.xml" value="0.18461538461538463" />
         <entry key="app/src/main/res/drawable/gray_border_cornered_bg_11.xml" value="0.18461538461538463" />
+        <entry key="app/src/main/res/drawable/group_24975.xml" value="0.2095" />
+        <entry key="app/src/main/res/drawable/group_24986.xml" value="0.2095" />
+        <entry key="app/src/main/res/drawable/group_24992.xml" value="0.113" />
+        <entry key="app/src/main/res/drawable/ic_premuim_shift_not_achieved.xml" value="0.2095" />
         <entry key="app/src/main/res/drawable/iv_info.xml" value="0.1845" />
         <entry key="app/src/main/res/drawable/iv_info_gray.xml" value="0.1845" />
         <entry key="app/src/main/res/drawable/menu_support.xml" value="0.1" />
         <entry key="app/src/main/res/drawable/order_process_orange_header.xml" value="0.35333333333333333" />
         <entry key="app/src/main/res/drawable/order_process_yellow_10.xml" value="0.35333333333333333" />
         <entry key="app/src/main/res/drawable/placeholder_order_image.xml" value="0.35333333333333333" />
+        <entry key="app/src/main/res/drawable/platinum_cornered_bg.xml" value="0.2395" />
         <entry key="app/src/main/res/drawable/reward_progress_back.xml" value="0.1845" />
         <entry key="app/src/main/res/drawable/rounded_grey.xml" value="0.1845" />
         <entry key="app/src/main/res/drawable/stroke_orange_10.xml" value="0.35333333333333333" />
         <entry key="app/src/main/res/drawable/stroke_white.xml" value="0.3490740740740741" />
+        <entry key="app/src/main/res/drawable/vuesax_bold_tick_circle_2.xml" value="0.2095" />
         <entry key="app/src/main/res/drawable/white_cornered_bg.xml" value="0.2205" />
         <entry key="app/src/main/res/drawable/white_cornered_bottom_bg.xml" value="0.2205" />
         <entry key="app/src/main/res/layout/accept_order_details.xml" value="0.1717948717948718" />
@@ -100,7 +110,7 @@
         <entry key="app/src/main/res/layout/activity_auth_change_phone_number.xml" value="0.2816239316239316" />
         <entry key="app/src/main/res/layout/activity_base_premium_program.xml" value="0.10512820512820513" />
         <entry key="app/src/main/res/layout/activity_cancel_order.xml" value="0.234375" />
-        <entry key="app/src/main/res/layout/activity_day_shift_details.xml" value="0.3504273504273504" />
+        <entry key="app/src/main/res/layout/activity_day_shift_details.xml" value="0.25" />
         <entry key="app/src/main/res/layout/activity_final_order_process.xml" value="0.18958333333333333" />
         <entry key="app/src/main/res/layout/activity_maps.xml" value="0.18958333333333333" />
         <entry key="app/src/main/res/layout/activity_new_invoice.xml" value="0.22" />
@@ -123,6 +133,12 @@
         <entry key="app/src/main/res/layout/day_shift_details_body.xml" value="0.33" />
         <entry key="app/src/main/res/layout/day_shift_details_footer.xml" value="0.5" />
         <entry key="app/src/main/res/layout/day_shift_details_header.xml" value="0.1752136752136752" />
+        <entry key="app/src/main/res/layout/day_shift_details_percentage_item.xml" value="0.4061054579093432" />
+        <entry key="app/src/main/res/layout/day_shift_details_pie_item.xml" value="0.5" />
+        <entry key="app/src/main/res/layout/day_shift_guarantee_amount.xml" value="0.25" />
+        <entry key="app/src/main/res/layout/day_shift_orders.xml" value="0.2816239316239316" />
+        <entry key="app/src/main/res/layout/day_shift_staying.xml" value="0.5" />
+        <entry key="app/src/main/res/layout/day_shift_staying_item.xml" value="0.33" />
         <entry key="app/src/main/res/layout/dialog_compensation_policy.xml" value="0.196875" />
         <entry key="app/src/main/res/layout/dialog_compensation_success.xml" value="0.14316239316239315" />
         <entry key="app/src/main/res/layout/dialog_confirm_client_finish_order.xml" value="0.19615384615384615" />
@@ -137,6 +153,7 @@
         <entry key="app/src/main/res/layout/final_activity_new_order_process.xml" value="0.25" />
         <entry key="app/src/main/res/layout/fragment_accept_order.xml" value="0.25" />
         <entry key="app/src/main/res/layout/fragment_bank_accounts.xml" value="0.13333333333333333" />
+        <entry key="app/src/main/res/layout/fragment_edit_documents.xml" value="0.18034188034188034" />
         <entry key="app/src/main/res/layout/fragment_heat_map.xml" value="0.2780590717299578" />
         <entry key="app/src/main/res/layout/fragment_home.xml" value="0.13931623931623932" />
         <entry key="app/src/main/res/layout/fragment_order_panel.xml" value="0.2816239316239316" />
@@ -158,6 +175,7 @@
         <entry key="app/src/main/res/layout/item_shift_filter.xml" value="0.19017094017094016" />
         <entry key="app/src/main/res/layout/item_terms_and_conditions.xml" value="0.14316239316239315" />
         <entry key="app/src/main/res/layout/layout_complain_order.xml" value="0.21105072463768115" />
+        <entry key="app/src/main/res/layout/layout_custom_pie_chart.xml" value="0.1658119658119658" />
         <entry key="app/src/main/res/layout/layout_final_order_details.xml" value="0.34270833333333334" />
         <entry key="app/src/main/res/layout/layout_one_to_one_counter.xml" value="0.33" />
         <entry key="app/src/main/res/layout/layout_order_controllers.xml" value="0.33" />

@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.utiles
 
 import android.graphics.drawable.Drawable
+import android.util.TypedValue
 import android.view.View
 import android.widget.ImageView
 import android.widget.RadioButton
@@ -71,6 +72,12 @@ fun setTextWithDefault(textView: TextView, text: String?, @StringRes resId: Int?
 @BindingAdapter("setTextColor")
 fun setTextColor(textView: TextView, color: Int) {
     textView.setTextColor(color)
+}
+
+
+@BindingAdapter("setTextSize")
+fun setTextSize(textView: TextView, size: Float) {
+    textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, size)
 }
 
 @BindingAdapter("handleOrderStep")

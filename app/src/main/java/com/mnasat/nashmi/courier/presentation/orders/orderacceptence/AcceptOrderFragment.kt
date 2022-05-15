@@ -10,16 +10,21 @@ import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import base.shgardi.basestructure.app_base.AppBaseActivity
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.huawei.map_handler.*
 import base.shgardi.basestructure.image_url.imageIdentityURL
+import base.shgardi.basestructure.utils.ToastUtils
 import base.shgardi.basestructure.socket.SocketService
 import com.bumptech.glide.Glide
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentAcceptOrderBinding
 import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
+import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
+import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.disableacceptorder.DisallowedToAcceptOrderDialog
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
@@ -377,7 +382,18 @@ open class AcceptOrderFragment : BaseFragment() {
     }
 
     open fun acceptOrder() {
-        orderDetailsViewModel.onAcceptOrder()
+        (requireActivity() as? AppBaseActivity<*>)?.let {
+            orderDetailsViewModel.orderDetails?.inPickupRange(it) { inRange ->
+                if (inRange) {
+                    orderDetailsViewModel.onAcceptOrder()
+                } else {
+                    ToastUtils.showErrorToast(
+                        requireActivity(),
+                        getString(R.string.u_are_out_of_order_pickup_range)
+                    )
+                }
+            }
+        }
     }
 
     val acceptObserver: androidx.lifecycle.Observer<Resource<String>> =

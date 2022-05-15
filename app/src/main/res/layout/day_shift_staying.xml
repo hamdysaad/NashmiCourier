@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="activity"
+            type="com.mnasat.nashmi.courier.presentation.premiumProgram.activity.DayShiftDetailsActivity" />
+
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:weightSum="2">
+
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/bg_platium_10"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="5dp"
+                android:text="staying in zone"
+                android:textColor="@color/outer_space"
+                android:textSize="17sp"
+                tools:ignore="HardcodedText"
+                tools:text="staying in zone" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/white_cornered_bottom_bg"
+                android:gravity="start|center"
+                android:orientation="horizontal"
+                android:padding="12dp">
+
+                <include
+                    android:id="@+id/inZone"
+                    layout="@layout/layout_custom_pie_chart"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    app:model="@{activity.dayShiftDetails.getInZonePieChartModel()}" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:orientation="vertical">
+
+                    <include
+                        layout="@layout/day_shift_details_pie_item"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:item="@{activity.dayShiftDetails.inZoneModel()}" />
+
+                    <include
+                        layout="@layout/day_shift_details_pie_item"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:item="@{activity.dayShiftDetails.outOfZoneModel()}" />
+
+
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_platium_10"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="5dp"
+                android:text="staying online"
+                android:textColor="@color/outer_space"
+                android:textSize="17sp"
+                tools:ignore="HardcodedText"
+                tools:text="staying online" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/white_cornered_bottom_bg"
+                android:gravity="start|center"
+                android:orientation="horizontal"
+                android:padding="12dp">
+
+
+                <include
+                    android:id="@+id/Online"
+                    layout="@layout/layout_custom_pie_chart"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    app:model="@{activity.dayShiftDetails.getOnlinePieChartModel()}" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:orientation="vertical">
+
+                    <include
+                        layout="@layout/day_shift_details_pie_item"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:item="@{activity.dayShiftDetails.onlineModel()}" />
+
+                    <include
+                        layout="@layout/day_shift_details_pie_item"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:item="@{activity.dayShiftDetails.offlineModel()}" />
+
+
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+
+
+</layout>

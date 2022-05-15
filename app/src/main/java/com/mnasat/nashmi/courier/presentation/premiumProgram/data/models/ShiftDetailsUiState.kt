@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.drawable.Drawable
 import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DayStatus
 
 class ShiftDetailsUiState(
     var shiftDays: List<DayUiState?>? = null,
@@ -15,29 +16,35 @@ class DayUiState(
     var day: String? = null,
     var dayName: String? = null,
     var isActive: Boolean? = null,
-    var dayNum: Int? = null
+    var dayNum: Int? = null,
+    var statusIcon: Int? = null,
+    var status: Int? = null,
+    var actualAmount: Double? = null,
+    var amountTextColor: Int? = R.color.manatee
 ) : PremiumShiftUIState() {
 
-    fun getActiveIcon(context: Context): Drawable? {
-        if (isActive == true) {
-            return context.resources?.let {
-                VectorDrawableCompat.create(
-                    it,
-                    R.drawable.ic_day_active,
-                    null
-                )
+    init {
+        when (status) {
+            DayStatus.Achieved.type -> {
+                statusIcon = DayStatus.Achieved.icon
+                amountTextColor = R.color.ufo_green
             }
-        } else {
-            return context.resources?.let {
-                VectorDrawableCompat.create(
-                    it,
-                    R.drawable.ic_day_not_active,
-                    null
-                )
-            }
+            DayStatus.NotAchieved.type -> statusIcon = DayStatus.NotAchieved.icon
+            DayStatus.Pending.type -> statusIcon = DayStatus.Pending.icon
+            DayStatus.UpComing.type -> statusIcon = DayStatus.UpComing.icon
         }
     }
 
-    fun getCustomDate() = day?.indexOfFirst { it == 'T' }?.let { day?.substring(0, it) }
+    fun getActiveIcon(context: Context): Drawable? = context.resources?.let {
+        statusIcon?.let { it1 ->
+            VectorDrawableCompat.create(
+                it,
+                it1,
+                null
+            )
+        }
+    }
 
+    fun actualAmount() = actualAmount.toString().plus(" SAR")
 }
+

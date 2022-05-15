@@ -38,7 +38,9 @@
         <entry key="svgexport_6_43_" value="ic_dolar_sign_yellow" />
         <entry key="svgexport_6_44_-1" value="ic_location_orang" />
         <entry key="svgexport_7_6_" value="ic_day_active" />
-        <entry key="svgexport_7_6_-2" value="ic_day_not_active" />
+        <entry key="svgexport_7_6_-1" value="ic_day_not_achieved" />
+        <entry key="svgexport_7_6_-2" value="ic_day_pending" />
+        <entry key="svgexport_7_6_-3" value="ic_day_up_coming" />
         <entry key="undefined" value="reward_image" />
       </map>
     </option>

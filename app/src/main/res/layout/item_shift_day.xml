@@ -5,6 +5,8 @@
 
     <data>
 
+        <import type="androidx.core.content.ContextCompat" />
+
         <import type="android.view.View" />
 
         <variable
@@ -73,6 +75,18 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:layout_marginEnd="14dp"
+                android:gravity="center"
+                android:text="@{item.actualAmount()}"
+                android:textColor="@{ContextCompat.getColor(context,item.amountTextColor)}"
+                android:textSize="16sp"
+                tools:text="1000 SAR" />
 
             <ImageView
                 android:layout_width="wrap_content"
