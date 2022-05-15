@@ -75,7 +75,7 @@ open class OrderModel(
     var promoCode: String? = null,
 
     @SerializedName(alternate = arrayOf("OrderStatus", "status"), value = "orderStatus")
-    open  var orderStatus: Int? = null,
+    open var orderStatus: Int? = null,
 
     @SerializedName(alternate = arrayOf("Distance"), value = "distance")
     var distance: Double? = null,
@@ -166,9 +166,8 @@ open class OrderModel(
         return ((deliveryFeeR ?: 0.0) + (extraFeeR ?: 0.0)).toString()
     }
 
-    open fun getStepOrderStatues():Int
-    {
-        return  orderStatus?:0
+    open fun getStepOrderStatues(): Int {
+        return orderStatus ?: 0
     }
 
     fun getFromStoreToClientDistanceFormat(): CharSequence? {
@@ -241,7 +240,7 @@ open class OrderModel(
         }
     }
 
-   open fun getOrderStatuesCount() : Int {
+    open fun getOrderStatuesCount(): Int {
         return 4
     }
 
@@ -427,7 +426,7 @@ open class OrderModel(
             return context?.getString(R.string.issue_invoice)
         }
 
-        if(shouldStoreConfirmPickup())
+        if (shouldStoreConfirmPickup())
             return context?.getString(R.string.ask_store_confirm_order)
 
 
@@ -469,8 +468,7 @@ open class OrderModel(
     open fun hideCancelOrder() = orderStatus ?: 0 >= OrderStateEnum.PICKUP.status || isPaid
 
 
-
-    open fun getNextOrderStep(orderStatues:Int): Int? {
+    open fun getNextOrderStep(orderStatues: Int): Int? {
         if ((orderStatus
                 ?: 0) in OrderStatus.ASSIGNING_DRIVER..OrderStatus.DELIVERING
         ) {
@@ -478,7 +476,6 @@ open class OrderModel(
         }
         return null
     }
-
 
 
     override fun toString(): String {
@@ -529,6 +526,24 @@ open class OrderModel(
                 return@addOnSuccess
             }
             callback(true)
+        }?.getLocation()
+    }
+
+    fun inPickupRange(activity: AppBaseActivity<*>, callback: (Boolean) -> Unit) {
+        activity.getLocationBuilder()?.addOnSuccess {
+            it ?: return@addOnSuccess
+            if (isDriverInRange(
+                    it.latitude,
+                    it.longitude,
+                    pickupLocation?.latitude,
+                    pickupLocation?.longitude,
+                    GeneralConfig.instance?.maxAcceptDistance?.times(1000) ?: 0
+                )
+            ) {
+                callback(true)
+                return@addOnSuccess
+            }
+            callback(false)
         }?.getLocation()
     }
 

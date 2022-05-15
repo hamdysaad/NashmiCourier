@@ -10,11 +10,13 @@ import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import base.shgardi.basestructure.app_base.AppBaseActivity
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.huawei.map_handler.*
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.socket.SocketService
+import base.shgardi.basestructure.utils.ToastUtils
 import com.bumptech.glide.Glide
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
@@ -34,7 +36,6 @@ import com.mnasat.nashmi.courier.presentation.wallet.chargewallet.CourierChargeW
 import kotlinx.android.synthetic.main.accept_order_details.*
 import kotlinx.android.synthetic.main.fragment_accept_order.*
 import kotlinx.android.synthetic.main.order_payment_info.*
-import kotlinx.coroutines.Dispatchers
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
@@ -377,7 +378,18 @@ open class AcceptOrderFragment : BaseFragment() {
     }
 
     open fun acceptOrder() {
-        orderDetailsViewModel.onAcceptOrder()
+        (requireActivity() as? AppBaseActivity<*>)?.let {
+            orderDetailsViewModel.orderDetails?.inPickupRange(it) { inRange ->
+                if (inRange) {
+                    orderDetailsViewModel.onAcceptOrder()
+                } else {
+                    ToastUtils.showErrorToast(
+                        requireActivity(),
+                        getString(R.string.u_are_out_of_order_pickup_range)
+                    )
+                }
+            }
+        }
     }
 
     val acceptObserver: androidx.lifecycle.Observer<Resource<String>> =

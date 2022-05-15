@@ -20,8 +20,9 @@
     <string name="female">انثي</string>
     <string name="government">المنطقة الإدارية</string>
     <string name="city">مدينة</string>
-    <string name="zone">الموقع</string>
-    <string name="guaranteed_amount">الدخل المضمون</string>
+    <string name="zone">النطاق</string>
+    <string name="guaranteed_amount">المبلغ اليومى</string>
+    <string name="guaranteed_amount_per_day">المبلغ اليومى المضمون</string>
     <string name="skip_now">تخطي الان</string>
     <string name="skip">تخطي</string>
     <string name="need_open_location">نحتاج لتفعيل مكانك لكي تتمكن من مشاهدة المتاجر القريبة منك</string>
@@ -63,6 +64,8 @@
     <string name="share_app">شارك التطبيق</string>
     <string name="about_us">عن التطبيق</string>
     <string name="privacy_policy">سياسة الخصوصية</string>
+    <string name="accepted_transfer">Accepted transfer</string>
+    <string name="pending_transfer">Transfer pending</string>
     <string name="questions_and_answers">أسئلة واجوبة</string>
     <string name="language">لغة التطبيق</string>
     <string name="server_error">حدث خطا ما</string>
@@ -600,7 +603,7 @@
     <string name="wallet_range">الرجاء إدخال قيمة المبلغ بين %1$s إلى  %2$s ريال سعودي</string>
     <string name="pouch">شنطة شقردي</string>
     <string name="apply">قدم هنا</string>
-    <string name="apply_program">قدم على البرنامج</string>
+    <string name="apply_program">قدم على مضمون</string>
     <string name="apply_pouch">تقدم لطلب الحقيبه</string>
     <string name="no_reward_found">لا يوجد اي مكافأت لديك</string>
     <string name="wallet_charge_hint">أو أدخل قيمة جديدة </string>
@@ -651,12 +654,15 @@
     <string name="undefined">غير محدد</string>
     <string name="no_programs_to_show">لا توجد برامج لعرضها</string>
     <string name="there_is_an_upcoming_shift">هناك وردية مضمون قادمة تبدأ من</string>
-    <string name="out_of_zone_notification">انت الان خارج القطاع</string>
+    <string name="out_of_zone_notification">انت الان خارج النطاق</string>
     <string name="till">حتى</string>
 
     <string name="label_rate_user">قيم العميل</string>
-    <string name="in_zone">داخل القطاع</string>
-    <string name="warning_out_of_zone">تحذير! خارج القطاع</string>
+    <string name="in_zone">داخل النطاق</string>
+    <string name="online">متاح</string>
+    <string name="offline">غير متاح</string>
+    <string name="out_of_zone">خارج النطاق</string>
+    <string name="warning_out_of_zone">تحذير! خارج النطاق</string>
     <string name="title_order_history_fragment">سجل الطلبات</string>
     <string name="label_rate_now">قيم الأن</string>
     <string name="the_video_not_available_now">هذا الفيديو غير متوفر الآن</string>
@@ -684,5 +690,6 @@
     <string name="amount">المبلغ</string>
     <string name="shift">وردية</string>
     <string name="suspended_shift">موقوف</string>
+    <string name="u_are_out_of_order_pickup_range">أنت خارج نطاق استلام هذا الطلب</string>
 
 </resources>

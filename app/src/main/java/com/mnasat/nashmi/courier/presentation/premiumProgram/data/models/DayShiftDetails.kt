@@ -1,45 +1,149 @@
 package com.mnasat.nashmi.courier.presentation.premiumProgram.data.models
 
 import android.content.Context
+import android.graphics.drawable.Drawable
+import android.view.View
 import androidx.core.content.ContextCompat
+import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.utiles.roundDecimal
-import kotlin.math.roundToInt
-import kotlin.time.times
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DayStatus
+import com.mnasat.nashmi.courier.toPercentageStr
 
 data class DayShiftDetails(
-    val acceptOrder: Int = 0,
-    val actualAmount: Double? = 0.0,
-    val cancelOrder: Int = 0,
-    val declinedOrder: Int = 0,
+    val acceptOrder: Int = 5,
+    val actualAmount: Double? = 50.0,
+    val totalAmount: Double? = 100.0,
+    val ordersAmount: Double? = 50.0,
+    val cancelOrder: Int = 4,
+    val declinedOrder: Int = 2,
     val endDate: String? = "",
     val shiftHours: Int = 0,
+    val status: Int = DayStatus.NotAchieved.type,
     val startDate: String? = "",
     val timeFrom: String? = "",
-    val timeOutOrder: Int = 0,
+    val timeOutOrder: Int = 1,
     val timeTo: String? = "",
-    val totalAmount: Double? = 0.0,
-    val totalOrder: Int = 0
+    val totalOrder: Int = 12,
+    val isGuarantee: Boolean = true,
+    val isAchievedStayingInTime: Boolean = true,
+    val isAchievedStainingInZone: Boolean = false,
+    val percentageOffStainingTime: Float = 0.9f,
+    val percentageOffStainingInZone: Float = 0.4f,
 ) {
-    fun amountStr() = actualAmount.toString()
-    fun rejectedStr() = declinedOrder.toString()
-    fun canceledStr() = cancelOrder.toString()
-    fun timeOutStr() = timeOutOrder.toString()
-    fun completedStr() = "${acceptOrder}/${totalOrder}"
 
-    fun getAcceptRatio(): Float {
+    private fun hasTransfer() = (status in listOf(DayStatus.Achieved.type, DayStatus.Pending.type))
+
+    private fun getAcceptRatio(): Float {
         if (totalOrder == 0)
             return 1f
         return (acceptOrder.toFloat() / totalOrder.toFloat())
     }
 
-    fun getMissedRatio() = 1f - getAcceptRatio()
-    fun getPercentageRatio(): String {
-        return getAcceptRatio().toDouble().times(100).roundToInt().toString().plus("%   ")
+    fun getShiftStateBG(context: Context): Drawable? {
+        return context.resources?.let {
+            VectorDrawableCompat.create(
+                it,
+                when (status) {
+                    DayStatus.Pending.type -> R.drawable.premuim_shift_pending
+                    DayStatus.Achieved.type -> R.drawable.ic_premium_shift_achieved
+                    DayStatus.NotAchieved.type -> R.drawable.ic_premuim_shift_not_achieved
+                    else -> R.drawable.ic_premuim_shift_not_achieved
+                },
+                null
+            )
+        }
     }
 
-    fun getMissedColor(context: Context) = ContextCompat.getColor(context, R.color.white_smoke)
-    fun getAcceptColor(context: Context) =
-        ContextCompat.getColor(context, R.color.outrageous_orange)
 
+    fun getTransferStateIcon(context: Context): Drawable? {
+        return context.resources?.let {
+            VectorDrawableCompat.create(
+                it,
+                when (status) {
+                    DayStatus.Pending.type -> R.drawable.group_24986
+                    else -> R.drawable.vuesax_bold_tick_circle_2
+                },
+                null
+            )
+        }
+    }
+
+    fun getTransferVisibility(): Int {
+        return if (hasTransfer()) View.VISIBLE else View.GONE
+    }
+
+
+    fun getTransferStateBG(context: Context): Drawable? {
+        return context.resources?.let {
+            VectorDrawableCompat.create(
+                it,
+                when (status) {
+                    DayStatus.Pending.type -> R.drawable.corened_orange_yellow_bg_20
+                    else -> R.drawable.corened_ufo_green_bg_20
+                },
+                null
+            )
+        }
+    }
+
+    fun getTransferTxt(context: Context): String {
+        return context.getString(
+            when (status) {
+                DayStatus.Pending.type -> R.string.pending_transfer
+                else -> R.string.accepted_transfer
+            }
+        )
+    }
+
+
+    private fun getOfflineRatio() = (1f - percentageOffStainingTime).toPercentageStr()
+
+    private fun getOnlineRatio() = percentageOffStainingTime.toPercentageStr()
+
+    private fun getInZoneRatio() = percentageOffStainingInZone.toPercentageStr()
+
+    private fun getOutOfZoneRatio() = (1f - percentageOffStainingInZone).toPercentageStr()
+
+    fun inZoneModel() =
+        PieChartItem().itemColor(R.color.red_orange)
+            .percentage(getInZoneRatio())
+            .title(R.string.in_zone).textColor(R.color.taupe)
+
+    fun outOfZoneModel() = PieChartItem().percentage(getOutOfZoneRatio())
+        .title(R.string.out_of_zone)
+
+    fun onlineModel() = PieChartItem().itemColor(R.color.shamrock).percentage(getOnlineRatio())
+        .title(R.string.online).textColor(R.color.taupe)
+
+    fun offlineModel() = PieChartItem().percentage(getOfflineRatio())
+        .title(R.string.offline)
+
+    fun completedModel() =
+        PieChartItem().itemColor(if (isGuarantee) R.color.shamrock else R.color.manatee)
+            .percentage("${acceptOrder}/${totalOrder}")
+            .title(R.string.complete_shift).textColor(R.color.taupe).textSize(14f)
+
+    fun rejectedModel() = PieChartItem().percentage("$declinedOrder")
+        .title(R.string.reject_shift)
+
+    fun canceledModel() = PieChartItem().percentage("$cancelOrder")
+        .title(R.string.cancel_shift)
+
+    fun timeoutModel() = PieChartItem().percentage("$timeOutOrder")
+        .title(R.string.timeout_shift)
+
+    fun getIsGuaranteeColor(context: Context) =
+        ContextCompat.getColor(context, if (isGuarantee) R.color.shamrock else R.color.red_orange)
+
+    fun getOrdersPieChartModel() =
+        PieChartModel().isAchieved(isGuarantee)
+            .percentageRatio(getAcceptRatio()).textSize(13f)
+
+    fun getInZonePieChartModel() =
+        PieChartModel().isAchieved(isAchievedStainingInZone)
+            .percentageRatio(percentageOffStainingInZone)
+
+    fun getOnlinePieChartModel() =
+        PieChartModel().isAchieved(isAchievedStayingInTime)
+            .percentageRatio(percentageOffStainingTime)
 }
