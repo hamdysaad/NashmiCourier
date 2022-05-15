@@ -11,6 +11,8 @@ import com.mnasat.nashmi.courier.toPercentageStr
 data class DayShiftDetails(
     val acceptOrder: Int = 5,
     val actualAmount: Double? = 50.0,
+    val totalAmount: Double? = 100.0,
+    val ordersAmount: Double? = 50.0,
     val cancelOrder: Int = 4,
     val declinedOrder: Int = 2,
     val endDate: String? = "",
@@ -19,17 +21,16 @@ data class DayShiftDetails(
     val timeFrom: String? = "",
     val timeOutOrder: Int = 1,
     val timeTo: String? = "",
-    val totalAmount: Double? = 100.0,
     val totalOrder: Int = 12,
-    val isGuarantee: Boolean = false,
+    val isGuarantee: Boolean = true,
     val isAchievedStayingInTime: Boolean = true,
     val isAchievedStainingInZone: Boolean = false,
     val percentageOffStainingTime: Float = 0.9f,
     val percentageOffStainingInZone: Float = 0.4f,
 ) {
-    fun amountStr() = actualAmount.toString()
 
-    fun getAcceptRatio(): Float {
+
+    private fun getAcceptRatio(): Float {
         if (totalOrder == 0)
             return 1f
         return (acceptOrder.toFloat() / totalOrder.toFloat())
@@ -39,7 +40,7 @@ data class DayShiftDetails(
         return context.resources?.let {
             VectorDrawableCompat.create(
                 it,
-                if (isGuarantee) R.drawable.premuim_shift_pending else R.drawable.ic_premium_shift_achieved,
+                if (isGuarantee) R.drawable.premuim_shift_pending else R.drawable.ic_premuim_shift_not_achieved,
                 null
             )
         }
@@ -60,7 +61,7 @@ data class DayShiftDetails(
         return if (hasTransfer()) View.VISIBLE else View.GONE
     }
 
-    private fun hasTransfer() = false
+    private fun hasTransfer() = true
 
     fun getTransferStateBG(context: Context): Drawable? {
         return context.resources?.let {
