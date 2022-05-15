@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.data.models
 
 import android.content.Context
 import android.graphics.drawable.Drawable
+import android.view.View
 import androidx.core.content.ContextCompat
 import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat
 import com.mnasat.nashmi.courier.R
@@ -43,6 +44,38 @@ data class DayShiftDetails(
             )
         }
     }
+
+
+    fun getTransferStateIcon(context: Context): Drawable? {
+        return context.resources?.let {
+            VectorDrawableCompat.create(
+                it,
+                if (isGuarantee) R.drawable.vuesax_bold_tick_circle_2 else R.drawable.group_24986,
+                null
+            )
+        }
+    }
+
+    fun getTransferVisibility(): Int {
+        return if (hasTransfer()) View.VISIBLE else View.GONE
+    }
+
+    private fun hasTransfer() = false
+
+    fun getTransferStateBG(context: Context): Drawable? {
+        return context.resources?.let {
+            VectorDrawableCompat.create(
+                it,
+                if (isGuarantee) R.drawable.corened_ufo_green_bg_20 else R.drawable.corened_orange_yellow_bg_20,
+                null
+            )
+        }
+    }
+
+    fun getTransferTxt(context: Context): String {
+        return context.getString(if (isGuarantee) R.string.accepted_transfer else R.string.pending_transfer)
+    }
+
 
     private fun getOfflineRatio() = (1f - percentageOffStainingTime).toPercentageStr()
 
