@@ -18,15 +18,15 @@ data class DayShiftDetails(
     val declinedOrder: Int = 2,
     val endDate: String? = "",
     val shiftHours: Int = 0,
-    val status: Int = DayStatus.NotAchieved.type,
+    val status: Int = DayStatus.Achieved.type,
     val startDate: String? = "",
     val timeFrom: String? = "",
     val timeOutOrder: Int = 1,
     val timeTo: String? = "",
     val totalOrder: Int = 12,
-    val isGuarantee: Boolean = true,
     val isAchievedStayingInTime: Boolean = true,
-    val isAchievedStainingInZone: Boolean = false,
+    val isAchievedStainingInZone: Boolean = true,
+    val isAchievedOrders: Boolean = true,
     val percentageOffStainingTime: Float = 0.9f,
     val percentageOffStainingInZone: Float = 0.4f,
 ) {
@@ -104,22 +104,27 @@ data class DayShiftDetails(
 
     private fun getOutOfZoneRatio() = (1f - percentageOffStainingInZone).toPercentageStr()
 
-    fun inZoneModel() =
-        PieChartItem().itemColor(R.color.red_orange)
-            .percentage(getInZoneRatio())
-            .title(R.string.in_zone).textColor(R.color.taupe)
+    private fun getAchievementColor(isAchieved: Boolean) =
+        if (isAchieved) R.color.shamrock else R.color.red_orange
+
+    fun inZoneModel() = PieChartItem()
+        .itemColor(getAchievementColor(isAchievedStainingInZone))
+        .percentage(getInZoneRatio())
+        .title(R.string.in_zone).textColor(R.color.taupe)
 
     fun outOfZoneModel() = PieChartItem().percentage(getOutOfZoneRatio())
         .title(R.string.out_of_zone)
 
-    fun onlineModel() = PieChartItem().itemColor(R.color.shamrock).percentage(getOnlineRatio())
+    fun onlineModel() = PieChartItem()
+        .itemColor(getAchievementColor(isAchievedStayingInTime))
+        .percentage(getOnlineRatio())
         .title(R.string.online).textColor(R.color.taupe)
 
     fun offlineModel() = PieChartItem().percentage(getOfflineRatio())
         .title(R.string.offline)
 
     fun completedModel() =
-        PieChartItem().itemColor(if (isGuarantee) R.color.shamrock else R.color.manatee)
+        PieChartItem().itemColor(getAchievementColor(isAchievedOrders))
             .percentage("${acceptOrder}/${totalOrder}")
             .title(R.string.complete_shift).textColor(R.color.taupe).textSize(14f)
 
@@ -133,10 +138,17 @@ data class DayShiftDetails(
         .title(R.string.timeout_shift)
 
     fun getIsGuaranteeColor(context: Context) =
-        ContextCompat.getColor(context, if (isGuarantee) R.color.shamrock else R.color.red_orange)
+        ContextCompat.getColor(
+            context, when (status) {
+                DayStatus.Achieved.type, DayStatus.Pending.type -> R.color.shamrock
+                else -> R.color.red_orange
+
+            }
+        )
+
 
     fun getOrdersPieChartModel() =
-        PieChartModel().isAchieved(isGuarantee)
+        PieChartModel().isAchieved(isAchievedOrders)
             .percentageRatio(getAcceptRatio()).textSize(13f)
 
     fun getInZonePieChartModel() =
