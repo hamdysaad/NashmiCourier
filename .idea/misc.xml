@@ -90,6 +90,7 @@
         <entry key="app/src/main/res/drawable/group_24975.xml" value="0.2095" />
         <entry key="app/src/main/res/drawable/group_24986.xml" value="0.2095" />
         <entry key="app/src/main/res/drawable/group_24992.xml" value="0.113" />
+        <entry key="app/src/main/res/drawable/ic_premuim_shift_not_achieved.xml" value="0.2095" />
         <entry key="app/src/main/res/drawable/iv_info.xml" value="0.1845" />
         <entry key="app/src/main/res/drawable/iv_info_gray.xml" value="0.1845" />
         <entry key="app/src/main/res/drawable/menu_support.xml" value="0.1" />
@@ -134,7 +135,7 @@
         <entry key="app/src/main/res/layout/day_shift_details_header.xml" value="0.1752136752136752" />
         <entry key="app/src/main/res/layout/day_shift_details_percentage_item.xml" value="0.4061054579093432" />
         <entry key="app/src/main/res/layout/day_shift_details_pie_item.xml" value="0.5" />
-        <entry key="app/src/main/res/layout/day_shift_guarantee_amount.xml" value="0.33" />
+        <entry key="app/src/main/res/layout/day_shift_guarantee_amount.xml" value="0.25" />
         <entry key="app/src/main/res/layout/day_shift_orders.xml" value="0.2816239316239316" />
         <entry key="app/src/main/res/layout/day_shift_staying.xml" value="0.5" />
         <entry key="app/src/main/res/layout/day_shift_staying_item.xml" value="0.33" />
