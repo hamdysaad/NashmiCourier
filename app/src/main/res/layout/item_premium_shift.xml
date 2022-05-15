@@ -127,12 +127,13 @@
                 android:layout_marginEnd="16dp"
                 app:item="@{item}" />
 
-            <androidx.constraintlayout.widget.ConstraintLayout
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
                 android:layout_marginTop="12dp"
-                android:layout_marginEnd="16dp">
+                android:layout_marginEnd="16dp"
+                android:orientation="horizontal">
 
                 <TextView
                     android:id="@+id/locationText"
@@ -147,20 +148,19 @@
 
                 <LinearLayout
                     android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    app:layout_constraintBottom_toBottomOf="@id/locationText"
                     app:layout_constraintStart_toEndOf="@id/locationText"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    android:layout_height="wrap_content">
-                    <androidx.constraintlayout.widget.ConstraintLayout
+                    app:layout_constraintTop_toTopOf="@id/locationText">
+
+                    <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="9dp"
                         android:background="@drawable/rounded_bg_seashell"
-                        android:orientation="horizontal"
-                        app:layout_constraintBottom_toBottomOf="@id/locationText"
-                        app:layout_constraintStart_toEndOf="@id/locationText"
-                        app:layout_constraintTop_toTopOf="@id/locationText">
+                        android:gravity="center"
+                        android:orientation="horizontal">
 
                         <ImageView
                             android:id="@+id/locationIv"
@@ -179,7 +179,6 @@
                             android:layout_gravity="center"
                             android:layout_marginStart="4dp"
                             android:ellipsize="end"
-                            android:maxLength="30"
                             android:maxLines="1"
                             android:text="@{item.getLocation()}"
                             android:textColor="@color/outer_space"
@@ -189,11 +188,12 @@
                             app:layout_constraintStart_toEndOf="@id/locationIv"
                             app:layout_constraintTop_toTopOf="@id/locationIv"
                             app:layout_constraintVertical_bias="0.7"
-                            tools:text="ddd" />
-                    </androidx.constraintlayout.widget.ConstraintLayout>
+                            tools:text="skldmsdklmsdsdlsdlksdllsdkklsdklsdlsdlslsklsdknasldaAdADdaDAnlasnlasklnaslknas" />
+                    </LinearLayout>
 
                 </LinearLayout>
-            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </LinearLayout>
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/constraintRejectReasonContainer"
@@ -243,24 +243,25 @@
 
                 <ImageView
                     android:id="@+id/ivInfo"
-                    android:layout_width="12dp"
-                    android:layout_height="13dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="8dp"
                     android:src="@drawable/ic_info_black"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toStartOf="@id/tvShiftInfo"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.57" />
 
                 <TextView
                     android:id="@+id/tvShiftInfo"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
                     android:layout_marginEnd="5dp"
                     android:includeFontPadding="false"
                     android:text="@string/shift_info"
                     android:textColor="@color/liver"
-                    android:textSize="14sp"
+                    android:textSize="15sp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toStartOf="@id/btnDetails"
                     app:layout_constraintStart_toEndOf="@id/ivInfo"

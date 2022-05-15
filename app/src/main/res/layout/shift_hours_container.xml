@@ -49,7 +49,6 @@
             android:text="@{item.getTime()}"
             android:textColor="@color/outer_space"
             android:textSize="14sp"
-            android:textStyle="bold"
             app:layout_constraintStart_toEndOf="@id/timeIv"
             app:layout_constraintTop_toBottomOf="@id/hoursText"
             tools:text="05:00 PM - 09:00" />
