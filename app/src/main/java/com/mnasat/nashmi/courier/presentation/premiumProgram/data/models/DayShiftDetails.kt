@@ -39,7 +39,7 @@ data class DayShiftDetails(
         return context.resources?.let {
             VectorDrawableCompat.create(
                 it,
-                if (isGuarantee) R.drawable.premuim_shift_pending else R.drawable.premuim_shift_pending,
+                if (isGuarantee) R.drawable.premuim_shift_pending else R.drawable.ic_premium_shift_achieved,
                 null
             )
         }
