@@ -27,8 +27,8 @@ data class DayShiftDetails(
     val isAchievedStayingInTime: Boolean = true,
     val isAchievedStainingInZone: Boolean = true,
     val isAchievedOrders: Boolean = true,
-    val percentageOffStainingTime: Float = 90f,
-    val percentageOffStainingInZone: Float = 40f,
+    val percentageOfStainingTime: Float = 85f,
+    val percentageOfStainingInZone: Float = 77f,
 ) {
 
     private fun hasTransfer() = (status in listOf(DayStatus.Achieved.type, DayStatus.Pending.type))
@@ -96,13 +96,13 @@ data class DayShiftDetails(
     }
 
 
-    private fun getOfflineRatio() = (100f - percentageOffStainingTime).toPercentageStr()
+    private fun getOfflineRatio() = (100f - percentageOfStainingTime).toPercentageStr()
 
-    private fun getOnlineRatio() = percentageOffStainingTime.toPercentageStr()
+    private fun getOnlineRatio() = percentageOfStainingTime.toPercentageStr()
 
-    private fun getInZoneRatio() = percentageOffStainingInZone.toPercentageStr()
+    private fun getInZoneRatio() = percentageOfStainingInZone.toPercentageStr()
 
-    private fun getOutOfZoneRatio() = (100f - percentageOffStainingInZone).toPercentageStr()
+    private fun getOutOfZoneRatio() = (100f - percentageOfStainingInZone).toPercentageStr()
 
     private fun getAchievementColor(isAchieved: Boolean) =
         if (isAchieved) R.color.shamrock else R.color.red_orange
@@ -153,9 +153,9 @@ data class DayShiftDetails(
 
     fun getInZonePieChartModel() =
         PieChartModel().isAchieved(isAchievedStainingInZone)
-            .percentageRatio(percentageOffStainingInZone/100f)
+            .percentageRatio(percentageOfStainingInZone/100f)
 
     fun getOnlinePieChartModel() =
         PieChartModel().isAchieved(isAchievedStayingInTime)
-            .percentageRatio(percentageOffStainingTime/100f)
+            .percentageRatio(percentageOfStainingTime/100f)
 }
