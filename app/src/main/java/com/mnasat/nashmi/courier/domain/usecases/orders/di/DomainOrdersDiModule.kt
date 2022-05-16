@@ -65,9 +65,9 @@ object DomainOrdersDiModule {
         OrderReAssignedBySupportUseCase(courierSocket)
 
 
-    @Provides
-    fun provideOrderStatusUpdatedUseCase(courierSocket: CourierSocket) =
-        OrderStatusUpdatedUseCase(courierSocket)
+//    @Provides
+//    fun provideOrderStatusUpdatedUseCase(courierSocket: CourierSocket) =
+//        OrderStatusUpdatedUseCase(courierSocket)
 
 
     @Provides

@@ -306,7 +306,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                     checkInternetConnection {
                         orderModel?.showCurrentToPickup(this, it)
                     }
-                }?.getLocation()
+                }?.getCurrentLocation()
         }
     }
 

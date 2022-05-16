@@ -24,19 +24,18 @@ class UpdateDriverLocationSingle(
 
     private var activity: AppBaseActivity<*>? = null
     private var updateLocationJob: Job? = null
-    private val updateLocationDelayDefault = 10
+    private val updateLocationDelayDefault = 15
     private var updateLcationDelay: Int = updateLocationDelayDefault
     private var requestParam = SendDriverLocationModel()
     private var callback: ((Location?) -> Unit)? = null
 
-    private var orderId: String? = null
+    private var orderId: String? = getString("orderId", null)
     private fun getOrderId(): String? = orderId
     private var lastLocation: Location? = null
     private val rangeWithOrder = 20 //M
     private val rangeWithoutOrder = 500 //M
 
     init {
-        orderId = getString("orderId", "")
         observerRunningShift()
         auth.getOnAuthenticatedAbservable().observeForever {
             if (it.isLoggedIn)
@@ -110,7 +109,7 @@ class UpdateDriverLocationSingle(
 
     fun invokeUpdateLocation(location: Location? = lastLocation) {
         CoroutineScope(Dispatchers.IO).launch {
-            getOrderId()?.let { requestParam.orderId = it }
+            requestParam.orderId = getOrderId()
             location?.let {
                 requestParam.location = LocationLatLng(location.latitude, location.longitude)
             }

@@ -42,7 +42,7 @@ val viewModelModule = module {
 
     viewModel { SupportSocketViewModel(get()) }
     viewModel { WalletViewModel(get(), get()) }
-    viewModel { RunningOrderViewModel(get(), get(), get()) }
+    viewModel { RunningOrderViewModel(get(), get(), get() , get()) }
     viewModel { SharedViewModel() }
     viewModel { IssueInvoiceViewModel(get(), get()) }
     viewModel { OrderPanelViewModel(get(), get(), get()) }

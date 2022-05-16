@@ -93,7 +93,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
                         R.drawable.ic_shgardi_delivery
                     )
                     it?.let { it1 -> getHeatMapAPI(it1) }
-                }?.getLocation()
+                }?.getCurrentLocation()
             }
         })
     }
@@ -224,7 +224,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
                 getHeatMapAPI(location)
                 animateCameraToMyLocation()
             }
-        }?.getLocation()
+        }?.getCurrentLocation()
     }
 
     private fun getHeatMapAPI(location: Location) {

@@ -132,7 +132,7 @@ class CourierSocket @Inject constructor(): BaseSocket() {
         StorePickupNotConfirmationUseCase(this).subscribe(){
             StoreNotConfirmedPickup.tryEmit(it)
         }
-        OrderStatusUpdatedUseCase(this).subscribe(){
+        OrderStatusUpdatedUseCase(this ).subscribe(){
             orderStatusUpdated.tryEmit(it)
         }
 

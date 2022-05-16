@@ -374,7 +374,7 @@ open class AcceptOrderFragment : BaseFragment() {
             location?.let {
                 currentLatLng = ShgardiLatLng(it.latitude, it.longitude)
             }
-        }?.getLocation()
+        }?.getCurrentLocation()
     }
 
     open fun acceptOrder() {
