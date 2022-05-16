@@ -22,7 +22,7 @@ class DayShiftDetailsActivity : BasePremiumProgramActivity<ActivityDayShiftDetai
 
         getPassedArgs()
 
-        updateUI()
+    //    updateUI()
 
         callApi()
 
