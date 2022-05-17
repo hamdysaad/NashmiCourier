@@ -41,6 +41,7 @@ class DayUiState(
             DayStatus.NotAchieved.type -> statusIcon = DayStatus.NotAchieved.icon
             DayStatus.Pending.type -> statusIcon = DayStatus.Pending.icon
             DayStatus.UpComing.type -> statusIcon = DayStatus.UpComing.icon
+            DayStatus.Running.type -> statusIcon = DayStatus.Pending.icon
         }
     }
 
@@ -54,6 +55,6 @@ class DayUiState(
         }
     }
 
-    fun actualAmount() = actualAmount.toString().plus(" SAR")
+    fun actualAmount(context: Context) = actualAmount.toString().plus(context.getString(R.string.currency_unit))
 }
 
