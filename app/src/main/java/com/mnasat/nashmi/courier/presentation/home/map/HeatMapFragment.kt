@@ -70,6 +70,10 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
 
     }
 
+    private fun clearPremiumZone() {
+
+    }
+
     private fun initMap() {
         val mapFragment =
             childFragmentManager.findFragmentById(R.id.fragmentMapHomeFragment) as? ShgardiMapFragment
@@ -149,6 +153,12 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
     private fun addObservers() {
         RunningShiftSingle.polygonLD.observe(this) {
             drawPremiumZone(it ?: return@observe)
+        }
+
+        RunningShiftSingle.runningShiftLD.observe(this) { runningShift ->
+            if (runningShift == null)
+                clearPremiumZone()
+
         }
 
         orderDetailsViewModel.getHeatMapLiveData.observe(viewLifecycleOwner) { nearestHeatPoints ->
