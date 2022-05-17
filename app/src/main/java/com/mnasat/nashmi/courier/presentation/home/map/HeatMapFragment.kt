@@ -76,24 +76,10 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
         mapFragment?.getMapAsync(object : ShgardiOnMapReadyCallback {
             override fun onMapReady(iMyMap: IShgardiMap) {
                 if (isAdded.not()) return
-
                 map = iMyMap
                 map?.uiSettingsIsRotateGesturesEnabled = false
                 map?.uiSettingsIsCompassEnabled(false)
-                getLocationBuilder()?.addOnLoading {
-//                    showDialogLoading()
-                }?.addOnDismissLoading {
-//                    hideDialogLoading()
-                }?.addOnSuccess {
-                    currentLatLng = it?.latitude?.let { it1 -> ShgardiLatLng(it1, it.longitude) }
-                    animateCameraToMyLocation()
-                    addMarker(
-                        currentLatLng,
-                        getText(R.string.you).toString(),
-                        R.drawable.ic_shgardi_delivery
-                    )
-                    it?.let { it1 -> getHeatMapAPI(it1) }
-                }?.getCurrentLocation()
+                detectCurrentLocation()
             }
         })
     }
