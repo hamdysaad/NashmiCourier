@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import base.shgardi.basestructure.app_base.auth.Auth
+import base.shgardi.basestructure.presentation.authentication.AuthScreenName
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.MainActivity
@@ -52,7 +53,7 @@ class ForceUpdateActivity : BaseActivity() {
         btn_skip_update.setOnClickListener {
             if (auth.getAccessToken().isNullOrEmpty() || !auth.isLoggedIn()) {
                 //startActivity(Intent(this, CourierLoginWithPhoneActivity::class.java))
-                    CourierAuthenticationActivity.start(this)
+                    CourierAuthenticationActivity.start(this,AuthScreenName.VerifyAccount)
                 finish()
                 return@setOnClickListener
             }

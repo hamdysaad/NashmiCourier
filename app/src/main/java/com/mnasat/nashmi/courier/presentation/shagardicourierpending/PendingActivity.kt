@@ -9,6 +9,7 @@ import base.shgardi.basestructure.app_base.auth.Auth
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.presentation.authentication.AuthScreenName
 import base.shgardi.basestructure.utils.ToastUtils
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.auth.FirebaseAuth
@@ -174,15 +175,18 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
                 FastSave.getInstance().clearSession()
                 FirebaseAuth.getInstance().signOut()
                 FastSave.getInstance().saveString(IS_FIRST_LOGIN, FALSE)
-                val restartApp = Intent(this,
-                  // CourierLoginWithPhoneActivity::class.java
-                     CourierAuthenticationActivity::class.java
-                )
-                restartApp.flags = Intent.FLAG_ACTIVITY_NEW_TASK
-                restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-                restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
+//                val restartApp = Intent(this,
+//                  // CourierLoginWithPhoneActivity::class.java
+//                     CourierAuthenticationActivity::class.java
+//                )
+//                restartApp.flags = Intent.FLAG_ACTIVITY_NEW_TASK
+//                restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+//                restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
+//
+//
+//                startActivity(restartApp)
+                CourierAuthenticationActivity.start(this,AuthScreenName.VerifyAccount)
                 finish()
-                startActivity(restartApp)
             }
         } else {
             doToast(this, getString(R.string.failed_to_logout))

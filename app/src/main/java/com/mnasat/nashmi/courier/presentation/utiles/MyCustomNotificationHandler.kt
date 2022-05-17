@@ -19,6 +19,7 @@ import base.shgardi.basestructure.data_layer.getNotificationType
 import base.shgardi.basestructure.huawei.push_notification.PushNotificationHandler
 import base.shgardi.basestructure.huawei.push_notification.ShgardiRemoteMessages
 import base.shgardi.basestructure.intercom.handlePush
+import base.shgardi.basestructure.presentation.authentication.AuthScreenName
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.Gson
 import com.google.gson.JsonObject
@@ -246,13 +247,14 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
                         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
                         NashmiApplication.context.startActivity(intent)
                     } else {
-                        val intent = Intent(
-                            NashmiApplication.context,
-                            //CourierLoginWithPhoneActivity::class.java
-                              CourierAuthenticationActivity::class.java
-                        )
-                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                        NashmiApplication.context.startActivity(intent)
+//                        val intent = Intent(
+//                            NashmiApplication.context,
+//                            //CourierLoginWithPhoneActivity::class.java
+//                              CourierAuthenticationActivity::class.java
+//                        )
+//                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+//                        NashmiApplication.context.startActivity(intent)
+                        CourierAuthenticationActivity.start(NashmiApplication.context,AuthScreenName.VerifyAccount)
                     }
                 }
 

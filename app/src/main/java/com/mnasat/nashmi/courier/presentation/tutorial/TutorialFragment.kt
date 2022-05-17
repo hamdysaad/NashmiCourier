@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import base.shgardi.basestructure.presentation.authentication.AuthScreenName
 import com.appizona.yehiahd.fastsave.FastSave
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
@@ -113,10 +114,11 @@ class TutorialFragment : BaseFragment() {
         if (tutorialType == ARG_SETTING_TUTORIAL) {
             activity?.finish()
         } else {
-            startActivity(Intent(context,
-                //CourierLoginWithPhoneActivity::class.java
-                  CourierAuthenticationActivity::class.java
-            ))
+//            startActivity(Intent(context,
+//                //CourierLoginWithPhoneActivity::class.java
+//                  CourierAuthenticationActivity::class.java
+//            ))
+                CourierAuthenticationActivity.start(requireContext(),AuthScreenName.VerifyAccount)
             activity?.finish()
         }
 

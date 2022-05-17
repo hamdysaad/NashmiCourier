@@ -14,6 +14,7 @@ import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.app_base.toolbar.BackToolbarFragment
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.presentation.authentication.AuthScreenName
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.Timber
 import base.shgardi.basestructure.utils.ToastUtils
@@ -217,7 +218,7 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
                         profilePref.clear()
                         CompleteProfilePrefs.clear()
                         //CourierLoginWithPhoneActivity.start(context)
-                        CourierAuthenticationActivity.start(context!!)
+                        CourierAuthenticationActivity.start(context!!,AuthScreenName.VerifyAccount)
                         activity?.finish()
                 }
             }

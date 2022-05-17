@@ -5,6 +5,7 @@ import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import base.shgardi.basestructure.base.authentication.login.UserType
+import base.shgardi.basestructure.presentation.authentication.AuthScreenName
 import base.shgardi.basestructure.presentation.authentication.AuthenticationActivity
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
@@ -22,8 +23,12 @@ class CourierAuthenticationActivity : AuthenticationActivity() {
     }
 
     companion object{
-        fun start(context: Context) {
-            context.startActivity(Intent(context, CourierAuthenticationActivity::class.java))
+        fun start(context: Context,authScreenName: AuthScreenName) {
+            context.startActivity(Intent(context, CourierAuthenticationActivity::class.java)
+                .apply {
+                    putExtra("OPEN_ON_SCREEN",authScreenName)
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                })
         }
     }
 

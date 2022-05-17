@@ -30,6 +30,7 @@ import androidx.annotation.ColorRes
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import base.shgardi.basestructure.presentation.authentication.AuthScreenName
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.auth.PhoneAuthProvider
@@ -317,18 +318,19 @@ fun restartApp(activity: Activity) {
 }
 
 fun restartApp(activity: Application) {
-    val restartApp = Intent(activity,
-        //CourierLoginWithPhoneActivity::class.java
-          CourierAuthenticationActivity::class.java
-    )
-    restartApp.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-    restartApp.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
-    restartApp.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
-    FastSave.getInstance().clearSession()
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
-        restartApp.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_MULTIPLE_TASK)
-    }
-    activity.startActivity(restartApp)
+//    val restartApp = Intent(activity,
+//        //CourierLoginWithPhoneActivity::class.java
+//          CourierAuthenticationActivity::class.java
+//    )
+//    restartApp.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+//    restartApp.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+//    restartApp.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
+//    FastSave.getInstance().clearSession()
+//    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
+//        restartApp.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_MULTIPLE_TASK)
+//    }
+   // activity.startActivity(restartApp)
+    CourierAuthenticationActivity.start(activity, AuthScreenName.VerifyAccount)
 }
 
 
