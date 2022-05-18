@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.presentation.authentications.verifyemail
+package com.mnasat.nashmi.courier.presentation.authentication.verifyemail
 
 import android.content.Context
 import android.os.Bundle

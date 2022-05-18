@@ -217,42 +217,12 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
                         FirebaseAuth.getInstance().signOut()
                         profilePref.clear()
                         CompleteProfilePrefs.clear()
-                        //CourierLoginWithPhoneActivity.start(context)
-                        CourierAuthenticationActivity.start(context!!,AuthScreenName.VerifyAccount)
+                        CourierAuthenticationActivity.start(requireContext())
                         activity?.finish()
                 }
             }
         }
     }
-
-  /*  private fun goToMarket() {
-        try {
-            val uri = Uri.parse("market://details?id=" + activity?.packageName + "")
-            val goMarket = Intent(Intent.ACTION_VIEW, uri)
-            startActivity(goMarket)
-        } catch (e: ActivityNotFoundException) {
-            val uri =
-                Uri.parse("https://play.google.com/store/apps/details?id=" + activity?.packageName + "")
-            val goMarket = Intent(Intent.ACTION_VIEW, uri)
-            startActivity(goMarket)
-        }
-    }
-
-    private fun shareApp() {
-        try {
-            val shareIntent = Intent(Intent.ACTION_SEND)
-            shareIntent.type = "text/plain"
-            shareIntent.putExtra(Intent.EXTRA_SUBJECT, "My application name")
-            var shareMessage = "\nLet me recommend you this application\n\n"
-            shareMessage =
-                shareMessage + "https://play.google.com/store/apps/details?id=" + BuildConfig.APPLICATION_ID + "\n\n"
-            shareIntent.putExtra(Intent.EXTRA_TEXT, shareMessage)
-            startActivity(Intent.createChooser(shareIntent, "choose one"))
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-    }*/
-
 
 
     private fun parseRemoteConfigStaticUrls() {

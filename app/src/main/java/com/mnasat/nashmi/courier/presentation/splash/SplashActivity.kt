@@ -33,7 +33,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     }
 
     private fun getConfigThenPrepareApp() {
-
         viewModel.getGeneralConfig().observe(this) {
             when (it.status) {
                 Status.LOADING -> {
@@ -91,7 +90,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     }
 
     private fun openResetPassword() {
-       // CourierForgetPasswordActivity.start(this)
         CourierAuthenticationActivity.start(this,AuthScreenName.ResetPassword)
         finish()
     }
@@ -102,8 +100,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     }
 
     private fun logout(it: PrepareAppLogoutAction) {
-//        showSuccessMsgDialog("logout")
-        //CourierLoginWithPhoneActivity.start(this)
         CourierAuthenticationActivity.start(this,AuthScreenName.VerifyAccount)
         finish()
     }
@@ -125,8 +121,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     }
 
     private fun openCompleteProfileActivity(it: PrepareAppCompleteProfileAction) {
-        //NewestCourierCompleteProfileActivity.start(this, it.mobile)
-        CourierAuthenticationActivity.start(this,AuthScreenName.CompleteProfile)
+        CourierAuthenticationActivity.start(this,AuthScreenName.CreateProfile)
         finish()
     }
 

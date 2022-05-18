@@ -247,14 +247,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
                         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
                         NashmiApplication.context.startActivity(intent)
                     } else {
-//                        val intent = Intent(
-//                            NashmiApplication.context,
-//                            //CourierLoginWithPhoneActivity::class.java
-//                              CourierAuthenticationActivity::class.java
-//                        )
-//                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-//                        NashmiApplication.context.startActivity(intent)
-                        CourierAuthenticationActivity.start(NashmiApplication.context,AuthScreenName.VerifyAccount)
+                        CourierAuthenticationActivity.start(NashmiApplication.context)
                     }
                 }
 

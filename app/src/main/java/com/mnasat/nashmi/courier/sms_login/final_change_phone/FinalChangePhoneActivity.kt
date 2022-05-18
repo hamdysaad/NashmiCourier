@@ -7,7 +7,6 @@ import android.os.Handler
 import android.os.Looper
 import androidx.databinding.ObservableField
 import base.shgardi.basestructure.app_base.AppBaseActivity
-import base.shgardi.basestructure.base.BaseActivity
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.dialog.AuthCustomDialog
 import base.shgardi.basestructure.base.authentication.completeProfile.dialog.AuthCustomDialogType
@@ -23,7 +22,10 @@ import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityAuthChangePhoneNumberBinding
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
-import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.mnasat.nashmi.courier.presentation.utiles.COUNTRY_CODE_EGYPT
+import com.mnasat.nashmi.courier.presentation.utiles.COUNTRY_CODE_SAUDI
+import com.mnasat.nashmi.courier.presentation.utiles.checkInputPhoneLength
+import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.setCountryCode
 import com.mnasat.nashmi.courier.sms_login.StcChangePhoneActivity
 import com.mnasat.nashmi.courier.sms_login.VerifyChangePhoneActivity
@@ -118,19 +120,12 @@ class FinalChangePhoneActivity : AppBaseActivity<ActivityAuthChangePhoneNumberBi
                         return@observe
                     }
                     if (it?.data?.isSMSSent == true) {
-
                         StcChangePhoneActivity.start(
                             this@FinalChangePhoneActivity,
                             "$newCountryCode$newPhoneNumber"
                         )
-
-                        /* ChangePhoneStcVerifyActivity.start(
-                             this@FinalChangePhoneActivity,
-                             "$newCountryCode$newPhoneNumber"
-                         )*/
                         return@observe
                     }
-
                     VerifyChangePhoneActivity.start(
                         this@FinalChangePhoneActivity,
                         "$newCountryCode$newPhoneNumber"

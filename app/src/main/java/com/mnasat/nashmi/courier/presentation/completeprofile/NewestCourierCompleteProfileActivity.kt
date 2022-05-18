@@ -9,20 +9,21 @@ import base.shgardi.basestructure.base.authentication.completeProfile.base.Abstr
 import base.shgardi.basestructure.base.authentication.completeProfile.base.BaseCompleteProfileViewModel
 import base.shgardi.basestructure.base.authentication.loginWithPassword.AbstractLoginWithPasswordActivity.Companion.EXTRA_PHONE
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.presentation.authentication.AuthScreenName
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.doToast
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityMainAuthBinding
 import com.mnasat.nashmi.courier.domain.models.requests.CourierCompleteProfileRequest
 import com.mnasat.nashmi.courier.presentation.MainActivity
-import com.mnasat.nashmi.courier.presentation.authentications.CourierCreatePasswordActivity
+import com.mnasat.nashmi.courier.presentation.authentication.CourierAuthenticationActivity
 import com.mnasat.nashmi.courier.presentation.authentications.createaccount.ProfileCreateSuccessfullyFragment
-import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
 import com.mnasat.nashmi.courier.presentation.dialogs.ReviewSuccessDialog
 import com.mnasat.nashmi.courier.presentation.waitforreview.WaitingForReviewDialog
 import kotlinx.android.synthetic.main.activity_main_auth.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
+@Deprecated("To be deleted")
 open class NewestCourierCompleteProfileActivity : AbstractCompleteProfileActivity<ActivityMainAuthBinding>(), AuthNavigationListener {
 
 
@@ -74,58 +75,10 @@ open class NewestCourierCompleteProfileActivity : AbstractCompleteProfileActivit
     }
 
     override fun observeResponses() {
-//        getCompleteProfileViewModel()?.result?.observe(this, Observer {
-//            hideDialogLoading()
-//            when (it.status) {
-//                Status.LOADING -> showDialogLoading()
-//                Status.SUCCESS -> {
-//                    hideDialogLoading()
-//
-//                    if (profilePref.newUserWaitForReview == true) {
-//                        WaitingForReviewDialog.showDialog(this@NewestCourierCompleteProfileActivity) {
-//                            finishActivityAndPreventBack()
-//                        }
-//                        return@Observer
-//                    }
-//
-//                    if (profilePref.oldUserNeedUpdate == false
-//                        && profilePref.newUserWaitForReview == false
-//                        && !CompleteProfilePrefs.getStatus().isSeen
-//                    ) {
-//                        ReviewSuccessDialog.showDialog(
-//                            this@NewestCourierCompleteProfileActivity,
-//                            name = profilePref.getUserInfo().name,
-//                            image = profilePref.getUserInfo().profilePictureUrl
-//                        ) {
-//                            finishActivityAndPreventBack()
-//                        }
-//                        return@Observer
-//                    }
-//
-//                    finishActivityAndPreventBack()
-//
-//                }
-//                Status.ERROR -> {
-//                    doToast(this@NewestCourierCompleteProfileActivity, it.data?.message ?: errMsg)
-//                }
-//                else -> {
-//                    hideDialogLoading()
-//                }
-//
-//            }
-//        })
     }
 
     fun navigateToLoginAndFinish() {
-        startActivity(
-            Intent(
-                this@NewestCourierCompleteProfileActivity,
-                CourierLoginWithPhoneActivity::class.java
-            ).apply {
-                this.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            }
-        )
-
+        CourierAuthenticationActivity.start(this)
         finish()
     }
 
@@ -251,7 +204,7 @@ open class NewestCourierCompleteProfileActivity : AbstractCompleteProfileActivit
     }
 
     override fun startCreatePasswordActivity() {
-        CourierCreatePasswordActivity.start(this)
+        CourierAuthenticationActivity.start(this,AuthScreenName.CreatePassword)
     }
 }
 

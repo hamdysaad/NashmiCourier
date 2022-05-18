@@ -6,8 +6,6 @@ import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update
 import com.mnasat.nashmi.courier.presentation.HomeViewModel
 import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
 import com.mnasat.nashmi.courier.presentation.addbankaccount.BankAccountViewModel
-import com.mnasat.nashmi.courier.presentation.authentications.AuthViewModel
-import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginViewModel
 import com.mnasat.nashmi.courier.presentation.completeprofile.CourierCompleteProfileViewModel
 import com.mnasat.nashmi.courier.presentation.courierprofile.CourierProfileViewModel
 import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
@@ -55,14 +53,12 @@ val viewModelModule = module {
     viewModel { CurrencyViewModel(get()) }
     viewModel { PremiumProgramVM(get()) }
     viewModel { SuggestAndComplainViewModel(get()) }
-    viewModel { AuthViewModel(get()) }
     viewModel { BankAccountViewModel(get()) }
     viewModel { MapOrderDetailsViewModel(get(), get(), get(), get()) }
     viewModel { InvoiceOrderViewModel(get()) }
     viewModel { ProfileViewModel(get(), get()) }
     viewModel { CourierProfileViewModel(get()) }
     viewModel { CourierCompleteProfileViewModel(get()) }
-    viewModel { CourierLoginViewModel(get(), get()) }
     viewModel { SettingViewModel(get()) }
     viewModel { PendingActivityViewModel(get()) }
     viewModel { SplashActivityViewModel(get(), get(), get(), get()) }

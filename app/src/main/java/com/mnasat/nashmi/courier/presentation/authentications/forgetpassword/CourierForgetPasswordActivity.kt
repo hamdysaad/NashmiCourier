@@ -8,10 +8,11 @@ import base.shgardi.basestructure.base.authentication.createPassword.base.Abstra
 import base.shgardi.basestructure.base.authentication.verificationActivity.model.SetUserPasswordResponse
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
-import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPasswordActivity
+import base.shgardi.basestructure.presentation.authentication.AuthScreenName
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.local.prefrences.UserSettingPrefs
 import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.authentication.CourierAuthenticationActivity
 import com.mnasat.nashmi.courier.presentation.utiles.LogoutUtils
 import org.koin.android.ext.android.inject
 
@@ -39,7 +40,7 @@ class CourierForgetPasswordActivity : AbstractCreatePasswordActivity() {
                 else -> {
                     logoutUtils.logOut()
                     UserSettingPrefs.setOpenChangePassword(false)
-                    CourierLoginWithPasswordActivity.start(this, phoneNumber)
+                    CourierAuthenticationActivity.start(this,AuthScreenName.LoginWithPassword,phoneNumber)
                     finish()
                     toast(it.message ?: getString(R.string.anErrorOccured))
                 }

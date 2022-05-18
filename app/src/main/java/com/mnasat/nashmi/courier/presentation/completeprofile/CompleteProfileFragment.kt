@@ -8,7 +8,6 @@ import androidx.lifecycle.observe
 import base.shgardi.basestructure.App
 import base.shgardi.basestructure.app_base.GENDER_FEMALE
 import base.shgardi.basestructure.app_base.GENDER_MALE
-import base.shgardi.basestructure.NetworkConstants
 import base.shgardi.basestructure.base.BaseFragment
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.dialog.SelectGenderDialog
@@ -42,7 +41,7 @@ class CompleteProfileFragment : BaseFragment<FragmentCompleteProfileBinding>() {
     var selectedNationalId: String? = profilePref.getUserInfo().nationalId
 
     val step = 0
-    private val app : App by inject()
+    private val app: App by inject()
 
     private fun getMyViewModel(): CourierCompleteProfileViewModel? {
         val activity = requireActivity()
@@ -224,20 +223,20 @@ class CompleteProfileFragment : BaseFragment<FragmentCompleteProfileBinding>() {
     fun showGenderDialog() {
         ClickUtills.canClick {
             SelectGenderDialog.showDialog(
-                    requireContext(),
-                    object : SelectGenderDialog.GenderSelectionListener {
-                        override fun onChooseMale() {
-                            gender = GENDER_MALE
-                            binding.tvGenderType.text = getString(R.string.male)
-                        }
+                requireContext(),
+                object : SelectGenderDialog.GenderSelectionListener {
+                    override fun onChooseMale() {
+                        gender = GENDER_MALE
+                        binding.tvGenderType.text = getString(R.string.male)
+                    }
 
-                        override fun onChooseFemale() {
-                            gender = GENDER_FEMALE
-                            binding.tvGenderType.text = getString(R.string.female)
+                    override fun onChooseFemale() {
+                        gender = GENDER_FEMALE
+                        binding.tvGenderType.text = getString(R.string.female)
 
-                        }
-                    },
-                    gender
+                    }
+                },
+                gender
             )
         }
 
@@ -262,7 +261,7 @@ class CompleteProfileFragment : BaseFragment<FragmentCompleteProfileBinding>() {
                             courierRequest?.areaId = it.first?.id
                             courierRequest?.cityId = it.second?.id
                             selectedRegion =
-                                    "${requireContext().getString(R.string.ksa)}, ${it.first?.name}, ${it.second?.name}"
+                                "${requireContext().getString(R.string.ksa)}, ${it.first?.name}, ${it.second?.name}"
                             binding.selectedRegion = selectedRegion
                         }
                     }
@@ -300,7 +299,7 @@ class CompleteProfileFragment : BaseFragment<FragmentCompleteProfileBinding>() {
                                 return@observe
                             }
                             getMyViewModel()?.updateRequest(courierRequest)
-                            mListener?.nextToStep(step+1)
+                            mListener?.nextToStep(step + 1)
                         }
 
                         Status.LOADING -> showDialogLoading()
@@ -312,7 +311,7 @@ class CompleteProfileFragment : BaseFragment<FragmentCompleteProfileBinding>() {
                 }
         } else {
             getMyViewModel()?.updateRequest(courierRequest)
-            mListener?.nextToStep(step+1)
+            mListener?.nextToStep(step + 1)
         }
 
 

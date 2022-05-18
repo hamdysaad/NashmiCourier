@@ -61,7 +61,7 @@
         <activity
             android:name=".presentation.authentication.CourierAuthenticationActivity"
             android:exported="false"
-            android:hardwareAccelerated="true"/>
+            android:hardwareAccelerated="true" />
         <activity
             android:name=".presentation.premiumProgram.activity.ShiftDetailsActivity"
             android:exported="false" />
@@ -257,12 +257,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
-        <activity
-            android:name=".presentation.authentications.login.CourierLoginWithPhoneActivity"
-            android:exported="true" />
-        <activity
-            android:name=".presentation.authentications.CourierCreatePasswordActivity"
-            android:exported="true" />
+
         <activity
             android:name=".presentation.authentications.forgetpassword.CourierForgetPasswordActivity"
             android:exported="true" />
@@ -273,23 +268,10 @@
             android:name=".clean.presentation.order_process.CancellationOrderActivity"
             android:exported="true" />
         <activity
-            android:name=".presentation.authentications.login.CourierLoginWithPasswordActivity"
-            android:exported="true"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".presentation.authentications.createaccount.CourierCreateAccountVerificationActivity"
-            android:exported="true" />
-        <activity
             android:name=".enhance_auth.auth.courierCompleteProfile.update_profile.NewestCourierUpdateProfileActivity"
             android:exported="true" />
         <activity
             android:name=".sms_login.StcChangePhoneActivity"
-            android:exported="true" />
-        <activity
-            android:name=".sms_login.StcForgetPasswordActivity"
-            android:exported="true" />
-        <activity
-            android:name=".sms_login.StcVerifyAccountActivity"
             android:exported="true" />
         <activity
             android:name=".sms_login.VerifyChangePhoneActivity"
@@ -306,15 +288,7 @@
         <activity
             android:name=".presentation.notifications.NotificationsActivity"
             android:exported="true" />
-        <activity
-            android:name=".presentation.authentications.login.HamdyCourierLoginWithPassword"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
 
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-        </activity>
         <activity
             android:name=".presentation.rate.rateuser.RateUserActivity"
             android:exported="true"
@@ -323,7 +297,7 @@
             android:name=".presentation.premiumProgram.activity.VerifyGuaranteedActivity"
             android:exported="true" />
         <activity
-            android:name=".presentation.authentications.verifyemail.CourierVerifyEmailActivity"
+            android:name="com.mnasat.nashmi.courier.presentation.authentication.verifyemail.CourierVerifyEmailActivity"
             android:hardwareAccelerated="true" />
 
         <receiver

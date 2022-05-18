@@ -16,7 +16,6 @@ import com.google.firebase.auth.FirebaseAuth
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
-import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
@@ -29,7 +28,6 @@ import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.activity_pending.*
-import kotlinx.android.synthetic.main.main_toolbar.view.*
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
@@ -42,7 +40,7 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
 
     var isSuspended: String? = ""
     private val settingViewModel: SettingViewModel by viewModel()
-    private val profileViewModel by  viewModel<ProfileViewModel>()
+    private val profileViewModel by viewModel<ProfileViewModel>()
 
     val mainActivityViewModel: MainActivityViewModel by viewModel()
     private val pendingActivityViewModel: PendingActivityViewModel by viewModel()
@@ -63,25 +61,19 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
         }
 
 
-        mainActivityViewModel.isSuspended.observe(this, Observer {isCourierSuspended->
+        mainActivityViewModel.isSuspended.observe(this, Observer { isCourierSuspended ->
             if (isCourierSuspended?.isSuspend == false) {
                 if (auth.isLoggedIn()) {
                     val intent = Intent(this, MainActivity::class.java)
                     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
                     NashmiApplication.context.startActivity(intent)
                 } else {
-                    val intent = Intent(
-                        this,
-                        //CourierLoginWithPhoneActivity::class.java
-                        CourierAuthenticationActivity::class.java
-                    )
-                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                    NashmiApplication.context.startActivity(intent)
+                    CourierAuthenticationActivity.start(this)
                 }
             }
         })
 
-        logoutDialog.initialize(this,object : LogoutDialog.LogoutDialogListener {
+        logoutDialog.initialize(this, object : LogoutDialog.LogoutDialogListener {
             override fun onLogout() {
                 this@PendingActivity.settingViewModel.logout()
             }
@@ -145,7 +137,7 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
 
 
     private fun observeDriverActivationStatus() {
-        pendingActivityViewModel.driverActivateResponse.observe(this, { driverStatusResponse ->
+        pendingActivityViewModel.driverActivateResponse.observe(this) { driverStatusResponse ->
             if (driverStatusResponse != null) {
                 val isActivated = driverStatusResponse.data?.isActivated ?: false
                 val isSuspended = driverStatusResponse.data?.isSuspended ?: false
@@ -162,7 +154,7 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
                     finish()
                 }
             }
-        })
+        }
     }
 
     private fun doLogout(isLoggedOut: Boolean) {
@@ -175,17 +167,7 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
                 FastSave.getInstance().clearSession()
                 FirebaseAuth.getInstance().signOut()
                 FastSave.getInstance().saveString(IS_FIRST_LOGIN, FALSE)
-//                val restartApp = Intent(this,
-//                  // CourierLoginWithPhoneActivity::class.java
-//                     CourierAuthenticationActivity::class.java
-//                )
-//                restartApp.flags = Intent.FLAG_ACTIVITY_NEW_TASK
-//                restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-//                restartApp.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
-//
-//
-//                startActivity(restartApp)
-                CourierAuthenticationActivity.start(this,AuthScreenName.VerifyAccount)
+                CourierAuthenticationActivity.start(this)
                 finish()
             }
         } else {

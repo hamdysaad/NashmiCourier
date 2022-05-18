@@ -62,7 +62,6 @@ import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.NewestCourierUpdateProfileActivity
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
-import com.mnasat.nashmi.courier.presentation.authentications.AuthViewModel
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.base.EventLiveDataSingle
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
@@ -113,7 +112,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     var orderPanelFragment: OrderPanelFragment? = null
     val model by viewModel<HomeViewModel>()
     val sharedViewModel by viewModel<SharedViewModel>()
-    val authViewModel by viewModel<AuthViewModel>()
     val mainActivityViewModel: MainActivityViewModel by viewModel()
     val mainFragmentModel by viewModel<MainFragmentViewModel>()
     val walletVM by viewModel<WalletVM>()
@@ -828,7 +826,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                 }
             }
 
-        }catch (ex :  Exception){
+        } catch (ex: Exception) {
             ex.printStackTrace()
         }
 

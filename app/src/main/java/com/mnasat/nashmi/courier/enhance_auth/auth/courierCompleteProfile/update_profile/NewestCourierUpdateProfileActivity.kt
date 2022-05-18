@@ -15,6 +15,7 @@ import com.mnasat.nashmi.courier.presentation.dialogs.ReviewSuccessDialog
 import com.mnasat.nashmi.courier.presentation.waitforreview.WaitingForReviewDialog
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
+@Deprecated("To be refactored")
 class NewestCourierUpdateProfileActivity : NewestCourierCompleteProfileActivity() {
 
     val mModel by viewModel<UpdateProfileViewModel>()

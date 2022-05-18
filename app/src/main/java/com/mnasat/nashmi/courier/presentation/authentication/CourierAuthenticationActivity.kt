@@ -2,8 +2,6 @@ package com.mnasat.nashmi.courier.presentation.authentication
 
 import android.content.Context
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
-import android.os.Bundle
 import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.presentation.authentication.AuthScreenName
 import base.shgardi.basestructure.presentation.authentication.AuthenticationActivity
@@ -22,12 +20,15 @@ class CourierAuthenticationActivity : AuthenticationActivity() {
         startActivity(Intent(this, PendingActivity::class.java))
     }
 
-    companion object{
-        fun start(context: Context,authScreenName: AuthScreenName) {
+    companion object {
+        fun start(context: Context, authScreenName: AuthScreenName = AuthScreenName.VerifyAccount,phoneNumber: String? = null) {
             context.startActivity(Intent(context, CourierAuthenticationActivity::class.java)
                 .apply {
-                    putExtra("OPEN_ON_SCREEN",authScreenName)
-                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                    putExtra(OPEN_ON_SCREEN, authScreenName)
+                    putExtra(PHONE_NUMBER,phoneNumber)
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
+                            or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                            or Intent.FLAG_ACTIVITY_CLEAR_TASK)
                 })
         }
     }

@@ -7,6 +7,7 @@ import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.base.authentication.login.model.LoginResult
 import base.shgardi.basestructure.base.authentication.verificationActivity.AbstractVerificationActivity
 
+@Deprecated("To be refactored")
 class CourierVerifyForgetPassword : AbstractVerificationActivity() {
 
 
