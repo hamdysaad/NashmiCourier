@@ -24,6 +24,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
     private var ordersPoints = mutableMapOf<String, ShgardiLatLng>()
     private var map: IShgardiMap? = null
     private var currentLatLng: ShgardiLatLng? = null
+    private var polygon: Any? = null
 
     val orderDetailsViewModel by sharedViewModel<MapOrderDetailsViewModel>()
 
@@ -56,7 +57,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
             .containsLocation(currentLatLng ?: return, polygon.getPoints(), false)
         try {
 
-            PolygonFactory.getPolygonInstance(requireContext())
+            this.polygon = PolygonFactory.getPolygonInstance(requireContext())
                 .drawPolygon(
                     map ?: return,
                     polygon.getPoints(),
@@ -71,7 +72,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
     }
 
     private fun clearPremiumZone() {
-
+        PolygonFactory.getPolygonInstance(requireContext()).clearPolygon(polygon)
     }
 
     private fun initMap() {
