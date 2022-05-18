@@ -166,6 +166,7 @@
     <string name="change_status_customer">You can change status only when arriving at the customer</string>
     <string name="signed_in_from_another_device">Signed in from another device</string>
     <string name="order_assigned_to_another_driver">This order is assigned to another shqardi</string>
+    <string name="another_shagrdi_accepted_order">Another shgardi accept order</string>
     <string name="please_upload_invoice_image">You have to enter Invoice image</string>
     <string name="cash_requirements">Cash received from the customer</string>
     <string name="the_customer_have_promo_code">The customer have promo code</string>

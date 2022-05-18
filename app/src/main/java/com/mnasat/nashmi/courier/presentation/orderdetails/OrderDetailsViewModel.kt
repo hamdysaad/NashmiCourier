@@ -55,6 +55,8 @@ class OrderDetailsViewModel(
 
     var orderedCanceled= courierSocket.orderedCanceled.asLiveData()
 
+    var orderedRemovedFromQueue= courierSocket.removeOrderFromListQueue.asLiveData()
+
     var driverAcceptedOrder = courierSocket.driverAcceptedOrder.asLiveData()
 
     fun fetchOrder(orderId: String) {

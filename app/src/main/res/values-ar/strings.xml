@@ -187,6 +187,7 @@
     <string name="change_status_customer">يمكنك تغيير الحالة فقط عند الوصول إلى العميل</string>
     <string name="signed_in_from_another_device">تم تسجيل الدخول من جهاز اخر</string>
     <string name="order_assigned_to_another_driver">تم اسناد هذا الطلب الى شقردى اخر</string>
+    <string name="another_shagrdi_accepted_order">سبقك شقردي اخر في قبول هذا الطلب</string>
     <string name="please_upload_invoice_image">يلزم ادخال صورة الفاتورة</string>
     <string name="cash_requirements">النقدية المستلمة من العميل</string>
     <string name="the_customer_have_promo_code">العميل حصل علي خصم من رمز ترويجي</string>

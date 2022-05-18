@@ -147,6 +147,17 @@ open class AcceptOrderFragment : BaseFragment() {
                 )
             }
         }
+        orderDetailsViewModel.orderedRemovedFromQueue.observe(viewLifecycleOwner) {
+
+            if (it == orderDetailsViewModel.orderDetails?.id) {
+                doToast(
+                    requireContext(),
+                    getText(R.string.order_assigned_to_another_driver).toString(),
+                    Toast.LENGTH_SHORT
+                )
+                dismissOrderView()
+            }
+        }
 
 
         orderDetailsViewModel.isStoreCanceled.observe(viewLifecycleOwner) {
