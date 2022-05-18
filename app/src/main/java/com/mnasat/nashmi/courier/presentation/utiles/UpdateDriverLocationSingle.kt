@@ -34,6 +34,7 @@ class UpdateDriverLocationSingle(
     private var lastLocation: Location? = null
     private val rangeWithOrder = 20 //M
     private val rangeWithoutOrder = 500 //M
+    private var canUpdateLocation = true
 
     init {
         observerRunningShift()
@@ -47,6 +48,10 @@ class UpdateDriverLocationSingle(
 
     private fun stopUpdateLocation() {
         updateLocationJob?.cancel()
+    }
+
+    fun enableUpdateLocation(mCanUpdateLocation: Boolean) {
+        canUpdateLocation = mCanUpdateLocation
     }
 
     fun requestLocationUpdate(activity: AppBaseActivity<*>) {
@@ -108,6 +113,9 @@ class UpdateDriverLocationSingle(
 
 
     fun invokeUpdateLocation(location: Location? = lastLocation) {
+        if (!canUpdateLocation)
+            return
+
         CoroutineScope(Dispatchers.IO).launch {
             requestParam.orderId = getOrderId()
             location?.let {
