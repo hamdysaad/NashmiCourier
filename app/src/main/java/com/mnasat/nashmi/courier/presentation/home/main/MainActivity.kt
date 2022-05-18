@@ -30,6 +30,7 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
+import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
 import base.shgardi.basestructure.base.FusedLocation
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
@@ -116,21 +117,15 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     val mainFragmentModel by viewModel<MainFragmentViewModel>()
     val walletVM by viewModel<WalletVM>()
     val homeViewModel by viewModel<HomeViewModel>()
-
     private val runningOrderVM by viewModel<RunningOrderViewModel>()
     private val orderPanelVM by viewModel<OrderPanelViewModel>()
     val mapOrderDetailsViewModel by viewModels<MapOrderDetailsViewModel>()
-    val eventLiveDataSingle by inject<EventLiveDataSingle>()
     private val settingViewModel: SettingViewModel by viewModel()
-
     lateinit var navController: NavController
-
     val profilePref by inject<ProfilePref>()
-
     var user: User = User()
     private var job: Job? = null
     lateinit var navOptions: NavOptions
-
     var language = ""
     private var callUs: String? = null
     var isConnected: Boolean = false
@@ -141,10 +136,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     var ivProfilePictureReviewed: ImageView? = null
     var rateDialog: RateDialog? = null
     private lateinit var connectivityReceiver: ConnectivityReceiver
-
-
     private lateinit var batteryReceiver: BatteryReceiver
-
     var btnOpenIdentity: Button? = null
     var tvUserName: TextView? = null
     var clChangeLang: ConstraintLayout? = null

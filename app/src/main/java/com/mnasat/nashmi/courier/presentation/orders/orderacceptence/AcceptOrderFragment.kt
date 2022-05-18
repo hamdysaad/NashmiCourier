@@ -77,15 +77,23 @@ open class AcceptOrderFragment : BaseFragment() {
 
     private fun listenClicksListeners() {
         btnAccept.setOnClickListener {
-            acceptOrder()
+            ClickUtills.canClick {
+                acceptOrder()
+            }
+
         }
 
         btnReject.setOnClickListener {
-            doDismissOrder()
+            ClickUtills.canClick {
+                doDismissOrder()
+            }
+
         }
 
         back.setOnClickListener {
-            dismissOrderView()
+            ClickUtills.canClick {
+                dismissOrderView()
+            }
         }
 
     }
@@ -106,10 +114,8 @@ open class AcceptOrderFragment : BaseFragment() {
     }
 
     private fun doDismissOrder() {
-        ClickUtills.canClick {
-            lifecycleScope.launchWhenResumed {
-                socketService.invoke(DECLINE_ORDER, DeclineOrderModel(orderId))
-            }
+        lifecycleScope.launchWhenResumed {
+            socketService.invoke(DECLINE_ORDER, DeclineOrderModel(orderId))
         }
         onOrderDismissed()
     }
