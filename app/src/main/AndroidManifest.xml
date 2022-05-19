@@ -62,6 +62,12 @@
             android:name=".presentation.authentication.CourierAuthenticationActivity"
             android:exported="false"
             android:hardwareAccelerated="true" />
+
+        <activity
+            android:name=".presentation.authentication.updateprofile.UpdateProfileActivity"
+            android:exported="false"
+            android:hardwareAccelerated="true" />
+
         <activity
             android:name=".presentation.premiumProgram.activity.ShiftDetailsActivity"
             android:exported="false" />
@@ -248,15 +254,6 @@
         <activity
             android:name=".presentation.authentications.ChangePasswordActivity"
             android:exported="true" />
-        <activity
-            android:name=".presentation.completeprofile.NewestCourierCompleteProfileActivity"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-        </activity>
 
         <activity
             android:name=".presentation.authentications.forgetpassword.CourierForgetPasswordActivity"
@@ -267,9 +264,7 @@
         <activity
             android:name=".clean.presentation.order_process.CancellationOrderActivity"
             android:exported="true" />
-        <activity
-            android:name=".enhance_auth.auth.courierCompleteProfile.update_profile.NewestCourierUpdateProfileActivity"
-            android:exported="true" />
+
         <activity
             android:name=".sms_login.StcChangePhoneActivity"
             android:exported="true" />

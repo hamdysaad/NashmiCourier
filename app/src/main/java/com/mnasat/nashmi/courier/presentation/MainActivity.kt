@@ -60,7 +60,7 @@ import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
-import com.mnasat.nashmi.courier.presentation.authentication.updateprofile.CourierUpdateProfileActivity
+import com.mnasat.nashmi.courier.presentation.authentication.updateprofile.UpdateProfileActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.base.EventLiveDataSingle
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
@@ -386,7 +386,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             this@MainActivity,
             GeneralConfig.instance?.forceUpdateDriverProfile
         ) {
-            CourierUpdateProfileActivity.start(this)
+            UpdateProfileActivity.start(this)
         }
     }
 

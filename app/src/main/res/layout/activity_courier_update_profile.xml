@@ -7,7 +7,7 @@
 
         <variable
             name="viewInterface"
-            type="com.mnasat.nashmi.courier.presentation.authentication.updateprofile.CourierUpdateProfileInterface" />
+            type="com.mnasat.nashmi.courier.presentation.authentication.updateprofile.UpdateProfileInterface" />
     </data>
 
 

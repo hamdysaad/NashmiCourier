@@ -19,8 +19,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
-class CourierUpdateProfileActivity : AppBaseActivity<ActivityCourierUpdateProfileBinding>(),
-    CourierUpdateProfileInterface {
+class UpdateProfileActivity : AppBaseActivity<ActivityCourierUpdateProfileBinding>(),
+    UpdateProfileInterface {
 
 
     override val layoutRes: Int
@@ -94,7 +94,7 @@ class CourierUpdateProfileActivity : AppBaseActivity<ActivityCourierUpdateProfil
     companion object {
         fun start(context: Context) {
             context.startActivity(
-                Intent(context, CourierUpdateProfileActivity::class.java)
+                Intent(context, UpdateProfileActivity::class.java)
             )
         }
     }

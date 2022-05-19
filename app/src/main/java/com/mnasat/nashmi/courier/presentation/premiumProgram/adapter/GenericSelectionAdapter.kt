@@ -3,9 +3,9 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.adapter
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
-import kotlinx.android.synthetic.main.item_final_regions.view.*
 
 
 class GenericSelectionAdapter(
@@ -33,7 +33,7 @@ class GenericSelectionAdapter(
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = items[position]
-        holder.itemView.tvRegionName.text = item.name
+        holder.itemView.findViewById<TextView>(R.id.tvRegionName).text = item.name
         holder.itemView.setOnClickListener {
             mCallback?.invoke(item)
         }
