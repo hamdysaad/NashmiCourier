@@ -4,16 +4,16 @@ import android.location.Location
 import androidx.lifecycle.*
 import base.shgardi.basestructure.data_layer.Resource
 import com.google.android.gms.maps.model.LatLng
-import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.data.remote.APICallResult
 import com.mnasat.nashmi.courier.data.remote.toErrorMessage
-import com.mnasat.nashmi.courier.data.source.repositries.MainFragmentRepo
-import com.mnasat.nashmi.courier.data.source.repositries.OrderRepo
+import com.mnasat.nashmi.courier.data.repositories.repositries.MainFragmentRepo
+import com.mnasat.nashmi.courier.data.repositories.repositries.OrderRepo
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.domain.models.requests.OrderQueueRequest
 import com.mnasat.nashmi.courier.domain.models.responses.GetDriverStatusResponse
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter
+import com.mnasat.nashmi.courier.socket.CourierSocket
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import timber.log.Timber
@@ -21,7 +21,7 @@ import timber.log.Timber
 class OrderPanelViewModel(
     val orderRepo: OrderRepo,
     val repo: MainFragmentRepo,
-    val courierSignalRService: CourierSignalRService
+    val courierSignalRService: CourierSocket
 ) : ViewModel() {
 
     val currentLocation = MutableLiveData<Location?>()

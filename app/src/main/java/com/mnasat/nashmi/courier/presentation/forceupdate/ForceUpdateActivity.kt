@@ -9,7 +9,7 @@ import base.shgardi.basestructure.app_base.auth.Auth
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
-import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.utiles.getVersionName
 import kotlinx.android.synthetic.main.activity_force_update.*
 import org.koin.android.ext.android.inject

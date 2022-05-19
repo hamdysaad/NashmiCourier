@@ -8,7 +8,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentPersonalProfileNewBinding
-import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.authentications.ChangePasswordActivity
 import com.mnasat.nashmi.courier.presentation.authentications.verifyemail.CourierVerifyEmailActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment

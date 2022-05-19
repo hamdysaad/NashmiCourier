@@ -1,28 +1,26 @@
 package com.mnasat.nashmi.courier.presentation.home.map
 
 import android.location.Location
-import androidx.lifecycle.*
-import base.shgardi.basestructure.app_base.WalletValueRes
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.asLiveData
+import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
-import base.shgardi.basestructure.wallet.WalletRepo
-import com.mnasat.nashmi.courier.domain.models.responses.GetOrdersHitMapResponse
 import com.mnasat.nashmi.courier.data.remote.APICallResult
 import com.mnasat.nashmi.courier.data.remote.toErrorMessage
-import com.mnasat.nashmi.courier.data.source.repositries.MainFragmentRepo
+import com.mnasat.nashmi.courier.data.repositories.repositries.MainFragmentRepo
+import com.mnasat.nashmi.courier.domain.models.responses.GetOrdersHitMapResponse
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
-import com.mnasat.nashmi.courier.data.source.repositries.OrderRepo
-import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
+import com.mnasat.nashmi.courier.socket.CourierSocket
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 class MapOrderDetailsViewModel(
-    val orderRepo: OrderRepo,
-    val walletRepo: WalletRepo,
-    val repo : MainFragmentRepo,
-    val courierSignalRService: CourierSignalRService) : ViewModel() {
-
+    private val repo : MainFragmentRepo,
+    private val courierSignalRService: CourierSocket,
+    ) : ViewModel() {
 
     val currentLocation =  MutableLiveData<Location?>()
 
@@ -32,62 +30,11 @@ class MapOrderDetailsViewModel(
 
     val errorMessage = MutableLiveData<String>()
 
-
-    //On Order Dissmiss
-    val orderDismissedSocket =  courierSignalRService.orderDismissed.asLiveData()
-
-    //storeOrderCanceled
-    val isStoreCanceled = courierSignalRService.storeOrderCanceled.asLiveData()
-
-
-
-    //itemAddedToListQueue
-   // val orderDeclinedLiveData = signalRService.itemAddedToListQueue
-
-    //removeOrderFromListQueue
-    val removedFromQueueLiveData = courierSignalRService.removeOrderFromListQueue.asLiveData()
-
     //addToHitMap
     val addedToHeatMapLiveData =  courierSignalRService.addToHitMap.asLiveData()
 
-    //on Receive Order
-    private val receivedOrderSocket =  courierSignalRService.receivedOrder.asLiveData()
-
-    val receivedOrderLiveData = Transformations.map(receivedOrderSocket){
-        orderModel = it
-        it
-    }
-
-
     //get Order details
     val orderDetailsLD  = MutableLiveData<String>()
-
-    val orderDetailsRes = Transformations.switchMap(orderDetailsLD){
-        orderRepo.callGerOrderDetails(it)
-    }
-
-
-    fun reset() {
-      /*  orderDismissedSocket.value = null
-        isStoreCanceled.value = null
-        //orderDeclinedLiveData.value = null
-        removedFromQueueLiveData.value = null
-        addedToHeatMapLiveData.value = null
-        receivedOrderSocket.value = null*/
-
-
-    }
-
-    fun onDismissOrder() {
-        orderModel = null
-
-      /*  orderDismissedSocket.value = null
-        isStoreCanceled.value = null
-        //orderDeclinedLiveData.value = null
-        removedFromQueueLiveData.value = null
-        addedToHeatMapLiveData.value = null
-        receivedOrderSocket.value = null*/
-    }
 
     fun getHeatPoint(latitude: Double, longitude: Double) {
 
@@ -113,13 +60,7 @@ class MapOrderDetailsViewModel(
         }
     }
 
-
     fun getOrderDetails(id: String) {
         orderDetailsLD.value = id
     }
-
-    fun callGetWallet(): LiveData<Resource<WalletValueRes?>> {
-        return walletRepo.getWalletValue()
-    }
-
 }

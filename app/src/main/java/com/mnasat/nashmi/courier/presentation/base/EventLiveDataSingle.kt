@@ -9,7 +9,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.SingleLiveEvent
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import timber.log.Timber
 
-class EventLiveDataSingle private constructor(val context: Context, val updateDriverLocationSingle: UpdateDriverLocationSingle) {
+class EventLiveDataSingle private constructor(val context: Context) {
 
 
     val dispatchedOrderLD = SingleLiveEvent<String>()
@@ -53,13 +53,11 @@ class EventLiveDataSingle private constructor(val context: Context, val updateDr
         private var instance: EventLiveDataSingle? = null
 
         @Synchronized
-        fun getInstance(context: Context , updateDriverLocationSingle: UpdateDriverLocationSingle): EventLiveDataSingle? {
+        fun getInstance(context: Context ): EventLiveDataSingle? {
             if (instance == null)
-                instance = EventLiveDataSingle(context , updateDriverLocationSingle)
+                instance = EventLiveDataSingle(context)
 
             return instance
         }
-
-
     }
 }

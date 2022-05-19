@@ -5,8 +5,9 @@ import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.data.service.response.BaseApiResponse
 import base.shgardi.basestructure.data_layer.ApiResponse
 import base.shgardi.basestructure.polygons.PolygonsResponse
-import com.mnasat.nashmi.courier.data.models.responses.HistoryOrderDetails
-import com.mnasat.nashmi.courier.data.orders.order_history.OrderHistoryDTO
+import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history_details.HistoryOrderDetails
+import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history.OrderHistoryDTO
+import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history_details.OrderHistoryDetailsDTO
 import com.mnasat.nashmi.courier.domain.models.compensation.create.request.CreateCompensationRequest
 import com.mnasat.nashmi.courier.domain.models.compensation.create.response.CreateCompensationResponse
 import com.mnasat.nashmi.courier.domain.models.compensation.details.CompensationDetailsResponse
@@ -246,7 +247,7 @@ interface ApiServices {
     fun getRunningOrderDetailsAsync(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): LiveData<ApiResponse<FinalOrderDet?>>
 
     @GET(ApiUrlsConstants.OLD_ORDER_DETAILS)
-    suspend fun getOrderHistoryDetails(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): Response<BaseApiResponse<HistoryOrderDetails>>
+    suspend fun getOrderHistoryDetails(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): OrderHistoryDetailsDTO?
 
     @Headers("Accept: multipart/form-data")
     @PUT(ApiUrlsConstants.COURIER_DOCUMENTS)

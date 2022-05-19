@@ -191,7 +191,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".presentation.MainActivity"
+            android:name=".presentation.home.main.MainActivity"
             android:hardwareAccelerated="true"
             android:label=""
             android:theme="@style/AppTheme.NoActionBar"

@@ -24,7 +24,7 @@ class HistoryOrderDetailsViewModel(
         _state.value = HistoryOrderDetailsUiState(isLoading = true)
         viewModelScope.launch {
             getHistoryOrderDetailsUseCase.invoke(orderId).collect {
-                when (it.status) {
+                when (it?.status) {
                     Status.SUCCESS -> {
                         _state.value = HistoryOrderDetailsUiState(order = it.data)
                     }

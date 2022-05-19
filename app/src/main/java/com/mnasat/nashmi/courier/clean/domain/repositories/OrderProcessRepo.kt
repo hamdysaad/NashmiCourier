@@ -17,7 +17,7 @@ interface OrderProcessRepo {
 
     fun invokeOrderUpdateStatus(
         updateOrderStatusModel: UpdateOrderStatusModel,
-        callback: ((Resource<OrderModel?>) -> Unit)? = null
+        callback: ((Resource<String?>) -> Unit)? = null
     )
 
     fun showUserConfirmedMode(

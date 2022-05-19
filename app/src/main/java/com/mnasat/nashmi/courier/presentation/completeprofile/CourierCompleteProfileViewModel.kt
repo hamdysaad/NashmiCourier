@@ -2,10 +2,9 @@ package com.mnasat.nashmi.courier.presentation.completeprofile
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.base.BaseCompleteProfileViewModel
 import base.shgardi.basestructure.data_layer.Resource
-import com.mnasat.nashmi.courier.data.source.repositries.CourierCompleteProfileRepo
+import com.mnasat.nashmi.courier.data.repositories.repositries.CourierCompleteProfileRepo
 import com.mnasat.nashmi.courier.domain.models.requests.CourierCompleteProfileRequest
 import com.mnasat.nashmi.courier.domain.models.responses.FinalRegionsResponse
 import java.io.File

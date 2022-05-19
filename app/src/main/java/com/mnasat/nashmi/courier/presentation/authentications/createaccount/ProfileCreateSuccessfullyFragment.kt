@@ -6,8 +6,6 @@ import base.shgardi.basestructure.base.BaseFragment
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentProfileCompletedSuccessfullyBinding
-import com.mnasat.nashmi.courier.presentation.MainActivity
-import com.mnasat.nashmi.courier.presentation.authentications.CourierCreatePasswordActivity
 import com.mnasat.nashmi.courier.presentation.completeprofile.AuthNavigationListener
 import com.mnasat.nashmi.courier.presentation.completeprofile.NewestCourierCompleteProfileActivity
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills

@@ -12,7 +12,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.BankItem
 import com.mnasat.nashmi.courier.domain.models.requests.UserClaimRequest
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
-import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.dialog.CLAIM_FAILED
 import com.mnasat.nashmi.courier.presentation.dialog.CLAIM_SUCCESS
 import com.mnasat.nashmi.courier.presentation.dialog.ClaimResponseDialog

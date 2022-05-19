@@ -8,20 +8,23 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.view.isVisible
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import base.shgardi.basestructure.app_base.AppBaseActivity
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.huawei.map_handler.*
 import base.shgardi.basestructure.image_url.imageIdentityURL
+import base.shgardi.basestructure.socket.SocketService
+import base.shgardi.basestructure.utils.ToastUtils
 import com.bumptech.glide.Glide
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.databinding.FragmentAcceptOrderBinding
 import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
-import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.disableacceptorder.DisallowedToAcceptOrderDialog
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.orderdetails.OrderDetailsViewModel
@@ -46,7 +49,7 @@ open class AcceptOrderFragment : BaseFragment() {
     protected lateinit var acceptBinding: FragmentAcceptOrderBinding
     private var sheetBehavior: BottomSheetBehavior<*>? = null
     protected var orderId: String? = null
-    protected val courierSignalRService by inject<CourierSignalRService>()
+    private val socketService by inject<SocketService>()
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -74,15 +77,23 @@ open class AcceptOrderFragment : BaseFragment() {
 
     private fun listenClicksListeners() {
         btnAccept.setOnClickListener {
-            acceptOrder()
+            ClickUtills.canClick {
+                acceptOrder()
+            }
+
         }
 
         btnReject.setOnClickListener {
-            doDismissOrder()
+            ClickUtills.canClick {
+                doDismissOrder()
+            }
+
         }
 
         back.setOnClickListener {
-            dismissOrderView()
+            ClickUtills.canClick {
+                dismissOrderView()
+            }
         }
 
     }
@@ -103,21 +114,13 @@ open class AcceptOrderFragment : BaseFragment() {
     }
 
     private fun doDismissOrder() {
-        ClickUtills.canClick {
-            courierSignalRService.invokeMethod(
-                event = DECLINE_ORDER,
-                parameters = DeclineOrderModel(orderId),
-                onSuccess = {},
-                onError = {})
-            onOrderDismissed()
+        lifecycleScope.launchWhenResumed {
+            socketService.invoke(DECLINE_ORDER, DeclineOrderModel(orderId))
         }
-
+        onOrderDismissed()
     }
 
-
     private fun listenObserver() {
-
-
         orderDetailsViewModel.orderDetailsResult.observe(viewLifecycleOwner) { result ->
             when (result.status) {
                 Status.SUCCESS -> {
@@ -148,6 +151,17 @@ open class AcceptOrderFragment : BaseFragment() {
                     getText(R.string.order_cancelled).toString(),
                     Toast.LENGTH_SHORT
                 )
+            }
+        }
+        orderDetailsViewModel.orderedRemovedFromQueue.observe(viewLifecycleOwner) {
+
+            if (it == orderDetailsViewModel.orderDetails?.id) {
+                doToast(
+                    requireContext(),
+                    getText(R.string.order_assigned_to_another_driver).toString(),
+                    Toast.LENGTH_SHORT
+                )
+                dismissOrderView()
             }
         }
 
@@ -377,11 +391,22 @@ open class AcceptOrderFragment : BaseFragment() {
             location?.let {
                 currentLatLng = ShgardiLatLng(it.latitude, it.longitude)
             }
-        }?.getLocation()
+        }?.getCurrentLocation()
     }
 
     open fun acceptOrder() {
-        orderDetailsViewModel.onAcceptOrder()
+        (requireActivity() as? AppBaseActivity<*>)?.let {
+            orderDetailsViewModel.orderDetails?.inPickupRange(it) { inRange ->
+                if (inRange) {
+                    orderDetailsViewModel.onAcceptOrder()
+                } else {
+                    ToastUtils.showErrorToast(
+                        requireActivity(),
+                        getString(R.string.u_are_out_of_order_pickup_range)
+                    )
+                }
+            }
+        }
     }
 
     val acceptObserver: androidx.lifecycle.Observer<Resource<String>> =

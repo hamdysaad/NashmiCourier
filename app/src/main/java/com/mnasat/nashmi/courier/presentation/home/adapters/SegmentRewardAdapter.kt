@@ -1,8 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.home.adapters
 
 import android.content.Context
-import android.util.DisplayMetrics
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -10,10 +8,7 @@ import androidx.databinding.DataBindingUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ItemRewardSegmentBinding
-import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.rewards.RewardSegmentUiState
-import com.mnasat.nashmi.courier.presentation.utiles.convertDpToPixel
-import kotlin.math.ceil
 
 class SegmentRewardAdapter : RecyclerView.Adapter<SegmentRewardAdapter.ViewHolder>() {
     val segmentList = ArrayList<RewardSegmentUiState>()

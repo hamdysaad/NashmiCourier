@@ -16,7 +16,7 @@ import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentOrderPanelBinding
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
-import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.home.progress.ProgressContainerFragment
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
@@ -24,6 +24,7 @@ import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.ListItemsUtils
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.HIGHEST_PRICE
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.NEARBY
+import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.presentation.waitforreview.WaitingForReviewDialog
 import com.mnasat.nashmi.courier.ui.multiple.other.setActiveAndDimmedViewBackgroundDrawable
@@ -46,6 +47,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
     private var queueUtils: ListItemsUtils? = null
     private lateinit var mAdapter: OrderPanelAdapter
     private var filterType = NEARBY
+    val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
 
     override val layoutRes: Int
         get() = R.layout.fragment_order_panel
@@ -138,6 +140,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
     }
 
     private fun onToggleSwitchChanged(isOn: Boolean) {
+        updateDriverLocationSingle.enableUpdateLocation(isOn)
         updateNotConnectedText(isOn)
         when (isOn) {
             false -> {
@@ -224,7 +227,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
             val canChangeState = !(runningOrdersCount == null || runningOrdersCount > 0)
             binding.toggleSwitch.isEnabled = canChangeState
             //if (canChangeState)
-              //  binding.toggleSwitch.isOn = canChangeState
+            //  binding.toggleSwitch.isOn = canChangeState
             updateNotConnectedText()
         }
 

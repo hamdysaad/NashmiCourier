@@ -4,7 +4,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
-import com.mnasat.nashmi.courier.data.source.repositries.SupportChatSessionsRepo
+import com.mnasat.nashmi.courier.data.repositories.repositries.SupportChatSessionsRepo
 import com.mnasat.nashmi.courier.domain.models.responses.ChatSessionsResponse
 import com.mnasat.nashmi.courier.presentation.utiles.STATUS_SUCCESS
 import kotlinx.coroutines.CoroutineScope

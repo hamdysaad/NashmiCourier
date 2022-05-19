@@ -1,0 +1,29 @@
+package com.mnasat.nashmi.courier.domain.usecases.orders
+
+import base.shgardi.basestructure.socket.BaseSocketMethods
+import com.google.gson.Gson
+import com.google.gson.JsonObject
+import com.mnasat.nashmi.courier.socket.CourierSocket
+import javax.inject.Inject
+
+class OrderDismissedUseCase @Inject constructor(socket: CourierSocket) : BaseSocketMethods<String? , CourierSocket>(socket) {
+
+
+    override fun parseJsonToModel(it: Any?): String? {
+       return  try {
+          it?.toString()
+       } catch (ex: Exception) {
+           ex.printStackTrace()
+           null
+       }
+    }
+
+    override fun setSocketListener(
+        socketSocketListener: (Any?) -> Unit,
+        socket: CourierSocket
+    ) {
+        socket.orderDismissedCallback = socketSocketListener
+    }
+
+
+}

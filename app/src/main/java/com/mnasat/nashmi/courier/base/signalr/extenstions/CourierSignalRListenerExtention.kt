@@ -148,7 +148,6 @@ private fun CourierSignalRService.orderStatusUpdated() {
 private fun CourierSignalRService.orderHitMap() {
     subscribe<JsonObject>(SocketMethodListener.ORDERS_HIT_MAP.method, Action1 {
         Timber.e("$SOCKET_TAG ORDERS_HIT_MAP listener = $it")
-        orderHitMap.onNext(it)
     })
 }
 
@@ -422,16 +421,6 @@ private fun CourierSignalRService.userOrderPaidConfirmation() {
     })
 }
 
-fun CourierSignalRService.subscribeSocketError() {
-    subscribe(SocketMethodListener.SOCKET_ERROR.method, Action1 { infoObject: JsonObject ->
-        isSoketError = true
-        soketError = infoObject
-        Timber.e("${SocketMethodListener.SOCKET_ERROR.method} ${Gson().toJson(infoObject)}") // SocketError {"errorType":0,"message":"Invalid access token","connectionId":"-0ntfMOCszudSskCMoTMfA"}
-        onSocketErrorHandler?.invoke(infoObject)
-        val message = Gson().fromJson(infoObject, SocketErrorHandler::class.java)?.message
-        socketErrorHandler.tryEmit(message)
-    })
-}
 
 fun CourierSignalRService.removeAllMethod() {
 

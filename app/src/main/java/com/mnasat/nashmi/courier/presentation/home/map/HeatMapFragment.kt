@@ -13,8 +13,6 @@ import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.home.progress.ProgressContainerFragment
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Polygon
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.ZoneDetail
-import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import kotlinx.android.synthetic.main.fragment_heat_map.*
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
@@ -26,6 +24,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
     private var ordersPoints = mutableMapOf<String, ShgardiLatLng>()
     private var map: IShgardiMap? = null
     private var currentLatLng: ShgardiLatLng? = null
+    private var polygon: Any? = null
 
     val orderDetailsViewModel by sharedViewModel<MapOrderDetailsViewModel>()
 
@@ -58,7 +57,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
             .containsLocation(currentLatLng ?: return, polygon.getPoints(), false)
         try {
 
-            PolygonFactory.getPolygonInstance(requireContext())
+            this.polygon = PolygonFactory.getPolygonInstance(requireContext())
                 .drawPolygon(
                     map ?: return,
                     polygon.getPoints(),
@@ -72,30 +71,20 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
 
     }
 
+    private fun clearPremiumZone() {
+        PolygonFactory.getPolygonInstance(requireContext()).clearPolygon(polygon)
+    }
+
     private fun initMap() {
         val mapFragment =
             childFragmentManager.findFragmentById(R.id.fragmentMapHomeFragment) as? ShgardiMapFragment
         mapFragment?.getMapAsync(object : ShgardiOnMapReadyCallback {
             override fun onMapReady(iMyMap: IShgardiMap) {
                 if (isAdded.not()) return
-
                 map = iMyMap
                 map?.uiSettingsIsRotateGesturesEnabled = false
                 map?.uiSettingsIsCompassEnabled(false)
-                getLocationBuilder()?.addOnLoading {
-//                    showDialogLoading()
-                }?.addOnDismissLoading {
-//                    hideDialogLoading()
-                }?.addOnSuccess {
-                    currentLatLng = it?.latitude?.let { it1 -> ShgardiLatLng(it1, it.longitude) }
-                    animateCameraToMyLocation()
-                    addMarker(
-                        currentLatLng,
-                        getText(R.string.you).toString(),
-                        R.drawable.ic_shgardi_delivery
-                    )
-                    it?.let { it1 -> getHeatMapAPI(it1) }
-                }?.getLocation()
+                detectCurrentLocation()
             }
         })
     }
@@ -153,6 +142,12 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
             drawPremiumZone(it ?: return@observe)
         }
 
+        RunningShiftSingle.runningShiftLD.observe(this) { runningShift ->
+            if (runningShift == null)
+                clearPremiumZone()
+
+        }
+
         orderDetailsViewModel.getHeatMapLiveData.observe(viewLifecycleOwner) { nearestHeatPoints ->
             when (nearestHeatPoints.status) {
                 LOADING -> {
@@ -187,9 +182,9 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
 
     }
 
-    private fun addPointToHeatMap(heatMapPoint: MutableMap<String, LatLng>?) {
+    private fun addPointToHeatMap(heatMapPoint: Map<String?, ShgardiLatLng>?) {
         heatMapPoint?.map {
-            ordersPoints.put(it.key, ShgardiLatLng(it.value.latitude, it.value.longitude))
+            it.key?.let { it1 -> ordersPoints.put(it1, it.value) }
         }
         drawHeatMap(ordersPoints)
     }
@@ -226,7 +221,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
                 getHeatMapAPI(location)
                 animateCameraToMyLocation()
             }
-        }?.getLocation()
+        }?.getCurrentLocation()
     }
 
     private fun getHeatMapAPI(location: Location) {

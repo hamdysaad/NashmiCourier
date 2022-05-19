@@ -5,22 +5,20 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.asLiveData
 import androidx.lifecycle.viewModelScope
-import com.google.gson.JsonObject
-import com.microsoft.signalr.Action1
-import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
+import base.shgardi.basestructure.domain.usecaes.socket.SocketErrorListenerUseCase
 import com.mnasat.nashmi.courier.data.remote.APICallResult
 import com.mnasat.nashmi.courier.data.remote.toErrorMessage
-import com.mnasat.nashmi.courier.data.source.repositries.MainFragmentRepo
-import com.mnasat.nashmi.courier.domain.models.responses.DriverOrderResponse
+import com.mnasat.nashmi.courier.data.repositories.repositries.MainFragmentRepo
 import com.mnasat.nashmi.courier.domain.models.responses.GetIsActiveResponse
 import com.mnasat.nashmi.courier.presentation.models.SelectedTabModel
-import com.mnasat.nashmi.courier.presentation.utiles.SOCKET_ERROR
+import com.mnasat.nashmi.courier.socket.CourierSocket
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 class MainFragmentViewModel(
-        val courierSignalRService: CourierSignalRService,
-        val repo: MainFragmentRepo
+    val socket: CourierSocket,
+    val repo: MainFragmentRepo,
+    val socketErrorListenerUseCase: SocketErrorListenerUseCase
 ) : ViewModel() {
 
     val selectedTab = MutableLiveData<SelectedTabModel>()
@@ -38,23 +36,18 @@ class MainFragmentViewModel(
     //socket observers
     val socketErrorLiveData = MutableLiveData<String>()
 
-
-    val orderReceivedLiveData = courierSignalRService.receivedOrder.asLiveData()
-
-    val forceAssignedLiveData = courierSignalRService.forceAssigned.asLiveData()
-
-    val orderStatusResponse = MutableLiveData<JsonObject>()
-    var isOrderCanceled = MutableLiveData<Boolean>()
-
     fun listenSocketMethods() {
         listenSocketError()
     }
 
     private fun listenSocketError() {
-        courierSignalRService.subscribe<JsonObject>(SOCKET_ERROR, Action1 {
-            val errorMessage = it.get("message").asString
-            socketErrorLiveData.postValue(errorMessage)
-        })
+        socket.socketErrorHandler.asLiveData().observeForever {
+            socketErrorLiveData.postValue(it?.getMessage())
+        }
+
+        socketErrorListenerUseCase.subscribe{
+            socket.socketErrorHandler.tryEmit(it)
+        }
     }
 
     fun isDriverActive() {

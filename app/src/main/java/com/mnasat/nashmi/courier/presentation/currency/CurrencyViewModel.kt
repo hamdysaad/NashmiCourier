@@ -5,8 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
-import com.mnasat.nashmi.courier.data.source.repositries.CurrencyRepo
-import com.mnasat.nashmi.courier.domain.models.responses.AvailableCurrenciesResponse
+import com.mnasat.nashmi.courier.data.repositories.repositries.CurrencyRepo
 import com.mnasat.nashmi.courier.domain.models.responses.CurrenciesResponse
 import com.mnasat.nashmi.courier.presentation.utiles.STATUS_SUCCESS
 import kotlinx.coroutines.Dispatchers
