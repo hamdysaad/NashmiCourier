@@ -29,7 +29,6 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
-import base.shgardi.basestructure.base.FusedLocation
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
 import base.shgardi.basestructure.base.authentication.login.UserType
@@ -59,9 +58,9 @@ import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
-import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.NewestCourierUpdateProfileActivity
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
+import com.mnasat.nashmi.courier.presentation.authentication.updateprofile.CourierUpdateProfileActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.base.EventLiveDataSingle
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
@@ -108,7 +107,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     private var callUsHandler: CallHandler? = null
     val courierSignalRService by inject<CourierSignalRService>()
     val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
-    private var fusedLocation: FusedLocation? = null
     var orderPanelFragment: OrderPanelFragment? = null
     val model by viewModel<HomeViewModel>()
     val sharedViewModel by viewModel<SharedViewModel>()
@@ -388,12 +386,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             this@MainActivity,
             GeneralConfig.instance?.forceUpdateDriverProfile
         ) {
-            startActivity(
-                Intent(
-                    this@MainActivity,
-                    NewestCourierUpdateProfileActivity::class.java
-                )
-            )
+            CourierUpdateProfileActivity.start(this)
         }
     }
 
@@ -468,9 +461,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             if (profilePref.oldUserNeedUpdate == true) {
                 showUpdateProfileDialog()
             }
-            //For testing if it true
-//            it.response.compensationFeature = true
-
 
         })
         //polygon points
@@ -845,120 +835,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         )
         CourierChatActivity.start(this, order.id ?: "", chatOtherSideInfo)
     }
-
-//    override fun onNavigationItemSelected(item: MenuItem): Boolean {
-//
-//        when (item.itemId) {
-//
-//            R.id.nav_home -> {
-//                navController.popBackStack()
-//                navController.navigate(R.id.mainFragment)
-//            }
-//
-//            R.id.nav_my_orders -> {
-//                if (NetworkingUtils.isNetworkConnected) {
-//                    setFragmentDestination(R.id.myOrdersFragment, null)
-//                } else
-//                    startActivity(Intent(this, NoInternetConnection::class.java))
-//            }
-//
-//            R.id.nav_wallet -> {
-//                val bundle = Bundle()
-//                setFragmentDestination(R.id.walletFragment, bundle)
-//
-//            }
-//            R.id.nav_bank -> {
-//                if (NetworkingUtils.isNetworkConnected) {
-//                    setFragmentDestination(R.id.bankAccountsFragment, null)
-//                } else
-//                    startActivity(Intent(this, NoInternetConnection::class.java))
-//
-//            }
-//
-//            //Support
-//            R.id.nav_support -> {
-//                if (GeneralConfig.instance?.useIntercomeChat == true) {
-//                    startIntercom()
-//                } else
-//                    startSupportChat(this@MainActivity, LauncherType.HOME_MENU)
-//            }
-//
-//            R.id.nav_compensation -> {
-//                if (!NetworkingUtils.isNetworkConnected) {
-//                    return false
-//                }
-//
-//                startActivity(Intent(this, CompensationActivity::class.java))
-//
-//            }
-//
-//            R.id.nav_call_us -> {
-//                if (NetworkingUtils.isNetworkConnected) {
-//                    callUs?.let { makeCall(this, it) }
-//                    cacheExpiration?.let { remoteConfig?.fetch(it) }
-//                    remoteConfig?.activate()
-//                } else
-//                    startActivity(Intent(this, NoInternetConnection::class.java))
-//            }
-//            R.id.nav_settings -> {
-//                if (NetworkingUtils.isNetworkConnected) {
-//                    setFragmentDestination(R.id.settings_graph, null)
-//                } else
-//                    startActivity(Intent(this, NoInternetConnection::class.java))
-//            }
-//
-//            R.id.nav_how_open_bank_account -> {
-//                when {
-//                    NetworkingUtils.isNetworkConnected -> openWebViewActivity(
-//                            VIDEO_OPEN_AHLY_BANK_ACCOUNT_TUTORIAL,
-//                            getString(R.string.how_open_bank_account),
-//                            this
-//                    )
-//                    else -> Toast.makeText(
-//                            this,
-//                            getString(R.string.no_internet),
-//                            Toast.LENGTH_SHORT
-//                    ).show()
-//                }
-//            }
-//
-//            R.id.nav_open_bank_account_online -> {
-////                val intent = Intent(Intent.ACTION_VIEW)
-////                intent.data = Uri.parse(CREATE_AHLY_BANK_ACCOUNT_ONLINE)
-////                startActivity(intent)
-//                when {
-//                    NetworkingUtils.isNetworkConnected -> openWebViewActivity(
-//                            CREATE_AHLY_BANK_ACCOUNT_ONLINE,
-//                            getString(R.string.open_bank_account),
-//                            this
-//                    )
-//                    else -> Toast.makeText(
-//                            this,
-//                            getString(R.string.no_internet),
-//                            Toast.LENGTH_SHORT
-//                    ).show()
-//                }
-//            }
-//
-//
-//            R.id.nav_use_application -> {
-//                when {
-//                    NetworkingUtils.isNetworkConnected -> openWebViewActivity(
-//                            VIDEO_TUTORIAL_URL,
-//                            getString(R.string.video_tutorial),
-//                            this
-//                    )
-//                    else -> Toast.makeText(
-//                            this,
-//                            getString(R.string.no_internet),
-//                            Toast.LENGTH_SHORT
-//                    ).show()
-//                }
-//            }
-//        }
-//        drawer_layout.closeDrawer(GravityCompat.START)
-//        return true
-//    }
 
     fun navigateToOrderDetailsActivity(id: String, isRunning: Boolean) {
         OrderDetailsRunningActivity.start(this, id, isRunning)
