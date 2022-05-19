@@ -35,7 +35,6 @@ val repoModule = module {
     single { OrderRepo(get(), get(), get()) }
     single { InvoiceOrderRepo(get(), get()) }
     single { CourierCompleteProfileRepo(get(), get(), get(), get(), get(), get()) }
-    single { CourierLoginRepo(get(), get(), get(), get(), get()) }
     single { CourierUpdateProfileRepo(get(), get(), get(), get(), get(), get()) }
     single<com.mnasat.nashmi.courier.clean.domain.repositories.OrderProcessRepo> {
         OrderProcessRepoImpl(

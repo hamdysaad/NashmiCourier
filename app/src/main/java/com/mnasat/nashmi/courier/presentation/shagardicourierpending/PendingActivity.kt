@@ -53,11 +53,7 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
         val intent = intent
         if (intent?.getStringExtra(IS_SUSPENDED) != null) {
             isSuspended = intent.getStringExtra(IS_SUSPENDED)
-//            if (isSuspended == "1") {
-//                tvSuspended.visibility = View.VISIBLE
-//                tvWaiting.text = getString(R.string.make_sure_account_is_activated)
-//                imageView.setImageResource(R.drawable.ic_user_suspended)
-//            }
+
         }
 
 
