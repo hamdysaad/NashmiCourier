@@ -29,7 +29,6 @@
             android:textSize="15sp" />
 
         <androidx.cardview.widget.CardView
-            android:id="@+id/card_view_product_item_photo_checkout_order"
             android:layout_width="35dp"
             android:layout_height="35dp"
             android:layout_marginBottom="2dp"
@@ -69,7 +68,6 @@
 
     <!-- Store image-->
     <LinearLayout
-        android:id="@+id/linearCompensationStoreImage"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
