@@ -53,7 +53,7 @@ class MyCustomNotificationHandler() : KoinComponent{
     private val auth by inject<ShgardiAuthenticate>()
     private val courierSignalRService: CourierSocket by inject()
     private val logoutUtils by inject<LogoutUtils>()
-    val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
+    private val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
 
 
     fun handleNotification(
@@ -679,8 +679,8 @@ class MyCustomNotificationHandler() : KoinComponent{
 
     private fun getPendingIntentFlag(): Int {
         return when {
-            android.os.Build.VERSION.SDK_INT >= 31 -> PendingIntent.FLAG_IMMUTABLE
-            android.os.Build.VERSION.SDK_INT >= 23 -> PendingIntent.FLAG_UPDATE_CURRENT
+            Build.VERSION.SDK_INT >= 31 -> PendingIntent.FLAG_IMMUTABLE
+            Build.VERSION.SDK_INT >= 23 -> PendingIntent.FLAG_UPDATE_CURRENT
             else -> PendingIntent.FLAG_CANCEL_CURRENT
         }
     }

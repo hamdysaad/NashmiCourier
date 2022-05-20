@@ -94,6 +94,7 @@ class UpdateDriverLocationSingle(
     }
 
     fun blockForceAssign() {
+        Timber.e("blockForceAssign")
         requestParam.hasAssigningOrder = true
         invokeUpdateLocation()
         releaseForceAssign(GeneralConfig.instance?.oneToOneTimerAcceptance ?: 0)
