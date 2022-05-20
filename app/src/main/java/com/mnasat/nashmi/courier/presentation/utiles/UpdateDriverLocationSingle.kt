@@ -37,12 +37,14 @@ class UpdateDriverLocationSingle(
     private var canUpdateLocation = true
 
     init {
-        observerRunningShift()
-        auth.getOnAuthenticatedAbservable().observeForever {
-            if (it.isLoggedIn)
-                updateLocation()
-            else
-                stopUpdateLocation()
+        CoroutineScope(Dispatchers.Main).launch {
+            observerRunningShift()
+            auth.getOnAuthenticatedAbservable().observeForever {
+                if (it.isLoggedIn)
+                    updateLocation()
+                else
+                    stopUpdateLocation()
+            }
         }
     }
 
