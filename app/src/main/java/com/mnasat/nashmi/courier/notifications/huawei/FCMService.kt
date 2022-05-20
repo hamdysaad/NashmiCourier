@@ -14,8 +14,6 @@ import timber.log.Timber
 class FCMService : FirebaseMessagingService() {
     private val notificationHandler by inject<MyCustomNotificationHandler>()
 
-    private var tag = "FCMService"
-
     @SuppressLint("CheckResult")
     override fun onMessageReceived(remoteMessage: RemoteMessage) {
         Timber.e("onMessageReceived = %s", remoteMessage.data.toString())
