@@ -85,7 +85,6 @@ class CourierSocket @Inject constructor(): BaseSocket() {
 
 
     var receivedOrderCallback: ((Any?) -> Unit)? = null
-    var OrderCallback: ((Any?) -> Unit)? = null
     var forceAssignedCallback: ((Any?) -> Unit)? = null
     var storePickupConfirmationCallback: ((Any?) -> Unit)? = null
     var StoreNotConfirmedPickupCallback: ((Any?) -> Unit)? = null
