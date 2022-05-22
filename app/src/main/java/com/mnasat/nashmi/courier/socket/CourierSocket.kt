@@ -85,6 +85,7 @@ class CourierSocket @Inject constructor(): BaseSocket() {
 
 
     var receivedOrderCallback: ((Any?) -> Unit)? = null
+    var OrderCallback: ((Any?) -> Unit)? = null
     var forceAssignedCallback: ((Any?) -> Unit)? = null
     var storePickupConfirmationCallback: ((Any?) -> Unit)? = null
     var StoreNotConfirmedPickupCallback: ((Any?) -> Unit)? = null
@@ -213,7 +214,7 @@ class CourierSocket @Inject constructor(): BaseSocket() {
     }
     private val methodsListeners = listOf(
         SocketMethodListener.RECEIVED_ORDER             to {receivedOrderCallback},
-        SocketMethodListener.STORE_PICKUP_CONFIRMATION  to {forceAssignedCallback},
+        SocketMethodListener.FORCE_ASSIGNED             to {forceAssignedCallback},
         SocketMethodListener.STORE_PICKUP_CONFIRMATION  to {storePickupConfirmationCallback},
         SocketMethodListener.StoreNotConfirmedPickup    to {StoreNotConfirmedPickupCallback},
         SocketMethodListener.ORDER_STATUS_UPDATED       to {orderStatusUpdatedCallback},
