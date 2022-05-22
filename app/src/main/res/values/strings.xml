@@ -631,6 +631,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="undefined">undefined</string>
     <string name="no_programs_to_show">No Programs to show</string>
     <string name="there_is_an_upcoming_shift">There is an upcoming premium shift starting from</string>
+    <string name="there_is_an_shift_start_now">There is an premium shift starting now</string>
     <string name="out_of_zone_notification">You are out of zone</string>
     <string name="till">till</string>
     <string name="completed">Completed</string>

@@ -5,13 +5,16 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.Worker
 import androidx.work.WorkerParameters
+import com.google.gson.Gson
 import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.koin.core.KoinComponent
 import org.koin.core.inject
+import java.lang.Exception
 import java.util.concurrent.TimeUnit
 
 
@@ -26,7 +29,13 @@ class ShiftStartWorker(
         AssigningLog.str("doWork()")
         CoroutineScope(Dispatchers.IO).launch {
             preferenceData.read().collect {
-                RunningShiftSingle.refreshActiveShifts()
+                try {
+                    val runningShift = Gson().fromJson(it, RunningShift::class.java)
+                    RunningShiftSingle.refreshActiveShifts()
+                    ShiftStartNotification.withShift(runningShift).push()
+                } catch (ex: Exception) {
+                    ex.printStackTrace()
+                }
             }
         }
         return Result.success()
