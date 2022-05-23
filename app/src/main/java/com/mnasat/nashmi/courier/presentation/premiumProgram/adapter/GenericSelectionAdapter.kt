@@ -5,6 +5,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.presentation.premiumProgram.to12Hour
 import kotlinx.android.synthetic.main.item_final_regions.view.*
 
 
@@ -33,10 +34,11 @@ class GenericSelectionAdapter(
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = items[position]
-        holder.itemView.tvRegionName.text = item.name
+        holder.itemView.tvRegionName.text = item.name.to12Hour()
         holder.itemView.setOnClickListener {
             mCallback?.invoke(item)
         }
     }
+
 
 }
