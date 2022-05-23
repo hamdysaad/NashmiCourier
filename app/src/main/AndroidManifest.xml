@@ -286,6 +286,7 @@
             android:name="com.mnasat.nashmi.courier.presentation.authentication.verifyemail.CourierVerifyEmailActivity"
             android:hardwareAccelerated="true" />
         <activity android:name=".presentation.authentication.changephonenumber.CourierChangePhoneNumberActivity" />
+        <activity android:name=".presentation.authentication.changepassword.CourierChangePasswordActivity" />
 
         <receiver
             android:name=".base.socket.recievers.BatteryReceiver"

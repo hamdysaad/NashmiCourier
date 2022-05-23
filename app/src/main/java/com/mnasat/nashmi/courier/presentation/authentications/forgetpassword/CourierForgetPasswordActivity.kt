@@ -16,6 +16,7 @@ import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.utiles.LogoutUtils
 import org.koin.android.ext.android.inject
 
+@Deprecated("")
 class CourierForgetPasswordActivity : AbstractCreatePasswordActivity() {
 
 
@@ -40,7 +41,11 @@ class CourierForgetPasswordActivity : AbstractCreatePasswordActivity() {
                 else -> {
                     logoutUtils.logOut()
                     UserSettingPrefs.setOpenChangePassword(false)
-                    CourierLoginAndSignupActivity.start(this,AuthScreenName.LoginWithPassword,phoneNumber)
+                    CourierLoginAndSignupActivity.start(
+                        this,
+                        AuthScreenName.LoginWithPassword,
+                        phoneNumber
+                    )
                     finish()
                     toast(it.message ?: getString(R.string.anErrorOccured))
                 }

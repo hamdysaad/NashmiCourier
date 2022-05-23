@@ -12,7 +12,6 @@ class CourierVerifyForgetPassword : AbstractVerificationActivity() {
 
 
     companion object {
-
         fun start(context: Context, phoneNumber: String?) {
 
             val intent = Intent(context, CourierVerifyForgetPassword::class.java)
