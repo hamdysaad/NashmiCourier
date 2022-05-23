@@ -9,11 +9,11 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentPersonalProfileNewBinding
 import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.authentication.changephonenumber.CourierChangePhoneNumberActivity
 import com.mnasat.nashmi.courier.presentation.authentications.ChangePasswordActivity
 import com.mnasat.nashmi.courier.presentation.authentication.verifyemail.CourierVerifyEmailActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment
 import com.mnasat.nashmi.courier.presentation.utiles.setAppViewDirection
-import com.mnasat.nashmi.courier.sms_login.final_change_phone.FinalChangePhoneActivity
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.distinctUntilChangedBy
@@ -41,7 +41,7 @@ class CourierProfileFragment : CourierBaseBackFragment<FragmentPersonalProfileNe
     }
 
     override fun onEditPhoneNumberClicked() {
-        startActivity(Intent(requireActivity(), FinalChangePhoneActivity::class.java))
+        CourierChangePhoneNumberActivity.start(requireContext())
     }
 
     override fun onEditPasswordClicked() {

@@ -19,7 +19,6 @@ import base.shgardi.basestructure.data_layer.getNotificationType
 import base.shgardi.basestructure.huawei.push_notification.PushNotificationHandler
 import base.shgardi.basestructure.huawei.push_notification.ShgardiRemoteMessages
 import base.shgardi.basestructure.intercom.handlePush
-import base.shgardi.basestructure.presentation.authentication.AuthScreenName
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.Gson
 import com.google.gson.JsonObject
@@ -33,7 +32,7 @@ import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSound
-import com.mnasat.nashmi.courier.presentation.authentication.CourierAuthenticationActivity
+import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.CourierLoginAndSignupActivity
 import com.mnasat.nashmi.courier.presentation.models.FloatingButtonObserver
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivity
@@ -41,7 +40,6 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.single.ApproveShift
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
-import org.koin.core.inject
 import timber.log.Timber
 
 class MyCustomNotificationHandler : PushNotificationHandler() {
@@ -247,7 +245,7 @@ class MyCustomNotificationHandler : PushNotificationHandler() {
                         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
                         NashmiApplication.context.startActivity(intent)
                     } else {
-                        CourierAuthenticationActivity.start(NashmiApplication.context)
+                        CourierLoginAndSignupActivity.start(NashmiApplication.context)
                     }
                 }
 

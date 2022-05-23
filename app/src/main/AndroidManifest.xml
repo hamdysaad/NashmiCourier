@@ -59,7 +59,7 @@
         tools:replace="android:allowBackup,android:label"
         tools:targetApi="n">
         <activity
-            android:name=".presentation.authentication.CourierAuthenticationActivity"
+            android:name=".presentation.authentication.loginandsignup.CourierLoginAndSignupActivity"
             android:exported="false"
             android:hardwareAccelerated="true" />
 
@@ -272,9 +272,6 @@
             android:name=".sms_login.VerifyChangePhoneActivity"
             android:exported="true" />
         <activity
-            android:name=".sms_login.final_change_phone.FinalChangePhoneActivity"
-            android:exported="true" />
-        <activity
             android:name=".clean.presentation.order_process.NewOrderProcessActivity"
             android:exported="true" />
         <activity
@@ -294,6 +291,7 @@
         <activity
             android:name="com.mnasat.nashmi.courier.presentation.authentication.verifyemail.CourierVerifyEmailActivity"
             android:hardwareAccelerated="true" />
+        <activity android:name=".presentation.authentication.changephonenumber.CourierChangePhoneNumberActivity" />
 
         <receiver
             android:name=".base.socket.recievers.BatteryReceiver"

@@ -1,20 +1,14 @@
 package com.mnasat.nashmi.courier.presentation.settings
 
 
-import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import android.widget.Toast
-import androidx.core.view.isVisible
 import androidx.lifecycle.observe
 import androidx.navigation.fragment.findNavController
-import base.shgardi.basestructure.app_base.toolbar.BackToolbarFragment
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.presentation.authentication.AuthScreenName
 import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.Timber
 import base.shgardi.basestructure.utils.ToastUtils
@@ -26,7 +20,7 @@ import com.mnasat.nashmi.courier.AppStoreUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentSettingsBinding
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
-import com.mnasat.nashmi.courier.presentation.authentication.CourierAuthenticationActivity
+import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.CourierLoginAndSignupActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment
 import com.mnasat.nashmi.courier.presentation.changelanguage.ChangeLanguageDialog
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
@@ -217,7 +211,7 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
                         FirebaseAuth.getInstance().signOut()
                         profilePref.clear()
                         CompleteProfilePrefs.clear()
-                        CourierAuthenticationActivity.start(requireContext())
+                        CourierLoginAndSignupActivity.start(requireContext())
                         activity?.finish()
                 }
             }

@@ -24,7 +24,7 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import com.mnasat.nashmi.courier.presentation.MainActivity
-import com.mnasat.nashmi.courier.presentation.authentication.CourierAuthenticationActivity
+import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.CourierLoginAndSignupActivity
 import com.mnasat.nashmi.courier.presentation.generalwebview.WebViewActivity
 import com.mnasat.nashmi.courier.presentation.utiles.PermissionsUtils.checkCallPermissionInFragment
 import com.mnasat.nashmi.courier.presentation.utiles.PermissionsUtils.hasCallPermission
@@ -57,7 +57,7 @@ fun goToWhatsappIfNotInContacts(context: Context, phoneNumber: String?) {
 
 
 fun restartToActivity(context: Context) {
-    CourierAuthenticationActivity.start(context)
+    CourierLoginAndSignupActivity.start(context)
 }
 
 

@@ -8,7 +8,7 @@ import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.domain.models.responses.IsCourierSuspended
 import com.mnasat.nashmi.courier.presentation.MainActivity
-import com.mnasat.nashmi.courier.presentation.authentication.CourierAuthenticationActivity
+import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.CourierLoginAndSignupActivity
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
 
 class CourierSuspendEventSingle(val courierSignalRService: CourierSignalRService, val auth: Auth) {
@@ -32,7 +32,7 @@ class CourierSuspendEventSingle(val courierSignalRService: CourierSignalRService
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
                 NashmiApplication.context.startActivity(intent)
             } else {
-                CourierAuthenticationActivity.start(
+                CourierLoginAndSignupActivity.start(
                     NashmiApplication.context,
                     AuthScreenName.VerifyAccount
                 )
