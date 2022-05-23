@@ -56,7 +56,7 @@ class GetHistoryOrderDetailsUseCase(
                         ),
                         time = com.mnasat.nashmi.courier.presentation.utiles.DateUtils.convertServerDateWithFormat(
                             date,
-                            com.mnasat.nashmi.courier.presentation.utiles.DateUtils.simpleDateFormat(com.mnasat.nashmi.courier.presentation.utiles.DateUtils.TIME_24_FORMAT)
+                            com.mnasat.nashmi.courier.presentation.utiles.DateUtils.simpleDateFormat(com.mnasat.nashmi.courier.presentation.utiles.DateUtils.TIME_12_FORMAT)
                         ),
                         address = mapAddress(data),
                         invoice = InvoiceUiState(
