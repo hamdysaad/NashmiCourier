@@ -40,7 +40,7 @@ class UpdateDriverLocationSingle(
         CoroutineScope(Dispatchers.Main).launch {
             observerRunningShift()
             auth.getOnAuthenticatedAbservable().observeForever {
-                if (it.isLoggedIn)
+                if (it.accessToken.isNullOrEmpty().not())
                     updateLocation()
                 else
                     stopUpdateLocation()
