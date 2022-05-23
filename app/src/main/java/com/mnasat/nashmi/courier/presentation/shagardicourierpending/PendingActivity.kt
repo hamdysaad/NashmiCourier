@@ -17,14 +17,11 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
-import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
-import com.mnasat.nashmi.courier.presentation.home.main.MainActivityViewModel
-import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
-import com.mnasat.nashmi.courier.presentation.MainActivity
-import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
 import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.CourierLoginAndSignupActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivityViewModel
 import com.mnasat.nashmi.courier.presentation.logout.LogoutDialog
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel

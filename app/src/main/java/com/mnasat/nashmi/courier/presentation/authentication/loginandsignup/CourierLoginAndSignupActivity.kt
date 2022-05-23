@@ -5,7 +5,7 @@ import android.content.Intent
 import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.presentation.authentication.AuthScreenName
 import base.shgardi.basestructure.presentation.authentication.LoginAndSignupActivity
-import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
 
 class CourierLoginAndSignupActivity : LoginAndSignupActivity() {

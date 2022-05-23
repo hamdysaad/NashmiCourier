@@ -12,7 +12,7 @@ import base.shgardi.basestructure.presentation.authentication.completeprofile.co
 import base.shgardi.basestructure.presentation.authentication.completeprofile.courier.CourierCompleteProfileViewModel
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityCourierUpdateProfileBinding
-import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map

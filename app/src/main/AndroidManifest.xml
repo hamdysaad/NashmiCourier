@@ -266,12 +266,6 @@
             android:exported="true" />
 
         <activity
-            android:name=".sms_login.StcChangePhoneActivity"
-            android:exported="true" />
-        <activity
-            android:name=".sms_login.VerifyChangePhoneActivity"
-            android:exported="true" />
-        <activity
             android:name=".clean.presentation.order_process.NewOrderProcessActivity"
             android:exported="true" />
         <activity
