@@ -56,5 +56,5 @@ val repoModule = module {
         return@factory WalletRepositoryImpl(get())
     }
 
-    single<CourierProfileRelatedRepository> { CourierProfileRelatedRepositoryImpl(get(),io()) }
+    single<CourierProfileRelatedRepository> { CourierProfileRelatedRepositoryImpl(get(), io()) }
 }

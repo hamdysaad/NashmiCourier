@@ -26,7 +26,7 @@ fun getCourierAppModule(appBase: AppBase): Module {
 
     return module {
 
-        single { Auth(get() , get()) }
+        single { Auth(get(), get()) }
 
         single { CourierSocket() }
 
@@ -53,7 +53,7 @@ fun getCourierAppModule(appBase: AppBase): Module {
         //EventLiveDataSingle
         single { EventLiveDataSingle.getInstance(get()) }
 
-        single { UpdateDriverLocationSingle(get(), get() , get()) } // UpdateDriverLocationSingle
+        single { UpdateDriverLocationSingle(get(), get(), get()) } // UpdateDriverLocationSingle
 
 
         //OrderProcess
