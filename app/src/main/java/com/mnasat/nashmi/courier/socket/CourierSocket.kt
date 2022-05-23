@@ -213,7 +213,7 @@ class CourierSocket @Inject constructor(): BaseSocket() {
     }
     private val methodsListeners = listOf(
         SocketMethodListener.RECEIVED_ORDER             to {receivedOrderCallback},
-        SocketMethodListener.STORE_PICKUP_CONFIRMATION  to {forceAssignedCallback},
+        SocketMethodListener.FORCE_ASSIGNED             to {forceAssignedCallback},
         SocketMethodListener.STORE_PICKUP_CONFIRMATION  to {storePickupConfirmationCallback},
         SocketMethodListener.StoreNotConfirmedPickup    to {StoreNotConfirmedPickupCallback},
         SocketMethodListener.ORDER_STATUS_UPDATED       to {orderStatusUpdatedCallback},

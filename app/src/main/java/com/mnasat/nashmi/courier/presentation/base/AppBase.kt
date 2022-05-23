@@ -21,7 +21,7 @@ import timber.log.Timber
 
 abstract class AppBase : App() {
 
-    private val socketInstance = CourierSocket()
+    private val socketInstance by inject<CourierSocket>()
 
     override fun generateFcmToken(context: Context, callback: (String?) -> Unit) =
         FCMManager.prepareFCMToken(callback = callback)

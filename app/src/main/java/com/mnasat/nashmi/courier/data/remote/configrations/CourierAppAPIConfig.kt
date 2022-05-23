@@ -19,7 +19,7 @@ open class CourierAppAPIConfig(
 
 
     override fun addOKHttpConfig(client: OkHttpClient.Builder) {
-        client.addInterceptor(limitApiInterceptor)
+//        client.addInterceptor(limitApiInterceptor)
         super.addOKHttpConfig(client)
     }
 

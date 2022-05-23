@@ -18,6 +18,7 @@ import com.mnasat.nashmi.courier.presentation.generalsocketlistener.CourierSuspe
 import com.mnasat.nashmi.courier.presentation.utiles.LogoutUtils
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
+import com.mnasat.nashmi.courier.socket.CourierSocket
 import org.koin.core.module.Module
 import org.koin.dsl.module
 
@@ -27,7 +28,7 @@ fun getCourierAppModule(appBase: AppBase): Module {
 
         single { Auth(get() , get()) }
 
-        single { appBase.getCourierSocketInstance() }
+        single { CourierSocket() }
 
         single { ApiServiceFactory.getService(CourierAppAPIConfig(get(), get(), get())) }
 

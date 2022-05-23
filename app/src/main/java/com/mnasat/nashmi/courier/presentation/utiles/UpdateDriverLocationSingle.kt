@@ -37,12 +37,14 @@ class UpdateDriverLocationSingle(
     private var canUpdateLocation = true
 
     init {
-        observerRunningShift()
-        auth.getOnAuthenticatedAbservable().observeForever {
-            if (it.isLoggedIn)
-                updateLocation()
-            else
-                stopUpdateLocation()
+        CoroutineScope(Dispatchers.Main).launch {
+            observerRunningShift()
+            auth.getOnAuthenticatedAbservable().observeForever {
+                if (it.accessToken.isNullOrEmpty().not())
+                    updateLocation()
+                else
+                    stopUpdateLocation()
+            }
         }
     }
 
@@ -94,6 +96,7 @@ class UpdateDriverLocationSingle(
     }
 
     fun blockForceAssign() {
+        Timber.e("blockForceAssign")
         requestParam.hasAssigningOrder = true
         invokeUpdateLocation()
         releaseForceAssign(GeneralConfig.instance?.oneToOneTimerAcceptance ?: 0)

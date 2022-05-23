@@ -11,9 +11,7 @@ class OrderCanceledUseCase @Inject constructor(socket: CourierSocket) : BaseSock
 
     override fun parseJsonToModel(it: Any?): String? {
        return  try {
-           val gson = Gson()
-           val jsonObject =  gson.fromJson(gson.toJson(it), JsonObject::class.java)
-           jsonObject?.get("orderId")?.asString
+          it?.toString()
        } catch (ex: Exception) {
            ex.printStackTrace()
            null
