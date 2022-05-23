@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.presentation.authentication.verifyemail
 import android.content.Context
 import android.os.Bundle
 import base.shgardi.basestructure.presentation.authentication.emailverification.VerifyEmailActivity
-import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 
 class CourierVerifyEmailActivity : VerifyEmailActivity() {
 

@@ -5,7 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
-import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 
 const val DRAW_OVER_OTHER_APP_PERMISSION = 123
 fun askForSystemOverlayPermission(activity: Activity) {

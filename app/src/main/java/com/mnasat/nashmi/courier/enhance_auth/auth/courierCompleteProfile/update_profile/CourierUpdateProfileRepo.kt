@@ -11,7 +11,7 @@ import base.shgardi.basestructure.data_layer.ContextProviders
 import base.shgardi.basestructure.data_layer.NetworkBoundResource
 import base.shgardi.basestructure.data_layer.Resource
 import com.mnasat.nashmi.courier.data.remote.ApiServices
-import com.mnasat.nashmi.courier.data.source.repositries.CourierCompleteProfileRepo
+import com.mnasat.nashmi.courier.data.repositories.repositries.CourierCompleteProfileRepo
 import com.mnasat.nashmi.courier.domain.models.requests.CourierCompleteProfileRequest
 import okhttp3.MultipartBody
 import okhttp3.RequestBody

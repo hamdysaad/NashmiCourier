@@ -13,6 +13,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.local.prefrences.UserSettingPrefs
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.CourierLoginAndSignupActivity
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.utiles.LogoutUtils
 import org.koin.android.ext.android.inject
 

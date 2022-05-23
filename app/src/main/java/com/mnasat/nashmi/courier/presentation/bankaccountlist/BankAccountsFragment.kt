@@ -10,7 +10,6 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -21,7 +20,6 @@ import base.shgardi.basestructure.data_layer.Status.LOADING
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.BankAccountsResponse
 import com.mnasat.nashmi.courier.domain.models.responses.BankItem
-import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.addbankaccount.BankAccountViewModel
 import com.mnasat.nashmi.courier.presentation.addbankaccount.CreateBankAccountActivity
 import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils

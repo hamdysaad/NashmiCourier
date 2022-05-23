@@ -17,7 +17,8 @@
     <string name="government">Region</string>
     <string name="city">City</string>
     <string name="zone">zone</string>
-    <string name="guaranteed_amount">Guarantee Amount</string>
+    <string name="guaranteed_amount">Guaranteed Amount</string>
+    <string name="guaranteed_amount_per_day">Guaranteed Amount Per Day</string>
     <string name="skip_now">Skip now</string>
     <string name="skip">Skip</string>
     <string name="need_open_location">need open your location to can see the nearst places from you</string>
@@ -148,6 +149,8 @@
     <string name="bill">Invoice</string>
     <string name="change_status_customer">You can change status only when arriving at the customer</string>
     <string name="signed_in_from_another_device">Signed in from another device</string>
+    <string name="order_assigned_to_another_driver">This order is assigned to another shqardi</string>
+    <string name="another_shagrdi_accepted_order">Another shgardi accept order</string>
     <string name="please_upload_invoice_image">You have to enter Invoice image</string>
     <string name="cash_requirements">Cash received from the customer</string>
     <string name="the_customer_have_promo_code">The customer have promo code</string>
@@ -540,6 +543,8 @@ Ask the customer to confirm receiving the order</string>
     <string name="terms_and_conditions_content_4">If the courier meets the below criteria, he can join the program:</string>
     <string name="achieved_word">Achieved</string>
     <string name="failed_word">Failed</string>
+    <string name="accepted_transfer">Accepted transfer</string>
+    <string name="pending_transfer">Transfer pending</string>
     <string name="sorry_you_not_meet_the_requirements">Sorry you do not meet the requirements</string>
     <string name="premium_program_done_content">Your application has already submitted and pending for support team action</string>
     <string name="minimum_hours">Minimum Hours</string>
@@ -567,6 +572,9 @@ Ask the customer to confirm receiving the order</string>
     <string name="start_day">Start Day</string>
     <string name="end_day">End Day</string>
     <string name="in_zone">In Zone</string>
+    <string name="online">online</string>
+    <string name="offline">offline</string>
+    <string name="out_of_zone">Out of Zone</string>
     <string name="warning_out_of_zone">Warning! Out of  Zone</string>
     <string name="active_2">Active</string>
     <string name="shift_info_content_1">The price for each shift hour is different.</string>
@@ -586,5 +594,10 @@ Ask the customer to confirm receiving the order</string>
     <string name="amount">Amount</string>
     <string name="shift">Shift</string>
     <string name="suspended_shift">Suspend</string>
+    <string name="u_are_out_of_order_pickup_range">You are out of the order pickup range</string>
+    <string name="orders_amount">Orders amount</string>
+    <string name="zone_percentage">Zone Percentage</string>
+    <string name="availability_percentage">Availability Percentage</string>
+    <string name="orders">orders</string>
 </resources>
 

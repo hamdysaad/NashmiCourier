@@ -13,7 +13,7 @@ import com.mnasat.nashmi.courier.presentation.models.CompensationItem
 import com.mnasat.nashmi.courier.presentation.models.OrderItem
 import com.mnasat.nashmi.courier.presentation.models.Policy
 import com.mnasat.nashmi.courier.presentation.models.Question
-import com.mnasat.nashmi.courier.data.source.repositries.CompensationRepo
+import com.mnasat.nashmi.courier.data.repositories.repositries.CompensationRepo
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch

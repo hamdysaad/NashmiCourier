@@ -8,7 +8,7 @@ import base.shgardi.basestructure.presentation.rate.OrderType
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.data.models.responses.HistoryOrderDetails
+import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history_details.HistoryOrderDetails
 import com.mnasat.nashmi.courier.data.repositories.orders.OrdersRepository
 import com.mnasat.nashmi.courier.presentation.invoiceorder.historyorderdetails.*
 import com.mnasat.nashmi.courier.presentation.models.ItemDetailsModel
@@ -21,6 +21,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.handleImageUrl
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import java.lang.reflect.Type
@@ -33,45 +34,58 @@ class GetHistoryOrderDetailsUseCase(
     private val dispatcher: CoroutineDispatcher = Dispatchers.IO
 ) {
 
-    suspend operator fun invoke(orderId: String): Flow<Resource<OrderUiState>> {
-        return ordersRepository.getHistoryOrderDetails(orderId).map {
-            it.map { order ->
-                with(order.order) {
+    suspend operator fun invoke(orderId: String) = flow {
+        val orderDetails = ordersRepository.getHistoryOrderDetails(orderId)
+        val uiStae =  orderDetails.map { data ->
+            data?.order?.let { order ->
+                with(order) {
                     OrderUiState(
                         orderId = id,
                         orderNumber = orderNumber,
-                        orderType = OrderType.Type.fromType(orderType) ?: OrderType.Type.FOOD,
-                        status = (OrderStateEnum.fromStatus(orderStatus)
-                            ?: OrderStateEnum.SUBMITTED).resId,
+                        orderType = base.shgardi.basestructure.presentation.rate.OrderType.Type.fromType(
+                            orderType
+                        ) ?: base.shgardi.basestructure.presentation.rate.OrderType.Type.FOOD,
+                        status = (com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum.fromStatus(
+                            orderStatus
+                        )
+                            ?: com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum.SUBMITTED).resId,
                         payment = mapPaymentType(paymentType),
-                        date = DateUtils.convertServerDateWithFormat(
+                        date = com.mnasat.nashmi.courier.presentation.utiles.DateUtils.convertServerDateWithFormat(
                             date,
-                            DateUtils.simpleDateFormat(DATE_WITH_DASHES_FORMAT)
+                            com.mnasat.nashmi.courier.presentation.utiles.DateUtils.simpleDateFormat(com.mnasat.nashmi.courier.presentation.utiles.DateUtils.DATE_WITH_DASHES_FORMAT)
                         ),
-                        time = DateUtils.convertServerDateWithFormat(
+                        time = com.mnasat.nashmi.courier.presentation.utiles.DateUtils.convertServerDateWithFormat(
                             date,
-                            DateUtils.simpleDateFormat(TIME_24_FORMAT)
+                            com.mnasat.nashmi.courier.presentation.utiles.DateUtils.simpleDateFormat(com.mnasat.nashmi.courier.presentation.utiles.DateUtils.TIME_24_FORMAT)
                         ),
-                        address = mapAddress(order),
+                        address = mapAddress(data),
                         invoice = InvoiceUiState(
-                            invoiceImage = invoiceImageURL?.let { url -> imageOrderingURL.plus(url) },
+                            invoiceImage = invoiceImageURL?.let { url ->
+                                base.shgardi.basestructure.image_url.imageOrderingURL.plus(
+                                    url
+                                )
+                            },
                             totalInvoice = finalTotal.roundToInt(),
                             orderPrice = price.roundToInt(),
                             deliveryFees = deliveryFee.roundToInt(),
                             tips = extraFee.roundToInt()
                         ),
-                        user = with(order.user) {
+                        user = with(data.user) {
                             UserUiState(
                                 id = id,
                                 name = fullName,
-                                image = profilePictureURL?.let { url -> imageIdentityURL.plus(url) },
+                                image = profilePictureURL?.let { url ->
+                                    base.shgardi.basestructure.image_url.imageIdentityURL.plus(
+                                        url
+                                    )
+                                },
                                 imageName = profilePictureURL,
-                                rate = order.orderRate?.orderUserRate?.toFloat() ?: 0F,
-                                isRated = order.orderRate?.orderUserRate != null
+                                rate = data.orderRate?.orderUserRate?.toFloat() ?: 0F,
+                                isRated = data.orderRate?.orderUserRate != null
                             )
                         },
-                        store = mapStore(order),
-                        products = with(order.order) {
+                        store = mapStore(data),
+                        products = with(data.order) {
                             items.map { item ->
                                 val details =
                                     item.itemDetail?.let { parseItemDetails(item.itemDetail) }
@@ -88,8 +102,9 @@ class GetHistoryOrderDetailsUseCase(
                     )
                 }
             }
-        }.flowOn(dispatcher)
-    }
+        }
+        emit(uiStae)
+    }.flowOn(dispatcher)
 
     private fun mapStore(order: HistoryOrderDetails): StoreUiState {
         val orderType = OrderType.Type.fromType(order.order.orderType) ?: OrderType.Type.FOOD

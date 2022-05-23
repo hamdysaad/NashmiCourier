@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.presentation.faq
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.mnasat.nashmi.courier.data.source.repositries.FAQRepository
+import com.mnasat.nashmi.courier.data.repositories.repositries.FAQRepository
 import com.mnasat.nashmi.courier.domain.models.responses.FaqResponse
 import com.mnasat.nashmi.courier.domain.models.responses.Question
 import com.mnasat.nashmi.courier.presentation.utiles.OBSERVALABL_INITIAL_VALUE

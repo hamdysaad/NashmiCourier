@@ -25,6 +25,13 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.CourierLoginAndSignupActivity
+import com.appizona.yehiahd.fastsave.FastSave
+import com.google.firebase.analytics.FirebaseAnalytics
+import com.google.firebase.auth.PhoneAuthProvider
+import com.google.firebase.remoteconfig.FirebaseRemoteConfig
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.generalwebview.WebViewActivity
 import com.mnasat.nashmi.courier.presentation.utiles.PermissionsUtils.checkCallPermissionInFragment
 import com.mnasat.nashmi.courier.presentation.utiles.PermissionsUtils.hasCallPermission

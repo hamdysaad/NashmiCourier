@@ -18,15 +18,13 @@ import base.shgardi.basestructure.data_layer.Status.*
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.BankAccountsResponse
 import com.mnasat.nashmi.courier.domain.models.responses.BankItem
-import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.addbankaccount.BankAccountViewModel
 import com.mnasat.nashmi.courier.presentation.addbankaccount.CreateBankAccountActivity
 import com.mnasat.nashmi.courier.presentation.bankaccountlist.BankAccountsAdapter
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
-import com.mnasat.nashmi.courier.presentation.utiles.BANK_ALAHLI_ID
 import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
-import kotlinx.android.synthetic.main.fragment_bank_accounts.*
 import kotlinx.android.synthetic.main.fragment_bank_accounts.btnAddAccount
 import kotlinx.android.synthetic.main.fragment_bank_accounts.emptyViewContainer
 import kotlinx.android.synthetic.main.fragment_bank_accounts.rvBankAccounts

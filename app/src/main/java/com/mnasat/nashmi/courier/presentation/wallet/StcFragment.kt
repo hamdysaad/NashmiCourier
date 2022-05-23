@@ -15,8 +15,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.addMyCustomTextChangedListener
 import com.mnasat.nashmi.courier.domain.models.requests.UserClaimRequest
 import com.mnasat.nashmi.courier.domain.models.responses.ClaimResponse
-import com.mnasat.nashmi.courier.presentation.MainActivity
-import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.dialog.CLAIM_FAILED
 import com.mnasat.nashmi.courier.presentation.dialog.CLAIM_SUCCESS
@@ -27,7 +26,7 @@ import com.mnasat.nashmi.courier.presentation.models.CommisionModel
 import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
-import kotlinx.android.synthetic.main.fragment_help.*
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_stc_transfer.*
 import kotlinx.android.synthetic.main.fragment_stc_transfer.view.*
 import kotlinx.coroutines.*
@@ -36,6 +35,7 @@ import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 
+@AndroidEntryPoint
 class StcFragment : BaseFragment() {
     var stc: ClaimResponse? = null
 
@@ -44,7 +44,6 @@ class StcFragment : BaseFragment() {
     val commisionViewModel by viewModels<ComisionViewModel>()
 
     val claimResponseDialog = ClaimResponseDialog()
-    val mainActivityViewModel by viewModel<MainActivityViewModel>()
     private val walletViewModel by viewModel<WalletViewModel>()
     private lateinit var rootview: View
     lateinit var request: UserClaimRequest

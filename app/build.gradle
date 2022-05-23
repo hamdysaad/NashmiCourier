@@ -6,6 +6,8 @@ apply plugin: 'com.google.gms.google-services'
 apply plugin: 'com.huawei.agconnect'
 apply plugin: 'com.google.firebase.crashlytics'
 apply plugin: "androidx.navigation.safeargs.kotlin"
+apply plugin: 'dagger.hilt.android.plugin'
+
 
 def QA = 0
 
@@ -90,7 +92,7 @@ dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
 
     //base
-    implementation 'com.github.Shgardi:ShgardiBase:57.03'
+    implementation 'com.github.Shgardi:ShgardiBase:v57.07'
 
     implementation 'androidx.appcompat:appcompat:1.4.1'
     implementation 'com.google.android.material:material:1.5.0'
@@ -296,6 +298,11 @@ dependencies {
     implementation "androidx.work:work-runtime-ktx:2.7.1"
     implementation 'androidx.core:core-splashscreen:1.0.0-beta02'
     implementation("ir.mahozad.android:pie-chart:0.7.0")
+
+    //hilt
+    implementation("com.google.dagger:hilt-android:2.38.1")
+    kapt("com.google.dagger:hilt-android-compiler:2.38.1")
+
 
 }
 

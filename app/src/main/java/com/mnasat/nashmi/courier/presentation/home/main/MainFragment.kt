@@ -26,14 +26,11 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.CustomTabLayoutBinding
 import com.mnasat.nashmi.courier.databinding.FragmentMainBinding
 import com.mnasat.nashmi.courier.databinding.MainToolbarBinding
-import com.mnasat.nashmi.courier.presentation.HomeViewModel
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseTitleToolbarFragment
 import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivity
-import com.mnasat.nashmi.courier.presentation.utiles.ARG_SPECIFIC_MAIN_TAB
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
-import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 
 

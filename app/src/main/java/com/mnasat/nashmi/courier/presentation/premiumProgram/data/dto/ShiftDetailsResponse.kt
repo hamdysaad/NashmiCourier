@@ -54,7 +54,11 @@ data class Day(
     @SerializedName("day")
     val day: String?,
     @SerializedName("isActive")
-    val isActive: Boolean?
+    val isActive: Boolean?,
+    @SerializedName("status")
+    val status: Int?,
+    @SerializedName("actualAmount")
+    val actualAmount: Double?,
 )
 
 fun Response.map(): ShiftDetailsUiState {
@@ -67,7 +71,9 @@ fun Response.map(): ShiftDetailsUiState {
         this.days?.map {
             DayUiState(
                 day = it?.day,
-                isActive = it?.isActive
+                isActive = it?.isActive,
+                status = it?.status,
+                actualAmount = it?.actualAmount
             )
         }
     model.endDate = this.endDate

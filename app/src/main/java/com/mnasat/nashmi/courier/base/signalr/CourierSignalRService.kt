@@ -21,15 +21,15 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
 import org.koin.core.KoinComponent
 import timber.log.Timber
+import javax.inject.Inject
 
-open class CourierSignalRService(val app : App?) : SignalRService(), KoinComponent {
+open class CourierSignalRService @Inject constructor(val app : App?) : SignalRService(), KoinComponent {
 
     override val tryCount: Int
         get() = 5
 
     var conntectingOpening = false
-    var onSocketErrorHandler: ((JsonObject) -> Unit)? = null
-    var soketError: JsonObject? = null
+
     val receivedOrder by lazy { MutableSharedFlow<OrderModel?>(0, extraBufferCapacity = 10) }
     val forceAssigned by lazy { MutableSharedFlow<OrderModel?>(0, extraBufferCapacity = 10) }
     val storePickupConfirmation by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
@@ -45,7 +45,6 @@ open class CourierSignalRService(val app : App?) : SignalRService(), KoinCompone
                 extraBufferCapacity = 10
         )
     }
-    val orderHitMap by lazy { PublishSubject.create<JsonObject?>() }
     val orderDecline by lazy { PublishSubject.create<JsonObject?>() }
     val isCourierSuspended by lazy { MutableSharedFlow<IsCourierSuspended?>(0, extraBufferCapacity = 10) }
     val orderDismissed by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
@@ -84,14 +83,12 @@ open class CourierSignalRService(val app : App?) : SignalRService(), KoinCompone
                 extraBufferCapacity = 10
         )
     }
-
     val userOrderPaymentTypeUpdated by lazy {
         MutableSharedFlow<JsonObject?>(
                 0,
                 extraBufferCapacity = 10
         )
     }
-
     val userOrderPaidConfirmation by lazy {
         MutableSharedFlow<JsonObject?>(
                 0,
@@ -175,7 +172,6 @@ open class CourierSignalRService(val app : App?) : SignalRService(), KoinCompone
 
     override fun invokeMethod(event: String, parameters: Any, onSuccess: () -> Unit, onError: (String?) -> Unit , count: Int) {
         Timber.e("invokeMethod event : $event")
-        Timber.e("invokeing... $count , Method $event parameter : ${Gson().toJson(parameters)}")
         isSoketError = false
         socketError = null
 

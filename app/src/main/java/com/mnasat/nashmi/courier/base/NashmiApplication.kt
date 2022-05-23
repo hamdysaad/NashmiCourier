@@ -19,10 +19,10 @@ import com.mnasat.nashmi.courier.data.local.prefrences.UserSettingPrefs
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager.subscribeMainTopic
 import com.mnasat.nashmi.courier.presentation.base.LifecycleApp
 import com.mnasat.nashmi.courier.presentation.utiles.CHANNEL_ID
+import dagger.hilt.android.HiltAndroidApp
 
-
+@HiltAndroidApp
 class NashmiApplication : LifecycleApp() {
-
 
     companion object {
          var instance: NashmiApplication? = null
@@ -52,8 +52,6 @@ class NashmiApplication : LifecycleApp() {
         subscribeMainTopic()
         integrateWithInterCome()
     }
-
-
 
     private fun integrateWithInterCome() {
 

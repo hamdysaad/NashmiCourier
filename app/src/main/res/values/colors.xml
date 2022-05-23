@@ -133,6 +133,8 @@
    <color name="orange_green_light">#565FC394</color>
     <color name="orange_green">#C15FC394</color>
     <color name="green">#BC067066</color>
+    <color name="manatee_bold">#999999</color>
+    <color name="ufo_green">#38c976</color>
     <color name="coral">#C1FD8087</color>
     <color name="light_coral">#57FD8087</color>
     <color name="seashell">#fff1ed</color>

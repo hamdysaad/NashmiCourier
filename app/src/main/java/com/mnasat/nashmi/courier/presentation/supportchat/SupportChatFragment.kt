@@ -410,7 +410,7 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
                 request.location!!.longitude = it.longitude
                 showDialogLoading()
                 socketViewModel.sendMessage(request)
-            }?.getLocation()
+            }?.getCurrentLocation()
         } catch (e: Exception) {
 
         }
