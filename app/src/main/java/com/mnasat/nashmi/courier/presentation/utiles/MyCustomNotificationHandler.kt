@@ -43,7 +43,7 @@ import org.koin.core.KoinComponent
 import org.koin.core.inject
 import timber.log.Timber
 
-class MyCustomNotificationHandler() : KoinComponent{
+class MyCustomNotificationHandler() : KoinComponent {
 
     private var withSound: Boolean = false
     internal var mNotificationId = 0
@@ -209,6 +209,7 @@ class MyCustomNotificationHandler() : KoinComponent{
             try {
                 doHandlerToast(context, context.getString(R.string.order_canceled_by_support))
                 orderCancelledBySystem(remoteMessage)
+                sendNotification(context, remoteMessage)
             } catch (e: Exception) {
                 e.printStackTrace()
             }
