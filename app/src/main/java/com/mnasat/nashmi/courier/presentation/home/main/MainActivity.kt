@@ -10,9 +10,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.view.View
-import android.widget.Button
 import android.widget.ImageView
-import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
@@ -22,7 +20,6 @@ import androidx.annotation.RequiresApi
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.observe
@@ -85,7 +82,7 @@ import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler.Companion.REFRESH_UNREAD_MESSAGES_COUNT_ACTION
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
-import com.mnasat.nashmi.courier.presentation.waitforreview.WaitingForReviewDialog
+import com.mnasat.nashmi.courier.presentation.waitforreview.WaitingForReviewDialogWrapper
 import dagger.hilt.android.AndroidEntryPoint
 import io.intercom.android.sdk.Intercom
 import io.intercom.android.sdk.UserAttributes
@@ -94,7 +91,6 @@ import kotlinx.coroutines.*
 import org.json.JSONObject
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
-import ru.nikartm.support.ImageBadgeView
 import timber.log.Timber
 import kotlin.coroutines.CoroutineContext
 
@@ -122,20 +118,13 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     lateinit var navOptions: NavOptions
     var language = ""
     private var callUs: String? = null
-    var isConnected: Boolean = false
-    var statusLiveDate = MutableLiveData<Boolean>()
     private var remoteConfig: FirebaseRemoteConfig? = null
     var ivProfilePicture: ImageView? = null
     var ClPPReviewed: ConstraintLayout? = null
-    var ivProfilePictureReviewed: ImageView? = null
     var rateDialog: RateDialog? = null
     private lateinit var connectivityReceiver: ConnectivityReceiver
     private lateinit var batteryReceiver: BatteryReceiver
-    var btnOpenIdentity: Button? = null
-    var tvUserName: TextView? = null
     var clChangeLang: ConstraintLayout? = null
-    var clNameHeader: ConstraintLayout? = null
-    var badge_update: ImageBadgeView? = null
 
     private var startForResult: ActivityResultLauncher<Intent>? = null
 
@@ -254,9 +243,8 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
     private fun dismissDialogs() {
         try {
-            WaitingForReviewDialog.dialog?.dismiss()
+            WaitingForReviewDialogWrapper.dismiss()
             ReviewSuccessDialog.dialog?.dismiss()
-            WaitingForReviewDialog.isShowingDismiss()
             ReviewSuccessDialog.isShowingDismiss()
         } catch (ex: Exception) {
             ex.printStackTrace()
@@ -379,7 +367,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         Handler(Looper.getMainLooper()).post {
             try {
                 dismissDialogs()
-                WaitingForReviewDialog.showDialog(this@MainActivity)
+                WaitingForReviewDialogWrapper.showDialog(this)
             } catch (ex: Exception) {
                 ex.printStackTrace()
             }
@@ -593,7 +581,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                 val isActivated = intent.getBooleanExtra("isActivated", false)
 
                 if (isActivated) {
-                    WaitingForReviewDialog.isShowingDismiss()
+                    WaitingForReviewDialogWrapper.dismiss()
                     if (ReviewSuccessDialog.dialog?.isShowing != true)
                         ReviewSuccessDialog.showDialog(
                             this@MainActivity, name = profilePref.getUserInfo().name,

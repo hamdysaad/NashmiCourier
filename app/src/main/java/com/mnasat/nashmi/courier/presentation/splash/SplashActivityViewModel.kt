@@ -97,7 +97,7 @@ class SplashActivityViewModel(
 
     private fun checkSession(mediatorLiveData: MediatorLiveData<PrepareAppResultAction>) {
 
-        if (authRepo.auth.getAuthData()?.accessToken.isNullOrEmpty()) {
+        if (authRepo.auth.getAuthData().accessToken.isNullOrEmpty()) {
             mediatorLiveData.postValue(PrepareAppLogoutAction)
             return
         }
@@ -127,8 +127,6 @@ class SplashActivityViewModel(
     }
 
     private fun checkUserActivation(mediatorLiveData: MediatorLiveData<PrepareAppResultAction>) {
-
-
         mediatorLiveData.addSource(authRepo.getUserActivationStatus()) {
             when (it.status) {
                 Status.LOADING -> {
