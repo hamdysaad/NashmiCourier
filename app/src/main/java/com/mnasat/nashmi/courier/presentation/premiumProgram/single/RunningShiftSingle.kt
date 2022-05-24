@@ -48,6 +48,9 @@ object RunningShiftSingle : KoinComponent {
     }
 
     private fun getZoneDetails() {
+        if (runningShiftLD.value == null)
+            return
+
         premiumProgramVM.getZoneDetails()
     }
 
