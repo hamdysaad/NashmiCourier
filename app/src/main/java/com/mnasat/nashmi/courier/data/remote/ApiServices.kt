@@ -2,10 +2,8 @@ package com.mnasat.nashmi.courier.data.remote
 
 import androidx.lifecycle.LiveData
 import base.shgardi.basestructure.base.authentication.login.UserType
-import base.shgardi.basestructure.data.service.response.BaseApiResponse
+import base.shgardi.basestructure.data.polygons.PolygonsResponse
 import base.shgardi.basestructure.data_layer.ApiResponse
-import base.shgardi.basestructure.polygons.PolygonsResponse
-import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history_details.HistoryOrderDetails
 import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history.OrderHistoryDTO
 import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history_details.OrderHistoryDetailsDTO
 import com.mnasat.nashmi.courier.domain.models.compensation.create.request.CreateCompensationRequest
@@ -317,6 +315,4 @@ interface ApiServices {
 
     @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getShiftDetailsForDate))
     fun getShiftDetailsForDateAsync(@QueryMap map: HashMap<String, Any>): Deferred<Response<GetShiftDetailsForDateResponse>>
-
-
 }

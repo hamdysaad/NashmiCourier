@@ -4,10 +4,9 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import base.shgardi.basestructure.data.polygons.PolygonsResponse
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.domain.usecaes.notifications.UnreadCountUseCase
-import base.shgardi.basestructure.polygons.Geometries
-import base.shgardi.basestructure.polygons.PolygonsResponse
 import com.mnasat.nashmi.courier.data.remote.APICallResult
 import com.mnasat.nashmi.courier.data.remote.toErrorMessage
 import com.mnasat.nashmi.courier.data.repositories.repositries.HomeRepo
@@ -25,13 +24,16 @@ class HomeViewModel(
 
     //api observers
 
-    val getPolygonsLiveData = MutableLiveData<List<Geometries>>()
+    val getPolygonsLiveData = MutableLiveData<List<PolygonsResponse.Geometries>>()
     val getGeneralConfigLiveData = MutableLiveData<GetGeneralConfigurationResponse>()
     val errorMessage = MutableLiveData<String>()
 
     private val _unreadNotificationsCount = MutableLiveData<NotificationsCountUiState>()
     val unreadNotificationsCount: LiveData<NotificationsCountUiState> = _unreadNotificationsCount
 
+    init {
+        loadUnreadNotificationsCount()
+    }
 
     fun getPolygonsGeometry() {
         viewModelScope.launch(Dispatchers.Main) {
@@ -40,7 +42,7 @@ class HomeViewModel(
                 is APICallResult.Success<*> -> {
                     val polygonsResponse = response.data as PolygonsResponse
                     polygonsResponse.response
-                    getPolygonsLiveData.postValue(polygonsResponse.response.geometries)
+                    getPolygonsLiveData.postValue(polygonsResponse.response?.geometries)
                 }
 
                 is APICallResult.Error<*> -> {
