@@ -273,15 +273,14 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
                 it.addView(inflateLayout(R.layout.layout_online_to_offline))
             }
 
-            delay(1300)
+            if (switchToOnlineJob != null)
+                delay(1300)
 
             binding.orderPanelCotainer.let {
                 it.removeAllViews()
                 it.addView(binding.orderPanelContent)
             }
         }
-
-
     }
 
     private fun showNotConnectedLayout() {
