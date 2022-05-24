@@ -6,7 +6,6 @@ import android.os.Bundle
 import android.view.View
 import base.shgardi.basestructure.data_layer.Status.*
 import base.shgardi.basestructure.huawei.map_handler.*
-import com.google.android.gms.maps.model.LatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentHeatMapBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
@@ -84,7 +83,9 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
                 map = iMyMap
                 map?.uiSettingsIsRotateGesturesEnabled = false
                 map?.uiSettingsIsCompassEnabled(false)
-                detectCurrentLocation()
+                detectCurrentLocation {
+                    getHeatMapAPI(it)
+                }
             }
         })
     }
@@ -204,7 +205,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
         }
     }
 
-    private fun detectCurrentLocation() {
+    private fun detectCurrentLocation(onSuccess: ((Location) -> Unit?)? =null) {
         getLocationBuilder()?.addOnLoading {
 //            showDialogLoading()
         }?.addOnDismissLoading {
@@ -218,7 +219,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
                     getText(R.string.you).toString(),
                     R.drawable.ic_shgardi_delivery
                 )
-                getHeatMapAPI(location)
+                onSuccess?.invoke(location)
                 animateCameraToMyLocation()
             }
         }?.getCurrentLocation()
