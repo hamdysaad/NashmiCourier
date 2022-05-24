@@ -88,6 +88,7 @@ class CourierSocket @Inject constructor(): BaseSocket() {
     var forceAssignedCallback: ((Any?) -> Unit)? = null
     var storePickupConfirmationCallback: ((Any?) -> Unit)? = null
     var StoreNotConfirmedPickupCallback: ((Any?) -> Unit)? = null
+    var orderRequestedCallback: ((Any?) -> Unit)? = null
     var orderStatusUpdatedCallback: ((Any?) -> Unit)? = null
     var orderHitMapCallback: ((Any?) -> Unit)? = null
     var orderDeclineCallback: ((Any?) -> Unit)? = null
@@ -213,9 +214,10 @@ class CourierSocket @Inject constructor(): BaseSocket() {
     }
     private val methodsListeners = listOf(
         SocketMethodListener.RECEIVED_ORDER             to {receivedOrderCallback},
-        SocketMethodListener.STORE_PICKUP_CONFIRMATION  to {forceAssignedCallback},
+        SocketMethodListener.FORCE_ASSIGNED             to {forceAssignedCallback},
         SocketMethodListener.STORE_PICKUP_CONFIRMATION  to {storePickupConfirmationCallback},
         SocketMethodListener.StoreNotConfirmedPickup    to {StoreNotConfirmedPickupCallback},
+        SocketMethodListener.OrderRequested             to {orderRequestedCallback},
         SocketMethodListener.ORDER_STATUS_UPDATED       to {orderStatusUpdatedCallback},
         SocketMethodListener.ORDERS_HIT_MAP             to {orderHitMapCallback},
         SocketMethodListener.ORDER_DECLINED             to {orderDeclineCallback},
@@ -246,6 +248,11 @@ class CourierSocket @Inject constructor(): BaseSocket() {
         val methods = super.getMethodsListeners()
         methods.addAll(methodsListeners.map { it.first.method to it.second })
         return methods
+    }
+
+
+    override fun enableTryConnection(): Boolean {
+        return false
     }
 
 

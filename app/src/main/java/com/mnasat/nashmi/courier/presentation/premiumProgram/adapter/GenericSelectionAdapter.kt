@@ -5,10 +5,11 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.presentation.premiumProgram.to12Hour
 import kotlinx.android.synthetic.main.item_final_regions.view.*
 
 
-class GenericSelectionAdapter(
+open class GenericSelectionAdapter(
     var items: List<ItemSelection> = listOf(),
     var mCallback: ((ItemSelection) -> Unit)? = null
 ) :
@@ -33,10 +34,13 @@ class GenericSelectionAdapter(
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = items[position]
-        holder.itemView.tvRegionName.text = item.name
+        holder.itemView.tvRegionName.text = getItemName(item)
         holder.itemView.setOnClickListener {
             mCallback?.invoke(item)
         }
     }
+
+    open fun getItemName(item: ItemSelection) = item.name
+
 
 }

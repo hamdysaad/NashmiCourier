@@ -11,7 +11,7 @@ import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
 import com.mnasat.nashmi.courier.presentation.listeners.OnOrderListener
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.DATE_WITH_DASHES_AND_TIME_24_FORMAT
+import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.DATE_WITH_DASHES_AND_TIME_12_FORMAT
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.simpleDateFormat
 
 class DataOrderHistoryItemUiState(private val item: OrderHistoryApiModel?) :
@@ -53,7 +53,7 @@ class DataOrderHistoryItemUiState(private val item: OrderHistoryApiModel?) :
         item?.createdAt?.let {
             DateUtils.convertServerDateWithFormat(
                 it,
-                simpleDateFormat(DATE_WITH_DASHES_AND_TIME_24_FORMAT)
+                simpleDateFormat(DATE_WITH_DASHES_AND_TIME_12_FORMAT)
             )
         } ?: ""
 

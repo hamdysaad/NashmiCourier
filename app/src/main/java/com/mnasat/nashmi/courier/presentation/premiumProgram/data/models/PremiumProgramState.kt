@@ -6,6 +6,7 @@ import android.view.View
 import androidx.core.content.ContextCompat
 import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.presentation.premiumProgram.to12Hour
 
 class PremiumProgramState {
     var government: BaseRegion? = null
@@ -26,11 +27,11 @@ class PremiumProgramState {
     }
 
     fun getFromShiftTitle(context: Context): String {
-        return fromShift?.timeFrom ?: context.getString(R.string.from)
+        return fromShift?.timeFrom?.to12Hour() ?: context.getString(R.string.from)
     }
 
     fun getToShiftTitle(context: Context): String {
-        return toShift?.timeTo ?: context.getString(R.string.to)
+        return toShift?.timeTo?.to12Hour() ?: context.getString(R.string.to)
     }
 
     fun getZoneName(context: Context): String {
@@ -70,7 +71,7 @@ class PremiumProgramState {
             .plus(context.getString(R.string.currency_unit))
     }
 
-    fun getNumberOfDaysTxt(context: Context):String{
+    fun getNumberOfDaysTxt(context: Context): String {
         return String.format(
             context.getString(R.string.number_of_days_info),
             numberOfDays

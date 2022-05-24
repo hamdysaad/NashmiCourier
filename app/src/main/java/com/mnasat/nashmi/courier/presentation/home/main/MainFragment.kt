@@ -82,11 +82,6 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
         setUpTabsWithViewPager2()
     }
 
-    override fun onStart() {
-        super.onStart()
-        homeViewModel.loadUnreadNotificationsCount()
-    }
-
     private fun setUpTabsWithViewPager2() {
         binding.viewPagerMain.isUserInputEnabled = false
         val adapter = MainViewPagerAdapter(childFragmentManager, lifecycle)
@@ -310,13 +305,11 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
         get() = R.layout.fragment_main
 
     override fun initUI(savedInstanceState: Bundle?) {
-        instance = this
     }
 
     companion object {
-        private var instance: MainFragment? = null
         fun getInstance(): MainFragment? {
-            return instance
+            return MainFragment()
         }
     }
 }
