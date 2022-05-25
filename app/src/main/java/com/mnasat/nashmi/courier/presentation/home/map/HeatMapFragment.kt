@@ -22,10 +22,8 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
 
     private var ordersPoints = mutableMapOf<String, ShgardiLatLng>()
     private var map: IShgardiMap? = null
-    private var currentLatLng: ShgardiLatLng? = null
     private var polygon: Any? = null
-
-    val orderDetailsViewModel by sharedViewModel<MapOrderDetailsViewModel>()
+    private val vm by sharedViewModel<MapOrderDetailsViewModel>()
 
     override val layoutRes: Int
         get() = R.layout.fragment_heat_map
@@ -53,7 +51,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
         if (!isAdded) return
 
         val inPolygon = PolygonFactory.getPolygonInstance(context)
-            .containsLocation(currentLatLng ?: return, polygon.getPoints(), false)
+            .containsLocation(vm.currentLatLng ?: return, polygon.getPoints(), false)
         try {
 
             this.polygon = PolygonFactory.getPolygonInstance(requireContext())
@@ -75,7 +73,8 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
     }
 
     private fun initMap() {
-        val mapFragment = childFragmentManager.findFragmentById(R.id.fragmentMapHomeFragment) as? ShgardiMapFragment
+        val mapFragment =
+            childFragmentManager.findFragmentById(R.id.fragmentMapHomeFragment) as? ShgardiMapFragment
         mapFragment?.getMapAsync(object : ShgardiOnMapReadyCallback {
             override fun onMapReady(iMyMap: IShgardiMap) {
                 if (isAdded.not()) return
@@ -93,8 +92,8 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
         try {
             map?.animateCamera(
                 ShgardiLatLng(
-                    currentLatLng?.latitude!!,
-                    currentLatLng?.longitude!!
+                    vm.currentLatLng?.latitude!!,
+                    vm.currentLatLng?.longitude!!
                 ), 13f
             )
         } catch (e: Exception) {
@@ -148,7 +147,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
 
         }
 
-        orderDetailsViewModel.getHeatMapLiveData.observe(viewLifecycleOwner) { nearestHeatPoints ->
+        vm.getHeatMapLiveData.observe(viewLifecycleOwner) { nearestHeatPoints ->
             when (nearestHeatPoints.status) {
                 LOADING -> {
                 }
@@ -157,7 +156,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
                     hideDialogLoading()
                     ordersPoints = nearestHeatPoints.data!!
                     addMarker(
-                        currentLatLng,
+                        vm.currentLatLng,
                         getText(R.string.you).toString(),
                         R.drawable.ic_shgardi_delivery
                     )
@@ -176,7 +175,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
             }
         }
 
-        orderDetailsViewModel.addedToHeatMapLiveData.observe(viewLifecycleOwner) { heatMapPoint ->
+        vm.addedToHeatMapLiveData.observe(viewLifecycleOwner) { heatMapPoint ->
             addPointToHeatMap(heatMapPoint)
         }
 
@@ -204,17 +203,17 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
         }
     }
 
-    private fun detectCurrentLocation(onSuccess: ((Location) -> Unit?)? =null) {
+    private fun detectCurrentLocation(onSuccess: ((Location) -> Unit?)? = null) {
         getLocationBuilder()?.addOnLoading {
 //            showDialogLoading()
         }?.addOnDismissLoading {
 //            hideDialogLoading()
         }?.addOnSuccess { location ->
             location?.let {
-                currentLatLng = ShgardiLatLng(it.latitude, it.longitude)
+                vm.currentLatLng = ShgardiLatLng(it.latitude, it.longitude)
                 updateMap()
                 addMarker(
-                    currentLatLng,
+                    vm.currentLatLng,
                     getText(R.string.you).toString(),
                     R.drawable.ic_shgardi_delivery
                 )
@@ -226,7 +225,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
 
     private fun getHeatMapAPI(location: Location) {
         Timber.e("getHeatMapAPI , loction = $location")
-        orderDetailsViewModel.getHeatPoint(location.latitude, location.longitude)
+        vm.getHeatPoint(location.latitude, location.longitude)
     }
 
 
