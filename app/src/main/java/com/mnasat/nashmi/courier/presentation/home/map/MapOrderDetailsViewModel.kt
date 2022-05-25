@@ -22,7 +22,6 @@ class MapOrderDetailsViewModel(
     private val courierSignalRService: CourierSocket,
 ) : ViewModel() {
 
-    var currentLatLng: ShgardiLatLng? = null
     var orderModel: OrderModel? = null
     val getHeatMapLiveData = MutableLiveData<Resource<MutableMap<String, ShgardiLatLng>>>()
     val errorMessage = MutableLiveData<String>()

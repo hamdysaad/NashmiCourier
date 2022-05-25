@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.utiles
 
 import android.content.Context
 import android.location.Location
+import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.app_base.AppBaseActivity
 import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
 import base.shgardi.basestructure.base.BasePreferenceStorage
@@ -28,13 +29,15 @@ class UpdateDriverLocationSingle(
     private var updateLcationDelay: Int = updateLocationDelayDefault
     private var requestParam = SendDriverLocationModel()
     private var callback: ((Location?) -> Unit)? = null
-
     private var orderId: String? = getString("orderId", null)
     private fun getOrderId(): String? = orderId
     private var lastLocation: Location? = null
     private val rangeWithOrder = 20 //M
     private val rangeWithoutOrder = 500 //M
     private var canUpdateLocation = true
+
+    var lastLocationLD = MutableLiveData<Location?>()
+
 
     init {
         CoroutineScope(Dispatchers.Main).launch {
@@ -77,8 +80,8 @@ class UpdateDriverLocationSingle(
                     updateLocation(count + 1)
                 }
             while (true) {
-                delay(updateLcationDelay * 1000L)
                 locationBuilder?.getCurrentLocation()
+                delay(updateLcationDelay * 1000L)
             }
         }
     }
@@ -133,6 +136,7 @@ class UpdateDriverLocationSingle(
             socketService.invoke(UPDATE_DRIVER_LOCATION, requestParam)
             callback?.invoke(location)
             lastLocation = location
+            lastLocationLD.postValue(lastLocation)
         }
     }
 
