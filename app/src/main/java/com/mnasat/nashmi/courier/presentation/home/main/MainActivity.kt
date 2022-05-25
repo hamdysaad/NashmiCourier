@@ -459,8 +459,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             }
             //For testing if it true
 //            it.response.compensationFeature = true
-
-
         })
         //polygon points
         homeViewModel.getPolygonsGeometry()
