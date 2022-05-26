@@ -313,6 +313,4 @@ interface ApiServices {
 
     @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getShiftDetailsForDate))
     fun getShiftDetailsForDateAsync(@QueryMap map: HashMap<String, Any>): Deferred<Response<GetShiftDetailsForDateResponse>>
-
-
 }

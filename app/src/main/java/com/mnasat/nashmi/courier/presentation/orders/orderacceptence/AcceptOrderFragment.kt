@@ -22,6 +22,7 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentAcceptOrderBinding
 import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
+import com.mnasat.nashmi.courier.presentation.assigning.AssigningSound
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.disableacceptorder.DisallowedToAcceptOrderDialog
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
@@ -153,16 +154,13 @@ open class AcceptOrderFragment : BaseFragment() {
                 )
             }
         }
-        orderDetailsViewModel.orderedRemovedFromQueue.observe(viewLifecycleOwner) {
 
-            if (it == orderDetailsViewModel.orderDetails?.id) {
-                doToast(
-                    requireContext(),
-                    getText(R.string.order_assigned_to_another_driver).toString(),
-                    Toast.LENGTH_SHORT
-                )
-                dismissOrderView()
-            }
+        orderDetailsViewModel.orderedRemovedFromQueue.observe(viewLifecycleOwner) {
+            onOrderRemovedFromQueue(it)
+        }
+
+        orderDetailsViewModel.orderDismissed.observe(viewLifecycleOwner) {
+            onOrderRemovedFromQueue(it)
         }
 
 
@@ -211,6 +209,18 @@ open class AcceptOrderFragment : BaseFragment() {
         }
 
         orderDetailsViewModel.orderAcceptedLiveData.observe(viewLifecycleOwner, acceptObserver)
+    }
+
+    private fun onOrderRemovedFromQueue(it: String?) {
+        if (it != orderDetailsViewModel.orderDetails?.id)
+            return
+        AssigningSound.stop(it)
+        doToast(
+            requireContext(),
+            getText(R.string.order_assigned_to_another_driver).toString(),
+            Toast.LENGTH_SHORT
+        )
+        dismissOrderView()
     }
 
     private fun refreshOrderPanel() {

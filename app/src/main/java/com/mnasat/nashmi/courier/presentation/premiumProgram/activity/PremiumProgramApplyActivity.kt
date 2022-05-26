@@ -155,13 +155,13 @@ class PremiumProgramApplyActivity :
     }
 
     override fun onFromSelected(shiftStr: String) {
-        uiState.fromShift = uiState.guaranteeShifts.first { it.timeFrom == shiftStr }
+        uiState.fromShift = uiState.guaranteeShifts.firstOrNull { it.timeFrom == shiftStr }
         uiState.clearShiftTo()
         updateUI()
     }
 
     override fun onToSelected(shiftStr: String) {
-        uiState.toShift = uiState.guaranteeShifts.first { it.timeTo == shiftStr }
+        uiState.toShift = uiState.guaranteeShifts.firstOrNull { it.timeTo == shiftStr }
         updateUI()
         callCalculationAPI()
     }

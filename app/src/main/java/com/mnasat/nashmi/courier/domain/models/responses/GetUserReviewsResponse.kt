@@ -39,7 +39,12 @@ class GetUserReviewsResponse : AppBaseResponse() {
         fun getDriverLogo() = imageIdentityURL.plus(driverImage)
 
         fun getTimeAndDateString(): String? {
-            return DateUtils.extractDateAndTime(orderTime, "hh:mm a  d/M/yyyy")
+            return orderTime?.let {
+                DateUtils.convertServerDateWithFormat(
+                    it,
+                    DateUtils.simpleDateFormat(DateUtils.DATE_WITH_DASHES_AND_TIME_12_FORMAT)
+                )
+            }
         }
 
         fun getComment() :String =

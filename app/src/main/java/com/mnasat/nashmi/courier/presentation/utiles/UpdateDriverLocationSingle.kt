@@ -121,11 +121,10 @@ class UpdateDriverLocationSingle(
 
         CoroutineScope(Dispatchers.IO).launch {
             requestParam.orderId = getOrderId()
-            location?.let {
-                requestParam.location = LocationLatLng(location.latitude, location.longitude)
-            }
+            location ?: return@launch
+            requestParam.location = LocationLatLng(location.latitude, location.longitude)
             RunningShiftSingle.polygonLD.value?.let { polygon ->
-                location?.toShgardiLatLng()?.let { currentLocation ->
+                location.toShgardiLatLng()?.let { currentLocation ->
                     requestParam.isInBoundingGeofencing = PolygonFactory.getPolygonInstance(context)
                         .containsLocation(currentLocation, polygon.getPoints(), false)
                 }
