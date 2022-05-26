@@ -6,8 +6,6 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.premiumProgram.to12Hour
-import kotlinx.android.synthetic.main.item_final_regions.view.*
 
 
 open class GenericSelectionAdapter(
