@@ -9,7 +9,6 @@ import androidx.lifecycle.observe
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.Timber
 import base.shgardi.basestructure.utils.ToastUtils
 import com.google.android.material.bottomsheet.BottomSheetDialog
@@ -20,6 +19,7 @@ import com.mnasat.nashmi.courier.AppStoreUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentSettingsBinding
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
+import com.mnasat.nashmi.courier.presentation.authentication.CompleteProfilePrefs
 import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.CourierLoginAndSignupActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment
 import com.mnasat.nashmi.courier.presentation.changelanguage.ChangeLanguageDialog

@@ -56,7 +56,6 @@ val viewModelModule = module {
     viewModel { SettingViewModel(get()) }
     viewModel { PendingActivityViewModel(get()) }
     viewModel { SplashActivityViewModel(get(), get(), get(), get()) }
-    viewModel { FinalChangePhoneViewModel(get(), get()) }
     viewModel { NewOrderProcessViewModel(get(), get(), get(), get(), get(), get(), get(), get()) }
     viewModel { RateViewModel(get()) }
     viewModel { RewardViewModel(get(), get(), get()) }
