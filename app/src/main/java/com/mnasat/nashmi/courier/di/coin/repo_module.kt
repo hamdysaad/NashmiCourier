@@ -14,7 +14,6 @@ import com.mnasat.nashmi.courier.data.repositories.profile.CourierProfileRelated
 import com.mnasat.nashmi.courier.data.repositories.repositries.*
 import com.mnasat.nashmi.courier.data.repositries.FinanceDataRepository
 import com.mnasat.nashmi.courier.domain.finance.wallet.repository.WalletRepository
-import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.CourierUpdateProfileRepo
 import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.PremiumProgramRepo
 import org.koin.dsl.module
 
@@ -35,8 +34,6 @@ val repoModule = module {
     single { SplashScreenRepository() }
     single { OrderRepo(get(), get(), get()) }
     single { InvoiceOrderRepo(get(), get()) }
-    single { CourierCompleteProfileRepo(get(), get(), get(), get(), get(), get()) }
-    single { CourierUpdateProfileRepo(get(), get(), get(), get(), get(), get()) }
     single<com.mnasat.nashmi.courier.clean.domain.repositories.OrderProcessRepo> {
         OrderProcessRepoImpl(
             get(),

@@ -28,7 +28,6 @@ import com.mnasat.nashmi.courier.presentation.suggestcomplain.SuggestAndComplain
 import com.mnasat.nashmi.courier.presentation.supportchat.SupportSocketViewModel
 import com.mnasat.nashmi.courier.presentation.supportchatlist.SupportChatSessionsViewModel
 import com.mnasat.nashmi.courier.presentation.wallet.WalletViewModel
-import com.mnasat.nashmi.courier.sms_login.final_change_phone.FinalChangePhoneViewModel
 import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.dsl.module
 
