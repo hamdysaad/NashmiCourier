@@ -77,7 +77,8 @@ fun String.to12Hour(): String {
         val minutes = it.last()
 
         return when (hour) {
-            in 0..11 -> "$this AM"
+            0 -> "12:${minutes} AM"
+            in 1..11 -> "$this AM"
             12 -> "${hour}:${minutes} PM"
             in 13..23 -> "${hour?.minus(12)}:${minutes} PM"
             else -> ""
