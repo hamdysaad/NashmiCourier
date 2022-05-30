@@ -20,8 +20,6 @@ import org.koin.dsl.module
 
 val repoModule = module {
 
-    factory { ChatDataRepositry(get(), get()) }
-    factory<ChatRepository> { ChatDataRepositry(get(), get()) }
     single { MainFragmentRepo() }
     single { OrderProcessRepo() }
     single { FAQRepository() }
