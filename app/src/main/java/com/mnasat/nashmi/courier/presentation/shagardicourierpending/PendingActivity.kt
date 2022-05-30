@@ -96,7 +96,7 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
                 startActivity(Intent(this, NoInternetConnection::class.java))
         }
 
-        this.settingViewModel.logoutLiveData.observe(this, {
+        this.settingViewModel.logoutLiveData.observe(this) {
             hideDialogLoading()
             when (it.status) {
                 Status.LOADING -> showDialogLoading()
@@ -109,7 +109,7 @@ class PendingActivity : BaseActivity(), View.OnClickListener {
                     it.message ?: getString(R.string.anErrorOccured)
                 )
             }
-        })
+        }
 
         btnLogout.setOnClickListener(this)
         btnIntercom.setOnClickListener(this)
