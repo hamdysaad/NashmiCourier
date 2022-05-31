@@ -63,7 +63,6 @@ import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
 import com.mnasat.nashmi.courier.presentation.dialog.IdentityDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.ReviewSuccessDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.UpdateProfileDialog
-import com.mnasat.nashmi.courier.presentation.home.map.MapOrderDetailsViewModel
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelFragment
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelViewModel
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
@@ -109,7 +108,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     val homeViewModel by viewModel<HomeViewModel>()
     private val runningOrderVM by viewModel<RunningOrderViewModel>()
     private val orderPanelVM by viewModel<OrderPanelViewModel>()
-    val mapOrderDetailsViewModel by viewModels<MapOrderDetailsViewModel>()
     private val settingViewModel: SettingViewModel by viewModel()
     lateinit var navController: NavController
     val profilePref by inject<ProfilePref>()
@@ -311,7 +309,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
                 Timber.e("getCurrentLocation onSuccess : ${currentLatLng.toString()}")
 
-                mapOrderDetailsViewModel.currentLocation.postValue(currentLatLng)
                 orderPanelVM.currentLocation.postValue(currentLatLng)
 
                 if (profilePref.newUserWaitForReview == true) {

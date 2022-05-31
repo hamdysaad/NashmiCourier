@@ -62,7 +62,6 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
     //change lang
     private val settingViewModel: SettingViewModel by viewModel()
     private val homeViewModel: HomeViewModel by sharedViewModel()
-    val walletVM by sharedViewModel<WalletVM>()
 
     //premium shifts
     private val premiumProgramVM: PremiumProgramVM by viewModel()
@@ -85,74 +84,6 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         addObservers()
         setReviewsConfigurations()
         initDonationVisibility()
-        observeWalletValueUpdate()
-    }
-
-    private fun observeWalletValueUpdate() {
-
-        walletVM.onWalletValueRes.observe(viewLifecycleOwner) {
-            hideDialogLoading()
-            when (it.status) {
-                Status.LOADING -> {}//showDialogLoading()
-                Status.SUCCESS -> {
-                    val walletValue = it.data?.response?.balance?.toDouble() ?: 0.0
-                    binding.flFrag.tvSideWallet.text =
-                        getString(R.string.wallet).plus(" ( ").plus(walletValue).plus(" ")
-                            .plus(getString(R.string.sar)).plus(" )")
-                }
-
-                else -> showErrorMsgDialog(
-                    it.message
-                        ?: context?.getString(R.string.anErrorOccured)
-                )
-
-            }
-
-        }
-    }
-
-    private fun updateWallet() {
-        walletVM.updateWalletValue()
-    }
-
-    private fun registerBroadcastUpdateWallet(b: Boolean = true) {
-
-        if (!b) {
-            context?.let {
-                LocalBroadcastManager.getInstance(it).unregisterReceiver(mFCMWalletUpdated)
-            }
-            return
-        }
-
-        context?.let {
-            LocalBroadcastManager.getInstance(it)
-                .registerReceiver(
-                    mFCMWalletUpdated, IntentFilter(NotificationType.PAYMENT)
-                )
-        }
-
-    }
-
-    override fun onPause() {
-        super.onPause()
-
-        registerBroadcastUpdateWallet(true)
-    }
-
-    override fun onResume() {
-        super.onResume()
-        try {
-            registerBroadcastUpdateWallet()
-            updateWallet()
-        } catch (ex: java.lang.Exception) {
-            ex.printStackTrace()
-        }
-    }
-
-    private val mFCMWalletUpdated = object : BroadcastReceiver() {
-        override fun onReceive(context: Context, intent: Intent) {
-            updateWallet()
-        }
     }
 
     private fun initDonationVisibility() {

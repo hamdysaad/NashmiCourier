@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.lifecycle.observe
+import androidx.core.view.isVisible
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
@@ -173,9 +174,13 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
 
 
     private fun onLogoutClick() {
+        showDialogLoading()
         runningOrderViewModel.getRunningOrders()
         runningOrderViewModel.runningOrdersLiveData.observe(viewLifecycleOwner) {
             hideDialogLoading()
+            it ?: return@observe
+            if(it.status != Status.LOADING)
+                runningOrderViewModel.runningOrdersLiveData.value = null
             when (it.status) {
                 Status.LOADING -> showDialogLoading()
                 Status.SUCCESS -> {
@@ -201,7 +206,6 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
     private fun logout() {
         settingViewModel.logout()
         settingViewModel.logoutLiveData.observe(viewLifecycleOwner) {
-
             when (it.status) {
 
                 Status.LOADING -> showDialogLoading()
