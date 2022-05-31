@@ -125,10 +125,11 @@
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="-6dp"
                                     android:lines="1"
+                                    android:text="..."
                                     android:textColor="@color/outer_space"
                                     android:textSize="20sp"
                                     tools:ignore="HardcodedText"
-                                    tools:text="2.5" />
+                                    tools:text="..." />
 
                                 <TextView
                                     android:layout_width="wrap_content"

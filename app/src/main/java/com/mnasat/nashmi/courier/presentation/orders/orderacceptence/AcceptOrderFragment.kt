@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.orders.orderacceptence
 
 import android.annotation.SuppressLint
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -51,6 +52,7 @@ open class AcceptOrderFragment : BaseFragment() {
     private var sheetBehavior: BottomSheetBehavior<*>? = null
     protected var orderId: String? = null
     private val socketService by inject<SocketService>()
+    private val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -66,6 +68,7 @@ open class AcceptOrderFragment : BaseFragment() {
 
 
     private fun getCourierCurrentLocation() {
+
         getLocationBuilder()?.addOnError {
             dismissOrderView()
         }?.addOnSuccess { location ->
@@ -306,7 +309,15 @@ open class AcceptOrderFragment : BaseFragment() {
             hidePickUpDistance()
         }
 
-        tvAddressDistance?.text = orderModel.getFromCourierToStoreDistanceFormat(currentLatLng)
+
+        tvAddressDistance?.text =
+            orderModel.getFromCourierToStoreDistanceFormat(currentLatLng)
+
+        updateDriverLocationSingle.lastLocationLD.observe(this) {
+            tvAddressDistance?.text =
+                orderModel.getFromCourierToStoreDistanceFormat(it?.toShgardiLatLng())
+        }
+
         tvProductsCount?.text =
             ((orderModel.items?.size ?: 0) + (orderModel.extraItems?.size ?: 0)).toString()
                 .plus(" ").plus(getText(R.string.items).toString())
