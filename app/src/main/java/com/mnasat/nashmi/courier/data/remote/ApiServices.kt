@@ -54,10 +54,6 @@ interface ApiServices {
     @POST(ApiUrlsConstants.LOGOUT)
     fun logoutAsync(): Deferred<BaseResponse<Void>>
 
-    @GET(ApiUrlsConstants.USER_ACTIVATION_STATUS)
-    fun getDriverActivationStateAsync(): Deferred<BaseResponse<LoginResponse>>
-
-
     @POST(ApiUrlsConstants.COMPLAINS)
     fun complainsAsync(@Body complainsRequest: ComplainsRequest): Deferred<Response<GetComplainsResponse>>
 

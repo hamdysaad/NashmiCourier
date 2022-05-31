@@ -30,9 +30,9 @@ fun getCourierAppModule(appBase: AppBase): Module {
 
         single { CourierSocket() }
 
-        single { ApiServiceFactory.getService(CourierAppAPIConfig(get(), get(), get())) }
+        single { ApiServiceFactory.getService(CourierAppAPIConfig(get(), get())) }
 
-        single { ApiServiceFactory.getService(FinanceAPIConfig(get(), get(), get())) }
+        single { ApiServiceFactory.getService(FinanceAPIConfig(get(), get())) }
 
         single { SupportCourierSignalRService.getInstance(get()) }
 

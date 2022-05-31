@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.data.remote.di
 
 import base.shgardi.basestructure.App
+import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
 import base.shgardi.basestructure.app_base.data.UnAuthorizeIntercepter
 import base.shgardi.basestructure.data_layer.ApiServiceFactory
 import com.mnasat.nashmi.courier.data.remote.ApiServices
@@ -31,9 +32,9 @@ object ApiDiModule  {
 
     @Provides
     @Singleton
-    fun baseAsyncApiService(app : App, limitApiInterceptor: LimitApiInterceptor, unAuthorizeInterceptor : UnAuthorizeIntercepter
+    fun baseAsyncApiService(app : App, authenticate: ShgardiAuthenticate
     ) : ApiServices {
-        return ApiServiceFactory.getService(CourierAppAPIConfig(app , limitApiInterceptor, unAuthorizeInterceptor))
+        return ApiServiceFactory.getService(CourierAppAPIConfig(app , authenticate))
     }
 
 }
