@@ -628,6 +628,7 @@
     <string name="zone_percentage">نسبه التواجد فى القطاع</string>
     <string name="availability_percentage">نسبة التواجد متاح</string>
     <string name="orders">الطلبات</string>
+    <string name="cant_get_location">لا يمكن الحصول على موقعك ، يرجى تفعيل موقعك</string>
 
 
 </resources>
