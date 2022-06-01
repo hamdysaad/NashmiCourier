@@ -22,7 +22,6 @@ import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.observe
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
@@ -32,14 +31,15 @@ import base.shgardi.basestructure.base.authentication.completeProfile.User
 import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.data_layer.Status.ERROR
 import base.shgardi.basestructure.data_layer.Status.LOADING
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.domain.entities.OtherSideLocation
+import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.presentation.rate.RateOrderBottomSheetFragment
 import base.shgardi.basestructure.utils.PolygonUtils
 import base.shgardi.basestructure.wallet.WalletVM
-import com.google.android.gms.maps.model.LatLng
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.NashmiApplication
@@ -134,9 +134,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
         user = profilePref.getUserInfo()
         setContentView(R.layout.courier_activity_main)
-
         navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
-
         loadInitialAPI()
         checkIfUserActivated()
         //intercom
@@ -300,44 +298,51 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
 
     private fun checkIfUserActivated() {
-
         Timber.e("checkIfUserActivated")
 
+        updateDriverLocationSingle.lastLocationLD.observe(this) {
+            if (it.status == ERROR || it.data == null) {
+                showErrorMsgDialog(getString(R.string.need_open_location))
+            }
+        }
 
-        getLocationBuilder()
-            ?.addOnSuccess { currentLatLng ->
+        lifecycleScope.launch {
+            if (profilePref.newUserWaitForReview == true) {
+                showWaitingForReviewDialog()
+                orderPanelVM.statusLiveDate.postValue(Resource.success(false))
+                return@launch
+            }
 
-                Timber.e("getCurrentLocation onSuccess : ${currentLatLng.toString()}")
-
-                orderPanelVM.currentLocation.postValue(currentLatLng)
-
-                if (profilePref.newUserWaitForReview == true) {
-                    showWaitingForReviewDialog()
-                    orderPanelVM.statusLiveDate.postValue(Resource.success(false))
-                    return@addOnSuccess
-                }
-
-                orderPanelVM.getDriverStatusLD().observe(this) {
-
+            getCurrentLocation{ location ->
+                orderPanelVM.getDriverStatusLD().observe(this@MainActivity) {
                     orderPanelVM.statusLiveDate.postValue(it)
-
                     if (it.status != LOADING && it.data == false && profilePref.getUserInfo().isActivated == true && profilePref.newUserWaitForReview == false) {
-
                         orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
                             isOnline = it.data
-                            latitude = currentLatLng?.latitude
-                            longitude = currentLatLng?.longitude
+                            latitude = location.latitude
+                            longitude = location.longitude
                         })
                     }
                 }
-
-                fetchOrderQueue()
-            }?.getLocation()
-
+            }
+        }
 
         if (profilePref.oldUserNeedUpdate == false && profilePref.newUserWaitForReview == false && !CompleteProfilePrefs.getStatus().isSeen) {
             showReviewSuccess()
         }
+    }
+
+    fun getCurrentLocation(function: (ShgardiLatLng) -> Unit) {
+        val lastLocation = updateDriverLocationSingle.getLastLocation()
+        if(lastLocation!= null) {
+            function(lastLocation)
+            return
+        }
+        getLocationBuilder()
+            ?.addOnSuccess {
+                updateDriverLocationSingle.setLocationLocation(it)
+                it?.toShgardiLatLng()?.let { it1 -> function(it1) }
+            }?.getLocation()
     }
 
     private fun showReviewSuccess() {
@@ -374,19 +379,10 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     }
 
     fun fetchOrderQueue(filter: Int = OrdersFilter.NEARBY) {
-
         Timber.e("fetchOrderQueue")
-
-        getLocationBuilder()
-            ?.addOnSuccess {
-                Timber.e("fetchOrderQueue addOnSuccess")
-                if (it == null) {
-                    doToast(this, getString(R.string.need_open_location))
-                }
-                orderPanelVM.currentLocaton = it
-                val latLng = it.let { it?.latitude?.let { it1 -> LatLng(it1, it.longitude) } }
-                orderPanelVM.getOrderQueue(latLng, filter)
-            }?.getLocation()
+        getCurrentLocation {
+            orderPanelVM.getOrderQueue(it, filter)
+        }
     }
 
     private fun addObserve() {
@@ -405,7 +401,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                 return@Observer
             Toast.makeText(this, getString(R.string.thank_you_for_rating), Toast.LENGTH_SHORT)
                 .show()
-
         })
 
         mainActivityViewModel.isSuspended.observe(this, Observer { isCourierSuspended ->
@@ -479,7 +474,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     }
 
     private fun observeWalletValue() {
-
         walletVM.onWalletValueRes.observe(this, Observer {
             Timber.d("TestingWalletValue main %s", it.data?.response?.balance ?: "0")
             walletValue = it.data?.response?.balance?.toDouble()?.toFloat2DigitString() ?: "0.0"
@@ -763,7 +757,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     }
 
     fun navigateToMapOrderDetailsFragment(orderId: String, integrationDeliveryFee: Double?) {
-//        navController?.popBackStack()
         if (this::navController.isInitialized) {
             navController.navigate(R.id.acceptOrder, Bundle().apply {
                 putString(ORDER_ID_LIST_QUEUE, orderId)

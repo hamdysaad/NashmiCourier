@@ -39,8 +39,8 @@ class OrderRepo(
 
         val map = LinkedHashMap<String, Any>()
 
-        map["Location.Latitude"] = request.latLng?.latitude ?: 0.0
-        map["Location.Longitude"] = request.latLng?.longitude ?: 0.0
+        map["Location.Latitude"] = request.shgardiLatLng?.latitude ?: 0.0
+        map["Location.Longitude"] = request.shgardiLatLng?.longitude ?: 0.0
         map["HighestPrice"] = (request.filter == OrdersFilter.HIGHEST_PRICE)
 
         object : CourierBasicNetworkBoundResource<MutableList<OrderModel?>?, OrderQueueResponse?>(

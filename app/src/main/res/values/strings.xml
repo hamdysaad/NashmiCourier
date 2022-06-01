@@ -600,5 +600,6 @@ Ask the customer to confirm receiving the order</string>
     <string name="zone_percentage">Zone Percentage</string>
     <string name="availability_percentage">Availability Percentage</string>
     <string name="orders">orders</string>
+    <string name="cant_get_location">Can\'t get your location, please enable your location</string>
 </resources>
 
