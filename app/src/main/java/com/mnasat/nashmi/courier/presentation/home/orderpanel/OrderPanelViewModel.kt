@@ -1,9 +1,8 @@
 package com.mnasat.nashmi.courier.presentation.home.orderpanel
 
-import android.location.Location
 import androidx.lifecycle.*
 import base.shgardi.basestructure.data_layer.Resource
-import com.google.android.gms.maps.model.LatLng
+import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.mnasat.nashmi.courier.data.remote.APICallResult
 import com.mnasat.nashmi.courier.data.remote.toErrorMessage
 import com.mnasat.nashmi.courier.data.repositories.repositries.MainFragmentRepo
@@ -24,20 +23,16 @@ class OrderPanelViewModel(
     val courierSignalRService: CourierSocket
 ) : ViewModel() {
 
-    val currentLocation = MutableLiveData<Location?>()
     val errorMessage = MutableLiveData<String>()
     var statusLiveDate = MutableLiveData<Resource<Boolean?>>()
-    var currentLocaton: Location? = null
     val orderedCanceledSocket = courierSignalRService.orderedCanceled.asLiveData()
     val orderedUpdatedSocket = courierSignalRService.orderStatusUpdated.asLiveData()
 
 
     val removeOrderFromListQueueSocket =
         Transformations.map(courierSignalRService.removeOrderFromListQueue.asLiveData()) { orderId ->
-
             Timber.e("removeOrderFromListQueueSocket $orderId")
             orderId ?: return@map null
-
             orderQueueRes.value?.data?.forEach {
                 if (it?.id == orderId) {
                     orderQueueRes.value?.data?.remove(it)
@@ -67,8 +62,7 @@ class OrderPanelViewModel(
     }
 
 
-    val orderQueueReqLD = MutableLiveData<OrderQueueRequest>()
-
+    private val orderQueueReqLD = MutableLiveData<OrderQueueRequest>()
     val orderQueueRes = Transformations.switchMap(orderQueueReqLD) {
         orderRepo.getOrderQueue(it)
     }
@@ -109,14 +103,9 @@ class OrderPanelViewModel(
     }
 
     fun getDriverStatusLD(): MutableLiveData<Resource<Boolean?>> {
-
         val statusLiveDate = MutableLiveData<Resource<Boolean?>>()
-
-
-        viewModelScope.launch(Dispatchers.Main) {
-
+        viewModelScope.launch {
             statusLiveDate.postValue(Resource.loading(null))
-
             when (val response = repo.getDriverStatus()) {
                 is APICallResult.Success<*> -> {
                     val driverStatusResponse = response.data as GetDriverStatusResponse
@@ -137,17 +126,11 @@ class OrderPanelViewModel(
     }
 
 
-    fun getOrderQueue(latLng: LatLng?, filter: Int = OrdersFilter.NEARBY) {
-        currentLocaton = Location("").apply {
-            latitude = latLng?.latitude ?: 0.0
-            longitude = latLng?.longitude ?: 0.0
-        }
-
-
+    fun getOrderQueue(latLng: ShgardiLatLng?, filter: Int = OrdersFilter.NEARBY) {
         orderQueueReqLD.value = OrderQueueRequest(latLng, filter)
-
-
     }
+
+    fun getCurrentLocation() = orderQueueReqLD.value?.shgardiLatLng
 
     fun refresh() {
 

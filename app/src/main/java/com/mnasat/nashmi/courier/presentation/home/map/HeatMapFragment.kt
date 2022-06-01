@@ -145,8 +145,9 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
         updateDriverLocationSingle.lastLocationLD.observe(viewLifecycleOwner) {
             it ?: return@observe
             if (currentLatLng == null) {
-                currentLatLng = it.toShgardiLatLng()
-                vm.getHeatPoint(it.latitude, it.longitude)
+                currentLatLng = it.data?.toShgardiLatLng()
+                val currentLatLng = currentLatLng ?: return@observe
+                vm.getHeatPoint(currentLatLng.latitude, currentLatLng.longitude)
                 detectCurrentLocation()
             }
         }

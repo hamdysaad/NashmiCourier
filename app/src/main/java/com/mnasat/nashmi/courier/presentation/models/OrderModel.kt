@@ -174,24 +174,17 @@ open class OrderModel(
         return String.format(Locale.ENGLISH, "%.1f", distanceTimesR)
     }
 
-    fun getFromCourierToStoreDistanceFormat(currentLocaion: ShgardiLatLng?): CharSequence? {
-
-        currentLocaion ?: return "0.0"
-
+    fun getFromCourierToStoreDistanceFormat(currentLocaion: ShgardiLatLng): CharSequence? {
         val distance = calcDistanceBetweenTwoLocations(
             pickupLocation?.latitude,
             pickupLocation?.longitude,
             currentLocaion.latitude,
             currentLocaion.longitude
         )
-
-
         return String.format(Locale.ENGLISH, "%.1f", distance.times(1.7))
     }
 
-    fun getFromCourierToClientDistanceFormat(currentLocaion: ShgardiLatLng?): CharSequence? {
-        currentLocaion ?: return "0.0"
-
+    fun getFromCourierToClientDistanceFormat(currentLocaion: ShgardiLatLng): CharSequence? {
         val distance = calcDistanceBetweenTwoLocations(
             dropOffLocation?.latitude,
             dropOffLocation?.longitude,
