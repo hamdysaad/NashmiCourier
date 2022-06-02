@@ -24,6 +24,7 @@ import kotlinx.android.synthetic.main.activity_cancel_order.btn_cancel_dialog_re
 import kotlinx.android.synthetic.main.activity_cancel_order.rv_reasons_cancel_order
 import kotlinx.coroutines.flow.collectLatest
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import timber.log.Timber
 
 class CancellationOrderActivity : CourierAppBaseActivity<ActivityCancelOrderBinding>() {
 
@@ -69,7 +70,7 @@ class CancellationOrderActivity : CourierAppBaseActivity<ActivityCancelOrderBind
 
 
     private fun addObserve() {
-        orderProcessViewModel.cancelOrderReasonLiveData.observe(this, {
+        orderProcessViewModel.cancelOrderReasonLiveData.observe(this) {
             when (it.status) {
                 Status.SUCCESS -> {
                     reasons = it.data!!
@@ -78,7 +79,7 @@ class CancellationOrderActivity : CourierAppBaseActivity<ActivityCancelOrderBind
                 Status.ERROR -> {
                 }
             }
-        })
+        }
 
     }
 
@@ -87,6 +88,9 @@ class CancellationOrderActivity : CourierAppBaseActivity<ActivityCancelOrderBind
         lifecycleScope.launchWhenStarted {
 
             orderProcessViewModel.channel.collectLatest { event ->
+
+                Timber.e("event $event")
+
                 when (event) {
                     NewOrderProcessViewModel.OrderProcessEvent.OrderFinished -> {
                         finish()

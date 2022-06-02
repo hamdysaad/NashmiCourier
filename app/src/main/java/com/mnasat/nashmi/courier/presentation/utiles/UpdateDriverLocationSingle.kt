@@ -29,7 +29,7 @@ class UpdateDriverLocationSingle(
     private var getCurrentLocationResourceJob: Job? = null
     private var activity: AppBaseActivity<*>? = null
     private var updateLocationJob: Job? = null
-    private val updateLocationDelayDefault = 15
+    private val updateLocationDelayDefault = 150
     private var updateLcationDelay: Int = updateLocationDelayDefault
     private var requestParam = SendDriverLocationModel()
     private var callback: ((Location?) -> Unit)? = null

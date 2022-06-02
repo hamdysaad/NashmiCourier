@@ -41,13 +41,13 @@ class MainFragmentViewModel(
     }
 
     private fun listenSocketError() {
-        socket.socketErrorHandler.asLiveData().observeForever {
+       /* socket.socketErrorHandler.asLiveData().observeForever {
             socketErrorLiveData.postValue(it?.getMessage())
         }
 
         socketErrorListenerUseCase.subscribe{
             socket.socketErrorHandler.tryEmit(it)
-        }
+        }*/
     }
 
     fun isDriverActive() {

@@ -50,7 +50,7 @@ class OrderProcessRepoImpl(
         CoroutineScope(Dispatchers.IO).launch {
             callback?.invoke(Resource.loading(null))
             socketService.invoke(DRIVER_CANCEL_ORDER, it)
-            callback?.invoke(Resource.success(null))
+            callback?.invoke(Resource.success(true))
         }
     }
 

@@ -391,10 +391,14 @@ open class AcceptOrderFragment : BaseFragment() {
 
     open fun acceptOrder() {
         (requireActivity() as? AppBaseActivity<*>)?.let {
-            orderDetailsViewModel.orderDetails?.inPickupRange(it) { inRange ->
+            showDialogLoading()
+            val orderDetails = orderDetailsViewModel.orderDetails
+            orderDetails ?: hideDialogLoading()
+            orderDetails?.inPickupRange(it) { inRange ->
                 if (inRange) {
                     orderDetailsViewModel.onAcceptOrder()
                 } else {
+                    hideDialogLoading()
                     ToastUtils.showErrorToast(
                         requireActivity(),
                         getString(R.string.u_are_out_of_order_pickup_range)
