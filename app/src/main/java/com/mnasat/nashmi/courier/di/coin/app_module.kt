@@ -26,13 +26,13 @@ fun getCourierAppModule(appBase: AppBase): Module {
 
     return module {
 
-        single { Auth(get() , get()) }
+        single { Auth(get(), get()) }
 
         single { CourierSocket() }
 
-        single { ApiServiceFactory.getService(CourierAppAPIConfig(get(), get(), get())) }
+        single { ApiServiceFactory.getService(CourierAppAPIConfig(get(), get())) }
 
-        single { ApiServiceFactory.getService(FinanceAPIConfig(get(), get(), get())) }
+        single { ApiServiceFactory.getService(FinanceAPIConfig(get(), get())) }
 
         single { SupportCourierSignalRService.getInstance(get()) }
 
@@ -53,7 +53,7 @@ fun getCourierAppModule(appBase: AppBase): Module {
         //EventLiveDataSingle
         single { EventLiveDataSingle.getInstance(get()) }
 
-        single { UpdateDriverLocationSingle(get(), get() , get()) } // UpdateDriverLocationSingle
+        single { UpdateDriverLocationSingle(get(), get(), get()) } // UpdateDriverLocationSingle
 
 
         //OrderProcess

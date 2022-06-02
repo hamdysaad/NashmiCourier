@@ -5,6 +5,6 @@ interface CourierProfileInterface {
     fun onEditPhoneNumberClicked()
     fun onEditPasswordClicked()
     fun onEditDocumentClicked()
-    fun onEditEmailClicked(isEmailConfirmed: Boolean)
+    fun onEditEmailClicked()
 
 }

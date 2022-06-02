@@ -27,7 +27,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.HIGHEST_PRICE
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.NEARBY
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
-import com.mnasat.nashmi.courier.presentation.waitforreview.WaitingForReviewDialog
+import com.mnasat.nashmi.courier.presentation.waitforreview.WaitingForReviewDialogWrapper
 import com.mnasat.nashmi.courier.ui.multiple.other.setActiveAndDimmedViewBackgroundDrawable
 import kotlinx.android.synthetic.main.fragment_order_panel.*
 import kotlinx.coroutines.Job
@@ -103,7 +103,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
         binding.toggleSwitch.setOnToggledListener { _, isOn ->
             if (profilePref.getUserInfo().isActivated == false) {
-                WaitingForReviewDialog.showDialog(requireActivity())
+                WaitingForReviewDialogWrapper.showDialog(requireActivity())
                 lifecycleScope.launch {
                     delay(1000)
                     binding.toggleSwitch.isOn = false

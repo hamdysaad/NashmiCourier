@@ -22,25 +22,4 @@ class PendingActivityViewModel(val splashRepo: SplashScreenRepository) : ViewMod
 
     var driverActivateResponse = MutableLiveData<Resource<LoginResponse>>()
 
-
-    fun getDriverActivationState() {
-        driverActivateResponse.postValue(Resource(status = Status.LOADING))
-        viewModelScope.launch(Dispatchers.IO) {
-
-            try {
-                val activateStatuesResponse = splashRepo.getDriverActivationStateAsync().await()
-                if (activateStatuesResponse.status.equals(STATUS_SUCCESS, true))
-                    driverActivateResponse.postValue(
-                        Resource(
-                            status = Status.SUCCESS,
-                            data = activateStatuesResponse.response
-                        )
-                    )
-            }catch (ex : Exception){
-                ex.printStackTrace()
-            }
-        }
-    }
-
-
 }

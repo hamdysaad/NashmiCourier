@@ -10,9 +10,7 @@
     android:orientation="vertical"
     android:textDirection="locale">
 
-    <include
-        android:id="@+id/appToolbar"
-        layout="@layout/suggest_complain_toolbar" />
+    <include layout="@layout/suggest_complain_toolbar" />
 
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -117,7 +115,6 @@
                 app:layout_constraintTop_toBottomOf="@+id/complainAndSuggestContainer">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
-                    android:id="@+id/complainsContainer"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
@@ -184,7 +181,6 @@
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
                     <TextView
-                        android:id="@+id/tvOrderIdError"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:paddingStart="20dp"

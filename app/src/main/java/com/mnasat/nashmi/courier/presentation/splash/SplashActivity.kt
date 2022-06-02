@@ -8,16 +8,14 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import base.shgardi.basestructure.base.BaseActivity
 import base.shgardi.basestructure.base.FlavorType
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.presentation.authentication.AuthScreenName
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivitySplashBinding
-import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
-import com.mnasat.nashmi.courier.presentation.authentications.CourierCreatePasswordActivity
-import com.mnasat.nashmi.courier.presentation.authentications.forgetpassword.CourierForgetPasswordActivity
-import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
-import com.mnasat.nashmi.courier.presentation.completeprofile.NewestCourierCompleteProfileActivity
+import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.CourierLoginAndSignupActivity
 import com.mnasat.nashmi.courier.presentation.forceupdate.ForceUpdateActivity
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
 import com.mnasat.nashmi.courier.presentation.utiles.isInternetConnected
 import com.mnasat.nashmi.courier.presentation.utiles.orderId
@@ -35,7 +33,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     }
 
     private fun getConfigThenPrepareApp() {
-
         viewModel.getGeneralConfig().observe(this) {
             when (it.status) {
                 Status.LOADING -> {
@@ -93,7 +90,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     }
 
     private fun openResetPassword() {
-        CourierForgetPasswordActivity.start(this)
+        CourierLoginAndSignupActivity.start(this, AuthScreenName.ResetPassword)
         finish()
     }
 
@@ -103,14 +100,12 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     }
 
     private fun logout(it: PrepareAppLogoutAction) {
-//        showSuccessMsgDialog("logout")
-        CourierLoginWithPhoneActivity.start(this)
+        CourierLoginAndSignupActivity.start(this, AuthScreenName.VerifyAccount)
         finish()
     }
 
     private fun openCreatePasswordActivity(it: PrepareAppCreatePasswordAction) {
-
-        startActivity(Intent(this@SplashActivity, CourierCreatePasswordActivity::class.java))
+        CourierLoginAndSignupActivity.start(this, AuthScreenName.CreatePassword)
         finish()
     }
 
@@ -126,7 +121,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     }
 
     private fun openCompleteProfileActivity(it: PrepareAppCompleteProfileAction) {
-        NewestCourierCompleteProfileActivity.start(this, it.mobile)
+        CourierLoginAndSignupActivity.start(this, AuthScreenName.CreateProfile)
         finish()
     }
 

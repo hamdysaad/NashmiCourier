@@ -56,7 +56,6 @@
         </androidx.cardview.widget.CardView>
 
         <androidx.cardview.widget.CardView
-            android:id="@+id/cardUploadOtherImage2"
             android:layout_width="80dp"
             android:layout_height="80dp"
             android:layout_margin="20dp"
@@ -83,7 +82,6 @@
         </androidx.cardview.widget.CardView>
 
         <androidx.cardview.widget.CardView
-            android:id="@+id/cardUploadOtherImage3"
             android:layout_width="80dp"
             android:layout_height="80dp"
             android:layout_margin="20dp"

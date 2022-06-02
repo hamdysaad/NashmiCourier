@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.tutorial
 
 
-import android.content.Intent
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
@@ -12,7 +11,7 @@ import com.appizona.yehiahd.fastsave.FastSave
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
+import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.CourierLoginAndSignupActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.utiles.ARG_SETTING_TUTORIAL
 import com.mnasat.nashmi.courier.presentation.utiles.DISPLAYED
@@ -30,8 +29,8 @@ class TutorialFragment : BaseFragment() {
 
     var rootView: View? = null
     override fun onCreateView(
-            inflater: LayoutInflater, container: ViewGroup?,
-            savedInstanceState: Bundle?
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
     ): View? {
 
         rootView = inflater.inflate(R.layout.fragment_tutorial, container, false)
@@ -97,7 +96,8 @@ class TutorialFragment : BaseFragment() {
             e.printStackTrace()
         }
 
-        btn_star_tutorial.text = if (tutorialType == ARG_SETTING_TUTORIAL) getString(R.string.exit) else getString(R.string.start_now)
+        btn_star_tutorial.text =
+            if (tutorialType == ARG_SETTING_TUTORIAL) getString(R.string.exit) else getString(R.string.start_now)
 
 
         btn_star_tutorial.setOnClickListener {
@@ -113,7 +113,7 @@ class TutorialFragment : BaseFragment() {
         if (tutorialType == ARG_SETTING_TUTORIAL) {
             activity?.finish()
         } else {
-            startActivity(Intent(context, CourierLoginWithPhoneActivity::class.java))
+            CourierLoginAndSignupActivity.start(requireContext())
             activity?.finish()
         }
 
@@ -132,31 +132,31 @@ class TutorialFragment : BaseFragment() {
 
         // prepare data
         val scr1 = PaperOnboardingPage(
-                getString(R.string.tutorial_header_1),
-                getString(R.string.tutorial_body_1),
-                Color.parseColor("#faaf3b"),
-                R.drawable.s_11,
-                R.drawable.s_12
+            getString(R.string.tutorial_header_1),
+            getString(R.string.tutorial_body_1),
+            Color.parseColor("#faaf3b"),
+            R.drawable.s_11,
+            R.drawable.s_12
         )
 
         val scr2 = PaperOnboardingPage(
-                getString(R.string.tutorial_header_2), getString(R.string.tutorial_body_2),
-                Color.parseColor(colorString), R.drawable.group_649, R.drawable.money
+            getString(R.string.tutorial_header_2), getString(R.string.tutorial_body_2),
+            Color.parseColor(colorString), R.drawable.group_649, R.drawable.money
         )
 
         val scr3 = PaperOnboardingPage(
-                getString(R.string.tutorial_header_3), getString(R.string.tutorial_body_3),
-                Color.parseColor("#faaf3b"), R.drawable.s_3, R.drawable.group_624
+            getString(R.string.tutorial_header_3), getString(R.string.tutorial_body_3),
+            Color.parseColor("#faaf3b"), R.drawable.s_3, R.drawable.group_624
         )
 
         val scr4 = PaperOnboardingPage(
-                getString(R.string.tutorial_header_4), getString(R.string.tutorial_body_4),
-                Color.parseColor(colorString), R.drawable.group_637, R.drawable._45944
+            getString(R.string.tutorial_header_4), getString(R.string.tutorial_body_4),
+            Color.parseColor(colorString), R.drawable.group_637, R.drawable._45944
         )
 
         val scr5 = PaperOnboardingPage(
-                getString(R.string.tutorial_header_5), getString(R.string.tutorial_body_5),
-                Color.parseColor("#faaf3b"), R.drawable.s_5, R.drawable.group_626
+            getString(R.string.tutorial_header_5), getString(R.string.tutorial_body_5),
+            Color.parseColor("#faaf3b"), R.drawable.s_5, R.drawable.group_626
         )
 
         val elements = ArrayList<PaperOnboardingPage>()

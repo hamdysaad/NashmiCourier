@@ -17,8 +17,6 @@ import com.mnasat.nashmi.courier.domain.models.requests.*
 import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.presentation.models.FinalOrderDet
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.*
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.GuaranteeConfigurationResponse
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.GetGovernmentResponse
 import kotlinx.coroutines.Deferred
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
@@ -55,10 +53,6 @@ interface ApiServices {
 
     @POST(ApiUrlsConstants.LOGOUT)
     fun logoutAsync(): Deferred<BaseResponse<Void>>
-
-    @GET(ApiUrlsConstants.USER_ACTIVATION_STATUS)
-    fun getDriverActivationStateAsync(): Deferred<BaseResponse<LoginResponse>>
-
 
     @POST(ApiUrlsConstants.COMPLAINS)
     fun complainsAsync(@Body complainsRequest: ComplainsRequest): Deferred<Response<GetComplainsResponse>>

@@ -46,10 +46,13 @@ class MainRewardFragment : CourierAppBaseAFragment<MainRewardItemBinding>() {
         binding.mainContainer.rc_segment.adapter = segmentRewardAdapter
 //        // check popup
         if (courierRewardItemUiState.showAchievedRewardPopup == true) {
+
             RewardCompleteDialog.showDialog(requireContext(), courierRewardItemUiState)
+            courierRewardItemUiState.showAchievedRewardPopup = false
         }
         if (courierRewardItemUiState.showNewRewardPopup == true) {
             RewardFoundDialog.showDialog(requireContext(), courierRewardItemUiState)
+            courierRewardItemUiState.showNewRewardPopup = false
         }
     }
 

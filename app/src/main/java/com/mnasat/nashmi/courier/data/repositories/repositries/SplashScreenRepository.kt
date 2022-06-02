@@ -25,10 +25,4 @@ class SplashScreenRepository : KoinComponent {
             return repository
         }
 
-
-
-     fun getDriverActivationStateAsync() : Deferred<BaseResponse<LoginResponse>> {
-        return  ApiManager().networkInterface.getDriverActivationStateAsync()
-    }
-
 }

@@ -1,19 +1,18 @@
 package com.mnasat.nashmi.courier.presentation.courierprofile
 
 
-import android.content.Intent
 import android.os.Bundle
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentPersonalProfileNewBinding
-import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
-import com.mnasat.nashmi.courier.presentation.authentications.ChangePasswordActivity
-import com.mnasat.nashmi.courier.presentation.authentications.verifyemail.CourierVerifyEmailActivity
+import com.mnasat.nashmi.courier.presentation.authentication.changepassword.CourierChangePasswordActivity
+import com.mnasat.nashmi.courier.presentation.authentication.changephonenumber.CourierChangePhoneNumberActivity
+import com.mnasat.nashmi.courier.presentation.authentication.verifyemail.CourierVerifyEmailActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.utiles.setAppViewDirection
-import com.mnasat.nashmi.courier.sms_login.final_change_phone.FinalChangePhoneActivity
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.distinctUntilChangedBy
@@ -41,24 +40,23 @@ class CourierProfileFragment : CourierBaseBackFragment<FragmentPersonalProfileNe
     }
 
     override fun onEditPhoneNumberClicked() {
-        startActivity(Intent(requireActivity(), FinalChangePhoneActivity::class.java))
+        CourierChangePhoneNumberActivity.start(requireContext())
     }
 
     override fun onEditPasswordClicked() {
-        startActivity(Intent(requireActivity(), ChangePasswordActivity::class.java))
+        CourierChangePasswordActivity.start(requireContext())
     }
 
     override fun onEditDocumentClicked() {
         MainActivity.instance?.navController?.navigate(R.id.editDocumentsFragment)
     }
 
-    override fun onEditEmailClicked(isEmailConfirmed: Boolean) {
-        if (!isEmailConfirmed)
-            CourierVerifyEmailActivity.start(
-                context = requireContext(),
-                openHomeWhenClose = false,
-                openOnEnterConfirmEmailScreen = true
-            )
+    override fun onEditEmailClicked() {
+        CourierVerifyEmailActivity.start(
+            context = requireContext(),
+            openHomeWhenClose = false,
+            openOnEnterConfirmEmailScreen = true
+        )
     }
 
     private fun observeUiState() {

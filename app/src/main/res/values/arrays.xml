@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string-array name="home_tab_item">
-        <item>@string/orders_panel</item>
-        <item>@string/running_order</item>
-        <item>@string/map</item>
-    </string-array>
-</resources>

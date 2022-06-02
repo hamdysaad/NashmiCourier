@@ -10,7 +10,6 @@
     app:layout_constraintTop_toTopOf="parent">
 
     <ImageView
-        android:id="@+id/imageView14"
         android:layout_width="0dp"
         android:layout_height="match_parent"
         android:visibility="gone"

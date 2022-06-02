@@ -2,18 +2,13 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
     <string name="location_determined_later">سوف يتم تحديد الموقع مع العميل بعد قبولك للطلب من خلال الاتصال او ارسال الموقع</string>
-    <string name="ask_user_for_location">تواصل مع العميل لتحديد موقع تسليم الطلب</string>
     <string name="location_determined_later_merchant">سوف يتم تحديث بيانات العميل وسعر التوصيل عند الوصول الي المتجر</string>
 
-    <string name="you_have_running_order">لا يمكن اتمام العملية لان لديك طلب حالي</string>
-    <string name="langauge_code">ar</string>
     <string name="change_langauge">English</string>
     <string name="app_name"> شقردي كابتن</string>
     <string name="app_name2">شقردي كابتن</string>
     <string name="terms_and_conditions">شروط واحكام</string>
     <string name="policy_of_privacy">سياسة الخصوصية</string>
-    <string name="i_agree_to_the">من خلال الضغط علي التالي أوكد أني قرأت ووافقت علي</string>
-    <string name="in_addition_to">خدمة نشمي بالإضافة إلي</string>
     <string name="full_name">الاسم بالكامل</string>
     <string name="email">البريد الالكتروني</string>
     <string name="male">ذكر</string>
@@ -47,15 +42,11 @@
     <string name="edit_profile">تعديل الملف الشخصى</string>
     <string name="write_your_phone_number">من فضلك قم بكتابة رقم الهاتف</string>
     <string name="phone_number">رقم الهاتف</string>
-    <string name="apply_tawakkalna">قدم على توكلنا</string>
     <string name="id_number">رقم الهوية</string>
     <string name="incorrect_phone_number">رقم الهاتف غير صحيح</string>
     <string name="connected">متصل</string>
     <string name="not_connected">غير متصل</string>
     <!--    <string name="km">Km</string>-->
-
-    <string name="menu_my_orders">سجل طلباتي</string>
-    <string name="menu_settings">الاعدادات</string>
 
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="save">حفظ</string>
@@ -67,7 +58,6 @@
     <string name="accepted_transfer">تم التحويل</string>
     <string name="pending_transfer">التحويل قيد الانتظار</string>
     <string name="questions_and_answers">أسئلة واجوبة</string>
-    <string name="language">لغة التطبيق</string>
     <string name="server_error">حدث خطا ما</string>
     <string name="something_went_wrong">حدث خطا ما</string>
     <string name="settings">الأعدادات</string>
@@ -88,8 +78,6 @@
     <string name="azez_mohamed">عزيز محمد</string>
 
     <string name="on_way_to_client">بالطريق للعميل</string>
-    <string name="aziz_mohamed">عزيز محمد</string>
-    <string name="_23_sar">23 ريال</string>
     <string name="change_status">تغيير الحالة</string>
     <string name="cancel_order">الغاء الطلب</string>
     <string name="processed">تغيير الحالة</string>
@@ -98,15 +86,13 @@
     <string name="logout">تسجيل خروج</string>
     <string name="failed_to_logout">فشل تسجيل الخروج</string>
     <string name="select_image">اختر صورة</string>
-    <string name="waiting_for_activation">لتنشيط حسابك قم بالتقديم عبر الرابط للحصول على تصريح من تطبيق توكلنا</string>
     <string name="please_enable_gps">من فضلك قم بفتح تحديد الموقع</string>
     <string name="no_internet">لا يوجد اتصال بالأنترنت</string>
     <string name="update">تحديث جديد متاح</string>
     <string name="please_update">توجد نسخة جديدة للتطبيق , من فضلك قم بتحديث التطبيق عن طريق زيارتك لمتجر التطبيقات</string>
     <string name="update_btn">تحديث</string>
     <string name="region">المنطقة الإدارية</string>
-    <string name="account_suspended">الحساب مغلق</string>
-    <string name="suspended">معلق</string>
+    <string name="account_suspended">الحساب معلق</string>
     <string name="make_sure_account_is_activated">تأكد من تفعيل الحساب</string>
     <string name="retry">اعادة المحاولة</string>
     <string name="version_no">الاصدار رقم .</string>
@@ -115,14 +101,12 @@
     <string name="are_you_sure_you_want_to_logout">هل انت متاكد من تسجيل خروجك بالتطبيق؟</string>
     <string name="yes">نعم</string>
     <string name="no">لا</string>
-    <string name="issuing_an_invoice">اصدار فاتورة</string>
     <string name="reissue_invoice">إعادة إصدار الفاتورة</string>
     <string name="call_us">اتصل بنا</string>
     <string name="complains">الشكاوى</string>
     <string name="suggestions">الاقتراحات</string>
     <string name="complain_address">العنوان</string>
     <string name="write_your_comment_here">اكتب تعليقك هنا</string>
-    <string name="received">تم توصيلها</string>
     <string name="reorder">اعادة الطلب</string>
     <string name="home">الرئيسية</string>
     <string name="_0_300">0/300</string>
@@ -144,7 +128,6 @@
     <string name="you_can_upload_a_photo_of_the_invoice">ارفع صورة الفاتورة</string>
     <string name="thank_you_for_rating">تم التقييم بنجاح</string>
     <string name="sar">ريال</string>
-    <string name="google_map">Google map</string>
     <string name="products">المنتجات</string>
     <string name="payment_type">طريقة الدفع</string>
 
@@ -183,7 +166,6 @@
     <string name="note">ملاحظة</string>
     <string name="delivery_value">قيمة التوصيل</string>
     <string name="bill">فاتورة</string>
-    <string name="notifications">الاشعارات</string>
     <string name="change_status_customer">يمكنك تغيير الحالة فقط عند الوصول إلى العميل</string>
     <string name="signed_in_from_another_device">تم تسجيل الدخول من جهاز اخر</string>
     <string name="order_assigned_to_another_driver">تم اسناد هذا الطلب الى شقردى اخر</string>
@@ -201,7 +183,6 @@
     <string name="currency_unit">ريال</string>
     <string name="wallet">المحفظة الالكترونية</string>
     <string name="tutorial">استخدام التطبيق</string>
-    <string name="menu_tutorial">طريقة استخدام التطبيق</string>
     <string name="no_account_found">لم يتم العثور على حساب</string>
     <string name="add_your_account">أضف حسابك</string>
     <string name="bank_account">حساب البنك</string>
@@ -214,8 +195,6 @@
     <string name="min_10">يجب أن يكون الحد الأدنى لعدد الأحرف هو 10</string>
     <string name="max">الحد الأقصى لعدد الأحرف هو 100</string>
     <string name="max_60">الحد الأقصى لعدد الأحرف هو 60</string>
-    <string name="call_custom_support">الاتصال بالدعم الفنى</string>
-    <string name="account_is_suspended">الحساب معلق</string>
     <string name="shgardi_service">خدمة شقردى</string>
     <string name="bank_name_not_empty">من فضلك اختر البنك</string>
     <string name="make_default">الاساسي</string>
@@ -226,7 +205,6 @@
     <string name="the_complaint_will_be_resolved_as_soon_as_possible">سيتم حل الشكوى في أسرع وقت ممكن</string>
     <string name="the_complaint_number">رقم الشكوى</string>
     <string name="submit">ارسال</string>
-    <string name="complaint">شكوى</string>
     <string name="select_complain_reason">يرجى اختيار سبب الشكوى</string>
     <string name="minimum_destrcition">الحد الأدنى للوصف هو 15 حرفا</string>
     <string name="nearby">الأقرب</string>
@@ -292,7 +270,6 @@
     <string name="you">انت</string>
     <string name="done">تم</string>
     <string name="order_canceled_by_support">تم اغلاق الطلب من خلال الدعم</string>
-    <string name="open_gps">قم بفتح تحديد الموقع</string>
     <string name="order_canceled_from_store">قام المتجر بالغاء الطلب</string>
     <string name="store_receivables">النقدية المسلمة للمتجر</string>
     <string name="digital_identity">الهوية الرقمية</string>
@@ -305,7 +282,6 @@
     <string name="active">نشط</string>
     <string name="active_2">فعال</string>
     <string name="update_national_id">برجاء تجديد رقم الهوية من الملف الشخصي</string>
-    <string name="order_in_rest_is_ready_receive_it">الطلب مؤكد وتم تجهيزه من قبل المتجر توجه للمتجر لاستلام الطلب</string>
     <string name="map">الخريطة</string>
     <string name="running_order">الطلبات الجارية</string>
     <string name="there_are_no_running_orders_now">لا يوجد طلبات جارية الان</string>
@@ -320,7 +296,6 @@
     <string name="check_account_number">حاول مرة اخري وتاكد من رقم الحساب</string>
     <string name="SAR">ريال</string>
     <string name="bank_currency">العمله</string>
-    <string name="dummy_bank">"البنك الاهلي التجاري NCB "</string>
     <string name="cannot_delete_primary_account">لا يمكن ازاله الحساب الأساسي</string>
     <string name="account_details_will_be_deleted">سيتم مسح جميع بيانات الحساب</string>
     <string name="order_from_nearest_pharmacy"> توجه الى اقرب صيدلية</string>
@@ -328,11 +303,8 @@
     <string name="your_order_will_appear_here">"سيتم اظهار الطلبات هنا "</string>
     <string name="change_status_to_accept_order">غير الحالة لمتصل لقبول الطلبات</string>
     <string name="inactive">غير نشط</string>
-    <string name="contact_us_with_support">او تواصل مع الدعم للاستفسار عن سبب ايقاف حسابك</string>
-    <string name="sagardi_agancy">توكيل شقردي</string>
     <string name="amount_cannot_be_greater_than">الرصيد المتاح للسحب</string>
     <string name="not_enough_balance">عفوا الرصيد المتاح غير كافي</string>
-    <string name="only_alahli_supported">متاح حاليا التحويل للبنك الأهلي فقط</string>
     <string name="service_isnt_available_now">الخدمة غير متاحة الان</string>
     <string name="please_try_again_later">من فضلك حاول مرة اخري لاحقا</string>
     <string name="please_select_currency">برجاء اختيار العملة</string>
@@ -351,9 +323,6 @@
     <string name="confirm_client_message">اطلب من العميل تأكيد استلام الطلب</string>
     <string name="client_pay_online">قام العميل بالدفع الكترونيا</string>
     <string name="pay_online_message">سيتم اضافة كامل مبلغ الطلب  الى المحفظة عندك بعد تاكيد الاستلام</string>
-    <string name="client_pay_online_with_wallet">دفع العميل من خلال المحفظة الالكترونية</string>
-    <string name="client_pay_online_with_bank">دفع العميل من خلال البنك</string>
-    <string name="client_confirm_order">العميل أكد استلام الطلب يمكنك انهاء الطلب الان</string>
     <string name="support">الدعم المباشر</string>
     <string name="string_ok">تم</string>
     <string name="i_ban_must_be_letters_or_numbers">الاي بان لابد ان يحتوي علي ارقام و حروف فقط.</string>
@@ -392,25 +361,19 @@
 
     <string name="title_today">اليوم</string>
     <string name="orderNotFound">عفو الطلب غير موجود</string>
-    <string name="cantOpenTelegram">Can\'t open Telegram</string>
     <string name="NCB">NCB</string>
     <string name="STC">STC</string>
-    <string name="pick_up">مكان الالتقاط</string>
-    <string name="drop_off">مكان التوصيل</string>
     <string name="location">الموقع</string>
     <string name="ask_customer_to_pay">اطلب من العميل دفع الطلب</string>
     <string name="ask_customer_to_confirm_received">اطلب من العميل تاكيد استلام الطلب</string>
     <string name="anErrorOccured">An erro occured</string>
     <string name="poorConnectionPleaseTryAgain">Poor connection, please try again</string>
-    <string name="cant_cancel_order">Can\'t cancel order</string>
-    <string name="no_phone_number">لا يوجد رقم جوال</string>
     <string name="order_on_way">طلب في الطريق</string>
     <string name="paid_with_cash2">نقدا</string>
     <string name="paid_with_wallet2">محفظه</string>
     <string name="paid_with_bank2">حساب بنكي</string>
     <string name="nearest_pharmacy">أقرب صيدلية</string>
     <string name="nearest_grocery">اقرب سوبر ماركت</string>
-    <string name="delivery_place">مكان التوصيل</string>
     <string name="quantitiy">عدد</string>
     <string name="category">الصنف</string>
 
@@ -431,15 +394,11 @@
     <string name="go_to_wallet">الذهاب الي المحفظه</string>
     <string name="to_be_determined">سيتم التحديد لاحقا</string>
     <string name="charge">شحن</string>
-    <string name="delivery">التوصيل</string>
-    <string name="value">قيمة</string>
     <string name="without">بدون</string>
     <string name="add">اضافة</string>
     <string name="paid">مدفوع</string>
     <string name="finish_orders_then_withdraw">برجاء انهاء الطلبات الحالية اولا</string>
     <string name="user">العميل</string>
-    <string name="store_name">اسم المتجر</string>
-    <string name="user_name_">اسم العميل</string>
     <string name="total_delivery_fee">اجمالي سعر التوصيل %s</string>
     <string name="paid_through_wallet_to_store">المدفوع من خلال المحفظة للمتجر</string>
     <string name="api_limit_msg">"انتظر(%s ثانية) للتحميل"</string>
@@ -500,10 +459,7 @@
     <string name="payment_method">طريقة الدفع</string>
     <string name="delivery_fee">قيمة التوصيل</string>
     <string name="paid_cash_from_user">نقدا من العميل </string>
-    <string name="paid_cash_to_restaurant">نقدا للمتجر</string>
-    <string name="order_delivery">قيمة التوصيل</string>
     <string name="nothing">لا شيء</string>
-    <string name="product_list">قائمة الطلبات</string>
     <string name="not_paid">"غير مدفوع "</string>
     <string name="electronic">إلكتروني</string>
     <string name="order_details">"تفاصيل الطلب "</string>
@@ -522,26 +478,13 @@
     <string name="you_cant_do_that">لا يمكنك القيام بذلك ، لديك طلب جارى</string>
     <string name="ready_for_receive_orders">جاهز لاستقبال الطلبات</string>
     <string name="you_cant_receive_orders">لا يمكنك استقبال الطلبات</string>
-    <string name="your_rate_sent">تم ارسال تقييمك بنجاح</string>
     <string name="order_number__">رقم الطلب.#</string>
-    <string name="rate_your_order_from">قيم طلبك من</string>
-    <string name="enjoyed_your_order_please_let_us_know_how_your_experience_was_by_sharing_your_feedback"> أستمتع بطلبك أنقل لنا خبرتك بمشاركتنا رأيك</string>
-    <string name="rate_shgardi_user">قيم العميل</string>
-    <string name="share_your_experience">شاركنا تجربتك</string>
-    <string name="order_no">طلب رقم </string>
-    <string name="share_exprience_details">شاركنا تفاصيل تجربتك</string>
-    <string name="share_exprience_details_last_order">شارك تجربتك على طلبك الأخير من شقردي</string>
-    <string name="add_review">أرسل مشاركتك</string>
-    <string name="tell_us_what_you_dislike">أخبرنا، ما الذي لم يعجبك؟</string>
-    <string name="what_is_wrong_with_your_exprience">أخبرنا عن الخطأ الذي يجب تجنبه في المرة القادمة؟</string>
-    <string name="required">(مطلوب)</string>
     <string name="paid_electronic">قام العميل بالدفع اليكترونينا</string>
     <string name="ask_store_confirm_order">اطلب من المتجر تأكيد استلام الطلب</string>
     <string name="attach_invoice_photo">رفع صورة الفاتورة</string>
     <string name="enter_invoice_price">أدخل سعر الفاتورة</string>
     <string name="customer_profile">ملف العميل</string>
     <string name="there_re_no_comments_yet">لا توجد تعليقات حتى الآن!</string>
-    <string name="reviews_will_be_appear_here">Reviews will be appear here</string>
     <string name="order_controllers">التحكم بالطلب</string>
     <string name="please_take_a_clear_photo_driving_licience">التقط صورة واضحة لرخصة سير المركبة</string>
     <string name="invoice_issued_successfully">تم ارفاق الفاتورة بنجاح</string>
@@ -551,7 +494,6 @@
     <string name="send_package">أرسل غرض</string>
     <string name="anything">أى غرض</string>
     <string name="new_picking_up">وصلت للمتجر</string>
-    <string name="change_status_to_new_picking_up">تغيير الى وصلت للمتجر</string>
     <string name="cant_accept_for_wallet">" لا يمكنك قبول طلبات . محفظتك اقل من -100 ريال "</string>
     <string name="customer_name">"اسم العميل "</string>
     <string name="cancelation_order">الغاء الطلب</string>
@@ -559,7 +501,7 @@
     <string name="share_your_experience_details">يمكنك مشاركة التفاصيل عن تجربتك</string>
     <string name="order_canceled">تم الغاء الطلب </string>
     <string name="oops_sorry_for_that">نعتذر لذلك</string>
-    <string name="your_accout_is_suspended">حسابك موقوف</string>
+    <string name="your_accout_is_suspended">حسابك معلق</string>
     <string name="u_can_contact_support">يمكنك التواصل بخدمة العملاء</string>
     <string name="contact_customer_service"> التواصل بخدمة العملاء</string>
     <string name="update_will_review">ستتم مراجعه بياناتك</string>
@@ -579,7 +521,6 @@
     <string name="shgardi_partner_txt">شريك شقردي </string>
     <string name="seconds_to_accept">ثانية لاستلام الطلب</string>
 
-    <string name="welcome_reward_popup">" اهلا بك في برنامج مكافآت شقردي"</string>
     <string name="rewards">المكافآت</string>
     <string name="more_info">تفاصيل </string>
     <string name="welcome_reward">المكافأه الترحيبيه</string>
@@ -589,10 +530,7 @@
     <string name="transferred">تم التحويل</string>
     <string name="achieved">سيتم التحويل بنهايه اليوم</string>
     <string name="valid_to"> صالحه حتى </string>
-    <string name="completed_order">تم  \n %1$s / %2$s </string>
-    <string name="completed_reward_order_progress">تم : %1$s / %2$s </string>
     <string name="order_reward_message_title">اتم  %1$s طلبات خلال %2$s يوم واكسب   %3$s  ريال  مكافأه البرنامج عندما تحقق  </string>
-    <string name="order_reward_message_body">   أكمل  %1$s طلبات خلال يوم  واربح مكآفأة  </string>
     <string name="money">المعاملات المالية</string>
     <string name="_support">الدعم</string>
     <string name="side_support">الدعم المباشر</string>
@@ -607,10 +545,8 @@
     <string name="apply_program">قدم على مضمون</string>
     <string name="apply_pouch">تقدم لطلب الحقيبه</string>
     <string name="no_reward_found">لا يوجد اي مكافأت لديك</string>
-    <string name="wallet_charge_hint">أو أدخل قيمة جديدة </string>
     <string name="achieved_money">حققت</string>
     <string name="active_rewards">المكافأة النشطة</string>
-    <string name="previous_reward">المكافأة السابقة</string>
     <string name="time">الوقت</string>
     <string name="payment">الدفع</string>
     <string name="your_rate">تقيمك</string>
@@ -626,14 +562,12 @@
     <string name="premium_program">برنامج مضمون</string>
     <string name="terms_and_conditions2">شروط الإنضمام</string>
     <string name="terms_and_conditions_content">شقردينا العزيز، قدم على برنامج مضمون واضمن لنفسك داخل ثابت يوميا</string>
-    <string name="continu">تابع</string>
     <string name="terms_and_conditions_content_2">للاستفادة من أي عرض من عروضنا، قد تحتاج إلى تلبية متطلبات معينة.</string>
     <string name="terms_and_conditions_content_3">سيتم ايداع مكافأة برنامج مضمون في نهاية اليوم</string>
     <string name="terms_and_conditions_content_4">إذا كان السائق يستوفي المعايير التالية ، يمكنه الانضمام إلى البرنامج</string>
     <string name="achieved_word">تم الاستكمال</string>
     <string name="failed_word">باءت بالفشل</string>
     <string name="sorry_you_not_meet_the_requirements">نأسف لعدم توافق الشروط</string>
-    <string name="apply_word">تطبيق</string>
     <string name="premium_program_done_content">تم إرسال طلبك بالفعل وجارى الإطلاع عليه من قبل فريق الدعم</string>
     <string name="minimum_hours">الحد الأدنى من الساعات</string>
     <string name="maximum_hours">الحد الأقصى من الساعات</string>
@@ -644,10 +578,8 @@
     <string name="label_delivery_fee">قيمة التوصيل</string>
     <string name="label_shgardi_tips">الاكرميات</string>
 
-    <string name="zone_capital">الموقع</string>
     <string name="blocked">محظور</string>
     <string name="filter_by">تصنيف</string>
-    <string name="accept_order">قبول الطلب</string>
     <string name="accepted_orders">الطلبات المقبولة</string>
     <string name="reset">إعادة تعيين</string>
     <string name="newest_first">من الأجدد</string>
@@ -673,7 +605,6 @@
     <string name="number_of_days_info">عدد الايام لهذه الوردية (%1$s) يوم</string>
     <string name="days">ايام</string>
     <string name="shift_info">معلومات الوردية</string>
-    <string name="city_2">المدينة</string>
     <string name="start_day">يوم البداية</string>
     <string name="end_day">يوم النهاية</string>
     <string name="shift_info_content_1">سعر كل ساعة من ساعات الوردية مختلف.</string>

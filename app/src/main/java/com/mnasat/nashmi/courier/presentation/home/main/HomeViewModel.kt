@@ -80,22 +80,22 @@ class HomeViewModel(
                     //ignore
                 }
                 .collect {
-                when (it.status) {
-                    Status.SUCCESS -> {
-                        it.data?.let { count ->
-                            updateUnreadCountUiState(
-                                NotificationsCountUiState(
-                                    unreadNotificationsCount = count.notificationsUnreadCount,
-                                    unreadInboxCount = count.inboxUnreadCount
+                    when (it.status) {
+                        Status.SUCCESS -> {
+                            it.data?.let { count ->
+                                updateUnreadCountUiState(
+                                    NotificationsCountUiState(
+                                        unreadNotificationsCount = count.notificationsUnreadCount,
+                                        unreadInboxCount = count.inboxUnreadCount
+                                    )
                                 )
-                            )
+                            }
+                        }
+                        else -> {
+                            //Ignore
                         }
                     }
-                    else -> {
-                        //Ignore
-                    }
                 }
-            }
         }
     }
 

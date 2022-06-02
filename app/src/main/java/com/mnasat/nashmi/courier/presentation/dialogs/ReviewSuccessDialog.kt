@@ -7,9 +7,9 @@ import android.view.Gravity
 import android.view.ViewGroup
 import android.view.Window
 import android.widget.ImageView
-import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.setImage
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.presentation.authentication.CompleteProfilePrefs
 import kotlinx.android.synthetic.main.dialog_review_success.*
 import kotlinx.android.synthetic.main.layout_courier_image.*
 
