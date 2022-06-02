@@ -1,18 +1,15 @@
 package com.mnasat.nashmi.courier.data.repositories.repositries
 
 import androidx.lifecycle.LiveData
-import base.shgardi.basestructure.data_layer.ApiResponse
-import base.shgardi.basestructure.data_layer.ContextProviders
-import base.shgardi.basestructure.data_layer.NetworkBoundResource
-import base.shgardi.basestructure.data_layer.Resource
+import androidx.lifecycle.MutableLiveData
+import base.shgardi.basestructure.R
+import base.shgardi.basestructure.data_layer.*
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.domain.models.responses.GetOldOrderDetailsResponse
-import com.mnasat.nashmi.courier.data.remote.BaseRepository
 import com.mnasat.nashmi.courier.presentation.models.*
 
 class InvoiceOrderRepo(
     val apiService: ApiServices,
-    val contextProviders: ContextProviders
 ) : BaseRepository() {
 
     fun getDetails(orderId: String, isRunning: Boolean): LiveData<Resource<FinalOrderDet?>> =
@@ -20,39 +17,32 @@ class InvoiceOrderRepo(
 
 
     fun getRunningOrderDetails(orderId: String): LiveData<Resource<FinalOrderDet?>> {
-
-        return object : NetworkBoundResource<FinalOrderDet?, FinalOrderDet?>(contextProviders) {
-            override fun createCall(): LiveData<ApiResponse<FinalOrderDet?>> {
-                return apiService.getRunningOrderDetailsAsync(orderId)
-            }
-
-            override fun getResult(): FinalOrderDet? = itemsData
-
-            override fun saveCallResult(item: FinalOrderDet?) {
-                item?.response?.order.let {
-                    it?.orderExtraInfoParsed = it?.parseStoreInfo()
+        return MutableLiveData<Resource<FinalOrderDet?>>().apply {
+            postValue(Resource.loading())
+            DataLayerFactory.withDeferred {
+                apiService.getRunningOrderDetailsAsync(orderId)
+            }.addOnSuccess {
+                it?.response?.order?.let { order ->
+                    order.orderExtraInfoParsed = order.parseStoreInfo()
                 }
-                itemsData = item
-            }
-        }.asLiveData()
+                postValue(Resource.success(it))
+            }.addOnError {
+                postValue(Resource.error(it ?: ErrorStringRes(R.string.anErrorOccured)))
+            }.run()
+        }
     }
 
     private fun getOldOrderDetails(orderId: String): LiveData<Resource<FinalOrderDet?>> {
-        return object :
-            NetworkBoundResource<FinalOrderDet?, GetOldOrderDetailsResponse?>(contextProviders) {
-            override fun createCall(): LiveData<ApiResponse<GetOldOrderDetailsResponse?>> {
-                return apiService.getOldOrdersDetails(orderId)
-            }
-
-            override fun getResult(): FinalOrderDet? {
-                return itemsData
-            }
-
-            override fun saveCallResult(item: GetOldOrderDetailsResponse?) {
-                itemsData = parseOldOrderDetailsResponse(item)
-            }
-
-        }.asLiveData()
+        return MutableLiveData<Resource<FinalOrderDet?>>().apply {
+            postValue(Resource.loading())
+            DataLayerFactory.withDeferred {
+                apiService.getOldOrdersDetails(orderId)
+            }.addOnSuccess {
+                postValue(Resource.success(parseOldOrderDetailsResponse(it)))
+            }.addOnError {
+                postValue(Resource.error(it ?: ErrorStringRes(R.string.anErrorOccured)))
+            }.run()
+        }
     }
 
     fun parseOldOrderDetailsResponse(response: GetOldOrderDetailsResponse?): FinalOrderDet {

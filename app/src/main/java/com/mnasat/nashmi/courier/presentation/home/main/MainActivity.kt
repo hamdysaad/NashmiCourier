@@ -10,9 +10,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.view.View
-import android.widget.Button
 import android.widget.ImageView
-import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
@@ -22,30 +20,26 @@ import androidx.annotation.RequiresApi
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.observe
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
-import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
-import base.shgardi.basestructure.base.FusedLocation
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
 import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.data_layer.Status.ERROR
 import base.shgardi.basestructure.data_layer.Status.LOADING
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.domain.entities.OtherSideLocation
+import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.presentation.rate.RateOrderBottomSheetFragment
-import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.PolygonUtils
 import base.shgardi.basestructure.wallet.WalletVM
-import com.google.android.gms.maps.model.LatLng
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.NashmiApplication
@@ -60,18 +54,15 @@ import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
-import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.NewestCourierUpdateProfileActivity
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
-import com.mnasat.nashmi.courier.presentation.authentications.AuthViewModel
+import com.mnasat.nashmi.courier.presentation.authentication.CompleteProfilePrefs
+import com.mnasat.nashmi.courier.presentation.authentication.updateprofile.UpdateProfileActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
-import com.mnasat.nashmi.courier.presentation.base.EventLiveDataSingle
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
-import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
 import com.mnasat.nashmi.courier.presentation.dialog.IdentityDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.ReviewSuccessDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.UpdateProfileDialog
-import com.mnasat.nashmi.courier.presentation.home.map.MapOrderDetailsViewModel
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelFragment
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelViewModel
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
@@ -81,7 +72,6 @@ import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
-import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.rate.CheckUnratedOrdersService
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
@@ -91,7 +81,7 @@ import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler.Companion.REFRESH_UNREAD_MESSAGES_COUNT_ACTION
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
-import com.mnasat.nashmi.courier.presentation.waitforreview.WaitingForReviewDialog
+import com.mnasat.nashmi.courier.presentation.waitforreview.WaitingForReviewDialogWrapper
 import dagger.hilt.android.AndroidEntryPoint
 import io.intercom.android.sdk.Intercom
 import io.intercom.android.sdk.UserAttributes
@@ -100,7 +90,6 @@ import kotlinx.coroutines.*
 import org.json.JSONObject
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
-import ru.nikartm.support.ImageBadgeView
 import timber.log.Timber
 import kotlin.coroutines.CoroutineContext
 
@@ -119,7 +108,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     val homeViewModel by viewModel<HomeViewModel>()
     private val runningOrderVM by viewModel<RunningOrderViewModel>()
     private val orderPanelVM by viewModel<OrderPanelViewModel>()
-    val mapOrderDetailsViewModel by viewModels<MapOrderDetailsViewModel>()
     private val settingViewModel: SettingViewModel by viewModel()
     lateinit var navController: NavController
     val profilePref by inject<ProfilePref>()
@@ -128,20 +116,13 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     lateinit var navOptions: NavOptions
     var language = ""
     private var callUs: String? = null
-    var isConnected: Boolean = false
-    var statusLiveDate = MutableLiveData<Boolean>()
     private var remoteConfig: FirebaseRemoteConfig? = null
     var ivProfilePicture: ImageView? = null
     var ClPPReviewed: ConstraintLayout? = null
-    var ivProfilePictureReviewed: ImageView? = null
     var rateDialog: RateDialog? = null
     private lateinit var connectivityReceiver: ConnectivityReceiver
     private lateinit var batteryReceiver: BatteryReceiver
-    var btnOpenIdentity: Button? = null
-    var tvUserName: TextView? = null
     var clChangeLang: ConstraintLayout? = null
-    var clNameHeader: ConstraintLayout? = null
-    var badge_update: ImageBadgeView? = null
 
     private var startForResult: ActivityResultLauncher<Intent>? = null
 
@@ -149,11 +130,11 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     @RequiresApi(Build.VERSION_CODES.M)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        CompleteProfilePrefs.init(this)
+
         user = profilePref.getUserInfo()
         setContentView(R.layout.courier_activity_main)
-
         navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
-
         loadInitialAPI()
         checkIfUserActivated()
         //intercom
@@ -260,9 +241,8 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
     private fun dismissDialogs() {
         try {
-            WaitingForReviewDialog.dialog?.dismiss()
+            WaitingForReviewDialogWrapper.dismiss()
             ReviewSuccessDialog.dialog?.dismiss()
-            WaitingForReviewDialog.isShowingDismiss()
             ReviewSuccessDialog.isShowingDismiss()
         } catch (ex: Exception) {
             ex.printStackTrace()
@@ -318,45 +298,51 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
 
     private fun checkIfUserActivated() {
-
         Timber.e("checkIfUserActivated")
 
+        updateDriverLocationSingle.lastLocationLD.observe(this) {
+            if (it.status == ERROR || it.data == null) {
+                showErrorMsgDialog(getString(R.string.need_open_location))
+            }
+        }
 
-        getLocationBuilder()
-            ?.addOnSuccess { currentLatLng ->
+        lifecycleScope.launch {
+            if (profilePref.newUserWaitForReview == true) {
+                showWaitingForReviewDialog()
+                orderPanelVM.statusLiveDate.postValue(Resource.success(false))
+                return@launch
+            }
 
-                Timber.e("getCurrentLocation onSuccess : ${currentLatLng.toString()}")
-
-                mapOrderDetailsViewModel.currentLocation.postValue(currentLatLng)
-                orderPanelVM.currentLocation.postValue(currentLatLng)
-
-                if (profilePref.newUserWaitForReview == true) {
-                    showWaitingForReviewDialog()
-                    orderPanelVM.statusLiveDate.postValue(Resource.success(false))
-                    return@addOnSuccess
-                }
-
-                orderPanelVM.getDriverStatusLD().observe(this) {
-
+            getCurrentLocation{ location ->
+                orderPanelVM.getDriverStatusLD().observe(this@MainActivity) {
                     orderPanelVM.statusLiveDate.postValue(it)
-
                     if (it.status != LOADING && it.data == false && profilePref.getUserInfo().isActivated == true && profilePref.newUserWaitForReview == false) {
-
                         orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
                             isOnline = it.data
-                            latitude = currentLatLng?.latitude
-                            longitude = currentLatLng?.longitude
+                            latitude = location.latitude
+                            longitude = location.longitude
                         })
                     }
                 }
-
-                fetchOrderQueue()
-            }?.getLocation()
-
+            }
+        }
 
         if (profilePref.oldUserNeedUpdate == false && profilePref.newUserWaitForReview == false && !CompleteProfilePrefs.getStatus().isSeen) {
             showReviewSuccess()
         }
+    }
+
+    fun getCurrentLocation(function: (ShgardiLatLng) -> Unit) {
+        val lastLocation = updateDriverLocationSingle.getLastLocation()
+        if(lastLocation!= null) {
+            function(lastLocation)
+            return
+        }
+        getLocationBuilder()
+            ?.addOnSuccess {
+                updateDriverLocationSingle.setLocationLocation(it)
+                it?.toShgardiLatLng()?.let { it1 -> function(it1) }
+            }?.getLocation()
     }
 
     private fun showReviewSuccess() {
@@ -377,12 +363,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             this@MainActivity,
             GeneralConfig.instance?.forceUpdateDriverProfile
         ) {
-            startActivity(
-                Intent(
-                    this@MainActivity,
-                    NewestCourierUpdateProfileActivity::class.java
-                )
-            )
+            UpdateProfileActivity.start(this)
         }
     }
 
@@ -390,7 +371,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         Handler(Looper.getMainLooper()).post {
             try {
                 dismissDialogs()
-                WaitingForReviewDialog.showDialog(this@MainActivity)
+                WaitingForReviewDialogWrapper.showDialog(this)
             } catch (ex: Exception) {
                 ex.printStackTrace()
             }
@@ -398,19 +379,10 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     }
 
     fun fetchOrderQueue(filter: Int = OrdersFilter.NEARBY) {
-
         Timber.e("fetchOrderQueue")
-
-        getLocationBuilder()
-            ?.addOnSuccess {
-                Timber.e("fetchOrderQueue addOnSuccess")
-                if (it == null) {
-                    doToast(this, getString(R.string.need_open_location))
-                }
-                orderPanelVM.currentLocaton = it
-                val latLng = it.let { it?.latitude?.let { it1 -> LatLng(it1, it.longitude) } }
-                orderPanelVM.getOrderQueue(latLng, filter)
-            }?.getLocation()
+        getCurrentLocation {
+            orderPanelVM.getOrderQueue(it, filter)
+        }
     }
 
     private fun addObserve() {
@@ -429,7 +401,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                 return@Observer
             Toast.makeText(this, getString(R.string.thank_you_for_rating), Toast.LENGTH_SHORT)
                 .show()
-
         })
 
         mainActivityViewModel.isSuspended.observe(this, Observer { isCourierSuspended ->
@@ -457,8 +428,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             if (profilePref.oldUserNeedUpdate == true) {
                 showUpdateProfileDialog()
             }
-            //For testing if it true
-//            it.response.compensationFeature = true
+
         })
         //polygon points
         homeViewModel.getPolygonsGeometry()
@@ -504,7 +474,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     }
 
     private fun observeWalletValue() {
-
         walletVM.onWalletValueRes.observe(this, Observer {
             Timber.d("TestingWalletValue main %s", it.data?.response?.balance ?: "0")
             walletValue = it.data?.response?.balance?.toDouble()?.toFloat2DigitString() ?: "0.0"
@@ -605,7 +574,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                 val isActivated = intent.getBooleanExtra("isActivated", false)
 
                 if (isActivated) {
-                    WaitingForReviewDialog.isShowingDismiss()
+                    WaitingForReviewDialogWrapper.dismiss()
                     if (ReviewSuccessDialog.dialog?.isShowing != true)
                         ReviewSuccessDialog.showDialog(
                             this@MainActivity, name = profilePref.getUserInfo().name,
@@ -788,7 +757,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     }
 
     fun navigateToMapOrderDetailsFragment(orderId: String, integrationDeliveryFee: Double?) {
-//        navController?.popBackStack()
         if (this::navController.isInitialized) {
             navController.navigate(R.id.acceptOrder, Bundle().apply {
                 putString(ORDER_ID_LIST_QUEUE, orderId)
@@ -813,7 +781,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                 }
             }
 
-        }catch (ex :  Exception){
+        } catch (ex: Exception) {
             ex.printStackTrace()
         }
 
@@ -832,120 +800,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         )
         CourierChatActivity.start(this, order.id ?: "", chatOtherSideInfo)
     }
-
-//    override fun onNavigationItemSelected(item: MenuItem): Boolean {
-//
-//        when (item.itemId) {
-//
-//            R.id.nav_home -> {
-//                navController.popBackStack()
-//                navController.navigate(R.id.mainFragment)
-//            }
-//
-//            R.id.nav_my_orders -> {
-//                if (NetworkingUtils.isNetworkConnected) {
-//                    setFragmentDestination(R.id.myOrdersFragment, null)
-//                } else
-//                    startActivity(Intent(this, NoInternetConnection::class.java))
-//            }
-//
-//            R.id.nav_wallet -> {
-//                val bundle = Bundle()
-//                setFragmentDestination(R.id.walletFragment, bundle)
-//
-//            }
-//            R.id.nav_bank -> {
-//                if (NetworkingUtils.isNetworkConnected) {
-//                    setFragmentDestination(R.id.bankAccountsFragment, null)
-//                } else
-//                    startActivity(Intent(this, NoInternetConnection::class.java))
-//
-//            }
-//
-//            //Support
-//            R.id.nav_support -> {
-//                if (GeneralConfig.instance?.useIntercomeChat == true) {
-//                    startIntercom()
-//                } else
-//                    startSupportChat(this@MainActivity, LauncherType.HOME_MENU)
-//            }
-//
-//            R.id.nav_compensation -> {
-//                if (!NetworkingUtils.isNetworkConnected) {
-//                    return false
-//                }
-//
-//                startActivity(Intent(this, CompensationActivity::class.java))
-//
-//            }
-//
-//            R.id.nav_call_us -> {
-//                if (NetworkingUtils.isNetworkConnected) {
-//                    callUs?.let { makeCall(this, it) }
-//                    cacheExpiration?.let { remoteConfig?.fetch(it) }
-//                    remoteConfig?.activate()
-//                } else
-//                    startActivity(Intent(this, NoInternetConnection::class.java))
-//            }
-//            R.id.nav_settings -> {
-//                if (NetworkingUtils.isNetworkConnected) {
-//                    setFragmentDestination(R.id.settings_graph, null)
-//                } else
-//                    startActivity(Intent(this, NoInternetConnection::class.java))
-//            }
-//
-//            R.id.nav_how_open_bank_account -> {
-//                when {
-//                    NetworkingUtils.isNetworkConnected -> openWebViewActivity(
-//                            VIDEO_OPEN_AHLY_BANK_ACCOUNT_TUTORIAL,
-//                            getString(R.string.how_open_bank_account),
-//                            this
-//                    )
-//                    else -> Toast.makeText(
-//                            this,
-//                            getString(R.string.no_internet),
-//                            Toast.LENGTH_SHORT
-//                    ).show()
-//                }
-//            }
-//
-//            R.id.nav_open_bank_account_online -> {
-////                val intent = Intent(Intent.ACTION_VIEW)
-////                intent.data = Uri.parse(CREATE_AHLY_BANK_ACCOUNT_ONLINE)
-////                startActivity(intent)
-//                when {
-//                    NetworkingUtils.isNetworkConnected -> openWebViewActivity(
-//                            CREATE_AHLY_BANK_ACCOUNT_ONLINE,
-//                            getString(R.string.open_bank_account),
-//                            this
-//                    )
-//                    else -> Toast.makeText(
-//                            this,
-//                            getString(R.string.no_internet),
-//                            Toast.LENGTH_SHORT
-//                    ).show()
-//                }
-//            }
-//
-//
-//            R.id.nav_use_application -> {
-//                when {
-//                    NetworkingUtils.isNetworkConnected -> openWebViewActivity(
-//                            VIDEO_TUTORIAL_URL,
-//                            getString(R.string.video_tutorial),
-//                            this
-//                    )
-//                    else -> Toast.makeText(
-//                            this,
-//                            getString(R.string.no_internet),
-//                            Toast.LENGTH_SHORT
-//                    ).show()
-//                }
-//            }
-//        }
-//        drawer_layout.closeDrawer(GravityCompat.START)
-//        return true
-//    }
 
     fun navigateToOrderDetailsActivity(id: String, isRunning: Boolean) {
         OrderDetailsRunningActivity.start(this, id, isRunning)

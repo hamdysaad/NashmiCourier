@@ -23,7 +23,6 @@ object ApiUrlsConstants {
     const val DRIVER_STATE = "ordering/api/1/Orders/Driver/State"
 
     const val BALANCE = "nwallet/api/1/NWallet"
-    const val USER_ACTIVATION_STATUS = "identity/api/2.0/Account/GetUserActivationStatus"
     const val REGIONS = "location/api/1.0/Area/utilities"
     const val ORDERS_IDS = "ordering/api/1/Orders/GetOrdersIds"
     const val GOOGLE_MAPS_DIRECTIONS_API = "https://maps.googleapis.com/maps/api/"

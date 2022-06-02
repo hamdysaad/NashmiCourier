@@ -35,7 +35,8 @@ class NewOrderProcessViewModel(
     private val showUserConfirmedModeUseCase: ShowUserConfirmedModeUseCase,
     private val socket: CourierSocket,
     private val socketErrorListenerUseCase: SocketErrorListenerUseCase,
-    private val getUnreadMessagesUseCase: GetUnreadMessagesUseCase) : ViewModel() {
+    private val getUnreadMessagesUseCase: GetUnreadMessagesUseCase
+) : ViewModel() {
 
 
     private var job: Job? = null
@@ -117,7 +118,7 @@ class NewOrderProcessViewModel(
         if (it.orderUpdateBySupport == true)
             it.orderUpdateBySupport = false
 
-        if (it.isOrderCompleted() == true) {
+        if (it.isOrderCompleted()) {
             channel.value = OrderProcessEvent.OrderFinished
 
             return@Observer
@@ -197,8 +198,8 @@ class NewOrderProcessViewModel(
         isOrderCanceled.observeForever(orderCanceledObserver)
         isStoreCanceled.observeForever(orderCanceledObserver)
         closeOrderBySystem.observeForever(orderCanceledObserver)
-        socketErrorHandler.observeForever(socketErrorObserver)
-        socketErrorListenerUseCase.subscribe{
+//        socketErrorHandler.observeForever(socketErrorObserver)
+        socketErrorListenerUseCase.subscribe {
             socket.socketErrorHandler.tryEmit(it)
         }
     }
@@ -317,25 +318,20 @@ class NewOrderProcessViewModel(
         }
     }
 
-    fun cancelOrderBySocket(extra: String?, reason: OrderCancelReason, orderid: String) =
-        cancelOrderUseCase(CancelOrderModel().apply {
+    fun cancelOrderBySocket(extra: String?, reason: OrderCancelReason, orderid: String) {
+        handleLoading(true)
+        cancelOrderUseCase(CancelOrderModel().apply
+        {
             if (!extra.isNullOrEmpty()) cancellationReasonDesc = extra
             cancellationReasonId = "" + reason.id
             orderId = orderid
 
-        }) {
-            handleLoading(true)
-            when (it.status) {
-                Status.LOADING -> handleLoading(true)
-                else -> {
-                    cancelOrderTimerJob.launch {
-                        delay(3000)
-                        handleLoading(false)
-                        channel.value = OrderProcessEvent.OrderCanceled
-                    }
-                }
-            }
+        }){
+            handleLoading(false)
+            channel.value = OrderProcessEvent.OrderCanceled
         }
+
+    }
 
     override fun onCleared() {
         orderStatusUpdateListener.removeObserver(orderStatusUpdateObserver)

@@ -73,14 +73,15 @@ fun RunningShift.toPremiumProgressUiState(): PremiumProgressUiState {
 //Returns : "03:00 PM"
 fun String.to12Hour(): String {
     split(":").let {
-        val hour = it.first()
+        val hour = it.first().toIntOrNull()
         val minutes = it.last()
-        if (hour > "12") {
-            hour.toIntOrNull()?.let {
-                return "${it - 12}:${minutes} PM"
-            }
+
+        return when (hour) {
+            0 -> "12:${minutes} AM"
+            in 1..11 -> "$this AM"
+            12 -> "${hour}:${minutes} PM"
+            in 13..23 -> "${hour?.minus(12)}:${minutes} PM"
+            else -> ""
         }
     }
-
-    return "$this AM"
 }

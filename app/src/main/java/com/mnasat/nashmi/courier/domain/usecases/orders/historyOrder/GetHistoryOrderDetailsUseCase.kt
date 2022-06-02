@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.domain.usecases.orders.historyOrder
 
-import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.wrappers.resourceswrapper.ResourcesWrapper
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.image_url.imageOrderingURL
@@ -15,15 +14,13 @@ import com.mnasat.nashmi.courier.presentation.models.ItemDetailsModel
 import com.mnasat.nashmi.courier.presentation.models.PaymentType
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.DATE_WITH_DASHES_FORMAT
-import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.TIME_24_FORMAT
 import com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum
 import com.mnasat.nashmi.courier.presentation.utiles.handleImageUrl
+import com.mnasat.nashmi.courier.presentation.utiles.roundDecimal
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
-import kotlinx.coroutines.flow.map
 import java.lang.reflect.Type
 import kotlin.math.roundToInt
 
@@ -42,33 +39,33 @@ class GetHistoryOrderDetailsUseCase(
                     OrderUiState(
                         orderId = id,
                         orderNumber = orderNumber,
-                        orderType = base.shgardi.basestructure.presentation.rate.OrderType.Type.fromType(
+                        orderType = OrderType.Type.fromType(
                             orderType
-                        ) ?: base.shgardi.basestructure.presentation.rate.OrderType.Type.FOOD,
-                        status = (com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum.fromStatus(
+                        ) ?: OrderType.Type.FOOD,
+                        status = (OrderStateEnum.fromStatus(
                             orderStatus
                         )
-                            ?: com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum.SUBMITTED).resId,
+                            ?: OrderStateEnum.SUBMITTED).resId,
                         payment = mapPaymentType(paymentType),
-                        date = com.mnasat.nashmi.courier.presentation.utiles.DateUtils.convertServerDateWithFormat(
+                        date = DateUtils.convertServerDateWithFormat(
                             date,
-                            com.mnasat.nashmi.courier.presentation.utiles.DateUtils.simpleDateFormat(com.mnasat.nashmi.courier.presentation.utiles.DateUtils.DATE_WITH_DASHES_FORMAT)
+                            DateUtils.simpleDateFormat(DATE_WITH_DASHES_FORMAT)
                         ),
-                        time = com.mnasat.nashmi.courier.presentation.utiles.DateUtils.convertServerDateWithFormat(
+                        time = DateUtils.convertServerDateWithFormat(
                             date,
-                            com.mnasat.nashmi.courier.presentation.utiles.DateUtils.simpleDateFormat(com.mnasat.nashmi.courier.presentation.utiles.DateUtils.TIME_12_FORMAT)
+                            DateUtils.simpleDateFormat(DateUtils.TIME_12_FORMAT)
                         ),
                         address = mapAddress(data),
                         invoice = InvoiceUiState(
                             invoiceImage = invoiceImageURL?.let { url ->
-                                base.shgardi.basestructure.image_url.imageOrderingURL.plus(
+                                imageOrderingURL.plus(
                                     url
                                 )
                             },
-                            totalInvoice = finalTotal.roundToInt(),
-                            orderPrice = price.roundToInt(),
-                            deliveryFees = deliveryFee.roundToInt(),
-                            tips = extraFee.roundToInt()
+                            totalInvoice = finalTotal.roundDecimal().toFloat(),
+                            orderPrice = (if(price < 0.0 ) 0.0 else price).roundDecimal().toFloat(),
+                            deliveryFees = deliveryFee.roundDecimal().toFloat(),
+                            tips = extraFee.roundDecimal().toFloat()
                         ),
                         user = with(data.user) {
                             UserUiState(

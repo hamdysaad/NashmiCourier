@@ -3,8 +3,8 @@ package com.mnasat.nashmi.courier.data.repositories.repositries
 import com.mnasat.nashmi.courier.domain.models.requests.UserClaimRequest
 import com.mnasat.nashmi.courier.domain.models.responses.GetUserClaimResponse
 import com.mnasat.nashmi.courier.data.remote.ApiManager
-import com.mnasat.nashmi.courier.data.remote.BaseRepository
 import retrofit2.Response
+import base.shgardi.basestructure.data_layer.BaseRepository
 
 class WalletRepo: BaseRepository(){
     suspend fun claimMoney(request: UserClaimRequest): Response<GetUserClaimResponse> {

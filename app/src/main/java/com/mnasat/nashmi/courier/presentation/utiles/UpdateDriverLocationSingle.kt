@@ -2,9 +2,12 @@ package com.mnasat.nashmi.courier.presentation.utiles
 
 import android.content.Context
 import android.location.Location
+import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.app_base.AppBaseActivity
 import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
 import base.shgardi.basestructure.base.BasePreferenceStorage
+import base.shgardi.basestructure.data_layer.Resource
+import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.huawei.map_handler.PolygonFactory
 import base.shgardi.basestructure.socket.SocketService
 import com.mnasat.nashmi.courier.domain.models.requests.LocationLatLng
@@ -22,19 +25,23 @@ class UpdateDriverLocationSingle(
     context: Context
 ) : BasePreferenceStorage(context) {
 
+    private var getCurrentLocationResource: Resource<Location?>? = null
+    private var getCurrentLocationResourceJob: Job? = null
     private var activity: AppBaseActivity<*>? = null
     private var updateLocationJob: Job? = null
-    private val updateLocationDelayDefault = 15
+    private val updateLocationDelayDefault = 150
     private var updateLcationDelay: Int = updateLocationDelayDefault
     private var requestParam = SendDriverLocationModel()
     private var callback: ((Location?) -> Unit)? = null
-
     private var orderId: String? = getString("orderId", null)
     private fun getOrderId(): String? = orderId
     private var lastLocation: Location? = null
     private val rangeWithOrder = 20 //M
     private val rangeWithoutOrder = 500 //M
     private var canUpdateLocation = true
+
+    var lastLocationLD = MutableLiveData<Resource<Location?>>()
+
 
     init {
         CoroutineScope(Dispatchers.Main).launch {
@@ -69,16 +76,35 @@ class UpdateDriverLocationSingle(
         updateLocationJob?.cancel()
         updateLocationJob = CoroutineScope(Dispatchers.IO).launch {
             val locationBuilder = activity.getLocationBuilder()
+                ?.addOnLoading {
+                    setCurrentLocationResource(Resource.loading())
+                }
                 ?.addOnSuccess {
+                    lastLocationLD.postValue( if(it == null) Resource.error(null) else  Resource.success(it))
                     invokeUpdateLocation(it)
+                    setCurrentLocationResource(lastLocationLD.value)
                 }?.addOnError {
+                    lastLocationLD.postValue(Resource.error(null))
+                    setCurrentLocationResource(lastLocationLD.value)
                     updateLocation(count + 1)
                 }?.addOnPermissionDeny {
+                    lastLocationLD.postValue(Resource.error(null))
                     updateLocation(count + 1)
                 }
             while (true) {
-                delay(updateLcationDelay * 1000L)
                 locationBuilder?.getCurrentLocation()
+                delay(updateLcationDelay * 1000L)
+            }
+        }
+    }
+
+    private fun setCurrentLocationResource(resource: Resource<Location?>?) {
+        getCurrentLocationResource = resource
+        getCurrentLocationResourceJob?.cancel()
+        if(resource?.status == Status.LOADING) {
+            getCurrentLocationResourceJob = CoroutineScope(Dispatchers.IO).launch {
+                delay(30 * 1000L)
+                getCurrentLocationResource = Resource.error(null)
             }
         }
     }
@@ -110,21 +136,17 @@ class UpdateDriverLocationSingle(
         }
     }
 
-    fun setOnUpdateLocationCallback(callback: ((Location?) -> Unit)? = null) {
-        this.callback = callback
-    }
 
 
     fun invokeUpdateLocation(location: Location? = lastLocation) {
         if (!canUpdateLocation)
             return
-
         CoroutineScope(Dispatchers.IO).launch {
             requestParam.orderId = getOrderId()
             location ?: return@launch
             requestParam.location = LocationLatLng(location.latitude, location.longitude)
             RunningShiftSingle.polygonLD.value?.let { polygon ->
-                location.toShgardiLatLng()?.let { currentLocation ->
+                location.toShgardiLatLng().let { currentLocation ->
                     requestParam.isInBoundingGeofencing = PolygonFactory.getPolygonInstance(context)
                         .containsLocation(currentLocation, polygon.getPoints(), false)
                 }
@@ -153,5 +175,11 @@ class UpdateDriverLocationSingle(
         val b = distance < range
         Timber.e("calculateTheDiff , b : $b")
         return b
+    }
+
+    fun getLastLocation() = lastLocationLD.value?.data?.toShgardiLatLng()
+
+    fun setLocationLocation(it: Location?) {
+        lastLocationLD.value = Resource.success(it)
     }
 }

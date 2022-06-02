@@ -22,6 +22,7 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentAcceptOrderBinding
 import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
+import com.mnasat.nashmi.courier.gone
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSound
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.disableacceptorder.DisallowedToAcceptOrderDialog
@@ -45,35 +46,21 @@ import timber.log.Timber
 open class AcceptOrderFragment : BaseFragment() {
 
     private var map: IShgardiMap? = null
-    private var currentLatLng: ShgardiLatLng? = null
-    val orderDetailsViewModel: OrderDetailsViewModel by viewModel()
+    private val orderDetailsViewModel: OrderDetailsViewModel by viewModel()
     protected lateinit var acceptBinding: FragmentAcceptOrderBinding
     private var sheetBehavior: BottomSheetBehavior<*>? = null
     protected var orderId: String? = null
     private val socketService by inject<SocketService>()
+    private val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        getCourierCurrentLocation()
         orderId = arguments?.getString(ORDER_ID_LIST_QUEUE)
         orderId?.let { orderDetailsViewModel.getOrderDetails(it) }
-        detectCurrentLocation()
         initMap()
         listenObserver()
         listenClicksListeners()
-    }
-
-
-    private fun getCourierCurrentLocation() {
-        getLocationBuilder()?.addOnError {
-            dismissOrderView()
-        }?.addOnSuccess { location ->
-            location ?: dismissOrderView()
-            val currentLocation =
-                ShgardiLatLng(location?.latitude ?: 0.0, location?.longitude ?: 0.0)
-            currentLatLng = currentLocation
-        }?.getLocation()
     }
 
     private fun listenClicksListeners() {
@@ -128,7 +115,10 @@ open class AcceptOrderFragment : BaseFragment() {
                     hideDialogLoading()
                     displayReceivedOrder(result.data)
                 }
-                Status.ERROR -> {
+                Status.LOADING -> {
+                    showDialogLoading()
+                }
+                else -> {
                     hideDialogLoading()
                     dismissOrderView()
                     doToast(
@@ -137,9 +127,6 @@ open class AcceptOrderFragment : BaseFragment() {
                         Toast.LENGTH_SHORT
                     )
                     refreshOrderPanel()
-                }
-                Status.LOADING -> {
-                    showDialogLoading()
                 }
             }
         }
@@ -232,14 +219,29 @@ open class AcceptOrderFragment : BaseFragment() {
         sheetBehavior = BottomSheetBehavior.from(orderItemsContainer)
         sheetBehavior?.isDraggable = false
         setUIData(orderModel)
-        updateMap()
     }
 
 
     private fun setUIData(orderModel: OrderModel?) {
+        orderModel ?: return
         setOrderItemsAdapters(orderModel)
         setOrderInfo(orderModel)
-        updateDistances(orderModel)
+        detectCurrentLocation(orderModel)
+    }
+
+    private fun detectCurrentLocation(orderModel: OrderModel) {
+        val lastLocation = updateDriverLocationSingle.getLastLocation()
+        if (lastLocation == null) showErrorMsgDialog(getString(R.string.cant_get_location))
+        try {
+            updateDriverLocationSingle.lastLocationLD.observe(this) {
+                it.data?.toShgardiLatLng()?.let { it1 ->
+                    updateDistances(orderModel , it1)
+                    addMarkers(orderModel , it1)
+                }
+            }
+        }catch (ex : Exception){
+            ex.printStackTrace()
+        }
     }
 
     private fun setOrderInfo(orderModel: OrderModel?) {
@@ -306,7 +308,6 @@ open class AcceptOrderFragment : BaseFragment() {
             hidePickUpDistance()
         }
 
-        tvAddressDistance?.text = orderModel.getFromCourierToStoreDistanceFormat(currentLatLng)
         tvProductsCount?.text =
             ((orderModel.items?.size ?: 0) + (orderModel.extraItems?.size ?: 0)).toString()
                 .plus(" ").plus(getText(R.string.items).toString())
@@ -369,47 +370,35 @@ open class AcceptOrderFragment : BaseFragment() {
     }
 
 
-    private fun updateMap() {
-        try {
-            currentLatLng?.let { currentLatLng ->
-                map?.clear()
-                addMarkers(orderDetailsViewModel.orderDetails)
-                updateDistances(orderDetailsViewModel.orderDetails)
-            }
-        } catch (ex: Exception) {
-            ex.printStackTrace()
-        }
-
-    }
-
-
     @SuppressLint("SetTextI18n")
-    private fun updateDistances(orderModel: OrderModel?) {
-        currentLatLng ?: return
+    private fun updateDistances(orderModel: OrderModel , location: ShgardiLatLng) {
         try {
-            tvPlaceDistance.text =
-                orderModel?.getFromStoreToClientDistanceFormat()//round(distanceToPickup, 1).toString()
-            tvDistanceFromCourierToClient.text =
-                orderModel?.getFromCourierToClientDistanceFormat(currentLatLng)//round(distanceToPickup, 1).toString()
-        } catch (e: Exception) {
-        }
-    }
+            tvPlaceDistance.text = orderModel.getFromStoreToClientDistanceFormat()//round(distanceToPickup, 1).toString()
+            location.let { it1 ->
+                //ADD DISTANCE FROM COURIER TO STORE
+                addressDistanceLoading.gone()
+                tvAddressDistance?.text = orderModel.getFromCourierToStoreDistanceFormat(it1)
 
-
-    private fun detectCurrentLocation() {
-        getLocationBuilder()?.addOnSuccess { location ->
-            location?.let {
-                currentLatLng = ShgardiLatLng(it.latitude, it.longitude)
+                //ADD DISTANCE FROM COURIER TO USER
+                distanceFromCourierToClientLoading.gone()
+                tvDistanceFromCourierToClient.text =
+                    orderModel.getFromCourierToClientDistanceFormat(it1)//round(distanceToPickup, 1).toString()
             }
-        }?.getCurrentLocation()
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
     }
 
     open fun acceptOrder() {
         (requireActivity() as? AppBaseActivity<*>)?.let {
-            orderDetailsViewModel.orderDetails?.inPickupRange(it) { inRange ->
+            showDialogLoading()
+            val orderDetails = orderDetailsViewModel.orderDetails
+            orderDetails ?: hideDialogLoading()
+            orderDetails?.inPickupRange(it) { inRange ->
                 if (inRange) {
                     orderDetailsViewModel.onAcceptOrder()
                 } else {
+                    hideDialogLoading()
                     ToastUtils.showErrorToast(
                         requireActivity(),
                         getString(R.string.u_are_out_of_order_pickup_range)
@@ -426,7 +415,6 @@ open class AcceptOrderFragment : BaseFragment() {
         }
 
     private fun onOrderAccepted(it: Resource<String?>) {
-        it ?: return
         when (it.status) {
             Status.LOADING -> showDialogLoading()
             Status.SUCCESS -> {
@@ -466,36 +454,40 @@ open class AcceptOrderFragment : BaseFragment() {
     }
 
 
-    private fun addMarkers(orderModel: OrderModel?) {
-        orderModel ?: return
+    private fun addMarkers(orderModel: OrderModel , location: ShgardiLatLng) {
+        try {
+            map?.clear()
 
-        // courier marker
-        addMarker(
-            currentLatLng!!,
-            getString(R.string.you),
-            R.drawable.ic_shgardi_delivery_new
-        )
-        map?.animateCamera(
-            ShgardiLatLng(
-                currentLatLng?.latitude!!,
-                currentLatLng?.longitude!!
-            ), 13f
-        )
+            // courier marker
+            addMarker(
+                location,
+                getString(R.string.you),
+                R.drawable.ic_shgardi_delivery_new
+            )
+            map?.animateCamera(
+                ShgardiLatLng(
+                    location.latitude,
+                    location.longitude
+                ), 13f
+            )
 
-        //store marker
-        val storeLocation = ShgardiLatLng(
-            orderModel.pickupLocation?.latitude ?: 0.0,
-            orderModel.pickupLocation?.longitude ?: 0.0
-        )
-        addMarker(storeLocation, getString(R.string.store), R.drawable.bitmap_store_new_2)
+            //store marker
+            val storeLocation = ShgardiLatLng(
+                orderModel.pickupLocation?.latitude ?: 0.0,
+                orderModel.pickupLocation?.longitude ?: 0.0
+            )
+            addMarker(storeLocation, getString(R.string.store), R.drawable.bitmap_store_new_2)
 
-        //client marker
-        val clientLocation = ShgardiLatLng(
-            orderModel.dropOffLocation?.latitude ?: 0.0,
-            orderModel.dropOffLocation?.longitude ?: 0.0
-        )
+            //client marker
+            val clientLocation = ShgardiLatLng(
+                orderModel.dropOffLocation?.latitude ?: 0.0,
+                orderModel.dropOffLocation?.longitude ?: 0.0
+            )
 
-        addMarker(clientLocation, getString(R.string.client), R.drawable.ic_shgardi_user)
+            addMarker(clientLocation, getString(R.string.client), R.drawable.ic_shgardi_user)
+        } catch (ex: Exception) {
+            ex.printStackTrace()
+        }
     }
 
 
@@ -518,8 +510,7 @@ open class AcceptOrderFragment : BaseFragment() {
     }
 
     private fun initMap() {
-        val mapFragment =
-            childFragmentManager.findFragmentById(R.id.fragmentMapHomeFragment) as? ShgardiMapFragment
+        val mapFragment = childFragmentManager.findFragmentById(R.id.fragmentMapHomeFragment) as? ShgardiMapFragment
         mapFragment?.getMapAsync(object : ShgardiOnMapReadyCallback {
             override fun onMapReady(iMyMap: IShgardiMap) {
                 if (!isAdded || isDetached) return

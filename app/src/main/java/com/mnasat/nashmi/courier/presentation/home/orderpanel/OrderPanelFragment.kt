@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentOrderPanelBinding
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
@@ -26,7 +27,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.HIGHEST_PRICE
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.NEARBY
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
-import com.mnasat.nashmi.courier.presentation.waitforreview.WaitingForReviewDialog
+import com.mnasat.nashmi.courier.presentation.waitforreview.WaitingForReviewDialogWrapper
 import com.mnasat.nashmi.courier.ui.multiple.other.setActiveAndDimmedViewBackgroundDrawable
 import kotlinx.android.synthetic.main.fragment_order_panel.*
 import kotlinx.coroutines.Job
@@ -52,10 +53,8 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
     override val layoutRes: Int
         get() = R.layout.fragment_order_panel
 
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        initCurrentLocationObserve()
         initSwitchBtn()
         addListeners()
         addObservers()
@@ -75,13 +74,6 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
     private fun bindUI() {
         binding.fragment = this
     }
-
-    private fun initCurrentLocationObserve() {
-        orderPanelVM.currentLocation.observe(viewLifecycleOwner) { location ->
-            currentLatLng = location
-        }
-    }
-
 
     private fun initSwitchBtn() {
         orderPanelVM.statusLiveDate.observe(viewLifecycleOwner, Observer {
@@ -111,7 +103,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
         binding.toggleSwitch.setOnToggledListener { _, isOn ->
             if (profilePref.getUserInfo().isActivated == false) {
-                WaitingForReviewDialog.showDialog(requireActivity())
+                WaitingForReviewDialogWrapper.showDialog(requireActivity())
                 lifecycleScope.launch {
                     delay(1000)
                     binding.toggleSwitch.isOn = false
@@ -163,24 +155,25 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
     }
 
     private fun initQueueAdapter() {
-
-        queueUtils =
-            ListItemsUtils(context, binding.rvListQueue, binding.swiperefreshOrderPanel)
-
-        mAdapter = OrderPanelAdapter(
-            mContext = requireContext(),
-            currentLatLng = orderPanelVM.currentLocaton,
-            refresh = { refresh() }) { onOrderItemClick(it) }
-
-
-        binding.rvListQueue.apply {
-            layoutManager = LinearLayoutManager(activity)
+        getCurrentLocation {
+            queueUtils = ListItemsUtils(context, binding.rvListQueue, binding.swiperefreshOrderPanel)
+            mAdapter = OrderPanelAdapter(
+                mContext = requireContext(),
+                currentLatLng = it,
+                refresh = { refresh() }) { onOrderItemClick(it) }
+            binding.rvListQueue.apply {
+                layoutManager = LinearLayoutManager(activity)
+            }
+            queueUtils?.listAdapter = mAdapter
+            queueUtils?.refresh = { refresh() }
         }
+    }
 
-        queueUtils?.listAdapter = mAdapter
-
-        queueUtils?.refresh = { refresh() }
-
+    private fun getCurrentLocation(function: (ShgardiLatLng) -> Unit) {
+        val activity = activity
+        if(activity is MainActivity){
+            activity.getCurrentLocation(function)
+        }
     }
 
     private fun onOrderItemClick(it: OrderModel?) {
@@ -199,22 +192,14 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
     private fun addObservers() {
 
         orderPanelVM.orderQueueRes.observe(viewLifecycleOwner, Observer {
-
             hideSwipeToRefresh()
-
             when (it.status) {
-
                 Status.LOADING -> showSwipeToRefresh()
-
                 Status.EMPTY, Status.SUCCESS -> {
-
                     if (it.data != null) {
-                        mAdapter.currentLatLng = orderPanelVM.currentLocaton
                         queueUtils?.updateData(it)
                     }
-
                 }
-
                 else -> {
                 }
             }
@@ -321,7 +306,6 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
                 refresh()
             }
         }
-
     }
 
     private fun navigateToMapOrderDetails(orderId: String, integrationDeliveryFee: Double?) {

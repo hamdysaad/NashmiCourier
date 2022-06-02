@@ -1,8 +1,8 @@
 package com.mnasat.nashmi.courier.data.repositories.repositries
 
+import base.shgardi.basestructure.data_layer.BaseRepository
 import com.mnasat.nashmi.courier.domain.models.compensation.create.request.CreateCompensationRequest
 import com.mnasat.nashmi.courier.data.remote.ApiManager
-import com.mnasat.nashmi.courier.data.remote.BaseRepository
 
 class CompensationRepo : BaseRepository() {
 

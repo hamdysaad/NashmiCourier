@@ -11,6 +11,7 @@ import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.koin.core.KoinComponent
 import org.koin.core.inject
@@ -23,19 +24,13 @@ class ShiftStartWorker(
     workerParams: WorkerParameters,
 ) : Worker(context, workerParams), KoinComponent {
 
-    private val preferenceData by inject<RunningShiftDataSource>()
-
     override fun doWork(): Result {
         AssigningLog.str("doWork()")
         CoroutineScope(Dispatchers.IO).launch {
-            preferenceData.read().collect {
-                try {
-                    val runningShift = Gson().fromJson(it, RunningShift::class.java)
-                    RunningShiftSingle.refreshActiveShifts()
-                    ShiftStartNotification.withShift(runningShift).push()
-                } catch (ex: Exception) {
-                    ex.printStackTrace()
-                }
+            RunningShiftSingle.refreshActiveShifts()
+            delay(3000)
+            RunningShiftSingle.runningShiftLD.value?.let {
+                ShiftStartNotification.withShift(it).push()
             }
         }
         return Result.success()

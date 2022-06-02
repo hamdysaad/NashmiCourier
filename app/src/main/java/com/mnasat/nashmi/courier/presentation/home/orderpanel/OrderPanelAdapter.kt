@@ -12,6 +12,7 @@ import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ItemQueueOrderBinding
 import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
+import com.mnasat.nashmi.courier.gone
 import com.mnasat.nashmi.courier.presentation.base.AppBaseRVAdapter
 import com.mnasat.nashmi.courier.presentation.base.BaseRVAdapter
 import com.mnasat.nashmi.courier.presentation.home.map.LocationDeterminedLaterDialog
@@ -23,11 +24,10 @@ import kotlinx.android.synthetic.main.order_payment_info.view.*
 
 class OrderPanelAdapter(
     val mContext: Context,
-    var currentLatLng: Location?,
+    var currentLatLng: ShgardiLatLng?,
     val refresh: () -> Unit,
     val onItemClick: ((OrderModel?) -> Unit)? = null
 ) : AppBaseRVAdapter<OrderModel?, ItemQueueOrderBinding>(mContext) {
-
 
     override val emptylayout: Int
         get() = R.layout.layout_no_orders_queue
@@ -96,22 +96,16 @@ class OrderPanelAdapter(
                 LocationDeterminedLaterDialog(mContext).showDialog(mContext.getString(R.string.location_determined_later_merchant))
             }
 
-            tvDistanceFromCourierToStore.text =
-                item?.getFromCourierToStoreDistanceFormat(currentLatLng?.let {
-                    ShgardiLatLng(
-                        it.latitude,
-                        it.longitude
-                    )
-                })
+             currentLatLng?.let {
+                 //ADD DISTANCE FROM COURIER TO STORE
+                 tvDistanceFromCourierToStore.text = item?.getFromCourierToStoreDistanceFormat(it)
+                distanceFromCourierToStoreLoading.gone()
 
-            tvDistanceFromCourierToClient.text =
-                item?.getFromCourierToClientDistanceFormat(currentLatLng?.let {
-                    ShgardiLatLng(
-                        it.latitude,
-                        it.longitude
-                    )
-                })
+                 //ADD DISTANCE FROM COURIER TO USER
+                 tvDistanceFromCourierToClient.text = item?.getFromCourierToClientDistanceFormat(it)
+                 distanceFromCourierToClientLoading.gone()
 
+             }
 
             if (item?.orderType in listOf(OrderType.GROCERY, OrderType.PHARMACY, OrderType.SERVE)) {
                 llDistanceFromTo.visibility = View.GONE

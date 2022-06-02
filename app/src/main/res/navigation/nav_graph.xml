@@ -2,7 +2,6 @@
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/nav_graph"
     app:startDestination="@id/mainFragment">
 
 
@@ -96,7 +95,7 @@
 
 
     <include app:graph="@navigation/settings_graph" />
-    <include app:graph="@navigation/chat_graph" />
+
     <fragment
         android:id="@+id/sideMenuFragment"
         android:name="com.mnasat.nashmi.courier.presentation.side_menu.SideMenuFragment"
