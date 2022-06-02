@@ -19,7 +19,7 @@ android {
         minSdkVersion 21
         targetSdkVersion 32
         versionCode  30
-        versionName  "2.109"
+        versionName  "2.110"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         resConfigs 'en', 'ar'
@@ -92,7 +92,7 @@ dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
 
     //base
-    implementation 'com.github.Shgardi:ShgardiBase:57.25'
+    implementation 'com.github.Shgardi:ShgardiBase:57.27'
 //    implementation project(path: ':BaseStructure')
 
 
