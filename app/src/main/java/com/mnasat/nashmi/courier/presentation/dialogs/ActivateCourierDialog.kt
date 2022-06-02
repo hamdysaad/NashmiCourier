@@ -35,10 +35,6 @@ object ActivateCourierDialog {
             dialog?.dismiss()
         }
         dialog?.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        dialog?.window?.setLayout(
-            ViewGroup.LayoutParams.MATCH_PARENT,
-            ViewGroup.LayoutParams.WRAP_CONTENT
-        )
         dialog?.show()
 
         if (dialog?.isShowing == false) {
