@@ -4,12 +4,12 @@ import android.content.Context
 import android.view.Gravity
 import android.view.ViewGroup
 import android.view.Window
+import base.shgardi.basestructure.data_layer.APICallResult
+import base.shgardi.basestructure.data_layer.toErrorMessage
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.models.OrderCancelReason
 import com.mnasat.nashmi.courier.domain.models.responses.CancellationReasonResponse
-import com.mnasat.nashmi.courier.data.remote.APICallResult
-import com.mnasat.nashmi.courier.data.remote.toErrorMessage
 import com.mnasat.nashmi.courier.data.repositories.repositries.CancellationReasonsRepo
 import com.mnasat.nashmi.courier.presentation.utiles.checkInternet
 import com.mnasat.nashmi.courier.presentation.utiles.doToast

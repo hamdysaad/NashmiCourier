@@ -6,11 +6,11 @@ import android.content.Intent
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import base.shgardi.basestructure.data_layer.APICallResult
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.domain.usecaes.chat.GetUnreadMessagesUseCase
 import com.google.gson.JsonObject
-import com.mnasat.nashmi.courier.data.remote.APICallResult
-import com.mnasat.nashmi.courier.data.remote.toErrorMessage
+import base.shgardi.basestructure.data_layer.toErrorMessage
 import com.mnasat.nashmi.courier.data.repositories.repositries.MainFragmentRepo
 import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler

@@ -1,14 +1,13 @@
 package com.mnasat.nashmi.courier.presentation.home.map
 
-import android.location.Location
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.asLiveData
 import androidx.lifecycle.viewModelScope
+import base.shgardi.basestructure.data_layer.APICallResult
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
-import com.mnasat.nashmi.courier.data.remote.APICallResult
-import com.mnasat.nashmi.courier.data.remote.toErrorMessage
+import base.shgardi.basestructure.data_layer.toErrorMessage
 import com.mnasat.nashmi.courier.data.repositories.repositries.MainFragmentRepo
 import com.mnasat.nashmi.courier.domain.models.responses.GetOrdersHitMapResponse
 import com.mnasat.nashmi.courier.presentation.models.OrderModel

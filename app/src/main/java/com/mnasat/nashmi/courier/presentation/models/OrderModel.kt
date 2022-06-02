@@ -186,8 +186,8 @@ open class OrderModel(
 
     fun getFromCourierToClientDistanceFormat(currentLocaion: ShgardiLatLng): CharSequence? {
         val distance = calcDistanceBetweenTwoLocations(
-            dropOffLocation?.latitude,
-            dropOffLocation?.longitude,
+            dropOffLocation?.latitude ?: pickupLocation?.latitude,
+            dropOffLocation?.longitude ?: pickupLocation?.longitude,
             currentLocaion.latitude,
             currentLocaion.longitude
         )

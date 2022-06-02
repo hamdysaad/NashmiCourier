@@ -31,7 +31,7 @@ val repoModule = module {
     single { BankAccountRepo(get()) }
     single { SplashScreenRepository() }
     single { OrderRepo(get(), get(), get()) }
-    single { InvoiceOrderRepo(get(), get()) }
+    single { InvoiceOrderRepo(get()) }
     single<com.mnasat.nashmi.courier.clean.domain.repositories.OrderProcessRepo> {
         OrderProcessRepoImpl(
             get(),

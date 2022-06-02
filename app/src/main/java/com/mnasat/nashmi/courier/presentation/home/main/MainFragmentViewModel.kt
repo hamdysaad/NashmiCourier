@@ -5,9 +5,9 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.asLiveData
 import androidx.lifecycle.viewModelScope
+import base.shgardi.basestructure.data_layer.APICallResult
 import base.shgardi.basestructure.domain.usecaes.socket.SocketErrorListenerUseCase
-import com.mnasat.nashmi.courier.data.remote.APICallResult
-import com.mnasat.nashmi.courier.data.remote.toErrorMessage
+import base.shgardi.basestructure.data_layer.toErrorMessage
 import com.mnasat.nashmi.courier.data.repositories.repositries.MainFragmentRepo
 import com.mnasat.nashmi.courier.domain.models.responses.GetIsActiveResponse
 import com.mnasat.nashmi.courier.presentation.models.SelectedTabModel

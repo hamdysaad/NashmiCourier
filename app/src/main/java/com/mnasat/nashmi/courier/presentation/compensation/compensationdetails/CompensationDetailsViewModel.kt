@@ -3,9 +3,9 @@ package com.mnasat.nashmi.courier.presentation.compensation.compensationdetails
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import base.shgardi.basestructure.data_layer.APICallResult
 import com.mnasat.nashmi.courier.domain.models.compensation.details.CompensationDetailsResponse
-import com.mnasat.nashmi.courier.data.remote.APICallResult
-import com.mnasat.nashmi.courier.data.remote.toErrorMessage
+import base.shgardi.basestructure.data_layer.toErrorMessage
 import com.mnasat.nashmi.courier.presentation.models.CompensationItem
 import com.mnasat.nashmi.courier.data.repositories.repositries.CompensationRepo
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
