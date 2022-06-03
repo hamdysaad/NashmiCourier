@@ -25,6 +25,7 @@ import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
 import com.mnasat.nashmi.courier.gone
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSound
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
+import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.disableacceptorder.DisallowedToAcceptOrderDialog
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.*
@@ -68,14 +69,12 @@ open class AcceptOrderFragment : BaseFragment() {
             ClickUtills.canClick {
                 acceptOrder()
             }
-
         }
 
         btnReject.setOnClickListener {
             ClickUtills.canClick {
                 doDismissOrder()
             }
-
         }
 
         back.setOnClickListener {
@@ -221,7 +220,6 @@ open class AcceptOrderFragment : BaseFragment() {
         setUIData(orderModel)
     }
 
-
     private fun setUIData(orderModel: OrderModel?) {
         orderModel ?: return
         setOrderItemsAdapters(orderModel)
@@ -230,16 +228,29 @@ open class AcceptOrderFragment : BaseFragment() {
     }
 
     private fun detectCurrentLocation(orderModel: OrderModel) {
-        val lastLocation = updateDriverLocationSingle.getLastLocation()
-        if (lastLocation == null) showErrorMsgDialog(getString(R.string.cant_get_location))
         try {
-            updateDriverLocationSingle.lastLocationLD.observe(this) {
-                it.data?.toShgardiLatLng()?.let { it1 ->
-                    updateDistances(orderModel , it1)
-                    addMarkers(orderModel , it1)
+            val lastLocation = updateDriverLocationSingle.getLastLocation()
+            if (lastLocation == null) {
+                getCurrentLocation{
+                    when(it.status){
+                        Status.LOADING -> {}
+                        Status.SUCCESS -> {
+                            val location = it.data
+                            if (location == null) {
+                                showLocationError()
+                                return@getCurrentLocation
+                            }
+                            updateDistances(orderModel,location)
+                            addMarkers(orderModel,location)
+                        }
+                        else -> showLocationError()
+                    }
                 }
+            } else {
+                updateDistances(orderModel, lastLocation)
+                addMarkers(orderModel, lastLocation)
             }
-        }catch (ex : Exception){
+        } catch (ex: Exception) {
             ex.printStackTrace()
         }
     }
@@ -371,9 +382,10 @@ open class AcceptOrderFragment : BaseFragment() {
 
 
     @SuppressLint("SetTextI18n")
-    private fun updateDistances(orderModel: OrderModel , location: ShgardiLatLng) {
+    private fun updateDistances(orderModel: OrderModel, location: ShgardiLatLng) {
         try {
-            tvPlaceDistance.text = orderModel.getFromStoreToClientDistanceFormat()//round(distanceToPickup, 1).toString()
+            tvPlaceDistance.text =
+                orderModel.getFromStoreToClientDistanceFormat()//round(distanceToPickup, 1).toString()
             location.let { it1 ->
                 //ADD DISTANCE FROM COURIER TO STORE
                 addressDistanceLoading.gone()
@@ -454,7 +466,7 @@ open class AcceptOrderFragment : BaseFragment() {
     }
 
 
-    private fun addMarkers(orderModel: OrderModel , location: ShgardiLatLng) {
+    private fun addMarkers(orderModel: OrderModel, location: ShgardiLatLng) {
         try {
             map?.clear()
 
@@ -510,7 +522,8 @@ open class AcceptOrderFragment : BaseFragment() {
     }
 
     private fun initMap() {
-        val mapFragment = childFragmentManager.findFragmentById(R.id.fragmentMapHomeFragment) as? ShgardiMapFragment
+        val mapFragment =
+            childFragmentManager.findFragmentById(R.id.fragmentMapHomeFragment) as? ShgardiMapFragment
         mapFragment?.getMapAsync(object : ShgardiOnMapReadyCallback {
             override fun onMapReady(iMyMap: IShgardiMap) {
                 if (!isAdded || isDetached) return

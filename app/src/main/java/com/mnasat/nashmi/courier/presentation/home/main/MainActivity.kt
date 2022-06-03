@@ -30,9 +30,9 @@ import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
 import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.data_layer.Resource
+import base.shgardi.basestructure.data_layer.Resource.Companion
 import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.data_layer.Status.ERROR
-import base.shgardi.basestructure.data_layer.Status.LOADING
+import base.shgardi.basestructure.data_layer.Status.*
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.domain.entities.OtherSideLocation
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
@@ -98,7 +98,6 @@ import kotlin.coroutines.CoroutineContext
 open class MainActivity : BaseActivity(), CoroutineScope {
 
     private var callUsHandler: CallHandler? = null
-    val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
     var orderPanelFragment: OrderPanelFragment? = null
     val model by viewModel<HomeViewModel>()
     val sharedViewModel by viewModel<SharedViewModel>()
@@ -247,7 +246,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
-
     }
 
     private fun checkNotification() {
@@ -315,13 +313,22 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
             getCurrentLocation{ location ->
                 orderPanelVM.getDriverStatusLD().observe(this@MainActivity) {
-                    orderPanelVM.statusLiveDate.postValue(it)
-                    if (it.status != LOADING && it.data == false && profilePref.getUserInfo().isActivated == true && profilePref.newUserWaitForReview == false) {
-                        orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
-                            isOnline = it.data
-                            latitude = location.latitude
-                            longitude = location.longitude
-                        })
+                    when(it.status){
+                        LOADING -> {}
+                        Status.SUCCESS -> {
+                            fetchOrderQueue()
+                            orderPanelVM.statusLiveDate.postValue(it)
+                            if (it.status != LOADING && it.data == false && profilePref.getUserInfo().isActivated == true && profilePref.newUserWaitForReview == false) {
+                                orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
+                                    isOnline = it.data
+                                    latitude = location.data?.latitude
+                                    longitude = location.data?.longitude
+                                })
+                            }
+                        }
+                        else -> {
+                            showLocationError()
+                        }
                     }
                 }
             }
@@ -332,18 +339,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         }
     }
 
-    fun getCurrentLocation(function: (ShgardiLatLng) -> Unit) {
-        val lastLocation = updateDriverLocationSingle.getLastLocation()
-        if(lastLocation!= null) {
-            function(lastLocation)
-            return
-        }
-        getLocationBuilder()
-            ?.addOnSuccess {
-                updateDriverLocationSingle.setLocationLocation(it)
-                it?.toShgardiLatLng()?.let { it1 -> function(it1) }
-            }?.getLocation()
-    }
+
 
     private fun showReviewSuccess() {
         try {
@@ -381,7 +377,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     fun fetchOrderQueue(filter: Int = OrdersFilter.NEARBY) {
         Timber.e("fetchOrderQueue")
         getCurrentLocation {
-            orderPanelVM.getOrderQueue(it, filter)
+            orderPanelVM.getOrderQueue(it.data, filter)
         }
     }
 

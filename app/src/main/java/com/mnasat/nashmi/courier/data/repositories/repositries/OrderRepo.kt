@@ -25,6 +25,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import retrofit2.Call
 import base.shgardi.basestructure.data_layer.BaseRepository
+import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 
 class OrderRepo(
     val apiService: ApiServices,
@@ -33,8 +34,8 @@ class OrderRepo(
 ) : BaseRepository() {
 
 
-    fun getOrderQueue(request: OrderQueueRequest): LiveData<Resource<MutableList<OrderModel?>?>> {
-        val liveData = MutableLiveData<Resource<MutableList<OrderModel?>?>>()
+    fun getOrderQueue(request: OrderQueueRequest): LiveData<Resource<Pair<ShgardiLatLng?,  MutableList<OrderModel?>?>>> {
+        val liveData = MutableLiveData<Resource<Pair<ShgardiLatLng?,  MutableList<OrderModel?>?>>>()
         val map = LinkedHashMap<String, Any>()
         map["Location.Latitude"] = request.shgardiLatLng?.latitude ?: 0.0
         map["Location.Longitude"] = request.shgardiLatLng?.longitude ?: 0.0
@@ -43,10 +44,12 @@ class OrderRepo(
             contextProviders
         ) {
             override fun onResource(resource: Resource<MutableList<OrderModel?>?>) {
-                var res = resource
-                if (resource.status == Status.ERROR)
-                    res = Resource.success(null)
-                liveData.postValue(res)
+                CoroutineScope(Dispatchers.Main).launch {
+                    var res = resource
+                    if (resource.status == Status.ERROR)
+                        res = Resource.success(null)
+                    liveData.setValue(res.map { request.shgardiLatLng to it })
+                }
             }
 
             override fun saveCallResult(item: OrderQueueResponse?) {

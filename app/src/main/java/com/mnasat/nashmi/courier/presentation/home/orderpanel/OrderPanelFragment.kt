@@ -155,26 +155,18 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
     }
 
     private fun initQueueAdapter() {
-        getCurrentLocation {
-            queueUtils = ListItemsUtils(context, binding.rvListQueue, binding.swiperefreshOrderPanel)
-            mAdapter = OrderPanelAdapter(
-                mContext = requireContext(),
-                currentLatLng = it,
-                refresh = { refresh() }) { onOrderItemClick(it) }
-            binding.rvListQueue.apply {
-                layoutManager = LinearLayoutManager(activity)
-            }
-            queueUtils?.listAdapter = mAdapter
-            queueUtils?.refresh = { refresh() }
+        queueUtils = ListItemsUtils(context, binding.rvListQueue, binding.swiperefreshOrderPanel)
+        mAdapter = OrderPanelAdapter(
+            mContext = requireContext(),
+            currentLatLng = getCurrentLocation(),
+            refresh = { refresh() }) { onOrderItemClick(it) }
+        binding.rvListQueue.apply {
+            layoutManager = LinearLayoutManager(activity)
         }
+        queueUtils?.listAdapter = mAdapter
+        queueUtils?.refresh = { refresh() }
     }
 
-    private fun getCurrentLocation(function: (ShgardiLatLng) -> Unit) {
-        val activity = activity
-        if(activity is MainActivity){
-            activity.getCurrentLocation(function)
-        }
-    }
 
     private fun onOrderItemClick(it: OrderModel?) {
         if (it == null) {
@@ -196,8 +188,11 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
             when (it.status) {
                 Status.LOADING -> showSwipeToRefresh()
                 Status.EMPTY, Status.SUCCESS -> {
-                    if (it.data != null) {
-                        queueUtils?.updateData(it)
+                    lifecycleScope.launch {
+                        if (it.data != null) {
+                            mAdapter.setLastLocation(it.data?.first)
+                            queueUtils?.updateData(it.map { it.second })
+                        }
                     }
                 }
                 else -> {
@@ -219,13 +214,15 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         orderPanelVM.addOrderToQueueFromSocket.observe(viewLifecycleOwner, Observer {
             Timber.e("$it")
             it ?: return@Observer
-            queueUtils?.updateData(Resource.success(it))
+            mAdapter.setLastLocation(it.first)
+            queueUtils?.updateData(Resource.success(it.second))
         })
 
         orderPanelVM.removeOrderFromListQueueSocket.observe(viewLifecycleOwner, Observer {
             Timber.e("$it")
             it ?: return@Observer
-            queueUtils?.updateData(Resource.success(it))
+            mAdapter.setLastLocation(it.first)
+            queueUtils?.updateData(Resource.success(it.second))
         })
 
         orderPanelVM.orderedCanceledSocket.observe(viewLifecycleOwner) {

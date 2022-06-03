@@ -33,9 +33,10 @@ class OrderPanelViewModel(
         Transformations.map(courierSignalRService.removeOrderFromListQueue.asLiveData()) { orderId ->
             Timber.e("removeOrderFromListQueueSocket $orderId")
             orderId ?: return@map null
-            orderQueueRes.value?.data?.forEach {
+            val orderList = getOrderListQueue()
+            orderList?.forEach {
                 if (it?.id == orderId) {
-                    orderQueueRes.value?.data?.remove(it)
+                    orderList.remove(it)
                     return@map orderQueueRes.value?.data
                 }
             }
@@ -43,14 +44,15 @@ class OrderPanelViewModel(
             null
         }
 
+    private fun getOrderListQueue() =orderQueueRes.value?.data?.let {it.second }
+
 
     val addOrderToQueueFromSocket = Transformations.map(courierSignalRService.addToOrderQueue.asLiveData()) {
-
         try {
             Timber.e("recievedOrder $it")
             it?.let { orderModel ->
                 if (!isOrderExist(orderModel)) {
-                    orderQueueRes.value?.data?.add(orderModel)
+                    getOrderListQueue()?.add(orderModel)
                     return@map orderQueueRes.value?.data
                 }
             }
@@ -69,7 +71,7 @@ class OrderPanelViewModel(
 
     private fun isOrderExist(orderModel: OrderModel): Boolean {
         orderQueueRes.value?.let { list ->
-            list.data?.forEach {
+           getOrderListQueue()?.forEach {
                 if (it?.id == orderModel.id)
                     return true
             }
