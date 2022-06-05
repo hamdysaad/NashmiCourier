@@ -5,8 +5,12 @@ import android.content.Intent
 import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.presentation.authentication.AuthScreenName
 import base.shgardi.basestructure.presentation.authentication.LoginAndSignupActivity
+import base.shgardi.basestructure.presentation.suspention.TempSuspendedActivity.Companion.IS_LOGGED_IN
+import base.shgardi.basestructure.presentation.suspention.TempSuspendedActivity.Companion.IS_TEMP_SUSPENDED
+import base.shgardi.basestructure.presentation.suspention.TempSuspendedActivity.Companion.SUSPENDED_REASON
+import base.shgardi.basestructure.presentation.suspention.TempSuspendedActivity.Companion.SUSPENDED_TIME
+import com.mnasat.nashmi.courier.presentation.CourierSuspensionActivity
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
-import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
 
 class CourierLoginAndSignupActivity : LoginAndSignupActivity() {
     override val userType: Int
@@ -16,8 +20,18 @@ class CourierLoginAndSignupActivity : LoginAndSignupActivity() {
         MainActivity.start(this)
     }
 
-    override fun goToUserSuspendedScreen() {
-        startActivity(Intent(this, PendingActivity::class.java))
+    override fun goToUserSuspendedScreen(
+        reason: String,
+        tempSuspended: Boolean,
+        time: Long,
+        loggedIn: Boolean
+    ) {
+        startActivity(Intent(this, CourierSuspensionActivity::class.java).apply {
+            putExtra(SUSPENDED_REASON,reason)
+            putExtra(IS_TEMP_SUSPENDED,tempSuspended)
+            putExtra(SUSPENDED_TIME,time)
+            putExtra(IS_LOGGED_IN,loggedIn)
+        })
     }
 
     companion object {

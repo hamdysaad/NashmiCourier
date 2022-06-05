@@ -60,6 +60,7 @@ class MyCustomNotificationHandler() : KoinComponent {
         context: Context,
         shgardiRemoteMessages: ShgardiRemoteMessages
     ) {
+        Timber.e("NEWNOTIFICATION - data ${shgardiRemoteMessages.data}")
         var remoteMessage = shgardiRemoteMessages
         AssigningLog.e(remoteMessage.data)
         NotificationsActivity.sendRefreshUnreadCountBroadCast(
