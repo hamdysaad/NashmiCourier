@@ -5,10 +5,10 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.data.polygons.PolygonsResponse
+import base.shgardi.basestructure.data_layer.APICallResult
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.domain.usecaes.notifications.UnreadCountUseCase
-import com.mnasat.nashmi.courier.data.remote.APICallResult
-import com.mnasat.nashmi.courier.data.remote.toErrorMessage
+import base.shgardi.basestructure.data_layer.toErrorMessage
 import com.mnasat.nashmi.courier.data.repositories.repositries.HomeRepo
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.models.responses.GetGeneralConfigurationResponse

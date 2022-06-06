@@ -96,8 +96,10 @@ class SplashActivityViewModel(
     }
 
     private fun checkSession(mediatorLiveData: MediatorLiveData<PrepareAppResultAction>) {
-
-        if (authRepo.auth.getAuthData().accessToken.isNullOrEmpty()) {
+        val authData = authRepo.auth.getAuthData()
+        val accessToken = authData.accessToken
+        val isLoggedIn = authData.isLoggedIn
+        if (isLoggedIn.not() || accessToken.isNullOrEmpty()) {
             mediatorLiveData.postValue(PrepareAppLogoutAction)
             return
         }

@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.View
 import base.shgardi.basestructure.data_layer.Status.*
 import base.shgardi.basestructure.huawei.map_handler.*
+import base.shgardi.basestructure.utils.ClickUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentHeatMapBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
@@ -41,6 +42,13 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
         addListeners()
         addObservers()
         addProgressBarContainerFragment()
+        initDetectCurrentLocation()
+    }
+
+    private fun initDetectCurrentLocation() {
+        if (currentLatLng == null || isHitMapEmpty()) {
+            detectCurrentLocation()
+        }
     }
 
     private fun addProgressBarContainerFragment() {
@@ -89,16 +97,17 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
         })
     }
 
-    private fun animateCameraToMyLocation() {
+    private fun animateCameraToMyLocation(location: ShgardiLatLng?) {
         try {
+            location ?: return
             map?.animateCamera(
                 ShgardiLatLng(
-                    currentLatLng?.latitude!!,
-                    currentLatLng?.longitude!!
+                    location?.latitude,
+                    location?.longitude
                 ), 13f
             )
         } catch (e: Exception) {
-
+            e.printStackTrace()
         }
     }
 
@@ -133,7 +142,22 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
     @SuppressLint("ClickableViewAccessibility")
     private fun addListeners() {
         btn_detect_location.setOnClickListener {
-            detectCurrentLocation()
+            ClickUtils.canClick {
+                detectCurrentLocation()
+            }
+        }
+    }
+
+    private fun detectCurrentLocation() {
+        getCurrentLocation {
+            when(it.status){
+                LOADING -> {}
+                SUCCESS -> {
+                    currentLatLng = it.data
+                    onDetectCurrentLocation(it.data)
+                }
+                else -> showLocationError()
+            }
         }
     }
 
@@ -144,11 +168,9 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
 
         updateDriverLocationSingle.lastLocationLD.observe(viewLifecycleOwner) {
             it ?: return@observe
-            if (currentLatLng == null) {
+            if (currentLatLng == null || isHitMapEmpty()) {
                 currentLatLng = it.data?.toShgardiLatLng()
-                val currentLatLng = currentLatLng ?: return@observe
-                vm.getHeatPoint(currentLatLng.latitude, currentLatLng.longitude)
-                detectCurrentLocation()
+                onDetectCurrentLocation(it.data?.toShgardiLatLng())
             }
         }
 
@@ -192,6 +214,8 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
 
     }
 
+    private fun isHitMapEmpty(): Boolean = vm.addedToHeatMapLiveData.value?.isEmpty() == true
+
     private fun addPointToHeatMap(heatMapPoint: Map<String?, ShgardiLatLng>?) {
         heatMapPoint?.map {
             it.key?.let { it1 -> ordersPoints.put(it1, it.value) }
@@ -214,13 +238,15 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
         }
     }
 
-    private fun detectCurrentLocation() {
+    private fun onDetectCurrentLocation(location: ShgardiLatLng?) {
+        location?: return
+        vm.getHeatPoint(location.latitude, location.longitude)
         updateMap()
         addMarker(
-            currentLatLng,
+            location,
             getText(R.string.you).toString(),
             R.drawable.ic_shgardi_delivery
         )
-        animateCameraToMyLocation()
+        animateCameraToMyLocation(location)
     }
 }

@@ -153,6 +153,10 @@ class OrderPanelAdapter(
         }
     }
 
+    fun setLastLocation(location: ShgardiLatLng?) {
+        currentLatLng = location
+    }
+
 }
 
 

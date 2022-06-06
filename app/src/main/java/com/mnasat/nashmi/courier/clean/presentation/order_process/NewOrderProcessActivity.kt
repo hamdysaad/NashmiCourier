@@ -40,7 +40,6 @@ import timber.log.Timber
 
 class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcessBinding>() {
     private val changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
-    private val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
     private var map: IShgardiMap? = null
     private var behavior: BottomSheetBehavior<*>? = null
     private val orderProcessViewModel by viewModel<NewOrderProcessViewModel>()

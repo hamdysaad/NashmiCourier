@@ -1,26 +1,27 @@
 package com.mnasat.nashmi.courier.presentation.wallet
 
-import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
+import base.shgardi.basestructure.data_layer.APICallResult
 import base.shgardi.basestructure.data_layer.DataLayerError
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLayer
+import base.shgardi.basestructure.data_layer.toErrorMessage
 import com.mnasat.nashmi.courier.data.repositories.repositries.WalletRepo
-import com.mnasat.nashmi.courier.domain.models.requests.UserClaimRequest
-import com.mnasat.nashmi.courier.data.remote.APICallResult
-import com.mnasat.nashmi.courier.data.remote.toErrorMessage
 import com.mnasat.nashmi.courier.domain.finance.wallet.use_case.GetWalletTransactionsUseCase
+import com.mnasat.nashmi.courier.domain.models.requests.UserClaimRequest
 import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.domain.usecases.wallet.GetChargeWalletConfiguration
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
 import com.mnasat.nashmi.courier.presentation.wallettransactions.ui_state.WalletTransactionsUiStateItem
-import kotlinx.coroutines.*
+import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.launch
 import retrofit2.Response
 
 class WalletViewModel(
@@ -87,7 +88,6 @@ class WalletViewModel(
             when (val response = repo.getAvailableClaims()) {
                 is APICallResult.Success<*> -> {
                     banksResponse.postValue(response.data as AvailableClaimsResponse)
-                    Log.e(TAG, "getAvailableClaims: " + response.data.response)
                 }
 
                 is APICallResult.Error<*> -> {

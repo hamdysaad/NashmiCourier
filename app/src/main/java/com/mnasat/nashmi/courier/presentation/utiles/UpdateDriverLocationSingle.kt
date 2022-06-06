@@ -10,6 +10,7 @@ import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.huawei.map_handler.PolygonFactory
 import base.shgardi.basestructure.socket.SocketService
+import com.mnasat.nashmi.courier.data.location.LastLocationPref
 import com.mnasat.nashmi.courier.domain.models.requests.LocationLatLng
 import com.mnasat.nashmi.courier.domain.models.requests.SendDriverLocationModel
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
@@ -22,6 +23,7 @@ import kotlin.math.absoluteValue
 class UpdateDriverLocationSingle(
     val socketService: SocketService,
     val auth: ShgardiAuthenticate,
+    val lastLocationPref: LastLocationPref,
     context: Context
 ) : BasePreferenceStorage(context) {
 
@@ -44,6 +46,14 @@ class UpdateDriverLocationSingle(
 
 
     init {
+
+        lastLocationPref.getLastLocation()?.let {
+            lastLocationLD.postValue(Resource.success(Location("").apply {
+                latitude = it.latitude
+                longitude = it.longitude
+            }))
+        }
+
         CoroutineScope(Dispatchers.Main).launch {
             observerRunningShift()
             auth.getOnAuthenticatedAbservable().observeForever {
@@ -139,6 +149,7 @@ class UpdateDriverLocationSingle(
 
 
     fun invokeUpdateLocation(location: Location? = lastLocation) {
+        lastLocationPref.saveLastLocation(location?.toShgardiLatLng())
         if (!canUpdateLocation)
             return
         CoroutineScope(Dispatchers.IO).launch {

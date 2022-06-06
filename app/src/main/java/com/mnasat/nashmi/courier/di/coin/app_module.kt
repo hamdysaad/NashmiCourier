@@ -4,6 +4,7 @@ import base.shgardi.basestructure.app_base.auth.Auth
 import base.shgardi.basestructure.data_layer.ApiServiceFactory
 import com.mnasat.nashmi.courier.base.socket.SupportCourierSignalRService
 import com.mnasat.nashmi.courier.clean.data.mapper.OrderModelMapper
+import com.mnasat.nashmi.courier.data.location.LastLocationPref
 import com.mnasat.nashmi.courier.data.remote.ApiUrlsConstants.NEW_RUNNING_ORDERS
 import com.mnasat.nashmi.courier.data.remote.ApiUrlsConstants.ORDER_QUEUE
 import com.mnasat.nashmi.courier.data.remote.LimitApiInterceptor
@@ -26,6 +27,7 @@ fun getCourierAppModule(appBase: AppBase): Module {
 
     return module {
 
+        single { LastLocationPref(get()) }
         single { Auth(get(), get()) }
 
         single { CourierSocket() }
@@ -53,7 +55,7 @@ fun getCourierAppModule(appBase: AppBase): Module {
         //EventLiveDataSingle
         single { EventLiveDataSingle.getInstance(get()) }
 
-        single { UpdateDriverLocationSingle(get(), get(), get()) } // UpdateDriverLocationSingle
+        single { UpdateDriverLocationSingle(get(), get(), get() , get()) } // UpdateDriverLocationSingle
 
 
         //OrderProcess

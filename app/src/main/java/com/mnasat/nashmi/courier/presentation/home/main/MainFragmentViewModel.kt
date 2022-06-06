@@ -5,9 +5,9 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.asLiveData
 import androidx.lifecycle.viewModelScope
+import base.shgardi.basestructure.data_layer.APICallResult
 import base.shgardi.basestructure.domain.usecaes.socket.SocketErrorListenerUseCase
-import com.mnasat.nashmi.courier.data.remote.APICallResult
-import com.mnasat.nashmi.courier.data.remote.toErrorMessage
+import base.shgardi.basestructure.data_layer.toErrorMessage
 import com.mnasat.nashmi.courier.data.repositories.repositries.MainFragmentRepo
 import com.mnasat.nashmi.courier.domain.models.responses.GetIsActiveResponse
 import com.mnasat.nashmi.courier.presentation.models.SelectedTabModel
@@ -41,13 +41,13 @@ class MainFragmentViewModel(
     }
 
     private fun listenSocketError() {
-        socket.socketErrorHandler.asLiveData().observeForever {
+       /* socket.socketErrorHandler.asLiveData().observeForever {
             socketErrorLiveData.postValue(it?.getMessage())
         }
 
         socketErrorListenerUseCase.subscribe{
             socket.socketErrorHandler.tryEmit(it)
-        }
+        }*/
     }
 
     fun isDriverActive() {
