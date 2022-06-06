@@ -36,6 +36,8 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
 
     private var imageHandler: ImageHandlerSelection? = null
 
+    private var finalPicEncoded: String? = ""
+
     override val layoutRes: Int
         get() = R.layout.activity_attach_invoice
 
@@ -234,7 +236,7 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
     private fun getPassedArgs() {
         intent.getStringExtra(ARG_ISSUE_INVOICE)?.let {
             issueInvoiceModel = AttachInvoiceModel.toModel(it)
-            orderId  = issueInvoiceModel?.orderId
+            orderId = issueInvoiceModel?.orderId
             return
         }
 
@@ -246,12 +248,17 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
     }
 
     private fun invokeIssueInvoice() {
+        binding.body.ivInvoicePhoto.drawable?.toBitmap()?.let {
+            finalPicEncoded = encodeBitmapToBase64(
+                it
+            )
+        }
         issueInvoiceModel?.let {
 
             viewModel.sendIssueInvoice(IssueInvoiceModel().apply {
                 orderId = it.orderId
                 invoicePrice = it.invoicePrice
-                invoicePicture = it.invoicePicture
+                invoicePicture = finalPicEncoded
             }).observe(this, {
 
                 hideDialogLoading()
