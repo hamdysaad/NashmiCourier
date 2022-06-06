@@ -45,7 +45,7 @@ class MainActivityViewModel @Inject constructor(
 
     private fun reconnectSocket() {
         viewModelScope.launch {
-            socketConnectionUseCase.connectSocket(Dispatchers.IO)
+            socketConnectionUseCase.connect(Dispatchers.IO).collect{}
         }
     }
 
