@@ -13,10 +13,10 @@ import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivitySplashBinding
+import com.mnasat.nashmi.courier.presentation.CourierSuspensionActivity
 import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.CourierLoginAndSignupActivity
 import com.mnasat.nashmi.courier.presentation.forceupdate.ForceUpdateActivity
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
-import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
 import com.mnasat.nashmi.courier.presentation.utiles.isInternetConnected
 import com.mnasat.nashmi.courier.presentation.utiles.orderId
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -95,7 +95,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     }
 
     private fun openSuspendActivity() {
-        startActivity(Intent(this, PendingActivity::class.java))
+        startActivity(Intent(this, CourierSuspensionActivity::class.java))
         finish()
     }
 

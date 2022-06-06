@@ -18,6 +18,10 @@ import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.getNotificationType
 import base.shgardi.basestructure.huawei.push_notification.ShgardiRemoteMessages
 import base.shgardi.basestructure.intercom.handlePush
+import base.shgardi.basestructure.presentation.suspention.TempSuspendedActivity.Companion.IS_LOGGED_IN
+import base.shgardi.basestructure.presentation.suspention.TempSuspendedActivity.Companion.IS_TEMP_SUSPENDED
+import base.shgardi.basestructure.presentation.suspention.TempSuspendedActivity.Companion.SUSPENDED_REASON
+import base.shgardi.basestructure.presentation.suspention.TempSuspendedActivity.Companion.SUSPENDED_TIME
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.Gson
 import com.google.gson.JsonObject
@@ -26,17 +30,17 @@ import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.clean.presentation.chat.CourierChatActivity
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
-import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
+import com.mnasat.nashmi.courier.presentation.CourierSuspensionActivity
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSound
 import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.CourierLoginAndSignupActivity
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.FloatingButtonObserver
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivity
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.ApproveShiftNotification
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
-import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
 import com.mnasat.nashmi.courier.socket.CourierSocket
 import org.koin.core.KoinComponent
@@ -234,29 +238,35 @@ class MyCustomNotificationHandler() : KoinComponent {
 
         //Courier SUSPENDED
         if (remoteMessage.data["notificationType"] == NotificationType.USER_SUSPENDED) {
-            try {
-                val isSuspended = remoteMessage.data["isSuspended"]?.toBoolean()
-                if (isSuspended == true) {
-                    val intent = Intent(NashmiApplication.context, PendingActivity::class.java)
-                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                    NashmiApplication.context.startActivity(intent)
-                } else {
-                    if (auth.isLoggedIn()) {
-                        val intent = Intent(NashmiApplication.context, MainActivity::class.java)
-                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                        NashmiApplication.context.startActivity(intent)
-                    } else {
-                        CourierLoginAndSignupActivity.start(NashmiApplication.context)
-                    }
-                }
 
-                profilePref.setUserInfo(profilePref.getUserInfo().apply {
-                    this.isSuspended = isSuspended
-                })
+            try {
+                if (remoteMessage.data.containsKey("Suspend")) {
+                    sendNotification(context, remoteMessage)
+
+                    val isSuspended = remoteMessage.data["isSuspended"]?.toBoolean()
+                    if (isSuspended == true) {
+                        val objStr = remoteMessage.data["Suspend"]
+                        Timber.i("SUSPENTION OBJECT = $objStr")
+                        val suspend = Gson().fromJson(objStr, Suspend::class.java)
+                        val isTemp = suspend.isTempSuspenden
+                        val reason = suspend.reason
+                        val time = suspend.suspendedTill
+                        CourierSuspensionActivity.start(context,reason,isTemp,time,auth.isLoggedIn())
+                    } else {
+                        if (auth.isLoggedIn()) {
+                            MainActivity.start(context,true)
+                        } else {
+                            CourierLoginAndSignupActivity.start(NashmiApplication.context)
+                        }
+                    }
+
+                    profilePref.setUserInfo(profilePref.getUserInfo().apply {
+                        this.isSuspended = isSuspended
+                    })
+                }
             } catch (e: Exception) {
                 e.printStackTrace()
             }
-
             return
         }
 
@@ -448,6 +458,8 @@ class MyCustomNotificationHandler() : KoinComponent {
         remoteMessage: ShgardiRemoteMessages,
         withSoundB: Boolean = false
     ) {
+        if (!remoteMessage.isHasNotification) return
+        else if (remoteMessage.title == null && remoteMessage.body == null) return
         val notificationSound = null
 
         var withSound = withSoundB
@@ -683,3 +695,9 @@ class MyCustomNotificationHandler() : KoinComponent {
     }
 
 }
+
+data class Suspend(
+    val isTempSuspenden: Boolean,
+    val suspendedTill: Long,
+    val reason: String
+)

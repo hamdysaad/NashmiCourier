@@ -37,8 +37,6 @@ class MainActivityViewModel @Inject constructor(
 
     private var myJob: Job? = null
 
-    val isSuspended = courierSignalRService.isCourierSuspended.asLiveData()
-
     init {
         reconnectSocket()
     }

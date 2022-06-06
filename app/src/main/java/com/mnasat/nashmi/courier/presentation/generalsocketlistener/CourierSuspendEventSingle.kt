@@ -4,11 +4,12 @@ import android.content.Intent
 import androidx.lifecycle.asLiveData
 import base.shgardi.basestructure.app_base.auth.Auth
 import base.shgardi.basestructure.presentation.authentication.AuthScreenName
+import base.shgardi.basestructure.presentation.suspention.TempSuspendedActivity
 import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.domain.models.responses.IsCourierSuspended
+import com.mnasat.nashmi.courier.presentation.CourierSuspensionActivity
 import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.CourierLoginAndSignupActivity
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
-import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
 import com.mnasat.nashmi.courier.socket.CourierSocket
 
 class CourierSuspendEventSingle(val courierSignalRService: CourierSocket, val auth: Auth) {
@@ -22,23 +23,7 @@ class CourierSuspendEventSingle(val courierSignalRService: CourierSocket, val au
 
     /* From socket or onCourierSuspended */
     private fun onCourierSuspended(isCourierSuspended: IsCourierSuspended?) {
-        if (isCourierSuspended?.isSuspend == true) {
-            val intent = Intent(NashmiApplication.context, PendingActivity::class.java)
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            NashmiApplication.context.startActivity(intent)
-        } else {
-            if (auth.isLoggedIn()) {
-                val intent = Intent(NashmiApplication.context, MainActivity::class.java)
-                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                NashmiApplication.context.startActivity(intent)
-            } else {
-                CourierLoginAndSignupActivity.start(
-                    NashmiApplication.context,
-                    AuthScreenName.VerifyAccount
-                )
-            }
-        }
-
+        //We will handle the suspension data from push notification only
     }
 
 }
