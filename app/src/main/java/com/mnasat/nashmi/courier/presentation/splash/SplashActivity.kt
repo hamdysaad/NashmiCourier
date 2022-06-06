@@ -65,7 +65,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
                     openResetPassword()
                 }
                 is PrepareAppSuspendAction -> {
-                    openSuspendActivity()
+                    openSuspendActivity(it)
                 }
                 is PrepareAppErrorAction -> {
 
@@ -94,8 +94,14 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
         finish()
     }
 
-    private fun openSuspendActivity() {
-        startActivity(Intent(this, CourierSuspensionActivity::class.java))
+    private fun openSuspendActivity(action: PrepareAppSuspendAction) {
+        CourierSuspensionActivity.start(
+            this,
+            action.reason,
+            action.isTempSuspension,
+            action.time,
+            true
+        )
         finish()
     }
 
