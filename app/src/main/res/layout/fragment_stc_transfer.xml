@@ -1,380 +1,383 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/white">
+<layout>
 
-
-    <View
-        android:id="@+id/emptyView"
+    <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:visibility="gone"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:layout_height="match_parent"
+        android:background="@color/white">
 
-    <!--header-->
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/cl_header_wallet_main_fragment"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/emptyView">
-
-
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/constraintLayout12"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
-
-            <ImageView
-                android:id="@+id/iv_ic_wallet_main_header"
-                android:layout_width="35dp"
-                android:layout_height="35dp"
-                android:layout_marginTop="10dp"
-                android:layout_marginBottom="10dp"
-                android:contentDescription="@null"
-                android:scaleType="centerInside"
-                android:src="@drawable/ic_stc_rounded"
-                android:visibility="gone"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toStartOf="@id/tv_title_wallet_main_header"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <TextView
-                android:id="@+id/tv_title_wallet_main_header"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:text="STC Pay"
-                android:textColor="@color/outer_space"
-                android:textSize="18sp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@id/iv_ic_wallet_main_header"
-                app:layout_constraintTop_toTopOf="parent" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-        <androidx.appcompat.widget.AppCompatImageView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:background="@color/transparent"
-            android:contentDescription="@null"
-            android:padding="20dp"
-            android:visibility="gone"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/back_yellow" />
 
         <View
-            android:layout_width="0dp"
-            android:layout_height="1dp"
-            android:layout_marginStart="20dp"
-            android:layout_marginEnd="20dp"
-            android:background="@color/platinum"
-            app:layout_constraintBottom_toBottomOf="parent"
+            android:id="@+id/emptyView"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="1.0"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/constraintLayout12" />
-    </androidx.constraintlayout.widget.ConstraintLayout>
+            app:layout_constraintTop_toTopOf="parent" />
 
-    <ScrollView
-        android:id="@+id/scroll_stc_main"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        app:layout_constraintBottom_toTopOf="@+id/btnTransferStc"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cl_header_wallet_main_fragment">
-
-
-        <LinearLayout
+        <!--header-->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cl_header_wallet_main_fragment"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/whitesmoke"
-            android:gravity="center_horizontal"
-            android:orientation="vertical">
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/emptyView">
 
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/balance_section"
-                android:layout_width="match_parent"
+                android:id="@+id/constraintLayout12"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_margin="10dp"
-                android:background="@drawable/white_cornered_bg_10dp"
-                android:paddingBottom="@dimen/_15sdp">
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
 
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:id="@+id/withdraw_balance"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_round_withdraw"
-                    android:gravity="center"
-                    android:padding="15dp"
-                    android:text="@string/withdraw_balance"
-                    android:textColor="@color/black"
-                    android:textSize="16sp"
-                    app:layout_constraintEnd_toEndOf="parent"
+                <ImageView
+                    android:id="@+id/iv_ic_wallet_main_header"
+                    android:layout_width="35dp"
+                    android:layout_height="35dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:contentDescription="@null"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_stc_rounded"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/tv_title_wallet_main_header"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
-                    android:id="@+id/tv_wallet_value_wallet_stc"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/_25sdp"
-                    android:textColor="@color/black"
-                    android:textSize="48sp"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/withdraw_balance"
-                    tools:text="100.50" />
-
-                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tv_title_wallet_main_header"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
-                    android:layout_marginBottom="10dp"
-                    android:text="@string/currency_unit"
-                    android:textColor="@color/black"
-                    android:textSize="27sp"
-                    app:layout_constraintBottom_toBottomOf="@id/tv_wallet_value_wallet_stc"
-                    app:layout_constraintStart_toEndOf="@id/tv_wallet_value_wallet_stc" />
-
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
-            <!--wallet value-->
-
-
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/constraintLayout10"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="10dp"
-                android:layout_marginTop="25dp"
-                android:background="@drawable/white_cornered_bg_10dp"
-                android:paddingTop="15dp"
-                app:layout_constraintEnd_toEndOf="@+id/balance_section"
-                app:layout_constraintStart_toStartOf="@+id/balance_section"
-                app:layout_constraintTop_toBottomOf="@+id/balance_section">
-
-                <TextView
-                    android:id="@+id/textView62"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/withdraw_from"
-                    android:textColor="@color/junglegreen"
-                    android:textSize="20sp"
-                    android:textStyle="bold"
-                    app:layout_constraintEnd_toStartOf="@+id/imageView19"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <ImageView
-                    android:id="@+id/imageView19"
-                    android:layout_width="60dp"
-                    android:layout_height="30dp"
-                    android:layout_marginStart="5dp"
-                    android:scaleType="fitXY"
-                    android:src="@drawable/ic_stc"
-                    app:layout_constraintBottom_toBottomOf="@+id/textView62"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toEndOf="@+id/textView62"
-                    app:layout_constraintTop_toTopOf="@+id/textView62" />
-
-
-                <TextView
-                    android:id="@+id/tvPhoneNumberStc"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="15dp"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginEnd="35dp"
-                    android:gravity="start"
-                    android:text="@string/phone_number"
-                    android:textAlignment="textStart"
-                    android:textColor="@color/black"
-                    android:textStyle="bold"
-                    app:layout_constraintTop_toBottomOf="@+id/textView62" />
-
-                <EditText
-                    android:id="@+id/etPhoneNumberStc"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginEnd="15dp"
-                    android:background="@drawable/rounded_bg_strock_white_smoke"
-                    android:hint="@string/enter_phone_number"
-                    android:inputType="phone"
-                    android:lines="1"
-                    android:maxLines="1"
-                    android:minWidth="@dimen/_250sdp"
-                    android:paddingStart="10dp"
-                    android:paddingTop="10dp"
-                    android:paddingBottom="10dp"
-                    android:textColor="@color/junglegreen"
-                    android:textSize="14sp"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="@+id/tvPhoneNumberStc"
-                    app:layout_constraintTop_toBottomOf="@+id/tvPhoneNumberStc" />
-
-
-                <TextView
-                    android:id="@+id/tvStaticConfirmPhoneNumber"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
-                    android:layout_marginEnd="35dp"
-                    android:text="@string/confirm_phone_number"
-                    android:textAlignment="textStart"
-                    android:textColor="@color/black"
-                    android:textStyle="bold"
-                    app:layout_constraintStart_toStartOf="@+id/tvPhoneNumberStc"
-                    app:layout_constraintTop_toBottomOf="@+id/etPhoneNumberStc" />
-
-                <EditText
-                    android:id="@+id/etConfirmPhoneNumberStc"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginBottom="25dp"
-                    android:background="@drawable/rounded_bg_strock_white_smoke"
-                    android:elevation="5dp"
-                    android:hint="@string/confirm_phone_number"
-                    android:inputType="phone"
-                    android:lines="1"
-                    android:maxLines="1"
-                    android:minWidth="@dimen/_250sdp"
-                    android:paddingTop="10dp"
-                    android:paddingBottom="10dp"
-                    android:textAlignment="center"
-                    android:textColor="@color/junglegreen"
-                    android:textColorHint="@color/silver_2"
-                    android:textSize="14sp"
+                    android:text="@string/STC_pay"
+                    android:textColor="@color/outer_space"
+                    android:textSize="18sp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="@+id/tvPhoneNumberStc"
-                    app:layout_constraintTop_toBottomOf="@+id/tvStaticConfirmPhoneNumber" />
-
+                    app:layout_constraintStart_toEndOf="@id/iv_ic_wallet_main_header"
+                    app:layout_constraintTop_toTopOf="parent" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/constraintLayout9"
-                android:layout_width="match_parent"
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/arrow_back"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="15dp"
-                android:background="@color/snow"
-                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginStart="8dp"
+                android:background="@color/transparent"
+                android:contentDescription="@null"
+                android:visibility="visible"
+                app:layout_constraintBottom_toBottomOf="parent"
+                android:foregroundGravity="center"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/constraintLayout10">
-
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
+                app:layout_constraintTop_toTopOf="parent"
+                app:srcCompat="@drawable/ic_arrow_left" />
 
             <View
-                android:id="@+id/view10"
                 android:layout_width="0dp"
                 android:layout_height="1dp"
                 android:background="@color/platinum"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="10dp"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/constraintLayout9" />
+                app:layout_constraintTop_toBottomOf="@+id/constraintLayout12" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <androidx.constraintlayout.widget.ConstraintLayout
+        <ScrollView
+            android:id="@+id/scroll_stc_main"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toTopOf="@+id/btnTransferStc"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/cl_header_wallet_main_fragment">
+
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="10dp"
-                android:background="@drawable/white_cornered_bg_10dp"
-                android:padding="@dimen/_15sdp">
+                android:background="@color/whitesmoke"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/tvStaticAmountStc"
-                    android:layout_width="wrap_content"
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/balance_section"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
+                    android:layout_margin="10dp"
+                    android:background="@drawable/white_cornered_bg_10dp"
+                    android:paddingBottom="@dimen/_15sdp">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/withdraw_balance"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_round_withdraw"
+                        android:gravity="center"
+                        android:padding="15dp"
+                        android:text="@string/withdraw_balance"
+                        android:textColor="@color/black"
+                        android:textSize="16sp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tv_wallet_value_wallet_stc"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_25sdp"
+                        android:textColor="@color/black"
+                        android:textSize="48sp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/withdraw_balance"
+                        tools:text="100.50" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginBottom="10dp"
+                        android:text="@string/currency_unit"
+                        android:textColor="@color/black"
+                        android:textSize="27sp"
+                        app:layout_constraintBottom_toBottomOf="@id/tv_wallet_value_wallet_stc"
+                        app:layout_constraintStart_toEndOf="@id/tv_wallet_value_wallet_stc" />
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+                <!--wallet value-->
+
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/constraintLayout10"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="10dp"
+                    android:layout_marginTop="25dp"
+                    android:background="@drawable/white_cornered_bg_10dp"
+                    android:paddingTop="15dp"
+                    app:layout_constraintEnd_toEndOf="@+id/balance_section"
+                    app:layout_constraintStart_toStartOf="@+id/balance_section"
+                    app:layout_constraintTop_toBottomOf="@+id/balance_section">
+
+                    <TextView
+                        android:id="@+id/textView62"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/withdraw_from"
+                        android:textColor="@color/junglegreen"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        app:layout_constraintEnd_toStartOf="@+id/imageView19"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <ImageView
+                        android:id="@+id/imageView19"
+                        android:layout_width="60dp"
+                        android:layout_height="30dp"
+                        android:layout_marginStart="5dp"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/ic_stc"
+                        app:layout_constraintBottom_toBottomOf="@+id/textView62"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/textView62"
+                        app:layout_constraintTop_toTopOf="@+id/textView62" />
+
+
+                    <TextView
+                        android:id="@+id/tvPhoneNumberStc"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="15dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginEnd="35dp"
+                        android:gravity="start"
+                        android:text="@string/phone_number"
+                        android:textAlignment="textStart"
+                        android:textColor="@color/black"
+                        android:textStyle="bold"
+                        app:layout_constraintTop_toBottomOf="@+id/textView62" />
+
+                    <EditText
+                        android:id="@+id/etPhoneNumberStc"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginEnd="15dp"
+                        android:background="@drawable/rounded_bg_strock_white_smoke"
+                        android:hint="@string/enter_phone_number"
+                        android:inputType="phone"
+                        android:lines="1"
+                        android:maxLines="1"
+                        android:minWidth="@dimen/_250sdp"
+                        android:paddingStart="10dp"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp"
+                        android:textColor="@color/junglegreen"
+                        android:textSize="14sp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="@+id/tvPhoneNumberStc"
+                        app:layout_constraintTop_toBottomOf="@+id/tvPhoneNumberStc" />
+
+
+                    <TextView
+                        android:id="@+id/tvStaticConfirmPhoneNumber"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginEnd="35dp"
+                        android:text="@string/confirm_phone_number"
+                        android:textAlignment="textStart"
+                        android:textColor="@color/black"
+                        android:textStyle="bold"
+                        app:layout_constraintStart_toStartOf="@+id/tvPhoneNumberStc"
+                        app:layout_constraintTop_toBottomOf="@+id/etPhoneNumberStc" />
+
+                    <EditText
+                        android:id="@+id/etConfirmPhoneNumberStc"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginBottom="25dp"
+                        android:background="@drawable/rounded_bg_strock_white_smoke"
+                        android:elevation="5dp"
+                        android:hint="@string/confirm_phone_number"
+                        android:inputType="phone"
+                        android:lines="1"
+                        android:maxLines="1"
+                        android:minWidth="@dimen/_250sdp"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp"
+                        android:textColor="@color/junglegreen"
+                        android:textColorHint="@color/silver_2"
+                        android:textSize="14sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="@+id/tvPhoneNumberStc"
+                        app:layout_constraintTop_toBottomOf="@+id/tvStaticConfirmPhoneNumber" />
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/constraintLayout9"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
                     android:layout_marginTop="15dp"
-                    android:layout_marginEnd="35dp"
-                    android:text="@string/withdrawal_amount"
-                    android:textAlignment="textStart"
-                    android:textColor="@color/black"
-                    android:textStyle="bold"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:id="@+id/transfer_fee"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:layout_marginTop="15dp"
-                    android:text="@string/withdrawal_fee"
-                    android:textAlignment="textStart"
-                    android:textColor="@color/black"
-                    app:layout_constraintStart_toEndOf="@+id/tvStaticAmountStc"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <EditText
-                    android:id="@+id/etAmountStc"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginBottom="1dp"
-                    android:background="@drawable/rounded_bg_white_solid_yellow_strok"
-                    android:elevation="5dp"
-                    android:hint="@string/max_transaction_value"
-                    android:inputType="numberDecimal"
-                    android:lines="1"
-                    android:maxLength="7"
-                    android:maxLines="1"
-                    android:minWidth="@dimen/_250sdp"
-                    android:paddingStart="10dp"
-                    android:paddingTop="10dp"
-                    android:paddingEnd="10dp"
-                    android:paddingBottom="10dp"
-                    android:textAlignment="center"
-                    android:textAllCaps="false"
-                    android:textColor="@color/junglegreen"
-                    android:textColorHint="@color/silver_2"
-                    android:textSize="14sp"
+                    android:background="@color/snow"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/tvStaticAmountStc" />
+                    app:layout_constraintTop_toBottomOf="@+id/constraintLayout10">
 
 
-            </androidx.constraintlayout.widget.ConstraintLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
-        </LinearLayout>
-    </ScrollView>
+                <View
+                    android:id="@+id/view10"
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:background="@color/platinum"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/constraintLayout9" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="10dp"
+                    android:background="@drawable/white_cornered_bg_10dp"
+                    android:padding="@dimen/_15sdp">
+
+                    <TextView
+                        android:id="@+id/tvStaticAmountStc"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginTop="15dp"
+                        android:layout_marginEnd="35dp"
+                        android:text="@string/withdrawal_amount"
+                        android:textAlignment="textStart"
+                        android:textColor="@color/black"
+                        android:textStyle="bold"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/transfer_fee"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginTop="15dp"
+                        android:text="@string/withdrawal_fee"
+                        android:textAlignment="textStart"
+                        android:textColor="@color/black"
+                        app:layout_constraintStart_toEndOf="@+id/tvStaticAmountStc"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <EditText
+                        android:id="@+id/etAmountStc"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginBottom="1dp"
+                        android:background="@drawable/rounded_bg_white_solid_yellow_strok"
+                        android:elevation="5dp"
+                        android:hint="@string/max_transaction_value"
+                        android:inputType="numberDecimal"
+                        android:lines="1"
+                        android:maxLength="7"
+                        android:maxLines="1"
+                        android:minWidth="@dimen/_250sdp"
+                        android:paddingStart="10dp"
+                        android:paddingTop="10dp"
+                        android:paddingEnd="10dp"
+                        android:paddingBottom="10dp"
+                        android:textAlignment="center"
+                        android:textAllCaps="false"
+                        android:textColor="@color/junglegreen"
+                        android:textColorHint="@color/silver_2"
+                        android:textSize="14sp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/tvStaticAmountStc" />
 
 
-    <Button
-        android:id="@+id/btnTransferStc"
-        android:layout_width="match_parent"
-        android:layout_height="45dp"
-        android:layout_margin="25dp"
-        android:background="@drawable/bg_btn_statues"
-        android:paddingStart="10dp"
-        android:paddingEnd="10dp"
-        android:text="@string/confirm"
-        android:textAllCaps="false"
-        android:textColor="@color/white"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/scroll_stc_main" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+            </LinearLayout>
+        </ScrollView>
+
+
+        <Button
+            android:id="@+id/btnTransferStc"
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:layout_margin="25dp"
+            android:background="@drawable/bg_btn_statues"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:text="@string/confirm"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/scroll_stc_main" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

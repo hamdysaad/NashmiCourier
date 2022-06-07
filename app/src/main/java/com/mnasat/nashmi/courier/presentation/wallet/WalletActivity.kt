@@ -2,20 +2,22 @@ package com.mnasat.nashmi.courier.presentation.wallet
 
 import android.content.Context
 import android.content.Intent
+import android.os.Bundle
 import androidx.lifecycle.Observer
-import androidx.navigation.findNavController
+import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.ToastUtils
+import base.shgardi.basestructure.utils.doToast
 import base.shgardi.basestructure.wallet.AbstractWalletActivity
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.ClaimResponse
 import com.mnasat.nashmi.courier.presentation.dialog.AvailableServicesDialog
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
-import kotlinx.android.synthetic.main.activity_new_invoice.view.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
+import kotlin.math.absoluteValue
 
 class WalletActivity : AbstractWalletActivity() {
 
@@ -24,16 +26,19 @@ class WalletActivity : AbstractWalletActivity() {
     var stc: ClaimResponse? = null
     var numberOfOrders = 0
     private val runningOrderViewModel: RunningOrderViewModel by viewModel()
+    lateinit var navController: NavController
+    private var walletValue: Double = 0.0
 
-    private val model by viewModel<CourierWalletViewModel>()
+    private val courierWalletViewModel by viewModel<CourierWalletViewModel>()
 
     companion object {
         private const val USER_TYPE = "userType"
         fun startActivity(
             context: Context?
         ) {
-            val intent = Intent(context, WalletActivity::class.java)
-            intent.putExtra(USER_TYPE, UserType.DRIVER)
+            val intent = Intent(context, WalletActivity::class.java).apply {
+                putExtra(USER_TYPE, UserType.DRIVER)
+            }
             context?.startActivity(intent)
         }
     }
@@ -43,11 +48,23 @@ class WalletActivity : AbstractWalletActivity() {
 
     override fun openWithdraw() {
         showBottomDialogWithdraw()
-        //   findNavController().graph.
-      val host = supportFragmentManager.findFragmentById(base.shgardi.basestructure.R.id.wallet_host_container) as NavHostFragment
-
-     //   super.binding.walletHostContainer.fragmentContainer
     }
+
+    override fun initUI(savedInstanceState: Bundle?) {
+        super.initUI(savedInstanceState)
+        val navHostFragment =
+            supportFragmentManager.findFragmentById(R.id.wallet_host_container) as NavHostFragment
+
+        navHostFragment.navController.graph.setStartDestination(base.shgardi.basestructure.R.id.courierWalletFragment)
+
+        navController = navHostFragment.navController
+        navController.setGraph(R.navigation.courier_wallet_graph)
+
+        getRunningOrders()
+        observeRunningOrders()
+
+    }
+
 
     private fun showBottomDialogWithdraw() {
         availableServicesDialog = AvailableServicesDialog(this)
@@ -60,7 +77,7 @@ class WalletActivity : AbstractWalletActivity() {
         Timber.e("doRequest: step1")
         showDialogLoading()
 
-        model.getAvailableClaims().observe(this, Observer {
+        courierWalletViewModel.getAvailableClaims().observe(this, Observer {
             hideDialogLoading()
             Timber.e("observeBanksResponse: ")
 
@@ -68,6 +85,7 @@ class WalletActivity : AbstractWalletActivity() {
 //                doToast(this, getString(R.string.not_enough_balance))
 //                return@Observer
 //            }
+
             if (it?.response == null) {
                 showNotAvailableDialog()
                 return@Observer
@@ -94,6 +112,9 @@ class WalletActivity : AbstractWalletActivity() {
     }
 
     private fun observeRunningOrders() {
+
+    //  walletValue = walletValue.absoluteValue
+
         runningOrderViewModel.runningOrdersLiveData.observe(
             this
         ) {

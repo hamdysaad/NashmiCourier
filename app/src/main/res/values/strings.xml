@@ -607,6 +607,6 @@ Ask the customer to confirm receiving the order</string>
     <string name="withdraw_from_stc">Withdraw from stc pay</string>
     <string name="enter_phone_number">Enter your phone number</string>
     <string name="withdrawal_amount_">Withdraw amount </string>
-    <string name="withdrawal_fee">(Transaction fee %1$s %)</string>
+    <string name="withdrawal_fee"> Transaction fee %1$s  </string>
 </resources>
 
