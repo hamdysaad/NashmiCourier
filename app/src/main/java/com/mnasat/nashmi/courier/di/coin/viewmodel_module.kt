@@ -55,7 +55,7 @@ val viewModelModule = module {
     viewModel { PremiumProgramVM(get()) }
     viewModel { SuggestAndComplainViewModel(get()) }
     viewModel { AuthViewModel(get()) }
-    viewModel { BankAccountViewModel(get()) }
+    viewModel { BankAccountViewModel(get(),get(),get(),get()) }
     viewModel { MapOrderDetailsViewModel(get(), get(), get(), get()) }
     viewModel { InvoiceOrderViewModel(get()) }
     viewModel { ProfileViewModel(get(), get(), get(),get()) }

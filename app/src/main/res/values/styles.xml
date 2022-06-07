@@ -92,8 +92,12 @@
         <item name="cornerSize">10dp</item>
         <item name="cornerFamily">rounded</item>
         <item name="colorBorder">@color/white_smoke2</item>
-        <item name="placeholder_emptyVisibility" > visible</item>
+        <item name="placeholder_emptyVisibility">visible</item>
         <item name="android:src">@drawable/empty_document_placeholder</item>
+    </style>
+
+    <style name="ShapeAppearanceOverlay.App.CornerSize10Percent" parent="">
+        <item name="cornerSize">10%</item>
     </style>
 
 </resources>

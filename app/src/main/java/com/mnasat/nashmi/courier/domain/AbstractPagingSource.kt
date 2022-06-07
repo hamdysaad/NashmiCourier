@@ -6,6 +6,7 @@ import androidx.paging.PagingState
 
 abstract class AbstractPagingSource<U : Any> {
     open val startPageIndex = 1
+    open var nextPage: Boolean = true
 
     fun getPagingSource(): PagingSource<Int, U> {
         return object : PagingSource<Int, U>() {
@@ -26,7 +27,10 @@ abstract class AbstractPagingSource<U : Any> {
             }
 
             override fun getRefreshKey(state: PagingState<Int, U>): Int? {
-                TODO("Not yet implemented")
+                return state.anchorPosition?.let { anchorPosition ->
+                    val anchorPage = state.closestPageToPosition(anchorPosition)
+                    anchorPage?.prevKey?.plus(1) ?: anchorPage?.nextKey?.minus(1)
+                }
             }
 
         }

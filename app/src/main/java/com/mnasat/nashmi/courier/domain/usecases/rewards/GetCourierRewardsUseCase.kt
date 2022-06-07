@@ -22,7 +22,6 @@ class GetCourierRewardsUseCase(
         flow {
             emit(Resource.loading())
             val result = repository.getCourierRewards()
-            Log.e("invoke", "invoke: ${result.toString()}", )
             emit(
                 Resource(
                     status = Status.SUCCESS,

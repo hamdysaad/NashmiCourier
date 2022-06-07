@@ -254,3 +254,5 @@ const val ORDER_CANCELLED_BY_PARTNER = 10
 
 const val EXTRA_FEES = 3
 const val ORDER_PACKAGE = 2
+const val BANK_ACCOUNTS = 1
+const val SELECT_BANK_ACCOUNT_WITH_DRAW = 2

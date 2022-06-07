@@ -1,9 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.finance
 
 import android.os.Bundle
-import android.util.Log
 import android.view.View
-import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.mnasat.nashmi.courier.R
@@ -14,10 +12,7 @@ import com.mnasat.nashmi.courier.presentation.models.rewards.CourierRewardItemUi
 import com.mnasat.nashmi.courier.presentation.reward.RewardCompleteDialog
 import com.mnasat.nashmi.courier.presentation.reward.RewardFoundDialog
 import com.mnasat.nashmi.courier.presentation.reward.RewardViewModel
-import kotlinx.android.synthetic.main.fragment_order_panel.*
-import kotlinx.android.synthetic.main.fragment_running_orders.*
 import kotlinx.android.synthetic.main.main_reward_item.view.*
-import kotlinx.coroutines.flow.collect
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 
 
@@ -57,9 +52,7 @@ class MainRewardFragment : CourierAppBaseAFragment<MainRewardItemBinding>() {
     private fun addObservers() {
         lifecycleScope.launchWhenStarted {
             rewardViewModel.rewardProgressFlowState.collect {
-                Log.e("addObservers", "addObservers: " + it.data.toString())
                 if (it.data != null) {
-//                    panel_reward_item.isVisible = true
                     bindRewardProgress(it.data!!)
                 }
             }

@@ -49,7 +49,8 @@ import timber.log.Timber
 import java.net.UnknownHostException
 
 
-class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(), TransactionHistoryAdapter.OnItemClickListener {
+class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
+    TransactionHistoryAdapter.OnItemClickListener {
 
 
     private var availableServicesDialog: AvailableServicesDialog? = null
@@ -171,7 +172,8 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(), Transac
 
     private fun observeRunningOrders() {
         runningOrderViewModel.runningOrdersLiveData.observe(
-            viewLifecycleOwner) {
+            viewLifecycleOwner
+        ) {
             hideDialogLoading()
             when (it.status) {
                 Status.LOADING -> showDialogLoading()
@@ -181,8 +183,8 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(), Transac
 
                 }
                 else -> ToastUtils.showErrorToast(
-                        requireActivity(),
-                        it.message ?: getString(R.string.anErrorOccured)
+                    requireActivity(),
+                    it.message ?: getString(R.string.anErrorOccured)
                 )
             }
 
@@ -200,8 +202,6 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(), Transac
 
     private fun showBottomDialogWithdraw() {
         if (availableServicesDialog?.dialog?.isShowing == true) return
-
-
         doRequest()
     }
 

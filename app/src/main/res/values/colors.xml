@@ -157,6 +157,8 @@
     <color name="seashell">#fff1ed</color>
     <color name="dimgray_4">#48707070</color>
     <color name="dimmed_gray">#B9B2B2B2</color>
+    <color name="primary_color">#33F5BD31</color>
+    <color name="loading_color_gray">#dddddd</color>
 
 </resources>
 

@@ -5,8 +5,13 @@ import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.data.service.response.BaseApiResponse
 import base.shgardi.basestructure.data_layer.ApiResponse
 import base.shgardi.basestructure.polygons.PolygonsResponse
+import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BankAccountsResponse
+import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BanksList
+import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.primaryAccount.MakeBankAsPrimaryResponse
+import com.mnasat.nashmi.courier.domain.models.responses.BaseResponse
 import com.mnasat.nashmi.courier.data.models.responses.HistoryOrderDetails
 import com.mnasat.nashmi.courier.data.orders.order_history.OrderHistoryDTO
+import com.mnasat.nashmi.courier.domain.finance.bank_accounts.entity.primaryAccount.SetBankAccAsPrimaryModel
 import com.mnasat.nashmi.courier.domain.models.compensation.create.request.CreateCompensationRequest
 import com.mnasat.nashmi.courier.domain.models.compensation.create.response.CreateCompensationResponse
 import com.mnasat.nashmi.courier.domain.models.compensation.details.CompensationDetailsResponse

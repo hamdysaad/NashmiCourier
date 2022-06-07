@@ -68,13 +68,13 @@ class ClaimResponseDialog {
                     dialog?.tvStatus?.text = "${activity.getString(R.string.money_sent)} $amount ${activity.getString(R.string.SAR)}"
 //                    dialog?.tvDesc!!.text = "${activity.getString(R.string.money_valid_for_withdrawal)} $remaining ${activity.getString(R.string.SAR)}"
                 }
-                dialog?.ivSatus!!.setImageResource(R.drawable.claim_success)
+                dialog?.ivSatus!!.setImageResource(R.drawable.ic_claim_success)
             }
             CLAIM_FAILED -> {
                 dialog?.tvStatus?.setTextColor(ContextCompat.getColor(activity , R.color.coral_red))
                 dialog?.tvStatus?.text = activity.getString(R.string.money_not_sent)
                 dialog?.tvDesc?.text = errorString ?: activity.getString(R.string.check_account_number)
-                dialog?.ivSatus?.setImageResource(R.drawable.claim_error)
+                dialog?.ivSatus?.setImageResource(R.drawable.ic_claim_error)
             }
         }
 

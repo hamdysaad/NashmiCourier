@@ -1,0 +1,136 @@
+package com.mnasat.nashmi.courier.presentation.finance.bankaccountlist
+
+import android.os.Bundle
+import android.view.View
+import android.widget.Toast
+import androidx.core.os.bundleOf
+import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
+import androidx.paging.LoadState
+import androidx.paging.PagingData
+import base.shgardi.basestructure.data_layer.Status
+import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.databinding.FragmentSelectAccountBinding
+import com.mnasat.nashmi.courier.domain.finance.bank_accounts.entity.BankAccountModel
+import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.addbankaccount.BankAccountViewModel
+import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
+import com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.adapters.BankingAccountsPagedAdapter
+import com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.listener.SelectBankAccountListeners
+import com.mnasat.nashmi.courier.presentation.utiles.SELECT_BANK_ACCOUNT_WITH_DRAW
+import com.mnasat.nashmi.courier.presentation.utiles.setAppViewDirection
+import com.mnasat.nashmi.courier.presentation.utiles.showErrorToast
+import org.koin.androidx.viewmodel.ext.android.viewModel
+
+
+class SelectAccountsFragment : CourierAppBaseAFragment<FragmentSelectAccountBinding>(),
+    SelectBankAccountListeners {
+
+    private lateinit var bankAccountsAdapter: BankingAccountsPagedAdapter
+    private val bankAccountViewModel by viewModel<BankAccountViewModel>()
+    private lateinit var primaryBankItem: BankAccountModel
+
+    private fun observeGetBankAccounts() {
+        bankAccountsAdapter.addLoadStateListener { loadState ->
+            if (loadState.refresh is LoadState.Loading && !isDetached) {
+                binding.contentLoading.shimmerFrameLayout.visibility = View.VISIBLE
+            } else {
+                binding.contentLoading.shimmerFrameLayout.visibility = View.GONE
+            }
+            if (loadState.source.refresh is LoadState.NotLoading &&
+                loadState.append.endOfPaginationReached && (bankAccountsAdapter.itemCount
+                    ?: 0) < 1
+            ) {
+                // getting the error
+                val error = when {
+                    loadState.prepend is LoadState.Error -> loadState.prepend as LoadState.Error
+                    loadState.append is LoadState.Error -> loadState.append as LoadState.Error
+                    loadState.refresh is LoadState.Error -> loadState.refresh as LoadState.Error
+                    else -> null
+                }
+
+                error?.let {
+                    if (it.error.message != null)
+                        if (it.error.message?.isNotEmpty() == true)
+                            Toast.makeText(requireContext(), it.error.message, Toast.LENGTH_LONG)
+                                .show()
+                }
+            }
+        }
+        lifecycleScope.launchWhenStarted {
+            bankAccountViewModel.bankAccountsFlowState.collect {
+                bankAccountsAdapter.submitData(it)
+                binding.rvBankAccounts.adapter = bankAccountsAdapter
+            }
+        }
+    }
+
+    private fun observeActionBankAccount() {
+        viewLifecycleOwner.lifecycleScope.launchWhenResumed {
+            bankAccountViewModel.actionBankAccountsFlowState.collect {
+                when (it.status) {
+                    Status.SUCCESS -> {
+                        hideDialogLoading()
+                        showSuccessMsgDialog(it.message)
+                        bankAccountsAdapter.submitData(PagingData.empty()) // reset values to load new data
+                        bankAccountsAdapter.refresh() // reset values to load new data
+                        bankAccountViewModel.getBankAccountsList(SELECT_BANK_ACCOUNT_WITH_DRAW,viewLifecycleOwner.lifecycleScope)
+                    }
+                    Status.ERROR -> {
+                        hideDialogLoading()
+                        showErrorToast(
+                            requireActivity(),
+                            it.message ?: getString(R.string.anErrorOccured),
+                            Toast.LENGTH_LONG
+                        )
+                    }
+
+                    Status.LOADING -> showDialogLoading()
+                }
+            }
+        }
+
+    }
+
+
+    override val layoutRes: Int
+        get() = R.layout.fragment_select_account
+
+    override fun initUI(savedInstanceState: Bundle?) {
+        updateToolBarTitle()
+        binding.eventListeners = this
+        binding.root.layoutDirection = setAppViewDirection()
+        bankAccountsAdapter = BankingAccountsPagedAdapter(this)
+        bankAccountViewModel.getBankAccountsList(SELECT_BANK_ACCOUNT_WITH_DRAW,viewLifecycleOwner.lifecycleScope)
+        observeGetBankAccounts()
+        observeActionBankAccount()
+    }
+
+    private fun updateToolBarTitle() {
+        binding.bankAccountsToolbar.tvCustomToolbarText.text = getString(R.string.balance_transfer)
+    }
+
+    override fun observePrimary(primaryBankItem: BankAccountModel) {
+        this.primaryBankItem = primaryBankItem
+    }
+
+    override fun toBack() {
+        findNavController().popBackStack()
+    }
+
+    override fun openWithDraw() {
+        if (this::primaryBankItem.isInitialized && primaryBankItem.isPrimary) {
+            val bundle = bundleOf("chosenBank" to primaryBankItem)
+
+            (activity as MainActivity).navController.navigate(
+                R.id.confirmTransactionFragment,
+                bundle
+            )
+        }
+
+    }
+
+    override fun setBankAccountPrimary(bankId: String) {
+        bankAccountViewModel.setPrimaryBankAccount(bankId)
+    }
+}

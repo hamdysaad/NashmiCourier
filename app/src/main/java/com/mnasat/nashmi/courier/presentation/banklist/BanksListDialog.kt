@@ -11,7 +11,7 @@ import android.view.Window
 import android.widget.EditText
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.domain.models.responses.BanksList
+import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BanksList
 import com.mnasat.nashmi.courier.presentation.addbankaccount.BanksListAdapter
 
 /**
