@@ -38,6 +38,7 @@ import base.shgardi.basestructure.domain.entities.OtherSideLocation
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.presentation.rate.RateOrderBottomSheetFragment
+import base.shgardi.basestructure.presentation.suspention.UnSuspendedDialog
 import base.shgardi.basestructure.utils.PolygonUtils
 import base.shgardi.basestructure.wallet.WalletVM
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
@@ -55,6 +56,7 @@ import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
+import com.mnasat.nashmi.courier.presentation.CourierSuspensionActivity
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
 import com.mnasat.nashmi.courier.presentation.authentication.CompleteProfilePrefs
 import com.mnasat.nashmi.courier.presentation.authentication.updateprofile.UpdateProfileActivity
@@ -76,7 +78,6 @@ import com.mnasat.nashmi.courier.presentation.rate.CheckUnratedOrdersService
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
-import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler.Companion.REFRESH_UNREAD_MESSAGES_COUNT_ACTION
@@ -130,6 +131,12 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         CompleteProfilePrefs.init(this)
+
+        //unsuspend dialog
+        val showUnsuspendDialog = intent.getBooleanExtra(SHOW_UNSUSPENDED_DIALOG,false)
+        if (showUnsuspendDialog) {
+            UnSuspendedDialog.showDialog(this){}
+        }
 
         user = profilePref.getUserInfo()
         setContentView(R.layout.courier_activity_main)
@@ -397,14 +404,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                 return@Observer
             Toast.makeText(this, getString(R.string.thank_you_for_rating), Toast.LENGTH_SHORT)
                 .show()
-        })
-
-        mainActivityViewModel.isSuspended.observe(this, Observer { isCourierSuspended ->
-            if (isCourierSuspended?.isSuspend == true) {
-                val intent = Intent(NashmiApplication.context, PendingActivity::class.java)
-                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                NashmiApplication.context.startActivity(intent)
-            }
         })
 
     }
@@ -875,11 +874,13 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         var isBankAccountFragment = false
         var instance: MainActivity? = null
 
+
         const val refreshCurrentOrdersAction = "refresh_current_orders__action"
         const val refreshOrderPanelAction = "refresh_order_panel_action"
         const val showDialogRatingAction = "show_dialog_rating_action"
         const val orderModel = "order_model"
         const val EXTRA_ORDER_FILTER = "extra_order_filter"
+        const val SHOW_UNSUSPENDED_DIALOG = "show_unsuspended_dailog"
 
         fun sendRefreshOrderPanelBoradCast(
             context: Context?,
@@ -903,9 +904,14 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             context?.sendBroadcast(Intent(refreshCurrentOrdersAction).apply {})
         }
 
-        fun start(context: Context?) {
+        fun start(context: Context?, showUnsuspendDialog: Boolean=false) {
             val intent = Intent(context, MainActivity::class.java)
-            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
+            intent.addFlags(
+                Intent.FLAG_ACTIVITY_NEW_TASK
+                        or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                        or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            )
+            intent.putExtra(SHOW_UNSUSPENDED_DIALOG,showUnsuspendDialog)
             context?.startActivity(intent)
         }
     }

@@ -141,6 +141,9 @@
     <color name="dimgray_4">#48707070</color>
     <color name="dimmed_gray">#B9B2B2B2</color>
     <color name="osama">#fafafa</color>
-
+    <color name="navy_high">#51526c</color>
+    <color name="jet">#353535</color>
+    <color name="rich_black">#050402</color>
+    <color name="grain_yellow">#ffd15d</color>
 </resources>
 
