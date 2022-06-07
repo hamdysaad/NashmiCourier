@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.splash
 
-import com.mnasat.nashmi.courier.model.appVersion.AppVersionResponse
+import base.shgardi.basestructure.data_layer.models.response.AppVersionResponse
 
 
 sealed class PrepareAppResultAction

@@ -165,7 +165,7 @@
     <string name="tutorial">Tutorial</string>
     <string name="no_account_found">No account found</string>
     <string name="add_your_account">Add your account</string>
-    <string name="bank_account">Bank accounts</string>
+    <string name="bank_account">Bank account</string>
     <string name="delete">Delete</string>
     <string name="bank_name">Bank name</string>
     <string name="bank_name_">Bank name</string>
@@ -341,7 +341,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="poorConnectionPleaseTryAgain">Poor connection, Do you want resend?</string>
     <string name="withdraw_from">You can withdraw via</string>
     <string name="confirm_phone_number">Confirm Phone Number</string>
-    <string name="withdrawal_amount">Transfer amount</string>
+    <string name="withdrawal_amount">Withdraw amount</string>
     <string name="please_enter_valid_phone_number">Please Enter Valid Phone Number</string>
     <string name="withdrawal_through">Withdrawal through</string>
     <string name="select_service">Please select one of the available Services</string>
@@ -408,7 +408,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="_200_400_sar">200- 400 SAR</string>
     <string name="more_than_400_sar">More than 400 SAR</string>
     <string name="transaction_fee">Transaction fee %s</string>
-    <string name="no_transaction_fee">No transaction fees</string>
+    <string name="no_transaction_fee">without any transaction fee</string>
     <string name="the_transaction_fee_amount_is_1_15">The transaction fee amount is %s </string>
     <string name="max_transaction_value">Maximum transaction value is %s SAR</string>
     <string name="in_addition_to_transaction_fees">In addition to Transaction Fees %s</string>
@@ -601,5 +601,12 @@ Ask the customer to confirm receiving the order</string>
     <string name="availability_percentage">Availability Percentage</string>
     <string name="orders">orders</string>
     <string name="cant_get_location">Can\'t get your location, please enable your location</string>
+    <string name="STC_pay">STC Pay</string>
+    <string name="withdrawal_via">Withdraw via</string>
+    <string name="withdraw_balance">Balance available for withdrawal</string>
+    <string name="withdraw_from_stc">Withdraw from stc pay</string>
+    <string name="enter_phone_number">Enter your phone number</string>
+    <string name="withdrawal_amount_">Withdraw amount </string>
+    <string name="withdrawal_fee">(Transaction fee %1$s %)</string>
 </resources>
 

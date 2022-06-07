@@ -36,7 +36,7 @@ class WalletTransactionAdapter(val walletTransactionsListeners: WalletTransactio
     }
 
     override fun getItemViewType(position: Int): Int {
-        return getItem(position)?.getLayoutRes() ?: R.layout.item_transaction_history
+        return getItem(position)?.getLayoutRes() ?: R.layout.courier_item_transaction_history
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {

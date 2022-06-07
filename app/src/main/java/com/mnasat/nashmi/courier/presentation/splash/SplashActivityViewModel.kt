@@ -8,13 +8,13 @@ import androidx.lifecycle.ViewModel
 import base.shgardi.basestructure.app_base.common.appVersion.CommonRepo
 import base.shgardi.basestructure.base.authentication.AuthRepo
 import base.shgardi.basestructure.data_layer.*
+import base.shgardi.basestructure.data_layer.models.response.AppVersionResponse
 import base.shgardi.basestructure.utils.getVersionName
 import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.UserSettingPrefs
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.models.responses.GetGeneralConfigurationResponse
-import com.mnasat.nashmi.courier.model.appVersion.AppVersionResponse
 import timber.log.Timber
 import java.net.ConnectException
 import java.net.UnknownHostException

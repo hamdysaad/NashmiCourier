@@ -41,6 +41,7 @@ import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.side_menu.donation.DonationBarFragment
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.mnasat.nashmi.courier.presentation.wallet.WalletActivity
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -332,8 +333,10 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         }
 
         binding.flFrag.tvSideWallet.setOnClickListener {
-            findNavController().navigate(R.id.walletFragment)
+            WalletActivity.startActivity(requireContext())
+            //findNavController().navigate(R.id.walletFragment)
         }
+
         binding.flFrag.tvSideBankAcc.setOnClickListener {
             findNavController().navigate(R.id.bankAccountsFragment)
 //                    val bankAccountsFragment = BankAccountsFragment()

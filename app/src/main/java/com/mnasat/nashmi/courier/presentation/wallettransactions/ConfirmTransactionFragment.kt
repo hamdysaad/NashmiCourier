@@ -16,7 +16,7 @@ import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.dialog.CLAIM_FAILED
 import com.mnasat.nashmi.courier.presentation.dialog.CLAIM_SUCCESS
 import com.mnasat.nashmi.courier.presentation.dialog.ClaimResponseDialog
-import com.mnasat.nashmi.courier.presentation.wallet.WalletViewModel
+import com.mnasat.nashmi.courier.presentation.wallet.CourierWalletViewModel
 import com.mnasat.nashmi.courier.presentation.models.ClaimType
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
@@ -39,7 +39,7 @@ class ConfirmTransactionFragment : BaseFragment() {
     private var walletValue: Double = 0.0
     var amount = ""
     var chosenBank: BankItem? = null
-    private val walletViewModel by viewModel<WalletViewModel>()
+    private val walletViewModel by viewModel<CourierWalletViewModel>()
     var showDialog = false
     lateinit var rootview: View
 

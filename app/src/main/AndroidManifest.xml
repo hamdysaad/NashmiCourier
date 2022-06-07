@@ -238,6 +238,8 @@
             </intent-filter>
         </service>
 
+        <activity android:name=".presentation.wallet.WalletActivity" />
+
         <activity android:name=".presentation.shagardicourierpending.PendingActivity" />
         <activity
             android:name=".presentation.tutorial.TutorialActivity"

@@ -5,7 +5,7 @@ import android.os.Parcelable
 import android.view.View
 import androidx.databinding.DataBindingUtil
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.databinding.ItemTransactionHistoryBinding
+import com.mnasat.nashmi.courier.databinding.CourierItemTransactionHistoryBinding
 import com.mnasat.nashmi.courier.presentation.models.TransactionItem
 import com.mnasat.nashmi.courier.presentation.models.TransactionType
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toLocalTime
@@ -14,14 +14,14 @@ import com.mnasat.nashmi.courier.presentation.wallettransactions.listeners.Walle
 import kotlinx.android.parcel.Parcelize
 
 @Parcelize
-class ItemTransactionHistory(val transactionItem: TransactionItem) : WalletTransactionsUiStateItem, Parcelable {
+class CourierItemTransactionHistory(val transactionItem: TransactionItem) : WalletTransactionsUiStateItem, Parcelable {
     override fun getLayoutRes(): Int {
-        return R.layout.item_transaction_history
+        return R.layout.courier_item_transaction_history
     }
 
     override fun bind(item: View?, position: Int, context: Context, walletTransactionsListeners: WalletTransactionsListeners) {
         item ?: return
-        val binding = DataBindingUtil.bind<ItemTransactionHistoryBinding>(item)
+        val binding = DataBindingUtil.bind<CourierItemTransactionHistoryBinding>(item)
         binding?.itemUiState = this
         binding?.eventListener = walletTransactionsListeners
         binding?.ivIconTransactionHistoryItem?.setImageResource(getTransactionTypeIcon())

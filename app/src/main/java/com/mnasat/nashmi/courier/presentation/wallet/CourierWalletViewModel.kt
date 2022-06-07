@@ -24,7 +24,7 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import retrofit2.Response
 
-class WalletViewModel(
+class CourierWalletViewModel(
     val getChargeWalletConfiguration: GetChargeWalletConfiguration,
     private val walletUseCase: GetWalletTransactionsUseCase,
 
@@ -37,7 +37,7 @@ class WalletViewModel(
         MutableStateFlow<Resource<MutableList<WalletTransactionsUiStateItem>>>(Resource.empty())
 
     companion object {
-        var TAG = WalletViewModel::class.java.simpleName
+        var TAG = CourierWalletViewModel::class.java.simpleName
     }
 
     val repo = WalletRepo()
