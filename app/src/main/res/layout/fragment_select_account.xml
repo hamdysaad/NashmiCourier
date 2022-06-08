@@ -40,7 +40,7 @@
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             app:layout_constraintBottom_toTopOf="@+id/btnAddAccount"
             app:layout_constraintTop_toBottomOf="@id/bank_accounts_toolbar"
-            tools:listitem="@layout/item_bank_accounts" />
+            tools:listitem="@layout/item_select_bank_account" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnAddAccount"

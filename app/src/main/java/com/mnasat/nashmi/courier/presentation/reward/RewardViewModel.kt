@@ -1,23 +1,24 @@
 package com.mnasat.nashmi.courier.presentation.reward
 
 import androidx.lifecycle.viewModelScope
-import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Resource
-import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewardProgressUseCase
 import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewardsUseCase
 import com.mnasat.nashmi.courier.presentation.base.BaseViewModel
 import com.mnasat.nashmi.courier.presentation.models.rewards.CourierRewardItemUiState
 import com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum
-import com.mnasat.nashmi.courier.presentation.utiles.SingleLiveEvent
+import com.mnasat.nashmi.courier.socket.CourierSocket
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 
 class RewardViewModel(
     private val rewardsUseCaseUseCase: GetCourierRewardsUseCase,
     private val rewardProgressUseCase: GetCourierRewardProgressUseCase,
-    val signalRService: CourierSignalRService
+    val signalRService: CourierSocket
 ) : BaseViewModel() {
 
     val rewardListFlowState =
@@ -30,7 +31,7 @@ class RewardViewModel(
         getRewardProgress()
         viewModelScope.launch {
             signalRService.orderStatusUpdated.asSharedFlow().collect {
-                if (it.data?.orderStatus == OrderStateEnum.DELIVERED.status)
+                if (it?.orderStatus == OrderStateEnum.DELIVERED.status)
                     getRewardProgress()
             }
         }

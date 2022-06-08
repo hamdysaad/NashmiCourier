@@ -1,19 +1,18 @@
 package com.mnasat.nashmi.courier.presentation.home.orderpanel
 
-import android.location.Location
 import androidx.lifecycle.*
+import base.shgardi.basestructure.data_layer.APICallResult
 import base.shgardi.basestructure.data_layer.Resource
-import com.google.android.gms.maps.model.LatLng
-import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
-import com.mnasat.nashmi.courier.data.remote.APICallResult
-import com.mnasat.nashmi.courier.data.remote.toErrorMessage
-import com.mnasat.nashmi.courier.data.source.repositries.MainFragmentRepo
-import com.mnasat.nashmi.courier.data.source.repositries.OrderRepo
+import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
+import base.shgardi.basestructure.data_layer.toErrorMessage
+import com.mnasat.nashmi.courier.data.repositories.repositries.MainFragmentRepo
+import com.mnasat.nashmi.courier.data.repositories.repositries.OrderRepo
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.domain.models.requests.OrderQueueRequest
 import com.mnasat.nashmi.courier.domain.models.responses.GetDriverStatusResponse
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter
+import com.mnasat.nashmi.courier.socket.CourierSocket
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import timber.log.Timber
@@ -21,26 +20,23 @@ import timber.log.Timber
 class OrderPanelViewModel(
     val orderRepo: OrderRepo,
     val repo: MainFragmentRepo,
-    val courierSignalRService: CourierSignalRService
+    val courierSignalRService: CourierSocket
 ) : ViewModel() {
 
-    val currentLocation = MutableLiveData<Location?>()
     val errorMessage = MutableLiveData<String>()
     var statusLiveDate = MutableLiveData<Resource<Boolean?>>()
-    var currentLocaton: Location? = null
     val orderedCanceledSocket = courierSignalRService.orderedCanceled.asLiveData()
     val orderedUpdatedSocket = courierSignalRService.orderStatusUpdated.asLiveData()
 
 
     val removeOrderFromListQueueSocket =
         Transformations.map(courierSignalRService.removeOrderFromListQueue.asLiveData()) { orderId ->
-
             Timber.e("removeOrderFromListQueueSocket $orderId")
             orderId ?: return@map null
-
-            orderQueueRes.value?.data?.forEach {
+            val orderList = getOrderListQueue()
+            orderList?.forEach {
                 if (it?.id == orderId) {
-                    orderQueueRes.value?.data?.remove(it)
+                    orderList.remove(it)
                     return@map orderQueueRes.value?.data
                 }
             }
@@ -48,14 +44,15 @@ class OrderPanelViewModel(
             null
         }
 
+    private fun getOrderListQueue() =orderQueueRes.value?.data?.let {it.second }
+
 
     val addOrderToQueueFromSocket = Transformations.map(courierSignalRService.addToOrderQueue.asLiveData()) {
-
         try {
             Timber.e("recievedOrder $it")
             it?.let { orderModel ->
                 if (!isOrderExist(orderModel)) {
-                    orderQueueRes.value?.data?.add(orderModel)
+                    getOrderListQueue()?.add(orderModel)
                     return@map orderQueueRes.value?.data
                 }
             }
@@ -67,15 +64,14 @@ class OrderPanelViewModel(
     }
 
 
-    val orderQueueReqLD = MutableLiveData<OrderQueueRequest>()
-
+    private val orderQueueReqLD = MutableLiveData<OrderQueueRequest>()
     val orderQueueRes = Transformations.switchMap(orderQueueReqLD) {
         orderRepo.getOrderQueue(it)
     }
 
     private fun isOrderExist(orderModel: OrderModel): Boolean {
         orderQueueRes.value?.let { list ->
-            list.data?.forEach {
+           getOrderListQueue()?.forEach {
                 if (it?.id == orderModel.id)
                     return true
             }
@@ -109,14 +105,9 @@ class OrderPanelViewModel(
     }
 
     fun getDriverStatusLD(): MutableLiveData<Resource<Boolean?>> {
-
         val statusLiveDate = MutableLiveData<Resource<Boolean?>>()
-
-
-        viewModelScope.launch(Dispatchers.Main) {
-
+        viewModelScope.launch {
             statusLiveDate.postValue(Resource.loading(null))
-
             when (val response = repo.getDriverStatus()) {
                 is APICallResult.Success<*> -> {
                     val driverStatusResponse = response.data as GetDriverStatusResponse
@@ -137,17 +128,11 @@ class OrderPanelViewModel(
     }
 
 
-    fun getOrderQueue(latLng: LatLng?, filter: Int = OrdersFilter.NEARBY) {
-        currentLocaton = Location("").apply {
-            latitude = latLng?.latitude ?: 0.0
-            longitude = latLng?.longitude ?: 0.0
-        }
-
-
+    fun getOrderQueue(latLng: ShgardiLatLng?, filter: Int = OrdersFilter.NEARBY) {
         orderQueueReqLD.value = OrderQueueRequest(latLng, filter)
-
-
     }
+
+    fun getCurrentLocation() = orderQueueReqLD.value?.shgardiLatLng
 
     fun refresh() {
 

@@ -9,19 +9,18 @@ import androidx.lifecycle.Observer
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.wallet.WalletVM
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BankItem
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.entity.BankAccountModel
 import com.mnasat.nashmi.courier.domain.models.requests.UserClaimRequest
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
-import com.mnasat.nashmi.courier.presentation.MainActivity
 import com.mnasat.nashmi.courier.presentation.dialog.CLAIM_FAILED
 import com.mnasat.nashmi.courier.presentation.dialog.CLAIM_SUCCESS
 import com.mnasat.nashmi.courier.presentation.dialog.ClaimResponseDialog
-import com.mnasat.nashmi.courier.presentation.wallet.WalletViewModel
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.ClaimType
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.presentation.utiles.hideBankAccountNumber
+import com.mnasat.nashmi.courier.presentation.wallet.CourierWalletViewModel
 import kotlinx.android.synthetic.main.fragment_confirm_transaction.*
 import kotlinx.android.synthetic.main.fragment_confirm_transaction.view.*
 import kotlinx.coroutines.Dispatchers
@@ -38,7 +37,7 @@ class ConfirmTransactionFragment : BaseFragment() {
     private var walletValue: Double = 0.0
     var amount = ""
     var chosenBank: BankAccountModel? = null
-    private val walletViewModel by viewModel<WalletViewModel>()
+    private val walletViewModel by viewModel<CourierWalletViewModel>()
     var showDialog = false
     lateinit var rootview: View
 

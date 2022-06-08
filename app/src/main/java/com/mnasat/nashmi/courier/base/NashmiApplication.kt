@@ -4,33 +4,25 @@ package com.mnasat.nashmi.courier.base
 import android.annotation.SuppressLint
 import android.app.NotificationChannel
 import android.app.NotificationManager
-import android.app.job.JobInfo
-import android.app.job.JobScheduler
-import android.content.ComponentName
 import android.content.Context
 import android.os.Build
-import androidx.annotation.RequiresApi
-import base.shgardi.basestructure.NetworkConstants
 import base.shgardi.basestructure.base.FlavorType
 import base.shgardi.basestructure.base.authentication.config.DebugEnvPrefs
+import base.shgardi.basestructure.intercom.initIntercom
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.MapsInitializer
-import com.mnasat.nashmi.courier.R
-import base.shgardi.basestructure.intercom.initIntercom
 import com.mnasat.nashmi.courier.CommonPrefs
-import com.mnasat.nashmi.courier.base.signalr.connectivity.NetworkSchedulerService
+import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.UserSettingPrefs
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager.subscribeMainTopic
 import com.mnasat.nashmi.courier.presentation.base.LifecycleApp
 import com.mnasat.nashmi.courier.presentation.utiles.CHANNEL_ID
-import io.reactivex.plugins.RxJavaPlugins
-import timber.log.Timber
+import dagger.hilt.android.HiltAndroidApp
 
-
+@HiltAndroidApp
 class NashmiApplication : LifecycleApp() {
-
 
     companion object {
          var instance: NashmiApplication? = null
@@ -58,12 +50,8 @@ class NashmiApplication : LifecycleApp() {
         MapsInitializer.initialize(this)
         createNotificationChannel(CHANNEL_ID)
         subscribeMainTopic()
-        scheduleNetworkAlarmJob()
-        addGeneralizedRxErrorHandler()
         integrateWithInterCome()
     }
-
-
 
     private fun integrateWithInterCome() {
 
@@ -80,27 +68,6 @@ class NashmiApplication : LifecycleApp() {
 
 
         initIntercom(INTERCOM_API_KEY, INTERCOM_APP_ID,this)
-
-    }
-
-    private fun addGeneralizedRxErrorHandler() {
-        RxJavaPlugins.setErrorHandler {
-        }
-    }
-
-
-
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
-    private fun scheduleNetworkAlarmJob() {
-        val myJob = JobInfo.Builder(0, ComponentName(this, NetworkSchedulerService::class.java))
-            .setRequiresCharging(true)
-            .setMinimumLatency(1000)
-            .setOverrideDeadline(2000)
-            .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
-            .setPersisted(true)
-            .build()
-        val jobScheduler = getSystemService(Context.JOB_SCHEDULER_SERVICE) as JobScheduler
-        jobScheduler.schedule(myJob)
     }
 
 

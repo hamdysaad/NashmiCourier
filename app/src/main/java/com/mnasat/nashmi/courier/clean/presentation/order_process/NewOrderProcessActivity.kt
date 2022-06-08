@@ -4,21 +4,17 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.os.Build
 import android.os.Bundle
 import android.view.View
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.annotation.RequiresApi
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
-import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.huawei.map_handler.IShgardiMap
 import base.shgardi.basestructure.huawei.map_handler.ShgardiMapFragment
 import base.shgardi.basestructure.huawei.map_handler.ShgardiOnMapReadyCallback
-import base.shgardi.basestructure.presentation.rate.UnratedOrderModel
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.DialogHandler
@@ -27,13 +23,13 @@ import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.Navig
 import com.mnasat.nashmi.courier.databinding.ActivityFinalOrderProcessBinding
 import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
-import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.changedriverstatus.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.models.OrderType
-import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
+import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.rate.rateuser.RateUserActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.fragment_accept_order.*
@@ -44,42 +40,24 @@ import timber.log.Timber
 
 class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcessBinding>() {
     private val changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
-
-    private val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
     private var map: IShgardiMap? = null
-
-
-    var behavior: BottomSheetBehavior<*>? = null
-
-
+    private var behavior: BottomSheetBehavior<*>? = null
     private val orderProcessViewModel by viewModel<NewOrderProcessViewModel>()
-
     private var startForResult: ActivityResultLauncher<Intent>? = null
     private var startForCancelResult: ActivityResultLauncher<Intent>? = null
     private val chatActivityResult =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
             orderProcessViewModel.clearUnreadMessagesCount()
         }
+    val orderModel: OrderModel? get() = orderProcessViewModel.orderModelLD.value
 
-
-    val orderModel: OrderModel?
-        get() = orderProcessViewModel.orderModelLD.value
-
-    @RequiresApi(Build.VERSION_CODES.M)
     override fun initUI(savedInstanceState: Bundle?) {
-
         initLocation()
-
         initLayout()
-
         initMap()
-
         setUi()
-
         initVars()
-
         observeOrderDetails()
-
         collectChannelEvents()
     }
 
@@ -90,8 +68,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
     override fun onResume() {
         super.onResume()
-        initUpadteLocation()
-
         try {
             registerReceiver(
                 orderProcessViewModel.refreshUnreadMessagesCountReceiver,
@@ -111,13 +87,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         }
     }
 
-    private fun initUpadteLocation() {
-        getLocationBuilder()?.addOnPermissionDeny {
-            initUpadteLocation()
-        }?.addOnSuccess {
-            updateDriverLocationSingle.onDriverLocationChange(it)
-        }?.requestUpdateLocation(5 * 1000)
-    }
 
     private fun initLayout() {
         val window = this.window
@@ -260,24 +229,12 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     private fun goToRateUserScreen() {
         orderModel?.run {
             //Here we created RateUserActivity as holder for RateOrderBottomSheet fragment, because this activity will be closed.
-            RateUserActivity.start(
-                this@NewOrderProcessActivity,
-                UnratedOrderModel(
-                    orderId = id ?: "",
-                    orderNumber = orderNumber ?: "",
-                    orderType = base.shgardi.basestructure.presentation.rate.OrderType.Type.fromType(
-                        orderType ?: 0
-                    ) ?: base.shgardi.basestructure.presentation.rate.OrderType.Type.FOOD,
-                    raterUserType = UserType.DRIVER,
-                    user = UnratedOrderModel.User(
-                        id = buyerInfo?.id ?: "",
-                        name = buyerInfo?.fullName ?: "",
-                        userType = UserType.USER,
-                        raterUserType = UserType.DRIVER,
-                        image = buyerInfo?.profilePictureUrl
-                    )
+            OrderMapper.mapOrderModelToUnratedOrderModel(orderModel!!)?.let {
+                RateUserActivity.start(
+                    this@NewOrderProcessActivity,
+                    it
                 )
-            )
+            }
         }
     }
 
@@ -348,7 +305,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                     checkInternetConnection {
                         orderModel?.showCurrentToPickup(this, it)
                     }
-                }?.getLocation()
+                }?.getCurrentLocation()
         }
     }
 

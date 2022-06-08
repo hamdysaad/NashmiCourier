@@ -7,9 +7,9 @@ import android.util.Log
 import android.view.View
 import base.shgardi.basestructure.app_base.auth.Auth
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
+import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.CourierLoginAndSignupActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
-import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.utiles.getVersionName
 import kotlinx.android.synthetic.main.activity_force_update.*
 import org.koin.android.ext.android.inject
@@ -39,7 +39,9 @@ class ForceUpdateActivity : BaseActivity() {
         Log.e(TAG, currentVersion ?: "")
 
         btn_skip_update?.visibility = try {
-            if ((currentVersion?.toDouble() ?: 0.0) < (minimumVersion?.toDouble() ?: 0.0)) View.GONE else View.VISIBLE
+            if ((currentVersion?.toDouble() ?: 0.0) < (minimumVersion?.toDouble()
+                    ?: 0.0)
+            ) View.GONE else View.VISIBLE
         } catch (ex: Exception) {
             View.GONE
         }
@@ -51,7 +53,7 @@ class ForceUpdateActivity : BaseActivity() {
 
         btn_skip_update.setOnClickListener {
             if (auth.getAccessToken().isNullOrEmpty() || !auth.isLoggedIn()) {
-                startActivity(Intent(this, CourierLoginWithPhoneActivity::class.java))
+                CourierLoginAndSignupActivity.start(this)
                 finish()
                 return@setOnClickListener
             }

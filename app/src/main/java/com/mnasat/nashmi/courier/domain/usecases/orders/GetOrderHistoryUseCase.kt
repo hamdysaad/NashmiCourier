@@ -2,7 +2,7 @@ package com.mnasat.nashmi.courier.domain.usecases.orders
 
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
-import com.mnasat.nashmi.courier.data.orders.OrdersRepository
+import com.mnasat.nashmi.courier.data.repositories.orders.OrdersRepository
 import com.mnasat.nashmi.courier.domain.AbstractPagingSource
 import com.mnasat.nashmi.courier.presentation.orders.orders_history.ui_state.DataOrderHistoryItemUiState
 import com.mnasat.nashmi.courier.presentation.orders.orders_history.ui_state.DateOrderHistoryItemUiState
@@ -30,6 +30,8 @@ class GetOrderHistoryUseCase(private val repoistory: OrdersRepository) {
                         val response = repoistory.getOrdersHistory(PageIndex, PageSize)
                         val items = mutableListOf<OrderHistoryItemUiState>()
                         val data = response.data
+                        if (data?.size == 0) nextPage = false
+
 //                        if (data.isNullOrEmpty() && PageIndex == 1) {
 //                            items.add(EmptyOrderHistoryItemUiState())
 //                            return items
@@ -52,6 +54,9 @@ class GetOrderHistoryUseCase(private val repoistory: OrdersRepository) {
                         return items
                     }
 
+                    override fun hasNextPages(): Boolean {
+                        return nextPage
+                    }
                 }.getPagingSource()
             }
         ).flow.flowOn(dispatcher)

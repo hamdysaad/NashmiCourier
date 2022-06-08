@@ -10,11 +10,10 @@ import androidx.core.app.NotificationManagerCompat
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
+import com.mnasat.nashmi.courier.presentation.premiumProgram.to12Hour
 
 
-object PremiumShiftNotification {
-    private const val CHANNEL_ID = "premiumShiftStart"
-    private const val notificationId = 377353232
+open class PremiumShiftNotification {
     private var nextShift: RunningShift? = null
 
     fun withShift(shift: RunningShift): PremiumShiftNotification {
@@ -25,7 +24,7 @@ object PremiumShiftNotification {
     fun push() {
         nextShift ?: return
 
-        val builder = NotificationCompat.Builder(getContext(), CHANNEL_ID)
+        val builder = NotificationCompat.Builder(getContext(), Companion.CHANNEL_ID)
             .setSmallIcon(R.drawable.garantee_program)
             .setContentTitle(getTitle())
             .setContentText(getBody())
@@ -39,7 +38,7 @@ object PremiumShiftNotification {
             val name = getContext().getString(R.string.premium_program)
             val descriptionText = getContext().getString(R.string.premium_program)
             val importance = NotificationManager.IMPORTANCE_DEFAULT
-            val channel = NotificationChannel(CHANNEL_ID, name, importance).apply {
+            val channel = NotificationChannel(Companion.CHANNEL_ID, name, importance).apply {
                 description = descriptionText
             }
             val notificationManager: NotificationManager =
@@ -49,7 +48,7 @@ object PremiumShiftNotification {
 
 
         with(NotificationManagerCompat.from(getContext())) {
-            notify(notificationId, builder.build())
+            notify(Companion.notificationId, builder.build())
         }
 
         playSound()
@@ -63,12 +62,17 @@ object PremiumShiftNotification {
 
     private fun getTitle() = getContext().getString(R.string.premium_program)
 
-    private fun getContext() = NashmiApplication.context
+    protected fun getContext() = NashmiApplication.context
 
-    private fun getBody() =
+    open fun getBody() =
         getContext().getString(R.string.there_is_an_upcoming_shift)
             .plus(" ")
-            .plus(nextShift?.timeFrom).plus(" ")
+            .plus(nextShift?.timeFrom?.to12Hour()).plus(" ")
             .plus(getContext().getString(R.string.till)).plus(" ")
-            .plus(nextShift?.timeTo)
+            .plus(nextShift?.timeTo?.to12Hour())
+
+    companion object {
+        private const val CHANNEL_ID = "premiumShiftStart"
+        private const val notificationId = 377353232
+    }
 }

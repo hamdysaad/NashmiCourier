@@ -3,9 +3,7 @@ package com.mnasat.nashmi.courier
 import android.view.View
 import timber.log.Timber
 import java.util.*
-
-
-
+import kotlin.math.roundToInt
 
 
 fun Double.to2DigitString(): String {
@@ -102,6 +100,9 @@ fun Float.to2DigitFloat(): Float {
         0f
     }
 }
+
+fun Float.toPercentageStr() = this.roundToInt().toString().plus("%")
+
 
 fun Float.to2DigitDouble(): Double {
 

@@ -5,8 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.view.View
 import androidx.core.view.isVisible
 import androidx.lifecycle.Observer
@@ -18,7 +16,7 @@ import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentRunningOrdersBinding
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
-import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.home.progress.ProgressContainerFragment
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType
@@ -43,6 +41,7 @@ class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBindi
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        Timber.e("onViewCreated ${childFragmentManager.fragments}")
         initAdapter()
         addObservers()
         initSwipeToRefresh()
@@ -50,11 +49,11 @@ class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBindi
     }
 
     private fun addProgressBarContainerFragment() {
-        Timber.e("addProgressBarContainerFragment")
-                childFragmentManager
-                .beginTransaction()
-                .replace(R.id.running_order_progress_container , ProgressContainerFragment() , javaClass.simpleName)
-                .commit()
+        ProgressContainerFragment.startFragment(
+            childFragmentManager,
+            R.id.running_order_progress_container,
+            javaClass.simpleName
+        )
     }
 
 

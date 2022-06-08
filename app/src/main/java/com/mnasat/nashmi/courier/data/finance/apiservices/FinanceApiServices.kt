@@ -2,13 +2,13 @@ package com.mnasat.nashmi.courier.data.finance.apiservices
 
 import com.mnasat.nashmi.courier.data.remote.ApiUrlsConstants
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BankAccountsResponse
-import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BanksList
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.primaryAccount.MakeBankAsPrimaryResponse
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.entity.primaryAccount.SetBankAccAsPrimaryModel
 import com.mnasat.nashmi.courier.domain.models.responses.*
 import kotlinx.coroutines.Deferred
 import retrofit2.Response
 import retrofit2.http.*
+import com.mnasat.nashmi.courier.domain.models.responses.TransactionHistoryResponse
 
 interface FinanceApiServices {
 
@@ -22,6 +22,11 @@ interface FinanceApiServices {
     /// get available wallet range
     @GET(ApiUrlsConstants.NPAY_SERVICE.plus(ApiUrlsConstants.WALLET_CONFIGURATIONS))
     fun getWalletChargingConfigurationsAsync(): Deferred<Response<GetWalletConfigurationResponse>>
+    @GET("/nwallet/api/1/NWallet/TransactionsByYearMonth")
+    suspend fun getWalletTransaction(
+        @Query("PageIndex") PageIndex: Int,
+        @Query("PageSize") PageSize: Int
+    ): TransactionHistoryResponse
 
     @GET(ApiUrlsConstants.GET_BANK_ACCOUNT)
     suspend fun getBankAccount(

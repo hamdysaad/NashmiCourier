@@ -8,9 +8,7 @@
 
 
     <!--header-->
-    <include
-        android:id="@+id/include_header_compensation_add"
-        layout="@layout/layout_header_compensation" />
+    <include layout="@layout/layout_header_compensation" />
 
     <!-- tabs-->
     <LinearLayout

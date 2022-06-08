@@ -35,6 +35,7 @@ class BankAccountUseCase(val bankAccountRepository: BankAccountRepository) {
                         val items = mutableListOf<MainBankAccountUiState>()
                         val data = result.data
                         if (data?.size == 0 && PageIndex == 1) {
+                            nextPage=false
                             items.add(EmptyBankAccounts())
                         } else {
                             if (type == BANK_ACCOUNTS)
@@ -47,6 +48,10 @@ class BankAccountUseCase(val bankAccountRepository: BankAccountRepository) {
                                 }
                         }
                         return items
+                    }
+
+                    override fun hasNextPages(): Boolean {
+                        return nextPage
                     }
 
                 }.getPagingSource()

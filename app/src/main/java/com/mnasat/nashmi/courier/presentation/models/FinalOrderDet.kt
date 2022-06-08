@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.models
 
+import com.mnasat.nashmi.courier.data.remote.configrations.AppBaseResponse
+
 class FinalOrderDet(
-    var message: String? = "",
     var response: Response? = Response(),
-    var status: String? = ""
-)
+) : AppBaseResponse()

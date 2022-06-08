@@ -1,12 +1,15 @@
 package com.mnasat.nashmi.courier.presentation.side_menu
 
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.lifecycle.Observer
-import androidx.lifecycle.lifecycleScope
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
@@ -18,13 +21,14 @@ import base.shgardi.basestructure.intercom.sendTokenToServer
 import base.shgardi.basestructure.intercom.startIntercom
 import base.shgardi.basestructure.presentation.reviews.UserReviewsActivity
 import base.shgardi.basestructure.utils.ToastUtils
+import base.shgardi.basestructure.wallet.WalletVM
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentSideMenuBinding
 import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
-import com.mnasat.nashmi.courier.presentation.HomeViewModel
-import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.home.main.HomeViewModel
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
 import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
@@ -37,8 +41,7 @@ import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.side_menu.donation.DonationBarFragment
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
+import com.mnasat.nashmi.courier.presentation.wallet.WalletActivity
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -93,8 +96,8 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
     private fun handleDonationSection(show: Boolean) {
         if (show) {
             binding.donationContainer.visibility = View.VISIBLE
-            val id =  binding.donationContainer.id
-            replaceFragment(DonationBarFragment() , id , false)
+            val id = binding.donationContainer.id
+            replaceFragment(DonationBarFragment(), id, false)
         }
     }
 
@@ -330,8 +333,10 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         }
 
         binding.flFrag.tvSideWallet.setOnClickListener {
-            findNavController().navigate(R.id.walletFragment)
+            WalletActivity.startActivity(requireContext())
+            //findNavController().navigate(R.id.walletFragment)
         }
+
         binding.flFrag.tvSideBankAcc.setOnClickListener {
             findNavController().navigate(R.id.bankAccountsFragment)
 //                    val bankAccountsFragment = BankAccountsFragment()

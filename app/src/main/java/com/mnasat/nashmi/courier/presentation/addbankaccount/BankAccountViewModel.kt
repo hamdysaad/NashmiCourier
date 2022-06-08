@@ -9,7 +9,7 @@ import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLayer
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.data.source.repositries.BankAccountRepo
+import com.mnasat.nashmi.courier.data.repositories.repositries.BankAccountRepo
 import com.mnasat.nashmi.courier.domain.models.requests.CreateBankAccountRequest
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.entity.primaryAccount.SetBankAccAsPrimaryModel
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BanksList

@@ -2,17 +2,13 @@ package com.mnasat.nashmi.courier.di.coin
 
 
 import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessViewModel
-import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.UpdateProfileViewModel
-import com.mnasat.nashmi.courier.presentation.HomeViewModel
-import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
 import com.mnasat.nashmi.courier.presentation.addbankaccount.BankAccountViewModel
-import com.mnasat.nashmi.courier.presentation.authentications.AuthViewModel
-import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginViewModel
-import com.mnasat.nashmi.courier.presentation.completeprofile.CourierCompleteProfileViewModel
+import com.mnasat.nashmi.courier.presentation.courierprofile.CourierProfileViewModel
 import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
 import com.mnasat.nashmi.courier.presentation.currency.CurrencyViewModel
 import com.mnasat.nashmi.courier.presentation.customerProfile.RateViewModel
 import com.mnasat.nashmi.courier.presentation.faq.FaqViewModel
+import com.mnasat.nashmi.courier.presentation.home.main.HomeViewModel
 import com.mnasat.nashmi.courier.presentation.home.main.MainFragmentViewModel
 import com.mnasat.nashmi.courier.presentation.home.map.MapOrderDetailsViewModel
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelViewModel
@@ -31,8 +27,7 @@ import com.mnasat.nashmi.courier.presentation.splash.SplashActivityViewModel
 import com.mnasat.nashmi.courier.presentation.suggestcomplain.SuggestAndComplainViewModel
 import com.mnasat.nashmi.courier.presentation.supportchat.SupportSocketViewModel
 import com.mnasat.nashmi.courier.presentation.supportchatlist.SupportChatSessionsViewModel
-import com.mnasat.nashmi.courier.presentation.wallet.WalletViewModel
-import com.mnasat.nashmi.courier.sms_login.final_change_phone.FinalChangePhoneViewModel
+import com.mnasat.nashmi.courier.presentation.wallet.CourierWalletViewModel
 import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.dsl.module
 
@@ -40,35 +35,30 @@ import org.koin.dsl.module
 val viewModelModule = module {
 
     viewModel { SupportSocketViewModel(get()) }
-    viewModel { WalletViewModel(get()) }
-    viewModel { RunningOrderViewModel(get(), get(), get()) }
-    viewModel { SharedViewModel(get()) }
+    viewModel { CourierWalletViewModel(get(), get()) }
+    viewModel { RunningOrderViewModel(get(), get(), get(), get()) }
+    viewModel { SharedViewModel() }
     viewModel { IssueInvoiceViewModel(get(), get()) }
     viewModel { OrderPanelViewModel(get(), get(), get()) }
-    viewModel { MainFragmentViewModel(get(), get()) }
-    viewModel { MainActivityViewModel(get(), get()) }
-    viewModel { OrderDetailsViewModel(get(), get(), get(), get(), get()) }
+    viewModel { MainFragmentViewModel(get(), get(), get()) }
+    viewModel { OrderDetailsViewModel(get(), get(), get(), get(), get(), get()) }
     viewModel { HomeViewModel(get()) }
     viewModel { FaqViewModel(get()) }
     viewModel { SupportChatSessionsViewModel(get()) }
     viewModel { CurrencyViewModel(get()) }
     viewModel { PremiumProgramVM(get()) }
     viewModel { SuggestAndComplainViewModel(get()) }
-    viewModel { AuthViewModel(get()) }
     viewModel { BankAccountViewModel(get(),get(),get(),get()) }
-    viewModel { MapOrderDetailsViewModel(get(), get(), get(), get()) }
+    viewModel { MapOrderDetailsViewModel(get(), get()) }
     viewModel { InvoiceOrderViewModel(get()) }
-    viewModel { ProfileViewModel(get(), get(), get(),get()) }
-    viewModel { CourierCompleteProfileViewModel(get()) }
-    viewModel { CourierLoginViewModel(get(), get()) }
+    viewModel { ProfileViewModel(get(), get()) }
+    viewModel { CourierProfileViewModel(get()) }
     viewModel { SettingViewModel(get()) }
     viewModel { PendingActivityViewModel(get()) }
     viewModel { SplashActivityViewModel(get(), get(), get(), get()) }
-    viewModel { UpdateProfileViewModel(get()) }
-    viewModel { FinalChangePhoneViewModel(get(), get()) }
-    viewModel { NewOrderProcessViewModel(get(), get(), get(), get(), get(), get(), get()) }
+    viewModel { NewOrderProcessViewModel(get(), get(), get(), get(), get(), get(), get(), get()) }
     viewModel { RateViewModel(get()) }
     viewModel { RewardViewModel(get(), get(), get()) }
     viewModel { OrdersHistoryViewModel(get()) }
-    viewModel { HistoryOrderDetailsViewModel(get(),get()) }
+    viewModel { HistoryOrderDetailsViewModel(get(), get()) }
 }

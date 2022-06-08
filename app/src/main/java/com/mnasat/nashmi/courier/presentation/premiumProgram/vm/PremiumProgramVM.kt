@@ -11,6 +11,8 @@ import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ApplyShiftBody
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.CalculateShiftBody
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.map
+import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ShiftDetailsForDateRequest
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftSort
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftStatus
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.*
@@ -140,6 +142,28 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
         }
     }
 
+    fun getShiftDetailsForDate(
+        request: ShiftDetailsForDateRequest,
+        callback: (DayShiftDetails) -> Unit
+    ) {
+        viewModelScope.launch {
+            val res = repo.getShiftDetailsForDate(request)
+            when (res.status) {
+                Status.SUCCESS -> {
+                    callback.invoke(res.data?.response ?: DayShiftDetails())
+                    // callback.invoke(DayShiftDetails())
+                }
+                Status.ERROR -> {
+                    errorMsgLD.postValue(res.dataLayerError)
+                }
+                Status.EMPTY -> {
+                }
+                Status.LOADING -> {
+                }
+            }
+        }
+    }
+
     fun getZoneDetails() {
         viewModelScope.launch {
             val res = repo.getZoneDetails()
@@ -187,6 +211,7 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
         }
     }
 
+    @Synchronized
     fun getActiveShift(callback: (List<RunningShift>) -> Unit) {
         viewModelScope.launch {
             val res = repo.getActiveShifts()
@@ -203,6 +228,7 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
                 }
                 Status.ERROR -> {
                     errorMsgLD.postValue(res.dataLayerError)
+                    callback.invoke(emptyList())
                     premiumProgressVisible.value = false
                 }
                 Status.LOADING, Status.EMPTY -> {
@@ -211,6 +237,24 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
         }
     }
 
+    fun getShiftDetails(id: Int?, callback: (ShiftDetailsUiState?) -> Unit) {
+        viewModelScope.launch {
+            val res = repo.getShiftDetails(id)
+            when (res.status) {
+                Status.SUCCESS -> {
+                    callback.invoke(res.data?.response?.map())
+                }
+                Status.ERROR -> {
+                    errorMsgLD.postValue(res.dataLayerError)
+                }
+                Status.EMPTY -> {
+                    emptyShiftsLD.postValue(true)
+                }
+                Status.LOADING -> {
+                }
+            }
+        }
+    }
 
     fun filterAllShifts(status: Int?): List<PremiumShiftUIState>? {
         status ?: return getAllShifts()

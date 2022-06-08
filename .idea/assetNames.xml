@@ -3,6 +3,9 @@
   <component name="assetNames">
     <option name="mapping">
       <map>
+        <entry key="arrow_ios_forward_outline" value="arrow_forward_black" />
+        <entry key="arrow_left" value="arrow_left_black" />
+        <entry key="arrow_left_2-1" value="arrow_left_white" />
         <entry key="bank_acount_icon_1" value="ic_empty_bank_accounts_image" />
         <entry key="completed" value="ic_premium_done" />
         <entry key="download-1" value="download_1" />
@@ -23,16 +26,27 @@
         <entry key="group_2584" value="ic_shgardi_user" />
         <entry key="group_2598" value="bitmap_store_new_2" />
         <entry key="group_3124" value="ic_delete" />
+        <entry key="group_69786" value="bank_withdraw" />
         <entry key="icon_feather_edit_2-1" value="icon_feather_edit_2_1" />
         <entry key="icon_feather_edit_2-2" value="icon_feather_edit_2_2" />
         <entry key="icon_feather_edit_2-3" value="icon_feather_edit_2_3" />
         <entry key="icon_ionic_ios_camera-1" value="icon_ionic_ios_camera_1" />
         <entry key="icon_ionic_ios_camera-2" value="icon_ionic_ios_camera_2" />
         <entry key="icon_ionic_ios_camera-3" value="icon_ionic_ios_camera_3" />
+        <entry key="icon_ionic_md_time" value="ic_time_yellow" />
         <entry key="icon_ionic_md_time-2" value="ic_time_icon" />
+        <entry key="mask_group-1" value="mask_group_1" />
+        <entry key="mask_group-2" value="mask_group_2" />
         <entry key="send" value="ic_send_green" />
+        <entry key="shape-1" value="shape_1" />
         <entry key="star" value="ic_star_premium" />
         <entry key="svgexport_6_13_" value="ic_info_black" />
+        <entry key="svgexport_6_43_" value="ic_dolar_sign_yellow" />
+        <entry key="svgexport_6_44_-1" value="ic_location_orang" />
+        <entry key="svgexport_7_6_" value="ic_day_active" />
+        <entry key="svgexport_7_6_-1" value="ic_day_not_achieved" />
+        <entry key="svgexport_7_6_-2" value="ic_day_pending" />
+        <entry key="svgexport_7_6_-3" value="ic_day_up_coming" />
         <entry key="undefined" value="reward_image" />
         <entry key="vector" value="delete_bank_account" />
         <entry key="warning_sign_1" value="ic_claim_error" />

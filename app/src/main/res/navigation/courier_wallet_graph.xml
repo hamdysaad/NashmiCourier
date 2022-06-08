@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/courier_wallet_graph"
+    >
+
+    <fragment
+        android:id="@+id/accountDetailsFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.SelectAccountsFragment"
+        android:label="@string/bank_account"
+        tools:layout="@layout/fragment_select_account" />
+
+    <fragment
+        android:id="@+id/stcFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.wallet.StcFragment"
+        android:label="@string/STC"
+        tools:layout="@layout/fragment_stc_transfer" />
+
+    <fragment
+        android:id="@+id/confirmTransactionFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.wallettransactions.ConfirmTransactionFragment"
+        android:label="@string/confirm_withdrawal"
+        tools:layout="@layout/fragment_confirm_transaction" />
+
+
+</navigation>

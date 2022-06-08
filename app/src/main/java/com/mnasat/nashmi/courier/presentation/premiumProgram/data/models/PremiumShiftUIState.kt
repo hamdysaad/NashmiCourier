@@ -12,7 +12,7 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverSh
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 
-class PremiumShiftUIState {
+open class PremiumShiftUIState {
     var driverStatus: Int? = 0
     var id: Int? = 0
     var polygon: Polygon? = null
@@ -28,16 +28,29 @@ class PremiumShiftUIState {
     var mapImage: String? = ""
     var startDate: String? = ""
     var endDate: String? = ""
+    var codeDriverShift: String? = ""
+    var days: Int? = 0
+    var numberOfDay: Int? = 0
 
-    fun getStatusName(): Int = when (driverStatus) {
-        DriverShiftStatus.Approved.type -> DriverShiftStatus.Approved.nameStatus
-        DriverShiftStatus.Reject.type -> DriverShiftStatus.Reject.nameStatus
-        DriverShiftStatus.Pending.type -> DriverShiftStatus.Pending.nameStatus
-        DriverShiftStatus.Blocked.type -> DriverShiftStatus.Blocked.nameStatus
-        else -> {
-            R.string.undefined
-        }
+    fun getIdString(): String {
+        if (codeDriverShift == null)
+            return ""
+        return "#".plus(codeDriverShift)
     }
+
+    fun getIdString2(context: Context): String {
+        if (codeDriverShift.isNullOrEmpty())
+            return context.getString(R.string.shift)
+        return context.getString(R.string.shift).plus(" #").plus(codeDriverShift)
+    }
+
+    fun getDaysString(context: Context) =
+        numberOfDay.toString().plus(context.getString(R.string._d))
+
+    fun getStatusName(): Int =
+        DriverShiftStatus.values().firstOrNull { it.type == driverStatus }?.nameStatus
+            ?: R.string.undefined
+
 
     fun getStaticMapImg(): String {
         if (mapImage.isNullOrEmpty())
@@ -49,86 +62,21 @@ class PremiumShiftUIState {
     fun getStaticMapVisibility() =
         if (driverStatus == DriverShiftStatus.Approved.type) View.VISIBLE else View.GONE
 
-    fun getBgBorderStatus(context: Context): Drawable? = when (driverStatus) {
-        DriverShiftStatus.Approved.type -> context.resources?.let {
-            VectorDrawableCompat.create(
-                it,
-                DriverShiftStatus.Approved.bg_border_status,
-                null
-            )
-        }
+    fun getBgBorderStatus(context: Context) =
+        VectorDrawableCompat.create(
+            context.resources,
+            DriverShiftStatus.values().firstOrNull { it.type == driverStatus }?.bg_border_status
+                ?: R.drawable.bg_border_rounded_status_pending,
+            null
+        )
 
-        DriverShiftStatus.Reject.type -> context.resources?.let {
-            VectorDrawableCompat.create(
-                it,
-                DriverShiftStatus.Reject.bg_border_status,
-                null
-            )
-        }
-        DriverShiftStatus.Pending.type -> context.resources?.let {
-            VectorDrawableCompat.create(
-                it,
-                DriverShiftStatus.Pending.bg_border_status,
-                null
-            )
-        }
-        DriverShiftStatus.Blocked.type -> context.resources?.let {
-            VectorDrawableCompat.create(
-                it,
-                DriverShiftStatus.Blocked.bg_border_status,
-                null
-            )
-        }
-        else -> {
-            context.resources?.let {
-                VectorDrawableCompat.create(
-                    it,
-                    DriverShiftStatus.Pending.bg_border_status,
-                    null
-                )
-            }
-        }
-    }
-
-    fun getBgTopStatus(context: Context): Drawable? = when (driverStatus) {
-        DriverShiftStatus.Approved.type -> context.resources?.let {
-            VectorDrawableCompat.create(
-                it,
-                DriverShiftStatus.Approved.bg_top_status,
-                null
-            )
-        }
-        DriverShiftStatus.Reject.type -> context.resources?.let {
-            VectorDrawableCompat.create(
-                it,
-                DriverShiftStatus.Reject.bg_top_status,
-                null
-            )
-        }
-        DriverShiftStatus.Pending.type -> context.resources?.let {
-            VectorDrawableCompat.create(
-                it,
-                DriverShiftStatus.Pending.bg_top_status,
-                null
-            )
-        }
-        DriverShiftStatus.Blocked.type -> context.resources?.let {
-            VectorDrawableCompat.create(
-                it,
-                DriverShiftStatus.Blocked.bg_top_status,
-                null
-            )
-        }
-        else -> {
-            context.resources?.let {
-                VectorDrawableCompat.create(
-                    it,
-                    DriverShiftStatus.Pending.bg_top_status,
-                    null
-                )
-            }
-        }
-    }
+    fun getBgTopStatus(context: Context) =
+        VectorDrawableCompat.create(
+            context.resources,
+            DriverShiftStatus.values().firstOrNull { it.type == driverStatus }?.bg_top_status
+                ?: R.drawable.bg_rounded_top_status_pending,
+            null
+        )
 
     fun isShowAmountGuaranteed(): Boolean =
         when (driverStatus) {
@@ -142,9 +90,9 @@ class PremiumShiftUIState {
             else -> false
         }
 
-    fun isShowInfo(): Boolean =
+    fun isShiftAccepted(): Boolean =
         when (driverStatus) {
-            DriverShiftStatus.Pending.type, DriverShiftStatus.Approved.type -> true
+            DriverShiftStatus.Approved.type -> true
             else -> false
         }
 
@@ -155,31 +103,23 @@ class PremiumShiftUIState {
         }
 
     @RequiresApi(Build.VERSION_CODES.N)
-    fun getCreatedDate(): String {
+    fun getCreatedDate(context: Context): String {
         var result = ""
         val day = createdAt?.let { DateUtils.convertDateToDay(it) }
         val month = createdAt?.let { DateUtils.convertDateToMonthNum(it) }
         val year = createdAt?.let { DateUtils.convertDateToYear(it) }
-        result = day.plus(".").plus(month).plus(".").plus(year)
+        result =
+            context.getString(R.string.date_applying).plus("     $day").plus(".").plus(month)
+                .plus(".").plus(year)
         return result
     }
 
     @RequiresApi(Build.VERSION_CODES.N)
-    fun getStartDateP(): String {
+    open fun getDateName(date: String? = null): String {
         var result = ""
-        val day = startDate?.let { DateUtils.convertDateToDay(it) }
-        val month = startDate?.let { DateUtils.convertDateToMonth(it) }
-        val year = startDate?.let { DateUtils.convertDateToYear(it) }
-        result = day.plus(month).plus(",").plus(year)
-        return result
-    }
-
-    @RequiresApi(Build.VERSION_CODES.N)
-    fun getEndDateP(): String {
-        var result = ""
-        val day = endDate?.let { DateUtils.convertDateToDay(it) }
-        val month = endDate?.let { DateUtils.convertDateToMonth(it) }
-        val year = endDate?.let { DateUtils.convertDateToYear(it) }
+        val day = date?.let { DateUtils.convertDateToDay(it) }
+        val month = date?.let { DateUtils.convertDateToMonth(it) }
+        val year = date?.let { DateUtils.convertDateToYear(it) }
         result = day.plus(month).plus(",").plus(year)
         return result
     }
@@ -187,4 +127,13 @@ class PremiumShiftUIState {
     fun getFrom(): String? = timeFrom?.let { DateUtils.convert24Hto12H(it) }
 
     fun getTimeTO(): String? = timeTo?.let { DateUtils.convert24Hto12H(it) }
+
+    fun getTime(): String? = getFrom().plus(" - ").plus(getTimeTO())
+
+    fun getAmountString(context: Context): String =
+        amount.toString().plus(" ").plus(context.getString(R.string.currency_unit))
+
+    fun getLocation(): String? =
+        governorate?.getLocalizedName()?.plus(", ")?.plus(city?.getLocalizedName())?.plus(", ")
+            ?.plus(zone?.getLocalizedName())
 }

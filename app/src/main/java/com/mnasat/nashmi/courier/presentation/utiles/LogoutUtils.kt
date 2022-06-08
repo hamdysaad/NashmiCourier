@@ -1,21 +1,21 @@
 package com.mnasat.nashmi.courier.presentation.utiles
 
-import base.shgardi.basestructure.app_base.auth.Auth
+import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
 import base.shgardi.basestructure.base.authentication.ProfilePref
+import base.shgardi.basestructure.domain.usecaes.socket.SocketConnectionUseCase
 import base.shgardi.basestructure.intercom.logoutFromIntercom
-import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.base.NashmiApplication
-import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
+import com.mnasat.nashmi.courier.presentation.authentication.CompleteProfilePrefs
 import org.koin.core.KoinComponent
 import org.koin.core.inject
 
 
-class LogoutUtils(val auth: Auth) : KoinComponent {
+class LogoutUtils(val auth: ShgardiAuthenticate) : KoinComponent {
 
     val profilePref by inject<ProfilePref>()
-    val courierSignalRService by inject<CourierSignalRService>()
+    val socketConnectionUseCase by inject<SocketConnectionUseCase>()
 
     @Synchronized
     fun logOut() {
@@ -33,7 +33,7 @@ class LogoutUtils(val auth: Auth) : KoinComponent {
 //            }
             FCMManager.deleteFCMToken()
 
-            courierSignalRService.stopSocket()
+            socketConnectionUseCase.disConnect()
             profilePref.clear()
             //CommonPrefs.clear()
             CompleteProfilePrefs.clear()

@@ -6,22 +6,22 @@ import androidx.appcompat.app.AppCompatDelegate
 import base.shgardi.basestructure.App
 import base.shgardi.basestructure.app_base.data.LogoutCallback
 import base.shgardi.basestructure.base.FlavorType
-import base.shgardi.basestructure.base.utiles.signalr.SignalRService
-import base.shgardi.basestructure.huawei.push_notification.PushNotificationHandler
 import base.shgardi.basestructure.localization.LocaleHelper
+import base.shgardi.basestructure.socket.BaseSocket
 import com.mnasat.nashmi.courier.BuildConfig
-import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.di.coin.*
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.presentation.utiles.LogoutUtils
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
+import com.mnasat.nashmi.courier.socket.CourierSocket
 import org.koin.android.ext.android.inject
 import org.koin.core.module.Module
 import timber.log.Timber
 
 
-open class AppBase : App() {
+abstract class AppBase : App() {
 
+    private val socketInstance by inject<CourierSocket>()
 
     override fun generateFcmToken(context: Context, callback: (String?) -> Unit) =
         FCMManager.prepareFCMToken(callback = callback)
@@ -70,19 +70,14 @@ open class AppBase : App() {
         )
     }
 
-    override fun getNotificationHandler(): PushNotificationHandler {
-        return notificationHandler
-    }
-
-    override fun getSocket(): SignalRService? {
-        return getCourierSocket()
-    }
-
-    fun getCourierSocket() = CourierSignalRService.getInstance(this)
-
     override fun attachBase(base: Context?): Context? {
         return LocaleHelper.onAttach(base, AppCompatDelegate.getDefaultNightMode())
     }
+
+    override fun getSocketInstance(): BaseSocket = getCourierSocketInstance()
+
+    fun getCourierSocketInstance() = socketInstance
+
 
 //    override fun getBaseUrl(): String {
 //        val flavorType = DebugEnvPrefs.getFlavorEnv()

@@ -6,27 +6,27 @@ import android.content.Intent
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import base.shgardi.basestructure.data_layer.APICallResult
 import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.domain.usecaes.GetUnreadMessagesUseCase
+import base.shgardi.basestructure.domain.usecaes.chat.GetUnreadMessagesUseCase
 import com.google.gson.JsonObject
-import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
-import com.mnasat.nashmi.courier.data.remote.APICallResult
-import com.mnasat.nashmi.courier.data.remote.toErrorMessage
-import com.mnasat.nashmi.courier.data.source.repositries.MainFragmentRepo
+import base.shgardi.basestructure.data_layer.toErrorMessage
+import com.mnasat.nashmi.courier.data.repositories.repositries.MainFragmentRepo
 import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.presentation.utiles.Parser
-import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
-import kotlinx.android.synthetic.main.fragment_main.*
+import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
+import com.mnasat.nashmi.courier.socket.CourierSocket
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.collections.set
 
 class RunningOrderViewModel(
-    val courierSignalRService: CourierSignalRService,
+    val courierSignalRService: CourierSocket,
     val repo: MainFragmentRepo,
-    private val unreadMessageUsecase: GetUnreadMessagesUseCase
+    private val unreadMessageUsecase: GetUnreadMessagesUseCase,
+    private val updateDriverLocationSingle: UpdateDriverLocationSingle
 ) : ViewModel() {
 
     val messagesChatMap = HashMap<String, ArrayList<MessageResponse>>()
@@ -63,8 +63,8 @@ class RunningOrderViewModel(
                 is APICallResult.Success<*> -> {
                     viewModelScope.launch {val data = response.data
                     if (data is GetRunningOrdersResponse) {
-                        val currentRunningOrders =
-                            checkOrdersData(data.response) as MutableList<RunningOrdersResponse>
+                        val currentRunningOrders = checkOrdersData(data.response) as MutableList<RunningOrdersResponse>
+                        updateDriverLocationSingle.setOrderId(currentRunningOrders.firstOrNull()?.id)
                         runningOrdersLiveData.setValue(Resource.success(currentRunningOrders))
                         if (refreshUnreadCount && currentRunningOrders.isNotEmpty())
                             getUnreadMessages(currentRunningOrders)

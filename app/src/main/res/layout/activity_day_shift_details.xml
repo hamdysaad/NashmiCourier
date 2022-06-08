@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="activity"
+            type="com.mnasat.nashmi.courier.presentation.premiumProgram.activity.DayShiftDetailsActivity" />
+
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white_smoke"
+        android:orientation="vertical">
+
+        <include
+            layout="@layout/day_shift_details_header"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:activity="@{activity}" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="18dp"
+            android:paddingTop="14dp"
+            android:paddingEnd="18dp"
+            android:paddingBottom="14dp">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="10dp"
+                android:src="@{activity.dayShiftDetails.getShiftStateBG(context)}"
+                tools:src="@drawable/premuim_shift_pending" />
+
+            <include
+                android:id="@+id/amount"
+                layout="@layout/day_shift_guarantee_amount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="30dp"
+                app:activity="@{activity}" />
+
+            <include
+                android:id="@+id/orders"
+                layout="@layout/day_shift_orders"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                app:activity="@{activity}" />
+
+            <include
+                android:id="@+id/staying"
+                layout="@layout/day_shift_staying"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:activity="@{activity}" />
+        </LinearLayout>
+    </LinearLayout>
+</layout>

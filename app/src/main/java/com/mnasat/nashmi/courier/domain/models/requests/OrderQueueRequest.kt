@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.domain.models.requests
 
-import com.google.android.gms.maps.model.LatLng
+import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 
-class OrderQueueRequest(var latLng: LatLng?, val filter: Int) {
+class OrderQueueRequest(var shgardiLatLng: ShgardiLatLng?, val filter: Int) {
 }

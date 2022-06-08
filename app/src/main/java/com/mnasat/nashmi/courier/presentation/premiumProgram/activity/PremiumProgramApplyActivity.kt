@@ -3,14 +3,11 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import base.shgardi.basestructure.base.authentication.loginWithPassword.AbstractLoginWithPasswordActivity
-import base.shgardi.basestructure.utils.ToastUtils
 import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityPremiumProgramApplyBinding
-import com.mnasat.nashmi.courier.enhance_auth.auth.courierCompleteProfile.update_profile.NewestCourierUpdateProfileActivity
-import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.City
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Government
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumProgramState
@@ -21,7 +18,6 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogShifts
 import com.mnasat.nashmi.courier.presentation.premiumProgram.interfaces.ApplyActivityListener
 import com.mnasat.nashmi.courier.presentation.premiumProgram.toApplyBody
 import com.mnasat.nashmi.courier.presentation.premiumProgram.toCalculateBody
-import com.mnasat.nashmi.courier.presentation.utiles.ARG_ORDER_ID
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 
 class PremiumProgramApplyActivity :
@@ -159,13 +155,13 @@ class PremiumProgramApplyActivity :
     }
 
     override fun onFromSelected(shiftStr: String) {
-        uiState.fromShift = uiState.guaranteeShifts.first { it.timeFrom == shiftStr }
+        uiState.fromShift = uiState.guaranteeShifts.firstOrNull { it.timeFrom == shiftStr }
         uiState.clearShiftTo()
         updateUI()
     }
 
     override fun onToSelected(shiftStr: String) {
-        uiState.toShift = uiState.guaranteeShifts.first { it.timeTo == shiftStr }
+        uiState.toShift = uiState.guaranteeShifts.firstOrNull { it.timeTo == shiftStr }
         updateUI()
         callCalculationAPI()
     }

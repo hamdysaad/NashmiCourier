@@ -18,7 +18,7 @@ object DateUtils {
     @SuppressLint("SimpleDateFormat")
     fun convertDateToDay(currentDate: String): String {
         var date = currentDate
-        var spf = SimpleDateFormat("yyyy-MM-DD'T'hh:mm:ss")
+        var spf = SimpleDateFormat("yyyy-MM-DD")
         spf.timeZone = TimeZone.getTimeZone("GMT")
         val newDate = spf.parse(date)
         spf = SimpleDateFormat("DD")
@@ -26,6 +26,20 @@ object DateUtils {
         return date
     }
 
+    fun getDateName(date: String? = null): String {
+        var result = ""
+        val day = date?.let { convertDateToDay(it) }
+        val month = date?.let { convertDateToMonth(it) }
+        val year = date?.let {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                convertDateToYear(it)
+            } else {
+                return date.split("T").first()
+            }
+        }
+        result = day.plus(month).plus(",").plus(year)
+        return result
+    }
 
     @SuppressLint("SimpleDateFormat")
     fun convertDateToMonth(currentDate: String): String {
@@ -117,7 +131,7 @@ object DateUtils {
         var spf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale("en"))
         spf.timeZone = TimeZone.getTimeZone("UTC")
         val newDate = spf.parse(date)
-        spf = SimpleDateFormat("MMM dd , yyyy HH:mm", Locale("en"))
+        spf = SimpleDateFormat("MMM dd , yyyy hh:mm aa", Locale("en"))
         spf.timeZone = TimeZone.getDefault()
         date = spf.format(newDate)
         return date
@@ -431,7 +445,9 @@ object DateUtils {
     const val SERVER_FORMAT = "yyyy-MM-dd'T'HH:mm:ss"
     const val DATE_WITH_DASHES_FORMAT = "dd-MM-yyyy"
     const val TIME_24_FORMAT = "HH:mm"
+    const val TIME_12_FORMAT = "hh:mm aa"
     const val DATE_WITH_DASHES_AND_TIME_24_FORMAT = "dd-MM-yyyy HH:mm"
+    const val DATE_WITH_DASHES_AND_TIME_12_FORMAT = "dd-MM-yyyy hh:mm aa"
     const val DATE_WITH_SPLASHED_FORMAT = "dd-MM-yyyy"
 
 

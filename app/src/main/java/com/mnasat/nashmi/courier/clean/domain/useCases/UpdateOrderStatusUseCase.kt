@@ -10,7 +10,6 @@ class UpdateOrderStatusUseCase(private val orderProcessRepo: OrderProcessRepo) :
 
     operator fun invoke(
         updateOrderStatusModel: UpdateOrderStatusModel,
-        callback: ((Resource<OrderModel?>) -> Unit)? = null
-    ) =
-        orderProcessRepo.invokeOrderUpdateStatus(updateOrderStatusModel, callback)
+        callback: ((Resource<String?>) -> Unit)? = null
+    ) = orderProcessRepo.invokeOrderUpdateStatus(updateOrderStatusModel, callback)
 }

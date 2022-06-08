@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.domain.usecases.orders
 
+import com.mnasat.nashmi.courier.data.repositories.orders.OrdersRepository
 import com.mnasat.nashmi.courier.domain.models.responses.OrderDetailsResponse
-import com.mnasat.nashmi.courier.data.orders.OrdersRepository
 import kotlinx.coroutines.Deferred
 import retrofit2.Response
 

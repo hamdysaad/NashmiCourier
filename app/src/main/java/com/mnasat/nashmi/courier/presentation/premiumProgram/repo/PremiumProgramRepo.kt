@@ -1,10 +1,10 @@
 package com.mnasat.nashmi.courier.presentation.premiumProgram.repo
 
+import base.shgardi.basestructure.data_layer.BaseRepository
 import base.shgardi.basestructure.data_layer.DataLayerFactory
 import base.shgardi.basestructure.data_layer.ErrorString
 import base.shgardi.basestructure.data_layer.Resource
 import com.mnasat.nashmi.courier.data.remote.ApiServices
-import com.mnasat.nashmi.courier.data.remote.BaseRepository
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.*
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.GuaranteeConfigurationResponse
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.GetGovernmentResponse
@@ -146,6 +146,35 @@ class PremiumProgramRepo(val apiServices: ApiServices) : BaseRepository() {
         return suspendCoroutine { continuation ->
             DataLayerFactory.withDeferred {
                 apiServices.getActiveShiftsAsync()
+            }.addOnSuccess {
+//                if(it?.response?.isNullOrEmpty() == true)
+//                    it.setDummyData()
+                continuation.resume(Resource.success(it))
+            }.addOnError {
+                continuation.resume(Resource.error(it ?: ErrorString(null)))
+            }.run()
+        }
+    }
+
+    suspend fun getShiftDetails(id: Int?): Resource<ShiftDetailsResponse> {
+        return suspendCoroutine { continuation ->
+            DataLayerFactory.withDeferred {
+                apiServices.getShiftDetails(id)
+            }.addOnSuccess {
+                continuation.resume(Resource.success(it))
+            }.addOnError {
+                continuation.resume(Resource.error(it ?: ErrorString(null)))
+            }.run()
+        }
+    }
+
+    suspend fun getShiftDetailsForDate(request: ShiftDetailsForDateRequest): Resource<GetShiftDetailsForDateResponse> {
+        return suspendCoroutine { continuation ->
+            val map = HashMap<String, Any>()
+            request.shiftId?.let { map["shiftId"] = it }
+            request.date?.let { map["date"] = it.split("T").first() }
+            DataLayerFactory.withDeferred {
+                apiServices.getShiftDetailsForDateAsync(map)
             }.addOnSuccess {
                 continuation.resume(Resource.success(it))
             }.addOnError {

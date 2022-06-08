@@ -4,12 +4,10 @@ import android.location.Location
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
-
 import org.koin.core.KoinComponent
 
 
-class SharedViewModel(val courierSignalRService: CourierSignalRService) : ViewModel() , KoinComponent{
+class SharedViewModel : ViewModel() , KoinComponent{
 
 
     val TAG = SharedViewModel::class.java.simpleName

@@ -1,26 +1,18 @@
 package com.mnasat.nashmi.courier.domain.usecases.orderprocess
 
 import android.util.Log
-import androidx.lifecycle.LiveData
 import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.asLiveData
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
-import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
-import com.mnasat.nashmi.courier.data.source.repositries.OrderRepo
-import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
+import com.mnasat.nashmi.courier.data.repositories.repositries.OrderRepo
 import com.mnasat.nashmi.courier.domain.models.requests.IssueInvoiceModel
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
-import com.mnasat.nashmi.courier.presentation.utiles.OrderStateEnum
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
 import com.mnasat.nashmi.courier.presentation.utiles.SingleLiveEvent
-import com.mnasat.nashmi.courier.domain.usecases.orderprocess.ordersteps.OrderAcceptanceStep
-import com.mnasat.nashmi.courier.domain.usecases.orderprocess.ordersteps.OrderDeliveredStep
-import com.mnasat.nashmi.courier.domain.usecases.orderprocess.ordersteps.OrderDeliveringStep
-import com.mnasat.nashmi.courier.domain.usecases.orderprocess.ordersteps.OrderPickupStep
-import timber.log.Timber
+import com.mnasat.nashmi.courier.socket.CourierSocket
 
-class OrderProcess(val orderRepo: OrderRepo, val courierSignalRService: CourierSignalRService) {
+class OrderProcess(val orderRepo: OrderRepo, val courierSignalRService: CourierSocket) {
 
 
     val orderRefreshLivedata = SingleLiveEvent<AbstractOrderStep?>()
@@ -38,7 +30,7 @@ class OrderProcess(val orderRepo: OrderRepo, val courierSignalRService: CourierS
 
         orderPaidConfirmation.addSource(isPaidConfirmation) {
 
-            val isPaid = it?.getAsJsonPrimitive("orderId")?.asString?.toString()
+            val isPaid = it
                 .equals(currentStep?.orderModel?.id)
 
             if (isPaid) {
@@ -59,8 +51,7 @@ class OrderProcess(val orderRepo: OrderRepo, val courierSignalRService: CourierS
 
         orderDeliveredConfirmation.addSource(isUserOrderRecieveConfirmation.asLiveData()) {
 
-            val isDelivered =
-                it?.get("orderId")?.asString?.toString().equals(currentStep?.orderModel?.id)
+            val isDelivered = it?.equals(currentStep?.orderModel?.id) ?: false
 
             if (isDelivered) {
                 currentStep?.orderModel?.isDelivered = true
@@ -101,37 +92,7 @@ class OrderProcess(val orderRepo: OrderRepo, val courierSignalRService: CourierS
         }
 
         return liveData
-
     }
-
-    fun initializeOrderProcess(it: Resource<OrderModel?>): Resource<AbstractOrderStep?> {
-
-        Timber.e("it.status ${it.status}")
-
-        if (it.status != Status.SUCCESS) {
-            return Resource(it.status, null, it.message)
-        }
-
-
-        val orderModel = it.data
-
-        currentStep = when (orderModel?.orderStatus) {
-
-            OrderStateEnum.DriverAssigned.status -> OrderAcceptanceStep(orderModel, orderRepo)
-            OrderStateEnum.PICKUP.status -> OrderPickupStep(orderModel, orderRepo)
-            OrderStateEnum.DELIVERING.status -> OrderDeliveringStep(orderModel, orderRepo)
-            OrderStateEnum.DELIVERED.status -> OrderDeliveredStep(orderModel, orderRepo)
-
-            else -> OrderDeliveredStep(orderModel, orderRepo)
-
-        }
-
-        currentStep?.orderType = orderModel?.getOrderTypeEnum() ?: OrderType.NORMAL
-
-        return Resource(it.status, currentStep, it.message)
-
-    }
-
 
     fun sendIssueInvoice(issueInvoiceModel: IssueInvoiceModel): MediatorLiveData<Resource<AbstractOrderStep?>> {
         val liveData = MediatorLiveData<Resource<AbstractOrderStep?>>()
@@ -177,13 +138,6 @@ class OrderProcess(val orderRepo: OrderRepo, val courierSignalRService: CourierS
         return liveData
     }
 
-    fun finishOrder() {
-        currentStep?.orderModel = null
-    }
 
-
-    fun cancelOrderBySocket(it: CancelOrderModel): LiveData<Resource<Boolean?>> {
-        return orderRepo.cancelOrderBySocket(it)
-    }
 
 }

@@ -8,20 +8,26 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.view.isVisible
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import base.shgardi.basestructure.app_base.AppBaseActivity
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.huawei.map_handler.*
 import base.shgardi.basestructure.image_url.imageIdentityURL
+import base.shgardi.basestructure.socket.SocketService
+import base.shgardi.basestructure.utils.ToastUtils
 import com.bumptech.glide.Glide
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.databinding.FragmentAcceptOrderBinding
 import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
-import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.gone
+import com.mnasat.nashmi.courier.presentation.assigning.AssigningSound
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
+import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.disableacceptorder.DisallowedToAcceptOrderDialog
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.orderdetails.OrderDetailsViewModel
@@ -41,48 +47,40 @@ import timber.log.Timber
 open class AcceptOrderFragment : BaseFragment() {
 
     private var map: IShgardiMap? = null
-    private var currentLatLng: ShgardiLatLng? = null
-    val orderDetailsViewModel: OrderDetailsViewModel by viewModel()
+    private val orderDetailsViewModel: OrderDetailsViewModel by viewModel()
     protected lateinit var acceptBinding: FragmentAcceptOrderBinding
     private var sheetBehavior: BottomSheetBehavior<*>? = null
     protected var orderId: String? = null
-    protected val courierSignalRService by inject<CourierSignalRService>()
+    private val socketService by inject<SocketService>()
+    private val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        getCourierCurrentLocation()
         orderId = arguments?.getString(ORDER_ID_LIST_QUEUE)
         orderId?.let { orderDetailsViewModel.getOrderDetails(it) }
-        detectCurrentLocation()
         initMap()
         listenObserver()
         listenClicksListeners()
     }
 
-
-    private fun getCourierCurrentLocation() {
-        getLocationBuilder()?.addOnError {
-            dismissOrderView()
-        }?.addOnSuccess { location ->
-            location ?: dismissOrderView()
-            val currentLocation =
-                ShgardiLatLng(location?.latitude ?: 0.0, location?.longitude ?: 0.0)
-            currentLatLng = currentLocation
-        }?.getLocation()
-    }
-
     private fun listenClicksListeners() {
         btnAccept.setOnClickListener {
-            acceptOrder()
+            ClickUtills.canClick {
+                acceptOrder()
+            }
         }
 
         btnReject.setOnClickListener {
-            doDismissOrder()
+            ClickUtills.canClick {
+                doDismissOrder()
+            }
         }
 
         back.setOnClickListener {
-            dismissOrderView()
+            ClickUtills.canClick {
+                dismissOrderView()
+            }
         }
 
     }
@@ -103,28 +101,23 @@ open class AcceptOrderFragment : BaseFragment() {
     }
 
     private fun doDismissOrder() {
-        courierSignalRService.invokeMethod(
-            event = DECLINE_ORDER,
-            parameters = DeclineOrderModel(orderId),
-            onSuccess = {
-                onOrderDismissed()
-            },
-            onError = {
-                Resource.error(it, null)
-            })
+        lifecycleScope.launchWhenResumed {
+            socketService.invoke(DECLINE_ORDER, DeclineOrderModel(orderId))
+        }
+        onOrderDismissed()
     }
 
-
     private fun listenObserver() {
-
-
         orderDetailsViewModel.orderDetailsResult.observe(viewLifecycleOwner) { result ->
             when (result.status) {
                 Status.SUCCESS -> {
                     hideDialogLoading()
                     displayReceivedOrder(result.data)
                 }
-                Status.ERROR -> {
+                Status.LOADING -> {
+                    showDialogLoading()
+                }
+                else -> {
                     hideDialogLoading()
                     dismissOrderView()
                     doToast(
@@ -133,9 +126,6 @@ open class AcceptOrderFragment : BaseFragment() {
                         Toast.LENGTH_SHORT
                     )
                     refreshOrderPanel()
-                }
-                Status.LOADING -> {
-                    showDialogLoading()
                 }
             }
         }
@@ -149,6 +139,14 @@ open class AcceptOrderFragment : BaseFragment() {
                     Toast.LENGTH_SHORT
                 )
             }
+        }
+
+        orderDetailsViewModel.orderedRemovedFromQueue.observe(viewLifecycleOwner) {
+            onOrderRemovedFromQueue(it)
+        }
+
+        orderDetailsViewModel.orderDismissed.observe(viewLifecycleOwner) {
+            onOrderRemovedFromQueue(it)
         }
 
 
@@ -199,6 +197,18 @@ open class AcceptOrderFragment : BaseFragment() {
         orderDetailsViewModel.orderAcceptedLiveData.observe(viewLifecycleOwner, acceptObserver)
     }
 
+    private fun onOrderRemovedFromQueue(it: String?) {
+        if (it != orderDetailsViewModel.orderDetails?.id)
+            return
+        AssigningSound.stop(it)
+        doToast(
+            requireContext(),
+            getText(R.string.order_assigned_to_another_driver).toString(),
+            Toast.LENGTH_SHORT
+        )
+        dismissOrderView()
+    }
+
     private fun refreshOrderPanel() {
         MainActivity.sendRefreshOrderPanelBoradCast(requireContext())
     }
@@ -208,14 +218,41 @@ open class AcceptOrderFragment : BaseFragment() {
         sheetBehavior = BottomSheetBehavior.from(orderItemsContainer)
         sheetBehavior?.isDraggable = false
         setUIData(orderModel)
-        updateMap()
     }
 
-
     private fun setUIData(orderModel: OrderModel?) {
+        orderModel ?: return
         setOrderItemsAdapters(orderModel)
         setOrderInfo(orderModel)
-        updateDistances(orderModel)
+        detectCurrentLocation(orderModel)
+    }
+
+    private fun detectCurrentLocation(orderModel: OrderModel) {
+        try {
+            val lastLocation = updateDriverLocationSingle.getLastLocation()
+            if (lastLocation == null) {
+                getCurrentLocation{
+                    when(it.status){
+                        Status.LOADING -> {}
+                        Status.SUCCESS -> {
+                            val location = it.data
+                            if (location == null) {
+                                showLocationError()
+                                return@getCurrentLocation
+                            }
+                            updateDistances(orderModel,location)
+                            addMarkers(orderModel,location)
+                        }
+                        else -> showLocationError()
+                    }
+                }
+            } else {
+                updateDistances(orderModel, lastLocation)
+                addMarkers(orderModel, lastLocation)
+            }
+        } catch (ex: Exception) {
+            ex.printStackTrace()
+        }
     }
 
     private fun setOrderInfo(orderModel: OrderModel?) {
@@ -282,7 +319,6 @@ open class AcceptOrderFragment : BaseFragment() {
             hidePickUpDistance()
         }
 
-        tvAddressDistance?.text = orderModel.getFromCourierToStoreDistanceFormat(currentLatLng)
         tvProductsCount?.text =
             ((orderModel.items?.size ?: 0) + (orderModel.extraItems?.size ?: 0)).toString()
                 .plus(" ").plus(getText(R.string.items).toString())
@@ -345,43 +381,43 @@ open class AcceptOrderFragment : BaseFragment() {
     }
 
 
-    private fun updateMap() {
-        try {
-            currentLatLng?.let { currentLatLng ->
-                map?.clear()
-                addMarkers(orderDetailsViewModel.orderDetails)
-                updateDistances(orderDetailsViewModel.orderDetails)
-            }
-        } catch (ex: Exception) {
-            ex.printStackTrace()
-        }
-
-    }
-
-
     @SuppressLint("SetTextI18n")
-    private fun updateDistances(orderModel: OrderModel?) {
-        currentLatLng ?: return
+    private fun updateDistances(orderModel: OrderModel, location: ShgardiLatLng) {
         try {
             tvPlaceDistance.text =
-                orderModel?.getFromStoreToClientDistanceFormat()//round(distanceToPickup, 1).toString()
-            tvDistanceFromCourierToClient.text =
-                orderModel?.getFromCourierToClientDistanceFormat(currentLatLng)//round(distanceToPickup, 1).toString()
-        } catch (e: Exception) {
-        }
-    }
+                orderModel.getFromStoreToClientDistanceFormat()//round(distanceToPickup, 1).toString()
+            location.let { it1 ->
+                //ADD DISTANCE FROM COURIER TO STORE
+                addressDistanceLoading.gone()
+                tvAddressDistance?.text = orderModel.getFromCourierToStoreDistanceFormat(it1)
 
-
-    private fun detectCurrentLocation() {
-        getLocationBuilder()?.addOnSuccess { location ->
-            location?.let {
-                currentLatLng = ShgardiLatLng(it.latitude, it.longitude)
+                //ADD DISTANCE FROM COURIER TO USER
+                distanceFromCourierToClientLoading.gone()
+                tvDistanceFromCourierToClient.text =
+                    orderModel.getFromCourierToClientDistanceFormat(it1)//round(distanceToPickup, 1).toString()
             }
-        }?.getLocation()
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
     }
 
     open fun acceptOrder() {
-        orderDetailsViewModel.onAcceptOrder()
+        (requireActivity() as? AppBaseActivity<*>)?.let {
+            showDialogLoading()
+            val orderDetails = orderDetailsViewModel.orderDetails
+            orderDetails ?: hideDialogLoading()
+            orderDetails?.inPickupRange(it) { inRange ->
+                if (inRange) {
+                    orderDetailsViewModel.onAcceptOrder()
+                } else {
+                    hideDialogLoading()
+                    ToastUtils.showErrorToast(
+                        requireActivity(),
+                        getString(R.string.u_are_out_of_order_pickup_range)
+                    )
+                }
+            }
+        }
     }
 
     val acceptObserver: androidx.lifecycle.Observer<Resource<String>> =
@@ -391,7 +427,6 @@ open class AcceptOrderFragment : BaseFragment() {
         }
 
     private fun onOrderAccepted(it: Resource<String?>) {
-        it ?: return
         when (it.status) {
             Status.LOADING -> showDialogLoading()
             Status.SUCCESS -> {
@@ -425,42 +460,46 @@ open class AcceptOrderFragment : BaseFragment() {
         try {
             if (isAdded.not()) return
             findNavController().popBackStack()
-        }catch (ex : Exception){
+        } catch (ex: Exception) {
             ex.printStackTrace()
         }
     }
 
 
-    private fun addMarkers(orderModel: OrderModel?) {
-        orderModel ?: return
+    private fun addMarkers(orderModel: OrderModel, location: ShgardiLatLng) {
+        try {
+            map?.clear()
 
-        // courier marker
-        addMarker(
-            currentLatLng!!,
-            getString(R.string.you),
-            R.drawable.ic_shgardi_delivery_new
-        )
-        map?.animateCamera(
-            ShgardiLatLng(
-                currentLatLng?.latitude!!,
-                currentLatLng?.longitude!!
-            ), 13f
-        )
+            // courier marker
+            addMarker(
+                location,
+                getString(R.string.you),
+                R.drawable.ic_shgardi_delivery_new
+            )
+            map?.animateCamera(
+                ShgardiLatLng(
+                    location.latitude,
+                    location.longitude
+                ), 13f
+            )
 
-        //store marker
-        val storeLocation = ShgardiLatLng(
-            orderModel.pickupLocation?.latitude ?: 0.0,
-            orderModel.pickupLocation?.longitude ?: 0.0
-        )
-        addMarker(storeLocation, getString(R.string.store), R.drawable.bitmap_store_new_2)
+            //store marker
+            val storeLocation = ShgardiLatLng(
+                orderModel.pickupLocation?.latitude ?: 0.0,
+                orderModel.pickupLocation?.longitude ?: 0.0
+            )
+            addMarker(storeLocation, getString(R.string.store), R.drawable.bitmap_store_new_2)
 
-        //client marker
-        val clientLocation = ShgardiLatLng(
-            orderModel.dropOffLocation?.latitude ?: 0.0,
-            orderModel.dropOffLocation?.longitude ?: 0.0
-        )
+            //client marker
+            val clientLocation = ShgardiLatLng(
+                orderModel.dropOffLocation?.latitude ?: 0.0,
+                orderModel.dropOffLocation?.longitude ?: 0.0
+            )
 
-        addMarker(clientLocation, getString(R.string.client), R.drawable.ic_shgardi_user)
+            addMarker(clientLocation, getString(R.string.client), R.drawable.ic_shgardi_user)
+        } catch (ex: Exception) {
+            ex.printStackTrace()
+        }
     }
 
 

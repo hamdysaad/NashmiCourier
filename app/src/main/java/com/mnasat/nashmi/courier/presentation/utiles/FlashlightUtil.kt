@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.utiles
 
 import android.content.Context
 import android.graphics.Camera
+import android.hardware.camera2.CameraAccessException
 import android.hardware.camera2.CameraManager
 import android.os.Build
 import androidx.core.content.ContextCompat.getSystemService
@@ -32,18 +33,20 @@ object FlashlightUtil {
     fun close() = toggle(false)
 
 
-    fun autoStop() {
+    private fun autoStop() {
         CoroutineScope(Dispatchers.IO).launch {
-            delay(15000)
+            delay(10000)
             close()
         }
     }
 
     private fun toggle(on: Boolean) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            cameraId?.let { camManager?.setTorchMode(it, on) }
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                cameraId?.let { camManager?.setTorchMode(it, on) }
+            }
+        } catch (e: CameraAccessException) {
+            e.printStackTrace();
         }
     }
-
-
 }

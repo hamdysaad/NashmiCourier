@@ -60,7 +60,7 @@
                     android:paddingBottom="2dp"
                     android:text="@{item.getStatusName()}"
                     android:textColor="@color/taupe"
-                    android:textSize="11sp"
+                    android:textSize="12sp"
                     tools:background="@drawable/bg_border_rounded_status_approved"
                     tools:text="@string/pending" />
 
@@ -74,371 +74,147 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:text="@{item.getCreatedDate()}"
+                    android:layout_marginEnd="@dimen/_6sdp"
+                    android:text="@{item.getCreatedDate(context)}"
                     android:textColor="@color/taupe"
                     android:textSize="@dimen/_12sdp"
+                    android:visibility="gone"
                     tools:text="20.09.2000" />
+
+                <TextView
+                    android:id="@+id/tvShiftId"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:text="@{item.idString}"
+                    android:textColor="@color/taupe"
+                    android:textSize="12sp"
+                    tools:text="#2156161" />
+
+                <TextView
+                    android:id="@+id/tvShiftDays"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_rounded_green_light"
+                    android:text="@{item.getDaysString(context)}"
+                    android:textColor="@color/osama"
+                    android:textSize="@dimen/_12sdp"
+                    android:visibility="@{item.isShiftAccepted() == true?View.VISIBLE : View.GONE}"
+                    tools:text="5d" />
             </LinearLayout>
 
-            <androidx.legacy.widget.Space
-                android:id="@+id/space"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/_12sdp" />
-
-
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingStart="16sp"
-                android:paddingEnd="@dimen/_13sdp"
-                app:layout_constraintTop_toBottomOf="@id/space">
-
-                <TextView
-                    android:id="@+id/governmentText"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/region"
-                    android:textColor="@color/manatee_bold"
-                    android:textSize="@dimen/_14sdp"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:id="@+id/cityText"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="33dp"
-                    android:text="@string/city_2"
-                    android:textColor="@color/manatee_bold"
-                    android:textSize="@dimen/_14sdp"
-                    app:layout_constraintStart_toEndOf="@id/governmentText"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:id="@+id/zoneText"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="24dp"
-                    android:text="@string/zone_capital"
-                    android:textColor="@color/manatee_bold"
-                    android:textSize="@dimen/_14sdp"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toEndOf="@id/cityText"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:id="@+id/tvGovernment"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:text="@{item.governorate.getLocalizedName()}"
-                    android:textColor="@color/black"
-                    android:textDirection="locale"
-                    android:textSize="16sp"
-                    app:layout_constraintEnd_toStartOf="@id/tvCity"
-                    app:layout_constraintHorizontal_chainStyle="spread"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/governmentText"
-                    tools:text="KSA" />
-
-                <TextView
-                    android:id="@+id/tvCity"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="8dp"
-                    android:text="@{item.city.getLocalizedName()}"
-                    android:textColor="@color/black"
-                    android:textDirection="locale"
-                    android:textSize="16sp"
-                    app:layout_constraintEnd_toStartOf="@id/tvZone"
-                    app:layout_constraintHorizontal_chainStyle="spread"
-                    app:layout_constraintStart_toStartOf="@+id/cityText"
-                    app:layout_constraintTop_toBottomOf="@id/cityText"
-                    tools:text="Sharkia" />
-
-                <TextView
-                    android:id="@+id/tvZone"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:text="@{item.zone.getLocalizedName()}"
-                    android:textColor="@color/black"
-                    android:textDirection="locale"
-                    android:textSize="16sp"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintHorizontal_chainStyle="spread"
-                    app:layout_constraintStart_toStartOf="@+id/zoneText"
-                    app:layout_constraintTop_toBottomOf="@id/governmentText"
-                    tools:text="Sharkia" />
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <androidx.legacy.widget.Space
-                android:id="@+id/space2"
-                android:layout_width="match_parent"
-                android:layout_height="10dp" />
 
             <ImageView
                 android:id="@+id/ivMapIcon"
                 android:layout_width="match_parent"
                 android:layout_height="120dp"
                 android:scaleType="centerCrop"
-                android:visibility="@{item.getStaticMapVisibility}"
+                android:visibility="gone"
                 app:error="@{null}"
                 app:imageUrl="@{item.getStaticMapImg()}"
                 app:isProgress="@{false}"
-                app:placeholder="@{null}" />
+                app:placeholder="@{null}"
+                tools:visibility="gone" />
 
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="16sp"
-                android:layout_marginTop="8dp"
-                android:layout_marginEnd="16sp"
-                android:background="@drawable/rounded_grey"
-                android:paddingStart="@dimen/_9sdp"
-                android:paddingTop="8dp"
-                android:paddingEnd="@dimen/_9sdp"
-                android:paddingBottom="8dp"
-                android:visibility="@{item.isShowDate() == true?View.VISIBLE : View.GONE}">
-
-                <ImageView
-                    android:id="@+id/ivStartDay"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:src="@drawable/ic_time_icon"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintVertical_bias="0.19999999" />
-
-                <TextView
-                    android:id="@+id/startDateText"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
-                    android:gravity="top"
-                    android:text="@string/start_day"
-                    android:textColor="@color/manatee"
-                    android:textSize="@dimen/_12sdp"
-                    app:layout_constraintEnd_toStartOf="@id/dashesStartText"
-                    app:layout_constraintStart_toEndOf="@id/ivStartDay"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:id="@+id/dashesStartText"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="42dp"
-                    android:gravity="center"
-                    android:text="-----------"
-                    android:textColor="@color/manatee"
-                    app:layout_constraintEnd_toStartOf="@id/endDateText"
-                    app:layout_constraintStart_toEndOf="@id/startDateText"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:id="@+id/endDateText"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="15dp"
-                    android:text="@string/end_day"
-                    android:textColor="@color/manatee"
-                    android:textSize="@dimen/_12sdp"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toEndOf="@id/dashesStartText"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:id="@+id/tvStartDate"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:text="@{item.getStartDateP()}"
-                    android:textColor="@color/liver"
-                    android:textDirection="locale"
-                    android:textSize="16sp"
-                    app:layout_constraintEnd_toStartOf="@id/tvEndDate"
-                    app:layout_constraintStart_toEndOf="@id/ivStartDay"
-                    app:layout_constraintTop_toBottomOf="@id/startDateText"
-                    tools:text="01March, 2022" />
-
-                <TextView
-                    android:id="@+id/tvEndDate"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:text="@{item.getEndDateP()}"
-                    android:textColor="@color/liver"
-                    android:textDirection="locale"
-                    android:textSize="16sp"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="@+id/endDateText"
-                    app:layout_constraintTop_toBottomOf="@id/startDateText"
-                    tools:text="01March, 2022" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="16sp"
-                android:layout_marginTop="8dp"
-                android:layout_marginEnd="16sp"
-                android:background="@drawable/rounded_grey"
-                android:paddingStart="@dimen/_9sdp"
-                android:paddingTop="8dp"
-                android:paddingEnd="@dimen/_9sdp"
-                android:paddingBottom="8dp">
-
-                <ImageView
-                    android:id="@+id/ivTime"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:src="@drawable/ic_time_icon"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintVertical_bias="0.19999999" />
-
-                <TextView
-                    android:id="@+id/fromText"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
-                    android:gravity="top"
-                    android:text="@string/from"
-                    android:textColor="@color/manatee"
-                    android:textSize="@dimen/_12sdp"
-                    app:layout_constraintEnd_toStartOf="@id/dashesText"
-                    app:layout_constraintStart_toEndOf="@id/ivTime"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:id="@+id/dashesText"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="42dp"
-                    android:gravity="center"
-                    android:text="-----------"
-                    android:textColor="@color/manatee"
-                    app:layout_constraintEnd_toStartOf="@id/toText"
-                    app:layout_constraintStart_toEndOf="@id/fromText"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:id="@+id/toText"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="15dp"
-                    android:text="@string/to"
-                    android:textColor="@color/manatee"
-                    android:textSize="@dimen/_12sdp"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toEndOf="@id/dashesText"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:id="@+id/tvFrom"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:text="@{item.getFrom()}"
-                    android:textColor="@color/liver"
-                    android:textDirection="locale"
-                    android:textSize="16sp"
-                    app:layout_constraintEnd_toStartOf="@id/tvTo"
-                    app:layout_constraintStart_toEndOf="@id/ivTime"
-                    app:layout_constraintTop_toBottomOf="@id/fromText"
-                    tools:text="01:00 PM" />
-
-                <TextView
-                    android:id="@+id/tvTo"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:includeFontPadding="false"
-                    android:text="@{item.getTimeTO()}"
-                    android:textColor="@color/liver"
-                    android:textDirection="locale"
-                    android:textSize="16sp"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="@+id/toText"
-                    app:layout_constraintTop_toBottomOf="@id/fromText"
-                    tools:text="01:00 PM" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/constraintAmountContainer"
+            <include
+                layout="@layout/shift_hours_container"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="16dp"
                 android:layout_marginEnd="16dp"
-                android:layout_marginBottom="8dp"
-                android:background="@drawable/bg_sharmork_5"
-                android:paddingStart="16dp"
-                android:paddingTop="11dp"
-                android:paddingEnd="16dp"
-                android:paddingBottom="10dp"
-                android:visibility="@{item.isShowAmountGuaranteed() == true?View.VISIBLE : View.GONE}"
-                tools:visibility="visible">
+                app:item="@{item}" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="16dp"
+                android:orientation="horizontal">
 
                 <TextView
+                    android:id="@+id/locationText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/guaranteed_amount"
-                    android:textColor="@color/white"
-                    android:textSize="@dimen/_14sdp"
+                    android:text="@string/location"
+                    android:textColor="@color/manatee"
+                    android:textSize="14sp"
                     android:textStyle="bold"
-                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
-                <TextView
-                    android:id="@+id/tvCurrency"
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:paddingBottom="3dp"
-                    android:text="@string/sar"
-                    android:textColor="@color/white"
-                    android:textSize="16sp"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintVertical_bias="1.0"
-                    tools:text="@string/SAR" />
+                    android:layout_weight="1"
+                    app:layout_constraintBottom_toBottomOf="@id/locationText"
+                    app:layout_constraintStart_toEndOf="@id/locationText"
+                    app:layout_constraintTop_toTopOf="@id/locationText">
 
-                <TextView
-                    android:id="@+id/tvAmount"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="8dp"
-                    android:text="@{item.amount.toString()}"
-                    android:textColor="@color/white"
-                    android:textSize="@dimen/_24sdp"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toStartOf="@+id/tvCurrency"
-                    app:layout_constraintTop_toTopOf="parent"
-                    tools:text="1000" />
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="9dp"
+                        android:background="@drawable/rounded_bg_seashell"
+                        android:gravity="center"
+                        android:orientation="horizontal">
 
-            </androidx.constraintlayout.widget.ConstraintLayout>
+                        <ImageView
+                            android:id="@+id/locationIv"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_location_orang"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/tvLocation"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="4dp"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:text="@{item.getLocation()}"
+                            android:textColor="@color/outer_space"
+                            android:textSize="14sp"
+                            app:layout_constraintBottom_toBottomOf="@id/locationIv"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toEndOf="@id/locationIv"
+                            app:layout_constraintTop_toTopOf="@id/locationIv"
+                            app:layout_constraintVertical_bias="0.7"
+                            tools:text="skldmsdklmsdsdlsdlksdllsdkklsdklsdlsdlslsklsdknasldaAdADdaDAnlasnlasklnaslknas" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/constraintRejectReasonContainer"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="17dp"
                 android:layout_marginEnd="16dp"
                 android:visibility="@{item.isRejectedMessage() == true ?View.VISIBLE : View.GONE}"
                 tools:visibility="visible">
 
                 <ImageView
                     android:id="@+id/ivError"
-                    android:layout_width="12dp"
-                    android:layout_height="13dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:src="@drawable/ic_error_red"
                     app:layout_constraintEnd_toStartOf="@id/tvReasonReject"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="@id/tvReasonReject" />
+
 
                 <TextView
                     android:id="@+id/tvReasonReject"
@@ -449,12 +225,12 @@
                     android:includeFontPadding="false"
                     android:text="@{item.rejectDescription}"
                     android:textColor="@color/coral"
-                    android:textSize="14sp"
+                    android:textSize="16sp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@id/ivError"
                     app:layout_constraintTop_toTopOf="parent"
-                    tools:text="evwjhjnsdldjskbhjwevjhwksd" />
+                    tools:text="evwjhjnsdldjskbhjwevjhwasjaskjbasjkbasjkbasjkasjkbaskkajksd" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -463,34 +239,51 @@
                 android:layout_marginStart="16dp"
                 android:layout_marginTop="13dp"
                 android:layout_marginEnd="16dp"
-                android:visibility="@{item.isShowAmountGuaranteed() == true?View.VISIBLE : View.GONE}">
+                android:visibility="@{item.isShiftAccepted() == true?View.VISIBLE : View.GONE}">
 
                 <ImageView
                     android:id="@+id/ivInfo"
-                    android:layout_width="12dp"
-                    android:layout_height="13dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="8dp"
                     android:src="@drawable/ic_info_black"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toStartOf="@id/tvShiftInfo"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.57" />
 
                 <TextView
                     android:id="@+id/tvShiftInfo"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
                     android:layout_marginEnd="5dp"
                     android:includeFontPadding="false"
                     android:text="@string/shift_info"
                     android:textColor="@color/liver"
-                    android:textSize="14sp"
-                    android:visibility="@{item.isShowInfo() == true?View.VISIBLE : View.GONE}"
+                    android:textSize="15sp"
                     app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/btnDetails"
                     app:layout_constraintStart_toEndOf="@id/ivInfo"
                     app:layout_constraintTop_toTopOf="parent" />
 
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnDetails"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:backgroundTint="@color/outrageous_orange"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="8dp"
+                    android:text="@string/details_word"
+                    android:textAllCaps="false"
+                    android:textSize="12sp"
+                    app:icon="@drawable/arrow_left_white"
+                    app:iconGravity="textEnd"
+                    app:iconPadding="10dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
 

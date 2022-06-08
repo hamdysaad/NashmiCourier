@@ -15,8 +15,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.addMyCustomTextChangedListener
 import com.mnasat.nashmi.courier.domain.models.requests.UserClaimRequest
 import com.mnasat.nashmi.courier.domain.models.responses.ClaimResponse
-import com.mnasat.nashmi.courier.presentation.MainActivity
-import com.mnasat.nashmi.courier.presentation.MainActivityViewModel
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.dialog.CLAIM_FAILED
 import com.mnasat.nashmi.courier.presentation.dialog.CLAIM_SUCCESS
@@ -27,7 +26,7 @@ import com.mnasat.nashmi.courier.presentation.models.CommisionModel
 import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
-import kotlinx.android.synthetic.main.fragment_help.*
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_stc_transfer.*
 import kotlinx.android.synthetic.main.fragment_stc_transfer.view.*
 import kotlinx.coroutines.*
@@ -36,21 +35,22 @@ import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 
+@AndroidEntryPoint
 class StcFragment : BaseFragment() {
     var stc: ClaimResponse? = null
 
-    val model by viewModel<WalletViewModel>()
+    val model by viewModel<CourierWalletViewModel>()
 
-    val commisionViewModel by viewModels<ComisionViewModel>()
+    private val commisionViewModel by viewModels<ComisionViewModel>()
 
-    val claimResponseDialog = ClaimResponseDialog()
-    val mainActivityViewModel by viewModel<MainActivityViewModel>()
-    private val walletViewModel by viewModel<WalletViewModel>()
+    private val claimResponseDialog = ClaimResponseDialog()
+    private val walletViewModel by viewModel<CourierWalletViewModel>()
     private lateinit var rootview: View
     lateinit var request: UserClaimRequest
     var showDialog = false
     var phoneNumber = ""
     var comfirmPhoneNumber = ""
+
     val sharedViewModel by viewModel<SharedViewModel>()
 
     val profilePref by inject<ProfilePref>()
@@ -98,8 +98,8 @@ class StcFragment : BaseFragment() {
             )
 
             if (it.transactionValue ?: 0.0 == 0.0) {
-                rootview.tvTransactionFees.text = String.format(
-                    getString(R.string.the_transaction_fee_amount_is_1_15),
+                rootview.transfer_fee.text = String.format(
+                    getString(R.string.withdrawal_fee),
                     it.commision.toString() + " %"
                 )
                 return@Observer
@@ -114,13 +114,13 @@ class StcFragment : BaseFragment() {
                 Handler(Looper.getMainLooper()).postDelayed({
                     rootview.etAmountStc.error = null
                 }, 1000)
-                rootview.tvTransactionFees.text = String.format(
-                    getString(R.string.the_transaction_fee_amount_is_1_15),
+                rootview.transfer_fee.text = String.format(
+                    getString(R.string.withdrawal_fee),
                     commisionModel?.maxFeesValue?.toString() + " ${getString(R.string.sar)}"
                 )
                 return@Observer
             }
-            rootview.tvTransactionFees.text = String.format(
+            rootview.transfer_fee.text = String.format(
                 getString(R.string.the_transaction_fee_amount_is_1_15),
                 "${it.transactionAmountFees} ${getString(R.string.sar)}"
             )

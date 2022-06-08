@@ -26,14 +26,11 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.CustomTabLayoutBinding
 import com.mnasat.nashmi.courier.databinding.FragmentMainBinding
 import com.mnasat.nashmi.courier.databinding.MainToolbarBinding
-import com.mnasat.nashmi.courier.presentation.HomeViewModel
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseTitleToolbarFragment
 import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivity
-import com.mnasat.nashmi.courier.presentation.utiles.ARG_SPECIFIC_MAIN_TAB
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
-import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 
 
@@ -83,11 +80,6 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
         super.onViewCreated(view, savedInstanceState)
         listenSocketMethods()
         setUpTabsWithViewPager2()
-    }
-
-    override fun onStart() {
-        super.onStart()
-        homeViewModel.loadUnreadNotificationsCount()
     }
 
     private fun setUpTabsWithViewPager2() {
@@ -189,6 +181,11 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
     private fun onTabSelected(position: Int) {
         runningOrderViewModel.setSelectedPosition(position)
     }
+
+    fun navigateToMap() {
+        binding.tabLayout.getTabAt(2)?.select()
+    }
+
 
     override fun createToolbarView(): View {
         return MainToolbarBinding.inflate(layoutInflater).let {
@@ -307,7 +304,12 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
     override val layoutRes: Int
         get() = R.layout.fragment_main
 
-    override fun initUI(savedInstanceState: Bundle?) {}
+    override fun initUI(savedInstanceState: Bundle?) {
+    }
 
-
+    companion object {
+        fun getInstance(): MainFragment? {
+            return MainFragment()
+        }
+    }
 }

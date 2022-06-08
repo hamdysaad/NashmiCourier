@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.presentation.courierprofile
 
-import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
@@ -9,10 +8,8 @@ import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLayer
 import base.shgardi.basestructure.image_url.imageIdentityURL
-import com.mnasat.nashmi.courier.data.source.repositries.NewPersonalProfileRepo
 import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.UpdateProfileDocuments
-import com.mnasat.nashmi.courier.domain.usecases.ratesandreviews.GetUserRatingUseCase
 import com.mnasat.nashmi.courier.presentation.base.BaseViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentEnum
 import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentStatuesEnum
@@ -24,15 +21,9 @@ import retrofit2.Response
 import timber.log.Timber
 
 class ProfileViewModel(
-    var repo: NewPersonalProfileRepo,
     val updateProfileDocuments: UpdateProfileDocuments,
-    val profilePref: ProfilePref,
-    private val userRateUseCase: GetUserRatingUseCase
+    val profilePref: ProfilePref
 ) : BaseViewModel() {
-
-    fun getDriverCityArea(): LiveData<Resource<DriverAreaCityResponse?>> {
-        return repo.getDriverAreaCity()
-    }
 
     val updateDocumentsLiveData: MutableLiveData<Resource<UpdateDocumentResponse>> =
         MutableLiveData<Resource<UpdateDocumentResponse>>()
@@ -246,7 +237,5 @@ class ProfileViewModel(
         })
     }
 
-
-    suspend fun getUserRateUiState() = userRateUseCase.invoke()
 
 }

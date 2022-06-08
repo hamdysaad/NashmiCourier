@@ -2,8 +2,8 @@ package com.mnasat.nashmi.courier.presentation.base
 
 
 import androidx.lifecycle.ViewModel
-import com.mnasat.nashmi.courier.data.remote.APICallResult
 import base.shgardi.basestructure.NetworkConstants
+import base.shgardi.basestructure.data_layer.APICallResult
 import kotlinx.coroutines.Deferred
 import org.json.JSONObject
 import java.net.SocketTimeoutException

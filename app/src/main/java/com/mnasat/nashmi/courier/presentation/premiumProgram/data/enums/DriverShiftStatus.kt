@@ -38,5 +38,11 @@ enum class DriverShiftStatus(
         R.drawable.bg_border_rounded_status_copmpleted,
         R.drawable.bg_rounded_top_status_completed,
         R.string.completed
+    ),
+    Suspend(
+        6,
+        R.drawable.bg_border_rounded_status_rejected,
+        R.drawable.bg_rounded_top_status_rejected,
+        R.string.suspended_shift
     )
 }

@@ -18,7 +18,7 @@ abstract class AbstractPagingSource<U : Any> {
                     LoadResult.Page(
                         data = response,
                         prevKey = if (position == startPageIndex) null else position - 1,
-                        nextKey = if (response.isEmpty()) null else position + 1
+                        nextKey = if (!hasNextPages()) null else position + 1
                     )
 
                 } catch (exception: Throwable) {
@@ -37,4 +37,6 @@ abstract class AbstractPagingSource<U : Any> {
     }
 
     abstract suspend fun fetchData(PageIndex: Int, PageSize: Int): List<U>
+    abstract fun hasNextPages(): Boolean
+
 }

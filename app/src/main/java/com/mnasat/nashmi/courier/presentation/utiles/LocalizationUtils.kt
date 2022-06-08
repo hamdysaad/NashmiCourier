@@ -2,8 +2,7 @@ package com.mnasat.nashmi.courier.presentation.utiles
 
 import android.content.Context
 import base.shgardi.basestructure.localization.LocaleHelper
-import com.appizona.yehiahd.fastsave.FastSave
-import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import java.util.*
 
 fun getAppLanguage(): String {

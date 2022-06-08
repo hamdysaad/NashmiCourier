@@ -8,14 +8,13 @@ import androidx.lifecycle.ViewModel
 import base.shgardi.basestructure.app_base.common.appVersion.CommonRepo
 import base.shgardi.basestructure.base.authentication.AuthRepo
 import base.shgardi.basestructure.data_layer.*
+import base.shgardi.basestructure.data_layer.models.response.AppVersionResponse
 import base.shgardi.basestructure.utils.getVersionName
 import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.UserSettingPrefs
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.models.responses.GetGeneralConfigurationResponse
-import com.mnasat.nashmi.courier.model.appVersion.AppVersionResponse
-import com.mnasat.nashmi.courier.presentation.splash.*
 import timber.log.Timber
 import java.net.ConnectException
 import java.net.UnknownHostException
@@ -97,8 +96,10 @@ class SplashActivityViewModel(
     }
 
     private fun checkSession(mediatorLiveData: MediatorLiveData<PrepareAppResultAction>) {
-
-        if (authRepo.auth.getAuthData()?.accessToken.isNullOrEmpty()) {
+        val authData = authRepo.auth.getAuthData()
+        val accessToken = authData.accessToken
+        val isLoggedIn = authData.isLoggedIn
+        if (isLoggedIn.not() || accessToken.isNullOrEmpty()) {
             mediatorLiveData.postValue(PrepareAppLogoutAction)
             return
         }
@@ -128,75 +129,43 @@ class SplashActivityViewModel(
     }
 
     private fun checkUserActivation(mediatorLiveData: MediatorLiveData<PrepareAppResultAction>) {
-
-
         mediatorLiveData.addSource(authRepo.getUserActivationStatus()) {
-
             when (it.status) {
-
                 Status.LOADING -> {
                 }
-
                 Status.SUCCESS -> {
+                    it.data?.response?.let { response ->
+                        when {
+                            !response.isCompleted -> {
+                                mediatorLiveData.postValue(
+                                    PrepareAppCompleteProfileAction(
+                                        authRepo.profilePref.getUserInfo().phoneNumber
+                                            ?: ""
+                                    )
+                                )
+                            }
+                            response.isSuspended -> {
+                                mediatorLiveData.postValue(PrepareAppSuspendAction)
+                            }
+                            !response.hasPassword -> {
+                                mediatorLiveData.postValue(PrepareAppCreatePasswordAction)
+                            }
+                            else -> {
+                                mediatorLiveData.postValue(PrepareAppCreateOpenHomeAction)
+                            }
 
-                    if (it.data?.response?.isCompleted == false) {
-                        mediatorLiveData.postValue(
-                            PrepareAppCompleteProfileAction(
-                                authRepo.profilePref.getUserInfo().phoneNumber
-                                    ?: ""
-                            )
-                        )
+                        }
+
                         return@addSource
                     }
-
-                    if (it.data?.response?.isSuspended == true) {
-                        mediatorLiveData.postValue(PrepareAppSuspendAction)
-
-                        return@addSource
-
-                    }
-
-                    checkHasPassword(mediatorLiveData)
-
+                    mediatorLiveData.postValue(PrepareAppErrorAction("Unknown error occurred,"))
                 }
-
                 else -> {
                     mediatorLiveData.postValue(PrepareAppErrorAction(it.message))
                 }
             }
         }
     }
-
-    private fun checkHasPassword(mediatorLiveData: MediatorLiveData<PrepareAppResultAction>) {
-
-        mediatorLiveData.addSource(authRepo.checkHasPassword()) {
-
-            when (it.status) {
-
-                Status.LOADING -> {
-                }
-
-                Status.SUCCESS -> {
-
-                    if (it.data == false) {
-                        mediatorLiveData.postValue(PrepareAppCreatePasswordAction)
-                        return@addSource
-                    }
-
-
-                    mediatorLiveData.postValue(PrepareAppCreateOpenHomeAction)
-
-                }
-
-                else -> {
-                    mediatorLiveData.postValue(PrepareAppErrorAction(it.message))
-
-                }
-            }
-        }
-
-    }
-
 
     fun getGeneralConfig(): LiveData<Resource<GeneralConfig?>> =
         object :
