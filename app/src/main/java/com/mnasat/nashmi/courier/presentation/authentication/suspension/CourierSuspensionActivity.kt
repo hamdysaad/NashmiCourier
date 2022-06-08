@@ -11,6 +11,7 @@ import com.mnasat.nashmi.courier.presentation.authentication.CompleteProfilePref
 import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.CourierLoginAndSignupActivity
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
+import io.intercom.android.sdk.Intercom
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
@@ -19,6 +20,8 @@ class CourierSuspensionActivity : TempSuspendedActivity() {
     private val settingViewModel: SettingViewModel by viewModel()
 
     override fun onContactBtnClicked() {
+        if (!isLoggedIn)
+            Intercom.client().registerUnidentifiedUser()
         NavigationHandler.navigateToCustomerSupport(this)
     }
 
