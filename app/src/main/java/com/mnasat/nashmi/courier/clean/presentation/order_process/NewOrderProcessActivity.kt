@@ -33,6 +33,7 @@ import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.rate.rateuser.RateUserActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.fragment_accept_order.*
+import kotlinx.android.synthetic.main.new_order_payment_info.*
 import kotlinx.coroutines.flow.collectLatest
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -192,8 +193,8 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
             binding?.includeFinalActivityLayout?.includeOrderPaymentInfo?.apply {
                 orderProcessViewModel.getOrderPaymentInfo().controlVisibilityContainers(
-                    cashFromUserContainer, cashToStoreContainer,
-                    estimatedCostContainer, delimiter2
+                    cash_from_user_container_2, cash_to_store_container_2,
+                    estimated_cost_container_2
                 )
             }
         }

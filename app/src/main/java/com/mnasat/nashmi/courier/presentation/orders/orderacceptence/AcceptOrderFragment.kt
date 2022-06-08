@@ -38,6 +38,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.wallet.chargewallet.CourierChargeWalletActivity
 import kotlinx.android.synthetic.main.accept_order_details.*
 import kotlinx.android.synthetic.main.fragment_accept_order.*
+import kotlinx.android.synthetic.main.new_order_payment_info.*
 import kotlinx.android.synthetic.main.order_payment_info.*
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -231,17 +232,18 @@ open class AcceptOrderFragment : BaseFragment() {
         try {
             val lastLocation = updateDriverLocationSingle.getLastLocation()
             if (lastLocation == null) {
-                getCurrentLocation{
-                    when(it.status){
-                        Status.LOADING -> {}
+                getCurrentLocation {
+                    when (it.status) {
+                        Status.LOADING -> {
+                        }
                         Status.SUCCESS -> {
                             val location = it.data
                             if (location == null) {
                                 showLocationError()
                                 return@getCurrentLocation
                             }
-                            updateDistances(orderModel,location)
-                            addMarkers(orderModel,location)
+                            updateDistances(orderModel, location)
+                            addMarkers(orderModel, location)
                         }
                         else -> showLocationError()
                     }
@@ -260,8 +262,8 @@ open class AcceptOrderFragment : BaseFragment() {
         orderModel ?: return
         acceptBinding.orderPaymentInfo = orderModel.orderPaymentInfo
         orderModel.orderPaymentInfo?.controlVisibilityContainers(
-            cash_from_user_container, cash_to_store_container,
-            estimated_cost_container, delimiter2
+            cash_from_user_container_2, cash_to_store_container_2,
+            estimated_cost_container_2
         )
 
         payment_statues.visibility = View.GONE

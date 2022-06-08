@@ -24,6 +24,8 @@ import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.shuhart.stepview.StepView
 import kotlinx.android.synthetic.main.item_running_oder.view.*
+import kotlinx.android.synthetic.main.new_order_payment_info.*
+import kotlinx.android.synthetic.main.new_order_payment_info.view.*
 import kotlinx.android.synthetic.main.order_payment_info.view.*
 import kotlinx.android.synthetic.main.order_user_info.view.*
 
@@ -43,8 +45,9 @@ class RunningOrdersAdapter(
         holder.apply {
             getItem(position)
             getItem(position)?.orderPaymentInfo?.controlVisibilityContainers(
-                holder.itemView.cash_from_user_container, holder.itemView.cash_to_store_container,
-                holder.itemView.estimated_cost_container, holder.itemView.delimiter2
+                holder.itemView.cash_from_user_container_2,
+                holder.itemView.cash_to_store_container_2,
+                holder.itemView.estimated_cost_container_2
             )
 
 
@@ -158,33 +161,12 @@ class RunningOrdersAdapter(
 
         internal var tvStoreName: TextView = itemView.findViewById(R.id.tvStoreNameRunningOrder)
         internal var tvOrderState: TextView = itemView.findViewById(R.id.tvOrderStateRunningOrder)
-        internal var tvClientNAme: TextView = itemView.findViewById(R.id.tvClientNameRunningOrder)
-        internal var paymentMethod: TextView = itemView.findViewById(R.id.payment_type_value)
-        internal var cashFromUser: TextView = itemView.findViewById(R.id.cash_from_user_value)
-        internal var cashToStore: TextView = itemView.findViewById(R.id.cash_to_store_value)
-        internal var deliverFee: TextView = itemView.findViewById(R.id.order_deliver_value)
         internal var ibChatRunningOrder: ImageView = itemView.findViewById(R.id.ibChatRunningOrder)
         internal var tvClientImage: ImageView =
             itemView.findViewById(R.id.ivClientImageRunningOrder)
-        internal var tvUserProfile: TextView = itemView.findViewById(R.id.tvUserProfile)
-        internal var tvUserCall: ImageView = itemView.findViewById(R.id.ibCallRunningOrder)
-        internal var iVChatWithUser: ImageView = itemView.findViewById(R.id.ibChatRunningOrder)
         internal var stepView: StepView = itemView.findViewById(R.id.stepViewRunningOrder)
         internal var chatBadgeTV: TextView =
             itemView.findViewById(R.id.tv_number_of_messages_chat_order_process)
-
-        fun setCustomColor(colorId: Int, headerBg: Int) {
-            itemView.clFrameRunningOrder.background = ContextCompat.getDrawable(mContext, headerBg)
-            itemView.stepViewRunningOrder.state
-                .selectedStepNumberColor(ContextCompat.getColor(mContext, R.color.white))
-                .selectedCircleColor(ContextCompat.getColor(mContext, colorId))
-                .selectedTextColor(ContextCompat.getColor(mContext, R.color.white))
-                .nextStepLineColor(ContextCompat.getColor(mContext, colorId))
-                .nextTextColor(ContextCompat.getColor(mContext, R.color.darkgray))
-                .doneStepLineColor(ContextCompat.getColor(mContext, colorId))
-                .doneCircleColor(ContextCompat.getColor(mContext, colorId))
-                .commit()
-        }
     }
 
     private class DiffCallback : DiffUtil.ItemCallback<RunningOrdersResponse>() {

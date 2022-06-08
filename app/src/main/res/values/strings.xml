@@ -403,10 +403,10 @@ Ask the customer to confirm receiving the order</string>
     <string name="user_activated">Congratulation, You are activated</string>
     <string name="user_deactived_msg">Sorry!!,You are deactivated please contact with support</string>
     <string name="order_price_range">Order Price Range</string>
-    <string name="less_than_100_sar">Less than 100 SAR</string>
-    <string name="_100_200_sar">100-200 SAR</string>
-    <string name="_200_400_sar">200- 400 SAR</string>
-    <string name="more_than_400_sar">More than 400 SAR</string>
+    <string name="less_than_100_sar">Less than 100</string>
+    <string name="_100_200_sar">100– 200</string>
+    <string name="_200_400_sar">200– 400</string>
+    <string name="more_than_400_sar">More than 400</string>
     <string name="transaction_fee">Transaction fee %s</string>
     <string name="no_transaction_fee">No transaction fees</string>
     <string name="the_transaction_fee_amount_is_1_15">The transaction fee amount is %s </string>
@@ -437,7 +437,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="enter_invoice_price">Enter invoice price</string>
     <string name="customer_profile">Customer Profile</string>
     <string name="there_re_no_comments_yet">There\'re no comments yet!</string>
-    <string name="paid_cash_from_user">Cash from the user</string>
+    <string name="paid_cash_from_user">Cash from user</string>
     <string name="delivery_fee">Delivery fee</string>
     <string name="payment_method">payment method</string>
     <string name="user_profile">Customer Profile</string>

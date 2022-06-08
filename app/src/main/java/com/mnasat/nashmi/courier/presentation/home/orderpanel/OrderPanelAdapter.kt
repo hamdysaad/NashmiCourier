@@ -20,6 +20,8 @@ import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.utiles.loadImage
 import kotlinx.android.synthetic.main.item_queue_order.view.*
+import kotlinx.android.synthetic.main.new_order_payment_info.*
+import kotlinx.android.synthetic.main.new_order_payment_info.view.*
 import kotlinx.android.synthetic.main.order_payment_info.view.*
 
 class OrderPanelAdapter(
@@ -43,8 +45,8 @@ class OrderPanelAdapter(
         binding?.root?.apply {
             val paymentInfo = item?.getOrderPaymentInfo(false)
             paymentInfo?.controlVisibilityContainers(
-                cash_from_user_container, cash_to_store_container,
-                estimated_cost_container, delimiter2
+                cash_from_user_container_2, cash_to_store_container_2,
+                estimated_cost_container_2
             )
 
             binding.orderPaymentInfo = paymentInfo
@@ -53,11 +55,16 @@ class OrderPanelAdapter(
                 item?.getOrderTitle(item.orderType ?: 0, mContext) ?: item?.pickupLocationDetails
 
 
-
             val orderTypeTheme = OrderTypeTheme(item?.orderType ?: OrderType.FOOD)
             tvOrderType.text = mContext.getString(orderTypeTheme.stringText)
-            tvOrderType.background = AppCompatResources.getDrawable(mContext,orderTypeTheme.backGround)
-            tvOrderType.setCompoundDrawablesRelativeWithIntrinsicBounds(AppCompatResources.getDrawable(mContext,orderTypeTheme.drawableStart),null,null,null)
+            tvOrderType.background =
+                AppCompatResources.getDrawable(mContext, orderTypeTheme.backGround)
+            tvOrderType.setCompoundDrawablesRelativeWithIntrinsicBounds(
+                AppCompatResources.getDrawable(
+                    mContext,
+                    orderTypeTheme.drawableStart
+                ), null, null, null
+            )
 
 
             if (item?.orderType == OrderType.MERCHANT) {
@@ -96,16 +103,16 @@ class OrderPanelAdapter(
                 LocationDeterminedLaterDialog(mContext).showDialog(mContext.getString(R.string.location_determined_later_merchant))
             }
 
-             currentLatLng?.let {
-                 //ADD DISTANCE FROM COURIER TO STORE
-                 tvDistanceFromCourierToStore.text = item?.getFromCourierToStoreDistanceFormat(it)
+            currentLatLng?.let {
+                //ADD DISTANCE FROM COURIER TO STORE
+                tvDistanceFromCourierToStore.text = item?.getFromCourierToStoreDistanceFormat(it)
                 distanceFromCourierToStoreLoading.gone()
 
-                 //ADD DISTANCE FROM COURIER TO USER
-                 tvDistanceFromCourierToClient.text = item?.getFromCourierToClientDistanceFormat(it)
-                 distanceFromCourierToClientLoading.gone()
+                //ADD DISTANCE FROM COURIER TO USER
+                tvDistanceFromCourierToClient.text = item?.getFromCourierToClientDistanceFormat(it)
+                distanceFromCourierToClientLoading.gone()
 
-             }
+            }
 
             if (item?.orderType in listOf(OrderType.GROCERY, OrderType.PHARMACY, OrderType.SERVE)) {
                 llDistanceFromTo.visibility = View.GONE
