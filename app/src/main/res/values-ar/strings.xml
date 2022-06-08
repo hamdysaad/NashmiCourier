@@ -179,7 +179,7 @@
     <string name="wallet_deposit">محفظة الودائع</string>
     <string name="transaction_id">رقم المعاملة : </string>
     <string name="recent_transaction">احدث المعاملات</string>
-    <string name="transaction_history">سجل المعاملات</string>
+    <string name="transaction_history">تاريخ المعاملات </string>
     <string name="currency_unit">ريال</string>
     <string name="wallet">المحفظة الالكترونية</string>
     <string name="tutorial">استخدام التطبيق</string>
@@ -630,7 +630,14 @@
     <string name="orders">الطلبات</string>
     <string name="cant_get_location">لا يمكن الحصول على موقعك ، يرجى تفعيل موقعك</string>
     <string name="primary_account">رئيسي</string>
-    <string name="balance_transfer">Balance transfer</string>
+    <string name="balance_transfer">تحويل الرصيد </string>
+    <string name="withdraw_balance">المبلغ المتاح للسحب </string>
+    <string name="withdrawal_amount_"> مبلغ السحب </string>
+    <string name="withdraw_from_stc">السحب من stc pay </string>
+    <string name="enter_phone_number">أدخل رقم الهاتف</string>
+    <string name="STC_pay">STC Pay</string>
+    <string name="withdrawal_via">السحب من خلال </string>
+    <string name="withdrawal_fee"> عمولة السحب  %1$ </string>
 
 
 </resources>
