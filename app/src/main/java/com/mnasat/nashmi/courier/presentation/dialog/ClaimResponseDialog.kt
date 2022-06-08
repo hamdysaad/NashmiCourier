@@ -34,7 +34,7 @@ class ClaimResponseDialog {
 
 
     @SuppressLint("SetTextI18n")
-    fun showDialog(activity: Activity?, type: Int,remaining:String?,amount: String?, errorString: String?) {
+    fun showDialog(activity: Activity?, type: Int,remaining:String?,amount: String?, errorString: String?,callback :()->Unit) {
 
         activity ?: return
 
@@ -54,6 +54,7 @@ class ClaimResponseDialog {
 
         btnConfirm?.setOnClickListener {
             dialog?.dismiss()
+            callback.invoke()
         }
 
 

@@ -73,7 +73,9 @@ class ConfirmTransactionFragment :
                             remaining = walletValue.toString(),
                             type = CLAIM_SUCCESS,
                             errorString = null
-                        )
+                        ){
+                            navigateToWallet()
+                        }
                     }
                     showDialog = false
                 }
@@ -81,7 +83,7 @@ class ConfirmTransactionFragment :
 
             }
 
-            navigateToWallet()
+            //navigateToWallet()
         })
         walletViewModel.claimError.observe(viewLifecycleOwner, Observer {
             hideDialogLoading()
@@ -93,7 +95,9 @@ class ConfirmTransactionFragment :
                     remaining = null,
                     type = CLAIM_FAILED,
                     errorString = it
-                )
+                ){
+                    navigateToWallet()
+                }
             }
 
         })
@@ -101,7 +105,8 @@ class ConfirmTransactionFragment :
 
     private fun navigateToWallet() {
         (activity as WalletActivity).navController.popBackStack()
-        (activity as WalletActivity).navController.navigate(R.id.walletFragment)
+        (activity as WalletActivity).navController.popBackStack()
+       // (activity as WalletActivity).navController.navigate(R.id.courierWalletFragment)
     }
 
     @SuppressLint("NewApi")

@@ -223,7 +223,9 @@ class StcFragment : BaseFragment() {
                         remaining = walletValue.toString(),
                         type = CLAIM_SUCCESS,
                         errorString = null
-                    )
+                    ) {
+                        navigateToWallet()
+                    }
                     showDialog = false
                 }
             } catch (e: Exception) {
@@ -243,7 +245,9 @@ class StcFragment : BaseFragment() {
                 type = CLAIM_FAILED,
                 errorString = it
                     ?: context?.getString(R.string.incorrect_phone_number)
-            )
+            ) {
+                navigateToWallet()
+            }
             btnTransferStc.isEnabled = true
 
         })
@@ -316,8 +320,9 @@ class StcFragment : BaseFragment() {
     }
 
     private fun navigateToWallet() {
-        (activity as MainActivity).navController!!.popBackStack()
-        (activity as MainActivity).navController!!.navigate(R.id.walletFragment)
+        (activity as WalletActivity).navController.popBackStack()
+        (activity as WalletActivity).navController.popBackStack()
+        //  (activity as WalletActivity).navController.navigate(R.id.courierWalletFragment)
     }
 
 
