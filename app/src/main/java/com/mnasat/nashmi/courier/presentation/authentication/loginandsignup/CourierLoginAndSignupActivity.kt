@@ -5,11 +5,11 @@ import android.content.Intent
 import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.presentation.authentication.AuthScreenName
 import base.shgardi.basestructure.presentation.authentication.LoginAndSignupActivity
-import base.shgardi.basestructure.presentation.suspention.TempSuspendedActivity.Companion.IS_LOGGED_IN
-import base.shgardi.basestructure.presentation.suspention.TempSuspendedActivity.Companion.IS_TEMP_SUSPENDED
-import base.shgardi.basestructure.presentation.suspention.TempSuspendedActivity.Companion.SUSPENDED_REASON
-import base.shgardi.basestructure.presentation.suspention.TempSuspendedActivity.Companion.SUSPENDED_TIME
-import com.mnasat.nashmi.courier.presentation.CourierSuspensionActivity
+import base.shgardi.basestructure.presentation.authentication.suspention.TempSuspendedActivity.Companion.IS_LOGGED_IN
+import base.shgardi.basestructure.presentation.authentication.suspention.TempSuspendedActivity.Companion.IS_TEMP_SUSPENDED
+import base.shgardi.basestructure.presentation.authentication.suspention.TempSuspendedActivity.Companion.SUSPENDED_REASON
+import base.shgardi.basestructure.presentation.authentication.suspention.TempSuspendedActivity.Companion.SUSPENDED_TIME
+import com.mnasat.nashmi.courier.presentation.authentication.suspension.CourierSuspensionActivity
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 
 class CourierLoginAndSignupActivity : LoginAndSignupActivity() {
