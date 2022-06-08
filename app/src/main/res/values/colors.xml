@@ -145,5 +145,9 @@
     <color name="primary_color">#33F5BD31</color>
     <color name="loading_color_gray">#dddddd</color>
 
+    <color name="navy_high">#51526c</color>
+    <color name="jet">#353535</color>
+    <color name="rich_black">#050402</color>
+    <color name="grain_yellow">#ffd15d</color>
 </resources>
 

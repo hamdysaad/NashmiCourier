@@ -611,5 +611,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="enter_phone_number">Enter your phone number</string>
     <string name="withdrawal_amount_">Withdraw amount </string>
     <string name="withdrawal_fee"> Transaction fee %1$s  </string>
+    <string name="congratulations">Congratulation</string>
+    <string name="text_activated">Your account is working normally now, Thank you for using Shgardi App</string>
 </resources>
 

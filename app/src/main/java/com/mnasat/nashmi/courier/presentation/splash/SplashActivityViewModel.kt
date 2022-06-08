@@ -145,7 +145,13 @@ class SplashActivityViewModel(
                                 )
                             }
                             response.isSuspended -> {
-                                mediatorLiveData.postValue(PrepareAppSuspendAction)
+                                mediatorLiveData.postValue(
+                                    PrepareAppSuspendAction(
+                                        response.suspend?.isTempSuspenden ?: false,
+                                        response.suspend?.suspendedTill ?: 0,
+                                        response.suspend?.reason ?: ""
+                                    )
+                                )
                             }
                             !response.hasPassword -> {
                                 mediatorLiveData.postValue(PrepareAppCreatePasswordAction)
