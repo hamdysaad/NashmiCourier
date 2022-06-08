@@ -12,12 +12,12 @@ import androidx.lifecycle.viewModelScope
 import androidx.navigation.fragment.findNavController
 import androidx.paging.LoadState
 import androidx.paging.PagingData
+import base.shgardi.basestructure.app_base.toolbar.BackToolbarFragment
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentBankAccountsBinding
 import com.mnasat.nashmi.courier.presentation.addbankaccount.BankAccountViewModel
 import com.mnasat.nashmi.courier.presentation.addbankaccount.CreateBankAccountActivity
-import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.adapters.BankingAccountsPagedAdapter
 import com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.listener.BankAccountsListeners
 import com.mnasat.nashmi.courier.presentation.utiles.BANK_ACCOUNTS
@@ -26,7 +26,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.showErrorToast
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
-class BankAccountsFragment : CourierAppBaseAFragment<FragmentBankAccountsBinding>(),
+class BankAccountsFragment : BackToolbarFragment<FragmentBankAccountsBinding>(),
     BankAccountsListeners {
     private val bankAccountViewModel by viewModel<BankAccountViewModel>()
     private lateinit var bankAccountsAdapter: BankingAccountsPagedAdapter
@@ -76,7 +76,10 @@ class BankAccountsFragment : CourierAppBaseAFragment<FragmentBankAccountsBinding
                         showSuccessMsgDialog(it.message)
                         bankAccountsAdapter.submitData(PagingData.empty()) // reset values to load new data
                         bankAccountsAdapter.refresh() // reset values to load new data
-                        bankAccountViewModel.getBankAccountsList(BANK_ACCOUNTS,viewLifecycleOwner.lifecycleScope)
+                        bankAccountViewModel.getBankAccountsList(
+                            BANK_ACCOUNTS,
+                            viewLifecycleOwner.lifecycleScope
+                        )
                     }
                     Status.ERROR -> {
                         hideDialogLoading()
@@ -99,20 +102,11 @@ class BankAccountsFragment : CourierAppBaseAFragment<FragmentBankAccountsBinding
 
     override fun initUI(savedInstanceState: Bundle?) {
         binding.eventListeners = this
-        updateToolBarTitle()
         binding.root.layoutDirection = setAppViewDirection()
         bankAccountsAdapter = BankingAccountsPagedAdapter(this)
-        bankAccountViewModel.getBankAccountsList(BANK_ACCOUNTS,viewLifecycleOwner.lifecycleScope)
+        bankAccountViewModel.getBankAccountsList(BANK_ACCOUNTS, viewLifecycleOwner.lifecycleScope)
         observeGetBankAccounts()
         observeActionBankAccount()
-    }
-
-    private fun updateToolBarTitle() {
-        binding.bankAccountsToolbar.tvCustomToolbarText.text = getString(R.string.bank_account)
-    }
-
-    override fun toBack() {
-        findNavController().popBackStack()
     }
 
     override fun addNewBankAccount() {
@@ -146,10 +140,20 @@ class BankAccountsFragment : CourierAppBaseAFragment<FragmentBankAccountsBinding
                 bankAccountViewModel.viewModelScope.launch {
                     bankAccountsAdapter.refresh() // reset values to load new data
                     bankAccountsAdapter.submitData(PagingData.empty()) // reset values to load new data
-                    bankAccountViewModel.getBankAccountsList(BANK_ACCOUNTS,viewLifecycleOwner.lifecycleScope)
+                    bankAccountViewModel.getBankAccountsList(
+                        BANK_ACCOUNTS,
+                        viewLifecycleOwner.lifecycleScope
+                    )
                 }
             }
         }
+    override val title: String
+        get() = getString(R.string.bank_account)
+    override val endIcon: Int
+        get() = R.drawable.arrow_donate_back
 
+    override fun onEndIconClick() {
+        findNavController().popBackStack()
+    }
 
 }

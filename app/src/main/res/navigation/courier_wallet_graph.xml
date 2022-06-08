@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/courier_wallet_graph"
-    >
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:startDestination="@id/nav_wallet"
+    android:id="@+id/courier_wallet_graph">
+
+    <include
+
+        app:graph="@navigation/nav_wallet" />
 
     <fragment
         android:id="@+id/accountDetailsFragment"

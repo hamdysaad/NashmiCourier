@@ -17,20 +17,13 @@
         tools:context=".presentation.finance.bankaccountlist.BankAccountsFragment">
 
         <include
-            android:id="@+id/bank_accounts_toolbar"
-            layout="@layout/bank_accounts_toolbar"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:eventListeners="@{eventListeners}" />
-
-        <include
             android:id="@+id/content_loading"
             layout="@layout/bank_loading_layout"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_marginTop="@dimen/_12sdp"
             app:layout_constraintBottom_toTopOf="@+id/btnAddAccount"
-            app:layout_constraintTop_toBottomOf="@id/bank_accounts_toolbar" />
+            app:layout_constraintTop_toTopOf="parent" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvBankAccounts"
@@ -40,7 +33,7 @@
             android:layout_marginBottom="@dimen/_12sdp"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             app:layout_constraintBottom_toTopOf="@+id/btnAddAccount"
-            app:layout_constraintTop_toBottomOf="@id/bank_accounts_toolbar"
+            app:layout_constraintTop_toTopOf="parent"
             tools:listitem="@layout/item_bank_accounts" />
 
         <com.google.android.material.button.MaterialButton

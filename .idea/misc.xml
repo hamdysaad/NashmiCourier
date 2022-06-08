@@ -38,6 +38,7 @@
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/layout_wallet_transaction_history.xml" value="0.2421875" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/main_reward_item.xml" value="0.2421875" />
         <entry key="app/src/main/res/drawable/arrow_down_2.xml" value="0.1535" />
+        <entry key="app/src/main/res/drawable/arrow_left_black.xml" value="0.32" />
         <entry key="app/src/main/res/drawable/bank_primary_corner.xml" value="0.2135" />
         <entry key="app/src/main/res/drawable/bg_border_rounded.xml" value="0.1535" />
         <entry key="app/src/main/res/drawable/bg_isabelline_orange_10.xml" value="0.1845" />
@@ -70,6 +71,8 @@
         <entry key="app/src/main/res/drawable/gray_border_cornered_bg_11.xml" value="0.18461538461538463" />
         <entry key="app/src/main/res/drawable/ic_delete.xml" value="0.185" />
         <entry key="app/src/main/res/drawable/ic_empty_bank_accounts_image.xml" value="0.1025" />
+        <entry key="app/src/main/res/drawable/ic_stc.xml" value="0.1975" />
+        <entry key="app/src/main/res/drawable/ic_stc_rounded.xml" value="0.1025" />
         <entry key="app/src/main/res/drawable/iv_info.xml" value="0.1845" />
         <entry key="app/src/main/res/drawable/iv_info_gray.xml" value="0.1845" />
         <entry key="app/src/main/res/drawable/menu_support.xml" value="0.1" />
@@ -79,7 +82,9 @@
         <entry key="app/src/main/res/drawable/reward_progress_back.xml" value="0.1845" />
         <entry key="app/src/main/res/drawable/rounded_corner1.xml" value="0.1" />
         <entry key="app/src/main/res/drawable/rounded_grey.xml" value="0.1845" />
+        <entry key="app/src/main/res/drawable/rounded_top_only_white.xml" value="0.1975" />
         <entry key="app/src/main/res/drawable/selected_tab_cornered.xml" value="0.1025" />
+        <entry key="app/src/main/res/drawable/services_header_bg.xml" value="0.1975" />
         <entry key="app/src/main/res/drawable/stroke_orange_10.xml" value="0.35333333333333333" />
         <entry key="app/src/main/res/drawable/stroke_white.xml" value="0.3490740740740741" />
         <entry key="app/src/main/res/drawable/yellow_cornered_btn.xml" value="0.3045" />
@@ -126,7 +131,7 @@
         <entry key="app/src/main/res/layout/final_activity_new_order_process.xml" value="0.25" />
         <entry key="app/src/main/res/layout/fragment_accept_order.xml" value="0.25" />
         <entry key="app/src/main/res/layout/fragment_bank_accounts.xml" value="0.33" />
-        <entry key="app/src/main/res/layout/fragment_confirm_transaction.xml" value="0.5" />
+        <entry key="app/src/main/res/layout/fragment_confirm_transaction.xml" value="0.25" />
         <entry key="app/src/main/res/layout/fragment_heat_map.xml" value="0.2780590717299578" />
         <entry key="app/src/main/res/layout/fragment_home.xml" value="0.13931623931623932" />
         <entry key="app/src/main/res/layout/fragment_order_panel.xml" value="0.2816239316239316" />

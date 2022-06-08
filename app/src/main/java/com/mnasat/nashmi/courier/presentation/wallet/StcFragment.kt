@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
+import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.wallet.WalletVM
@@ -35,7 +36,6 @@ import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 
-@AndroidEntryPoint
 class StcFragment : BaseFragment() {
     var stc: ClaimResponse? = null
 
@@ -98,9 +98,11 @@ class StcFragment : BaseFragment() {
             )
 
             if (it.transactionValue ?: 0.0 == 0.0) {
-                rootview.transfer_fee.text = String.format(
-                    getString(R.string.withdrawal_fee),
-                    it.commision.toString() + " %"
+                rootview.transfer_fee.text = "(".plus(
+                    String.format(
+                        getString(R.string.withdrawal_fee),
+                        it.commision.toString()
+                    ).plus(" % )")
                 )
                 return@Observer
             }
@@ -129,13 +131,16 @@ class StcFragment : BaseFragment() {
     }
 
     private fun onClicks() {
+
+        arrow_back.setOnClickListener {
+            findNavController().popBackStack()
+        }
+
         btnTransferStc.setOnClickListener {
             ClickUtills.canClick {
                 if (validate()) {
-
                     activity?.let { activity ->
                         btnTransferStc.isEnabled = false
-
                         NewStcConfirmationDialog(requireActivity()).showDialog(
                             rootview.etConfirmPhoneNumberStc.text.toString(),
                             commisionModel,
@@ -319,7 +324,6 @@ class StcFragment : BaseFragment() {
     override fun onResume() {
         super.onResume()
         updateWallet()
-
     }
 
     private fun updateWallet() {

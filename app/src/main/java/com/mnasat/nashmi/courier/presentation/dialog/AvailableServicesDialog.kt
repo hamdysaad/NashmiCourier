@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.dialog
 
 import android.app.Activity
 import android.app.Dialog
+import android.app.Fragment
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
@@ -17,6 +18,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.ClaimResponse
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import com.mnasat.nashmi.courier.presentation.wallet.StcFragment
 import com.mnasat.nashmi.courier.presentation.wallet.WalletActivity
 
 class AvailableServicesDialog(val activity: Activity) {
@@ -76,12 +78,10 @@ class AvailableServicesDialog(val activity: Activity) {
 //                doToast(activity, activity?.getString(R.string.select_service))
 //                return@setOnClickListener
 //            }
-
             if (radioButtonNcb?.isChecked == true)
-                (activity as MainActivity).findNavController(R.id.my_nav_host_fragment).navigate(R.id.accountDetailsFragment)
-
+                (activity as WalletActivity).navController.navigate(R.id.accountDetailsFragment)
             if (radioButtonStc?.isChecked == true)
-                (activity as MainActivity).navController.navigate(R.id.stcFragment)
+                (activity as WalletActivity).navController.navigate(R.id.stcFragment)
 
             dialog?.dismiss()
 
@@ -97,7 +97,10 @@ class AvailableServicesDialog(val activity: Activity) {
         if (stc?.isAvailable == false)
             cl_stc?.visibility = View.GONE
 
-        textVat?.text = String.format(context?.getString(R.string.transaction_fee).orEmpty(), stc?.getFinalCommission()?.toString()?.plus("%"))
+        textVat?.text = String.format(
+            context?.getString(R.string.transaction_fee).orEmpty(),
+            stc?.getFinalCommission()?.toString()?.plus("%")
+        )
 
         if (dialog?.isShowing == true) return
 

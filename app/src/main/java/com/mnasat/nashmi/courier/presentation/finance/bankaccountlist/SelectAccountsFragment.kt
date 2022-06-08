@@ -8,6 +8,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.paging.LoadState
 import androidx.paging.PagingData
+import base.shgardi.basestructure.app_base.toolbar.BackToolbarFragment
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentSelectAccountBinding
@@ -20,10 +21,11 @@ import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.utiles.SELECT_BANK_ACCOUNT_WITH_DRAW
 import com.mnasat.nashmi.courier.presentation.utiles.setAppViewDirection
 import com.mnasat.nashmi.courier.presentation.utiles.showErrorToast
+import com.mnasat.nashmi.courier.presentation.wallet.WalletActivity
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 
-class SelectAccountsFragment : CourierAppBaseAFragment<FragmentSelectAccountBinding>(),
+class SelectAccountsFragment : BackToolbarFragment<FragmentSelectAccountBinding>(),
     SelectBankAccountListeners {
 
     private lateinit var bankAccountsAdapter: BankingAccountsPagedAdapter
@@ -74,7 +76,10 @@ class SelectAccountsFragment : CourierAppBaseAFragment<FragmentSelectAccountBind
                         showSuccessMsgDialog(it.message)
                         bankAccountsAdapter.submitData(PagingData.empty()) // reset values to load new data
                         bankAccountsAdapter.refresh() // reset values to load new data
-                        bankAccountViewModel.getBankAccountsList(SELECT_BANK_ACCOUNT_WITH_DRAW,viewLifecycleOwner.lifecycleScope)
+                        bankAccountViewModel.getBankAccountsList(
+                            SELECT_BANK_ACCOUNT_WITH_DRAW,
+                            viewLifecycleOwner.lifecycleScope
+                        )
                     }
                     Status.ERROR -> {
                         hideDialogLoading()
@@ -97,32 +102,27 @@ class SelectAccountsFragment : CourierAppBaseAFragment<FragmentSelectAccountBind
         get() = R.layout.fragment_select_account
 
     override fun initUI(savedInstanceState: Bundle?) {
-        updateToolBarTitle()
         binding.eventListeners = this
         binding.root.layoutDirection = setAppViewDirection()
         bankAccountsAdapter = BankingAccountsPagedAdapter(this)
-        bankAccountViewModel.getBankAccountsList(SELECT_BANK_ACCOUNT_WITH_DRAW,viewLifecycleOwner.lifecycleScope)
+        bankAccountViewModel.getBankAccountsList(
+            SELECT_BANK_ACCOUNT_WITH_DRAW,
+            viewLifecycleOwner.lifecycleScope
+        )
         observeGetBankAccounts()
         observeActionBankAccount()
     }
 
-    private fun updateToolBarTitle() {
-        binding.bankAccountsToolbar.tvCustomToolbarText.text = getString(R.string.balance_transfer)
-    }
 
     override fun observePrimary(primaryBankItem: BankAccountModel) {
         this.primaryBankItem = primaryBankItem
-    }
-
-    override fun toBack() {
-        findNavController().popBackStack()
     }
 
     override fun openWithDraw() {
         if (this::primaryBankItem.isInitialized && primaryBankItem.isPrimary) {
             val bundle = bundleOf("chosenBank" to primaryBankItem)
 
-            (activity as MainActivity).navController.navigate(
+            (activity as WalletActivity).navController.navigate(
                 R.id.confirmTransactionFragment,
                 bundle
             )
@@ -132,5 +132,15 @@ class SelectAccountsFragment : CourierAppBaseAFragment<FragmentSelectAccountBind
 
     override fun setBankAccountPrimary(bankId: String) {
         bankAccountViewModel.setPrimaryBankAccount(bankId)
+    }
+
+    override val title: String
+        get() = getString(R.string.balance_transfer)
+
+    override val endIcon: Int
+        get() = R.drawable.arrow_donate_back
+
+    override fun onEndIconClick() {
+        findNavController().popBackStack()
     }
 }
