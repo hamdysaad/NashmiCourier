@@ -631,6 +631,7 @@
     <string name="cant_get_location">لا يمكن الحصول على موقعك ، يرجى تفعيل موقعك</string>
     <string name="congratulations">تهانينا</string>
     <string name="text_activated">حسابك يعمل بشكل طبيعي الآن ، شكرا لاستخدامك تطبيق شقردي</string>
+    <string name="km" translatable="false">كم</string>
 
 
 </resources>
