@@ -26,7 +26,7 @@
             android:layout_marginStart="@dimen/_3sdp"
             android:background="@drawable/rounded_blue"
             android:elevation="@dimen/_1sdp"
-            android:visibility="@{orderPaymentInfo.getDiamondVisibility()}"
+            android:visibility="@{orderPaymentInfo.getDiamondVisibility()? View.VISIBLE : View.GONE, default=gone}"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             tools:visibility="visible">
@@ -37,7 +37,6 @@
                 android:layout_height="wrap_content"
                 android:elevation="@dimen/_1sdp"
                 android:src="@drawable/diamond_yellow"
-                android:visibility="@{orderPaymentInfo.getDiamondVisibility()}"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 tools:visibility="visible" />
@@ -50,7 +49,7 @@
                 android:text="@{orderPaymentInfo.getTips(context)}"
                 android:textColor="@color/white"
                 android:textSize="11sp"
-                android:visibility="@{orderPaymentInfo.getTipsVisibility()}"
+                android:visibility="@{orderPaymentInfo.getTipsVisibility(), default = gone}"
                 app:layout_constraintStart_toEndOf="@id/ivDiamond"
                 app:layout_constraintTop_toTopOf="parent"
                 tools:text="+ 5 رس"

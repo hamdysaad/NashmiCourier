@@ -191,7 +191,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
             binding?.includeFinalActivityLayout?.includeOrderUserInfo?.onCallClickListener =
                 View.OnClickListener { callUser() }
 
-            binding?.includeFinalActivityLayout?.includeOrderPaymentInfo?.apply {
+            binding?.includeFinalActivityLayout?.orderPaymentInfoContainer?.apply {
                 orderProcessViewModel.getOrderPaymentInfo().controlVisibilityContainers(
                     cash_from_user_container_2, cash_to_store_container_2,
                     estimated_cost_container_2

@@ -146,7 +146,7 @@ class OrderPaymentInfo(
 
     }
 
-    fun getDiamondVisibility() = if (userTips > 0) View.VISIBLE else View.GONE
+    fun getDiamondVisibility() = userTips > 0
 
     fun getPaymentTypeColor(context: Context): Int {
         return when (paymentMethod) {
@@ -168,5 +168,6 @@ class OrderPaymentInfo(
 
     fun getTipsVisibility() = if (isOrderRunning) View.VISIBLE else View.GONE
 
-    fun getTips(context: Context) = "+ ".plus(userTips.toString()).plus(" ").plus(context.getString(R.string.rs))
+    fun getTips(context: Context) =
+        "+ ".plus(userTips.toString()).plus(" ").plus(context.getString(R.string.rs))
 }
