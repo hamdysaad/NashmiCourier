@@ -21,7 +21,7 @@ import java.io.*
 import java.util.*
 
 
-fun setImage(imgPath: String?, imageView: ImageView, context: Context,placeHolder : Int? = null) {
+fun setImage(imgPath: String?, imageView: ImageView, context: Context, placeHolder: Int? = null) {
 
     try {
         if (imgPath.isNullOrEmpty())
@@ -72,7 +72,10 @@ fun extractFileFromBitmap(context: Context, bitmap: Bitmap?): File? {
 
 fun getFileFromImageView(imagePath: String?, context: Context, callback: (File?) -> Unit) {
     Glide.with(context).asBitmap().load(imagePath).into(object : CustomTarget<Bitmap>() {
-        override fun onResourceReady(resource: Bitmap, transition: com.bumptech.glide.request.transition.Transition<in Bitmap>?) {
+        override fun onResourceReady(
+            resource: Bitmap,
+            transition: com.bumptech.glide.request.transition.Transition<in Bitmap>?
+        ) {
             callback(extractFileFromBitmap(context, resource))
         }
 
@@ -84,7 +87,12 @@ fun getFileFromImageView(imagePath: String?, context: Context, callback: (File?)
 }
 
 
-fun encodeToBase64(bitmap: Bitmap, compressFormat: Bitmap.CompressFormat = Bitmap.CompressFormat.JPEG, quality: Int = 50, dummyValue: String): String? {
+fun encodeToBase64(
+    bitmap: Bitmap,
+    compressFormat: Bitmap.CompressFormat = Bitmap.CompressFormat.JPEG,
+    quality: Int = 50,
+    dummyValue: String
+): String? {
     val byteArrayOS = ByteArrayOutputStream()
     bitmap.compress(compressFormat, quality, byteArrayOS)
     return Base64.encodeToString(byteArrayOS.toByteArray(), Base64.DEFAULT)
@@ -111,19 +119,31 @@ fun File.isImageFile(): Boolean {
     return (options.outWidth != -1 && options.outHeight != -1)
 }
 
-fun encodeBitmapToBase64(bitmap: Bitmap, compressFormat: Bitmap.CompressFormat = Bitmap.CompressFormat.JPEG, quality: Int = 30): String? {
+fun encodeBitmapToBase64(
+    bitmap: Bitmap?,
+    compressFormat: Bitmap.CompressFormat = Bitmap.CompressFormat.JPEG,
+    quality: Int = 50
+): String? {
+    val byteArrayOS = ByteArrayOutputStream()
+    bitmap?.compress(compressFormat, quality, byteArrayOS)
+    return Base64.encodeToString(byteArrayOS.toByteArray(), Base64.DEFAULT)
+}
+
+fun finalEncodeToBase64(
+    bitmap: Bitmap,
+    compressFormat: Bitmap.CompressFormat = Bitmap.CompressFormat.JPEG,
+    quality: Int = 50
+): String? {
     val byteArrayOS = ByteArrayOutputStream()
     bitmap.compress(compressFormat, quality, byteArrayOS)
     return Base64.encodeToString(byteArrayOS.toByteArray(), Base64.DEFAULT)
 }
 
-fun finalEncodeToBase64(bitmap: Bitmap, compressFormat: Bitmap.CompressFormat = Bitmap.CompressFormat.JPEG, quality: Int = 50): String? {
-    val byteArrayOS = ByteArrayOutputStream()
-    bitmap.compress(compressFormat, quality, byteArrayOS)
-    return Base64.encodeToString(byteArrayOS.toByteArray(), Base64.DEFAULT)
-}
-
-fun encodeToBase64(filePath: String, compressFormat: Bitmap.CompressFormat = Bitmap.CompressFormat.JPEG, quality: Int = 30): String? {
+fun encodeToBase64(
+    filePath: String,
+    compressFormat: Bitmap.CompressFormat = Bitmap.CompressFormat.JPEG,
+    quality: Int = 30
+): String? {
     try {
         FileInputStream(File(filePath)).use {
             val bitmap = BitmapFactory.decodeStream(it)
@@ -190,8 +210,10 @@ fun handleSamplingAndRotationBitmap(context: Context, selectedImage: Uri): Bitma
  * @param reqHeight The requested height of the resulting bitmap
  * @return The value to be used for inSampleSize
  */
-private fun calculateInSampleSize(options: BitmapFactory.Options,
-                                  reqWidth: Int, reqHeight: Int): Int {
+private fun calculateInSampleSize(
+    options: BitmapFactory.Options,
+    reqWidth: Int, reqHeight: Int
+): Int {
     // Raw height and width of image
     val height = options.outHeight
     val width = options.outWidth
@@ -242,19 +264,41 @@ private fun rotateImageIfRequired(context: Context, img: Bitmap, selectedImage: 
         ei = androidx.exifinterface.media.ExifInterface(input!!)
     else
         try {
-            ei = androidx.exifinterface.media.ExifInterface(getRealPathFromURI(context, selectedImage))
+            ei = androidx.exifinterface.media.ExifInterface(
+                getRealPathFromURI(
+                    context,
+                    selectedImage
+                )
+            )
         } catch (e: IllegalArgumentException) {
 
-            ei = androidx.exifinterface.media.ExifInterface(getRealPathFromURI(selectedImage, context)!!)
+            ei = androidx.exifinterface.media.ExifInterface(
+                getRealPathFromURI(
+                    selectedImage,
+                    context
+                )!!
+            )
         }
 
 
-    val orientation = ei.getAttributeInt(androidx.exifinterface.media.ExifInterface.TAG_ORIENTATION, androidx.exifinterface.media.ExifInterface.ORIENTATION_NORMAL)
+    val orientation = ei.getAttributeInt(
+        androidx.exifinterface.media.ExifInterface.TAG_ORIENTATION,
+        androidx.exifinterface.media.ExifInterface.ORIENTATION_NORMAL
+    )
 
     when (orientation) {
-        androidx.exifinterface.media.ExifInterface.ORIENTATION_ROTATE_90 -> return rotateImage(img, 90)
-        androidx.exifinterface.media.ExifInterface.ORIENTATION_ROTATE_180 -> return rotateImage(img, 180)
-        androidx.exifinterface.media.ExifInterface.ORIENTATION_ROTATE_270 -> return rotateImage(img, 270)
+        androidx.exifinterface.media.ExifInterface.ORIENTATION_ROTATE_90 -> return rotateImage(
+            img,
+            90
+        )
+        androidx.exifinterface.media.ExifInterface.ORIENTATION_ROTATE_180 -> return rotateImage(
+            img,
+            180
+        )
+        androidx.exifinterface.media.ExifInterface.ORIENTATION_ROTATE_270 -> return rotateImage(
+            img,
+            270
+        )
         else -> return img
     }
 }

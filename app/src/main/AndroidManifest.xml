@@ -59,15 +59,16 @@
         tools:replace="android:allowBackup,android:label"
         tools:targetApi="n">
         <activity
+            android:name=".presentation.authentication.suspension.CourierSuspensionActivity"
+            android:exported="false" />
+        <activity
             android:name=".presentation.authentication.loginandsignup.CourierLoginAndSignupActivity"
             android:exported="false"
             android:hardwareAccelerated="true" />
-
         <activity
             android:name=".presentation.authentication.updateprofile.UpdateProfileActivity"
             android:exported="false"
             android:hardwareAccelerated="true" />
-
         <activity
             android:name=".presentation.premiumProgram.activity.ShiftDetailsActivity"
             android:exported="false" />
@@ -238,7 +239,6 @@
             </intent-filter>
         </service>
 
-        <activity android:name=".presentation.shagardicourierpending.PendingActivity" />
         <activity
             android:name=".presentation.tutorial.TutorialActivity"
             android:theme="@style/activityTheme" />
@@ -251,20 +251,10 @@
         <activity
             android:name=".presentation.supportchat.SupportChatActivity"
             android:exported="true" />
-        <activity
-            android:name=".presentation.authentications.ChangePasswordActivity"
-            android:exported="true" />
 
-        <activity
-            android:name=".presentation.authentications.forgetpassword.CourierForgetPasswordActivity"
-            android:exported="true" />
-        <activity
-            android:name=".presentation.authentications.forgetpassword.CourierVerifyForgetPassword"
-            android:exported="true" />
         <activity
             android:name=".clean.presentation.order_process.CancellationOrderActivity"
             android:exported="true" />
-
         <activity
             android:name=".clean.presentation.order_process.NewOrderProcessActivity"
             android:exported="true" />
@@ -274,7 +264,6 @@
         <activity
             android:name=".presentation.notifications.NotificationsActivity"
             android:exported="true" />
-
         <activity
             android:name=".presentation.rate.rateuser.RateUserActivity"
             android:exported="true"
@@ -283,7 +272,7 @@
             android:name=".presentation.premiumProgram.activity.VerifyGuaranteedActivity"
             android:exported="true" />
         <activity
-            android:name="com.mnasat.nashmi.courier.presentation.authentication.verifyemail.CourierVerifyEmailActivity"
+            android:name=".presentation.authentication.verifyemail.CourierVerifyEmailActivity"
             android:hardwareAccelerated="true" />
         <activity android:name=".presentation.authentication.changephonenumber.CourierChangePhoneNumberActivity" />
         <activity android:name=".presentation.authentication.changepassword.CourierChangePasswordActivity" />

@@ -7,14 +7,15 @@ import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.ViewModel
 import base.shgardi.basestructure.app_base.common.appVersion.CommonRepo
 import base.shgardi.basestructure.base.authentication.AuthRepo
+import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.*
+import base.shgardi.basestructure.data_layer.models.response.AppVersionResponse
 import base.shgardi.basestructure.utils.getVersionName
 import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.UserSettingPrefs
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.models.responses.GetGeneralConfigurationResponse
-import com.mnasat.nashmi.courier.model.appVersion.AppVersionResponse
 import timber.log.Timber
 import java.net.ConnectException
 import java.net.UnknownHostException
@@ -26,7 +27,8 @@ class SplashActivityViewModel(
     val authRepo: AuthRepo,
     val commonRepo: CommonRepo,
     val apiService: ApiServices,
-    val contextProviders: ContextProviders
+    val contextProviders: ContextProviders,
+    val profilePref: ProfilePref
 ) : ViewModel() {
 
 
@@ -135,6 +137,11 @@ class SplashActivityViewModel(
                 }
                 Status.SUCCESS -> {
                     it.data?.response?.let { response ->
+                        //Temp solution, until we refactor the courier splash screen
+                        profilePref.setUserInfo(profilePref.getUserInfo().apply {
+                            isActivated = response.isActivated
+                        })
+
                         when {
                             !response.isCompleted -> {
                                 mediatorLiveData.postValue(
@@ -145,7 +152,13 @@ class SplashActivityViewModel(
                                 )
                             }
                             response.isSuspended -> {
-                                mediatorLiveData.postValue(PrepareAppSuspendAction)
+                                mediatorLiveData.postValue(
+                                    PrepareAppSuspendAction(
+                                        response.suspend?.isTempSuspenden ?: false,
+                                        response.suspend?.suspendedTill ?: 0,
+                                        response.suspend?.reason ?: ""
+                                    )
+                                )
                             }
                             !response.hasPassword -> {
                                 mediatorLiveData.postValue(PrepareAppCreatePasswordAction)
