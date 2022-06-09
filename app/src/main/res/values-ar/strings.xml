@@ -632,6 +632,7 @@
     <string name="congratulations">تهانينا</string>
     <string name="text_activated">حسابك يعمل بشكل طبيعي الآن ، شكرا لاستخدامك تطبيق شقردي</string>
     <string name="km" translatable="false">كم</string>
+    <string name="rs">رس</string>
 
 
 </resources>

@@ -24,7 +24,8 @@ class OrderPaymentInfo(
     var orderTotal: Float?,
     var cashFromCustomer: Float? = 0f,
     var cashToStore: Float? = 0f,
-    var showPaymentStatues: Boolean = true
+    var showPaymentStatues: Boolean = true,
+    var isOrderRunning: Boolean = false
 ) : Parcelable {
 
     fun getDeliveryFee(context: Context): String {
@@ -165,4 +166,7 @@ class OrderPaymentInfo(
         }
     }
 
+    fun getTipsVisibility() = if (isOrderRunning) View.VISIBLE else View.GONE
+
+    fun getTips(context: Context) = "+ ".plus(userTips.toString()).plus(" ").plus(context.getString(R.string.rs))
 }

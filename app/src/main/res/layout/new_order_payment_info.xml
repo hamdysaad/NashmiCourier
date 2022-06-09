@@ -20,18 +20,42 @@
         android:background="@color/white">
 
 
-        <ImageView
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_3sdp"
             android:background="@drawable/rounded_blue"
             android:elevation="@dimen/_1sdp"
-            android:src="@drawable/diamond_yellow"
             android:visibility="@{orderPaymentInfo.getDiamondVisibility()}"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            tools:visibility="visible" />
+            tools:visibility="visible">
 
+            <ImageView
+                android:id="@+id/ivDiamond"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:elevation="@dimen/_1sdp"
+                android:src="@drawable/diamond_yellow"
+                android:visibility="@{orderPaymentInfo.getDiamondVisibility()}"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:visibility="visible" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:layout_marginTop="-4dp"
+                android:text="@{orderPaymentInfo.getTips(context)}"
+                android:textColor="@color/white"
+                android:textSize="11sp"
+                android:visibility="@{orderPaymentInfo.getTipsVisibility()}"
+                app:layout_constraintStart_toEndOf="@id/ivDiamond"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="+ 5 رس"
+                tools:visibility="visible" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/order_delivery_container_2"

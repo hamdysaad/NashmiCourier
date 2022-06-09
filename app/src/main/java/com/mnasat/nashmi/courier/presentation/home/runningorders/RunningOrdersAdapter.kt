@@ -103,7 +103,9 @@ class RunningOrdersAdapter(
                 ibChatRunningOrder.setImageResource(R.drawable.user_chat)
 
             val binding = DataBindingUtil.bind<ItemRunningOderBinding>(holder.itemView)
-            binding?.orderPaymentInfo = getItem(position).orderPaymentInfo
+            binding?.orderPaymentInfo = getItem(position).orderPaymentInfo.apply {
+                isOrderRunning = true
+            }
             binding?.orderUserInfo = getItem(position).orderUserInfo
 
             val orderTypeTheme = OrderTypeTheme(getItem(position).orderType ?: OrderType.FOOD)
