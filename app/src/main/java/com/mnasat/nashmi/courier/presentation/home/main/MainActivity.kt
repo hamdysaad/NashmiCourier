@@ -7,9 +7,6 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.os.Build
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
-import android.view.View
 import android.widget.ImageView
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
@@ -29,20 +26,19 @@ import androidx.navigation.Navigation
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
 import base.shgardi.basestructure.base.authentication.login.UserType
-import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Resource.Companion
 import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.data_layer.Status.*
+import base.shgardi.basestructure.data_layer.Status.ERROR
+import base.shgardi.basestructure.data_layer.Status.LOADING
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.domain.entities.OtherSideLocation
-import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import base.shgardi.basestructure.image_url.imageIdentityURL
+import base.shgardi.basestructure.presentation.authentication.completeprofile.courier.waitforreviewdialog.CourierWaitingForReviewDialog
+import base.shgardi.basestructure.presentation.dialogs.UnSuspendDialog
 import base.shgardi.basestructure.presentation.rate.RateOrderBottomSheetFragment
 import base.shgardi.basestructure.utils.PolygonUtils
 import base.shgardi.basestructure.wallet.WalletVM
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.isAppInForeground
 import com.mnasat.nashmi.courier.base.socket.recievers.BatteryReceiver
 import com.mnasat.nashmi.courier.base.socket.recievers.ConnectivityReceiver
@@ -57,11 +53,11 @@ import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
 import com.mnasat.nashmi.courier.presentation.authentication.CompleteProfilePrefs
+import com.mnasat.nashmi.courier.presentation.authentication.CourierActivatedDialog
 import com.mnasat.nashmi.courier.presentation.authentication.updateprofile.UpdateProfileActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
 import com.mnasat.nashmi.courier.presentation.dialog.IdentityDialog
-import com.mnasat.nashmi.courier.presentation.dialogs.ReviewSuccessDialog
 import com.mnasat.nashmi.courier.presentation.dialogs.UpdateProfileDialog
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelFragment
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelViewModel
@@ -76,12 +72,10 @@ import com.mnasat.nashmi.courier.presentation.rate.CheckUnratedOrdersService
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
-import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivity
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler.Companion.REFRESH_UNREAD_MESSAGES_COUNT_ACTION
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType.PAYMENT
-import com.mnasat.nashmi.courier.presentation.waitforreview.WaitingForReviewDialogWrapper
 import dagger.hilt.android.AndroidEntryPoint
 import io.intercom.android.sdk.Intercom
 import io.intercom.android.sdk.UserAttributes
@@ -117,7 +111,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     private var callUs: String? = null
     private var remoteConfig: FirebaseRemoteConfig? = null
     var ivProfilePicture: ImageView? = null
-    var ClPPReviewed: ConstraintLayout? = null
     var rateDialog: RateDialog? = null
     private lateinit var connectivityReceiver: ConnectivityReceiver
     private lateinit var batteryReceiver: BatteryReceiver
@@ -125,11 +118,42 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
     private var startForResult: ActivityResultLauncher<Intent>? = null
 
+    private var unSuspendDialog: UnSuspendDialog? = null
+    private var waitingForReviewDialog: CourierWaitingForReviewDialog? = null
+    private fun waitingForReviewDialog(): CourierWaitingForReviewDialog {
+        if (waitingForReviewDialog == null)
+            waitingForReviewDialog = CourierWaitingForReviewDialog(this)
+        return waitingForReviewDialog!!
+    }
+
+    private var activeDialog: CourierActivatedDialog? = null
+    private fun activeDialog(): CourierActivatedDialog {
+        if (activeDialog == null)
+            activeDialog = CourierActivatedDialog(this)
+        return activeDialog!!
+    }
+
 
     @RequiresApi(Build.VERSION_CODES.M)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         CompleteProfilePrefs.init(this)
+
+        //unsuspended dialog
+        val showUnsuspendedDialog = intent.getBooleanExtra(SHOW_UNSUSPENDED_DIALOG, false)
+        when {
+            showUnsuspendedDialog -> {
+                unSuspendDialog = UnSuspendDialog(this)
+                unSuspendDialog?.showDialog {
+                    unSuspendDialog = null
+                }
+            }
+            profilePref.getUserInfo().isActivated == false -> {
+                waitingForReviewDialog().showDialog {
+                    waitingForReviewDialog = null
+                }
+            }
+        }
 
         user = profilePref.getUserInfo()
         setContentView(R.layout.courier_activity_main)
@@ -238,16 +262,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         get() = Dispatchers.Main + job!!
 
 
-    private fun dismissDialogs() {
-        try {
-            WaitingForReviewDialogWrapper.dismiss()
-            ReviewSuccessDialog.dialog?.dismiss()
-            ReviewSuccessDialog.isShowingDismiss()
-        } catch (ex: Exception) {
-            ex.printStackTrace()
-        }
-    }
-
     private fun checkNotification() {
         Timber.e("checkNotification ${intent?.getStringExtra(orderId)} ${intent?.getStringExtra("notificationType")}")
 
@@ -305,15 +319,10 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         }
 
         lifecycleScope.launch {
-            if (profilePref.newUserWaitForReview == true) {
-                showWaitingForReviewDialog()
-                orderPanelVM.statusLiveDate.postValue(Resource.success(false))
-                return@launch
-            }
 
-            getCurrentLocation{ location ->
+            getCurrentLocation { location ->
                 orderPanelVM.getDriverStatusLD().observe(this@MainActivity) {
-                    when(it.status){
+                    when (it.status) {
                         LOADING -> {}
                         Status.SUCCESS -> {
                             fetchOrderQueue()
@@ -333,28 +342,9 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                 }
             }
         }
-
-        if (profilePref.oldUserNeedUpdate == false && profilePref.newUserWaitForReview == false && !CompleteProfilePrefs.getStatus().isSeen) {
-            showReviewSuccess()
-        }
-    }
-
-
-
-    private fun showReviewSuccess() {
-        try {
-            dismissDialogs()
-            ReviewSuccessDialog.showDialog(
-                this, name = profilePref.getUserInfo().name,
-                image = profilePref.getUserInfo().profilePictureUrl
-            )
-        } catch (ex: Exception) {
-            ex.printStackTrace()
-        }
     }
 
     private fun showUpdateProfileDialog() {
-        dismissDialogs()
         UpdateProfileDialog.showDialog(
             this@MainActivity,
             GeneralConfig.instance?.forceUpdateDriverProfile
@@ -363,16 +353,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         }
     }
 
-    fun showWaitingForReviewDialog() {
-        Handler(Looper.getMainLooper()).post {
-            try {
-                dismissDialogs()
-                WaitingForReviewDialogWrapper.showDialog(this)
-            } catch (ex: Exception) {
-                ex.printStackTrace()
-            }
-        }
-    }
 
     fun fetchOrderQueue(filter: Int = OrdersFilter.NEARBY) {
         Timber.e("fetchOrderQueue")
@@ -397,14 +377,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                 return@Observer
             Toast.makeText(this, getString(R.string.thank_you_for_rating), Toast.LENGTH_SHORT)
                 .show()
-        })
-
-        mainActivityViewModel.isSuspended.observe(this, Observer { isCourierSuspended ->
-            if (isCourierSuspended?.isSuspend == true) {
-                val intent = Intent(NashmiApplication.context, PendingActivity::class.java)
-                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                NashmiApplication.context.startActivity(intent)
-            }
         })
 
     }
@@ -570,28 +542,20 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                 val isActivated = intent.getBooleanExtra("isActivated", false)
 
                 if (isActivated) {
-                    WaitingForReviewDialogWrapper.dismiss()
-                    if (ReviewSuccessDialog.dialog?.isShowing != true)
-                        ReviewSuccessDialog.showDialog(
-                            this@MainActivity, name = profilePref.getUserInfo().name,
-                            image = profilePref.getUserInfo().profilePictureUrl
-                        )
-                } else
-                    showWaitingForReviewDialog()
+                    dismissDialogs()
+                    activeDialog().showDialog { activeDialog = null }
+                } else {
+                    dismissDialogs()
+                    waitingForReviewDialog().showDialog { waitingForReviewDialog = null }
+                }
 
                 getLocationBuilder()?.addOnSuccess { currentLatLng ->
-                    Timber.e("userActivatedReceived addOnSuccess")
                     orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
                         isOnline = isActivated
                         latitude = currentLatLng?.latitude
                         longitude = currentLatLng?.longitude
                     })
                 }?.getLocation()
-
-                if (user.isActivated == true && user.isComplete == true)
-                    ivProfilePicture?.visibility = View.INVISIBLE
-                else
-                    ClPPReviewed?.visibility = View.INVISIBLE
 
             } catch (e: java.lang.Exception) {
                 Timber.d("isActivated $e")
@@ -606,6 +570,11 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         }
     }
 
+    private fun dismissDialogs(){
+        unSuspendDialog?.dismiss()
+        waitingForReviewDialog?.dismiss()
+        activeDialog?.dismiss()
+    }
 
     override fun onPause() {
         super.onPause()
@@ -614,6 +583,8 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         registerBroadcastUpdateWallet(false)
 
         unregisterReceiver(runningOrderVM.refreshUnreadMessagesCountReceiver)
+
+        dismissDialogs()
 
         try {
             rateDialog = null
@@ -875,11 +846,13 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         var isBankAccountFragment = false
         var instance: MainActivity? = null
 
+
         const val refreshCurrentOrdersAction = "refresh_current_orders__action"
         const val refreshOrderPanelAction = "refresh_order_panel_action"
         const val showDialogRatingAction = "show_dialog_rating_action"
         const val orderModel = "order_model"
         const val EXTRA_ORDER_FILTER = "extra_order_filter"
+        const val SHOW_UNSUSPENDED_DIALOG = "show_unsuspended_dialog"
 
         fun sendRefreshOrderPanelBoradCast(
             context: Context?,
@@ -903,9 +876,17 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             context?.sendBroadcast(Intent(refreshCurrentOrdersAction).apply {})
         }
 
-        fun start(context: Context?) {
+        fun start(
+            context: Context?,
+            showUnsuspendedDialog: Boolean = false
+        ) {
             val intent = Intent(context, MainActivity::class.java)
-            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
+            intent.addFlags(
+                Intent.FLAG_ACTIVITY_NEW_TASK
+                        or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                        or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            )
+            intent.putExtra(SHOW_UNSUSPENDED_DIALOG, showUnsuspendedDialog)
             context?.startActivity(intent)
         }
     }

@@ -604,6 +604,8 @@ Ask the customer to confirm receiving the order</string>
     <string name="availability_percentage">Availability Percentage</string>
     <string name="orders">orders</string>
     <string name="cant_get_location">Can\'t get your location, please enable your location</string>
+    <string name="congratulations">Congratulation</string>
+    <string name="text_activated">Your account is working normally now, Thank you for using Shgardi App</string>
     <string name="STC_pay">STC Pay</string>
     <string name="withdrawal_via">Withdraw via</string>
     <string name="withdraw_balance">Balance available for withdrawal</string>
