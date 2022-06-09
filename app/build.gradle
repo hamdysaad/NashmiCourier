@@ -92,8 +92,8 @@ dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
 
     //base
-    implementation 'com.github.Shgardi:ShgardiBase:57.46'
-//    implementation project(path: ':BaseStructure')
+    //implementation 'com.github.Shgardi:ShgardiBase:57.46'
+    implementation project(path: ':BaseStructure')
 
 
     implementation 'androidx.appcompat:appcompat:1.4.1'
@@ -145,9 +145,6 @@ dependencies {
 
     //spots dialog
     implementation 'com.github.d-max:spots-dialog:1.1@aar'
-
-    //fast save in shared pref
-    implementation 'com.github.yehiahd:FastSave-Android:1.0.6'
 
     //image capture
     implementation 'com.github.jkwiecien:EasyImage:2.1.0'

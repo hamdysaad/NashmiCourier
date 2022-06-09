@@ -52,7 +52,6 @@ import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
-import com.mnasat.nashmi.courier.presentation.authentication.CompleteProfilePrefs
 import com.mnasat.nashmi.courier.presentation.authentication.CourierActivatedDialog
 import com.mnasat.nashmi.courier.presentation.authentication.updateprofile.UpdateProfileActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
@@ -137,7 +136,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     @RequiresApi(Build.VERSION_CODES.M)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        CompleteProfilePrefs.init(this)
 
         //unsuspended dialog
         val showUnsuspendedDialog = intent.getBooleanExtra(SHOW_UNSUSPENDED_DIALOG, false)
@@ -611,28 +609,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             .setPopEnterAnim(R.anim.nothing)
             .setPopExitAnim(R.anim.nothing)
             .build()
-    }
-
-    fun navigateToHome() {
-        navController.popBackStack()
-        navController.navigate(R.id.mainFragment, Bundle().apply {
-            putInt(ARG_SPECIFIC_MAIN_TAB, HomeTabs.RUNNING_ORDER)
-        })
-    }
-
-
-    private fun popUpFragment() {
-        navController.popBackStack()
-    }
-
-    fun navigateToComplainCurrentOrder(orderNumber: String?, orderId: String?, orderType: Int?) {
-        val args = Bundle()
-        args.putSerializable(ORDER_NUMBER, orderNumber)
-        args.putSerializable(ORDER_ID, orderId)
-        args.putSerializable(ORDER_TYPE, orderType)
-        args.putSerializable(PHONE_NUMBER, callUs)
-        Navigation.findNavController(this, R.id.my_nav_host_fragment)
-            .navigate(R.id.complainRunningOrderFragment, args, navOptions)
     }
 
 

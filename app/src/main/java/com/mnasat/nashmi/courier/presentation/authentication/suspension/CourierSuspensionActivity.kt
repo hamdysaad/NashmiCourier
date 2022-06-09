@@ -7,7 +7,7 @@ import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.presentation.authentication.suspention.TempSuspendedActivity
 import com.google.firebase.auth.FirebaseAuth
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
-import com.mnasat.nashmi.courier.presentation.authentication.CompleteProfilePrefs
+import com.mnasat.nashmi.courier.domain.CourierLogoutManger
 import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.CourierLoginAndSignupActivity
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
@@ -18,6 +18,8 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 class CourierSuspensionActivity : TempSuspendedActivity() {
     private val profilePref by inject<ProfilePref>()
     private val settingViewModel: SettingViewModel by viewModel()
+
+    private val logoutManger by inject<CourierLogoutManger>()
 
     override fun onContactBtnClicked() {
         if (!isLoggedIn)
@@ -42,23 +44,8 @@ class CourierSuspensionActivity : TempSuspendedActivity() {
     }
 
     private fun logout() {
-        settingViewModel.logout()
-        settingViewModel.logoutLiveData.observe(this) {
-            when (it.status) {
-
-                Status.LOADING -> showDialogLoading()
-
-                else -> {
-                    hideDialogLoading()
-                    FirebaseAuth.getInstance().signOut()
-                    profilePref.clear()
-                    CompleteProfilePrefs.clear()
-                    CourierLoginAndSignupActivity.start(this)
-                    finish()
-                }
-
-            }
-        }
+        logoutManger.logout(this)
+        finish()
     }
 
     override fun onTimerFinished() {

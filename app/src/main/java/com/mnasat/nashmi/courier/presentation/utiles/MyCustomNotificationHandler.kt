@@ -18,7 +18,6 @@ import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.getNotificationType
 import base.shgardi.basestructure.huawei.push_notification.ShgardiRemoteMessages
 import base.shgardi.basestructure.intercom.handlePush
-import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.mnasat.nashmi.courier.R
@@ -26,6 +25,7 @@ import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.clean.presentation.chat.CourierChatActivity
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
+import com.mnasat.nashmi.courier.domain.CourierLogoutManger
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSound
@@ -52,7 +52,7 @@ class MyCustomNotificationHandler() : KoinComponent {
     private val profilePref by inject<ProfilePref>()
     private val auth by inject<ShgardiAuthenticate>()
     private val courierSignalRService: CourierSocket by inject()
-    private val logoutUtils by inject<LogoutUtils>()
+    private val logoutUtils by inject<CourierLogoutManger>()
     private val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
 
 
@@ -201,7 +201,7 @@ class MyCustomNotificationHandler() : KoinComponent {
         //silent notification
         if (remoteMessage.data["Action"] == "logout") {
             doHandlerToast(context, context.getString(R.string.signed_in_from_another_device))
-            logoutUtils.logOut()
+            logoutUtils.logout(context)
             return
         }
 
@@ -471,11 +471,6 @@ class MyCustomNotificationHandler() : KoinComponent {
 
         intent.putExtra(orderId, remoteMessage.data["orderId"])
         intent.putExtra("notificationType", remoteMessage.data["notificationType"])
-        if (remoteMessage.data["notificationType"] == NotificationType.CHAT_MESSAGE) {
-            FastSave.getInstance()
-                .saveString(NOTIFICATION_TYPE, remoteMessage.data["notificationType"])
-        }
-
 
         val pendingIntent: PendingIntent
         if (remoteMessage.data["notificationType"] == NotificationType.PAYMENT) {
