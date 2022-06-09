@@ -52,7 +52,6 @@ import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
-import com.mnasat.nashmi.courier.presentation.authentication.CompleteProfilePrefs
 import com.mnasat.nashmi.courier.presentation.authentication.CourierActivatedDialog
 import com.mnasat.nashmi.courier.presentation.authentication.updateprofile.UpdateProfileActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
@@ -137,7 +136,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     @RequiresApi(Build.VERSION_CODES.M)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        CompleteProfilePrefs.init(this)
 
         //unsuspended dialog
         val showUnsuspendedDialog = intent.getBooleanExtra(SHOW_UNSUSPENDED_DIALOG, false)
@@ -570,7 +568,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         }
     }
 
-    private fun dismissDialogs(){
+    private fun dismissDialogs() {
         unSuspendDialog?.dismiss()
         waitingForReviewDialog?.dismiss()
         activeDialog?.dismiss()
