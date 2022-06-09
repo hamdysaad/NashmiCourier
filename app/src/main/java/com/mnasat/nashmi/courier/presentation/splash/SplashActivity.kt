@@ -1,121 +1,183 @@
 package com.mnasat.nashmi.courier.presentation.splash
 
 import android.annotation.SuppressLint
-import android.app.AlertDialog
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
+import androidx.activity.viewModels
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import base.shgardi.basestructure.base.BaseActivity
-import base.shgardi.basestructure.base.FlavorType
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.presentation.authentication.AuthScreenName
-import com.mnasat.nashmi.courier.BuildConfig
+import base.shgardi.basestructure.presentation.dialogs.ForceUpdateDialog
+import base.shgardi.basestructure.presentation.dialogs.SimpleErrorWithRetryDialog
 import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivitySplashBinding
-import com.mnasat.nashmi.courier.presentation.authentication.suspension.CourierSuspensionActivity
 import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.CourierLoginAndSignupActivity
-import com.mnasat.nashmi.courier.presentation.forceupdate.ForceUpdateActivity
+import com.mnasat.nashmi.courier.presentation.authentication.suspension.CourierSuspensionActivity
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.utiles.isInternetConnected
 import com.mnasat.nashmi.courier.presentation.utiles.orderId
-import org.koin.androidx.viewmodel.ext.android.viewModel
+import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import timber.log.Timber
 
 @SuppressLint("CustomSplashScreen")
+@AndroidEntryPoint
 class SplashActivity : BaseActivity<ActivitySplashBinding>() {
 
-    private val viewModel: SplashActivityViewModel by viewModel()
+    private val viewModel: SplashViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
     }
 
+
+    override val layoutRes: Int
+        get() = R.layout.activity_splash
+
+    override fun initUI(savedInstanceState: Bundle?) {
+        binding.slogan = CommonPrefs.getSlogan()
+        getConfigThenPrepareApp()
+
+        observeUiState()
+        observeEvents()
+    }
+
+    private fun observeUiState() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.state.map { it.isLoading }.distinctUntilChanged().collectLatest {
+                    if (it) showDialogLoading()
+                    else hideDialogLoading()
+                }
+            }
+        }
+
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.state.collectLatest {
+                    if (it.isError) {
+                        showErrorRetryDialog(
+                            it.errorMessage ?: getString(it.errorResId)
+                        ) { checkUserSession() }
+                    }
+                }
+            }
+        }
+    }
+
+    private fun observeEvents() {
+        viewModel.event.observe(this) {
+            it.getContentIfNotHandled()?.let { event ->
+                when (event) {
+                    is SplashEvents.ShowNewUpdateDialog -> showVersionUpdateDialog(event.isForceUpdate)
+                    is SplashEvents.GoToLoginAndSignUpScreen -> logout()
+                    is SplashEvents.GoToMainScreen -> openHomeActivity()
+                    is SplashEvents.GoToCompleteProfileScreen -> openCompleteProfileActivity()
+                    is SplashEvents.GoToCreatePasswordScreen -> openCreatePasswordActivity()
+                    is SplashEvents.GoToUserSuspendedScreen -> openSuspendActivity(
+                        event.reason,
+                        event.isTempSuspension,
+                        event.time
+                    )
+                }
+            }
+        }
+    }
+
+    private fun showVersionUpdateDialog(isForceUpdate: Boolean) {
+        ForceUpdateDialog.showDialog(
+            this,
+            isForceUpdate,
+            { updateNow() },
+            { checkUserSession() }
+        )
+    }
+
+    private fun checkUserSession(){
+        viewModel.checkCourierSession()
+    }
+
+    private fun updateNow() {
+        try {
+            startActivity(
+                Intent(
+                    Intent.ACTION_VIEW,
+                    Uri.parse("market://details?id=$packageName")
+                )
+            )
+        } catch (ex: Exception) {
+            base.shgardi.basestructure.utils.openExternalBrowser(
+                this,
+                "https://play.google.com/store/apps/details?id=$packageName"
+            )
+        }
+    }
+
     private fun getConfigThenPrepareApp() {
+        if (isInternetConnected(this).not()) {
+            showErrorRetryDialog(getString(R.string.no_internet_connection)) {
+                getConfigThenPrepareApp()
+            }
+            return
+        }
         viewModel.getGeneralConfig().observe(this) {
             when (it.status) {
                 Status.LOADING -> {
+                    showDialogLoading()
                 }
-                else -> prepareApp()
+                Status.SUCCESS -> {
+                    hideDialogLoading()
+                    viewModel.start()
+                }
+                else -> showErrorRetryDialog(it.message ?: getString(R.string.anErrorOccured)) {
+                    getConfigThenPrepareApp()
+                }
             }
         }
     }
 
-    private fun prepareApp() {
-        viewModel.prepareApp(this).observe(this) {
-            when (it) {
-
-                is PrepareAppForceUpdate -> {
-                    openForceUpdateActivity(it)
-                }
-                is PrepareAppCompleteProfileAction -> {
-                    openCompleteProfileActivity(it)
-                }
-                is PrepareAppCreateOpenHomeAction -> {
-                    openHomeActivity(it)
-                }
-                is PrepareAppCreatePasswordAction -> {
-                    openCreatePasswordActivity(it)
-                }
-                is PrepareAppLogoutAction -> {
-                    logout(it)
-                }
-                is PrepareAppChangePassword -> {
-                    openResetPassword()
-                }
-                is PrepareAppSuspendAction -> {
-                    openSuspendActivity(it)
-                }
-                is PrepareAppErrorAction -> {
-
-                    val msg = if (isInternetConnected(this)) {
-                        it.message ?: getString(R.string.anErrorOccured)
-                    } else
-                        getString(R.string.no_internet_connection)
-
-                    AlertDialog.Builder(this)
-                        .setMessage(msg)
-                        .setPositiveButton(R.string.retry) { p0, p1 ->
-                            getConfigThenPrepareApp()
-                            p0.dismiss()
-                        }
-                        .setNegativeButton(R.string.close) { p0, p1 -> finish() }
-                        .create()
-                        .show()
-                }
-            }
-
-        }
+    private fun showErrorRetryDialog(message: String, onRetry: () -> Unit) {
+        SimpleErrorWithRetryDialog.show(
+            context = this,
+            message = message,
+            onRetry = onRetry,
+            onCanceled = {
+                finish()
+            })
     }
 
-    private fun openResetPassword() {
-        CourierLoginAndSignupActivity.start(this, AuthScreenName.ResetPassword)
-        finish()
-    }
-
-    private fun openSuspendActivity(action: PrepareAppSuspendAction) {
+    private fun openSuspendActivity(reason: String, isTemp: Boolean, time: Long) {
         CourierSuspensionActivity.start(
-            this,
-            action.reason,
-            action.isTempSuspension,
-            action.time,
-            true
+            context = this,
+            reason = reason,
+            isTemp = isTemp,
+            time = time,
+            loggedIn = true
         )
         finish()
     }
 
-    private fun logout(it: PrepareAppLogoutAction) {
+    private fun logout() {
         CourierLoginAndSignupActivity.start(this, AuthScreenName.VerifyAccount)
         finish()
     }
 
-    private fun openCreatePasswordActivity(it: PrepareAppCreatePasswordAction) {
+    private fun openCreatePasswordActivity() {
         CourierLoginAndSignupActivity.start(this, AuthScreenName.CreatePassword)
         finish()
     }
 
-    private fun openHomeActivity(it: PrepareAppCreateOpenHomeAction?) {
+    private fun openHomeActivity() {
         val id = intent?.getStringExtra(orderId)
         val notificationType = intent?.getStringExtra("notificationType")
         Timber.e("checkNotificaiton $notificationType $id")
@@ -126,26 +188,9 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
         finish()
     }
 
-    private fun openCompleteProfileActivity(it: PrepareAppCompleteProfileAction) {
+    private fun openCompleteProfileActivity() {
         CourierLoginAndSignupActivity.start(this, AuthScreenName.CreateProfile)
         finish()
     }
-
-    private fun openForceUpdateActivity(it: PrepareAppForceUpdate) {
-        if (BuildConfig.QA != FlavorType.PROD.value)
-            openHomeActivity(null)
-        else
-            startActivity(Intent(this@SplashActivity, ForceUpdateActivity::class.java))
-    }
-
-    override val layoutRes: Int
-        get() = R.layout.activity_splash
-
-    override fun initUI(savedInstanceState: Bundle?) {
-        binding.slogan = CommonPrefs.getSlogan()
-
-        getConfigThenPrepareApp()
-    }
-
 
 }
