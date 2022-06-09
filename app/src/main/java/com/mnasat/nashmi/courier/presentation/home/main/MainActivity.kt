@@ -118,6 +118,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
     private var startForResult: ActivityResultLauncher<Intent>? = null
 
+    private var unSuspendDialog: UnSuspendDialog? = null
     private var waitingForReviewDialog: CourierWaitingForReviewDialog? = null
     private fun waitingForReviewDialog(): CourierWaitingForReviewDialog {
         if (waitingForReviewDialog == null)
@@ -142,7 +143,10 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         val showUnsuspendedDialog = intent.getBooleanExtra(SHOW_UNSUSPENDED_DIALOG, false)
         when {
             showUnsuspendedDialog -> {
-                UnSuspendDialog(this).showDialog {}
+                unSuspendDialog = UnSuspendDialog(this)
+                unSuspendDialog?.showDialog {
+                    unSuspendDialog = null
+                }
             }
             profilePref.getUserInfo().isActivated == false -> {
                 waitingForReviewDialog().showDialog {
@@ -538,10 +542,10 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                 val isActivated = intent.getBooleanExtra("isActivated", false)
 
                 if (isActivated) {
-                    waitingForReviewDialog?.dismiss()
+                    dismissDialogs()
                     activeDialog().showDialog { activeDialog = null }
                 } else {
-                    activeDialog?.dismiss()
+                    dismissDialogs()
                     waitingForReviewDialog().showDialog { waitingForReviewDialog = null }
                 }
 
@@ -566,6 +570,11 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         }
     }
 
+    private fun dismissDialogs(){
+        unSuspendDialog?.dismiss()
+        waitingForReviewDialog?.dismiss()
+        activeDialog?.dismiss()
+    }
 
     override fun onPause() {
         super.onPause()
@@ -574,6 +583,8 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         registerBroadcastUpdateWallet(false)
 
         unregisterReceiver(runningOrderVM.refreshUnreadMessagesCountReceiver)
+
+        dismissDialogs()
 
         try {
             rateDialog = null
