@@ -10,6 +10,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import base.shgardi.basestructure.base.BaseActivity
+import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.presentation.authentication.AuthScreenName
 import base.shgardi.basestructure.presentation.dialogs.ForceUpdateDialog
@@ -20,6 +21,7 @@ import com.mnasat.nashmi.courier.databinding.ActivitySplashBinding
 import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.CourierLoginAndSignupActivity
 import com.mnasat.nashmi.courier.presentation.authentication.suspension.CourierSuspensionActivity
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
+import com.mnasat.nashmi.courier.presentation.utiles.LogoutUtils
 import com.mnasat.nashmi.courier.presentation.utiles.isInternetConnected
 import com.mnasat.nashmi.courier.presentation.utiles.orderId
 import dagger.hilt.android.AndroidEntryPoint
@@ -28,12 +30,19 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import javax.inject.Inject
 
 @SuppressLint("CustomSplashScreen")
 @AndroidEntryPoint
 class SplashActivity : BaseActivity<ActivitySplashBinding>() {
 
     private val viewModel: SplashViewModel by viewModels()
+
+    @Inject
+    lateinit var profilePref: ProfilePref
+
+    @Inject
+    lateinit var logoutUtils: LogoutUtils
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
@@ -103,7 +112,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
         )
     }
 
-    private fun checkUserSession(){
+    private fun checkUserSession() {
         viewModel.checkCourierSession()
     }
 
@@ -168,7 +177,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     }
 
     private fun logout() {
-        CourierLoginAndSignupActivity.start(this, AuthScreenName.VerifyAccount)
+        logoutUtils.logOut()
         finish()
     }
 
