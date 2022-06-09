@@ -87,6 +87,12 @@ class OrderPaymentInfo(
         } else ""
     }
 
+    fun getCurrencyCashFromCustomerVisibility() = cashFromCustomer != 0.0f
+
+    fun getCurrencyCashToStoreVisibility() = cashToStore != 0.0f
+
+    fun getCurrencyDeliveryFeesVisibility() = deliverFee != 0.0f
+
     fun getOrderPriceRange(context: Context): String {
         return when (estimatingOrderPrice) {
             PriceRanges.RangeA -> context.getString(R.string.less_than_100_sar)
