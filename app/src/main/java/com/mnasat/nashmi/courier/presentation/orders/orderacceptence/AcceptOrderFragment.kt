@@ -266,8 +266,6 @@ open class AcceptOrderFragment : BaseFragment() {
             estimated_cost_container_2
         )
 
-        payment_statues.visibility = View.GONE
-
         ////set order type info
         val orderTypeTheme = OrderTypeTheme(orderModel.orderType ?: OrderType.FOOD)
         tvOrderType.text = context?.getString(orderTypeTheme.stringText)
