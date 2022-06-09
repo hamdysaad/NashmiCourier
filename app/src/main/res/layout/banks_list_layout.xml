@@ -7,12 +7,15 @@
     android:layout_height="wrap_content"
     android:background="@drawable/search_bg">
 
-    <View
+    <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/view2"
-        android:layout_width="40dp"
-        android:layout_height="6dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
-        android:background="@drawable/view_bg"
+        android:text="@string/bank_name"
+        android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+        android:textColor="@color/black"
+        android:textStyle="bold"
         app:layout_constraintBottom_toTopOf="@+id/banksList"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"

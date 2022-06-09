@@ -21,6 +21,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.presentation.utiles.hideBankAccountNumber
 import com.mnasat.nashmi.courier.presentation.wallet.CourierWalletViewModel
+import com.mnasat.nashmi.courier.presentation.wallet.WalletActivity
 import kotlinx.android.synthetic.main.fragment_confirm_transaction.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
@@ -99,8 +100,8 @@ class ConfirmTransactionFragment :
     }
 
     private fun navigateToWallet() {
-        (activity as MainActivity).navController.popBackStack()
-        (activity as MainActivity).navController.navigate(R.id.walletFragment)
+        (activity as WalletActivity).navController.popBackStack()
+        (activity as WalletActivity).navController.navigate(R.id.walletFragment)
     }
 
     @SuppressLint("NewApi")
@@ -223,6 +224,7 @@ class ConfirmTransactionFragment :
     override fun onEndIconClick() {
         findNavController().popBackStack()
     }
+
     override fun initUI(savedInstanceState: Bundle?) {
         getPassedArgs()
         observeClaimResponse()
