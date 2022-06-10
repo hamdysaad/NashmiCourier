@@ -59,7 +59,7 @@
         tools:replace="android:allowBackup,android:label"
         tools:targetApi="n">
         <activity
-            android:name=".presentation.CourierSuspensionActivity"
+            android:name=".presentation.authentication.suspension.CourierSuspensionActivity"
             android:exported="false" />
         <activity
             android:name=".presentation.authentication.loginandsignup.CourierLoginAndSignupActivity"
@@ -253,15 +253,6 @@
             android:exported="true" />
         <activity
             android:name=".presentation.supportchat.SupportChatActivity"
-            android:exported="true" />
-        <activity
-            android:name=".presentation.authentications.ChangePasswordActivity"
-            android:exported="true" />
-        <activity
-            android:name=".presentation.authentications.forgetpassword.CourierForgetPasswordActivity"
-            android:exported="true" />
-        <activity
-            android:name=".presentation.authentications.forgetpassword.CourierVerifyForgetPassword"
             android:exported="true" />
 
         <activity
