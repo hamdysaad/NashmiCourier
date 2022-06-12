@@ -5,16 +5,13 @@ import android.app.Dialog
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
-import android.util.Log
 import android.view.ViewGroup
 import android.view.Window
 import android.widget.ImageView
 import android.widget.TextView
 import base.shgardi.basestructure.base.authentication.ProfilePref
-import com.appizona.yehiahd.fastsave.FastSave
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.extractDateFinal
-import com.mnasat.nashmi.courier.presentation.utiles.USER_IMAGE
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.presentation.utiles.setImage
 import org.koin.core.KoinComponent
@@ -78,15 +75,14 @@ class IdentityDialog : KoinComponent {
 
         }
 
-        //setImage(FastSave.getInstance().getString(USER_IMAGE, ""), ivProfileIdentity!!, activity)
-
-        Log.d("TestingImage", "dialog " + user.profilePicturePath)
-        Log.d("TestingImage", "dialog " + FastSave.getInstance().getString(USER_IMAGE, ""))
-       setImage(user.profilePictureUrl,  ivProfileIdentity!!, activity)
+        setImage(user.profilePictureUrl, ivProfileIdentity!!, activity)
 
 
         dialog?.window!!.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        dialog!!.window!!.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+        dialog!!.window!!.setLayout(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        )
         dialog?.show()
     }
 
