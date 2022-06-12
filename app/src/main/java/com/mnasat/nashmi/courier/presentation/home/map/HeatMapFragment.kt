@@ -42,7 +42,6 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
         addListeners()
         addObservers()
         addProgressBarContainerFragment()
-        initDetectCurrentLocation()
     }
 
     private fun initDetectCurrentLocation() {
@@ -85,14 +84,14 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
     }
 
     private fun initMap() {
-        val mapFragment =
-            childFragmentManager.findFragmentById(R.id.fragmentMapHomeFragment) as? ShgardiMapFragment
+        val mapFragment = childFragmentManager.findFragmentById(R.id.fragmentMapHomeFragment) as? ShgardiMapFragment
         mapFragment?.getMapAsync(object : ShgardiOnMapReadyCallback {
             override fun onMapReady(iMyMap: IShgardiMap) {
                 if (isAdded.not()) return
                 map = iMyMap
                 map?.uiSettingsIsRotateGesturesEnabled = false
                 map?.uiSettingsIsCompassEnabled(false)
+                initDetectCurrentLocation()
             }
         })
     }
@@ -102,8 +101,8 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
             location ?: return
             map?.animateCamera(
                 ShgardiLatLng(
-                    location?.latitude,
-                    location?.longitude
+                    location.latitude,
+                    location.longitude
                 ), 13f
             )
         } catch (e: Exception) {
@@ -182,9 +181,8 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
 
         vm.getHeatMapLiveData.observe(viewLifecycleOwner) { nearestHeatPoints ->
             when (nearestHeatPoints.status) {
-                LOADING -> {
-                }
-                //showDialogLoading()
+                LOADING -> {}
+
                 SUCCESS -> {
                     hideDialogLoading()
                     ordersPoints = nearestHeatPoints.data!!
@@ -195,6 +193,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
                     )
                     drawHeatMap(ordersPoints)
                 }
+
                 ERROR -> {
                     hideDialogLoading()
                     nearestHeatPoints.dataLayerError?.getMessage(context)?.let {
@@ -204,7 +203,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
                         )
                     }
                 }
-                EMPTY -> TODO()
+                EMPTY -> {}
             }
         }
 
@@ -214,7 +213,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
 
     }
 
-    private fun isHitMapEmpty(): Boolean = vm.addedToHeatMapLiveData.value?.isEmpty() == true
+    private fun isHitMapEmpty(): Boolean = vm.addedToHeatMapLiveData.value.isNullOrEmpty()
 
     private fun addPointToHeatMap(heatMapPoint: Map<String?, ShgardiLatLng>?) {
         heatMapPoint?.map {
