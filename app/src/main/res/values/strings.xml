@@ -171,7 +171,7 @@
     <string name="bank_name">Bank name</string>
     <string name="bank_name_">Bank name</string>
     <string name="acc_no">Acc no.</string>
-    <string name="account_no">account num.</string>
+    <string name="account_no">account num</string>
     <string name="iban">IBAN</string>
     <string name="min_10">Minimum characters must be 10</string>
     <string name="bank_name_not_empty">Please select bank name</string>
@@ -480,7 +480,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="update_document_rejected">your updated Document is rejected  please insert the right information</string>
     <string name="update_document_approved">"your uploaded document has been reviewed. successfully approved "</string>
     <string name="current">Current</string>
-    <string name="select_bank">Select Bank</string>
+    <string name="select_bank">Select Bank name</string>
     <string name="select_bank_currency">Select Currency</string>
     <string name="pharmacy">Pharmacy</string>
     <string name="service">Service</string>
@@ -611,10 +611,12 @@ Ask the customer to confirm receiving the order</string>
     <string name="enter_phone_number">Enter your phone number</string>
     <string name="withdrawal_amount_">Withdraw amount </string>
     <string name="withdrawal_fee"> Transaction fee %1$s  </string>
-    <string name="congratulations">Congratulation</string>
+    <string name="congratulationss">Congratulation</string>
     <string name="text_activated">Your account is working normally now, Thank you for using Shgardi App</string>
     <string name="rs">RS</string>
     <string name="delivery_tips">Delivery Tips</string>
     <string name="tips_dialog_hint">The order includes tips for you</string>
+    <string name="add_bank_account">Add bank account</string>
+    <string name="add_account_no">Account num</string>
 </resources>
 

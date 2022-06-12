@@ -14,10 +14,9 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentSelectAccountBinding
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.entity.BankAccountModel
 import com.mnasat.nashmi.courier.presentation.addbankaccount.BankAccountViewModel
-import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.adapters.BankingAccountsPagedAdapter
 import com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.listener.SelectBankAccountListeners
-import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
+import com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.uiState.SelectBankAccountUiState
 import com.mnasat.nashmi.courier.presentation.utiles.SELECT_BANK_ACCOUNT_WITH_DRAW
 import com.mnasat.nashmi.courier.presentation.utiles.setAppViewDirection
 import com.mnasat.nashmi.courier.presentation.utiles.showErrorToast
@@ -33,6 +32,7 @@ class SelectAccountsFragment : BackToolbarFragment<FragmentSelectAccountBinding>
     private lateinit var primaryBankItem: BankAccountModel
 
     private fun observeGetBankAccounts() {
+
         bankAccountsAdapter.addLoadStateListener { loadState ->
             if (loadState.refresh is LoadState.Loading && !isDetached) {
                 binding.contentLoading.shimmerFrameLayout.visibility = View.VISIBLE
@@ -94,7 +94,6 @@ class SelectAccountsFragment : BackToolbarFragment<FragmentSelectAccountBinding>
                 }
             }
         }
-
     }
 
 
@@ -114,14 +113,17 @@ class SelectAccountsFragment : BackToolbarFragment<FragmentSelectAccountBinding>
     }
 
 
-    override fun observePrimary(primaryBankItem: BankAccountModel) {
+    override fun observePrimary(
+        primaryBankItem: BankAccountModel,
+        selectedPosition: Int
+    ) {
         this.primaryBankItem = primaryBankItem
+        bankAccountsAdapter.lastPosition = selectedPosition
     }
 
     override fun openWithDraw() {
         if (this::primaryBankItem.isInitialized && primaryBankItem.isPrimary) {
             val bundle = bundleOf("chosenBank" to primaryBankItem)
-
             (activity as WalletActivity).navController.navigate(
                 R.id.confirmTransactionFragment,
                 bundle
@@ -130,9 +132,25 @@ class SelectAccountsFragment : BackToolbarFragment<FragmentSelectAccountBinding>
 
     }
 
-    override fun setBankAccountPrimary(bankId: String) {
-        bankAccountViewModel.setPrimaryBankAccount(bankId)
+    override fun setBankAccountPrimary(
+        primaryBankItem: SelectBankAccountUiState,
+        selectedPosition: Int
+    ) {
+        lifecycleScope.launchWhenResumed {
+            val data = bankAccountsAdapter.snapshot().items as MutableList
+            // update last selected item
+            val lastSelectedItem =
+                bankAccountsAdapter.snapshot()[bankAccountsAdapter.lastPosition]
+            lastSelectedItem?.state()?.isPrimary = false
+            data[bankAccountsAdapter.lastPosition] = lastSelectedItem!!
+
+            data[selectedPosition] = primaryBankItem
+            bankAccountsAdapter.submitData(PagingData.empty())
+            bankAccountsAdapter.submitData(PagingData.from(data))
+            bankAccountsAdapter.refresh()
+        }
     }
+
 
     override val title: String
         get() = getString(R.string.balance_transfer)

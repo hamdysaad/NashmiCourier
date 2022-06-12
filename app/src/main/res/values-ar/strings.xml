@@ -511,7 +511,7 @@
     <string name="document_pending">قيد المراجعة</string>
     <string name="update_document_approved">تمت مراجعه بياناتك تمت الموافقه بنجاح</string>
     <string name="current">" الوثيقه الحاليه"</string>
-    <string name="select_bank">اختر البنك</string>
+    <string name="select_bank">اختر اسم البنك</string>
     <string name="select_bank_currency">"اختر العملة "</string>
     <string name="pharmacy">صيدلية</string>
     <string name="service">خدمة</string>
@@ -629,13 +629,13 @@
     <string name="availability_percentage">نسبة التواجد متاح</string>
     <string name="orders">الطلبات</string>
     <string name="cant_get_location">لا يمكن الحصول على موقعك ، يرجى تفعيل موقعك</string>
-    <string name="congratulations">تهانينا</string>
     <string name="text_activated">حسابك يعمل بشكل طبيعي الآن ، شكرا لاستخدامك تطبيق شقردي</string>
     <string name="km" translatable="false">كم</string>
     <string name="rs">رس</string>
     <string name="delivery_tips">اكرامية التوصيل</string>
     <string name="tips_dialog_hint">الطلب به إكرامية لك</string>
     <string name="primary_account">رئيسي</string>
+    <string name="congratulationss">تهانينا</string>
     <string name="balance_transfer">تحويل الرصيد </string>
     <string name="withdraw_balance">المبلغ المتاح للسحب </string>
     <string name="withdrawal_amount_"> مبلغ السحب </string>
@@ -644,6 +644,8 @@
     <string name="STC_pay">STC Pay</string>
     <string name="withdrawal_via">السحب من خلال </string>
     <string name="withdrawal_fee"> عمولة السحب  %1$ </string>
+    <string name="add_bank_account">إضافه حساب بنكي</string>
+    <string name="add_account_no">رقم الحساب</string>
 
 
 </resources>

@@ -6,10 +6,6 @@
     <data>
 
         <variable
-            name="eventListener"
-            type="com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.listener.SelectBankAccountListeners" />
-
-        <variable
             name="uiState"
             type="com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.uiState.SelectBankAccountUiState" />
     </data>
@@ -35,7 +31,7 @@
                 android:layout_marginStart="@dimen/_8sdp"
                 android:buttonTint="@color/colorPrimary"
                 android:checked="@{uiState.item.primary}"
-                android:onClick="@{()-> eventListener.setBankAccountPrimary(uiState.item.id)}"
+                android:onClick="@{()-> uiState.selectPrimaryAccount()}"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />

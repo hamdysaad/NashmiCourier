@@ -11,6 +11,7 @@ import com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.listener.B
 
 class BankAccountsUiState(val item: BankAccountModel) : MainBankAccountUiState {
     override fun getLayoutRes(): Int = R.layout.item_bank_accounts
+    lateinit var bankAccountsListeners: BankAccountsListeners
 
     override
     fun bind(
@@ -22,11 +23,11 @@ class BankAccountsUiState(val item: BankAccountModel) : MainBankAccountUiState {
         item ?: return
         val binding = DataBindingUtil.bind<ItemBankAccountsBinding>(item)
         binding?.uiState = this
-        binding?.eventListener = bankAccountsListeners as BankAccountsListeners?
+        this.bankAccountsListeners = bankAccountsListeners as BankAccountsListeners
     }
 
     override fun getId(): String = item.id
-
+    override fun state(): BankAccountModel = item
     fun primaryVisibility(): Int = if (item.isPrimary) View.VISIBLE else View.INVISIBLE
     fun deleteVisibility(): Int = if (item.isPrimary) View.INVISIBLE else View.VISIBLE
     fun updateBankLogo(): String {
@@ -37,4 +38,11 @@ class BankAccountsUiState(val item: BankAccountModel) : MainBankAccountUiState {
         context.getString(R.string.account_no).plus(" ").plus("......")
             .plus(item.number?.takeLast(4))
 
+    fun selectPrimaryAccount() {
+        bankAccountsListeners.setBankAccountPrimary(item)
+    }
+
+    fun deleteBankAccount() {
+        bankAccountsListeners.deleteBankAccount(item.id)
+    }
 }
