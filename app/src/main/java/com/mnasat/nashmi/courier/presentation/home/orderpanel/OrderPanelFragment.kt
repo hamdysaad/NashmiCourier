@@ -14,6 +14,7 @@ import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
+import base.shgardi.basestructure.presentation.authentication.completeprofile.courier.waitforreviewdialog.CourierWaitingForReviewDialog
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentOrderPanelBinding
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
@@ -27,7 +28,6 @@ import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.HIGHEST_PRICE
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.NEARBY
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
-import com.mnasat.nashmi.courier.presentation.waitforreview.WaitingForReviewDialogWrapper
 import com.mnasat.nashmi.courier.ui.multiple.other.setActiveAndDimmedViewBackgroundDrawable
 import kotlinx.android.synthetic.main.fragment_order_panel.*
 import kotlinx.coroutines.Job
@@ -103,7 +103,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
         binding.toggleSwitch.setOnToggledListener { _, isOn ->
             if (profilePref.getUserInfo().isActivated == false) {
-                WaitingForReviewDialogWrapper.showDialog(requireActivity())
+                CourierWaitingForReviewDialog(requireContext()).showDialog {  }
                 lifecycleScope.launch {
                     delay(1000)
                     binding.toggleSwitch.isOn = false

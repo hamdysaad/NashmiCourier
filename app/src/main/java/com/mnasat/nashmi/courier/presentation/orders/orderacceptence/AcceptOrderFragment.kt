@@ -222,7 +222,7 @@ open class AcceptOrderFragment : BaseFragment() {
 
     private fun displayReceivedOrder(orderModel: OrderModel?) {
         sheetBehavior = BottomSheetBehavior.from(orderItemsContainer)
-        sheetBehavior?.isDraggable = false
+        sheetBehavior?.isDraggable = true
         setUIData(orderModel)
     }
 
@@ -382,6 +382,7 @@ open class AcceptOrderFragment : BaseFragment() {
             )
             rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter
             extraStoreContainerHome.visibility = View.VISIBLE
+            rvExtraStoreItems.visibility = View.VISIBLE
         }
     }
 
