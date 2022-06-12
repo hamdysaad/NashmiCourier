@@ -34,8 +34,8 @@ class BankAccountUseCase(val bankAccountRepository: BankAccountRepository) {
                         val result = bankAccountRepository.getBankAccount(PageIndex, PageSize)
                         val items = mutableListOf<MainBankAccountUiState>()
                         val data = result.data
+                        nextPage = data?.size != 0
                         if (data?.size == 0 && PageIndex == 1) {
-                            nextPage=false
                             items.add(EmptyBankAccounts())
                         } else {
                             if (type == BANK_ACCOUNTS)

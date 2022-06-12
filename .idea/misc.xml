@@ -80,6 +80,7 @@
         <entry key="app/src/main/res/drawable/iv_info.xml" value="0.1845" />
         <entry key="app/src/main/res/drawable/iv_info_gray.xml" value="0.1845" />
         <entry key="app/src/main/res/drawable/menu_support.xml" value="0.1" />
+        <entry key="app/src/main/res/drawable/open_bank_account_online.xml" value="0.1" />
         <entry key="app/src/main/res/drawable/order_process_orange_header.xml" value="0.35333333333333333" />
         <entry key="app/src/main/res/drawable/order_process_yellow_10.xml" value="0.35333333333333333" />
         <entry key="app/src/main/res/drawable/placeholder_order_image.xml" value="0.35333333333333333" />

@@ -511,7 +511,7 @@
     <string name="document_pending">قيد المراجعة</string>
     <string name="update_document_approved">تمت مراجعه بياناتك تمت الموافقه بنجاح</string>
     <string name="current">" الوثيقه الحاليه"</string>
-    <string name="select_bank">اختر البنك</string>
+    <string name="select_bank">اختر اسم البنك</string>
     <string name="select_bank_currency">"اختر العملة "</string>
     <string name="pharmacy">صيدلية</string>
     <string name="service">خدمة</string>

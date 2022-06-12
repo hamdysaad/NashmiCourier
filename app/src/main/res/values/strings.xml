@@ -480,7 +480,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="update_document_rejected">your updated Document is rejected  please insert the right information</string>
     <string name="update_document_approved">"your uploaded document has been reviewed. successfully approved "</string>
     <string name="current">Current</string>
-    <string name="select_bank">Select Bank</string>
+    <string name="select_bank">Select Bank name</string>
     <string name="select_bank_currency">Select Currency</string>
     <string name="pharmacy">Pharmacy</string>
     <string name="service">Service</string>

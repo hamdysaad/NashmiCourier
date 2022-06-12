@@ -172,7 +172,7 @@
                 android:layout_height="wrap_content"
                 android:ems="10"
                 android:hint="XXXX XXXX XXXX XXXX"
-                android:inputType="text"
+                android:inputType="number"
                 android:textAppearance="@style/TextAppearance.AppCompat.Small"
                 android:textColor="@color/black" />
         </com.google.android.material.textfield.TextInputLayout>
