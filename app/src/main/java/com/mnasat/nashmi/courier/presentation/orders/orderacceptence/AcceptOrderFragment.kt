@@ -25,7 +25,7 @@ import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
 import com.mnasat.nashmi.courier.gone
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSound
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
-import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
+import com.mnasat.nashmi.courier.presentation.dialog.DialogTipsHint
 import com.mnasat.nashmi.courier.presentation.disableacceptorder.DisallowedToAcceptOrderDialog
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.*
@@ -39,7 +39,7 @@ import com.mnasat.nashmi.courier.presentation.wallet.chargewallet.CourierChargeW
 import kotlinx.android.synthetic.main.accept_order_details.*
 import kotlinx.android.synthetic.main.fragment_accept_order.*
 import kotlinx.android.synthetic.main.new_order_payment_info.*
-import kotlinx.android.synthetic.main.order_payment_info.*
+import kotlinx.android.synthetic.main.new_order_payment_info.view.*
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
@@ -83,6 +83,11 @@ open class AcceptOrderFragment : BaseFragment() {
                 dismissOrderView()
             }
         }
+
+        order_payment_info_container.diamondContainer.setOnClickListener {
+            DialogTipsHint().showDialog(requireActivity())
+        }
+
 
     }
 

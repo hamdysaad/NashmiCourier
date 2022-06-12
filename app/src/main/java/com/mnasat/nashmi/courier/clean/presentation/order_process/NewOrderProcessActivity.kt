@@ -26,16 +26,19 @@ import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.changedriverstatus.ChangeDriverStatusCustomDialog
+import com.mnasat.nashmi.courier.presentation.dialog.DialogTipsHint
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.rate.rateuser.RateUserActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import kotlinx.android.synthetic.main.activity_final_order_process.*
 import kotlinx.android.synthetic.main.fragment_accept_order.*
+import kotlinx.android.synthetic.main.fragment_settings.view.*
 import kotlinx.android.synthetic.main.new_order_payment_info.*
+import kotlinx.android.synthetic.main.new_order_payment_info.view.*
 import kotlinx.coroutines.flow.collectLatest
-import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 
@@ -60,6 +63,13 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         initVars()
         observeOrderDetails()
         collectChannelEvents()
+        initListeners()
+    }
+
+    private fun initListeners() {
+        include_final_activity_layout.diamondContainer.setOnClickListener {
+            DialogTipsHint().showDialog(this)
+        }
     }
 
     override fun onRestart() {

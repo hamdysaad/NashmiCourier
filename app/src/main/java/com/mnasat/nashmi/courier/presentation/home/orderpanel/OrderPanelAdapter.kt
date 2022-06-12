@@ -15,11 +15,16 @@ import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
 import com.mnasat.nashmi.courier.gone
 import com.mnasat.nashmi.courier.presentation.base.AppBaseRVAdapter
 import com.mnasat.nashmi.courier.presentation.base.BaseRVAdapter
+import com.mnasat.nashmi.courier.presentation.dialog.DialogTipsHint
 import com.mnasat.nashmi.courier.presentation.home.map.LocationDeterminedLaterDialog
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.utiles.loadImage
+import kotlinx.android.synthetic.main.fragment_settings.view.*
 import kotlinx.android.synthetic.main.item_queue_order.view.*
+import kotlinx.android.synthetic.main.item_queue_order.view.order_payment_info_container
+import kotlinx.android.synthetic.main.item_queue_order.view.tvOrderType
+import kotlinx.android.synthetic.main.item_running_oder.view.*
 import kotlinx.android.synthetic.main.new_order_payment_info.*
 import kotlinx.android.synthetic.main.new_order_payment_info.view.*
 import kotlinx.android.synthetic.main.order_payment_info.view.*
@@ -102,6 +107,11 @@ class OrderPanelAdapter(
             ll_integration_determined_later.setOnClickListener {
                 LocationDeterminedLaterDialog(mContext).showDialog(mContext.getString(R.string.location_determined_later_merchant))
             }
+
+            order_payment_info_container.diamondContainer.setOnClickListener {
+                DialogTipsHint().showDialog(context)
+            }
+
 
             currentLatLng?.let {
                 //ADD DISTANCE FROM COURIER TO STORE

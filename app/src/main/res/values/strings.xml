@@ -604,5 +604,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="congratulations">Congratulation</string>
     <string name="text_activated">Your account is working normally now, Thank you for using Shgardi App</string>
     <string name="rs">RS</string>
+    <string name="delivery_tips">Delivery Tips</string>
+    <string name="tips_dialog_hint">The order includes tips for you</string>
 </resources>
 

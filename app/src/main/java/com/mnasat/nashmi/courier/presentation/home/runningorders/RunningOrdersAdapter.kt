@@ -16,13 +16,16 @@ import base.shgardi.basestructure.image_url.imageIdentityURL
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.databinding.DialogTipsHintBinding
 import com.mnasat.nashmi.courier.databinding.ItemRunningOderBinding
 import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
 import com.mnasat.nashmi.courier.presentation.customerProfile.CustomerProfileActivity
+import com.mnasat.nashmi.courier.presentation.dialog.DialogTipsHint
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.shuhart.stepview.StepView
+import kotlinx.android.synthetic.main.fragment_settings.view.*
 import kotlinx.android.synthetic.main.item_running_oder.view.*
 import kotlinx.android.synthetic.main.new_order_payment_info.*
 import kotlinx.android.synthetic.main.new_order_payment_info.view.*
@@ -144,6 +147,10 @@ class RunningOrdersAdapter(
             }
             tvUserProfile.setOnClickListener {
                 CustomerProfileActivity.start(context, getItem(position).id ?: "0")
+            }
+
+            order_payment_info_container.diamondContainer.setOnClickListener {
+                DialogTipsHint().showDialog(context)
             }
         }
 

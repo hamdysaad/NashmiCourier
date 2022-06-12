@@ -633,6 +633,7 @@
     <string name="text_activated">حسابك يعمل بشكل طبيعي الآن ، شكرا لاستخدامك تطبيق شقردي</string>
     <string name="km" translatable="false">كم</string>
     <string name="rs">رس</string>
-
+    <string name="delivery_tips">اكرامية التوصيل</string>
+    <string name="tips_dialog_hint">الطلب به إكرامية لك</string>
 
 </resources>
