@@ -16,8 +16,6 @@ import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class CourierSuspensionActivity : TempSuspendedActivity() {
-    private val profilePref by inject<ProfilePref>()
-    private val settingViewModel: SettingViewModel by viewModel()
 
     private val logoutManger by inject<CourierLogoutManger>()
 
