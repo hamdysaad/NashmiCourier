@@ -18,10 +18,6 @@ import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.getNotificationType
 import base.shgardi.basestructure.huawei.push_notification.ShgardiRemoteMessages
 import base.shgardi.basestructure.intercom.handlePush
-import base.shgardi.basestructure.presentation.suspention.TempSuspendedActivity.Companion.IS_LOGGED_IN
-import base.shgardi.basestructure.presentation.suspention.TempSuspendedActivity.Companion.IS_TEMP_SUSPENDED
-import base.shgardi.basestructure.presentation.suspention.TempSuspendedActivity.Companion.SUSPENDED_REASON
-import base.shgardi.basestructure.presentation.suspention.TempSuspendedActivity.Companion.SUSPENDED_TIME
 import com.appizona.yehiahd.fastsave.FastSave
 import com.google.gson.Gson
 import com.google.gson.JsonObject
@@ -30,11 +26,11 @@ import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.clean.presentation.chat.CourierChatActivity
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
-import com.mnasat.nashmi.courier.presentation.CourierSuspensionActivity
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSound
 import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.CourierLoginAndSignupActivity
+import com.mnasat.nashmi.courier.presentation.authentication.suspension.CourierSuspensionActivity
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.FloatingButtonObserver
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
@@ -251,10 +247,16 @@ class MyCustomNotificationHandler() : KoinComponent {
                         val isTemp = suspend.isTempSuspenden
                         val reason = suspend.reason
                         val time = suspend.suspendedTill
-                        CourierSuspensionActivity.start(context,reason,isTemp,time,auth.isLoggedIn())
+                        CourierSuspensionActivity.start(
+                            context,
+                            reason,
+                            isTemp,
+                            time,
+                            auth.isLoggedIn()
+                        )
                     } else {
                         if (auth.isLoggedIn()) {
-                            MainActivity.start(context,true)
+                            MainActivity.start(context, showUnsuspendedDialog = true)
                         } else {
                             CourierLoginAndSignupActivity.start(NashmiApplication.context)
                         }
@@ -358,7 +360,6 @@ class MyCustomNotificationHandler() : KoinComponent {
 
             profilePref.setUserInfo(profilePref.getUserInfo().apply {
                 this.isActivated = isActivated
-                Timber.e("TestingIsActivated fcm ${remoteMessage.data["isActivated"]?.toBoolean()}")
             })
 
             LocalBroadcastManager.getInstance(context)

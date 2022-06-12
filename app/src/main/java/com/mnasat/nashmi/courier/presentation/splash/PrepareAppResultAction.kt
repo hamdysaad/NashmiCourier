@@ -15,7 +15,6 @@ data class PrepareAppSuspendAction(
     val time: Long = 0,
     val reason: String = ""
 ) : PrepareAppResultAction()
-
 object PrepareAppCreatePasswordAction : PrepareAppResultAction()
 object PrepareAppCreateOpenHomeAction : PrepareAppResultAction()
 object PrepareAppLoadingAction : PrepareAppResultAction()

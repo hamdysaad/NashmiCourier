@@ -203,15 +203,11 @@ class OrderDetailsViewModel(
     }
 
     private fun mergeAdditionsWithOptions(itemsModel: ItemDetailsModel?): List<ItemModel>? {
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            Stream.concat(itemsModel?.additions?.stream(), itemsModel?.options?.stream())
-                .collect(Collectors.toList())
-        } else {
-            val finalList = mutableListOf<ItemModel>()
-            itemsModel?.additions?.let { finalList.addAll(it) }
-            itemsModel?.options?.let { finalList.addAll(it) }
-            finalList
-        }
+        val finalList = mutableListOf<ItemModel>()
+        itemsModel?.additions?.let { finalList.addAll(it) }
+        itemsModel?.options?.let { finalList.addAll(it) }
+        return finalList
+
     }
 
 }
