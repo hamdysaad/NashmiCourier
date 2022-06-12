@@ -40,7 +40,7 @@ class CourierLoginAndSignupActivity : LoginAndSignupActivity() {
             putExtra(SUSPENDED_REASON, reason)
             putExtra(IS_TEMP_SUSPENDED, tempSuspended)
             putExtra(SUSPENDED_TIME, time)
-            putExtra(IS_LOGGED_IN, loggedIn)
+            putExtra(IS_LOGGED_IN, false)
         })
     }
 
