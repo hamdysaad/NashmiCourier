@@ -121,7 +121,7 @@ class BankAccountsFragment : BackToolbarFragment<FragmentBankAccountsBinding>(),
     override fun setBankAccountPrimary(
         primaryBankItem: BankAccountModel
     ) {
-        bankAccountViewModel.setPrimaryBankAccount(primaryBankItem.bankId)
+        bankAccountViewModel.setPrimaryBankAccount(primaryBankItem.id)
     }
 
     override fun deleteBankAccount(bankId: String) {

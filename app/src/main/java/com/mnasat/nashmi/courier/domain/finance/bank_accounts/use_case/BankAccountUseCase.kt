@@ -47,6 +47,8 @@ class BankAccountUseCase(val bankAccountRepository: BankAccountRepository) {
                                     items.add(SelectBankAccountUiState(item))
                                 }
                         }
+                        items.sortBy { it.state()?.isPrimary }
+                        items.reverse()
                         return items
                     }
 

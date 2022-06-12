@@ -2,21 +2,18 @@ package com.mnasat.nashmi.courier.presentation.authentication.suspension
 
 import android.content.Context
 import android.content.Intent
-import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.presentation.authentication.suspention.TempSuspendedActivity
-import com.google.firebase.auth.FirebaseAuth
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
-import com.mnasat.nashmi.courier.presentation.authentication.CompleteProfilePrefs
-import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.CourierLoginAndSignupActivity
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
+import com.mnasat.nashmi.courier.presentation.utiles.LogoutUtils
 import io.intercom.android.sdk.Intercom
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class CourierSuspensionActivity : TempSuspendedActivity() {
-    private val profilePref by inject<ProfilePref>()
+    private val logoutUtils by inject<LogoutUtils>()
     private val settingViewModel: SettingViewModel by viewModel()
 
     override fun onContactBtnClicked() {
@@ -50,10 +47,7 @@ class CourierSuspensionActivity : TempSuspendedActivity() {
 
                 else -> {
                     hideDialogLoading()
-                    FirebaseAuth.getInstance().signOut()
-                    profilePref.clear()
-                    CompleteProfilePrefs.clear()
-                    CourierLoginAndSignupActivity.start(this)
+                    logoutUtils.logOut()
                     finish()
                 }
 

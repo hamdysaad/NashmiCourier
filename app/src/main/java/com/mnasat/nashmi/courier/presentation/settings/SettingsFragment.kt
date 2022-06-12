@@ -5,23 +5,18 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
-import androidx.lifecycle.observe
-import androidx.core.view.isVisible
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.Timber
 import base.shgardi.basestructure.utils.ToastUtils
 import com.google.android.material.bottomsheet.BottomSheetDialog
-import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.jakewharton.rxbinding.view.RxView
 import com.mnasat.nashmi.courier.AppStoreUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentSettingsBinding
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
-import com.mnasat.nashmi.courier.presentation.authentication.CompleteProfilePrefs
-import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.CourierLoginAndSignupActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment
 import com.mnasat.nashmi.courier.presentation.changelanguage.ChangeLanguageDialog
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
@@ -40,14 +35,15 @@ import java.util.*
 class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
 
     private val profilePref by inject<ProfilePref>()
+    private val logoutUtils by inject<LogoutUtils>()
     private val runningOrderViewModel: RunningOrderViewModel by viewModel()
     private val changeLanguageDialog = ChangeLanguageDialog()
     private var remoteConfig: FirebaseRemoteConfig? = null
-    private  val settingViewModel : SettingViewModel  by viewModel()
+    private val settingViewModel: SettingViewModel by viewModel()
     private lateinit var rootView: View
     private var driverAbout: String? = null
-    lateinit var dialog : BottomSheetDialog
-     val logoutDialog = LogoutDialog()
+    lateinit var dialog: BottomSheetDialog
+    val logoutDialog = LogoutDialog()
 
 
     override val layoutRes: Int
@@ -58,7 +54,7 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
         super.onViewCreated(view, savedInstanceState)
         root.layoutDirection = setAppViewDirection()
         parseRemoteConfigStaticUrls()
-        logoutDialog.initialize(requireActivity(),object : LogoutDialog.LogoutDialogListener {
+        logoutDialog.initialize(requireActivity(), object : LogoutDialog.LogoutDialogListener {
             override fun onLogout() {
                 logout()
             }
@@ -107,8 +103,8 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
         RxView.clicks(shareContainer).subscribe {
             if (!checkInternet(requireContext()))
                 return@subscribe
-            if(isAdded)
-            AppStoreUtils.handleShareApp(requireActivity())
+            if (isAdded)
+                AppStoreUtils.handleShareApp(requireActivity())
         }
 
         RxView.clicks(questionsAndAnswersContainer).subscribe {
@@ -163,7 +159,11 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
                     restartApp(requireActivity())
                 }
                 Status.ERROR -> {
-                    doToast(requireContext(), context?.getText(R.string.anErrorOccured).toString(), Toast.LENGTH_SHORT)
+                    doToast(
+                        requireContext(),
+                        context?.getText(R.string.anErrorOccured).toString(),
+                        Toast.LENGTH_SHORT
+                    )
                 }
                 else -> {
                     // TODO: 6/23/2021  add loading
@@ -179,7 +179,7 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
         runningOrderViewModel.runningOrdersLiveData.observe(viewLifecycleOwner) {
             hideDialogLoading()
             it ?: return@observe
-            if(it.status != Status.LOADING)
+            if (it.status != Status.LOADING)
                 runningOrderViewModel.runningOrdersLiveData.value = null
             when (it.status) {
                 Status.LOADING -> showDialogLoading()
@@ -211,12 +211,9 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
                 Status.LOADING -> showDialogLoading()
 
                 else -> activity?.let { it1 ->
-                        hideDialogLoading()
-                        FirebaseAuth.getInstance().signOut()
-                        profilePref.clear()
-                        CompleteProfilePrefs.clear()
-                        CourierLoginAndSignupActivity.start(requireContext())
-                        activity?.finish()
+                    hideDialogLoading()
+                    logoutUtils.logOut()
+                    activity?.finish()
                 }
             }
         }
