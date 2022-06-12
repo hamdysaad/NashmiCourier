@@ -18,10 +18,10 @@ import base.shgardi.basestructure.presentation.dialogs.SimpleErrorWithRetryDialo
 import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivitySplashBinding
+import com.mnasat.nashmi.courier.domain.CourierLogoutManger
 import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.CourierLoginAndSignupActivity
 import com.mnasat.nashmi.courier.presentation.authentication.suspension.CourierSuspensionActivity
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
-import com.mnasat.nashmi.courier.presentation.utiles.LogoutUtils
 import com.mnasat.nashmi.courier.presentation.utiles.isInternetConnected
 import com.mnasat.nashmi.courier.presentation.utiles.orderId
 import dagger.hilt.android.AndroidEntryPoint
@@ -42,7 +42,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     lateinit var profilePref: ProfilePref
 
     @Inject
-    lateinit var logoutUtils: LogoutUtils
+    lateinit var logoutManger: CourierLogoutManger
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
@@ -177,7 +177,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     }
 
     private fun logout() {
-        logoutUtils.logOut()
+        logoutManger.logout(this)
         finish()
     }
 
