@@ -78,11 +78,6 @@
         android:label="@string/STC"
         tools:layout="@layout/fragment_stc_transfer" />
 
-    <fragment
-        android:id="@+id/confirmTransactionFragment"
-        android:name="com.mnasat.nashmi.courier.presentation.wallettransactions.ConfirmTransactionFragment"
-        android:label="@string/confirm_withdrawal"
-        tools:layout="@layout/fragment_confirm_transaction" />
 
 
     <fragment
