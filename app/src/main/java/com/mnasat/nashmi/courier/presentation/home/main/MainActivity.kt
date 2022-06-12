@@ -568,7 +568,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         }
     }
 
-    private fun dismissDialogs(){
+    private fun dismissDialogs() {
         unSuspendDialog?.dismiss()
         waitingForReviewDialog?.dismiss()
         activeDialog?.dismiss()

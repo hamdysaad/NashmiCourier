@@ -2,18 +2,12 @@ package com.mnasat.nashmi.courier.presentation.authentication.suspension
 
 import android.content.Context
 import android.content.Intent
-import base.shgardi.basestructure.base.authentication.ProfilePref
-import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.presentation.authentication.suspention.TempSuspendedActivity
-import com.google.firebase.auth.FirebaseAuth
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.domain.CourierLogoutManger
-import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.CourierLoginAndSignupActivity
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
-import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import io.intercom.android.sdk.Intercom
 import org.koin.android.ext.android.inject
-import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class CourierSuspensionActivity : TempSuspendedActivity() {
 
