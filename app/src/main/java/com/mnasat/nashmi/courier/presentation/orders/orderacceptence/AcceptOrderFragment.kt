@@ -25,7 +25,7 @@ import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
 import com.mnasat.nashmi.courier.gone
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSound
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
-import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
+import com.mnasat.nashmi.courier.presentation.dialog.DialogTipsHint
 import com.mnasat.nashmi.courier.presentation.disableacceptorder.DisallowedToAcceptOrderDialog
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.*
@@ -38,7 +38,8 @@ import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.wallet.chargewallet.CourierChargeWalletActivity
 import kotlinx.android.synthetic.main.accept_order_details.*
 import kotlinx.android.synthetic.main.fragment_accept_order.*
-import kotlinx.android.synthetic.main.order_payment_info.*
+import kotlinx.android.synthetic.main.new_order_payment_info.*
+import kotlinx.android.synthetic.main.new_order_payment_info.view.*
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
@@ -82,6 +83,11 @@ open class AcceptOrderFragment : BaseFragment() {
                 dismissOrderView()
             }
         }
+
+        order_payment_info_container.diamondContainer.setOnClickListener {
+            DialogTipsHint().showDialog(requireActivity())
+        }
+
 
     }
 
@@ -216,7 +222,7 @@ open class AcceptOrderFragment : BaseFragment() {
 
     private fun displayReceivedOrder(orderModel: OrderModel?) {
         sheetBehavior = BottomSheetBehavior.from(orderItemsContainer)
-        sheetBehavior?.isDraggable = false
+        sheetBehavior?.isDraggable = true
         setUIData(orderModel)
     }
 
@@ -231,17 +237,18 @@ open class AcceptOrderFragment : BaseFragment() {
         try {
             val lastLocation = updateDriverLocationSingle.getLastLocation()
             if (lastLocation == null) {
-                getCurrentLocation{
-                    when(it.status){
-                        Status.LOADING -> {}
+                getCurrentLocation {
+                    when (it.status) {
+                        Status.LOADING -> {
+                        }
                         Status.SUCCESS -> {
                             val location = it.data
                             if (location == null) {
                                 showLocationError()
                                 return@getCurrentLocation
                             }
-                            updateDistances(orderModel,location)
-                            addMarkers(orderModel,location)
+                            updateDistances(orderModel, location)
+                            addMarkers(orderModel, location)
                         }
                         else -> showLocationError()
                     }
@@ -260,11 +267,9 @@ open class AcceptOrderFragment : BaseFragment() {
         orderModel ?: return
         acceptBinding.orderPaymentInfo = orderModel.orderPaymentInfo
         orderModel.orderPaymentInfo?.controlVisibilityContainers(
-            cash_from_user_container, cash_to_store_container,
-            estimated_cost_container, delimiter2
+            cash_from_user_container_2, cash_to_store_container_2,
+            estimated_cost_container_2
         )
-
-        payment_statues.visibility = View.GONE
 
         ////set order type info
         val orderTypeTheme = OrderTypeTheme(orderModel.orderType ?: OrderType.FOOD)
@@ -377,6 +382,7 @@ open class AcceptOrderFragment : BaseFragment() {
             )
             rvExtraStoreItems?.adapter = extraStoreOrderDetailsAdapter
             extraStoreContainerHome.visibility = View.VISIBLE
+            rvExtraStoreItems.visibility = View.VISIBLE
         }
     }
 

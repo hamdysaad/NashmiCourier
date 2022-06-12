@@ -430,10 +430,10 @@
     <string name="user_activated">مبروك تم تفعيل حسابك</string>
     <string name="user_deactived_msg">عفواً تم ايقاف حسابك من فضلك تواصل مع الدعم</string>
     <string name="order_price_range">متوسط سعر الطلب</string>
-    <string name="less_than_100_sar">أقل من 100 ريال</string>
-    <string name="_100_200_sar">100-200 ريال</string>
-    <string name="_200_400_sar">200-400 ريال</string>
-    <string name="more_than_400_sar">أكثر من 400 ريال</string>
+    <string name="less_than_100_sar">أقل من 100</string>
+    <string name="_100_200_sar">100-200</string>
+    <string name="_200_400_sar">200-400</string>
+    <string name="more_than_400_sar">أكثر من 400</string>
     <string name="transaction_fee">عمولة التحويل %s</string>
     <string name="no_transaction_fee">لا يوجد عمولة تحويل</string>
     <string name="the_transaction_fee_amount_is_1_15">سيتم خصم عمولة السحب %s</string>
@@ -457,7 +457,7 @@
     <string name="you_not_pay_to_store">"لا يتطلب دفع اى مبلغ الى المتجر "</string>
     <string name="user_profile">الملف الشخصي</string>
     <string name="payment_method">طريقة الدفع</string>
-    <string name="delivery_fee">قيمة التوصيل</string>
+    <string name="delivery_fee">مكافئة التوصيل</string>
     <string name="paid_cash_from_user">نقدا من العميل </string>
     <string name="nothing">لا شيء</string>
     <string name="not_paid">"غير مدفوع "</string>
@@ -631,6 +631,10 @@
     <string name="cant_get_location">لا يمكن الحصول على موقعك ، يرجى تفعيل موقعك</string>
     <string name="congratulations">تهانينا</string>
     <string name="text_activated">حسابك يعمل بشكل طبيعي الآن ، شكرا لاستخدامك تطبيق شقردي</string>
+    <string name="km" translatable="false">كم</string>
+    <string name="rs">رس</string>
+    <string name="delivery_tips">اكرامية التوصيل</string>
+    <string name="tips_dialog_hint">الطلب به إكرامية لك</string>
     <string name="primary_account">رئيسي</string>
     <string name="balance_transfer">تحويل الرصيد </string>
     <string name="withdraw_balance">المبلغ المتاح للسحب </string>
