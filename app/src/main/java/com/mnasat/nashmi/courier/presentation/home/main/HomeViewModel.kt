@@ -30,6 +30,7 @@ class HomeViewModel(
 
     private val _unreadNotificationsCount = MutableLiveData<NotificationsCountUiState>()
     val unreadNotificationsCount: LiveData<NotificationsCountUiState> = _unreadNotificationsCount
+    val navigateToMapLiveData = MutableLiveData<String>()
 
     init {
         loadUnreadNotificationsCount()
