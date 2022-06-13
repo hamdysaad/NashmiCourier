@@ -11,12 +11,12 @@ import com.mnasat.nashmi.courier.data.remote.LimitApiInterceptor
 import com.mnasat.nashmi.courier.data.remote.LimitModel
 import com.mnasat.nashmi.courier.data.remote.configrations.CourierAppAPIConfig
 import com.mnasat.nashmi.courier.data.remote.configrations.FinanceAPIConfig
+import com.mnasat.nashmi.courier.domain.CourierLogoutManger
 import com.mnasat.nashmi.courier.domain.usecases.orderprocess.OrderProcess
 import com.mnasat.nashmi.courier.domain.usecases.orders.ForceAssignedUseCase
 import com.mnasat.nashmi.courier.presentation.base.AppBase
 import com.mnasat.nashmi.courier.presentation.base.EventLiveDataSingle
 import com.mnasat.nashmi.courier.presentation.generalsocketlistener.CourierSuspendEventSingle
-import com.mnasat.nashmi.courier.presentation.utiles.LogoutUtils
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.socket.CourierSocket
@@ -55,14 +55,22 @@ fun getCourierAppModule(appBase: AppBase): Module {
         //EventLiveDataSingle
         single { EventLiveDataSingle.getInstance(get()) }
 
-        single { UpdateDriverLocationSingle(get(), get(), get() , get()) } // UpdateDriverLocationSingle
+        single {
+            UpdateDriverLocationSingle(
+                get(),
+                get(),
+                get(),
+                get()
+            )
+        } // UpdateDriverLocationSingle
 
 
         //OrderProcess
         single { OrderProcess(get(), get()) }
 
-        single { LogoutUtils(get()) }//LogoutUtils
         single { OrderModelMapper() }
         single { ForceAssignedUseCase(get()) }
+
+        single { CourierLogoutManger(get()) }
     }
 }

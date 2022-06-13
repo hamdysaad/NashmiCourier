@@ -23,7 +23,7 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.reward.RewardViewModel
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivityViewModel
-import com.mnasat.nashmi.courier.presentation.splash.SplashActivityViewModel
+import com.mnasat.nashmi.courier.presentation.splash.SplashViewModel
 import com.mnasat.nashmi.courier.presentation.suggestcomplain.SuggestAndComplainViewModel
 import com.mnasat.nashmi.courier.presentation.supportchat.SupportSocketViewModel
 import com.mnasat.nashmi.courier.presentation.supportchatlist.SupportChatSessionsViewModel
@@ -55,7 +55,6 @@ val viewModelModule = module {
     viewModel { CourierProfileViewModel(get()) }
     viewModel { SettingViewModel(get()) }
     viewModel { PendingActivityViewModel(get()) }
-    viewModel { SplashActivityViewModel(get(), get(), get(), get()) }
     viewModel { NewOrderProcessViewModel(get(), get(), get(), get(), get(), get(), get(), get()) }
     viewModel { RateViewModel(get()) }
     viewModel { RewardViewModel(get(), get(), get()) }

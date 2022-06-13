@@ -67,20 +67,6 @@
 	"configuration_version":"3.0",
 	"appInfos":[
 		{
-			"package_name":"com.mnasat.nashmi",
-			"client":{
-				"app_id":"103750871"
-			},
-			"app_info":{
-				"package_name":"com.mnasat.nashmi",
-				"app_id":"103750871"
-			},
-			"oauth_client":{
-				"client_type":1,
-				"client_id":"103750871"
-			}
-		},
-		{
 			"package_name":"com.mnasat.nashmi.courier",
 			"client":{
 				"app_id":"104175219"
@@ -92,6 +78,20 @@
 			"oauth_client":{
 				"client_type":1,
 				"client_id":"104175219"
+			}
+		},
+		{
+			"package_name":"com.mnasat.nashmi",
+			"client":{
+				"app_id":"103750871"
+			},
+			"app_info":{
+				"package_name":"com.mnasat.nashmi",
+				"app_id":"103750871"
+			},
+			"oauth_client":{
+				"client_type":1,
+				"client_id":"103750871"
 			}
 		},
 		{
