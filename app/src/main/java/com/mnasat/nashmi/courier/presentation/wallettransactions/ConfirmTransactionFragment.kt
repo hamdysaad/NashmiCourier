@@ -73,7 +73,7 @@ class ConfirmTransactionFragment :
                             remaining = walletValue.toString(),
                             type = CLAIM_SUCCESS,
                             errorString = null
-                        ){
+                        ) {
                             navigateToWallet()
                         }
                     }
@@ -95,7 +95,7 @@ class ConfirmTransactionFragment :
                     remaining = null,
                     type = CLAIM_FAILED,
                     errorString = it
-                ){
+                ) {
                     navigateToWallet()
                 }
             }
@@ -106,7 +106,7 @@ class ConfirmTransactionFragment :
     private fun navigateToWallet() {
         (activity as WalletActivity).navController.popBackStack()
         (activity as WalletActivity).navController.popBackStack()
-       // (activity as WalletActivity).navController.navigate(R.id.courierWalletFragment)
+        // (activity as WalletActivity).navController.navigate(R.id.courierWalletFragment)
     }
 
     @SuppressLint("NewApi")
@@ -223,10 +223,8 @@ class ConfirmTransactionFragment :
         get() = getString(R.string.withdraw)
     override val layoutRes: Int
         get() = R.layout.fragment_confirm_transaction
-    override val endIcon: Int
-        get() = R.drawable.arrow_donate_back
 
-    override fun onEndIconClick() {
+    override fun onStartIconClick() {
         findNavController().popBackStack()
     }
 

@@ -155,10 +155,10 @@ class SelectAccountsFragment : BackToolbarFragment<FragmentSelectAccountBinding>
     override val title: String
         get() = getString(R.string.balance_transfer)
 
-    override val endIcon: Int
-        get() = R.drawable.arrow_donate_back
+//    override val endIcon: Int
+//        get() = R.drawable.arrow_donate_back
 
-    override fun onEndIconClick() {
+    override fun onStartIconClick() {
         findNavController().popBackStack()
     }
 }
