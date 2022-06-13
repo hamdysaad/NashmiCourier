@@ -40,7 +40,7 @@ class FinalOrderDetailsAdapter(
         val item = orderItems[position]
 
         holder.apply {
-            setImage(imageCatalogUrl.plus(item.image), ivItemImage, mContext)
+            setImage(item.image, ivItemImage, mContext)
 
             tvMainPrice.isVisible = isAccepted
             tvTotalPrice.isVisible = isAccepted

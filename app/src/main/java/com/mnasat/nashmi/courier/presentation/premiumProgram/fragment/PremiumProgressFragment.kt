@@ -14,7 +14,7 @@ import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentPremiumProgressBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
-import com.mnasat.nashmi.courier.presentation.home.main.MainFragment
+import com.mnasat.nashmi.courier.presentation.home.main.HomeViewModel
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Polygon
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumProgressUiState
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
@@ -26,6 +26,7 @@ import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 
 class PremiumProgressFragment : CourierAppBaseAFragment<FragmentPremiumProgressBinding>() {
+    private val homeViewModel by sharedViewModel<HomeViewModel>()
     private val vm: PremiumProgramVM by sharedViewModel()
     private var uiState: PremiumProgressUiState = PremiumProgressUiState()
     override val layoutRes: Int
@@ -67,7 +68,7 @@ class PremiumProgressFragment : CourierAppBaseAFragment<FragmentPremiumProgressB
     }
 
     fun navigateToMap() {
-        MainFragment.getInstance()?.navigateToMap()
+        homeViewModel.navigateToMapLiveData.postValue("done")
     }
 
     private fun bindingUI() {

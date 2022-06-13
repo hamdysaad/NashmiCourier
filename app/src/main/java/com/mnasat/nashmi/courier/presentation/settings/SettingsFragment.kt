@@ -5,8 +5,8 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
+import androidx.lifecycle.observe
 import androidx.navigation.fragment.findNavController
-import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.Timber
 import base.shgardi.basestructure.utils.ToastUtils
@@ -16,6 +16,7 @@ import com.jakewharton.rxbinding.view.RxView
 import com.mnasat.nashmi.courier.AppStoreUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentSettingsBinding
+import com.mnasat.nashmi.courier.domain.CourierLogoutManger
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment
 import com.mnasat.nashmi.courier.presentation.changelanguage.ChangeLanguageDialog
@@ -34,17 +35,15 @@ import java.util.*
 
 class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
 
-    private val profilePref by inject<ProfilePref>()
-    private val logoutUtils by inject<LogoutUtils>()
     private val runningOrderViewModel: RunningOrderViewModel by viewModel()
     private val changeLanguageDialog = ChangeLanguageDialog()
     private var remoteConfig: FirebaseRemoteConfig? = null
+    private val logoutManger by inject<CourierLogoutManger>()
     private val settingViewModel: SettingViewModel by viewModel()
     private lateinit var rootView: View
     private var driverAbout: String? = null
     lateinit var dialog: BottomSheetDialog
     val logoutDialog = LogoutDialog()
-
 
     override val layoutRes: Int
         get() = R.layout.fragment_settings
@@ -204,19 +203,8 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
     }
 
     private fun logout() {
-        settingViewModel.logout()
-        settingViewModel.logoutLiveData.observe(viewLifecycleOwner) {
-            when (it.status) {
-
-                Status.LOADING -> showDialogLoading()
-
-                else -> activity?.let { it1 ->
-                    hideDialogLoading()
-                    logoutUtils.logOut()
-                    activity?.finish()
-                }
-            }
-        }
+        logoutManger.logout(requireContext())
+        requireActivity().finish()
     }
 
 

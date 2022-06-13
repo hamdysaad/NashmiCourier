@@ -12,6 +12,10 @@
         <entry key="download-1" value="download_1" />
         <entry key="download-2" value="download_2" />
         <entry key="download-3" value="download_3" />
+        <entry key="group" value="ic_cash" />
+        <entry key="group-1" value="diamond_yellow" />
+        <entry key="group-2" value="ic_electroinc" />
+        <entry key="group_218823" value="ic_diamond_hint" />
         <entry key="group_21952" value="documents_will_reviewed" />
         <entry key="group_21972" value="reject_document_icon" />
         <entry key="group_21975" value="empty_document_placeholder" />
