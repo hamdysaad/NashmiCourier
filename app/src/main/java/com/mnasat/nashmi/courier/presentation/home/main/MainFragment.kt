@@ -80,6 +80,9 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
         super.onViewCreated(view, savedInstanceState)
         listenSocketMethods()
         setUpTabsWithViewPager2()
+        homeViewModel.navigateToMapLiveData.observe(this) {
+            navigateToMap()
+        }
     }
 
     private fun setUpTabsWithViewPager2() {
