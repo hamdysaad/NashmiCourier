@@ -175,9 +175,6 @@ dependencies {
     //expandable recyclerview
     implementation 'com.thoughtbot:expandablerecyclerview:1.4'
 
-    //signalR
-    implementation 'com.microsoft.signalr:signalr:3.0.0'
-
     //Simple rating bar
     implementation 'com.github.ome450901:SimpleRatingBar:1.4.3'
 

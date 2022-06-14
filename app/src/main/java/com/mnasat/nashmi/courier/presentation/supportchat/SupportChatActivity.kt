@@ -96,10 +96,10 @@ class SupportChatActivity : BaseActivity() {
     }
 
     private fun openSocket() {
-        try {
+       /* try {
             supportCourierSignalRService.connectToSocket()
         } catch (e: Exception) {
-        }
+        }*/
     }
 
     private fun setupNavigation() {
