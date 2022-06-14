@@ -6,6 +6,8 @@ import android.view.View
 import base.shgardi.basestructure.data_layer.Status.*
 import base.shgardi.basestructure.huawei.map_handler.*
 import base.shgardi.basestructure.utils.ClickUtils
+import base.shgardi.basestructure.utils.PolygonUtils
+import base.shgardi.basestructure.utils.PolygonUtils.drawPolygonsGeometryMap
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentHeatMapBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
@@ -19,16 +21,17 @@ import kotlinx.android.synthetic.main.fragment_heat_map.*
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import timber.log.Timber
+import java.util.ArrayList
 
 
 open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
 
-    private var ordersPoints = mutableMapOf<String, ShgardiLatLng>()
     private var map: IShgardiMap? = null
     private var polygon: Any? = null
     private val vm by sharedViewModel<MapOrderDetailsViewModel>()
     private val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
     private var currentLatLng: ShgardiLatLng? = null
+    private val mapMarkersModel = MapMarkersModel()
 
     override val layoutRes: Int
         get() = R.layout.fragment_heat_map
@@ -125,13 +128,12 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
     }
 
     @SuppressLint("TimberArgCount")
-    private fun drawHeatMap(ordersPoints: MutableMap<String, ShgardiLatLng>) {
-        if (ordersPoints.isEmpty())
-            return
+    private fun drawHeatMap() {
+        val ordersPoints = mapMarkersModel.heatMaps ?: return
+        if (ordersPoints.isEmpty()) return
         try {
-            map?.drawHitmap(
-                this.ordersPoints.values.toList() as? ArrayList<ShgardiLatLng> ?: return
-            )
+            val list = ArrayList(ordersPoints.values.toList())
+            map?.drawHitmap(list)
         } catch (e: Exception) {
             Timber.d("xc", e.toString())
         }
@@ -153,7 +155,8 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
                 LOADING -> {}
                 SUCCESS -> {
                     currentLatLng = it.data
-                    onDetectCurrentLocation(it.data)
+                    mapMarkersModel.courierLocation = it.data
+                    onDetectCurrentLocation()
                 }
                 else -> showLocationError()
             }
@@ -169,7 +172,8 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
             it ?: return@observe
             if (currentLatLng == null || isHitMapEmpty()) {
                 currentLatLng = it.data?.toShgardiLatLng()
-                onDetectCurrentLocation(it.data?.toShgardiLatLng())
+                mapMarkersModel.courierLocation = currentLatLng
+                onDetectCurrentLocation()
             }
         }
 
@@ -185,13 +189,8 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
 
                 SUCCESS -> {
                     hideDialogLoading()
-                    ordersPoints = nearestHeatPoints.data!!
-                    addMarker(
-                        currentLatLng,
-                        getText(R.string.you).toString(),
-                        R.drawable.ic_shgardi_delivery
-                    )
-                    drawHeatMap(ordersPoints)
+                    mapMarkersModel.heatMaps = nearestHeatPoints.data?.toMap()
+                    updateMap()
                 }
 
                 ERROR -> {
@@ -216,36 +215,44 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
     private fun isHitMapEmpty(): Boolean = vm.addedToHeatMapLiveData.value.isNullOrEmpty()
 
     private fun addPointToHeatMap(heatMapPoint: Map<String?, ShgardiLatLng>?) {
-        heatMapPoint?.map {
-            it.key?.let { it1 -> ordersPoints.put(it1, it.value) }
-        }
-        drawHeatMap(ordersPoints)
+        heatMapPoint ?: return
+        val mutableMap = mapMarkersModel.heatMaps?.toMutableMap() ?: mutableMapOf()
+        mutableMap.putAll(heatMapPoint)
+        mapMarkersModel.heatMaps = mutableMap
+        updateMap()
     }
 
 
     private fun updateMap() {
         try {
-            // map?.clear()
-            base.shgardi.basestructure.utils.PolygonUtils.drawPolygonsGeometryMap(
+             map?.clear()
+            drawCourierMarker()
+            drawPolygonsGeometryMap(
                 requireContext(),
                 map ?: return,
-                base.shgardi.basestructure.utils.PolygonUtils.geometries
+                PolygonUtils.geometries
             )
-            drawHeatMap(ordersPoints)
+            drawHeatMap()
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
     }
 
-    private fun onDetectCurrentLocation(location: ShgardiLatLng?) {
+    private fun drawCourierMarker() {
+        val location = mapMarkersModel.courierLocation
         location?: return
-        vm.getHeatPoint(location.latitude, location.longitude)
-        updateMap()
         addMarker(
             location,
             getText(R.string.you).toString(),
             R.drawable.ic_shgardi_delivery
         )
         animateCameraToMyLocation(location)
+    }
+
+    private fun onDetectCurrentLocation() {
+        val location = mapMarkersModel.courierLocation
+        location?: return
+        vm.getHeatPoint(location.latitude, location.longitude)
+        updateMap()
     }
 }

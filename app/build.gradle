@@ -92,7 +92,7 @@ dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
 
     //base
-    implementation 'com.github.Shgardi:ShgardiBase:57.47.master'
+    implementation 'com.github.Shgardi:ShgardiBase:57.63.prod'
 //    implementation project(path: ':BaseStructure')
 
 
@@ -146,9 +146,6 @@ dependencies {
     //spots dialog
     implementation 'com.github.d-max:spots-dialog:1.1@aar'
 
-    //fast save in shared pref
-    implementation 'com.github.yehiahd:FastSave-Android:1.0.6'
-
     //image capture
     implementation 'com.github.jkwiecien:EasyImage:2.1.0'
 
@@ -177,9 +174,6 @@ dependencies {
 
     //expandable recyclerview
     implementation 'com.thoughtbot:expandablerecyclerview:1.4'
-
-    //signalR
-    implementation 'com.microsoft.signalr:signalr:3.0.0'
 
     //Simple rating bar
     implementation 'com.github.ome450901:SimpleRatingBar:1.4.3'
