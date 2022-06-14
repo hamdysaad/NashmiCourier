@@ -111,14 +111,12 @@ open class PremiumShiftUIState {
         val day = createdAt?.let { DateUtils.convertDateToDay(it) }
         val month = createdAt?.let { DateUtils.convertDateToMonthNum(it) }
         val year = createdAt?.let { DateUtils.convertDateToYear(it) }
-        if (getAppLanguage() == "en-US")
-            result =
-                context.getString(R.string.date_applying).plus("     $day").plus(".").plus(month)
-                    .plus(".").plus(year)
+        result = if (getAppLanguage() == "en-US")
+            context.getString(R.string.date_applying).plus("     $day").plus(".").plus(month)
+                .plus(".").plus(year)
         else
-            result =
-                context.getString(R.string.date_applying).plus("     $year").plus(".").plus(month)
-                    .plus(".").plus(day)
+            context.getString(R.string.date_applying).plus("     $year").plus(".").plus(month)
+                .plus(".").plus(day)
 
         return result
     }
