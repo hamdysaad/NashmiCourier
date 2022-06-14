@@ -179,8 +179,7 @@ interface ApiServices {
 
 
     @GET(ApiUrlsConstants.GENERAL_CONFIGURATION)
-    fun getGeneralConfigLD()
-            : LiveData<ApiResponse<GetGeneralConfigurationResponse>>
+    fun getGeneralConfigLD(): LiveData<ApiResponse<GetGeneralConfigurationResponse>>
 
 
     @GET(ApiUrlsConstants.NEW_RUNNING_ORDERS)

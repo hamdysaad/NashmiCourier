@@ -9,7 +9,6 @@ import android.os.Build
 import base.shgardi.basestructure.base.FlavorType
 import base.shgardi.basestructure.base.authentication.config.DebugEnvPrefs
 import base.shgardi.basestructure.intercom.initIntercom
-import com.appizona.yehiahd.fastsave.FastSave
 import com.google.android.gms.maps.MapsInitializer
 import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.R
@@ -41,7 +40,6 @@ class NashmiApplication : LifecycleApp() {
     override fun onCreate() {
         super.onCreate()
         instance = this
-        FastSave.init(applicationContext)
         NotificationPrefs.init(applicationContext)
         SupportChatPrefs.init(applicationContext)
         UserSettingPrefs.init(applicationContext)

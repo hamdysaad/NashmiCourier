@@ -2,19 +2,16 @@ package com.mnasat.nashmi.courier.presentation.authentication.suspension
 
 import android.content.Context
 import android.content.Intent
-import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.presentation.authentication.suspention.TempSuspendedActivity
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
+import com.mnasat.nashmi.courier.domain.CourierLogoutManger
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
-import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
-import com.mnasat.nashmi.courier.presentation.utiles.LogoutUtils
 import io.intercom.android.sdk.Intercom
 import org.koin.android.ext.android.inject
-import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class CourierSuspensionActivity : TempSuspendedActivity() {
-    private val logoutUtils by inject<LogoutUtils>()
-    private val settingViewModel: SettingViewModel by viewModel()
+
+    private val logoutManger by inject<CourierLogoutManger>()
 
     override fun onContactBtnClicked() {
         if (!isLoggedIn)
@@ -39,20 +36,8 @@ class CourierSuspensionActivity : TempSuspendedActivity() {
     }
 
     private fun logout() {
-        settingViewModel.logout()
-        settingViewModel.logoutLiveData.observe(this) {
-            when (it.status) {
-
-                Status.LOADING -> showDialogLoading()
-
-                else -> {
-                    hideDialogLoading()
-                    logoutUtils.logOut()
-                    finish()
-                }
-
-            }
-        }
+        logoutManger.logout(this)
+        finish()
     }
 
     override fun onTimerFinished() {
