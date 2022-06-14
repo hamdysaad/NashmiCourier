@@ -151,10 +151,9 @@ class BankAccountsFragment : BackToolbarFragment<FragmentBankAccountsBinding>(),
                 }
             }
         }
+
     override val title: String
         get() = getString(R.string.bank_account)
-//    override val startIcon: Int
-//        get() = R.drawable.arrow_donate_back
 
     override fun onStartIconClick() {
         findNavController().popBackStack()

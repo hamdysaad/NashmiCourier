@@ -47,7 +47,7 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toEndOf="@id/radio_selected_account"
                 app:layout_constraintTop_toTopOf="parent"
-                app:placeHolder="@{@drawable/open_bank_account_online}" />
+                app:placeHolder="@{@drawable/ic_open_bank_account_online}" />
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/tv_account_name"

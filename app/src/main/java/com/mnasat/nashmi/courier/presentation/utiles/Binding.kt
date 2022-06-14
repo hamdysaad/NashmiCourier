@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.utiles
 
 import android.graphics.drawable.Drawable
+import android.util.Log
 import android.util.TypedValue
 import android.view.View
 import android.widget.ImageView
@@ -43,10 +44,9 @@ fun loadImage(view: ImageView, url: String?) {
 
 @BindingAdapter(value = ["app:imageCompleteUrl", "app:placeHolder"], requireAll = false)
 fun setImageUrl(image: ImageView, completeUrl: String?, placeHolder: Drawable?) {
-
+    Log.e("setImageUrl", "setImageUrl: "+completeUrl)
     val requestOptions = RequestOptions()
     placeHolder?.let { requestOptions.placeholder(it) }
-
     completeUrl?.let {
         Glide.with(image.context)
             .load(it)

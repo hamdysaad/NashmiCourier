@@ -643,7 +643,7 @@
     <string name="enter_phone_number">أدخل رقم الهاتف</string>
     <string name="STC_pay">STC Pay</string>
     <string name="withdrawal_via">السحب من خلال </string>
-    <string name="withdrawal_fee"> عمولة السحب  %1$ </string>
+    <string name="withdrawal_fee"> عمولة السحب  %1$s </string>
     <string name="add_bank_account">إضافه حساب بنكي</string>
     <string name="add_account_no">رقم الحساب</string>
 

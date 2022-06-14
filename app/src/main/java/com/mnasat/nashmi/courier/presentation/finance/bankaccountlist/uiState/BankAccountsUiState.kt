@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.uiState
 import android.content.Context
 import android.view.View
 import androidx.databinding.DataBindingUtil
+import base.shgardi.basestructure.image_url.imageBankUrl
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ItemBankAccountsBinding
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.entity.BankAccountModel
@@ -31,7 +32,7 @@ class BankAccountsUiState(val item: BankAccountModel) : MainBankAccountUiState {
     fun primaryVisibility(): Int = if (item.isPrimary) View.VISIBLE else View.INVISIBLE
     fun deleteVisibility(): Int = if (item.isPrimary) View.INVISIBLE else View.VISIBLE
     fun updateBankLogo(): String {
-        return item.bankLogoUrl.takeIf { it != null } ?: ""
+        return imageBankUrl.plus(item.bankLogoUrl)
     }
 
     fun accountNum(context: Context): String =

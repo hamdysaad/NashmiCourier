@@ -1,10 +1,15 @@
 package com.mnasat.nashmi.courier.presentation.finance.bankaccountlist
 
+import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.os.bundleOf
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.viewModelScope
 import androidx.navigation.fragment.findNavController
 import androidx.paging.LoadState
 import androidx.paging.PagingData
@@ -14,6 +19,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentSelectAccountBinding
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.entity.BankAccountModel
 import com.mnasat.nashmi.courier.presentation.addbankaccount.BankAccountViewModel
+import com.mnasat.nashmi.courier.presentation.addbankaccount.CreateBankAccountActivity
 import com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.adapters.BankingAccountsPagedAdapter
 import com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.listener.SelectBankAccountListeners
 import com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.uiState.SelectBankAccountUiState
@@ -21,6 +27,7 @@ import com.mnasat.nashmi.courier.presentation.utiles.SELECT_BANK_ACCOUNT_WITH_DR
 import com.mnasat.nashmi.courier.presentation.utiles.setAppViewDirection
 import com.mnasat.nashmi.courier.presentation.utiles.showErrorToast
 import com.mnasat.nashmi.courier.presentation.wallet.WalletActivity
+import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 
@@ -38,6 +45,17 @@ class SelectAccountsFragment : BackToolbarFragment<FragmentSelectAccountBinding>
                 binding.contentLoading.shimmerFrameLayout.visibility = View.VISIBLE
             } else {
                 binding.contentLoading.shimmerFrameLayout.visibility = View.GONE
+                if (bankAccountsAdapter.itemCount == 1 && bankAccountsAdapter.snapshot().items[0].getId()
+                        .isEmpty()
+                ) {
+                    binding.btnAddAccount.visibility = View.VISIBLE
+                    binding.btnNext.visibility = View.GONE
+                } else {
+                    binding.btnAddAccount.visibility = View.GONE
+                    binding.btnNext.visibility = View.VISIBLE
+                }
+
+
             }
             if (loadState.source.refresh is LoadState.NotLoading &&
                 loadState.append.endOfPaginationReached && (bankAccountsAdapter.itemCount
@@ -129,7 +147,6 @@ class SelectAccountsFragment : BackToolbarFragment<FragmentSelectAccountBinding>
                 bundle
             )
         }
-
     }
 
     override fun setBankAccountPrimary(
@@ -151,12 +168,31 @@ class SelectAccountsFragment : BackToolbarFragment<FragmentSelectAccountBinding>
         }
     }
 
+    override fun addNewBankAccount() {
+        CreateBankAccountActivity.startActivityForResult(
+            this.requireActivity(),
+            resultLauncher
+        )
+    }
+
+    private val resultLauncher: ActivityResultLauncher<Intent> =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                // There are no request codes
+                bankAccountViewModel.viewModelScope.launch {
+                    bankAccountsAdapter.refresh() // reset values to load new data
+                    bankAccountsAdapter.submitData(PagingData.empty()) // reset values to load new data
+                    bankAccountViewModel.getBankAccountsList(
+                        SELECT_BANK_ACCOUNT_WITH_DRAW,
+                        viewLifecycleOwner.lifecycleScope
+                    )
+                }
+            }
+        }
 
     override val title: String
         get() = getString(R.string.balance_transfer)
 
-//    override val endIcon: Int
-//        get() = R.drawable.arrow_donate_back
 
     override fun onStartIconClick() {
         findNavController().popBackStack()
