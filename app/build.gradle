@@ -92,8 +92,8 @@ dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
 
     //base
-    implementation 'com.github.Shgardi:ShgardiBase:57.48'
-    //implementation project(path: ':BaseStructure')
+    implementation 'com.github.Shgardi:ShgardiBase:57.63.prod'
+//    implementation project(path: ':BaseStructure')
 
 
     implementation 'androidx.appcompat:appcompat:1.4.1'
@@ -174,9 +174,6 @@ dependencies {
 
     //expandable recyclerview
     implementation 'com.thoughtbot:expandablerecyclerview:1.4'
-
-    //signalR
-    implementation 'com.microsoft.signalr:signalr:3.0.0'
 
     //Simple rating bar
     implementation 'com.github.ome450901:SimpleRatingBar:1.4.3'
