@@ -150,5 +150,7 @@
     <color name="deep_sky_blue">#00acea</color>
     <color name="beige">#f0f9df</color>
     <color name="bubbles">#e9f8ff</color>
+    <color name="loading_color_gray_light">#A6DDDDDD</color>
+
 </resources>
 

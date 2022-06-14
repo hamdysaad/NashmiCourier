@@ -117,14 +117,14 @@ open class AcceptOrderFragment : BaseFragment() {
         orderDetailsViewModel.orderDetailsResult.observe(viewLifecycleOwner) { result ->
             when (result.status) {
                 Status.SUCCESS -> {
-                    hideDialogLoading()
+//                    hideDialogLoading()
                     displayReceivedOrder(result.data)
                 }
                 Status.LOADING -> {
-                    showDialogLoading()
+//                    showDialogLoading()
                 }
                 else -> {
-                    hideDialogLoading()
+//                    hideDialogLoading()
                     dismissOrderView()
                     doToast(
                         requireContext(),

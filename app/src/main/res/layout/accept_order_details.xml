@@ -5,6 +5,8 @@
 
     <data>
 
+        <import type="android.view.View" />
+
         <variable
             name="orderPaymentInfo"
             type="com.mnasat.nashmi.courier.domain.models.responses.OrderPaymentInfo" />
@@ -13,17 +15,20 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:animateLayoutChanges="true"
         android:background="@color/white"
         android:elevation="5dp"
         android:orientation="vertical"
         android:paddingBottom="10dp">
 
         <LinearLayout
+            android:id="@+id/acceptOrderDataContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/white"
             android:elevation="5dp"
             android:orientation="vertical"
+            android:visibility="@{orderPaymentInfo != null? View.VISIBLE : View.GONE,default = gone}"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -341,7 +346,7 @@
                         app:layout_constraintStart_toEndOf="@id/ll_user_info"
                         app:layout_constraintTop_toTopOf="parent"
                         tools:ignore="UseCompoundDrawables"
-                        tools:visibility="visible">
+                        tools:visibility="gone">
 
                         <LinearLayout
                             android:layout_width="wrap_content"
@@ -613,5 +618,10 @@
 
 
         </LinearLayout>
+
+        <include
+            android:id="@+id/acceptLoadingShimmer"
+            layout="@layout/accept_order_loading_shimmer"
+            android:visibility="@{orderPaymentInfo == null? View.VISIBLE : View.GONE}" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>
