@@ -9,7 +9,10 @@ import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat
 import base.shgardi.basestructure.image_url.imageLogisticsUrl
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftStatus
+import com.mnasat.nashmi.courier.presentation.premiumProgram.utils.getNumLocalization
+import com.mnasat.nashmi.courier.presentation.utiles.ARABIC_SAUDIA
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
+import com.mnasat.nashmi.courier.presentation.utiles.LocaleUtils
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 
 open class PremiumShiftUIState {
@@ -108,9 +111,15 @@ open class PremiumShiftUIState {
         val day = createdAt?.let { DateUtils.convertDateToDay(it) }
         val month = createdAt?.let { DateUtils.convertDateToMonthNum(it) }
         val year = createdAt?.let { DateUtils.convertDateToYear(it) }
-        result =
-            context.getString(R.string.date_applying).plus("     $day").plus(".").plus(month)
-                .plus(".").plus(year)
+        if (getAppLanguage() == "en-US")
+            result =
+                context.getString(R.string.date_applying).plus("     $day").plus(".").plus(month)
+                    .plus(".").plus(year)
+        else
+            result =
+                context.getString(R.string.date_applying).plus("     $year").plus(".").plus(month)
+                    .plus(".").plus(day)
+
         return result
     }
 
