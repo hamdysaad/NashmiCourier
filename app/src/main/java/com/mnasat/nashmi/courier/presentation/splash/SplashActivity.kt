@@ -133,7 +133,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
         viewModel.getGeneralConfig().observe(this) {
             when (it.status) {
                 Status.LOADING -> {
-                    showDialogLoading()
+
                 }
                 Status.SUCCESS -> {
                     hideDialogLoading()
