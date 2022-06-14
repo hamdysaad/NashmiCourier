@@ -92,7 +92,7 @@ dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
 
     //base
-    implementation 'com.github.Shgardi:ShgardiBase:57.63'
+    implementation 'com.github.Shgardi:ShgardiBase:75.64'
 //    implementation project(path: ':BaseStructure')
 
 
