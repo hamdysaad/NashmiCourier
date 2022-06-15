@@ -203,6 +203,7 @@
         <entry key="app/src/main/res/layout/item_reason_cancel_order.xml" value="0.1594017094017094" />
         <entry key="app/src/main/res/layout/item_reason_cancel_order_other.xml" value="0.25" />
         <entry key="app/src/main/res/layout/item_running_oder.xml" value="0.11851851851851852" />
+        <entry key="app/src/main/res/layout/item_select_bank_account.xml" value="0.2780590717299578" />
         <entry key="app/src/main/res/layout/item_shift_day.xml" value="0.14572649572649574" />
         <entry key="app/src/main/res/layout/item_shift_filter.xml" value="0.19017094017094016" />
         <entry key="app/src/main/res/layout/item_terms_and_conditions.xml" value="0.14316239316239315" />
