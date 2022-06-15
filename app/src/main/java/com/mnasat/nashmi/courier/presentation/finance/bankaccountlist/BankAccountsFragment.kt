@@ -16,10 +16,12 @@ import base.shgardi.basestructure.app_base.toolbar.BackToolbarFragment
 import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentBankAccountsBinding
+import com.mnasat.nashmi.courier.domain.finance.bank_accounts.entity.BankAccountModel
 import com.mnasat.nashmi.courier.presentation.addbankaccount.BankAccountViewModel
 import com.mnasat.nashmi.courier.presentation.addbankaccount.CreateBankAccountActivity
 import com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.adapters.BankingAccountsPagedAdapter
 import com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.listener.BankAccountsListeners
+import com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.uiState.SelectBankAccountUiState
 import com.mnasat.nashmi.courier.presentation.utiles.BANK_ACCOUNTS
 import com.mnasat.nashmi.courier.presentation.utiles.setAppViewDirection
 import com.mnasat.nashmi.courier.presentation.utiles.showErrorToast
@@ -116,8 +118,10 @@ class BankAccountsFragment : BackToolbarFragment<FragmentBankAccountsBinding>(),
         )
     }
 
-    override fun setBankAccountPrimary(bankId: String) {
-        bankAccountViewModel.setPrimaryBankAccount(bankId)
+    override fun setBankAccountPrimary(
+        primaryBankItem: BankAccountModel
+    ) {
+        bankAccountViewModel.setPrimaryBankAccount(primaryBankItem.id)
     }
 
     override fun deleteBankAccount(bankId: String) {
@@ -147,12 +151,11 @@ class BankAccountsFragment : BackToolbarFragment<FragmentBankAccountsBinding>(),
                 }
             }
         }
+
     override val title: String
         get() = getString(R.string.bank_account)
-    override val endIcon: Int
-        get() = R.drawable.arrow_donate_back
 
-    override fun onEndIconClick() {
+    override fun onStartIconClick() {
         findNavController().popBackStack()
     }
 

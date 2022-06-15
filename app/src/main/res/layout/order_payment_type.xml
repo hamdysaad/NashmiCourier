@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <import type="android.content.Context" />
+
+        <variable
+            name="orderPaymentInfo"
+            type="com.mnasat.nashmi.courier.domain.models.responses.OrderPaymentInfo" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@{orderPaymentInfo.getPaymentTypeColor(context)}"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingTop="9dp"
+        android:paddingBottom="6dp"
+        tools:background="@color/bubbles">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/payment_method"
+            android:textColor="@color/black"
+            android:textSize="12sp" />
+
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="1dp"
+            android:layout_marginEnd="14dp"
+            android:src="@{orderPaymentInfo.getPaymentTypeIcon(context)}"
+            tools:src="@drawable/ic_cash" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{orderPaymentInfo.getPaymentType(context)}"
+            android:textColor="@color/black"
+            android:textSize="12sp"
+            tools:text="نقدى" />
+    </LinearLayout>
+</layout>

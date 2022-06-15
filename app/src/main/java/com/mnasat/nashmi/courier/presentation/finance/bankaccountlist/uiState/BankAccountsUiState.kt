@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.uiState
 import android.content.Context
 import android.view.View
 import androidx.databinding.DataBindingUtil
+import base.shgardi.basestructure.image_url.imageBankUrl
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ItemBankAccountsBinding
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.entity.BankAccountModel
@@ -11,6 +12,7 @@ import com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.listener.B
 
 class BankAccountsUiState(val item: BankAccountModel) : MainBankAccountUiState {
     override fun getLayoutRes(): Int = R.layout.item_bank_accounts
+    lateinit var bankAccountsListeners: BankAccountsListeners
 
     override
     fun bind(
@@ -22,19 +24,26 @@ class BankAccountsUiState(val item: BankAccountModel) : MainBankAccountUiState {
         item ?: return
         val binding = DataBindingUtil.bind<ItemBankAccountsBinding>(item)
         binding?.uiState = this
-        binding?.eventListener = bankAccountsListeners as BankAccountsListeners?
+        this.bankAccountsListeners = bankAccountsListeners as BankAccountsListeners
     }
 
     override fun getId(): String = item.id
-
+    override fun state(): BankAccountModel = item
     fun primaryVisibility(): Int = if (item.isPrimary) View.VISIBLE else View.INVISIBLE
     fun deleteVisibility(): Int = if (item.isPrimary) View.INVISIBLE else View.VISIBLE
     fun updateBankLogo(): String {
-        return item.bankLogoUrl.takeIf { it != null } ?: ""
+        return imageBankUrl.plus(item.bankLogoUrl)
     }
 
     fun accountNum(context: Context): String =
         context.getString(R.string.account_no).plus(" ").plus("......")
             .plus(item.number?.takeLast(4))
 
+    fun selectPrimaryAccount() {
+        bankAccountsListeners.setBankAccountPrimary(item)
+    }
+
+    fun deleteBankAccount() {
+        bankAccountsListeners.deleteBankAccount(item.id)
+    }
 }

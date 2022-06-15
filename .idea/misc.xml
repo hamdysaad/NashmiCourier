@@ -192,6 +192,8 @@
         <entry key="app/src/main/res/layout/fragment_running_orders.xml" value="0.2574074074074074" />
         <entry key="app/src/main/res/layout/fragment_select_account.xml" value="0.17136752136752137" />
         <entry key="app/src/main/res/layout/fragment_side_menu.xml" value="0.33" />
+        <entry key="app/src/main/res/layout/fragment_stc_transfer.xml" value="0.2816239316239316" />
+        <entry key="app/src/main/res/layout/fragment_wallet.xml" value="0.2816239316239316" />
         <entry key="app/src/main/res/layout/item_bank_accounts.xml" value="0.33" />
         <entry key="app/src/main/res/layout/item_final_regions.xml" value="0.18846153846153846" />
         <entry key="app/src/main/res/layout/item_premium_program.xml" value="0.1717948717948718" />
@@ -203,6 +205,7 @@
         <entry key="app/src/main/res/layout/item_shift_day.xml" value="0.14572649572649574" />
         <entry key="app/src/main/res/layout/item_shift_filter.xml" value="0.19017094017094016" />
         <entry key="app/src/main/res/layout/item_terms_and_conditions.xml" value="0.14316239316239315" />
+        <entry key="app/src/main/res/layout/layout_accounts.xml" value="0.2816239316239316" />
         <entry key="app/src/main/res/layout/layout_complain_order.xml" value="0.21105072463768115" />
         <entry key="app/src/main/res/layout/layout_custom_pie_chart.xml" value="0.1658119658119658" />
         <entry key="app/src/main/res/layout/layout_final_order_details.xml" value="0.34270833333333334" />

@@ -5,9 +5,6 @@
 
     <data>
 
-        <variable
-            name="eventListener"
-            type="com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.listener.BankAccountsListeners" />
 
         <variable
             name="uiState"
@@ -19,10 +16,10 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_10sdp"
         android:layout_marginEnd="@dimen/_10sdp"
-        app:cardUseCompatPadding="true"
         android:background="@drawable/bank_item_account_bg"
         app:cardCornerRadius="@dimen/_6sdp"
-        app:cardElevation="@dimen/_2sdp">
+        app:cardElevation="@dimen/_2sdp"
+        app:cardUseCompatPadding="true">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -35,7 +32,7 @@
                 android:layout_marginStart="@dimen/_8sdp"
                 android:buttonTint="@color/colorPrimary"
                 android:checked="@{uiState.item.primary}"
-                android:onClick="@{()-> eventListener.setBankAccountPrimary(uiState.item.id)}"
+                android:onClick="@{()-> uiState.selectPrimaryAccount()}"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -45,12 +42,12 @@
                 android:layout_width="@dimen/_55sdp"
                 android:layout_height="@dimen/_50sdp"
                 android:layout_margin="@dimen/_6sdp"
-                android:src="@drawable/open_bank_account_online"
+                android:src="@drawable/ic_open_bank_account_online"
+                app:imageCompleteUrl="@{uiState.updateBankLogo()}"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toEndOf="@id/radio_selected_account"
                 app:layout_constraintTop_toTopOf="parent"
-                app:placeHolder="@{@drawable/open_bank_account_online}"
-                app:imageCompleteUrl="@{uiState.updateBankLogo()}" />
+                app:placeHolder="@{@drawable/ic_open_bank_account_online}" />
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/tv_account_name"
@@ -112,7 +109,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="@dimen/_12sdp"
-                android:onClick="@{()-> eventListener.deleteBankAccount(uiState.item.id)}"
+                android:onClick="@{()-> uiState.deleteBankAccount()}"
                 android:src="@drawable/delete_bank_account"
                 android:visibility="@{uiState.deleteVisibility}"
                 app:layout_constraintBottom_toBottomOf="parent"

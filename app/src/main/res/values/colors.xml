@@ -149,5 +149,10 @@
     <color name="jet">#353535</color>
     <color name="rich_black">#050402</color>
     <color name="grain_yellow">#ffd15d</color>
+    <color name="white_smoke_2">#F5F5F5F5</color>
+    <color name="black_6">#99000000</color>
+    <color name="deep_sky_blue">#00acea</color>
+    <color name="beige">#f0f9df</color>
+    <color name="bubbles">#e9f8ff</color>
 </resources>
 

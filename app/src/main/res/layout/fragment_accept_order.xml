@@ -103,6 +103,18 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
+        <include
+            android:id="@+id/oneToOneCounter"
+            layout="@layout/layout_one_to_one_counter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="50dp"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/accept_tool_bare"
+            tools:visibility="visible" />
+
         <androidx.coordinatorlayout.widget.CoordinatorLayout
             android:id="@+id/coordinator"
             android:layout_width="0dp"
@@ -111,7 +123,7 @@
             app:layout_constraintBottom_toTopOf="@+id/order_details_container"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/accept_tool_bare">
+            app:layout_constraintTop_toBottomOf="@+id/oneToOneCounter">
 
             <LinearLayout
                 android:id="@+id/orderItemsContainer"
@@ -187,7 +199,6 @@
                             android:id="@+id/rvOrderItems"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginBottom="10dp"
                             android:orientation="vertical"
                             android:padding="15dp"
                             android:visibility="visible"
@@ -248,6 +259,7 @@
                             android:layout_marginBottom="10dp"
                             android:orientation="vertical"
                             android:padding="15dp"
+                            android:visibility="gone"
                             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
@@ -276,19 +288,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:orderPaymentInfo="@{orderPaymentInfo}"
             tools:visibility="visible" />
-
-        <include
-            android:id="@+id/oneToOneCounter"
-            layout="@layout/layout_one_to_one_counter"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="50dp"
-            android:visibility="gone"
-            app:layout_constraintBottom_toBottomOf="@id/coordinator"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            tools:visibility="visible" />
-
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
