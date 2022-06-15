@@ -41,6 +41,7 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShift
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.wallet.chargewallet.CourierChargeWalletActivity
 import kotlinx.android.synthetic.main.accept_order_details.*
+import kotlinx.android.synthetic.main.accept_order_details.view.*
 import kotlinx.android.synthetic.main.fragment_accept_order.*
 import kotlinx.android.synthetic.main.new_order_payment_info.*
 import kotlinx.android.synthetic.main.new_order_payment_info.view.*
@@ -125,14 +126,17 @@ open class AcceptOrderFragment : BaseFragment() {
         orderDetailsViewModel.orderDetailsResult.observe(viewLifecycleOwner) { result ->
             when (result.status) {
                 Status.SUCCESS -> {
-                    hideDialogLoading()
+                    order_details_container.acceptOrderDataContainer.isVisible = true
+                    order_details_container.acceptLoadingShimmer.isVisible = false
                     displayReceivedOrder(result.data)
                 }
                 Status.LOADING -> {
-                    showDialogLoading()
+                    order_details_container.acceptOrderDataContainer.isVisible = false
+                    order_details_container.acceptLoadingShimmer.isVisible = true
                 }
                 else -> {
-                    hideDialogLoading()
+                    order_details_container.acceptOrderDataContainer.isVisible = true
+                    order_details_container.acceptLoadingShimmer.isVisible = false
                     dismissOrderView()
                     doToast(
                         requireContext(),
