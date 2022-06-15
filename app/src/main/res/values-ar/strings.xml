@@ -647,5 +647,7 @@
     <string name="add_bank_account">إضافه حساب بنكي</string>
     <string name="add_account_no">رقم الحساب</string>
 
-
+    <string name="pending_request">طلب قيد المراجعه</string>
+    <string name="money_valid_for_withdrawal">طلب تحويل السحب تحت المراجعه</string>
+    <string name="tranfer_amount">مبلغ التحويل</string>
 </resources>
