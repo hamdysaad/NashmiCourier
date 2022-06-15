@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.uiState
 
 import android.content.Context
-import android.util.Log
 import android.view.View
 import androidx.databinding.DataBindingUtil
 import base.shgardi.basestructure.image_url.imageBankUrl
