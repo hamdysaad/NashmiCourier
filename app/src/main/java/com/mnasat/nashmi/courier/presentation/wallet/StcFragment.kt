@@ -35,7 +35,6 @@ import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 
-@AndroidEntryPoint
 class StcFragment : BaseFragment() {
     var stc: ClaimResponse? = null
 

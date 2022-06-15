@@ -437,8 +437,8 @@ Ask the customer to confirm receiving the order</string>
     <string name="enter_invoice_price">Enter invoice price</string>
     <string name="customer_profile">Customer Profile</string>
     <string name="there_re_no_comments_yet">There\'re no comments yet!</string>
-    <string name="paid_cash_from_user">Cash from user</string>
-    <string name="delivery_fee">Delivery fee</string>
+    <string name="paid_cash_from_user">cash from user</string>
+    <string name="delivery_fee">delivery fee</string>
     <string name="payment_method">payment method</string>
     <string name="user_profile">Customer Profile</string>
     <string name="nothing">"Nothing "</string>

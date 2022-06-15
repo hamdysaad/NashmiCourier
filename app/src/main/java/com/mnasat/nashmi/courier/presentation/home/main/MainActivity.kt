@@ -611,28 +611,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             .build()
     }
 
-    fun navigateToHome() {
-        navController.popBackStack()
-        navController.navigate(R.id.mainFragment, Bundle().apply {
-            putInt(ARG_SPECIFIC_MAIN_TAB, HomeTabs.RUNNING_ORDER)
-        })
-    }
-
-
-    private fun popUpFragment() {
-        navController.popBackStack()
-    }
-
-    fun navigateToComplainCurrentOrder(orderNumber: String?, orderId: String?, orderType: Int?) {
-        val args = Bundle()
-        args.putSerializable(ORDER_NUMBER, orderNumber)
-        args.putSerializable(ORDER_ID, orderId)
-        args.putSerializable(ORDER_TYPE, orderType)
-        args.putSerializable(PHONE_NUMBER, callUs)
-        Navigation.findNavController(this, R.id.my_nav_host_fragment)
-            .navigate(R.id.complainRunningOrderFragment, args, navOptions)
-    }
-
 
     private fun registerBroadcastUpdateWallet(b: Boolean = true) {
         if (!b) {

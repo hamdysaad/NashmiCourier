@@ -111,13 +111,6 @@
                                 android:textColor="@color/outer_space"
                                 android:textSize="20sp"
                                 tools:ignore="HardcodedText" />
-
-                            <ProgressBar
-                                android:id="@+id/addressDistanceLoading"
-                                android:layout_width="20dp"
-                                android:layout_height="20dp"
-                                android:layout_marginTop="5dp"
-                                tools:visibility="gone" />
                         </FrameLayout>
 
 
@@ -376,7 +369,6 @@
             android:layout_width="30dp"
             android:layout_height="20dp"
             android:background="@color/loading_color_gray"
-            android:text="@{orderPaymentInfo.getPaymentType(context)}"
             android:textColor="@color/black"
             android:textSize="12sp" />
     </LinearLayout>

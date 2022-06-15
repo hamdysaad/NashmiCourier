@@ -10,23 +10,24 @@ import base.shgardi.basestructure.localization.LocaleHelper
 import base.shgardi.basestructure.socket.BaseSocket
 import com.mnasat.nashmi.courier.BuildConfig
 import com.mnasat.nashmi.courier.di.coin.*
+import com.mnasat.nashmi.courier.domain.CourierLogoutManger
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
-import com.mnasat.nashmi.courier.presentation.utiles.LogoutUtils
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.socket.CourierSocket
 import org.koin.android.ext.android.inject
 import org.koin.core.module.Module
 import timber.log.Timber
+import javax.inject.Inject
 
 
 abstract class AppBase : App() {
 
     private val socketInstance by inject<CourierSocket>()
+    private val logoutManger by inject<CourierLogoutManger>()
 
     override fun generateFcmToken(context: Context, callback: (String?) -> Unit) =
         FCMManager.prepareFCMToken(callback = callback)
 
-    private val logoutUtils by inject<LogoutUtils>()
     private val notificationHandler by inject<MyCustomNotificationHandler>()
 
     override fun onCreate() {
@@ -43,7 +44,7 @@ abstract class AppBase : App() {
         return object : LogoutCallback {
             override fun onLogout() {
                 Timber.e("getLogoutCallback")
-                logoutUtils.logOut()
+               logoutManger.logout(this@AppBase)
             }
         }
     }
