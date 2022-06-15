@@ -64,15 +64,6 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     private fun observeUiState() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.state.map { it.isLoading }.distinctUntilChanged().collectLatest {
-                    if (it) showDialogLoading()
-                    else hideDialogLoading()
-                }
-            }
-        }
-
-        lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.state.collectLatest {
                     if (it.isError) {
                         showErrorRetryDialog(
@@ -142,7 +133,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
         viewModel.getGeneralConfig().observe(this) {
             when (it.status) {
                 Status.LOADING -> {
-                    showDialogLoading()
+
                 }
                 Status.SUCCESS -> {
                     hideDialogLoading()

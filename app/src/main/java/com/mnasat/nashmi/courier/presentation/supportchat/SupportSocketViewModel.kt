@@ -17,30 +17,30 @@ class SupportSocketViewModel(private val supportSocketInstance : SupportCourierS
 
 
     fun listenReceiveMessage() {
-        supportSocketInstance.supportReceiveMessage.subscribeOn(Schedulers.io())
+       /* supportSocketInstance.supportReceiveMessage.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe {
                     receivedMessage.postValue(it)
-                }
+                }*/
 
     }
 
     fun sendMessage(request: SendMessageRequest) {
-        request.connectionId = supportSocketInstance?.getConnId()
+      /*  request.connectionId = supportSocketInstance?.getConnId()
 //        if (OrderStatePrefs.hasOrder()) {
         request.orderId = ""
         request.orderNumber = ""
 //        }
-        supportSocketInstance?.invokeMethod(SUPPORT_SEND_MESSAGE, request, {}, {})
+        supportSocketInstance?.invokeMethod(SUPPORT_SEND_MESSAGE, request, {}, {})*/
     }
 
 
     fun listenCloseSession() {
-        supportSocketInstance?.closedMessage!!.subscribeOn(Schedulers.io())
+      /*  supportSocketInstance?.closedMessage!!.subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe {
                     val sessionId = it!!.get("id").asString
                     closedSession.postValue(sessionId)
-                }
+                }*/
     }
 }

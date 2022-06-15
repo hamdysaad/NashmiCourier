@@ -1,11 +1,14 @@
 package com.mnasat.nashmi.courier.presentation.orders.orderacceptence
 
 import android.annotation.SuppressLint
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
@@ -17,6 +20,7 @@ import base.shgardi.basestructure.huawei.map_handler.*
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.socket.SocketService
 import base.shgardi.basestructure.utils.ToastUtils
+import base.shgardi.basestructure.wallet.charge_wallet.ChargeWalletActivity
 import com.bumptech.glide.Glide
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.mnasat.nashmi.courier.R
@@ -54,6 +58,7 @@ open class AcceptOrderFragment : BaseFragment() {
     protected var orderId: String? = null
     private val socketService by inject<SocketService>()
     private val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
+    private var chargeWalletResult: ActivityResultLauncher<Intent>? = null
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -63,6 +68,9 @@ open class AcceptOrderFragment : BaseFragment() {
         initMap()
         listenObserver()
         listenClicksListeners()
+        chargeWalletResult =
+            registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { }
+
     }
 
     private fun listenClicksListeners() {
@@ -193,7 +201,8 @@ open class AcceptOrderFragment : BaseFragment() {
                 Status.ERROR -> {
                     hideDialogLoading()
                     DisallowedToAcceptOrderDialog().showDialog(requireActivity()) {
-                        CourierChargeWalletActivity.startChargeWallet(context)
+                        ChargeWalletActivity.startActivityForResult(requireContext(), chargeWalletResult)
+                       // CourierChargeWalletActivity.startChargeWallet(context)
                     }
                 }
                 Status.LOADING -> showDialogLoading()
