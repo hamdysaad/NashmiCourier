@@ -12,6 +12,10 @@
         <item name="bottomSheetDialogTheme">@style/AppBottomSheetDialogTheme</item>
 
     </style>
+    <style name="FinanceTheme" parent="AppTheme">
+        <!-- Customize your theme here. -->
+        <item name="android:statusBarColor">@color/shgardi_status_bar_color</item>
+    </style>
 
     <style name="Theme_AppCompat_Translucent" parent="AppTheme">
         <item name="android:background">@android:color/transparent</item>
