@@ -31,7 +31,7 @@ class OrderPaymentInfo(
     fun getDeliveryFee(context: Context): String {
         return if (deliverFee != null)
             if (deliverFee!! > 0.0)
-                return (deliverFee?.plus(userTips)).toString()
+                return deliverFee.toString()
             else
                 (context.getString(R.string.to_be_determined))
         else
