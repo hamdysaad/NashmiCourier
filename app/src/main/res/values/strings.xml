@@ -618,5 +618,6 @@ Ask the customer to confirm receiving the order</string>
     <string name="tips_dialog_hint">The order includes tips for you</string>
     <string name="add_bank_account">Add bank account</string>
     <string name="add_account_no">Account num</string>
+    <string name="okay_2">Okay</string>
 </resources>
 

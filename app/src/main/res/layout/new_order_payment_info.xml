@@ -85,7 +85,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@{orderPaymentInfo.getDeliveryFee(context)}"
-                        android:textColor="@color/black"
+                        android:textColor="@color/outrageous_orange"
                         android:textSize="18sp"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toStartOf="@id/tvCurrency"
@@ -99,7 +99,7 @@
                         android:layout_gravity="bottom"
                         android:layout_marginStart="2dp"
                         android:text="@string/SAR"
-                        android:textColor="@color/black"
+                        android:textColor="@color/outrageous_orange"
                         android:textSize="12sp"
                         android:visibility="@{orderPaymentInfo.getCurrencyDeliveryFeesVisibility()? View.VISIBLE : View.GONE, default=gone}"
                         app:layout_constraintBottom_toBottomOf="parent"
@@ -107,7 +107,8 @@
                         app:layout_constraintHorizontal_bias="0.61"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintVertical_bias="0.90999997" />
+                        app:layout_constraintVertical_bias="0.90999997"
+                        tools:visibility="visible" />
 
 
                 </LinearLayout>
@@ -182,7 +183,7 @@
                 android:maxLines="1"
                 android:text="@string/paid_cash_to_store"
                 android:textColor="@color/black_6"
-                android:textSize="11sp"/>
+                android:textSize="11sp" />
 
         </LinearLayout>
 
