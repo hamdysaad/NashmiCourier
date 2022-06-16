@@ -83,7 +83,7 @@
                 android:layout_marginBottom="25dp"
                 android:background="@drawable/bg_yellow"
                 android:elevation="10dp"
-                android:text="@string/ok"
+                android:text="@string/okay_2"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
                 android:textSize="18sp"
