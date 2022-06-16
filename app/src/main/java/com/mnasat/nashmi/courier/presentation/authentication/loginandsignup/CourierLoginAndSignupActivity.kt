@@ -18,10 +18,8 @@ class CourierLoginAndSignupActivity : LoginAndSignupActivity() {
     override val userType: Int
         get() = UserType.DRIVER
 
-
     override fun initUI(savedInstanceState: Bundle?) {
         super.initUI(savedInstanceState)
-
         if (intent.getBooleanExtra(OPEN_USER_UNSUSPENDED_DIALOG, false))
             UnSuspendDialog(this).showDialog { }
     }
