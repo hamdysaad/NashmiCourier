@@ -184,7 +184,7 @@
     <string name="wallet">المحفظة الالكترونية</string>
     <string name="tutorial">استخدام التطبيق</string>
     <string name="no_account_found">لم يتم العثور على حساب</string>
-    <string name="add_your_account">أضف حسابك</string>
+    <string name="add_your_account">اضافة حساب بنكي</string>
     <string name="bank_account">حساب البنك</string>
     <string name="delete">حذف</string>
     <string name="bank_name">اسم البنك</string>
@@ -647,5 +647,7 @@
     <string name="add_bank_account">إضافه حساب بنكي</string>
     <string name="add_account_no">رقم الحساب</string>
 
-
+    <string name="pending_request">طلب قيد المراجعه</string>
+    <string name="money_valid_for_withdrawal">طلب تحويل السحب تحت المراجعه</string>
+    <string name="tranfer_amount">مبلغ التحويل</string>
 </resources>

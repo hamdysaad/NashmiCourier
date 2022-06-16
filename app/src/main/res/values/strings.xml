@@ -618,5 +618,8 @@ Ask the customer to confirm receiving the order</string>
     <string name="tips_dialog_hint">The order includes tips for you</string>
     <string name="add_bank_account">Add bank account</string>
     <string name="add_account_no">Account num</string>
+    <string name="pending_request">Pending Request</string>
+    <string name="money_valid_for_withdrawal">" Fund withdrawal request is pending "</string>
+    <string name="tranfer_amount">Transfer Amount</string>
 </resources>
 
