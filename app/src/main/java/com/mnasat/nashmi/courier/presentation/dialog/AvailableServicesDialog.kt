@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.dialog
 
 import android.app.Activity
 import android.app.Dialog
+import android.app.Fragment
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
@@ -14,8 +15,7 @@ import androidx.constraintlayout.widget.ConstraintLayout
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.ClaimResponse
-import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
-import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import com.mnasat.nashmi.courier.presentation.wallet.WalletActivity
 
 class AvailableServicesDialog(val activity: Activity) {
 
@@ -49,9 +49,6 @@ class AvailableServicesDialog(val activity: Activity) {
         radioButtonStc = dialog?.findViewById(R.id.radioButtonStc)
         textVat = dialog?.findViewById(R.id.type_tip)
 
-
-
-
         radioButtonNcb?.setOnClickListener {
             cl_ncb?.performClick()
         }
@@ -63,26 +60,24 @@ class AvailableServicesDialog(val activity: Activity) {
         cl_ncb?.setOnClickListener {
             radioButtonNcb?.isChecked = true
             radioButtonStc?.isChecked = false
+            btnConfirm?.isEnabled = true
         }
-
 
         cl_stc?.setOnClickListener {
             radioButtonStc?.isChecked = true
             radioButtonNcb?.isChecked = false
-
+            btnConfirm?.isEnabled = true
         }
 
         btnConfirm?.setOnClickListener {
-            if (radioButtonNcb?.isChecked == false && radioButtonStc?.isChecked == false) {
-                doToast(activity, activity?.getString(R.string.select_service))
-                return@setOnClickListener
-            }
-
+//            if (radioButtonNcb?.isChecked == false && radioButtonStc?.isChecked == false) {
+//                doToast(activity, activity?.getString(R.string.select_service))
+//                return@setOnClickListener
+//            }
             if (radioButtonNcb?.isChecked == true)
-                (activity as MainActivity).navController?.navigate(R.id.accountDetailsFragment)
-
+                (activity as WalletActivity).navController.navigate(R.id.accountDetailsFragment)
             if (radioButtonStc?.isChecked == true)
-                (activity as MainActivity).navController?.navigate(R.id.stcFragment)
+                (activity as WalletActivity).navController.navigate(R.id.stcFragment)
 
             dialog?.dismiss()
 
@@ -98,10 +93,12 @@ class AvailableServicesDialog(val activity: Activity) {
         if (stc?.isAvailable == false)
             cl_stc?.visibility = View.GONE
 
-        textVat?.text = String.format(context?.getString(R.string.transaction_fee).orEmpty(), stc?.getFinalCommission()?.toString()?.plus("%"))
+        textVat?.text = String.format(
+            context?.getString(R.string.transaction_fee).orEmpty(),
+            stc?.getFinalCommission()?.toString()?.plus("%")
+        )
 
         if (dialog?.isShowing == true) return
-
 
         if (!activity.isFinishing)
             if (!dialog?.isShowing!!)

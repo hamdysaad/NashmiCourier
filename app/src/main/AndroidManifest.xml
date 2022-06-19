@@ -239,6 +239,9 @@
             </intent-filter>
         </service>
 
+        <activity android:name=".presentation.wallet.WalletActivity" android:theme="@style/FinanceTheme"/>
+
+        <activity android:name=".presentation.shagardicourierpending.PendingActivity" />
         <activity
             android:name=".presentation.tutorial.TutorialActivity"
             android:theme="@style/activityTheme" />

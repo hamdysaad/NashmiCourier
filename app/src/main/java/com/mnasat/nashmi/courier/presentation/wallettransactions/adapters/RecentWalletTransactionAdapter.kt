@@ -37,7 +37,7 @@ class RecentWalletTransactionAdapter(val walletTransactionsListeners: WalletTran
     }
 
     override fun getItemViewType(position: Int): Int {
-        return differ.currentList[position]?.getLayoutRes() ?: R.layout.item_transaction_history
+        return differ.currentList[position]?.getLayoutRes() ?: R.layout.courier_item_transaction_history
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {

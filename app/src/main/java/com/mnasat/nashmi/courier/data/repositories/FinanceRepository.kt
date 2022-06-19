@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.data.repositries
 
-import com.mnasat.nashmi.courier.data.apiservices.FinanceApiServices
+import com.mnasat.nashmi.courier.data.finance.apiservices.FinanceApiServices
 import com.mnasat.nashmi.courier.data.datasource.localprefrences.FinanceLocalPreferencesDataSource
 import com.mnasat.nashmi.courier.domain.models.responses.GetRewardProgressDto
 import com.mnasat.nashmi.courier.domain.models.responses.GetRewardsListDto

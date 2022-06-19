@@ -27,7 +27,7 @@ import com.mnasat.nashmi.courier.presentation.splash.SplashViewModel
 import com.mnasat.nashmi.courier.presentation.suggestcomplain.SuggestAndComplainViewModel
 import com.mnasat.nashmi.courier.presentation.supportchat.SupportSocketViewModel
 import com.mnasat.nashmi.courier.presentation.supportchatlist.SupportChatSessionsViewModel
-import com.mnasat.nashmi.courier.presentation.wallet.WalletViewModel
+import com.mnasat.nashmi.courier.presentation.wallet.CourierWalletViewModel
 import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.dsl.module
 
@@ -35,7 +35,7 @@ import org.koin.dsl.module
 val viewModelModule = module {
 
     viewModel { SupportSocketViewModel(get()) }
-    viewModel { WalletViewModel(get(), get()) }
+    viewModel { CourierWalletViewModel(get(), get()) }
     viewModel { RunningOrderViewModel(get(), get(), get(), get()) }
     viewModel { SharedViewModel() }
     viewModel { IssueInvoiceViewModel(get(), get()) }
@@ -48,7 +48,7 @@ val viewModelModule = module {
     viewModel { CurrencyViewModel(get()) }
     viewModel { PremiumProgramVM(get()) }
     viewModel { SuggestAndComplainViewModel(get()) }
-    viewModel { BankAccountViewModel(get()) }
+    viewModel { BankAccountViewModel(get(),get(),get(),get()) }
     viewModel { MapOrderDetailsViewModel(get(), get()) }
     viewModel { InvoiceOrderViewModel(get()) }
     viewModel { ProfileViewModel(get(), get()) }

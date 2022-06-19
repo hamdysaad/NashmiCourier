@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
+import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.wallet.WalletVM
@@ -15,7 +16,6 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.addMyCustomTextChangedListener
 import com.mnasat.nashmi.courier.domain.models.requests.UserClaimRequest
 import com.mnasat.nashmi.courier.domain.models.responses.ClaimResponse
-import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.dialog.CLAIM_FAILED
 import com.mnasat.nashmi.courier.presentation.dialog.CLAIM_SUCCESS
@@ -26,7 +26,6 @@ import com.mnasat.nashmi.courier.presentation.models.CommisionModel
 import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
-import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_stc_transfer.*
 import kotlinx.android.synthetic.main.fragment_stc_transfer.view.*
 import kotlinx.coroutines.*
@@ -38,17 +37,18 @@ import timber.log.Timber
 class StcFragment : BaseFragment() {
     var stc: ClaimResponse? = null
 
-    val model by viewModel<WalletViewModel>()
+    val model by viewModel<CourierWalletViewModel>()
 
-    val commisionViewModel by viewModels<ComisionViewModel>()
+    private val commisionViewModel by viewModels<ComisionViewModel>()
 
-    val claimResponseDialog = ClaimResponseDialog()
-    private val walletViewModel by viewModel<WalletViewModel>()
+    private val claimResponseDialog = ClaimResponseDialog()
+    private val walletViewModel by viewModel<CourierWalletViewModel>()
     private lateinit var rootview: View
     lateinit var request: UserClaimRequest
     var showDialog = false
     var phoneNumber = ""
     var comfirmPhoneNumber = ""
+
     val sharedViewModel by viewModel<SharedViewModel>()
 
     val profilePref by inject<ProfilePref>()
@@ -96,9 +96,11 @@ class StcFragment : BaseFragment() {
             )
 
             if (it.transactionValue ?: 0.0 == 0.0) {
-                rootview.tvTransactionFees.text = String.format(
-                    getString(R.string.the_transaction_fee_amount_is_1_15),
-                    it.commision.toString() + " %"
+                rootview.transfer_fee.text = "(".plus(
+                    String.format(
+                        getString(R.string.withdrawal_fee),
+                        it.commision.toString()
+                    ).plus(" % )")
                 )
                 return@Observer
             }
@@ -112,13 +114,13 @@ class StcFragment : BaseFragment() {
                 Handler(Looper.getMainLooper()).postDelayed({
                     rootview.etAmountStc.error = null
                 }, 1000)
-                rootview.tvTransactionFees.text = String.format(
-                    getString(R.string.the_transaction_fee_amount_is_1_15),
+                rootview.transfer_fee.text = String.format(
+                    getString(R.string.withdrawal_fee),
                     commisionModel?.maxFeesValue?.toString() + " ${getString(R.string.sar)}"
                 )
                 return@Observer
             }
-            rootview.tvTransactionFees.text = String.format(
+            rootview.transfer_fee.text = String.format(
                 getString(R.string.the_transaction_fee_amount_is_1_15),
                 "${it.transactionAmountFees} ${getString(R.string.sar)}"
             )
@@ -127,13 +129,16 @@ class StcFragment : BaseFragment() {
     }
 
     private fun onClicks() {
+
+        arrow_back.setOnClickListener {
+            findNavController().popBackStack()
+        }
+
         btnTransferStc.setOnClickListener {
             ClickUtills.canClick {
                 if (validate()) {
-
                     activity?.let { activity ->
                         btnTransferStc.isEnabled = false
-
                         NewStcConfirmationDialog(requireActivity()).showDialog(
                             rootview.etConfirmPhoneNumberStc.text.toString(),
                             commisionModel,
@@ -216,7 +221,9 @@ class StcFragment : BaseFragment() {
                         remaining = walletValue.toString(),
                         type = CLAIM_SUCCESS,
                         errorString = null
-                    )
+                    ) {
+                        navigateToWallet()
+                    }
                     showDialog = false
                 }
             } catch (e: Exception) {
@@ -236,7 +243,9 @@ class StcFragment : BaseFragment() {
                 type = CLAIM_FAILED,
                 errorString = it
                     ?: context?.getString(R.string.incorrect_phone_number)
-            )
+            ) {
+                navigateToWallet()
+            }
             btnTransferStc.isEnabled = true
 
         })
@@ -309,15 +318,15 @@ class StcFragment : BaseFragment() {
     }
 
     private fun navigateToWallet() {
-        (activity as MainActivity).navController!!.popBackStack()
-        (activity as MainActivity).navController!!.navigate(R.id.walletFragment)
+        (activity as WalletActivity).navController.popBackStack()
+        (activity as WalletActivity).navController.popBackStack()
+        //  (activity as WalletActivity).navController.navigate(R.id.courierWalletFragment)
     }
 
 
     override fun onResume() {
         super.onResume()
         updateWallet()
-
     }
 
     private fun updateWallet() {

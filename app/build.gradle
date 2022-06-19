@@ -19,7 +19,7 @@ android {
         minSdkVersion 21
         targetSdkVersion 32
         versionCode  30
-        versionName  "2.128"
+        versionName  "2.130"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         resConfigs 'en', 'ar'
@@ -75,7 +75,6 @@ android {
             QA = 2
             buildConfigField "int", 'QA', "" + QA
         }
-
     }
 
     buildFeatures {

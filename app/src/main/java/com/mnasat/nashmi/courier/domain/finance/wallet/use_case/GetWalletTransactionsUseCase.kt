@@ -9,7 +9,7 @@ import com.mnasat.nashmi.courier.domain.finance.wallet.repository.WalletReposito
 import com.mnasat.nashmi.courier.presentation.models.TransactionItem
 import com.mnasat.nashmi.courier.presentation.models.TransactionMonthItem
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.getMonthName
-import com.mnasat.nashmi.courier.presentation.wallettransactions.ui_state.ItemTransactionHistory
+import com.mnasat.nashmi.courier.presentation.wallettransactions.ui_state.CourierItemTransactionHistory
 import com.mnasat.nashmi.courier.presentation.wallettransactions.ui_state.ItemTransactionHistoryMonth
 import com.mnasat.nashmi.courier.presentation.wallettransactions.ui_state.WalletTransactionsUiStateItem
 import kotlinx.coroutines.CoroutineDispatcher
@@ -31,7 +31,7 @@ class GetWalletTransactionsUseCase(
                 yearResponse.monthData.forEach { monthData ->
                     monthData.dayData.forEach { dayData ->
                         items.add(
-                            ItemTransactionHistory(
+                            CourierItemTransactionHistory(
                                 TransactionItem(
                                     amount = dayData.amount,
                                     createdAt = dayData.createdAt,
@@ -61,7 +61,7 @@ class GetWalletTransactionsUseCase(
     private fun getTransactionItemHistory(data: List<WalletTransactionsUiStateItem>): List<WalletTransactionsUiStateItem> {
         val recentTransactions: MutableList<WalletTransactionsUiStateItem> = mutableListOf()
         loop@ for (i in data.indices) {
-            if (data[i] is ItemTransactionHistory)
+            if (data[i] is CourierItemTransactionHistory)
                 recentTransactions.add(data[i])
             if (recentTransactions.size == 3) break@loop
         }
@@ -97,7 +97,7 @@ class GetWalletTransactionsUseCase(
                                 )
                                 monthData.dayData.forEach { dayData ->
                                     items.add(
-                                        ItemTransactionHistory(
+                                        CourierItemTransactionHistory(
                                             TransactionItem(
                                                 amount = dayData.amount,
                                                 createdAt = dayData.createdAt,
