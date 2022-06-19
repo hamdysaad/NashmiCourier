@@ -24,7 +24,7 @@ class VerifyGuaranteedActivity : BasePremiumProgramActivity<ActivityVerifyGuaran
         get() = R.layout.activity_verify_guaranteed
 
     override fun initUI(savedInstanceState: Bundle?) {
-
+        super.initUI(savedInstanceState)
         updateUI()
 
         getGuaranteeConfiguration()

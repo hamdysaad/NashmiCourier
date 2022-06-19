@@ -1,17 +1,19 @@
 package com.mnasat.nashmi.courier.presentation.base
 
 import android.content.Context
+import android.content.Intent
+import android.os.Bundle
+import android.os.PersistableBundle
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.databinding.ViewDataBinding
+import androidx.lifecycle.Observer
 import base.shgardi.basestructure.base.AppBaseThemeActivity
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import base.shgardi.basestructure.localization.LocaleHelper
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
-import com.mnasat.nashmi.courier.presentation.utiles.checkInternet
-import com.mnasat.nashmi.courier.presentation.utiles.doToast
-import com.mnasat.nashmi.courier.presentation.utiles.toShgardiLatLng
+import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
+import com.mnasat.nashmi.courier.presentation.utiles.*
 import org.koin.android.ext.android.inject
 import timber.log.Timber
 
@@ -19,6 +21,14 @@ abstract class CourierAppBaseActivity<T : ViewDataBinding> : AppBaseThemeActivit
 
 
     protected val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
+
+    override fun initUI(savedInstanceState: Bundle?) {
+        ConnectivityLiveData(this).observe(this, Observer {
+            if (!it.isConnected) {
+                startActivity(Intent(this, NoInternetConnection::class.java))
+            }
+        })
+    }
 
     fun checkInternetConnection(action: (() -> Unit)?) {
         if (!checkInternet(this)) {
@@ -52,7 +62,7 @@ abstract class CourierAppBaseActivity<T : ViewDataBinding> : AppBaseThemeActivit
     override fun stopLocationUpdates() {
         try {
             super.stopLocationUpdates()
-        }catch (ex : Exception){
+        } catch (ex: Exception) {
             ex.printStackTrace()
         }
     }
@@ -60,14 +70,14 @@ abstract class CourierAppBaseActivity<T : ViewDataBinding> : AppBaseThemeActivit
 
     fun getCurrentLocation(function: (Resource<ShgardiLatLng>) -> Unit) {
         val lastLocation = getCurrentLocation()
-        if(lastLocation!= null) {
+        if (lastLocation != null) {
             function(Resource.success(lastLocation))
             return
         }
         getLocationBuilder()
             ?.addOnSuccess {
                 updateDriverLocationSingle.setLocationLocation(it)
-                it?.toShgardiLatLng()?.let { it1 ->    function(Resource.success(it1)) }
+                it?.toShgardiLatLng()?.let { it1 -> function(Resource.success(it1)) }
             }?.addOnError {
                 function(Resource.error(null))
             }?.addOnPermissionDeny {
@@ -75,7 +85,7 @@ abstract class CourierAppBaseActivity<T : ViewDataBinding> : AppBaseThemeActivit
             }?.getLocation()
     }
 
-    fun getCurrentLocation() : ShgardiLatLng? = updateDriverLocationSingle.getLastLocation()
+    fun getCurrentLocation(): ShgardiLatLng? = updateDriverLocationSingle.getLastLocation()
 
 
     fun showLocationError() {

@@ -12,6 +12,7 @@ abstract class BasePremiumProgramActivity<T : ViewDataBinding> : CourierAppBaseA
     protected val vm: PremiumProgramVM by viewModel()
 
     override fun initUI(savedInstanceState: Bundle?) {
+        super.initUI(savedInstanceState)
         addErrorObserver()
     }
 
