@@ -2,19 +2,13 @@ package com.mnasat.nashmi.courier.base.socket
 
 import android.util.Log
 import base.shgardi.basestructure.App
+import base.shgardi.basestructure.socket.BaseSocket
 import com.google.gson.JsonObject
-import com.microsoft.signalr.Action1
-import com.mnasat.nashmi.courier.data.remote.ApiUrlsConstants
-import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.presentation.utiles.ChatSocketMethodListener
 import com.mnasat.nashmi.courier.presentation.utiles.SOCKET_TAG
 import io.reactivex.subjects.PublishSubject
-import timber.log.Timber
 
-class SupportCourierSignalRService private constructor(app: App?) : CourierSignalRService(app) {
-
-    val supportReceiveMessage by lazy { PublishSubject.create<JsonObject>() }
-    val closedMessage by lazy { PublishSubject.create<JsonObject>() }
+class SupportCourierSignalRService private constructor(val app: App?) : BaseSocket() {
 
     companion object {
         var myIntstance: SupportCourierSignalRService?  = null
@@ -24,6 +18,11 @@ class SupportCourierSignalRService private constructor(app: App?) : CourierSigna
         fun getInstance(app: App): SupportCourierSignalRService = myIntstance ?: SupportCourierSignalRService(app)
 
     }
+
+   /* val supportReceiveMessage by lazy { PublishSubject.create<JsonObject>() }
+    val closedMessage by lazy { PublishSubject.create<JsonObject>() }
+
+
 
     override fun listenMethods() {
         subscribeConnectionInfo()
@@ -60,6 +59,6 @@ class SupportCourierSignalRService private constructor(app: App?) : CourierSigna
             Log.e(SOCKET_TAG, "$infoObject")
             closedMessage.onNext(infoObject)
         })
-    }
+    }*/
 
 }
