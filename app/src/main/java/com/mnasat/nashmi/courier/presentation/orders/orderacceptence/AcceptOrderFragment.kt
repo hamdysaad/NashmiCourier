@@ -308,7 +308,7 @@ open class AcceptOrderFragment : BaseFragment() {
         }
 
         //// bind store ifo
-        tvStoreName.text = orderModel.store?.fullName ?: getText(R.string.store)
+        tvStoreName.text = orderModel.pickupLocationDetails ?: getText(R.string.store)
         val storeProfilePic = imageIdentityURL + orderModel.store?.profilePictureUrl
         storeProfilePic.apply {
             if (isNullOrEmpty()) {
