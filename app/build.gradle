@@ -18,8 +18,8 @@ android {
         applicationId "com.mnasat.nashmi.courier"
         minSdkVersion 21
         targetSdkVersion 32
-        versionCode  152
-        versionName  "4.16"
+        versionCode  30
+        versionName  "2.132"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         resConfigs 'en', 'ar'
@@ -75,7 +75,6 @@ android {
             QA = 2
             buildConfigField "int", 'QA', "" + QA
         }
-
     }
 
     buildFeatures {
@@ -92,7 +91,7 @@ dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
 
     //base
-    implementation 'com.github.Shgardi:ShgardiBase:75.70.master'
+    implementation 'com.github.Shgardi:ShgardiBase:75.68'
     //implementation project(path: ':BaseStructure')
 
     implementation 'androidx.appcompat:appcompat:1.4.1'

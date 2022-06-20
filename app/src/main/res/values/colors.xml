@@ -61,6 +61,7 @@
     <color name="slate_gray">#777c8e</color>
     <color name="boston_university">#B3C00000</color>
     <color name="kelly_green">#B364C000</color>
+    <color name="courier2">#FAAF3A</color>
     <color name="ucla_gold">#ffb400</color>
     <color name="transparent_black_">#D9000000</color>
     <color name="snow">#fafafa</color>
@@ -141,9 +142,19 @@
     <color name="dimgray_4">#48707070</color>
     <color name="dimmed_gray">#B9B2B2B2</color>
     <color name="osama">#fafafa</color>
+    <color name="primary_color">#33F5BD31</color>
+    <color name="loading_color_gray">#dddddd</color>
+
     <color name="navy_high">#51526c</color>
     <color name="jet">#353535</color>
     <color name="rich_black">#050402</color>
     <color name="grain_yellow">#ffd15d</color>
+    <color name="white_smoke_2">#F5F5F5F5</color>
+    <color name="black_6">#99000000</color>
+    <color name="deep_sky_blue">#00acea</color>
+    <color name="beige">#f0f9df</color>
+    <color name="bubbles">#e9f8ff</color>
+    <color name="loading_color_gray_light">#A6DDDDDD</color>
+
 </resources>
 

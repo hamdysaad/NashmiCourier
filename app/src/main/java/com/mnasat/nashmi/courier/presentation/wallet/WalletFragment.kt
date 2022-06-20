@@ -33,7 +33,7 @@ import com.mnasat.nashmi.courier.presentation.wallettransactions.adapters.Wallet
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.wallettransactions.adapters.RecentWalletTransactionAdapter
 import com.mnasat.nashmi.courier.presentation.wallettransactions.listeners.WalletTransactionsListeners
-import com.mnasat.nashmi.courier.presentation.wallettransactions.ui_state.ItemTransactionHistory
+import com.mnasat.nashmi.courier.presentation.wallettransactions.ui_state.CourierItemTransactionHistory
 import com.mnasat.nashmi.courier.presentation.wallettransactions.ui_state.WalletTransactionsUiStateItem
 import com.sothree.slidinguppanel.SlidingUpPanelLayout
 import kotlinx.android.synthetic.main.fragment_wallet.*
@@ -55,7 +55,7 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
 
     private var isExpanded: Boolean = false
     private var walletValue: Double = 0.0
-    private val model by viewModel<WalletViewModel>()
+    private val model by viewModel<CourierWalletViewModel>()
     private val runningOrderViewModel: RunningOrderViewModel by viewModel()
 
     val walletVM by sharedViewModel<WalletVM>()
@@ -263,12 +263,12 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
     private fun observeWalletTransaction() {
         allTransactionAdapter.addLoadStateListener { loadState ->
 
-            if (loadState.refresh is LoadState.Loading && !isDetached) {
-                binding.layoutWalletTransaction.allTransactionProgress.visibility =
-                    View.VISIBLE
-            } else {
-                binding.layoutWalletTransaction.allTransactionProgress.visibility = View.GONE
-            }
+//            if (loadState.refresh is LoadState.Loading && !isDetached) {
+//                binding.layoutWalletTransaction.allTransactionProgress.visibility =
+//                    View.VISIBLE
+//            } else {
+//                binding.layoutWalletTransaction.allTransactionProgress.visibility = View.GONE
+//            }
 
             if (loadState.source.refresh is LoadState.NotLoading &&
                 loadState.append.endOfPaginationReached && (allTransactionAdapter.itemCount
@@ -291,13 +291,13 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
             }
         }
         lifecycleScope.launchWhenResumed {
-            model.transactionsFlowState.collect {
-                // displayAllTransactionHistory
-                binding.layoutWalletTransaction.rvTransactionHistory.layoutManager =
-                    LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
-                allTransactionAdapter.submitData(it)
-                binding.layoutWalletTransaction.rvTransactionHistory.adapter = allTransactionAdapter
-            }
+//            model.transactionsFlowState.collect {
+//                // displayAllTransactionHistory
+//                binding.layoutWalletTransaction.rvTransactionHistory.layoutManager =
+//                    LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
+//                allTransactionAdapter.submitData(it)
+//                binding.layoutWalletTransaction.rvTransactionHistory.adapter = allTransactionAdapter
+//            }
         }
 
         lifecycleScope.launchWhenResumed {
@@ -320,10 +320,10 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
     }
 
     private fun displayRecentTransactions(recentTransactions: MutableList<WalletTransactionsUiStateItem>) {
-        binding.layoutWalletMain.rvRecentTransaction.layoutManager =
-            LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
-        recentTransactionAdapter.differ.submitList(recentTransactions)
-        binding.layoutWalletMain.rvRecentTransaction.adapter = recentTransactionAdapter
+//        binding.layoutWalletMain.rvRecentTransaction.layoutManager =
+//            LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
+//        recentTransactionAdapter.differ.submitList(recentTransactions)
+//        binding.layoutWalletMain.rvRecentTransaction.adapter = recentTransactionAdapter
 
     }
 
@@ -447,9 +447,9 @@ class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
     override val title: String?
         get() = context?.getString(R.string.wallet)
 
-    override fun openTransactionDetails(itemTransactionHistory: ItemTransactionHistory) {
+    override fun openTransactionDetails(courierItemTransactionHistory: CourierItemTransactionHistory) {
         val intent = Intent(context, TransactionDetailsActivity::class.java)
-        intent.putExtra(ARG_TRANASCTION_DETAILS, itemTransactionHistory)
+        intent.putExtra(ARG_TRANASCTION_DETAILS, courierItemTransactionHistory)
         startActivity(intent)
     }
 

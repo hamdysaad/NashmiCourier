@@ -8,7 +8,7 @@ import android.widget.Filterable
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.domain.models.responses.BanksList
+import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BanksList
 import com.mnasat.nashmi.courier.presentation.utiles.BanksCustomFilter
 import kotlinx.android.synthetic.main.banks_list_item.view.*
 import java.util.*

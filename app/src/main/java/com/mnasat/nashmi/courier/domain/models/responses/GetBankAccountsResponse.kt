@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.domain.models.responses
 
 import com.google.gson.annotations.Expose
 import com.google.gson.annotations.SerializedName
+import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BankAccountsResponse
 
 data class GetBankAccountsResponse(
     @SerializedName("status")

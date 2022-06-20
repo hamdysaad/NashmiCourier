@@ -1,376 +1,298 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/mainContainerBank"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/white"
     android:fillViewport="true">
 
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/_10sdp"
-        android:orientation="vertical"
-        tools:context=".presentation.addbankaccount.CreateBankAccountActivity">
+        android:background="@color/whitesmoke"
+        android:orientation="vertical">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="50dp">
+            android:layout_height="wrap_content"
+            android:background="@color/white"
+            android:padding="@dimen/_10sdp">
 
-            <ImageView
+            <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/ivBack"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
                 android:padding="@dimen/_10sdp"
                 android:rotation="@integer/rotate_angle"
+                android:src="@drawable/ic_small_back"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:srcCompat="@drawable/ic_small_back"
+                app:tint="@color/black"
                 tools:ignore="ContentDescription" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:gravity="center"
-                android:orientation="horizontal"
-                app:layout_constraintBottom_toBottomOf="parent"
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/textView37"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:text="@string/add_bank_account"
+                android:textColor="@color/outer_space"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="@+id/ivBack"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.0"
+                app:layout_constraintHorizontal_bias="0.5"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintVertical_bias="1.0">
+                app:layout_constraintTop_toTopOf="@+id/ivBack" />
 
-                <androidx.appcompat.widget.AppCompatImageView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="15dp"
-                    android:gravity="center_vertical"
-                    app:layout_constraintBottom_toBottomOf="@+id/ivBack"
-                    app:layout_constraintEnd_toStartOf="@+id/textView37"
-                    app:layout_constraintTop_toTopOf="@+id/ivBack"
-                    app:srcCompat="@drawable/icon_payment_card"
-                    tools:ignore="ContentDescription" />
-
-
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:id="@+id/textView37"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:text="@string/bank_account"
-                    android:textColor="@color/outer_space"
-                    android:textSize="20sp"
-                    android:textStyle="bold"
-                    app:layout_constraintBottom_toBottomOf="@+id/ivBack"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintHorizontal_bias="0.5"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="@+id/ivBack" />
-
-
-            </LinearLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <View
-            android:id="@+id/view8"
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginStart="20dp"
-            android:layout_marginTop="15dp"
-            android:layout_marginEnd="40dp"
-            android:background="@color/outer_space"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="@+id/ivBack"
-            app:layout_constraintTop_toBottomOf="@+id/ivBack" />
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvFullName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_20sdp"
+            android:layout_marginTop="@dimen/_18sdp"
+            android:layout_marginEnd="@dimen/_20sdp"
+            android:text="@string/full_name"
+            android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+            android:textColor="@color/black"
+            app:layout_constraintStart_toStartOf="@+id/view8"
+            app:layout_constraintTop_toBottomOf="@+id/view8" />
 
-        <LinearLayout
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/input_name"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_20sdp"
+            android:layout_marginTop="@dimen/_4sdp"
             android:layout_marginEnd="@dimen/_20sdp"
-            android:gravity="center_vertical"
-            android:orientation="vertical"
-            android:textDirection="locale">
-
-            <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/tvFullName"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="30dp"
-                android:text="@string/full_name"
-                android:textColor="@color/yellow_orange"
-                android:textSize="13sp"
-                android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="@+id/view8"
-                app:layout_constraintTop_toBottomOf="@+id/view8" />
-
+            android:layout_marginBottom="5dp"
+            app:boxBackgroundColor="@color/white"
+            app:helperTextTextColor="@color/black"
+            app:hintEnabled="false"
+            app:hintTextAppearance="@style/TextAppearance.AppCompat.Small"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/login">
 
             <androidx.appcompat.widget.AppCompatEditText
                 android:id="@+id/etFullName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="15dp"
-                android:layout_marginEnd="8dp"
-                android:background="@drawable/gray_border_bg"
-                android:elevation="5dp"
                 android:ems="10"
                 android:hint="@string/full_name"
-                android:inputType="textPersonName"
-                android:paddingStart="15dp"
-                android:paddingTop="5dp"
-                android:paddingEnd="15dp"
-                android:paddingBottom="8dp"
-                android:layout_marginBottom="5dp"
-                android:textColor="@color/outer_space"
-                android:textColorHint="@color/ashgrey"
-                android:textSize="14sp"
-                app:layout_constraintEnd_toEndOf="@+id/view8"
-                app:layout_constraintStart_toStartOf="@+id/tvFullName"
-                app:layout_constraintTop_toBottomOf="@+id/tvFullName"
-                tools:ignore="Autofill" />
+                android:inputType="text"
+                android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                android:textColor="@color/black" />
+        </com.google.android.material.textfield.TextInputLayout>
 
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvBankNameDummy"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_20sdp"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:layout_marginEnd="@dimen/_20sdp"
+            android:text="@string/bank_name"
+            android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+            android:textColor="@color/black"
+            app:layout_constraintStart_toStartOf="@+id/view8"
+            app:layout_constraintTop_toBottomOf="@+id/view8" />
 
-        </LinearLayout>
-
-        <LinearLayout
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/etBankNameLayout"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_20sdp"
+            android:layout_marginTop="@dimen/_4sdp"
             android:layout_marginEnd="@dimen/_20sdp"
-            android:gravity="center_vertical"
-            android:orientation="vertical">
+            android:layout_marginBottom="5dp"
+            app:boxBackgroundColor="@color/white"
+            app:endIconDrawable="@drawable/ic_arrow_down"
+            app:endIconMode="custom"
+            app:endIconTint="@color/black"
+            app:helperTextTextColor="@color/black"
+            app:hintEnabled="false"
+            app:hintTextAppearance="@style/TextAppearance.AppCompat.Small"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/login">
 
-            <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/tvBankNameDummy"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="30dp"
-                android:text="@string/bank_name"
-                android:textColor="@color/yellow_orange"
-                android:textSize="13sp"
-                android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="@+id/etFullName"
-                app:layout_constraintTop_toBottomOf="@+id/etFullName" />
-
-            <LinearLayout
-                android:id="@+id/etBankNameLayout"
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/etBankName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="15dp"
-                android:background="@drawable/orange_border_cornered_bg"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="@dimen/_2sdp">
+                android:ems="10"
+                android:focusable="false"
+                android:hint="@string/select_bank"
+                android:inputType="text"
+                android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                android:textColor="@color/black" />
+        </com.google.android.material.textfield.TextInputLayout>
 
-                <androidx.appcompat.widget.AppCompatImageView
-                    android:layout_width="@dimen/_25sdp"
-                    android:layout_height="@dimen/_25sdp"
-                    android:layout_marginStart="@dimen/_10sdp"
-                    android:layout_marginEnd="@dimen/_10sdp"
-                    android:padding="@dimen/_5sdp"
-                    app:srcCompat="@drawable/menu_white"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/menu_white" />
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvAccountNo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_20sdp"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:layout_marginEnd="@dimen/_20sdp"
+            android:text="@string/add_account_no"
+            android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+            android:textColor="@color/black"
+            app:layout_constraintStart_toStartOf="@+id/view8"
+            app:layout_constraintTop_toBottomOf="@+id/view8" />
 
-
-                <androidx.appcompat.widget.AppCompatEditText
-                    android:id="@+id/etBankName"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/gray_border_cornered_bg"
-                    android:elevation="5dp"
-                    android:ems="10"
-                    android:focusable="false"
-                    android:hint="@string/select_bank"
-                    android:paddingStart="15dp"
-                    android:paddingTop="5dp"
-                    android:paddingEnd="15dp"
-                    android:paddingBottom="8dp"
-                    android:textColor="@color/outer_space"
-                    android:textColorHint="@color/ashgrey"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
-                    app:layout_constraintEnd_toEndOf="@+id/etFullName"
-                    app:layout_constraintStart_toStartOf="@+id/etFullName"
-                    app:layout_constraintTop_toBottomOf="@+id/tvBankNameDummy"
-                    tools:ignore="Autofill,TextFields" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <LinearLayout
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/input_account_num"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_20sdp"
+            android:layout_marginTop="@dimen/_4sdp"
             android:layout_marginEnd="@dimen/_20sdp"
-            android:gravity="center_vertical"
-            android:orientation="vertical">
-
-            <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/tvAccountNo"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="30dp"
-                android:text="@string/account_no"
-                android:textColor="@color/yellow_orange"
-                android:textSize="13sp"
-                android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="@+id/etBankName"
-                app:layout_constraintTop_toBottomOf="@+id/etBankName" />
+            android:layout_marginBottom="5dp"
+            app:boxBackgroundColor="@color/white"
+            app:helperTextTextColor="@color/black"
+            app:hintEnabled="false"
+            app:hintTextAppearance="@style/TextAppearance.AppCompat.Small"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/login">
 
             <androidx.appcompat.widget.AppCompatEditText
                 android:id="@+id/etAccountNumber"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="15dp"
-                android:layout_marginEnd="8dp"
-                android:background="@drawable/gray_border_bg"
-                android:elevation="5dp"
                 android:ems="10"
-                android:layout_marginBottom="5dp"
                 android:hint="XXXX XXXX XXXX XXXX"
                 android:inputType="number"
-                android:maxLength="50"
-                android:paddingStart="15dp"
-                android:paddingTop="5dp"
-                android:paddingEnd="15dp"
-                android:paddingBottom="8dp"
-                android:textColor="@color/outer_space"
-                android:textColorHint="@color/ashgrey"
-                android:textSize="14sp"
-                app:layout_constraintEnd_toEndOf="@+id/etFullName"
-                app:layout_constraintStart_toStartOf="@+id/etFullName"
-                app:layout_constraintTop_toBottomOf="@+id/tvAccountNo"
-                tools:ignore="Autofill,HardcodedText" />
-        </LinearLayout>
+                android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                android:textColor="@color/black" />
+        </com.google.android.material.textfield.TextInputLayout>
 
-        <LinearLayout
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvIBAN"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_20sdp"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:layout_marginEnd="@dimen/_20sdp"
+            android:text="@string/iban"
+            android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+            android:textColor="@color/black"
+            app:layout_constraintStart_toStartOf="@+id/view8"
+            app:layout_constraintTop_toBottomOf="@+id/view8" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/input_iban"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_20sdp"
+            android:layout_marginTop="@dimen/_4sdp"
             android:layout_marginEnd="@dimen/_20sdp"
-            android:gravity="center_vertical"
-            android:orientation="vertical">
-
-
-            <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/tvIBAN"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="30dp"
-                android:text="@string/iban"
-                android:textColor="@color/yellow_orange"
-                android:textSize="13sp"
-                android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="@+id/etAccountNumber"
-                app:layout_constraintTop_toBottomOf="@+id/etAccountNumber" />
+            android:layout_marginBottom="5dp"
+            app:boxBackgroundColor="@color/white"
+            app:helperTextTextColor="@color/black"
+            app:hintEnabled="false"
+            app:hintTextAppearance="@style/TextAppearance.AppCompat.Small"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/login">
 
             <androidx.appcompat.widget.AppCompatEditText
                 android:id="@+id/etIBAN"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="15dp"
-                android:layout_marginEnd="8dp"
-                android:background="@drawable/gray_border_bg"
-                android:elevation="5dp"
                 android:ems="10"
-                android:maxLines="1"
-                android:layout_marginBottom="5dp"
                 android:hint="GB XXXX XXXX XXXX XXXX"
-                android:paddingStart="15dp"
-                android:paddingTop="5dp"
-                android:paddingEnd="15dp"
-                android:paddingBottom="8dp"
-                android:textColor="@color/outer_space"
-                android:textColorHint="@color/ashgrey"
-                android:textSize="14sp"
-                app:layout_constraintEnd_toEndOf="@+id/etFullName"
-                app:layout_constraintStart_toStartOf="@+id/etFullName"
-                app:layout_constraintTop_toBottomOf="@+id/tvIBAN"
-                tools:ignore="Autofill,HardcodedText" />
-        </LinearLayout>
+                android:inputType="text"
+                android:maxLines="1"
+                android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                android:textColor="@color/black" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvBankCurrency"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_20sdp"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:layout_marginEnd="@dimen/_20sdp"
+            android:text="@string/bank_currency"
+            android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+            android:textColor="@color/black"
+            app:layout_constraintStart_toStartOf="@+id/view8"
+            app:layout_constraintTop_toBottomOf="@+id/view8" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/llShowCurrency"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_20sdp"
+            android:layout_marginTop="@dimen/_4sdp"
+            android:layout_marginEnd="@dimen/_20sdp"
+            android:layout_marginBottom="5dp"
+            app:boxBackgroundColor="@color/white"
+            app:endIconDrawable="@drawable/ic_arrow_down"
+            app:endIconMode="custom"
+            app:endIconTint="@color/black"
+            app:helperTextTextColor="@color/black"
+            app:hintEnabled="false"
+            app:hintTextAppearance="@style/TextAppearance.AppCompat.Small"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/login">
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/etBanCurrency"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:focusable="false"
+                android:hint="@string/select_bank_currency"
+                android:inputType="text"
+                android:maxLines="1"
+                android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                android:textColor="@color/black" />
+        </com.google.android.material.textfield.TextInputLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/_20sdp"
-            android:layout_marginEnd="@dimen/_20sdp"
-            android:gravity="center_vertical"
-            android:orientation="vertical">
+            android:layout_gravity="center"
+            android:layout_marginTop="@dimen/_50sdp"
+            android:background="@color/white">
 
-            <androidx.appcompat.widget.AppCompatTextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="30dp"
-                android:text="@string/bank_currency"
-                android:textColor="@color/yellow_orange"
-                android:textSize="13sp"
-                android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="@+id/etFullName"
-                app:layout_constraintTop_toBottomOf="@+id/etFullName" />
-
-            <LinearLayout
-                android:id="@+id/llShowCurrency"
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnSave"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="15dp"
-                android:background="@drawable/orange_border_cornered_bg"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="@dimen/_2sdp">
+                android:layout_gravity="center"
+                android:layout_marginStart="@dimen/_15sdp"
+                android:layout_marginTop="@dimen/_15sdp"
+                android:layout_marginEnd="@dimen/_15sdp"
+                android:layout_marginBottom="@dimen/_25sdp"
+                android:background="@drawable/selected_tab_cornered"
+                android:padding="@dimen/_10sdp"
+                android:text="@string/save"
+                android:textAllCaps="false"
+                android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="@+id/etIBAN"
+                app:layout_constraintStart_toStartOf="@+id/etIBAN"
+                app:layout_constraintTop_toBottomOf="@+id/etIBAN" />
 
-                <androidx.appcompat.widget.AppCompatImageView
-                    android:layout_width="@dimen/_25sdp"
-                    android:layout_height="@dimen/_25sdp"
-                    android:layout_marginStart="@dimen/_10sdp"
-                    android:layout_marginEnd="@dimen/_10sdp"
-                    android:padding="@dimen/_5sdp"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/menu_white"
-                    app:srcCompat="@drawable/menu_white"
-                    />
-
-
-                <androidx.appcompat.widget.AppCompatEditText
-                    android:id="@+id/etBanCurrency"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/gray_border_cornered_bg"
-                    android:elevation="5dp"
-                    android:ems="10"
-                    android:focusable="false"
-                    android:hint="@string/select_bank_currency"
-                    android:paddingStart="15dp"
-                    android:paddingTop="5dp"
-                    android:paddingEnd="15dp"
-                    android:paddingBottom="8dp"
-                    android:textColor="@color/outer_space"
-                    android:textColorHint="@color/ashgrey"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
-                    app:layout_constraintEnd_toEndOf="@+id/etFullName"
-                    app:layout_constraintStart_toStartOf="@+id/etFullName"
-                    app:layout_constraintTop_toBottomOf="@+id/tvBankNameDummy"
-                    tools:ignore="Autofill,TextFields" />
-            </LinearLayout>
         </LinearLayout>
 
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/btnSave"
-            android:layout_width="300dp"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="60dp"
-            android:layout_marginBottom="25dp"
-            android:background="@drawable/yellow_cornered_btn"
-            android:text="@string/save"
-            android:textAllCaps="false"
-            android:textColor="@color/white"
-            app:layout_constraintEnd_toEndOf="@+id/etIBAN"
-            app:layout_constraintStart_toStartOf="@+id/etIBAN"
-            app:layout_constraintTop_toBottomOf="@+id/etIBAN" />
-
     </LinearLayout>
-</ScrollView>
+</androidx.core.widget.NestedScrollView>
