@@ -179,12 +179,12 @@
     <string name="wallet_deposit">محفظة الودائع</string>
     <string name="transaction_id">رقم المعاملة : </string>
     <string name="recent_transaction">احدث المعاملات</string>
-    <string name="transaction_history">سجل المعاملات</string>
+    <string name="transaction_history">تاريخ المعاملات </string>
     <string name="currency_unit">ريال</string>
     <string name="wallet">المحفظة الالكترونية</string>
     <string name="tutorial">استخدام التطبيق</string>
     <string name="no_account_found">لم يتم العثور على حساب</string>
-    <string name="add_your_account">أضف حسابك</string>
+    <string name="add_your_account">اضافة حساب بنكي</string>
     <string name="bank_account">حساب البنك</string>
     <string name="delete">حذف</string>
     <string name="bank_name">اسم البنك</string>
@@ -430,10 +430,10 @@
     <string name="user_activated">مبروك تم تفعيل حسابك</string>
     <string name="user_deactived_msg">عفواً تم ايقاف حسابك من فضلك تواصل مع الدعم</string>
     <string name="order_price_range">متوسط سعر الطلب</string>
-    <string name="less_than_100_sar">أقل من 100 ريال</string>
-    <string name="_100_200_sar">100-200 ريال</string>
-    <string name="_200_400_sar">200-400 ريال</string>
-    <string name="more_than_400_sar">أكثر من 400 ريال</string>
+    <string name="less_than_100_sar">أقل من 100</string>
+    <string name="_100_200_sar">100-200</string>
+    <string name="_200_400_sar">200-400</string>
+    <string name="more_than_400_sar">أكثر من 400</string>
     <string name="transaction_fee">عمولة التحويل %s</string>
     <string name="no_transaction_fee">لا يوجد عمولة تحويل</string>
     <string name="the_transaction_fee_amount_is_1_15">سيتم خصم عمولة السحب %s</string>
@@ -511,7 +511,7 @@
     <string name="document_pending">قيد المراجعة</string>
     <string name="update_document_approved">تمت مراجعه بياناتك تمت الموافقه بنجاح</string>
     <string name="current">" الوثيقه الحاليه"</string>
-    <string name="select_bank">اختر البنك</string>
+    <string name="select_bank">اختر اسم البنك</string>
     <string name="select_bank_currency">"اختر العملة "</string>
     <string name="pharmacy">صيدلية</string>
     <string name="service">خدمة</string>
@@ -629,8 +629,28 @@
     <string name="availability_percentage">نسبة التواجد متاح</string>
     <string name="orders">الطلبات</string>
     <string name="cant_get_location">لا يمكن الحصول على موقعك ، يرجى تفعيل موقعك</string>
-    <string name="congratulations">تهانينا</string>
     <string name="text_activated">حسابك يعمل بشكل طبيعي الآن ، شكرا لاستخدامك تطبيق شقردي</string>
+    <string name="km" translatable="false">كم</string>
+    <string name="rs">رس</string>
+    <string name="delivery_tips">اكرامية التوصيل</string>
+    <string name="tips_dialog_hint">الطلب به إكرامية لك</string>
+    <string name="primary_account">رئيسي</string>
+    <string name="congratulationss">تهانينا</string>
+    <string name="balance_transfer">تحويل الرصيد </string>
+    <string name="withdraw_balance">المبلغ المتاح للسحب </string>
+    <string name="withdrawal_amount_"> مبلغ السحب </string>
+    <string name="withdraw_from_stc">السحب من stc pay </string>
+    <string name="enter_phone_number">أدخل رقم الهاتف</string>
+    <string name="STC_pay">STC Pay</string>
+    <string name="withdrawal_via">السحب من خلال </string>
+    <string name="withdrawal_fee"> عمولة السحب  %1$s </string>
+    <string name="add_bank_account">إضافه حساب بنكي</string>
+    <string name="add_account_no">رقم الحساب</string>
+
+    <string name="okay_2">حسنا</string>
 
 
+    <string name="pending_request">طلب قيد المراجعه</string>
+    <string name="money_valid_for_withdrawal">طلب تحويل السحب تحت المراجعه</string>
+    <string name="tranfer_amount">مبلغ التحويل</string>
 </resources>

@@ -1,8 +1,8 @@
 package com.mnasat.nashmi.courier.presentation.wallettransactions.listeners
 
-import com.mnasat.nashmi.courier.presentation.wallettransactions.ui_state.ItemTransactionHistory
+import com.mnasat.nashmi.courier.presentation.wallettransactions.ui_state.CourierItemTransactionHistory
 
 
 interface WalletTransactionsListeners {
-    fun openTransactionDetails(itemTransactionHistory: ItemTransactionHistory)
+    fun openTransactionDetails(courierItemTransactionHistory: CourierItemTransactionHistory)
 }

@@ -12,7 +12,7 @@ class CourierActivatedDialog(context: Context) : ShgardiStyleDialog(context) {
     override val titleStyle: TextStyle
         get() = TextStyle(visibility = View.GONE)
     override val subTitleStyle: TextStyle
-        get() = TextStyle(R.string.congratulations)
+        get() = TextStyle(R.string.congratulationss)
     override val messageStyle: TextStyle
         get() = TextStyle(R.string.text_activated)
     override val doneBtnStyle: DialogButtonStyle

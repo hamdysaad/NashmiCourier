@@ -8,7 +8,5 @@ data class ClaimResponse(
         private val finalCommission: Double? = 0.0,
         val isAvailable: Boolean
 ){
-
-
         fun getFinalCommission()  = finalCommission
 }
