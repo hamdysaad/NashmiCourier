@@ -56,6 +56,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     val orderModel: OrderModel? get() = orderProcessViewModel.orderModelLD.value
 
     override fun initUI(savedInstanceState: Bundle?) {
+        super.initUI(savedInstanceState)
         initLocation()
         initLayout()
         initMap()
