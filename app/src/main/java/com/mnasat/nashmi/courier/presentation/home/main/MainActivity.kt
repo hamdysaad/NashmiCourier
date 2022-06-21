@@ -61,7 +61,7 @@ import com.mnasat.nashmi.courier.presentation.dialogs.UpdateProfileDialog
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelFragment
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelViewModel
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
-import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsRunningActivity
+import com.mnasat.nashmi.courier.presentation.invoiceorder.running_order_details.OrderDetailsRunningActivity
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.SharedViewModel

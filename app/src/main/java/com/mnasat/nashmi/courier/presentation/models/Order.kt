@@ -65,7 +65,7 @@ class Order(
     val storeReceivablesR: Double? get() = storeReceivables?.roundDecimal()
     val extraStoreFeeR: Double? get() = extraStoreFee?.roundDecimal()
     val partnerPromoDiscountR: Double? get() = partnerPromoDiscount?.roundDecimal()
-    val cashbackVoucherValueR: Double get() = cashbackVoucherValue?.roundDecimal()
+    val cashbackVoucherValueR: Double get() = cashbackVoucherValue.roundDecimal()
     val createdAtTime: String? get() = createdAt?.toTime()
     val createdAtDate: String? get() = createdAt?.toLocalizedDate()
 
