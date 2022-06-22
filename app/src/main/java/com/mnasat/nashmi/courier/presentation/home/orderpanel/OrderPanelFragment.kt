@@ -1,37 +1,45 @@
 package com.mnasat.nashmi.courier.presentation.home.orderpanel
 
 
+import android.annotation.SuppressLint
 import android.content.Context
+import android.content.Intent
 import android.location.Location
 import android.os.Bundle
+import android.os.CountDownTimer
+import android.os.Handler
+import android.os.Looper
 import android.view.View
 import androidx.activity.addCallback
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.Observer
-import androidx.lifecycle.lifecycleScope
+import androidx.core.view.isVisible
+import androidx.lifecycle.*
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
-import base.shgardi.basestructure.presentation.authentication.completeprofile.courier.waitforreviewdialog.CourierWaitingForReviewDialog
+import base.shgardi.basestructure.presentation.authentication.suspention.TempSuspendedActivity
+import base.shgardi.basestructure.utils.setSafeClickListener
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentOrderPanelBinding
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
-import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.home.progress.ProgressContainerFragment
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.ListItemsUtils
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.HIGHEST_PRICE
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter.NEARBY
+import com.mnasat.nashmi.courier.presentation.utiles.Suspend
 import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.ui.multiple.other.setActiveAndDimmedViewBackgroundDrawable
 import kotlinx.android.synthetic.main.fragment_order_panel.*
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChangedBy
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
@@ -55,7 +63,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        initSwitchBtn()
+        observeDriverConnectionStatus()
         addListeners()
         addObservers()
         initQueueAdapter()
@@ -75,45 +83,119 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         binding.fragment = this
     }
 
-    private fun initSwitchBtn() {
-        orderPanelVM.statusLiveDate.observe(viewLifecycleOwner, Observer {
-            it ?: return@Observer
-            when (it.status) {
-                Status.SUCCESS -> {
-                    onToggleSwitchChanged(it.data ?: false)
-                    hideDialogLoading()
-                }
-                else -> {
-                    hideDialogLoading()
-                }
-            }
-        })
-
-        orderPanelVM.statusLiveDate.observe(viewLifecycleOwner) {
-            it.data?.let { binding.toggleSwitch.isOn = it }
-        }
-
-
-        profilePref.profileDataLD.observe(viewLifecycleOwner) {
-            if (it.isActivated == false) {
-                binding.toggleSwitch.isOn = false
-                changeDriverStatus(false)
+    private fun changeDriverConnectionStatus() {
+        orderPanelVM.changeDriverStatus(
+            ChangeDriverStatusModel(
+                orderPanelVM.driverStatus.value.isOn.not(),
+                currentLatLng?.latitude,
+                currentLatLng?.longitude
+            )
+        ) {
+            if (it.isActive.not()) {
+                requireContext().sendBroadcast(Intent(MainActivity.SHOW_WAITING_FOR_REVIEW_DIALOG_FILTER))
+            } else if (it.isTempSuspended) {
+                requireContext().sendBroadcast(Intent(MainActivity.SHOW_TEMP_SUSPENDED_DIALOG).apply {
+                    putExtra(
+                        MainActivity.TEMP_SUSPENSION_OBJECT, Suspend(
+                            isTempSuspenden = true,
+                            reason = it.reason,
+                            suspendedTill = it.suspensionTime
+                        )
+                    )
+                })
             }
         }
+    }
 
-        binding.toggleSwitch.setOnToggledListener { _, isOn ->
-            if (profilePref.getUserInfo().isActivated == false) {
-                CourierWaitingForReviewDialog(requireContext()).showDialog {  }
-                lifecycleScope.launch {
-                    delay(1000)
-                    binding.toggleSwitch.isOn = false
-                }
-                return@setOnToggledListener
-            }
+    private fun observeDriverConnectionStatus() {
 
-            changeDriverStatus(isOn)
+        binding.toggleSwitch.isEnabled = true
+
+        binding.toggleSwitch.setSafeClickListener {
+            changeDriverConnectionStatus()
         }
 
+        binding.toggleSwitch.setOnToggledListener { _, _ ->
+            Handler(Looper.getMainLooper()).postDelayed({
+                val savedOnState = orderPanelVM.driverStatus.value.isOn
+                binding.toggleSwitch.isOn = savedOnState
+            }, 2000)
+        }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                orderPanelVM.driverStatus.map { it.isOn }.collectLatest {
+                    binding.toggleSwitch.isOn = it
+                    onToggleSwitchChanged(it)
+                }
+            }
+        }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                orderPanelVM.driverStatus.map { (it.isTempSuspended to it.suspensionTime) }
+                    .distinctUntilChangedBy { it.first }.collectLatest {
+                        if (it.first && it.second > 0) {
+                            binding.tvTimer.isVisible = true
+                            startTimer(it.second)
+                        } else {
+                            binding.tvTimer.isVisible = false
+                            timer?.cancel()
+                        }
+                    }
+            }
+        }
+    }
+
+
+    private var timer: CountDownTimer? = null
+
+    @Synchronized
+    private fun startTimer(suspensionTime: Long) {
+        timer?.cancel()
+        timer = object : CountDownTimer(suspensionTime, 1000 * 60L) {
+            @SuppressLint("SetTextI18n")
+            override fun onTick(p0: Long) {
+                var time = p0
+
+                val days = (time / TempSuspendedActivity.DAYS_FACTOR)
+                time -= (days * TempSuspendedActivity.DAYS_FACTOR)
+                val hours = time / TempSuspendedActivity.HOURS_FACTOR
+                time -= (hours * TempSuspendedActivity.HOURS_FACTOR)
+                val minutes = time / TempSuspendedActivity.MINUTES_FACTOR
+
+                val str = StringBuilder()
+
+                if (days < 10)
+                    str.append("0")
+                str.append(days.toString()).append("d:")
+
+                if (hours < 10)
+                    str.append("0")
+                str.append(hours.toString()).append("h:")
+
+                if (minutes < 10)
+                    str.append("0")
+                str.append(minutes.toString()).append("m")
+
+                binding.tvTimer.text = str.toString()
+            }
+
+            override fun onFinish() {
+                binding.tvTimer.isVisible = false
+                onTimerFinished()
+            }
+
+        }.start()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        timer?.cancel()
+    }
+
+    private fun onTimerFinished() {
+        changeDriverConnectionStatus()
     }
 
 
@@ -143,15 +225,6 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
                 visibleOrderList()
             }
         }
-    }
-
-    private fun changeDriverStatus(isOn: Boolean) {
-        showDialogLoading()
-        orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
-            isOnline = isOn
-            latitude = currentLatLng?.latitude
-            longitude = currentLatLng?.longitude
-        })
     }
 
     private fun initQueueAdapter() {
@@ -205,7 +278,6 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         runningOrderVM.runningOrdersLiveData.observe(viewLifecycleOwner) {
             val runningOrdersCount = it.data?.size
             val canChangeState = !(runningOrdersCount == null || runningOrdersCount > 0)
-            binding.toggleSwitch.isEnabled = canChangeState
             //if (canChangeState)
             //  binding.toggleSwitch.isOn = canChangeState
             updateNotConnectedText()
@@ -320,12 +392,8 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
             context.orderPanelFragment = this
     }
 
-    fun getDriverState(): LiveData<Resource<Boolean?>> {
-        return orderPanelVM.statusLiveDate
-    }
-
     override fun initUI(savedInstanceState: Bundle?) {
-        binding.toggleSwitch.isEnabled = false
+
     }
 
 }

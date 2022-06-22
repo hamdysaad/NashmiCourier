@@ -39,7 +39,7 @@ val viewModelModule = module {
     viewModel { RunningOrderViewModel(get(), get(), get(), get()) }
     viewModel { SharedViewModel() }
     viewModel { IssueInvoiceViewModel(get(), get()) }
-    viewModel { OrderPanelViewModel(get(), get(), get()) }
+    viewModel { OrderPanelViewModel(get(), get(), get(),get(),get()) }
     viewModel { MainFragmentViewModel(get(), get(), get()) }
     viewModel { OrderDetailsViewModel(get(), get(), get(), get(), get(), get()) }
     viewModel { HomeViewModel(get()) }

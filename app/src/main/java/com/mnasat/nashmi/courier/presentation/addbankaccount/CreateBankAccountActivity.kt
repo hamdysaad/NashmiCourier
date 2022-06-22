@@ -21,7 +21,6 @@ import com.mnasat.nashmi.courier.presentation.currency.CurrencyViewModel
 import com.mnasat.nashmi.courier.presentation.currency.SelectCurrencyDialog
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_create_bank_account.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
@@ -142,7 +141,11 @@ class CreateBankAccountActivity : BaseActivity(), View.OnClickListener,
                     handleCreateBankAccountSuccessfully()
                 ERROR -> {
                     hideDialogLoading()
-                        doToast(baseContext, it.message?:getString(R.string.anErrorOccured), Toast.LENGTH_LONG)
+                    doToast(
+                        baseContext,
+                        it.message ?: getString(R.string.anErrorOccured),
+                        Toast.LENGTH_LONG
+                    )
                 }
                 LOADING ->
                     showDialogLoading()
@@ -154,7 +157,7 @@ class CreateBankAccountActivity : BaseActivity(), View.OnClickListener,
 
     private fun handleCreateBankAccountSuccessfully() {
         hideDialogLoading()
-        setResult(RESULT_OK,intent)
+        setResult(RESULT_OK, intent)
         finish()
     }
 
@@ -171,7 +174,7 @@ class CreateBankAccountActivity : BaseActivity(), View.OnClickListener,
 
         }.apply {
             if (NetworkingUtils.isNetworkConnected) {
-               // dialog?.show()
+                // dialog?.show()
                 bankAccountViewModel.createBankAccount(request)
             } else
                 startActivity(Intent(baseContext, NoInternetConnection::class.java))
@@ -241,9 +244,12 @@ class CreateBankAccountActivity : BaseActivity(), View.OnClickListener,
         return true
     }
 
-    companion object{
+    companion object {
 
-        fun startActivityForResult(context: Context, startForResult: ActivityResultLauncher<Intent>?) {
+        fun startActivityForResult(
+            context: Context,
+            startForResult: ActivityResultLauncher<Intent>?
+        ) {
             startForResult?.launch(Intent(context, CreateBankAccountActivity::class.java))
         }
     }
