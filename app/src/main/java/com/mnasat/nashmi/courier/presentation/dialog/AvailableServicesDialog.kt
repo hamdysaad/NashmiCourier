@@ -75,9 +75,9 @@ class AvailableServicesDialog(val activity: Activity) {
 //                return@setOnClickListener
 //            }
             if (radioButtonNcb?.isChecked == true)
-                (activity as WalletActivity).navController.navigate(R.id.accountDetailsFragment)
+                (activity as? WalletActivity)?.navController?.navigate(R.id.accountDetailsFragment)
             if (radioButtonStc?.isChecked == true)
-                (activity as WalletActivity).navController.navigate(R.id.stcFragment)
+                (activity as? WalletActivity)?.navController?.navigate(R.id.stcFragment)
 
             dialog?.dismiss()
 

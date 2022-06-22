@@ -34,13 +34,12 @@ class VerifyGuaranteedActivity : BasePremiumProgramActivity<ActivityVerifyGuaran
         binding?.activity = this
         binding?.header?.activity = this
         binding?.item = response
-        if (!BuildConfig.DEBUG) {
-            response?.guaranteeConfigurationItemList?.forEach {
-                if (it.meetRequired == false) {
-                    isMeetReuired = false
-                    return@forEach
-                }
+        response?.guaranteeConfigurationItemList?.forEach {
+            if (it.meetRequired == false) {
+                isMeetReuired = false
+                return@forEach
             }
+
         }
 
         showGuarantees(response?.guaranteeConfigurationItemList)
