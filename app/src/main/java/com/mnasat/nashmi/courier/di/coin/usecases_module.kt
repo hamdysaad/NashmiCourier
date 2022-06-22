@@ -7,6 +7,12 @@ import com.mnasat.nashmi.courier.data.remote.repositries.CourierProfileDataRepos
 import com.mnasat.nashmi.courier.data.repositries.FinanceDataRepository
 import com.mnasat.nashmi.courier.domain.finance.wallet.use_case.GetWalletTransactionsUseCase
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.*
+import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetCourierProfileUseCase
+import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverCityAreaUseCase
+import com.mnasat.nashmi.courier.domain.finance.bank_accounts.use_case.BankAccountUseCase
+import com.mnasat.nashmi.courier.domain.finance.bank_accounts.use_case.DeleteBankAccountUseCase
+import com.mnasat.nashmi.courier.domain.finance.bank_accounts.use_case.SetBankAccountPrimaryUseCase
+import com.mnasat.nashmi.courier.domain.usecases.courierprofile.UpdateProfileDocuments
 import com.mnasat.nashmi.courier.domain.usecases.orders.GetOrderDetails
 import com.mnasat.nashmi.courier.domain.usecases.orders.GetOrderHistoryUseCase
 import com.mnasat.nashmi.courier.domain.usecases.orders.historyOrder.GetHistoryOrderDetailsUseCase
@@ -24,8 +30,8 @@ val useCasesModule = module {
     factory { GetOrderDetails(get()) }
     factory { UpdateProfileDocuments(get<CourierProfileDataRepository>()) }
     factory { GetCourierRewardsUseCase(get<FinanceDataRepository>()) }
-    factory { GetCourierRewardProgressUseCase(get<FinanceDataRepository>(),get()) }
-    factory { RewardPopupVisibilityUseCase(get<FinanceDataRepository>(),get()) }
+    factory { GetCourierRewardProgressUseCase(get<FinanceDataRepository>(), get()) }
+    factory { RewardPopupVisibilityUseCase(get<FinanceDataRepository>(), get()) }
     single { GetOrderDetailsUseCase(get()) }
     single { CancelOrderUseCase(get()) }
     single { ShowPartnerConfirmedModeUseCase(get()) }
@@ -34,8 +40,12 @@ val useCasesModule = module {
     single { GetUserReviewsUseCase(get()) }
     single { GetChargeWalletConfiguration(get()) }
     factory { GetOrderHistoryUseCase(get()) }
-    factory { GetHistoryOrderDetailsUseCase(get(),get(),Dispatchers.IO) }
-    factory { GetUserRatingUseCase(get(),get(),Dispatchers.IO) }
+    factory { GetHistoryOrderDetailsUseCase(get(), get(), Dispatchers.IO) }
+    factory { GetUserRatingUseCase(get(), get(), Dispatchers.IO) }
+
+    factory { BankAccountUseCase(get()) }
+    factory { SetBankAccountPrimaryUseCase(get()) }
+    factory { DeleteBankAccountUseCase(get()) }
     factory { GetWalletTransactionsUseCase(get()) }
     factory { GetCourierProfileUseCase(get(),get(),Dispatchers.IO) }
     factory { GetDriverCityAreaUseCase(get(),Dispatchers.IO) }

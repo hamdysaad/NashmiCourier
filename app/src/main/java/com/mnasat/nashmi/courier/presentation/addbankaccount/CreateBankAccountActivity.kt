@@ -13,7 +13,7 @@ import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.data_layer.Status.*
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.requests.CreateBankAccountRequest
-import com.mnasat.nashmi.courier.domain.models.responses.BanksList
+import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BanksList
 import com.mnasat.nashmi.courier.domain.models.responses.CurrenciesResponse
 import com.mnasat.nashmi.courier.presentation.banklist.BanksListDialog
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
@@ -28,6 +28,8 @@ import timber.log.Timber
 class CreateBankAccountActivity : BaseActivity(), View.OnClickListener,
     BanksListDialog.OnBanksListInteractListener {
     //private var currencies = ArrayList<CurrenciesResponse>()
+    val dialogBankList = BanksListDialog()
+    val dialogCurrency = SelectCurrencyDialog()
 
     override fun onBankListInteraction(bankName: String?, bankId: String?) {
         etBankName.setText(bankName)
@@ -57,16 +59,16 @@ class CreateBankAccountActivity : BaseActivity(), View.OnClickListener,
 
         ivBack.setOnClickListener(this)
         btnSave.setOnClickListener(this)
-        etBankNameLayout.setOnClickListener(this)
+        etBankName.setOnClickListener(this)
 
-        llShowCurrency.setOnClickListener {
+        etBanCurrency.setOnClickListener {
             currencyViewModel.getAvailableCurrencies()
         }
 
     }
 
     private fun getCurrencies() {
-        currencyViewModel.currenciesLiveData.observe(this, {
+        currencyViewModel.currenciesLiveData.observe(this) {
             when (it.status) {
                 Status.SUCCESS ->
                     showCurrenciesDialog(it.data)
@@ -76,29 +78,30 @@ class CreateBankAccountActivity : BaseActivity(), View.OnClickListener,
                 EMPTY -> TODO()
             }
 
-        })
+        }
     }
 
     private fun showCurrenciesDialog(currencies: List<CurrenciesResponse>?) {
-        SelectCurrencyDialog().showDialog(
-            this,
-            currencies as ArrayList<CurrenciesResponse>,
-            object : SelectCurrencyDialog.SelectCurrencyListener {
-                override fun onSelectCurrency(currency: CurrenciesResponse, pos: Int) {
-                    if (!currency.isActive) {
-                        doToast(
-                            this@CreateBankAccountActivity,
-                            getString(R.string.currency_is_not_supported)
-                        )
-                        return
+        if (dialogCurrency.dialog?.isShowing != true)
+            dialogCurrency.showDialog(
+                this,
+                currencies as ArrayList<CurrenciesResponse>,
+                object : SelectCurrencyDialog.SelectCurrencyListener {
+                    override fun onSelectCurrency(currency: CurrenciesResponse, pos: Int) {
+                        if (!currency.isActive) {
+                            doToast(
+                                this@CreateBankAccountActivity,
+                                getString(R.string.currency_is_not_supported)
+                            )
+                            return
+                        }
+                        selectedItemInAdapter = currency.id
+                        etBanCurrency.setText(currency.name)
+                        selectedCurrencyItem = currency.id
                     }
-                    selectedItemInAdapter = currency.id
-                    etBanCurrency.setText(currency.name)
-                    selectedCurrencyItem = currency.id
-                }
-            },
-            selectedItemInAdapter
-        )
+                },
+                selectedItemInAdapter
+            )
     }
 
 
@@ -113,9 +116,9 @@ class CreateBankAccountActivity : BaseActivity(), View.OnClickListener,
                     createBankAccount()
                 }
             }
-            etBankNameLayout -> {
-                val dialog = BanksListDialog()
-                dialog.showBanksDialog(banksList, this, this)
+            etBankName -> {
+                if (dialogBankList.dialog?.isShowing != true)
+                    dialogBankList.showBanksDialog(banksList, this, this)
             }
         }
     }
@@ -135,7 +138,7 @@ class CreateBankAccountActivity : BaseActivity(), View.OnClickListener,
     }
 
     private fun observeCreateBankAccountResponse() {
-        bankAccountViewModel.createBankAccountLiveData.observe(this, {
+        bankAccountViewModel.createBankAccountLiveData.observe(this) {
             when (it.status) {
                 Status.SUCCESS ->
                     handleCreateBankAccountSuccessfully()
@@ -151,7 +154,7 @@ class CreateBankAccountActivity : BaseActivity(), View.OnClickListener,
                     showDialogLoading()
                 EMPTY -> TODO()
             }
-        })
+        }
 
     }
 
@@ -222,7 +225,6 @@ class CreateBankAccountActivity : BaseActivity(), View.OnClickListener,
         }
 
         if (selectedCurrencyItem.isEmpty()) {
-            Timber.d("currency validation%s", selectedCurrencyItem)
             doToast(this@CreateBankAccountActivity, getString(R.string.please_select_currency))
             etBanCurrency.requestFocus()
             etBanCurrency.error = getString(R.string.please_select_currency)

@@ -23,7 +23,7 @@ class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPre
         get() = R.layout.activity_all_shifts_premium
 
     override fun initUI(savedInstanceState: Bundle?) {
-
+        super.initUI(savedInstanceState)
         updateUI()
 
         callApi()

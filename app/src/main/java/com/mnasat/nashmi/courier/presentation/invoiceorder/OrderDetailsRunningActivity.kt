@@ -375,7 +375,7 @@ class OrderDetailsRunningActivity : BaseActivity<ActivityOrderDetailsRunningBind
                                     quantity = item.quantity,
                                     sandwichPrice = itemsModel.skus?.get(0)?.priceAfterDiscount,
                                     totalPrice = itemsModel.price,
-                                    image = item.imageUrl,
+                                    image = handleImageUrl(item.imageUrl),
                                     sandSize = itemsModel.skus?.get(0)?.localizedName?.getName()
                                 )
                             )

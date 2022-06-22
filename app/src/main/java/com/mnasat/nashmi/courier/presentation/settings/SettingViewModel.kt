@@ -10,7 +10,6 @@ import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
 import com.mnasat.nashmi.courier.domain.models.responses.BaseResponse
 import com.mnasat.nashmi.courier.domain.models.responses.LoginResponse
-import com.mnasat.nashmi.courier.presentation.utiles.STATUS_SUCCESS
 import io.reactivex.disposables.CompositeDisposable
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -43,7 +42,7 @@ class SettingViewModel(val apiService: ApiServices) : ViewModel(), KoinComponent
     fun changeServerLanguage(request: LanguageRequest) {
         viewModelScope.launch(Dispatchers.IO) {
 
-            var changeLangResponse: BaseResponse<LoginResponse> ? = null
+            var changeLangResponse: BaseResponse<LoginResponse>? = null
             try {
                 changeLangResponse = apiService.changeLanguageAsync(request).await()
             } catch (ex: Exception) {
