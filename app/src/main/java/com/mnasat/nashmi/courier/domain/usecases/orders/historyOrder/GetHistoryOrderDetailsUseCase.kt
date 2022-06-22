@@ -95,7 +95,8 @@ class GetHistoryOrderDetailsUseCase(
                                     description = getDescriptionFromDetails(details) ?: ""
                                 )
                             }
-                        }
+                        },
+                        orderType_2 = orderType
                     )
                 }
             }

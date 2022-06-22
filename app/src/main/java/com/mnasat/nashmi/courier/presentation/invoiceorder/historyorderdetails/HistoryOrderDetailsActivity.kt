@@ -70,6 +70,7 @@ class HistoryOrderDetailsActivity : AppBaseActivity<ActivityHistoryOrderDetailsB
                     toast(it.errorMessage)
                 } else if (it.order != null) {
                     binding.order = it.order
+                    binding.orderDetails = it.toOrderDetailsInvoiceUiState()
                     productsAdapter.submitList(it.order.products)
                 }
             }
@@ -126,3 +127,4 @@ class HistoryOrderDetailsActivity : AppBaseActivity<ActivityHistoryOrderDetailsB
     }
 
 }
+

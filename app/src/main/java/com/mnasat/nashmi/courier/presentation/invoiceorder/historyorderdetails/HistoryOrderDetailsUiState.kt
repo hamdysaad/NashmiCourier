@@ -3,6 +3,8 @@ package com.mnasat.nashmi.courier.presentation.invoiceorder.historyorderdetails
 import android.view.View
 import androidx.annotation.StringRes
 import base.shgardi.basestructure.presentation.rate.OrderType
+import com.mnasat.nashmi.courier.presentation.invoiceorder.running_order_details.OrderDetailsInvoiceUiState
+import com.mnasat.nashmi.courier.presentation.models.Order
 
 data class HistoryOrderDetailsUiState(
     val order: OrderUiState? = null,
@@ -23,7 +25,8 @@ data class OrderUiState(
     @StringRes val status: Int? = null,
     @StringRes val payment: Int? = null,
     val orderType: OrderType.Type = OrderType.Type.FOOD,
-    val products: List<ProductUiState> = emptyList()
+    val products: List<ProductUiState> = emptyList(),
+    val orderType_2: Int? = null
 ) {
     val viewInvoiceVisibility =
         if (orderType == OrderType.Type.FOOD || invoice.invoiceImage == null) View.GONE else View.VISIBLE
@@ -94,4 +97,20 @@ data class ProductUiState(
         get() = if (totalPrice > 0) "$totalPrice SAR" else ""
     val detailsVisibility
         get() = if (description.isEmpty()) View.GONE else View.VISIBLE
+}
+
+fun HistoryOrderDetailsUiState.toOrderDetailsInvoiceUiState(): OrderDetailsInvoiceUiState {
+    val order = Order()
+    order.orderType = this.order?.orderType_2
+    order.paymentType = this.order?.payment
+    order.deliveryFee = this.order?.invoice?.deliveryFees?.toDouble()
+    order.finalTotal = this.order?.invoice?.totalInvoice?.toDouble()
+    order.price = this.order?.invoice?.orderPrice?.toDouble()
+    //order.toWallet
+    order.extraFee = this.order?.invoice?.tips?.toDouble()
+    //order.profit
+    //order.rangeAmount
+
+    val invoiceOrder = OrderDetailsInvoiceUiState(order)
+    return invoiceOrder
 }

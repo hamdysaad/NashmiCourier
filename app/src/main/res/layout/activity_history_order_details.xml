@@ -11,6 +11,10 @@
 
         <import type="android.view.View" />
 
+        <variable
+            name="orderDetails"
+            type="com.mnasat.nashmi.courier.presentation.invoiceorder.running_order_details.OrderDetailsInvoiceUiState" />
+
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -699,8 +703,9 @@
                 </androidx.cardview.widget.CardView>
 
 
-                <androidx.cardview.widget.CardView
+                <include
                     android:id="@+id/view_totalInvoice"
+                    layout="@layout/new_order_details_invoice"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/_24sdp"
@@ -710,182 +715,8 @@
                     app:cardElevation="@dimen/_2sdp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/view_scannedInvoice">
-
-
-                    <androidx.constraintlayout.widget.ConstraintLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:padding="@dimen/_14sdp">
-
-                        <TextView
-                            android:id="@+id/tv_labelTotalInvoice"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/lato_bold"
-                            android:text="@string/label_total_invoice"
-                            android:textColor="@color/black"
-                            android:textSize="@dimen/_16ssp"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent" />
-
-
-                        <TextView
-                            android:id="@+id/tv_TotalInvoice"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginEnd="@dimen/_4sdp"
-                            android:fontFamily="@font/lato_bold"
-                            android:text="@{order.invoice.totalInvoiceStr}"
-                            android:textColor="@color/black"
-                            android:textSize="@dimen/_16ssp"
-                            app:layout_constraintBottom_toBottomOf="@+id/tv_labelTotalInvoice"
-                            app:layout_constraintEnd_toStartOf="@+id/tv_labelSAR"
-                            app:layout_constraintTop_toTopOf="@+id/tv_labelTotalInvoice"
-                            tools:text="700" />
-
-                        <TextView
-                            android:id="@+id/tv_labelSAR"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/lato_bold"
-                            android:text="@string/SAR"
-                            android:textColor="@color/colorDarkGrey"
-                            android:textSize="@dimen/_15ssp"
-                            app:layout_constraintBottom_toBottomOf="@+id/tv_labelTotalInvoice"
-                            app:layout_constraintEnd_toEndOf="parent" />
-
-
-                        <View
-                            android:id="@+id/view_separator"
-                            android:layout_width="match_parent"
-                            android:layout_height="1dp"
-                            android:layout_marginTop="@dimen/_8sdp"
-                            android:background="@color/colorDarkGrey"
-                            app:layout_constraintTop_toBottomOf="@+id/tv_labelTotalInvoice"
-                            tools:layout_editor_absoluteX="34dp" />
-
-                        <TextView
-                            android:id="@+id/tv_labelTotalPrice"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_8sdp"
-                            android:fontFamily="@font/lato"
-                            android:text="@string/label_total_order_price"
-                            android:textColor="@color/black"
-                            android:textSize="@dimen/_14sdp"
-                            app:layout_constraintStart_toStartOf="@id/tv_labelTotalInvoice"
-                            app:layout_constraintTop_toBottomOf="@id/view_separator" />
-
-
-                        <TextView
-                            android:id="@+id/tv_TotalOrderPrice"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginEnd="@dimen/_4sdp"
-                            android:fontFamily="@font/lato_bold"
-                            android:text="@{order.invoice.orderPriceStr}"
-                            android:textColor="@color/black"
-                            android:textSize="@dimen/_14ssp"
-                            app:layout_constraintBottom_toBottomOf="@+id/tv_labelTotalPrice"
-                            app:layout_constraintEnd_toStartOf="@+id/textView7"
-                            app:layout_constraintTop_toTopOf="@+id/tv_labelTotalPrice"
-                            tools:text="700" />
-
-                        <TextView
-                            android:id="@+id/textView7"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/lato_bold"
-                            android:text="@string/SAR"
-                            android:textColor="@color/colorDarkGrey"
-                            android:textSize="@dimen/_11ssp"
-                            app:layout_constraintBottom_toBottomOf="@+id/tv_labelTotalPrice"
-                            app:layout_constraintEnd_toEndOf="@id/tv_labelSAR" />
-
-
-                        <TextView
-                            android:id="@+id/tv_labelDeliveryFees"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_8sdp"
-                            android:fontFamily="@font/lato"
-                            android:text="@string/label_delivery_fee"
-                            android:textColor="@color/black"
-                            android:textSize="@dimen/_14sdp"
-                            app:layout_constraintStart_toStartOf="@id/tv_labelTotalInvoice"
-                            app:layout_constraintTop_toBottomOf="@id/tv_labelTotalPrice" />
-
-
-                        <TextView
-                            android:id="@+id/tv_deliveryFees"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginEnd="@dimen/_4sdp"
-                            android:fontFamily="@font/lato_bold"
-                            android:text="@{order.invoice.deliveryFeesStr}"
-                            android:textColor="@color/black"
-                            android:textSize="@dimen/_14ssp"
-                            app:layout_constraintBottom_toBottomOf="@+id/tv_labelDeliveryFees"
-                            app:layout_constraintEnd_toStartOf="@+id/textView7"
-                            app:layout_constraintTop_toTopOf="@+id/tv_labelDeliveryFees"
-                            tools:text="700" />
-
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/lato_bold"
-                            android:text="@string/SAR"
-                            android:textColor="@color/colorDarkGrey"
-                            android:textSize="@dimen/_11ssp"
-                            app:layout_constraintBottom_toBottomOf="@+id/tv_labelDeliveryFees"
-                            app:layout_constraintEnd_toEndOf="@id/tv_labelSAR" />
-
-                        <TextView
-                            android:id="@+id/tv_labelShgardiTips"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_8sdp"
-                            android:fontFamily="@font/lato"
-                            android:text="@string/label_shgardi_tips"
-                            android:textColor="@color/black"
-                            android:textSize="@dimen/_14sdp"
-                            android:visibility="@{order.invoice.tipVisibility}"
-                            app:layout_constraintStart_toStartOf="@id/tv_labelTotalInvoice"
-                            app:layout_constraintTop_toBottomOf="@id/tv_labelDeliveryFees" />
-
-                        <TextView
-                            android:id="@+id/tv_shgardiTips"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginEnd="@dimen/_4sdp"
-                            android:fontFamily="@font/lato_bold"
-                            android:text="@{order.invoice.tipsStr}"
-                            android:textColor="@color/black"
-                            android:textSize="@dimen/_14ssp"
-                            android:visibility="@{order.invoice.tipVisibility}"
-                            app:layout_constraintBottom_toBottomOf="@+id/tv_labelShgardiTips"
-                            app:layout_constraintEnd_toStartOf="@+id/textView7"
-                            app:layout_constraintTop_toTopOf="@+id/tv_labelShgardiTips"
-                            tools:text="700" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/lato_bold"
-                            android:text="@string/SAR"
-                            android:textColor="@color/colorDarkGrey"
-                            android:textSize="@dimen/_11ssp"
-                            android:visibility="@{order.invoice.tipVisibility}"
-                            app:layout_constraintBottom_toBottomOf="@+id/tv_labelShgardiTips"
-                            app:layout_constraintEnd_toEndOf="@id/tv_labelSAR" />
-
-
-                    </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-                </androidx.cardview.widget.CardView>
+                    app:layout_constraintTop_toBottomOf="@id/view_scannedInvoice"
+                    app:orderDetails="@{orderDetails}" />
 
                 <View
                     android:id="@+id/space"
