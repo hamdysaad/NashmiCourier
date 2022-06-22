@@ -12,7 +12,10 @@ import android.os.Looper
 import android.view.View
 import androidx.activity.addCallback
 import androidx.core.view.isVisible
-import androidx.lifecycle.*
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.Observer
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Resource
@@ -35,11 +38,9 @@ import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.ui.multiple.other.setActiveAndDimmedViewBackgroundDrawable
 import kotlinx.android.synthetic.main.fragment_order_panel.*
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.distinctUntilChangedBy
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
@@ -83,33 +84,18 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         binding.fragment = this
     }
 
+
     private fun changeDriverConnectionStatus() {
         orderPanelVM.changeDriverStatus(
             ChangeDriverStatusModel(
-                orderPanelVM.driverStatus.value.isOn.not(),
+                orderPanelVM.driverStatus.value.driverStatus?.isOn?.not() ?: false,
                 currentLatLng?.latitude,
                 currentLatLng?.longitude
             )
-        ) {
-            if (it.isActive.not()) {
-                requireContext().sendBroadcast(Intent(MainActivity.SHOW_WAITING_FOR_REVIEW_DIALOG_FILTER))
-            } else if (it.isTempSuspended) {
-                requireContext().sendBroadcast(Intent(MainActivity.SHOW_TEMP_SUSPENDED_DIALOG).apply {
-                    putExtra(
-                        MainActivity.TEMP_SUSPENSION_OBJECT, Suspend(
-                            isTempSuspenden = true,
-                            reason = it.reason,
-                            suspendedTill = it.suspensionTime
-                        )
-                    )
-                })
-            }
-        }
+        )
     }
 
     private fun observeDriverConnectionStatus() {
-
-        binding.toggleSwitch.isEnabled = true
 
         binding.toggleSwitch.setSafeClickListener {
             changeDriverConnectionStatus()
@@ -117,34 +103,72 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
         binding.toggleSwitch.setOnToggledListener { _, _ ->
             Handler(Looper.getMainLooper()).postDelayed({
-                val savedOnState = orderPanelVM.driverStatus.value.isOn
+                val savedOnState = orderPanelVM.driverStatus.value.driverStatus?.isOn ?: false
                 binding.toggleSwitch.isOn = savedOnState
             }, 2000)
         }
 
+        //observeLoading state
         viewLifecycleOwner.lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                orderPanelVM.driverStatus.map { it.isOn }.collectLatest {
+                orderPanelVM.driverStatus.map { it.isLoading }
+                    .distinctUntilChanged()
+                    .collectLatest {
+                        if (it)
+                            showDialogLoading()
+                        else hideDialogLoading()
+                    }
+            }
+        }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                orderPanelVM.driverStatus.mapNotNull { it.driverStatus?.isOn }.collectLatest {
                     binding.toggleSwitch.isOn = it
                     onToggleSwitchChanged(it)
                 }
             }
         }
 
+
         viewLifecycleOwner.lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                orderPanelVM.driverStatus.map { (it.isTempSuspended to it.suspensionTime) }
-                    .distinctUntilChangedBy { it.first }.collectLatest {
-                        if (it.first && it.second > 0) {
-                            binding.tvTimer.isVisible = true
-                            startTimer(it.second)
-                        } else {
-                            binding.tvTimer.isVisible = false
-                            timer?.cancel()
+                orderPanelVM.driverStatus.filter { it.isLoading.not() }
+                    .mapNotNull { it.driverStatus }.collectLatest { driverStatus ->
+                        stopTimer()
+                        if (driverStatus.isActive.not()) {
+                            requireContext().sendBroadcast(Intent(MainActivity.SHOW_WAITING_FOR_REVIEW_DIALOG_FILTER))
+                        } else if (driverStatus.isTempSuspended) {
+                            prepareTimer(driverStatus.suspensionTime)
+                            requireContext().sendBroadcast(Intent(MainActivity.SHOW_TEMP_SUSPENDED_DIALOG).apply {
+                                putExtra(
+                                    MainActivity.TEMP_SUSPENSION_OBJECT, Suspend(
+                                        isTempSuspenden = true,
+                                        reason = driverStatus.reason,
+                                        suspendedTill = driverStatus.suspensionTime
+                                    )
+                                )
+                            })
                         }
+
                     }
             }
         }
+    }
+
+    private fun prepareTimer(time: Long) {
+        binding.tvTimer.isVisible = true
+        if (time > 0)
+            startTimer(time)
+    }
+
+    private fun stopTimer() {
+        hideTimerView()
+        timer?.cancel()
+    }
+
+    private fun hideTimerView() {
+        binding.tvTimer.isVisible = false
     }
 
 
@@ -182,7 +206,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
             }
 
             override fun onFinish() {
-                binding.tvTimer.isVisible = false
+                hideTimerView()
                 onTimerFinished()
             }
 
@@ -195,35 +219,30 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
     }
 
     private fun onTimerFinished() {
-        changeDriverConnectionStatus()
+        requireContext().sendBroadcast(Intent(MainActivity.ON_SUSPENSION_TIME_FINISHED))
     }
 
 
-    private fun updateNotConnectedText(
-        isOnline: Boolean = true,
-        isActivated: Boolean? = profilePref.getUserInfo().isActivated
-    ) {
-        if (!isOnline || isActivated == false) {
-            binding.tvNotConnected.text = getString(R.string.you_cant_receive_orders)
-            return
-        }
-
-        binding.tvNotConnected.text = if (binding.toggleSwitch.isEnabled)
-            getString(R.string.ready_for_receive_orders) else
-            getString(R.string.you_cant_do_that)
+    @Synchronized
+    private fun updateNotConnectedText() {
+        updateConnectionStatusText(
+            if (!binding.toggleSwitch.isEnabled) getString(R.string.you_cant_do_that)
+            else if (binding.toggleSwitch.isOn) getString(R.string.ready_for_receive_orders)
+            else getString(R.string.you_cant_receive_orders)
+        )
     }
 
+    @Synchronized
+    private fun updateConnectionStatusText(text: String) {
+        binding.tvNotConnected.text = text
+    }
+
+    @Synchronized
     private fun onToggleSwitchChanged(isOn: Boolean) {
         updateDriverLocationSingle.enableUpdateLocation(isOn)
-        updateNotConnectedText(isOn)
-        when (isOn) {
-            false -> {
-                showNotConnectedLayout()
-            }
-
-            else -> {
-                visibleOrderList()
-            }
+        updateNotConnectedText()
+        viewLifecycleOwner.lifecycleScope.launch(Dispatchers.Main) {
+            handleConnectedLayout(isOn)
         }
     }
 
@@ -277,9 +296,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
         runningOrderVM.runningOrdersLiveData.observe(viewLifecycleOwner) {
             val runningOrdersCount = it.data?.size
-            val canChangeState = !(runningOrdersCount == null || runningOrdersCount > 0)
-            //if (canChangeState)
-            //  binding.toggleSwitch.isOn = canChangeState
+            binding.toggleSwitch.isEnabled = ((runningOrdersCount ?: 0) > 0).not()
             updateNotConnectedText()
         }
 
@@ -314,33 +331,15 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
         binding.swiperefreshOrderPanel.isRefreshing = true
     }
 
-    private fun visibleOrderList() {
-        if (switchToOnlineJob?.isActive == true)
-            return
-
-        if (!isResumed)
-            return
-
-        switchToOnlineJob = lifecycleScope.launch {
-            binding.orderPanelCotainer.let {
-                it.removeAllViews()
-                it.addView(inflateLayout(R.layout.layout_online_to_offline))
-            }
-
-            if (switchToOnlineJob != null)
-                delay(1300)
-
-            binding.orderPanelCotainer.let {
-                it.removeAllViews()
-                it.addView(binding.orderPanelContent)
-            }
-        }
-    }
-
-    private fun showNotConnectedLayout() {
+    @Synchronized
+    private fun handleConnectedLayout(isConnected: Boolean) {
         binding.orderPanelCotainer.let {
             it.removeAllViews()
-            it.addView(inflateLayout(R.layout.layout_not_connected))
+            if (isConnected) {
+                it.addView(binding.orderPanelContent)
+            } else {
+                it.addView(inflateLayout(R.layout.layout_not_connected))
+            }
         }
     }
 

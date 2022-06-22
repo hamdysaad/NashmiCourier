@@ -17,7 +17,7 @@ class SetDriverConnectionStatusUseCase(
 ) {
 
     @Synchronized
-    suspend operator fun invoke(status: ChangeDriverStatusModel): Resource<DriverStatusUiState> {
+    suspend operator fun invoke(status: ChangeDriverStatusModel): Resource<DriverStatusUiState.DriverStatus> {
         return withContext(dispatcher) {
 
             val userStatus = authenticationRepository.getUserStatus()
@@ -25,7 +25,7 @@ class SetDriverConnectionStatusUseCase(
             if (status.isOnline == false) {
                 //If we setting it offline, no need t check the current status
                 profileRelatedRepository.setDriverStatus(status).map {
-                    DriverStatusUiState(
+                    DriverStatusUiState.DriverStatus(
                         isOn = it.isOnline ?: false,
                         isActive = userStatus.data?.isActivated ?: false,
                         isSuspended = userStatus.data?.isSuspended ?: false,
@@ -39,10 +39,10 @@ class SetDriverConnectionStatusUseCase(
                 //If the user is InActive or Suspended don't change the user status, else change it
                 if (userStatus.status == Status.SUCCESS) {
                     if (userStatus.data?.isActivated == false) {
-                        Resource.success(DriverStatusUiState(isActive = false))
+                        Resource.success(DriverStatusUiState.DriverStatus(isActive = false))
                     } else if (userStatus.data?.isSuspended == true) {
                         Resource.success(
-                            DriverStatusUiState(
+                            DriverStatusUiState.DriverStatus(
                                 isActive = true,
                                 isSuspended = true,
                                 isTempSuspended = userStatus.data?.suspend?.isTempSuspenden
@@ -53,7 +53,7 @@ class SetDriverConnectionStatusUseCase(
                         )
                     } else {
                         profileRelatedRepository.setDriverStatus(status).map {
-                            DriverStatusUiState(
+                            DriverStatusUiState.DriverStatus(
                                 isOn = it.isOnline ?: false,
                                 isActive = userStatus.data?.isActivated ?: false,
                                 isSuspended = userStatus.data?.isSuspended ?: false,

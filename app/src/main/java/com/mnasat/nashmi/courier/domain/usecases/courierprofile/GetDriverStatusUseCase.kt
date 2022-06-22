@@ -15,7 +15,7 @@ class GetDriverStatusUseCase(
     private val dispatcher: CoroutineDispatcher
 ) {
 
-    suspend operator fun invoke(): Resource<DriverStatusUiState> {
+    suspend operator fun invoke(): Resource<DriverStatusUiState.DriverStatus> {
         return withContext(dispatcher) {
             val userStatusJob = async { authenticationRepository.getUserStatus() }
             val driverStatusJob = async { profileRelatedRepository.getDriverStatus() }
@@ -30,7 +30,7 @@ class GetDriverStatusUseCase(
                 return@withContext Resource.error(driverStatus.message)
 
             Resource.success(
-                DriverStatusUiState(
+                DriverStatusUiState.DriverStatus(
                     isOn = driverStatus.data?.isOnline ?: false,
                     isActive = userStatus.data?.isActivated ?: false,
                     isSuspended = userStatus.data?.isSuspended ?: false,

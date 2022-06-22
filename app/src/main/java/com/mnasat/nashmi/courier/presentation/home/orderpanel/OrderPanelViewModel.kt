@@ -92,20 +92,22 @@ class OrderPanelViewModel(
         onSuccess: (DriverStatusUiState) -> Unit = {}
     ) {
         viewModelScope.launch {
+            _driverStatus.value = DriverStatusUiState.loadingState()
             val result = setDriverConnectionStatus.invoke(model)
             if (result.status == Status.SUCCESS && result.data != null) {
-                _driverStatus.value = result.data!!
-                onSuccess.invoke(result.data!!)
+                _driverStatus.value = DriverStatusUiState.driverStatus(result.data!!)
+                onSuccess.invoke(DriverStatusUiState.driverStatus(result.data!!))
             }
         }
     }
 
     fun getDriverStatus(onSuccess: (DriverStatusUiState) -> Unit, onError: (String?) -> Unit) {
         viewModelScope.launch {
+            _driverStatus.value = DriverStatusUiState.loadingState()
             val result = getDriverStatusUseCase.invoke()
             if (result.status == Status.SUCCESS && result.data != null) {
-                _driverStatus.value = result.data!!
-                onSuccess.invoke(result.data!!)
+                _driverStatus.value = DriverStatusUiState.driverStatus(result.data!!)
+                onSuccess.invoke(DriverStatusUiState.driverStatus(result.data!!))
             } else {
                 onError.invoke(result.message)
             }

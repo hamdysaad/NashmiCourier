@@ -211,28 +211,29 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
         when {
             showTempSuspendDialog && suspensionObject != null -> {
-                tempSuspendDialog().showDialog(
-                    reason = suspensionObject.reason,
-                    suspensionTime = suspensionObject.suspendedTill,
-                    onDismiss = {
-                        tempSuspendDialog = null
-                    },
-                    onContactUsClicked = {
-                        NavigationHandler.navigateToCustomerSupport(this)
-                    },
-                    onTimerFinished = {
-                        profilePref.setUserInfo(profilePref.getUserInfo().apply {
-                            isSuspended = false
-                        })
-                        getLocationBuilder()?.addOnSuccess { currentLatLng ->
-                            orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
-                                isOnline = isActive
-                                latitude = currentLatLng?.latitude
-                                longitude = currentLatLng?.longitude
+                if (suspensionObject.suspendedTill > 0)
+                    tempSuspendDialog().showDialog(
+                        reason = suspensionObject.reason,
+                        suspensionTime = suspensionObject.suspendedTill,
+                        onDismiss = {
+                            tempSuspendDialog = null
+                        },
+                        onContactUsClicked = {
+                            NavigationHandler.navigateToCustomerSupport(this)
+                        },
+                        onTimerFinished = {
+                            profilePref.setUserInfo(profilePref.getUserInfo().apply {
+                                isSuspended = false
                             })
-                        }?.getLocation()
-                    }
-                )
+                            getLocationBuilder()?.addOnSuccess { currentLatLng ->
+                                orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
+                                    isOnline = isActive
+                                    latitude = currentLatLng?.latitude
+                                    longitude = currentLatLng?.longitude
+                                })
+                            }?.getLocation()
+                        }
+                    )
             }
             showUnsuspendedDialog -> {
                 showUnSuspendDialog()
@@ -347,11 +348,11 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             getCurrentLocation { location ->
                 orderPanelVM.getDriverStatus(
                     onSuccess = {
-                        if (it.canFetchOrdered()) {
+                        if (it.driverStatus?.canFetchOrdered() == true) {
                             fetchOrderQueue()
                         }
                         orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
-                            isOnline = it.isOn
+                            isOnline = it.driverStatus?.isOn ?: false
                             latitude = location.data?.latitude
                             longitude = location.data?.longitude
                         })
@@ -590,28 +591,24 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                 SHOW_TEMP_SUSPENDED_DIALOG -> {
                     val suspensionObject =
                         intent.getParcelableExtra<Suspend>(TEMP_SUSPENSION_OBJECT)
-                    tempSuspendDialog().showDialog(
-                        reason = suspensionObject?.reason ?: "",
-                        suspensionTime = suspensionObject?.suspendedTill ?: 0,
-                        onDismiss = {
-                            tempSuspendDialog = null
-                        },
-                        onContactUsClicked = {
-                            NavigationHandler.navigateToCustomerSupport(this@MainActivity)
-                        },
-                        onTimerFinished = {
-                            profilePref.setUserInfo(profilePref.getUserInfo().apply {
-                                isSuspended = false
-                            })
-                            getLocationBuilder()?.addOnSuccess { currentLatLng ->
-                                orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
-                                    isOnline = isActive
-                                    latitude = currentLatLng?.latitude
-                                    longitude = currentLatLng?.longitude
-                                })
-                            }?.getLocation()
-                        }
-                    )
+                    if ((suspensionObject?.suspendedTill ?: 0) > 0) {
+                        tempSuspendDialog().showDialog(
+                            reason = suspensionObject?.reason ?: "",
+                            suspensionTime = suspensionObject?.suspendedTill ?: 0,
+                            onDismiss = {
+                                tempSuspendDialog = null
+                            },
+                            onContactUsClicked = {
+                                NavigationHandler.navigateToCustomerSupport(this@MainActivity)
+                            },
+                            onTimerFinished = {
+                                onSuspensionTimeFinished()
+                            }
+                        )
+                    }
+                }
+                ON_SUSPENSION_TIME_FINISHED -> {
+                    onSuspensionTimeFinished()
                 }
                 SHOW_UNSUSPENDED_DIALOG -> {
                     showUnSuspendDialog()
@@ -619,6 +616,25 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             }
 
         }
+    }
+
+    @Synchronized
+    private fun onSuspensionTimeFinished() {
+        val isCourierSuspended = profilePref.getUserInfo().isSuspended ?: false
+        if (isCourierSuspended.not())
+            return
+
+        profilePref.setUserInfo(
+            profilePref.getUserInfo().apply {
+                isSuspended = false
+            })
+        getLocationBuilder()?.addOnSuccess { currentLatLng ->
+            orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
+                isOnline = isActive
+                latitude = currentLatLng?.latitude
+                longitude = currentLatLng?.longitude
+            })
+        }?.getLocation()
     }
 
     private fun showWaitingForReviewDialog() {
@@ -899,6 +915,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         const val IS_ACTIVE_TAG = "is_active"
 
         const val SHOW_WAITING_FOR_REVIEW_DIALOG_FILTER = "show_waiting_for_review_dialog"
+        const val ON_SUSPENSION_TIME_FINISHED = "on_suspension_time_finished"
 
         const val refreshCurrentOrdersAction = "refresh_current_orders__action"
         const val refreshOrderPanelAction = "refresh_order_panel_action"
