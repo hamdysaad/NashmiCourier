@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.di.coin
 
 import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessViewModel
 import com.mnasat.nashmi.courier.presentation.addbankaccount.BankAccountViewModel
+import com.mnasat.nashmi.courier.presentation.citc.CitcDriverViewModel
 import com.mnasat.nashmi.courier.presentation.courierprofile.CourierProfileViewModel
 import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
 import com.mnasat.nashmi.courier.presentation.currency.CurrencyViewModel
@@ -60,4 +61,5 @@ val viewModelModule = module {
     viewModel { RewardViewModel(get(), get(), get()) }
     viewModel { OrdersHistoryViewModel(get()) }
     viewModel { HistoryOrderDetailsViewModel(get(), get()) }
+    viewModel { CitcDriverViewModel(get()) }
 }

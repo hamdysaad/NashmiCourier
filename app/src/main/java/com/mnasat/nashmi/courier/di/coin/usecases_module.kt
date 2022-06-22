@@ -12,6 +12,7 @@ import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverCityAre
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.use_case.BankAccountUseCase
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.use_case.DeleteBankAccountUseCase
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.use_case.SetBankAccountPrimaryUseCase
+import com.mnasat.nashmi.courier.domain.usecases.citc.GetMCITCDriverStatus
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.UpdateProfileDocuments
 import com.mnasat.nashmi.courier.domain.usecases.orders.GetOrderDetails
 import com.mnasat.nashmi.courier.domain.usecases.orders.GetOrderHistoryUseCase
@@ -49,6 +50,7 @@ val useCasesModule = module {
     factory { GetWalletTransactionsUseCase(get()) }
     factory { GetCourierProfileUseCase(get(),get(),Dispatchers.IO) }
     factory { GetDriverCityAreaUseCase(get(),Dispatchers.IO) }
+    factory { GetMCITCDriverStatus(get(),Dispatchers.IO) }
     factory { GetDriverStatusUseCase(get(),get(),Dispatchers.IO) }
     factory { SetDriverConnectionStatusUseCase(get(),get(),Dispatchers.IO) }
 }
