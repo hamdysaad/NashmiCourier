@@ -107,8 +107,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
                             requireActivity()
                         )
                     }
-                }
-                else{
+                } else{
                     binding.flFrag.clCitc.visibility = View.GONE
                 }
             }
@@ -157,20 +156,6 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
     }
 
     private fun setReviewsConfigurations() {
-        /* viewLifecycleOwner.lifecycleScope.launchWhenResumed {
-             val result = profileViewModel.getUserRateUiState()
-
-             if (result.status == Status.SUCCESS && result.data != null) {
-                 binding.flFrag.clReviews.isVisible = true
-                 binding.flFrag.clReviews.setOnClickListener {
-                     UserReviewsActivity.start(requireContext())
-                 }
-             } else {
-                 //No error handling needed here
-                 binding.flFrag.clReviews.isVisible = false
-             }
-         }*/
-
         binding.flFrag.clReviews.setOnClickListener {
             UserReviewsActivity.start(requireContext(), UserType.DRIVER)
         }

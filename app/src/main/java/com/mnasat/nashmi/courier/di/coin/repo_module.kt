@@ -12,8 +12,6 @@ import com.mnasat.nashmi.courier.data.repositories.repositries.*
 import com.mnasat.nashmi.courier.data.repositries.FinanceDataRepository
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.repository.BankAccountRepository
 import com.mnasat.nashmi.courier.domain.finance.wallet.repository.WalletRepository
-import com.mnasat.nashmi.courier.domain.repositries.CitcDriverRepository
-import com.mnasat.nashmi.courier.domain.repositries.CitcDriverRepositoryImp
 import com.mnasat.nashmi.courier.presentation.premiumProgram.repo.PremiumProgramRepo
 import kotlinx.coroutines.Dispatchers
 import org.koin.dsl.module
@@ -53,7 +51,6 @@ val repoModule = module {
     }
 
     single<CourierProfileRelatedRepository> { CourierProfileRelatedRepositoryImpl(get(), Dispatchers.IO) }
-    single<CitcDriverRepository> { CitcDriverRepositoryImp(get(), Dispatchers.IO) }
 
 //Finance
     factory<BankAccountRepository> {
