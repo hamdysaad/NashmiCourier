@@ -111,5 +111,8 @@ object ApiUrlsConstants {
     const val DriverShiftDetails = "DriverShift/{id}/"
     const val getShiftDetailsForDate = "Drivers/GetShiftDetailsForDate"
 
+    //////   mcitc registration ///
+    const val GET_DRIVER_STATUS = "https://permit-dev.shgardi.app/mcitc/api/1/Driver/Status"
+
 
 }
