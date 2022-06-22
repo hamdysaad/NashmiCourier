@@ -271,12 +271,9 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
     fun getAllShifts() = repo.premiumShiftsList?.sortedByDescending { it.createdAt }
 
     fun isEnableAddBtn(): Boolean {
-        if (NashmiApplication.getAppInstance()?.getIsDebugBuild() == true)
-            return true
-
         return getAllShifts()?.maxByOrNull {
             it.createdAt ?: ""
-        }?.driverStatus == DriverShiftStatus.Reject.type
+        }?.driverStatus in listOf(DriverShiftStatus.Reject.type,DriverShiftStatus.Suspend.type,DriverShiftStatus.Completed.type)
     }
 
     fun calcShiftProgressTimer(end: String?) {
