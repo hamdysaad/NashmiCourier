@@ -67,6 +67,8 @@ data class OrderDetailsInvoiceUiState(var order: Order?) {
     fun getToWallet(context: Context) = toWallet?.plus(" ${context.getString(R.string.sar)}")
         ?: "0.0 ${context.getString(R.string.sar)}"
 
+    fun getToWalletLabel(context: Context)  = context.getString(R.string.deduction_from_wallet)
+
     fun getTip(context: Context) = tip?.plus(" ${context.getString(R.string.sar)}")
         ?: "0.0 ${context.getString(R.string.sar)}"
 

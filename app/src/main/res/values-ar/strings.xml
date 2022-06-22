@@ -653,7 +653,8 @@
     <string name="pending_request">طلب قيد المراجعه</string>
     <string name="money_valid_for_withdrawal">طلب تحويل السحب تحت المراجعه</string>
     <string name="tranfer_amount">مبلغ التحويل</string>
-    <string name="compensation_to_wallet">تعويض للمحفظة /خصم من المحفظة </string>
+    <string name="compensation_to_wallet">تعويض للمحفظة </string>
+    <string name="deduction_from_wallet">خصم من المحفظة </string>
     <string name="tip">أكرامية</string>
     <string name="your_profit">إجمالي الربح</string>
     <string name="will_be_determined"> سيتم تحديد</string>

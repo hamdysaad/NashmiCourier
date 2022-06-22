@@ -622,7 +622,8 @@ Ask the customer to confirm receiving the order</string>
     <string name="pending_request">Pending Request</string>
     <string name="money_valid_for_withdrawal">" Fund withdrawal request is pending "</string>
     <string name="tranfer_amount">Transfer Amount</string>
-    <string name="compensation_to_wallet">Compensation To Wallet /Deduction From Wallet</string>
+    <string name="compensation_to_wallet">Compensation To Wallet</string>
+    <string name="deduction_from_wallet">Deduction From Wallet</string>
     <string name="tip">Tip</string>
     <string name="your_profit">Your Profit</string>
     <string name="will_be_determined">Will be determined</string>

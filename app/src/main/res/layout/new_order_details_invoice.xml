@@ -5,6 +5,8 @@
 
     <data>
 
+        <import type="android.view.View" />
+
         <variable
             name="orderDetails"
             type="com.mnasat.nashmi.courier.presentation.invoiceorder.running_order_details.OrderDetailsInvoiceUiState" />
@@ -116,6 +118,7 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/toWalletContainer"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@color/gainsboro_2"
@@ -130,9 +133,10 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:gravity="start"
-                    android:text="@string/compensation_to_wallet"
+                    android:text="@{orderDetails.getToWalletLabel(context)}"
                     android:textColor="@color/black"
-                    android:textSize="14sp" />
+                    android:textSize="14sp"
+                    tools:text="@string/deduction_from_wallet" />
 
                 <TextView
                     android:layout_width="0dp"
@@ -149,6 +153,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:background="@{toWalletContainer.getVisibility() == View.VISIBLE? @color/white : @color/gainsboro}"
                 android:orientation="horizontal"
                 android:paddingStart="16dp"
                 android:paddingTop="15dp"
