@@ -5,7 +5,10 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.core.view.isVisible
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
@@ -25,6 +28,7 @@ import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.presentation.home.main.HomeViewModel
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
+import com.mnasat.nashmi.courier.presentation.citc.CitcDriverViewModel
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
 import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
 import com.mnasat.nashmi.courier.presentation.generalwebview.PouchActivity
@@ -37,6 +41,10 @@ import com.mnasat.nashmi.courier.presentation.side_menu.donation.DonationBarFrag
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.wallet.WalletActivity
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -62,6 +70,9 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
     //premium shifts
     private val premiumProgramVM: PremiumProgramVM by viewModel()
 
+    //citc
+    private val citcDriverViewModel by inject<CitcDriverViewModel>()
+
     override val layoutRes: Int
         get() = R.layout.fragment_side_menu
 
@@ -80,7 +91,56 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         addObservers()
         setReviewsConfigurations()
         initDonationVisibility()
+        observeUi()
+        getCitcStatus()
     }
+
+    private fun getCitcStatus() {
+        if (GeneralConfig.instance?.mcitcShowMenuItem == true) {
+            citcDriverViewModel.getCitcDriverStatus(profilePref.getUserInfo().id!!){
+                if (it.isShownRegisterLink) {
+                    binding.flFrag.clCitc.visibility = View.VISIBLE
+                    binding.flFrag.clCitc.setOnClickListener {
+                        openWebViewActivity(
+                            PERMIT_SHGARDI_APP,
+                            getString(R.string.citc),
+                            requireActivity()
+                        )
+                    }
+                }
+                else{
+                    binding.flFrag.clCitc.visibility = View.GONE
+                }
+            }
+        }else {
+            binding.flFrag.clCitc.visibility = View.GONE
+        }
+    }
+
+    private fun observeUi() {
+        // loading state
+        viewLifecycleOwner.lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                citcDriverViewModel.state.map { it.isLoading }
+                    .distinctUntilChanged().collectLatest {
+                        if (it) showDialogLoading()
+                        else hideDialogLoading()
+                    }
+            }
+        }
+        //error state
+        viewLifecycleOwner.lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                citcDriverViewModel.state.collectLatest {
+                    if (it.isError) {
+                        it.errorMessage?.let { msg -> toast(msg) }
+                            ?: toast(getString(it.errorResId))
+                    }
+                }
+            }
+        }
+    }
+
 
     private fun initDonationVisibility() {
         homeViewModel.getGeneralConfigLiveData.observe(this, Observer {
