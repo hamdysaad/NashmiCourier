@@ -18,10 +18,10 @@ class CourierProfileRelatedDataSourceImpl(
         }
     }
 
-    override suspend fun getMCITCDriverStatus(id: String): Resource<CitcDriverResponse?> {
+    override suspend fun getMCITCDriverStatus(): Resource<CitcDriverResponse?> {
         return withContext(dispatcher) {
             remoteDataLayerOf {
-                api.getMCITCDriverStatus(id)
+                api.getMCITCDriverStatus()
             }.run()
         }
     }

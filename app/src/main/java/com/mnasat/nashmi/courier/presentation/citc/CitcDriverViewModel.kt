@@ -13,10 +13,10 @@ class CitcDriverViewModel(
     private val getMCITCDriverStatus: GetMCITCDriverStatus
 ): BaseViewModel<BaseUiState, BaseEvent>() {
 
-    fun getCitcDriverStatus(driverId: String, observe: (CitcResponse) -> Unit) {
+    fun getCitcDriverStatus( observe: (CitcResponse) -> Unit) {
         viewModelScope.launch(exceptionHandler) {
             triggerLoadingState()
-            val it = getMCITCDriverStatus(driverId)
+            val it = getMCITCDriverStatus()
             when (it.status) {
                 Status.SUCCESS -> {
                     triggerUiState(initialUiState())

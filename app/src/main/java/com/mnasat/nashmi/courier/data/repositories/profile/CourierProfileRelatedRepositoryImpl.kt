@@ -18,9 +18,9 @@ class CourierProfileRelatedRepositoryImpl(
         }
     }
 
-    override suspend fun getMCITCDriverStatus(id: String): Resource<CitcDriverResponse> {
+    override suspend fun getMCITCDriverStatus(): Resource<CitcDriverResponse> {
         return withContext(dispatcher) {
-            profileRelatedDataSource.getMCITCDriverStatus(id).map { it!! }
+            profileRelatedDataSource.getMCITCDriverStatus().map { it!! }
         }
     }
 

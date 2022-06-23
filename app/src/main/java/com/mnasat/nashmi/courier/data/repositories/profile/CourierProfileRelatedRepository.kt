@@ -9,6 +9,6 @@ interface CourierProfileRelatedRepository {
 
     suspend fun getCourierCityArea(): Resource<DriverAreaCity>
 
-    suspend fun getMCITCDriverStatus(id: String) : Resource<CitcDriverResponse>
+    suspend fun getMCITCDriverStatus() : Resource<CitcDriverResponse>
 
 }

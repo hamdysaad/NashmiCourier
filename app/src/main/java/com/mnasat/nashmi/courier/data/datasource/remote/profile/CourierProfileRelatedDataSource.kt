@@ -7,6 +7,6 @@ import com.mnasat.nashmi.courier.domain.models.responses.DriverAreaCityResponse
 interface CourierProfileRelatedDataSource {
 
     suspend fun getCourierCityArea(): Resource<DriverAreaCityResponse?>
-    suspend fun getMCITCDriverStatus(id: String) : Resource<CitcDriverResponse?>
+    suspend fun getMCITCDriverStatus() : Resource<CitcDriverResponse?>
 
 }
