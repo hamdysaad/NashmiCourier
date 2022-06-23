@@ -51,7 +51,6 @@ val repoModule = module {
     }
 
     single<CourierProfileRelatedRepository> { CourierProfileRelatedRepositoryImpl(get(), Dispatchers.IO) }
-
 //Finance
     factory<BankAccountRepository> {
         return@factory BankAccountRepositoryImpl(get())

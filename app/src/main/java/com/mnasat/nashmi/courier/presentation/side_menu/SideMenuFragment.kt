@@ -97,7 +97,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
     private fun getCitcStatus() {
         if (GeneralConfig.instance?.mcitcShowMenuItem == true) {
-            citcDriverViewModel.getCitcDriverStatus(profilePref.getUserInfo().id!!){
+            citcDriverViewModel.getCitcDriverStatus(){
                 if (it.isShownRegisterLink) {
                     binding.flFrag.clCitc.visibility = View.VISIBLE
                     binding.flFrag.clCitc.setOnClickListener {
@@ -107,7 +107,8 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
                             requireActivity()
                         )
                     }
-                } else{
+                }
+                else{
                     binding.flFrag.clCitc.visibility = View.GONE
                 }
             }

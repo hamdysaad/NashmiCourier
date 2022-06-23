@@ -1,24 +1,19 @@
 package com.mnasat.nashmi.courier.presentation.courierprofile
 
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
 import base.shgardi.basestructure.data_layer.DataLayerError
 import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLayer
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import com.mnasat.nashmi.courier.domain.models.responses.*
-import com.mnasat.nashmi.courier.domain.usecases.citc.GetMCITCDriverStatus
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.UpdateProfileDocuments
 import com.mnasat.nashmi.courier.presentation.base.BaseViewModel
-import com.mnasat.nashmi.courier.presentation.citc.CitcDriverUiState
 import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentEnum
 import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentStatuesEnum
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 import kotlinx.coroutines.Deferred
-import kotlinx.coroutines.launch
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
 import retrofit2.Response

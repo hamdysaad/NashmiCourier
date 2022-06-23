@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation.citc
 import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.presentation.BaseEvent
+import base.shgardi.basestructure.presentation.BaseUiState
 import base.shgardi.basestructure.presentation.BaseViewModel
 import com.mnasat.nashmi.courier.domain.models.responses.CitcResponse
 import com.mnasat.nashmi.courier.domain.usecases.citc.GetMCITCDriverStatus
@@ -10,15 +11,15 @@ import kotlinx.coroutines.launch
 
 class CitcDriverViewModel(
     private val getMCITCDriverStatus: GetMCITCDriverStatus
-): BaseViewModel<CitcDriverUiState, BaseEvent>() {
+): BaseViewModel<BaseUiState, BaseEvent>() {
 
-    fun getCitcDriverStatus(driverId: String, observe: (CitcResponse) -> Unit) {
+    fun getCitcDriverStatus( observe: (CitcResponse) -> Unit) {
         viewModelScope.launch(exceptionHandler) {
             triggerLoadingState()
-            val it = getMCITCDriverStatus(driverId)
+            val it = getMCITCDriverStatus()
             when (it.status) {
                 Status.SUCCESS -> {
-                    triggerUiState(CitcDriverUiState(isLinkShown = true))
+                    triggerUiState(initialUiState())
                     observe(it.data?.response!!)
                 }
                 else -> {
@@ -28,19 +29,19 @@ class CitcDriverViewModel(
         }
     }
 
-    override val loadingUiState: CitcDriverUiState
-        get() = CitcDriverUiState(isLoading = true)
+    override val loadingUiState: BaseUiState
+        get() = BaseUiState(isLoading = true)
 
-    override fun errorState(errorMessage: String?, errorResId: Int): CitcDriverUiState {
-        return CitcDriverUiState(
+    override fun errorState(errorMessage: String?, errorResId: Int): BaseUiState {
+        return BaseUiState(
             isError = true,
             errorMessage = errorMessage,
             errorResId = errorResId
         )
     }
 
-    override fun initialUiState(): CitcDriverUiState {
-        return CitcDriverUiState()
+    override fun initialUiState(): BaseUiState {
+        return BaseUiState()
     }
 
 }

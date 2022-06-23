@@ -15,6 +15,6 @@ interface CourierProfileRelatedRepository {
 
     suspend fun setDriverStatus(status: ChangeDriverStatusModel): Resource<DriverStatusResponse.DriverStatus>
 
-    suspend fun getMCITCDriverStatus(id: String) : Resource<CitcDriverResponse>
+    suspend fun getMCITCDriverStatus() : Resource<CitcDriverResponse>
 
 }

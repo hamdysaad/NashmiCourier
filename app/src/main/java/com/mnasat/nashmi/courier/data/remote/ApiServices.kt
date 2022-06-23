@@ -50,7 +50,7 @@ interface ApiServices {
     fun postDriverStatusAsync(@Body driverStatusModel: ChangeDriverStatusModel): Deferred<Response<GetDriverStatusResponse>>
 
     @POST(ApiUrlsConstants.GET_MCITC_DRIVER_STATUS)
-    suspend fun getMCITCDriverStatus(@Query("id") id: String) : CitcDriverResponse
+    suspend fun getMCITCDriverStatus() : CitcDriverResponse
 
 
     @POST(ApiUrlsConstants.CHANGE_LANGUAGE)

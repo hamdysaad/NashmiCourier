@@ -9,8 +9,8 @@ class GetMCITCDriverStatus(
     private val profileRelatedRepository: CourierProfileRelatedRepository,
     private val dispatcher: CoroutineDispatcher = Dispatchers.IO
 ) {
-    suspend operator fun invoke(driverId: String) =
+    suspend operator fun invoke() =
         withContext(dispatcher) {
-            profileRelatedRepository.getMCITCDriverStatus(driverId)
+            profileRelatedRepository.getMCITCDriverStatus()
         }
 }

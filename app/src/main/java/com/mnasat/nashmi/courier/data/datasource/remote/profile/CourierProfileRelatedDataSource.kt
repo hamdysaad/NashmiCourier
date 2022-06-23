@@ -13,6 +13,6 @@ interface CourierProfileRelatedDataSource {
     suspend fun getDriverStatus(): Resource<DriverStatusResponse?>
 
     suspend fun setDriverStatus(status: ChangeDriverStatusModel): Resource<DriverStatusResponse?>
-    suspend fun getMCITCDriverStatus(id: String) : Resource<CitcDriverResponse?>
+    suspend fun getMCITCDriverStatus() : Resource<CitcDriverResponse?>
 
 }
