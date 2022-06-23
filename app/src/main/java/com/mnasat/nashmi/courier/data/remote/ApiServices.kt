@@ -23,7 +23,6 @@ import com.mnasat.nashmi.courier.presentation.models.FinalOrderDet
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.*
 import kotlinx.coroutines.Deferred
 import okhttp3.MultipartBody
-import okhttp3.RequestBody
 import retrofit2.Call
 import retrofit2.Response
 import retrofit2.http.*
@@ -43,8 +42,8 @@ interface ApiServices {
     @POST(ApiUrlsConstants.DRIVER_STATUS)
     fun postDriverStatusAsync(@Body driverStatusModel: ChangeDriverStatusModel): Deferred<Response<GetDriverStatusResponse>>
 
-    @POST(ApiUrlsConstants.GET_DRIVER_STATUS)
-    suspend fun getCitcDriverStatus(@Query("id") id: String) : CitcDriverResponse
+    @POST(ApiUrlsConstants.GET_MCITC_DRIVER_STATUS)
+    suspend fun getMCITCDriverStatus(@Query("id") id: String) : CitcDriverResponse
 
 
     @POST(ApiUrlsConstants.CHANGE_LANGUAGE)

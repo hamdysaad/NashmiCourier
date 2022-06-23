@@ -4,19 +4,18 @@ import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.presentation.BaseEvent
 import base.shgardi.basestructure.presentation.BaseViewModel
-import com.mnasat.nashmi.courier.domain.models.responses.CitcDriverResponse
 import com.mnasat.nashmi.courier.domain.models.responses.CitcResponse
-import com.mnasat.nashmi.courier.domain.usecases.citc.CitcDriverUseCase
+import com.mnasat.nashmi.courier.domain.usecases.citc.GetMCITCDriverStatus
 import kotlinx.coroutines.launch
 
 class CitcDriverViewModel(
-    private val citcDriverUseCase: CitcDriverUseCase
+    private val getMCITCDriverStatus: GetMCITCDriverStatus
 ): BaseViewModel<CitcDriverUiState, BaseEvent>() {
 
     fun getCitcDriverStatus(driverId: String, observe: (CitcResponse) -> Unit) {
         viewModelScope.launch(exceptionHandler) {
             triggerLoadingState()
-            val it = citcDriverUseCase(driverId)
+            val it = getMCITCDriverStatus(driverId)
             when (it.status) {
                 Status.SUCCESS -> {
                     triggerUiState(CitcDriverUiState(isLinkShown = true))

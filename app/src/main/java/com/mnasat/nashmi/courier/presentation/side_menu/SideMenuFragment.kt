@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.core.view.isVisible
-import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -157,20 +156,6 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
     }
 
     private fun setReviewsConfigurations() {
-        /* viewLifecycleOwner.lifecycleScope.launchWhenResumed {
-             val result = profileViewModel.getUserRateUiState()
-
-             if (result.status == Status.SUCCESS && result.data != null) {
-                 binding.flFrag.clReviews.isVisible = true
-                 binding.flFrag.clReviews.setOnClickListener {
-                     UserReviewsActivity.start(requireContext())
-                 }
-             } else {
-                 //No error handling needed here
-                 binding.flFrag.clReviews.isVisible = false
-             }
-         }*/
-
         binding.flFrag.clReviews.setOnClickListener {
             UserReviewsActivity.start(requireContext(), UserType.DRIVER)
         }
