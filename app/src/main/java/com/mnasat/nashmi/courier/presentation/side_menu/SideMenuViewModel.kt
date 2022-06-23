@@ -1,4 +1,4 @@
-package com.mnasat.nashmi.courier.presentation.citc
+package com.mnasat.nashmi.courier.presentation.side_menu
 
 import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.data_layer.Status
@@ -9,11 +9,12 @@ import com.mnasat.nashmi.courier.domain.models.responses.CitcResponse
 import com.mnasat.nashmi.courier.domain.usecases.citc.GetMCITCDriverStatus
 import kotlinx.coroutines.launch
 
-class CitcDriverViewModel(
+class SideMenuViewModel(
     private val getMCITCDriverStatus: GetMCITCDriverStatus
-): BaseViewModel<BaseUiState, BaseEvent>() {
+): BaseViewModel<BaseUiState,BaseEvent>() {
 
-    fun getCitcDriverStatus( observe: (CitcResponse) -> Unit) {
+
+    fun getMCITCDriverStatus(observe: (CitcResponse) -> Unit) {
         viewModelScope.launch(exceptionHandler) {
             triggerLoadingState()
             val it = getMCITCDriverStatus()

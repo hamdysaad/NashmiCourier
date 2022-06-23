@@ -52,10 +52,8 @@ interface ApiServices {
     @POST(ApiUrlsConstants.GET_MCITC_DRIVER_STATUS)
     suspend fun getMCITCDriverStatus() : CitcDriverResponse
 
-
     @POST(ApiUrlsConstants.CHANGE_LANGUAGE)
     fun changeLanguageAsync(@Body request: LanguageRequest): Deferred<BaseResponse<LoginResponse>>
-
 
     @POST(ApiUrlsConstants.LOGOUT)
     fun logoutAsync(): Deferred<BaseResponse<Void>>

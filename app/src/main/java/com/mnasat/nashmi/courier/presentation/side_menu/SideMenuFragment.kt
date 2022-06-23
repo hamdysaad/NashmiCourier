@@ -28,7 +28,6 @@ import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.presentation.home.main.HomeViewModel
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
-import com.mnasat.nashmi.courier.presentation.citc.CitcDriverViewModel
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
 import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
 import com.mnasat.nashmi.courier.presentation.generalwebview.PouchActivity
@@ -71,7 +70,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
     private val premiumProgramVM: PremiumProgramVM by viewModel()
 
     //citc
-    private val citcDriverViewModel by inject<CitcDriverViewModel>()
+    private val sideMenuViewModel by inject<SideMenuViewModel>()
 
     override val layoutRes: Int
         get() = R.layout.fragment_side_menu
@@ -97,7 +96,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
     private fun getCitcStatus() {
         if (GeneralConfig.instance?.mcitcShowMenuItem == true) {
-            citcDriverViewModel.getCitcDriverStatus(){
+            sideMenuViewModel.getMCITCDriverStatus{
                 if (it.isShownRegisterLink) {
                     binding.flFrag.clCitc.visibility = View.VISIBLE
                     binding.flFrag.clCitc.setOnClickListener {
@@ -121,7 +120,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         // loading state
         viewLifecycleOwner.lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                citcDriverViewModel.state.map { it.isLoading }
+                sideMenuViewModel.state.map { it.isLoading }
                     .distinctUntilChanged().collectLatest {
                         if (it) showDialogLoading()
                         else hideDialogLoading()
@@ -131,7 +130,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         //error state
         viewLifecycleOwner.lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                citcDriverViewModel.state.collectLatest {
+                sideMenuViewModel.state.collectLatest {
                     if (it.isError) {
                         it.errorMessage?.let { msg -> toast(msg) }
                             ?: toast(getString(it.errorResId))
