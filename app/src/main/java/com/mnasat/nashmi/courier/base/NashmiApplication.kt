@@ -5,9 +5,13 @@ import android.annotation.SuppressLint
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
+import android.content.Intent
 import android.os.Build
+import androidx.lifecycle.Observer
 import base.shgardi.basestructure.base.FlavorType
 import base.shgardi.basestructure.base.authentication.config.DebugEnvPrefs
+import base.shgardi.basestructure.base.utiles.networkconnection.ConnectivityLiveData
+import base.shgardi.basestructure.base.utiles.networkconnection.NetworkState
 import base.shgardi.basestructure.intercom.initIntercom
 import com.google.android.gms.maps.MapsInitializer
 import com.mnasat.nashmi.courier.CommonPrefs
@@ -17,14 +21,17 @@ import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
 import com.mnasat.nashmi.courier.data.local.prefrences.UserSettingPrefs
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager.subscribeMainTopic
 import com.mnasat.nashmi.courier.presentation.base.LifecycleApp
+import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.utiles.CHANNEL_ID
 import dagger.hilt.android.HiltAndroidApp
 
 @HiltAndroidApp
 class NashmiApplication : LifecycleApp() {
 
+    private lateinit var connectivityLiveData: ConnectivityLiveData
+
     companion object {
-         var instance: NashmiApplication? = null
+        var instance: NashmiApplication? = null
         var isAppInForeground = true
         var accessToken: String = ""
         var refreshToken: String = ""
@@ -49,23 +56,46 @@ class NashmiApplication : LifecycleApp() {
         createNotificationChannel(CHANNEL_ID)
         subscribeMainTopic()
         integrateWithInterCome()
+        checkInternetConnection()
+    }
+
+    private val internetConnObserver = Observer<NetworkState> {
+        if (!it.isConnected) {
+            startActivity(
+                Intent(this, NoInternetConnection::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
+        }
+    }
+
+    private fun checkInternetConnection() {
+        connectivityLiveData = ConnectivityLiveData(this)
+        connectivityLiveData.observeForever(internetConnObserver)
     }
 
     private fun integrateWithInterCome() {
 
         //intercom
-        val INTERCOM_API_KEY = if (DebugEnvPrefs.getFlavorEnv() in listOf(FlavorType.DEV.value, FlavorType.STAGING.value))
+        val INTERCOM_API_KEY = if (DebugEnvPrefs.getFlavorEnv() in listOf(
+                FlavorType.DEV.value,
+                FlavorType.STAGING.value
+            )
+        )
             "android_sdk-2f99f73ca61c6e58235175cd2367cb3f6f5add66" // dev or stage
         else
             "android_sdk-066efa2d3832fbf4d08632e44a508a4e77c1b534" // "android_sdk-55ad0466df81e8cc560accb9c2383e7f021a5b47" // production
 
-        val INTERCOM_APP_ID = if (DebugEnvPrefs.getFlavorEnv() in listOf(FlavorType.DEV.value, FlavorType.STAGING.value))
+        val INTERCOM_APP_ID = if (DebugEnvPrefs.getFlavorEnv() in listOf(
+                FlavorType.DEV.value,
+                FlavorType.STAGING.value
+            )
+        )
             "erkb4h7s" // DEV OR STAGE
         else
             "romgpw6w" //"cp8tj2fn" //PROD
 
 
-        initIntercom(INTERCOM_API_KEY, INTERCOM_APP_ID,this)
+        initIntercom(INTERCOM_API_KEY, INTERCOM_APP_ID, this)
     }
 
 

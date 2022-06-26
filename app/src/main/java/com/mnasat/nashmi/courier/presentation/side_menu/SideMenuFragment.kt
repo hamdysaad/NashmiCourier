@@ -22,14 +22,13 @@ import com.mnasat.nashmi.courier.databinding.FragmentSideMenuBinding
 import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
-import com.mnasat.nashmi.courier.presentation.home.main.HomeViewModel
-import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
 import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
 import com.mnasat.nashmi.courier.presentation.generalwebview.PouchActivity
+import com.mnasat.nashmi.courier.presentation.home.main.HomeViewModel
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
-import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.premiumProgram.activity.AllShiftsPremiumActivity
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
@@ -303,8 +302,6 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         binding.flFrag.clOrders.setOnClickListener {
             if (NetworkingUtils.isNetworkConnected) {
                 findNavController().navigate(R.id.myOrdersFragment)
-            } else {
-                startActivity(Intent(activity, NoInternetConnection::class.java))
             }
         }
         // Premium Program
@@ -390,8 +387,6 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         binding.flFrag.clSettings.setOnClickListener {
             if (NetworkingUtils.isNetworkConnected) {
                 findNavController().navigate(R.id.settings_graph)
-            } else {
-                startActivity(Intent(activity, NoInternetConnection::class.java))
             }
         }
 
