@@ -44,7 +44,6 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
     var orderId: String? = null
 
     override fun initUI(savedInstanceState: Bundle?) {
-        super.initUI(savedInstanceState)
 
         getPassedArgs()
 

@@ -65,7 +65,6 @@ import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsRunningAc
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
-import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.rate.CheckUnratedOrdersService
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
@@ -162,12 +161,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         changeLangIntercom()
 
         updateDriverLocationSingle.requestLocationUpdate(this)
-
-        ConnectivityLiveData(this).observe(this, Observer {
-            if (!it.isConnected) {
-                startActivity(Intent(this, NoInternetConnection::class.java))
-            }
-        })
 
         instance = this
 

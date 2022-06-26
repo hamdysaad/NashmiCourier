@@ -1,19 +1,17 @@
 package com.mnasat.nashmi.courier.presentation.base
 
 import android.content.Context
-import android.content.Intent
-import android.os.Bundle
-import android.os.PersistableBundle
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.databinding.ViewDataBinding
-import androidx.lifecycle.Observer
 import base.shgardi.basestructure.base.AppBaseThemeActivity
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import base.shgardi.basestructure.localization.LocaleHelper
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
-import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
+import com.mnasat.nashmi.courier.presentation.utiles.checkInternet
+import com.mnasat.nashmi.courier.presentation.utiles.doToast
+import com.mnasat.nashmi.courier.presentation.utiles.toShgardiLatLng
 import org.koin.android.ext.android.inject
 import timber.log.Timber
 
@@ -21,14 +19,6 @@ abstract class CourierAppBaseActivity<T : ViewDataBinding> : AppBaseThemeActivit
 
 
     protected val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
-
-    override fun initUI(savedInstanceState: Bundle?) {
-        ConnectivityLiveData(this).observe(this, Observer {
-            if (!it.isConnected) {
-                startActivity(Intent(this, NoInternetConnection::class.java))
-            }
-        })
-    }
 
     fun checkInternetConnection(action: (() -> Unit)?) {
         if (!checkInternet(this)) {
