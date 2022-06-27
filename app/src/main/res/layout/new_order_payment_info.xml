@@ -135,6 +135,7 @@
             android:background="@drawable/rounded_bg_grey_smock"
             android:gravity="center"
             android:orientation="vertical"
+            tools:visibility="gone"
             app:layout_constraintEnd_toStartOf="@id/cash_from_user_container_2"
             app:layout_constraintStart_toEndOf="@id/order_delivery_container_2"
             app:layout_constraintTop_toTopOf="parent">
@@ -199,6 +200,7 @@
             android:gravity="center"
             android:orientation="vertical"
             android:visibility="invisible"
+            tools:visibility="visible"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/order_delivery_container_2"
             app:layout_constraintTop_toTopOf="parent">
@@ -214,11 +216,11 @@
                     android:layout_height="wrap_content"
                     android:text="@{orderPaymentInfo.getOrderPriceRange(context)}"
                     android:textColor="@color/black"
-                    android:textSize="18sp"
+                    android:textSize="16sp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toStartOf="@id/tvCurrency4"
                     app:layout_constraintTop_toTopOf="parent"
-                    tools:text="50" />
+                    tools:text="Less Than 50" />
 
                 <TextView
                     android:id="@+id/tvCurrency4"
