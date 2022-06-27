@@ -21,6 +21,7 @@ import base.shgardi.basestructure.intercom.startIntercom
 import base.shgardi.basestructure.presentation.reviews.UserReviewsActivity
 import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.databinding.FragmentSideMenuBinding
 import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
@@ -169,41 +170,12 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         }
     }
 
-
-    private fun initIntercom(user: User?) {
-        user ?: return
-        logoutFromIntercom()
-        base.shgardi.basestructure.intercom.registerIntercomUser("${USER_TYPE}_${user?.phoneNumber}_2")
-        base.shgardi.basestructure.intercom.initIntercomUserData(
-            userId = user.id.orEmpty(),
-            name = user.name,
-            email = user.email,
-            phoneNumber = user.phoneNumber,
-            orderId = "",
-            userType = USER_TYPE
-        )
-
-        context?.let {
-            FCMManager.prepareFCMToken(it) {
-                activity?.application?.let { it1 ->
-                    sendTokenToServer(
-                        it1, if (it.contains("fcmTokenProvider"))
-                            it.removeSuffix("/fcmTokenProvider_2")
-                        else it
-                    )
-                }
-            }
-        }
-
-    }
-
     private fun initProfile() {
         profileViewModel.profileDataLiveData.observe(viewLifecycleOwner) {
             when (it.status) {
                 Status.LOADING -> {
                 }
                 Status.SUCCESS -> {
-                    initIntercom(it.data)
                     courierInfo(it.data)
                 }
                 else -> {
@@ -416,11 +388,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
 
         binding.flFrag.tvSideSupportt.setOnClickListener {
-            if (GeneralConfig.instance?.useIntercomeChat == true) {
-                startIntercom()
-            } else {
-                startSupportChat(requireActivity(), LauncherType.HOME_MENU)
-            }
+            NavigationHandler.navigateToCustomerSupport(requireActivity())
         }
 
         binding.flFrag.tvSideRequest.setOnClickListener {

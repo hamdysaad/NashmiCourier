@@ -30,6 +30,8 @@ import base.shgardi.basestructure.data_layer.Status.ERROR
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.domain.entities.OtherSideLocation
 import base.shgardi.basestructure.image_url.imageIdentityURL
+import base.shgardi.basestructure.intercom.logoutFromIntercom
+import base.shgardi.basestructure.intercom.sendTokenToServer
 import base.shgardi.basestructure.presentation.authentication.completeprofile.courier.waitforreviewdialog.CourierWaitingForReviewDialog
 import base.shgardi.basestructure.presentation.dialogs.UnSuspendDialog
 import base.shgardi.basestructure.presentation.rate.RateOrderBottomSheetFragment
@@ -149,6 +151,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
 
         user = profilePref.getUserInfo()
+        initIntercom(user)
         setContentView(R.layout.courier_activity_main)
         navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
         loadInitialAPI()
@@ -204,6 +207,32 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         callActivePremiumShifts()
     }
 
+
+    private fun initIntercom(user: User?) {
+        user ?: return
+        lifecycleScope.launch(Dispatchers.IO) {
+            logoutFromIntercom()
+            base.shgardi.basestructure.intercom.registerIntercomUser("${USER_TYPE}_${user?.phoneNumber}_2")
+            base.shgardi.basestructure.intercom.initIntercomUserData(
+                userId = user.id.orEmpty(),
+                name = user.name,
+                email = user.email,
+                phoneNumber = user.phoneNumber,
+                orderId = "",
+                userType = USER_TYPE
+            )
+
+            FCMManager.prepareFCMToken(this@MainActivity) {
+                sendTokenToServer(
+                    application,
+                    if (it.contains("fcmTokenProvider"))
+                        it.removeSuffix("/fcmTokenProvider_2")
+                    else it
+                )
+            }
+        }
+    }
+
     private fun checkIfShouldShowAnyDialogs() {
         val showUnsuspendedDialog = intent.getBooleanExtra(SHOW_UNSUSPENDED_DIALOG, false)
         val showTempSuspendDialog = intent.getBooleanExtra(SHOW_TEMP_SUSPENDED_DIALOG, false)
@@ -222,16 +251,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                             NavigationHandler.navigateToCustomerSupport(this)
                         },
                         onTimerFinished = {
-                            profilePref.setUserInfo(profilePref.getUserInfo().apply {
-                                isSuspended = false
-                            })
-                            getLocationBuilder()?.addOnSuccess { currentLatLng ->
-                                orderPanelVM.changeDriverStatus(ChangeDriverStatusModel().apply {
-                                    isOnline = isActive
-                                    latitude = currentLatLng?.latitude
-                                    longitude = currentLatLng?.longitude
-                                })
-                            }?.getLocation()
+                            onSuspensionTimeFinished()
                         }
                     )
             }
