@@ -17,7 +17,6 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
-import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.presentation.authentication.suspention.TempSuspendedActivity
@@ -39,7 +38,6 @@ import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import com.mnasat.nashmi.courier.ui.multiple.other.setActiveAndDimmedViewBackgroundDrawable
 import kotlinx.android.synthetic.main.fragment_order_panel.*
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
@@ -49,8 +47,6 @@ import timber.log.Timber
 
 class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() {
 
-    private var switchToOnlineJob: Job? = null
-    private val profilePref by inject<ProfilePref>()
     private var currentLatLng: Location? = null
     private val runningOrderVM by sharedViewModel<RunningOrderViewModel>()
     private val orderPanelVM by sharedViewModel<OrderPanelViewModel>()

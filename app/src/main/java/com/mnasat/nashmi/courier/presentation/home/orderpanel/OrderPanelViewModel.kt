@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.home.orderpanel
 
 import androidx.lifecycle.*
-import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.mnasat.nashmi.courier.data.repositories.repositries.MainFragmentRepo
@@ -27,7 +26,6 @@ class OrderPanelViewModel(
 ) : ViewModel() {
 
     val errorMessage = MutableLiveData<String>()
-    var statusLiveDate = MutableLiveData<Resource<Boolean?>>()
     val orderedCanceledSocket = courierSignalRService.orderedCanceled.asLiveData()
     val orderedUpdatedSocket = courierSignalRService.orderStatusUpdated.asLiveData()
 
