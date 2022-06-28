@@ -52,7 +52,9 @@ class Order(
     var cashbackVoucherValue: Double = 0.0,
     var orderExtraInfo: String = "",
     var orderExtraInfoParsed: OrderExtraInfo? = OrderExtraInfo(),
-    var driverInfo: BuyerInfo? = BuyerInfo()
+    var driverInfo: BuyerInfo? = BuyerInfo(),
+    var estimatingOrderPrice: Int? = null,
+    var driverProfit: Float = 0f
 ) {
 
     val deliveryFeeR: Double? get() = deliveryFee?.roundDecimal()

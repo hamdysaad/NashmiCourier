@@ -48,7 +48,7 @@ class OrderDetailsRunningActivity : BaseActivity<ActivityOrderDetailsRunningBind
                 Status.SUCCESS -> {
                     if (it.data?.response != null)
                         order = it?.data?.response?.order ?: Order()
-                    val result = OrderDetailsInvoiceUiState(order)
+                    val result = NewRunningOrderDetailsInvoiceUiState(order)
                     binding.orderDetails = result
                     binding.activity = this@OrderDetailsRunningActivity
                     binding.order = order

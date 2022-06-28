@@ -48,6 +48,7 @@ data class HistoryOrderDetails(
         val extraStoreFee: Double,
         val orderType: Int,
         val paymentType: Int,
+        val driverProfit: Float,
         val deliveryPaymentType: Long,
 
         @SerializedName("invoiceImageUrl")
@@ -87,7 +88,9 @@ data class HistoryOrderDetails(
         val cashbackVoucherID: Any? = null,
 
         val cashbackVoucherValue: Double,
-        val totalDiscount: Double
+        val totalDiscount: Double,
+
+        val estimatingOrderPrice : Int? = null
     )
 
     data class Location (

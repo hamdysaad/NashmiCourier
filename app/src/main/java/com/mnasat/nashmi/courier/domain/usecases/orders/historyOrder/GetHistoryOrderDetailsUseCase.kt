@@ -33,7 +33,7 @@ class GetHistoryOrderDetailsUseCase(
 
     suspend operator fun invoke(orderId: String) = flow {
         val orderDetails = ordersRepository.getHistoryOrderDetails(orderId)
-        val uiStae =  orderDetails.map { data ->
+        val uiStae = orderDetails.map { data ->
             data?.order?.let { order ->
                 with(order) {
                     OrderUiState(
@@ -63,9 +63,11 @@ class GetHistoryOrderDetailsUseCase(
                                 )
                             },
                             totalInvoice = finalTotal.roundDecimal().toFloat(),
-                            orderPrice = (if(price < 0.0 ) 0.0 else price).roundDecimal().toFloat(),
+                            orderPrice = (if (price < 0.0) 0.0 else price).roundDecimal().toFloat(),
                             deliveryFees = deliveryFee.roundDecimal().toFloat(),
-                            tips = extraFee.roundDecimal().toFloat()
+                            tips = extraFee.roundDecimal().toFloat(),
+                            estimatingOrderPrice = estimatingOrderPrice,
+                            profit = driverProfit
                         ),
                         user = with(data.user) {
                             UserUiState(

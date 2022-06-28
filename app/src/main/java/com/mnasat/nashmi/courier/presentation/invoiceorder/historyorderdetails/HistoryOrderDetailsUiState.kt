@@ -1,10 +1,10 @@
 package com.mnasat.nashmi.courier.presentation.invoiceorder.historyorderdetails
 
+import android.content.Context
 import android.view.View
 import androidx.annotation.StringRes
 import base.shgardi.basestructure.presentation.rate.OrderType
-import com.mnasat.nashmi.courier.presentation.invoiceorder.running_order_details.OrderDetailsInvoiceUiState
-import com.mnasat.nashmi.courier.presentation.models.Order
+import com.mnasat.nashmi.courier.R
 
 data class HistoryOrderDetailsUiState(
     val order: OrderUiState? = null,
@@ -63,18 +63,34 @@ data class InvoiceUiState(
     val totalInvoice: Float = 0f,
     val orderPrice: Float = 0f,
     val deliveryFees: Float = 0f,
-    val tips: Float = 0f
+    val tips: Float = 0f,
+    val estimatingOrderPrice: Int? = null,
+    val wallet: Float = 0f,
+    val profit: Float = 0f,
+    val walletLabel: String = "",
 ) {
-    val orderPriceStr
-        get() = orderPrice.toString()
-    val deliveryFeesStr
-        get() = deliveryFees.toString()
-    val tipsStr
-        get() = tips.toString()
-    val totalInvoiceStr
-        get() = totalInvoice.toString()
+    fun orderPriceStr(context: Context) =
+        orderPrice.toString().plus(context.getString(R.string.sar))
+
+    fun deliveryFeesStr(context: Context) =
+        deliveryFees.toString().plus(" ").plus(context.getString(R.string.sar))
+
+    fun tipsStr(context: Context) = tips.toString().plus(" ").plus(context.getString(R.string.sar))
+
+    fun totalInvoiceStr(context: Context) =
+        totalInvoice.toString().plus(" ").plus(context.getString(R.string.sar))
+
+    fun walletStr(context: Context) =
+        wallet.toString().plus(" ").plus(context.getString(R.string.sar))
+
+    fun profitStr(context: Context) =
+        profit.toString().plus(" ").plus(context.getString(R.string.sar))
+
+    fun getWalletLabel(context: Context) = context.getString(R.string.deduction_from_wallet)
+
     val tipVisibility
         get() = if (tips > 0) View.VISIBLE else View.GONE
+
 }
 
 data class AddressUiState(
@@ -97,20 +113,4 @@ data class ProductUiState(
         get() = if (totalPrice > 0) "$totalPrice SAR" else ""
     val detailsVisibility
         get() = if (description.isEmpty()) View.GONE else View.VISIBLE
-}
-
-fun HistoryOrderDetailsUiState.toOrderDetailsInvoiceUiState(): OrderDetailsInvoiceUiState {
-    val order = Order()
-    order.orderType = this.order?.orderType_2
-    order.paymentType = this.order?.payment
-    order.deliveryFee = this.order?.invoice?.deliveryFees?.toDouble()
-    order.finalTotal = this.order?.invoice?.totalInvoice?.toDouble()
-    order.price = this.order?.invoice?.orderPrice?.toDouble()
-    //order.toWallet
-    order.extraFee = this.order?.invoice?.tips?.toDouble()
-    //order.profit
-    //order.rangeAmount
-
-    val invoiceOrder = OrderDetailsInvoiceUiState(order)
-    return invoiceOrder
 }
