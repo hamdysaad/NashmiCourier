@@ -34,7 +34,6 @@ class CustomerProfileActivity : CourierAppBaseActivity<ActivityCustomerProfileBi
         get() = R.layout.activity_customer_profile
 
     override fun initUI(savedInstanceState: Bundle?) {
-        super.initUI(savedInstanceState)
         initSeekBare()
         reviewsAdapter = UserReviewPagedAdapter()
         getPassedArgs()

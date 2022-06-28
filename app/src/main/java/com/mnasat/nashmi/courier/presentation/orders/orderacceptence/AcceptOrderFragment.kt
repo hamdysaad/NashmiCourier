@@ -116,9 +116,7 @@ open class AcceptOrderFragment : BaseFragment() {
     }
 
     private fun doDismissOrder() {
-        lifecycleScope.launchWhenResumed {
-            socketService.invoke(DECLINE_ORDER, DeclineOrderModel(orderId))
-        }
+        orderDetailsViewModel.dismissOrder(orderId)
         onOrderDismissed()
     }
 
@@ -205,7 +203,7 @@ open class AcceptOrderFragment : BaseFragment() {
                 Status.ERROR -> {
                     hideDialogLoading()
                     DisallowedToAcceptOrderDialog().showDialog(requireActivity()) {
-                        ChargeWalletActivity.startActivityForResult(requireContext(), chargeWalletResult)
+                        ChargeWalletActivity.startActivityForResult(context, chargeWalletResult)
                        // CourierChargeWalletActivity.startChargeWallet(context)
                     }
                 }

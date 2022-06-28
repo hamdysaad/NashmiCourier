@@ -11,11 +11,12 @@ import androidx.lifecycle.Observer
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.base.socket.recievers.ConnectivityReceiver
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
+import com.mnasat.nashmi.courier.presentation.utiles.ConnectivityLiveData
 import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import kotlinx.android.synthetic.main.activity_courier_no_internet_connection.*
 
-class NoInternetConnection : BaseActivity() ,View.OnClickListener{
+class NoInternetConnection : BaseActivity(), View.OnClickListener {
 
     val TAG = NoInternetConnection::class.java.simpleName
     private lateinit var connectivityReceiver: ConnectivityReceiver
@@ -25,19 +26,29 @@ class NoInternetConnection : BaseActivity() ,View.OnClickListener{
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_courier_no_internet_connection)
         btnRetry.setOnClickListener(this)
+        checkInternetConnection()
     }
 
+    private fun checkInternetConnection() {
+        ConnectivityLiveData(this).observe(this) {
+            if (it.isConnected) finish()
+        }
+    }
 
     override fun onClick(v: View?) {
-        when(v){
-            btnRetry ->{
-                if (NetworkingUtils.isNetworkConnected){
-                    doToast(this,getString(R.string.internet_connected))
+        when (v) {
+            btnRetry -> {
+                if (NetworkingUtils.isNetworkConnected) {
+                    doToast(this, getString(R.string.internet_connected))
                     Handler().postDelayed({
                         finish()
-                    },1000)
-                }else{
-                    Toast.makeText(this,getString(R.string.no_internet_connection),Toast.LENGTH_SHORT).show()
+                    }, 1000)
+                } else {
+                    Toast.makeText(
+                        this,
+                        getString(R.string.no_internet_connection),
+                        Toast.LENGTH_SHORT
+                    ).show()
                 }
             }
         }
@@ -51,14 +62,14 @@ class NoInternetConnection : BaseActivity() ,View.OnClickListener{
         connectivityReceiver.isConnect.observe(this, Observer { isConnect ->
 
             if (!isConnect!!) {
-                    finish()
+                finish()
             }
         })
     }
 
 
     override fun onBackPressed() {
-        Log.d(TAG,"onBackPressed")
+        Log.d(TAG, "onBackPressed")
     }
 
     override fun onResume() {

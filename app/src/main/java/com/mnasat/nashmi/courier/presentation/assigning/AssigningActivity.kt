@@ -17,7 +17,6 @@ class AssigningActivity : CourierAppBaseActivity<ActivityAssigningBinding>() {
 
 
     override fun initUI(savedInstanceState: Bundle?) {
-        super.initUI(savedInstanceState)
         val fragment = AssigningFragment()
         fragment.arguments = intent.extras
         replaceFragment(fragment, R.id.activityContainer, false)

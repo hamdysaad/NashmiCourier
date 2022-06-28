@@ -37,7 +37,6 @@ class CancellationOrderActivity : CourierAppBaseActivity<ActivityCancelOrderBind
 
     @RequiresApi(Build.VERSION_CODES.M)
     override fun initUI(savedInstanceState: Bundle?) {
-        super.initUI(savedInstanceState)
         orderId = intent.extras?.getString(EXTRA_ORDER_ID) ?: ""
         val orderType = intent.extras?.getInt(EXTRA_ORDER_TYPE)
         val orderStatues = intent.extras?.getInt(EXTRA_ORDER_STATUES)
