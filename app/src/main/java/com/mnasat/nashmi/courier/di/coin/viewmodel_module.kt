@@ -23,6 +23,7 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.reward.RewardViewModel
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivityViewModel
+import com.mnasat.nashmi.courier.presentation.side_menu.SideMenuViewModel
 import com.mnasat.nashmi.courier.presentation.splash.SplashViewModel
 import com.mnasat.nashmi.courier.presentation.suggestcomplain.SuggestAndComplainViewModel
 import com.mnasat.nashmi.courier.presentation.supportchat.SupportSocketViewModel
@@ -39,7 +40,7 @@ val viewModelModule = module {
     viewModel { RunningOrderViewModel(get(), get(), get(), get()) }
     viewModel { SharedViewModel() }
     viewModel { IssueInvoiceViewModel(get(), get()) }
-    viewModel { OrderPanelViewModel(get(), get(), get()) }
+    viewModel { OrderPanelViewModel(get(), get(), get(),get(),get()) }
     viewModel { MainFragmentViewModel(get(), get(), get()) }
     viewModel { OrderDetailsViewModel(get(), get(), get(), get(), get(), get()) }
     viewModel { HomeViewModel(get()) }
@@ -60,4 +61,5 @@ val viewModelModule = module {
     viewModel { RewardViewModel(get(), get(), get()) }
     viewModel { OrdersHistoryViewModel(get()) }
     viewModel { HistoryOrderDetailsViewModel(get(), get()) }
+    viewModel { SideMenuViewModel(get()) }
 }

@@ -1,7 +1,8 @@
 package com.mnasat.nashmi.courier.di.coin
+
 import base.shgardi.basestructure.app_base.koin.io
 import com.mnasat.nashmi.courier.data.datasource.localprefrences.FinanceLocalPreferencesDataSource
-import com.mnasat.nashmi.courier.data.finance.bank_accounts.data_source.BankAccountRemoteDataSource
+//import com.mnasat.nashmi.courier.data.finance.bank_accounts.data_source.BankAccountRemoteDataSource
 import com.mnasat.nashmi.courier.data.datasource.remote.orders.OrdersRemoteDataSource
 import com.mnasat.nashmi.courier.data.datasource.remote.profile.CourierProfileRelatedDataSource
 import com.mnasat.nashmi.courier.data.datasource.remote.profile.CourierProfileRelatedDataSourceImpl
@@ -15,6 +16,6 @@ val dataSourceModule = module {
     single { RunningShiftDataSource(get()) }
     factory { WalletRemoteDataSource(get()) }
     single<CourierProfileRelatedDataSource> { CourierProfileRelatedDataSourceImpl(get(), io()) }
-    factory { BankAccountRemoteDataSource(get()) }
+    //factory { BankAccountRemoteDataSource(get()) }
 
 }
