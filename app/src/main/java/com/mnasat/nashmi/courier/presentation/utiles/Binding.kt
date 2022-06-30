@@ -1,6 +1,8 @@
 package com.mnasat.nashmi.courier.presentation.utiles
 
 import android.graphics.drawable.Drawable
+import android.util.Log
+import android.util.TypedValue
 import android.view.View
 import android.widget.ImageView
 import android.widget.RadioButton
@@ -42,10 +44,9 @@ fun loadImage(view: ImageView, url: String?) {
 
 @BindingAdapter(value = ["app:imageCompleteUrl", "app:placeHolder"], requireAll = false)
 fun setImageUrl(image: ImageView, completeUrl: String?, placeHolder: Drawable?) {
-
+    Log.e("setImageUrl", "setImageUrl: "+completeUrl)
     val requestOptions = RequestOptions()
     placeHolder?.let { requestOptions.placeholder(it) }
-
     completeUrl?.let {
         Glide.with(image.context)
             .load(it)
@@ -71,6 +72,12 @@ fun setTextWithDefault(textView: TextView, text: String?, @StringRes resId: Int?
 @BindingAdapter("setTextColor")
 fun setTextColor(textView: TextView, color: Int) {
     textView.setTextColor(color)
+}
+
+
+@BindingAdapter("setTextSize")
+fun setTextSize(textView: TextView, size: Float) {
+    textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, size)
 }
 
 @BindingAdapter("handleOrderStep")

@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ItemShiftDayBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.DayUiState
+import com.mnasat.nashmi.courier.presentation.premiumProgram.utils.getNumLocalization
 
 class AllShiftDaysAdapter(
     private val context: Context?,
@@ -37,8 +38,12 @@ class AllShiftDaysAdapter(
 
         viewHolder.binding.apply {
             item = items?.get(position)
-            item?.dayName = context?.getString(R.string.day_word).plus("  ${position + 1}")
+
+            item?.dayName =
+                context?.getString(R.string.day_word).plus("  ${getNumLocalization(position + 1)}")
+
             tvDayNum.text = item?.dayName ?: ""
+
             item?.dayNum = position + 1
 
             root.setOnClickListener { mCallback?.invoke(item) }

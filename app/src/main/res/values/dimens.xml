@@ -3,7 +3,6 @@
     <!-- Default screen margins, per the Android Design guidelines. -->
     <dimen name="nashmi_tool_bar">60dp</dimen>
     <dimen name="spacing">8dp</dimen>
-    <dimen name="toolbare_margin_top">56dp</dimen>
 
 
     <dimen name="wallet_transcation_history_panel_height">68dp</dimen>

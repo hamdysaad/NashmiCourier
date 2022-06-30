@@ -2,7 +2,6 @@
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/nav_graph"
     app:startDestination="@id/mainFragment">
 
 
@@ -38,7 +37,7 @@
         tools:layout="@layout/fragment_wallet" />
     <fragment
         android:id="@+id/bankAccountsFragment"
-        android:name="com.mnasat.nashmi.courier.presentation.bankaccountlist.BankAccountsFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.BankAccountsFragment"
         tools:layout="@layout/fragment_bank_accounts" />
 
     <fragment
@@ -69,7 +68,7 @@
         tools:layout="@layout/fragment_order_panel" />
     <fragment
         android:id="@+id/accountDetailsFragment"
-        android:name="com.mnasat.nashmi.courier.presentation.selectBankAccount.SelectAccountFragment"
+        android:name="com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.SelectAccountsFragment"
         android:label="@string/bank_account"
         tools:layout="@layout/fragment_select_account" />
 
@@ -79,11 +78,6 @@
         android:label="@string/STC"
         tools:layout="@layout/fragment_stc_transfer" />
 
-    <fragment
-        android:id="@+id/confirmTransactionFragment"
-        android:name="com.mnasat.nashmi.courier.presentation.wallettransactions.ConfirmTransactionFragment"
-        android:label="@string/confirm_withdrawal"
-        tools:layout="@layout/fragment_confirm_transaction" />
 
 
     <fragment
@@ -96,7 +90,7 @@
 
 
     <include app:graph="@navigation/settings_graph" />
-    <include app:graph="@navigation/chat_graph" />
+
     <fragment
         android:id="@+id/sideMenuFragment"
         android:name="com.mnasat.nashmi.courier.presentation.side_menu.SideMenuFragment"

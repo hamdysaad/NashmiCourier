@@ -1,11 +1,11 @@
 package com.mnasat.nashmi.courier.presentation.premiumProgram.single
 
 import androidx.lifecycle.MutableLiveData
-import com.mnasat.nashmi.courier.base.signalr.CourierSignalRService
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Polygon
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
+import com.mnasat.nashmi.courier.socket.CourierSocket
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -22,7 +22,7 @@ object RunningShiftSingle : KoinComponent {
     private var allActiveShifts: List<RunningShift> = emptyList()
     private val preferenceData by inject<RunningShiftDataSource>()
     private val premiumProgramVM by inject<PremiumProgramVM>()
-    private val courierSignalRService by inject<CourierSignalRService>()
+    private val courierSignalRService by inject<CourierSocket>()
 
     init {
         addSocketObservers()
@@ -48,6 +48,9 @@ object RunningShiftSingle : KoinComponent {
     }
 
     private fun getZoneDetails() {
+        if (runningShiftLD.value == null)
+            return
+
         premiumProgramVM.getZoneDetails()
     }
 

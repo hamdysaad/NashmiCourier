@@ -11,10 +11,9 @@ import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.huawei.map_handler.*
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityCancelOrderBinding
-import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.cancelorder.NewCancelOrderAdapter
 import com.mnasat.nashmi.courier.presentation.models.*
@@ -23,10 +22,9 @@ import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.activity_cancel_order.*
 import kotlinx.android.synthetic.main.activity_cancel_order.btn_cancel_dialog_reasons
 import kotlinx.android.synthetic.main.activity_cancel_order.rv_reasons_cancel_order
-import kotlinx.android.synthetic.main.dialog_cancel_order.*
 import kotlinx.coroutines.flow.collectLatest
 import org.koin.androidx.viewmodel.ext.android.viewModel
-import java.util.*
+import timber.log.Timber
 
 class CancellationOrderActivity : CourierAppBaseActivity<ActivityCancelOrderBinding>() {
 
@@ -72,7 +70,7 @@ class CancellationOrderActivity : CourierAppBaseActivity<ActivityCancelOrderBind
 
 
     private fun addObserve() {
-        orderProcessViewModel.cancelOrderReasonLiveData.observe(this, {
+        orderProcessViewModel.cancelOrderReasonLiveData.observe(this) {
             when (it.status) {
                 Status.SUCCESS -> {
                     reasons = it.data!!
@@ -81,7 +79,7 @@ class CancellationOrderActivity : CourierAppBaseActivity<ActivityCancelOrderBind
                 Status.ERROR -> {
                 }
             }
-        })
+        }
 
     }
 
@@ -90,6 +88,9 @@ class CancellationOrderActivity : CourierAppBaseActivity<ActivityCancelOrderBind
         lifecycleScope.launchWhenStarted {
 
             orderProcessViewModel.channel.collectLatest { event ->
+
+                Timber.e("event $event")
+
                 when (event) {
                     NewOrderProcessViewModel.OrderProcessEvent.OrderFinished -> {
                         finish()

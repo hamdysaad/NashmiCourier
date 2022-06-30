@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.suggestcomplain
 
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
 import android.content.Intent
 import android.graphics.Rect
 import android.os.Bundle
@@ -9,7 +8,6 @@ import androidx.core.content.ContextCompat
 import android.view.View
 import android.widget.TextView
 import android.widget.Toast
-import com.appizona.yehiahd.fastsave.FastSave
 import com.jakewharton.rxbinding.widget.RxTextView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.requests.ComplainsRequest
@@ -28,7 +26,6 @@ class SuggestAndComplainActivity : BaseActivity(), View.OnClickListener {
     var ordersNumberList = ArrayList<OrdersIdResponse>()
     private  val viewModel :SuggestAndComplainViewModel by viewModel()
     private var requestRequest: ComplainsRequest? = null
-    private var orderId = ""
     private var isValied = false
     private var chatActionsIntent: Intent? = null
 
@@ -47,9 +44,8 @@ class SuggestAndComplainActivity : BaseActivity(), View.OnClickListener {
             complainAndSuggestContainer.visibility = View.GONE
             rvOrders.visibility = View.GONE
             orderNumbersContainer.visibility = View.GONE
-            orderId = FastSave.getInstance().getString(ORDER_ID, "")
             orderNumber.visibility = View.VISIBLE
-            orderNumber.text = FastSave.getInstance().getString(ORDER_NUMBER, "")
+            orderNumber.text = ""
         }
         checkTextChanges(etComplainAddress)
         checkTextChanges(etComment)

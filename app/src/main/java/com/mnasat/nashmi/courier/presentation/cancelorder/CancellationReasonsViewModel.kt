@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.presentation.cancelorder
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.mnasat.nashmi.courier.domain.models.responses.CancellationReasonResponse
-import com.mnasat.nashmi.courier.data.source.repositries.CancellationReasonsRepo
+import com.mnasat.nashmi.courier.data.repositories.repositries.CancellationReasonsRepo
 import kotlinx.coroutines.Job
 
 class CancellationReasonsViewModel : ViewModel() {

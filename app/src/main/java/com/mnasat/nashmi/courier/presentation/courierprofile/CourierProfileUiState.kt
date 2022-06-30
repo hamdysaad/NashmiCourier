@@ -31,7 +31,7 @@ data class CourierProfileUiState(
             get() = if (isEmailConfirmed) View.GONE else View.VISIBLE
 
         val emailIcon: Int
-            @DrawableRes get() = if (isEmailConfirmed) R.drawable.ic_success else R.drawable.claim_error
+            @DrawableRes get() = if (isEmailConfirmed) R.drawable.ic_success else R.drawable.ic_claim_error
 
         val emailIconTint: Int
             @ColorRes get() = if (isEmailConfirmed) R.color.colorLimeGreen else R.color.colorMostlyPureOrange

@@ -390,7 +390,7 @@
                             android:id="@+id/warningIcon"
                             android:layout_width="16dp"
                             android:layout_height="16dp"
-                            android:src="@drawable/claim_error"
+                            android:src="@drawable/ic_claim_error"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent"

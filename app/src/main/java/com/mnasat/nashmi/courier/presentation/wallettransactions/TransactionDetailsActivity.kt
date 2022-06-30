@@ -6,16 +6,11 @@ import base.shgardi.basestructure.app_base.AppBaseActivity
 import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityTransactionDetailsBinding
-import com.mnasat.nashmi.courier.presentation.base.BaseActivity
-import com.mnasat.nashmi.courier.presentation.models.TransactionItem
-import com.mnasat.nashmi.courier.presentation.models.TransactionType
 import com.mnasat.nashmi.courier.presentation.utiles.ARG_TRANASCTION_DETAILS
-import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.formattingDateAndTime
-import com.mnasat.nashmi.courier.presentation.wallettransactions.ui_state.ItemTransactionHistory
-import kotlinx.android.synthetic.main.activity_transaction_details.*
+import com.mnasat.nashmi.courier.presentation.wallettransactions.ui_state.CourierItemTransactionHistory
 
 class TransactionDetailsActivity : AppBaseActivity<ActivityTransactionDetailsBinding>() {
-    private lateinit var transaction: ItemTransactionHistory
+    private lateinit var transactionCourier: CourierItemTransactionHistory
 
     override val layoutRes: Int
         get() = R.layout.activity_transaction_details
@@ -23,7 +18,7 @@ class TransactionDetailsActivity : AppBaseActivity<ActivityTransactionDetailsBin
     override fun initUI(savedInstanceState: Bundle?) {
         try {
             val transactionExtra =
-                intent.getParcelableExtra<ItemTransactionHistory>(ARG_TRANASCTION_DETAILS)
+                intent.getParcelableExtra<CourierItemTransactionHistory>(ARG_TRANASCTION_DETAILS)
             if (transactionExtra == null) {
                 ToastUtils.showErrorToast(this, getString(R.string.anErrorOccured))
                 onBackPressed()
@@ -33,7 +28,7 @@ class TransactionDetailsActivity : AppBaseActivity<ActivityTransactionDetailsBin
                 Log.e("initUI", "initUI: "+transactionExtra.getTransactionDesc())
                 binding.ivIconTransactionDetails.setImageResource(transactionExtra.getTransactionTypeIcon())
             }
-            transaction = transactionExtra
+            transactionCourier = transactionExtra
 
 
         } catch (e: Exception) {

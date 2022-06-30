@@ -1,7 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.utiles
 
 import android.widget.Filter
-import com.mnasat.nashmi.courier.domain.models.responses.BanksList
+import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BanksList
 import com.mnasat.nashmi.courier.presentation.addbankaccount.BanksListAdapter
 import java.util.*
 

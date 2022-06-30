@@ -55,7 +55,6 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <com.daasuu.bl.BubbleLayout
-        android:id="@+id/bubbleLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="15dp"
@@ -89,7 +88,6 @@
 
 
                 <LinearLayout
-                    android:id="@+id/view_driver_name"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="35dp"
@@ -132,7 +130,6 @@
                     android:background="@color/glitter_3" />
 
                 <LinearLayout
-                    android:id="@+id/view_driver_phone"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="35dp"

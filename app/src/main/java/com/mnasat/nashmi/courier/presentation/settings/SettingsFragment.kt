@@ -1,31 +1,23 @@
 package com.mnasat.nashmi.courier.presentation.settings
 
 
-import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import android.widget.Toast
-import androidx.core.view.isVisible
 import androidx.lifecycle.observe
 import androidx.navigation.fragment.findNavController
-import base.shgardi.basestructure.app_base.toolbar.BackToolbarFragment
-import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.utils.CompleteProfilePrefs
 import base.shgardi.basestructure.utils.Timber
 import base.shgardi.basestructure.utils.ToastUtils
 import com.google.android.material.bottomsheet.BottomSheetDialog
-import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.jakewharton.rxbinding.view.RxView
 import com.mnasat.nashmi.courier.AppStoreUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentSettingsBinding
+import com.mnasat.nashmi.courier.domain.CourierLogoutManger
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
-import com.mnasat.nashmi.courier.presentation.authentications.login.CourierLoginWithPhoneActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment
 import com.mnasat.nashmi.courier.presentation.changelanguage.ChangeLanguageDialog
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
@@ -43,16 +35,15 @@ import java.util.*
 
 class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
 
-    private val profilePref by inject<ProfilePref>()
     private val runningOrderViewModel: RunningOrderViewModel by viewModel()
     private val changeLanguageDialog = ChangeLanguageDialog()
     private var remoteConfig: FirebaseRemoteConfig? = null
-    private  val settingViewModel : SettingViewModel  by viewModel()
+    private val logoutManger by inject<CourierLogoutManger>()
+    private val settingViewModel: SettingViewModel by viewModel()
     private lateinit var rootView: View
     private var driverAbout: String? = null
-    lateinit var dialog : BottomSheetDialog
-     val logoutDialog = LogoutDialog()
-
+    lateinit var dialog: BottomSheetDialog
+    val logoutDialog = LogoutDialog()
 
     override val layoutRes: Int
         get() = R.layout.fragment_settings
@@ -62,7 +53,7 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
         super.onViewCreated(view, savedInstanceState)
         root.layoutDirection = setAppViewDirection()
         parseRemoteConfigStaticUrls()
-        logoutDialog.initialize(requireActivity(),object : LogoutDialog.LogoutDialogListener {
+        logoutDialog.initialize(requireActivity(), object : LogoutDialog.LogoutDialogListener {
             override fun onLogout() {
                 logout()
             }
@@ -111,8 +102,8 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
         RxView.clicks(shareContainer).subscribe {
             if (!checkInternet(requireContext()))
                 return@subscribe
-            if(isAdded)
-            AppStoreUtils.handleShareApp(requireActivity())
+            if (isAdded)
+                AppStoreUtils.handleShareApp(requireActivity())
         }
 
         RxView.clicks(questionsAndAnswersContainer).subscribe {
@@ -167,7 +158,11 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
                     restartApp(requireActivity())
                 }
                 Status.ERROR -> {
-                    doToast(requireContext(), context?.getText(R.string.anErrorOccured).toString(), Toast.LENGTH_SHORT)
+                    doToast(
+                        requireContext(),
+                        context?.getText(R.string.anErrorOccured).toString(),
+                        Toast.LENGTH_SHORT
+                    )
                 }
                 else -> {
                     // TODO: 6/23/2021  add loading
@@ -178,9 +173,13 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
 
 
     private fun onLogoutClick() {
+        showDialogLoading()
         runningOrderViewModel.getRunningOrders()
         runningOrderViewModel.runningOrdersLiveData.observe(viewLifecycleOwner) {
             hideDialogLoading()
+            it ?: return@observe
+            if (it.status != Status.LOADING)
+                runningOrderViewModel.runningOrdersLiveData.value = null
             when (it.status) {
                 Status.LOADING -> showDialogLoading()
                 Status.SUCCESS -> {
@@ -204,53 +203,9 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
     }
 
     private fun logout() {
-        settingViewModel.logout()
-        settingViewModel.logoutLiveData.observe(viewLifecycleOwner) {
-
-            when (it.status) {
-
-                Status.LOADING -> showDialogLoading()
-
-                else -> activity?.let { it1 ->
-                        hideDialogLoading()
-                        FirebaseAuth.getInstance().signOut()
-                        profilePref.clear()
-                        CompleteProfilePrefs.clear()
-                        CourierLoginWithPhoneActivity.start(context)
-                        activity?.finish()
-                }
-            }
-        }
+        logoutManger.logout(requireContext())
+        requireActivity().finish()
     }
-
-  /*  private fun goToMarket() {
-        try {
-            val uri = Uri.parse("market://details?id=" + activity?.packageName + "")
-            val goMarket = Intent(Intent.ACTION_VIEW, uri)
-            startActivity(goMarket)
-        } catch (e: ActivityNotFoundException) {
-            val uri =
-                Uri.parse("https://play.google.com/store/apps/details?id=" + activity?.packageName + "")
-            val goMarket = Intent(Intent.ACTION_VIEW, uri)
-            startActivity(goMarket)
-        }
-    }
-
-    private fun shareApp() {
-        try {
-            val shareIntent = Intent(Intent.ACTION_SEND)
-            shareIntent.type = "text/plain"
-            shareIntent.putExtra(Intent.EXTRA_SUBJECT, "My application name")
-            var shareMessage = "\nLet me recommend you this application\n\n"
-            shareMessage =
-                shareMessage + "https://play.google.com/store/apps/details?id=" + BuildConfig.APPLICATION_ID + "\n\n"
-            shareIntent.putExtra(Intent.EXTRA_TEXT, shareMessage)
-            startActivity(Intent.createChooser(shareIntent, "choose one"))
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-    }*/
-
 
 
     private fun parseRemoteConfigStaticUrls() {

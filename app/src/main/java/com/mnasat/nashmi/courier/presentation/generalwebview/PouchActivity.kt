@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.presentation.generalwebview
 
-import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.MenuItem
@@ -10,8 +9,10 @@ import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityPouchBinding
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
-import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
-import com.mnasat.nashmi.courier.presentation.utiles.*
+import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
+import com.mnasat.nashmi.courier.presentation.utiles.NetworkingUtils
+import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
+import com.mnasat.nashmi.courier.presentation.utiles.openWebViewActivity
 import org.koin.android.ext.android.inject
 
 
@@ -20,7 +21,7 @@ class PouchActivity : BackToolbarActivity<ActivityPouchBinding>() {
         get() = R.layout.activity_pouch
     val profilePref by inject<ProfilePref>()
 
-   // lateinit var fullScreen : View
+    // lateinit var fullScreen : View
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
@@ -44,20 +45,21 @@ class PouchActivity : BackToolbarActivity<ActivityPouchBinding>() {
         binding?.ivWebView?.setOnClickListener {
             ClickUtills.canClick {
 
-                if(url.isNullOrEmpty()) {
-                    ToastUtils.showErrorToast(this , getString(R.string.the_video_not_available_now))
+                if (url.isNullOrEmpty()) {
+                    ToastUtils.showErrorToast(this, getString(R.string.the_video_not_available_now))
                     return@canClick
                 }
 
                 val uri = Uri.parse(url)
                 val vid = uri.getQueryParameter("v")
 
-                if (NetworkingUtils.isNetworkConnected){
+                if (NetworkingUtils.isNetworkConnected) {
                     openWebViewActivity(
                         "https://www.youtube.com/embed/$vid",
                         getString(R.string.pouch),
-                    activity = this)
-                }else{startActivity(Intent(this, NoInternetConnection::class.java))}
+                        activity = this
+                    )
+                }
             }
         }
 
@@ -65,8 +67,8 @@ class PouchActivity : BackToolbarActivity<ActivityPouchBinding>() {
 
             ClickUtills.canClick {
 
-                if(urlForm.isNullOrEmpty() || urlFormAr.isNullOrEmpty()) {
-                    ToastUtils.showErrorToast(this , getString(R.string.cant_apply_now))
+                if (urlForm.isNullOrEmpty() || urlFormAr.isNullOrEmpty()) {
+                    ToastUtils.showErrorToast(this, getString(R.string.cant_apply_now))
                     return@canClick
                 }
 
@@ -81,16 +83,17 @@ class PouchActivity : BackToolbarActivity<ActivityPouchBinding>() {
                     .build()
 
 
-                if (NetworkingUtils.isNetworkConnected){
-                    if (getAppLanguage() == "en-US"){
+                if (NetworkingUtils.isNetworkConnected) {
+                    if (getAppLanguage() == "en-US") {
                         openWebViewActivity(myUri.toString(), getString(R.string.apply_pouch), this)
                     }
-                    if (getAppLanguage() == "ar-SA"){
-                        openWebViewActivity(myUriAr.toString(), getString(R.string.apply_pouch), this)
+                    if (getAppLanguage() == "ar-SA") {
+                        openWebViewActivity(
+                            myUriAr.toString(),
+                            getString(R.string.apply_pouch),
+                            this
+                        )
                     }
-                }else
-                {
-                    startActivity(Intent(this, NoInternetConnection::class.java))
                 }
 
             }

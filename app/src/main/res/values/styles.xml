@@ -9,6 +9,12 @@
         <item name="android:includeFontPadding">false</item>
         <item name="android:actionOverflowButtonStyle">@style/MyActionButtonOverflow</item>
         <item name="android:statusBarColor">@color/colorPrimary</item>
+        <item name="bottomSheetDialogTheme">@style/AppBottomSheetDialogTheme</item>
+
+    </style>
+    <style name="FinanceTheme" parent="AppTheme">
+        <!-- Customize your theme here. -->
+        <item name="android:statusBarColor">@color/shgardi_status_bar_color</item>
     </style>
 
     <style name="Theme_AppCompat_Translucent" parent="AppTheme">
@@ -39,12 +45,6 @@
         <attr name="halfStar" format="reference" />
         <attr name="canChange" format="boolean" />
     </declare-styleable>
-
-    <style name="AppTheme.Drawer">
-        <item name="textSize">@dimen/_14ssp</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:ellipsize">end</item>
-    </style>
 
     <style name="AppTheme.NoActionBar">
         <item name="windowActionBar">false</item>
@@ -80,20 +80,23 @@
 
     <!-- Animation for dialog box -->
 
+    <style name="ImageView.Corner" parent="">
+        <item name="cornerSize">10dp</item>
+        <item name="cornerFamily">rounded</item>
+        <item name="colorBorder">@color/white_smoke2</item>
+        <item name="placeholder_emptyVisibility">visible</item>
+        <item name="android:src">@drawable/empty_document_placeholder</item>
+    </style>
+
+    <style name="ShapeAppearanceOverlay.App.CornerSize10Percent" parent="">
+        <item name="cornerSize">10%</item>
+    </style>
     <style name="AppBottomSheetDialogTheme" parent="Theme.Design.Light.BottomSheetDialog">
         <item name="bottomSheetStyle">@style/AppModalStyle</item>
     </style>
 
     <style name="AppModalStyle" parent="Widget.Design.BottomSheet.Modal">
         <item name="android:background">@drawable/rounded_top_only_white</item>
-    </style>
-
-    <style name="ImageView.Corner" parent="">
-        <item name="cornerSize">10dp</item>
-        <item name="cornerFamily">rounded</item>
-        <item name="colorBorder">@color/white_smoke2</item>
-        <item name="placeholder_emptyVisibility" > visible</item>
-        <item name="android:src">@drawable/empty_document_placeholder</item>
     </style>
 
 </resources>

@@ -40,10 +40,14 @@ class AssigningFragment : AcceptOrderFragment() {
     }
 
     override fun onOrderDismissed() {
-        if(isAdded.not()) return
+        if (isAdded.not()) return
         AssigningSound.stop(orderId)
         AssigningSingle.rejectOrder(orderId)
         RunningShiftSingle.refreshActiveShifts()
+        activity?.finish()
+    }
+
+    override fun dismissOrderView() {
         activity?.finish()
     }
 

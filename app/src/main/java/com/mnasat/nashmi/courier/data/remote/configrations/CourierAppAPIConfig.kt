@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.data.remote.configrations
 
 import android.content.Context
 import base.shgardi.basestructure.App
+import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
 import base.shgardi.basestructure.app_base.data.UnAuthorizeIntercepter
 import base.shgardi.basestructure.data_layer.APIConfig
 import base.shgardi.basestructure.interfaces.NetworkErrorHandler
@@ -13,15 +14,9 @@ import retrofit2.Retrofit
 
 open class CourierAppAPIConfig(
         private val app : App,
-        private val limitApiInterceptor: LimitApiInterceptor,
-        private val unAuthorizeInterceptor : UnAuthorizeIntercepter
-) : APIConfig<ApiServices>() {
+        authenticate: ShgardiAuthenticate,
+) : APIConfig<ApiServices>(authenticate) {
 
-
-    override fun addOKHttpConfig(client: OkHttpClient.Builder) {
-        client.addInterceptor(limitApiInterceptor)
-        super.addOKHttpConfig(client)
-    }
 
     override fun addRetrofitConfig(retrofitBuilder: Retrofit.Builder) {
         super.addRetrofitConfig(retrofitBuilder)
@@ -45,7 +40,4 @@ open class CourierAppAPIConfig(
     }
 
     override fun getIsDebugBuild(): Boolean = app.getIsDebugBuild()
-
-    override fun getUnAuthorizeIntercepter(): UnAuthorizeIntercepter? = unAuthorizeInterceptor
-
 }

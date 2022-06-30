@@ -12,7 +12,7 @@ import com.daimajia.androidanimations.library.Techniques
 import com.daimajia.androidanimations.library.YoYo
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.WalletConfigurationResponse
-import com.mnasat.nashmi.courier.presentation.wallet.WalletViewModel
+import com.mnasat.nashmi.courier.presentation.wallet.CourierWalletViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class CourierChargeWalletActivity : AbstractChargeWalletActivity() {
@@ -20,7 +20,7 @@ class CourierChargeWalletActivity : AbstractChargeWalletActivity() {
     override val schema: String
         get() = getString(R.string.courierSchemaCallback)
 
-    private val walletViewModel by viewModel<WalletViewModel>()
+    private val walletViewModel by viewModel<CourierWalletViewModel>()
 
     override fun onSubmitClick() {
         walletViewModel.getWalletConfigurations().observe(this, {

@@ -2,35 +2,56 @@ package com.mnasat.nashmi.courier.presentation.addbankaccount
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import androidx.paging.PagingData
 import base.shgardi.basestructure.data_layer.DataLayerError
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLayer
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.data.source.repositries.BankAccountRepo
+import com.mnasat.nashmi.courier.data.repositories.repositries.BankAccountRepo
 import com.mnasat.nashmi.courier.domain.models.requests.CreateBankAccountRequest
-import com.mnasat.nashmi.courier.domain.models.requests.SetBankAccAsPrimaryModel
-import com.mnasat.nashmi.courier.domain.models.responses.BankAccountsResponse
-import com.mnasat.nashmi.courier.domain.models.responses.BanksList
+import com.mnasat.nashmi.courier.domain.finance.bank_accounts.entity.primaryAccount.SetBankAccAsPrimaryModel
+import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BanksList
+import com.mnasat.nashmi.courier.domain.finance.bank_accounts.use_case.BankAccountUseCase
+import com.mnasat.nashmi.courier.domain.finance.bank_accounts.use_case.SetBankAccountPrimaryUseCase
 import com.mnasat.nashmi.courier.domain.models.responses.CreateBankAccountResponse
-import com.mnasat.nashmi.courier.domain.models.responses.MakeBankAsPrimaryResponse
+import com.mnasat.nashmi.courier.domain.finance.bank_accounts.entity.BankAccountModel
+import com.mnasat.nashmi.courier.domain.finance.bank_accounts.use_case.DeleteBankAccountUseCase
+import com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.uiState.MainBankAccountUiState
 import com.mnasat.nashmi.courier.presentation.utiles.STATUS_SUCCESS
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 import retrofit2.Response
-import timber.log.Timber
 
-class BankAccountViewModel(private val bankAccountRepo: BankAccountRepo) : ViewModel() {
+class BankAccountViewModel(
+    private val bankAccountRepo: BankAccountRepo,
+    private val bankAccountUseCase: BankAccountUseCase,
+    private val setBankAccountPrimaryUseCase: SetBankAccountPrimaryUseCase,
+    private val deleteBankAccountUseCase: DeleteBankAccountUseCase
+) : ViewModel() {
 
     var createBankAccountLiveData = MutableLiveData<Resource<CreateBankAccountResponse>>()
-    var getBankAccountsLiveData = MutableLiveData<Resource<BankAccountsResponse>>()
     var getBankListLiveData = MutableLiveData<Resource<List<BanksList>?>>()
 
-    var deleteBankLiveData = MutableLiveData<Resource<Int>>()
-    var setBankAccountAsPrimaryLiveData = MutableLiveData<Resource<MakeBankAsPrimaryResponse>>()
+    val bankAccountsFlowState =
+        MutableStateFlow<PagingData<MainBankAccountUiState>>(PagingData.empty())
+
+    val actionBankAccountsFlowState =
+        MutableStateFlow<Resource<BankAccountModel>>(Resource.empty())
+
+    fun getBankAccountsList(type: Int,coroutineScope: CoroutineScope) {
+        bankAccountUseCase.getBankAccounts(Dispatchers.IO, type,coroutineScope).onEach {
+            bankAccountsFlowState.emit(it)
+        }.launchIn(viewModelScope)
+    }
 
 
     fun createBankAccount(request: CreateBankAccountRequest) {
@@ -56,6 +77,7 @@ class BankAccountViewModel(private val bankAccountRepo: BankAccountRepo) : ViewM
                     )
                 )
             }
+
             override fun onFetchErrorFromBody(errorBody: String?): String? {
                 createBankAccountLiveData.postValue(
                     Resource.error(getErrorMessage(errorBody))
@@ -72,96 +94,21 @@ class BankAccountViewModel(private val bankAccountRepo: BankAccountRepo) : ViewM
         return infoObject.getString("message")
     }
 
-    fun deleteBankAccount(bankId: String, position: Int) {
-        deleteBankLiveData.postValue(Resource(status = Status.LOADING))
+    fun deleteBankAccount(bankId: String) {
         val request = SetBankAccAsPrimaryModel(bankId)
-        CoroutineScope(Dispatchers.IO).launch {
-            try {
-                val deleteBankAccountResponse =
-                    bankAccountRepo.deleteBankAccountAsync(request).await()
-                if (deleteBankAccountResponse.status.equals(STATUS_SUCCESS, true))
-                    deleteBankLiveData.postValue(
-                        Resource(
-                            status = Status.SUCCESS,
-                            data = position
-                        )
-                    )
-                else
-                    deleteBankLiveData.postValue(
-                        Resource(
-                            status = Status.ERROR,
-                            message = deleteBankAccountResponse.message
-                        )
-                    )
-            } catch (e: Exception) {
-                deleteBankLiveData.postValue(Resource(status = Status.ERROR))
-            }
-        }
+        deleteBankAccountUseCase.invoke(Dispatchers.IO, request)
+            .catch { }.onEach {
+                actionBankAccountsFlowState.value = it
+            }.launchIn(viewModelScope)
     }
 
 
     fun setPrimaryBankAccount(bankId: String) {
         val request = SetBankAccAsPrimaryModel(bankId)
-        CoroutineScope(Dispatchers.IO).launch {
-            try {
-                val setBankAccountAsPrimaryResponse =
-                    bankAccountRepo.setPrimaryBankAccountAsync(request).await()
-                if (setBankAccountAsPrimaryResponse.status.equals(STATUS_SUCCESS, true))
-                    setBankAccountAsPrimaryLiveData.postValue(
-                        Resource(
-                            status = Status.SUCCESS,
-                            data = setBankAccountAsPrimaryResponse.response
-                        )
-                    )
-                else
-                    setBankAccountAsPrimaryLiveData.postValue(
-                        Resource(
-                            status = Status.SUCCESS,
-                            message = setBankAccountAsPrimaryResponse.message
-                        )
-                    )
-            } catch (e: Exception) {
-                setBankAccountAsPrimaryLiveData.postValue(
-                    Resource(
-                        status = Status.ERROR,
-                        message = R.string.anErrorOccured.toString()
-                    )
-                )
-            }
-        }
-    }
-
-    fun getBankAccounts() {
-        Timber.d("getting bank accounts")
-        CoroutineScope(Dispatchers.IO).launch {
-            try {
-                getBankAccountsLiveData.postValue(Resource(status = Status.LOADING))
-
-                val getBankAccountsResponse = bankAccountRepo.getBankAccountsAsync().await()
-
-                if (getBankAccountsResponse.status.equals(STATUS_SUCCESS, true))
-                    getBankAccountsLiveData.postValue(
-                        Resource(
-                            status = Status.SUCCESS,
-                            data = getBankAccountsResponse.response
-                        )
-                    )
-                else
-                    getBankAccountsLiveData.postValue(
-                        Resource(
-                            status = Status.ERROR,
-                            message = getBankAccountsResponse.message
-                        )
-                    )
-            } catch (e: Exception) {
-                getBankAccountsLiveData.postValue(
-                    Resource(
-                        status = Status.ERROR,
-                        message = R.string.anErrorOccured.toString()
-                    )
-                )
-            }
-        }
+        setBankAccountPrimaryUseCase.invoke(Dispatchers.IO, request)
+            .catch { }.onEach {
+                actionBankAccountsFlowState.value = it
+            }.launchIn(viewModelScope)
 
     }
 

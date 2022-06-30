@@ -1,12 +1,15 @@
 package com.mnasat.nashmi.courier.data.remote
 
 import androidx.lifecycle.LiveData
-import base.shgardi.basestructure.base.authentication.login.UserType
-import base.shgardi.basestructure.data.service.response.BaseApiResponse
+import base.shgardi.basestructure.data.polygons.PolygonsResponse
 import base.shgardi.basestructure.data_layer.ApiResponse
-import base.shgardi.basestructure.polygons.PolygonsResponse
-import com.mnasat.nashmi.courier.data.models.responses.HistoryOrderDetails
-import com.mnasat.nashmi.courier.data.orders.order_history.OrderHistoryDTO
+import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history.OrderHistoryDTO
+import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history_details.OrderHistoryDetailsDTO
+import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BankAccountsResponse
+import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BanksList
+import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.primaryAccount.MakeBankAsPrimaryResponse
+import com.mnasat.nashmi.courier.domain.models.responses.BaseResponse
+import com.mnasat.nashmi.courier.domain.finance.bank_accounts.entity.primaryAccount.SetBankAccAsPrimaryModel
 import com.mnasat.nashmi.courier.domain.models.compensation.create.request.CreateCompensationRequest
 import com.mnasat.nashmi.courier.domain.models.compensation.create.response.CreateCompensationResponse
 import com.mnasat.nashmi.courier.domain.models.compensation.details.CompensationDetailsResponse
@@ -18,8 +21,6 @@ import com.mnasat.nashmi.courier.domain.models.requests.*
 import com.mnasat.nashmi.courier.domain.models.responses.*
 import com.mnasat.nashmi.courier.presentation.models.FinalOrderDet
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.*
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.GuaranteeConfigurationResponse
-import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.GetGovernmentResponse
 import kotlinx.coroutines.Deferred
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
@@ -29,15 +30,8 @@ import retrofit2.http.*
 
 interface ApiServices {
 
-    @Headers("Accept: multipart/form-data")
-    @PUT("/identity/api/2.1/Account/Driver/Profile")
-    fun updateProfileDriver(
-        @Body files: RequestBody?
-    ): LiveData<ApiResponse<String?>>
-
     @GET(ApiUrlsConstants.FAQ)
     fun faqAsync(): Deferred<BaseResponse<List<FaqResponse>>>
-
 
     @GET(ApiUrlsConstants.DRIVER_STATUS)
     fun getDriverStatusAsync(): Deferred<Response<GetDriverStatusResponse>>
@@ -56,10 +50,6 @@ interface ApiServices {
 
     @POST(ApiUrlsConstants.LOGOUT)
     fun logoutAsync(): Deferred<BaseResponse<Void>>
-
-    @GET(ApiUrlsConstants.USER_ACTIVATION_STATUS)
-    fun getDriverActivationStateAsync(): Deferred<BaseResponse<LoginResponse>>
-
 
     @POST(ApiUrlsConstants.COMPLAINS)
     fun complainsAsync(@Body complainsRequest: ComplainsRequest): Deferred<Response<GetComplainsResponse>>
@@ -100,30 +90,11 @@ interface ApiServices {
     fun getLastUnratedOrderAsync(): Deferred<Response<LastUnratedResponse>>
 
 
-    @GET(ApiUrlsConstants.CHAT)
-    fun getChatsAsync(@Query("orderId") orderId: String): Deferred<Response<GetChatResponse>>
-
-
     @GET(ApiUrlsConstants.DRIVER_STATE)
     fun getDriverStateAsync(@Query("orderId") orderId: String): Deferred<Response<GetDriverOrderStatesResponse>>
 
-
-    @GET("/notifications/api/1/Notification/Driver/Notifications")
-    fun getNotificationsAsync(
-        @Query("PageIndex") PageIndex: Int,
-        @Query("PageSize") PageSize: Int
-    ): Deferred<Response<NotificationsResponse>>
-
-
     @GET("/location/api/1.1/SupportedLocation/AllPolygonsGeometry")
     fun getPolygonsGeometryAsync(): Deferred<Response<PolygonsResponse>>
-
-
-    @GET("/nwallet/api/1/NWallet/TransactionsByYearMonth")
-    fun getTransactionHistoryAsync(
-        @Query("PageIndex") PageIndex: Int = 1,
-        @Query("PageSize") PageSize: Int = 100000
-    ): Deferred<Response<TransactionHistoryResponse>>
 
     @POST("payments/api/1/BalanceClaim/UserClaimRequest")
     fun claimMoneyAsync(@Body request: UserClaimRequest): Deferred<Response<GetUserClaimResponse>>
@@ -208,8 +179,7 @@ interface ApiServices {
 
 
     @GET(ApiUrlsConstants.GENERAL_CONFIGURATION)
-    fun getGeneralConfigLD()
-            : LiveData<ApiResponse<GetGeneralConfigurationResponse>>
+    fun getGeneralConfigLD(): LiveData<ApiResponse<GetGeneralConfigurationResponse>>
 
 
     @GET(ApiUrlsConstants.NEW_RUNNING_ORDERS)
@@ -218,18 +188,8 @@ interface ApiServices {
     @GET(ApiUrlsConstants.DRIVER_AREA_CITY)
     suspend fun getDriverAreaCity(): DriverAreaCityResponse
 
-    @GET(base.shgardi.basestructure.app_base.data.ApiUrls.REGIONS)
-    fun getFinalRegions(): LiveData<ApiResponse<FinalRegionsResponse?>>
-
-    @GET(base.shgardi.basestructure.app_base.data.ApiUrls.VALIDATE_NATIONAL_ID)
-    fun validateNationalID(
-        @Query("NationalId") NationalId: String? = null,
-        @Query("UserTypeId") UserTypeId: Int = UserType.DRIVER
-    ): LiveData<ApiResponse<NationalIdResponse?>>
-
     @GET("ordering/api/1/Orders/Driver/State")
     fun getOrderDetailsCall(@QueryMap map: HashMap<String, Any>): Call<OrderDetailsRes?>
-
 
     @GET("ordering/api/1/Orders/Driver/State")
     fun getOrderDetailsCallAsync(@QueryMap map: HashMap<String, Any>): Deferred<Response<OrderDetailsResponse?>>
@@ -239,14 +199,14 @@ interface ApiServices {
     fun getOrderQueueAsyncCall(@QueryMap map: LinkedHashMap<String, Any>): Call<OrderQueueResponse?>
 
     @GET(ApiUrlsConstants.OLD_ORDER_DETAILS)
-    fun getOldOrdersDetails(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): LiveData<ApiResponse<GetOldOrderDetailsResponse?>>
+    fun getOldOrdersDetails(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): Deferred<Response<GetOldOrderDetailsResponse?>>
 
 
     @GET(ApiUrlsConstants.DRIVER_STATE)
-    fun getRunningOrderDetailsAsync(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): LiveData<ApiResponse<FinalOrderDet?>>
+    fun getRunningOrderDetailsAsync(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): Deferred<Response<FinalOrderDet?>>
 
     @GET(ApiUrlsConstants.OLD_ORDER_DETAILS)
-    suspend fun getOrderHistoryDetails(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): Response<BaseApiResponse<HistoryOrderDetails>>
+    suspend fun getOrderHistoryDetails(@Query(ApiUrlsConstants.ORDER_ID) orderId: String): OrderHistoryDetailsDTO?
 
     @Headers("Accept: multipart/form-data")
     @PUT(ApiUrlsConstants.COURIER_DOCUMENTS)
@@ -316,6 +276,4 @@ interface ApiServices {
 
     @GET(ApiUrlsConstants.LOGISTICS_SERVICE.plus(ApiUrlsConstants.getShiftDetailsForDate))
     fun getShiftDetailsForDateAsync(@QueryMap map: HashMap<String, Any>): Deferred<Response<GetShiftDetailsForDateResponse>>
-
-
 }

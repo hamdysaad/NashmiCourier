@@ -60,10 +60,10 @@
                         android:src="@drawable/ic_store"
                         android:visibility="@{order.store.imageVisibility}"
                         app:imageCompleteUrl="@{order.store.image}"
-                        app:placeHolder='@{@drawable/ic_store}'
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:placeHolder='@{@drawable/ic_store}' />
 
                     <TextView
                         android:id="@+id/tv_storeName"
@@ -74,8 +74,6 @@
                         android:gravity="center"
                         android:lines="1"
                         android:paddingHorizontal="@dimen/_4sdp"
-                        app:textString="@{order.store.name}"
-                        app:textStringRes="@{order.store.nameRes}"
                         android:textColor="@color/taupe"
                         android:textSize="@dimen/_20ssp"
                         app:autoSizeTextType="uniform"
@@ -83,6 +81,8 @@
                         app:layout_constraintEnd_toStartOf="@id/view_rate"
                         app:layout_constraintStart_toEndOf="@+id/iv_storePhoto"
                         app:layout_constraintTop_toTopOf="@id/iv_storePhoto"
+                        app:textString="@{order.store.name}"
+                        app:textStringRes="@{order.store.nameRes}"
                         tools:text="Baskin Robbins" />
 
                     <androidx.appcompat.widget.LinearLayoutCompat
@@ -100,8 +100,7 @@
                             android:id="@+id/iv_star"
                             android:layout_width="@dimen/_16sdp"
                             android:layout_height="@dimen/_16sdp"
-                            android:src="@drawable/star"
-                             />
+                            android:src="@drawable/star" />
 
                         <TextView
                             android:id="@+id/tv_rate"
@@ -253,12 +252,11 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/lato"
                             android:gravity="center"
-                            android:maxLines="1"
                             android:textColor="@color/taupe"
                             android:textSize="@dimen/_13ssp"
                             app:autoSizeTextType="uniform"
                             app:stringResId="@{order.status}"
-                            tools:text="No driver found" />
+                            tools:text="@string/order_cancelled_by_system" />
 
 
                     </androidx.appcompat.widget.LinearLayoutCompat>
@@ -410,9 +408,9 @@
                             android:layout_marginTop="4dp"
                             android:ellipsize="end"
                             android:gravity="start"
-                            android:textDirection="locale"
                             android:maxLines="2"
                             android:text="@{order.address.to}"
+                            android:textDirection="locale"
                             android:textSize="@dimen/_11ssp"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="@+id/tv_labelTo"

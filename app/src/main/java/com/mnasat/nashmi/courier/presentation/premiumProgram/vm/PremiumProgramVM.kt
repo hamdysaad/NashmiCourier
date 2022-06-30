@@ -151,6 +151,7 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
             when (res.status) {
                 Status.SUCCESS -> {
                     callback.invoke(res.data?.response ?: DayShiftDetails())
+                    // callback.invoke(DayShiftDetails())
                 }
                 Status.ERROR -> {
                     errorMsgLD.postValue(res.dataLayerError)
@@ -227,7 +228,7 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
                 }
                 Status.ERROR -> {
                     errorMsgLD.postValue(res.dataLayerError)
-                    callback.invoke( emptyList())
+                    callback.invoke(emptyList())
                     premiumProgressVisible.value = false
                 }
                 Status.LOADING, Status.EMPTY -> {
@@ -270,12 +271,9 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
     fun getAllShifts() = repo.premiumShiftsList?.sortedByDescending { it.createdAt }
 
     fun isEnableAddBtn(): Boolean {
-        if (NashmiApplication.getAppInstance()?.getIsDebugBuild() == true)
-            return true
-
         return getAllShifts()?.maxByOrNull {
             it.createdAt ?: ""
-        }?.driverStatus == DriverShiftStatus.Reject.type
+        }?.driverStatus in listOf(DriverShiftStatus.Reject.type,DriverShiftStatus.Suspend.type,DriverShiftStatus.Completed.type)
     }
 
     fun calcShiftProgressTimer(end: String?) {

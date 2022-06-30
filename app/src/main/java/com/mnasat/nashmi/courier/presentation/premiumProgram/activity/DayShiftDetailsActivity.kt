@@ -2,18 +2,12 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.activity
 
 import android.content.Context
 import android.content.Intent
-import android.content.res.Resources
-import android.graphics.Color
-import android.graphics.Typeface
 import android.os.Bundle
-import androidx.core.content.ContextCompat
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityDayShiftDetailsBinding
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.ShiftDetailsForDateRequest
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.DayShiftDetails
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogShiftInfo
-import ir.mahozad.android.PieChart
-import ir.mahozad.android.unit.Dimension
 
 class DayShiftDetailsActivity : BasePremiumProgramActivity<ActivityDayShiftDetailsBinding>() {
 
@@ -28,7 +22,7 @@ class DayShiftDetailsActivity : BasePremiumProgramActivity<ActivityDayShiftDetai
 
         getPassedArgs()
 
-        updateUI()
+    //    updateUI()
 
         callApi()
 
@@ -55,38 +49,18 @@ class DayShiftDetailsActivity : BasePremiumProgramActivity<ActivityDayShiftDetai
         }
     }
 
-    private fun updatePieChart() {
-        val slicesList = listOf(
-            PieChart.Slice(
-                dayShiftDetails.getMissedRatio(),
-                dayShiftDetails.getMissedColor(this),
-                label = ""
-            ),
-            PieChart.Slice(
-                dayShiftDetails.getAcceptRatio(),
-                dayShiftDetails.getAcceptColor(this),
-                label = ""
-            )
-        )
-
-
-        binding.body.pieChart.apply {
-            slices = slicesList
-            this.holeRatio = 0.6f
-            this.centerLabel = dayShiftDetails.getPercentageRatio()
-            this.isCenterLabelEnabled = true
-            this.isAnimationEnabled = true
-            this.centerLabelFont = Typeface.DEFAULT_BOLD
-            this.centerLabelSize = Dimension.PX(70f)
-            this.centerLabelColor = ContextCompat.getColor(context, R.color.outer_space)
-        }
+    private fun setPieChart() {
+        binding.orders.ordersChart.pieChart.slices =
+            dayShiftDetails.getOrdersPieChartModel().getSlices(this)
+        binding.staying.inZone.pieChart.slices =
+            dayShiftDetails.getInZonePieChartModel().getSlices(this)
+        binding.staying.Online.pieChart.slices =
+            dayShiftDetails.getOnlinePieChartModel().getSlices(this)
     }
-
-    val Float.toSp get() = this * Resources.getSystem().displayMetrics.scaledDensity
 
     private fun updateUI() {
         binding.activity = this
-        updatePieChart()
+        setPieChart()
     }
 
     companion object {

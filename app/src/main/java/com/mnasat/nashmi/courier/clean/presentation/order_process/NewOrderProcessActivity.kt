@@ -4,12 +4,10 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.os.Build
 import android.os.Bundle
 import android.view.View
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.annotation.RequiresApi
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
@@ -25,24 +23,27 @@ import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.Navig
 import com.mnasat.nashmi.courier.databinding.ActivityFinalOrderProcessBinding
 import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
-import com.mnasat.nashmi.courier.presentation.MainActivity
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.changedriverstatus.ChangeDriverStatusCustomDialog
+import com.mnasat.nashmi.courier.presentation.dialog.DialogTipsHint
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.rate.rateuser.RateUserActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import kotlinx.android.synthetic.main.activity_final_order_process.*
 import kotlinx.android.synthetic.main.fragment_accept_order.*
+import kotlinx.android.synthetic.main.fragment_settings.view.*
+import kotlinx.android.synthetic.main.new_order_payment_info.*
+import kotlinx.android.synthetic.main.new_order_payment_info.view.*
 import kotlinx.coroutines.flow.collectLatest
-import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 
 class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcessBinding>() {
     private val changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
-    private val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
     private var map: IShgardiMap? = null
     private var behavior: BottomSheetBehavior<*>? = null
     private val orderProcessViewModel by viewModel<NewOrderProcessViewModel>()
@@ -62,6 +63,13 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         initVars()
         observeOrderDetails()
         collectChannelEvents()
+        initListeners()
+    }
+
+    private fun initListeners() {
+        include_final_activity_layout.diamondContainer.setOnClickListener {
+            DialogTipsHint().showDialog(this)
+        }
     }
 
     override fun onRestart() {
@@ -193,10 +201,10 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
             binding?.includeFinalActivityLayout?.includeOrderUserInfo?.onCallClickListener =
                 View.OnClickListener { callUser() }
 
-            binding?.includeFinalActivityLayout?.includeOrderPaymentInfo?.apply {
+            binding?.includeFinalActivityLayout?.orderPaymentInfoContainer?.apply {
                 orderProcessViewModel.getOrderPaymentInfo().controlVisibilityContainers(
-                    cashFromUserContainer, cashToStoreContainer,
-                    estimatedCostContainer, delimiter2
+                    cash_from_user_container_2, cash_to_store_container_2,
+                    estimated_cost_container_2
                 )
             }
         }
@@ -308,7 +316,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                     checkInternetConnection {
                         orderModel?.showCurrentToPickup(this, it)
                     }
-                }?.getLocation()
+                }?.getCurrentLocation()
         }
     }
 

@@ -64,7 +64,7 @@
                 android:onClick="@{(v) ->activity.onAddShift()}"
                 android:paddingTop="@dimen/_10sdp"
                 android:paddingBottom="@dimen/_10sdp"
-                android:text="@string/add"
+                android:text="@string/apply_program"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
                 android:textSize="@dimen/_16sdp"

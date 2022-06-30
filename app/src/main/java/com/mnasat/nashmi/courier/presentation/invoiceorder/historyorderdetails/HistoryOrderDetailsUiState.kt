@@ -57,10 +57,10 @@ data class UserUiState(
 
 data class InvoiceUiState(
     val invoiceImage: String? = null,
-    val totalInvoice: Int = 0,
-    val orderPrice: Int = 0,
-    val deliveryFees: Int = 0,
-    val tips: Int = 0
+    val totalInvoice: Float = 0f,
+    val orderPrice: Float = 0f,
+    val deliveryFees: Float = 0f,
+    val tips: Float = 0f
 ) {
     val orderPriceStr
         get() = orderPrice.toString()

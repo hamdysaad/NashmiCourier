@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.clean.data.mapper
 
 import com.mnasat.nashmi.courier.domain.models.responses.OrderPaymentInfo
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
+import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 
 object OrderPaymentInfoMapper {
 
@@ -15,7 +16,8 @@ object OrderPaymentInfoMapper {
             orderTotal = type?.priceR?.toFloat(),
             cashFromCustomer = type?.cashFromCustomer,
             cashToStore = type?.cashToStore,
-            estimatingOrderPrice = type?.estimatingOrderPrice
+            estimatingOrderPrice = type?.estimatingOrderPrice,
+            isOrderRunning = type?.orderStatus != OrderStatus.SUBMITTED
         )
     }
 }

@@ -67,3 +67,21 @@ fun RunningShift.toPremiumProgressUiState(): PremiumProgressUiState {
 
     return uiState
 }
+
+//Returns time converted from 25 hour to time with AM and PM
+//Params : "15:00"
+//Returns : "03:00 PM"
+fun String.to12Hour(): String {
+    split(":").let {
+        val hour = it.first().toIntOrNull()
+        val minutes = it.last()
+
+        return when (hour) {
+            0 -> "12:${minutes} AM"
+            in 1..11 -> "$this AM"
+            12 -> "${hour}:${minutes} PM"
+            in 13..23 -> "${hour?.minus(12)}:${minutes} PM"
+            else -> ""
+        }
+    }
+}
