@@ -93,7 +93,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
     private var callUsHandler: CallHandler? = null
     var orderPanelFragment: OrderPanelFragment? = null
-    val model by viewModel<HomeViewModel>()
     val sharedViewModel by viewModel<SharedViewModel>()
     val mainActivityViewModel: MainActivityViewModel by viewModels()
     val mainFragmentModel by viewModel<MainFragmentViewModel>()
@@ -147,7 +146,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
         //unsuspended dialog
         checkIfShouldShowAnyDialogs()
-
 
         user = profilePref.getUserInfo()
         initIntercom(user)
