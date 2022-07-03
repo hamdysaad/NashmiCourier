@@ -8,6 +8,9 @@ import kotlin.math.absoluteValue
 
 class GeneralConfig {
 
+    val videoTutorial: Boolean = true
+    val videoTutorialLink: String? = null
+
     @SerializedName(
         alternate = ["CourierBalanceLimitToAcceptOrder"],
         value = "courierBalanceLimitToAcceptOrder"
@@ -69,7 +72,10 @@ class GeneralConfig {
 //    @SerializedName(alternate = ["ShowDonationSection"], value = "showDonationSection")
 //    var showDonationSection: Boolean? = false
 
-    @SerializedName(alternate = ["ShowDonationSectionForCourier"], value = "showDonationSectionForCourier")
+    @SerializedName(
+        alternate = ["ShowDonationSectionForCourier"],
+        value = "showDonationSectionForCourier"
+    )
     var showDonationSectionForCourier: Boolean? = false
 
     @SerializedName(alternate = ["editDocuments"], value = "EditDocuments")

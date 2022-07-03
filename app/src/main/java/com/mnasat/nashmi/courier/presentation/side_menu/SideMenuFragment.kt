@@ -272,6 +272,8 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
                 sideContact.isVisible = config.hotlineAppearance
                 tvContact.isVisible = config.hotlineAppearance
                 clPremiumProgram.isVisible = config.isPremiumProgramAvailable
+                clVideo.isVisible =
+                    config.videoTutorial && !config.videoTutorialLink.isNullOrEmpty()
 
                 // shgardi pouch visibility
                 clPouch.isVisible = config.isPouchEnabled ?: false
@@ -395,7 +397,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
             when {
                 NetworkingUtils.isNetworkConnected ->
                     openWebViewActivity(
-                        VIDEO_TUTORIAL_URL,
+                        GeneralConfig.instance?.videoTutorialLink,
                         getString(R.string.video_tutorial),
                         requireActivity()
                     )
