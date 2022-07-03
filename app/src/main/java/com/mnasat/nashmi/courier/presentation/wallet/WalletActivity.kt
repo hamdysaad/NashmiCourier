@@ -23,7 +23,6 @@ class WalletActivity : AbstractWalletActivity() {
     var stc: ClaimResponse? = null
     var numberOfOrders = 0
     private val runningOrderViewModel: RunningOrderViewModel by viewModel()
-    lateinit var navController: NavController
 
     private val courierWalletViewModel by viewModel<CourierWalletViewModel>()
 
@@ -58,6 +57,10 @@ class WalletActivity : AbstractWalletActivity() {
 
         getRunningOrders()
         observeRunningOrders()
+
+    }
+
+    override fun openVerifyEmail() {
 
     }
 
