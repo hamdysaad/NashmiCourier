@@ -38,6 +38,7 @@ import com.mnasat.nashmi.courier.presentation.notifications.NotificationsActivit
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.ApproveShiftNotification
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
+import com.mnasat.nashmi.courier.presentation.wallet.WalletActivity
 import com.mnasat.nashmi.courier.socket.CourierSocket
 import org.koin.core.KoinComponent
 import org.koin.core.inject
@@ -472,22 +473,15 @@ class MyCustomNotificationHandler() : KoinComponent {
         intent.putExtra(orderId, remoteMessage.data["orderId"])
         intent.putExtra("notificationType", remoteMessage.data["notificationType"])
 
-        val pendingIntent: PendingIntent
+        val pendingIntent = PendingIntent.getActivity(
+            context,
+            0,
+            intent,
+            getPendingIntentFlag()
+        )
         if (remoteMessage.data["notificationType"] == NotificationType.PAYMENT) {
-            pendingIntent = NavDeepLinkBuilder(context)
-                .setComponentName(MainActivity::class.java)
-                .setGraph(R.navigation.nav_graph)
-                .setDestination(R.id.walletFragment)
-                .createPendingIntent()
-        } else {
-            pendingIntent = PendingIntent.getActivity(
-                context,
-                0,
-                intent,
-                getPendingIntentFlag()
-            )
+            WalletActivity.startActivity(context)
         }
-
 
         /*ON NEW ORDER NOTIFICATION*/
         if (remoteMessage.data["notificationType"] == NotificationType.NEW_ORDER) {
