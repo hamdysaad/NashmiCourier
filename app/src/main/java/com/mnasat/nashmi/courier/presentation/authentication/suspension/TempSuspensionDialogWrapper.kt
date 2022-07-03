@@ -9,12 +9,10 @@ import android.os.CountDownTimer
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import base.shgardi.basestructure.presentation.authentication.suspention.TempSuspendedActivity
-import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.databinding.DialogTempSuspendedBinding
 
 class TempSuspensionDialogWrapper(context: Context) {
 
-    private var isExecuted: Boolean = false
     private val dialog = Dialog(context)
     private val binding = DialogTempSuspendedBinding.inflate(
         LayoutInflater.from(context),
@@ -31,6 +29,8 @@ class TempSuspensionDialogWrapper(context: Context) {
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.WRAP_CONTENT
         )
+        dialog.setCancelable(false)
+        dialog.setCanceledOnTouchOutside(false)
     }
 
     @Synchronized
@@ -42,12 +42,12 @@ class TempSuspensionDialogWrapper(context: Context) {
         onDismiss: () -> Unit = {}
     ) {
 
-        if (!isExecuted) {
-            isExecuted = true
-            startTimer(suspensionTime, onTimerFinished)
-            if (!dialog.isShowing)
-                dialog.show()
-        }
+        if (dialog.isShowing)
+            return
+
+        dialog.show()
+
+        startTimer(suspensionTime, onTimerFinished)
 
         binding.tvReason.text = reason
         binding.btnDone.setOnClickListener {
@@ -62,9 +62,9 @@ class TempSuspensionDialogWrapper(context: Context) {
             timer?.cancel()
             onDismiss.invoke()
         }
+
     }
 
-    @Synchronized
     private fun dismiss() {
         if (dialog.isShowing) {
             timer?.cancel()

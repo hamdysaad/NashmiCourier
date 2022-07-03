@@ -605,8 +605,8 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                     val suspensionObject =
                         intent.getParcelableExtra<Suspend>(TEMP_SUSPENSION_OBJECT)
                     if ((suspensionObject?.suspendedTill ?: 0) > 0) {
-                        lifecycleScope.launch {
-                            delay(100)
+                        lifecycleScope.launch(Dispatchers.Main) {
+                            delay(500)
                             tempSuspendDialog().showDialog(
                                 reason = suspensionObject?.reason ?: "",
                                 suspensionTime = suspensionObject?.suspendedTill ?: 0,
