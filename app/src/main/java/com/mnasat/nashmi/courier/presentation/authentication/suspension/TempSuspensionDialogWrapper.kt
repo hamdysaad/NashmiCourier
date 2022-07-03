@@ -14,6 +14,7 @@ import com.mnasat.nashmi.courier.databinding.DialogTempSuspendedBinding
 
 class TempSuspensionDialogWrapper(context: Context) {
 
+    private var isExecuted: Boolean = false
     private val dialog = Dialog(context)
     private val binding = DialogTempSuspendedBinding.inflate(
         LayoutInflater.from(context),
@@ -32,6 +33,7 @@ class TempSuspensionDialogWrapper(context: Context) {
         )
     }
 
+    @Synchronized
     fun showDialog(
         reason: String,
         suspensionTime: Long,
@@ -40,7 +42,12 @@ class TempSuspensionDialogWrapper(context: Context) {
         onDismiss: () -> Unit = {}
     ) {
 
-        startTimer(suspensionTime, onTimerFinished)
+        if (!isExecuted) {
+            isExecuted = true
+            startTimer(suspensionTime, onTimerFinished)
+            if (!dialog.isShowing)
+                dialog.show()
+        }
 
         binding.tvReason.text = reason
         binding.btnDone.setOnClickListener {
@@ -55,11 +62,9 @@ class TempSuspensionDialogWrapper(context: Context) {
             timer?.cancel()
             onDismiss.invoke()
         }
-
-        if (!dialog.isShowing)
-            dialog.show()
     }
 
+    @Synchronized
     private fun dismiss() {
         if (dialog.isShowing) {
             timer?.cancel()

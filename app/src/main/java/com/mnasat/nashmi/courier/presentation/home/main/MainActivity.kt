@@ -605,19 +605,22 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                     val suspensionObject =
                         intent.getParcelableExtra<Suspend>(TEMP_SUSPENSION_OBJECT)
                     if ((suspensionObject?.suspendedTill ?: 0) > 0) {
-                        tempSuspendDialog().showDialog(
-                            reason = suspensionObject?.reason ?: "",
-                            suspensionTime = suspensionObject?.suspendedTill ?: 0,
-                            onDismiss = {
-                                tempSuspendDialog = null
-                            },
-                            onContactUsClicked = {
-                                NavigationHandler.navigateToCustomerSupport(this@MainActivity)
-                            },
-                            onTimerFinished = {
-                                onSuspensionTimeFinished()
-                            }
-                        )
+                        lifecycleScope.launch {
+                            delay(100)
+                            tempSuspendDialog().showDialog(
+                                reason = suspensionObject?.reason ?: "",
+                                suspensionTime = suspensionObject?.suspendedTill ?: 0,
+                                onDismiss = {
+                                    tempSuspendDialog = null
+                                },
+                                onContactUsClicked = {
+                                    NavigationHandler.navigateToCustomerSupport(this@MainActivity)
+                                },
+                                onTimerFinished = {
+                                    onSuspensionTimeFinished()
+                                }
+                            )
+                        }
                     }
                 }
                 ON_SUSPENSION_TIME_FINISHED -> {
