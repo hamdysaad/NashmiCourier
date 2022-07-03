@@ -84,9 +84,9 @@ class EditProfileDocumentsFragment : BaseFragment<FragmentEditDocumentsBinding>(
                             ?.get(0)
                             ?.apply {
                                 editDocumentStatuesType = document.status
-                                updatedImage = identityURL + document.url
+                                updatedImage = imageIdentityURL + document.url
                                 if (document.status == EditDocumentStatuesEnum.Approved.value)
-                                    currentImage = identityURL + document.currentUrl
+                                    currentImage = imageIdentityURL + document.currentUrl
                             }
                     }
                     documentAdapter?.notifyDataSetChanged()
