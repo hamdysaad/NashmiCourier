@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
@@ -9,10 +10,14 @@
         <variable
             name="activity"
             type="com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity" />
+
         <variable
             name="viewModel"
             type="com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessViewModel" />
 
+        <variable
+            name="config"
+            type="com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig" />
     </data>
 
     <LinearLayout
@@ -32,7 +37,7 @@
             android:textSize="12sp"
             android:textStyle="bold" />
 
-        <LinearLayout
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
@@ -40,17 +45,23 @@
 
 
             <LinearLayout
+                android:id="@+id/linearVideoTutorial"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:layout_margin="10dp"
-                android:layout_weight="5"
                 android:background="@drawable/white_cornered_bg_10dp"
                 android:elevation="3dp"
                 android:gravity="center"
                 android:onClick="@{()->activity.navigateToVideoTutorial()}"
                 android:orientation="horizontal"
-                android:padding="7dp">
+                android:padding="7dp"
+                android:visibility="@{config.Companion.instance.videoTutorial? View.VISIBLE : View.GONE}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/linearCustomerServices"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:visibility="visible">
 
                 <androidx.appcompat.widget.AppCompatImageView
                     android:layout_width="wrap_content"
@@ -74,6 +85,7 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/linearCustomerServices"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
@@ -84,7 +96,11 @@
                 android:gravity="center"
                 android:onClick="@{()->activity.navigateToCustomerSupport()}"
                 android:orientation="horizontal"
-                android:padding="7dp">
+                android:padding="7dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/linearVideoTutorial"
+                app:layout_constraintTop_toTopOf="parent">
 
                 <androidx.appcompat.widget.AppCompatImageView
                     android:layout_width="wrap_content"
@@ -107,7 +123,7 @@
 
             </LinearLayout>
 
-        </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -124,7 +140,6 @@
                 android:layout_gravity="center"
                 android:layout_margin="10dp"
                 android:layout_weight="5"
-                android:visibility="@{viewModel.orderModelLD.enableCancelFromGeneralConfig() ? View.VISIBLE : View.GONE}"
                 android:background="@{viewModel.orderModelLD.hideCancelOrder() ? @drawable/btn_cancel_disabled_bg_10_grey:@drawable/white_cornered_bg_10dp, default=`@drawable/white_cornered_bg_10dp`}"
                 android:clickable="@{!viewModel.orderModelLD.hideCancelOrder()}"
                 android:elevation="3dp"
@@ -133,6 +148,7 @@
                 android:onClick="@{() ->activity.cancelOrder() }"
                 android:orientation="horizontal"
                 android:padding="7dp"
+                android:visibility="@{viewModel.orderModelLD.enableCancelFromGeneralConfig() ? View.VISIBLE : View.GONE}"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/linearLayout7"
