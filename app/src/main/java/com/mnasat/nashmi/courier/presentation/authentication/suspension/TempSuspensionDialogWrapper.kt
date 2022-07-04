@@ -6,69 +6,81 @@ import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.CountDownTimer
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import base.shgardi.basestructure.presentation.authentication.suspention.TempSuspendedActivity
 import com.mnasat.nashmi.courier.databinding.DialogTempSuspendedBinding
 
-class TempSuspensionDialogWrapper(context: Context) {
+class TempSuspensionDialogWrapper private constructor() {
 
-    private val dialog = Dialog(context)
-    private val binding = DialogTempSuspendedBinding.inflate(
-        LayoutInflater.from(context),
-        null,
-        false
-    )
-
+    private var dialog: Dialog? = null
+    private var binding: DialogTempSuspendedBinding? = null
     private var timer: CountDownTimer? = null
 
-    init {
-        dialog.setContentView(binding.root)
-        dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        dialog.window?.setLayout(
-            ViewGroup.LayoutParams.MATCH_PARENT,
-            ViewGroup.LayoutParams.WRAP_CONTENT
-        )
-        dialog.setCancelable(false)
-        dialog.setCanceledOnTouchOutside(false)
-    }
 
     @Synchronized
     fun showDialog(
+        context: Context,
         reason: String,
         suspensionTime: Long,
         onContactUsClicked: () -> Unit,
         onTimerFinished: () -> Unit,
         onDismiss: () -> Unit = {}
     ) {
+        Log.i(TAG, "showDialog: SHOW DIALOG fun")
 
-        if (dialog.isShowing)
+        if (dialog?.isShowing == true)
             return
 
-        dialog.show()
+        binding = DialogTempSuspendedBinding.inflate(
+            LayoutInflater.from(context),
+            null,
+            false
+        )
 
+        Log.i(TAG, "showDialog: SHOW DIALOG false")
+        dialog = Dialog(context).apply {
+            setContentView(binding!!.root)
+            window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+            window?.setLayout(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            )
+            setCancelable(false)
+            setCanceledOnTouchOutside(false)
+
+            show()
+
+            setOnDismissListener {
+                timer?.cancel()
+                onDismiss.invoke()
+            }
+        }
         startTimer(suspensionTime, onTimerFinished)
 
-        binding.tvReason.text = reason
-        binding.btnDone.setOnClickListener {
-            dismiss()
-        }
-        binding.btnContactUs.setOnClickListener {
-            dismiss()
-            onContactUsClicked.invoke()
-        }
+        binding?.let {
+            it.tvReason.text = reason
+            it.btnDone.setOnClickListener {
+                dismiss()
+            }
 
-        dialog.setOnDismissListener {
-            timer?.cancel()
-            onDismiss.invoke()
+            it.btnContactUs.setOnClickListener {
+                dismiss()
+                onContactUsClicked.invoke()
+            }
         }
-
     }
 
-    private fun dismiss() {
-        if (dialog.isShowing) {
-            timer?.cancel()
-            dialog.dismiss()
+    @Synchronized
+    fun dismiss() {
+        try {
+            if (dialog?.isShowing == true) {
+                timer?.cancel()
+                dialog?.dismiss()
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
         }
     }
 
@@ -84,22 +96,25 @@ class TempSuspensionDialogWrapper(context: Context) {
                 time -= (hours * TempSuspendedActivity.HOURS_FACTOR)
                 val minutes = time / TempSuspendedActivity.MINUTES_FACTOR
 
-                if (days < 10) {
-                    binding.tvTimerDayNum.text = "0$days"
-                } else {
-                    binding.tvTimerDayNum.text = days.toString()
-                }
 
-                if (hours < 10) {
-                    binding.tvTimerHourNum.text = "0$hours"
-                } else {
-                    binding.tvTimerHourNum.text = hours.toString()
-                }
+                binding?.let {
+                    if (days < 10) {
+                        it.tvTimerDayNum.text = "0$days"
+                    } else {
+                        it.tvTimerDayNum.text = days.toString()
+                    }
 
-                if (minutes < 10) {
-                    binding.tvTimerMinuteNum.text = "0$minutes"
-                } else {
-                    binding.tvTimerMinuteNum.text = minutes.toString()
+                    if (hours < 10) {
+                        it.tvTimerHourNum.text = "0$hours"
+                    } else {
+                        it.tvTimerHourNum.text = hours.toString()
+                    }
+
+                    if (minutes < 10) {
+                        it.tvTimerMinuteNum.text = "0$minutes"
+                    } else {
+                        it.tvTimerMinuteNum.text = minutes.toString()
+                    }
                 }
             }
 
@@ -109,6 +124,20 @@ class TempSuspensionDialogWrapper(context: Context) {
             }
 
         }.start()
+    }
+
+
+    companion object {
+        private const val TAG = "TempSuspensionDialogWra"
+        private var instance: TempSuspensionDialogWrapper? = null
+
+        @Synchronized
+        fun getInstance(): TempSuspensionDialogWrapper {
+            if (instance == null)
+                instance = TempSuspensionDialogWrapper()
+
+            return instance!!
+        }
     }
 
 }
