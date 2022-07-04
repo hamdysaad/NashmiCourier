@@ -25,6 +25,7 @@ class WalletActivity : AbstractWalletActivity() {
     private val runningOrderViewModel: RunningOrderViewModel by viewModel()
 
     private val courierWalletViewModel by viewModel<CourierWalletViewModel>()
+    lateinit var navController: NavController
 
     companion object {
         private const val USER_TYPE = "userType"
@@ -57,10 +58,6 @@ class WalletActivity : AbstractWalletActivity() {
 
         getRunningOrders()
         observeRunningOrders()
-
-    }
-
-    override fun openVerifyEmail() {
 
     }
 

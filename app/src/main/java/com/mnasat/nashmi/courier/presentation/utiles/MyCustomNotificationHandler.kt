@@ -473,14 +473,22 @@ class MyCustomNotificationHandler() : KoinComponent {
         intent.putExtra(orderId, remoteMessage.data["orderId"])
         intent.putExtra("notificationType", remoteMessage.data["notificationType"])
 
-        val pendingIntent = PendingIntent.getActivity(
-            context,
-            0,
-            intent,
-            getPendingIntentFlag()
-        )
+        val pendingIntent: PendingIntent
         if (remoteMessage.data["notificationType"] == NotificationType.PAYMENT) {
-            WalletActivity.startActivity(context)
+            val walletIntent = Intent(context, WalletActivity::class.java)
+            pendingIntent = PendingIntent.getActivity(
+                context,
+                0,
+                walletIntent,
+                getPendingIntentFlag()
+            )
+        } else {
+            pendingIntent = PendingIntent.getActivity(
+                context,
+                0,
+                intent,
+                getPendingIntentFlag()
+            )
         }
 
         /*ON NEW ORDER NOTIFICATION*/
