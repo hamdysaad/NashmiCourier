@@ -93,7 +93,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
     private var callUsHandler: CallHandler? = null
     var orderPanelFragment: OrderPanelFragment? = null
-    val model by viewModel<HomeViewModel>()
     val sharedViewModel by viewModel<SharedViewModel>()
     val mainActivityViewModel: MainActivityViewModel by viewModels()
     val mainFragmentModel by viewModel<MainFragmentViewModel>()
@@ -133,21 +132,12 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         return activeDialog!!
     }
 
-    private var tempSuspendDialog: TempSuspensionDialogWrapper? = null
-    private fun tempSuspendDialog(): TempSuspensionDialogWrapper {
-        if (tempSuspendDialog == null)
-            tempSuspendDialog = TempSuspensionDialogWrapper(this)
-        return tempSuspendDialog!!
-    }
-
-
     @RequiresApi(Build.VERSION_CODES.M)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         //unsuspended dialog
         checkIfShouldShowAnyDialogs()
-
 
         user = profilePref.getUserInfo()
         initIntercom(user)
@@ -234,19 +224,18 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         when {
             showTempSuspendDialog && suspensionObject != null -> {
                 if (suspensionObject.suspendedTill > 0)
-                    tempSuspendDialog().showDialog(
-                        reason = suspensionObject.reason,
-                        suspensionTime = suspensionObject.suspendedTill,
-                        onDismiss = {
-                            tempSuspendDialog = null
-                        },
-                        onContactUsClicked = {
-                            NavigationHandler.navigateToCustomerSupport(this)
-                        },
-                        onTimerFinished = {
-                            onSuspensionTimeFinished()
-                        }
-                    )
+                    TempSuspensionDialogWrapper.getInstance()
+                        .showDialog(
+                            context = this,
+                            reason = suspensionObject.reason,
+                            suspensionTime = suspensionObject.suspendedTill,
+                            onContactUsClicked = {
+                                NavigationHandler.navigateToCustomerSupport(this)
+                            },
+                            onTimerFinished = {
+                                onSuspensionTimeFinished()
+                            }
+                        )
             }
             showUnsuspendedDialog -> {
                 showUnSuspendDialog()
@@ -605,19 +594,21 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                     val suspensionObject =
                         intent.getParcelableExtra<Suspend>(TEMP_SUSPENSION_OBJECT)
                     if ((suspensionObject?.suspendedTill ?: 0) > 0) {
-                        tempSuspendDialog().showDialog(
-                            reason = suspensionObject?.reason ?: "",
-                            suspensionTime = suspensionObject?.suspendedTill ?: 0,
-                            onDismiss = {
-                                tempSuspendDialog = null
-                            },
-                            onContactUsClicked = {
-                                NavigationHandler.navigateToCustomerSupport(this@MainActivity)
-                            },
-                            onTimerFinished = {
-                                onSuspensionTimeFinished()
-                            }
-                        )
+                        lifecycleScope.launch(Dispatchers.Main) {
+                            delay(500)
+                            TempSuspensionDialogWrapper.getInstance()
+                                .showDialog(
+                                    context = this@MainActivity,
+                                    reason = suspensionObject?.reason ?: "",
+                                    suspensionTime = suspensionObject?.suspendedTill ?: 0,
+                                    onContactUsClicked = {
+                                        NavigationHandler.navigateToCustomerSupport(this@MainActivity)
+                                    },
+                                    onTimerFinished = {
+                                        onSuspensionTimeFinished()
+                                    }
+                                )
+                        }
                     }
                 }
                 ON_SUSPENSION_TIME_FINISHED -> {
@@ -646,7 +637,10 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                 isOnline = isActive
                 latitude = currentLatLng?.latitude
                 longitude = currentLatLng?.longitude
-            })
+            }) {
+                if (it.driverStatus?.isActive == true)
+                    showUnSuspendDialog()
+            }
         }?.getLocation()
     }
 
@@ -674,6 +668,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         unSuspendDialog?.dismiss()
         waitingForReviewDialog?.dismiss()
         activeDialog?.dismiss()
+        TempSuspensionDialogWrapper.getInstance().dismiss()
     }
 
     override fun onPause() {
