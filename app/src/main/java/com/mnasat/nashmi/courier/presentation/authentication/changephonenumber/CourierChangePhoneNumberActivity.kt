@@ -7,8 +7,7 @@ import base.shgardi.basestructure.presentation.authentication.changephonenumber.
 
 class CourierChangePhoneNumberActivity : ChangePhoneNumberActivity() {
 
-    override fun getUserType(): Int = UserType.DRIVER
-
+    override fun getUserType(): Int =  UserType.DRIVER
 
     companion object {
         fun start(context: Context) {

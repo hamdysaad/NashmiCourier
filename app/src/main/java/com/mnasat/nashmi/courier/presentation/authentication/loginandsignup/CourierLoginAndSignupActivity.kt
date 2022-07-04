@@ -15,8 +15,8 @@ import com.mnasat.nashmi.courier.presentation.authentication.suspension.CourierS
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 
 class CourierLoginAndSignupActivity : LoginAndSignupActivity() {
-    override fun getUserType(): Int = UserType.DRIVER
 
+    override fun getUserType(): Int =  UserType.DRIVER
 
     override fun initUI(savedInstanceState: Bundle?) {
         super.initUI(savedInstanceState)
