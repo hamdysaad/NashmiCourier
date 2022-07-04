@@ -7,9 +7,8 @@ import base.shgardi.basestructure.presentation.authentication.changepassword.Cha
 
 class CourierChangePasswordActivity : ChangePasswordActivity() {
 
-    override val userType: Int
-        get() = UserType.DRIVER
 
+    override fun getUserType(): Int =  UserType.DRIVER
 
     companion object {
         fun start(context: Context) {
