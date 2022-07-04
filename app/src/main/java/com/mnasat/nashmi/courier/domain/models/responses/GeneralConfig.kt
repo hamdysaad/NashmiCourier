@@ -89,6 +89,7 @@ class GeneralConfig {
     var pouchVideoUrl: String? = null
     var applyPouchUrlForm: String? = null
     var applyPouchUrlFormAr: String? = null
+    var mcitcShowMenuItem: Boolean? = false
 
     @SerializedName(alternate = ["orderCancellation"], value = "OrderCancellation")
     var orderCancellation: Boolean? = true

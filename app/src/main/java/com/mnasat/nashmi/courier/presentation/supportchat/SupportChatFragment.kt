@@ -17,7 +17,6 @@ import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
-import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.image_url.imageComplaintUrl
 import base.shgardi.basestructure.utils.ImageHandlerSelection
@@ -46,7 +45,6 @@ import com.mnasat.nashmi.courier.presentation.utiles.RecordHelper.permissionToRe
 import com.mnasat.nashmi.courier.presentation.utiles.RecordHelper.player
 import com.mnasat.nashmi.courier.presentation.utiles.RecordHelper.recorder
 import com.mnasat.nashmi.courier.ui.supportChat.ui.chatFragment.isSwipingLeftOrRight
-import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.fragment_chat.*
 import kotlinx.android.synthetic.main.fragment_support_chat.*
 import kotlinx.android.synthetic.main.fragment_support_chat.btnChatActions
@@ -459,7 +457,7 @@ class SupportChatFragment : BaseFragment(), CoroutineScope, MessageAdapter.ChatI
                 mAdapter?.notifyItemInserted(mMessages.size - 1)
                 recyclerView.smoothScrollToPosition(it - 1)
             }
-        }catch (ex :  Exception){
+        } catch (ex: Exception) {
             ex.printStackTrace()
         }
     }
