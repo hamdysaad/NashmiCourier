@@ -34,7 +34,7 @@ class MapOrderDetailsViewModel(
     fun getHeatPoint(latitude: Double, longitude: Double) {
 
         getHeatMapLiveData.value = Resource.loading(null)
-        viewModelScope.launch(Dispatchers.Main) {
+        viewModelScope.launch(Dispatchers.IO) {
             when (val response = repo.getHeatPoint(latitude, longitude)) {
                 is APICallResult.Success<*> -> {
                     val ordersHitMapResponse = response.data as GetOrdersHitMapResponse

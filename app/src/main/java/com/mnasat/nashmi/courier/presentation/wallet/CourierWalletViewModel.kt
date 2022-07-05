@@ -63,7 +63,6 @@ class CourierWalletViewModel(
 
     suspend fun claimMoney(request: UserClaimRequest) {
         viewModelScope.launch(Dispatchers.IO) {
-
             try {
                 val response = repo.claimMoney(request)
                 if (response.isSuccessful)
@@ -81,9 +80,7 @@ class CourierWalletViewModel(
     internal val banksResponseError = MutableLiveData<Int>()
 
     fun getAvailableClaims(): MutableLiveData<AvailableClaimsResponse> {
-
         val banksResponse = MutableLiveData<AvailableClaimsResponse>()
-
         viewModelScope.launch(Dispatchers.IO) {
             when (val response = repo.getAvailableClaims()) {
                 is APICallResult.Success<*> -> {
