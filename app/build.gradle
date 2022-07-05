@@ -117,8 +117,8 @@ dependencies {
     implementation 'com.google.firebase:firebase-analytics-ktx'
 
     //Navigation
-    implementation "androidx.navigation:navigation-fragment-ktx:2.5.0-alpha03"// use -ktx for Kotlin
-    implementation "androidx.navigation:navigation-ui-ktx:2.5.0-alpha03" // use -ktx for Kotlin
+    implementation "androidx.navigation:navigation-fragment-ktx:2.5.0"// use -ktx for Kotlin
+    implementation "androidx.navigation:navigation-ui-ktx:2.5.0" // use -ktx for Kotlin
 
     //maps
     implementation 'com.google.android.gms:play-services-location:19.0.1'

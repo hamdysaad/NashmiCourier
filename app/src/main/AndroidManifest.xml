@@ -253,15 +253,13 @@
             </intent-filter>
         </service>
 
-        <activity android:name=".presentation.wallet.WalletActivity" android:theme="@style/FinanceTheme"/>
+        <activity
+            android:name=".presentation.wallet.WalletActivity"
+            android:theme="@style/FinanceTheme"/>
 
-        <activity android:name=".presentation.shagardicourierpending.PendingActivity" />
         <activity
             android:name=".presentation.tutorial.TutorialActivity"
             android:theme="@style/activityTheme" />
-        <activity
-            android:name=".presentation.forceupdate.ForceUpdateActivity"
-            android:exported="true" />
         <activity
             android:name=".presentation.wallettransactions.TransactionDetailsActivity"
             android:exported="true" />

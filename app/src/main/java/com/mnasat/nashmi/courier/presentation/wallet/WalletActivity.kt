@@ -3,6 +3,8 @@ package com.mnasat.nashmi.courier.presentation.wallet
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import androidx.lifecycle.Observer
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
@@ -19,13 +21,14 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 class WalletActivity : AbstractWalletActivity() {
 
     private var availableServicesDialog: AvailableServicesDialog? = null
-    var ncb: ClaimResponse? = null
-    var stc: ClaimResponse? = null
-    var numberOfOrders = 0
+    private var ncb: ClaimResponse? = null
+    private var stc: ClaimResponse? = null
+    private var numberOfOrders = 0
     private val runningOrderViewModel: RunningOrderViewModel by viewModel()
-
     private val courierWalletViewModel by viewModel<CourierWalletViewModel>()
     lateinit var navController: NavController
+    override val layoutRes: Int
+        get() = R.layout.activity_courier_wallet
 
     companion object {
         private const val USER_TYPE = "userType"
@@ -48,17 +51,10 @@ class WalletActivity : AbstractWalletActivity() {
 
     override fun initUI(savedInstanceState: Bundle?) {
         super.initUI(savedInstanceState)
-        val navHostFragment =
-            supportFragmentManager.findFragmentById(R.id.wallet_host_container) as NavHostFragment
-
-        navHostFragment.navController.graph.setStartDestination(base.shgardi.basestructure.R.id.courierWalletFragment)
-
+        val navHostFragment = supportFragmentManager.findFragmentById(R.id.wallet_host_container) as NavHostFragment
         navController = navHostFragment.navController
-        navController.setGraph(R.navigation.courier_wallet_graph)
-
         getRunningOrders()
         observeRunningOrders()
-
     }
 
 
@@ -97,7 +93,6 @@ class WalletActivity : AbstractWalletActivity() {
     }
 
     private fun observeRunningOrders() {
-
         runningOrderViewModel.runningOrdersLiveData.observe(
             this
         ) {
