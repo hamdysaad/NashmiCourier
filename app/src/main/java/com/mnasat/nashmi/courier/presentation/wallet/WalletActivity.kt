@@ -93,7 +93,6 @@ class WalletActivity : AbstractWalletActivity() {
     }
 
     private fun getRunningOrders() {
-        showDialogLoading()
         runningOrderViewModel.getRunningOrders()
     }
 
@@ -104,14 +103,9 @@ class WalletActivity : AbstractWalletActivity() {
         ) {
             hideDialogLoading()
             when (it.status) {
-                Status.LOADING -> showDialogLoading()
                 Status.SUCCESS -> {
                     numberOfOrders = it?.data?.size ?: 0
                 }
-                else -> ToastUtils.showErrorToast(
-                    this,
-                    it.message ?: getString(R.string.anErrorOccured)
-                )
             }
         }
 
