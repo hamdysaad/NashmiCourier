@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.View
 import androidx.lifecycle.Observer
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.app_base.toolbar.BackToolbarFragment
 import base.shgardi.basestructure.data_layer.Status
@@ -108,11 +109,12 @@ class ConfirmTransactionFragment :
         }
         binding.btnTransfer.setOnClickListener {
             ClickUtills.canClick {
-                if (validate()) {
-                    btnTransfer.isEnabled = false
-                    GlobalScope.launch(Dispatchers.Main) {
+                lifecycleScope.launchWhenResumed {
+                    if (validate()) {
+                        btnTransfer.isEnabled = false
                         showDialogLoading()
                         walletViewModel.claimMoney(request)
+
                     }
                 }
             }

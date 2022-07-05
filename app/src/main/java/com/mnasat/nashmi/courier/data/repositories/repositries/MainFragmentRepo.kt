@@ -8,6 +8,7 @@ import javax.inject.Inject
 
 class MainFragmentRepo @Inject constructor() : BaseRepository() , KoinComponent{
 
+
     suspend fun getDriverStatus(): Any {
         return callApi(call = {
             ApiManager().networkInterface.getDriverStatusAsync().await()
@@ -19,17 +20,17 @@ class MainFragmentRepo @Inject constructor() : BaseRepository() , KoinComponent{
         })
     }
 
+    suspend fun changeDriverStatus(request: ChangeDriverStatusModel): Any {
+        return callApi(call = {
+            ApiManager().networkInterface.postDriverStatusAsync(request).await()
+        })
+    }
     suspend fun getNewRunningOrders(): Any {
         return callApi(call = {
             ApiManager().networkInterface.getNewRunningOrdersAsync().await()
         })
     }
 
-    suspend fun changeDriverStatus(request: ChangeDriverStatusModel): Any {
-        return callApi(call = {
-            ApiManager().networkInterface.postDriverStatusAsync(request).await()
-        })
-    }
 
     suspend fun getHeatPoint(latitude: Double, longitude: Double): Any {
         return callApi(call = {
