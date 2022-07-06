@@ -93,6 +93,9 @@ class GeneralConfig {
     @SerializedName(alternate = ["orderCancellation"], value = "OrderCancellation")
     var orderCancellation: Boolean? = true
 
+    @SerializedName(alternate = ["CanAcceptOnlineWithNegativeBalance"], value = "canAcceptOnlineWithNegativeBalance")
+    var canAcceptOnlineWithNegativeBalance: Boolean? = true
+
     val slogan: String?
         get() = (Gson().fromJson(
             courierAppSlogan,
@@ -105,6 +108,9 @@ class GeneralConfig {
 
     fun getCourierBalanceLimitToAcceptOrder(): Float {
         return courierBalanceLimitToAcceptOrder?.toFloat() ?: 0f
+    }
+    fun getCanAcceptOnlineWithNegativeBalance(): Boolean {
+        return canAcceptOnlineWithNegativeBalance ?:  true
     }
 
     companion object {
