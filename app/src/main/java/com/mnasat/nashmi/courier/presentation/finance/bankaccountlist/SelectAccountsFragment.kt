@@ -10,11 +10,13 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.os.bundleOf
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.NavOptions
 import androidx.navigation.fragment.findNavController
 import androidx.paging.LoadState
 import androidx.paging.PagingData
 import base.shgardi.basestructure.app_base.toolbar.BackToolbarFragment
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.wallet.CourierWalletFragmentDirections
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentSelectAccountBinding
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.entity.BankAccountModel
@@ -141,11 +143,10 @@ class SelectAccountsFragment : BackToolbarFragment<FragmentSelectAccountBinding>
 
     override fun openWithDraw() {
         if (this::primaryBankItem.isInitialized && primaryBankItem.isPrimary) {
-            val bundle = bundleOf("chosenBank" to primaryBankItem)
-            (activity as WalletActivity).navController.navigate(
-                R.id.confirmTransactionFragment,
-                bundle
-            )
+            (activity as WalletActivity)
+                .navController.navigate(
+                    SelectAccountsFragmentDirections.actionSelectedAccountFragmentToConfirmTransactionFragment(primaryBankItem)
+                )
         }
     }
 
