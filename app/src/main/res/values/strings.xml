@@ -411,8 +411,9 @@ Ask the customer to confirm receiving the order</string>
     <string name="transaction_fee">Transaction fee %s</string>
     <string name="no_transaction_fee">without any transaction fee</string>
     <string name="the_transaction_fee_amount_is_1_15">The transaction fee amount is %s </string>
-    <string name="max_transaction_value">Maximum transaction value is %s SAR</string>
+    <string name="max_transaction_value">  amount from value %1$s to %2$s SAR</string>
     <string name="in_addition_to_transaction_fees">In addition to Transaction Fees %s</string>
+    <string name="transaction_fees">Transaction Fees (%s)</string>
     <string name="final_withdrawal_amount">Final withdrawal amount</string>
     <string name="confirm_withdrawal">Confirm withdrawal</string>
     <string name="stc_wallet_no">Stc Wallet number</string>
@@ -623,6 +624,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="money_valid_for_withdrawal">" Fund withdrawal request is pending "</string>
     <string name="tranfer_amount">Transfer Amount</string>
     <string name="courier_charge_WalletSchema_Callback" translatable="false">curierchargewalletschemacallback</string>
+    <string name="total_included_vat">(Included of fees)</string>
 
 </resources>
 
