@@ -125,14 +125,15 @@
                 android:paddingStart="16dp"
                 android:paddingTop="15dp"
                 android:paddingEnd="16dp"
-                android:paddingBottom="15dp">
+                android:paddingBottom="15dp"
+                android:visibility="@{orderDetails.getWalletActionVisibility()}">
 
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:gravity="start"
-                    android:text="@{orderDetails.getToWalletLabel(context)}"
+                    android:text="@{orderDetails.getWalletActionLabel(context)}"
                     android:textColor="@color/black"
                     android:textSize="14sp"
                     tools:text="@string/deduction_from_wallet" />
@@ -143,7 +144,7 @@
                     android:layout_gravity="center"
                     android:layout_weight="1"
                     android:gravity="end"
-                    android:text="@{orderDetails.getToWallet(context)}"
+                    android:text="@{orderDetails.getActionWallet(context)}"
                     android:textColor="@color/medium_jungle_green_2"
                     android:textSize="14sp"
                     tools:text="@string/delivery_fee" />
@@ -152,7 +153,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@{toWalletContainer.getVisibility() == View.VISIBLE? @color/white : @color/gainsboro}"
+                android:background="@{orderDetails.getWalletAction() == 0.0 ? @color/gainsboro_2 : @color/white}"
                 android:orientation="horizontal"
                 android:paddingStart="16dp"
                 android:paddingTop="15dp"
@@ -201,7 +202,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="3dp"
                 android:background="@drawable/bg_rounded_green_light_bottom_corners"
                 android:orientation="horizontal"
                 android:paddingStart="16dp"

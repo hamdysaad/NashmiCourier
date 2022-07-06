@@ -62,12 +62,13 @@ class GetHistoryOrderDetailsUseCase(
                                     url
                                 )
                             },
-                            totalInvoice = finalTotal.roundDecimal().toFloat(),
+                            cashFromCustomerUi = cashFromCustomer.roundDecimal().toFloat(),
                             orderPrice = (if (price < 0.0) 0.0 else price).roundDecimal().toFloat(),
                             deliveryFees = deliveryFee.roundDecimal().toFloat(),
                             tips = extraFee.roundDecimal().toFloat(),
                             estimatingOrderPrice = estimatingOrderPrice,
-                            profit = driverProfit
+                            profit = driverProfit,
+                            walletAction = walletAction
                         ),
                         user = with(data.user) {
                             UserUiState(

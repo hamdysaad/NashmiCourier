@@ -110,7 +110,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:gravity="end"
-                    android:text="@{orderDetails.totalInvoiceStr(context)}"
+                    android:text="@{orderDetails.cashFromCustomerStr(context)}"
                     android:textColor="@color/medium_jungle_green_2"
                     android:textSize="14sp"
                     tools:text="@string/delivery_fee" />
@@ -125,14 +125,15 @@
                 android:paddingStart="16dp"
                 android:paddingTop="15dp"
                 android:paddingEnd="16dp"
-                android:paddingBottom="15dp">
+                android:paddingBottom="15dp"
+                android:visibility="@{orderDetails.getWalletActionVisibility()}">
 
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:gravity="start"
-                    android:text="@{orderDetails.getWalletLabel(context)}"
+                    android:text="@{orderDetails.getWalletActionLabel(context)}"
                     android:textColor="@color/black"
                     android:textSize="14sp"
                     tools:text="@string/deduction_from_wallet" />
@@ -143,7 +144,7 @@
                     android:layout_gravity="center"
                     android:layout_weight="1"
                     android:gravity="end"
-                    android:text="@{orderDetails.walletStr(context)}"
+                    android:text="@{orderDetails.getActionWallet(context)}"
                     android:textColor="@color/medium_jungle_green_2"
                     android:textSize="14sp"
                     tools:text="@string/delivery_fee" />

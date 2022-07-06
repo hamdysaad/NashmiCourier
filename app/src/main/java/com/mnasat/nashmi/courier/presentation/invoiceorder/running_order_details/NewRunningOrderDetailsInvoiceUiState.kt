@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.invoiceorder.running_order_details
 
 import android.content.Context
+import android.view.View
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.models.Order
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
@@ -15,7 +16,7 @@ data class NewRunningOrderDetailsInvoiceUiState(var order: Order?) {
 
     private var cashFromCustomer: String? = null
 
-    private var toWallet: String? = null
+    private var walletAction: Float? = order?.walletAction
     private var tip: String? = order?.extraFee.toString()
     private var profit: String? = order?.driverProfit.toString()
     private var cashToStoreRes: Int? = null
@@ -29,7 +30,7 @@ data class NewRunningOrderDetailsInvoiceUiState(var order: Order?) {
                     cashFromCustomerRes = R.string.nothing
                     cashToStoreRes = R.string.nothing
                 } else {
-                    cashFromCustomer = order?.finalTotal.toString()
+                    cashFromCustomer = order?.cashFromCustomer.toString()
                 }
             }
             OrderType.NORMAL.type, OrderType.PHARMACY.type, OrderType.GROCERY.type -> {
@@ -40,12 +41,13 @@ data class NewRunningOrderDetailsInvoiceUiState(var order: Order?) {
                 }
             }
             OrderType.SERVE.type, OrderType.PACKAGE.type -> {
-                cashFromCustomer = order?.finalTotal.toString()
+                cashFromCustomer = order?.cashFromCustomer.toString()
                 cashToStoreRes = R.string.nothing
             }
         }
     }
 
+    fun getWalletAction() = walletAction
     fun getCashToStore(context: Context) =
         cashToStore?.plus(" ${context.getString(R.string.sar)}") ?: cashToStoreRes?.let {
             context.getString(
@@ -64,10 +66,15 @@ data class NewRunningOrderDetailsInvoiceUiState(var order: Order?) {
         deliveryFee?.plus(" ${context.getString(R.string.sar)}")
             ?: "0.0 ${context.getString(R.string.sar)}"
 
-    fun getToWallet(context: Context) = toWallet?.plus(" ${context.getString(R.string.sar)}")
-        ?: "0.0 ${context.getString(R.string.sar)}"
+    fun getActionWallet(context: Context) =
+        walletAction?.toString().plus(" ${context.getString(R.string.sar)}")
 
-    fun getToWalletLabel(context: Context) = context.getString(R.string.deduction_from_wallet)
+    fun getWalletActionLabel(context: Context) = if (walletAction!! < 0f)
+        context.getString(R.string.deduction_from_wallet)
+    else context.getString(R.string.compensation_to_wallet)
+
+    fun getWalletActionVisibility() = if (walletAction!! == 0f) View.GONE else View.VISIBLE
+
 
     fun getTip(context: Context) = tip?.plus(" ${context.getString(R.string.sar)}")
         ?: "0.0 ${context.getString(R.string.sar)}"

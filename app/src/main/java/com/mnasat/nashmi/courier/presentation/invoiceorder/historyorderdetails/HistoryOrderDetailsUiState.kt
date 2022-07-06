@@ -60,7 +60,7 @@ data class UserUiState(
 
 data class InvoiceUiState(
     val invoiceImage: String? = null,
-    val totalInvoice: Float = 0f,
+    val cashFromCustomerUi: Float = 0f,
     val orderPrice: Float = 0f,
     val deliveryFees: Float = 0f,
     val tips: Float = 0f,
@@ -68,6 +68,7 @@ data class InvoiceUiState(
     val wallet: Float = 0f,
     val profit: Float = 0f,
     val walletLabel: String = "",
+    var walletAction: Float? = 0.0f
 ) {
     fun orderPriceStr(context: Context) =
         orderPrice.toString().plus(context.getString(R.string.sar))
@@ -77,8 +78,8 @@ data class InvoiceUiState(
 
     fun tipsStr(context: Context) = tips.toString().plus(" ").plus(context.getString(R.string.sar))
 
-    fun totalInvoiceStr(context: Context) =
-        totalInvoice.toString().plus(" ").plus(context.getString(R.string.sar))
+    fun cashFromCustomerStr(context: Context) =
+        cashFromCustomerUi.toString().plus(" ").plus(context.getString(R.string.sar))
 
     fun walletStr(context: Context) =
         wallet.toString().plus(" ").plus(context.getString(R.string.sar))
@@ -86,7 +87,14 @@ data class InvoiceUiState(
     fun profitStr(context: Context) =
         profit.toString().plus(" ").plus(context.getString(R.string.sar))
 
-    fun getWalletLabel(context: Context) = context.getString(R.string.deduction_from_wallet)
+    fun getWalletActionLabel(context: Context) = if (walletAction!! < 0f)
+        context.getString(R.string.deduction_from_wallet)
+    else context.getString(R.string.compensation_to_wallet)
+
+    fun getActionWallet(context: Context) =
+        walletAction?.toString().plus(" ${context.getString(R.string.sar)}")
+
+    fun getWalletActionVisibility() = if (walletAction!! == 0f) View.GONE else View.VISIBLE
 
     val tipVisibility
         get() = if (tips > 0) View.VISIBLE else View.GONE
