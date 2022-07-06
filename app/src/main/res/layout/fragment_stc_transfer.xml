@@ -74,9 +74,9 @@
                 android:layout_marginStart="8dp"
                 android:background="@color/transparent"
                 android:contentDescription="@null"
+                android:foregroundGravity="center"
                 android:visibility="visible"
                 app:layout_constraintBottom_toBottomOf="parent"
-                android:foregroundGravity="center"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 app:srcCompat="@drawable/ic_arrow_left" />
@@ -84,10 +84,10 @@
             <View
                 android:layout_width="0dp"
                 android:layout_height="1dp"
+                android:layout_marginTop="10dp"
                 android:background="@color/platinum"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                android:layout_marginTop="10dp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/constraintLayout12" />
         </androidx.constraintlayout.widget.ConstraintLayout>
@@ -248,8 +248,8 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:layout_marginBottom="25dp"
                         android:layout_marginEnd="@dimen/_12sdp"
+                        android:layout_marginBottom="25dp"
                         android:background="@drawable/rounded_bg_strock_white_smoke"
                         android:elevation="5dp"
                         android:hint="@string/confirm_phone_number"
@@ -313,13 +313,14 @@
 
                     <TextView
                         android:id="@+id/transfer_fee"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="10dp"
                         android:layout_marginTop="15dp"
                         android:text="@string/withdrawal_fee"
                         android:textAlignment="textStart"
                         android:textColor="@color/black"
+                        app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toEndOf="@+id/tvStaticAmountStc"
                         app:layout_constraintTop_toTopOf="parent" />
 
@@ -348,7 +349,7 @@
                         android:textSize="14sp"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/tvStaticAmountStc" />
+                        app:layout_constraintTop_toBottomOf="@+id/transfer_fee" />
 
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
