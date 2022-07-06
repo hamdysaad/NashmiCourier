@@ -197,7 +197,6 @@ class StcFragment : BackToolbarFragment<FragmentStcTransferBinding>() {
 
             }
 
-            navigateToWallet()
         })
 
 
@@ -285,9 +284,7 @@ class StcFragment : BackToolbarFragment<FragmentStcTransferBinding>() {
     }
 
     private fun navigateToWallet() {
-        (activity as WalletActivity).navController.popBackStack()
-        (activity as WalletActivity).navController.popBackStack()
-        //  (activity as WalletActivity).navController.navigate(R.id.courierWalletFragment)
+        (activity as WalletActivity).navController.popBackStack(R.id.courierWalletFragment,false)
     }
 
 
