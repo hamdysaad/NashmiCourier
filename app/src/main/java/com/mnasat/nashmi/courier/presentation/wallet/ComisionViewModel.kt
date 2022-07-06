@@ -14,13 +14,23 @@ class ComisionViewModel : ViewModel() {
     val transactionAmount = MutableLiveData<Double>(0.0)
     val walletValue = MutableLiveData<Double>(0.0)
     val commisionValue = MutableLiveData<Double>(0.0)
+    val minAmount = MutableLiveData<Double>(0.0)
+    val maxAmount = MutableLiveData<Double>(0.0)
 
     val commisionFlow = combine(
-            walletValue.asFlow(),
-            transactionAmount.asFlow(),
-            commisionValue.asFlow()
-    ) { wallet, transaction, comission ->
-        CommisionModel(walletValue = wallet, transactionValue = transaction, commision = comission)
+        walletValue.asFlow(),
+        transactionAmount.asFlow(),
+        commisionValue.asFlow(),
+        minAmount.asFlow(),
+        maxAmount.asFlow(),
+    ) { wallet, transaction, comission, min, max ->
+        CommisionModel(
+            walletValue = wallet,
+            transactionValue = transaction,
+            commision = comission,
+            minTransaction = min,
+            maxTransaction = max
+        )
     }.flatMapLatest { comisionModel ->
         flow {
             emit(comisionModel)

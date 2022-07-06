@@ -13,6 +13,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentConfirmTransactionBinding
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.entity.BankAccountModel
 import com.mnasat.nashmi.courier.domain.models.requests.UserClaimRequest
+import com.mnasat.nashmi.courier.domain.models.responses.ClaimResponse
 import com.mnasat.nashmi.courier.presentation.dialog.CLAIM_FAILED
 import com.mnasat.nashmi.courier.presentation.dialog.CLAIM_SUCCESS
 import com.mnasat.nashmi.courier.presentation.dialog.ClaimResponseDialog
@@ -34,6 +35,8 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 class ConfirmTransactionFragment :
     BackToolbarFragment<FragmentConfirmTransactionBinding>() {
     private var isClicked = false
+    val viewModel by viewModel<CourierWalletViewModel>()
+    var claimResponse: ClaimResponse? = null
 
     lateinit var request: UserClaimRequest
     private var walletValue: Double = 0.0
@@ -94,10 +97,19 @@ class ConfirmTransactionFragment :
         })
     }
 
+    fun getWithdrawSettings() {
+        viewModel.getAvailableClaims().observe(viewLifecycleOwner) {
+            claimResponse = it.response.firstOrNull { it.name == getString(R.string.NCB) }
+            binding.etAmount.hint = String.format(
+                getString(R.string.max_transaction_value),
+                claimResponse?.getMinTransaction(),
+                claimResponse?.getMaxTransaction(),
+            )
+        }
+    }
+
     private fun navigateToWallet() {
-        (activity as WalletActivity).navController.popBackStack()
-        (activity as WalletActivity).navController.popBackStack()
-        // (activity as WalletActivity).navController.navigate(R.id.courierWalletFragment)
+        (activity as WalletActivity).navController.popBackStack(R.id.courierWalletFragment, false)
     }
 
     @SuppressLint("NewApi")
@@ -171,22 +183,29 @@ class ConfirmTransactionFragment :
                 context?.getString(R.string.please_insert_the_amount_to_be_transferred)
             return false
         }
+
+        if (binding.etAmount.text.toString()
+                .toFloat() !in claimResponse?.getMinTransaction()!!..claimResponse?.getMaxTransaction()!!
+        ) {
+            binding.etAmount.error = String.format(
+                getString(R.string.max_transaction_value),
+                claimResponse?.getMinTransaction(),
+                claimResponse?.getMaxTransaction(),
+            )
+            return false
+        }
         if (Integer.parseInt(binding.etAmount.text.toString()) == 0) {
             binding.etAmount.error =
                 context?.getString(R.string.please_insert_the_amount_to_be_transferred)
             return false
         }
-        if (Integer.parseInt(etAmount.text.toString()) > 2000) {
-            context?.let { doToast(it, getString(R.string.max_value_for_transaction)) }
-            return false
-        }
+
         if (Integer.parseInt(etAmount.text.toString()) > walletValue) {
             context?.let { doToast(it, getString(R.string.not_enough_balance)) }
             binding.etAmount.error =
                 context?.getString(R.string.amount_cannot_be_greater_than) + " " + walletValue
             return false
         }
-
 
         if (chosenBank == null) {
             context?.let { doToast(it, "Error choosing bank, please try again!") }
@@ -205,7 +224,7 @@ class ConfirmTransactionFragment :
 
     private fun getPassedArgs() {
         chosenBank = try {
-            arguments?.getParcelable<BankAccountModel>("chosenBank")
+            arguments?.getParcelable("chosenBank")
         } catch (e: Exception) {
             BankAccountModel()
         }
@@ -223,6 +242,7 @@ class ConfirmTransactionFragment :
     override fun initUI(savedInstanceState: Bundle?) {
         getPassedArgs()
         observeClaimResponse()
+        getWithdrawSettings()
     }
 
 }

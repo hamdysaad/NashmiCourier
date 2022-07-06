@@ -186,25 +186,32 @@
                 android:visibility="gone"
                 tools:visibility="visible">
 
-                <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/side_wallet"
+                <androidx.appcompat.widget.LinearLayoutCompat
+                    android:id="@+id/wallet_container"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:src="@drawable/menu_wallet"
+                    android:orientation="horizontal"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/side_wallet"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:src="@drawable/menu_wallet" />
 
 
-                <TextView
-                    android:id="@+id/tv_side_wallet"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="30dp"
-                    android:textStyle="bold"
-                    android:text="@string/wallet"
-                    app:layout_constraintStart_toEndOf="@id/side_wallet"
-                    app:layout_constraintTop_toTopOf="parent"
-                    tools:text="@string/wallet" />
+                    <TextView
+                        android:id="@+id/tv_side_wallet"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingStart="30dp"
+                        android:text="@string/wallet"
+                        android:textStyle="bold"
+                        app:layout_constraintStart_toEndOf="@id/side_wallet"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:text="@string/wallet" />
+                </androidx.appcompat.widget.LinearLayoutCompat>
 
                 <androidx.appcompat.widget.AppCompatImageView
                     android:id="@+id/side_bank_acc"
@@ -213,7 +220,7 @@
                     android:layout_marginTop="20dp"
                     android:src="@drawable/menu_bank"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/side_wallet" />
+                    app:layout_constraintTop_toBottomOf="@+id/wallet_container" />
 
                 <TextView
                     android:id="@+id/tv_side_bankAcc"
@@ -224,7 +231,7 @@
                     android:text="@string/bank_account"
                     android:textStyle="bold"
                     app:layout_constraintStart_toEndOf="@+id/side_bank_acc"
-                    app:layout_constraintTop_toBottomOf="@+id/tv_side_wallet" />
+                    app:layout_constraintTop_toBottomOf="@+id/wallet_container" />
 
                 <ImageView
                     android:id="@+id/bank_tutorial"
@@ -266,6 +273,7 @@
                     app:layout_constraintStart_toEndOf="@+id/bank_tutorial"
                     app:layout_constraintTop_toBottomOf="@+id/tv_bank_tutorial" />
 
+
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -293,6 +301,7 @@
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toEndOf="@+id/iv_pouch"
                     app:layout_constraintTop_toTopOf="parent" />
+
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
