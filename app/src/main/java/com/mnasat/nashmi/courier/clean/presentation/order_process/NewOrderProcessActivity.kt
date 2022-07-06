@@ -194,14 +194,14 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                 addMarkersAndAnimate(it)
             }
 
-            binding?.activity = this@NewOrderProcessActivity
-            binding?.viewModel = orderProcessViewModel
-            binding?.includeFinalActivityLayout?.includeOrderUserInfo?.onChatClickListener =
+            binding.activity = this@NewOrderProcessActivity
+            binding.viewModel = orderProcessViewModel
+            binding.includeFinalActivityLayout.includeOrderUserInfo.onChatClickListener =
                 View.OnClickListener { navigateToChat() }
-            binding?.includeFinalActivityLayout?.includeOrderUserInfo?.onCallClickListener =
+            binding.includeFinalActivityLayout.includeOrderUserInfo.onCallClickListener =
                 View.OnClickListener { callUser() }
 
-            binding?.includeFinalActivityLayout?.orderPaymentInfoContainer?.apply {
+            binding.includeFinalActivityLayout.orderPaymentInfoContainer.apply {
                 orderProcessViewModel.getOrderPaymentInfo().controlVisibilityContainers(
                     cash_from_user_container_2, cash_to_store_container_2,
                     estimated_cost_container_2
@@ -210,7 +210,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         }
 
         orderProcessViewModel.unreadMessagesCount.observe(this) {
-            binding?.includeFinalActivityLayout?.includeOrderUserInfo?.tvNumberOfMessagesChatOrderProcess?.apply {
+            binding.includeFinalActivityLayout.includeOrderUserInfo.tvNumberOfMessagesChatOrderProcess.apply {
                 isVisible = it != 0
                 text = if (it == 0) null else it.toString()
             }
@@ -435,7 +435,9 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                 OrderStatus.DELIVERING -> {
 
                     if (orderModel?.clientShouldPay() == true) {
-                        DialogHandler.showClientPayDialog(this@NewOrderProcessActivity)
+                        DialogHandler.showClientPayDialog(this@NewOrderProcessActivity){
+                            orderProcessViewModel.askUserToPay(orderModel)
+                        }
                         return@canClick
                     }
 

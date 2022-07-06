@@ -35,7 +35,8 @@ class NewOrderProcessViewModel(
     private val showUserConfirmedModeUseCase: ShowUserConfirmedModeUseCase,
     private val socket: CourierSocket,
     private val socketErrorListenerUseCase: SocketErrorListenerUseCase,
-    private val getUnreadMessagesUseCase: GetUnreadMessagesUseCase
+    private val getUnreadMessagesUseCase: GetUnreadMessagesUseCase,
+    private val askUserToPayOrderUseCase: AskUserToPayOrderUseCase,
 ) : ViewModel() {
 
 
@@ -447,6 +448,13 @@ class NewOrderProcessViewModel(
     fun increaseUnreadMessagesCount() {
         viewModelScope.launch {
             _unreadMessagesCount.value = (_unreadMessagesCount.value ?: 0) + 1
+        }
+    }
+
+    fun askUserToPay(orderModel: OrderModel?) {
+        orderModel ?: return
+        viewModelScope.launch(Dispatchers.IO) {
+            orderModel.id?.let { askUserToPayOrderUseCase.invoke(it) }
         }
     }
 

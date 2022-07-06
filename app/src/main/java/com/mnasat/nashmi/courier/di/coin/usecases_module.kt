@@ -26,6 +26,7 @@ import org.koin.dsl.module
 
 val useCasesModule = module {
 
+    factory { AskUserToPayOrderUseCase(get()) }
     factory { GetOrderDetails(get()) }
     factory { UpdateProfileDocuments(get<CourierProfileDataRepository>()) }
     factory { GetCourierRewardsUseCase(get<FinanceDataRepository>()) }
