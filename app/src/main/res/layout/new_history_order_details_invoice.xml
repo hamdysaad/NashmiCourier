@@ -81,7 +81,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:gravity="end"
-                    android:text="@{orderDetails.orderPriceStr(context)}"
+                    android:text="@{orderDetails.cashToStoreStr(context)}"
                     android:textColor="@color/medium_jungle_green_2"
                     android:textSize="14sp"
                     tools:text="@string/delivery_fee" />

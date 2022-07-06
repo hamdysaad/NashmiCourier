@@ -61,7 +61,7 @@ data class UserUiState(
 data class InvoiceUiState(
     val invoiceImage: String? = null,
     val cashFromCustomerUi: Float = 0f,
-    val orderPrice: Float = 0f,
+    val cashToStoreUi: Float = 0f,
     val deliveryFees: Float = 0f,
     val tips: Float = 0f,
     val estimatingOrderPrice: Int? = null,
@@ -70,16 +70,18 @@ data class InvoiceUiState(
     val walletLabel: String = "",
     var walletAction: Float? = 0.0f
 ) {
-    fun orderPriceStr(context: Context) =
-        orderPrice.toString().plus(context.getString(R.string.sar))
+    fun cashToStoreStr(context: Context) = if (cashToStoreUi != 0.0f)
+        cashToStoreUi.toString().plus(context.getString(R.string.sar))
+    else context.getString(R.string.nothing)
 
     fun deliveryFeesStr(context: Context) =
         deliveryFees.toString().plus(" ").plus(context.getString(R.string.sar))
 
     fun tipsStr(context: Context) = tips.toString().plus(" ").plus(context.getString(R.string.sar))
 
-    fun cashFromCustomerStr(context: Context) =
+    fun cashFromCustomerStr(context: Context) = if (cashFromCustomerUi != 0.0f)
         cashFromCustomerUi.toString().plus(" ").plus(context.getString(R.string.sar))
+    else context.getString(R.string.nothing)
 
     fun walletStr(context: Context) =
         wallet.toString().plus(" ").plus(context.getString(R.string.sar))

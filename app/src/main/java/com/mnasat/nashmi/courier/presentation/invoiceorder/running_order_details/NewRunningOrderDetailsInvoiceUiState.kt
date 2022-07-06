@@ -21,7 +21,7 @@ data class NewRunningOrderDetailsInvoiceUiState(var order: Order?) {
     private var profit: String? = order?.driverProfit.toString()
     private var cashToStoreRes: Int? = null
     private var cashFromCustomerRes: Int? = null
-    private var estimatingOrderPrice: Int? = order?.estimatingOrderPrice
+    private var estimatingOrdercashToStore: Int? = order?.estimatingOrderPrice
 
     init {
         when (orderType) {
@@ -53,7 +53,7 @@ data class NewRunningOrderDetailsInvoiceUiState(var order: Order?) {
             context.getString(
                 it
             )
-        } ?: getOrderPriceRange(context)
+        } ?: getOrdercashToStoreRange(context)
 
     fun getCashFromCustomer(context: Context) =
         cashFromCustomer?.plus(" ${context.getString(R.string.sar)}") ?: cashFromCustomerRes?.let {
@@ -82,8 +82,8 @@ data class NewRunningOrderDetailsInvoiceUiState(var order: Order?) {
     fun getProfit(context: Context) = profit?.plus(" ${context.getString(R.string.sar)}")
         ?: "0.0 ${context.getString(R.string.sar)}"
 
-    private fun getOrderPriceRange(context: Context): String {
-        return when (estimatingOrderPrice) {
+    private fun getOrdercashToStoreRange(context: Context): String {
+        return when (estimatingOrdercashToStore) {
             PriceRanges.RangeA -> context.getString(R.string.less_than_100_sar)
             PriceRanges.RangeB -> context.getString(R.string._100_200_sar)
             PriceRanges.RangeC -> context.getString(R.string._200_400_sar)

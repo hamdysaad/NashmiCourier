@@ -41,6 +41,7 @@ class Order(
     var pickupLocation: DropOffLocation? = DropOffLocation(),
     var pickupLocationDetails: String? = "",
     var price: Double? = 0.0,
+    var cashToStore: Double? = 0.0,
     var promoCode: String? = "",
     var promoCodeId: String? = "",
     var promoDiscount: Double? = 0.0,

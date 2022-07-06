@@ -91,6 +91,7 @@ data class HistoryOrderDetails(
         val cashbackVoucherValue: Double,
         val totalDiscount: Double,
         val cashFromCustomer: Double,
+        val cashToStore: Double,
 
         val estimatingOrderPrice: Int? = null
     )
