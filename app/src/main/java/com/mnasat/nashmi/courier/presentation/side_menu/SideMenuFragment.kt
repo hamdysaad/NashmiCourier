@@ -324,7 +324,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
                 collapseSupport()
         }
 
-        binding.flFrag.tvSideWallet.setOnClickListener {
+        binding.flFrag.walletContainer.setOnClickListener {
             WalletActivity.startActivity(requireContext())
             //findNavController().navigate(R.id.walletFragment)
         }
