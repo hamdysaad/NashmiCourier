@@ -95,9 +95,7 @@ class ConfirmTransactionFragment :
     }
 
     private fun navigateToWallet() {
-        (activity as WalletActivity).navController.popBackStack()
-        (activity as WalletActivity).navController.popBackStack()
-        // (activity as WalletActivity).navController.navigate(R.id.courierWalletFragment)
+        (activity as WalletActivity).navController.popBackStack(R.id.courierWalletFragment,false)
     }
 
     @SuppressLint("NewApi")
