@@ -114,7 +114,9 @@ class OrderPanelViewModel(
 
 
     fun getOrderQueue(latLng: ShgardiLatLng?, filter: Int = OrdersFilter.NEARBY) {
-        orderQueueReqLD.value = OrderQueueRequest(latLng, filter)
+        if (driverStatus.value.driverStatus?.canFetchOrdered() == true) {
+            orderQueueReqLD.value = OrderQueueRequest(latLng, filter)
+        }
     }
 
     fun getCurrentLocation() = orderQueueReqLD.value?.shgardiLatLng
