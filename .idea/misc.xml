@@ -92,6 +92,7 @@
         <entry key="..\:/android_projects/Sdk/caches/transforms-3/06c50abeea7ea6e7470cd2288a56cebc/transformed/jetified-ShgardiBase-v57.36/res/layout/courier_fragment_wallet.xml" value="0.20625" />
         <entry key="app/src/main/res/drawable/arrow_down_2.xml" value="0.1535" />
         <entry key="app/src/main/res/drawable/bg_border_rounded.xml" value="0.1535" />
+        <entry key="app/src/main/res/drawable/bg_btn_statues.xml" value="0.2945" />
         <entry key="app/src/main/res/drawable/bg_isabelline_orange_10.xml" value="0.1845" />
         <entry key="app/src/main/res/drawable/bg_manatee_10.xml" value="0.1535" />
         <entry key="app/src/main/res/drawable/bg_outrageous_orange_10.xml" value="1.23125" />
@@ -198,7 +199,7 @@
         <entry key="app/src/main/res/layout/fragment_running_orders.xml" value="0.2574074074074074" />
         <entry key="app/src/main/res/layout/fragment_select_account.xml" value="0.17136752136752137" />
         <entry key="app/src/main/res/layout/fragment_side_menu.xml" value="0.33" />
-        <entry key="app/src/main/res/layout/fragment_stc_transfer.xml" value="0.2816239316239316" />
+        <entry key="app/src/main/res/layout/fragment_stc_transfer.xml" value="0.5" />
         <entry key="app/src/main/res/layout/fragment_wallet.xml" value="0.2816239316239316" />
         <entry key="app/src/main/res/layout/item_bank_accounts.xml" value="0.33" />
         <entry key="app/src/main/res/layout/item_final_regions.xml" value="0.18846153846153846" />

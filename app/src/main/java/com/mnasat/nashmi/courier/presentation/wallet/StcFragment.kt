@@ -105,6 +105,11 @@ class StcFragment : BackToolbarFragment<FragmentStcTransferBinding>() {
             ClickUtills.canClick {
                 if (validate()) {
                     activity?.let {
+                        request = UserClaimRequest(
+                            amount = binding.etAmountStc.text.toString().toDoubleOrNull(),
+                            claimType = ClaimType.STCPay.value,
+                            mobileNumber = binding.countryUiState?.countryCode.plus(binding.etConfirmPhoneNumberStc.text.toString())
+                        )
                         binding.btnTransferStc.isEnabled = false
                         NewStcConfirmationDialog(requireActivity()).showDialog(
                             binding.etConfirmPhoneNumberStc.text.toString(),
@@ -273,12 +278,6 @@ class StcFragment : BackToolbarFragment<FragmentStcTransferBinding>() {
             return false
         }
 
-
-        request = UserClaimRequest(
-            amount = binding.etAmountStc.text.toString().toDoubleOrNull(),
-            claimType = ClaimType.STCPay.value,
-            mobileNumber = binding.etConfirmPhoneNumberStc.text.toString()
-        )
         return true
 
 
@@ -307,7 +306,7 @@ class StcFragment : BackToolbarFragment<FragmentStcTransferBinding>() {
 
     override fun initUI(savedInstanceState: Bundle?) {
         binding.countryUiState = CountryUiState.createKSAObject()
-        Log.e("initUI", "initUI: "+binding.countryUiState?.countryCode)
+        Log.e("initUI", "initUI: " + binding.countryUiState?.countryCode)
         getStc()
 
         initView()
