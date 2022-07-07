@@ -260,8 +260,16 @@ class StcFragment : BackToolbarFragment<FragmentStcTransferBinding>() {
                     getString(R.string.please_insert_the_amount_to_be_transferred)
                 return false
             }
-            if ((etAmountStc.text?.toString()?.toDoubleOrNull() ?: 0.0) > 2000) {
-                doToast(requireContext(), getString(R.string.max_value_for_transaction))
+            if ((etAmountStc.text?.toString()?.toDoubleOrNull()
+                    ?: 0.0) !in commisionModel?.minTransaction!!..commisionModel?.maxTransaction!!
+            ) {
+                doToast(requireContext(),
+                    String.format(
+                        getString(R.string.max_transaction_value),
+                        commisionModel?.minTransaction?.toString().orEmpty(),
+                        commisionModel?.maxTransaction?.toString().orEmpty()
+                    )
+                )
                 return false
             }
             if ((etAmountStc.text?.toString()?.toDoubleOrNull() ?: 0.0) > walletValue) {
@@ -280,7 +288,7 @@ class StcFragment : BackToolbarFragment<FragmentStcTransferBinding>() {
     }
 
     private fun navigateToWallet() {
-        (activity as WalletActivity).navController.popBackStack(R.id.courierWalletFragment,false)
+        (activity as WalletActivity).navController.popBackStack(R.id.courierWalletFragment, false)
     }
 
 
