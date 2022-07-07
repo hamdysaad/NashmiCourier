@@ -15,6 +15,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_10sdp"
         android:layout_marginEnd="@dimen/_10sdp"
+        android:onClick="@{()-> uiState.selectPrimaryAccount()}"
         android:background="@drawable/bank_item_account_bg"
         app:cardCornerRadius="@dimen/_6sdp"
         app:cardElevation="@dimen/_2sdp"
@@ -31,7 +32,6 @@
                 android:layout_marginStart="@dimen/_8sdp"
                 android:buttonTint="@color/colorPrimary"
                 android:checked="@{uiState.item.primary}"
-                android:onClick="@{()-> uiState.selectPrimaryAccount()}"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
