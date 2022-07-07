@@ -94,6 +94,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
     private fun observeDriverConnectionStatus() {
 
         binding.toggleSwitch.setSafeClickListener {
+            showDialogLoading()
             changeDriverConnectionStatus()
         }
 
@@ -111,8 +112,11 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
                     .distinctUntilChanged()
                     .collectLatest {
                         if (it)
-                            showDialogLoading()
-                        else hideDialogLoading()
+                            showSwipeToRefresh()
+                        else {
+                            hideSwipeToRefresh()
+                            hideDialogLoading()
+                        }
                     }
             }
         }

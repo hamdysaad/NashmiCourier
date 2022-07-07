@@ -145,7 +145,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         navController = Navigation.findNavController(this, R.id.my_nav_host_fragment)
         loadInitialAPI()
         checkIfUserActivated()
-        matchDriverConnectionStatusWithServer()
         //intercom
         changeLangIntercom()
 
@@ -253,6 +252,9 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
     override fun onStart() {
         super.onStart()
+
+        matchDriverConnectionStatusWithServer()
+
         refreshCurrentOrders()
 
         registerReceiver(
@@ -857,6 +859,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             fetchOrderQueue(filter)
         }
     }
+
     private val showDialogRatingBroadcast = object : BroadcastReceiver() {
         override fun onReceive(p0: Context?, p1: Intent?) {
             Timber.e("onReceive ${p1?.getIntExtra(EXTRA_ORDER_FILTER, OrdersFilter.NEARBY)}")

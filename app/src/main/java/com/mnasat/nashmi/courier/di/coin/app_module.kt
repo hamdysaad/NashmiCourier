@@ -53,7 +53,7 @@ fun getCourierAppModule(appBase: AppBase): Module {
         single { MyCustomNotificationHandler() }
 
         //EventLiveDataSingle
-        single { EventLiveDataSingle.getInstance(get()) }
+        single { EventLiveDataSingle.getInstance() }
 
         single {
             UpdateDriverLocationSingle(

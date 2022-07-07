@@ -13,7 +13,6 @@ import android.os.Build
 import android.os.Parcelable
 import androidx.core.app.NotificationCompat
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
-import androidx.navigation.NavDeepLinkBuilder
 import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.getNotificationType
@@ -31,6 +30,7 @@ import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSound
 import com.mnasat.nashmi.courier.presentation.authentication.suspension.CourierSuspensionActivity
+import com.mnasat.nashmi.courier.presentation.base.EventLiveDataSingle
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.FloatingButtonObserver
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
@@ -56,6 +56,8 @@ class MyCustomNotificationHandler() : KoinComponent {
     private val courierSignalRService: CourierSocket by inject()
     private val logoutUtils by inject<CourierLogoutManger>()
     private val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
+
+    private val appLifeCycleEvents by inject<EventLiveDataSingle>()
 
 
     fun handleNotification(
@@ -246,26 +248,29 @@ class MyCustomNotificationHandler() : KoinComponent {
                         profilePref.setUserInfo(profilePref.getUserInfo().apply {
                             this.isSuspended = suspended
                         })
-                        if (auth.isLoggedIn()) {
-                            if (suspended) {
-                                val objStr = remoteMessage.data["Suspend"]
-                                val suspend = Gson().fromJson(objStr, Suspend::class.java)
-                                if (suspend.isTempSuspenden) {
-                                    MainActivity.start(
-                                        context = context,
-                                        showTempSuspendDialog = true,
-                                        tempSuspensionObject = suspend
-                                    )
+
+                        if (appLifeCycleEvents.isForeGround)
+                            if (auth.isLoggedIn()) {
+                                if (suspended) {
+                                    val objStr = remoteMessage.data["Suspend"]
+                                    val suspend = Gson().fromJson(objStr, Suspend::class.java)
+                                    if (suspend.isTempSuspenden) {
+                                        MainActivity.start(
+                                            context = context,
+                                            showTempSuspendDialog = true,
+                                            tempSuspensionObject = suspend
+                                        )
+                                    } else {
+                                        CourierSuspensionActivity.start(
+                                            context = context,
+                                            loggedIn = true
+                                        )
+                                    }
                                 } else {
-                                    CourierSuspensionActivity.start(
-                                        context = context,
-                                        loggedIn = true
-                                    )
+                                    MainActivity.start(context, showUnsuspendedDialog = true)
                                 }
-                            } else {
-                                MainActivity.start(context, showUnsuspendedDialog = true)
                             }
-                        }
+
                     }
                 }
             } catch (e: Exception) {
