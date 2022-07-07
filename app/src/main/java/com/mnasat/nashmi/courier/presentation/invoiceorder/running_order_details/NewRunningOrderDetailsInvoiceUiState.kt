@@ -12,7 +12,7 @@ data class NewRunningOrderDetailsInvoiceUiState(var order: Order?) {
     private val isCash: Boolean? = order?.isCash()
     private var deliveryFee: String? = order?.deliveryFee.toString()
     private var cashToStore: String? =
-        if (order?.price?.toInt() != -1 && order?.price != 0.0) order?.price.toString() else null
+        if (order?.cashToStore?.toInt() != -1 && order?.cashToStore != 0.0) order?.cashToStore.toString() else null
 
     private var cashFromCustomer: String? = null
 

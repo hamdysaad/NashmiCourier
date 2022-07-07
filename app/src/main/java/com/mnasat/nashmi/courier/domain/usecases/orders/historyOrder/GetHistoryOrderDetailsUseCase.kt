@@ -63,7 +63,7 @@ class GetHistoryOrderDetailsUseCase(
                                 )
                             },
                             cashFromCustomerUi = cashFromCustomer.roundDecimal().toFloat(),
-                            cashToStoreUi = (if (price < 0.0) 0.0 else price).roundDecimal().toFloat(),
+                            cashToStoreUi = (if (cashToStore < 0.0) 0.0 else cashToStore).roundDecimal().toFloat(),
                             deliveryFees = deliveryFee.roundDecimal().toFloat(),
                             tips = extraFee.roundDecimal().toFloat(),
                             estimatingOrderPrice = estimatingOrderPrice,

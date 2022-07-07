@@ -36,6 +36,7 @@
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/activity_verify_guaranteed.xml" value="0.15" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/courier_activity_main.xml" value="0.2421875" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/dialog_shift_info.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/fragment_accept_order.xml" value="0.19880290722530997" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/fragment_complete_profile.xml" value="0.2421875" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/fragment_courier_photo_view.xml" value="0.1" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/fragment_heat_map.xml" value="0.2421875" />
@@ -53,6 +54,8 @@
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/layout_wallet_transaction_history.xml" value="0.2421875" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/location_text_container.xml" value="0.264" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/main_reward_item.xml" value="0.2421875" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/new_history_order_details_invoice.xml" value="0.4" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/new_running_order_details_invoice.xml" value="0.4" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/shift_details_header.xml" value="0.2421875" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/shift_hours_container.xml" value="0.3460207612456747" />
         <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/shift_time_from_container.xml" value="0.4" />
