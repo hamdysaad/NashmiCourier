@@ -43,12 +43,16 @@ class WalletActivity : AbstractWalletActivity() {
         get() = intent.getIntExtra(USER_TYPE, UserType.DRIVER)
 
     override fun openWithdraw() {
-        showBottomDialogWithdraw()
+        if (numberOfOrders <= 0)
+            showBottomDialogWithdraw()
+        else
+            showErrorMsgDialog(getString(R.string.you_cant_do_that))
     }
 
     override fun initUI(savedInstanceState: Bundle?) {
         super.initUI(savedInstanceState)
-        val navHostFragment = supportFragmentManager.findFragmentById(R.id.wallet_host_container) as NavHostFragment
+        val navHostFragment =
+            supportFragmentManager.findFragmentById(R.id.wallet_host_container) as NavHostFragment
         navController = navHostFragment.navController
         getRunningOrders()
         observeRunningOrders()
@@ -56,6 +60,7 @@ class WalletActivity : AbstractWalletActivity() {
 
 
     private fun showBottomDialogWithdraw() {
+
         availableServicesDialog = AvailableServicesDialog(this)
         if (availableServicesDialog?.dialog?.isShowing == true) return
 
