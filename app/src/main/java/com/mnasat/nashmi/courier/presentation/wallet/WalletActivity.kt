@@ -3,14 +3,11 @@ package com.mnasat.nashmi.courier.presentation.wallet
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import androidx.lifecycle.Observer
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.utils.ToastUtils
 import base.shgardi.basestructure.wallet.AbstractWalletActivity
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.ClaimResponse
@@ -46,12 +43,16 @@ class WalletActivity : AbstractWalletActivity() {
         get() = intent.getIntExtra(USER_TYPE, UserType.DRIVER)
 
     override fun openWithdraw() {
-        showBottomDialogWithdraw()
+        if (numberOfOrders <= 0)
+            showBottomDialogWithdraw()
+        else
+            showErrorMsgDialog(getString(R.string.you_cant_do_that))
     }
 
     override fun initUI(savedInstanceState: Bundle?) {
         super.initUI(savedInstanceState)
-        val navHostFragment = supportFragmentManager.findFragmentById(R.id.wallet_host_container) as NavHostFragment
+        val navHostFragment =
+            supportFragmentManager.findFragmentById(R.id.wallet_host_container) as NavHostFragment
         navController = navHostFragment.navController
         getRunningOrders()
         observeRunningOrders()
@@ -59,6 +60,7 @@ class WalletActivity : AbstractWalletActivity() {
 
 
     private fun showBottomDialogWithdraw() {
+
         availableServicesDialog = AvailableServicesDialog(this)
         if (availableServicesDialog?.dialog?.isShowing == true) return
 

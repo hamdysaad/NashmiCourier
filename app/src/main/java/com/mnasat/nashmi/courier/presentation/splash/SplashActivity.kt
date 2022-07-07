@@ -23,6 +23,7 @@ import com.mnasat.nashmi.courier.domain.CourierLogoutManger
 import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.CourierLoginAndSignupActivity
 import com.mnasat.nashmi.courier.presentation.authentication.suspension.CourierSuspensionActivity
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
+import com.mnasat.nashmi.courier.presentation.utiles.Suspend
 import com.mnasat.nashmi.courier.presentation.utiles.isInternetConnected
 import com.mnasat.nashmi.courier.presentation.utiles.orderId
 import dagger.hilt.android.AndroidEntryPoint
@@ -157,13 +158,21 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     }
 
     private fun openSuspendActivity(reason: String, isTemp: Boolean, time: Long) {
-        CourierSuspensionActivity.start(
-            context = this,
-            reason = reason,
-            isTemp = isTemp,
-            time = time,
-            loggedIn = true
-        )
+        if (isTemp) {
+            MainActivity.start(
+                context = this,
+                showTempSuspendDialog = true,
+                tempSuspensionObject = Suspend(
+                    isTempSuspenden = true,
+                    suspendedTill = time,
+                    reason = reason
+                )
+            )
+        } else
+            CourierSuspensionActivity.start(
+                context = this,
+                loggedIn = true
+            )
         finish()
     }
 

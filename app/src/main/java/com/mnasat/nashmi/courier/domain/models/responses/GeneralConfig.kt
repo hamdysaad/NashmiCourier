@@ -8,6 +8,9 @@ import kotlin.math.absoluteValue
 
 class GeneralConfig {
 
+    val videoTutorial: Boolean = true
+    val videoTutorialLink: String? = null
+
     @SerializedName(
         alternate = ["CourierBalanceLimitToAcceptOrder"],
         value = "courierBalanceLimitToAcceptOrder"
@@ -69,7 +72,10 @@ class GeneralConfig {
 //    @SerializedName(alternate = ["ShowDonationSection"], value = "showDonationSection")
 //    var showDonationSection: Boolean? = false
 
-    @SerializedName(alternate = ["ShowDonationSectionForCourier"], value = "showDonationSectionForCourier")
+    @SerializedName(
+        alternate = ["ShowDonationSectionForCourier"],
+        value = "showDonationSectionForCourier"
+    )
     var showDonationSectionForCourier: Boolean? = false
 
     @SerializedName(alternate = ["editDocuments"], value = "EditDocuments")
@@ -89,9 +95,13 @@ class GeneralConfig {
     var pouchVideoUrl: String? = null
     var applyPouchUrlForm: String? = null
     var applyPouchUrlFormAr: String? = null
+    var mcitcShowMenuItem: Boolean? = false
 
     @SerializedName(alternate = ["orderCancellation"], value = "OrderCancellation")
     var orderCancellation: Boolean? = true
+
+    @SerializedName(alternate = ["CanAcceptOnlineWithNegativeBalance"], value = "canAcceptOnlineWithNegativeBalance")
+    var canAcceptOnlineWithNegativeBalance: Boolean? = true
 
     val slogan: String?
         get() = (Gson().fromJson(
@@ -105,6 +115,9 @@ class GeneralConfig {
 
     fun getCourierBalanceLimitToAcceptOrder(): Float {
         return courierBalanceLimitToAcceptOrder?.toFloat() ?: 0f
+    }
+    fun getCanAcceptOnlineWithNegativeBalance(): Boolean {
+        return canAcceptOnlineWithNegativeBalance ?:  true
     }
 
     companion object {

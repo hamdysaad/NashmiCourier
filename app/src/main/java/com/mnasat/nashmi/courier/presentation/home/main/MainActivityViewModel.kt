@@ -108,6 +108,7 @@ class MainActivityViewModel @Inject constructor(
         super.onCleared()
         myJob?.cancel()
 
+        socketConnectionUseCase.disConnect()
         courierSignalRService.stopSocket()
     }
 

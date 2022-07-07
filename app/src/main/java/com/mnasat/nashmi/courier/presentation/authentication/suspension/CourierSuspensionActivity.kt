@@ -52,9 +52,6 @@ class CourierSuspensionActivity : TempSuspendedActivity() {
     companion object {
         fun start(
             context: Context,
-            reason: String,
-            isTemp: Boolean,
-            time: Long,
             loggedIn: Boolean
         ) {
             val intent = Intent(context, CourierSuspensionActivity::class.java)
@@ -63,9 +60,7 @@ class CourierSuspensionActivity : TempSuspendedActivity() {
                         or Intent.FLAG_ACTIVITY_CLEAR_TOP
                         or Intent.FLAG_ACTIVITY_CLEAR_TASK
             )
-            intent.putExtra(SUSPENDED_REASON, reason)
-            intent.putExtra(IS_TEMP_SUSPENDED, isTemp)
-            intent.putExtra(SUSPENDED_TIME, time)
+            intent.putExtra(IS_TEMP_SUSPENDED, false)
             intent.putExtra(IS_LOGGED_IN, loggedIn)
             context.startActivity(intent)
         }

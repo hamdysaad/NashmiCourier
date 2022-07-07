@@ -5,7 +5,10 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.core.view.isVisible
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
@@ -18,6 +21,7 @@ import base.shgardi.basestructure.intercom.startIntercom
 import base.shgardi.basestructure.presentation.reviews.UserReviewsActivity
 import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
+import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.databinding.FragmentSideMenuBinding
 import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
@@ -36,6 +40,10 @@ import com.mnasat.nashmi.courier.presentation.side_menu.donation.DonationBarFrag
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.wallet.WalletActivity
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -61,6 +69,9 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
     //premium shifts
     private val premiumProgramVM: PremiumProgramVM by viewModel()
 
+    //citc
+    private val sideMenuViewModel by inject<SideMenuViewModel>()
+
     override val layoutRes: Int
         get() = R.layout.fragment_side_menu
 
@@ -79,7 +90,56 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         addObservers()
         setReviewsConfigurations()
         initDonationVisibility()
+        observeUi()
+        getCitcStatus()
     }
+
+    private fun getCitcStatus() {
+        if (GeneralConfig.instance?.mcitcShowMenuItem == true) {
+            sideMenuViewModel.getMCITCDriverStatus{
+                if (it.isShownRegisterLink) {
+                    binding.flFrag.clCitc.visibility = View.VISIBLE
+                    binding.flFrag.clCitc.setOnClickListener {
+                        openWebViewActivity(
+                            PERMIT_SHGARDI_APP,
+                            getString(R.string.citc),
+                            requireActivity()
+                        )
+                    }
+                }
+                else{
+                    binding.flFrag.clCitc.visibility = View.GONE
+                }
+            }
+        }else {
+            binding.flFrag.clCitc.visibility = View.GONE
+        }
+    }
+
+    private fun observeUi() {
+        // loading state
+        viewLifecycleOwner.lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                sideMenuViewModel.state.map { it.isLoading }
+                    .distinctUntilChanged().collectLatest {
+                        if (it) showDialogLoading()
+                        else hideDialogLoading()
+                    }
+            }
+        }
+        //error state
+        viewLifecycleOwner.lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                sideMenuViewModel.state.collectLatest {
+                    if (it.isError) {
+                        it.errorMessage?.let { msg -> toast(msg) }
+                            ?: toast(getString(it.errorResId))
+                    }
+                }
+            }
+        }
+    }
+
 
     private fun initDonationVisibility() {
         homeViewModel.getGeneralConfigLiveData.observe(this, Observer {
@@ -96,20 +156,6 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
     }
 
     private fun setReviewsConfigurations() {
-        /* viewLifecycleOwner.lifecycleScope.launchWhenResumed {
-             val result = profileViewModel.getUserRateUiState()
-
-             if (result.status == Status.SUCCESS && result.data != null) {
-                 binding.flFrag.clReviews.isVisible = true
-                 binding.flFrag.clReviews.setOnClickListener {
-                     UserReviewsActivity.start(requireContext())
-                 }
-             } else {
-                 //No error handling needed here
-                 binding.flFrag.clReviews.isVisible = false
-             }
-         }*/
-
         binding.flFrag.clReviews.setOnClickListener {
             UserReviewsActivity.start(requireContext(), UserType.DRIVER)
         }
@@ -123,41 +169,12 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         }
     }
 
-
-    private fun initIntercom(user: User?) {
-        user ?: return
-        logoutFromIntercom()
-        base.shgardi.basestructure.intercom.registerIntercomUser("${USER_TYPE}_${user?.phoneNumber}_2")
-        base.shgardi.basestructure.intercom.initIntercomUserData(
-            userId = user.id.orEmpty(),
-            name = user.name,
-            email = user.email,
-            phoneNumber = user.phoneNumber,
-            orderId = "",
-            userType = USER_TYPE
-        )
-
-        context?.let {
-            FCMManager.prepareFCMToken(it) {
-                activity?.application?.let { it1 ->
-                    sendTokenToServer(
-                        it1, if (it.contains("fcmTokenProvider"))
-                            it.removeSuffix("/fcmTokenProvider_2")
-                        else it
-                    )
-                }
-            }
-        }
-
-    }
-
     private fun initProfile() {
         profileViewModel.profileDataLiveData.observe(viewLifecycleOwner) {
             when (it.status) {
                 Status.LOADING -> {
                 }
                 Status.SUCCESS -> {
-                    initIntercom(it.data)
                     courierInfo(it.data)
                 }
                 else -> {
@@ -272,6 +289,8 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
                 sideContact.isVisible = config.hotlineAppearance
                 tvContact.isVisible = config.hotlineAppearance
                 clPremiumProgram.isVisible = config.isPremiumProgramAvailable
+                clVideo.isVisible =
+                    config.videoTutorial && !config.videoTutorialLink.isNullOrEmpty()
 
                 // shgardi pouch visibility
                 clPouch.isVisible = config.isPouchEnabled ?: false
@@ -324,7 +343,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
                 collapseSupport()
         }
 
-        binding.flFrag.tvSideWallet.setOnClickListener {
+        binding.flFrag.walletContainer.setOnClickListener {
             WalletActivity.startActivity(requireContext())
             //findNavController().navigate(R.id.walletFragment)
         }
@@ -368,11 +387,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
 
         binding.flFrag.tvSideSupportt.setOnClickListener {
-            if (GeneralConfig.instance?.useIntercomeChat == true) {
-                startIntercom()
-            } else {
-                startSupportChat(requireActivity(), LauncherType.HOME_MENU)
-            }
+            NavigationHandler.navigateToCustomerSupport(requireActivity())
         }
 
         binding.flFrag.tvSideRequest.setOnClickListener {
@@ -395,7 +410,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
             when {
                 NetworkingUtils.isNetworkConnected ->
                     openWebViewActivity(
-                        VIDEO_TUTORIAL_URL,
+                        GeneralConfig.instance?.videoTutorialLink,
                         getString(R.string.video_tutorial),
                         requireActivity()
                     )

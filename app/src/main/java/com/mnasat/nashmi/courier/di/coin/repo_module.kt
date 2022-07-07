@@ -1,6 +1,5 @@
 package com.mnasat.nashmi.courier.di.coin
 
-
 import com.mnasat.nashmi.courier.clean.data.repositories.OrderProcessRepoImpl
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.repository.BankAccountRepositoryImpl
 import com.mnasat.nashmi.courier.data.finance.wallet.repository.WalletRepositoryImpl
@@ -52,7 +51,6 @@ val repoModule = module {
     }
 
     single<CourierProfileRelatedRepository> { CourierProfileRelatedRepositoryImpl(get(), Dispatchers.IO) }
-
 //Finance
     factory<BankAccountRepository> {
         return@factory BankAccountRepositoryImpl(get())

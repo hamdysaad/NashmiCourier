@@ -1,8 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.wallet
 
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.util.Log
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
@@ -26,7 +24,9 @@ import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import kotlinx.android.synthetic.main.fragment_stc_transfer.*
-import kotlinx.coroutines.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -44,7 +44,6 @@ class StcFragment : BackToolbarFragment<FragmentStcTransferBinding>() {
     lateinit var request: UserClaimRequest
     var showDialog = false
     var phoneNumber = ""
-    var comfirmPhoneNumber = ""
 
     val sharedViewModel by viewModel<SharedViewModel>()
 
@@ -63,7 +62,8 @@ class StcFragment : BackToolbarFragment<FragmentStcTransferBinding>() {
             commisionModel = it
             binding.etAmountStc.hint = String.format(
                 getString(R.string.max_transaction_value),
-                it.maxTransactionValue.toString()
+                it.minTransaction,
+                it.maxTransaction,
             )
 
             if (it.transactionValue ?: 0.0 == 0.0) {
@@ -79,16 +79,10 @@ class StcFragment : BackToolbarFragment<FragmentStcTransferBinding>() {
             if (!it.allowTransaction) {
                 binding.etAmountStc.error = String.format(
                     getString(R.string.max_transaction_value),
-                    commisionModel?.maxTransactionValue?.toString().orEmpty()
+                    commisionModel?.minTransaction?.toString().orEmpty(),
+                    commisionModel?.maxTransaction?.toString().orEmpty()
                 )
-                binding.etAmountStc.setText(commisionModel?.maxTransactionValue?.toString())
-                Handler(Looper.getMainLooper()).postDelayed({
-                    binding.etAmountStc.error = null
-                }, 1000)
-                binding.transferFee.text = String.format(
-                    getString(R.string.withdrawal_fee),
-                    commisionModel?.maxFeesValue?.toString() + " ${getString(R.string.sar)}"
-                )
+
                 return@Observer
             }
             binding.transferFee.text = String.format(
@@ -139,6 +133,8 @@ class StcFragment : BackToolbarFragment<FragmentStcTransferBinding>() {
         model.getAvailableClaims().observe(viewLifecycleOwner, Observer {
             stc = it.response.firstOrNull { it.name == getString(R.string.STC) }
             commisionViewModel.commisionValue.value = stc?.getFinalCommission()
+            commisionViewModel.minAmount.value = stc?.getMinTransaction()
+            commisionViewModel.maxAmount.value = stc?.getMaxTransaction()
         })
     }
 
@@ -202,7 +198,7 @@ class StcFragment : BackToolbarFragment<FragmentStcTransferBinding>() {
 
             }
 
-            navigateToWallet()
+            //navigateToWallet()
         })
 
 
@@ -284,9 +280,7 @@ class StcFragment : BackToolbarFragment<FragmentStcTransferBinding>() {
     }
 
     private fun navigateToWallet() {
-        (activity as WalletActivity).navController.popBackStack()
-        (activity as WalletActivity).navController.popBackStack()
-        //  (activity as WalletActivity).navController.navigate(R.id.courierWalletFragment)
+        (activity as WalletActivity).navController.popBackStack(R.id.courierWalletFragment,false)
     }
 
 
