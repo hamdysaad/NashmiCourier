@@ -128,7 +128,7 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
 
         viewLifecycleOwner.lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            repeatOnLifecycle(Lifecycle.State.CREATED) {
                 orderPanelVM.driverStatus.filter { it.isLoading.not() }
                     .mapNotNull { it.driverStatus }.collectLatest { driverStatus ->
                         stopTimer()
@@ -188,15 +188,15 @@ class OrderPanelFragment : CourierAppBaseAFragment<FragmentOrderPanelBinding>() 
 
                 if (days < 10)
                     str.append("0")
-                str.append(days.toString()).append("d:")
+                str.append(days.toString()).append(getString(R.string.day)).append(":")
 
                 if (hours < 10)
                     str.append("0")
-                str.append(hours.toString()).append("h:")
+                str.append(hours.toString()).append(getString(R.string.hour)).append(":")
 
                 if (minutes < 10)
                     str.append("0")
-                str.append(minutes.toString()).append("m")
+                str.append(minutes.toString()).append(getString(R.string.minute))
 
                 binding.tvTimer.text = str.toString()
             }
