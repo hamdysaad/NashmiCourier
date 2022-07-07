@@ -654,6 +654,7 @@
     <string name="pending_request">طلب قيد المراجعه</string>
     <string name="money_valid_for_withdrawal">طلب تحويل السحب تحت المراجعه</string>
     <string name="tranfer_amount">مبلغ التحويل</string>
+    <string name="citc">تسجيل بهيئة الاتصالات وتقنية المعلومات</string>
     <string name="total_included_vat">(شامل عمولة التحويل)</string>
 
 </resources>

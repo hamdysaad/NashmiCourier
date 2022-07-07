@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@android:color/transparent"
+        android:padding="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/view_rounded_corner_27"
+            android:orientation="vertical"
+            android:paddingHorizontal="0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/tvTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="8dp"
+                android:fontFamily="@font/lato_bold"
+                android:text="@string/Temp_suspended"
+                android:textColor="@color/jet"
+                android:textSize="20sp" />
+
+            <ImageView
+                android:id="@+id/image"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="16dp"
+                android:src="@drawable/ic_group_suspended" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cl_timer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@color/anti_flash_white">
+
+                <LinearLayout
+                    android:id="@+id/ll_timer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:orientation="horizontal"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <TextView
+                        android:id="@+id/tv_timer_day_num"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/lato_bold"
+                        android:textColor="@color/deep_carmine_pink"
+                        android:textSize="20sp"
+                        tools:text="24" />
+
+                    <TextView
+                        android:id="@+id/tv_timer_day"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="3dp"
+                        android:fontFamily="@font/lato_bold"
+                        android:gravity="bottom"
+                        android:text="@string/day"
+                        android:textColor="@color/deep_carmine_pink"
+                        android:textSize="16sp"
+                        app:layout_constraintStart_toEndOf="@+id/tv_timer_day_num"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="3dp"
+                        android:fontFamily="@font/lato_bold"
+                        android:text=":"
+                        android:textColor="@color/deep_carmine_pink"
+                        android:textSize="20sp" />
+
+                    <TextView
+                        android:id="@+id/tv_timer_hour_num"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="3dp"
+                        android:fontFamily="@font/lato_bold"
+                        android:textColor="@color/deep_carmine_pink"
+                        android:textSize="20sp"
+                        tools:text="30" />
+
+                    <TextView
+                        android:id="@+id/tv_timer_hour"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="3dp"
+                        android:fontFamily="@font/lato_bold"
+                        android:gravity="bottom"
+                        android:text="@string/hour"
+                        android:textColor="@color/deep_carmine_pink"
+                        android:textSize="16sp" />
+
+                    <TextView
+
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="3dp"
+                        android:fontFamily="@font/lato_bold"
+                        android:text=":"
+                        android:textColor="@color/deep_carmine_pink"
+                        android:textSize="20sp" />
+
+
+                    <TextView
+                        android:id="@+id/tv_timer_minute_num"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="3dp"
+                        android:fontFamily="@font/lato_bold"
+                        android:textColor="@color/deep_carmine_pink"
+                        android:textSize="20sp"
+                        tools:text="30" />
+
+                    <TextView
+                        android:id="@+id/tv_timer_minute"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="3dp"
+                        android:fontFamily="@font/lato_bold"
+                        android:gravity="bottom"
+                        android:text="@string/minute"
+                        android:textColor="@color/deep_carmine_pink"
+                        android:textSize="16sp" />
+
+                </LinearLayout>
+
+
+                <TextView
+                    android:id="@+id/tv_suspend"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="50dp"
+                    android:layout_marginBottom="15dp"
+                    android:fontFamily="@font/lato"
+                    android:gravity="center"
+                    android:text="@string/time_of_suspend"
+                    android:textColor="@color/taupe_grey"
+                    android:textSize="16sp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/tvMessage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="16dp"
+                android:fontFamily="@font/lato"
+                android:gravity="center"
+                android:textColor="@color/jet"
+                android:textSize="16sp"
+                android:text="@string/temp_suspend_reason" />
+
+            <TextView
+                android:id="@+id/tvReason"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="16dp"
+                android:fontFamily="@font/lato_bold"
+                android:textColor="@color/jet"
+                android:textSize="20sp"
+                tools:text="@string/label_congrats" />
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="32dp"
+                android:paddingVertical="4dp"
+                >
+
+                <Button
+                    android:layout_marginVertical="2dp"
+                    android:id="@+id/btnContactUs"
+                    android:layout_width="0dp"
+                    android:layout_height="70dp"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="16dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/contact_button_bg"
+                    android:fontFamily="@font/lato_bold"
+                    android:text="@string/contact_us"
+                    android:textAllCaps="false"
+                    android:textColor="@color/rich_black"
+                    android:textSize="16sp" />
+
+                <Button
+                    android:layout_marginVertical="2dp"
+                    android:id="@+id/btn_done"
+                    android:layout_width="0dp"
+                    android:layout_height="70dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="24dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/rounded_bg_done"
+                    android:fontFamily="@font/lato_bold"
+                    android:text="@string/done"
+                    android:textAllCaps="false"
+                    android:textColor="@color/rich_black"
+                    android:textSize="16sp" />
+
+            </androidx.appcompat.widget.LinearLayoutCompat>
+
+
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

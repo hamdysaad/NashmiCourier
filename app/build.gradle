@@ -8,7 +8,6 @@ apply plugin: 'com.google.firebase.crashlytics'
 apply plugin: "androidx.navigation.safeargs.kotlin"
 apply plugin: 'dagger.hilt.android.plugin'
 
-
 def QA = 0
 
 
@@ -19,7 +18,7 @@ android {
         minSdkVersion 21
         targetSdkVersion 32
         versionCode  30
-        versionName  "2.141"
+        versionName  "143"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         resConfigs 'en', 'ar'

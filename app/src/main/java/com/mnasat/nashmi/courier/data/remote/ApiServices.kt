@@ -5,6 +5,7 @@ import base.shgardi.basestructure.data.polygons.PolygonsResponse
 import base.shgardi.basestructure.data_layer.ApiResponse
 import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history.OrderHistoryDTO
 import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history_details.OrderHistoryDetailsDTO
+import com.mnasat.nashmi.courier.data.models.responses.DriverStatusResponse
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BankAccountsResponse
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BanksList
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.primaryAccount.MakeBankAsPrimaryResponse
@@ -23,7 +24,6 @@ import com.mnasat.nashmi.courier.presentation.models.FinalOrderDet
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.*
 import kotlinx.coroutines.Deferred
 import okhttp3.MultipartBody
-import okhttp3.RequestBody
 import retrofit2.Call
 import retrofit2.Response
 import retrofit2.http.*
@@ -33,20 +33,27 @@ interface ApiServices {
     @GET(ApiUrlsConstants.FAQ)
     fun faqAsync(): Deferred<BaseResponse<List<FaqResponse>>>
 
+    @Deprecated("Use getDriverStatus fun instead")
     @GET(ApiUrlsConstants.DRIVER_STATUS)
     fun getDriverStatusAsync(): Deferred<Response<GetDriverStatusResponse>>
+
+    @GET(ApiUrlsConstants.DRIVER_STATUS)
+    suspend fun getDriverStatus(): DriverStatusResponse
+
+    @POST(ApiUrlsConstants.DRIVER_STATUS)
+    suspend fun setDriverStatus(@Body status: ChangeDriverStatusModel): DriverStatusResponse
 
     @GET(ApiUrlsConstants.IS_DRIVER_ACTIVE)
     fun isDriverActiveAsync(): Deferred<Response<GetIsActiveResponse>>
 
-
     @POST(ApiUrlsConstants.DRIVER_STATUS)
     fun postDriverStatusAsync(@Body driverStatusModel: ChangeDriverStatusModel): Deferred<Response<GetDriverStatusResponse>>
 
+    @POST(ApiUrlsConstants.GET_MCITC_DRIVER_STATUS)
+    suspend fun getMCITCDriverStatus() : CitcDriverResponse
 
     @POST(ApiUrlsConstants.CHANGE_LANGUAGE)
     fun changeLanguageAsync(@Body request: LanguageRequest): Deferred<BaseResponse<LoginResponse>>
-
 
     @POST(ApiUrlsConstants.LOGOUT)
     fun logoutAsync(): Deferred<BaseResponse<Void>>

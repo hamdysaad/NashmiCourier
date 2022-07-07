@@ -10,6 +10,7 @@ import android.media.AudioAttributes
 import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Build
+import android.os.Parcelable
 import androidx.core.app.NotificationCompat
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavDeepLinkBuilder
@@ -29,7 +30,6 @@ import com.mnasat.nashmi.courier.domain.CourierLogoutManger
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningLog
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSingle
 import com.mnasat.nashmi.courier.presentation.assigning.AssigningSound
-import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.CourierLoginAndSignupActivity
 import com.mnasat.nashmi.courier.presentation.authentication.suspension.CourierSuspensionActivity
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.FloatingButtonObserver
@@ -40,6 +40,7 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShift
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
 import com.mnasat.nashmi.courier.presentation.wallet.WalletActivity
 import com.mnasat.nashmi.courier.socket.CourierSocket
+import kotlinx.android.parcel.Parcelize
 import org.koin.core.KoinComponent
 import org.koin.core.inject
 import timber.log.Timber
@@ -235,37 +236,37 @@ class MyCustomNotificationHandler() : KoinComponent {
 
         //Courier SUSPENDED
         if (remoteMessage.data["notificationType"] == NotificationType.USER_SUSPENDED) {
-
             try {
                 if (remoteMessage.data.containsKey("Suspend")) {
                     sendNotification(context, remoteMessage)
 
                     val isSuspended = remoteMessage.data["isSuspended"]?.toBoolean()
-                    if (isSuspended == true) {
-                        val objStr = remoteMessage.data["Suspend"]
-                        Timber.i("SUSPENTION OBJECT = $objStr")
-                        val suspend = Gson().fromJson(objStr, Suspend::class.java)
-                        val isTemp = suspend.isTempSuspenden
-                        val reason = suspend.reason
-                        val time = suspend.suspendedTill
-                        CourierSuspensionActivity.start(
-                            context,
-                            reason,
-                            isTemp,
-                            time,
-                            auth.isLoggedIn()
-                        )
-                    } else {
+                    isSuspended?.let { suspended ->
+
+                        profilePref.setUserInfo(profilePref.getUserInfo().apply {
+                            this.isSuspended = suspended
+                        })
                         if (auth.isLoggedIn()) {
-                            MainActivity.start(context, showUnsuspendedDialog = true)
-                        } else {
-                            CourierLoginAndSignupActivity.start(NashmiApplication.context)
+                            if (suspended) {
+                                val objStr = remoteMessage.data["Suspend"]
+                                val suspend = Gson().fromJson(objStr, Suspend::class.java)
+                                if (suspend.isTempSuspenden) {
+                                    MainActivity.start(
+                                        context = context,
+                                        showTempSuspendDialog = true,
+                                        tempSuspensionObject = suspend
+                                    )
+                                } else {
+                                    CourierSuspensionActivity.start(
+                                        context = context,
+                                        loggedIn = true
+                                    )
+                                }
+                            } else {
+                                MainActivity.start(context, showUnsuspendedDialog = true)
+                            }
                         }
                     }
-
-                    profilePref.setUserInfo(profilePref.getUserInfo().apply {
-                        this.isSuspended = isSuspended
-                    })
                 }
             } catch (e: Exception) {
                 e.printStackTrace()
@@ -350,10 +351,9 @@ class MyCustomNotificationHandler() : KoinComponent {
 
 
     private fun handleUserActivation(context: Context, remoteMessage: ShgardiRemoteMessages) {
-
         try {
             val isActivated = remoteMessage.data["isActivated"]?.toBoolean()
-            val title = remoteMessage.data["title"]?.toString()
+            val title = remoteMessage.data["title"]
             val message = remoteMessage.data["message"]
                 ?: (if (isActivated == true) context.getString(R.string.user_activated) else context.getString(
                     R.string.user_deactived_msg
@@ -363,18 +363,16 @@ class MyCustomNotificationHandler() : KoinComponent {
                 this.isActivated = isActivated
             })
 
-            LocalBroadcastManager.getInstance(context)
-                .sendBroadcast(Intent(NotificationType.USER_ACTIVATED).apply {
-                    putExtra("isActivated", isActivated)
-                })
-
+            context.sendBroadcast(Intent(MainActivity.USER_ACTIVATED_INTENT_FILTER).apply {
+                putExtra(MainActivity.IS_ACTIVE_TAG, isActivated)
+            })
 
             sendNotification(
                 context = context,
                 remoteMessage = ShgardiRemoteMessages(
                     data = HashMap<String, String>().toMutableMap(),
                     body = message,
-                    title = null,
+                    title = title,
                     isHasNotification = true,
                     sound = null
                 ),
@@ -694,8 +692,9 @@ class MyCustomNotificationHandler() : KoinComponent {
 
 }
 
+@Parcelize
 data class Suspend(
     val isTempSuspenden: Boolean,
     val suspendedTill: Long,
     val reason: String
-)
+) : Parcelable

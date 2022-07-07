@@ -2,13 +2,14 @@ package com.mnasat.nashmi.courier.presentation.invoiceorder
 
 import android.os.Bundle
 import android.view.View
-import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.base.BaseActivity
 import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.huawei.map_handler.*
+import base.shgardi.basestructure.huawei.map_handler.IShgardiMap
+import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
+import base.shgardi.basestructure.huawei.map_handler.ShgardiMarketOption
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.image_url.imageOrderingURL
 import com.bumptech.glide.Glide
@@ -19,9 +20,7 @@ import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.orders.FinalOrderDetailsAdapter
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
-import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.activity_new_invoice.*
-import kotlinx.android.synthetic.main.close_order_toolbar.*
 import kotlinx.android.synthetic.main.new_invoice_details_card.*
 import kotlinx.android.synthetic.main.order_details_bar.*
 import kotlinx.coroutines.CoroutineScope
@@ -98,7 +97,7 @@ class OrderDetailsActivity : BaseActivity<ActivityNewInvoiceBinding>() {
 
 
         // ivBack?.setOnClickListener { onBackPressed() }
-          iv_back_black.setOnClickListener { onBackPressed() }
+        iv_back_black.setOnClickListener { onBackPressed() }
 
     }
 
@@ -422,19 +421,22 @@ class OrderDetailsActivity : BaseActivity<ActivityNewInvoiceBinding>() {
     private fun setPP() {
         if (!order?.buyerInfo?.profilePictureUrl.isNullOrEmpty())
             Glide.with(this@OrderDetailsActivity)
-                .load(imageIdentityURL.plus(order?.buyerInfo?.profilePictureUrl)).into(iv_user_photo)
+                .load(imageIdentityURL.plus(order?.buyerInfo?.profilePictureUrl))
+                .into(iv_user_photo)
     }
 
     private fun setStorePhoto() {
         if (!order?.storeInfo?.profilePictureUrl.isNullOrEmpty())
             Glide.with(this@OrderDetailsActivity)
-                .load(imageIdentityURL.plus(order?.storeInfo?.profilePictureUrl)).into(iv_storePhoto)
+                .load(imageIdentityURL.plus(order?.storeInfo?.profilePictureUrl))
+                .into(iv_storePhoto)
     }
 
     private fun setDriverPhoto() {
         if (!order?.driverInfo?.profilePictureUrl.isNullOrEmpty())
             Glide.with(this@OrderDetailsActivity)
-                .load(imageIdentityURL.plus(order?.driverInfo?.profilePictureUrl)).into(iv_driver_photo)
+                .load(imageIdentityURL.plus(order?.driverInfo?.profilePictureUrl))
+                .into(iv_driver_photo)
     }
 
     private fun setInvoice() {
