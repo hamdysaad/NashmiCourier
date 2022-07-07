@@ -90,7 +90,7 @@ dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
 
     //base
-    implementation 'com.github.Shgardi:ShgardiBase:75.84.dev'
+    implementation 'com.github.Shgardi:ShgardiBase:75.91.dev'
 //    implementation project(path: ':BaseStructure')
 
     implementation 'androidx.appcompat:appcompat:1.4.1'
