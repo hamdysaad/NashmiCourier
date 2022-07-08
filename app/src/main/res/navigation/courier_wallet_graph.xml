@@ -37,29 +37,6 @@
 
 
     <fragment
-        android:id="@+id/walletTransactionFragment"
-        android:name="base.shgardi.basestructure.wallet.wallet_transactions.WalletTransactionFragment"
-        tools:layout="@layout/fragment_wallet_transactions">
-
-        <action
-            android:id="@+id/action_walletTransactionFragment_to_walletTransactionDetailsFragment"
-            app:destination="@id/walletTransactionDetailsFragment"
-            app:enterAnim="@anim/anim_slide_in_right_new"
-            app:exitAnim="@anim/anim_slide_out_left_new"
-            app:popEnterAnim="@anim/anim_slide_in_left_new"
-            app:popExitAnim="@anim/anim_slide_out_right_new" />
-
-    </fragment>
-    <fragment
-        android:id="@+id/walletTransactionDetailsFragment"
-        android:name="base.shgardi.basestructure.wallet.wallet_transactions.WalletTransactionDetailsFragment"
-        tools:layout="@layout/fragment_transaction_details">
-        <argument
-            android:name="transaction_details"
-            app:argType="base.shgardi.basestructure.wallet.wallet_transactions.ui_state.TransactionUiState" />
-    </fragment>
-
-    <fragment
         android:id="@+id/courierWalletFragment"
         android:name="base.shgardi.basestructure.wallet.CourierWalletFragment"
         tools:layout="@layout/courier_fragment_wallet">
@@ -78,20 +55,22 @@
             app:popEnterAnim="@anim/anim_slide_in_left_new"
             app:popExitAnim="@anim/anim_slide_out_right_new" />
         <action
-            android:id="@+id/action_courierWalletFragment_to_walletTransactionFragment"
-            app:destination="@id/walletTransactionFragment"
-            app:enterAnim="@anim/anim_slide_in_right_new"
-            app:exitAnim="@anim/anim_slide_out_left_new"
-            app:popEnterAnim="@anim/anim_slide_in_left_new"
-            app:popExitAnim="@anim/anim_slide_out_right_new" />
-        <action
             android:id="@+id/action_courierWalletFragment_to_confirmTransactionFragment"
             app:destination="@id/confirmTransactionFragment"
             app:enterAnim="@anim/anim_slide_in_right_new"
             app:exitAnim="@anim/anim_slide_out_left_new"
             app:popEnterAnim="@anim/anim_slide_in_left_new"
             app:popExitAnim="@anim/anim_slide_out_right_new" />
+        <action
+            android:id="@+id/action_courierWalletFragment_to_wallet_transactions_navigation"
+            app:destination="@id/wallet_transactions_navigation" />
     </fragment>
 
+
+    <navigation
+        android:id="@+id/wallet_transactions_navigation"
+        app:startDestination="@id/nav_wallet_transactions">
+        <include app:graph="@navigation/nav_wallet_transactions" />
+    </navigation>
 
 </navigation>
