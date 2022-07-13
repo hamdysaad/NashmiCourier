@@ -70,7 +70,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
     private val premiumProgramVM: PremiumProgramVM by viewModel()
 
     //citc
-    private val sideMenuViewModel by inject<SideMenuViewModel>()
+    private val sideMenuViewModel by sharedViewModel<SideMenuViewModel>()
 
     override val layoutRes: Int
         get() = R.layout.fragment_side_menu
@@ -90,56 +90,30 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         addObservers()
         setReviewsConfigurations()
         initDonationVisibility()
-        observeUi()
         getCitcStatus()
     }
 
     private fun getCitcStatus() {
-        if (GeneralConfig.instance?.mcitcShowMenuItem == true) {
-            sideMenuViewModel.getMCITCDriverStatus{
-                if (it.isShownRegisterLink) {
+
+        binding.flFrag.clCitc.setOnClickListener {
+            openWebViewActivity(
+                PERMIT_SHGARDI_APP,
+                getString(R.string.citc),
+                requireActivity()
+            )
+        }
+
+        lifecycleScope.launchWhenStarted {
+            sideMenuViewModel.citcRegistration.collect {
+                if (it?.isShownRegisterLink == true) {
                     binding.flFrag.clCitc.visibility = View.VISIBLE
-                    binding.flFrag.clCitc.setOnClickListener {
-                        openWebViewActivity(
-                            PERMIT_SHGARDI_APP,
-                            getString(R.string.citc),
-                            requireActivity()
-                        )
-                    }
-                }
-                else{
+
+                } else {
                     binding.flFrag.clCitc.visibility = View.GONE
                 }
             }
-        }else {
-            binding.flFrag.clCitc.visibility = View.GONE
         }
     }
-
-    private fun observeUi() {
-        // loading state
-        viewLifecycleOwner.lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) {
-                sideMenuViewModel.state.map { it.isLoading }
-                    .distinctUntilChanged().collectLatest {
-                        if (it) showDialogLoading()
-                        else hideDialogLoading()
-                    }
-            }
-        }
-        //error state
-        viewLifecycleOwner.lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) {
-                sideMenuViewModel.state.collectLatest {
-                    if (it.isError) {
-                        it.errorMessage?.let { msg -> toast(msg) }
-                            ?: toast(getString(it.errorResId))
-                    }
-                }
-            }
-        }
-    }
-
 
     private fun initDonationVisibility() {
         homeViewModel.getGeneralConfigLiveData.observe(this, Observer {
@@ -268,7 +242,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
     }
 
-    fun addObservers() {
+    private fun addObservers() {
         premiumProgramVM.errorMsgLD.observe(this) { dataLayerError ->
             hideDialogLoading()
 
@@ -296,9 +270,6 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
                 clPouch.isVisible = config.isPouchEnabled ?: false
             }
         }
-
-
-
         if (isFinanceCollapsed.not()) {
             expandFinance()
         } else {
