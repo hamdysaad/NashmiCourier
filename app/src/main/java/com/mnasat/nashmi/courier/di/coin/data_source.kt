@@ -17,7 +17,13 @@ val dataSourceModule = module {
     factory { FinanceLocalPreferencesDataSource(get()) }
     single { RunningShiftDataSource(get()) }
     factory { WalletRemoteDataSource(get()) }
-    single<CourierProfileRelatedDataSource> { CourierProfileRelatedDataSourceImpl(get(), io()) }
+    single<CourierProfileRelatedDataSource> {
+        CourierProfileRelatedDataSourceImpl(
+            get(),
+            get(),
+            io()
+        )
+    }
     //factory { BankAccountRemoteDataSource(get()) }
 
 }

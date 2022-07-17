@@ -3,7 +3,7 @@ package com.mnasat.nashmi.courier.data.remote
 /**
  * Created by shehab on 11/2/2019.
  */
-import base.shgardi.basestructure.NetworkConstants
+import com.mnasat.nashmi.courier.base.NashmiApplication
 
 object ApiUrlsConstants {
 
@@ -110,9 +110,5 @@ object ApiUrlsConstants {
     const val activeShifts = "Drivers/GetActiveShifts"
     const val DriverShiftDetails = "DriverShift/{id}/"
     const val getShiftDetailsForDate = "Drivers/GetShiftDetailsForDate"
-
-    //////   mcitc registration ///
-    const val GET_MCITC_DRIVER_STATUS = "https://permit-dev.shgardi.app/mcitc/api/1/Driver/Status"
-
 
 }
