@@ -52,7 +52,6 @@ class NashmiApplication : LifecycleApp() {
         UserSettingPrefs.init(applicationContext)
         CommonPrefs.init(applicationContext)
         context = applicationContext
-        MapsInitializer.initialize(this)
         createNotificationChannel(CHANNEL_ID)
         subscribeMainTopic()
         integrateWithInterCome()

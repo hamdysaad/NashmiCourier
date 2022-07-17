@@ -9,6 +9,7 @@ import com.mnasat.nashmi.courier.notifications.huawei.HsmMessageUtils
 import com.mnasat.nashmi.courier.base.NashmiApplication
 import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.context
 import com.mnasat.nashmi.courier.presentation.utiles.checkInternet
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
@@ -35,27 +36,20 @@ object FCMManager : KoinComponent {
     }
 
     fun prepareFCMToken(context: Context = NashmiApplication.context, callback: ((String) -> Unit)? = null) {
-
-        if (!checkInternet(context)) {
-            callback?.invoke("")
-            return
-        }
-
         when {
             HmsGmsUtil.isGmsAvailable(context) -> getGmsToken {
 
-                GlobalScope.launch(Dispatchers.Main) { callback?.invoke(it) }
+                CoroutineScope(Dispatchers.Main).launch{ callback?.invoke(it) }
             }
             HmsGmsUtil.isHmsAvailable(context) -> getHmsToken(context) {
-                GlobalScope.launch(Dispatchers.Main) { callback?.invoke(it) }
+                CoroutineScope(Dispatchers.Main).launch { callback?.invoke(it) }
 
             }
-            else -> GlobalScope.launch(Dispatchers.Main) { callback?.invoke("") }
-
+            else ->  CoroutineScope(Dispatchers.Main).launch { callback?.invoke("") }
         }
     }
 
-    fun getGmsToken(callback: (String) -> Unit) {
+    private fun getGmsToken(callback: (String) -> Unit) {
 
         try {
             MyFirebaseMessagingInstance.getInstance()?.token?.addOnCompleteListener { task ->
