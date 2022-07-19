@@ -56,6 +56,7 @@ class NewOrderProcessViewModel(
     private val isStoreCanceled = socket.storeOrderCanceled.asLiveData()
     private val closeOrderBySystem = socket.closeOrderBySystem.asLiveData()
     private val isPaidConfirmation = socket.userOrderPaidConfirmation.asLiveData()
+    val orderReassignedBySupport = socket.orderReassignedBySupport.asLiveData()
     private val paymentMethodUpdated =
         socket.userOrderPaymentTypeUpdated.asLiveData()
     private val userOrderDelivered =
@@ -169,6 +170,16 @@ class NewOrderProcessViewModel(
 
     }
 
+    private val orderReAssignedBySupportObserver = Observer<String?> {
+        it ?: return@Observer
+        Timber.e("OrderReAssigned fired Observer")
+
+        if (!isSameOrder(it)) return@Observer
+
+        channel.value = OrderProcessEvent.OrderReAssignedBySupport
+
+    }
+
     private val orderCanceledObserver = Observer<String?> {
         it ?: return@Observer
         Timber.e("NewOrderProcessViewModel fired isStoreCanceled")
@@ -196,6 +207,7 @@ class NewOrderProcessViewModel(
         storeNotConfirmedPickupListener.observeForever(storeNotConfirmedObserver)
         orderDropOffUpdated.observeForever(orderDropOffChangedObserver)
         isDriverChanged.observeForever(driverChangedObserver)
+        orderReassignedBySupport.observeForever(orderReAssignedBySupportObserver)
         isOrderCanceled.observeForever(orderCanceledObserver)
         isStoreCanceled.observeForever(orderCanceledObserver)
         closeOrderBySystem.observeForever(orderCanceledObserver)
@@ -327,7 +339,7 @@ class NewOrderProcessViewModel(
             cancellationReasonId = "" + reason.id
             orderId = orderid
 
-        }){
+        }) {
             handleLoading(false)
             channel.value = OrderProcessEvent.OrderCanceled
         }
@@ -343,6 +355,7 @@ class NewOrderProcessViewModel(
         storeNotConfirmedPickupListener.removeObserver(storeNotConfirmedObserver)
         orderDropOffUpdated.removeObserver(orderDropOffChangedObserver)
         isDriverChanged.removeObserver(driverChangedObserver)
+        orderReassignedBySupport.removeObserver(orderReAssignedBySupportObserver)
         isOrderCanceled.removeObserver(orderCanceledObserver)
         isStoreCanceled.removeObserver(orderCanceledObserver)
         closeOrderBySystem.removeObserver(orderCanceledObserver)
@@ -353,6 +366,7 @@ class NewOrderProcessViewModel(
         object OrderFinished : OrderProcessEvent()
         object StoreNotConfirmedPickup : OrderProcessEvent()
         object OrderCanceled : OrderProcessEvent()
+        object OrderReAssignedBySupport : OrderProcessEvent()
         class SocketError(val message: String) : OrderProcessEvent()
         class HandleLoading(val isLoading: Boolean) : OrderProcessEvent()
     }
