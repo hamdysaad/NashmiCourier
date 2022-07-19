@@ -14,6 +14,7 @@ import com.mnasat.nashmi.courier.data.repositories.repositries.CancellationReaso
 import com.mnasat.nashmi.courier.presentation.utiles.checkInternet
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import kotlinx.android.synthetic.main.dialog_cancel_order.*
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
@@ -46,7 +47,7 @@ class CancelOrderDialog : CancellationReasonAdapter.OrderCancelReasonClickListen
         dialog.setContentView(R.layout.dialog_cancel_order)
 
 
-        GlobalScope.launch(Dispatchers.Main) {
+        CoroutineScope(Dispatchers.IO).launch {
             var result: CancellationReasonResponse? = null
             when (val response = CancellationReasonsRepo().getCancellationReason(orderType,orderStatus!!)) {
                 is APICallResult.Success<*> -> {

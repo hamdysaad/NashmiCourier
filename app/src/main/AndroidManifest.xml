@@ -58,6 +58,20 @@
         tools:ignore="GoogleAppIndexingWarning"
         tools:replace="android:allowBackup,android:label"
         tools:targetApi="n">
+
+        <activity
+            android:name="base.shgardi.basestructure.wallet.charge_wallet.ChargeWalletActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <data android:scheme="@string/courier_charge_WalletSchema_Callback" />
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+            </intent-filter>
+        </activity>
         <activity
             android:name=".presentation.authentication.suspension.CourierSuspensionActivity"
             android:exported="false" />
@@ -239,15 +253,15 @@
             </intent-filter>
         </service>
 
-        <activity android:name=".presentation.wallet.WalletActivity" android:theme="@style/FinanceTheme"/>
+        <activity
+            android:name=".presentation.wallet.WalletActivity"
+            android:theme="@style/FinanceTheme"
+            android:configChanges="orientation|screenSize"
+            android:windowSoftInputMode="adjustResize|stateHidden"/>
 
-        <activity android:name=".presentation.shagardicourierpending.PendingActivity" />
         <activity
             android:name=".presentation.tutorial.TutorialActivity"
             android:theme="@style/activityTheme" />
-        <activity
-            android:name=".presentation.forceupdate.ForceUpdateActivity"
-            android:exported="true" />
         <activity
             android:name=".presentation.wallettransactions.TransactionDetailsActivity"
             android:exported="true" />

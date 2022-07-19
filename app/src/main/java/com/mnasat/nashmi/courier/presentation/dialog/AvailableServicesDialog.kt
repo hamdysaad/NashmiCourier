@@ -2,7 +2,6 @@ package com.mnasat.nashmi.courier.presentation.dialog
 
 import android.app.Activity
 import android.app.Dialog
-import android.app.Fragment
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
@@ -12,6 +11,7 @@ import android.widget.Button
 import android.widget.RadioButton
 import android.widget.TextView
 import androidx.constraintlayout.widget.ConstraintLayout
+import base.shgardi.basestructure.wallet.CourierWalletFragmentDirections
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.ClaimResponse
@@ -70,14 +70,11 @@ class AvailableServicesDialog(val activity: Activity) {
         }
 
         btnConfirm?.setOnClickListener {
-//            if (radioButtonNcb?.isChecked == false && radioButtonStc?.isChecked == false) {
-//                doToast(activity, activity?.getString(R.string.select_service))
-//                return@setOnClickListener
-//            }
+
             if (radioButtonNcb?.isChecked == true)
-                (activity as? WalletActivity)?.navController?.navigate(R.id.accountDetailsFragment)
+                (activity as? WalletActivity)?.navController?.navigate(CourierWalletFragmentDirections.actionCourierWalletFragmentToAccountDetailsFragment())
             if (radioButtonStc?.isChecked == true)
-                (activity as? WalletActivity)?.navController?.navigate(R.id.stcFragment)
+                (activity as? WalletActivity)?.navController?.navigate(CourierWalletFragmentDirections.actionCourierWalletFragmentToStcFragment())
 
             dialog?.dismiss()
 

@@ -5,7 +5,6 @@ import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
 import base.shgardi.basestructure.data_layer.DataLayerError
 import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLayer
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import com.mnasat.nashmi.courier.domain.models.responses.*
@@ -32,15 +31,11 @@ class ProfileViewModel(
     val documentsChangeStatuesLiveData: MutableLiveData<Pair<Int, String>> =
         MutableLiveData<Pair<Int, String>>()
 
-    val profileInfoLiveData: MutableLiveData<Resource<ProfileResponse>> = MutableLiveData()
-
     val profileDataLiveData: MutableLiveData<Resource<User>> = MutableLiveData()
 
 
     init {
-
         val user = profilePref.getUserInfo()
-
         profileDataLiveData.value = Resource.success(user)
     }
 
@@ -184,58 +179,4 @@ class ProfileViewModel(
         } catch (e: Exception) {
         }
     }
-
-    fun getUser() {
-
-        object : CallDeferedDataLayer<GetProfileResponse?>() {
-            override fun fetchData(): Deferred<Response<GetProfileResponse?>> {
-                return updateProfileDocuments.getUserProfile()
-            }
-
-            override fun onError(messageError: DataLayerError) {
-            }
-
-            override fun onFetchSuccess(data: GetProfileResponse?) {
-                Timber.d("profile is ${data?.response?.fullName}")
-                saveUserInLocal(data?.response)
-                profileInfoLiveData.postValue(
-                    Resource(
-                        status = Status.SUCCESS,
-                        data = data?.response
-                    )
-                )
-            }
-
-            override fun onFetchErrorFromBody(errorBody: String?): String? {
-                profileInfoLiveData.postValue(
-                    Resource(
-                        status = Status.ERROR,
-                        message = getParsingErrorMessage(errorBody)
-                    )
-                )
-                return super.onFetchErrorFromBody(errorBody)
-            }
-        }
-    }
-
-    private fun saveUserInLocal(profile: ProfileResponse?) {
-        profile ?: return
-        profilePref.setUserInfo(profilePref.getUserInfo().apply {
-            name = profile.fullName
-            email = profile.email
-            id = profile.id
-            gender = profile.gender
-            profilePictureUrl = imageIdentityURL + profile.profilePictureUrl
-            nationalId = profile.nationalId
-            natilonalityWithProfileImage = imageIdentityURL + profile.photoWithIdImageURL
-            licenseNumber = imageIdentityURL + profile.licenseNumber
-            nationalIdImageUrl = imageIdentityURL + profile.nationalIdImageUrl
-            id = profile.id
-            licenseNumberPicture = imageIdentityURL + profile.licenseNumberPicture
-            profilePicturePath = imageIdentityURL + profile.profilePictureUrl
-            vehicleRegistrationImageURL = imageIdentityURL + profile.vehicleRegistrationImageURL
-        })
-    }
-
-
 }

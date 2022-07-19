@@ -8,7 +8,6 @@ apply plugin: 'com.google.firebase.crashlytics'
 apply plugin: "androidx.navigation.safeargs.kotlin"
 apply plugin: 'dagger.hilt.android.plugin'
 
-
 def QA = 0
 
 
@@ -18,8 +17,8 @@ android {
         applicationId "com.mnasat.nashmi.courier"
         minSdkVersion 21
         targetSdkVersion 32
-        versionCode  30
-        versionName  "2.135"
+        versionCode 160
+        versionName "4.24"
         multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         resConfigs 'en', 'ar'
@@ -91,8 +90,8 @@ dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
 
     //base
-    implementation 'com.github.Shgardi:ShgardiBase:75.72.master'
-    //implementation project(path: ':BaseStructure')
+    implementation 'com.github.Shgardi:ShgardiBase:75.93.dev'
+//    implementation project(path: ':BaseStructure')
 
     implementation 'androidx.appcompat:appcompat:1.4.1'
     implementation 'com.google.android.material:material:1.5.0'
@@ -117,8 +116,8 @@ dependencies {
     implementation 'com.google.firebase:firebase-analytics-ktx'
 
     //Navigation
-    implementation "androidx.navigation:navigation-fragment-ktx:2.5.0-alpha03"// use -ktx for Kotlin
-    implementation "androidx.navigation:navigation-ui-ktx:2.5.0-alpha03" // use -ktx for Kotlin
+    implementation "androidx.navigation:navigation-fragment-ktx:2.5.0"// use -ktx for Kotlin
+    implementation "androidx.navigation:navigation-ui-ktx:2.5.0" // use -ktx for Kotlin
 
     //maps
     implementation 'com.google.android.gms:play-services-location:19.0.1'

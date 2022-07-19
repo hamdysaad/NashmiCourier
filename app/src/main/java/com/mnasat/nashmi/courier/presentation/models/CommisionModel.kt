@@ -5,6 +5,8 @@ import com.mnasat.nashmi.courier.to2DigitDouble
 data class CommisionModel(
         val walletValue: Double? = 0.0,
         var transactionValue: Double? = 0.0,
+        var minTransaction: Double? = 0.0,
+        var maxTransaction: Double? = 0.0,
         var commision: Double? = 0.0) {
 
     val maxFeesValue: Double
@@ -17,7 +19,7 @@ data class CommisionModel(
         get() = calculateFees(transactionValue)
 
     val allowTransaction: Boolean
-        get() = (transactionValue ?: 0.0) <= maxTransactionValue
+        get() = transactionValue ?: 0.0 in  minTransaction!! .. maxTransaction!!
 
 
     fun calculateFees(amount: Double?): Double {

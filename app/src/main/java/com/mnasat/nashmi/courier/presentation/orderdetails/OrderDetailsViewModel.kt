@@ -132,26 +132,32 @@ class OrderDetailsViewModel(
         socketErrorLiveData.postValue(null)
         canAcceptOrderLiveData.postValue(Resource.loading(null))
         runBlocking {
-
             val orderDetails  = orderDetails
             if(orderDetails == null){
                 canAcceptOrderLiveData.postValue(Resource.error(null))
                 return@runBlocking
             }
 
-        //    orderRepo.acceptOrderSocket(AcceptOrderSocketReq(orderDetails, true))
+            val generalConfig =  GeneralConfig.instance
+            val courierBalanceLimitToAcceptOrder = generalConfig?.getCourierBalanceLimitToAcceptOrder() ?: 0
+            val canAcceptOnlineWithNegativeBalance = generalConfig?.getCanAcceptOnlineWithNegativeBalance() ?: true
+            val isOnline = orderDetails.isPaymentOnline()
+
+            if(canAcceptOnlineWithNegativeBalance && isOnline){
+                //accept
+                acceptOrderWithSocket(orderDetails)
+                return@runBlocking
+            }
 
             walletRepo.getWalletValue().observeForever {
                 if (it.status == Status.SUCCESS) {
                     if (it.data?.response?.balance != null) {
-                        val courierBalanceLimitToAcceptOrder = GeneralConfig.instance?.getCourierBalanceLimitToAcceptOrder() ?: 0
-                        if ((it.data?.response?.balance?.toFloat() ?: 0f) < courierBalanceLimitToAcceptOrder.toFloat())
+                        val balance = it.data?.response?.balance?.toFloat() ?: 0f
+                        if ((balance < courierBalanceLimitToAcceptOrder.toFloat()))
                             canAcceptOrderLiveData.postValue(Resource.error(R.string.cant_accept_for_wallet))
                         else  {
                             startTimer()
-                            orderRepo.acceptOrderSocket(AcceptOrderSocketReq(orderDetails, true)){errorMessage->
-                                orderAcceptedLiveData.postValue(Resource.error(errorMessage))
-                            }
+                            acceptOrderWithSocket(orderDetails)
                         }
                     } else
                         canAcceptOrderLiveData.postValue(Resource.error(null))
@@ -169,6 +175,12 @@ class OrderDetailsViewModel(
         socketErrorListenerUseCase.subscribe {
             isSocketResponse = true
             socketErrorLiveData.postValue(it?.getMessage())
+        }
+    }
+
+    private fun acceptOrderWithSocket(orderDetails: OrderModel) {
+        orderRepo.acceptOrderSocket(AcceptOrderSocketReq(orderDetails, true)){errorMessage->
+            orderAcceptedLiveData.postValue(Resource.error(errorMessage))
         }
     }
 

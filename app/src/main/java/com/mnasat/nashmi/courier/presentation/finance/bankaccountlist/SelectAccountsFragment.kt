@@ -7,7 +7,6 @@ import android.view.View
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.os.bundleOf
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.fragment.findNavController
@@ -141,11 +140,10 @@ class SelectAccountsFragment : BackToolbarFragment<FragmentSelectAccountBinding>
 
     override fun openWithDraw() {
         if (this::primaryBankItem.isInitialized && primaryBankItem.isPrimary) {
-            val bundle = bundleOf("chosenBank" to primaryBankItem)
-            (activity as WalletActivity).navController.navigate(
-                R.id.confirmTransactionFragment,
-                bundle
-            )
+            (activity as WalletActivity)
+                .navController.navigate(
+                    SelectAccountsFragmentDirections.actionSelectedAccountFragmentToConfirmTransactionFragment(primaryBankItem)
+                )
         }
     }
 

@@ -27,4 +27,6 @@ interface OrderProcessRepo {
 
     fun getCancelReasons(orderType: Int, orderStatues: Int, callback: ((Resource<MutableList<OrderCancelReason>>) -> Unit)? = null)
 
+   suspend fun askUserToPayOrder(orderId: String): Resource<Boolean?>
+
 }
