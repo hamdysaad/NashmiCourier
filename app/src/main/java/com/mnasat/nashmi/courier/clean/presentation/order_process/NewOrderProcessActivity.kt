@@ -23,10 +23,10 @@ import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.Navig
 import com.mnasat.nashmi.courier.databinding.ActivityFinalOrderProcessBinding
 import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
-import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.changedriverstatus.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.presentation.dialog.DialogTipsHint
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.models.OrderType
@@ -35,7 +35,6 @@ import com.mnasat.nashmi.courier.presentation.rate.rateuser.RateUserActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.activity_final_order_process.*
 import kotlinx.android.synthetic.main.fragment_accept_order.*
-import kotlinx.android.synthetic.main.fragment_settings.view.*
 import kotlinx.android.synthetic.main.new_order_payment_info.*
 import kotlinx.android.synthetic.main.new_order_payment_info.view.*
 import kotlinx.coroutines.flow.collectLatest
@@ -145,6 +144,16 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                         is NewOrderProcessViewModel.OrderProcessEvent.OrderCanceled -> {
                             MainActivity.sendRefreshCurrentOrdersBoradCast(this@NewOrderProcessActivity)
                             // doToast(this@NewOrderProcessActivity, getString(R.string.order_cancelled))
+                            hideDialogLoading()
+                            onBackPressed()
+                        }
+
+                        is NewOrderProcessViewModel.OrderProcessEvent.OrderReAssignedBySupport -> {
+                            MainActivity.sendRefreshCurrentOrdersBoradCast(this@NewOrderProcessActivity)
+                            doToast(
+                                this@NewOrderProcessActivity,
+                                getString(R.string.order_reassigned_by_support)
+                            )
                             hideDialogLoading()
                             onBackPressed()
                         }
@@ -435,7 +444,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                 OrderStatus.DELIVERING -> {
 
                     if (orderModel?.clientShouldPay() == true) {
-                        DialogHandler.showClientPayDialog(this@NewOrderProcessActivity){
+                        DialogHandler.showClientPayDialog(this@NewOrderProcessActivity) {
                             orderProcessViewModel.askUserToPay(orderModel)
                         }
                         return@canClick
