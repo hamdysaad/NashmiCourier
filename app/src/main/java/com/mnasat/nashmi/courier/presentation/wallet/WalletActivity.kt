@@ -23,7 +23,6 @@ class WalletActivity : AbstractWalletActivity() {
     private var numberOfOrders = 0
     private val runningOrderViewModel: RunningOrderViewModel by viewModel()
     private val courierWalletViewModel by viewModel<CourierWalletViewModel>()
-    lateinit var navController: NavController
     override val layoutRes: Int
         get() = R.layout.activity_courier_wallet
 
@@ -56,6 +55,9 @@ class WalletActivity : AbstractWalletActivity() {
         navController = navHostFragment.navController
         getRunningOrders()
         observeRunningOrders()
+    }
+
+    override fun openVerifyEmail() {
     }
 
 
