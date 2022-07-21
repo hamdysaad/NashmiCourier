@@ -626,7 +626,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="citc">CITC Registration</string>
     <string name="courier_charge_WalletSchema_Callback" translatable="false">curierchargewalletschemacallback</string>
     <string name="total_included_vat">(Included of fees)</string>
-    <string name="order_reassigned_by_support">تم اعادة تعيين الطلب بواسطة الدعم</string>
+    <string name="order_reassigned_by_support">Order Reassigned By Support</string>
 
 </resources>
 
