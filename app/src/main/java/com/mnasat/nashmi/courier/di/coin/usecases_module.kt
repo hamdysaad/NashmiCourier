@@ -6,11 +6,13 @@ import com.mnasat.nashmi.courier.clean.domain.useCases.reating.GetUserReviewsUse
 import com.mnasat.nashmi.courier.data.remote.repositries.CourierProfileDataRepository
 import com.mnasat.nashmi.courier.data.repositries.FinanceDataRepository
 import com.mnasat.nashmi.courier.domain.finance.wallet.use_case.GetWalletTransactionsUseCase
+import com.mnasat.nashmi.courier.domain.usecases.courierprofile.*
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetCourierProfileUseCase
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverCityAreaUseCase
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.use_case.BankAccountUseCase
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.use_case.DeleteBankAccountUseCase
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.use_case.SetBankAccountPrimaryUseCase
+import com.mnasat.nashmi.courier.domain.usecases.citc.GetMCITCDriverStatus
 import com.mnasat.nashmi.courier.domain.usecases.courierprofile.UpdateProfileDocuments
 import com.mnasat.nashmi.courier.domain.usecases.orders.GetOrderDetails
 import com.mnasat.nashmi.courier.domain.usecases.orders.GetOrderHistoryUseCase
@@ -26,6 +28,7 @@ import org.koin.dsl.module
 
 val useCasesModule = module {
 
+    factory { AskUserToPayOrderUseCase(get()) }
     factory { GetOrderDetails(get()) }
     factory { UpdateProfileDocuments(get<CourierProfileDataRepository>()) }
     factory { GetCourierRewardsUseCase(get<FinanceDataRepository>()) }
@@ -48,4 +51,7 @@ val useCasesModule = module {
     factory { GetWalletTransactionsUseCase(get()) }
     factory { GetCourierProfileUseCase(get(),get(),Dispatchers.IO) }
     factory { GetDriverCityAreaUseCase(get(),Dispatchers.IO) }
+    factory { GetMCITCDriverStatus(get(),Dispatchers.IO) }
+    factory { GetDriverStatusUseCase(get(),get(),Dispatchers.IO) }
+    factory { SetDriverConnectionStatusUseCase(get(),get(),Dispatchers.IO) }
 }

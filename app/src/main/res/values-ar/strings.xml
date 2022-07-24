@@ -437,7 +437,7 @@
     <string name="transaction_fee">عمولة التحويل %s</string>
     <string name="no_transaction_fee">لا يوجد عمولة تحويل</string>
     <string name="the_transaction_fee_amount_is_1_15">سيتم خصم عمولة السحب %s</string>
-    <string name="max_transaction_value">حد اقصي %s ريال سعودي</string>
+    <string name="max_transaction_value">  القيمة من  %1$s الي %2$s</string>
     <string name="in_addition_to_transaction_fees">بالاضافة الي عمولة التحويل %s</string>
     <string name="transaction_fees"> عمولة التحويل %s</string>
     <string name="final_withdrawal_amount">اجمالي قيمة السحب من المحفظة</string>
@@ -654,6 +654,8 @@
     <string name="pending_request">طلب قيد المراجعه</string>
     <string name="money_valid_for_withdrawal">طلب تحويل السحب تحت المراجعه</string>
     <string name="tranfer_amount">مبلغ التحويل</string>
+    <string name="citc">تسجيل بهيئة الاتصالات وتقنية المعلومات</string>
     <string name="total_included_vat">(شامل عمولة التحويل)</string>
+    <string name="order_reassigned_by_support">تم اعادة تعيين الطلب بواسطة الدعم</string>
 
 </resources>

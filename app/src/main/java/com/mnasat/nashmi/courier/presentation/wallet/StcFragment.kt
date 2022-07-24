@@ -1,22 +1,19 @@
-
-
 package com.mnasat.nashmi.courier.presentation.wallet
 
 import android.os.Bundle
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
+import android.util.Log
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
-import androidx.navigation.fragment.findNavController
+import base.shgardi.basestructure.app_base.toolbar.BackToolbarFragment
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.presentation.authentication.verifyaccount.CountryUiState
 import base.shgardi.basestructure.wallet.WalletVM
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.addMyCustomTextChangedListener
+import com.mnasat.nashmi.courier.databinding.FragmentStcTransferBinding
 import com.mnasat.nashmi.courier.domain.models.requests.UserClaimRequest
 import com.mnasat.nashmi.courier.domain.models.responses.ClaimResponse
-import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.dialog.CLAIM_FAILED
 import com.mnasat.nashmi.courier.presentation.dialog.CLAIM_SUCCESS
 import com.mnasat.nashmi.courier.presentation.dialog.ClaimResponseDialog
@@ -27,7 +24,6 @@ import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
 import com.mnasat.nashmi.courier.presentation.utiles.doToast
 import kotlinx.android.synthetic.main.fragment_stc_transfer.*
-import kotlinx.android.synthetic.main.fragment_stc_transfer.view.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
@@ -36,7 +32,7 @@ import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 
-class StcFragment : BaseFragment() {
+class StcFragment : BackToolbarFragment<FragmentStcTransferBinding>() {
     var stc: ClaimResponse? = null
 
     val model by viewModel<CourierWalletViewModel>()
@@ -45,11 +41,9 @@ class StcFragment : BaseFragment() {
 
     private val claimResponseDialog = ClaimResponseDialog()
     private val walletViewModel by viewModel<CourierWalletViewModel>()
-    private lateinit var rootview: View
     lateinit var request: UserClaimRequest
     var showDialog = false
     var phoneNumber = ""
-    var comfirmPhoneNumber = ""
 
     val sharedViewModel by viewModel<SharedViewModel>()
 
@@ -61,45 +55,19 @@ class StcFragment : BaseFragment() {
 
     private var walletValue: Double = 0.0
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        rootview = inflater.inflate(R.layout.fragment_stc_transfer, container, false)
-        return rootview
-    }
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-
-        getStc()
-
-        initView()
-
-        observeCommission()
-
-        observeWalletValueUpdate()
-
-        observeClaimResponse()
-
-        addEditTextWatcher()
-
-        onClicks()
-    }
-
     private fun observeCommission() {
         commisionViewModel.commisionFlow.observe(viewLifecycleOwner, Observer {
             Timber.e("Observing Commission ${it}")
 
             commisionModel = it
-            rootview.etAmountStc.hint = String.format(
+            binding.etAmountStc.hint = String.format(
                 getString(R.string.max_transaction_value),
                 it.minTransaction,
                 it.maxTransaction,
             )
 
             if (it.transactionValue ?: 0.0 == 0.0) {
-                rootview.transfer_fee.text = "(".plus(
+                binding.transferFee.text = "(".plus(
                     String.format(
                         getString(R.string.withdrawal_fee),
                         it.commision.toString()
@@ -109,28 +77,15 @@ class StcFragment : BaseFragment() {
             }
 
             if (!it.allowTransaction) {
-                rootview.etAmountStc.error = String.format(
+                binding.etAmountStc.error = String.format(
                     getString(R.string.max_transaction_value),
                     commisionModel?.minTransaction?.toString().orEmpty(),
                     commisionModel?.maxTransaction?.toString().orEmpty()
                 )
 
-//                rootview.etAmountStc.sett = String.format(
-//                    getString(R.string.max_transaction_value),
-//                    commisionModel?.minTransaction?.toString().orEmpty(),
-//                    commisionModel?.maxTransaction?.toString().orEmpty()
-//                )
-
-//                Handler(Looper.getMainLooper()).postDelayed({
-//                    rootview.etAmountStc.error = null
-//                }, 1000)
-//                rootview.transfer_fee.text = String.format(
-//                    getString(R.string.withdrawal_fee),
-//                    commisionModel?.maxFeesValue?.toString() + " ${getString(R.string.sar)}"
-//                )
                 return@Observer
             }
-            rootview.transfer_fee.text = String.format(
+            binding.transferFee.text = String.format(
                 getString(R.string.the_transaction_fee_amount_is_1_15),
                 "${it.transactionAmountFees} ${getString(R.string.sar)}"
             )
@@ -140,17 +95,18 @@ class StcFragment : BaseFragment() {
 
     private fun onClicks() {
 
-        arrow_back.setOnClickListener {
-            findNavController().popBackStack()
-        }
-
-        btnTransferStc.setOnClickListener {
+        binding.btnTransferStc.setOnClickListener {
             ClickUtills.canClick {
                 if (validate()) {
-                    activity?.let { activity ->
-                        btnTransferStc.isEnabled = false
+                    activity?.let {
+                        request = UserClaimRequest(
+                            amount = binding.etAmountStc.text.toString().toDoubleOrNull(),
+                            claimType = ClaimType.STCPay.value,
+                            mobileNumber = binding.countryUiState?.countryCode.plus(binding.etConfirmPhoneNumberStc.text.toString())
+                        )
+                        binding.btnTransferStc.isEnabled = false
                         NewStcConfirmationDialog(requireActivity()).showDialog(
-                            rootview.etConfirmPhoneNumberStc.text.toString(),
+                            binding.etConfirmPhoneNumberStc.text.toString(),
                             commisionModel,
                             {
                                 GlobalScope.launch(Dispatchers.Main) {
@@ -168,7 +124,7 @@ class StcFragment : BaseFragment() {
     }
 
     private fun addEditTextWatcher() {
-        rootview.etAmountStc.addMyCustomTextChangedListener {
+        binding.etAmountStc.addMyCustomTextChangedListener {
             commisionViewModel.transactionAmount.value = it?.toDoubleOrNull()
         }
     }
@@ -271,46 +227,54 @@ class StcFragment : BaseFragment() {
             return false
         }
 
-        if (rootview.etPhoneNumberStc.text.isEmpty()) {
-            rootview.etPhoneNumberStc.error = getString(R.string.please_enter_valid_phone_number)
+        if (binding.etPhoneNumberStc.text.isEmpty()) {
+            binding.etPhoneNumberStc.error = getString(R.string.please_enter_valid_phone_number)
             return false
         }
-        if (!rootview.etPhoneNumberStc.text.toString()
+        if (!binding.etPhoneNumberStc.text.toString()
                 .matches(Regex("^(009665|9665|\\+9665|05|5)(5|0|3|6|4|9|1|8|7)([0-9]{7})\$"))
         ) {
-            rootview.etPhoneNumberStc.error = getString(R.string.please_enter_valid_phone_number)
+            binding.etPhoneNumberStc.error = getString(R.string.please_enter_valid_phone_number)
             return false
         }
 
-        if (rootview.etConfirmPhoneNumberStc.text.isEmpty()) {
-            rootview.etConfirmPhoneNumberStc.error =
+        if (binding.etConfirmPhoneNumberStc.text.isEmpty()) {
+            binding.etConfirmPhoneNumberStc.error =
                 getString(R.string.please_enter_valid_phone_number)
             return false
         }
 
-        if ((rootview.etConfirmPhoneNumberStc.text.toString() != rootview.etPhoneNumberStc.text.toString())) {
-            rootview.etConfirmPhoneNumberStc.error = getString(R.string.phone_number_not_match)
+        if ((binding.etConfirmPhoneNumberStc.text.toString() != binding.etPhoneNumberStc.text.toString())) {
+            binding.etConfirmPhoneNumberStc.error = getString(R.string.phone_number_not_match)
             return false
         }
 
-        if (rootview.etAmountStc.text.isEmpty()) {
-            rootview.etAmountStc.error =
+        if (binding.etAmountStc.text.isEmpty()) {
+            binding.etAmountStc.error =
                 getString(R.string.please_insert_the_amount_to_be_transferred)
             return false
         }
         try {
-            if (rootview.etAmountStc?.text?.toString()?.toDoubleOrNull() ?: 0.0 == 0.0) {
-                rootview.etAmountStc.error =
+            if (binding.etAmountStc?.text?.toString()?.toDoubleOrNull() ?: 0.0 == 0.0) {
+                binding.etAmountStc.error =
                     getString(R.string.please_insert_the_amount_to_be_transferred)
                 return false
             }
-            if ((etAmountStc.text?.toString()?.toDoubleOrNull() ?: 0.0) > 2000) {
-                doToast(requireContext(), getString(R.string.max_value_for_transaction))
+            if ((etAmountStc.text?.toString()?.toDoubleOrNull()
+                    ?: 0.0) !in commisionModel?.minTransaction!!..commisionModel?.maxTransaction!!
+            ) {
+                doToast(requireContext(),
+                    String.format(
+                        getString(R.string.max_transaction_value),
+                        commisionModel?.minTransaction?.toString().orEmpty(),
+                        commisionModel?.maxTransaction?.toString().orEmpty()
+                    )
+                )
                 return false
             }
             if ((etAmountStc.text?.toString()?.toDoubleOrNull() ?: 0.0) > walletValue) {
                 doToast(requireContext(), getString(R.string.not_enough_balance))
-                rootview.etAmountStc.error =
+                binding.etAmountStc.error =
                     getString(R.string.amount_cannot_be_greater_than) + " " + walletValue
                 return false
             }
@@ -318,23 +282,13 @@ class StcFragment : BaseFragment() {
             return false
         }
 
-
-        request = UserClaimRequest(
-            amount = rootview.etAmountStc.text.toString().toDoubleOrNull(),
-            claimType = ClaimType.STCPay.value,
-            mobileNumber = rootview.etConfirmPhoneNumberStc.text.toString()
-        )
         return true
 
 
     }
 
     private fun navigateToWallet() {
-//        (activity as WalletActivity).navController.popBackStack()
-////        (activity as WalletActivity).navController.popBackStack()
-//          (activity as WalletActivity).navController.navigate(R.id.courierWalletFragment)
-        (activity as WalletActivity).navController.popBackStack(R.id.courierWalletFragment,false)
-
+        (activity as WalletActivity).navController.popBackStack(R.id.courierWalletFragment, false)
     }
 
 
@@ -347,6 +301,28 @@ class StcFragment : BaseFragment() {
         walletVM.updateWalletValue()
     }
 
+    override val title: String
+        get() = getString(R.string.STC_pay)
+    override val layoutRes: Int
+        get() = R.layout.fragment_stc_transfer
+
+    override fun initUI(savedInstanceState: Bundle?) {
+        binding.countryUiState = CountryUiState.createKSAObject()
+        Log.e("initUI", "initUI: " + binding.countryUiState?.countryCode)
+        getStc()
+
+        initView()
+
+        observeCommission()
+
+        observeWalletValueUpdate()
+
+        observeClaimResponse()
+
+        addEditTextWatcher()
+
+        onClicks()
+    }
+
 
 }
-

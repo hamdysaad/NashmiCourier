@@ -70,10 +70,7 @@ class AvailableServicesDialog(val activity: Activity) {
         }
 
         btnConfirm?.setOnClickListener {
-//            if (radioButtonNcb?.isChecked == false && radioButtonStc?.isChecked == false) {
-//                doToast(activity, activity?.getString(R.string.select_service))
-//                return@setOnClickListener
-//            }
+
             if (radioButtonNcb?.isChecked == true)
                 (activity as? WalletActivity)?.navController?.navigate(CourierWalletFragmentDirections.actionCourierWalletFragmentToAccountDetailsFragment())
             if (radioButtonStc?.isChecked == true)

@@ -26,6 +26,7 @@ const val ORDER_LIST_QUEUE = "OrderQueue"
 const val UPDATE_ORDER_STATE = "UpdateOrderStatus"
 const val ShowUserConfirmed = "ShowUserConfirmed"
 const val ShowStorePickupConfirmed = "ShowStorePickupConfirmed"
+const val AskUserToPayOrder = "PayTheOrderNotice"
 
 
 //Tags

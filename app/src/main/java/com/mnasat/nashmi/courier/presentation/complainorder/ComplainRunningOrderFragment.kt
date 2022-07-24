@@ -7,9 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.core.content.ContextCompat
-import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.callUs
 import com.jakewharton.rxbinding.widget.RxTextView
@@ -19,11 +17,8 @@ import com.mnasat.nashmi.courier.domain.models.requests.ComplainsRequest
 import com.mnasat.nashmi.courier.domain.models.responses.ComplainReasonsResponse
 import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.dialog.ComplainCustomDialog
-import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.suggestcomplain.SuggestAndComplainViewModel
-import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import com.mnasat.nashmi.courier.utilis.*
 import kotlinx.android.synthetic.main.layout_complain_order.*
 import org.koin.android.ext.android.inject
 import rx.android.schedulers.AndroidSchedulers
@@ -154,9 +149,15 @@ class ComplainRunningOrderFragment : BaseFragment(), RadioAdapter.OnRadiobuttonI
                     complainReasonsAdapter?.notifyDataSetChanged()
                 }
 
-                Status.ERROR ->{
+                Status.ERROR -> {
                     hideDialogLoading()
-                    getString(R.string.anErrorOccured).let { it1 -> doToast(requireContext(), it1, Toast.LENGTH_SHORT) }
+                    getString(R.string.anErrorOccured).let { it1 ->
+                        doToast(
+                            requireContext(),
+                            it1,
+                            Toast.LENGTH_SHORT
+                        )
+                    }
                 }
                 Status.LOADING -> showDialogLoading()
                 Status.EMPTY -> TODO()

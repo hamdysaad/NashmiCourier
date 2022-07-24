@@ -215,12 +215,16 @@
 
                                 <TextView
                                     android:id="@+id/tvStoreName"
-                                    android:layout_width="wrap_content"
+                                    android:layout_width="100dp"
                                     android:layout_height="wrap_content"
+                                    android:ellipsize="end"
+                                    android:maxLength="20"
+                                    android:maxLines="1"
                                     android:text="@string/store"
                                     android:textColor="@color/black"
                                     android:textSize="12sp"
-                                    tools:ignore="HardcodedText" />
+                                    tools:ignore="HardcodedText"
+                                    tools:text="ikmsdlsdijsdijsdsdsdsdijsdijsdhsdohsdiohsdiohsdohsdsdohsdohsdohsdohsdohsdoh" />
 
 
                             </LinearLayout>

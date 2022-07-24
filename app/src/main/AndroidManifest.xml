@@ -255,7 +255,9 @@
 
         <activity
             android:name=".presentation.wallet.WalletActivity"
-            android:theme="@style/FinanceTheme"/>
+            android:theme="@style/FinanceTheme"
+            android:configChanges="orientation|screenSize"
+            android:windowSoftInputMode="adjustResize|stateHidden"/>
 
         <activity
             android:name=".presentation.tutorial.TutorialActivity"

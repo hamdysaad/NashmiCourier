@@ -1,33 +1,36 @@
 package com.mnasat.nashmi.courier.presentation.home.orderpanel
 
 import androidx.lifecycle.*
-import base.shgardi.basestructure.data_layer.APICallResult
-import base.shgardi.basestructure.data_layer.Resource
+import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
-import base.shgardi.basestructure.data_layer.toErrorMessage
 import com.mnasat.nashmi.courier.data.repositories.repositries.MainFragmentRepo
 import com.mnasat.nashmi.courier.data.repositories.repositries.OrderRepo
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.domain.models.requests.OrderQueueRequest
-import com.mnasat.nashmi.courier.domain.models.responses.GetDriverStatusResponse
+import com.mnasat.nashmi.courier.domain.usecases.courierprofile.GetDriverStatusUseCase
+import com.mnasat.nashmi.courier.domain.usecases.courierprofile.SetDriverConnectionStatusUseCase
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.OrdersFilter
 import com.mnasat.nashmi.courier.socket.CourierSocket
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
 class OrderPanelViewModel(
     val orderRepo: OrderRepo,
     val repo: MainFragmentRepo,
-    val courierSignalRService: CourierSocket
+    val courierSignalRService: CourierSocket,
+    private val getDriverStatusUseCase: GetDriverStatusUseCase,
+    private val setDriverConnectionStatus: SetDriverConnectionStatusUseCase
 ) : ViewModel() {
 
     val errorMessage = MutableLiveData<String>()
-    var statusLiveDate = MutableLiveData<Resource<Boolean?>>()
     val orderedCanceledSocket = courierSignalRService.orderedCanceled.asLiveData()
     val orderedUpdatedSocket = courierSignalRService.orderStatusUpdated.asLiveData()
 
+    private val _driverStatus = MutableStateFlow(DriverStatusUiState())
+    val driverStatus = _driverStatus.asStateFlow()
 
     val removeOrderFromListQueueSocket =
         Transformations.map(courierSignalRService.removeOrderFromListQueue.asLiveData()) { orderId ->
@@ -44,24 +47,25 @@ class OrderPanelViewModel(
             null
         }
 
-    private fun getOrderListQueue() =orderQueueRes.value?.data?.let {it.second }
+    private fun getOrderListQueue() = orderQueueRes.value?.data?.let { it.second }
 
 
-    val addOrderToQueueFromSocket = Transformations.map(courierSignalRService.addToOrderQueue.asLiveData()) {
-        try {
-            Timber.e("recievedOrder $it")
-            it?.let { orderModel ->
-                if (!isOrderExist(orderModel)) {
-                    getOrderListQueue()?.add(orderModel)
-                    return@map orderQueueRes.value?.data
+    val addOrderToQueueFromSocket =
+        Transformations.map(courierSignalRService.addToOrderQueue.asLiveData()) {
+            try {
+                Timber.e("recievedOrder $it")
+                it?.let { orderModel ->
+                    if (!isOrderExist(orderModel)) {
+                        getOrderListQueue()?.add(orderModel)
+                        return@map orderQueueRes.value?.data
+                    }
                 }
+            } catch (ex: Exception) {
+                ex.printStackTrace()
             }
-        } catch (ex: Exception) {
-            ex.printStackTrace()
-        }
 
-        null
-    }
+            null
+        }
 
 
     private val orderQueueReqLD = MutableLiveData<OrderQueueRequest>()
@@ -71,7 +75,7 @@ class OrderPanelViewModel(
 
     private fun isOrderExist(orderModel: OrderModel): Boolean {
         orderQueueRes.value?.let { list ->
-           getOrderListQueue()?.forEach {
+            getOrderListQueue()?.forEach {
                 if (it?.id == orderModel.id)
                     return true
             }
@@ -80,62 +84,44 @@ class OrderPanelViewModel(
         return false
     }
 
-    fun changeDriverStatus(request: ChangeDriverStatusModel) {
-        viewModelScope.launch(Dispatchers.Main) {
-
-            statusLiveDate.postValue(Resource.loading(false))
-
-            when (val response = repo.changeDriverStatus(request)) {
-                is APICallResult.Success<*> -> {
-                    val driverStatusResponse = response.data as GetDriverStatusResponse
-                    if (driverStatusResponse.response == null)
-                        return@launch
-                    statusLiveDate.postValue(Resource.success(driverStatusResponse.response?.isOnline))
-                }
-
-                is APICallResult.Error<*> -> {
-                    statusLiveDate.postValue(
-                        Resource.Companion.error(
-                            response.toErrorMessage().toString()
-                        )
-                    )
-                }
+    @Synchronized
+    fun changeDriverStatus(
+        model: ChangeDriverStatusModel,
+        onSuccess: (DriverStatusUiState) -> Unit = {}
+    ) {
+        viewModelScope.launch {
+            _driverStatus.value = DriverStatusUiState.loadingState()
+            val result = setDriverConnectionStatus.invoke(model)
+            if (result.status == Status.SUCCESS && result.data != null) {
+                _driverStatus.value = DriverStatusUiState.driverStatus(result.data!!)
+                onSuccess.invoke(DriverStatusUiState.driverStatus(result.data!!))
             }
         }
     }
 
-    fun getDriverStatusLD(): MutableLiveData<Resource<Boolean?>> {
-        val statusLiveDate = MutableLiveData<Resource<Boolean?>>()
+    fun getDriverStatus(onSuccess: (DriverStatusUiState) -> Unit, onError: (String?) -> Unit) {
         viewModelScope.launch {
-            statusLiveDate.postValue(Resource.loading(null))
-            when (val response = repo.getDriverStatus()) {
-                is APICallResult.Success<*> -> {
-                    val driverStatusResponse = response.data as GetDriverStatusResponse
-                    statusLiveDate.postValue(
-                        Resource.success(
-                            driverStatusResponse.response?.isOnline ?: false
-                        )
-                    )
-                }
-
-                is APICallResult.Error<*> -> {
-                    statusLiveDate.postValue(Resource.error(response.toErrorMessage().toString()))
-                }
+            _driverStatus.value = DriverStatusUiState.loadingState()
+            val result = getDriverStatusUseCase.invoke()
+            if (result.status == Status.SUCCESS && result.data != null) {
+                _driverStatus.value = DriverStatusUiState.driverStatus(result.data!!)
+                onSuccess.invoke(DriverStatusUiState.driverStatus(result.data!!))
+            } else {
+                onError.invoke(result.message)
             }
         }
-
-        return statusLiveDate
     }
 
 
     fun getOrderQueue(latLng: ShgardiLatLng?, filter: Int = OrdersFilter.NEARBY) {
-        orderQueueReqLD.value = OrderQueueRequest(latLng, filter)
+        if (driverStatus.value.driverStatus?.canFetchOrdered() == true) {
+            orderQueueReqLD.value = OrderQueueRequest(latLng, filter)
+        }
     }
 
     fun getCurrentLocation() = orderQueueReqLD.value?.shgardiLatLng
 
     fun refresh() {
-
         orderQueueReqLD.value?.let {
             orderQueueReqLD.value = it
         }

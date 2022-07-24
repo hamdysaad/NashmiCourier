@@ -23,10 +23,10 @@ import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.Navig
 import com.mnasat.nashmi.courier.databinding.ActivityFinalOrderProcessBinding
 import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
-import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.changedriverstatus.ChangeDriverStatusCustomDialog
 import com.mnasat.nashmi.courier.presentation.dialog.DialogTipsHint
+import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.models.OrderType
@@ -35,7 +35,6 @@ import com.mnasat.nashmi.courier.presentation.rate.rateuser.RateUserActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.activity_final_order_process.*
 import kotlinx.android.synthetic.main.fragment_accept_order.*
-import kotlinx.android.synthetic.main.fragment_settings.view.*
 import kotlinx.android.synthetic.main.new_order_payment_info.*
 import kotlinx.android.synthetic.main.new_order_payment_info.view.*
 import kotlinx.coroutines.flow.collectLatest
@@ -149,6 +148,16 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                             onBackPressed()
                         }
 
+                        is NewOrderProcessViewModel.OrderProcessEvent.OrderReAssignedBySupport -> {
+                            MainActivity.sendRefreshCurrentOrdersBoradCast(this@NewOrderProcessActivity)
+                            doToast(
+                                this@NewOrderProcessActivity,
+                                getString(R.string.order_reassigned_by_support)
+                            )
+                            hideDialogLoading()
+                            onBackPressed()
+                        }
+
                         is NewOrderProcessViewModel.OrderProcessEvent.HandleLoading -> {
                             if (event.isLoading) showDialogLoading() else hideDialogLoading()
                         }
@@ -194,14 +203,14 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                 addMarkersAndAnimate(it)
             }
 
-            binding?.activity = this@NewOrderProcessActivity
-            binding?.viewModel = orderProcessViewModel
-            binding?.includeFinalActivityLayout?.includeOrderUserInfo?.onChatClickListener =
+            binding.activity = this@NewOrderProcessActivity
+            binding.viewModel = orderProcessViewModel
+            binding.includeFinalActivityLayout.includeOrderUserInfo.onChatClickListener =
                 View.OnClickListener { navigateToChat() }
-            binding?.includeFinalActivityLayout?.includeOrderUserInfo?.onCallClickListener =
+            binding.includeFinalActivityLayout.includeOrderUserInfo.onCallClickListener =
                 View.OnClickListener { callUser() }
 
-            binding?.includeFinalActivityLayout?.orderPaymentInfoContainer?.apply {
+            binding.includeFinalActivityLayout.orderPaymentInfoContainer.apply {
                 orderProcessViewModel.getOrderPaymentInfo().controlVisibilityContainers(
                     cash_from_user_container_2, cash_to_store_container_2,
                     estimated_cost_container_2
@@ -210,7 +219,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         }
 
         orderProcessViewModel.unreadMessagesCount.observe(this) {
-            binding?.includeFinalActivityLayout?.includeOrderUserInfo?.tvNumberOfMessagesChatOrderProcess?.apply {
+            binding.includeFinalActivityLayout.includeOrderUserInfo.tvNumberOfMessagesChatOrderProcess.apply {
                 isVisible = it != 0
                 text = if (it == 0) null else it.toString()
             }
@@ -435,7 +444,9 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                 OrderStatus.DELIVERING -> {
 
                     if (orderModel?.clientShouldPay() == true) {
-                        DialogHandler.showClientPayDialog(this@NewOrderProcessActivity)
+                        DialogHandler.showClientPayDialog(this@NewOrderProcessActivity) {
+                            orderProcessViewModel.askUserToPay(orderModel)
+                        }
                         return@canClick
                     }
 

@@ -17,9 +17,14 @@ import org.koin.core.inject
 import timber.log.Timber
 import javax.inject.Inject
 
-class CourierSocket @Inject constructor(): BaseSocket() {
+class CourierSocket @Inject constructor() : BaseSocket() {
 
-    val socketErrorHandler by lazy { MutableSharedFlow<SocketErrorModel?>(0, extraBufferCapacity = 10) }
+    val socketErrorHandler by lazy {
+        MutableSharedFlow<SocketErrorModel?>(
+            0,
+            extraBufferCapacity = 10
+        )
+    }
     val receivedOrder by lazy { MutableSharedFlow<OrderModel?>(0, extraBufferCapacity = 10) }
     val forceAssigned by lazy { MutableSharedFlow<OrderModel?>(0, extraBufferCapacity = 10) }
     val storePickupConfirmation by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
@@ -32,7 +37,12 @@ class CourierSocket @Inject constructor(): BaseSocket() {
     }
     val orderHitMap by lazy { PublishSubject.create<JsonObject?>() }
     val orderDeclined by lazy { PublishSubject.create<String?>() }
-    val isCourierSuspended by lazy { MutableSharedFlow<IsCourierSuspended?>(0, extraBufferCapacity = 10) }
+    val isCourierSuspended by lazy {
+        MutableSharedFlow<IsCourierSuspended?>(
+            0,
+            extraBufferCapacity = 10
+        )
+    }
     val orderDismissed by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
     val orderedCanceled by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
     val driverChanged by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
@@ -46,7 +56,7 @@ class CourierSocket @Inject constructor(): BaseSocket() {
     }
     val invoiceIssuedUpdated by lazy { PublishSubject.create<String?>() }
     val closeOrderBySystem by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
-    val orderReassignedBySupport by lazy { PublishSubject.create<String?>() }
+    val orderReassignedBySupport by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
     val receiveListQueue by lazy { PublishSubject.create<JsonObject?>() }
     val removeOrderFromListQueue by lazy { MutableSharedFlow<String?>(0, extraBufferCapacity = 10) }
     val itemAddedToListQueue by lazy { MutableSharedFlow<JsonObject?>(0, extraBufferCapacity = 10) }
@@ -83,7 +93,6 @@ class CourierSocket @Inject constructor(): BaseSocket() {
     }
 
 
-
     var receivedOrderCallback: ((Any?) -> Unit)? = null
     var forceAssignedCallback: ((Any?) -> Unit)? = null
     var storePickupConfirmationCallback: ((Any?) -> Unit)? = null
@@ -113,135 +122,136 @@ class CourierSocket @Inject constructor(): BaseSocket() {
     var userOrderPaidConfirmationCallback: ((Any?) -> Unit)? = null
 
 
-//   private val  socketErrorListenerUseCase  : SocketErrorListenerUseCase by inject()
+    //   private val  socketErrorListenerUseCase  : SocketErrorListenerUseCase by inject()
     init {
 //        socketErrorListenerUseCase.subscribe{
 //            socketErrorHandler.tryEmit(it)
 //        }
-        ReceiveOrderUseCase(this).subscribe{
+        ReceiveOrderUseCase(this).subscribe {
             receivedOrder.tryEmit(it)
         }
 
-        ForceAssignedUseCase(this).subscribe(){
+        ForceAssignedUseCase(this).subscribe() {
             forceAssigned.tryEmit(it)
         }
 
-        StorePickupConfirmationUseCase(this).subscribe(){
+        StorePickupConfirmationUseCase(this).subscribe() {
             storePickupConfirmation.tryEmit(it)
         }
 
-        StorePickupNotConfirmationUseCase(this).subscribe(){
+        StorePickupNotConfirmationUseCase(this).subscribe() {
             StoreNotConfirmedPickup.tryEmit(it)
         }
-        OrderStatusUpdatedUseCase(this ).subscribe(){
+        OrderStatusUpdatedUseCase(this).subscribe() {
             orderStatusUpdated.tryEmit(it)
         }
 
-        OrderDeclinedUseCase(this).subscribe(){
+        OrderDeclinedUseCase(this).subscribe() {
             it ?: return@subscribe
             orderDeclined.onNext(it)
         }
 
-        ReceiveIsSuspendedUseCase(this).subscribe(){
+        ReceiveIsSuspendedUseCase(this).subscribe() {
             isCourierSuspended.tryEmit(it)
         }
 
-        OrderDismissedUseCase(this).subscribe(){
+        OrderDismissedUseCase(this).subscribe() {
             orderDismissed.tryEmit(it)
         }
-        OrderCanceledUseCase(this).subscribe(){
+        OrderCanceledUseCase(this).subscribe() {
             orderedCanceled.tryEmit(it)
         }
 
-        OrderDriverChangedUseCase(this).subscribe(){
+        OrderDriverChangedUseCase(this).subscribe() {
             driverChanged.tryEmit(it)
         }
 
-        StoreOrderCanceledUseCase(this).subscribe(){
+        StoreOrderCanceledUseCase(this).subscribe() {
             storeOrderCanceled.tryEmit(it)
         }
 
-        OrderDropOffUpdatedUseCase(this).subscribe(){
+        OrderDropOffUpdatedUseCase(this).subscribe() {
             orderDropOffUpdated.tryEmit(it)
         }
 
-        OrderInvoiceIssuedUseCase(this).subscribe(){
+        OrderInvoiceIssuedUseCase(this).subscribe() {
             invoiceIssued.tryEmit(it)
         }
 
-        OrderInvoiceUpdatedUseCase(this).subscribe(){
+        OrderInvoiceUpdatedUseCase(this).subscribe() {
             it ?: return@subscribe
             invoiceIssuedUpdated.onNext(it)
         }
 
-        OrderClosedBySystemUseCase(this).subscribe(){
+        OrderClosedBySystemUseCase(this).subscribe() {
             closeOrderBySystem.tryEmit(it)
         }
 
 
-        OrderReAssignedBySupportUseCase(this).subscribe(){
+        OrderReAssignedBySupportUseCase(this).subscribe() {
             it ?: return@subscribe
-            orderReassignedBySupport.onNext(it)
+            orderReassignedBySupport.tryEmit(it)
         }
 
-        RemoveOrderFromQueueListUseCase(this).subscribe(){
+        RemoveOrderFromQueueListUseCase(this).subscribe() {
             removeOrderFromListQueue.tryEmit(it)
         }
 
-        AddOrderToOrderQueueUseCase(this).subscribe(){
+        AddOrderToOrderQueueUseCase(this).subscribe() {
             addToOrderQueue.tryEmit(it)
         }
 
-        AddToHitMapUseCase(this).subscribe(){
+        AddToHitMapUseCase(this).subscribe() {
             addToHitMap.tryEmit(it)
         }
-        DriverAcceptedOrderUseCase(this).subscribe(){
+        DriverAcceptedOrderUseCase(this).subscribe() {
             driverAcceptedOrder.tryEmit(it)
         }
 
-        OrderDeliveredConfirmationUseCase(this).subscribe(){
+        OrderDeliveredConfirmationUseCase(this).subscribe() {
             userOrderDeliveredConfirmation.tryEmit(it)
         }
 
-        OrderPaymentTypeUpdatedUseCase(this).subscribe(){
+        OrderPaymentTypeUpdatedUseCase(this).subscribe() {
             userOrderPaymentTypeUpdated.tryEmit(it)
         }
 
-        OrderPaidUseCase(this).subscribe(){
+        OrderPaidUseCase(this).subscribe() {
             userOrderPaidConfirmation.tryEmit(it)
         }
 
     }
+
     private val methodsListeners = listOf(
-        SocketMethodListener.RECEIVED_ORDER             to {receivedOrderCallback},
-        SocketMethodListener.FORCE_ASSIGNED             to {forceAssignedCallback},
-        SocketMethodListener.STORE_PICKUP_CONFIRMATION  to {storePickupConfirmationCallback},
-        SocketMethodListener.StoreNotConfirmedPickup    to {StoreNotConfirmedPickupCallback},
-        SocketMethodListener.OrderRequested             to {orderRequestedCallback},
-        SocketMethodListener.ORDER_STATUS_UPDATED       to {orderStatusUpdatedCallback},
-        SocketMethodListener.ORDERS_HIT_MAP             to {orderHitMapCallback},
-        SocketMethodListener.ORDER_DECLINED             to {orderDeclineCallback},
-        SocketMethodListener.IS_SUSPENDED               to {isCourierSuspendedCallback},
-        SocketMethodListener.IS_SUSPENDED               to {isCourierSuspendedCallback},
-        SocketMethodListener.ORDERED_DISMISSED          to {orderDismissedCallback},
-        SocketMethodListener.ORDERED_CANCELED           to {orderedCanceledCallback},
-        SocketMethodListener.DRIVER_CHANGED             to {driverChangedCallback},
-        SocketMethodListener.STORE_ORDER_CANCELED       to {storeOrderCanceledCallback},
-        SocketMethodListener.STORE_ORDER_CANCELED       to {storeOrderCanceledCallback},
-        SocketMethodListener.ORDER_DROP_OFF_UPDATED     to {orderDropOffUpdatedCallback},
-        SocketMethodListener.INVOICE_ISSUED             to {invoiceIssuedCallback},
-        SocketMethodListener.INVOICE_ISSUED_UPDATED     to {invoiceIssuedUpdatedCallback},
-        SocketMethodListener.CLOSE_ORDER_BY_SYSTEM      to {closeOrderBySystemCallback},
-        SocketMethodListener.ORDER_REASSIGNED_BY_SUPPORT   to {orderReassignedBySupportCallback},
-        SocketMethodListener.RECEIVE_LIST_QUEUE            to {receiveListQueueCallback},
-        SocketMethodListener.REMOVE_ORDER_FROM_LIST_QUEUE  to {removeOrderFromListQueueCallback},
-        SocketMethodListener.ITEM_ADDED_TO_LIST_QUEUE      to {itemAddedToListQueueCallback},
-        SocketMethodListener.ADD_TO_ORDER_QUEUE            to {addToOrderQueueCallback},
-        SocketMethodListener.ADD_TO_HIT_MAP                to {addToHitMapCallback},
-        SocketMethodListener.DRIVER_ACCEPTED_ORDER         to {driverAcceptedOrderCallback},
-        SocketMethodListener.USER_ORDER_DELIVERED_CONFIRMATION      to {userOrderDeliveredConfirmationCallback},
-        SocketMethodListener.USER_ORDER_PAYMENT_TYPE_UPDATED        to {userOrderPaymentTypeUpdatedCallback},
-        SocketMethodListener.USER_ORDER__PAID_CONFIRMATION          to {userOrderPaidConfirmationCallback},
+        SocketMethodListener.RECEIVED_ORDER to { receivedOrderCallback },
+        SocketMethodListener.FORCE_ASSIGNED to { forceAssignedCallback },
+        SocketMethodListener.STORE_PICKUP_CONFIRMATION to { storePickupConfirmationCallback },
+        SocketMethodListener.StoreNotConfirmedPickup to { StoreNotConfirmedPickupCallback },
+        SocketMethodListener.OrderRequested to { orderRequestedCallback },
+        SocketMethodListener.ORDER_STATUS_UPDATED to { orderStatusUpdatedCallback },
+        SocketMethodListener.ORDERS_HIT_MAP to { orderHitMapCallback },
+        SocketMethodListener.ORDER_DECLINED to { orderDeclineCallback },
+        SocketMethodListener.IS_SUSPENDED to { isCourierSuspendedCallback },
+        SocketMethodListener.IS_SUSPENDED to { isCourierSuspendedCallback },
+        SocketMethodListener.ORDERED_DISMISSED to { orderDismissedCallback },
+        SocketMethodListener.ORDERED_CANCELED to { orderedCanceledCallback },
+        SocketMethodListener.DRIVER_CHANGED to { driverChangedCallback },
+        SocketMethodListener.STORE_ORDER_CANCELED to { storeOrderCanceledCallback },
+        SocketMethodListener.STORE_ORDER_CANCELED to { storeOrderCanceledCallback },
+        SocketMethodListener.ORDER_DROP_OFF_UPDATED to { orderDropOffUpdatedCallback },
+        SocketMethodListener.INVOICE_ISSUED to { invoiceIssuedCallback },
+        SocketMethodListener.INVOICE_ISSUED_UPDATED to { invoiceIssuedUpdatedCallback },
+        SocketMethodListener.CLOSE_ORDER_BY_SYSTEM to { closeOrderBySystemCallback },
+        SocketMethodListener.ORDER_REASSIGNED_BY_SUPPORT to { orderReassignedBySupportCallback },
+        SocketMethodListener.RECEIVE_LIST_QUEUE to { receiveListQueueCallback },
+        SocketMethodListener.REMOVE_ORDER_FROM_LIST_QUEUE to { removeOrderFromListQueueCallback },
+        SocketMethodListener.ITEM_ADDED_TO_LIST_QUEUE to { itemAddedToListQueueCallback },
+        SocketMethodListener.ADD_TO_ORDER_QUEUE to { addToOrderQueueCallback },
+        SocketMethodListener.ADD_TO_HIT_MAP to { addToHitMapCallback },
+        SocketMethodListener.DRIVER_ACCEPTED_ORDER to { driverAcceptedOrderCallback },
+        SocketMethodListener.USER_ORDER_DELIVERED_CONFIRMATION to { userOrderDeliveredConfirmationCallback },
+        SocketMethodListener.USER_ORDER_PAYMENT_TYPE_UPDATED to { userOrderPaymentTypeUpdatedCallback },
+        SocketMethodListener.USER_ORDER__PAID_CONFIRMATION to { userOrderPaidConfirmationCallback },
     )
 
     override fun getMethodsListeners(): MutableList<Pair<String, () -> ((Any?) -> Unit)?>> {

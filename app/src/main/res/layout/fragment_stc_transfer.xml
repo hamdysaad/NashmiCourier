@@ -1,113 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
-    <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools"
+    <data>
+
+        <variable
+            name="countryUiState"
+            type="base.shgardi.basestructure.presentation.authentication.verifyaccount.CountryUiState" />
+
+    </data>
+
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll_stc_main"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@color/white">
+        android:layout_height="match_parent">
 
-
-        <View
-            android:id="@+id/emptyView"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:visibility="gone"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <!--header-->
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/cl_header_wallet_main_fragment"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/emptyView">
-
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/constraintLayout12"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
-
-                <ImageView
-                    android:id="@+id/iv_ic_wallet_main_header"
-                    android:layout_width="35dp"
-                    android:layout_height="35dp"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginBottom="10dp"
-                    android:contentDescription="@null"
-                    android:scaleType="centerInside"
-                    android:src="@drawable/ic_stc_rounded"
-                    android:visibility="gone"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toStartOf="@id/tv_title_wallet_main_header"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:id="@+id/tv_title_wallet_main_header"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:text="@string/STC_pay"
-                    android:textColor="@color/outer_space"
-                    android:textSize="18sp"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toEndOf="@id/iv_ic_wallet_main_header"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-            <androidx.appcompat.widget.AppCompatImageView
-                android:id="@+id/arrow_back"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:background="@color/transparent"
-                android:contentDescription="@null"
-                android:foregroundGravity="center"
-                android:visibility="visible"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:srcCompat="@drawable/ic_arrow_left" />
-
-            <View
-                android:layout_width="0dp"
-                android:layout_height="1dp"
-                android:layout_marginTop="10dp"
-                android:background="@color/platinum"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/constraintLayout12" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-        <ScrollView
-            android:id="@+id/scroll_stc_main"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            app:layout_constraintBottom_toTopOf="@+id/btnTransferStc"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cl_header_wallet_main_fragment">
+            android:layout_height="match_parent"
+            android:background="@color/white">
 
 
             <LinearLayout
+                android:id="@+id/main_container"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@color/whitesmoke"
                 android:gravity="center_horizontal"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                app:layout_constraintTop_toTopOf="parent">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/balance_section"
@@ -175,23 +98,25 @@
                         android:id="@+id/textView62"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/withdraw_from"
+                        android:text="@string/withdraw_from_stc"
                         android:textColor="@color/junglegreen"
                         android:textSize="20sp"
                         android:textStyle="bold"
                         app:layout_constraintEnd_toStartOf="@+id/imageView19"
+                        app:layout_constraintHorizontal_bias="0.5"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
-                    <ImageView
+                    <androidx.appcompat.widget.AppCompatImageView
                         android:id="@+id/imageView19"
                         android:layout_width="60dp"
                         android:layout_height="30dp"
-                        android:layout_marginStart="5dp"
+                        android:layout_marginEnd="@dimen/_15sdp"
                         android:scaleType="fitXY"
                         android:src="@drawable/ic_stc"
                         app:layout_constraintBottom_toBottomOf="@+id/textView62"
                         app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_bias="0.5"
                         app:layout_constraintStart_toEndOf="@+id/textView62"
                         app:layout_constraintTop_toTopOf="@+id/textView62" />
 
@@ -210,23 +135,40 @@
                         android:textStyle="bold"
                         app:layout_constraintTop_toBottomOf="@+id/textView62" />
 
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvCountryCodeNumber"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="15dp"
+                        android:layout_marginEnd="@dimen/_6sdp"
+                        android:layoutDirection="ltr"
+                        android:text="@{countryUiState.countryCode}"
+                        android:textColor="@color/black"
+                        app:drawableStart='@{countryUiState.countryIcon}'
+                        app:layout_constraintBottom_toBottomOf="@id/etPhoneNumberStc"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="@id/etPhoneNumberStc" />
+
                     <EditText
                         android:id="@+id/etPhoneNumberStc"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_6sdp"
                         android:layout_marginTop="10dp"
                         android:layout_marginEnd="@dimen/_12sdp"
                         android:background="@drawable/rounded_bg_strock_white_smoke"
                         android:hint="@string/enter_phone_number"
                         android:inputType="phone"
+                        android:layoutDirection="ltr"
                         android:lines="1"
+                        android:maxLength="@{countryUiState.maxPhoneNumberLength}"
                         android:maxLines="1"
                         android:minWidth="@dimen/_250sdp"
                         android:padding="10dp"
                         android:textColor="@color/junglegreen"
                         android:textSize="14sp"
                         app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="@+id/tvPhoneNumberStc"
+                        app:layout_constraintStart_toEndOf="@+id/tvCountryCodeNumber"
                         app:layout_constraintTop_toBottomOf="@+id/tvPhoneNumberStc" />
 
 
@@ -243,10 +185,24 @@
                         app:layout_constraintStart_toStartOf="@+id/tvPhoneNumberStc"
                         app:layout_constraintTop_toBottomOf="@+id/etPhoneNumberStc" />
 
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvCountryCodeNumberConfirm"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="15dp"
+                        android:layoutDirection="ltr"
+                        android:text="@{countryUiState.countryCode}"
+                        android:textColor="@color/black"
+                        app:drawableStart='@{countryUiState.countryIcon}'
+                        app:layout_constraintBottom_toBottomOf="@id/etConfirmPhoneNumberStc"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="@id/etConfirmPhoneNumberStc" />
+
                     <EditText
                         android:id="@+id/etConfirmPhoneNumberStc"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_6sdp"
                         android:layout_marginTop="10dp"
                         android:layout_marginEnd="@dimen/_12sdp"
                         android:layout_marginBottom="25dp"
@@ -254,7 +210,9 @@
                         android:elevation="5dp"
                         android:hint="@string/confirm_phone_number"
                         android:inputType="phone"
+                        android:layoutDirection="ltr"
                         android:lines="1"
+                        android:maxLength="@{countryUiState.maxPhoneNumberLength}"
                         android:maxLines="1"
                         android:minWidth="@dimen/_250sdp"
                         android:padding="10dp"
@@ -263,7 +221,7 @@
                         android:textSize="14sp"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="@+id/tvPhoneNumberStc"
+                        app:layout_constraintStart_toEndOf="@+id/tvCountryCodeNumberConfirm"
                         app:layout_constraintTop_toBottomOf="@+id/tvStaticConfirmPhoneNumber" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
@@ -313,14 +271,13 @@
 
                     <TextView
                         android:id="@+id/transfer_fee"
-                        android:layout_width="0dp"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="10dp"
                         android:layout_marginTop="15dp"
                         android:text="@string/withdrawal_fee"
                         android:textAlignment="textStart"
                         android:textColor="@color/black"
-                        app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toEndOf="@+id/tvStaticAmountStc"
                         app:layout_constraintTop_toTopOf="parent" />
 
@@ -349,33 +306,33 @@
                         android:textSize="14sp"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/transfer_fee" />
+                        app:layout_constraintTop_toBottomOf="@+id/tvStaticAmountStc" />
 
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
             </LinearLayout>
-        </ScrollView>
 
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnTransferStc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="25dp"
+                android:background="@drawable/bg_btn_statues"
+                android:padding="@dimen/_10sdp"
+                android:text="@string/confirm"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/main_container" />
 
-        <Button
-            android:id="@+id/btnTransferStc"
-            android:layout_width="match_parent"
-            android:layout_height="45dp"
-            android:layout_margin="25dp"
-            android:background="@drawable/bg_btn_statues"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp"
-            android:text="@string/confirm"
-            android:textAllCaps="false"
-            android:textColor="@color/white"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/scroll_stc_main" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+
 
 </layout>

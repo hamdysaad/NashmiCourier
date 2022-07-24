@@ -50,7 +50,7 @@ object NavigationHandler {
 
     fun navigateToVideTutorial(activity: Activity) {
         openWebViewActivity(
-            VIDEO_TUTORIAL_URL,
+            GeneralConfig.instance?.videoTutorialLink,
             activity.getString(R.string.video_tutorial),
             activity
         )

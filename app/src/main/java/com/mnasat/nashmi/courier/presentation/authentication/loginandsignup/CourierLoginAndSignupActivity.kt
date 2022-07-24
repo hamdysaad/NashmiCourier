@@ -6,10 +6,6 @@ import android.os.Bundle
 import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.presentation.authentication.AuthScreenName
 import base.shgardi.basestructure.presentation.authentication.LoginAndSignupActivity
-import base.shgardi.basestructure.presentation.authentication.suspention.TempSuspendedActivity.Companion.IS_LOGGED_IN
-import base.shgardi.basestructure.presentation.authentication.suspention.TempSuspendedActivity.Companion.IS_TEMP_SUSPENDED
-import base.shgardi.basestructure.presentation.authentication.suspention.TempSuspendedActivity.Companion.SUSPENDED_REASON
-import base.shgardi.basestructure.presentation.authentication.suspention.TempSuspendedActivity.Companion.SUSPENDED_TIME
 import base.shgardi.basestructure.presentation.dialogs.UnSuspendDialog
 import com.mnasat.nashmi.courier.presentation.authentication.suspension.CourierSuspensionActivity
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
@@ -34,12 +30,10 @@ class CourierLoginAndSignupActivity : LoginAndSignupActivity() {
         time: Long,
         loggedIn: Boolean
     ) {
-        startActivity(Intent(this, CourierSuspensionActivity::class.java).apply {
-            putExtra(SUSPENDED_REASON, reason)
-            putExtra(IS_TEMP_SUSPENDED, tempSuspended)
-            putExtra(SUSPENDED_TIME, time)
-            putExtra(IS_LOGGED_IN, false)
-        })
+        CourierSuspensionActivity.start(
+            context = this,
+            loggedIn = false
+        )
     }
 
     companion object {

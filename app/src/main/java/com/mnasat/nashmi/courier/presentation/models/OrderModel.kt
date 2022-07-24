@@ -552,6 +552,7 @@ open class OrderModel(
         }
     }
 
+    fun isPaymentOnline(): Boolean =  paymentType != PaymentType.Cash
 }
 
 
