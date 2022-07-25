@@ -204,7 +204,7 @@ open class AcceptOrderFragment : BaseFragment() {
                     hideDialogLoading()
                     DisallowedToAcceptOrderDialog().showDialog(requireActivity()) {
                         ChargeWalletActivity.startActivityForResult(context, chargeWalletResult)
-                       // CourierChargeWalletActivity.startChargeWallet(context)
+                        // CourierChargeWalletActivity.startChargeWallet(context)
                     }
                 }
                 Status.LOADING -> showDialogLoading()
@@ -292,7 +292,10 @@ open class AcceptOrderFragment : BaseFragment() {
 
         //// bind user ifo
         tvUserName.text = orderModel.buyerInfo?.fullName ?: getText(R.string.user_name)
-        val clientProfilePic = imageIdentityURL + orderModel.buyerInfo?.profilePictureUrl
+        val clientProfilePic = orderModel.buyerInfo?.profilePictureUrl?.let {
+            imageIdentityURL + it
+        }
+
         Timber.d("Full profilePictureUrl $clientProfilePic")
         clientProfilePic.apply {
             if (isNullOrEmpty()) {
@@ -307,7 +310,9 @@ open class AcceptOrderFragment : BaseFragment() {
 
         //// bind store ifo
         tvStoreName.text = orderModel.pickupLocationDetails ?: getText(R.string.store)
-        val storeProfilePic = imageIdentityURL + orderModel.store?.profilePictureUrl
+        val storeProfilePic = orderModel.store?.profilePictureUrl?.let {
+            imageIdentityURL + it
+        }
         storeProfilePic.apply {
             if (isNullOrEmpty()) {
                 civStoreImagePlaceHolder.visibility = View.VISIBLE
