@@ -93,7 +93,6 @@
     <string name="update_btn">تحديث</string>
     <string name="region">المنطقة الإدارية</string>
     <string name="account_suspended">الحساب معلق</string>
-    <string name="make_sure_account_is_activated">تأكد من تفعيل الحساب</string>
     <string name="retry">اعادة المحاولة</string>
     <string name="version_no">الاصدار رقم .</string>
     <string name="back">تراجع</string>

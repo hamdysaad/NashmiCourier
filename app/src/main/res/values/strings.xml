@@ -163,7 +163,6 @@
     <string name="wallet">Wallet</string>
     <string name="currency_unit">SAR</string>
     <string name="tutorial">Tutorial</string>
-    <string name="menu_tutorial">Video Tutorial</string>
     <string name="no_account_found">No Bank accounts are available</string>
     <string name="add_your_account">Add bank account</string>
     <string name="bank_account">Bank accounts</string>
