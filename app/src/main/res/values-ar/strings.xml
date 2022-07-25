@@ -657,5 +657,6 @@
     <string name="citc">تسجيل بهيئة الاتصالات وتقنية المعلومات</string>
     <string name="total_included_vat">(شامل عمولة التحويل)</string>
     <string name="order_reassigned_by_support">تم اعادة تعيين الطلب بواسطة الدعم</string>
+    <string name="complaint_and_suggestion">الشكاوى و الاقتراحات</string>
 
 </resources>

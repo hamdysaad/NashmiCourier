@@ -627,6 +627,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="courier_charge_WalletSchema_Callback" translatable="false">curierchargewalletschemacallback</string>
     <string name="total_included_vat">(Included of fees)</string>
     <string name="order_reassigned_by_support">Order Reassigned By Support</string>
+    <string name="complaint_and_suggestion">Complaints and Suggestions</string>
 
 </resources>
 

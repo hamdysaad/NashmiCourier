@@ -18,6 +18,7 @@ import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.intercom.logoutFromIntercom
 import base.shgardi.basestructure.intercom.sendTokenToServer
 import base.shgardi.basestructure.intercom.startIntercom
+import base.shgardi.basestructure.presentation.dialogs.complaintandsuggestions.ComplaintSuggestionBottomSheetFragment
 import base.shgardi.basestructure.presentation.reviews.UserReviewsActivity
 import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
@@ -355,6 +356,12 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
                 startActivity(Intent(activity, PouchActivity::class.java))
             }
         }
+        // complaints and suggestion
+        binding.flFrag.clComplaints.setOnClickListener {
+            ClickUtills.canClick {
+                showCompalintsDialog()
+            }
+        }
 
 
         binding.flFrag.tvSideSupportt.setOnClickListener {
@@ -396,6 +403,12 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         binding.flFrag.tvContact.setOnClickListener {
             callUs()
         }
+    }
+
+    private fun showCompalintsDialog(){
+        ComplaintSuggestionBottomSheetFragment.show(
+            childFragmentManager, base.shgardi.basestructure.data.identity.UserType.DRIVER.typeId
+        )
     }
 
     private fun callUs() {
