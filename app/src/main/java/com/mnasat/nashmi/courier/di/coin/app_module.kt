@@ -11,6 +11,7 @@ import com.mnasat.nashmi.courier.data.remote.LimitApiInterceptor
 import com.mnasat.nashmi.courier.data.remote.LimitModel
 import com.mnasat.nashmi.courier.data.remote.configrations.CourierAppAPIConfig
 import com.mnasat.nashmi.courier.data.remote.configrations.FinanceAPIConfig
+import com.mnasat.nashmi.courier.data.remote.configrations.PermitConfig
 import com.mnasat.nashmi.courier.domain.CourierLogoutManger
 import com.mnasat.nashmi.courier.domain.usecases.orderprocess.OrderProcess
 import com.mnasat.nashmi.courier.domain.usecases.orders.ForceAssignedUseCase
@@ -34,6 +35,8 @@ fun getCourierAppModule(appBase: AppBase): Module {
 
         single { ApiServiceFactory.getService(CourierAppAPIConfig(get(), get())) }
 
+        single { ApiServiceFactory.getService(PermitConfig(get(), get())) }
+
         single { ApiServiceFactory.getService(FinanceAPIConfig(get(), get())) }
 
         single { SupportCourierSignalRService.getInstance(get()) }
@@ -53,7 +56,7 @@ fun getCourierAppModule(appBase: AppBase): Module {
         single { MyCustomNotificationHandler() }
 
         //EventLiveDataSingle
-        single { EventLiveDataSingle.getInstance(get()) }
+        single { EventLiveDataSingle.getInstance() }
 
         single {
             UpdateDriverLocationSingle(

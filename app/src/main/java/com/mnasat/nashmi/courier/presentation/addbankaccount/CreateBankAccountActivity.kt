@@ -12,18 +12,16 @@ import androidx.lifecycle.Observer
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.data_layer.Status.*
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.domain.models.requests.CreateBankAccountRequest
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BanksList
+import com.mnasat.nashmi.courier.domain.models.requests.CreateBankAccountRequest
 import com.mnasat.nashmi.courier.domain.models.responses.CurrenciesResponse
 import com.mnasat.nashmi.courier.presentation.banklist.BanksListDialog
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.currency.CurrencyViewModel
 import com.mnasat.nashmi.courier.presentation.currency.SelectCurrencyDialog
-import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.activity_create_bank_account.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
-import timber.log.Timber
 
 class CreateBankAccountActivity : BaseActivity(), View.OnClickListener,
     BanksListDialog.OnBanksListInteractListener {
@@ -179,8 +177,7 @@ class CreateBankAccountActivity : BaseActivity(), View.OnClickListener,
             if (NetworkingUtils.isNetworkConnected) {
                 // dialog?.show()
                 bankAccountViewModel.createBankAccount(request)
-            } else
-                startActivity(Intent(baseContext, NoInternetConnection::class.java))
+            }
         }
     }
 

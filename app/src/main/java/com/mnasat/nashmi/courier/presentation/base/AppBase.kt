@@ -8,7 +8,9 @@ import base.shgardi.basestructure.app_base.data.LogoutCallback
 import base.shgardi.basestructure.base.FlavorType
 import base.shgardi.basestructure.localization.LocaleHelper
 import base.shgardi.basestructure.socket.BaseSocket
+import base.shgardi.basestructure.wallet.charge_wallet.ChargeWalletActivity
 import com.mnasat.nashmi.courier.BuildConfig
+import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.di.coin.*
 import com.mnasat.nashmi.courier.domain.CourierLogoutManger
 import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
@@ -79,6 +81,9 @@ abstract class AppBase : App() {
 
     fun getCourierSocketInstance() = socketInstance
 
+    override fun getChargeWalletSchema(): String {
+        return getString(R.string.courier_charge_WalletSchema_Callback)
+    }
 
 //    override fun getBaseUrl(): String {
 //        val flavorType = DebugEnvPrefs.getFlavorEnv()

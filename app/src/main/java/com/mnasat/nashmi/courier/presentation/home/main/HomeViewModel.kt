@@ -37,8 +37,7 @@ class HomeViewModel(
     }
 
     fun getPolygonsGeometry() {
-        viewModelScope.launch(Dispatchers.Main) {
-
+        viewModelScope.launch(Dispatchers.IO) {
             when (val response = repo.getPolygonsGeometryAsync()) {
                 is APICallResult.Success<*> -> {
                     val polygonsResponse = response.data as PolygonsResponse
@@ -55,7 +54,7 @@ class HomeViewModel(
     }
 
     fun getGeneralConfiguration() {
-        viewModelScope.launch(Dispatchers.Main) {
+        viewModelScope.launch(Dispatchers.IO) {
 
             when (val response = repo.getGeneralConfiguration()) {
                 is APICallResult.Success<*> -> {

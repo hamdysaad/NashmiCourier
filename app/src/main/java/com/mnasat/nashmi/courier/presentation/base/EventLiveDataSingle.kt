@@ -1,61 +1,34 @@
 package com.mnasat.nashmi.courier.presentation.base
 
-import android.content.Context
-import android.location.Location
-import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.Observer
-import androidx.lifecycle.distinctUntilChanged
-import com.mnasat.nashmi.courier.presentation.utiles.SingleLiveEvent
-import com.mnasat.nashmi.courier.presentation.utiles.UpdateDriverLocationSingle
 import timber.log.Timber
 
-class EventLiveDataSingle private constructor(val context: Context) {
+class EventLiveDataSingle private constructor() {
 
-
-    val dispatchedOrderLD = SingleLiveEvent<String>()
-    val orderDeliveredLD = MutableLiveData<String?>()
-    val orderCanceledLD = SingleLiveEvent<String>()
-    val eventLiveData = SingleLiveEvent<Any>()
-    val suspendUserLiveData = SingleLiveEvent<String>()
-    val suspendUserObserver = Observer<String> {}
-    val orderDeliveredObserver = Observer<String?> {}
-    val dispatchedOrderObserver = Observer<String> {}
-    val eventLiveDataObserver = Observer<Any> { event -> {}}
-
+    var isForeGround = false
 
     init {
         registerObservers()
     }
 
-
     //on foreground state
     fun registerObservers() {
-
-        try {
-            eventLiveData.observeForever(eventLiveDataObserver)
-            dispatchedOrderLD.observeForever(dispatchedOrderObserver)
-            orderDeliveredLD.observeForever(orderDeliveredObserver)
-            suspendUserLiveData.observeForever(suspendUserObserver)
-        } catch (ex: Exception) {
-        }
-
+        Timber.i("App Entered Foreground")
+        isForeGround = true
     }
 
     //on background state
     fun unRegisterObservers() {
-        eventLiveData.removeObserver(eventLiveDataObserver)
-        dispatchedOrderLD.removeObserver(dispatchedOrderObserver)
-        orderDeliveredLD.removeObserver(orderDeliveredObserver)
-        suspendUserLiveData.removeObserver(suspendUserObserver)
+        Timber.i("App Entered Background")
+        isForeGround = false
     }
 
     companion object {
         private var instance: EventLiveDataSingle? = null
 
         @Synchronized
-        fun getInstance(context: Context ): EventLiveDataSingle? {
+        fun getInstance(): EventLiveDataSingle? {
             if (instance == null)
-                instance = EventLiveDataSingle(context)
+                instance = EventLiveDataSingle()
 
             return instance
         }

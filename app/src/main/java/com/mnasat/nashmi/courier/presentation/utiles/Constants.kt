@@ -4,6 +4,7 @@ import base.shgardi.basestructure.App
 
 const val VIDEO_TUTORIAL_URL = "https://www.youtube.com/embed/YzusXluClvo?rel=0"
 const val VIDEO_OPEN_AHLY_BANK_ACCOUNT_TUTORIAL = "https://www.youtube.com/embed/Kk5BpF3n5H0"
+const val PERMIT_SHGARDI_APP = "https://permit.shgardi.app/"
 const val CREATE_AHLY_BANK_ACCOUNT_ONLINE =
     "https://new.alahlionline.com/account-opening/#/registration/onlineAccountOpening-personal"
 

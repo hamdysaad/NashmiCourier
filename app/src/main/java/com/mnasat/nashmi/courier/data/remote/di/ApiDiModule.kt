@@ -2,13 +2,10 @@ package com.mnasat.nashmi.courier.data.remote.di
 
 import base.shgardi.basestructure.App
 import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
-import base.shgardi.basestructure.app_base.data.UnAuthorizeIntercepter
 import base.shgardi.basestructure.data_layer.ApiServiceFactory
-import com.mnasat.nashmi.courier.data.remote.ApiServices
-import com.mnasat.nashmi.courier.data.remote.ApiUrlsConstants
-import com.mnasat.nashmi.courier.data.remote.LimitApiInterceptor
-import com.mnasat.nashmi.courier.data.remote.LimitModel
+import com.mnasat.nashmi.courier.data.remote.*
 import com.mnasat.nashmi.courier.data.remote.configrations.CourierAppAPIConfig
+import com.mnasat.nashmi.courier.data.remote.configrations.PermitConfig
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -18,11 +15,11 @@ import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
-object ApiDiModule  {
+object ApiDiModule {
 
     @Provides
     @Singleton
-    fun proviceLimitApiInterceptor() =  LimitApiInterceptor(
+    fun proviceLimitApiInterceptor() = LimitApiInterceptor(
         arrayOf(
             LimitModel(ApiUrlsConstants.NEW_RUNNING_ORDERS, 10, 20 * 1000L),
             LimitModel("ordering/api/1/Orders/Driver/State", 30, 60 * 1000L),
@@ -32,9 +29,19 @@ object ApiDiModule  {
 
     @Provides
     @Singleton
-    fun baseAsyncApiService(app : App, authenticate: ShgardiAuthenticate
-    ) : ApiServices {
-        return ApiServiceFactory.getService(CourierAppAPIConfig(app , authenticate))
+    fun baseAsyncApiService(
+        app: App, authenticate: ShgardiAuthenticate
+    ): ApiServices {
+        return ApiServiceFactory.getService(CourierAppAPIConfig(app, authenticate))
+    }
+
+    @Provides
+    @Singleton
+    fun basePermitService(
+        app: App,
+        authenticate: ShgardiAuthenticate
+    ): PermitService {
+        return ApiServiceFactory.getService(PermitConfig(app, authenticate))
     }
 
 }

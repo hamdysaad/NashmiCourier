@@ -61,7 +61,7 @@ fun restartToActivity(context: Context) {
 }
 
 
-fun openWebViewActivity(url: String, titleRes: String, activity: Activity) {
+fun openWebViewActivity(url: String?, titleRes: String, activity: Activity) {
 
     val intent = Intent(activity, WebViewActivity::class.java)
     intent.putExtra("URL", url)

@@ -58,7 +58,7 @@ class NewStcConfirmationDialog(val activity: Activity) {
         dialog?.tvTransferAmount?.text = "${commissionModel?.transactionValue} ${context?.getString(R.string.sar)}"
         dialog?.tvTransactionFees?.text = "${commissionModel?.transactionAmountFees} ${context?.getString(R.string.sar)}"
         dialog?.tvFinalWithdrawalAmount?.text = "${commissionModel?.transactionValue?.plus(commissionModel?.transactionAmountFees ?: 0.0)} ${context?.getString(R.string.sar)}"
-        dialog?.tvTransactionVat?.text  = String.format(context?.getString(R.string.in_addition_to_transaction_fees).orEmpty(),commissionModel?.commision?.toString()?.plus("%") )
+        dialog?.tvTransactionVat?.text  = String.format(context?.getString(R.string.transaction_fee).orEmpty(),commissionModel?.commision?.toString()?.plus("%") )
 
         if (!activity.isFinishing)
             if (dialog?.isShowing == false)

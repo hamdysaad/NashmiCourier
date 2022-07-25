@@ -1,16 +1,16 @@
 package com.mnasat.nashmi.courier.presentation.orderdetails
 
-import android.os.Build
 import android.os.CountDownTimer
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.asLiveData
-import base.shgardi.basestructure.data_layer.ContextProviders
+import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.data_layer.DataLayerError
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLayer
 import base.shgardi.basestructure.domain.usecaes.socket.SocketErrorListenerUseCase
+import base.shgardi.basestructure.socket.SocketService
 import base.shgardi.basestructure.wallet.WalletRepo
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.repositories.repositries.OrderRepo
@@ -23,20 +23,29 @@ import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
 import com.mnasat.nashmi.courier.socket.CourierSocket
 import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
 import retrofit2.Response
 import timber.log.Timber
-import java.util.stream.Collectors
-import java.util.stream.Stream
+import kotlin.collections.HashMap
+import kotlin.collections.List
+import kotlin.collections.MutableList
+import kotlin.collections.emptyList
+import kotlin.collections.filter
+import kotlin.collections.forEach
+import kotlin.collections.isNullOrEmpty
+import kotlin.collections.mutableListOf
+import kotlin.collections.set
 
 class OrderDetailsViewModel(
     val orderRepo: OrderRepo,
     val getOrderDetails: GetOrderDetails,
     private val walletRepo: WalletRepo,
     val courierSocket: CourierSocket,
-    val contextProviders: ContextProviders,
-    val socketErrorListenerUseCase: SocketErrorListenerUseCase
+    private val socketErrorListenerUseCase: SocketErrorListenerUseCase,
+    private val socketService : SocketService
 ) : ViewModel() {
 
     val orderDetailsRequest = MutableLiveData<String?>()
@@ -123,26 +132,32 @@ class OrderDetailsViewModel(
         socketErrorLiveData.postValue(null)
         canAcceptOrderLiveData.postValue(Resource.loading(null))
         runBlocking {
-
             val orderDetails  = orderDetails
             if(orderDetails == null){
                 canAcceptOrderLiveData.postValue(Resource.error(null))
                 return@runBlocking
             }
 
-        //    orderRepo.acceptOrderSocket(AcceptOrderSocketReq(orderDetails, true))
+            val generalConfig =  GeneralConfig.instance
+            val courierBalanceLimitToAcceptOrder = generalConfig?.getCourierBalanceLimitToAcceptOrder() ?: 0
+            val canAcceptOnlineWithNegativeBalance = generalConfig?.getCanAcceptOnlineWithNegativeBalance() ?: true
+            val isOnline = orderDetails.isPaymentOnline()
+
+            if(canAcceptOnlineWithNegativeBalance && isOnline){
+                //accept
+                acceptOrderWithSocket(orderDetails)
+                return@runBlocking
+            }
 
             walletRepo.getWalletValue().observeForever {
                 if (it.status == Status.SUCCESS) {
                     if (it.data?.response?.balance != null) {
-                        val courierBalanceLimitToAcceptOrder = GeneralConfig.instance?.getCourierBalanceLimitToAcceptOrder() ?: 0
-                        if ((it.data?.response?.balance?.toFloat() ?: 0f) < courierBalanceLimitToAcceptOrder.toFloat())
+                        val balance = it.data?.response?.balance?.toFloat() ?: 0f
+                        if ((balance < courierBalanceLimitToAcceptOrder.toFloat()))
                             canAcceptOrderLiveData.postValue(Resource.error(R.string.cant_accept_for_wallet))
                         else  {
                             startTimer()
-                            orderRepo.acceptOrderSocket(AcceptOrderSocketReq(orderDetails, true)){errorMessage->
-                                orderAcceptedLiveData.postValue(Resource.error(errorMessage))
-                            }
+                            acceptOrderWithSocket(orderDetails)
                         }
                     } else
                         canAcceptOrderLiveData.postValue(Resource.error(null))
@@ -160,6 +175,12 @@ class OrderDetailsViewModel(
         socketErrorListenerUseCase.subscribe {
             isSocketResponse = true
             socketErrorLiveData.postValue(it?.getMessage())
+        }
+    }
+
+    private fun acceptOrderWithSocket(orderDetails: OrderModel) {
+        orderRepo.acceptOrderSocket(AcceptOrderSocketReq(orderDetails, true)){errorMessage->
+            orderAcceptedLiveData.postValue(Resource.error(errorMessage))
         }
     }
 
@@ -207,7 +228,11 @@ class OrderDetailsViewModel(
         itemsModel?.additions?.let { finalList.addAll(it) }
         itemsModel?.options?.let { finalList.addAll(it) }
         return finalList
-
     }
 
+    fun dismissOrder(orderId: String?) {
+        viewModelScope.launch(Dispatchers.IO) {
+            socketService.invoke(DECLINE_ORDER, DeclineOrderModel(orderId))
+        }
+    }
 }

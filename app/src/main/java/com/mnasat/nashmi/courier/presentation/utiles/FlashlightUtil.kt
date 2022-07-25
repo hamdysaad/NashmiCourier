@@ -20,9 +20,8 @@ object FlashlightUtil {
     var cameraId: String? = null
 
     init {
-        camManager =
-            NashmiApplication.context.getSystemService(Context.CAMERA_SERVICE) as CameraManager
-        cameraId = camManager?.cameraIdList?.get(0)
+        camManager = NashmiApplication.context.getSystemService(Context.CAMERA_SERVICE) as CameraManager
+        cameraId = camManager?.cameraIdList?.firstOrNull()
     }
 
     fun open() {

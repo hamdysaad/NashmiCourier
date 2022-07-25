@@ -8,7 +8,6 @@ import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.data_layer.Status
-import base.shgardi.basestructure.utils.ToastUtils
 import base.shgardi.basestructure.wallet.AbstractWalletActivity
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.ClaimResponse
@@ -19,13 +18,13 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 class WalletActivity : AbstractWalletActivity() {
 
     private var availableServicesDialog: AvailableServicesDialog? = null
-    var ncb: ClaimResponse? = null
-    var stc: ClaimResponse? = null
-    var numberOfOrders = 0
+    private var ncb: ClaimResponse? = null
+    private var stc: ClaimResponse? = null
+    private var numberOfOrders = 0
     private val runningOrderViewModel: RunningOrderViewModel by viewModel()
-    lateinit var navController: NavController
-
     private val courierWalletViewModel by viewModel<CourierWalletViewModel>()
+    override val layoutRes: Int
+        get() = R.layout.activity_courier_wallet
 
     companion object {
         private const val USER_TYPE = "userType"
@@ -43,26 +42,27 @@ class WalletActivity : AbstractWalletActivity() {
         get() = intent.getIntExtra(USER_TYPE, UserType.DRIVER)
 
     override fun openWithdraw() {
-        showBottomDialogWithdraw()
+        if (numberOfOrders <= 0)
+            showBottomDialogWithdraw()
+        else
+            showErrorMsgDialog(getString(R.string.you_cant_do_that))
     }
 
     override fun initUI(savedInstanceState: Bundle?) {
         super.initUI(savedInstanceState)
         val navHostFragment =
             supportFragmentManager.findFragmentById(R.id.wallet_host_container) as NavHostFragment
-
-        navHostFragment.navController.graph.setStartDestination(base.shgardi.basestructure.R.id.courierWalletFragment)
-
         navController = navHostFragment.navController
-        navController.setGraph(R.navigation.courier_wallet_graph)
-
         getRunningOrders()
         observeRunningOrders()
+    }
 
+    override fun openVerifyEmail() {
     }
 
 
     private fun showBottomDialogWithdraw() {
+
         availableServicesDialog = AvailableServicesDialog(this)
         if (availableServicesDialog?.dialog?.isShowing == true) return
 
@@ -93,25 +93,18 @@ class WalletActivity : AbstractWalletActivity() {
     }
 
     private fun getRunningOrders() {
-        showDialogLoading()
         runningOrderViewModel.getRunningOrders()
     }
 
     private fun observeRunningOrders() {
-
         runningOrderViewModel.runningOrdersLiveData.observe(
             this
         ) {
             hideDialogLoading()
             when (it.status) {
-                Status.LOADING -> showDialogLoading()
                 Status.SUCCESS -> {
                     numberOfOrders = it?.data?.size ?: 0
                 }
-                else -> ToastUtils.showErrorToast(
-                    this,
-                    it.message ?: getString(R.string.anErrorOccured)
-                )
             }
         }
 

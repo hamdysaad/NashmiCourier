@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.uiState
 
 import android.content.Context
+import android.util.Log
 import android.view.View
 import androidx.databinding.DataBindingUtil
 import base.shgardi.basestructure.image_url.imageBankUrl
@@ -28,6 +29,7 @@ class SelectBankAccountUiState(val item: BankAccountModel) : MainBankAccountUiSt
         binding?.uiState = this
         this.bankingAccountListeners = bankAccountsListeners as SelectBankAccountListeners
         // observe primary account
+        Log.e("bind", "bind: "+this.item.isPrimary)
         if (this.item.isPrimary) {
             bankAccountsListeners.observePrimary(this.item, position)
         }

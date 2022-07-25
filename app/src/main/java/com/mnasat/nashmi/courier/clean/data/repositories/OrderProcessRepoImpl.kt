@@ -12,10 +12,7 @@ import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
 import com.mnasat.nashmi.courier.domain.models.responses.CancellationReasonResponse
 import com.mnasat.nashmi.courier.presentation.models.*
-import com.mnasat.nashmi.courier.presentation.utiles.DRIVER_CANCEL_ORDER
-import com.mnasat.nashmi.courier.presentation.utiles.ShowStorePickupConfirmed
-import com.mnasat.nashmi.courier.presentation.utiles.ShowUserConfirmed
-import com.mnasat.nashmi.courier.presentation.utiles.UPDATE_ORDER_STATE
+import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
@@ -85,6 +82,10 @@ class OrderProcessRepoImpl(
             callback?.invoke(socketService.invoke(ShowUserConfirmed, it))
         }
 
+    }
+
+    override suspend fun askUserToPayOrder(orderId : String) : Resource<Boolean>{
+           return socketService.invoke(AskUserToPayOrder, AskUserToPayOrder(orderId))
     }
 
     override fun getCancelReasons(

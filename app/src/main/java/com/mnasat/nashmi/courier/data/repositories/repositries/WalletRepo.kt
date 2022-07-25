@@ -7,6 +7,7 @@ import retrofit2.Response
 import base.shgardi.basestructure.data_layer.BaseRepository
 
 class WalletRepo: BaseRepository(){
+
     suspend fun claimMoney(request: UserClaimRequest): Response<GetUserClaimResponse> {
         return ApiManager().networkInterface.claimMoneyAsync(request).await()
 

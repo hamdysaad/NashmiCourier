@@ -50,21 +50,6 @@ class MainFragmentViewModel(
         }*/
     }
 
-    fun isDriverActive() {
-        viewModelScope.launch(Dispatchers.Main) {
-
-            when (val response = repo.isDriverActive()) {
-                is APICallResult.Success<*> -> {
-                    isDriverActiveLiveData.postValue(response.data as GetIsActiveResponse)
-                }
-
-                is APICallResult.Error<*> -> {
-                    isDriveActiveError.postValue(response.toErrorMessage())
-                }
-            }
-
-        }
-    }
 
     fun refresh() {
         selectedTab.value = SelectedTabModel(selectedTab.value?.tab ?: 0)
