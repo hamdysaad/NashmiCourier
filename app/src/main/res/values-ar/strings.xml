@@ -457,7 +457,7 @@
     <string name="you_not_pay_to_store">"لا يتطلب دفع اى مبلغ الى المتجر "</string>
     <string name="user_profile">الملف الشخصي</string>
     <string name="payment_method">طريقة الدفع</string>
-    <string name="delivery_fee">قيمة التوصيل</string>
+    <string name="delivery_fee">رسوم التوصيل</string>
     <string name="paid_cash_from_user">نقدا من العميل </string>
     <string name="nothing">لا شيء</string>
     <string name="not_paid">"غير مدفوع "</string>
