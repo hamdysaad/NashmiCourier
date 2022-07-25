@@ -99,6 +99,12 @@ class RunningOrdersFragment : CourierAppBaseAFragment<FragmentRunningOrdersBindi
                 getRunningOrders()
             })
 
+        runningOrderViewModel.courierSignalRService.orderReassignedBySupport.asLiveData()
+            .observe(viewLifecycleOwner, Observer {
+                doToast(requireContext(), getString(R.string.order_reassigned_by_support))
+                getRunningOrders()
+            })
+
         runningOrderViewModel.errorMessage.observe(viewLifecycleOwner, Observer {
             swipeRefreshLayout.isRefreshing = false
         })
