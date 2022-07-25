@@ -79,6 +79,7 @@ data class NewRunningOrderDetailsInvoiceUiState(var order: Order?) {
     fun getTip(context: Context) = tip?.plus(" ${context.getString(R.string.sar)}")
         ?: "0.0 ${context.getString(R.string.sar)}"
 
+    fun tip() = order?.extraFee
     fun getProfit(context: Context) = profit?.plus(" ${context.getString(R.string.sar)}")
         ?: "0.0 ${context.getString(R.string.sar)}"
 
