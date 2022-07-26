@@ -31,15 +31,13 @@ data class NewRunningOrderDetailsInvoiceUiState(var order: Order?) {
                 if (isCash == false) {
                     cashFromCustomerRes = R.string.nothing
                     cashToStoreRes = R.string.nothing
-                } else {
-                    cashFromCustomer = order?.cashFromCustomer.toString()
                 }
             }
             OrderType.NORMAL.type, OrderType.PHARMACY.type, OrderType.GROCERY.type -> {
-                if (isCash == true) {
-                    cashFromCustomerRes = R.string.will_be_determined
+                cashFromCustomerRes = if (isCash == true) {
+                    R.string.will_be_determined
                 } else {
-                    cashFromCustomerRes = R.string.nothing
+                    R.string.nothing
                 }
             }
             OrderType.SERVE.type, OrderType.PACKAGE.type -> {
