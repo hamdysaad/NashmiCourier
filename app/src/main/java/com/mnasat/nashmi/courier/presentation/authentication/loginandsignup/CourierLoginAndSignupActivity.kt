@@ -8,9 +8,12 @@ import base.shgardi.basestructure.presentation.authentication.AuthScreenName
 import base.shgardi.basestructure.presentation.authentication.LoginAndSignupActivity
 import base.shgardi.basestructure.presentation.dialogs.UnSuspendDialog
 import com.mnasat.nashmi.courier.presentation.authentication.suspension.CourierSuspensionActivity
+import com.mnasat.nashmi.courier.presentation.authentication.verifyemail.CourierVerifyEmailActivity
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
+import org.koin.android.ext.android.inject
 
 class CourierLoginAndSignupActivity : LoginAndSignupActivity() {
+    private val getUserProfileViewModel by inject<GetUserProfileViewModel>()
 
     override fun getUserType(): Int =  UserType.DRIVER
 
@@ -21,7 +24,15 @@ class CourierLoginAndSignupActivity : LoginAndSignupActivity() {
     }
 
     override fun goToMainScreen(withoutLogin: Boolean) {
-        MainActivity.start(this)
+        getUserProfileViewModel.getProfileData {
+            if (it.shouldShowVerifyEmailScreen){
+                CourierVerifyEmailActivity.start(this,
+                true,
+                false)
+            }else {
+                MainActivity.start(this)
+            }
+        }
     }
 
     override fun goToUserSuspendedScreen(

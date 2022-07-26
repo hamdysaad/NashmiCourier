@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.di.coin
 
 
+import base.shgardi.basestructure.domain.usecaes.authentication.profile.GetUserProfileUseCase
 import com.mnasat.nashmi.courier.clean.domain.useCases.*
 import com.mnasat.nashmi.courier.clean.domain.useCases.reating.GetUserReviewsUseCase
 import com.mnasat.nashmi.courier.data.remote.repositries.CourierProfileDataRepository
@@ -54,4 +55,5 @@ val useCasesModule = module {
     factory { GetMCITCDriverStatus(get(),Dispatchers.IO) }
     factory { GetDriverStatusUseCase(get(),get(),Dispatchers.IO) }
     factory { SetDriverConnectionStatusUseCase(get(),get(),Dispatchers.IO) }
+    factory { GetUserProfileUseCase(get(), Dispatchers.IO) }
 }
