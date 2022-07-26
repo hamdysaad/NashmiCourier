@@ -15,7 +15,7 @@ data class NewRunningOrderDetailsInvoiceUiState(var order: Order?) {
         if (order?.cashToStore?.toInt() != -1 && order?.cashToStore != 0.0) order?.cashToStore.toString() else null
 
     private var cashFromCustomer: String? =
-        if (order?.finalTotal?.toInt() != -1 && order?.finalTotal != 0.0) order?.finalTotal.toString() else null
+        if (order?.cashFromCustomer?.toInt() != -1 && order?.cashFromCustomer != 0.0f) order?.cashFromCustomer.toString() else null
 
 
     private var walletAction: Float? = order?.walletAction
