@@ -14,7 +14,9 @@ data class NewRunningOrderDetailsInvoiceUiState(var order: Order?) {
     private var cashToStore: String? =
         if (order?.cashToStore?.toInt() != -1 && order?.cashToStore != 0.0) order?.cashToStore.toString() else null
 
-    private var cashFromCustomer: String? = null
+    private var cashFromCustomer: String? =
+        if (order?.finalTotal?.toInt() != -1 && order?.finalTotal != 0.0) order?.finalTotal.toString() else null
+
 
     private var walletAction: Float? = order?.walletAction
     private var tip: String? = order?.extraFee.toString()
