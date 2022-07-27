@@ -57,7 +57,9 @@ class Order(
     var estimatingOrderPrice: Int? = null,
     var driverProfit: Float = 0f,
     var cashFromCustomer: Float = 0f,
-    var walletAction: Float = 0f
+    var walletAction: Float = 0f,
+    var isInvoiceIssued: Boolean = false
+
 ) {
 
     val deliveryFeeR: Double? get() = deliveryFee?.roundDecimal()

@@ -14,9 +14,7 @@ data class NewRunningOrderDetailsInvoiceUiState(var order: Order?) {
     private var cashToStore: String? =
         if (order?.cashToStore?.toInt() != -1 && order?.cashToStore != 0.0) order?.cashToStore.toString() else null
 
-    private var cashFromCustomer: String? =
-        if (order?.price?.toInt() != -1 && order?.price?.toInt() != 0) order?.cashFromCustomer.toString() else null
-
+    private var cashFromCustomer: String? = null
 
     private var walletAction: Float? = order?.walletAction
     private var tip: String? = order?.extraFee.toString()
@@ -31,13 +29,18 @@ data class NewRunningOrderDetailsInvoiceUiState(var order: Order?) {
                 if (isCash == false) {
                     cashFromCustomerRes = R.string.nothing
                     cashToStoreRes = R.string.nothing
+                } else {
+                    cashFromCustomer = order?.cashFromCustomer.toString()
                 }
             }
             OrderType.NORMAL.type, OrderType.PHARMACY.type, OrderType.GROCERY.type -> {
-                cashFromCustomerRes = if (isCash == true) {
-                    R.string.will_be_determined
+                if (isCash == true) {
+                    if (order?.isInvoiceIssued == true)
+                        cashFromCustomer = order?.cashFromCustomer.toString()
+                    else
+                        cashFromCustomerRes = R.string.will_be_determined
                 } else {
-                    R.string.nothing
+                    cashFromCustomerRes = R.string.nothing
                 }
             }
             OrderType.SERVE.type, OrderType.PACKAGE.type -> {
@@ -56,11 +59,12 @@ data class NewRunningOrderDetailsInvoiceUiState(var order: Order?) {
         } ?: getOrdercashToStoreRange(context)
 
     fun getCashFromCustomer(context: Context) =
-        cashFromCustomer?.plus(" ${context.getString(R.string.sar)}") ?: cashFromCustomerRes?.let {
-            context.getString(
-                it
-            )
-        }
+        cashFromCustomer?.plus(" ${context.getString(R.string.sar)}")
+            ?: cashFromCustomerRes?.let {
+                context.getString(
+                    it
+                )
+            }
 
     fun getDelivery(context: Context) =
         deliveryFee?.plus(" ${context.getString(R.string.sar)}")
