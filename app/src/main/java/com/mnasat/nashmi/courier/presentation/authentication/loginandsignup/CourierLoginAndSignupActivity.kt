@@ -13,7 +13,7 @@ import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import org.koin.android.ext.android.inject
 
 class CourierLoginAndSignupActivity : LoginAndSignupActivity() {
-    private val getUserProfileViewModel by inject<GetUserProfileViewModel>()
+    private val getUserProfileViewModel by inject<GetCourierLoginAndSignupViewModel>()
 
     override fun getUserType(): Int =  UserType.DRIVER
 
@@ -24,7 +24,7 @@ class CourierLoginAndSignupActivity : LoginAndSignupActivity() {
     }
 
     override fun goToMainScreen(withoutLogin: Boolean) {
-        getUserProfileViewModel.getProfileData {
+        getUserProfileViewModel.getLocaleUserData {
             if (it.shouldShowVerifyEmailScreen){
                 CourierVerifyEmailActivity.start(this,
                 true,

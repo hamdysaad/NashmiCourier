@@ -8,15 +8,13 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 
-class GetUserProfileViewModel(
-    private val getUserProfileUseCase: GetUserProfileUseCase
+class GetCourierLoginAndSignupViewModel(
+    private val getLocaleUserUseCase: GetLocaleUserUseCase
 ) : BaseViewModel(){
 
-    fun getProfileData(observe : (User) -> Unit) {
+    fun getLocaleUserData(observe : (User) -> Unit) {
         viewModelScope.launch {
-            getUserProfileUseCase.invoke(true).collectLatest {
-                observe(it)
-            }
+            observe.invoke(getLocaleUserUseCase.invoke())
         }
     }
 }
