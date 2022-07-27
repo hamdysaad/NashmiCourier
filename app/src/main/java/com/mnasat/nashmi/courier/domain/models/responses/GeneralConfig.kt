@@ -8,6 +8,8 @@ import kotlin.math.absoluteValue
 
 class GeneralConfig {
 
+    var complaintSuggestionEmail: String = ""
+
     val videoTutorial: Boolean = true
     val videoTutorialLink: String? = null
 
