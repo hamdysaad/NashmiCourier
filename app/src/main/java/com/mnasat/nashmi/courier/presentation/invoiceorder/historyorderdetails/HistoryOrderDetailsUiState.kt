@@ -101,8 +101,21 @@ data class ProductUiState(
         totalPrice.toString().plus(" ").plus(context.getString(R.string.currency_unit))
 
     fun getProductName() =
-        name.trim().let { it.substring(0, it.lastIndexOf(" ")) }
+        name.trim().let {
+            try {
+                it.substring(0, it.lastIndexOf(" "))
+            } catch (e: Exception) {
+                it
+            }
 
-    fun getSkuName() = name.trim().let { it.substring(it.lastIndexOf(" ") + 1) }
+        }
+
+    fun getSkuName() = name.trim().let {
+        try {
+            it.substring(it.lastIndexOf(" ") + 1)
+        } catch (e: Exception) {
+            it
+        }
+    }
 
 }
