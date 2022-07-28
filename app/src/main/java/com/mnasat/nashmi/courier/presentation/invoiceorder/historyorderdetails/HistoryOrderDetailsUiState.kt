@@ -1,8 +1,10 @@
 package com.mnasat.nashmi.courier.presentation.invoiceorder.historyorderdetails
 
+import android.content.Context
 import android.view.View
 import androidx.annotation.StringRes
 import base.shgardi.basestructure.presentation.rate.OrderType
+import com.mnasat.nashmi.courier.R
 
 data class HistoryOrderDetailsUiState(
     val order: OrderUiState? = null,
@@ -94,4 +96,13 @@ data class ProductUiState(
         get() = if (totalPrice > 0) "$totalPrice SAR" else ""
     val detailsVisibility
         get() = if (description.isEmpty()) View.GONE else View.VISIBLE
+
+    fun getItemPrice(context: Context) =
+        totalPrice.toString().plus(" ").plus(context.getString(R.string.currency_unit))
+
+    fun getProductName() =
+        name.trim().let { it.substring(0, it.lastIndexOf(" ")) }
+
+    fun getSkuName() = name.trim().let { it.substring(it.lastIndexOf(" ") + 1) }
+
 }
