@@ -3,16 +3,19 @@ package com.mnasat.nashmi.courier.presentation.authentication.loginandsignup
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import base.shgardi.basestructure.base.authentication.login.UserType
+import base.shgardi.basestructure.data.identity.UserType
 import base.shgardi.basestructure.presentation.authentication.AuthScreenName
 import base.shgardi.basestructure.presentation.authentication.LoginAndSignupActivity
 import base.shgardi.basestructure.presentation.dialogs.UnSuspendDialog
 import com.mnasat.nashmi.courier.presentation.authentication.suspension.CourierSuspensionActivity
+import com.mnasat.nashmi.courier.presentation.authentication.verifyemail.CourierVerifyEmailActivity
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
+import org.koin.android.ext.android.inject
 
 class CourierLoginAndSignupActivity : LoginAndSignupActivity() {
+    private val getUserProfileViewModel by inject<GetCourierLoginAndSignupViewModel>()
 
-    override fun getUserType(): Int =  UserType.DRIVER
+    override fun getUserType(): Int = UserType.DRIVER.typeId
 
     override fun initUI(savedInstanceState: Bundle?) {
         super.initUI(savedInstanceState)
@@ -21,7 +24,17 @@ class CourierLoginAndSignupActivity : LoginAndSignupActivity() {
     }
 
     override fun goToMainScreen(withoutLogin: Boolean) {
-        MainActivity.start(this)
+        getUserProfileViewModel.getLocaleUserData {
+            if (it.shouldShowVerifyEmailScreen) {
+                CourierVerifyEmailActivity.start(
+                    this,
+                    openHomeWhenClose = true,
+                    openOnEnterConfirmEmailScreen = false
+                )
+            } else {
+                MainActivity.start(this)
+            }
+        }
     }
 
     override fun goToUserSuspendedScreen(

@@ -1,6 +1,7 @@
 package com.mnasat.nashmi.courier.di.coin
 
 
+import base.shgardi.basestructure.domain.usecaes.authentication.profile.GetUserProfileUseCase
 import com.mnasat.nashmi.courier.clean.domain.useCases.*
 import com.mnasat.nashmi.courier.clean.domain.useCases.reating.GetUserReviewsUseCase
 import com.mnasat.nashmi.courier.data.remote.repositries.CourierProfileDataRepository
@@ -22,6 +23,7 @@ import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewardProgres
 import com.mnasat.nashmi.courier.domain.usecases.rewards.GetCourierRewardsUseCase
 import com.mnasat.nashmi.courier.domain.usecases.rewards.RewardPopupVisibilityUseCase
 import com.mnasat.nashmi.courier.domain.usecases.wallet.GetChargeWalletConfiguration
+import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.GetLocaleUserUseCase
 import kotlinx.coroutines.Dispatchers
 import org.koin.dsl.module
 
@@ -54,4 +56,5 @@ val useCasesModule = module {
     factory { GetMCITCDriverStatus(get(),Dispatchers.IO) }
     factory { GetDriverStatusUseCase(get(),get(),Dispatchers.IO) }
     factory { SetDriverConnectionStatusUseCase(get(),get(),Dispatchers.IO) }
+    factory { GetLocaleUserUseCase(get(), Dispatchers.IO) }
 }
