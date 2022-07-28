@@ -28,6 +28,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
 
     private var map: IShgardiMap? = null
     private var polygon: Any? = null
+    private var mPolygon: Polygon? = null
     private val vm by sharedViewModel<MapOrderDetailsViewModel>()
     private val updateDriverLocationSingle by inject<UpdateDriverLocationSingle>()
     private var currentLatLng: ShgardiLatLng? = null
@@ -87,7 +88,8 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
     }
 
     private fun initMap() {
-        val mapFragment = childFragmentManager.findFragmentById(R.id.fragmentMapHomeFragment) as? ShgardiMapFragment
+        val mapFragment =
+            childFragmentManager.findFragmentById(R.id.fragmentMapHomeFragment) as? ShgardiMapFragment
         mapFragment?.getMapAsync(object : ShgardiOnMapReadyCallback {
             override fun onMapReady(iMyMap: IShgardiMap) {
                 if (isAdded.not()) return
@@ -151,8 +153,9 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
 
     private fun detectCurrentLocation() {
         getCurrentLocation {
-            when(it.status){
-                LOADING -> {}
+            when (it.status) {
+                LOADING -> {
+                }
                 SUCCESS -> {
                     currentLatLng = it.data
                     mapMarkersModel.courierLocation = it.data
@@ -164,7 +167,8 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
     }
 
     private fun addObservers() {
-        RunningShiftSingle.polygonLD.observe(this) {
+        RunningShiftSingle.polygonLD.observe(viewLifecycleOwner) {
+            mPolygon = it
             drawPremiumZone(it ?: return@observe)
         }
 
@@ -177,7 +181,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
             }
         }
 
-        RunningShiftSingle.runningShiftLD.observe(this) { runningShift ->
+        RunningShiftSingle.runningShiftLD.observe(viewLifecycleOwner) { runningShift ->
             if (runningShift == null)
                 clearPremiumZone()
 
@@ -185,7 +189,8 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
 
         vm.getHeatMapLiveData.observe(viewLifecycleOwner) { nearestHeatPoints ->
             when (nearestHeatPoints.status) {
-                LOADING -> {}
+                LOADING -> {
+                }
 
                 SUCCESS -> {
                     hideDialogLoading()
@@ -202,7 +207,8 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
                         )
                     }
                 }
-                EMPTY -> {}
+                EMPTY -> {
+                }
             }
         }
 
@@ -225,7 +231,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
 
     private fun updateMap() {
         try {
-             map?.clear()
+            map?.clear()
             drawCourierMarker()
             drawPolygonsGeometryMap(
                 requireContext(),
@@ -233,6 +239,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
                 PolygonUtils.geometries
             )
             drawHeatMap()
+            mPolygon?.let { drawPremiumZone(it) }
         } catch (ex: Exception) {
             ex.printStackTrace()
         }
@@ -240,7 +247,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
 
     private fun drawCourierMarker() {
         val location = mapMarkersModel.courierLocation
-        location?: return
+        location ?: return
         addMarker(
             location,
             getText(R.string.you).toString(),
@@ -251,7 +258,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
 
     private fun onDetectCurrentLocation() {
         val location = mapMarkersModel.courierLocation
-        location?: return
+        location ?: return
         vm.getHeatPoint(location.latitude, location.longitude)
         updateMap()
     }
