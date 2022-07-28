@@ -123,4 +123,26 @@ data class ProductUiState(
         get() = if (totalPrice > 0) "$totalPrice SAR" else ""
     val detailsVisibility
         get() = if (description.isEmpty()) View.GONE else View.VISIBLE
+
+    fun getItemPrice(context: Context) =
+        totalPrice.toString().plus(" ").plus(context.getString(R.string.currency_unit))
+
+    fun getProductName() =
+        name.trim().let {
+            try {
+                it.substring(0, it.lastIndexOf(" "))
+            } catch (e: Exception) {
+                it
+            }
+
+        }
+
+    fun getSkuName() = name.trim().let {
+        try {
+            it.substring(it.lastIndexOf(" ") + 1)
+        } catch (e: Exception) {
+            it
+        }
+    }
+
 }
