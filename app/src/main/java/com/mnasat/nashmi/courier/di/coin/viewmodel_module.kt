@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.di.coin
 
 import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessViewModel
 import com.mnasat.nashmi.courier.presentation.addbankaccount.BankAccountViewModel
+import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.GetCourierLoginAndSignupViewModel
 import com.mnasat.nashmi.courier.presentation.courierprofile.CourierProfileViewModel
 import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
 import com.mnasat.nashmi.courier.presentation.currency.CurrencyViewModel
@@ -24,7 +25,6 @@ import com.mnasat.nashmi.courier.presentation.reward.RewardViewModel
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.shagardicourierpending.PendingActivityViewModel
 import com.mnasat.nashmi.courier.presentation.side_menu.SideMenuViewModel
-import com.mnasat.nashmi.courier.presentation.splash.SplashViewModel
 import com.mnasat.nashmi.courier.presentation.suggestcomplain.SuggestAndComplainViewModel
 import com.mnasat.nashmi.courier.presentation.supportchat.SupportSocketViewModel
 import com.mnasat.nashmi.courier.presentation.supportchatlist.SupportChatSessionsViewModel
@@ -62,4 +62,5 @@ val viewModelModule = module {
     viewModel { OrdersHistoryViewModel(get()) }
     viewModel { HistoryOrderDetailsViewModel(get(), get()) }
     viewModel { SideMenuViewModel(get()) }
+    viewModel { GetCourierLoginAndSignupViewModel(get()) }
 }
