@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DesignSurface">
+    <option name="filePathToZoomLevelMap">
+      <map>
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/ic_electroinc.xml" value="0.248" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/drawable/ic_payment_online_alert.xml" value="0.248" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/accept_order_details.xml" value="0.4" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/accept_order_loading_shimmer.xml" value="0.19880290722530997" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/activity_final_order_process.xml" value="0.1" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/final_activity_new_order_process.xml" value="0.19880290722530997" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/fragment_accept_order.xml" value="0.4" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/layout_complain_order.xml" value="0.19880290722530997" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/new_history_order_details_invoice.xml" value="0.4" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/new_order_payment_info.xml" value="0.4" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/new_running_order_details_invoice.xml" value="0.4" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/order_payment_info.xml" value="0.1" />
+        <entry key="..\:/Work/Nashmi-courier-android/app/src/main/res/layout/order_payment_type.xml" value="0.19880290722530997" />
+      </map>
+    </option>
+  </component>
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_11" default="true" project-jdk-name="11" project-jdk-type="JavaSDK" />
+</project>
