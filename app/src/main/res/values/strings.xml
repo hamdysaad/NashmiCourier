@@ -163,7 +163,6 @@
     <string name="wallet">Wallet</string>
     <string name="currency_unit">SAR</string>
     <string name="tutorial">Tutorial</string>
-    <string name="menu_tutorial">Video Tutorial</string>
     <string name="no_account_found">No Bank accounts are available</string>
     <string name="add_your_account">Add bank account</string>
     <string name="bank_account">Bank accounts</string>
@@ -439,7 +438,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="enter_invoice_price">Enter invoice price</string>
     <string name="customer_profile">Customer Profile</string>
     <string name="there_re_no_comments_yet">There\'re no comments yet!</string>
-    <string name="paid_cash_from_user">cash from user</string>
+    <string name="paid_cash_from_user">cash from customer</string>
     <string name="delivery_fee">delivery fee</string>
     <string name="payment_method">payment method</string>
     <string name="user_profile">Customer Profile</string>
@@ -627,6 +626,12 @@ Ask the customer to confirm receiving the order</string>
     <string name="courier_charge_WalletSchema_Callback" translatable="false">curierchargewalletschemacallback</string>
     <string name="total_included_vat">(Included of fees)</string>
     <string name="order_reassigned_by_support">Order Reassigned By Support</string>
+    <string name="complaint_and_suggestion">Complaints and Suggestions</string>
 
+    <string name="compensation_to_wallet">Compensation To Wallet</string>
+    <string name="deduction_from_wallet">Deduction From Wallet</string>
+    <string name="tip">Tip</string>
+    <string name="your_profit">Your Profit</string>
+    <string name="will_be_determined">Will be determined</string>
 </resources>
 

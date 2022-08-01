@@ -135,10 +135,10 @@
             android:background="@drawable/rounded_bg_grey_smock"
             android:gravity="center"
             android:orientation="vertical"
-            tools:visibility="gone"
             app:layout_constraintEnd_toStartOf="@id/cash_from_user_container_2"
             app:layout_constraintStart_toEndOf="@id/order_delivery_container_2"
-            app:layout_constraintTop_toTopOf="parent">
+            app:layout_constraintTop_toTopOf="parent"
+            tools:visibility="visible">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -200,10 +200,10 @@
             android:gravity="center"
             android:orientation="vertical"
             android:visibility="invisible"
-            tools:visibility="visible"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/order_delivery_container_2"
-            app:layout_constraintTop_toTopOf="parent">
+            app:layout_constraintTop_toTopOf="parent"
+            tools:visibility="gone">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -297,7 +297,8 @@
                     app:layout_constraintHorizontal_bias="0.61"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintVertical_bias="0.90999997" />
+                    app:layout_constraintVertical_bias="0.90999997"
+                    tools:visibility="visible" />
 
 
             </LinearLayout>
@@ -305,6 +306,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:ellipsize="end"
                 android:gravity="center"
                 android:maxLines="1"
                 android:text="@string/paid_cash_from_user"

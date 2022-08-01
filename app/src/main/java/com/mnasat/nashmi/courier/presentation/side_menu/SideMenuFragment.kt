@@ -5,19 +5,15 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.core.view.isVisible
-import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
 import base.shgardi.basestructure.base.authentication.login.UserType
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.image_url.imageIdentityURL
-import base.shgardi.basestructure.intercom.logoutFromIntercom
-import base.shgardi.basestructure.intercom.sendTokenToServer
-import base.shgardi.basestructure.intercom.startIntercom
+import base.shgardi.basestructure.presentation.dialogs.complaintandsuggestions.ComplaintSuggestionBottomSheetFragment
 import base.shgardi.basestructure.presentation.reviews.UserReviewsActivity
 import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
@@ -32,18 +28,12 @@ import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
 import com.mnasat.nashmi.courier.presentation.generalwebview.PouchActivity
 import com.mnasat.nashmi.courier.presentation.home.main.HomeViewModel
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
-import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.premiumProgram.activity.AllShiftsPremiumActivity
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.side_menu.donation.DonationBarFragment
-import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.wallet.WalletActivity
-import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -355,6 +345,12 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
                 startActivity(Intent(activity, PouchActivity::class.java))
             }
         }
+        // complaints and suggestion
+        binding.flFrag.clComplaints.setOnClickListener {
+            ClickUtills.canClick {
+                showCompalintsDialog()
+            }
+        }
 
 
         binding.flFrag.tvSideSupportt.setOnClickListener {
@@ -396,6 +392,14 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
         binding.flFrag.tvContact.setOnClickListener {
             callUs()
         }
+    }
+
+    private fun showCompalintsDialog() {
+        ComplaintSuggestionBottomSheetFragment.show(
+            fm = childFragmentManager,
+            userTypeId = base.shgardi.basestructure.data.identity.UserType.DRIVER.typeId,
+            toEmail = GeneralConfig.instance?.complaintSuggestionEmail ?: ""
+        )
     }
 
     private fun callUs() {

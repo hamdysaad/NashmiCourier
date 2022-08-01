@@ -41,6 +41,7 @@ class Order(
     var pickupLocation: DropOffLocation? = DropOffLocation(),
     var pickupLocationDetails: String? = "",
     var price: Double? = 0.0,
+    var cashToStore: Double? = 0.0,
     var promoCode: String? = "",
     var promoCodeId: String? = "",
     var promoDiscount: Double? = 0.0,
@@ -52,7 +53,13 @@ class Order(
     var cashbackVoucherValue: Double = 0.0,
     var orderExtraInfo: String = "",
     var orderExtraInfoParsed: OrderExtraInfo? = OrderExtraInfo(),
-    var driverInfo: BuyerInfo? = BuyerInfo()
+    var driverInfo: BuyerInfo? = BuyerInfo(),
+    var estimatingOrderPrice: Int? = null,
+    var driverProfit: Float = 0f,
+    var cashFromCustomer: Float = 0f,
+    var walletAction: Float = 0f,
+    var isInvoiceIssued: Boolean = false
+
 ) {
 
     val deliveryFeeR: Double? get() = deliveryFee?.roundDecimal()
@@ -65,7 +72,7 @@ class Order(
     val storeReceivablesR: Double? get() = storeReceivables?.roundDecimal()
     val extraStoreFeeR: Double? get() = extraStoreFee?.roundDecimal()
     val partnerPromoDiscountR: Double? get() = partnerPromoDiscount?.roundDecimal()
-    val cashbackVoucherValueR: Double get() = cashbackVoucherValue?.roundDecimal()
+    val cashbackVoucherValueR: Double get() = cashbackVoucherValue.roundDecimal()
     val createdAtTime: String? get() = createdAt?.toTime()
     val createdAtDate: String? get() = createdAt?.toLocalizedDate()
 
