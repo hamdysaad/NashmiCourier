@@ -8,6 +8,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 import io.intercom.android.sdk.utilities.ImageUtils
 import kotlinx.android.parcel.Parcelize
+import java.lang.Exception
 
 @Parcelize
 data class ItemDetailsModel(
@@ -69,7 +70,11 @@ data class CustomOrderItemHandler(
         totalPrice.toString().plus(" ").plus(context.getString(R.string.currency_unit))
 
     fun getProductName() =
-        itemName?.trim()?.let { it.substring(0, it.lastIndexOf(" ")) }
+        try {
+            itemName?.trim()?.let { it.substring(0, it.lastIndexOf(" ")) }
+        } catch (e: Exception) {
+            itemName
+        }
 
     fun getSkuName() = itemName?.trim()?.let { it.substring(it.lastIndexOf(" ") + 1) }
 
