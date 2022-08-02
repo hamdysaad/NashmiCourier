@@ -30,7 +30,7 @@ class ProductsAdapter : ListAdapter<ProductUiState, ProductsAdapter.Holder>(diff
 
         fun bind(position: Int) {
             val item = getItem(position)
-            binding.product = item
+            binding.model = item
         }
 
     }
