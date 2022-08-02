@@ -294,6 +294,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
     override fun onResume() {
         super.onResume()
         registerRefreshNotificationsReceiver()
+        homeViewModel.loadUnreadNotificationsCount()
     }
 
     override fun onPause() {
