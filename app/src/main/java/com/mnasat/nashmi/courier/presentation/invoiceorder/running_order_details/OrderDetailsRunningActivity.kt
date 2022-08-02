@@ -115,20 +115,20 @@ class OrderDetailsRunningActivity : BaseActivity<ActivityOrderDetailsRunningBind
                         items.forEach { item ->
                             val itemsModel: ItemDetailsModel? = item.itemDetailsModel
                             val additions = mutableListOf<ItemModel>()
-                            additions.addAll(itemsModel?.additions ?: return@forEach)
-                            additions.addAll(itemsModel.options ?: return@forEach)
+                            itemsModel?.additions?.let { additions.addAll(it) }
+                            itemsModel?.options?.let { additions.addAll(it) }
 
                             mainList.add(
                                 CustomOrderItemHandler(
                                     additions = additions,
-                                    removals = itemsModel.removes,
+                                    removals = itemsModel?.removes,
                                     note = item.note,
-                                    itemName = itemsModel.info?.getName(),
+                                    itemName = itemsModel?.info?.getName(),
                                     quantity = item.quantity,
-                                    sandwichPrice = itemsModel.skus?.get(0)?.priceAfterDiscount,
-                                    totalPrice = itemsModel.price,
+                                    sandwichPrice = itemsModel?.skus?.get(0)?.priceAfterDiscount,
+                                    totalPrice = itemsModel?.price,
                                     image = handleImageUrl(item.imageUrl),
-                                    sandSize = itemsModel.skus?.get(0)?.localizedName?.getName()
+                                    sandSize = itemsModel?.skus?.get(0)?.localizedName?.getName()
                                 )
                             )
                         }
