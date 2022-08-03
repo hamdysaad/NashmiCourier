@@ -11,6 +11,7 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.listener.BankAccountsListeners
 import com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.listener.BankingAccountListeners
 import com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.uiState.MainBankAccountUiState
+import kotlinx.android.synthetic.main.item_select_bank_account.view.*
 
 class BankingAccountsPagedAdapter(val bankAccountsListeners: BankingAccountListeners) :
     PagingDataAdapter<MainBankAccountUiState, BankingAccountsPagedAdapter.VoucherViewHolder>(
@@ -32,6 +33,8 @@ class BankingAccountsPagedAdapter(val bankAccountsListeners: BankingAccountListe
 
     override fun onBindViewHolder(holder: VoucherViewHolder, position: Int) {
         holder.bindItem(getItem(position), position)
+        holder.itemView.radio_selected_account.isEnabled = false
+
     }
 
     companion object {
