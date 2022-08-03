@@ -39,6 +39,8 @@ class SelectBankAccountUiState(val item: BankAccountModel) : MainBankAccountUiSt
     override fun state(): BankAccountModel = item
 
     fun selectPrimaryAccount() {
+        if (item.isPrimary)
+            return
         item.isPrimary = true
         bankingAccountListeners.setBankAccountPrimary(this, position)
     }
