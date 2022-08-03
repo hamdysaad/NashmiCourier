@@ -1,241 +1,128 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:layoutDirection="locale">
+    xmlns:tools="http://schemas.android.com/tools">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="model"
+            type="com.mnasat.nashmi.courier.presentation.models.CustomOrderItemHandler" />
+
+    </data>
+
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:layout_constraintStart_toStartOf="@+id/tvMainName"
-        app:layout_constraintTop_toBottomOf="@+id/tvMainName">
+        android:orientation="vertical"
+        android:layout_height="wrap_content">
 
-        <de.hdodenhof.circleimageview.CircleImageView
-            android:id="@+id/iv_item_image"
-            android:layout_width="50dp"
-            android:layout_height="50dp"
-            android:layout_marginStart="5dp"
-            android:layout_marginTop="5dp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            android:src="@drawable/placeholder_order_image"/>
-
-        <TextView
-            android:id="@+id/tvQuantity"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="3x"
-            android:textColor="@color/black"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            android:layout_marginStart="10dp"
-            app:layout_constraintBottom_toBottomOf="@+id/tvMainName"
-            app:layout_constraintStart_toEndOf="@+id/iv_item_image"
-            app:layout_constraintTop_toTopOf="@+id/tvMainName" />
-
-        <TextView
-            android:id="@+id/tvMainName"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="15dp"
-            android:layout_marginEnd="10dp"
-            tools:text="Sandwich Chicken sadn asjond asnd asld "
-            android:textAlignment="viewStart"
-            android:textColor="@color/taupe"
-            android:textSize="14sp"
-            app:layout_constraintBottom_toTopOf="@+id/constraintLayout25"
-            app:layout_constraintEnd_toStartOf="@+id/tvTotalPrice"
-            app:layout_constraintStart_toEndOf="@+id/tvQuantity"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <TextView
-            android:id="@+id/tvTotalPrice"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="end"
-            android:layout_marginEnd="10dp"
-            android:gravity="end"
-            android:text="200 SAR"
-            android:textColor="@color/taupe"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            app:layout_constraintBottom_toBottomOf="@+id/tvMainName"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/tvMainName" />
-
-
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/constraintLayout25"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            app:layout_constraintBottom_toTopOf="@id/view1"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="@+id/tvMainName"
-            app:layout_constraintTop_toBottomOf="@+id/tvMainName">
-
-            <TextView
-                android:id="@+id/tvMainPrice"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="5dp"
-                android:text="80 SAR"
-                android:textColor="@color/taupe"
-                android:textSize="11sp"
-                android:textStyle="bold"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <TextView
-                android:id="@+id/tvMainItemSize"
-                android:textAlignment="viewStart"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="15dp"
-                android:text="Small"
-                android:textColor="@color/taupe"
-                android:textSize="11sp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@+id/tvMainPrice"
-                app:layout_constraintTop_toTopOf="parent" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-        <View
-            android:id="@+id/view1"
-            android:layout_width="0dp"
-            android:layout_height="0.5dp"
             android:layout_margin="5dp"
-            android:layout_marginTop="5dp"
-            android:background="@color/black_2"
-            app:layout_constraintBottom_toTopOf="@id/rv_addtions"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="@+id/constraintLayout25"
-            app:layout_constraintTop_toBottomOf="@+id/constraintLayout25" />
+            android:background="@drawable/white_cornered_bg_10dp"
+            android:elevation="0dp"
+            android:orientation="vertical">
 
-
-        <androidx.appcompat.widget.AppCompatImageView
-            android:id="@+id/iv_plus"
-            android:layout_width="7dp"
-            android:layout_height="6dp"
-            android:layout_marginTop="5dp"
-            android:layout_marginEnd="5dp"
-            app:layout_constraintEnd_toStartOf="@+id/rv_addtions"
-            app:layout_constraintTop_toTopOf="@+id/rv_addtions"
-            app:srcCompat="@drawable/ic_plus_items" />
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rv_addtions"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            app:layout_constraintBottom_toBottomOf="@id/view2"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="@+id/constraintLayout25"
-            app:layout_constraintTop_toBottomOf="@+id/view1"
-            tools:itemCount="5"
-            tools:listitem="@layout/item_additions_removal" />
-
-
-        <View
-            android:id="@+id/view2"
-            android:layout_width="0dp"
-            android:layout_height="0.5dp"
-            android:layout_margin="5dp"
-            android:layout_marginTop="5dp"
-            android:layout_marginBottom="5dp"
-            android:background="@color/black_2"
-            app:layout_constraintBottom_toTopOf="@id/rv_removals"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="@+id/constraintLayout25"
-            app:layout_constraintTop_toBottomOf="@id/rv_addtions" />
-
-
-        <androidx.appcompat.widget.AppCompatImageView
-            android:id="@+id/iv_minus"
-            android:layout_width="7dp"
-            android:layout_height="6dp"
-            android:layout_marginTop="5dp"
-            android:layout_marginEnd="5dp"
-            app:layout_constraintEnd_toStartOf="@+id/rv_removals"
-            app:layout_constraintTop_toTopOf="@+id/rv_removals"
-            app:srcCompat="@drawable/ic_remove_items" />
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rv_removals"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            app:layout_constraintBottom_toBottomOf="@+id/view3"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="@+id/constraintLayout25"
-            app:layout_constraintTop_toBottomOf="@+id/view2"
-            tools:itemCount="5"
-            tools:listitem="@layout/item_additions_removal" />
-
-        <View
-            android:id="@+id/view3"
-            android:layout_width="0dp"
-            android:layout_height="0.5dp"
-            android:layout_margin="5dp"
-            android:layout_marginTop="5dp"
-            android:layout_marginBottom="5dp"
-            android:background="@color/black_2"
-            app:layout_constraintBottom_toTopOf="@id/cl_notes"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="@+id/constraintLayout25"
-            app:layout_constraintTop_toBottomOf="@id/rv_removals" />
-
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/cl_notes"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="5dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="@+id/tvMainName"
-            app:layout_constraintTop_toBottomOf="@id/view3">
-
-            <TextView
-                android:id="@+id/tvMainNotes"
-                android:layout_width="0dp"
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/header"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="15dp"
-                android:layout_marginEnd="5dp"
-                android:text="@string/notes"
-                android:textColor="@color/taupe"
-                android:textSize="11sp"
-                android:textStyle="bold"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@+id/textView83"
-                app:layout_constraintTop_toTopOf="parent" />
+                android:padding="8dp">
 
-            <TextView
-                android:id="@+id/textView83"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/notes"
-                android:textColor="@color/taupe"
-                android:textSize="11sp"
-                android:textStyle="bold"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
+                <TextView
+                    android:id="@+id/count"
+                    android:layout_width="28dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:paddingBottom="2dp"
+                    android:background="@drawable/curved_taupe_5"
+                    android:text="@{String.valueOf(model.quantity)}"
+                    android:textColor="@color/taupe"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="@id/photo"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/photo"
+                    tools:text="9" />
 
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/photo"
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:layout_centerInParent="true"
+                    android:layout_marginStart="8dp"
+                    android:shape="ring"
+                    app:cardCornerRadius="10dp"
+                    app:layout_constraintStart_toEndOf="@id/count"
+                    app:layout_constraintTop_toTopOf="parent">
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="0.5dp"
-        android:layout_marginTop="5dp"
-        android:layout_marginBottom="15dp"
-        android:background="@color/black_2"
-        app:layout_constraintTop_toBottomOf="@id/cl_notes" />
+                    <ImageView
+                        android:id="@+id/ivPhoto"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@null"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/image_placeholder"
+                        app:error="@{@drawable/image_placeholder}"
+                        app:imageUrl="@{model.getFullUrl}"
+                        app:isProgress="@{true}"
+                        app:placeholder="@{@drawable/image_placeholder}" />
 
 
-</LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <TextView
+                    android:id="@+id/name"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:includeFontPadding="false"
+                    android:text="@{model.getProductName}"
+                    android:textColor="@color/taupe"
+                    android:textDirection="locale"
+                    android:textSize="16sp"
+                    app:layout_constraintEnd_toStartOf="@id/price"
+                    app:layout_constraintStart_toEndOf="@id/photo"
+                    app:layout_constraintTop_toTopOf="@id/photo"
+                    tools:text="Chicken fahita…" />
+
+
+                <TextView
+                    android:id="@+id/size"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:includeFontPadding="false"
+                    android:text="@{model.skuName}"
+                    android:textColor="@color/taupe"
+                    android:textDirection="locale"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    app:layout_constraintStart_toStartOf="@id/name"
+                    app:layout_constraintTop_toBottomOf="@id/name"
+                    tools:text="small" />
+
+                <TextView
+                    android:id="@+id/price"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:includeFontPadding="false"
+                    android:text="@{model.getItemPrice(context)}"
+                    android:textColor="@color/taupe"
+                    android:textSize="19sp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="@id/photo"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/photo"
+                    tools:text="55" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </LinearLayout>
+    </LinearLayout>
+
+</layout>

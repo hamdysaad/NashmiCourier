@@ -93,7 +93,6 @@
     <string name="update_btn">تحديث</string>
     <string name="region">المنطقة الإدارية</string>
     <string name="account_suspended">الحساب معلق</string>
-    <string name="make_sure_account_is_activated">تأكد من تفعيل الحساب</string>
     <string name="retry">اعادة المحاولة</string>
     <string name="version_no">الاصدار رقم .</string>
     <string name="back">تراجع</string>
@@ -458,7 +457,7 @@
     <string name="you_not_pay_to_store">"لا يتطلب دفع اى مبلغ الى المتجر "</string>
     <string name="user_profile">الملف الشخصي</string>
     <string name="payment_method">طريقة الدفع</string>
-    <string name="delivery_fee">قيمة التوصيل</string>
+    <string name="delivery_fee">رسوم التوصيل</string>
     <string name="paid_cash_from_user">نقدا من العميل </string>
     <string name="nothing">لا شيء</string>
     <string name="not_paid">"غير مدفوع "</string>
@@ -657,5 +656,12 @@
     <string name="citc">تسجيل بهيئة الاتصالات وتقنية المعلومات</string>
     <string name="total_included_vat">(شامل عمولة التحويل)</string>
     <string name="order_reassigned_by_support">تم اعادة تعيين الطلب بواسطة الدعم</string>
+    <string name="complaint_and_suggestion">الشكاوى و الاقتراحات</string>
+
+    <string name="compensation_to_wallet">تعويض للمحفظة </string>
+    <string name="deduction_from_wallet">خصم من المحفظة </string>
+    <string name="tip">أكرامية</string>
+    <string name="your_profit">إجمالي الربح</string>
+    <string name="will_be_determined"> سيتم تحديد</string>
 
 </resources>

@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="412dp" android:height="508.16dp" android:viewportWidth="412" android:viewportHeight="510">
-  <path android:pathData="M0,0.435h412.94v508.156H0z" android:fillColor="#FFF" />
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="412dp"
+    android:height="508.16dp"
+    android:viewportWidth="412"
+    android:viewportHeight="510">
+    <path
+        android:fillColor="@color/colorCardView"
+        android:pathData="M0,0.435h412.94v508.156H0z" />
 </vector>
 

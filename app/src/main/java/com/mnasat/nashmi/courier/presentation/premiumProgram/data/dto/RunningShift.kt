@@ -4,6 +4,7 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto
 import com.google.gson.annotations.SerializedName
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Name
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
+import timber.log.Timber
 
 data class RunningShift(
     @SerializedName("city")
@@ -46,9 +47,11 @@ data class RunningShift(
     fun getRemainingMinutesToShiftStart(): Long {
         val currentTime = DateUtils.getCurrentTime24().split(":")
         val startShiftTime = DateUtils.convertTo24Format(timeFrom).split(":")
-        val remainingHours = (startShiftTime[0].toIntOrNull() ?: 0) - (currentTime[0].toIntOrNull() ?: 0)
+        val remainingHours =
+            (startShiftTime[0].toIntOrNull() ?: 0) - (currentTime[0].toIntOrNull() ?: 0)
         val remainingMinutes = 60 - (currentTime[1].toIntOrNull() ?: 0)
         val totalRemainingMinutes = (remainingHours - 1) * 60 + remainingMinutes
+        Timber.d("getRemainingMinutesToShiftStart: ${totalRemainingMinutes.toLong()}")
         return (totalRemainingMinutes).toLong()
     }
 

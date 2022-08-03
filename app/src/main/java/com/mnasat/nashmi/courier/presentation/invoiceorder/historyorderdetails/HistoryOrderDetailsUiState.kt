@@ -1,8 +1,10 @@
 package com.mnasat.nashmi.courier.presentation.invoiceorder.historyorderdetails
 
+import android.content.Context
 import android.view.View
 import androidx.annotation.StringRes
 import base.shgardi.basestructure.presentation.rate.OrderType
+import com.mnasat.nashmi.courier.R
 
 data class HistoryOrderDetailsUiState(
     val order: OrderUiState? = null,
@@ -23,7 +25,8 @@ data class OrderUiState(
     @StringRes val status: Int? = null,
     @StringRes val payment: Int? = null,
     val orderType: OrderType.Type = OrderType.Type.FOOD,
-    val products: List<ProductUiState> = emptyList()
+    val products: List<ProductUiState> = emptyList(),
+    val orderType_2: Int? = null
 ) {
     val viewInvoiceVisibility =
         if (orderType == OrderType.Type.FOOD || invoice.invoiceImage == null) View.GONE else View.VISIBLE
@@ -57,21 +60,47 @@ data class UserUiState(
 
 data class InvoiceUiState(
     val invoiceImage: String? = null,
-    val totalInvoice: Float = 0f,
-    val orderPrice: Float = 0f,
+    val cashFromCustomerUi: Float = 0f,
+    val cashToStoreUi: Float = 0f,
     val deliveryFees: Float = 0f,
-    val tips: Float = 0f
+    val tips: Float = 0f,
+    val estimatingOrderPrice: Int? = null,
+    val wallet: Float = 0f,
+    val profit: Float = 0f,
+    val walletLabel: String = "",
+    var walletAction: Float? = 0.0f
 ) {
-    val orderPriceStr
-        get() = orderPrice.toString()
-    val deliveryFeesStr
-        get() = deliveryFees.toString()
-    val tipsStr
-        get() = tips.toString()
-    val totalInvoiceStr
-        get() = totalInvoice.toString()
+    fun cashToStoreStr(context: Context) = if (cashToStoreUi != 0.0f)
+        cashToStoreUi.toString().plus(context.getString(R.string.sar))
+    else context.getString(R.string.nothing)
+
+    fun deliveryFeesStr(context: Context) =
+        deliveryFees.toString().plus(" ").plus(context.getString(R.string.sar))
+
+    fun tipsStr(context: Context) = tips.toString().plus(" ").plus(context.getString(R.string.sar))
+
+    fun cashFromCustomerStr(context: Context) = if (cashFromCustomerUi != 0.0f)
+        cashFromCustomerUi.toString().plus(" ").plus(context.getString(R.string.sar))
+    else context.getString(R.string.nothing)
+
+    fun walletStr(context: Context) =
+        wallet.toString().plus(" ").plus(context.getString(R.string.sar))
+
+    fun profitStr(context: Context) =
+        profit.toString().plus(" ").plus(context.getString(R.string.sar))
+
+    fun getWalletActionLabel(context: Context) = if (walletAction!! < 0f)
+        context.getString(R.string.deduction_from_wallet)
+    else context.getString(R.string.compensation_to_wallet)
+
+    fun getActionWallet(context: Context) =
+        walletAction?.toString().plus(" ${context.getString(R.string.sar)}")
+
+    fun getWalletActionVisibility() = if (walletAction!! == 0f) View.GONE else View.VISIBLE
+
     val tipVisibility
         get() = if (tips > 0) View.VISIBLE else View.GONE
+
 }
 
 data class AddressUiState(
@@ -94,4 +123,26 @@ data class ProductUiState(
         get() = if (totalPrice > 0) "$totalPrice SAR" else ""
     val detailsVisibility
         get() = if (description.isEmpty()) View.GONE else View.VISIBLE
+
+    fun getItemPrice(context: Context) =
+        totalPrice.toString().plus(" ").plus(context.getString(R.string.currency_unit))
+
+    fun getProductName() =
+        name.trim().let {
+            try {
+                it.substring(0, it.lastIndexOf(" "))
+            } catch (e: Exception) {
+                it
+            }
+
+        }
+
+    fun getSkuName() = name.trim().let {
+        try {
+            it.substring(it.lastIndexOf(" ") + 1)
+        } catch (e: Exception) {
+            it
+        }
+    }
+
 }
