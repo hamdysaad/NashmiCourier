@@ -633,5 +633,11 @@ Ask the customer to confirm receiving the order</string>
     <string name="tip">Tip</string>
     <string name="your_profit">Your Profit</string>
     <string name="will_be_determined">Will be determined</string>
+
+    <string name="register_now_and_increase_your_income">Register now and increase your income.</string>
+    <string name="make_money_in_your_spare_time">Make money in your spare time</string>
+    <string name="customer_service_is_available_seven_days_aweek">Customer service is available seven days a week</string>
+    <string name="helping_you_making_alot_of_income_in_the_fastest_time"> Helping you making a lot of income in the fastest time</string>
+
 </resources>
 

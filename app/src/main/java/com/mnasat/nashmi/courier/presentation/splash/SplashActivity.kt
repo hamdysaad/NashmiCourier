@@ -23,6 +23,7 @@ import com.mnasat.nashmi.courier.domain.CourierLogoutManger
 import com.mnasat.nashmi.courier.presentation.authentication.loginandsignup.CourierLoginAndSignupActivity
 import com.mnasat.nashmi.courier.presentation.authentication.suspension.CourierSuspensionActivity
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
+import com.mnasat.nashmi.courier.presentation.tutorial.TutorialActivity
 import com.mnasat.nashmi.courier.presentation.utiles.Suspend
 import com.mnasat.nashmi.courier.presentation.utiles.isInternetConnected
 import com.mnasat.nashmi.courier.presentation.utiles.orderId
@@ -68,12 +69,17 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
                 viewModel.state.collectLatest {
                     if (it.isError) {
                         showErrorRetryDialog(
-                            it.errorMessage ?: getString(it.errorResId)
-                        ) { checkUserSession() }
+                            it.errorMessage ?: getString(it.errorResId),
+                            onRetry = { checkShouldShowTutorial() }
+                        )
                     }
                 }
             }
         }
+    }
+
+    private fun checkShouldShowTutorial() {
+        viewModel.checkShouldShowTutorials()
     }
 
     private fun observeEvents() {
@@ -83,6 +89,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
                     is SplashEvents.ShowNewUpdateDialog -> showVersionUpdateDialog(event.isForceUpdate)
                     is SplashEvents.GoToLoginAndSignUpScreen -> logout()
                     is SplashEvents.GoToMainScreen -> openHomeActivity()
+                    is SplashEvents.OpenTutorialScreen -> openTutorialScreen()
                     is SplashEvents.GoToCompleteProfileScreen -> openCompleteProfileActivity()
                     is SplashEvents.GoToCreatePasswordScreen -> openCreatePasswordActivity()
                     is SplashEvents.GoToUserSuspendedScreen -> openSuspendActivity(
@@ -95,17 +102,18 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
         }
     }
 
+    private fun openTutorialScreen(){
+        startActivity(Intent(this, TutorialActivity::class.java))
+        finish()
+    }
+
     private fun showVersionUpdateDialog(isForceUpdate: Boolean) {
         ForceUpdateDialog.showDialog(
             this,
             isForceUpdate,
             { updateNow() },
-            { checkUserSession() }
+            { checkShouldShowTutorial() }
         )
-    }
-
-    private fun checkUserSession() {
-        viewModel.checkCourierSession()
     }
 
     private fun updateNow() {
