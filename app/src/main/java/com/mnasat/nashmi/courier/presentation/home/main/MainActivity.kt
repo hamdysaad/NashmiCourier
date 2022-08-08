@@ -830,9 +830,9 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     fun navigateToChat(order: RunningOrdersResponse) {
 
         val chatOtherSideInfo = ChatOtherSideInfo(
-            name = profilePref.getUserInfo().name ?: "",
-            phone = profilePref.getUserInfo().phoneNumber ?: "",
-            userType = UserType.DRIVER,
+            name = order.name ?: "",
+            phone = order.phoneNumber ?: "",
+            userType = UserType.USER,
             otherSideLocation = OtherSideLocation(
                 order.dropOffLocation?.latitude ?: 0.0,
                 order.dropOffLocation?.longitude ?: 0.0
