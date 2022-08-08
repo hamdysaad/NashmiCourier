@@ -4,47 +4,35 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import base.shgardi.basestructure.app_base.auth.Auth
+import base.shgardi.basestructure.app_base.data.identity.IdentityApiServices
+import base.shgardi.basestructure.data.identity.models.responses.LanguageResponse
 import base.shgardi.basestructure.data_layer.Resource
-import base.shgardi.basestructure.data_layer.Status
-import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
-import com.mnasat.nashmi.courier.domain.models.responses.BaseResponse
 import com.mnasat.nashmi.courier.domain.models.responses.LoginResponse
 import io.reactivex.disposables.CompositeDisposable
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.koin.core.KoinComponent
 import org.koin.core.inject
-import java.lang.Exception
 
-class SettingViewModel(val apiService: ApiServices) : ViewModel(), KoinComponent {
+class SettingViewModel(val apiService: IdentityApiServices) : ViewModel(), KoinComponent {
 
     val auth by inject<Auth>()
 
 
     val changeLanguageLiveData = MutableLiveData<Resource<LoginResponse>>()
-    val logoutLiveData = MutableLiveData<Resource<Boolean>>()
     private val mDisposable = CompositeDisposable()
-
-
-    fun logout() {
-        viewModelScope.launch(Dispatchers.IO) {
-            try {
-                apiService.logoutAsync().await()
-            } catch (e: Exception) {
-            }
-        }
-
-        logoutLiveData.postValue(Resource(Status.SUCCESS, data = true))
-    }
-
 
     fun changeServerLanguage(request: LanguageRequest) {
         viewModelScope.launch(Dispatchers.IO) {
 
-            var changeLangResponse: BaseResponse<LoginResponse>? = null
+            var changeLangResponse: LanguageResponse? = null
             try {
-                changeLangResponse = apiService.changeLanguageAsync(request).await()
+                changeLangResponse = apiService.changeLanguageAsync(
+                    base.shgardi.basestructure.data.identity.models.requests.LanguageRequest(
+                        request.language
+                    )
+                )
             } catch (ex: Exception) {
                 ex.printStackTrace()
             }
@@ -53,9 +41,9 @@ class SettingViewModel(val apiService: ApiServices) : ViewModel(), KoinComponent
         }
     }
 
-    private fun saveToken(response: LoginResponse) {
-        auth.saveAuthData(auth.getAuthData()?.also {
-            it.accessToken = response.access_token
+    private fun saveToken(response: LanguageResponse.Response) {
+        auth.saveAuthData(auth.getAuthData().also {
+            it.accessToken = response.accessToken
             it.refreshToken = response.refreshToken
         })
     }

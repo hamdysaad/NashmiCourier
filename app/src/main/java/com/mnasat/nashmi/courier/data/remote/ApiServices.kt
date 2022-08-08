@@ -5,11 +5,10 @@ import base.shgardi.basestructure.data.polygons.PolygonsResponse
 import base.shgardi.basestructure.data_layer.ApiResponse
 import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history.OrderHistoryDTO
 import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history_details.OrderHistoryDetailsDTO
-import com.mnasat.nashmi.courier.data.models.responses.DriverStatusResponse
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BankAccountsResponse
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BanksList
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.primaryAccount.MakeBankAsPrimaryResponse
-import com.mnasat.nashmi.courier.domain.models.responses.BaseResponse
+import com.mnasat.nashmi.courier.data.models.responses.DriverStatusResponse
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.entity.primaryAccount.SetBankAccAsPrimaryModel
 import com.mnasat.nashmi.courier.domain.models.compensation.create.request.CreateCompensationRequest
 import com.mnasat.nashmi.courier.domain.models.compensation.create.response.CreateCompensationResponse
@@ -49,12 +48,6 @@ interface ApiServices {
     @POST(ApiUrlsConstants.DRIVER_STATUS)
     fun postDriverStatusAsync(@Body driverStatusModel: ChangeDriverStatusModel): Deferred<Response<GetDriverStatusResponse>>
 
-    @POST(ApiUrlsConstants.CHANGE_LANGUAGE)
-    fun changeLanguageAsync(@Body request: LanguageRequest): Deferred<BaseResponse<LoginResponse>>
-
-    @POST(ApiUrlsConstants.LOGOUT)
-    fun logoutAsync(): Deferred<BaseResponse<Void>>
-
     @POST(ApiUrlsConstants.COMPLAINS)
     fun complainsAsync(@Body complainsRequest: ComplainsRequest): Deferred<Response<GetComplainsResponse>>
 
@@ -76,10 +69,6 @@ interface ApiServices {
         @Query("PageSize") pageSize: Int,
         @Query("IsHistory") IsHistory: Boolean,
     ): Deferred<Response<OrderHistoryDTO?>>
-
-
-    @GET(ApiUrlsConstants.PROFILE)
-    fun getProfileAsync(): Deferred<Response<GetProfileResponse?>>
 
     @GET(ApiUrlsConstants.CANCELLATION_REASONS)
     fun getCancellationReasonAsync(

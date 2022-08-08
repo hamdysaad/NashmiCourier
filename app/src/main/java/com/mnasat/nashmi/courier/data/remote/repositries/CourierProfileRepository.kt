@@ -18,16 +18,4 @@ class CourierProfileDataRepository(val apiService: ApiServices) : CourierProfile
         return apiService.getCourierDocumentsAsync()
     }
 
-    override fun getUserProfile(): Deferred<Response<GetProfileResponse?>> {
-        return apiService.getProfileAsync()
-    }
-
-    override fun getCourierRewards(): Deferred<Response<GetRewardsListResponse?>> {
-        return apiService.getCourierRewardsAsync()
-    }
-
-    override fun getCourierRewardProgress(): Deferred<Response<GetRewardProgressResponse?>> {
-        return apiService.getCourierRewardProgressAsync()
-    }
-
 }
