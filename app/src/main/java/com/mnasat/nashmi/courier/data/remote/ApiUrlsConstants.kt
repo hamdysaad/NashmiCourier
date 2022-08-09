@@ -13,7 +13,10 @@ object ApiUrlsConstants {
     const val DRIVER_STATUS = "ordering/api/1.0/Drivers/status"
     const val IS_DRIVER_ACTIVE = "commonquery/api/1/CommonQuery/Driver/IsActive"
     const val UPDATE_FCM_TOKEN = "identity/api/2.0/Account/FcmToken"
+    const val REFRESH_TOKEN = "identity/api/2.0/Account/RefreshToken"
     const val CHANGE_LANGUAGE = "identity/api/2.0/Account/Language"
+    const val LOGOUT = "identity/api/2.0/Account/Logout"
+    const val LOGIN = "identity/api/2.0/Account/login"
     const val COMPLAINS = "complaint/api/1.0/Complaints"
     const val SUGGEST = "complaint/api/1.0/Proposals"
     const val ORDER_STATUS = "ordering/api/1.0/Orders/State"
@@ -24,6 +27,7 @@ object ApiUrlsConstants {
     const val ORDERS_IDS = "ordering/api/1/Orders/GetOrdersIds"
     const val GOOGLE_MAPS_DIRECTIONS_API = "https://maps.googleapis.com/maps/api/"
     const val MY_ORDERS = "commonquery/api/1/CommonQuery/Driver/myOrderPaginated"
+    const val PROFILE = "identity/api/2.1/Account/profile"
     const val CANCELLATION_REASONS = "ordering/api/1.0/CancellationReason/CancelationReasons"
     const val RATE = "rating/api/1.1/OrderRating/orderrate"
     const val ORDER_RATE = "rating/api/1/OrderRating/rating"
@@ -67,6 +71,16 @@ object ApiUrlsConstants {
 
 
     ////////////// IDENTITY   //////////////
+    const val UPDATE_PERSONAL_PROFILE = "identity/api/2.0/Account/driver/profile"
+    const val SET_USER_PASSWORD = "identity/api/2.0/Account/profile/SetUserPassword"
+    const val VALIDATE_PHONE_NUMBER = "identity/api/2.0/Account/profile/validatephoneNumber"
+    const val CHECK_PHONE_NUMBER_WITH_PASSWORD =
+        "identity/api/2.0/Account/profile/CheckPhoneNumberWithPassword"
+    const val HAS_PASSWORD = "identity/api/2.0/Account/profile/HasPassword"
+    const val CHANGE_PASSWORD = "identity/api/2.0/Account/profile/ChangeUserPassword"
+    const val LOGIN_WITH_PASSWORD = "identity/api/2.0/Account/LoginWithPassword"
+    const val CHANGE_PHONE_NUMBER = "identity/api/2.0/Account/profile/phoneNumber"
+    const val FORGET_PASSWORD = "identity/api/2.0/Account/profile/ForgetUserPassword"
     const val COURIER_DOCUMENTS = "/identity/api/2/Account/ChangeProfileImage"
 
 
