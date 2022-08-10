@@ -647,8 +647,13 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     }
 
     private fun showWaitingForReviewDialog() {
-        dismissDialogs()
-        waitingForReviewDialog().showDialog { waitingForReviewDialog = null }
+        lifecycleScope.launch(Dispatchers.Main) {
+            if (waitingForReviewDialog().dialog.isShowing)
+                return@launch
+            dismissDialogs()
+            delay(500)
+            waitingForReviewDialog().showDialog { waitingForReviewDialog = null }
+        }
     }
 
     private fun showUnSuspendDialog() {
