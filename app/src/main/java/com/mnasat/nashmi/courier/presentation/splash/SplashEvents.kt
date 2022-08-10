@@ -14,10 +14,8 @@ sealed class SplashEvents : BaseEvent() {
     ): SplashEvents()
     object GoToCompleteProfileScreen: SplashEvents()
     object GoToCreatePasswordScreen: SplashEvents()
+    object OpenTutorialScreen: SplashEvents()
 
-
-//    object OpenTutorialScreen: SplashEvents()
-//
 
 
 }
