@@ -54,6 +54,7 @@
                     android:text="@{orderDetails.getDelivery(context)}"
                     android:textColor="@color/medium_jungle_green_2"
                     android:textSize="14sp"
+                    android:textStyle="bold"
                     tools:text="@string/delivery_fee" />
             </LinearLayout>
 
@@ -84,6 +85,7 @@
                     android:text="@{orderDetails.getCashToStore(context)}"
                     android:textColor="@color/medium_jungle_green_2"
                     android:textSize="14sp"
+                    android:textStyle="bold"
                     tools:text="@string/delivery_fee" />
             </LinearLayout>
 
@@ -113,6 +115,7 @@
                     android:text="@{orderDetails.getCashFromCustomer(context)}"
                     android:textColor="@color/medium_jungle_green_2"
                     android:textSize="14sp"
+                    android:textStyle="bold"
                     tools:text="@string/delivery_fee" />
             </LinearLayout>
 
@@ -147,6 +150,7 @@
                     android:text="@{orderDetails.getActionWallet(context)}"
                     android:textColor="@color/medium_jungle_green_2"
                     android:textSize="14sp"
+                    android:textStyle="bold"
                     tools:text="@string/delivery_fee" />
             </LinearLayout>
 
@@ -197,6 +201,7 @@
                     android:text="@{orderDetails.getTip(context)}"
                     android:textColor="@color/medium_jungle_green_2"
                     android:textSize="14sp"
+                    android:textStyle="bold"
                     tools:text="@string/delivery_fee" />
             </LinearLayout>
 
