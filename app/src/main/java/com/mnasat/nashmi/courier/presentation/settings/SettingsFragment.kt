@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.observe
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.data_layer.Status
@@ -26,24 +27,26 @@ import com.mnasat.nashmi.courier.presentation.notifications.TestNotificationActi
 import com.mnasat.nashmi.courier.presentation.suggestcomplain.SuggestAndComplainActivity
 import com.mnasat.nashmi.courier.presentation.tutorial.TutorialActivity
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_settings.*
 import org.json.JSONObject
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.util.*
 
-
+@AndroidEntryPoint
 class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
 
     private val runningOrderViewModel: RunningOrderViewModel by viewModel()
     private val changeLanguageDialog = ChangeLanguageDialog()
     private var remoteConfig: FirebaseRemoteConfig? = null
     private val logoutManger by inject<CourierLogoutManger>()
-    private val settingViewModel: SettingViewModel by viewModel()
     private lateinit var rootView: View
     private var driverAbout: String? = null
     lateinit var dialog: BottomSheetDialog
     val logoutDialog = LogoutDialog()
+
+    private val settingViewModel: SettingViewModel by activityViewModels()
 
     override val layoutRes: Int
         get() = R.layout.fragment_settings
@@ -130,7 +133,9 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
         RxView.clicks(appLangContainer).subscribe {
             if (activity != null) {
                 if (NetworkingUtils.isNetworkConnected) {
-                    changeLanguageDialog.showDialog(requireActivity(), settingViewModel)
+                    changeLanguageDialog.showDialog(requireActivity()) {
+                        settingViewModel.changeServerLanguage(requireContext(),it)
+                    }
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT)
                         .show()
@@ -146,27 +151,6 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
         RxView.clicks(logoutContainer).subscribe {
             ClickUtills.canClick {
                 onLogoutClick()
-            }
-        }
-
-        settingViewModel.changeLanguageLiveData?.observe(viewLifecycleOwner) {
-            when (it.status) {
-                Status.SUCCESS -> {
-                    changeLanguageDialog.dialog?.dismiss()
-                    changeAppLang(requireActivity())
-                    FCMManager.subscribeMainTopic()
-                    restartApp(requireActivity())
-                }
-                Status.ERROR -> {
-                    doToast(
-                        requireContext(),
-                        context?.getText(R.string.anErrorOccured).toString(),
-                        Toast.LENGTH_SHORT
-                    )
-                }
-                else -> {
-                    // TODO: 6/23/2021  add loading
-                }
             }
         }
     }

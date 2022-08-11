@@ -1,70 +1,43 @@
 package com.mnasat.nashmi.courier.presentation.settings
 
-import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.ViewModel
+import android.content.Context
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
-import base.shgardi.basestructure.app_base.auth.Auth
-import base.shgardi.basestructure.data_layer.Resource
+import base.shgardi.basestructure.app_base.LocalizationUtils
 import base.shgardi.basestructure.data_layer.Status
-import com.mnasat.nashmi.courier.data.remote.ApiServices
-import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
-import com.mnasat.nashmi.courier.domain.models.responses.BaseResponse
-import com.mnasat.nashmi.courier.domain.models.responses.LoginResponse
-import io.reactivex.disposables.CompositeDisposable
-import kotlinx.coroutines.Dispatchers
+import base.shgardi.basestructure.domain.usecaes.authentication.ChangeLanguageUseCase
+import base.shgardi.basestructure.presentation.BaseUiState
+import base.shgardi.basestructure.presentation.BaseViewModel2
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
-import org.koin.core.KoinComponent
-import org.koin.core.inject
-import java.lang.Exception
+import javax.inject.Inject
 
-class SettingViewModel(val apiService: ApiServices) : ViewModel(), KoinComponent {
+@HiltViewModel
+class SettingViewModel @Inject constructor(
+    savedStateHandle: SavedStateHandle,
+    private val changeLanguageUseCase: ChangeLanguageUseCase
+) : BaseViewModel2<BaseUiState, SettingsEvent>() {
 
-    val auth by inject<Auth>()
-
-
-    val changeLanguageLiveData = MutableLiveData<Resource<LoginResponse>>()
-    val logoutLiveData = MutableLiveData<Resource<Boolean>>()
-    private val mDisposable = CompositeDisposable()
-
-
-    fun logout() {
-        viewModelScope.launch(Dispatchers.IO) {
-            try {
-                apiService.logoutAsync().await()
-            } catch (e: Exception) {
+    fun changeServerLanguage(context: Context, lang: String) {
+        viewModelScope.launch {
+            LocalizationUtils.changeAppLang(context)
+            changeLanguageUseCase.invoke(lang).collectLatest {
+                when (it.status) {
+                    Status.LOADING -> triggerLoadingState()
+                    Status.SUCCESS -> {
+                        triggerInitialState()
+                        triggerEvent(SettingsEvent.RestartTheApp)
+                    }
+                    else -> triggerErrorState(it.message)
+                }
             }
         }
-
-        logoutLiveData.postValue(Resource(Status.SUCCESS, data = true))
     }
 
-
-    fun changeServerLanguage(request: LanguageRequest) {
-        viewModelScope.launch(Dispatchers.IO) {
-
-            var changeLangResponse: BaseResponse<LoginResponse>? = null
-            try {
-                changeLangResponse = apiService.changeLanguageAsync(request).await()
-            } catch (ex: Exception) {
-                ex.printStackTrace()
-            }
-            changeLangResponse?.response?.let { saveToken(it) }
-            changeLanguageLiveData.postValue(Resource.success(null))
-        }
+    override fun state(): Flow<BaseUiState> {
+        return state
     }
-
-    private fun saveToken(response: LoginResponse) {
-        auth.saveAuthData(auth.getAuthData()?.also {
-            it.accessToken = response.access_token
-            it.refreshToken = response.refreshToken
-        })
-    }
-
-
-    override fun onCleared() {
-        super.onCleared()
-        mDisposable.clear()
-    }
-
 
 }

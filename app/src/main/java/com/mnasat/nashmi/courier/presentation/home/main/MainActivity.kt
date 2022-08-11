@@ -16,8 +16,10 @@ import androidx.annotation.IdRes
 import androidx.annotation.RequiresApi
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.isVisible
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
@@ -72,6 +74,7 @@ import com.mnasat.nashmi.courier.presentation.rate.CheckUnratedOrdersService
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
+import com.mnasat.nashmi.courier.presentation.settings.SettingsEvent
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler.Companion.REFRESH_UNREAD_MESSAGES_COUNT_ACTION
@@ -81,6 +84,7 @@ import io.intercom.android.sdk.Intercom
 import io.intercom.android.sdk.UserAttributes
 import kotlinx.android.synthetic.main.main_toolbar.*
 import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.collectLatest
 import org.json.JSONObject
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -100,7 +104,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     val homeViewModel by viewModel<HomeViewModel>()
     private val runningOrderVM by viewModel<RunningOrderViewModel>()
     private val orderPanelVM by viewModel<OrderPanelViewModel>()
-    private val settingViewModel: SettingViewModel by viewModel()
     lateinit var navController: NavController
     val profilePref by inject<ProfilePref>()
     var user: User = User()
@@ -131,6 +134,9 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             activeDialog = CourierActivatedDialog(this)
         return activeDialog!!
     }
+
+    private val settingViewModel: SettingViewModel by viewModels()
+
 
     @RequiresApi(Build.VERSION_CODES.M)
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -187,6 +193,40 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
         initCallUs()
         callActivePremiumShifts()
+
+        observeSettingsViewModelState()
+    }
+
+    private fun observeSettingsViewModelState() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                settingViewModel.loadingState().collectLatest {
+                    if (it) showDialogLoading()
+                    else hideDialogLoading()
+                }
+            }
+        }
+
+
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                settingViewModel.errorState().collectLatest {
+                    toast(it.first ?: getString(it.second))
+                }
+            }
+        }
+
+        settingViewModel.event.observe(this) {
+            it.getContentIfNotHandled()?.let { event ->
+                when (event) {
+                    is SettingsEvent.RestartTheApp -> {
+                        FCMManager.subscribeMainTopic()
+                        restartApp(this)
+                    }
+                }
+            }
+        }
+
     }
 
 
@@ -458,19 +498,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                 return@setOnClickListener
             }
 
-            settingViewModel.changeServerLanguage(LanguageRequest(getAppLanguage()))
-            settingViewModel.changeLanguageLiveData.observe(this, androidx.lifecycle.Observer {
-                when (it.status) {
-                    Status.LOADING -> {
-                    }
-
-                    else -> {
-                        FCMManager.subscribeMainTopic()
-                        restartApp(this)
-                    }
-                }
-
-            })
+            settingViewModel.changeServerLanguage(this, getAppLanguage())
 
         }
     }
