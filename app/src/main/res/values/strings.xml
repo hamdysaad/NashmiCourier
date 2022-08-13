@@ -423,7 +423,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="vehicle_registration">Vehicle Registration</string>
     <string name="please_take_a_clear_photo_of_your_vehicle_registeration">Please take a clear photo of your Vehicle Registration</string>
     <string name="please_take_a_clear_photo_driving_licience">please take a clear photo to driving licence</string>
-    <string name="paid_cash_to_store">cash to store </string>
+    <string name="paid_cash_to_store">Cash To Store </string>
     <string name="you_have_to_pay">You have to pay \u0020 </string>
     <string name="you_not_pay_to_store">\u0020 You don\'t  need to pay anything to the store </string>
     <string name="wating_client_confirm_order">waiting client confirm Order</string>
@@ -438,8 +438,8 @@ Ask the customer to confirm receiving the order</string>
     <string name="enter_invoice_price">Enter invoice price</string>
     <string name="customer_profile">Customer Profile</string>
     <string name="there_re_no_comments_yet">There\'re no comments yet!</string>
-    <string name="paid_cash_from_user">cash from customer</string>
-    <string name="delivery_fee">delivery fee</string>
+    <string name="paid_cash_from_user">Cash From Customer</string>
+    <string name="delivery_fee">Delivery Fee</string>
     <string name="payment_method">payment method</string>
     <string name="user_profile">Customer Profile</string>
     <string name="nothing">"Nothing "</string>
