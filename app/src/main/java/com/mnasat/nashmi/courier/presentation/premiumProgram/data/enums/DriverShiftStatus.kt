@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums
 
 import com.mnasat.nashmi.courier.R
-import rx.internal.operators.NotificationLite.completed
 
 enum class DriverShiftStatus(
     val type: Int,

@@ -11,14 +11,13 @@ import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.Timber
 import base.shgardi.basestructure.utils.ToastUtils
-import com.google.android.material.bottomsheet.BottomSheetDialog
+import base.shgardi.basestructure.utils.getVersionName
+import base.shgardi.basestructure.utils.setSafeClickListener
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
-import com.jakewharton.rxbinding.view.RxView
 import com.mnasat.nashmi.courier.AppStoreUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentSettingsBinding
 import com.mnasat.nashmi.courier.domain.CourierLogoutManger
-import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment
 import com.mnasat.nashmi.courier.presentation.changelanguage.ChangeLanguageDialog
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
@@ -41,10 +40,8 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
     private val changeLanguageDialog = ChangeLanguageDialog()
     private var remoteConfig: FirebaseRemoteConfig? = null
     private val logoutManger by inject<CourierLogoutManger>()
-    private lateinit var rootView: View
     private var driverAbout: String? = null
-    lateinit var dialog: BottomSheetDialog
-    val logoutDialog = LogoutDialog()
+    private val logoutDialog = LogoutDialog()
 
     private val settingViewModel: SettingViewModel by activityViewModels()
 
@@ -62,38 +59,37 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
             }
         })
 
-        tv_version_no_setting.text = requireContext().getVersionName()
+        binding.tvVersionNoSetting.text = requireContext().getVersionName()
 
-        RxView.clicks(legalContainer).subscribe {
+        binding.legalContainer.setSafeClickListener {
             findNavController().navigate(R.id.legalFragment)
         }
 
-
-        RxView.clicks(tutorialContainer).subscribe {
+        binding.tutorialContainer.setSafeClickListener {
             if (isAdded) {
                 requireActivity().startActivity(
                     Intent(requireActivity(), TutorialActivity::class.java)
                         .putExtra(TUTORIALS_BUNDLE, ARG_SETTING_TUTORIAL)
                 )
-
             }
         }
-        RxView.clicks(testNotificationsContainer).subscribe {
+
+
+        binding.testNotificationsContainer.setSafeClickListener {
             if (isAdded) {
                 TestNotificationActivity.startForResult(requireActivity())
-
             }
         }
 
-        RxView.clicks(rateContainer).subscribe {
+        binding.rateContainer.setSafeClickListener {
             if (!checkInternet(requireContext()))
-                return@subscribe
+                return@setSafeClickListener
             if (isAdded)
                 AppStoreUtils.handleRateApp(requireActivity())
 
         }
 
-        RxView.clicks(tvSuggestAndComplain).subscribe {
+        binding.tvSuggestAndComplain.setSafeClickListener {
             requireContext().startActivity(
                 Intent(
                     requireContext(),
@@ -102,18 +98,19 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
             )
         }
 
-        RxView.clicks(shareContainer).subscribe {
+        binding.shareContainer.setSafeClickListener {
             if (!checkInternet(requireContext()))
-                return@subscribe
+                return@setSafeClickListener
             if (isAdded)
                 AppStoreUtils.handleShareApp(requireActivity())
         }
 
-        RxView.clicks(questionsAndAnswersContainer).subscribe {
+        binding.questionsAndAnswersContainer.setSafeClickListener {
             findNavController().navigate(R.id.faqFragment)
         }
 
-        RxView.clicks(aboutUsContainer).subscribe {
+
+        binding.aboutUsContainer.setSafeClickListener {
             Timber.e("driverAbout url : $driverAbout")
             driverAbout?.let { it1 ->
                 openWebViewActivity(
@@ -126,15 +123,15 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
             remoteConfig?.activate()
         }
 
-        RxView.clicks(notificationSoundContainer).subscribe {
+        binding.notificationSoundContainer.setSafeClickListener {
             NotificationUtils.openSetting(requireActivity())
         }
 
-        RxView.clicks(appLangContainer).subscribe {
+        binding.appLangContainer.setSafeClickListener {
             if (activity != null) {
                 if (NetworkingUtils.isNetworkConnected) {
                     changeLanguageDialog.showDialog(requireActivity()) {
-                        settingViewModel.changeServerLanguage(requireContext(),it)
+                        settingViewModel.changeServerLanguage(requireContext(), it)
                     }
                 } else {
                     Toast.makeText(activity, getString(R.string.no_internet), Toast.LENGTH_SHORT)
@@ -143,16 +140,14 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
             }
         }
 
-        RxView.clicks(shqardyServiceContainer).subscribe {
+        binding.shqardyServiceContainer.setSafeClickListener {
             askForSystemOverlayPermission(requireActivity())
         }
 
-
-        RxView.clicks(logoutContainer).subscribe {
-            ClickUtills.canClick {
-                onLogoutClick()
-            }
+        binding.logoutContainer.setSafeClickListener {
+            onLogoutClick()
         }
+
     }
 
 
