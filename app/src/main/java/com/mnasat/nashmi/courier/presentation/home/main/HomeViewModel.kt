@@ -32,9 +32,6 @@ class HomeViewModel(
     val unreadNotificationsCount: LiveData<NotificationsCountUiState> = _unreadNotificationsCount
     val navigateToMapLiveData = MutableLiveData<String>()
 
-    init {
-        loadUnreadNotificationsCount()
-    }
 
     fun getPolygonsGeometry() {
         viewModelScope.launch(Dispatchers.IO) {

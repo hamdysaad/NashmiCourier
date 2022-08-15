@@ -49,12 +49,6 @@ interface ApiServices {
     @POST(ApiUrlsConstants.DRIVER_STATUS)
     fun postDriverStatusAsync(@Body driverStatusModel: ChangeDriverStatusModel): Deferred<Response<GetDriverStatusResponse>>
 
-    @POST(ApiUrlsConstants.CHANGE_LANGUAGE)
-    fun changeLanguageAsync(@Body request: LanguageRequest): Deferred<BaseResponse<LoginResponse>>
-
-    @POST(ApiUrlsConstants.LOGOUT)
-    fun logoutAsync(): Deferred<BaseResponse<Void>>
-
     @POST(ApiUrlsConstants.COMPLAINS)
     fun complainsAsync(@Body complainsRequest: ComplainsRequest): Deferred<Response<GetComplainsResponse>>
 

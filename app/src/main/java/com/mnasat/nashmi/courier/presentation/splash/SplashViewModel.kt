@@ -17,6 +17,7 @@ import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.models.responses.GetGeneralConfigurationResponse
+import com.mnasat.nashmi.courier.presentation.utiles.MyPrefs
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.collectLatest
@@ -60,14 +61,22 @@ class SplashViewModel @Inject constructor(
                                     return@collectLatest
                                 }
                             }
-                            checkCourierSession()
+                            checkShouldShowTutorials()
                         }
                         else -> {
-                            checkCourierSession()
+                            checkShouldShowTutorials()
                         }
                     }
                 }
         }
+    }
+
+    fun checkShouldShowTutorials() {
+        if (MyPrefs.getTutorialState() != "displayed") {
+            triggerEvent(SplashEvents.OpenTutorialScreen)
+            return
+        }
+        checkCourierSession()
     }
 
 

@@ -23,6 +23,7 @@ import com.mnasat.nashmi.courier.notifications.fcm.FCMManager.subscribeMainTopic
 import com.mnasat.nashmi.courier.presentation.base.LifecycleApp
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.utiles.CHANNEL_ID
+import com.mnasat.nashmi.courier.presentation.utiles.MyPrefs
 import dagger.hilt.android.HiltAndroidApp
 
 @HiltAndroidApp
@@ -51,6 +52,7 @@ class NashmiApplication : LifecycleApp() {
         SupportChatPrefs.init(applicationContext)
         UserSettingPrefs.init(applicationContext)
         CommonPrefs.init(applicationContext)
+        MyPrefs.init(applicationContext)
         context = applicationContext
         createNotificationChannel(CHANNEL_ID)
         subscribeMainTopic()

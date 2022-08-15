@@ -423,7 +423,7 @@ Ask the customer to confirm receiving the order</string>
     <string name="vehicle_registration">Vehicle Registration</string>
     <string name="please_take_a_clear_photo_of_your_vehicle_registeration">Please take a clear photo of your Vehicle Registration</string>
     <string name="please_take_a_clear_photo_driving_licience">please take a clear photo to driving licence</string>
-    <string name="paid_cash_to_store">cash to store </string>
+    <string name="paid_cash_to_store">Cash To Store </string>
     <string name="you_have_to_pay">You have to pay \u0020 </string>
     <string name="you_not_pay_to_store">\u0020 You don\'t  need to pay anything to the store </string>
     <string name="wating_client_confirm_order">waiting client confirm Order</string>
@@ -438,8 +438,8 @@ Ask the customer to confirm receiving the order</string>
     <string name="enter_invoice_price">Enter invoice price</string>
     <string name="customer_profile">Customer Profile</string>
     <string name="there_re_no_comments_yet">There\'re no comments yet!</string>
-    <string name="paid_cash_from_user">cash from customer</string>
-    <string name="delivery_fee">delivery fee</string>
+    <string name="paid_cash_from_user">Cash From Customer</string>
+    <string name="delivery_fee">Delivery Fee</string>
     <string name="payment_method">payment method</string>
     <string name="user_profile">Customer Profile</string>
     <string name="nothing">"Nothing "</string>
@@ -633,5 +633,11 @@ Ask the customer to confirm receiving the order</string>
     <string name="tip">Tip</string>
     <string name="your_profit">Your Profit</string>
     <string name="will_be_determined">Will be determined</string>
+
+    <string name="register_now_and_increase_your_income">Register now and increase your income.</string>
+    <string name="make_money_in_your_spare_time">Make money in your spare time</string>
+    <string name="customer_service_is_available_seven_days_aweek">Customer service is available seven days a week</string>
+    <string name="helping_you_making_alot_of_income_in_the_fastest_time"> Helping you making a lot of income in the fastest time</string>
+
 </resources>
 

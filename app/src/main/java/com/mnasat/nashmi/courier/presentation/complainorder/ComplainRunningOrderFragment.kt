@@ -7,10 +7,10 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.core.content.ContextCompat
+import androidx.core.widget.addTextChangedListener
 import androidx.lifecycle.Observer
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.callUs
-import com.jakewharton.rxbinding.widget.RxTextView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.domain.models.requests.ComplainsRequest
@@ -21,8 +21,6 @@ import com.mnasat.nashmi.courier.presentation.suggestcomplain.SuggestAndComplain
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import kotlinx.android.synthetic.main.layout_complain_order.*
 import org.koin.android.ext.android.inject
-import rx.android.schedulers.AndroidSchedulers
-import java.util.concurrent.TimeUnit
 
 class ComplainRunningOrderFragment : BaseFragment(), RadioAdapter.OnRadiobuttonItemClick,
     View.OnClickListener {
@@ -167,23 +165,20 @@ class ComplainRunningOrderFragment : BaseFragment(), RadioAdapter.OnRadiobuttonI
     }
 
     private fun checkValidation() {
-        RxTextView.textChanges(etComment!!).debounce(0, TimeUnit.SECONDS)
-            .observeOn(AndroidSchedulers.mainThread())
-            .subscribe {
-                isValidDescription = etComment!!.text.toString().trim().length >= 15
-
-                when {
-                    isValidReason && isValidDescription -> btnSend.background =
-                        ContextCompat.getDrawable(
-                            requireActivity(),
-                            R.drawable.active_btn_rounded_bg
-                        )
-                    else -> btnSend.background = ContextCompat.getDrawable(
+        etComment?.addTextChangedListener(afterTextChanged = {
+            isValidDescription = etComment!!.text.toString().trim().length >= 15
+            when {
+                isValidReason && isValidDescription -> btnSend.background =
+                    ContextCompat.getDrawable(
                         requireActivity(),
-                        R.drawable.unactive_btn_rounded_bg
+                        R.drawable.active_btn_rounded_bg
                     )
-                }
+                else -> btnSend.background = ContextCompat.getDrawable(
+                    requireActivity(),
+                    R.drawable.unactive_btn_rounded_bg
+                )
             }
+        })
     }
 
 
