@@ -47,6 +47,7 @@
                     android:textSize="14sp" />
 
                 <TextView
+                    android:id="@+id/tv_delivery_fee"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -54,6 +55,7 @@
                     android:text="@{orderDetails.getDelivery(context)}"
                     android:textColor="@color/medium_jungle_green_2"
                     android:textSize="14sp"
+                    android:textStyle="bold"
                     tools:text="@string/delivery_fee" />
             </LinearLayout>
 
@@ -77,6 +79,7 @@
                     android:textSize="14sp" />
 
                 <TextView
+                    android:id="@+id/tv_cash_to_store"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -84,6 +87,7 @@
                     android:text="@{orderDetails.getCashToStore(context)}"
                     android:textColor="@color/medium_jungle_green_2"
                     android:textSize="14sp"
+                    android:textStyle="bold"
                     tools:text="@string/delivery_fee" />
             </LinearLayout>
 
@@ -106,6 +110,7 @@
                     android:textSize="14sp" />
 
                 <TextView
+                    android:id="@+id/tv_cash_from_customer"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -113,6 +118,7 @@
                     android:text="@{orderDetails.getCashFromCustomer(context)}"
                     android:textColor="@color/medium_jungle_green_2"
                     android:textSize="14sp"
+                    android:textStyle="bold"
                     tools:text="@string/delivery_fee" />
             </LinearLayout>
 
@@ -139,6 +145,7 @@
                     tools:text="@string/deduction_from_wallet" />
 
                 <TextView
+                    android:id="@+id/tv_deduction_from_wallet"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
@@ -147,6 +154,7 @@
                     android:text="@{orderDetails.getActionWallet(context)}"
                     android:textColor="@color/medium_jungle_green_2"
                     android:textSize="14sp"
+                    android:textStyle="bold"
                     tools:text="@string/delivery_fee" />
             </LinearLayout>
 
@@ -197,6 +205,7 @@
                     android:text="@{orderDetails.getTip(context)}"
                     android:textColor="@color/medium_jungle_green_2"
                     android:textSize="14sp"
+                    android:textStyle="bold"
                     tools:text="@string/delivery_fee" />
             </LinearLayout>
 
