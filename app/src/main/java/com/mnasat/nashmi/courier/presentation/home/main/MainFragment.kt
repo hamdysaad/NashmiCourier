@@ -8,6 +8,7 @@ import android.content.IntentFilter
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.widget.AppCompatTextView
@@ -80,7 +81,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
         super.onViewCreated(view, savedInstanceState)
         listenSocketMethods()
         setUpTabsWithViewPager2()
-        homeViewModel.navigateToMapLiveData.observe(this) {
+        homeViewModel.navigateToMapLiveData.observe(viewLifecycleOwner) {
             navigateToMap()
         }
     }
@@ -97,6 +98,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
         orderPanelTab.let { orderPanelTab ->
             orderPanelTab?.tabTitle?.setText(R.string.orders_panel)
             val tab1 = binding.tabLayout.newTab()
+            tab1.id = R.id.tab_id_one
             tab1.customView = orderPanelTab?.root
             orderPanelTab?.customTab?.setBackgroundResource(R.drawable.tabselector)
             binding.tabLayout.addTab(tab1)
@@ -107,6 +109,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
             runningOrdersTab?.tabTitle?.setText(R.string.running_order)
             val tab2 = binding.tabLayout.newTab()
             tab2.customView = runningOrdersTab?.root
+            tab2.id = R.id.tab_id_two
             runningOrdersTab?.customTab?.setBackgroundResource(R.drawable.tab_selector1)
             binding.tabLayout.addTab(tab2)
         }
@@ -115,6 +118,7 @@ class MainFragment : CourierBaseTitleToolbarFragment<FragmentMainBinding>() {
         mapTab.let { mapTab ->
             mapTab?.tabTitle?.setText(R.string.map)
             val tab3 = binding.tabLayout.newTab()
+            tab3.id = R.id.tab_id_three
             tab3.customView = mapTab?.root
             mapTab?.customTab?.setBackgroundResource(R.drawable.tab_selector2)
             binding.tabLayout.addTab(tab3)
