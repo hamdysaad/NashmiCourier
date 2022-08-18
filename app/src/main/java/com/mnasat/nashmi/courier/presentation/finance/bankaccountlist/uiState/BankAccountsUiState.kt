@@ -10,6 +10,7 @@ import com.mnasat.nashmi.courier.databinding.ItemBankAccountsBinding
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.entity.BankAccountModel
 import com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.listener.BankAccountsListeners
 import com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.listener.BankingAccountListeners
+import kotlinx.android.synthetic.main.item_select_bank_account.view.*
 
 class BankAccountsUiState(val item: BankAccountModel) : MainBankAccountUiState {
     override fun getLayoutRes(): Int = R.layout.item_bank_accounts
