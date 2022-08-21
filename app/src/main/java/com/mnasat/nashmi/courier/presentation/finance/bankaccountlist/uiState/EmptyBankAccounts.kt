@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.uiState
 
 import android.content.Context
 import android.view.View
+import androidx.databinding.ViewDataBinding
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.entity.BankAccountModel
 import com.mnasat.nashmi.courier.presentation.finance.bankaccountlist.listener.BankAccountsListeners
@@ -12,13 +13,11 @@ class EmptyBankAccounts : MainBankAccountUiState {
 
     override
     fun bind(
-        item: View?,
+        item: ViewDataBinding?,
         position: Int,
         context: Context,
         bankAccountsListeners: BankingAccountListeners
-    ) {
-        item ?: return
-    }
+    ) {}
 
     override fun getId(): String = ""
     override fun state(): BankAccountModel? = null
