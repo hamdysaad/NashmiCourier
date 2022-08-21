@@ -16,6 +16,7 @@ import android.widget.ImageView
 import android.widget.SeekBar
 import android.widget.TextView
 import base.shgardi.basestructure.base.authentication.ProfilePref
+import base.shgardi.basestructure.data.identity.UserType
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import com.bumptech.glide.Glide
 import com.mnasat.nashmi.courier.R
@@ -23,7 +24,6 @@ import com.mnasat.nashmi.courier.presentation.models.ChatTypes
 import com.mnasat.nashmi.courier.presentation.models.Message
 import com.mnasat.nashmi.courier.presentation.models.Message.Companion.TYPE_TEXT_SENT
 import com.mnasat.nashmi.courier.presentation.models.Message.Companion.TYPE_VOICE_SEND
-import com.mnasat.nashmi.courier.presentation.models.ShgardiUserType
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils.toTimer
 import com.mnasat.nashmi.courier.presentation.utiles.MapUtils
 import com.mnasat.nashmi.courier.presentation.utiles.RecordHelper
@@ -86,7 +86,7 @@ class MessageAdapter(
         //message sender Name & text background
         when (message.senderType) {
 
-            ShgardiUserType.DRIVER -> {
+            UserType.DRIVER.typeId -> {
 
                 viewHolder.mSenderName?.text = context.getString(R.string.you)
                 viewHolder.mMessageView?.setTextColor(context.resources.getColor(R.color.saintpatrickblue))
@@ -96,7 +96,7 @@ class MessageAdapter(
 
             }
 
-            ShgardiUserType.STORE -> {
+            UserType.STORE.typeId -> {
                 viewHolder.mSenderName?.text = message.senderName.toString()
                 viewHolder.mMessageView?.setTextColor(context.resources.getColor(R.color.white))
                 viewHolder.mMessageView?.background =
@@ -104,7 +104,7 @@ class MessageAdapter(
 
             }
 
-            ShgardiUserType.USER -> {
+            UserType.USER.typeId -> {
                 viewHolder.mSenderName?.text = message.senderName.toString()
                 viewHolder.mMessageView?.setTextColor(context.resources.getColor(R.color.white))
                 viewHolder.mMessageView?.background =
@@ -116,7 +116,7 @@ class MessageAdapter(
 
         // sender profile picture & logo
         when (message.senderType) {
-            ShgardiUserType.USER -> {
+            UserType.USER.typeId -> {
                 val profilePicURL =
                     imageIdentityURL.plus(message.senderImageUrl)
                 Glide.with(context).load(profilePicURL).into(viewHolder.ivMessageChatPP!!)
@@ -127,7 +127,7 @@ class MessageAdapter(
                 viewHolder.ivMessageChatLogo?.setImageResource(R.drawable.ic_mini_user)
             }
 
-            ShgardiUserType.DRIVER -> {
+            UserType.DRIVER.typeId -> {
                 val profilePicURL =
                     imageIdentityURL.plus(message.senderImageUrl)
                 Glide.with(context).load(profilePicURL).into(viewHolder.ivMessageChatPP!!)
@@ -136,7 +136,7 @@ class MessageAdapter(
                 viewHolder.ivMessageChatLogo?.visibility = View.GONE
             }
 
-            ShgardiUserType.STORE -> {
+            UserType.STORE.typeId -> {
                 val profilePicURL =
                     imageIdentityURL.plus(message.senderImageUrl)
                 Glide.with(context).load(profilePicURL).into(viewHolder.ivMessageChatPP!!)
@@ -213,15 +213,15 @@ class MessageAdapter(
 
     private fun getCellColor(senderType: Int?): Int {
         return when (senderType) {
-            ShgardiUserType.USER -> {
+            UserType.USER.typeId -> {
                 R.drawable.chat_text_bg_user
             }
 
-            ShgardiUserType.DRIVER -> {
+            UserType.DRIVER.typeId -> {
                 R.drawable.chat_text_bg_driver
             }
 
-            ShgardiUserType.STORE -> {
+            UserType.STORE.typeId -> {
                 R.drawable.chat_text_bg_merchant
 
             }
@@ -278,13 +278,13 @@ class MessageAdapter(
 
     private fun startVoice(viewHolder: ViewHolder, message: Message) {
         when (message.senderType) {
-            ShgardiUserType.STORE -> {
+            UserType.STORE.typeId -> {
                 viewHolder.ivVoicePause?.setImageDrawable(context.getDrawable(R.drawable.ic_pause_voice_merchant))
                 viewHolder.seekBarVoice!!.thumb =
                     context.getDrawable(R.drawable.thumb_merchant)
             }
 
-            ShgardiUserType.USER -> {
+            UserType.USER.typeId -> {
                 viewHolder.ivVoicePause?.setImageDrawable(
                     context.getDrawable(
                         R.drawable.ic_pause_voice_user
@@ -294,7 +294,7 @@ class MessageAdapter(
                     context.getDrawable(R.drawable.thumb_user)
             }
 
-            ShgardiUserType.DRIVER -> {
+            UserType.DRIVER.typeId -> {
                 viewHolder.ivVoicePause?.setImageDrawable(
                     context.getDrawable(
                         R.drawable.ic_pause_voice_courier
@@ -357,11 +357,11 @@ class MessageAdapter(
 
     private fun adjustSeekbarThumbOnly(viewHolder: ViewHolder, message: Message) {
         when (message.senderType) {
-            ShgardiUserType.STORE -> viewHolder.seekBarVoice!!.thumb =
+            UserType.STORE.typeId -> viewHolder.seekBarVoice!!.thumb =
                 context.getDrawable(R.drawable.thumb_merchant)
-            ShgardiUserType.USER -> viewHolder.seekBarVoice!!.thumb =
+            UserType.USER.typeId -> viewHolder.seekBarVoice!!.thumb =
                 context.getDrawable(R.drawable.thumb_user)
-            ShgardiUserType.DRIVER ->
+            UserType.DRIVER.typeId ->
                 viewHolder.seekBarVoice!!.thumb =
                     context.getDrawable(R.drawable.thumb_courier)
 
@@ -372,7 +372,7 @@ class MessageAdapter(
 
     private fun adjustVoicePlayerBasedOnType(viewHolder: ViewHolder, message: Message) {
         when (message.senderType) {
-            ShgardiUserType.STORE -> {
+            UserType.STORE.typeId -> {
                 viewHolder.ivVoicePause?.setImageDrawable(context.getDrawable(R.drawable.ic_play_voice_merchant))
                 viewHolder.seekBarVoice!!.thumb =
                     context.getDrawable(R.drawable.thumb_merchant)
@@ -380,7 +380,7 @@ class MessageAdapter(
                     ColorStateList.valueOf(R.color.brightmaroon)
             }
 
-            ShgardiUserType.USER -> {
+            UserType.USER.typeId -> {
                 viewHolder.ivVoicePause?.setImageDrawable(
                     context.getDrawable(
                         R.drawable.ic_play_voice_user
@@ -394,7 +394,7 @@ class MessageAdapter(
 
             }
 
-            ShgardiUserType.DRIVER -> {
+            UserType.DRIVER.typeId -> {
                 viewHolder.ivVoicePause?.setImageDrawable(
                     context.getDrawable(
                         R.drawable.ic_play_voice_courier

@@ -1,9 +1,9 @@
 package com.mnasat.nashmi.courier.domain.models.responses
 
+import base.shgardi.basestructure.data.identity.UserType
 import com.google.gson.Gson
 import com.google.gson.annotations.Expose
 import com.google.gson.annotations.SerializedName
-import com.mnasat.nashmi.courier.presentation.models.ShgardiUserType
 import java.io.Serializable
 
 class MessageResponse : Serializable {
@@ -54,7 +54,7 @@ class MessageResponse : Serializable {
 
     @SerializedName("senderType")
     @Expose
-    var senderType: Int? = ShgardiUserType.STORE
+    var senderType: Int? = UserType.STORE.typeId
 
     @SerializedName("senderImageUrl")
     @Expose
