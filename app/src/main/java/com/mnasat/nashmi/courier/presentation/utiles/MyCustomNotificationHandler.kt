@@ -240,8 +240,10 @@ class MyCustomNotificationHandler() : KoinComponent {
         //Courier SUSPENDED
         if (remoteMessage.data["notificationType"] == NotificationType.USER_SUSPENDED) {
             try {
+
+                sendNotification(context, remoteMessage)
+
                 if (remoteMessage.data.containsKey("Suspend")) {
-                    sendNotification(context, remoteMessage)
 
                     val isSuspended = remoteMessage.data["isSuspended"]?.toBoolean()
                     isSuspended?.let { suspended ->
