@@ -72,6 +72,7 @@ class MyCustomNotificationHandler() : KoinComponent {
             remoteMessage.getNotificationType()
         )
 
+        //Intercome push
         handlePush(
             (NashmiApplication.context) as Application,
             ShgardiRemoteMessages(
@@ -340,6 +341,7 @@ class MyCustomNotificationHandler() : KoinComponent {
         if (remoteMessage.data["notificationType"] == NotificationType.COURIER_DOCUMENTS_UPDATED) {
             try {
                 sendActionToDocumentsScreen(context)
+                sendNotification(context, remoteMessage)
             } catch (e: Exception) {
                 e.printStackTrace()
             }

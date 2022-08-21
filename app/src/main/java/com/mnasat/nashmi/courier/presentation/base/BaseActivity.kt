@@ -2,7 +2,6 @@ package com.mnasat.nashmi.courier.presentation.base
 
 
 import android.content.pm.ActivityInfo
-import android.location.Location
 import android.os.Bundle
 import android.os.Handler
 import android.util.Log
@@ -12,9 +11,9 @@ import com.google.android.gms.maps.MapView
 import com.google.firebase.perf.FirebasePerformance
 import com.mnasat.nashmi.courier.presentation.splash.SplashActivity
 import com.mnasat.nashmi.courier.presentation.utiles.getDeepLink
-import rx.Observable
-import rx.android.schedulers.AndroidSchedulers
-import rx.schedulers.Schedulers
+import io.reactivex.Observable
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.schedulers.Schedulers
 
 
 //open class BaseActivity<T : ViewDataBinding> : CourierAppBaseActivity<ViewDataBinding>() {
@@ -46,12 +45,15 @@ open class BaseActivity : CourierAppBaseActivity<ViewDataBinding>() {
             mapView.onCreate(null)
             null
         }.subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(
-                        { Log.i("Google Maps", "Initialised Google Maps.") },
-                        { ignorable ->
-                            Log.w("Google Maps", "[EXPECTED] Initialized Google Maps but got: " + ignorable.message)
-                        })
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe(
+                { Log.i("Google Maps", "Initialised Google Maps.") },
+                { ignorable ->
+                    Log.w(
+                        "Google Maps",
+                        "[EXPECTED] Initialized Google Maps but got: " + ignorable.message
+                    )
+                })
     }
 
 
@@ -63,7 +65,6 @@ open class BaseActivity : CourierAppBaseActivity<ViewDataBinding>() {
     override fun initUI(savedInstanceState: Bundle?) {
 
     }
-
 
 
 }

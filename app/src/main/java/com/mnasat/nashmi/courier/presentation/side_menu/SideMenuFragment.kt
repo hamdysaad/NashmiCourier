@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.core.view.isVisible
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -19,9 +20,7 @@ import base.shgardi.basestructure.utils.ToastUtils
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.databinding.FragmentSideMenuBinding
-import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
-import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
 import com.mnasat.nashmi.courier.presentation.compensation.CompensationActivity
 import com.mnasat.nashmi.courier.presentation.courierprofile.ProfileViewModel
@@ -34,11 +33,13 @@ import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
 import com.mnasat.nashmi.courier.presentation.side_menu.donation.DonationBarFragment
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.wallet.WalletActivity
+import dagger.hilt.android.AndroidEntryPoint
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 
+@AndroidEntryPoint
 class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
 
@@ -53,7 +54,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
     val profilePref by inject<ProfilePref>()
 
     //change lang
-    private val settingViewModel: SettingViewModel by viewModel()
+    private val settingViewModel: SettingViewModel by activityViewModels()
     private val homeViewModel: HomeViewModel by sharedViewModel()
 
     //premium shifts
@@ -164,27 +165,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
                 restartApp(requireActivity())
                 return@setOnClickListener
             }
-
-            settingViewModel.changeServerLanguage(LanguageRequest(getAppLanguage()))
-            settingViewModel.changeLanguageLiveData.observe(this, Observer {
-                when (it.status) {
-                    Status.SUCCESS -> {
-                        FCMManager.subscribeMainTopic()
-                        restartApp(requireActivity())
-                    }
-
-                    Status.ERROR -> {
-                        doToast(
-                            requireContext(),
-                            getText(R.string.server_error).toString(),
-                            Toast.LENGTH_SHORT
-                        )
-                    }
-
-                    else -> {
-                    }
-                }
-            })
+            settingViewModel.changeServerLanguage(requireContext(), getAppLanguage())
         }
     }
 
