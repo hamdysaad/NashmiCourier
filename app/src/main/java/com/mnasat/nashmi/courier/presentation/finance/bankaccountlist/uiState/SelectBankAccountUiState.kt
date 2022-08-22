@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.Log
 import android.view.View
 import androidx.databinding.DataBindingUtil
+import androidx.databinding.ViewDataBinding
 import base.shgardi.basestructure.image_url.imageBankUrl
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ItemSelectBankAccountBinding
@@ -18,20 +19,21 @@ class SelectBankAccountUiState(val item: BankAccountModel) : MainBankAccountUiSt
 
     override
     fun bind(
-        item: View?,
+        item: ViewDataBinding?,
         position: Int,
         context: Context,
         bankAccountsListeners: BankingAccountListeners
     ) {
-        item ?: return
-        val binding = DataBindingUtil.bind<ItemSelectBankAccountBinding>(item)
-        this.position = position
-        binding?.uiState = this
-        this.bankingAccountListeners = bankAccountsListeners as SelectBankAccountListeners
-        // observe primary account
-        Log.e("bind", "bind: "+this.item.isPrimary)
-        if (this.item.isPrimary) {
-            bankAccountsListeners.observePrimary(this.item, position)
+
+        if(item is ItemSelectBankAccountBinding){
+           val binding = item
+            this.position = position
+            binding.uiState = this
+            this.bankingAccountListeners = bankAccountsListeners as SelectBankAccountListeners
+            // observe primary account
+            if (this.item.isPrimary) {
+                bankAccountsListeners.observePrimary(this.item, position)
+            }
         }
     }
 
