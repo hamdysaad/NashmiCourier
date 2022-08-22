@@ -19,11 +19,8 @@ class DayShiftDetailsActivity : BasePremiumProgramActivity<ActivityDayShiftDetai
 
     override fun initUI(savedInstanceState: Bundle?) {
         super.initUI(savedInstanceState)
-
+        binding.activity = this
         getPassedArgs()
-
-    //    updateUI()
-
         callApi()
 
     }
