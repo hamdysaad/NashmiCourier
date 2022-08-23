@@ -2,12 +2,15 @@ package com.mnasat.nashmi.courier.presentation.courierprofile
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.os.Build
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.annotation.RequiresApi
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import base.shgardi.basestructure.utils.compressBitmap
+import base.shgardi.basestructure.utils.compressFile
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.EditDocumentItem
 import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentStatuesEnum
@@ -79,10 +82,9 @@ class CourierDocumentAdapter(
             listener.onShowSaveButton(true)
             item.imageHandlerSelection.openPickupImageDialog {
                 holder.itemView.ivEditedIdCard.setImageURI(it?.fileUri)
-                item.newImageSelected = compressBitmap(
+                item.newImageSelected = compressFile(
                     mContext,
-                    item.imageHandlerSelection.getSelectedAttachmentModel()?.toBitmap()
-                        ?: return@openPickupImageDialog
+                    it?.file ?: return@openPickupImageDialog
                 )
                 holder.itemView.close_id_edit.isEnabled = true
                 holder.itemView.close_id_edit.setImageResource(R.drawable.edit_discard)
