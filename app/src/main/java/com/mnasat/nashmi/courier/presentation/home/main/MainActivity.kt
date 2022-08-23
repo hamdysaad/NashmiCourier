@@ -862,7 +862,9 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     fun navigateToChat(order: RunningOrdersResponse) {
 
         val chatOtherSideInfo = ChatOtherSideInfo(
-            name = order.name ?: "",
+            name =
+            (if (order.orderType == OrderType.FOOD.type) order.name + " & " + order.pickup_Details
+            else order.name).toString(),
             phone = order.phoneNumber ?: "",
             userType = UserType.USER,
             otherSideLocation = OtherSideLocation(
