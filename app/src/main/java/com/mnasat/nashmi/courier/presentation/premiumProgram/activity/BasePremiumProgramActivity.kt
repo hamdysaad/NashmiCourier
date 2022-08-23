@@ -18,10 +18,10 @@ abstract class BasePremiumProgramActivity<T : ViewDataBinding> : CourierAppBaseA
     private fun addErrorObserver() {
         vm.errorMsgLD.observe(this) { dataLayerError ->
             hideDialogLoading()
-
             dataLayerError?.getMessage(this)?.let { message ->
                 ToastUtils.showErrorToast(this, message)
             }
+            onBackPressed()
         }
     }
 
