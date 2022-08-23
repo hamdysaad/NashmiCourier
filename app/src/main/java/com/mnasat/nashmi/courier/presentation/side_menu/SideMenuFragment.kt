@@ -160,11 +160,6 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
     private fun changeLang() {
         binding.clChangeLang.setOnClickListener {
-            changeAppLang(requireContext())
-            if (!isInternetConnected(requireContext())) {
-                restartApp(requireActivity())
-                return@setOnClickListener
-            }
             settingViewModel.changeServerLanguage(requireContext(), getAppLanguage())
         }
     }
