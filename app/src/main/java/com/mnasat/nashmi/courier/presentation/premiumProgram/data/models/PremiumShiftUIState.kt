@@ -9,10 +9,7 @@ import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat
 import base.shgardi.basestructure.image_url.imageLogisticsUrl
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.enums.DriverShiftStatus
-import com.mnasat.nashmi.courier.presentation.premiumProgram.utils.getNumLocalization
-import com.mnasat.nashmi.courier.presentation.utiles.ARABIC_SAUDIA
 import com.mnasat.nashmi.courier.presentation.utiles.DateUtils
-import com.mnasat.nashmi.courier.presentation.utiles.LocaleUtils
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
 
 open class PremiumShiftUIState {

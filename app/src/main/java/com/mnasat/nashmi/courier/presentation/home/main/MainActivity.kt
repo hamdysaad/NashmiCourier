@@ -111,11 +111,9 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     var language = ""
     private var callUs: String? = null
     private var remoteConfig: FirebaseRemoteConfig? = null
-    var ivProfilePicture: ImageView? = null
     var rateDialog: RateDialog? = null
     private lateinit var connectivityReceiver: ConnectivityReceiver
     private lateinit var batteryReceiver: BatteryReceiver
-    var clChangeLang: ConstraintLayout? = null
 
     private var startForResult: ActivityResultLauncher<Intent>? = null
 
@@ -180,7 +178,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         observeWalletValue()
 
         checkNotification()
-        addSideMenuListeners()
         addObserve()
 
         checkLastUnratedOrder()
@@ -486,20 +483,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                 getAppLanguage()
             ).build()
         )
-    }
-
-    private fun addSideMenuListeners() {
-        clChangeLang?.setOnClickListener {
-            changeAppLang(this)
-
-            if (!isInternetConnected(this)) {
-                restartApp(this)
-                return@setOnClickListener
-            }
-
-            settingViewModel.changeServerLanguage(this, getAppLanguage())
-
-        }
     }
 
     private fun observeWalletValue() {
