@@ -1,8 +1,5 @@
 package com.mnasat.nashmi.courier.presentation.utiles
 
-import android.content.Context
-import base.shgardi.basestructure.localization.LocaleHelper
-import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import java.util.*
 
 fun getAppLanguage(): String {
@@ -11,19 +8,3 @@ fun getAppLanguage(): String {
         else -> "ar-SA"
     }
 }
-
-fun changeAppLang(context : Context){
-    if (Locale.getDefault().language == "en") {
-        LocaleUtils.setLocale(context, LocaleUtils.ARABIC_LANG_CODE)
-        LocaleHelper.setLocale(context , LocaleUtils.ARABIC_LANG_CODE)
-    } else {
-        LocaleUtils.setLocale(context, LocaleUtils.ENGLISH_LANG_CODE)
-        LocaleHelper.setLocale(context , LocaleUtils.ENGLISH_LANG_CODE)
-    }
-
-
-    //restart Main Activity
-    MainActivity.start(context)
-
-}
-

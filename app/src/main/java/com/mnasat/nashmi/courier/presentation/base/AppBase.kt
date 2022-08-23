@@ -74,7 +74,7 @@ abstract class AppBase : App() {
     }
 
     override fun attachBase(base: Context?): Context? {
-        return LocaleHelper.onAttach(base, AppCompatDelegate.getDefaultNightMode())
+        return LocaleHelper.onAttach(base)
     }
 
     override fun getSocketInstance(): BaseSocket = getCourierSocketInstance()
