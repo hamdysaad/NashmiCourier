@@ -160,7 +160,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
     private fun changeLang() {
         binding.clChangeLang.setOnClickListener {
-            if (isInternetConnected(requireContext())) {
+            if (!isInternetConnected(requireContext())) {
                 toast(getString(R.string.no_internet))
                 return@setOnClickListener
             }
