@@ -11,15 +11,11 @@ import retrofit2.Response
 class CourierProfileDataRepository(val apiService: ApiServices) : CourierProfileRepository {
 
     override fun updateCourierDocuments(map: MultipartBody): Deferred<Response<UpdateDocumentResponse?>> {
-        return apiService.updateCourierDocumentsAsync(map)
+        return apiService.updateCourierDocumentsAsync(documents = map)
     }
 
     override fun getCourierDocuments(): Deferred<Response<UpdateDocumentResponse?>> {
         return apiService.getCourierDocumentsAsync()
-    }
-
-    override fun getUserProfile(): Deferred<Response<GetProfileResponse?>> {
-        return apiService.getProfileAsync()
     }
 
     override fun getCourierRewards(): Deferred<Response<GetRewardsListResponse?>> {
