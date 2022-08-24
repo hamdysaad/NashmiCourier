@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.domain.models.requests
 
-import com.mnasat.nashmi.courier.presentation.models.ShgardiUserType
+import base.shgardi.basestructure.data.identity.UserType
 
 data class RateBody(
     var orderId: String = "",
@@ -10,6 +10,6 @@ data class RateBody(
 data class RatedUser(
     var comment: String="",
     var ratedUserId: String="",
-    var ratedUserTypeId: Int= ShgardiUserType.USER,
+    var ratedUserTypeId: Int= UserType.USER.typeId,
     var value: Double=0.0
 )
