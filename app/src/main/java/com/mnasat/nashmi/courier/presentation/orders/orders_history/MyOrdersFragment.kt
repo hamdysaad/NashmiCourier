@@ -4,6 +4,7 @@ package com.mnasat.nashmi.courier.presentation.orders.orders_history
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
+import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import androidx.paging.LoadState
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -16,6 +17,7 @@ import com.mnasat.nashmi.courier.presentation.orders.orders_history.adapters.MyO
 import com.mnasat.nashmi.courier.presentation.orders.orders_history.ui_state.DataOrderHistoryItemUiState
 import kotlinx.android.synthetic.main.fragment_my_orders.*
 import kotlinx.coroutines.flow.collect
+import org.koin.android.ext.android.bind
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 
@@ -93,6 +95,7 @@ class MyOrdersFragment : CourierBaseBackFragment<FragmentMyOrdersBinding>(), OnO
     private fun noOrdersFound() {
         progressBar?.visibility = View.GONE
         rvMyOrders?.visibility = View.GONE
+        emptyViewContainer.visibility = View.VISIBLE
     }
 
     override val title: String?
