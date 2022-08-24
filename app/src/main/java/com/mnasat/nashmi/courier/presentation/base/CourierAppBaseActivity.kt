@@ -41,7 +41,7 @@ abstract class CourierAppBaseActivity<T : ViewDataBinding> : AppBaseThemeActivit
 
 
     override fun attachBase(base: Context?): Context? {
-        return LocaleHelper.onAttach(base, AppCompatDelegate.getDefaultNightMode())
+        return LocaleHelper.onAttach(base)
     }
 
     override fun initLocation() {

@@ -271,9 +271,13 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
     fun getAllShifts() = repo.premiumShiftsList?.sortedByDescending { it.createdAt }
 
     fun isEnableAddBtn(): Boolean {
-        return getAllShifts()?.maxByOrNull {
-            it.createdAt ?: ""
-        }?.driverStatus in listOf(DriverShiftStatus.Reject.type,DriverShiftStatus.Suspend.type,DriverShiftStatus.Completed.type)
+        return getAllShifts()?.any {
+            it.driverStatus in listOf(
+                DriverShiftStatus.Pending.type,
+                DriverShiftStatus.Approved.type,
+                DriverShiftStatus.Blocked.type
+            )
+        }?.not() ?: true
     }
 
     fun calcShiftProgressTimer(end: String?) {
@@ -316,5 +320,4 @@ class PremiumProgramVM(val repo: PremiumProgramRepo) : ViewModel() {
         }
         timer.start()
     }
-
 }

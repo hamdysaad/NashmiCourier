@@ -1,15 +1,16 @@
 package com.mnasat.nashmi.courier.data.remote
 
 import androidx.lifecycle.LiveData
+import base.shgardi.basestructure.app_base.data.identity.IdentityApiServices
+import base.shgardi.basestructure.data.identity.Encryptor
 import base.shgardi.basestructure.data.polygons.PolygonsResponse
 import base.shgardi.basestructure.data_layer.ApiResponse
 import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history.OrderHistoryDTO
 import com.mnasat.nashmi.courier.data.datasource.remote.orders.order_history_details.OrderHistoryDetailsDTO
-import com.mnasat.nashmi.courier.data.models.responses.DriverStatusResponse
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BankAccountsResponse
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BanksList
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.primaryAccount.MakeBankAsPrimaryResponse
-import com.mnasat.nashmi.courier.domain.models.responses.BaseResponse
+import com.mnasat.nashmi.courier.data.models.responses.DriverStatusResponse
 import com.mnasat.nashmi.courier.domain.finance.bank_accounts.entity.primaryAccount.SetBankAccAsPrimaryModel
 import com.mnasat.nashmi.courier.domain.models.compensation.create.request.CreateCompensationRequest
 import com.mnasat.nashmi.courier.domain.models.compensation.create.response.CreateCompensationResponse
@@ -70,10 +71,6 @@ interface ApiServices {
         @Query("PageSize") pageSize: Int,
         @Query("IsHistory") IsHistory: Boolean,
     ): Deferred<Response<OrderHistoryDTO?>>
-
-
-    @GET(ApiUrlsConstants.PROFILE)
-    fun getProfileAsync(): Deferred<Response<GetProfileResponse?>>
 
     @GET(ApiUrlsConstants.CANCELLATION_REASONS)
     fun getCancellationReasonAsync(
@@ -209,12 +206,15 @@ interface ApiServices {
     @Headers("Accept: multipart/form-data")
     @PUT(ApiUrlsConstants.COURIER_DOCUMENTS)
     fun updateCourierDocumentsAsync(
+        @Header(IdentityApiServices.SHGARDI_KEY_HEADER_TAG) key: String = Encryptor.getEncryptedIdentityApiKey(),
         @Body documents: MultipartBody
     ): Deferred<Response<UpdateDocumentResponse?>>
 
 
     @GET(ApiUrlsConstants.COURIER_DOCUMENTS)
-    fun getCourierDocumentsAsync(): Deferred<Response<UpdateDocumentResponse?>>
+    fun getCourierDocumentsAsync(
+        @Header(IdentityApiServices.SHGARDI_KEY_HEADER_TAG) key: String = Encryptor.getEncryptedIdentityApiKey()
+    ): Deferred<Response<UpdateDocumentResponse?>>
 
     @GET(ApiUrlsConstants.ORDER_RATE)
     fun getUserReviewsAsync(
