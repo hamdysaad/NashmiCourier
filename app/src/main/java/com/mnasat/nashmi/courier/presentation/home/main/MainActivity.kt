@@ -26,8 +26,7 @@ import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
-import base.shgardi.basestructure.base.authentication.login.UserType
-import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.data.identity.UserType
 import base.shgardi.basestructure.data_layer.Status.ERROR
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.domain.entities.OtherSideLocation
@@ -849,7 +848,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             (if (order.orderType == OrderType.FOOD.type) order.name + " & " + order.pickup_Details
             else order.name).toString(),
             phone = order.phoneNumber ?: "",
-            userType = UserType.USER,
+            userType = UserType.USER.typeId,
             otherSideLocation = OtherSideLocation(
                 order.dropOffLocation?.latitude ?: 0.0,
                 order.dropOffLocation?.longitude ?: 0.0

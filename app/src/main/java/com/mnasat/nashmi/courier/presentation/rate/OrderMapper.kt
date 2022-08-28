@@ -1,6 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.rate
 
-import base.shgardi.basestructure.base.authentication.login.UserType
+import base.shgardi.basestructure.data.identity.UserType
 import base.shgardi.basestructure.presentation.rate.OrderType
 import base.shgardi.basestructure.presentation.rate.UnratedOrderModel
 import com.mnasat.nashmi.courier.domain.models.responses.LastUnratedOrder
@@ -17,12 +17,12 @@ object OrderMapper {
                 orderId = order.orderId ?: "",
                 orderNumber = order.orderNumber ?: "",
                 orderType = OrderType.Type.fromType(order.orderType ?: 0) ?: OrderType.Type.FOOD,
-                raterUserType = UserType.DRIVER,
+                raterUserType = UserType.DRIVER.typeId,
                 user = UnratedOrderModel.User(
                     id = order.userId ?: "",
                     name = order.userName ?: "",
-                    userType = UserType.USER,
-                    raterUserType = UserType.DRIVER,
+                    userType = UserType.USER.typeId,
+                    raterUserType = UserType.DRIVER.typeId,
                     image = order.userProfilePictureUrl
                 )
 
@@ -37,12 +37,12 @@ object OrderMapper {
                     orderId = id ?: "",
                     orderNumber = orderNumber ?: "",
                     orderType = OrderType.Type.fromType(orderType ?: 0) ?: OrderType.Type.FOOD,
-                    raterUserType = UserType.DRIVER,
+                    raterUserType = UserType.DRIVER.typeId,
                     user = UnratedOrderModel.User(
                         id = buyerInfo?.id ?: "",
                         name = buyerInfo?.fullName ?: "",
-                        userType = UserType.USER,
-                        raterUserType = UserType.DRIVER,
+                        userType = UserType.USER.typeId,
+                        raterUserType = UserType.DRIVER.typeId,
                         image = buyerInfo?.profilePictureUrl
                     )
                 )
@@ -56,11 +56,11 @@ object OrderMapper {
                 orderId = orderState.orderId,
                 orderNumber = orderState.orderNumber,
                 orderType = orderState.orderType,
-                raterUserType = UserType.DRIVER,
+                raterUserType = UserType.DRIVER.typeId,
                 user = UnratedOrderModel.User(
                     id = orderState.user.id,
-                    userType = UserType.USER,
-                    raterUserType = UserType.DRIVER,
+                    userType = UserType.USER.typeId,
+                    raterUserType = UserType.DRIVER.typeId,
                     name = orderState.user.name ?: "",
                     image = orderState.user.imageName
                 )
