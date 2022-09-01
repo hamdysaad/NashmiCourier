@@ -46,6 +46,16 @@
             android:text="@{orderPaymentInfo.getPaymentType(context)}"
             android:textColor="@color/black"
             android:textSize="12sp"
-            tools:text="نقدى" />
+            tools:text="Cash" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:text="@{orderPaymentInfo.getPaymentStatues(context)}"
+            android:textColor="@color/black"
+            android:textSize="12sp"
+            android:visibility="@{orderPaymentInfo.showPaymentStatues() , default = gone}"
+            tools:text="Paid" />
     </LinearLayout>
 </layout>
