@@ -16,16 +16,17 @@ import androidx.annotation.IdRes
 import androidx.annotation.RequiresApi
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.isVisible
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
-import base.shgardi.basestructure.base.authentication.login.UserType
-import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.data.identity.UserType
 import base.shgardi.basestructure.data_layer.Status.ERROR
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.domain.entities.OtherSideLocation
@@ -47,7 +48,6 @@ import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProces
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
-import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
 import com.mnasat.nashmi.courier.domain.models.responses.RunningOrdersResponse
@@ -63,7 +63,7 @@ import com.mnasat.nashmi.courier.presentation.dialogs.UpdateProfileDialog
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelFragment
 import com.mnasat.nashmi.courier.presentation.home.orderpanel.OrderPanelViewModel
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
-import com.mnasat.nashmi.courier.presentation.invoiceorder.OrderDetailsRunningActivity
+import com.mnasat.nashmi.courier.presentation.invoiceorder.running_order_details.OrderDetailsRunningActivity
 import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
@@ -72,6 +72,7 @@ import com.mnasat.nashmi.courier.presentation.rate.CheckUnratedOrdersService
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
+import com.mnasat.nashmi.courier.presentation.settings.SettingsEvent
 import com.mnasat.nashmi.courier.presentation.supportchat.startSupportChat
 import com.mnasat.nashmi.courier.presentation.utiles.*
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler.Companion.REFRESH_UNREAD_MESSAGES_COUNT_ACTION
@@ -81,6 +82,7 @@ import io.intercom.android.sdk.Intercom
 import io.intercom.android.sdk.UserAttributes
 import kotlinx.android.synthetic.main.main_toolbar.*
 import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.collectLatest
 import org.json.JSONObject
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -100,7 +102,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     val homeViewModel by viewModel<HomeViewModel>()
     private val runningOrderVM by viewModel<RunningOrderViewModel>()
     private val orderPanelVM by viewModel<OrderPanelViewModel>()
-    private val settingViewModel: SettingViewModel by viewModel()
     lateinit var navController: NavController
     val profilePref by inject<ProfilePref>()
     var user: User = User()
@@ -109,11 +110,9 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     var language = ""
     private var callUs: String? = null
     private var remoteConfig: FirebaseRemoteConfig? = null
-    var ivProfilePicture: ImageView? = null
     var rateDialog: RateDialog? = null
     private lateinit var connectivityReceiver: ConnectivityReceiver
     private lateinit var batteryReceiver: BatteryReceiver
-    var clChangeLang: ConstraintLayout? = null
 
     private var startForResult: ActivityResultLauncher<Intent>? = null
 
@@ -131,6 +130,9 @@ open class MainActivity : BaseActivity(), CoroutineScope {
             activeDialog = CourierActivatedDialog(this)
         return activeDialog!!
     }
+
+    private val settingViewModel: SettingViewModel by viewModels()
+
 
     @RequiresApi(Build.VERSION_CODES.M)
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -175,7 +177,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         observeWalletValue()
 
         checkNotification()
-        addSideMenuListeners()
         addObserve()
 
         checkLastUnratedOrder()
@@ -187,6 +188,40 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
         initCallUs()
         callActivePremiumShifts()
+
+        observeSettingsViewModelState()
+    }
+
+    private fun observeSettingsViewModelState() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                settingViewModel.loadingState().collectLatest {
+                    if (it) showDialogLoading()
+                    else hideDialogLoading()
+                }
+            }
+        }
+
+
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                settingViewModel.errorState().collectLatest {
+                    toast(it.first ?: getString(it.second))
+                }
+            }
+        }
+
+        settingViewModel.event.observe(this) {
+            it.getContentIfNotHandled()?.let { event ->
+                when (event) {
+                    is SettingsEvent.RestartTheApp -> {
+                        FCMManager.subscribeMainTopic()
+                        restartApp(this)
+                    }
+                }
+            }
+        }
+
     }
 
 
@@ -449,32 +484,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         )
     }
 
-    private fun addSideMenuListeners() {
-        clChangeLang?.setOnClickListener {
-            changeAppLang(this)
-
-            if (!isInternetConnected(this)) {
-                restartApp(this)
-                return@setOnClickListener
-            }
-
-            settingViewModel.changeServerLanguage(LanguageRequest(getAppLanguage()))
-            settingViewModel.changeLanguageLiveData.observe(this, androidx.lifecycle.Observer {
-                when (it.status) {
-                    Status.LOADING -> {
-                    }
-
-                    else -> {
-                        FCMManager.subscribeMainTopic()
-                        restartApp(this)
-                    }
-                }
-
-            })
-
-        }
-    }
-
     private fun observeWalletValue() {
         walletVM.onWalletValueRes.observe(this, Observer {
             Timber.d("TestingWalletValue main %s", it.data?.response?.balance ?: "0")
@@ -647,8 +656,13 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     }
 
     private fun showWaitingForReviewDialog() {
-        dismissDialogs()
-        waitingForReviewDialog().showDialog { waitingForReviewDialog = null }
+        lifecycleScope.launch(Dispatchers.Main) {
+            if (waitingForReviewDialog().dialog.isShowing)
+                return@launch
+            dismissDialogs()
+            delay(500)
+            waitingForReviewDialog().showDialog { waitingForReviewDialog = null }
+        }
     }
 
     private fun showUnSuspendDialog() {
@@ -830,9 +844,11 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     fun navigateToChat(order: RunningOrdersResponse) {
 
         val chatOtherSideInfo = ChatOtherSideInfo(
-            name = profilePref.getUserInfo().name ?: "",
-            phone = profilePref.getUserInfo().phoneNumber ?: "",
-            userType = UserType.DRIVER,
+            name =
+            (if (order.orderType == OrderType.FOOD.type) order.name + " & " + order.pickup_Details
+            else order.name).toString(),
+            phone = order.phoneNumber ?: "",
+            userType = UserType.USER.typeId,
             otherSideLocation = OtherSideLocation(
                 order.dropOffLocation?.latitude ?: 0.0,
                 order.dropOffLocation?.longitude ?: 0.0

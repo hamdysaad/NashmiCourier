@@ -153,13 +153,14 @@ class AttachInvoiceActivity : CourierAppBaseActivity<ActivityAttachInvoiceBindin
     private fun addListeners() {
 
         binding?.btnSend?.setOnClickListener {
+            ClickUtills.canClick {
+                if (!validateData())
+                    return@canClick
 
-            if (!validateData())
-                return@setOnClickListener
+                prepareInvoiceModel()
 
-            prepareInvoiceModel()
-
-            invokeIssueInvoice()
+                invokeIssueInvoice()
+            }
         }
 
 

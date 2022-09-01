@@ -9,9 +9,9 @@ data class HistoryOrderDetails(
     val driver: User,
     val store: User?,
     val orderRate: OrderRate?
-){
+) {
 
-    data class User (
+    data class User(
         val id: String,
         val fullName: String,
         val phoneNumber: String,
@@ -20,7 +20,7 @@ data class HistoryOrderDetails(
         val rate: Double
     )
 
-    data class Order (
+    data class Order(
         val id: String,
 
         @SerializedName("buyerId")
@@ -48,6 +48,8 @@ data class HistoryOrderDetails(
         val extraStoreFee: Double,
         val orderType: Int,
         val paymentType: Int,
+        val driverProfit: Float,
+        val walletAction: Float,
         val deliveryPaymentType: Long,
 
         @SerializedName("invoiceImageUrl")
@@ -87,15 +89,19 @@ data class HistoryOrderDetails(
         val cashbackVoucherID: Any? = null,
 
         val cashbackVoucherValue: Double,
-        val totalDiscount: Double
+        val totalDiscount: Double,
+        val cashFromCustomer: Double,
+        val cashToStore: Double,
+
+        val estimatingOrderPrice: Int? = null
     )
 
-    data class Location (
+    data class Location(
         val latitude: Double,
         val longitude: Double
     )
 
-    data class Item (
+    data class Item(
         val id: Long,
         val name: String,
         val quantity: Int,
@@ -110,7 +116,7 @@ data class HistoryOrderDetails(
         val note: String
     )
 
-    data class OrderRate (
+    data class OrderRate(
         val orderUserRate: Double?
     )
 

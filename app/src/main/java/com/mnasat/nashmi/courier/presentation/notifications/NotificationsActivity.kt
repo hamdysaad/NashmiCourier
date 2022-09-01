@@ -3,14 +3,14 @@ package com.mnasat.nashmi.courier.presentation.notifications
 import android.content.Context
 import android.content.Intent
 import androidx.activity.result.ActivityResultLauncher
-import base.shgardi.basestructure.base.authentication.login.UserType
+import base.shgardi.basestructure.data.identity.UserType
 import base.shgardi.basestructure.data_layer.NotificationType
 import base.shgardi.basestructure.presentation.notifications.AbstractNotificationsActivity
 
 class NotificationsActivity: AbstractNotificationsActivity() {
 
     override val userType: Int
-        get() = UserType.DRIVER
+        get() = UserType.DRIVER.typeId
 
 
     companion object {

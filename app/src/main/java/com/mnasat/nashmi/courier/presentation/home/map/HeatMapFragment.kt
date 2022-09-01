@@ -177,7 +177,7 @@ open class HeatMapFragment : CourierAppBaseAFragment<FragmentHeatMapBinding>() {
             if (currentLatLng == null || isHitMapEmpty()) {
                 currentLatLng = it.data?.toShgardiLatLng()
                 mapMarkersModel.courierLocation = currentLatLng
-                onDetectCurrentLocation()
+//                onDetectCurrentLocation()
             }
         }
 

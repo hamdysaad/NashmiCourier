@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.clean.presentation.order_process
 
+import android.app.Activity
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -433,10 +434,12 @@ class NewOrderProcessViewModel(
             }
         }
 
-    fun getChatOtherSideInfo(): ChatOtherSideInfo {
+    fun getChatOtherSideInfo(storeName: String?): ChatOtherSideInfo {
         val order = orderModelLD.value
         return ChatOtherSideInfo(
-            order?.buyerInfo?.fullName ?: "", order?.buyerInfo?.phoneNumber ?: "",
+            name =
+            (if (order?.orderType == OrderType.FOOD.type) order.buyerInfo?.fullName + " & " + storeName
+            else order?.buyerInfo?.fullName).toString(), order?.buyerInfo?.phoneNumber ?: "",
             OtherSideLocation(
                 order?.dropOffLocation?.latitude ?: 0.0,
                 order?.dropOffLocation?.longitude

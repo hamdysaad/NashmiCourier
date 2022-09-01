@@ -2,7 +2,6 @@ package com.mnasat.nashmi.courier.presentation.changelanguage
 
 import android.app.Activity
 import android.app.Dialog
-import androidx.lifecycle.ViewModelProviders
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
@@ -11,14 +10,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.Window
 import android.widget.*
-import base.shgardi.basestructure.data_layer.Status
 import com.mnasat.nashmi.courier.R
-import com.mnasat.nashmi.courier.notifications.fcm.FCMManager
-import com.mnasat.nashmi.courier.domain.models.requests.LanguageRequest
-import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
-import com.mnasat.nashmi.courier.presentation.settings.SettingsFragment
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.util.*
 
 /**
@@ -35,7 +28,7 @@ class ChangeLanguageDialog : View.OnClickListener {
     var rbArabic: RadioButton? = null
 
 
-    fun showDialog(activity: Activity, settingViewModel: SettingViewModel) {
+    fun showDialog(activity: Activity, onLanguageChanged: (String) -> Unit) {
         dialog = Dialog(activity)
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog?.setCancelable(false);
@@ -62,7 +55,7 @@ class ChangeLanguageDialog : View.OnClickListener {
                 if (rbEnglish!!.isChecked) {
                     when {
                         Locale.getDefault().language != "en" -> {
-                            settingViewModel.changeServerLanguage(LanguageRequest("en-US"))
+                            onLanguageChanged.invoke("en-US")
                             textColor(
                                 rbEnglish!!,
                                 rbArabic!!,
@@ -76,7 +69,7 @@ class ChangeLanguageDialog : View.OnClickListener {
                 } else {
                     when {
                         Locale.getDefault().language != "ar" -> {
-                            settingViewModel.changeServerLanguage(LanguageRequest("ar-SA"))
+                            onLanguageChanged.invoke("ar-SA")
                             textColor(
                                 rbArabic!!,
                                 rbEnglish!!,

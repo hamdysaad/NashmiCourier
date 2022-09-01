@@ -4,9 +4,8 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.lifecycle.Observer
-import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
-import base.shgardi.basestructure.base.authentication.login.UserType
+import base.shgardi.basestructure.data.identity.UserType
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.wallet.AbstractWalletActivity
 import com.mnasat.nashmi.courier.R
@@ -32,14 +31,14 @@ class WalletActivity : AbstractWalletActivity() {
             context: Context?
         ) {
             val intent = Intent(context, WalletActivity::class.java).apply {
-                putExtra(USER_TYPE, UserType.DRIVER)
+                putExtra(USER_TYPE, UserType.DRIVER.typeId)
             }
             context?.startActivity(intent)
         }
     }
 
     override val userType: Int
-        get() = intent.getIntExtra(USER_TYPE, UserType.DRIVER)
+        get() = intent.getIntExtra(USER_TYPE, UserType.DRIVER.typeId)
 
     override fun openWithdraw() {
         if (numberOfOrders <= 0)

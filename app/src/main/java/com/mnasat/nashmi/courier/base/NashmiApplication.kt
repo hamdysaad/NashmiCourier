@@ -7,13 +7,13 @@ import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.lifecycle.Observer
 import base.shgardi.basestructure.base.FlavorType
 import base.shgardi.basestructure.base.authentication.config.DebugEnvPrefs
 import base.shgardi.basestructure.base.utiles.networkconnection.ConnectivityLiveData
 import base.shgardi.basestructure.base.utiles.networkconnection.NetworkState
 import base.shgardi.basestructure.intercom.initIntercom
-import com.google.android.gms.maps.MapsInitializer
 import com.mnasat.nashmi.courier.CommonPrefs
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
@@ -23,6 +23,7 @@ import com.mnasat.nashmi.courier.notifications.fcm.FCMManager.subscribeMainTopic
 import com.mnasat.nashmi.courier.presentation.base.LifecycleApp
 import com.mnasat.nashmi.courier.presentation.nointernetconnection.NoInternetConnection
 import com.mnasat.nashmi.courier.presentation.utiles.CHANNEL_ID
+import com.mnasat.nashmi.courier.presentation.utiles.MyPrefs
 import dagger.hilt.android.HiltAndroidApp
 
 @HiltAndroidApp
@@ -51,6 +52,7 @@ class NashmiApplication : LifecycleApp() {
         SupportChatPrefs.init(applicationContext)
         UserSettingPrefs.init(applicationContext)
         CommonPrefs.init(applicationContext)
+        MyPrefs.init(applicationContext)
         context = applicationContext
         createNotificationChannel(CHANNEL_ID)
         subscribeMainTopic()
