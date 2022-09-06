@@ -182,7 +182,7 @@ class SettingsFragment : CourierBaseBackFragment<FragmentSettingsBinding>() {
     }
 
     private fun logout() {
-        logoutManger.logout(requireContext())
+        logoutManger.logout(requireContext(),true)
         requireActivity().finish()
     }
 

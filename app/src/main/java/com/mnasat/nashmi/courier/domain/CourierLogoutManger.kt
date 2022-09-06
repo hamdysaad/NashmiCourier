@@ -10,8 +10,8 @@ class CourierLogoutManger @Inject constructor(logoutUseCase: LogoutUseCase) :
     BaseLogoutManger(logoutUseCase) {
 
     @Synchronized
-    override fun logout(context: Context) {
-        super.logout(context)
+    override fun logout(context: Context, triggerLogoutAPI: Boolean) {
+        super.logout(context,triggerLogoutAPI)
         CourierLoginAndSignupActivity.start(context)
     }
 
