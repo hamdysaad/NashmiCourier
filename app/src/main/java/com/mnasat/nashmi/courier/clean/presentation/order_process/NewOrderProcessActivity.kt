@@ -25,6 +25,7 @@ import com.mnasat.nashmi.courier.domain.models.bindingmodels.OrderTypeTheme
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.changedriverstatus.ChangeDriverStatusCustomDialog
+import com.mnasat.nashmi.courier.presentation.confirmOrderWasReady.ConfirmOrderWasReadyDialogFragment
 import com.mnasat.nashmi.courier.presentation.dialog.DialogTipsHint
 import com.mnasat.nashmi.courier.presentation.home.main.MainActivity
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
@@ -439,10 +440,13 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                         return@canClick
                     }
                     showConfirmDialogAndInvokeUpdateOrderStatus()
+                    if (orderModel?.isStoreConfirmPickup() == true){
+                        showConfirmOrderWasReadyDialog()
+                        return@canClick
+                    }
 
                 }
                 OrderStatus.DELIVERING -> {
-
                     if (orderModel?.clientShouldPay() == true) {
                         DialogHandler.showClientPayDialog(this@NewOrderProcessActivity) {
                             orderProcessViewModel.askUserToPay(orderModel)
@@ -456,7 +460,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                         }
                         return@canClick
                     }
-
 
 
                     if (orderModel?.orderType in listOf(
@@ -493,15 +496,29 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                         return@canClick
                     }
                     showConfirmDialogAndInvokeUpdateOrderStatus()
-
+                    //showConfirmOrderWasReadyDialog()
                 }
                 else -> showConfirmDialogAndInvokeUpdateOrderStatus()
+
 
             }
 
         }
 
 
+    }
+
+    private fun showConfirmOrderWasReadyDialog() {
+        ConfirmOrderWasReadyDialogFragment.start(this, object : ConfirmOrderWasReadyDialogFragment.ConfirmOrderWasReadyInterface{
+            override fun onYesClicked() {
+
+            }
+
+            override fun onNoClicked() {
+
+            }
+
+        })
     }
 
     private fun showConfirmDialogAndInvokeUpdateOrderStatus() {

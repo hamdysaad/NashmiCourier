@@ -414,6 +414,9 @@ open class OrderModel(
     open fun shouldStoreConfirmPickup() =
         orderType == OrderType.FOOD && shouldStoreConfirm == true && orderStatus == OrderStatus.PICKING_UP
 
+    open fun isStoreConfirmPickup() =
+        orderType == OrderType.FOOD && isStoreConfirmedPickup == true && orderStatus == OrderStatus.PICKING_UP
+
     open fun getOrderStepBtnText(context: Context?): String? {
         if (needInvoice()) {
             return context?.getString(R.string.issue_invoice)
