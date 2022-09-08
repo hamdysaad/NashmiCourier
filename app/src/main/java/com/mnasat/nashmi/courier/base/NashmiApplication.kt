@@ -48,6 +48,7 @@ class NashmiApplication : LifecycleApp() {
     override fun onCreate() {
         super.onCreate()
         instance = this
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
         NotificationPrefs.init(applicationContext)
         SupportChatPrefs.init(applicationContext)
         UserSettingPrefs.init(applicationContext)

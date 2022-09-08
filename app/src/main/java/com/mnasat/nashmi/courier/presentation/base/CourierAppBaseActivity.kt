@@ -1,7 +1,6 @@
 package com.mnasat.nashmi.courier.presentation.base
 
 import android.content.Context
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.databinding.ViewDataBinding
 import base.shgardi.basestructure.base.AppBaseThemeActivity
 import base.shgardi.basestructure.data_layer.Resource
