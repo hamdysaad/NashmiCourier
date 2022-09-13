@@ -391,7 +391,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     fun navigateToChat() {
 
         checkInternetConnection {
-            val chatOtherSideInfo = orderProcessViewModel.getChatOtherSideInfo(orderModel?.getOrderTitle(this))
+            val chatOtherSideInfo = orderProcessViewModel.getChatOtherSideInfo(orderModel?.store?.fullName)
             NavigationHandler.navigateToChat(
                 this,
                 chatActivityResult,
