@@ -81,10 +81,6 @@ interface ApiServices {
     @POST(ApiUrlsConstants.RATE)
     fun rateUserAsync(@Body rateUserRequest: RateBody): Deferred<Response<RateUserResponse>>
 
-    @GET(ApiUrlsConstants.LAST_UNRATED_ORDER)
-    fun getLastUnratedOrderAsync(): Deferred<Response<LastUnratedResponse>>
-
-
     @GET(ApiUrlsConstants.DRIVER_STATE)
     fun getDriverStateAsync(@Query("orderId") orderId: String): Deferred<Response<GetDriverOrderStatesResponse>>
 

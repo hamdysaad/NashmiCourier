@@ -7,14 +7,12 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.os.Build
 import android.os.Bundle
-import android.widget.ImageView
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.annotation.IdRes
 import androidx.annotation.RequiresApi
-import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
@@ -68,7 +66,6 @@ import com.mnasat.nashmi.courier.presentation.models.LauncherType
 import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.models.SharedViewModel
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
-import com.mnasat.nashmi.courier.presentation.rate.CheckUnratedOrdersService
 import com.mnasat.nashmi.courier.presentation.rate.OrderMapper
 import com.mnasat.nashmi.courier.presentation.rate.RateDialog
 import com.mnasat.nashmi.courier.presentation.settings.SettingViewModel
@@ -316,7 +313,14 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
 
     private fun checkLastUnratedOrder() {
-        CheckUnratedOrdersService(this)
+        mainActivityViewModel.checkLastUnratedOrder {
+            RateOrderBottomSheetFragment.show(
+                supportFragmentManager,
+                false,
+                it,
+                null
+            )
+        }
     }
 
     fun popStackThenNavigateToNewOrderProcess(orderId: String?) {

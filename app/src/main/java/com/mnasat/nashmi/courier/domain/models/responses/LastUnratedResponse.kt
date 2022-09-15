@@ -5,7 +5,6 @@ import base.shgardi.basestructure.app_base.data.AppBaseResponse
 import kotlinx.android.parcel.Parcelize
 
 class LastUnratedResponse : AppBaseResponse() {
-
     val response: LastUnratedOrder? = null
 }
 
