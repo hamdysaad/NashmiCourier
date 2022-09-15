@@ -15,7 +15,7 @@ import androidx.fragment.app.DialogFragment
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ConfirmOrderWasReadyDialogFragmentBinding
 
-class ConfirmOrderWasReadyDialogFragment: DialogFragment() {
+class ConfirmOrderWasReadyDialogFragment : DialogFragment() {
     private lateinit var binding: ConfirmOrderWasReadyDialogFragmentBinding
     private lateinit var mListener: ConfirmOrderWasReadyInterface
 
@@ -26,7 +26,7 @@ class ConfirmOrderWasReadyDialogFragment: DialogFragment() {
         val dialog = builder.create()
         dialog.window?.decorView?.setBackgroundResource(R.drawable.gray_border_cornered_bg)
         binding.tvSkipClicked.setOnClickListener {
-            dialog.dismiss()
+            mListener.skip()
         }
         binding.btnYes.setOnClickListener {
             mListener.onYesClicked()
@@ -36,8 +36,12 @@ class ConfirmOrderWasReadyDialogFragment: DialogFragment() {
         }
         return dialog
     }
+
     companion object {
-        fun start(activity: AppCompatActivity, listener: ConfirmOrderWasReadyInterface) : ConfirmOrderWasReadyDialogFragment {
+        fun start(
+            activity: AppCompatActivity,
+            listener: ConfirmOrderWasReadyInterface
+        ): ConfirmOrderWasReadyDialogFragment {
             val dialog = ConfirmOrderWasReadyDialogFragment()
             dialog.mListener = listener
             activity.supportFragmentManager.let {
@@ -50,6 +54,7 @@ class ConfirmOrderWasReadyDialogFragment: DialogFragment() {
     interface ConfirmOrderWasReadyInterface {
         fun onYesClicked()
         fun onNoClicked()
+        fun skip()
     }
 
 }
