@@ -670,6 +670,7 @@
     <string name="helping_you_making_alot_of_income_in_the_fastest_time"> .. فرصة مفتوحة للعمل وتحقيق دخل مرضي في أسرع وقت</string>
     <string name="confirm_order_was_ready">كان الطلب جاهزًا عند وصولك إلى المتجر؟</string>
 
+    <string name="anErrorOccured_try_again">لقد حدث خطأ، حاول مرة أخري</string>
 
 
 </resources>

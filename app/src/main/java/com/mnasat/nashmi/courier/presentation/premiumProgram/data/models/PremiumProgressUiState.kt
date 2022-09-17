@@ -19,7 +19,7 @@ class PremiumProgressUiState {
     var guaranteeDays: Int? = 5
     var percentageAcceptedOrder: Double? = 40.0
     var guaranteeAmount: Double? = 40.0
-    var inZone: Boolean = false
+    var inZone: Boolean? = null
 
     fun getPercentageString() = percentageAcceptedOrder?.toInt().toString().plus("%")
 
@@ -50,14 +50,17 @@ class PremiumProgressUiState {
         return context.resources?.let {
             VectorDrawableCompat.create(
                 it,
-                if (inZone) R.drawable.bg_sharmork_10 else R.drawable.bg_red_orange_10,
+                if (inZone == true) R.drawable.bg_sharmork_10 else R.drawable.bg_red_orange_10,
                 null
             )
         }
     }
 
     fun getZoneStateText(context: Context): String {
-        return context.getString(if (inZone) R.string.in_zone else R.string.warning_out_of_zone)
+        return context.getString(if (inZone == true) R.string.in_zone else R.string.warning_out_of_zone)
     }
+
+    fun isShowHeader() = inZone != null
+    fun isShowHeaderLoading() = inZone == null
 
 }

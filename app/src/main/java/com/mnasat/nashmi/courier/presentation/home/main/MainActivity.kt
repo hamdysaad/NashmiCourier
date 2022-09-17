@@ -397,7 +397,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                         })
                     },
                     onError = {
-                        showLocationError()
+                        toast(it ?:  getString(R.string.anErrorOccured))
                     }
                 )
             }
