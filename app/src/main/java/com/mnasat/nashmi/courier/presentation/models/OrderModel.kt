@@ -522,22 +522,19 @@ open class OrderModel(
         }?.getLocation()
     }
 
-    fun inPickupRange(activity: AppBaseActivity<*>, callback: (Boolean) -> Unit) {
-        activity.getLocationBuilder()?.addOnSuccess {
-            it ?: return@addOnSuccess
-            if (isDriverInRange(
-                    it.latitude,
-                    it.longitude,
-                    pickupLocation?.latitude,
-                    pickupLocation?.longitude,
-                    GeneralConfig.instance?.maxAcceptDistance?.times(1000) ?: 0
-                )
-            ) {
-                callback(true)
-                return@addOnSuccess
-            }
-            callback(false)
-        }?.getLocation()
+    fun inPickupRange(location: Location, callback: (Boolean) -> Unit) {
+        if (isDriverInRange(
+                location.latitude,
+                location.longitude,
+                pickupLocation?.latitude,
+                pickupLocation?.longitude,
+                GeneralConfig.instance?.maxAcceptDistance?.times(1000) ?: 0
+            )
+        ) {
+            callback(true)
+            return
+        }
+        callback(false)
     }
 
     fun getOrderTitle(orderType: Int, mContext: Context?): String? {
@@ -552,7 +549,7 @@ open class OrderModel(
         }
     }
 
-    fun isPaymentOnline(): Boolean =  paymentType != PaymentType.Cash
+    fun isPaymentOnline(): Boolean = paymentType != PaymentType.Cash
 }
 
 
