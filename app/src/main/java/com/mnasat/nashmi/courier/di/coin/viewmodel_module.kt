@@ -52,7 +52,7 @@ val viewModelModule = module {
     viewModel { InvoiceOrderViewModel(get()) }
     viewModel { ProfileViewModel(get(), get()) }
     viewModel { CourierProfileViewModel(get()) }
-    viewModel { NewOrderProcessViewModel(get(), get(), get(), get(), get(), get(), get(), get(), get()) }
+    viewModel { NewOrderProcessViewModel(get(), get(), get(), get(), get(), get(), get(), get(), get(),get()) }
     viewModel { RateViewModel(get()) }
     viewModel { RewardViewModel(get(), get(), get()) }
     viewModel { OrdersHistoryViewModel(get()) }

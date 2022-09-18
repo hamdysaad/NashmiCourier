@@ -57,4 +57,5 @@ val useCasesModule = module {
     factory { GetDriverStatusUseCase(get(),get(),Dispatchers.IO) }
     factory { SetDriverConnectionStatusUseCase(get(),get(),Dispatchers.IO) }
     factory { GetLocaleUserUseCase(get(), Dispatchers.IO) }
+    factory { SetOrderIsReadyUseCase(get()) }
 }

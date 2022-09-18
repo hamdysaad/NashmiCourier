@@ -42,7 +42,10 @@ import kotlinx.coroutines.flow.collectLatest
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 
-class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcessBinding>() {
+class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcessBinding>(),
+    ConfirmOrderWasReadyDialogFragment.ConfirmOrderWasReadyInterface {
+    private var myOrderId: String? = null
+    private var confirmOrderWasReadyDialogFragment: ConfirmOrderWasReadyDialogFragment? = null
     private val changeDriverStatusCustomDialog = ChangeDriverStatusCustomDialog()
     private var map: IShgardiMap? = null
     private var behavior: BottomSheetBehavior<*>? = null
@@ -64,6 +67,7 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         observeOrderDetails()
         collectChannelEvents()
         initListeners()
+        collectShowConfirmOrderWasReadyDialog()
     }
 
     private fun initListeners() {
@@ -181,12 +185,12 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     }
 
     private fun observeOrderDetails() {
-        val orderId: String? = intent?.getStringExtra(EXTRA_ORDER_ID)
+        myOrderId = intent?.getStringExtra(EXTRA_ORDER_ID)
         val orderType: String? = intent?.getStringExtra(EXTRA_ORDER_TYPE)
 
-        updateDriverLocationSingle.setOrderId(orderId)
+        updateDriverLocationSingle.setOrderId(myOrderId)
 
-        orderProcessViewModel.getOrderDetails(orderId)
+        orderProcessViewModel.getOrderDetails(myOrderId)
 
         orderProcessViewModel.orderModelLD.observe(this@NewOrderProcessActivity) {
             Timber.e("orderModelLD fired ${it.toString()}")
@@ -392,7 +396,8 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     fun navigateToChat() {
 
         checkInternetConnection {
-            val chatOtherSideInfo = orderProcessViewModel.getChatOtherSideInfo(orderModel?.getOrderTitle(this))
+            val chatOtherSideInfo =
+                orderProcessViewModel.getChatOtherSideInfo(orderModel?.getOrderTitle(this))
             NavigationHandler.navigateToChat(
                 this,
                 chatActivityResult,
@@ -409,7 +414,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
 
     fun updateOrderStatus() {
-
         ClickUtills.canClick {
             when (orderModel?.orderStatus) {
                 OrderStatus.DRIVER_ASSIGNED -> {
@@ -440,11 +444,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                         return@canClick
                     }
                     showConfirmDialogAndInvokeUpdateOrderStatus()
-                    if (orderModel?.isStoreConfirmPickup() == true){
-                        showConfirmOrderWasReadyDialog()
-                        return@canClick
-                    }
-
                 }
                 OrderStatus.DELIVERING -> {
                     if (orderModel?.clientShouldPay() == true) {
@@ -508,17 +507,17 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
     }
 
+    private fun collectShowConfirmOrderWasReadyDialog() {
+        lifecycleScope.launchWhenResumed {
+            orderProcessViewModel.showConfirmOrderWasReadyDialogStateFlow.collectLatest {
+                it ?: return@collectLatest
+                showConfirmOrderWasReadyDialog()
+            }
+        }
+    }
+
     private fun showConfirmOrderWasReadyDialog() {
-        ConfirmOrderWasReadyDialogFragment.start(this, object : ConfirmOrderWasReadyDialogFragment.ConfirmOrderWasReadyInterface{
-            override fun onYesClicked() {
-
-            }
-
-            override fun onNoClicked() {
-
-            }
-
-        })
+        confirmOrderWasReadyDialogFragment = ConfirmOrderWasReadyDialogFragment.start(this, this)
     }
 
     private fun showConfirmDialogAndInvokeUpdateOrderStatus() {
@@ -561,5 +560,20 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
             ex.printStackTrace()
             finish()
         }
+    }
+
+    // implement ConfirmOrderWasReadyInterface
+    override fun onYesClicked() {
+        orderProcessViewModel.setOrderIsReady(true, myOrderId)
+        confirmOrderWasReadyDialogFragment?.dismiss()
+    }
+
+    override fun onNoClicked() {
+        orderProcessViewModel.setOrderIsReady(false, myOrderId)
+        confirmOrderWasReadyDialogFragment?.dismiss()
+    }
+
+    override fun skip() {
+        confirmOrderWasReadyDialogFragment?.dismiss()
     }
 }
