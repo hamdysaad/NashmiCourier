@@ -36,7 +36,7 @@ class CourierSuspensionActivity : TempSuspendedActivity() {
     }
 
     private fun logout() {
-        logoutManger.logout(this)
+        logoutManger.logout(this,true)
         finish()
     }
 

@@ -2,7 +2,10 @@ package com.mnasat.nashmi.courier.presentation.orders.orderacceptence
 
 import android.annotation.SuppressLint
 import android.content.Intent
+import android.location.Location
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -11,6 +14,7 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.view.isVisible
+import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.app_base.AppBaseActivity
@@ -45,6 +49,10 @@ import kotlinx.android.synthetic.main.accept_order_details.view.*
 import kotlinx.android.synthetic.main.fragment_accept_order.*
 import kotlinx.android.synthetic.main.new_order_payment_info.*
 import kotlinx.android.synthetic.main.new_order_payment_info.view.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
@@ -52,6 +60,7 @@ import timber.log.Timber
 
 open class AcceptOrderFragment : BaseFragment() {
 
+    private var acceptOrderJob: Job? = null
     private var map: IShgardiMap? = null
     private val orderDetailsViewModel: OrderDetailsViewModel by viewModel()
     protected lateinit var acceptBinding: FragmentAcceptOrderBinding
@@ -424,14 +433,27 @@ open class AcceptOrderFragment : BaseFragment() {
     }
 
     open fun acceptOrder() {
-        (requireActivity() as? AppBaseActivity<*>)?.let {
-            showDialogLoading()
-            val orderDetails = orderDetailsViewModel.orderDetails
-            orderDetails ?: hideDialogLoading()
-            orderDetails?.inPickupRange(it) { inRange ->
+
+        acceptOrderJob?.cancel()
+        acceptOrderJob  = lifecycleScope.launch(Dispatchers.IO) {
+            delay(20 * 1000)
+            hideDialogLoading()
+            toast(getString(R.string.anErrorOccured_try_again))
+        }
+
+        showDialogLoading()
+        val orderDetails = orderDetailsViewModel.orderDetails
+        var observer: Observer<Resource<Location?>>? = null
+        observer = Observer<Resource<Location?>> {
+            //IF LOCATION NULL
+            val location = it?.data ?: return@Observer
+            //REMOVE OBSERVER TO LAST LOCATION
+            observer?.let { it1 -> updateDriverLocationSingle.lastLocationLD.removeObserver(it1) }
+            orderDetails?.inPickupRange(location) { inRange ->
                 if (inRange) {
                     orderDetailsViewModel.onAcceptOrder()
                 } else {
+                    acceptOrderJob?.cancel()
                     hideDialogLoading()
                     ToastUtils.showErrorToast(
                         requireActivity(),
@@ -440,15 +462,18 @@ open class AcceptOrderFragment : BaseFragment() {
                 }
             }
         }
+        //REGISTER OBSERVER TO LAST LOCATION
+        updateDriverLocationSingle.lastLocationLD.observe(viewLifecycleOwner, observer)
     }
 
-    val acceptObserver: androidx.lifecycle.Observer<Resource<String>> =
-        androidx.lifecycle.Observer<Resource<String>> {
+    val acceptObserver: Observer<Resource<String>> =
+        Observer<Resource<String>> {
             it ?: return@Observer
             onOrderAccepted(it)
         }
 
     private fun onOrderAccepted(it: Resource<String?>) {
+        acceptOrderJob?.cancel()
         when (it.status) {
             Status.LOADING -> showDialogLoading()
             Status.SUCCESS -> {
