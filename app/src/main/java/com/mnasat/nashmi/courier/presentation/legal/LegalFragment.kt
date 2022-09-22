@@ -12,12 +12,13 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentLegalBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_legal.*
 import org.json.JSONObject
 import timber.log.Timber
 import java.util.*
 
-
+@AndroidEntryPoint
 class LegalFragment : CourierBaseBackFragment<FragmentLegalBinding>(), View.OnClickListener {
 
     private var remoteConfig: FirebaseRemoteConfig? = null

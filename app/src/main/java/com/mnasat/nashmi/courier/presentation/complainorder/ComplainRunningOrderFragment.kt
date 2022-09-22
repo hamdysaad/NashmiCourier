@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.widget.addTextChangedListener
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.callUs
@@ -19,9 +20,10 @@ import com.mnasat.nashmi.courier.presentation.base.BaseFragment
 import com.mnasat.nashmi.courier.presentation.dialog.ComplainCustomDialog
 import com.mnasat.nashmi.courier.presentation.suggestcomplain.SuggestAndComplainViewModel
 import com.mnasat.nashmi.courier.presentation.utiles.*
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.layout_complain_order.*
-import org.koin.android.ext.android.inject
 
+@AndroidEntryPoint
 class ComplainRunningOrderFragment : BaseFragment(), RadioAdapter.OnRadiobuttonItemClick,
     View.OnClickListener {
 
@@ -91,7 +93,7 @@ class ComplainRunningOrderFragment : BaseFragment(), RadioAdapter.OnRadiobuttonI
     private var complainReasonId: String? = null
     private var supportCallNumber: String? = null
     private var orderType: Int? = null
-    private val viewModel: SuggestAndComplainViewModel by inject()
+    private val viewModel: SuggestAndComplainViewModel by viewModels()
     private var requestRequest: ComplainsRequest? = null
     private var complainReasonsAdapter: ComplainReasonsAdapter? = null
     private var reasonsList: ArrayList<ComplainReasonsResponse> = ArrayList()

@@ -1,20 +1,15 @@
 package com.mnasat.nashmi.courier.presentation.confirmOrderWasReady
 
-import android.app.Activity
 import android.app.AlertDialog
 import android.app.Dialog
-import android.content.Context
-import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.DialogFragment
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ConfirmOrderWasReadyDialogFragmentBinding
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class ConfirmOrderWasReadyDialogFragment : DialogFragment() {
     private lateinit var binding: ConfirmOrderWasReadyDialogFragmentBinding
     private lateinit var mListener: ConfirmOrderWasReadyInterface

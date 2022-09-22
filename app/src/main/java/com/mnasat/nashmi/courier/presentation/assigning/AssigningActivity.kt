@@ -9,7 +9,9 @@ import com.mnasat.nashmi.courier.databinding.ActivityAssigningBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.utiles.ARG_BUYER_INFO
 import com.mnasat.nashmi.courier.presentation.utiles.ORDER_ID_LIST_QUEUE
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class AssigningActivity : CourierAppBaseActivity<ActivityAssigningBinding>() {
 
     override val layoutRes: Int

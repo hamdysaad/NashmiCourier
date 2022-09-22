@@ -8,7 +8,9 @@ import com.mnasat.nashmi.courier.data.local.prefrences.NotificationPrefs
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.utiles.ARG_COMPENSATION_ID
 import com.mnasat.nashmi.courier.presentation.utiles.NOTIFICATION_COMPENSATION_ID
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class CompensationActivity : BaseActivity() {
 
     var navController: NavController? = null

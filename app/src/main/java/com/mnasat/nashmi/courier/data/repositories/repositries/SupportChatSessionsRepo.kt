@@ -4,9 +4,12 @@ import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.domain.models.responses.BaseResponse
 import com.mnasat.nashmi.courier.domain.models.responses.ChatSessionsResponse
 import kotlinx.coroutines.Deferred
+import javax.inject.Inject
+import javax.inject.Singleton
 
 
-class SupportChatSessionsRepo(private val apiServices: ApiServices) {
+@Singleton
+class SupportChatSessionsRepo @Inject constructor(private val apiServices: ApiServices) {
 
     fun getChatSessionsListAsync(): Deferred<BaseResponse<List<ChatSessionsResponse>?>> {
       return   apiServices.getChatSessionsAsync()

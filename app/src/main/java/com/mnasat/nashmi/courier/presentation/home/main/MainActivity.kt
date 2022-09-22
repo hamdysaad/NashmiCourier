@@ -7,14 +7,12 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.os.Build
 import android.os.Bundle
-import android.widget.ImageView
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.annotation.IdRes
 import androidx.annotation.RequiresApi
-import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
@@ -47,6 +45,7 @@ import com.mnasat.nashmi.courier.clean.presentation.chat.CourierChatActivity
 import com.mnasat.nashmi.courier.clean.presentation.order_process.NewOrderProcessActivity
 import com.mnasat.nashmi.courier.clean.presentation.order_process.handlers.NavigationHandler
 import com.mnasat.nashmi.courier.data.local.prefrences.SupportChatPrefs
+import com.mnasat.nashmi.courier.data.remote.ApiServices
 import com.mnasat.nashmi.courier.domain.models.requests.ChangeDriverStatusModel
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.domain.models.responses.ProfileResponse
@@ -84,9 +83,8 @@ import kotlinx.android.synthetic.main.main_toolbar.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.collectLatest
 import org.json.JSONObject
-import org.koin.android.ext.android.inject
-import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
+import javax.inject.Inject
 import kotlin.coroutines.CoroutineContext
 
 
@@ -95,15 +93,20 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
     private var callUsHandler: CallHandler? = null
     var orderPanelFragment: OrderPanelFragment? = null
-    val sharedViewModel by viewModel<SharedViewModel>()
+    val sharedViewModel by viewModels<SharedViewModel>()
     val mainActivityViewModel: MainActivityViewModel by viewModels()
-    val mainFragmentModel by viewModel<MainFragmentViewModel>()
-    val walletVM by viewModel<WalletVM>()
-    val homeViewModel by viewModel<HomeViewModel>()
-    private val runningOrderVM by viewModel<RunningOrderViewModel>()
-    private val orderPanelVM by viewModel<OrderPanelViewModel>()
+    val mainFragmentModel by viewModels<MainFragmentViewModel>()
+    val walletVM by viewModels<WalletVM>()
+    val homeViewModel by viewModels<HomeViewModel>()
+    private val runningOrderVM by viewModels<RunningOrderViewModel>()
+    private val orderPanelVM by viewModels<OrderPanelViewModel>()
     lateinit var navController: NavController
-    val profilePref by inject<ProfilePref>()
+
+    @Inject
+    lateinit var profilePref: ProfilePref
+
+    @Inject
+    lateinit var runningShiftSingle: RunningShiftSingle
     var user: User = User()
     private var job: Job? = null
     lateinit var navOptions: NavOptions
@@ -282,7 +285,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
     private fun callActivePremiumShifts() {
         AssigningSingle.initObservers()
-        RunningShiftSingle.loadActiveShifts()
+        runningShiftSingle.loadActiveShifts()
     }
 
     override fun onStart() {
@@ -315,8 +318,11 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     }
 
 
+    //TODO to be deleted
+    @Inject
+    lateinit var apiServices: ApiServices
     private fun checkLastUnratedOrder() {
-        CheckUnratedOrdersService(this)
+        CheckUnratedOrdersService(this, apiServices)
     }
 
     fun popStackThenNavigateToNewOrderProcess(orderId: String?) {
@@ -397,7 +403,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                         })
                     },
                     onError = {
-                        toast(it ?:  getString(R.string.anErrorOccured))
+                        toast(it ?: getString(R.string.anErrorOccured))
                     }
                 )
             }
@@ -434,7 +440,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
 
         mainFragmentModel.isDriverActiveLiveData.observe(this@MainActivity, Observer {
             if (it == null) return@Observer
-            IdentityDialog().showDialog(this, it.response.isActive)
+            IdentityDialog(profilePref).showDialog(this, it.response.isActive)
         })
 
         mainFragmentModel.isDriveActiveError.observe(this@MainActivity, Observer {

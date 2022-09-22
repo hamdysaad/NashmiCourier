@@ -11,9 +11,11 @@ import base.shgardi.basestructure.presentation.rate.RateOrderListener
 import base.shgardi.basestructure.presentation.rate.UnratedOrderModel
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.ActivityRateUserBinding
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
 import timber.log.Timber
 
+@AndroidEntryPoint
 class RateUserActivity : AppBaseActivity<ActivityRateUserBinding>() {
     override val layoutRes: Int
         get() = R.layout.activity_rate_user

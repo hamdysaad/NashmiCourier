@@ -11,8 +11,9 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.flowOn
 import timber.log.Timber
+import javax.inject.Inject
 
-class GetOrderHistoryUseCase(private val repoistory: OrdersRepository) {
+class GetOrderHistoryUseCase  @Inject constructor(private val repoistory: OrdersRepository) {
 
     operator fun invoke(dispatcher: CoroutineDispatcher = Dispatchers.Default) =
         Pager(

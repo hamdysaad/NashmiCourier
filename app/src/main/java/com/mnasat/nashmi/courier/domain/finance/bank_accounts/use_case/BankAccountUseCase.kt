@@ -14,8 +14,9 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.flowOn
+import javax.inject.Inject
 
-class BankAccountUseCase(val bankAccountRepository: BankAccountRepository) {
+class BankAccountUseCase  @Inject constructor(val bankAccountRepository: BankAccountRepository) {
 
     fun getBankAccounts(
         dispatcher: CoroutineDispatcher = Dispatchers.Default,

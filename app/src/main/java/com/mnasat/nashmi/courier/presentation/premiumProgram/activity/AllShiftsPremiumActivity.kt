@@ -14,7 +14,9 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogPremiu
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.DialogShiftInfo
 import com.mnasat.nashmi.courier.presentation.premiumProgram.dialog.ShiftsFilterDialog
 import com.mnasat.nashmi.courier.presentation.utiles.ClickUtills
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class AllShiftsPremiumActivity : BasePremiumProgramActivity<ActivityAllShiftsPremiumBinding>() {
     private var shiftsPremiumAdapter: AllShiftsPremiumAdapter? = null
     var emptyFilterShowing = MutableLiveData(false)

@@ -1,5 +1,6 @@
 package com.mnasat.nashmi.courier.domain.usecases.courierprofile
 
+import base.shgardi.basestructure.base_di.IoDispatcher
 import base.shgardi.basestructure.data.identity.repositories.AuthenticationRepository
 import base.shgardi.basestructure.data_layer.Resource
 import base.shgardi.basestructure.data_layer.Status
@@ -9,11 +10,12 @@ import com.mnasat.nashmi.courier.presentation.home.orderpanel.DriverStatusUiStat
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
+import javax.inject.Inject
 
-class SetDriverConnectionStatusUseCase(
+class SetDriverConnectionStatusUseCase  @Inject constructor(
     private val profileRelatedRepository: CourierProfileRelatedRepository,
     private val authenticationRepository: AuthenticationRepository,
-    private val dispatcher: CoroutineDispatcher
+    @IoDispatcher private val dispatcher: CoroutineDispatcher
 ) {
 
     @Synchronized

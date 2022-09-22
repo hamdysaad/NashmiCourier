@@ -13,11 +13,12 @@ import android.view.ViewGroup
 import android.view.Window
 import android.widget.Button
 import android.widget.Toast
+import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.paging.LoadState
-import androidx.recyclerview.widget.LinearLayoutManager
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.utils.ToastUtils
 import base.shgardi.basestructure.wallet.WalletVM
@@ -26,39 +27,36 @@ import com.mnasat.nashmi.courier.databinding.FragmentWalletBinding
 import com.mnasat.nashmi.courier.domain.models.responses.ClaimResponse
 import com.mnasat.nashmi.courier.presentation.base.CourierBaseBackFragment
 import com.mnasat.nashmi.courier.presentation.dialog.AvailableServicesDialog
-import com.mnasat.nashmi.courier.presentation.wallettransactions.TransactionDetailsActivity
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
-import com.mnasat.nashmi.courier.presentation.wallet.chargewallet.CourierChargeWalletActivity
-import com.mnasat.nashmi.courier.presentation.wallettransactions.adapters.WalletTransactionAdapter
 import com.mnasat.nashmi.courier.presentation.utiles.*
-import com.mnasat.nashmi.courier.presentation.wallettransactions.adapters.RecentWalletTransactionAdapter
+import com.mnasat.nashmi.courier.presentation.wallet.chargewallet.CourierChargeWalletActivity
+import com.mnasat.nashmi.courier.presentation.wallettransactions.TransactionDetailsActivity
+import com.mnasat.nashmi.courier.presentation.wallettransactions.adapters.WalletTransactionAdapter
 import com.mnasat.nashmi.courier.presentation.wallettransactions.listeners.WalletTransactionsListeners
 import com.mnasat.nashmi.courier.presentation.wallettransactions.ui_state.CourierItemTransactionHistory
 import com.mnasat.nashmi.courier.presentation.wallettransactions.ui_state.WalletTransactionsUiStateItem
 import com.sothree.slidinguppanel.SlidingUpPanelLayout
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_wallet.*
 import kotlinx.android.synthetic.main.layout_wallet_main_content.*
 import kotlinx.android.synthetic.main.layout_wallet_transaction_history.*
-import org.koin.androidx.viewmodel.ext.android.sharedViewModel
-import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 import java.net.UnknownHostException
 
-
+@AndroidEntryPoint
 class WalletFragment : CourierBaseBackFragment<FragmentWalletBinding>(),
     WalletTransactionsListeners {
 
 
     private var availableServicesDialog: AvailableServicesDialog? = null
     private val allTransactionAdapter = WalletTransactionAdapter(this)
-    private val recentTransactionAdapter = RecentWalletTransactionAdapter(this)
 
     private var isExpanded: Boolean = false
     private var walletValue: Double = 0.0
-    private val model by viewModel<CourierWalletViewModel>()
-    private val runningOrderViewModel: RunningOrderViewModel by viewModel()
+    private val model by viewModels<CourierWalletViewModel>()
+    private val runningOrderViewModel: RunningOrderViewModel by viewModels()
 
-    val walletVM by sharedViewModel<WalletVM>()
+    val walletVM by activityViewModels<WalletVM>()
 
     var ncb: ClaimResponse? = null
     var stc: ClaimResponse? = null

@@ -6,8 +6,9 @@ import com.mnasat.nashmi.courier.domain.models.responses.CourierRewardItemDto
 import com.mnasat.nashmi.courier.domain.repositries.FinanceRepository
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first
+import javax.inject.Inject
 
-class RewardPopupVisibilityUseCase(
+class RewardPopupVisibilityUseCase  @Inject constructor(
     private val financeRepository: FinanceRepository,
     val profile: ProfilePref
 ) {

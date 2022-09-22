@@ -8,11 +8,15 @@ import com.mnasat.nashmi.courier.domain.models.responses.FaqResponse
 import com.mnasat.nashmi.courier.domain.models.responses.Question
 import com.mnasat.nashmi.courier.presentation.utiles.OBSERVALABL_INITIAL_VALUE
 import com.mnasat.nashmi.courier.presentation.utiles.default
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import java.util.*
+import javax.inject.Inject
 
-class FaqViewModel(val repo: FAQRepository) : ViewModel() {
+@HiltViewModel
+class FaqViewModel @Inject constructor(
+    val repo: FAQRepository
+) : ViewModel() {
     val state = MutableLiveData<String>().default(OBSERVALABL_INITIAL_VALUE)
     val message = MutableLiveData<String>()
     val faqListLivedata = MutableLiveData<List<FaqResponse>>()

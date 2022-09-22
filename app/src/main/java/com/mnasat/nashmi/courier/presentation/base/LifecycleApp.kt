@@ -6,20 +6,20 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import androidx.lifecycle.MutableLiveData
-import org.koin.android.ext.android.inject
 import timber.log.Timber
 import java.util.concurrent.atomic.AtomicBoolean
+import javax.inject.Inject
 
 abstract class LifecycleApp : AppBase(), Application.ActivityLifecycleCallbacks {
 
-    val eventLiveDataSingle by inject<EventLiveDataSingle>()
+    @Inject
+    lateinit var eventLiveDataSingle: EventLiveDataSingle
     var mCurrentActivity: Activity? = null
     var isApplicationActive: Boolean? = null
     val inForegroundLD = MutableLiveData<Boolean>()
 
     private val applicationBackgrounded: AtomicBoolean = AtomicBoolean(true)
-
-
+    
     private fun onEnterForeground() {
         Timber.e("onEnterForeground")
         eventLiveDataSingle.registerObservers()

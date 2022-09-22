@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import androidx.core.view.isVisible
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import base.shgardi.basestructure.app_base.AppBaseActivity
 import base.shgardi.basestructure.huawei.map_handler.PolygonFactory
@@ -21,16 +22,21 @@ import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShift
 import com.mnasat.nashmi.courier.presentation.premiumProgram.toPremiumProgressUiState
 import com.mnasat.nashmi.courier.presentation.premiumProgram.vm.PremiumProgramVM
 import com.mnasat.nashmi.courier.presentation.utiles.getAppLanguage
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import org.koin.androidx.viewmodel.ext.android.sharedViewModel
+import javax.inject.Inject
 
+@AndroidEntryPoint
 class PremiumProgressFragment : CourierAppBaseAFragment<FragmentPremiumProgressBinding>() {
-    private val homeViewModel by sharedViewModel<HomeViewModel>()
-    private val vm: PremiumProgramVM by sharedViewModel()
+    private val homeViewModel by activityViewModels<HomeViewModel>()
+    private val vm: PremiumProgramVM by activityViewModels()
     private var uiState: PremiumProgressUiState = PremiumProgressUiState()
     override val layoutRes: Int
         get() = R.layout.fragment_premium_progress
+
+    @Inject
+    lateinit var runningShiftSingle: RunningShiftSingle
 
     override fun initUI(savedInstanceState: Bundle?) {
         bindingUI()
@@ -39,7 +45,7 @@ class PremiumProgressFragment : CourierAppBaseAFragment<FragmentPremiumProgressB
     }
 
     private fun checkCurrentLocation() {
-        RunningShiftSingle.polygonLD.observe(this) { polygon ->
+        runningShiftSingle.polygonLD.observe(this) { polygon ->
             lifecycleScope.launch {
                 while (true) {
                     (requireActivity() as? AppBaseActivity<*>)?.getLocationBuilder()
@@ -82,7 +88,7 @@ class PremiumProgressFragment : CourierAppBaseAFragment<FragmentPremiumProgressB
 
     private fun addObserver() {
         showDialogLoading()
-        RunningShiftSingle.runningShiftLD.observe(this) {
+        runningShiftSingle.runningShiftLD.observe(this) {
             hideDialogLoading()
             it ?: return@observe
             uiState = it.toPremiumProgressUiState()

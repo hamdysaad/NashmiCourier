@@ -6,6 +6,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.os.Bundle
 import android.view.View
+import androidx.fragment.app.viewModels
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.base.BaseFragment
@@ -22,18 +23,18 @@ import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentEnum
 import com.mnasat.nashmi.courier.presentation.utiles.EditDocumentStatuesEnum
 import com.mnasat.nashmi.courier.presentation.utiles.NotificationType
-import com.mnasat.nashmi.courier.presentation.utiles.identityURL
-import org.koin.android.ext.android.inject
-import org.koin.androidx.viewmodel.ext.android.viewModel
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
+@AndroidEntryPoint
 class EditProfileDocumentsFragment : BaseFragment<FragmentEditDocumentsBinding>(),
     OnDocumentListener {
 
-    val profilePref by inject<ProfilePref>()
+    @Inject
+    lateinit var profilePref: ProfilePref
     var documentAdapter: CourierDocumentAdapter? = null
     val documentList = ArrayList<EditDocumentItem>()
-    private val profileViewModel by viewModel<ProfileViewModel>()
-    lateinit var imageHandlerSelection: ImageHandlerSelection
+    private val profileViewModel by viewModels<ProfileViewModel>()
     val canEditDocument = GeneralConfig.instance?.editDocuments ?: true
     override fun initUI(savedInstanceState: Bundle?) {
 
@@ -41,7 +42,7 @@ class EditProfileDocumentsFragment : BaseFragment<FragmentEditDocumentsBinding>(
         if (canEditDocument)
             profileViewModel.getProfileDocuments()
 
-        documentAdapter = CourierDocumentAdapter(this, requireContext(), this,canEditDocument)
+        documentAdapter = CourierDocumentAdapter(this, requireContext(), this, canEditDocument)
         documentAdapter?.setDocumentsItems(documentList)
         binding.rvDocuments.adapter = documentAdapter
         setActions()
@@ -116,7 +117,7 @@ class EditProfileDocumentsFragment : BaseFragment<FragmentEditDocumentsBinding>(
 
     private fun clearRequestFiles() {
         documentAdapter?.documents?.map {
-            if (it.newImageSelected!=null)
+            if (it.newImageSelected != null)
                 it.newImageSelected = null
         }
     }
@@ -172,7 +173,7 @@ class EditProfileDocumentsFragment : BaseFragment<FragmentEditDocumentsBinding>(
         documentList.add(
             EditDocumentItem(
                 title = getString(R.string.driving_liscence),
-                currentImage = imageIdentityURL +  profilePref.getUserInfo().licenseNumberPicture,
+                currentImage = imageIdentityURL + profilePref.getUserInfo().licenseNumberPicture,
                 imageHandlerSelection = imageHandlerSelectionForDrivingLicence,
                 editDocumentType = EditDocumentEnum.LicenceImage.value
             )
@@ -180,7 +181,7 @@ class EditProfileDocumentsFragment : BaseFragment<FragmentEditDocumentsBinding>(
         documentList.add(
             EditDocumentItem(
                 title = getString(R.string.live_photo_with_your_id),
-                currentImage = imageIdentityURL +  profilePref.getUserInfo().natilonalityWithProfileImage,
+                currentImage = imageIdentityURL + profilePref.getUserInfo().natilonalityWithProfileImage,
                 imageHandlerSelection = imageHandlerSelectionForLivePhoto,
                 editDocumentType = EditDocumentEnum.NatilonalityWithProfileImage.value
             )
@@ -188,7 +189,7 @@ class EditProfileDocumentsFragment : BaseFragment<FragmentEditDocumentsBinding>(
         documentList.add(
             EditDocumentItem(
                 title = getString(R.string.vehicle_registration),
-                currentImage = imageIdentityURL +  profilePref.getUserInfo().vehicleRegistrationImageURL,
+                currentImage = imageIdentityURL + profilePref.getUserInfo().vehicleRegistrationImageURL,
                 imageHandlerSelection = imageHandlerSelectionForVehicle,
                 editDocumentType = EditDocumentEnum.VehicleRegistrationImage.value
             )

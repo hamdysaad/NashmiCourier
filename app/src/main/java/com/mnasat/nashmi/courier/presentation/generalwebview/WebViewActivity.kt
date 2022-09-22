@@ -10,6 +10,7 @@ import android.webkit.WebViewClient
 import base.shgardi.basestructure.app_base.toolbar.BackToolbarActivity
 import base.shgardi.basestructure.databinding.WebviewPolicyBinding
 import com.mnasat.nashmi.courier.R
+import dagger.hilt.android.AndroidEntryPoint
 import timber.log.Timber
 
 /**
@@ -19,6 +20,7 @@ import timber.log.Timber
  *        String TiTle
  */
 
+@AndroidEntryPoint
 class WebViewActivity : BackToolbarActivity<WebviewPolicyBinding>() {
 
 
@@ -42,7 +44,7 @@ class WebViewActivity : BackToolbarActivity<WebviewPolicyBinding>() {
         val title: String? = intent.getStringExtra("TITLE")
 
         //set title
-        this.title = title
+        this.toolBarTitle = title
 
 
         binding.wvPolicy.settings.javaScriptEnabled = true

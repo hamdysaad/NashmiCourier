@@ -16,15 +16,21 @@ import com.mnasat.nashmi.courier.domain.models.requests.SendDriverLocationModel
 import com.mnasat.nashmi.courier.domain.models.responses.GeneralConfig
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.OutOfZoneNotification
 import com.mnasat.nashmi.courier.presentation.premiumProgram.single.RunningShiftSingle
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.*
 import timber.log.Timber
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlin.math.absoluteValue
 
-class UpdateDriverLocationSingle(
-    val socketService: SocketService,
+@Singleton
+class UpdateDriverLocationSingle @Inject constructor(
+    private val socketService: SocketService,
     val auth: ShgardiAuthenticate,
-    val lastLocationPref: LastLocationPref,
-    context: Context
+    private val lastLocationPref: LastLocationPref,
+    private val outOfZoneNotification: OutOfZoneNotification,
+    private val runningShiftSingle: RunningShiftSingle,
+    @ApplicationContext context: Context
 ) : BasePreferenceStorage(context) {
 
     private var getCurrentLocationResource: Resource<Location?>? = null
@@ -90,7 +96,11 @@ class UpdateDriverLocationSingle(
                     setCurrentLocationResource(Resource.loading())
                 }
                 ?.addOnSuccess {
-                    lastLocationLD.postValue( if(it == null) Resource.error(null) else  Resource.success(it))
+                    lastLocationLD.postValue(
+                        if (it == null) Resource.error(null) else Resource.success(
+                            it
+                        )
+                    )
                     invokeUpdateLocation(it)
                     setCurrentLocationResource(lastLocationLD.value)
                 }?.addOnError {
@@ -111,7 +121,7 @@ class UpdateDriverLocationSingle(
     private fun setCurrentLocationResource(resource: Resource<Location?>?) {
         getCurrentLocationResource = resource
         getCurrentLocationResourceJob?.cancel()
-        if(resource?.status == Status.LOADING) {
+        if (resource?.status == Status.LOADING) {
             getCurrentLocationResourceJob = CoroutineScope(Dispatchers.IO).launch {
                 delay(30 * 1000L)
                 getCurrentLocationResource = Resource.error(null)
@@ -120,7 +130,7 @@ class UpdateDriverLocationSingle(
     }
 
     private fun observerRunningShift() {
-        RunningShiftSingle.runningShiftLD.observeForever {
+        runningShiftSingle.runningShiftLD.observeForever {
             requestParam.isInGuaranteeShift = it != null
             requestParam.zoneId = it?.zoneId
         }
@@ -147,7 +157,6 @@ class UpdateDriverLocationSingle(
     }
 
 
-
     fun invokeUpdateLocation(location: Location? = lastLocation) {
         lastLocationPref.saveLastLocation(location?.toShgardiLatLng())
         if (!canUpdateLocation)
@@ -156,13 +165,13 @@ class UpdateDriverLocationSingle(
             requestParam.orderId = getOrderId()
             location ?: return@launch
             requestParam.location = LocationLatLng(location.latitude, location.longitude)
-            RunningShiftSingle.polygonLD.value?.let { polygon ->
+            runningShiftSingle.polygonLD.value?.let { polygon ->
                 location.toShgardiLatLng().let { currentLocation ->
                     requestParam.isInBoundingGeofencing = PolygonFactory.getPolygonInstance(context)
                         .containsLocation(currentLocation, polygon.getPoints(), false)
                 }
             }
-            OutOfZoneNotification.check(requestParam)
+            outOfZoneNotification.check(requestParam)
             socketService.invoke(UPDATE_DRIVER_LOCATION, requestParam)
             callback?.invoke(location)
             lastLocation = location

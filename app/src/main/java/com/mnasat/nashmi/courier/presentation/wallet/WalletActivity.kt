@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation.wallet
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import androidx.activity.viewModels
 import androidx.lifecycle.Observer
 import androidx.navigation.fragment.NavHostFragment
 import base.shgardi.basestructure.data.identity.UserType
@@ -12,16 +13,17 @@ import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.responses.ClaimResponse
 import com.mnasat.nashmi.courier.presentation.dialog.AvailableServicesDialog
 import com.mnasat.nashmi.courier.presentation.home.runningorders.RunningOrderViewModel
-import org.koin.androidx.viewmodel.ext.android.viewModel
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class WalletActivity : AbstractWalletActivity() {
 
     private var availableServicesDialog: AvailableServicesDialog? = null
     private var ncb: ClaimResponse? = null
     private var stc: ClaimResponse? = null
     private var numberOfOrders = 0
-    private val runningOrderViewModel: RunningOrderViewModel by viewModel()
-    private val courierWalletViewModel by viewModel<CourierWalletViewModel>()
+    private val runningOrderViewModel: RunningOrderViewModel by viewModels()
+    private val courierWalletViewModel by viewModels<CourierWalletViewModel>()
     override val layoutRes: Int
         get() = R.layout.activity_courier_wallet
 

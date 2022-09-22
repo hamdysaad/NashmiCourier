@@ -11,8 +11,14 @@ import com.mnasat.nashmi.courier.presentation.models.OrderModel
 import com.mnasat.nashmi.courier.presentation.utiles.OrderType
 import com.mnasat.nashmi.courier.presentation.utiles.SingleLiveEvent
 import com.mnasat.nashmi.courier.socket.CourierSocket
+import javax.inject.Inject
+import javax.inject.Singleton
 
-class OrderProcess(val orderRepo: OrderRepo, val courierSignalRService: CourierSocket) {
+@Singleton
+class OrderProcess @Inject constructor(
+    val orderRepo: OrderRepo,
+    val courierSignalRService: CourierSocket
+) {
 
 
     val orderRefreshLivedata = SingleLiveEvent<AbstractOrderStep?>()
@@ -137,7 +143,6 @@ class OrderProcess(val orderRepo: OrderRepo, val courierSignalRService: CourierS
 
         return liveData
     }
-
 
 
 }

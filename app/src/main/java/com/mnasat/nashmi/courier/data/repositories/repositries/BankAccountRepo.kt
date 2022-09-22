@@ -14,10 +14,13 @@ import com.mnasat.nashmi.courier.domain.models.responses.*
 import io.reactivex.disposables.CompositeDisposable
 import kotlinx.coroutines.Deferred
 import retrofit2.Response
+import javax.inject.Inject
+import javax.inject.Singleton
 
 const val PAGE_INDEX = 1
 const val PAGE_SIZE = 10
-class BankAccountRepo(val apiServices: ApiServices) {
+@Singleton
+class BankAccountRepo @Inject constructor(val apiServices: ApiServices) {
     private val disposables = CompositeDisposable()
 
     fun createBankAccountAsync(request: CreateBankAccountRequest): Deferred<Response<CreateBankAccountResponse>> {

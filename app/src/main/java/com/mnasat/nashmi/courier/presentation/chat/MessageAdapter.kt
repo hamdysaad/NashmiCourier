@@ -15,7 +15,6 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.SeekBar
 import android.widget.TextView
-import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.data.identity.UserType
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import com.bumptech.glide.Glide
@@ -30,8 +29,6 @@ import com.mnasat.nashmi.courier.presentation.utiles.RecordHelper
 import com.mnasat.nashmi.courier.presentation.utiles.complaintURL
 import com.mnasat.nashmi.courier.presentation.utiles.orderingURL
 import de.hdodenhof.circleimageview.CircleImageView
-import org.koin.core.KoinComponent
-import org.koin.core.inject
 import java.io.IOException
 import java.util.*
 
@@ -39,15 +36,14 @@ import java.util.*
 class MessageAdapter(
     private val listener: ChatImageClickListener,
     private val context: Context,
-    private val mMessages: List<Message>
-
-) : androidx.recyclerview.widget.RecyclerView.Adapter<MessageAdapter.ViewHolder>(), KoinComponent {
+    private val mMessages: List<Message>,
+    private val profilePicURL: String?
+) : androidx.recyclerview.widget.RecyclerView.Adapter<MessageAdapter.ViewHolder>() {
     var messageType: Int = 0
     var player: MediaPlayer? = null
     var hasPlayingVoice: Boolean = false
     var voiceCurrentPosition: Int = 0
 
-    val profilePref by inject<ProfilePref>()
 
     override
     fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -198,8 +194,9 @@ class MessageAdapter(
         if (message.chatType == ChatTypes.SUPPORT_CHAT) {
             viewHolder.ivMessageChatLogo?.visibility = View.GONE
             if (message.type in TYPE_TEXT_SENT..TYPE_VOICE_SEND) {
-                val profilePicURL = profilePref.getUserInfo().profilePicturePath
-                Glide.with(context).load(profilePicURL).into(viewHolder.ivMessageChatPP!!)
+                profilePicURL?.let{
+                    Glide.with(context).load(it).into(viewHolder.ivMessageChatPP!!)
+                }
             } else {
                 viewHolder.ivMessageChatPP?.setBackgroundResource(R.drawable.ic_chat_session)
                 viewHolder.mSenderName?.text = context.getString(R.string.support)

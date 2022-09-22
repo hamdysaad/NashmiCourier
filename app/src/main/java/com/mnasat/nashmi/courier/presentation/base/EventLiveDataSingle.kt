@@ -1,8 +1,11 @@
 package com.mnasat.nashmi.courier.presentation.base
 
 import timber.log.Timber
+import javax.inject.Inject
+import javax.inject.Singleton
 
-class EventLiveDataSingle private constructor() {
+@Singleton
+class EventLiveDataSingle @Inject constructor() {
 
     var isForeGround = false
 
@@ -22,15 +25,4 @@ class EventLiveDataSingle private constructor() {
         isForeGround = false
     }
 
-    companion object {
-        private var instance: EventLiveDataSingle? = null
-
-        @Synchronized
-        fun getInstance(): EventLiveDataSingle? {
-            if (instance == null)
-                instance = EventLiveDataSingle()
-
-            return instance
-        }
-    }
 }

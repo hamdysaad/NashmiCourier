@@ -2,6 +2,7 @@ package com.mnasat.nashmi.courier.presentation.finance
 
 import android.os.Bundle
 import android.view.View
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.mnasat.nashmi.courier.R
@@ -12,13 +13,14 @@ import com.mnasat.nashmi.courier.presentation.models.rewards.CourierRewardItemUi
 import com.mnasat.nashmi.courier.presentation.reward.RewardCompleteDialog
 import com.mnasat.nashmi.courier.presentation.reward.RewardFoundDialog
 import com.mnasat.nashmi.courier.presentation.reward.RewardViewModel
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.main_reward_item.view.*
-import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 
 
+@AndroidEntryPoint
 class MainRewardFragment : CourierAppBaseAFragment<MainRewardItemBinding>() {
 
-    private val rewardViewModel by sharedViewModel<RewardViewModel>()
+    private val rewardViewModel by activityViewModels<RewardViewModel>()
 
     override val layoutRes: Int
         get() = R.layout.main_reward_item

@@ -8,13 +8,19 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.google.gson.Gson
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.dto.RunningShift
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import javax.inject.Inject
+import javax.inject.Singleton
 
-class RunningShiftDataSource(val context: Context) {
+@Singleton
+class RunningShiftDataSource @Inject constructor(
+    @ApplicationContext val context: Context
+) {
 
     val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "runningShift")
     private val NEXT_SHIFT_KEY = stringPreferencesKey("runningShift")

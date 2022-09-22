@@ -4,7 +4,9 @@ import android.content.Context
 import android.content.Intent
 import base.shgardi.basestructure.data.identity.UserType
 import base.shgardi.basestructure.presentation.authentication.changepassword.ChangePasswordActivity
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class CourierChangePasswordActivity : ChangePasswordActivity() {
 
 

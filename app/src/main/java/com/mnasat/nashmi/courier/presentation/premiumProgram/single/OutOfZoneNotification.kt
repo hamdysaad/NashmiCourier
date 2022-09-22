@@ -2,8 +2,11 @@ package com.mnasat.nashmi.courier.presentation.premiumProgram.single
 
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.domain.models.requests.SendDriverLocationModel
+import javax.inject.Inject
 
-object OutOfZoneNotification : PremiumShiftNotification() {
+class OutOfZoneNotification @Inject constructor(
+    private val runningShiftSingle: RunningShiftSingle
+) : PremiumShiftNotification() {
     var isNotificationPushed = false
 
     override fun getBody() = getContext().getString(R.string.out_of_zone_notification)
@@ -15,7 +18,7 @@ object OutOfZoneNotification : PremiumShiftNotification() {
         if (requestParam.isInBoundingGeofencing == null || requestParam.isInBoundingGeofencing == true)
             return
 
-        RunningShiftSingle.runningShiftLD.value?.let {
+        runningShiftSingle.runningShiftLD.value?.let {
             if (isNotificationPushed)
                 return
 
