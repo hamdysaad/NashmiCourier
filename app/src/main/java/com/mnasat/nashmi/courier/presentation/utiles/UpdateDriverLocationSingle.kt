@@ -29,6 +29,7 @@ class UpdateDriverLocationSingle(
     context: Context
 ) : BasePreferenceStorage(context) {
 
+    private var refreshLocationJop: Job? = null
     private var getCurrentLocationResource: Resource<Location?>? = null
     private var getCurrentLocationResourceJob: Job? = null
     private var activity: AppBaseActivity<*>? = null
@@ -81,32 +82,31 @@ class UpdateDriverLocationSingle(
         updateLocation()
     }
 
-    private fun updateLocation(count: Int = 1) {
+    private fun updateLocation() {
         val activity = activity ?: return
-        if (count > 5) return
-        updateLocationJob?.cancel()
-
         activity.getLocationBuilder()
             ?.addOnLoading {
                 setCurrentLocationResource(Resource.loading())
             }?.addOnSuccess {
                 onLocationSuccess(it)
+                updateLocationJob?.cancel()
+                updateLocationJob = CoroutineScope(Dispatchers.IO).launch {
+                    delay(updateLcationDelay)
+                    updateLocation()
+                }
             }?.addOnError {
                 lastLocationLD.postValue(Resource.error(null))
                 setCurrentLocationResource(lastLocationLD.value)
-                updateLocation(count + 1)
+                updateLocation()
             }?.addOnPermissionDeny {
                 lastLocationLD.postValue(Resource.error(null))
-                updateLocation(count + 1)
+                updateLocation()
             }?.getCurrentLocation()
-
-        updateLocationJob = CoroutineScope(Dispatchers.IO).launch {
-            delay(updateLcationDelay)
+        refreshLocationJop?.cancel()
+        refreshLocationJop = CoroutineScope(Dispatchers.IO).launch {
+            delay(1 * 60 * 1000L)
             updateLocation()
         }
-
-//        locationBuilder?.getCurrentLocation()
-
     }
 
     private fun onLocationSuccess(it: Location?) {
