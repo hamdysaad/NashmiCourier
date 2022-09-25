@@ -3,6 +3,7 @@ package com.mnasat.nashmi.courier.presentation.utiles
 import android.content.Context
 import android.location.Location
 import androidx.lifecycle.MutableLiveData
+import base.shgardi.basestructure.App
 import base.shgardi.basestructure.app_base.AppBaseActivity
 import base.shgardi.basestructure.app_base.auth.ShgardiAuthenticate
 import base.shgardi.basestructure.base.BasePreferenceStorage
@@ -20,10 +21,11 @@ import kotlinx.coroutines.*
 import timber.log.Timber
 import kotlin.math.absoluteValue
 
+
 class UpdateDriverLocationSingle(
-    val socketService: SocketService,
-    val auth: ShgardiAuthenticate,
-    val lastLocationPref: LastLocationPref,
+    private val socketService: SocketService,
+    private val auth: ShgardiAuthenticate,
+    private val lastLocationPref: LastLocationPref,
     context: Context
 ) : BasePreferenceStorage(context) {
 
@@ -31,8 +33,8 @@ class UpdateDriverLocationSingle(
     private var getCurrentLocationResourceJob: Job? = null
     private var activity: AppBaseActivity<*>? = null
     private var updateLocationJob: Job? = null
-    private val updateLocationDelayDefault = 15
-    private var updateLcationDelay: Int = updateLocationDelayDefault
+    private val updateLocationDelayDefault = 15 * 1000L
+    private var updateLcationDelay = updateLocationDelayDefault
     private var requestParam = SendDriverLocationModel()
     private var callback: ((Location?) -> Unit)? = null
     private var orderId: String? = getString("orderId", null)
@@ -43,7 +45,6 @@ class UpdateDriverLocationSingle(
     private var canUpdateLocation = true
 
     var lastLocationLD = MutableLiveData<Resource<Location?>>()
-
 
     init {
 
@@ -84,34 +85,40 @@ class UpdateDriverLocationSingle(
         val activity = activity ?: return
         if (count > 5) return
         updateLocationJob?.cancel()
+
+        activity.getLocationBuilder()
+            ?.addOnLoading {
+                setCurrentLocationResource(Resource.loading())
+            }?.addOnSuccess {
+                onLocationSuccess(it)
+            }?.addOnError {
+                lastLocationLD.postValue(Resource.error(null))
+                setCurrentLocationResource(lastLocationLD.value)
+                updateLocation(count + 1)
+            }?.addOnPermissionDeny {
+                lastLocationLD.postValue(Resource.error(null))
+                updateLocation(count + 1)
+            }?.getCurrentLocation()
+
         updateLocationJob = CoroutineScope(Dispatchers.IO).launch {
-            val locationBuilder = activity.getLocationBuilder()
-                ?.addOnLoading {
-                    setCurrentLocationResource(Resource.loading())
-                }
-                ?.addOnSuccess {
-                    lastLocationLD.postValue( if(it == null) Resource.error(null) else  Resource.success(it))
-                    invokeUpdateLocation(it)
-                    setCurrentLocationResource(lastLocationLD.value)
-                }?.addOnError {
-                    lastLocationLD.postValue(Resource.error(null))
-                    setCurrentLocationResource(lastLocationLD.value)
-                    updateLocation(count + 1)
-                }?.addOnPermissionDeny {
-                    lastLocationLD.postValue(Resource.error(null))
-                    updateLocation(count + 1)
-                }
-            while (true) {
-                locationBuilder?.getCurrentLocation()
-                delay(updateLcationDelay * 1000L)
-            }
+            delay(updateLcationDelay)
+            updateLocation()
         }
+
+//        locationBuilder?.getCurrentLocation()
+
+    }
+
+    private fun onLocationSuccess(it: Location?) {
+        lastLocationLD.postValue(if (it == null) Resource.error(null) else Resource.success(it))
+        invokeUpdateLocation(it)
+        setCurrentLocationResource(lastLocationLD.value)
     }
 
     private fun setCurrentLocationResource(resource: Resource<Location?>?) {
         getCurrentLocationResource = resource
         getCurrentLocationResourceJob?.cancel()
-        if(resource?.status == Status.LOADING) {
+        if (resource?.status == Status.LOADING) {
             getCurrentLocationResourceJob = CoroutineScope(Dispatchers.IO).launch {
                 delay(30 * 1000L)
                 getCurrentLocationResource = Resource.error(null)
@@ -138,7 +145,7 @@ class UpdateDriverLocationSingle(
         releaseForceAssign(GeneralConfig.instance?.oneToOneTimerAcceptance ?: 0)
     }
 
-    fun releaseForceAssign(timer: Int = 0) {
+    private fun releaseForceAssign(timer: Int = 0) {
         CoroutineScope(Dispatchers.IO).launch {
             delay(1000 * timer.toLong())
             requestParam.hasAssigningOrder = null
@@ -146,9 +153,7 @@ class UpdateDriverLocationSingle(
         }
     }
 
-
-
-    fun invokeUpdateLocation(location: Location? = lastLocation) {
+    private fun invokeUpdateLocation(location: Location? = lastLocation) {
         lastLocationPref.saveLastLocation(location?.toShgardiLatLng())
         if (!canUpdateLocation)
             return

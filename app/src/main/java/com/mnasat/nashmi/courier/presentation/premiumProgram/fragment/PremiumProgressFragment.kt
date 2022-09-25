@@ -14,6 +14,7 @@ import base.shgardi.basestructure.huawei.map_handler.ShgardiLatLng
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.databinding.FragmentPremiumProgressBinding
 import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseAFragment
+import com.mnasat.nashmi.courier.presentation.base.CourierAppBaseActivity
 import com.mnasat.nashmi.courier.presentation.home.main.HomeViewModel
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.Polygon
 import com.mnasat.nashmi.courier.presentation.premiumProgram.data.models.PremiumProgressUiState
@@ -40,22 +41,27 @@ class PremiumProgressFragment : CourierAppBaseAFragment<FragmentPremiumProgressB
 
     private fun checkCurrentLocation() {
         RunningShiftSingle.polygonLD.observe(this) { polygon ->
+
+            val activity = activity as? CourierAppBaseActivity<*>
+
+
+
             lifecycleScope.launch {
                 while (true) {
-                    (requireActivity() as? AppBaseActivity<*>)?.getLocationBuilder()
-                        ?.addOnPermissionDeny {
-                        }?.addOnSuccess { location ->
-                            updateInZoneState(location, polygon)
-                        }?.getCurrentLocation()
+                    activity?.getCurrentLocation {
+                        it.data?.let {
+                            updateInZoneState(it, polygon)
+                        }
+                    }
                     delay(20 * 1000L)
                 }
             }
         }
     }
 
-    private fun updateInZoneState(it: Location?, polygon: Polygon) {
+    private fun updateInZoneState(it: ShgardiLatLng?, polygon: Polygon) {
         it?.let {
-            val currentLocation = ShgardiLatLng(it.latitude, it.longitude)
+            val currentLocation = it
             uiState.inZone =
                 PolygonFactory.getPolygonInstance(context)
                     .containsLocation(
