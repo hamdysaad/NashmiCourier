@@ -17,6 +17,7 @@ import com.mnasat.nashmi.courier.clean.data.mapper.OrderUserInfoMapper
 import com.mnasat.nashmi.courier.clean.domain.entities.*
 import com.mnasat.nashmi.courier.clean.domain.useCases.*
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
+import com.mnasat.nashmi.courier.domain.models.requests.SetOrderIsReady
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler
 import com.mnasat.nashmi.courier.presentation.utiles.MyCustomNotificationHandler.Companion.ORDER_ID_TAG
@@ -24,6 +25,8 @@ import com.mnasat.nashmi.courier.presentation.utiles.OrderType
 import com.mnasat.nashmi.courier.socket.CourierSocket
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.conflate
 import timber.log.Timber
 
@@ -37,6 +40,7 @@ class NewOrderProcessViewModel(
     private val socketErrorListenerUseCase: SocketErrorListenerUseCase,
     private val getUnreadMessagesUseCase: GetUnreadMessagesUseCase,
     private val askUserToPayOrderUseCase: AskUserToPayOrderUseCase,
+    private val setOrderIsReadyUseCase: SetOrderIsReadyUseCase
 ) : ViewModel() {
 
 
@@ -44,6 +48,9 @@ class NewOrderProcessViewModel(
     private val updateOrderStatusTimerJob = CoroutineScope(Dispatchers.IO)
     private val cancelOrderTimerJob = CoroutineScope(Dispatchers.IO)
 
+    private var _showConfirmOrderWasReadyDialogMutableStateFLow = MutableStateFlow<Boolean?>(null)
+    val showConfirmOrderWasReadyDialogStateFlow: StateFlow<Boolean?> =
+        _showConfirmOrderWasReadyDialogMutableStateFLow
 
     private val storePickupConfirmationListener =
         socket.storePickupConfirmation.asLiveData()
@@ -117,6 +124,11 @@ class NewOrderProcessViewModel(
 
         handleLoading(false)
 
+        // show _showConfirmOrderWasReadyDialog when status updated to delivering and order type is food
+        if (it.needInvoice().not() && it.orderStatus == OrderStatus.DELIVERING) {
+            _showConfirmOrderWasReadyDialogMutableStateFLow.value = true
+        }
+
         if (it.orderUpdateBySupport == true)
             it.orderUpdateBySupport = false
 
@@ -128,6 +140,7 @@ class NewOrderProcessViewModel(
 //        viewModelScope.launch {
 //        courierSignalRService.orderStatusUpdated.emit(it)
 //        }
+
         handleOrderStatusUpdateSuccess()
 
     }
@@ -433,10 +446,12 @@ class NewOrderProcessViewModel(
             }
         }
 
-    fun getChatOtherSideInfo(): ChatOtherSideInfo {
+    fun getChatOtherSideInfo(storeName: String?): ChatOtherSideInfo {
         val order = orderModelLD.value
         return ChatOtherSideInfo(
-            order?.buyerInfo?.fullName ?: "", order?.buyerInfo?.phoneNumber ?: "",
+            name =
+            (if (order?.orderType == OrderType.FOOD.type) order.buyerInfo?.fullName + " & " + storeName
+            else order?.buyerInfo?.fullName).toString(), order?.buyerInfo?.phoneNumber ?: "",
             OtherSideLocation(
                 order?.dropOffLocation?.latitude ?: 0.0,
                 order?.dropOffLocation?.longitude
@@ -472,4 +487,11 @@ class NewOrderProcessViewModel(
         }
     }
 
+    fun setOrderIsReady(orderIsReady: Boolean?, orderId: String?) {
+        viewModelScope.launch {
+            setOrderIsReadyUseCase.invoke(SetOrderIsReady(orderIsReady, orderId)).collectLatest {
+                Timber.d("setOrderIsReadyUseCase: $it")
+            }
+        }
+    }
 }

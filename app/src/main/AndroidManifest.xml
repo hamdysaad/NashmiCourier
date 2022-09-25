@@ -12,8 +12,10 @@
         tools:ignore="ScopedStorage"
         tools:node="replace" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
     <uses-permission
         android:name="android.permission.CAMERA"
         android:maxSdkVersion="21" />
@@ -68,6 +70,7 @@
             <intent-filter>
                 <data android:scheme="@string/courier_charge_WalletSchema_Callback" />
                 <action android:name="android.intent.action.VIEW" />
+
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
             </intent-filter>
@@ -255,13 +258,14 @@
 
         <activity
             android:name=".presentation.wallet.WalletActivity"
-            android:theme="@style/FinanceTheme"
             android:configChanges="orientation|screenSize"
             android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize|stateHidden"/>
+            android:theme="@style/FinanceTheme"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
 
         <activity
             android:name=".presentation.tutorial.TutorialActivity"
+            android:screenOrientation="portrait"
             android:theme="@style/activityTheme" />
         <activity
             android:name=".presentation.wallettransactions.TransactionDetailsActivity"
@@ -285,6 +289,7 @@
         <activity
             android:name=".presentation.rate.rateuser.RateUserActivity"
             android:exported="true"
+            android:launchMode="singleInstance"
             android:theme="@style/Theme_AppCompat_Translucent" />
         <activity
             android:name=".presentation.premiumProgram.activity.VerifyGuaranteedActivity"

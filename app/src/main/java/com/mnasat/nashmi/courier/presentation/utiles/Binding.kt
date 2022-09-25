@@ -17,6 +17,15 @@ import com.mnasat.nashmi.courier.base.NashmiApplication.Companion.context
 import com.shuhart.stepview.StepView
 import timber.log.Timber
 
+
+
+@BindingAdapter("app:visibility")
+fun setViewVisibility(view: View?, b : Boolean?) {
+    view ?: return
+    b ?: return
+    view.visibility = if(b) View.VISIBLE else View.GONE
+}
+
 @BindingAdapter("app:yAxis")
 fun setRotationY(view: View, dummy: Any?) {
     view.rotationY = if (getAppLanguage() == ARABIC_SAUDIA) -180f else 0f

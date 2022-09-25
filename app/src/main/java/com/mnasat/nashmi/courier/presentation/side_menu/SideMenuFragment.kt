@@ -11,7 +11,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
-import base.shgardi.basestructure.base.authentication.login.UserType
+import base.shgardi.basestructure.data.identity.UserType
 import base.shgardi.basestructure.data_layer.Status
 import base.shgardi.basestructure.image_url.imageIdentityURL
 import base.shgardi.basestructure.presentation.dialogs.complaintandsuggestions.ComplaintSuggestionBottomSheetFragment
@@ -122,7 +122,7 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
     private fun setReviewsConfigurations() {
         binding.flFrag.clReviews.setOnClickListener {
-            UserReviewsActivity.start(requireContext(), UserType.DRIVER)
+            UserReviewsActivity.start(requireContext(), UserType.DRIVER.typeId)
         }
     }
 
@@ -160,6 +160,10 @@ class SideMenuFragment : CourierAppBaseAFragment<FragmentSideMenuBinding>() {
 
     private fun changeLang() {
         binding.clChangeLang.setOnClickListener {
+            if (!isInternetConnected(requireContext())) {
+                toast(getString(R.string.no_internet))
+                return@setOnClickListener
+            }
             settingViewModel.changeServerLanguage(requireContext(), getAppLanguage())
         }
     }

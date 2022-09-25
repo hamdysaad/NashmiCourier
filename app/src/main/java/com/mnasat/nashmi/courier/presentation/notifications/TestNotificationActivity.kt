@@ -7,9 +7,10 @@ import base.shgardi.basestructure.notify_func.testNotificationsFragment.TestNoti
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.presentation.base.BaseActivity
 import com.mnasat.nashmi.courier.presentation.utiles.NOTIFICATION_ACTIVITY_REQUEST_CODE
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.test_notification_activity.*
 
-
+@AndroidEntryPoint
 class TestNotificationActivity : BaseActivity() {
     val notificaitonFragment = TestNotificationsFragment()
     override fun onCreate(savedInstanceState: Bundle?) {

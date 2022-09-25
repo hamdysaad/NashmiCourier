@@ -137,13 +137,16 @@ class ComplainRunningOrderFragment : BaseFragment(), RadioAdapter.OnRadiobuttonI
     }
 
     private fun observeComplainReasons() {
-        viewModel.getComplainReasonsLiveData.observe(viewLifecycleOwner, Observer {
+        viewModel.getComplainReasonsLiveData.observe(viewLifecycleOwner) {
 
             when (it.status) {
                 Status.SUCCESS -> {
                     hideDialogLoading()
                     reasonsList.clear()
-                    it.data?.let { it1 -> reasonsList.addAll(it1) }
+                    it.data?.let { reasons ->
+                        reasonsList.addAll(reasons)
+                        btnSend.isEnabled = reasonsList.isNotEmpty()
+                    }
                     complainReasonsAdapter?.notifyDataSetChanged()
                 }
 
@@ -161,7 +164,7 @@ class ComplainRunningOrderFragment : BaseFragment(), RadioAdapter.OnRadiobuttonI
                 Status.EMPTY -> TODO()
             }
 
-        })
+        }
     }
 
     private fun checkValidation() {

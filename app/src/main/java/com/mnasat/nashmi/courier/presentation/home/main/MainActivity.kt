@@ -26,8 +26,7 @@ import androidx.navigation.NavOptions
 import androidx.navigation.Navigation
 import base.shgardi.basestructure.base.authentication.ProfilePref
 import base.shgardi.basestructure.base.authentication.completeProfile.User
-import base.shgardi.basestructure.base.authentication.login.UserType
-import base.shgardi.basestructure.data_layer.Status
+import base.shgardi.basestructure.data.identity.UserType
 import base.shgardi.basestructure.data_layer.Status.ERROR
 import base.shgardi.basestructure.domain.entities.ChatOtherSideInfo
 import base.shgardi.basestructure.domain.entities.OtherSideLocation
@@ -111,11 +110,9 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     var language = ""
     private var callUs: String? = null
     private var remoteConfig: FirebaseRemoteConfig? = null
-    var ivProfilePicture: ImageView? = null
     var rateDialog: RateDialog? = null
     private lateinit var connectivityReceiver: ConnectivityReceiver
     private lateinit var batteryReceiver: BatteryReceiver
-    var clChangeLang: ConstraintLayout? = null
 
     private var startForResult: ActivityResultLauncher<Intent>? = null
 
@@ -180,7 +177,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
         observeWalletValue()
 
         checkNotification()
-        addSideMenuListeners()
         addObserve()
 
         checkLastUnratedOrder()
@@ -401,7 +397,7 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                         })
                     },
                     onError = {
-                        showLocationError()
+                        toast(it ?:  getString(R.string.anErrorOccured))
                     }
                 )
             }
@@ -486,20 +482,6 @@ open class MainActivity : BaseActivity(), CoroutineScope {
                 getAppLanguage()
             ).build()
         )
-    }
-
-    private fun addSideMenuListeners() {
-        clChangeLang?.setOnClickListener {
-            changeAppLang(this)
-
-            if (!isInternetConnected(this)) {
-                restartApp(this)
-                return@setOnClickListener
-            }
-
-            settingViewModel.changeServerLanguage(this, getAppLanguage())
-
-        }
     }
 
     private fun observeWalletValue() {
@@ -862,9 +844,11 @@ open class MainActivity : BaseActivity(), CoroutineScope {
     fun navigateToChat(order: RunningOrdersResponse) {
 
         val chatOtherSideInfo = ChatOtherSideInfo(
-            name = order.name ?: "",
+            name =
+            (if (order.orderType == OrderType.FOOD.type) order.name + " & " + order.pickup_Details
+            else order.name).toString(),
             phone = order.phoneNumber ?: "",
-            userType = UserType.USER,
+            userType = UserType.USER.typeId,
             otherSideLocation = OtherSideLocation(
                 order.dropOffLocation?.latitude ?: 0.0,
                 order.dropOffLocation?.longitude ?: 0.0

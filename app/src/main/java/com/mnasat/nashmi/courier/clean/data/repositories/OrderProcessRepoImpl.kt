@@ -1,15 +1,14 @@
 package com.mnasat.nashmi.courier.clean.data.repositories
 
-import base.shgardi.basestructure.data_layer.ContextProviders
-import base.shgardi.basestructure.data_layer.DataLayerError
-import base.shgardi.basestructure.data_layer.DataLayerFactory
-import base.shgardi.basestructure.data_layer.Resource
+import base.shgardi.basestructure.data_layer.*
 import base.shgardi.basestructure.data_layer.remote.deferred.CallDeferedDataLayer
 import base.shgardi.basestructure.socket.SocketService
 import com.mnasat.nashmi.courier.clean.data.mapper.OrderModelMapper
 import com.mnasat.nashmi.courier.clean.domain.repositories.OrderProcessRepo
 import com.mnasat.nashmi.courier.data.remote.ApiServices
+import com.mnasat.nashmi.courier.data.remote.configrations.AppBaseResponse
 import com.mnasat.nashmi.courier.domain.models.requests.CancelOrderModel
+import com.mnasat.nashmi.courier.domain.models.requests.SetOrderIsReady
 import com.mnasat.nashmi.courier.domain.models.responses.CancellationReasonResponse
 import com.mnasat.nashmi.courier.presentation.models.*
 import com.mnasat.nashmi.courier.presentation.utiles.*
@@ -68,7 +67,9 @@ class OrderProcessRepoImpl(
     ) {
         CoroutineScope(Dispatchers.IO).launch {
             callback?.invoke(Resource.loading(null))
-            callback?.invoke(socketService.invoke(UPDATE_ORDER_STATE, updateOrderStatusModel).map { updateOrderStatusModel.orderId })
+            callback?.invoke(
+                socketService.invoke(UPDATE_ORDER_STATE, updateOrderStatusModel)
+                    .map { updateOrderStatusModel.orderId })
         }
     }
 
@@ -84,8 +85,8 @@ class OrderProcessRepoImpl(
 
     }
 
-    override suspend fun askUserToPayOrder(orderId : String) : Resource<Boolean>{
-           return socketService.invoke(AskUserToPayOrder, AskUserToPayOrder(orderId))
+    override suspend fun askUserToPayOrder(orderId: String): Resource<Boolean> {
+        return socketService.invoke(AskUserToPayOrder, AskUserToPayOrder(orderId))
     }
 
     override fun getCancelReasons(
@@ -96,7 +97,7 @@ class OrderProcessRepoImpl(
         object : CallDeferedDataLayer<CancellationReasonResponse>() {
 
             override fun fetchData(): Deferred<Response<CancellationReasonResponse>> {
-              return  apiServices.getCancellationReasonAsync(orderType,orderStatues)
+                return apiServices.getCancellationReasonAsync(orderType, orderStatues)
             }
 
             override fun onError(messageError: DataLayerError) {
@@ -109,6 +110,7 @@ class OrderProcessRepoImpl(
         }
     }
 
-
+    override suspend fun setOrderIsReady(setOrderIsReady: SetOrderIsReady): Resource<AppBaseResponse?> =
+        remoteDataLayerOf { apiServices.setOrderIsReady(setOrderIsReady) }.run()
 
 }
