@@ -41,11 +41,7 @@ class PremiumProgressFragment : CourierAppBaseAFragment<FragmentPremiumProgressB
 
     private fun checkCurrentLocation() {
         RunningShiftSingle.polygonLD.observe(this) { polygon ->
-
             val activity = activity as? CourierAppBaseActivity<*>
-
-
-
             lifecycleScope.launch {
                 while (true) {
                     activity?.getCurrentLocation {
@@ -59,7 +55,8 @@ class PremiumProgressFragment : CourierAppBaseAFragment<FragmentPremiumProgressB
         }
     }
 
-    private fun updateInZoneState(it: ShgardiLatLng?, polygon: Polygon) {
+    private fun updateInZoneState(it: ShgardiLatLng?, polygon: Polygon?) {
+        polygon?: return
         it?.let {
             val currentLocation = it
             uiState.inZone =

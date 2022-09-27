@@ -433,12 +433,11 @@ open class AcceptOrderFragment : BaseFragment() {
     }
 
     open fun acceptOrder() {
-
         acceptOrderJob?.cancel()
         acceptOrderJob  = lifecycleScope.launch(Dispatchers.IO) {
             delay(20 * 1000)
             hideDialogLoading()
-            toast(getString(R.string.anErrorOccured_try_again))
+            Handler(Looper.getMainLooper()).post { toast(getString(R.string.anErrorOccured_try_again)) }
         }
 
         showDialogLoading()
