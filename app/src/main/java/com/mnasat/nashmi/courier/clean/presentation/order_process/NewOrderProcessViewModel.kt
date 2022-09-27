@@ -48,10 +48,6 @@ class NewOrderProcessViewModel(
     private val updateOrderStatusTimerJob = CoroutineScope(Dispatchers.IO)
     private val cancelOrderTimerJob = CoroutineScope(Dispatchers.IO)
 
-    private var _showConfirmOrderWasReadyDialogMutableStateFLow = MutableStateFlow<Boolean?>(null)
-    val showConfirmOrderWasReadyDialogStateFlow: StateFlow<Boolean?> =
-        _showConfirmOrderWasReadyDialogMutableStateFLow
-
     private val storePickupConfirmationListener =
         socket.storePickupConfirmation.asLiveData()
     private val orderStatusUpdateListener = socket.orderStatusUpdated.asLiveData()
@@ -123,11 +119,6 @@ class NewOrderProcessViewModel(
         job?.cancel()
 
         handleLoading(false)
-
-        // show _showConfirmOrderWasReadyDialog when status updated to delivering and order type is food
-        if (it.needInvoice().not() && it.orderStatus == OrderStatus.DELIVERING) {
-            _showConfirmOrderWasReadyDialogMutableStateFLow.value = true
-        }
 
         if (it.orderUpdateBySupport == true)
             it.orderUpdateBySupport = false
