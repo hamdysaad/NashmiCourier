@@ -83,6 +83,9 @@ abstract class CourierAppBaseActivity<T : ViewDataBinding> : AppBaseThemeActivit
              }
         }
 
+       if( lastLocation == null)
+           updateDriverLocationSingle.refreshGetCurrentLocation()
+
         updateDriverLocationSingle.lastLocationLD.observe(this , observer)
     }
 

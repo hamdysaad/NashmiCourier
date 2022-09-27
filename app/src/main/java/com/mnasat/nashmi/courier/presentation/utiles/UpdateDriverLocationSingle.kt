@@ -82,14 +82,24 @@ class UpdateDriverLocationSingle(
         updateLocation()
     }
 
-    private fun updateLocation() {
+    private fun updateLocation(count : Int = 1) {
         val activity = activity ?: return
+        if(count > 5){
+            setCurrentLocationResource(Resource.Companion.error(null))
+            return
+        }
         activity.getLocationBuilder()
             ?.addOnLoading {
                 setCurrentLocationResource(Resource.loading())
             }?.addOnSuccess {
+                if(it == null){
+                    updateLocationJob?.cancel()
+                    refreshLocationJop?.cancel()
+                    updateLocation(count+1)
+                }
                 onLocationSuccess(it)
                 updateLocationJob?.cancel()
+                refreshLocationJop?.cancel()
                 updateLocationJob = CoroutineScope(Dispatchers.IO).launch {
                     delay(updateLcationDelay)
                     updateLocation()
@@ -100,8 +110,8 @@ class UpdateDriverLocationSingle(
                 updateLocation()
             }?.addOnPermissionDeny {
                 lastLocationLD.postValue(Resource.error(null))
-                updateLocation()
             }?.getCurrentLocation()
+
         refreshLocationJop?.cancel()
         refreshLocationJop = CoroutineScope(Dispatchers.IO).launch {
             delay(1 * 60 * 1000L)
@@ -110,7 +120,7 @@ class UpdateDriverLocationSingle(
     }
 
     private fun onLocationSuccess(it: Location?) {
-        lastLocationLD.postValue(if (it == null) Resource.error(null) else Resource.success(it))
+        lastLocationLD.postValue(Resource.success(it))
         invokeUpdateLocation(it)
         setCurrentLocationResource(lastLocationLD.value)
     }
@@ -197,5 +207,9 @@ class UpdateDriverLocationSingle(
 
     fun setLocationLocation(it: Location?) {
         lastLocationLD.value = Resource.success(it)
+    }
+
+    fun refreshGetCurrentLocation() {
+        updateLocation()
     }
 }
