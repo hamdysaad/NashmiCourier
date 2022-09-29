@@ -33,12 +33,11 @@ import javax.inject.Singleton
 
 @Singleton
 class OrderRepo @Inject constructor(
-    refreshTokenUseCase: RefreshTokenUseCase,
     authenticate: ShgardiAuthenticate,
     app: App,
     private val apiService: ApiServices,
     private val socketService: SocketService
-) : BaseRepository(refreshTokenUseCase, authenticate, app) {
+) : BaseRepository(authenticate, app) {
 
 
     fun getOrderQueue(request: OrderQueueRequest): LiveData<Resource<Pair<ShgardiLatLng?, MutableList<OrderModel?>?>>> {

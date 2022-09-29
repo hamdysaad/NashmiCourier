@@ -11,11 +11,10 @@ import javax.inject.Singleton
 
 @Singleton
 class MainFragmentRepo @Inject constructor(
-    refreshTokenUseCase: RefreshTokenUseCase,
     authenticate: ShgardiAuthenticate,
     app: App,
     private val apiService: ApiServices
-) : BaseRepository(refreshTokenUseCase, authenticate, app) {
+) : BaseRepository( authenticate, app) {
 
 
     suspend fun getDriverStatus(): Any {

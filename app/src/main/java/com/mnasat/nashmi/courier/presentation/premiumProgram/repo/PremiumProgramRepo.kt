@@ -18,12 +18,10 @@ import kotlin.coroutines.suspendCoroutine
 
 @Singleton
 class PremiumProgramRepo @Inject constructor(
-    refreshTokenUseCase: RefreshTokenUseCase,
     shgardiAuthenticate: ShgardiAuthenticate,
     app: App,
     val apiServices: ApiServices
 ) : BaseRepository(
-    refreshTokenUseCase,
     shgardiAuthenticate,
     app
 ) {

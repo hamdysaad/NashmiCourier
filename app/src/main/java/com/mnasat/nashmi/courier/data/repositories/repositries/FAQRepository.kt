@@ -14,11 +14,10 @@ import javax.inject.Singleton
 
 @Singleton
 class FAQRepository @Inject constructor(
-    refreshTokenUseCase: RefreshTokenUseCase,
     authenticate: ShgardiAuthenticate,
     app: App,
     val apiServices: ApiServices
-) : BaseRepository(refreshTokenUseCase, authenticate, app) {
+) : BaseRepository( authenticate, app) {
 
     fun getFAQAsync(): Deferred<BaseResponse<List<FaqResponse>>> {
         return apiServices.faqAsync()

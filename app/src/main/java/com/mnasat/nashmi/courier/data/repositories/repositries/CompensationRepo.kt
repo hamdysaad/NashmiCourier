@@ -9,11 +9,10 @@ import com.mnasat.nashmi.courier.domain.models.compensation.create.request.Creat
 import javax.inject.Inject
 
 class CompensationRepo @Inject constructor(
-    refreshTokenUseCase: RefreshTokenUseCase,
     authenticate: ShgardiAuthenticate,
     app: App,
     val apiServices: ApiServices
-) : BaseRepository(refreshTokenUseCase, authenticate, app) {
+) : BaseRepository(authenticate, app) {
 
     suspend fun getQuestions(type: Int): Any {
         return callApi(call = {

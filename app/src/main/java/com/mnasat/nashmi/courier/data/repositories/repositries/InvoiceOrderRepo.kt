@@ -21,11 +21,10 @@ import javax.inject.Singleton
 
 @Singleton
 class InvoiceOrderRepo @Inject constructor(
-    refreshTokenUseCase: RefreshTokenUseCase,
     authenticate: ShgardiAuthenticate,
     app: App,
     private val apiService: ApiServices
-) : BaseRepository(refreshTokenUseCase, authenticate, app) {
+) : BaseRepository(authenticate, app) {
 
     fun getDetails(orderId: String, isRunning: Boolean): LiveData<Resource<FinalOrderDet?>> =
         if (isRunning) getRunningOrderDetails(orderId) else getOldOrderDetails(orderId)

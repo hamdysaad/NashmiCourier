@@ -11,11 +11,10 @@ import retrofit2.Response
 import javax.inject.Inject
 
 class WalletRepo @Inject constructor(
-    refreshTokenUseCase: RefreshTokenUseCase,
     authenticate: ShgardiAuthenticate,
     app: App,
     private val apiService: ApiServices
-) : BaseRepository(refreshTokenUseCase, authenticate, app) {
+) : BaseRepository( authenticate, app) {
 
     suspend fun claimMoney(request: UserClaimRequest): Response<GetUserClaimResponse> {
         return apiService.claimMoneyAsync(request).await()
