@@ -69,7 +69,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
         observeOrderDetails()
         collectChannelEvents()
         initListeners()
-        collectShowConfirmOrderWasReadyDialog()
     }
 
     private fun initListeners() {
@@ -497,7 +496,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
                         return@canClick
                     }
                     showConfirmDialogAndInvokeUpdateOrderStatus()
-                    //showConfirmOrderWasReadyDialog()
                 }
                 else -> showConfirmDialogAndInvokeUpdateOrderStatus()
 
@@ -509,15 +507,6 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
 
     }
 
-    private fun collectShowConfirmOrderWasReadyDialog() {
-        lifecycleScope.launchWhenResumed {
-            orderProcessViewModel.showConfirmOrderWasReadyDialogStateFlow.collectLatest {
-                it ?: return@collectLatest
-                showConfirmOrderWasReadyDialog()
-            }
-        }
-    }
-
     private fun showConfirmOrderWasReadyDialog() {
         confirmOrderWasReadyDialogFragment = ConfirmOrderWasReadyDialogFragment.start(this, this)
     }
@@ -527,7 +516,13 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
             this@NewOrderProcessActivity,
             object : ChangeDriverStatusCustomDialog.ChangeStatusListener {
                 override fun changeStatus(id: Int) {
-                    orderProcessViewModel.invokeOrderUpdateStatus()
+                    val status = orderProcessViewModel.orderModelLD.value?.getNextOrderStep(
+                        orderProcessViewModel.orderModelLD.value?.orderStatus ?: 0
+                    )
+                    if (status == OrderStatus.DELIVERED) {
+                        showConfirmOrderWasReadyDialog()
+                    } else
+                        orderProcessViewModel.invokeOrderUpdateStatus()
                 }
             })
     }
@@ -568,14 +563,17 @@ class NewOrderProcessActivity : CourierAppBaseActivity<ActivityFinalOrderProcess
     override fun onYesClicked() {
         orderProcessViewModel.setOrderIsReady(true, myOrderId)
         confirmOrderWasReadyDialogFragment?.dismiss()
+        orderProcessViewModel.invokeOrderUpdateStatus()
     }
 
     override fun onNoClicked() {
         orderProcessViewModel.setOrderIsReady(false, myOrderId)
         confirmOrderWasReadyDialogFragment?.dismiss()
+        orderProcessViewModel.invokeOrderUpdateStatus()
     }
 
     override fun skip() {
         confirmOrderWasReadyDialogFragment?.dismiss()
+        orderProcessViewModel.invokeOrderUpdateStatus()
     }
 }

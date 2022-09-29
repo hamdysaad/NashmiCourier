@@ -51,7 +51,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:layout_marginBottom="25dp"
-                        android:background="@drawable/close_order_bg"
+                        android:background="@color/white"
                         android:elevation="10dp"
                         android:paddingBottom="30dp"
                         app:layout_constraintBottom_toBottomOf="parent"
@@ -73,8 +73,10 @@
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/layout_notes"
                             android:layout_width="match_parent"
+                            android:paddingBottom="15dp"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/_10sdp"
+                            android:background="@color/white"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toBottomOf="@id/include_view_tool_bar">
@@ -82,7 +84,7 @@
                             <View
                                 android:id="@+id/view_top_color"
                                 android:layout_width="match_parent"
-                                android:layout_height="8dp"
+                                android:layout_height="19dp"
                                 android:background="@color/white_smoke"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
@@ -111,7 +113,7 @@
                                 android:layout_marginStart="@dimen/_40sdp"
                                 android:layout_marginTop="10dp"
                                 android:layout_marginEnd="@dimen/_30sdp"
-                                android:background="@drawable/white_border_bg"
+                                android:background="@drawable/white_border_bg_raduis_5dp"
                                 android:gravity="center"
                                 android:padding="@dimen/_5sdp"
                                 android:text="@{activity.setNotes()}"
@@ -147,7 +149,7 @@
                             <View
                                 android:id="@+id/view_top_color_products"
                                 android:layout_width="match_parent"
-                                android:layout_height="8dp"
+                                android:layout_height="10dp"
                                 android:background="@color/white_smoke"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
@@ -270,7 +272,7 @@
                             <View
                                 android:id="@+id/view_top_color_billing"
                                 android:layout_width="match_parent"
-                                android:layout_height="8dp"
+                                android:layout_height="10dp"
                                 android:background="@color/white_smoke"
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
