@@ -8,7 +8,6 @@ import android.graphics.drawable.ColorDrawable
 import android.view.Gravity
 import android.view.ViewGroup
 import android.view.Window
-import android.widget.EditText
 import androidx.recyclerview.widget.RecyclerView
 import com.mnasat.nashmi.courier.R
 import com.mnasat.nashmi.courier.data.finance.bank_accounts.dto.BanksList
@@ -21,36 +20,39 @@ import com.mnasat.nashmi.courier.presentation.addbankaccount.BanksListAdapter
 class BanksListDialog : BanksListAdapter.OnBankListAdapterItemClick {
 
     override fun onBankListItemClick(bankName: String?, bankId: String?) {
-        myListener!!.onBankListInteraction(bankName,bankId)
+        myListener!!.onBankListInteraction(bankName, bankId)
         dialog?.dismiss()
     }
 
     interface OnBanksListInteractListener {
-        fun onBankListInteraction(bankName: String?,bankId: String?)
+        fun onBankListInteraction(bankName: String?, bankId: String?)
     }
 
     var dialog: Dialog? = null
-    private var etSearch: EditText? = null
-    private var banksList: androidx.recyclerview.widget.RecyclerView? = null
+    private var banksList: RecyclerView? = null
     var myListener: OnBanksListInteractListener? = null
     var context: Context? = null
     var adapter: BanksListAdapter? = null
     var id: Int = 1
     var banksArrayListData: ArrayList<BanksList> = ArrayList()
 
-    fun showBanksDialog(banksListData: List<BanksList>, activity: Activity, onBanksListInteractListener: OnBanksListInteractListener) {
+    fun showBanksDialog(
+        banksListData: List<BanksList>,
+        activity: Activity,
+        onBanksListInteractListener: OnBanksListInteractListener
+    ) {
         dialog = Dialog(activity)
         context = activity
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog?.setContentView(R.layout.banks_list_layout)
         dialog?.setCancelable(true)
 
-        etSearch = dialog?.findViewById(R.id.etSearch)
         banksList = dialog?.findViewById(R.id.banksList)
         banksList?.setHasFixedSize(true)
-        banksList?.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(context, RecyclerView.VERTICAL, false)
+        banksList?.layoutManager =
+            androidx.recyclerview.widget.LinearLayoutManager(context, RecyclerView.VERTICAL, false)
         this.myListener = onBanksListInteractListener
-        adapter = BanksListAdapter(banksArrayListData , this)
+        adapter = BanksListAdapter(banksArrayListData, this)
         banksList?.adapter = adapter
 
         banksArrayListData.clear()
@@ -58,8 +60,8 @@ class BanksListDialog : BanksListAdapter.OnBankListAdapterItemClick {
         adapter?.notifyDataSetChanged()
         val window = dialog?.window
         window?.setLayout(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT
         )
         window?.setGravity(Gravity.BOTTOM)
         window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))

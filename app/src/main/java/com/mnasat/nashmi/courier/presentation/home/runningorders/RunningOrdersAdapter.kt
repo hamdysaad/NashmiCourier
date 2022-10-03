@@ -25,11 +25,8 @@ import com.mnasat.nashmi.courier.presentation.dialog.DialogTipsHint
 import com.mnasat.nashmi.courier.presentation.models.OrderStatus
 import com.mnasat.nashmi.courier.presentation.models.OrderType
 import com.shuhart.stepview.StepView
-import kotlinx.android.synthetic.main.fragment_settings.view.*
 import kotlinx.android.synthetic.main.item_running_oder.view.*
-import kotlinx.android.synthetic.main.new_order_payment_info.*
 import kotlinx.android.synthetic.main.new_order_payment_info.view.*
-import kotlinx.android.synthetic.main.order_payment_info.view.*
 import kotlinx.android.synthetic.main.order_user_info.view.*
 
 class RunningOrdersAdapter(
